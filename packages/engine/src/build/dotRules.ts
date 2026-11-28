@@ -34,12 +34,13 @@ export const dotRulesOf = (
   new Map(
     [...library.statuses.values()].flatMap(({ id, dot, duration }) => {
       if (dot === undefined || duration === undefined) return [];
-      const { coefficient, delay, dealsAs, reach } = dot;
+      const { coefficient, delay, dealsAs, reach, ticksTogether } = dot;
       const rule: DotRule = {
         coefficient,
         delay,
         dealsAs,
         ...(reach === undefined ? {} : { reach }),
+        ...(ticksTogether === undefined ? {} : { ticksTogether }),
         status: id,
         duration,
         elements: elementsOf(dot, library, assumptions),

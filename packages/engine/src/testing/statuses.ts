@@ -71,7 +71,7 @@ export const STATUS_ITEMS = [
   status('tesla-chain', {
     duration: 6,
     stacking: INDEPENDENT,
-    dot: { ...ticks(0.5, 0, 'electricity'), reach: 3 },
+    dot: { ...ticks(0.5, 0, 'electricity'), reach: 3, ticksTogether: true },
   }),
   status('poison', { duration: 6, stacking: INDEPENDENT, dot: ticks(0.5, 1, 'toxin') }),
   status('detonate', { duration: 1.5, stacking: capped(10) }),
@@ -83,7 +83,7 @@ export const STATUS_ITEMS = [
   status('gas-cloud', {
     duration: 6,
     stacking: capped(10),
-    dot: { ...ticks(0.5, 0, 'gas'), reach: 3 },
+    dot: { ...ticks(0.5, 0, 'gas'), reach: 3, ticksTogether: true },
   }),
   status('disrupt', {
     duration: 6,

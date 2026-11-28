@@ -1,3 +1,4 @@
+import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
 
 /**
@@ -9,6 +10,8 @@ export type TimelineEvent =
   | { readonly kind: 'fire'; readonly at: number; readonly weight: number }
   /** A DoT proc ticks, and its next tick, if it has one, comes after. */
   | ProcTick
+  /** The stacks of a status that tick together tick on the enemy's pulse, a second on from the last. */
+  | PulseTick
   | { readonly kind: 'reloadStart'; readonly at: number }
   | { readonly kind: 'reloadEnd'; readonly at: number }
   /** Its health is gone: the fight ends, and nothing else at that moment happens. */
@@ -27,5 +30,6 @@ export const RANK: Readonly<Record<EventKind, number>> = {
   reloadEnd: 1,
   fire: 2,
   procTick: 3,
-  reloadStart: 4,
+  pulseTick: 4,
+  reloadStart: 5,
 };

@@ -52,6 +52,11 @@ const dotSchema = object({
   scaledBy: damageTypeSchema.exactOptional(),
   /** Metres it reaches around the target: Electricity's chain, Gas's cloud. */
   reach: positive.exactOptional(),
+  /**
+   * Its stacks on an enemy tick together, a second apart on one pulse, as one number with one +1:
+   * Gas and Electricity (T-51). Absent: each stack ticks on its own.
+   */
+  ticksTogether: z.literal(true).exactOptional(),
 });
 
 /**

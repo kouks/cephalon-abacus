@@ -48,13 +48,13 @@ export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
   };
   const applied = applyHit(state.left, layered, options);
   const layer = tickLayer(proc.dot, defence);
-  const { dot, tier, share, seed } = proc;
+  const { dot, share, seed, stacks } = proc;
   const tick: TickTrace = {
     t: state.at,
     status: dot.status,
-    tier,
     share,
     seed,
+    stacks,
     factors: [...proc.attacker, ...sides[layer]],
     damage: damageOn(layer),
     layer,
