@@ -12,7 +12,7 @@ export type Run = {
 };
 
 /** The one hit a fixture aims: the headline shot's own, on one part. */
-const hitOf = ({ byAttack, attackId }: Result) => {
+export const hitOf = ({ byAttack, attackId }: Result) => {
   const attack = must(
     byAttack.find((entry) => entry.attackId === attackId),
     'The headline is of a firing mode',
@@ -41,7 +41,7 @@ export const damageOn = (run: Run, left: LayersLeft, { layer, colour }: Aimed): 
 type Aimed = { readonly layer: Layer; readonly colour: Colour };
 
 /** The result on an enemy with this much left: the case's own if it is fresh. */
-const resultAt = (run: Run, left: LayersLeft | undefined) =>
+export const resultAt = (run: Run, left: LayersLeft | undefined) =>
   left === undefined ? run.result : run.again(left);
 
 /** Hits one after another, as the engine applies them: what is left after them. */
@@ -59,9 +59,12 @@ export const replay = (
 export const inOrder = (hits: Readonly<Partial<Record<Colour, number>>>): readonly Colour[] =>
   COLOURS.flatMap((colour) => Array.from({ length: hits[colour] ?? 0 }, () => colour));
 
-/** The case's enemy with this much left, meeting this layer, or the first it has left. */
+/**
+ * The case's enemy with this much left, meeting this layer, or the first it has left, and still with
+ * the statuses and DoT stacks the case puts on it.
+ */
 export const enemyWith = (
-  { id, level, steelPath, modifiers }: Scenario['enemy'],
+  { id, level, steelPath, modifiers, statuses, dots }: Scenario['enemy'],
   left: LayersLeft,
   layer?: Layer,
 ): Scenario['enemy'] => ({
@@ -71,4 +74,6 @@ export const enemyWith = (
   modifiers,
   left,
   ...(layer === undefined ? {} : { layer }),
+  ...(statuses === undefined ? {} : { statuses }),
+  ...(dots === undefined ? {} : { dots }),
 });

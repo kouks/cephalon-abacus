@@ -1,0 +1,443 @@
+{
+  "id": "T-52",
+  "question": "What does a DoT tick that empties an enemy's shields show, and does 5% of the rest go on to health, as with a hit, all of it, or none?",
+  "bible": "§9",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-11-28",
+      "words": "| Run | The shot's numbers and colours | Electricity stacks | The Electricity numbers, in order, and which came together | When the shields emptied: its numbers, and on what | | 1 | 144 white x6 288 yellow x1 | 2 (1 from crit) | 181 shield x2, 175 shield + 6 health, 181 health x3 | 175 shield + 6 health 3rd electricity tick | | 2 | 144 white x6 288 yellow x1 | 3 (0 from crit) | 181 shield x2, 175 shield + 6 health, 181 health x3 | 175 shield + 6 health 3rd electricity tick | | 3 | 144 white x5 288 yellow x2 | 1 (0 from crit) | 61 shield x4, 59 shield + 2 health, 61 health x1 | 59 shield + 2 health 5th electricity tick |"
+    },
+    {
+      "on": "2026-11-28",
+      "words": "Note: using level 39, 32 was too weak"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Corpus Crewman at level 32, which Pavel ran at level 39 (1,568 shields), a plain Hek at rank 30 with Shotgun Savvy (5) and Shell Shock (3), at the body from 4 m, one shot, recorded, no numbers predicted. Each case replays the shot's pellets, then the pulses of its Electricity stacks (enemy.dots), each pulse after the ones before it, and reads what each shows on shield and health. In every run the pulse that empties the shields shows the pulse less 5% of what is left over on the shield, and that 5% on health, as a body hit does (tickBreakGated). All of it would show 53 and 128 in runs 1 and 2, and 28 and 33 in run 3. Run 1's stacks are one white and one yellow, run 2's three white: both pulse (151 or 150.04 + 75 + 1) × 0.5 × 1.6, 181.",
+  "modules": [
+    {
+      "id": "shell-shock",
+      "name": "Shell Shock",
+      "source": "https://wiki.warframe.com/w/Shell_Shock",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "run 1: a white and a yellow Electricity stack",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 39,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "tesla-chain",
+              "tier": 0,
+              "count": 1
+            },
+            {
+              "status": "tesla-chain",
+              "tier": 1,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 144,
+          "yellow": 288
+        },
+        "pulsesLayered": [
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              }
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 1
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 2
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 175,
+              "health": 6
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 3
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 4
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 5
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "run 2: three white Electricity stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 39,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "tesla-chain",
+              "tier": 0,
+              "count": 3
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 144,
+          "yellow": 288
+        },
+        "pulsesLayered": [
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              }
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 1
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 2
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 175,
+              "health": 6
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 3
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 4
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 6,
+                "yellow": 1
+              },
+              "pulses": 5
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 181
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "run 3: one white Electricity stack",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 39,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "tesla-chain",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 144,
+          "yellow": 288
+        },
+        "pulsesLayered": [
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              }
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 61
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              },
+              "pulses": 1
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 61
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              },
+              "pulses": 2
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 61
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              },
+              "pulses": 3
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 61
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              },
+              "pulses": 4
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "shield": 59,
+              "health": 2
+            }
+          },
+          {
+            "before": {
+              "hits": {
+                "white": 5,
+                "yellow": 2
+              },
+              "pulses": 5
+            },
+            "status": "tesla-chain",
+            "shown": {
+              "health": 61
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

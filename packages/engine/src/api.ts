@@ -15,6 +15,7 @@ export type { Dealt, LayersLeft } from '@/resolve/applyHit';
 export type { TierDealt } from '@/resolve/dealtOnLayers';
 export type { HitResult } from '@/resolve/resolveHit';
 export type { Series } from '@/timeline/series';
+export type { PulseResult } from '@/resolve/dot/pulsesOf';
 export type { DotTrace, Factor, HitTrace, TickStack, TickTrace } from '@/trace/hitTrace';
 
 /** Goes up when a Scenario or a Result changes in a way that breaks what reads or writes it. */

@@ -1,5 +1,5 @@
 import type { Attack } from '@abacus/data/schema/attack';
-import type { Scenario } from '@abacus/data/schema/scenario';
+import type { DotStack, Scenario } from '@abacus/data/schema/scenario';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Composition } from '@/build/composition/composeDamage';
@@ -47,6 +47,8 @@ type Fight = {
   readonly distance: number;
   /** What the statuses on the enemy do to the hits. Absent: nothing. */
   readonly taken?: readonly Taken[];
+  /** The DoT stacks on it that tick on a pulse, whose pulses each hit shows. Absent: none. */
+  readonly dots?: readonly DotStack[];
 };
 
 /** N × (1 + max ammo ÷ magazine): the loaded magazine, and the rest in reserve. */

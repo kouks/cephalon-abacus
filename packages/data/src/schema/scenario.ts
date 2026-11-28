@@ -31,6 +31,9 @@ const buildSchema = object({
   progenitor: progenitorSchema.exactOptional(),
 });
 
+/** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */
+const dotStackSchema = object({ status: slugSchema, tier: nonNegativeInt, count: positiveInt });
+
 const targetSchema = object({
   id: slugSchema,
   level: z.int().min(1).max(9999),
@@ -43,6 +46,12 @@ const targetSchema = object({
   left: z.partialRecord(layerSchema, nonNegative).readonly().exactOptional(),
   /** The statuses on it, by their id in statuses.json, and their stacks (BIBLE §8). Absent: none. */
   statuses: z.record(slugSchema, positive).readonly().exactOptional(),
+  /**
+   * DoT stacks the build's hits left on it, each with the seed of a hit on the part aimed at, of its
+   * crit tier (BIBLE §8). `evaluate` shows the pulse that those of a status whose stacks tick together
+   * deal (T-51); `simulate` leaves them out, as its own shots make the stacks. Absent: none.
+   */
+  dots: list(dotStackSchema).exactOptional(),
 });
 
 const TOLERANCE = 1e-9;
@@ -70,3 +79,4 @@ export const scenarioSchema = object({
 
 export type ModuleInstance = z.infer<typeof moduleInstanceSchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
+export type DotStack = z.infer<typeof dotStackSchema>;

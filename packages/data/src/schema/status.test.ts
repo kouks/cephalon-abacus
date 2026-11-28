@@ -38,6 +38,21 @@ describe('the statuses on a scenario’s enemy', () => {
   });
 });
 
+describe('the DoT stacks on a scenario’s enemy', () => {
+  const white = { status: 'gas-cloud', tier: 0, count: 3 };
+
+  it.each([
+    ['of a status, by the crit tier of the hit, so many', [white, { ...white, tier: 1 }], true],
+    ['of no crit tier', [{ ...white, tier: -1 }], false],
+    ['of a share of a stack', [{ ...white, count: 1.5 }], false],
+    ['of none', [{ ...white, count: 0 }], false],
+    ['with a word too many', [{ ...white, seed: 40 }], false],
+  ])('%s', (_name, dots, isValid) => {
+    const enemy = { ...scenario.enemy, dots };
+    expect(scenarioSchema.safeParse({ ...scenario, enemy }).success).toBe(isValid);
+  });
+});
+
 describe('a status that ticks', () => {
   const dot = { coefficient: 0.35, delay: 1, dealsAs: 'cinematic' };
   const accepted = (value: object) => statusSchema.safeParse(value).success;

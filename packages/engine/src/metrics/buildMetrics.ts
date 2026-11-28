@@ -13,6 +13,7 @@ import type { AttackMetrics, Headline } from './attackMetrics';
 import { attackMetrics } from './attackMetrics';
 import { checkLanding, checkLayer, checkMetrics, checkRange } from './checkMetrics';
 import { enemyOf } from './enemyOf';
+import { enemyDots } from './enemyDots';
 import { enemyStatuses } from './enemyStatuses';
 import { firingModes } from './firingModes';
 
@@ -53,8 +54,10 @@ export const buildMetrics = (
   const loadout = makeLoadout(scenario, library, assumptions);
   const { target, stats, defence } = enemyOf(enemy, library);
   const onEnemy = enemyStatuses(enemy, library, defence);
+  const { dots, warnings } = enemyDots(enemy, library, defence);
+  const fight = { target, defence, aim, distance, taken: onEnemy.taken, dots };
   const byAttack = firingModes(loadout.weapon).map((attack) =>
-    attackMetrics(loadout, attack, { target, defence, aim, distance, taken: onEnemy.taken }),
+    attackMetrics(loadout, attack, fight),
   );
 
   const asked = byAttack.find(({ attackId }) => attackId === build.attackId);
@@ -73,6 +76,7 @@ export const buildMetrics = (
       ...checkRange(byAttack, distance),
       ...checkLanding(byAttack, aim),
       ...onEnemy.warnings,
+      ...warnings,
     ],
   };
 };

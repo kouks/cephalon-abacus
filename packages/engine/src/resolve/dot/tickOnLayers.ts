@@ -1,0 +1,63 @@
+import type { Layer } from '@abacus/data/schema/damageTypeRule';
+
+import type { BuiltAttack } from '@/build/buildAttack';
+import type { DotRule } from '@/build/dotRules';
+import type { Applied, LayeredHit } from '@/resolve/applyHit';
+import { applyHit } from '@/resolve/applyHit';
+import type { Defence } from '@/resolve/defence';
+import { armorMet } from '@/resolve/strips';
+import type { Target } from '@/resolve/target';
+import type { Factor } from '@/trace/hitTrace';
+
+import { f32Product, product, targetSide, tickLayer } from './tick';
+
+type Meeting = {
+  /** The attack as built, with what the statuses on the enemy do to it. */
+  readonly built: BuiltAttack;
+  readonly target: Target;
+  readonly defence: Defence;
+};
+
+/** What a tick does to the enemy: its factors and damage on the layer it meets, and on every layer. */
+export type TickOnLayers = {
+  readonly layer: Layer;
+  readonly factors: readonly Factor[];
+  readonly damage: number;
+  /** What each layer shows and loses, from what the defence has left, and what is left after. */
+  readonly applied: Applied;
+};
+
+/**
+ * A tick on the enemy as it is (BIBLE §8): the attacker's side, then the enemy's on each layer, on the
+ * first layer it has left that the tick's type damages. It wears its layers down as a hit does, on no
+ * weak point: what is left of one that breaks shields goes on at 5% (T-52), or all of it if
+ * `tickBreakGated` is off.
+ */
+export const tickOnLayers = (
+  dot: DotRule,
+  attacker: readonly Factor[],
+  { built, target, defence }: Meeting,
+): TickOnLayers => {
+  const on = (layer: Layer): readonly Factor[] => {
+    const at = { ...defence, layer };
+    const met = { defence: at, armor: armorMet(at, built) };
+    return targetSide(dot, { totals: built.totals, target, met });
+  };
+  const sides = { overguard: on('overguard'), shield: on('shield'), health: on('health') };
+  const damageOn = (layer: Layer) => f32Product(attacker) * product(sides[layer]);
+  const hitOf = (layer: Layer) => new Map([[dot.dealsAs, damageOn(layer)]]);
+  const layered: LayeredHit = {
+    overguard: hitOf('overguard'),
+    shield: hitOf('shield'),
+    health: hitOf('health'),
+  };
+  const { breakShownInOwnTerms, tickBreakGated } = built.assumptions;
+  const options = { isWeakPoint: !tickBreakGated, isShownInOwnTerms: breakShownInOwnTerms };
+  const layer = tickLayer(dot, defence);
+  return {
+    layer,
+    factors: [...attacker, ...sides[layer]],
+    damage: damageOn(layer),
+    applied: applyHit(defence.left, layered, options),
+  };
+};

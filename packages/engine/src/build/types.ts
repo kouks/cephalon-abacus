@@ -60,6 +60,8 @@ export type Warning =
   | { readonly code: 'unknownAttack'; readonly attackId: string }
   | { readonly code: 'unknownPart'; readonly part: string }
   | { readonly code: 'unknownStatus'; readonly status: string }
+  /** DoT stacks the scenario put on the enemy of a status whose stacks tick on their own: no pulse. */
+  | { readonly code: 'ticksAlone'; readonly status: string }
   | {
       readonly code: 'statusAboveMost';
       readonly status: string;
