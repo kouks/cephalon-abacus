@@ -243,6 +243,31 @@ describe('a status’s effects', () => {
   });
 });
 
+describe('a status’s proc on break', () => {
+  const dot = { coefficient: 0.5, delay: 0, dealsAs: 'electricity' };
+  const zap = { ...status, id: 'zap', duration: 6, dot: { ...dot, ticksTogether: true } };
+  const alone = { ...status, id: 'alone', duration: 6, dot };
+  const breaking = (proc: string) => {
+    const onBreak = { layers: ['shield'], proc, seedPerStack: 0.01 };
+    const statuses = libraryFile('statuses.json', { ...status, onBreak }, zap, alone);
+    const result = loadLibrary([
+      ...referenceFiles.filter(({ path }) => path !== 'statuses.json'),
+      statuses,
+    ]);
+    return result.ok ? [] : result.errors.map(formatError);
+  };
+
+  it('names a status in statuses.json whose stacks tick on the enemy’s pulse', () => {
+    expect(breaking('zap')).toEqual([]);
+    expect(breaking('nowhere')).toEqual([
+      'statuses.json: items[0].onBreak.proc: No status "nowhere" in statuses.json',
+    ]);
+    expect(breaking('alone')).toEqual([
+      'statuses.json: items[0].onBreak.proc: "alone" doesn\'t tick on the enemy\'s pulse (ticksTogether)',
+    ]);
+  });
+});
+
 describe('a forced proc', () => {
   it('names a status in statuses.json', () => {
     const forced = { ...attack, forcedProcs: [{ status: 'nowhere', count: 1 }] };

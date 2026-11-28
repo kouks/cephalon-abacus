@@ -62,6 +62,12 @@ export const ASSUMPTIONS = {
    * show 175 and 6, where all of it would show 53 and 128.
    */
   tickBreakGated: { default: true, test: 'T-52', bible: '§9' },
+  /**
+   * The proc a status gives when shields or Overguard break, Magnetic's Electricity, is a stack like
+   * any other: its seed, 1% of the layer's most per Magnetic stack, ticks (seed + 1) × 0.5 × the
+   * bonuses on the enemy's pulse. If not, it brings no +1 of its own.
+   */
+  breakProcHasOne: { default: true, test: 'T-49', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -80,4 +86,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   immediateDotsTickToTheEnd: ASSUMPTIONS.immediateDotsTickToTheEnd.default,
   pelletsSeeEarlierProcs: ASSUMPTIONS.pelletsSeeEarlierProcs.default,
   tickBreakGated: ASSUMPTIONS.tickBreakGated.default,
+  breakProcHasOne: ASSUMPTIONS.breakProcHasOne.default,
 };

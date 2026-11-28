@@ -1,0 +1,46 @@
+import type { Context, Fighting } from './fighting';
+import { deathOf } from './fighting';
+import { landTick } from './landTick';
+import type { Pulsing, PulseTick } from './pulse';
+import { nextPulse, pulseAt, pulsesStarted } from './pulse';
+import type { ProcTick, Ticking } from './ticking';
+import { nextTick } from './ticking';
+
+const without = (pulsing: Pulsing, status: string): Pulsing =>
+  new Set([...pulsing].filter((each) => each !== status));
+
+/**
+ * A tick against the enemy as it is at a time, and what follows: the pulses of any stacks it gave the
+ * enemy, as a break gives Magnetic's Electricity (BIBLE §8).
+ */
+const landed = (context: Context, state: Fighting, { at, proc }: { at: number; proc: Ticking }) => {
+  const after = landTick({ ...state.enemy, at }, proc, context.fight);
+  context.ticks.push(after.tick);
+  return after.state;
+};
+
+/** A proc's tick, and its next tick (BIBLE §8). */
+export const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick) => {
+  const enemy = landed(context, state, { at, proc });
+  const started = pulsesStarted(enemy, state.pulsing);
+  return {
+    state: { ...state, enemy, pulsing: started.pulsing },
+    next: [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next],
+  };
+};
+
+/** A status's pulse, and its next one if a stack lasts past it (T-51). */
+export const onPulse = (context: Context, state: Fighting, { at, status }: PulseTick) => {
+  const pulse = pulseAt({ ...state.enemy, at }, status, context.fight.target);
+  if (pulse === undefined) {
+    return { state: { ...state, pulsing: without(state.pulsing, status) }, next: [] };
+  }
+  const enemy = landed(context, state, { at, proc: pulse });
+  const next = nextPulse(enemy, status);
+  const stopped = next.length > 0 ? state.pulsing : without(state.pulsing, status);
+  const started = pulsesStarted(enemy, stopped);
+  return {
+    state: { ...state, enemy, pulsing: started.pulsing },
+    next: [...deathOf(enemy, at), ...next, ...started.next],
+  };
+};

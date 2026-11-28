@@ -71,6 +71,14 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
     expect(after.left.health).toBeCloseTo(1000 - (BLEED - 10) * 0.05, 5);
   });
 
+  it('gives the Electricity proc of the Magnetic stacks on, when it breaks shields', () => {
+    const { fight, state } = enemyWith({ shield: 10 }, { disrupt: 2 });
+    const { state: after } = landTick(at(state, 1), procOf(), fight);
+    const [proc] = after.statuses.get('tesla-chain') ?? [];
+    expect(proc?.dot?.seed).toBeCloseTo(0.01 * 2 * 10, 12);
+    expect(proc?.dot?.since).toBe(1);
+  });
+
   it('goes on in full past the shields it breaks, if tickBreakGated is off', () => {
     const { fight, state } = enemyWith({ shield: 10 });
     const proc = procOf({ assumptions: { tickBreakGated: false } });

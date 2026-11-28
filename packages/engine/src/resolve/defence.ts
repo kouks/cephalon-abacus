@@ -52,7 +52,7 @@ type Met = {
 };
 
 /** All of each layer, and endless health on the neutral dummy, which has no stats. */
-const fullOf = (stats: EnemyStats | undefined): LayersLeft => ({
+export const fullOf = (stats: EnemyStats | undefined): LayersLeft => ({
   overguard: stats?.overguard.value ?? 0,
   shield: stats?.shield.value ?? 0,
   health: stats?.health.value ?? Number.POSITIVE_INFINITY,

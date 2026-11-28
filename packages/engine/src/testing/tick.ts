@@ -46,6 +46,7 @@ export const procOf = (proc: Proc = {}): Ticking => {
 /** An enemy with 1,000 health and what else it is given, without armor unless it says so. */
 export const fightOn = (left: Partial<LayersLeft> = {}, armor = 0): Fight => ({
   target: makeTarget(),
+  most: { overguard: 0, shield: 0, health: 1000, ...left },
   defence: {
     layer: 'health',
     armor,

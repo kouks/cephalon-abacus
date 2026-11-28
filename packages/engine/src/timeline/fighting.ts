@@ -1,0 +1,37 @@
+import type { TickTrace } from '@/trace/hitTrace';
+
+import type { Cycle } from './cycle';
+import type { EnemyState } from './enemyState';
+import type { TimelineEvent } from './events';
+import type { Fight, PelletHit, Strike } from './pellet';
+import type { Pulsing } from './pulse';
+import type { CycleState } from './weaponCycle';
+
+/**
+ * A fight as it stands: the enemy, where the weapon is in its cycle, the statuses whose stacks tick
+ * on a running pulse, and when the enemy died.
+ */
+export type Fighting = {
+  readonly enemy: EnemyState;
+  readonly cycle: CycleState;
+  readonly pulsing: Pulsing;
+  readonly diedAt?: number;
+};
+
+/** One pellet's hit on one part, and when it landed. */
+export type TimedHit = PelletHit & { readonly at: number };
+
+/** One firing mode against one enemy: how it fires, what each shot strikes, and the enemy. */
+export type Setup = {
+  readonly cycle: Cycle;
+  readonly strikes: readonly Strike[];
+  readonly fight: Fight;
+  readonly enemy: EnemyState;
+};
+
+/** The handlers' own: the setup, and the hits and ticks as they land. */
+export type Context = Setup & { readonly hits: TimedHit[]; readonly ticks: TickTrace[] };
+
+/** The enemy dies at the moment its health is gone. */
+export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>
+  left.health <= 0 ? [{ kind: 'enemyDeath', at }] : [];

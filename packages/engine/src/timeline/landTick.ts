@@ -4,6 +4,7 @@ import { tickOnLayers } from '@/resolve/dot/tickOnLayers';
 import { withTaken } from '@/resolve/taken';
 import type { TickTrace } from '@/trace/hitTrace';
 
+import { breakProcs, withProcs } from './breakProcs';
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
 import type { Fight } from './pellet';
@@ -34,5 +35,8 @@ export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
     damage,
     layer,
   };
-  return { state: { ...state, left: leftAfter(state.left, [[share, applied.left]]) }, tick };
+  const outcomes = [[share, applied.left]] as const;
+  const broken = breakProcs(state, outcomes, { built: proc.built, fight });
+  const statuses = withProcs(state.statuses, broken, fight);
+  return { state: { ...state, left: leftAfter(state.left, outcomes), statuses }, tick };
 };

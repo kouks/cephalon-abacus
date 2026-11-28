@@ -34,7 +34,7 @@ const elementFactor = (procTotals: BucketTotals, { elements }: DotRule): Factor 
   return factor('element', aggregate(bonus, 1), effectsOf([bonus]));
 };
 
-const statusDamageFactor = (procTotals: BucketTotals): Factor => {
+export const statusDamageFactor = (procTotals: BucketTotals): Factor => {
   const total = memberTotal(procTotals, 'status.damage');
   return factor('statusDamage', aggregate(total, 1), total.contributions);
 };

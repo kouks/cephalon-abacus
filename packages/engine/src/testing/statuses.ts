@@ -89,6 +89,7 @@ export const STATUS_ITEMS = [
     duration: 6,
     stacking: capped(10),
     effects: [effect('enemy.shield', 'STACKING_MULTIPLY', [1, 0.25])],
+    onBreak: { layers: ['overguard', 'shield'], proc: 'tesla-chain', seedPerStack: 0.01 },
   }),
   status('confusion', { duration: 12, stacking: capped(10) }),
   status('virus', {
