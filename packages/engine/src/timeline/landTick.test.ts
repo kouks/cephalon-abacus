@@ -64,11 +64,19 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
     expect(poison.state.left.health).toBeCloseTo(1000 - 2 * POISON, 5);
   });
 
-  it('goes on at 5% past the shields it breaks, as a hit on no weak point does', () => {
+  it('goes on at 5% past the shields it breaks, as a hit on no weak point does (T-52)', () => {
     const { fight, state } = enemyWith({ shield: 10 });
     const { state: after } = landTick(at(state, 1), procOf(), fight);
     expect(after.left.shield).toBe(0);
     expect(after.left.health).toBeCloseTo(1000 - (BLEED - 10) * 0.05, 5);
+  });
+
+  it('goes on in full past the shields it breaks, if tickBreakGated is off', () => {
+    const { fight, state } = enemyWith({ shield: 10 });
+    const proc = procOf({ assumptions: { tickBreakGated: false } });
+    const { state: after } = landTick(at(state, 1), proc, fight);
+    expect(after.left.shield).toBe(0);
+    expect(after.left.health).toBeCloseTo(1000 - (BLEED - 10), 5);
   });
 
   it('is reduced by armor, unless its type bypasses it as a bleed’s Cinematic does', () => {

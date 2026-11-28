@@ -23,16 +23,24 @@ type Pulled = { readonly state: EnemyState; readonly hits: readonly PelletHit[] 
 
 type Pulling = Pulled & { readonly pellets: number };
 
+/** The statuses every pellet meets, unless each meets the procs of those before it (T-50). */
+const seenOf = (state: EnemyState, { strikes }: Shot) =>
+  strikes[0]?.built.assumptions.pelletsSeeEarlierProcs === false ? state.statuses : undefined;
+
 /**
  * One trigger pull: each strike's pellets one at a time, against what the ones before them left, in
- * order: a direct hit, then its explosion (BIBLE §3, §5).
+ * order: a direct hit, then its explosion (BIBLE §3, §5). Each meets the procs of those before it,
+ * unless `pelletsSeeEarlierProcs` is off: then all of them, explosions too, meet the statuses from
+ * before the pull, and their procs go on as they land, for the next pull.
  */
-export const pullTrigger = (state: EnemyState, { strikes, weight }: Shot, fight: Fight): Pulled => {
+export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled => {
+  const { strikes, weight } = shot;
+  const seen = seenOf(state, shot);
   const pulled = strikes.reduce<Pulling>(
     (sofar, strike) =>
       pelletsOf(strike, weight, fight).reduce<Pulling>((before, share) => {
         const pellet = { index: before.pellets, weight: share };
-        const next = strikePellet(before.state, strike, { pellet, fight });
+        const next = strikePellet(before.state, strike, { pellet, fight, seen });
         return {
           state: next.state,
           hits: [...before.hits, ...next.hits],
