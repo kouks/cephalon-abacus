@@ -1,68 +1,107 @@
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
+import type { OnBreak } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
-import type { LayersLeft } from '@/resolve/applyHit';
-import { factionFactor } from '@/resolve/factors/bonusFactors';
+import type { DotRule } from '@/build/dotRules';
+
+import { layerLeft } from '@/resolve/defence';
 import { statusDamageFactor } from '@/resolve/dot/tick';
+import { tickOnLayers } from '@/resolve/dot/tickOnLayers';
+import { factor } from '@/resolve/factors/factor';
+import { factionFactor } from '@/resolve/factors/bonusFactors';
+import { withTaken } from '@/resolve/taken';
+import type { Factor, TickTrace } from '@/trace/hitTrace';
 
 import type { EnemyState } from './enemyState';
+import { takenFrom } from './enemyState';
+import type { Broken } from './broken';
 import type { Fight } from './pellet';
-import type { Added, Statuses } from './statuses';
+import { leftAfter } from './pellet';
 import { addStack, stacksAt } from './statuses';
 import { statusRuleOf } from './statusRules';
 
-/** What a hit or tick left of the enemy's layers: each outcome, with how much of it it is. */
-export type Outcomes = readonly (readonly [number, LayersLeft])[];
-
 type Breaking = { readonly built: BuiltAttack; readonly fight: Fight };
 
-/** How much of a hit or tick breaks a layer: the share of its outcomes that leave none of what was. */
-const brokenShare = (layer: Layer, before: LayersLeft, outcomes: Outcomes) =>
-  before[layer] <= 0
-    ? 0
-    : outcomes.reduce((sum, [share, after]) => (after[layer] <= 0 ? sum + share : sum), 0);
+type Break = {
+  readonly onBreak: OnBreak;
+  readonly dot: DotRule;
+  readonly layer: Layer;
+  readonly share: number;
+  readonly stacks: number;
+};
 
 /**
- * The procs that the statuses on the enemy give it when a layer they amplify breaks (BIBLE §8, the
- * wiki's Magnetic page): Magnetic's Electricity. Its seed is a share of the layer's most for each stack
- * the enemy had before the hit, with faction and status damage in it as in a hit's procs, so both
- * count twice. It lasts as status duration makes it, and ticks on the enemy's pulse. In expected value
- * it is as much of one as the hit is likely to break the layer.
+ * The hit a break gives (T-49): the stacks × the layer's most × the share per stack, then faction and
+ * status damage, which its proc's ticks count again.
  */
-export const breakProcs = (
+const hitFactors = ({ onBreak, layer, stacks }: Break, { built, fight }: Breaking): Factor[] => [
+  factor('onBreak', onBreak.seedPerStack * stacks * fight.most[layer]),
+  factionFactor(built.totals, fight.target),
+  statusDamageFactor(built.procTotals),
+];
+
+type Landed = { readonly state: EnemyState; readonly ticks: readonly TickTrace[] };
+
+/** One break's hit on the enemy as it is, and its proc's stack, whose seed the hit is. */
+const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed => {
+  const { built, fight } = breaking;
+  const factors = hitFactors(broke, breaking);
+  const seed = factors.reduce((product, { value }) => product * value, 1);
+  const defence = { ...fight.defence, left: state.left, layer: layerLeft(state.left) };
+  const taken = withTaken(built, takenFrom(state, fight.library));
+  const hit = tickOnLayers(broke.dot, factors, { built: taken, target: fight.target, defence });
+  const { share, dot, onBreak } = broke;
+  const own = built.assumptions.breakProcHasOne ? 0 : 1;
+  const duration = dot.duration * built.stats.statusDuration.value;
+  const added = { status: onBreak.proc, at: state.at, amount: share, duration };
+  const stack = { ...added, dot: { seed: seed - own, built, since: state.at } };
+  const rule = statusRuleOf(onBreak.proc, fight.library, fight.enemy);
+  const { layer, damage } = hit;
+  const tick: TickTrace = {
+    t: state.at,
+    status: onBreak.proc,
+    share,
+    seed,
+    stacks: [],
+    factors: hit.factors,
+    damage,
+    layer,
+  };
+  const left = leftAfter(state.left, [[share, hit.applied.left]]);
+  return {
+    state: { ...state, left, statuses: addStack(state.statuses, stack, rule) },
+    ticks: [tick],
+  };
+};
+
+/** The breaks the statuses on the enemy give, with as many of their stacks as it has now. */
+const breaksOf = (
   state: EnemyState,
-  outcomes: Outcomes,
+  broken: Broken,
   { built, fight }: Breaking,
-): readonly Added[] =>
+): readonly Break[] =>
   [...state.statuses.keys()].flatMap((status) => {
     const onBreak = fight.library.statuses.get(status)?.onBreak;
+    const dot = onBreak === undefined ? undefined : built.dots.get(onBreak.proc);
     const stacks = stacksAt(state.statuses, status, state.at);
-    if (onBreak === undefined || stacks <= 0) return [];
-    const proc = fight.library.statuses.get(onBreak.proc);
-    const duration =
-      (proc?.duration ?? Number.POSITIVE_INFINITY) * built.stats.statusDuration.value;
-    const bonuses =
-      factionFactor(built.totals, fight.target).value * statusDamageFactor(built.procTotals).value;
-    const own = built.assumptions.breakProcHasOne ? 0 : 1;
-    return onBreak.layers.flatMap((layer): readonly Added[] => {
-      const amount = brokenShare(layer, state.left, outcomes);
-      if (amount <= 0) return [];
-      const seed = onBreak.seedPerStack * stacks * fight.most[layer] * bonuses - own;
-      return [
-        {
-          status: onBreak.proc,
-          at: state.at,
-          amount,
-          duration,
-          dot: { seed, built, since: state.at },
-        },
-      ];
-    });
+    if (onBreak === undefined || dot === undefined || stacks <= 0) return [];
+    return onBreak.layers
+      .filter((layer): layer is keyof Broken => layer !== 'health' && broken[layer] > 0)
+      .map((layer) => ({ onBreak, dot, layer, share: broken[layer], stacks }));
   });
 
-/** The statuses with the procs added, under the enemy's caps. */
-export const withProcs = (statuses: Statuses, added: readonly Added[], fight: Fight): Statuses =>
-  added.reduce(
-    (sofar, each) => addStack(sofar, each, statusRuleOf(each.status, fight.library, fight.enemy)),
-    statuses,
+/**
+ * What the statuses on the enemy give it when a layer they amplify has broken (BIBLE §8, T-49):
+ * Magnetic's Electricity. A hit, of the Magnetic stacks the enemy has now × the layer's most ÷ 120,
+ * with faction and status damage in it, on the layer it meets; and a proc of that seed, which ticks
+ * on the enemy's pulse as long as status duration makes it. In expected value, as much of each as the
+ * layer is likely to have broken. A trigger pull's breaks come once its pellets have landed.
+ */
+export const afterBreaks = (state: EnemyState, broken: Broken, breaking: Breaking): Landed =>
+  breaksOf(state, broken, breaking).reduce<Landed>(
+    (sofar, broke) => {
+      const landed = landBreak(sofar.state, broke, breaking);
+      return { state: landed.state, ticks: [...sofar.ticks, ...landed.ticks] };
+    },
+    { state, ticks: [] },
   );

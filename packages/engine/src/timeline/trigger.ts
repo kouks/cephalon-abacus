@@ -1,3 +1,8 @@
+import type { TickTrace } from '@/trace/hitTrace';
+
+import { afterBreaks } from './breakProcs';
+import type { Broken } from './broken';
+import { bothBroken, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
 import type { Fight, PelletHit, Strike } from './pellet';
 import { strikePellet } from './pellet';
@@ -19,9 +24,14 @@ const pelletsOf = ({ built }: Strike, weight: number, { roller }: Fight): readon
 /** The strikes of one shot, and how much of a shot it is: 1, or the share of the last of a magazine. */
 export type Shot = { readonly strikes: readonly Strike[]; readonly weight: number };
 
-type Pulled = { readonly state: EnemyState; readonly hits: readonly PelletHit[] };
+type Pulled = {
+  readonly state: EnemyState;
+  readonly hits: readonly PelletHit[];
+  /** The hits the breaks it made gave, Magnetic's (T-49), traced as ticks are. */
+  readonly ticks: readonly TickTrace[];
+};
 
-type Pulling = Pulled & { readonly pellets: number };
+type Pulling = Omit<Pulled, 'ticks'> & { readonly pellets: number; readonly broken: Broken };
 
 /** The statuses every pellet meets, unless each meets the procs of those before it (T-50). */
 const seenOf = (state: EnemyState, { strikes }: Shot) =>
@@ -45,9 +55,15 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
           state: next.state,
           hits: [...before.hits, ...next.hits],
           pellets: before.pellets + 1,
+          broken: bothBroken(before.broken, next.broken),
         };
       }, sofar),
-    { state, hits: [], pellets: 0 },
+    { state, hits: [], pellets: 0, broken: NOTHING_BROKEN },
   );
-  return { state: pulled.state, hits: pulled.hits };
+  const [first] = strikes;
+  const after =
+    first === undefined
+      ? { state: pulled.state, ticks: [] }
+      : afterBreaks(pulled.state, pulled.broken, { built: first.built, fight });
+  return { state: after.state, hits: pulled.hits, ticks: after.ticks };
 };

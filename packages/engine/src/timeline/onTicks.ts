@@ -15,7 +15,7 @@ const without = (pulsing: Pulsing, status: string): Pulsing =>
  */
 const landed = (context: Context, state: Fighting, { at, proc }: { at: number; proc: Ticking }) => {
   const after = landTick({ ...state.enemy, at }, proc, context.fight);
-  context.ticks.push(after.tick);
+  context.ticks.push(...after.ticks);
   return after.state;
 };
 

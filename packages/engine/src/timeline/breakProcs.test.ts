@@ -5,16 +5,17 @@ import { add, makeLibrary, mod } from '@/testing/build';
 import { makeFaction, makeTarget } from '@/testing/hit';
 import { fightOn, procOf } from '@/testing/tick';
 
-import type { Outcomes } from './breakProcs';
-import { breakProcs } from './breakProcs';
+import { afterBreaks } from './breakProcs';
+import type { Broken, Outcomes } from './broken';
+import { bothBroken, brokenBy, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
 import { addStack, NO_STATUSES } from './statuses';
 import { statusRuleOf } from './statusRules';
 
 const library = makeLibrary([]);
 
-/** An enemy at 3 s with 100 shields at most and 50 left, and so many Magnetic stacks. */
-const magnetized = (stacks: number, left: Partial<LayersLeft> = { shield: 50 }): EnemyState => ({
+/** An enemy at 3 s whose shields have just broken, with 1,000 health and so many Magnetic stacks. */
+const magnetized = (stacks: number, left: Partial<LayersLeft> = {}): EnemyState => ({
   at: 3,
   left: { overguard: 0, shield: 0, health: 1000, ...left },
   statuses:
@@ -27,61 +28,96 @@ const magnetized = (stacks: number, left: Partial<LayersLeft> = { shield: 50 }):
         ),
 });
 
+/** 400 Overguard and 100 shields at most. */
 const FIGHT = { ...fightOn(), most: { overguard: 400, shield: 100, health: 1000 } };
-const BROKEN: Outcomes = [[1, { overguard: 0, shield: 0, health: 990 }]];
+const SHIELDS: Broken = { overguard: 0, shield: 1 };
 
-/** The procs a break gives, from the test rifle with these modules on this target. */
-const procsOf = (state: EnemyState, outcomes: Outcomes, change: object = {}) => {
+/** What the break gives, from the test rifle with these modules on this target. */
+const breakOf = (state: EnemyState, broken: Broken, change: object = {}) => {
   const { built } = procOf({ status: 'tesla-chain', ...change });
-  return breakProcs(state, outcomes, { built, fight: { ...FIGHT, ...change } });
+  return afterBreaks(state, broken, { built, fight: { ...FIGHT, ...change } });
 };
 
-describe('what breaking shields with Magnetic stacks on gives the enemy (BIBLE §8)', () => {
-  it('is an Electricity stack whose seed is 1% of the most shields per Magnetic stack', () => {
-    const [proc, ...others] = procsOf(magnetized(3), BROKEN);
-    expect(others).toEqual([]);
-    expect(proc).toMatchObject({ status: 'tesla-chain', at: 3, amount: 1, duration: 6 });
-    expect(proc?.dot?.seed).toBeCloseTo(0.01 * 3 * 100, 12);
-    expect(proc?.dot?.since).toBe(3);
-  });
+const electricityOf = ({ statuses }: EnemyState) => statuses.get('tesla-chain') ?? [];
 
-  it('has status damage and faction in its seed, which its ticks count again', () => {
-    const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
-    const bane = mod('bane', [add('damage.faction.grineer', 0.3)]);
-    const target = makeTarget({ faction: makeFaction({ factionModGroup: 'grineer' }) });
-    const [proc] = procsOf(magnetized(3), BROKEN, { modules: [elementalist, bane], target });
-    expect(proc?.dot?.seed).toBeCloseTo(3 * 1.9 * 1.3, 9);
-  });
+describe('how likely a hit broke a layer', () => {
+  const before = { overguard: 0, shield: 50, health: 1000 };
 
-  it('lasts as long as status duration makes it', () => {
-    const agony = mod('agony', [add('status.duration', 1)]);
-    expect(procsOf(magnetized(3), BROKEN, { modules: [agony] })[0]?.duration).toBe(12);
-  });
-
-  it('is as much of one as the hit is likely to break the shields', () => {
+  it('is the share of its outcomes that leave none of the layer it had', () => {
     const outcomes: Outcomes = [
       [0.25, { overguard: 0, shield: 0, health: 990 }],
       [0.75, { overguard: 0, shield: 20, health: 1000 }],
     ];
-    expect(procsOf(magnetized(3), outcomes)[0]?.amount).toBe(0.25);
+    expect(brokenBy(before, outcomes)).toEqual({ overguard: 0, shield: 0.25 });
+    expect(brokenBy({ ...before, shield: 0 }, outcomes)).toEqual(NOTHING_BROKEN);
+  });
+
+  it('adds up over a trigger pull’s pellets, to at most surely', () => {
+    expect(bothBroken({ overguard: 0, shield: 0.75 }, { overguard: 0.5, shield: 0.5 })).toEqual({
+      overguard: 0.5,
+      shield: 1,
+    });
+  });
+});
+
+describe('what breaking shields with Magnetic on gives the enemy (BIBLE §8, T-49)', () => {
+  it('is a hit of the Magnetic stacks × the most shields ÷ 120, on health, which it wears', () => {
+    const { state, ticks } = breakOf(magnetized(3), SHIELDS);
+    const [hit, ...others] = ticks;
+    expect(others).toEqual([]);
+    expect(hit).toMatchObject({
+      t: 3,
+      status: 'tesla-chain',
+      share: 1,
+      stacks: [],
+      layer: 'health',
+    });
+    expect(hit?.seed).toBeCloseTo((3 * 100) / 120, 12);
+    expect(hit?.damage).toBeCloseTo(2.5, 6);
+    expect(state.left.health).toBeCloseTo(1000 - 2.5, 6);
+  });
+
+  it('is a proc of that seed too, which lands now and lasts as Electricity does', () => {
+    const [proc] = electricityOf(breakOf(magnetized(3), SHIELDS).state);
+    expect(proc).toMatchObject({ amount: 1, duration: 6, endsAt: 9 });
+    expect(proc?.dot?.seed).toBeCloseTo(2.5, 12);
+    expect(proc?.dot?.since).toBe(3);
+  });
+
+  it('has status damage and faction in it, which the proc’s ticks count again', () => {
+    const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
+    const bane = mod('bane', [add('damage.faction.grineer', 0.3)]);
+    const target = makeTarget({ faction: makeFaction({ factionModGroup: 'grineer' }) });
+    const { ticks } = breakOf(magnetized(3), SHIELDS, { modules: [elementalist, bane], target });
+    expect(ticks[0]?.seed).toBeCloseTo(2.5 * 1.9 * 1.3, 9);
+  });
+
+  it('gives a proc that lasts as long as status duration makes it', () => {
+    const agony = mod('agony', [add('status.duration', 1)]);
+    const [proc] = electricityOf(breakOf(magnetized(3), SHIELDS, { modules: [agony] }).state);
+    expect(proc?.duration).toBe(12);
+  });
+
+  it('is as much of each as the break is likely, in expected value', () => {
+    const { state, ticks } = breakOf(magnetized(3), { overguard: 0, shield: 0.25 });
+    expect(ticks[0]?.share).toBe(0.25);
+    expect(electricityOf(state)[0]?.amount).toBe(0.25);
+    expect(state.left.health).toBeCloseTo(1000 - 0.25 * 2.5, 6);
   });
 
   it('comes of Overguard too, a share of its most', () => {
-    const [proc] = procsOf(magnetized(2, { overguard: 30 }), BROKEN);
-    expect(proc?.dot?.seed).toBeCloseTo(0.01 * 2 * 400, 12);
+    const { ticks } = breakOf(magnetized(2), { overguard: 1, shield: 0 });
+    expect(ticks[0]?.seed).toBeCloseTo((2 * 400) / 120, 12);
   });
 
-  it('is nothing without Magnetic stacks, or when no shields were left to break', () => {
-    expect(procsOf(magnetized(0), BROKEN)).toEqual([]);
-    expect(procsOf(magnetized(3, { shield: 0 }), BROKEN)).toEqual([]);
+  it('is nothing without Magnetic stacks, once they have ended, or without a break', () => {
+    expect(breakOf(magnetized(0), SHIELDS).ticks).toEqual([]);
+    expect(breakOf({ ...magnetized(3), at: 9 }, SHIELDS).ticks).toEqual([]);
+    expect(breakOf(magnetized(3), NOTHING_BROKEN).ticks).toEqual([]);
   });
 
-  it('is nothing once the Magnetic stacks have ended', () => {
-    expect(procsOf({ ...magnetized(3), at: 9 }, BROKEN)).toEqual([]);
-  });
-
-  it('brings no +1 of its own if breakProcHasOne is off: a seed 1 less', () => {
-    const [proc] = procsOf(magnetized(3), BROKEN, { assumptions: { breakProcHasOne: false } });
-    expect(proc?.dot?.seed).toBeCloseTo(3 - 1, 12);
+  it('gives a proc that brings no +1 of its own if breakProcHasOne is off: a seed 1 less', () => {
+    const { state } = breakOf(magnetized(3), SHIELDS, { assumptions: { breakProcHasOne: false } });
+    expect(electricityOf(state)[0]?.dot?.seed).toBeCloseTo(2.5 - 1, 12);
   });
 });

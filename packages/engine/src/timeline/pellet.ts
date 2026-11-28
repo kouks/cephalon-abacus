@@ -16,7 +16,7 @@ import type { AimedPart, Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
-import { breakProcs, withProcs } from './breakProcs';
+import { brokenBy } from './broken';
 import { stackDotOf } from './stackDot';
 import type { StackDot, Statuses } from './statuses';
 import { addStack } from './statuses';
@@ -140,8 +140,7 @@ const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): 
  */
 export const strikePellet = (state: EnemyState, strike: Strike, struck: Struck) => {
   const { hits, left } = landed(state, strike, struck);
-  const { fight } = struck;
-  const broken = breakProcs(state, left, { built: strike.built, fight });
-  const statuses = withProcs(procsAdded(state, { hits, strike }, fight), broken, fight);
-  return { state: { ...state, left: leftAfter(state.left, left), statuses }, hits };
+  const statuses = procsAdded(state, { hits, strike }, struck.fight);
+  const broken = brokenBy(state.left, left);
+  return { state: { ...state, left: leftAfter(state.left, left), statuses }, hits, broken };
 };

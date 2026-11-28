@@ -64,8 +64,9 @@ export const ASSUMPTIONS = {
   tickBreakGated: { default: true, test: 'T-52', bible: '§9' },
   /**
    * The proc a status gives when shields or Overguard break, Magnetic's Electricity, is a stack like
-   * any other: its seed, 1% of the layer's most per Magnetic stack, ticks (seed + 1) × 0.5 × the
-   * bonuses on the enemy's pulse. If not, it brings no +1 of its own.
+   * any other: its seed, the break's hit, ticks (seed + 1) × 0.5 × the bonuses on the enemy's pulse.
+   * If not, it brings no +1 of its own. Confirmed: at three Magnetic stacks on a level 100 Crewman,
+   * the hit shows 200 and the ticks (200 + 1) × 0.5 × 1.6 = 161.
    */
   breakProcHasOne: { default: true, test: 'T-49', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;

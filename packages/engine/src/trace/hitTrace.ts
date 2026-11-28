@@ -23,6 +23,7 @@ export type FactorName =
   | 'reduction'
   | 'least'
   | 'seed'
+  | 'onBreak'
   | 'coefficient'
   | 'element'
   | 'statusDamage';
@@ -76,7 +77,8 @@ export type TickStack = { readonly share: number; readonly seed: number };
 
 /**
  * One tick in a fight over time, on the enemy as it was then (BIBLE §8, §9): of one DoT proc, or of
- * every stack of a status whose stacks tick together on the enemy's pulse (T-51).
+ * every stack of a status whose stacks tick together on the enemy's pulse (T-51). A status's hit when
+ * a layer breaks, Magnetic's (T-49), is traced as one too, with no stacks: its seed is the hit.
  */
 export type TickTrace = {
   /** Simulated seconds. */

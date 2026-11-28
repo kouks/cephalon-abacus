@@ -22,6 +22,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const before = { ...state.enemy, at };
   const pulled = pullTrigger(before, { strikes: context.strikes, weight }, context.fight);
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
+  context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
   const ticks = pulled.hits.flatMap((hit) => firstTicks(hit, { at, target }));
   const started = pulsesStarted(pulled.state, state.pulsing);
