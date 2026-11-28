@@ -47,6 +47,25 @@ const tickSchema = object({
   count: positiveInt.exactOptional(),
 });
 
+/**
+ * The number a pulse of the DoT stacks on the enemy showed, of a status whose stacks tick together
+ * (BIBLE §8, T-51), on the layer it met.
+ */
+const pulseSchema = object({ status: slugSchema, shown: nonNegative });
+
+/** What a pulse showed on each layer, after other hits and pulses of the same case. */
+const pulseLayeredSchema = object({
+  before: object({
+    hits: z.partialRecord(colourSchema, positiveInt).readonly().exactOptional(),
+    pulses: positiveInt.exactOptional(),
+  }).exactOptional(),
+  status: slugSchema,
+  shown: z
+    .partialRecord(layerSchema, nonNegative)
+    .readonly()
+    .refine((shown) => Object.keys(shown).length > 0, 'Expected a number on some layer'),
+});
+
 /** What was seen in the game, exactly as it was reported. */
 const observedSchema = object({
   /** The arsenal's damage per type, which is not quantized. */
@@ -70,6 +89,9 @@ const observedSchema = object({
   neverProcs: list(damageTypeSchema).exactOptional(),
   /** The ticks of procs the hits inflicted, by the status. */
   ticks: list(tickSchema).exactOptional(),
+  /** The pulses of the DoT stacks the case puts on the enemy (`enemy.dots`). */
+  pulses: list(pulseSchema).exactOptional(),
+  pulsesLayered: z.array(pulseLayeredSchema).min(1).readonly().exactOptional(),
 })
   .refine((observed) => Object.keys(observed).length > 0, 'Expected something observed')
   .refine(({ hits, hitsOf }) => hitsOf === undefined || hits !== undefined, 'hitsOf needs hits');
@@ -111,6 +133,8 @@ export type Colour = z.infer<typeof colourSchema>;
 export type Depleted = z.infer<typeof depletedSchema>;
 export type Layered = z.infer<typeof layeredSchema>;
 export type Tick = z.infer<typeof tickSchema>;
+export type Pulse = z.infer<typeof pulseSchema>;
+export type PulseLayered = z.infer<typeof pulseLayeredSchema>;
 export type Observed = z.infer<typeof observedSchema>;
 export type Tolerance = z.infer<typeof toleranceSchema>;
 export type GoldenFixture = z.infer<typeof goldenFixtureSchema>;

@@ -1,6 +1,6 @@
 import type { Depleted, GoldenFixture, Layered } from '@abacus/data/schema/goldenFixture';
 import { goldenFixtureSchema } from '@abacus/data/schema/goldenFixture';
-import type { Scenario } from '@abacus/data/schema/scenario';
+import type { DotStack, Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import { attack, enemy, scenario, weapon } from '@abacus/data/testing/fixtures';
 
@@ -17,6 +17,8 @@ type Layers = {
   readonly health?: number;
   /** The rifle's damage by type, if not its own. */
   readonly damage?: Readonly<Record<string, number>>;
+  /** DoT stacks the rifle's hits left on the enemy. */
+  readonly dots?: readonly DotStack[];
 };
 
 /** A made-up fixture: the test rifle on a level 1 enemy with these layers, which grow no further. */
@@ -50,9 +52,15 @@ const SCENARIO: Scenario = scenarioSchema.parse({
 });
 
 /** The test rifle's run on such an enemy, or on the neutral dummy. */
-export const runOn = (layers: Layers | 'dummy'): Run =>
-  layers === 'dummy'
-    ? runOf(fixtureOf({}), { ...SCENARIO, enemy: { ...SCENARIO.enemy, id: 'neutral-dummy' } })
-    : runOf(fixtureOf(layers), SCENARIO);
+export const runOn = (layers: Layers | 'dummy'): Run => {
+  if (layers === 'dummy') {
+    return runOf(fixtureOf({}), { ...SCENARIO, enemy: { ...SCENARIO.enemy, id: 'neutral-dummy' } });
+  }
+  const { dots } = layers;
+  return runOf(fixtureOf(layers), {
+    ...SCENARIO,
+    enemy: { ...SCENARIO.enemy, ...(dots === undefined ? {} : { dots }) },
+  });
+};
 
 export type { Depleted, Layered };

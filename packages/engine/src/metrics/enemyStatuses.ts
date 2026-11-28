@@ -16,7 +16,7 @@ type OnEnemy = {
 };
 
 /** The most stacks of a status this enemy takes: the status's own, and its caps. */
-const mostOf = (status: string, library: Library, enemy: Capped) => {
+export const mostOf = (status: string, library: Library, enemy: Capped) => {
   const { stacking, cap = Number.POSITIVE_INFINITY } = statusRuleOf(status, library, enemy);
   return Math.min(stacking.kind === 'capped' ? stacking.most : Number.POSITIVE_INFINITY, cap);
 };

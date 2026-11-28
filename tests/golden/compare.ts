@@ -5,6 +5,7 @@ import type { Colour, Observed, Tolerance } from '@abacus/data/schema/goldenFixt
 import type { AttackMetrics } from '@abacus/engine';
 
 import type { Comparison } from './comparison';
+import { comparePulses } from './pulses';
 import { compareDepleted } from './depleted';
 import { compareLayered } from './layered';
 import type { Run } from './replay';
@@ -117,5 +118,6 @@ export const compare = (
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),
     ...compareTicks(observed, () => hitOf(attack, observed.hitsOf), tolerance.hits ?? 0),
+    ...comparePulses(observed, run, tolerance),
   ];
 };
