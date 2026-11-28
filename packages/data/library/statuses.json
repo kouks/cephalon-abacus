@@ -201,7 +201,7 @@
       "onBreak": {
         "layers": ["overguard", "shield"],
         "proc": "tesla-chain",
-        "seedPerStack": 0.008333333333333333
+        "tickPerStack": 0.004166666666666667
       },
       "confidence": "W"
     },

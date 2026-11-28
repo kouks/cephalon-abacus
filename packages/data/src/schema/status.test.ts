@@ -54,14 +54,14 @@ describe('the DoT stacks on a scenario’s enemy', () => {
 });
 
 describe('what a status gives when a layer breaks', () => {
-  const onBreak = { layers: ['overguard', 'shield'], proc: 'tesla-chain', seedPerStack: 0.01 };
+  const onBreak = { layers: ['overguard', 'shield'], proc: 'tesla-chain', tickPerStack: 0.01 };
   const accepted = (value: object) => statusSchema.safeParse({ ...status, ...value }).success;
 
   it.each([
     ['a proc with a seed per stack, of shields and Overguard', onBreak, true],
     ['of no layer', { ...onBreak, layers: [] }, false],
     ['of something that is no layer', { ...onBreak, layers: ['armor'] }, false],
-    ['with no seed', { ...onBreak, seedPerStack: 0 }, false],
+    ['with no tick', { ...onBreak, tickPerStack: 0 }, false],
   ])('%s', (_name, change, isValid) => {
     expect(accepted({ onBreak: change })).toBe(isValid);
   });

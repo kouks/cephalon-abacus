@@ -141,12 +141,8 @@ const READINGS: readonly (readonly [string, Reading])[] = [
 ];
 
 describe('Magnetic’s break, from the real Hek on a real Crewman, against T-49 (BIBLE §8)', () => {
-  it.each(READINGS)(
-    '%s: the hit and the tick within 0.5% and a point of the game’s',
-    (_name, { run, hit, tick }) => {
-      const computed = breakOf(run);
-      expect(Math.abs(computed.hit - hit)).toBeLessThanOrEqual(hit * 0.005 + 1);
-      expect(Math.abs(computed.tick - tick)).toBeLessThanOrEqual(tick * 0.005 + 1);
-    },
-  );
+  it.each(READINGS)('%s: the hit and the tick to the digit', (_name, { run, hit, tick }) => {
+    const computed = breakOf(run);
+    expect([Math.round(computed.hit), Math.round(computed.tick)]).toEqual([hit, tick]);
+  });
 });

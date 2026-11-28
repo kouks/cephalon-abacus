@@ -81,9 +81,10 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
 
   it('gives the hit and the Electricity proc of the Magnetic stacks on, when it breaks shields', () => {
     const { fight, state } = enemyWith({ shield: 10 }, { disrupt: 2 });
-    const { state: after, ticks } = land(at(state, 1), procOf(), fight);
+    const most = { ...fight.most, shield: 2400 };
+    const { state: after, ticks } = land(at(state, 1), procOf(), { ...fight, most });
     const [proc] = after.statuses.get('tesla-chain') ?? [];
-    expect(proc?.dot?.seed).toBeCloseTo((2 * 10) / 120, 12);
+    expect(proc?.dot?.seed).toBe(2 * Math.round((2 * 2400) / 240));
     expect(proc?.dot?.since).toBe(1);
     expect(ticks.map(({ status, stacks, layer }) => [status, stacks.length, layer])).toEqual([
       ['bleed', 1, 'shield'],

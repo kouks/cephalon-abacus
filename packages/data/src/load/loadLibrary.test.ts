@@ -248,7 +248,7 @@ describe('a status’s proc on break', () => {
   const zap = { ...status, id: 'zap', duration: 6, dot: { ...dot, ticksTogether: true } };
   const alone = { ...status, id: 'alone', duration: 6, dot };
   const breaking = (proc: string) => {
-    const onBreak = { layers: ['shield'], proc, seedPerStack: 0.01 };
+    const onBreak = { layers: ['shield'], proc, tickPerStack: 0.01 };
     const statuses = libraryFile('statuses.json', { ...status, onBreak }, zap, alone);
     const result = loadLibrary([
       ...referenceFiles.filter(({ path }) => path !== 'statuses.json'),

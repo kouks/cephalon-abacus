@@ -69,11 +69,12 @@ const onBreakSchema = object({
   layers: z.array(layerSchema).min(1).readonly(),
   proc: slugSchema,
   /**
-   * The break's hit, which is also its proc's seed, as a share of the layer's most for each stack the
-   * enemy has after the breaking shot: Magnetic's 1/120 (T-49). Faction and status damage go into it,
-   * so the proc's ticks count them twice; the weapon's damage and elements don't.
+   * The proc's tick before its bonuses, as a share of the layer's most for each stack the enemy has
+   * after the breaking shot, rounded to a whole number: Magnetic's 1/240 (T-49). The break's hit, and
+   * the proc's seed, is that over the proc's coefficient, with faction and status damage; the weapon's
+   * damage and elements don't count.
    */
-  seedPerStack: positive,
+  tickPerStack: positive,
 });
 
 /**

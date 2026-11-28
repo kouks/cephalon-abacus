@@ -31,30 +31,45 @@ type Break = {
 };
 
 /**
- * The hit a break gives (T-49): the stacks × the layer's most × the share per stack, then faction and
- * status damage, which its proc's ticks count again.
+ * The hit a break gives (T-49): the proc's tick before its bonuses, the stacks × the layer's most ×
+ * the share per stack rounded to a whole number, over the proc's coefficient; then faction and status
+ * damage. Magnetic's is 2 × round(stacks × most ÷ 240).
  */
-const hitFactors = ({ onBreak, layer, stacks }: Break, { built, fight }: Breaking): Factor[] => [
-  factor('onBreak', onBreak.seedPerStack * stacks * fight.most[layer]),
+const hitFactors = ({ onBreak, dot, layer, stacks }: Break, { built, fight }: Breaking) => [
+  factor(
+    'onBreak',
+    Math.round(onBreak.tickPerStack * stacks * fight.most[layer]) / dot.coefficient,
+  ),
   factionFactor(built.totals, fight.target),
   statusDamageFactor(built.procTotals),
 ];
+
+/**
+ * The seed of the proc a break gives, whose ticks are (hit × status damage + 1) × the coefficient ×
+ * the element × faction (T-49): status damage multiplies the seed again, but not the +1. A pulse
+ * multiplies its whole tick by status damage, so that is a seed of the hit + 1 ÷ status damage − 1,
+ * and 1 less without a +1 of its own (breakProcHasOne).
+ */
+const seedOf = (hit: number, { built }: Breaking) => {
+  const statusDamage = statusDamageFactor(built.procTotals).value;
+  const own = built.assumptions.breakProcHasOne ? 0 : 1;
+  return hit + 1 / statusDamage - 1 - own;
+};
 
 type Landed = { readonly state: EnemyState; readonly ticks: readonly TickTrace[] };
 
 /** One break's hit on the enemy as it is, and its proc's stack, whose seed the hit is. */
 const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed => {
   const { built, fight } = breaking;
-  const factors = hitFactors(broke, breaking);
+  const factors: Factor[] = hitFactors(broke, breaking);
   const seed = factors.reduce((product, { value }) => product * value, 1);
   const defence = { ...fight.defence, left: state.left, layer: layerLeft(state.left) };
   const taken = withTaken(built, takenFrom(state, fight.library));
   const hit = tickOnLayers(broke.dot, factors, { built: taken, target: fight.target, defence });
   const { share, dot, onBreak } = broke;
-  const own = built.assumptions.breakProcHasOne ? 0 : 1;
   const duration = dot.duration * built.stats.statusDuration.value;
   const added = { status: onBreak.proc, at: state.at, amount: share, duration };
-  const stack = { ...added, dot: { seed: seed - own, built, since: state.at } };
+  const stack = { ...added, dot: { seed: seedOf(seed, breaking), built, since: state.at } };
   const rule = statusRuleOf(onBreak.proc, fight.library, fight.enemy);
   const { layer, damage } = hit;
   const tick: TickTrace = {
