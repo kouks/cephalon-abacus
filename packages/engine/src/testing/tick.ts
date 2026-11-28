@@ -40,7 +40,7 @@ export const procOf = (proc: Proc = {}): Ticking => {
   const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'An attack'));
   const dot = must(built.dots.get(status), `${status} ticks`);
   const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target: makeTarget() });
-  return { dot, built, seed, share, stacks: [{ share, seed, tier: 0 }], attacker, later: [] };
+  return { dot, built, seed, share, stacks: [{ share, seed }], attacker, later: [] };
 };
 
 /** An enemy with 1,000 health and what else it is given, without armor unless it says so. */

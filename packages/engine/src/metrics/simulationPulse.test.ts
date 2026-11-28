@@ -32,9 +32,9 @@ describe('the stacks that tick together on the enemy’s pulse (BIBLE §8, T-51)
     expect(ticks.map(({ t }) => t)).toEqual([0, 1, 2, 3, 4, 5]);
     expect(ticks.map(({ damage }) => damage)).toEqual(Array.from({ length: 6 }, () => 60.5));
     expect(ticks[0]?.stacks).toEqual([
-      { share: 1, seed: 40, tier: 0 },
-      { share: 1, seed: 40, tier: 0 },
-      { share: 1, seed: 40, tier: 0 },
+      { share: 1, seed: 40 },
+      { share: 1, seed: 40 },
+      { share: 1, seed: 40 },
     ]);
   });
 

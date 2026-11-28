@@ -3,15 +3,11 @@ import type { Stacking } from '@abacus/data/schema/status';
 import type { BuiltAttack } from '@/build/buildAttack';
 
 /**
- * What a stack of a status that ticks on the enemy's pulse carries (BIBLE §8): its seed, in expected
- * value over the crit tiers its hit could be of, the tier if it could be of only one, and the attack
- * as built for the part it hit, whose bonuses its ticks take.
+ * What a stack of a status that ticks on the enemy's pulse carries (BIBLE §8): its seed, which has
+ * every multiplier of the hit that inflicted it in it, its crit tier's among them, and the attack as
+ * built for the part it hit, whose bonuses its ticks take.
  */
-export type StackDot = {
-  readonly seed: number;
-  readonly tier?: number;
-  readonly built: BuiltAttack;
-};
+export type StackDot = { readonly seed: number; readonly built: BuiltAttack };
 
 /**
  * One stack of a status: how much of it there is (1, or a share in expected value), how long it lasts,

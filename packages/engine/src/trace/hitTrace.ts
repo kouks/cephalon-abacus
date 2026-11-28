@@ -71,8 +71,8 @@ export type DotTrace = {
   readonly times: readonly number[];
 };
 
-/** A stack a tick is of: how much of one, its seed, and its hit's crit tier if only one could happen. */
-export type TickStack = { readonly share: number; readonly seed: number; readonly tier?: number };
+/** A stack a tick is of: how much of one, and its seed. */
+export type TickStack = { readonly share: number; readonly seed: number };
 
 /**
  * One tick in a fight over time, on the enemy as it was then (BIBLE §8, §9): of one DoT proc, or of

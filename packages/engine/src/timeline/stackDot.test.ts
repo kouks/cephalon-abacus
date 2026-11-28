@@ -23,18 +23,23 @@ const dotOf = (
 });
 
 describe('what a proc carries onto its stack, if its status ticks together (T-51)', () => {
-  it('is its seed over the crit tiers it can be of, with no tier of its own', () => {
+  it('is its seed over the crit tiers it can be of, each as likely as it is', () => {
     const dots = [dotOf('gas-cloud', [0, 0.75, 100]), dotOf('gas-cloud', [1, 0.25, 200])];
     expect(stackDotOf('gas-cloud', { built, dots })).toEqual({ seed: 125, built });
   });
 
-  it('is the one tier that can happen, and leaves out those that can’t and other statuses', () => {
+  it('counts a tier that can’t happen for nothing, and leaves out other statuses', () => {
     const dots = [
       dotOf('gas-cloud', [0, 0, 100]),
       dotOf('gas-cloud', [1, 1, 200]),
       dotOf('bleed', [0, 1, 9]),
     ];
-    expect(stackDotOf('gas-cloud', { built, dots })).toEqual({ seed: 200, tier: 1, built });
+    expect(stackDotOf('gas-cloud', { built, dots })).toEqual({ seed: 200, built });
+  });
+
+  it('counts each tier once, though a hit that procs the status twice lists it twice', () => {
+    const dots = [dotOf('gas-cloud', [0, 1, 100]), dotOf('gas-cloud', [0, 1, 100])];
+    expect(stackDotOf('gas-cloud', { built, dots })).toEqual({ seed: 100, built });
   });
 
   it('is nothing for a status whose procs tick on their own, or that doesn’t tick', () => {

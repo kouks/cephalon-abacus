@@ -16,7 +16,7 @@ const stackOf = (change: Partial<Stack> = {}): Stack => ({
   amount: 1,
   duration: 6,
   endsAt: 6,
-  dot: { seed: 100, tier: 0, built },
+  dot: { seed: 100, built },
   ...change,
 });
 
@@ -59,12 +59,12 @@ describe('a pulse of stacks that tick together (BIBLE §8, T-51)', () => {
     expect(tickOf(enemyAt(2, [ended, bare])).pulse).toBeUndefined();
   });
 
-  it('lists its stacks with their seeds, and their tiers where only one could happen', () => {
-    const mixed = stackOf({ dot: { seed: 120, built } });
-    const { pulse } = tickOf(enemyAt(2, [stackOf(), mixed]));
+  it('lists its stacks, with how much of one each is and its seed', () => {
+    const other = stackOf({ amount: 0.5, dot: { seed: 120, built } });
+    const { pulse } = tickOf(enemyAt(2, [stackOf(), other]));
     expect(pulse?.stacks).toEqual([
-      { share: 1, seed: 100, tier: 0 },
-      { share: 1, seed: 120 },
+      { share: 1, seed: 100 },
+      { share: 0.5, seed: 120 },
     ]);
   });
 });

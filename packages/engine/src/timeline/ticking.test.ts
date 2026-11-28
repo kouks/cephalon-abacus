@@ -38,7 +38,7 @@ describe('the ticks of the procs a hit inflicts (BIBLE §8)', () => {
     expect(first?.proc).toMatchObject({
       share: 0.05,
       seed: 200,
-      stacks: [{ share: 0.05, seed: 200, tier: 1 }],
+      stacks: [{ share: 0.05, seed: 200 }],
     });
   });
 
@@ -49,13 +49,11 @@ describe('the ticks of the procs a hit inflicts (BIBLE §8)', () => {
   });
 
   it('are one for each crit tier that can happen, of each status that ticks', () => {
-    const dots = [dotOf(), dotOf({ tier: 1 }), dotOf({ status: 'poison', times: [0] })];
-    expect(
-      ticksOf(dots).map(({ at, proc }) => [at, proc.dot.status, proc.stacks[0]?.tier]),
-    ).toEqual([
-      [11, 'bleed', 0],
-      [11, 'bleed', 1],
-      [10, 'poison', 0],
+    const dots = [dotOf(), dotOf({ tier: 1, seed: 200 }), dotOf({ status: 'poison', times: [0] })];
+    expect(ticksOf(dots).map(({ at, proc }) => [at, proc.dot.status, proc.seed])).toEqual([
+      [11, 'bleed', 100],
+      [11, 'bleed', 200],
+      [10, 'poison', 100],
     ]);
   });
 

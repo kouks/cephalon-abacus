@@ -55,12 +55,12 @@ export const firstTicks = (
   { built, amount, hit }: Inflicting,
   { at, target }: Landing,
 ): readonly ProcTick[] =>
-  hit.trace.dots.flatMap(({ status, count, tier, chance, seed, times }) => {
+  hit.trace.dots.flatMap(({ status, count, chance, seed, times }) => {
     const dot = built.dots.get(status);
     const share = amount * count * chance;
     if (dot === undefined || dot.ticksTogether === true || share <= 0) return [];
     const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target });
-    const stacks = [{ share, seed, tier }];
+    const stacks = [{ share, seed }];
     const proc = { dot, built, seed, share, stacks, attacker, later: [] };
     return nextTick(
       proc,
