@@ -15,10 +15,10 @@ export type { Dealt, LayersLeft } from '@/resolve/applyHit';
 export type { TierDealt } from '@/resolve/dealtOnLayers';
 export type { HitResult } from '@/resolve/resolveHit';
 export type { Series } from '@/timeline/series';
-export type { DotTrace, Factor, HitTrace } from '@/trace/hitTrace';
+export type { DotTrace, Factor, HitTrace, TickStack, TickTrace } from '@/trace/hitTrace';
 
 /** Goes up when a Scenario or a Result changes in a way that breaks what reads or writes it. */
-export const API_VERSION = 1;
+export const API_VERSION = 2;
 
 /** Plain data: it can be cloned to and from a Worker. */
 export type Result = BuildMetrics & { readonly apiVersion: typeof API_VERSION };

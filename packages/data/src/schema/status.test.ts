@@ -48,6 +48,12 @@ describe('a status that ticks', () => {
     ['as no damage type', { dot: { ...dot, dealsAs: 'bleeding' } }, false],
     ['from before its proc', { dot: { ...dot, delay: -1 } }, false],
     ['until the enemy dies', { dot, duration: undefined }, false],
+    ['with its stacks together', { dot: { ...dot, ticksTogether: true } }, true],
+    [
+      'with its stacks together: false, which absence says',
+      { dot: { ...dot, ticksTogether: false } },
+      false,
+    ],
   ])('%s', (_name, change, isValid) => {
     const changed = Object.fromEntries(
       Object.entries({ ...status, ...change }).filter(([, value]) => value !== undefined),

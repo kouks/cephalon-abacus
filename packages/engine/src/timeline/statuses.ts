@@ -1,10 +1,29 @@
 import type { Stacking } from '@abacus/data/schema/status';
 
+import type { BuiltAttack } from '@/build/buildAttack';
+
+/**
+ * What a stack of a status that ticks on the enemy's pulse carries (BIBLE §8): its seed, which has
+ * every multiplier of the hit that inflicted it in it, its crit tier's among them, the attack as built
+ * for the part it hit, whose bonuses its ticks take, and when it landed.
+ */
+export type StackDot = {
+  readonly seed: number;
+  readonly built: BuiltAttack;
+  /** Simulated seconds. Only a stack that lands while no pulse runs starts one. */
+  readonly since: number;
+};
+
 /**
  * One stack of a status: how much of it there is (1, or a share in expected value), how long it lasts,
- * and when it ends, in simulated seconds.
+ * and when it ends, in simulated seconds. One that ticks on the pulse carries its seed.
  */
-export type Stack = { readonly amount: number; readonly duration: number; readonly endsAt: number };
+export type Stack = {
+  readonly amount: number;
+  readonly duration: number;
+  readonly endsAt: number;
+  readonly dot?: StackDot;
+};
 
 /** An enemy's statuses: the stacks of each, by its id in statuses.json, oldest first (BIBLE §8). */
 export type Statuses = ReadonlyMap<string, readonly Stack[]>;
@@ -19,6 +38,7 @@ export type Added = {
   readonly amount: number;
   /** In seconds, with status duration bonuses: Infinity for one that lasts until the enemy dies. */
   readonly duration: number;
+  readonly dot?: StackDot | undefined;
 };
 
 export const NO_STATUSES: Statuses = new Map();
@@ -54,11 +74,12 @@ const refreshed = (stacks: readonly Stack[], at: number): readonly Stack[] => {
 /** A new stack, joined to the live ones as its status's stacking says (BIBLE §8). */
 export const addStack = (
   statuses: Statuses,
-  { status, at, amount, duration }: Added,
+  { status, at, amount, duration, dot }: Added,
   rule: StatusRule,
 ): Statuses => {
   const live = liveAt(statuses.get(status) ?? [], at);
-  const stacks = [...live, { amount, duration, endsAt: at + duration }];
+  const stack = { amount, duration, endsAt: at + duration, ...(dot === undefined ? {} : { dot }) };
+  const stacks = [...live, stack];
   const joined = rule.stacking.kind === 'merged' ? refreshed(stacks, at) : stacks;
   return new Map([...statuses, [status, keepNewest(joined, mostOf(rule))]]);
 };

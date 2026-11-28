@@ -14,13 +14,14 @@ describe('the statuses that tick', () => {
     expect([...rules.keys()]).toEqual(['bleed', 'ignite', 'tesla-chain', 'poison', 'gas-cloud']);
   });
 
-  it('carry how long a stack lasts, the type they deal, and how far they reach', () => {
+  it('carry how long a stack lasts, the type they deal, how far they reach, and how they tick', () => {
     expect(rules.get('tesla-chain')).toEqual({
       status: 'tesla-chain',
       coefficient: 0.5,
       delay: 0,
       dealsAs: 'electricity',
       reach: 3,
+      ticksTogether: true,
       duration: 6,
       elements: ['electricity'],
     });
@@ -28,6 +29,7 @@ describe('the statuses that tick', () => {
       dealsAs: 'cinematic',
       elements: [],
     });
+    expect(rules.get('bleed')?.ticksTogether).toBeUndefined();
   });
 
   it('give Gas its components only if T-8 says so', () => {

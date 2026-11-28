@@ -32,12 +32,14 @@ describe('the event queue', () => {
   it('gives events at the same time in the order of their kinds', () => {
     const death: TimelineEvent = { kind: 'enemyDeath', at: 1 };
     const tick: TimelineEvent = { kind: 'procTick', at: 1, proc: procOf() };
-    const events = [reloadStart(1), tick, fire(1), reloadEnd(1), death];
+    const pulse: TimelineEvent = { kind: 'pulseTick', at: 1, status: 'gas-cloud' };
+    const events = [reloadStart(1), pulse, tick, fire(1), reloadEnd(1), death];
     expect(inOrder(events).map(({ kind }) => kind)).toEqual([
       'enemyDeath',
       'reloadEnd',
       'fire',
       'procTick',
+      'pulseTick',
       'reloadStart',
     ]);
   });

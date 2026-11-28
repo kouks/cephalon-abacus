@@ -71,19 +71,25 @@ export type DotTrace = {
   readonly times: readonly number[];
 };
 
-/** One tick of a DoT proc in a fight over time, on the enemy as it was then (BIBLE §8, §9). */
+/** A stack a tick is of: how much of one, and its seed. */
+export type TickStack = { readonly share: number; readonly seed: number };
+
+/**
+ * One tick in a fight over time, on the enemy as it was then (BIBLE §8, §9): of one DoT proc, or of
+ * every stack of a status whose stacks tick together on the enemy's pulse (T-51).
+ */
 export type TickTrace = {
   /** Simulated seconds. */
   readonly t: number;
   readonly status: string;
-  /** The crit tier of the hit that inflicted the proc. */
-  readonly tier: number;
-  /** How much of a proc it is: a share in expected value. */
+  /** How much of a tick it is: in expected value, how likely it is to happen. */
   readonly share: number;
+  /** The seed it ticks with: its stacks' together, when it happens. */
   readonly seed: number;
+  readonly stacks: readonly TickStack[];
   /** In the order of the tick formula, on the layer it met. A tick is their product. */
   readonly factors: readonly Factor[];
-  /** One tick of a whole proc, not rounded. */
+  /** The tick when it happens, not rounded. */
   readonly damage: number;
   readonly layer: Layer;
 };

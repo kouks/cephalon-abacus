@@ -16,7 +16,8 @@ import type { AimedPart, Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
-import type { Statuses } from './statuses';
+import { stackDotOf } from './stackDot';
+import type { StackDot, Statuses } from './statuses';
 import { addStack } from './statuses';
 import type { Capped } from './statusRules';
 import { statusRuleOf } from './statusRules';
@@ -114,13 +115,18 @@ type Landed = { readonly hits: readonly PelletHit[]; readonly strike: Strike };
 const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): Statuses => {
   const enemy = { ...fight.enemy, hasOverguard: state.left.overguard > 0 };
   const scale = strike.built.stats.statusDuration.value;
-  const procs = hits.flatMap(({ hit, amount }) =>
-    hit.trace.procs.map((proc): readonly [Proc, number] => [proc, amount]),
+  const procs = hits.flatMap(({ hit, amount, built }) =>
+    hit.trace.procs.map((proc): readonly [Proc, number, StackDot | undefined] => [
+      proc,
+      amount,
+      stackDotOf(proc.status, { built, dots: hit.trace.dots }, state.at),
+    ]),
   );
-  return procs.reduce((statuses, [{ status, count }, amount]) => {
+  return procs.reduce((statuses, [{ status, count }, amount, dot]) => {
     const rule = statusRuleOf(status, fight.library, enemy);
     const duration = (rule.status.duration ?? Number.POSITIVE_INFINITY) * scale;
-    return addStack(statuses, { status, at: state.at, amount: count * amount, duration }, rule);
+    const added = { status, at: state.at, amount: count * amount, duration, dot };
+    return addStack(statuses, added, rule);
   }, state.statuses);
 };
 

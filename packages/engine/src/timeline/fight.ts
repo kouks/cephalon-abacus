@@ -7,6 +7,8 @@ import type { EnemyState } from './enemyState';
 import type { TimelineEvent } from './events';
 import { landTick } from './landTick';
 import type { Fight, PelletHit, Strike } from './pellet';
+import type { Pulsing, PulseTick } from './pulse';
+import { nextPulse, pulseAt, pulsesStarted } from './pulse';
 import type { Handler } from './run';
 import { runUntil } from './run';
 import type { ProcTick } from './ticking';
@@ -15,10 +17,14 @@ import { pullTrigger } from './trigger';
 import type { CycleEvent, CycleState } from './weaponCycle';
 import { advance, loaded } from './weaponCycle';
 
-/** A fight as it stands: the enemy, where the weapon is in its cycle, and when the enemy died. */
+/**
+ * A fight as it stands: the enemy, where the weapon is in its cycle, the statuses whose stacks tick
+ * on a running pulse, and when the enemy died.
+ */
 type Fighting = {
   readonly enemy: EnemyState;
   readonly cycle: CycleState;
+  readonly pulsing: Pulsing;
   readonly diedAt?: number;
 };
 
@@ -50,10 +56,11 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   const { target } = context.fight;
   const ticks = pulled.hits.flatMap((hit) => firstTicks(hit, { at, target }));
+  const started = pulsesStarted(pulled.state, state.pulsing);
   const cycled = advance(context.cycle, { state: state.cycle, event }, context.fight.roller);
   return {
-    state: { enemy: pulled.state, cycle: cycled.state },
-    next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks],
+    state: { enemy: pulled.state, cycle: cycled.state, pulsing: started.pulsing },
+    next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next],
   };
 };
 
@@ -64,6 +71,25 @@ const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick) => {
   return {
     state: { ...state, enemy: landed.state },
     next: [...deathOf(landed.state, at), ...nextTick(proc, proc.later)],
+  };
+};
+
+const without = (pulsing: Pulsing, status: string): Pulsing =>
+  new Set([...pulsing].filter((each) => each !== status));
+
+/** A status's pulse against the enemy as it is then, and the next pulse if a stack lasts (T-51). */
+const onPulse = (context: Context, state: Fighting, { at, status }: PulseTick) => {
+  const enemy = { ...state.enemy, at };
+  const pulse = pulseAt(enemy, status, context.fight.target);
+  if (pulse === undefined)
+    return { state: { ...state, pulsing: without(state.pulsing, status) }, next: [] };
+  const landed = landTick(enemy, pulse, context.fight);
+  context.ticks.push(landed.tick);
+  const next = nextPulse(landed.state, status);
+  const pulsing = next.length > 0 ? state.pulsing : without(state.pulsing, status);
+  return {
+    state: { ...state, enemy: landed.state, pulsing },
+    next: [...deathOf(landed.state, at), ...next],
   };
 };
 
@@ -80,6 +106,8 @@ const handlerOf =
         return onFire(context, state, event);
       case 'procTick':
         return onTick(context, state, event);
+      case 'pulseTick':
+        return onPulse(context, state, event);
       case 'reloadStart':
       case 'reloadEnd':
         return onCycle(context, state, event);
@@ -107,7 +135,10 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const ticks: TickTrace[] = [];
   const start = loaded(setup.cycle, 0, setup.fight.roller);
   const end = runUntil(
-    { state: { enemy: setup.enemy, cycle: start.state }, events: start.next },
+    {
+      state: { enemy: setup.enemy, cycle: start.state, pulsing: new Set<string>() },
+      events: start.next,
+    },
     handlerOf({ ...setup, hits, ticks }),
     until,
   );

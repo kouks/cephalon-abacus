@@ -2,11 +2,14 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import type { DotRule } from '@/build/dotRules';
 import { attackerSide } from '@/resolve/dot/tick';
 import type { Target } from '@/resolve/target';
-import type { Factor, HitTrace } from '@/trace/hitTrace';
+import type { Factor, HitTrace, TickStack } from '@/trace/hitTrace';
 
 import type { PelletHit } from './pellet';
 
-/** A DoT proc on the enemy: what its ticks need, and when those after the next one land (BIBLE §8). */
+/**
+ * What a tick needs (BIBLE §8): of a DoT proc on the enemy, and when its ticks after the next one land;
+ * or of a pulse of a status whose stacks tick together, which has no ticks of its own to come.
+ */
 export type Ticking = {
   readonly dot: DotRule;
   /**
@@ -14,10 +17,14 @@ export type Ticking = {
    * reads those as they are when it lands.
    */
   readonly built: BuiltAttack;
-  readonly tier: number;
   readonly seed: number;
-  /** How much of a proc it is: as much of a pellet as the hit, its share of a proc, its tier's chance. */
+  /**
+   * How much of a tick it is. Of a proc: as much of a pellet as the hit, its share of a proc, its
+   * tier's chance. Of a pulse: how likely it is to have a stack at all.
+   */
   readonly share: number;
+  /** The stacks it is of: a proc's one, or a pulse's every one. */
+  readonly stacks: readonly TickStack[];
   /** The attacker's side of every tick, which the proc keeps from the hit. */
   readonly attacker: readonly Factor[];
   /** When the ticks after the next one land, in simulated seconds. */
@@ -40,17 +47,21 @@ export const nextTick = (proc: Ticking, times: readonly number[]): readonly Proc
   return at === undefined ? [] : [{ kind: 'procTick', at, proc: { ...proc, later } }];
 };
 
-/** The first tick of each DoT proc a hit inflicts, of each crit tier it can be of. */
+/**
+ * The first tick of each DoT proc a hit inflicts, of each crit tier it can be of, but for statuses whose
+ * stacks tick together on the enemy's pulse instead (T-51).
+ */
 export const firstTicks = (
   { built, amount, hit }: Inflicting,
   { at, target }: Landing,
 ): readonly ProcTick[] =>
-  hit.trace.dots.flatMap(({ status, count, tier, chance, seed, times }) => {
+  hit.trace.dots.flatMap(({ status, count, chance, seed, times }) => {
     const dot = built.dots.get(status);
     const share = amount * count * chance;
-    if (dot === undefined || share <= 0) return [];
+    if (dot === undefined || dot.ticksTogether === true || share <= 0) return [];
     const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target });
-    const proc = { dot, built, tier, seed, share, attacker, later: [] };
+    const stacks = [{ share, seed }];
+    const proc = { dot, built, seed, share, stacks, attacker, later: [] };
     return nextTick(
       proc,
       times.map((time) => at + time),

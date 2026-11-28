@@ -87,16 +87,17 @@ describe('statuses.json', () => {
               `as ${dot.dealsAs}`,
               dot.scaledBy === undefined ? 'no element' : `raised by ${dot.scaledBy}`,
               dot.reach === undefined ? 'one target' : `${dot.reach} m`,
+              dot.ticksTogether === true ? 'stacks together' : 'each on its own',
             ].join(' | '),
           ],
     );
     expect(table).toMatchInlineSnapshot(`
       [
-        "bleed | 0.35 of the seed | from 1 s | as cinematic | no element | one target",
-        "ignite | 0.5 of the seed | from 1 s | as heat | raised by heat | one target",
-        "tesla-chain | 0.5 of the seed | from 0 s | as electricity | raised by electricity | 3 m",
-        "poison | 0.5 of the seed | from 1 s | as toxin | raised by toxin | one target",
-        "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m",
+        "bleed | 0.35 of the seed | from 1 s | as cinematic | no element | one target | each on its own",
+        "ignite | 0.5 of the seed | from 1 s | as heat | raised by heat | one target | each on its own",
+        "tesla-chain | 0.5 of the seed | from 0 s | as electricity | raised by electricity | 3 m | stacks together",
+        "poison | 0.5 of the seed | from 1 s | as toxin | raised by toxin | one target | each on its own",
+        "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m | stacks together",
       ]
     `);
   });
