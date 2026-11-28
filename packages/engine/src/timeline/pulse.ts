@@ -30,14 +30,14 @@ const ruleOf = ({ dot }: OnPulse, status: string): DotRule | undefined =>
 type Started = { readonly pulsing: Pulsing; readonly next: readonly PulseTick[] };
 
 /**
- * The pulses a moment starts: of each status that now has stacks to tick and no pulse running. The
+ * The pulses a moment starts: of each status a stack of which lands then, and no pulse runs. The
  * first stack ticks at once, or after its status's delay; a stack that comes while the pulse runs
- * waits for its next pulse.
+ * waits for its next pulse. The stacks left when a pulse stops have ticked their last, and start none.
  */
 export const pulsesStarted = (state: EnemyState, pulsing: Pulsing): Started => {
   const next = [...state.statuses.keys()].flatMap((status): readonly PulseTick[] => {
-    const [first] = onPulseAt(state, status, state.at);
-    const rule = first === undefined ? undefined : ruleOf(first, status);
+    const landing = onPulseAt(state, status, state.at).find(({ dot }) => dot.since === state.at);
+    const rule = landing === undefined ? undefined : ruleOf(landing, status);
     if (rule === undefined || pulsing.has(status)) return [];
     return [{ kind: 'pulseTick', at: state.at + rule.delay, status }];
   });

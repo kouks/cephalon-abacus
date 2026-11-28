@@ -7,14 +7,18 @@ type Inflicting = { readonly built: BuiltAttack; readonly dots: readonly DotTrac
 
 /**
  * What a proc of a status whose stacks tick together carries onto its stack (BIBLE §8, T-51): the
- * hit's seed for it, in expected value over the crit tiers the hit can be of, and the attack as built
- * for the part. None for a status whose procs tick on their own.
+ * hit's seed for it, in expected value over the crit tiers the hit can be of, the attack as built
+ * for the part, and when it landed. None for a status whose procs tick on their own.
  */
-export const stackDotOf = (status: string, { built, dots }: Inflicting): StackDot | undefined => {
+export const stackDotOf = (
+  status: string,
+  { built, dots }: Inflicting,
+  since: number,
+): StackDot | undefined => {
   if (built.dots.get(status)?.ticksTogether !== true) return undefined;
   const tiers = new Map(
     dots.filter((dot) => dot.status === status).map((dot) => [dot.tier, dot] as const),
   );
   const seed = [...tiers.values()].reduce((sum, dot) => sum + dot.chance * dot.seed, 0);
-  return { seed, built };
+  return { seed, built, since };
 };

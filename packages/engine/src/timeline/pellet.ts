@@ -119,7 +119,7 @@ const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): 
     hit.trace.procs.map((proc): readonly [Proc, number, StackDot | undefined] => [
       proc,
       amount,
-      stackDotOf(proc.status, { built, dots: hit.trace.dots }),
+      stackDotOf(proc.status, { built, dots: hit.trace.dots }, state.at),
     ]),
   );
   return procs.reduce((statuses, [{ status, count }, amount, dot]) => {

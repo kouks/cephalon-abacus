@@ -16,7 +16,7 @@ const stackOf = (change: Partial<Stack> = {}): Stack => ({
   amount: 1,
   duration: 6,
   endsAt: 6,
-  dot: { seed: 100, built },
+  dot: { seed: 100, built, since: 0 },
   ...change,
 });
 
@@ -60,7 +60,7 @@ describe('a pulse of stacks that tick together (BIBLE §8, T-51)', () => {
   });
 
   it('lists its stacks, with how much of one each is and its seed', () => {
-    const other = stackOf({ amount: 0.5, dot: { seed: 120, built } });
+    const other = stackOf({ amount: 0.5, dot: { seed: 120, built, since: 0 } });
     const { pulse } = tickOf(enemyAt(2, [stackOf(), other]));
     expect(pulse?.stacks).toEqual([
       { share: 1, seed: 100 },
@@ -71,7 +71,7 @@ describe('a pulse of stacks that tick together (BIBLE §8, T-51)', () => {
 
 describe('when pulses come', () => {
   it('start at once with a status’s first stack to tick, and not while one runs', () => {
-    const state = enemyAt(2, [stackOf({ endsAt: 8 })]);
+    const state = enemyAt(2, [stackOf({ endsAt: 8, dot: { seed: 100, built, since: 2 } })]);
     const started = pulsesStarted(state, new Set());
     expect(started.next).toEqual([{ kind: 'pulseTick', at: 2, status: GAS }]);
     expect([...started.pulsing]).toEqual([GAS]);
@@ -80,6 +80,15 @@ describe('when pulses come', () => {
 
   it('start for no status without a stack to tick', () => {
     expect(pulsesStarted(enemyAt(2, [stackOf({ endsAt: 2 })]), new Set()).next).toEqual([]);
+  });
+
+  it('start with no stack left from a pulse that stopped, which ticked its last on it', () => {
+    const left = stackOf({ endsAt: 6 });
+    expect(pulsesStarted(enemyAt(5.5, [left]), new Set()).next).toEqual([]);
+    const landing = stackOf({ endsAt: 11.5, dot: { seed: 100, built, since: 5.5 } });
+    expect(pulsesStarted(enemyAt(5.5, [left, landing]), new Set()).next).toEqual([
+      { kind: 'pulseTick', at: 5.5, status: GAS },
+    ]);
   });
 
   it('come a second apart while a stack lasts past the next, and stop when none does', () => {

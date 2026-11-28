@@ -4,10 +4,15 @@ import type { BuiltAttack } from '@/build/buildAttack';
 
 /**
  * What a stack of a status that ticks on the enemy's pulse carries (BIBLE §8): its seed, which has
- * every multiplier of the hit that inflicted it in it, its crit tier's among them, and the attack as
- * built for the part it hit, whose bonuses its ticks take.
+ * every multiplier of the hit that inflicted it in it, its crit tier's among them, the attack as built
+ * for the part it hit, whose bonuses its ticks take, and when it landed.
  */
-export type StackDot = { readonly seed: number; readonly built: BuiltAttack };
+export type StackDot = {
+  readonly seed: number;
+  readonly built: BuiltAttack;
+  /** Simulated seconds. Only a stack that lands while no pulse runs starts one. */
+  readonly since: number;
+};
 
 /**
  * One stack of a status: how much of it there is (1, or a share in expected value), how long it lasts,
