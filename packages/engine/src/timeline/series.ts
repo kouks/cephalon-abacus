@@ -1,7 +1,7 @@
 import type { HitResult } from '@/resolve/resolveHit';
 import type { TickTrace } from '@/trace/hitTrace';
 
-import type { TimedHit } from './fight';
+import type { TimedHit } from './fighting';
 
 /** What the series reads of a hit: when it landed, how much of a pellet it is, and its total. */
 type Landed = Pick<TimedHit, 'at' | 'amount'> & { readonly hit: Pick<HitResult, 'total'> };

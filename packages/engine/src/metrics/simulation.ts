@@ -6,6 +6,7 @@ import type { Assumptions } from '@/assumptions';
 import { buildAttack } from '@/build/buildAttack';
 import type { Loadout } from '@/build/loadout';
 import { makeLoadout } from '@/build/loadout';
+import { fullOf } from '@/resolve/defence';
 import { EXPECTED_ROLLER } from '@/resolve/roller';
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import { cycleOf } from '@/timeline/cycle';
@@ -70,10 +71,11 @@ const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
     weapon.attacks.find(({ id }) => id === attackId),
     'The metrics name one of its attacks',
   );
-  const { target, defence } = enemyOf(scenario.enemy, library);
+  const { target, defence, stats } = enemyOf(scenario.enemy, library);
   const fight = {
     target,
     defence,
+    most: fullOf(stats),
     library,
     enemy: enemyCaps(scenario, library),
     roller: EXPECTED_ROLLER,

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { damageTypeSchema } from './damageType';
+import { layerSchema } from './damageTypeRule';
 import { bucketNameSchema, opSchema, scopeSchema } from './effect';
 import {
   itemShape,
@@ -60,6 +61,23 @@ const dotSchema = object({
 });
 
 /**
+ * What a status gives the enemy when a layer it amplifies breaks (BIBLE §8, the wiki's Magnetic page):
+ * a proc of a status that ticks on the enemy's pulse, whose seed is a share of the layer's most for
+ * each stack of this one.
+ */
+const onBreakSchema = object({
+  layers: z.array(layerSchema).min(1).readonly(),
+  proc: slugSchema,
+  /**
+   * The proc's tick before its bonuses, as a share of the layer's most for each stack the enemy has
+   * after the breaking shot, rounded to a whole number: Magnetic's 1/240 (T-49). The break's hit, and
+   * the proc's seed, is that over the proc's coefficient, with faction and status damage; the weapon's
+   * damage and elements don't count.
+   */
+  tickPerStack: positive,
+});
+
+/**
  * A status effect, by the `proc` slug that damage types name in damageTypes.json, or that only some
  * attacks inflict: Microwave.
  */
@@ -72,6 +90,7 @@ export const statusSchema = object({
   overguardMost: positiveInt.exactOptional(),
   effects: list(statusEffectSchema).exactOptional(),
   dot: dotSchema.exactOptional(),
+  onBreak: onBreakSchema.exactOptional(),
   confidence: z.enum(['W', 'W?', 'C', 'T']),
 }).refine(({ dot, duration }) => dot === undefined || duration !== undefined, {
   path: ['duration'],
@@ -82,6 +101,7 @@ export type Status = z.infer<typeof statusSchema>;
 export type Stacking = z.infer<typeof stackingSchema>;
 export type StatusEffect = z.infer<typeof statusEffectSchema>;
 export type Dot = z.infer<typeof dotSchema>;
+export type OnBreak = z.infer<typeof onBreakSchema>;
 
 /** A status a hit inflicts, by its id in statuses.json: a share of one in expected value. */
 export const procSchema = object({ status: slugSchema, count: positive });

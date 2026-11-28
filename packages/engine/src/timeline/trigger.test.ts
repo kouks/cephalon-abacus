@@ -40,6 +40,7 @@ const strikeOf = (attack: object, setup: Pull = {}): Strike => {
 
 const fightWith = ({ left = {}, fight = {} }: Pull): Fight => ({
   target: makeTarget(),
+  most: { overguard: 0, shield: 0, health: 1000, ...left },
   defence: {
     layer: 'health',
     armor: 0,

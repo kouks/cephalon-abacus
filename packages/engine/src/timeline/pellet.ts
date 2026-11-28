@@ -16,6 +16,7 @@ import type { AimedPart, Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
+import { brokenBy } from './broken';
 import { stackDotOf } from './stackDot';
 import type { StackDot, Statuses } from './statuses';
 import { addStack } from './statuses';
@@ -41,6 +42,8 @@ export type Strike = {
 export type Fight = {
   readonly target: Target;
   readonly defence: Defence;
+  /** All of each layer it has at its level: what a status's proc on break is a share of. */
+  readonly most: LayersLeft;
   readonly library: Library;
   readonly enemy: Capped;
   readonly roller: Roller;
@@ -138,5 +141,6 @@ const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): 
 export const strikePellet = (state: EnemyState, strike: Strike, struck: Struck) => {
   const { hits, left } = landed(state, strike, struck);
   const statuses = procsAdded(state, { hits, strike }, struck.fight);
-  return { state: { ...state, left: leftAfter(state.left, left), statuses }, hits };
+  const broken = brokenBy(state.left, left);
+  return { state: { ...state, left: leftAfter(state.left, left), statuses }, hits, broken };
 };

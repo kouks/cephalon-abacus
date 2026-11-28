@@ -1,4 +1,5 @@
 import type { DamageTypeRule } from '@/schema/damageTypeRule';
+import type { Status } from '@/schema/status';
 import type { Weapon } from '@/schema/weapon';
 
 import type { Library } from './library';
@@ -41,14 +42,31 @@ const checkForced = (
     ),
   );
 
-/** The statuses that damage types and attacks name are all in statuses.json. */
+/** The proc a status gives on break is in statuses.json, and ticks on the enemy's pulse. */
+const checkBreakProcs = (
+  located: readonly Located<Status>[],
+  { statuses }: Pick<Library, 'statuses'>,
+): readonly LibraryError[] =>
+  located.flatMap(({ item, file, index }) => {
+    const proc = item.onBreak?.proc;
+    if (proc === undefined) return [];
+    const path = ['items', index, 'onBreak', 'proc'];
+    if (!statuses.has(proc)) return [errorAt(file, path, missing(proc))];
+    return statuses.get(proc)?.dot?.ticksTogether === true
+      ? []
+      : [errorAt(file, path, `"${proc}" doesn't tick on the enemy's pulse (ticksTogether)`)];
+  });
+
+/** The statuses that damage types, attacks and other statuses name are all in statuses.json. */
 export const checkStatuses = (
   found: {
     readonly damageTypes: readonly Located<DamageTypeRule>[];
     readonly weapons: readonly Located<Weapon>[];
+    readonly statuses: readonly Located<Status>[];
   },
   library: Pick<Library, 'statuses'>,
 ): readonly LibraryError[] => [
   ...checkProcs(found.damageTypes, library),
   ...checkForced(found.weapons, library),
+  ...checkBreakProcs(found.statuses, library),
 ];

@@ -198,6 +198,11 @@
           "more": 0.25
         }
       ],
+      "onBreak": {
+        "layers": ["overguard", "shield"],
+        "proc": "tesla-chain",
+        "tickPerStack": 0.004166666666666667
+      },
       "confidence": "W"
     },
     {
