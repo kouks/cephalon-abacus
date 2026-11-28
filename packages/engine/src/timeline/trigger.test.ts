@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import type { Assumptions } from '@/assumptions';
 import { buildAttack } from '@/build/buildAttack';
 import type { LayersLeft } from '@/resolve/applyHit';
 import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
@@ -27,10 +28,12 @@ type Pull = {
   readonly at?: number;
   /** How much of a shot the pull is. */
   readonly weight?: number;
+  readonly assumptions?: Partial<Assumptions>;
 };
 
-const strikeOf = (attack: object, { parts = ON_BODY, modules = [] }: Pull = {}): Strike => {
-  const loadout = loadoutOf({ attack, modules });
+const strikeOf = (attack: object, setup: Pull = {}): Strike => {
+  const { parts = ON_BODY, modules = [], assumptions = {} } = setup;
+  const loadout = loadoutOf({ attack, modules, assumptions });
   const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'An attack'));
   return { built, parts: parts.map((aimed) => ({ ...aimed, built })), distance: 10 };
 };
@@ -134,6 +137,7 @@ describe('the pellets of one trigger pull', () => {
 
 describe('the statuses they leave', () => {
   const COLD = { damage: { cold: 100 }, statusChance: 6, critChance: 0 };
+  const VIRAL_THREE = { damage: { impact: 100 }, critChance: 0, statusChance: 0, multishot: 3 };
 
   it('take at most 4 Cold stacks while the enemy has Overguard (the wiki’s Cold page)', () => {
     const guarded = pull([COLD], { left: { overguard: 100_000 } });
@@ -154,6 +158,22 @@ describe('the statuses they leave', () => {
     const { hits } = pull([attack]);
     expect(hits.map(({ hit }) => hit.total)).toEqual([100, expect.closeTo(200, 9)]);
     expect(hits.map(({ hit }) => amplifierOf(hit.trace.factors))).toEqual([1, 2]);
+  });
+
+  it('amplify every pellet of the same pull, one Viral stack more each (T-50)', () => {
+    const attack = { ...VIRAL_THREE, forcedProcs: [{ status: 'virus', count: 1 }] };
+    const { hits, state } = pull([attack]);
+    expect(hits.map(({ hit }) => amplifierOf(hit.trace.factors))).toEqual([1, 2, 2.25]);
+    expect(stacksAt(state.statuses, 'virus', 0)).toBe(3);
+  });
+
+  it('amplify only the next pull if pelletsSeeEarlierProcs is off, explosions too', () => {
+    const attack = { ...VIRAL_THREE, forcedProcs: [{ status: 'virus', count: 1 }] };
+    const { hits, state } = pull([attack, attack], {
+      assumptions: { pelletsSeeEarlierProcs: false },
+    });
+    expect(hits.map(({ hit }) => amplifierOf(hit.trace.factors))).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(stacksAt(state.statuses, 'virus', 0)).toBe(6);
   });
 
   it('amplify on the layer each pellet meets: Magnetic on shields', () => {

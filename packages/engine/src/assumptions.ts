@@ -49,6 +49,19 @@ export const ASSUMPTIONS = {
    * Confirmed: with +90% status duration (11.4 s), one Gas proc deals 12 ticks.
    */
   immediateDotsTickToTheEnd: { default: true, test: 'T-8', bible: '§8' },
+  /**
+   * A trigger pull's pellets land one at a time, and each meets the procs of those before it, as the
+   * wiki's Galvanized Savvy page says. If not, all of them meet the statuses the enemy had before the
+   * pull, as its Viral page says. Confirmed: a Hek's first shot on a fresh Lancer shows a white 201,
+   * a Viral stack's double, beside white 101s.
+   */
+  pelletsSeeEarlierProcs: { default: true, test: 'T-50', bible: '§5' },
+  /**
+   * What is left of a tick that breaks shields goes on to health at 5%, as a body hit's does. If not,
+   * all of it goes on, as on a weak point. Confirmed: Electricity ticks that empty a Crewman's shields
+   * show 175 and 6, where all of it would show 53 and 128.
+   */
+  tickBreakGated: { default: true, test: 'T-52', bible: '§9' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -65,4 +78,6 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   tauChanceMultiplied: ASSUMPTIONS.tauChanceMultiplied.default,
   dotsTakeComponentBonuses: ASSUMPTIONS.dotsTakeComponentBonuses.default,
   immediateDotsTickToTheEnd: ASSUMPTIONS.immediateDotsTickToTheEnd.default,
+  pelletsSeeEarlierProcs: ASSUMPTIONS.pelletsSeeEarlierProcs.default,
+  tickBreakGated: ASSUMPTIONS.tickBreakGated.default,
 };

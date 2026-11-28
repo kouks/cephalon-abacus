@@ -64,13 +64,18 @@ type Outcome = {
   readonly left: readonly (readonly [number, LayersLeft])[];
 };
 
-type Struck = { readonly pellet: Pellet; readonly fight: Fight };
+type Struck = {
+  readonly pellet: Pellet;
+  readonly fight: Fight;
+  /** The statuses the pellet meets, if not those on the enemy now: those before the pull. */
+  readonly seen?: Statuses | undefined;
+};
 
 /** The pellet on each part it lands on, and the crit tier it shows there, as the roller picks them. */
-const landed = (state: EnemyState, strike: Strike, { pellet, fight }: Struck): Outcome => {
+const landed = (state: EnemyState, strike: Strike, { pellet, fight, seen }: Struck): Outcome => {
   const { roller, target } = fight;
   const defence = { ...fight.defence, left: state.left, layer: layerLeft(state.left) };
-  const taken = takenFrom(state, fight.library);
+  const taken = takenFrom({ ...state, statuses: seen ?? state.statuses }, fight.library);
   const parts = roller.pick(
     new Map(strike.parts.map((struck) => [struck, struck.share])),
     pellet.weight,

@@ -25,17 +25,19 @@ const sidesOf = (state: EnemyState, proc: Ticking, fight: Fight) => {
     return targetSide(proc.dot, { totals: built.totals, target: fight.target, met });
   };
   const sides = { overguard: on('overguard'), shield: on('shield'), health: on('health') };
-  return { defence, sides, isShownInOwnTerms: built.assumptions.breakShownInOwnTerms };
+  const { breakShownInOwnTerms, tickBreakGated } = built.assumptions;
+  const options = { isWeakPoint: !tickBreakGated, isShownInOwnTerms: breakShownInOwnTerms };
+  return { defence, sides, options };
 };
 
 /**
  * One tick of a DoT proc on the enemy as it is when the tick lands (BIBLE §8): with the Viral,
  * Magnetic and Corrosive stacks on it then, on the first layer it has left that the tick's type
  * damages. The tick wears its layers down as a hit does, but on no weak point: what is left of one
- * that breaks shields goes on at 5%.
+ * that breaks shields goes on at 5% (T-52), or all of it if `tickBreakGated` is off.
  */
 export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
-  const { defence, sides, isShownInOwnTerms } = sidesOf(state, proc, fight);
+  const { defence, sides, options } = sidesOf(state, proc, fight);
   const attacker = f32Product(proc.attacker);
   const damageOn = (layer: Layer) => attacker * product(sides[layer]);
   const hitOf = (layer: Layer) => new Map([[proc.dot.dealsAs, damageOn(layer)]]);
@@ -44,7 +46,7 @@ export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
     shield: hitOf('shield'),
     health: hitOf('health'),
   };
-  const applied = applyHit(state.left, layered, { isWeakPoint: false, isShownInOwnTerms });
+  const applied = applyHit(state.left, layered, options);
   const layer = tickLayer(proc.dot, defence);
   const { dot, tier, share, seed } = proc;
   const tick: TickTrace = {
