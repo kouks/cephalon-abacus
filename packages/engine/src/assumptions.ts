@@ -83,6 +83,13 @@ export const ASSUMPTIONS = {
    * 1,426 and 2,284, where the wiki's rule makes them 1,427 and 2,285; Magnetic's break proc too.
    */
   statusDamageOnTheOne: { default: false, test: 'T-55', bible: '§8' },
+  /**
+   * A pulse of stacks that tick together takes the element and faction bonuses of its first stack,
+   * as the wiki's Heat page says of Heat ("Heat inherit", a community finding); each stack keeps its
+   * own seed and status damage. If not, each stack ticks with its own. In a fight with one weapon
+   * whose bonuses don't change, both give the same numbers.
+   */
+  pulseTakesFirstBonuses: { default: true, test: 'T-13', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -104,4 +111,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   tickBreakGated: ASSUMPTIONS.tickBreakGated.default,
   breakProcHasOne: ASSUMPTIONS.breakProcHasOne.default,
   statusDamageOnTheOne: ASSUMPTIONS.statusDamageOnTheOne.default,
+  pulseTakesFirstBonuses: ASSUMPTIONS.pulseTakesFirstBonuses.default,
 };

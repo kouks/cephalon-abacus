@@ -94,6 +94,15 @@ export const targetSide = (
   ];
 };
 
+/** The bonuses a stack's ticks take besides its seed: its element's, faction and status damage. */
+export const bonusesOf = (
+  dot: DotRule,
+  { procTotals, target }: Pick<TickContext, 'procTotals' | 'target'>,
+) =>
+  elementFactor(procTotals, dot).value *
+  factionFactor(procTotals, target).value *
+  statusDamageFactor(procTotals).value;
+
 /** In binary32, step by step, as the game works the attacker's side (the wiki's Damage/Calculation page). */
 export const f32Product = (factors: readonly Factor[]): number =>
   factors.reduce((product, { value }) => Math.fround(product * Math.fround(value)), 1);
