@@ -11,7 +11,14 @@ describe('the statuses that tick', () => {
   const rules = dotRulesOf(library, DEFAULT_ASSUMPTIONS);
 
   it('are those with a dot, and nothing else', () => {
-    expect([...rules.keys()]).toEqual(['bleed', 'ignite', 'tesla-chain', 'poison', 'gas-cloud']);
+    expect([...rules.keys()]).toEqual([
+      'bleed',
+      'ignite',
+      'tesla-chain',
+      'poison',
+      'detonate',
+      'gas-cloud',
+    ]);
   });
 
   it('carry how long a stack lasts, the type they deal, how far they reach, and how they tick', () => {

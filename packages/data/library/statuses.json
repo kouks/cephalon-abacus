@@ -149,8 +149,17 @@
       "gameVersion": "44.1.4.1",
       "duration": 1.5,
       "stacking": {
-        "kind": "capped",
-        "most": 10
+        "kind": "independent"
+      },
+      "dot": {
+        "coefficient": 0.3,
+        "delay": 0,
+        "dealsAs": "blast",
+        "fuse": {
+          "goesOffAt": 10,
+          "burst": 3,
+          "reach": 5
+        }
       },
       "confidence": "W"
     },

@@ -130,3 +130,30 @@ describe('what a tick takes, and what it doesn’t', () => {
     ]);
   });
 });
+
+describe('a Blast proc, which goes off once (the wiki’s Blast page, ABA-29)', () => {
+  const blastOf = (change: object = {}) => dotOf({ blast: 100 }, change);
+
+  it('deals 30% of its seed, with no +1, 1.5 s after the hit', () => {
+    const blast = blastOf();
+    expect([blast.status, blast.times]).toEqual(['detonate', [1.5]]);
+    expect(blast.damage).toBeCloseTo(30, 5);
+  });
+
+  it('takes status damage and faction again, but no element’s bonus', () => {
+    const heat = mod('heat', [add('damage.element.heat', 0.9)]);
+    const cold = mod('cold', [add('damage.element.cold', 0.9)]);
+    expect(blastOf({ modules: [heat, cold] }).damage).toBeCloseTo(30, 5);
+    const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
+    expect(blastOf({ modules: [elementalist] }).damage).toBeCloseTo(30 * 1.9, 4);
+    const tick = blastOf({ modules: [bane(0.3)], target: GRINEER });
+    expect(tick.damage).toBeCloseTo(130 * 0.3 * 1.3, 4);
+  });
+
+  it('goes off later with status duration, and at once if it leaves none', () => {
+    const longer = mod('longer', [add('status.duration', 1)]);
+    const shorter = mod('shorter', [add('status.duration', -1.5)]);
+    expect(blastOf({ modules: [longer] }).times).toEqual([3]);
+    expect(blastOf({ modules: [shorter] }).times).toEqual([0]);
+  });
+});

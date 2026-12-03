@@ -52,6 +52,14 @@ const statusEffectSchema = object({
 );
 
 /**
+ * A status whose stacks go off rather than tick, as Blast's do (the wiki's Blast page): each goes off
+ * once, as its stack ends, for the coefficient × its seed, with no +1. At `goesOffAt` stacks they all
+ * go off at once. Each also deals `burst` × its seed to the other enemies within `reach` metres when
+ * they go off early or the enemy dies, which the enemy itself doesn't take.
+ */
+const fuseSchema = object({ goesOffAt: positiveInt, burst: positive, reach: positive });
+
+/**
  * How a damage-over-time status ticks (BIBLE §8, the wiki's Damage over Time page): a tick is
  * (seed + 1) × coefficient × the bonuses, a second apart, for as long as the stack lasts.
  */
@@ -71,7 +79,12 @@ const dotSchema = object({
    * Gas and Electricity (T-51). Absent: each stack ticks on its own.
    */
   ticksTogether: z.literal(true).exactOptional(),
-});
+  /** Its stacks go off once, as they end, rather than tick: Blast. Absent: they tick. */
+  fuse: fuseSchema.exactOptional(),
+}).refine(
+  ({ fuse, ticksTogether }) => fuse === undefined || ticksTogether === undefined,
+  'Expected a fuse only on a status whose stacks go off on their own',
+);
 
 /**
  * What a status gives the enemy when a layer it amplifies breaks (BIBLE §8, the wiki's Magnetic page):

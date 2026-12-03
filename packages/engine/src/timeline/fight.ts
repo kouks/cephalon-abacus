@@ -5,7 +5,8 @@ import type { TickTrace } from '@/trace/hitTrace';
 import type { TimelineEvent } from './events';
 import type { Context, Fighting, Setup, TimedHit } from './fighting';
 import { deathOf } from './fighting';
-import { onPulse, onTick } from './onTicks';
+import { fusesLit } from './fuse';
+import { onFuse, onPulse, onTick } from './onTicks';
 import { pulsesStarted } from './pulse';
 import type { Handler } from './run';
 import { runUntil } from './run';
@@ -27,9 +28,10 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const ticks = pulled.hits.flatMap((hit) => firstTicks(hit, { at, target }));
   const started = pulsesStarted(pulled.state, state.pulsing);
   const cycled = advance(context.cycle, { state: state.cycle, event }, context.fight.roller);
+  const fuses = fusesLit(pulled.state);
   return {
     state: { enemy: pulled.state, cycle: cycled.state, pulsing: started.pulsing },
-    next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next],
+    next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next, ...fuses],
   };
 };
 
@@ -48,6 +50,8 @@ const handlerOf =
         return onTick(context, state, event);
       case 'pulseTick':
         return onPulse(context, state, event);
+      case 'fuseEnd':
+        return onFuse(context, state, event);
       case 'reloadStart':
       case 'reloadEnd':
         return onCycle(context, state, event);

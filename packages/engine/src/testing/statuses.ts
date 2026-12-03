@@ -84,7 +84,16 @@ export const STATUS_ITEMS = [
     dot: { ...ticks(0.5, 0, 'electricity'), reach: 3, ticksTogether: true },
   }),
   status('poison', { duration: 6, stacking: INDEPENDENT, dot: ticks(0.5, 1, 'toxin') }),
-  status('detonate', { duration: 1.5, stacking: capped(10) }),
+  status('detonate', {
+    duration: 1.5,
+    stacking: INDEPENDENT,
+    dot: {
+      coefficient: 0.3,
+      delay: 0,
+      dealsAs: 'blast',
+      fuse: { goesOffAt: 10, burst: 3, reach: 5 },
+    },
+  }),
   status('corrosion', {
     duration: 8,
     stacking: capped(10),

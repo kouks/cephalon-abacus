@@ -49,7 +49,7 @@ export const nextTick = (proc: Ticking, times: readonly number[]): readonly Proc
 
 /**
  * The first tick of each DoT proc a hit inflicts, of each crit tier it can be of, but for statuses whose
- * stacks tick together on the enemy's pulse instead (T-51).
+ * stacks tick together on the enemy's pulse instead (T-51), or go off on their fuse (Blast).
  */
 export const firstTicks = (
   { built, amount, hit }: Inflicting,
@@ -58,7 +58,8 @@ export const firstTicks = (
   hit.trace.dots.flatMap(({ status, count, chance, seed, times }) => {
     const dot = built.dots.get(status);
     const share = amount * count * chance;
-    if (dot === undefined || dot.ticksTogether === true || share <= 0) return [];
+    const isOwn = dot !== undefined && dot.ticksTogether !== true && dot.fuse === undefined;
+    if (!isOwn || share <= 0) return [];
     const attacker = attackerSide(dot, seed, {
       procTotals: built.procTotals,
       assumptions: built.assumptions,

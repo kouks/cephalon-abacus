@@ -33,11 +33,15 @@ const ruleOf = ({ dot }: Pick<OnPulse, 'dot'>, status: string): DotRule | undefi
 const ticksAt = (stack: Pick<OnPulse, 'dot' | 'endsAt'>, status: string, at: number) =>
   (ruleOf(stack, status)?.delay ?? 0) > 0 ? stack.endsAt > at - MOMENT : stack.endsAt > at + MOMENT;
 
-/** The stacks of a status that tick on a pulse at a time: those with a seed that last to it. */
+/**
+ * The stacks of a status that tick on a pulse at a time: those of a status whose stacks tick
+ * together, with a seed, that last to it. Blast's carry a seed too, but go off on their own.
+ */
 const onPulseAt = ({ statuses }: EnemyState, status: string, at: number): readonly OnPulse[] =>
   (statuses.get(status) ?? []).filter((stack): stack is OnPulse => {
     const { dot, endsAt, amount } = stack;
-    return dot !== undefined && amount > 0 && ticksAt({ dot, endsAt }, status, at);
+    if (dot === undefined || amount <= 0) return false;
+    return ruleOf({ dot }, status)?.ticksTogether === true && ticksAt({ dot, endsAt }, status, at);
   });
 
 type Started = { readonly pulsing: Pulsing; readonly next: readonly PulseTick[] };

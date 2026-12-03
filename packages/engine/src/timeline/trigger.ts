@@ -4,6 +4,7 @@ import { afterBreaks } from './breakProcs';
 import type { Broken } from './broken';
 import { bothBroken, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
+import { atTheirMost } from './fuse';
 import type { Fight, PelletHit, Strike } from './pellet';
 import { strikePellet } from './pellet';
 
@@ -31,7 +32,7 @@ type Pulled = {
   readonly ticks: readonly TickTrace[];
 };
 
-type Pulling = Omit<Pulled, 'ticks'> & { readonly pellets: number; readonly broken: Broken };
+type Pulling = Pulled & { readonly pellets: number; readonly broken: Broken };
 
 /** The statuses every pellet meets, unless each meets the procs of those before it (T-50). */
 const seenOf = (state: EnemyState, { strikes }: Shot) =>
@@ -41,7 +42,8 @@ const seenOf = (state: EnemyState, { strikes }: Shot) =>
  * One trigger pull: each strike's pellets one at a time, against what the ones before them left, in
  * order: a direct hit, then its explosion (BIBLE §3, §5). Each meets the procs of those before it,
  * unless `pelletsSeeEarlierProcs` is off: then all of them, explosions too, meet the statuses from
- * before the pull, and their procs go on as they land, for the next pull.
+ * before the pull, and their procs go on as they land, for the next pull. A status's stacks that go
+ * off, as Blast's, go off all at once as soon as a pellet brings them to their most.
  */
 export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled => {
   const { strikes, weight } = shot;
@@ -51,19 +53,21 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
       pelletsOf(strike, weight, fight).reduce<Pulling>((before, share) => {
         const pellet = { index: before.pellets, weight: share };
         const next = strikePellet(before.state, strike, { pellet, fight, seen });
+        const off = atTheirMost(next.state, fight);
         return {
-          state: next.state,
+          state: off.state,
           hits: [...before.hits, ...next.hits],
+          ticks: [...before.ticks, ...off.ticks],
           pellets: before.pellets + 1,
           broken: bothBroken(before.broken, next.broken),
         };
       }, sofar),
-    { state, hits: [], pellets: 0, broken: NOTHING_BROKEN },
+    { state, hits: [], ticks: [], pellets: 0, broken: NOTHING_BROKEN },
   );
   const [first] = strikes;
   const after =
     first === undefined
       ? { state: pulled.state, ticks: [] }
       : afterBreaks(pulled.state, pulled.broken, { built: first.built, fight });
-  return { state: after.state, hits: pulled.hits, ticks: after.ticks };
+  return { state: after.state, hits: pulled.hits, ticks: [...pulled.ticks, ...after.ticks] };
 };
