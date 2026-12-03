@@ -36,7 +36,8 @@ export const ASSUMPTIONS = {
   /**
    * Strips work from armor with its fraction, and what they leave is rounded down once: a level 50
    * Lancer's 553.75 less three Corrosive stacks' 38% is 343.3, so 343. If not, from the whole armor,
-   * 553, which leaves 342. T-50's yellow 291 fits the first alone: the second shows 291.6.
+   * 553, which leaves 342. Confirmed: a level 50 Lancer's Lanka hits at 0 to 9 stacks, with and
+   * without Corrosive Projection, all fit the first, where the second misses 10 of 14 by 2 to 7.
    */
   armorStrippedWithFraction: { default: true, test: 'T-54', bible: '§10' },
   /**
