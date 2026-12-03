@@ -39,7 +39,11 @@ export const procOf = (proc: Proc = {}): Ticking => {
   const loadout = loadoutOf({ attack, modules, assumptions: proc.assumptions ?? {} });
   const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'An attack'));
   const dot = must(built.dots.get(status), `${status} ticks`);
-  const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target: makeTarget() });
+  const attacker = attackerSide(dot, seed, {
+    procTotals: built.procTotals,
+    assumptions: built.assumptions,
+    target: makeTarget(),
+  });
   return { dot, built, seed, share, stacks: [{ share, seed }], attacker, later: [] };
 };
 

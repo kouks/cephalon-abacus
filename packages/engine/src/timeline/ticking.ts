@@ -59,7 +59,11 @@ export const firstTicks = (
     const dot = built.dots.get(status);
     const share = amount * count * chance;
     if (dot === undefined || dot.ticksTogether === true || share <= 0) return [];
-    const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target });
+    const attacker = attackerSide(dot, seed, {
+      procTotals: built.procTotals,
+      assumptions: built.assumptions,
+      target,
+    });
     const stacks = [{ share, seed }];
     const proc = { dot, built, seed, share, stacks, attacker, later: [] };
     return nextTick(
