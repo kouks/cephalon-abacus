@@ -1,3 +1,4 @@
+import type { Assumptions } from '@/assumptions';
 import type { Factor, FactorName } from '@/trace/hitTrace';
 
 /**
@@ -16,8 +17,14 @@ const KEPT: ReadonlySet<FactorName> = new Set([
   'radialFalloff',
 ]);
 
-const isKept = ({ name }: Factor) => KEPT.has(name) || name.startsWith('final.');
+const isKept = ({ name }: Factor, { beamRampInSeeds }: Pick<Assumptions, 'beamRampInSeeds'>) =>
+  (KEPT.has(name) || name.startsWith('final.')) && (beamRampInSeeds || name !== 'ramp');
 
-/** A proc's seed before its crit tier: the product of the hit's factors it keeps. */
-export const seedOf = (factors: readonly Factor[]): number =>
-  factors.filter(isKept).reduce((product, { value }) => product * value, 1);
+/** A proc's seed before its crit tier: the product of the hit's factors it keeps (T-59: a beam's ramp). */
+export const seedOf = (
+  factors: readonly Factor[],
+  assumptions: Pick<Assumptions, 'beamRampInSeeds'>,
+): number =>
+  factors
+    .filter((each) => isKept(each, assumptions))
+    .reduce((product, { value }) => product * value, 1);

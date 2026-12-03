@@ -52,4 +52,23 @@ describe('a beam in a fight (BIBLE §9, ABA-26)', () => {
     const seeds = trace.map(({ dots }) => dots[0]?.seed ?? 0);
     expect((seeds[0] ?? 0) / (seeds.at(-1) ?? 1)).toBeCloseTo(0.3, 9);
   });
+
+  it('gives them a fully ramped seed without beamRampInSeeds (T-59)', () => {
+    const { trace } = simulateBuild({
+      attacks: [
+        attackOf('normal', {
+          trigger: 'held',
+          shotType: 'continuous',
+          beam: BEAM,
+          fireRate: 10,
+          statusChance: 1,
+          damage: { toxin: 100 },
+        }),
+      ],
+      scenario: { duration: 0.85 },
+      assumptions: { beamRampInSeeds: false },
+    });
+    const seeds = trace.map(({ dots }) => dots[0]?.seed ?? 0);
+    expect(seeds[0]).toBeCloseTo(seeds.at(-1) ?? 0, 9);
+  });
 });
