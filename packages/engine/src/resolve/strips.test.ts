@@ -21,14 +21,17 @@ const PROJECTION = strip('STACKING_MULTIPLY', -0.18);
 
 type Options = {
   readonly uncapped?: number;
+  readonly fraction?: number;
   readonly isCappedFirst?: boolean;
+  readonly isFromFraction?: boolean;
   readonly rounding?: Rounding;
 };
 
-const defenceOf = (armor: number, { uncapped, rounding }: Options = {}): Defence => ({
+const defenceOf = (armor: number, { uncapped, fraction, rounding }: Options = {}): Defence => ({
   layer: 'health',
   armor,
   ...(uncapped === undefined ? {} : { uncappedArmor: uncapped }),
+  ...(fraction === undefined ? {} : { armorWithFraction: fraction }),
   ...(rounding === undefined ? {} : { armorRounding: rounding }),
   left: { overguard: 0, shield: 0, health: 1000 },
   rules: new Map(),
@@ -37,11 +40,15 @@ const defenceOf = (armor: number, { uncapped, rounding }: Options = {}): Defence
 const armorAfter = (
   armor: number,
   strips: readonly ReturnType<typeof strip>[],
-  { isCappedFirst = true, ...options }: Options = {},
+  { isCappedFirst = true, isFromFraction = true, ...options }: Options = {},
 ) =>
   armorMet(defenceOf(armor, options), {
     totals: new Map([[STRIPS, totalOf(STRIPS, strips, {})]]),
-    assumptions: { ...DEFAULT_ASSUMPTIONS, armorCappedBeforeStrips: isCappedFirst },
+    assumptions: {
+      ...DEFAULT_ASSUMPTIONS,
+      armorCappedBeforeStrips: isCappedFirst,
+      armorStrippedWithFraction: isFromFraction,
+    },
   }).value;
 
 describe('strips', () => {
@@ -84,6 +91,37 @@ describe('what strips leave', () => {
     expect(armorAfter(728, [PROJECTION], { rounding: 'down' })).toBe(596);
     expect(armorAfter(728, [PROJECTION], { rounding: 'nearest' })).toBe(597);
     expect(armorAfter(728, [PROJECTION])).toBeCloseTo(596.96, 9);
+  });
+});
+
+/** A level 50 Lancer's armor grows to 553.75, which the game keeps as 553 (T-48). */
+describe('armor’s fraction (T-54)', () => {
+  const LANCER = { fraction: 553.75, rounding: 'down' } as const;
+  const CORROSIVE = strip('MULTIPLY', -0.38);
+
+  it('is what strips work from: three Corrosive stacks leave 343, which T-50’s 291 needs', () => {
+    expect(armorAfter(553, [CORROSIVE], LANCER)).toBe(343);
+    expect(armorAfter(553, [PROJECTION], LANCER)).toBe(454);
+  });
+
+  it('is not without armorStrippedWithFraction: they leave 342, and 453', () => {
+    const whole = { ...LANCER, isFromFraction: false };
+    expect(armorAfter(553, [CORROSIVE], whole)).toBe(342);
+    expect(armorAfter(553, [PROJECTION], whole)).toBe(453);
+  });
+
+  it('changes nothing where the fraction makes no whole number more: two stacks leave 376', () => {
+    const twoStacks = strip('MULTIPLY', -0.32);
+    expect(armorAfter(553, [twoStacks], LANCER)).toBe(376);
+    expect(armorAfter(553, [twoStacks], { ...LANCER, isFromFraction: false })).toBe(376);
+  });
+
+  it('changes nothing without strips: the enemy meets its whole armor', () => {
+    const met = armorMet(defenceOf(553, LANCER), {
+      totals: new Map(),
+      assumptions: DEFAULT_ASSUMPTIONS,
+    });
+    expect(met.value).toBe(553);
   });
 });
 

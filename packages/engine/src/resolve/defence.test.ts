@@ -86,6 +86,15 @@ describe('a defence', () => {
     );
   });
 
+  it('carries armor with its fraction, where the game keeps it whole (T-54)', () => {
+    const lancer = { ...statsOf(0, 0), armor: { value: 553, terms: [], fraction: 553.75 } };
+    const defence = defenceOf({ stats: lancer, rules: new Map() });
+    expect([defence.armor, defence.armorWithFraction]).toEqual([553, 553.75]);
+    expect(defenceOf({ stats: statsOf(0, 0, 300), rules: new Map() })).not.toHaveProperty(
+      'armorWithFraction',
+    );
+  });
+
   it('carries how the game keeps armor whole, where it does', () => {
     const stats = statsOf(0, 0, 300);
     expect(defenceOf({ stats, rules: new Map(), armorRounding: 'down' }).armorRounding).toBe(

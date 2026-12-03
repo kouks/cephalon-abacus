@@ -33,6 +33,8 @@ export type EnemyStat = {
   readonly terms: readonly ScalingTerm[];
   /** What it would be above its highest limit, where that limit lowered it: armor over 2,700. */
   readonly uncapped?: number;
+  /** What it is with its fraction, where the game keeps it whole: a level 50 Lancer's 553.75 armor. */
+  readonly fraction?: number;
 };
 
 /** An enemy's stats at its level (BIBLE §10). */
@@ -74,6 +76,12 @@ type Stat = {
   readonly rounding: Rounding | undefined;
 };
 
+/** What a stat would be over its highest limit, and what it is with its fraction, where they differ. */
+const beyond = ({ scaled, limited, value }: Record<'scaled' | 'limited' | 'value', number>) => ({
+  ...(scaled > limited ? { uncapped: scaled } : {}),
+  ...(value === limited ? {} : { fraction: limited }),
+});
+
 const scaleStat = (stat: Stat, levels: { level: number; baseLevel: number }): EnemyStat => {
   const { base, start, steelPath } = stat;
   const terms: ScalingTerm[] = [{ name: 'base', value: base }];
@@ -95,8 +103,7 @@ const scaleStat = (stat: Stat, levels: { level: number; baseLevel: number }): En
   if (steelPath !== 1) terms.push({ name: 'steelPath', value: steelPath });
   if (limited !== scaled) terms.push({ name: 'limit', value: limited });
   if (value !== limited) terms.push({ name: 'whole', value });
-  if (scaled <= limited) return { value, terms };
-  return { value, terms, uncapped: scaled };
+  return { value, terms, ...beyond({ scaled, limited, value }) };
 };
 
 export const scaleEnemy = (enemy: Enemy, met: Met, library: Library): EnemyStats => {

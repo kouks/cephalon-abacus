@@ -25,7 +25,7 @@
       "words": "I agree to leave the 291 vs 292 as open and noted somewhere, maybe future testing will reveal the cause for the discrepancy."
     }
   ],
-  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh plain Lancer at level 50 for each run, a plain Hek at rank 30 with Shotgun Savvy (5) and Toxic Barrage (3), and Frigid Blast (3) for Viral or Shell Shock (3) for Corrosive, at the body from 4 m, two shots, no numbers predicted. The 60/60 mods are the wiki's: +60% of their element and +60% status chance at rank 3. The wiki contradicts itself: its Viral page says multishot hits of one shot don't benefit from each other's Viral procs, its Galvanized Savvy page that they are sequential hits. Every first shot had pellets that met an earlier pellet's proc: Viral run 1's shows white 101s beside a white 201 on a Lancer that had no Viral before it. The runner can't draw one shot's pellets in order, so each case is a pellet at the stacks it met, put on the enemy; the order is the assumption pelletsSeeEarlierProcs. Open: Corrosive run 3's yellow 291 at three stacks, where the engine has 291.59. T-53 shows the armor left is rounded down as the engine has it, so no armor rule explains it; it is left out of the cases until a test finds its cause (Pavel, 2026-11-28).",
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh plain Lancer at level 50 for each run, a plain Hek at rank 30 with Shotgun Savvy (5) and Toxic Barrage (3), and Frigid Blast (3) for Viral or Shell Shock (3) for Corrosive, at the body from 4 m, two shots, no numbers predicted. The 60/60 mods are the wiki's: +60% of their element and +60% status chance at rank 3. The wiki contradicts itself: its Viral page says multishot hits of one shot don't benefit from each other's Viral procs, its Galvanized Savvy page that they are sequential hits. Every first shot had pellets that met an earlier pellet's proc: Viral run 1's shows white 101s beside a white 201 on a Lancer that had no Viral before it. The runner can't draw one shot's pellets in order, so each case is a pellet at the stacks it met, put on the enemy; the order is the assumption pelletsSeeEarlierProcs. Corrosive run 3's yellow 291 at three stacks fits once strips work from armor with its fraction: 553.75 less 38% leaves 343 (armorStrippedWithFraction, T-54), where the whole 553 leaves 342 and shows 291.59. It was left out of the cases until then, and T-54 settles which rule the game has.",
   "modules": [
     {
       "id": "frigid-blast",
@@ -636,7 +636,8 @@
       },
       "observed": {
         "hits": {
-          "white": 146
+          "white": 146,
+          "yellow": 291
         }
       }
     },

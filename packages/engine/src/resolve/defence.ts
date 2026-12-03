@@ -1,7 +1,7 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { DamageTypeRule, Layer } from '@abacus/data/schema/damageTypeRule';
 
-import type { EnemyStats } from '@/enemy/scaleEnemy';
+import type { EnemyStat, EnemyStats } from '@/enemy/scaleEnemy';
 import type { Rounding } from '@/enemy/whole';
 
 import type { LayersLeft } from './applyHit';
@@ -15,6 +15,8 @@ export type Defence = {
   readonly uncappedArmor?: number;
   /** How the game keeps armor whole once strips have lowered it (T-48). Absent: with its fraction. */
   readonly armorRounding?: Rounding;
+  /** Armor with its fraction, where the game keeps it whole: what strips work from (T-54). */
+  readonly armorWithFraction?: number;
   /** What the enemy has left of each layer. Those before the layer the hit meets are gone. */
   readonly left: LayersLeft;
   /** What each type does to each layer, from damageTypes.json. */
@@ -64,9 +66,10 @@ const ORDER: readonly Layer[] = ['overguard', 'shield', 'health'];
 export const layerLeft = (left: LayersLeft): Layer =>
   ORDER.find((entry) => entry !== 'health' && left[entry] > 0) ?? 'health';
 
-/** What armor would be over the cap, and how the game keeps it whole, where either applies. */
-const armorExtras = (uncapped: number | undefined, armorRounding: Rounding | undefined) => ({
-  ...(uncapped === undefined ? {} : { uncappedArmor: uncapped }),
+/** What armor would be over the cap, with its fraction, and how the game keeps it whole, where any applies. */
+const armorExtras = (armor: EnemyStat | undefined, armorRounding: Rounding | undefined) => ({
+  ...(armor?.uncapped === undefined ? {} : { uncappedArmor: armor.uncapped }),
+  ...(armor?.fraction === undefined ? {} : { armorWithFraction: armor.fraction }),
   ...(armorRounding === undefined ? {} : { armorRounding }),
 });
 
@@ -80,6 +83,6 @@ export const defenceOf = ({ layer, left = {}, stats, rules, armorRounding }: Met
     armor: stats?.armor.value ?? 0,
     left: { ...full, ...gone },
     rules,
-    ...armorExtras(stats?.armor.uncapped, armorRounding),
+    ...armorExtras(stats?.armor, armorRounding),
   };
 };

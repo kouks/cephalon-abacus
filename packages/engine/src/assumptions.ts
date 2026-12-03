@@ -34,6 +34,13 @@ export const ASSUMPTIONS = {
    */
   armorCappedBeforeStrips: { default: true, test: 'T-6', bible: '§10' },
   /**
+   * Strips work from armor with its fraction, and what they leave is rounded down once: a level 50
+   * Lancer's 553.75 less three Corrosive stacks' 38% is 343.3, so 343. If not, from the whole armor,
+   * 553, which leaves 342. Confirmed: a level 50 Lancer's Lanka hits at 0 to 9 stacks, with and
+   * without Corrosive Projection, all fit the first, where the second misses 10 of 14 by 2 to 7.
+   */
+  armorStrippedWithFraction: { default: true, test: 'T-54', bible: '§10' },
+  /**
    * Tau's vulnerability multiplies the status chance a hit brings (the wiki's Tau page): 30% with
    * three stacks is 30% × 1.3. If not, it adds points: 30% + 30%.
    */
@@ -82,6 +89,7 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   falloffHeadsForZero: ASSUMPTIONS.falloffHeadsForZero.default,
   breakShownInOwnTerms: ASSUMPTIONS.breakShownInOwnTerms.default,
   armorCappedBeforeStrips: ASSUMPTIONS.armorCappedBeforeStrips.default,
+  armorStrippedWithFraction: ASSUMPTIONS.armorStrippedWithFraction.default,
   tauChanceMultiplied: ASSUMPTIONS.tauChanceMultiplied.default,
   dotsTakeComponentBonuses: ASSUMPTIONS.dotsTakeComponentBonuses.default,
   immediateDotsTickToTheEnd: ASSUMPTIONS.immediateDotsTickToTheEnd.default,

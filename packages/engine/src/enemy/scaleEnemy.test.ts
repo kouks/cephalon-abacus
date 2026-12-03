@@ -101,7 +101,10 @@ it('rounds armor down where the game keeps it whole that way (T-48)', () => {
   const { armor } = scaleEnemy(found, { level: 12, steelPath: false }, library);
   expect(armor.value).toBe(331);
   expect(armor.terms.at(-1)).toEqual({ name: 'whole', value: 331 });
-  expect(scale({ baseArmor: 150 }, { level: 12 }).armor.value).toBeCloseTo(331.5, 4);
+  expect(armor.fraction).toBeCloseTo(331.5, 4);
+  const kept = scale({ baseArmor: 150 }, { level: 12 }).armor;
+  expect(kept.value).toBeCloseTo(331.5, 4);
+  expect(kept).not.toHaveProperty('fraction');
 });
 
 describe('on the Steel Path, an enemy', () => {
