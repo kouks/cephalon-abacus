@@ -26,12 +26,16 @@ export const dealtOnLayers = (
   defence: Defence,
 ): readonly TierDealt[] => {
   const byLayer = new Map<Layer, HitResult>(
-    LAYERS.map((layer) => [layer, resolveHit(built, { ...at, defence: { ...defence, layer } })]),
+    LAYERS.map((layer) => [
+      layer,
+      resolveHit(built, { ...at, defence: { ...defence, layer, gated: false } }),
+    ]),
   );
   const tierOf = (layer: Layer, index: number) =>
     must(byLayer.get(layer)?.tiers[index], 'Every layer has the same tiers').perType;
   const isWeakPoint = at.part.bodyParts.includes('weakPoint');
   const isShownInOwnTerms = built.assumptions.breakShownInOwnTerms;
+  const isGated = defence.gated === true;
   const { tiers } = must(byLayer.get('health'), 'Health is a layer');
   return tiers.map(({ tier, chance }, index) => ({
     tier,
@@ -43,7 +47,7 @@ export const dealtOnLayers = (
         shield: tierOf('shield', index),
         health: tierOf('health', index),
       },
-      { isWeakPoint, isShownInOwnTerms },
+      { isWeakPoint, isShownInOwnTerms, isGated },
     ),
   }));
 };

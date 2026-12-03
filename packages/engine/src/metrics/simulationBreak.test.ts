@@ -42,6 +42,21 @@ describe('a break with Magnetic stacks on, in a fight (BIBLE §8, T-49)', () => 
     expect(ticks[1]?.factors.slice(0, 2).map(({ value }) => value)).toEqual([61, 0.5]);
   });
 
+  it('ticks first in the shield gate’s window, 5% of it on health, then in full (T-49)', () => {
+    const { ticks } = fightWith(3);
+    const gates = ticks.slice(1, 3).map(({ t, factors }) => [t, factors.at(-1)?.value]);
+    expect(gates).toEqual([
+      [0, 0.05],
+      [1, 1],
+    ]);
+  });
+
+  it('starts in the window if the scenario says the shields just broke', () => {
+    const { trace } = fightWith(0, { enemy: { left: {}, broken: ['shield'] } });
+    const [first] = trace;
+    expect([first?.t, first?.layer, first?.factors.at(-1)?.value]).toEqual([0, 'health', 0.05]);
+  });
+
   it('gives nothing without Magnetic stacks', () => {
     expect(fightWith(0).ticks).toEqual([]);
   });

@@ -1,0 +1,52 @@
+import type { BuiltAttack } from '@/build/buildAttack';
+import type { ModdedStat } from '@/build/stats/moddedStat';
+import type { Factor } from '@/trace/hitTrace';
+
+import type { HitCrit } from './crit/hitCrit';
+import { amplifierFactor } from './factors/amplifierFactor';
+import { bodyPartFactor } from './factors/bodyPartFactor';
+import { factionFactor, finalFactors } from './factors/bonusFactors';
+import { effectsOf, factor } from './factors/factor';
+import { falloffFactor } from './factors/falloffFactor';
+import { landingFactor } from './factors/landingFactor';
+import type { Met } from './factors/layerFactors';
+import { layerFactors } from './factors/layerFactors';
+import { radialFalloffFactor } from './factors/radialFalloffFactor';
+import { rangeFactor } from './factors/rangeFactor';
+import { damageFactors, vulnerabilityFactors } from './factors/typeFactors';
+import type { Target, TargetPart } from './target';
+
+/** Where a hit lands: on what part of what target, from how far, and how far off. */
+export type Landing = {
+  readonly target: Target;
+  readonly part: TargetPart;
+  /** Metres to the target. */
+  readonly distance: number;
+  /** How far the shot goes that sets this attack off. Absent: the attack is the shot. */
+  readonly reach?: ModdedStat | undefined;
+  /** Metres from the target that the shot lands. Absent: it hits. */
+  readonly missBy?: number | undefined;
+};
+
+const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
+  factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals]));
+
+/** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
+export const chainOf = (
+  built: BuiltAttack,
+  { target, part, distance, reach = built.stats.range, missBy = 0 }: Landing,
+  { crit, met }: { readonly crit: HitCrit; readonly met: Met | undefined },
+): readonly Factor[] => [
+  ...damageFactors(built.composition),
+  factionFactor(built.totals, target),
+  ...finalFactors(built.totals),
+  critFactor(crit),
+  bodyPartFactor(built.totals, part),
+  rangeFactor(reach, distance),
+  falloffFactor(built, distance),
+  landingFactor(built, missBy),
+  radialFalloffFactor(built, missBy),
+  ...vulnerabilityFactors(built.composition.types.keys(), target),
+  ...layerFactors(built.composition.types.keys(), met),
+  amplifierFactor(built.totals, met),
+];

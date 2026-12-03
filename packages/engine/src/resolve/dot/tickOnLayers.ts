@@ -5,6 +5,7 @@ import type { DotRule } from '@/build/dotRules';
 import type { Applied, LayeredHit } from '@/resolve/applyHit';
 import { applyHit } from '@/resolve/applyHit';
 import type { Defence } from '@/resolve/defence';
+import { gateFactors } from '@/resolve/factors/gateFactors';
 import { armorMet } from '@/resolve/strips';
 import type { Target } from '@/resolve/target';
 import type { Factor } from '@/trace/hitTrace';
@@ -30,8 +31,8 @@ export type TickOnLayers = {
 /**
  * A tick on the enemy as it is (BIBLE §8): the attacker's side, then the enemy's on each layer, on the
  * first layer it has left that the tick's type damages. It wears its layers down as a hit does, on no
- * weak point: what is left of one that breaks shields goes on at 5% (T-52), or all of it if
- * `tickBreakGated` is off.
+ * weak point: what is left of one that breaks shields goes on at 5% (T-52), and in the gate's window
+ * 5% of it reaches health (T-49), or all of it if `tickBreakGated` is off.
  */
 export const tickOnLayers = (
   dot: DotRule,
@@ -52,12 +53,22 @@ export const tickOnLayers = (
     health: hitOf('health'),
   };
   const { breakShownInOwnTerms, tickBreakGated } = built.assumptions;
-  const options = { isWeakPoint: !tickBreakGated, isShownInOwnTerms: breakShownInOwnTerms };
+  const isGated = defence.gated === true;
+  const options = {
+    isWeakPoint: !tickBreakGated,
+    isShownInOwnTerms: breakShownInOwnTerms,
+    isGated,
+  };
   const layer = tickLayer(dot, defence);
+  const gate = gateFactors(
+    [dot.dealsAs],
+    { defence, armor: armorMet(defence, built) },
+    !tickBreakGated,
+  );
   return {
     layer,
-    factors: [...attacker, ...sides[layer]],
-    damage: damageOn(layer),
+    factors: [...attacker, ...sides[layer], ...gate],
+    damage: damageOn(layer) * product(gate),
     applied: applyHit(defence.left, layered, options),
   };
 };

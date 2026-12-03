@@ -11,6 +11,7 @@ import type { HitTrace } from '@/trace/hitTrace';
 
 import type { AttackMetrics, Headline } from './attackMetrics';
 import { attackMetrics } from './attackMetrics';
+import { breakingOf } from './breakResults';
 import { checkLanding, checkLayer, checkMetrics, checkRange } from './checkMetrics';
 import { enemyOf } from './enemyOf';
 import { enemyDots } from './enemyDots';
@@ -55,7 +56,11 @@ export const buildMetrics = (
   const { target, stats, defence } = enemyOf(enemy, library);
   const onEnemy = enemyStatuses(enemy, library, defence);
   const { dots, warnings } = enemyDots(enemy, library, defence);
-  const fight = { target, defence, aim, distance, taken: onEnemy.taken, dots };
+  const breaking = breakingOf(scenario, library, { target, defence, stats });
+  const fight = {
+    ...{ target, defence, aim, distance, taken: onEnemy.taken, dots },
+    ...(breaking === undefined ? {} : { breaking }),
+  };
   const byAttack = firingModes(loadout.weapon).map((attack) =>
     attackMetrics(loadout, attack, fight),
   );

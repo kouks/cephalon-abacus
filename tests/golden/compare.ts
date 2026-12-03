@@ -1,10 +1,12 @@
 import { must } from '@abacus/data/assert';
 import { DAMAGE_TYPES } from '@abacus/data/schema/damageType';
-import { COLOURS } from '@abacus/data/schema/goldenFixture';
-import type { Colour, Observed, Tolerance } from '@abacus/data/schema/goldenFixture';
+import type { Observed, Tolerance } from '@abacus/data/schema/goldenFixture';
+import type { Colour } from '@abacus/data/schema/goldenObserved';
+import { COLOURS } from '@abacus/data/schema/goldenObserved';
 import type { AttackMetrics } from '@abacus/engine';
 
 import type { Comparison } from './comparison';
+import { compareBreaks } from './breaks';
 import { comparePulses } from './pulses';
 import { compareDepleted } from './depleted';
 import { compareLayered } from './layered';
@@ -119,5 +121,6 @@ export const compare = (
     ...compareLayered(observed, run, tolerance),
     ...compareTicks(observed, () => hitOf(attack, observed.hitsOf), tolerance.hits ?? 0),
     ...comparePulses(observed, run, tolerance),
+    ...compareBreaks(observed, attack, tolerance.hits ?? 0),
   ];
 };

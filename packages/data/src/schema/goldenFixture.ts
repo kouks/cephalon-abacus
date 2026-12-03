@@ -3,6 +3,13 @@ import { z } from 'zod';
 import { damageTypeSchema } from './damageType';
 import { layerSchema } from './damageTypeRule';
 import { enemySchema } from './enemy';
+import {
+  breakSchema,
+  colourSchema,
+  pulseLayeredSchema,
+  pulseSchema,
+  tickSchema,
+} from './goldenObserved';
 import { moduleSchema } from './module';
 import {
   gameVersionSchema,
@@ -16,11 +23,6 @@ import {
 import { scenarioSchema } from './scenario';
 import { weaponSchema } from './weapon';
 
-/** The colours of damage numbers, by crit tier. */
-export const COLOURS = ['white', 'yellow', 'orange', 'red'] as const;
-
-const colourSchema = z.enum(COLOURS);
-
 /** The hits that a layer took until it was gone. */
 const depletedSchema = object({
   layer: layerSchema,
@@ -33,33 +35,6 @@ const depletedSchema = object({
 const layeredSchema = object({
   before: z.partialRecord(colourSchema, positiveInt).readonly().exactOptional(),
   colour: colourSchema,
-  shown: z
-    .partialRecord(layerSchema, nonNegative)
-    .readonly()
-    .refine((shown) => Object.keys(shown).length > 0, 'Expected a number on some layer'),
-});
-
-/** A DoT tick's number, the colour of the hit whose proc it is, and how many it dealt (BIBLE §8). */
-const tickSchema = object({
-  status: slugSchema,
-  of: colourSchema,
-  shown: nonNegative,
-  count: positiveInt.exactOptional(),
-});
-
-/**
- * The number a pulse of the DoT stacks on the enemy showed, of a status whose stacks tick together
- * (BIBLE §8, T-51), on the layer it met.
- */
-const pulseSchema = object({ status: slugSchema, shown: nonNegative });
-
-/** What a pulse showed on each layer, after other hits and pulses of the same case. */
-const pulseLayeredSchema = object({
-  before: object({
-    hits: z.partialRecord(colourSchema, positiveInt).readonly().exactOptional(),
-    pulses: positiveInt.exactOptional(),
-  }).exactOptional(),
-  status: slugSchema,
   shown: z
     .partialRecord(layerSchema, nonNegative)
     .readonly()
@@ -92,6 +67,8 @@ const observedSchema = object({
   /** The pulses of the DoT stacks the case puts on the enemy (`enemy.dots`). */
   pulses: list(pulseSchema).exactOptional(),
   pulsesLayered: z.array(pulseLayeredSchema).min(1).readonly().exactOptional(),
+  /** What the layers the case says just broke gave (`enemy.broken`). */
+  breaks: list(breakSchema).exactOptional(),
 })
   .refine((observed) => Object.keys(observed).length > 0, 'Expected something observed')
   .refine(({ hits, hitsOf }) => hitsOf === undefined || hits !== undefined, 'hitsOf needs hits');
@@ -129,12 +106,8 @@ export const goldenFixtureSchema = object({
     .readonly(),
 });
 
-export type Colour = z.infer<typeof colourSchema>;
 export type Depleted = z.infer<typeof depletedSchema>;
 export type Layered = z.infer<typeof layeredSchema>;
-export type Tick = z.infer<typeof tickSchema>;
-export type Pulse = z.infer<typeof pulseSchema>;
-export type PulseLayered = z.infer<typeof pulseLayeredSchema>;
 export type Observed = z.infer<typeof observedSchema>;
 export type Tolerance = z.infer<typeof toleranceSchema>;
 export type GoldenFixture = z.infer<typeof goldenFixtureSchema>;

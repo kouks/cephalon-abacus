@@ -72,6 +72,18 @@ describe('a defence', () => {
     expect([met.layer, met.left]).toEqual(['health', { overguard: 0, shield: 0, health: 100 }]);
   });
 
+  it('has none of each layer that broke, and the shield gate open if shields did (T-49)', () => {
+    const shields = defenceOf({ broken: ['overguard', 'shield'], stats, rules });
+    expect([shields.layer, shields.left, shields.gated]).toEqual([
+      'health',
+      { overguard: 0, shield: 0, health: 100 },
+      true,
+    ]);
+    const overguard = defenceOf({ broken: ['overguard'], left: { shield: 40 }, stats, rules });
+    expect([overguard.layer, overguard.left.shield]).toEqual(['shield', 40]);
+    expect(overguard).not.toHaveProperty('gated');
+  });
+
   it('meets the first layer the enemy has left, if the scenario says what that is', () => {
     const met = defenceOf({ left: { overguard: 0, shield: 20 }, stats, rules });
     expect([met.layer, met.left]).toEqual(['shield', { overguard: 0, shield: 20, health: 100 }]);

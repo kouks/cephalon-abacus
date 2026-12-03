@@ -8,6 +8,11 @@ export const LAYERS = ['overguard', 'shield', 'health'] as const;
 
 export const layerSchema = z.enum(LAYERS);
 
+/** The layers that can break, and stop a hit when they do. Health doesn't break: the enemy dies. */
+export const breakableSchema = z.enum(['overguard', 'shield']);
+
+export type Breakable = z.infer<typeof breakableSchema>;
+
 const pairSchema = z
   .tuple([damageTypeSchema, damageTypeSchema])
   .refine(([first, second]) => first !== second, 'Expected two different types')

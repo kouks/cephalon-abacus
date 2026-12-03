@@ -1,5 +1,5 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
-import type { DamageTypeRule, Layer } from '@abacus/data/schema/damageTypeRule';
+import type { Breakable, DamageTypeRule, Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { EnemyStat, EnemyStats } from '@/enemy/scaleEnemy';
 import type { Rounding } from '@/enemy/whole';
@@ -19,6 +19,11 @@ export type Defence = {
   readonly armorWithFraction?: number;
   /** What the enemy has left of each layer. Those before the layer the hit meets are gone. */
   readonly left: LayersLeft;
+  /**
+   * The shields broke under 0.1 s ago, so the shield gate's window is open: a hit meets them though
+   * none is left, and 5% of what is not on a weak point reaches health (BIBLE §10, T-49).
+   */
+  readonly gated?: boolean;
   /** What each type does to each layer, from damageTypes.json. */
   readonly rules: ReadonlyMap<DamageType, DamageTypeRule>;
 };
@@ -47,6 +52,8 @@ type Met = {
   readonly layer?: Layer | undefined;
   /** What the scenario says the enemy has left. Absent: all of it. */
   readonly left?: Partial<LayersLeft> | undefined;
+  /** The layers that broke at this moment: none is left, and broken shields' gate is open. */
+  readonly broken?: readonly Breakable[] | undefined;
   readonly stats: EnemyStats | undefined;
   readonly rules: Defence['rules'];
   /** How the game keeps armor whole, from scaling.json. */
@@ -73,16 +80,24 @@ const armorExtras = (armor: EnemyStat | undefined, armorRounding: Rounding | und
   ...(armorRounding === undefined ? {} : { armorRounding }),
 });
 
-export const defenceOf = ({ layer, left = {}, stats, rules, armorRounding }: Met): Defence => {
-  const full = { ...fullOf(stats), ...left };
+/** None of each of these layers. */
+const noneOf = (layers: readonly Layer[]) => Object.fromEntries(layers.map((layer) => [layer, 0]));
+
+/** The shield gate's window, open if the shields just broke (T-49). */
+const windowOf = (broken: readonly Breakable[]) =>
+  broken.includes('shield') ? { gated: true } : {};
+
+export const defenceOf = (from: Met): Defence => {
+  const { layer, left = {}, stats, rules, armorRounding, broken = [] } = from;
+  const full = { ...fullOf(stats), ...left, ...noneOf(broken) };
   const met = layer ?? layerLeft(full);
   const before = ORDER.slice(0, ORDER.indexOf(met));
-  const gone = Object.fromEntries(before.map((entry) => [entry, 0]));
   return {
     layer: met,
     armor: stats?.armor.value ?? 0,
-    left: { ...full, ...gone },
+    left: { ...full, ...noneOf(before) },
     rules,
     ...armorExtras(stats?.armor, armorRounding),
+    ...windowOf(broken),
   };
 };

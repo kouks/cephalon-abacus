@@ -135,6 +135,7 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
       'armor',
       'amplifier',
       'reduction',
+      'gate',
     ]);
     expect(tick.factors.reduce((product, { value }) => product * value, 1)).toBeCloseTo(BLEED, 5);
   });

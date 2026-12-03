@@ -4,6 +4,7 @@ import type { Status, StatusEffect } from '@abacus/data/schema/status';
 import type { LayersLeft } from '@/resolve/applyHit';
 import type { Taken } from '@/resolve/taken';
 
+import type { Gate } from './gate';
 import type { Statuses } from './statuses';
 import { NO_STATUSES, stacksAt } from './statuses';
 
@@ -15,6 +16,8 @@ export type EnemyState = {
   readonly at: number;
   readonly left: LayersLeft;
   readonly statuses: Statuses;
+  /** The shield gate's window, once shields broke (BIBLE §10). Absent: shut. */
+  readonly gate?: Gate;
 };
 
 /** The enemy as the scenario has it, with no statuses yet. */

@@ -19,6 +19,9 @@ type Layers = {
   readonly damage?: Readonly<Record<string, number>>;
   /** DoT stacks the rifle's hits left on the enemy. */
   readonly dots?: readonly DotStack[];
+  /** The statuses on the enemy, and the layers that just broke. */
+  readonly statuses?: Readonly<Record<string, number>>;
+  readonly broken?: Scenario['enemy']['broken'];
 };
 
 /** A made-up fixture: the test rifle on a level 1 enemy with these layers, which grow no further. */
@@ -56,11 +59,12 @@ export const runOn = (layers: Layers | 'dummy'): Run => {
   if (layers === 'dummy') {
     return runOf(fixtureOf({}), { ...SCENARIO, enemy: { ...SCENARIO.enemy, id: 'neutral-dummy' } });
   }
-  const { dots } = layers;
-  return runOf(fixtureOf(layers), {
-    ...SCENARIO,
-    enemy: { ...SCENARIO.enemy, ...(dots === undefined ? {} : { dots }) },
-  });
+  const { dots, statuses, broken } = layers;
+  const stated = { dots, statuses, broken };
+  const enemy = Object.fromEntries(
+    Object.entries(stated).filter(([, value]) => value !== undefined),
+  );
+  return runOf(fixtureOf(layers), { ...SCENARIO, enemy: { ...SCENARIO.enemy, ...enemy } });
 };
 
 export type { Depleted, Layered };

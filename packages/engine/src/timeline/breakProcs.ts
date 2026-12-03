@@ -1,4 +1,3 @@
-import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { OnBreak } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
@@ -15,17 +14,20 @@ import type { Factor, TickTrace } from '@/trace/hitTrace';
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
 import type { Broken } from './broken';
+import { leftAfter } from './broken';
 import type { Fight } from './pellet';
-import { leftAfter } from './pellet';
 import { addStack, stacksAt } from './statuses';
 import { statusRuleOf } from './statusRules';
 
 type Breaking = { readonly built: BuiltAttack; readonly fight: Fight };
 
-type Break = {
+/** One layer's break, and what a status on the enemy gives for it. */
+export type Break = {
+  /** The status whose stacks give it: Magnetic's, `disrupt`. */
+  readonly status: string;
   readonly onBreak: OnBreak;
   readonly dot: DotRule;
-  readonly layer: Layer;
+  readonly layer: keyof Broken;
   readonly share: number;
   readonly stacks: number;
 };
@@ -50,7 +52,7 @@ const hitFactors = ({ onBreak, dot, layer, stacks }: Break, { built, fight }: Br
  * tick (T-55). So the seed is the hit itself; with statusDamageOnTheOne, which puts status damage on
  * the +1, the hit + 1 ÷ status damage − 1. And 1 less without a +1 of its own (breakProcHasOne).
  */
-const seedOf = (hit: number, { built }: Breaking) => {
+export const procSeedOf = (hit: number, { built }: Breaking) => {
   const { breakProcHasOne, statusDamageOnTheOne } = built.assumptions;
   const own = breakProcHasOne ? 0 : 1;
   if (!statusDamageOnTheOne) return hit - own;
@@ -60,18 +62,30 @@ const seedOf = (hit: number, { built }: Breaking) => {
 
 type Landed = { readonly state: EnemyState; readonly ticks: readonly TickTrace[] };
 
+/**
+ * The hit a break gives on the enemy as it is, and its seed: in full on the layer it meets, never at
+ * the shield gate, as T-49's 266 on health beside a tick of 558 + 11 shows.
+ */
+export const breakHitOf = (state: EnemyState, broke: Break, { built, fight }: Breaking) => {
+  const factors: Factor[] = hitFactors(broke, { built, fight });
+  const seed = factors.reduce((product, { value }) => product * value, 1);
+  const { left } = state;
+  const defence = { ...fight.defence, left, layer: layerLeft(left), gated: false };
+  const taken = withTaken(built, takenFrom(state, fight.library));
+  return {
+    seed,
+    hit: tickOnLayers(broke.dot, factors, { built: taken, target: fight.target, defence }),
+  };
+};
+
 /** One break's hit on the enemy as it is, and its proc's stack, whose seed the hit is. */
 const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed => {
   const { built, fight } = breaking;
-  const factors: Factor[] = hitFactors(broke, breaking);
-  const seed = factors.reduce((product, { value }) => product * value, 1);
-  const defence = { ...fight.defence, left: state.left, layer: layerLeft(state.left) };
-  const taken = withTaken(built, takenFrom(state, fight.library));
-  const hit = tickOnLayers(broke.dot, factors, { built: taken, target: fight.target, defence });
+  const { seed, hit } = breakHitOf(state, broke, breaking);
   const { share, dot, onBreak } = broke;
   const duration = dot.duration * built.stats.statusDuration.value;
   const added = { status: onBreak.proc, at: state.at, amount: share, duration };
-  const stack = { ...added, dot: { seed: seedOf(seed, breaking), built, since: state.at } };
+  const stack = { ...added, dot: { seed: procSeedOf(seed, breaking), built, since: state.at } };
   const rule = statusRuleOf(onBreak.proc, fight.library, fight.enemy);
   const { layer, damage } = hit;
   const tick: TickTrace = {
@@ -92,7 +106,7 @@ const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed 
 };
 
 /** The breaks the statuses on the enemy give, with as many of their stacks as it has now. */
-const breaksOf = (
+export const breaksOf = (
   state: EnemyState,
   broken: Broken,
   { built, fight }: Breaking,
@@ -104,7 +118,7 @@ const breaksOf = (
     if (onBreak === undefined || dot === undefined || stacks <= 0) return [];
     return onBreak.layers
       .filter((layer): layer is keyof Broken => layer !== 'health' && broken[layer] > 0)
-      .map((layer) => ({ onBreak, dot, layer, share: broken[layer], stacks }));
+      .map((layer) => ({ status, onBreak, dot, layer, share: broken[layer], stacks }));
   });
 
 /**

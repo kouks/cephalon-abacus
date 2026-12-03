@@ -23,6 +23,11 @@ type Options = {
   readonly isWeakPoint: boolean;
   /** The assumption `breakShownInOwnTerms` (T-47). */
   readonly isShownInOwnTerms: boolean;
+  /**
+   * The shields broke under 0.1 s ago: the hit meets them though none is left, so what of it is
+   * not on a weak point reaches health at 5% (BIBLE §10, T-49).
+   */
+  readonly isGated: boolean;
 };
 
 type Context = { readonly hit: LayeredHit; readonly options: Options };
@@ -69,6 +74,10 @@ const throughBreaksOf = (layer: Layer, carry: Carry, hit: LayeredHit) => {
   return byLayer;
 };
 
+/** A layer that is gone is skipped, but for shields in the gate's window. Health is always met. */
+const isMet = (layer: Layer, left: number, { isGated }: Options) =>
+  layer === 'health' || left > 0 || (layer === 'shield' && isGated);
+
 /**
  * One hit on an enemy's layers, in order: Overguard, shields, health (BIBLE §10). A layer that is gone
  * is skipped; a hit that breaks one goes on with what is left of it.
@@ -78,12 +87,13 @@ export const applyHit = (left: LayersLeft, hit: LayeredHit, options: Options): A
   const remaining: Record<Layer, number> = { ...left };
   const steps: Step[] = [];
   for (const layer of LAYERS) {
-    if (layer !== 'health' && remaining[layer] <= 0) continue;
+    if (!isMet(layer, remaining[layer], options)) continue;
     const throughBreaks = throughBreaksOf(layer, carry, hit);
     const met = meet(layer, carry, { hit, options, left: remaining[layer] });
     remaining[layer] -= met.applied;
     const { total: damage, applied, wentOn } = met;
-    steps.push({ layer, damage, applied, wentOn, throughBreaks });
+    const isGated = layer === 'shield' && options.isGated;
+    steps.push({ layer, damage, applied, wentOn, throughBreaks, isGated });
     carry = met.next;
   }
   return { dealt: dealtOf(steps, options.isShownInOwnTerms), left: remaining };

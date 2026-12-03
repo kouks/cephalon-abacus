@@ -10,8 +10,9 @@ import { findTarget } from '@/resolve/target';
 export const enemyOf = (enemy: Scenario['enemy'], library: Library) => {
   const target = findTarget(enemy.id, library);
   const stats = enemyStats(enemy, library);
-  const { layer, left } = enemy;
+  const { layer, left, broken } = enemy;
   const armorRounding = roundingOf('armor', library);
-  const defence = defenceOf({ layer, left, stats, rules: library.damageTypes, armorRounding });
+  const rules = library.damageTypes;
+  const defence = defenceOf({ layer, left, broken, stats, rules, armorRounding });
   return { target, stats, defence };
 };

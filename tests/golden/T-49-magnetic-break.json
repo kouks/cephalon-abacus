@@ -1,0 +1,1082 @@
+{
+  "id": "T-49",
+  "question": "What does breaking a Crewman's shields with Magnetic on give: the hit with the Electricity icon, its proc's ticks, and the first tick, which lands in the shield gate's window?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-11-28",
+      "words": "| Part | Run | Magnetic before the shot | Magnetic after it | That shot's numbers, colours, on what | The Electricity numbers after, in order, and which came together | How many | | 1 | 1 | 3 | 4 | 554 shield white x3, 609 shield white x2, 1155 shield yellow x1, 12 health white x5, 4 health yellow x1 | 558 shield white + 11 health white + 266 health white, 5x 214 health white | 6 ticks, first one split | | 1 | 2 | 3 | 4 | 554 shield white x2, 583 shield white x4, 1161 shield yellow x1, 12 health white x2, 2 health yellow x1 | 558 shield white + 11 health white + 266 health white, 5x 214 health white | same | | 1 | 3 | 1 | 3 | 466 shield white x2, 525 shield white x2, 1031 shield yellow x1, 1050 shield yellow x2, 9 health yellow x1 | 382 shield white + 8 health white + 200 health white, 5x 161 health white | same | | 2 | 1 | 2 | 3 | 525 shield white x2, 572 shield white x1, 583 shield white x1, 1030 shield yellow x1, 1166 shield yellow x1, 4 health white x1 | 1374 shield white + 29 health white + 380 health white, 5x 578 health white | same | | 2 | 2 | 2 | 3 | 525 shield white x3, 554 shield white x2, 581 shield white x1, 1108 shield yellow x1, 12 health white x2, 1 health white x1, 23 health yellow x1 | 1374 shield white + 29 health white + 380 health white, 5x 578 health white | same | | 3 | 1 | 3 | 4 | 749 shield white x1, 792 shield white x5, 1585 shield yellow x1, 15 health white x4, 4 health white x1, 30 health yellow x1 | 942 shield white + 18 health white + 346 health white, 5x 361 health white | same | | 3 | 2 | 2 | 3 | 720 shield white x1, 734 shield white x1, 758 shield white x4, 1365 shield yellow x1, 15 health white x1, 10 health white x1 | 645 shield white + 14 health white + 260 health white, 5x 271 health white | same | | 4 | 1 | 4 | 6 | 641 shield white x1, 700 shield white x2, 730 shield white x1, 758 shield white x3, 9 health white x1 | 991 shield white + 16 health white + 400 health white, 11x 321 health white | 12 ticks, first one split | | 4 | 2 | 2 | 4 | 525 shield white x1, 583 shield white x1, 609 shield white x4, 636 shield white x1, 12 health white x4, 2 health white x1 | 558 shield white + 11 health white + 266 health white, 11x 214 health white | same |"
+    },
+    {
+      "on": "2026-11-28",
+      "words": "electricity icon is shown on the larger health white that is part of the first tick. and yeah \"first one split\" means those 3 numbers are the first tick. I did follow your instructions exactly. Part 4 run 1 is 321, not 312 sorry, typo."
+    },
+    {
+      "on": "2026-11-28",
+      "words": "| Part | Run | Magnetic stacks after the shot | The number with the Electricity icon | The number that repeats | How many times | First tick, shield + health (if caught) | | 5 | 1 | 3 | 272 white | 218 | 5 | 519+11 | | 5 | 2 | 6 | 544 white | 436 | 5 | 1346+22 | | 6 | 1 | 2 | 134 white | 108 | 5 | 231+5 | | 6 | 2 | 3 | 200 white | 161 | 5 | 382+8 | | 7 | 1 | 3 | 200 white | 191 | 5 | 453+10 | | 7 | 2 | 6 | 400 white | 381 | 5 | 1176+19 | | 8 | 1 | 5 | 334 white | 268 | 5 | 764+13 | | 8 | 2 | 3 | 200 white | 161 | 5 | 382+8 |"
+    },
+    {
+      "on": "2026-11-28",
+      "words": "I re-checked the recording and the correct number at part 6 run 2 is 382+8, typo again. Otherwise the conditions match what you stated."
+    }
+  ],
+  "notes": "Asked for in two rounds in the Simulacrum, AI paused, Steel Path off, a fresh Corpus Crewman for each run at level 100 (150 in part 5), a plain Hek at rank 30 with Shotgun Savvy (5), Frigid Blast (3) and Shell Shock (3), whose Cold and Electricity make Magnetic, and the part's mod: Shotgun Elementalist (5), Cleanse Corpus (5), Lingering Torment (5), Point Blank (5), Charged Shell (5) in place of Shell Shock, or Chilling Grasp (5) in place of Frigid Blast. One shot at a time at the body from 4 m until the shields were gone, recorded, no numbers predicted. Frigid Blast, Shell Shock and Shotgun Elementalist are T-50's and T-55's; Cleanse Corpus is the wiki's +30% against the Corpus at rank 5. Each case is the enemy at the moment the shields broke (enemy.broken), with the Magnetic stacks after the breaking shot: the hit, 2 × round(stacks × the most shields ÷ 240) with faction and status damage in it, lands in full on health; its Electricity proc's first tick lands at once, in the shield gate's window, so the shield shows round(H) − round(5% of H) for H the tick on shields, and health 5% of the tick; the ticks after it land in full. Runs that ended alike are one case. Pavel's first report had 312 for part 4 run 1 and 882+8 for part 6 run 2's first tick; he corrected them to 321 and 382+8 from the recording. The breaking shot's own numbers before the break need its pellets one at a time, which simulate does and the runner doesn't; its white pellets after the break show 12 on health, which the last case replays in the window. Conditions confirmed by Pavel, 2026-11-28.",
+  "modules": [
+    {
+      "id": "frigid-blast",
+      "name": "Frigid Blast",
+      "source": "https://wiki.warframe.com/w/Frigid_Blast",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "shell-shock",
+      "name": "Shell Shock",
+      "source": "https://wiki.warframe.com/w/Shell_Shock",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "shotgun-elementalist",
+      "name": "Shotgun Elementalist",
+      "source": "https://wiki.warframe.com/w/Shotgun_Elementalist",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "status.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cleanse-corpus",
+      "name": "Cleanse Corpus",
+      "source": "https://wiki.warframe.com/w/Cleanse_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.faction.corpus",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "round 1, part 1, 4 stacks (runs 1 and 2)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 4
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 266,
+            "first": {
+              "shield": 558,
+              "health": 11
+            },
+            "tick": 214,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 1, 3 stacks (run 3)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 200,
+            "first": {
+              "shield": 382,
+              "health": 8
+            },
+            "tick": 161,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 2, Shotgun Elementalist, 3 stacks (runs 1 and 2)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "shotgun-elementalist",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 380,
+            "first": {
+              "shield": 1374,
+              "health": 29
+            },
+            "tick": 578,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 3, Cleanse Corpus, 4 stacks (run 1)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "cleanse-corpus",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 4
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 346,
+            "first": {
+              "shield": 942,
+              "health": 18
+            },
+            "tick": 361,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 3, Cleanse Corpus, 3 stacks (run 2)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "cleanse-corpus",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 260,
+            "first": {
+              "shield": 645,
+              "health": 14
+            },
+            "tick": 271,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 4, Lingering Torment, 6 stacks (run 1)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "lingering-torment",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 6
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 400,
+            "first": {
+              "shield": 991,
+              "health": 16
+            },
+            "tick": 321,
+            "ticks": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 4, Lingering Torment, 4 stacks (run 2)",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "lingering-torment",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 4
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 266,
+            "first": {
+              "shield": 558,
+              "health": 11
+            },
+            "tick": 214,
+            "ticks": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 5, level 150, 3 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 272,
+            "first": {
+              "shield": 519,
+              "health": 11
+            },
+            "tick": 218,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 5, level 150, 6 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 150,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 6
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 544,
+            "first": {
+              "shield": 1346,
+              "health": 22
+            },
+            "tick": 436,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 6, Point Blank, 2 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "point-blank",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 2
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 134,
+            "first": {
+              "shield": 231,
+              "health": 5
+            },
+            "tick": 108,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 6, Point Blank, 3 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            },
+            {
+              "moduleId": "point-blank",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 200,
+            "first": {
+              "shield": 382,
+              "health": 8
+            },
+            "tick": 161,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 7, Charged Shell, 3 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "charged-shell",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 200,
+            "first": {
+              "shield": 453,
+              "health": 10
+            },
+            "tick": 191,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 7, Charged Shell, 6 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "charged-shell",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 6
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 400,
+            "first": {
+              "shield": 1176,
+              "health": 19
+            },
+            "tick": 381,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 8, Chilling Grasp, 5 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "chilling-grasp",
+              "rank": 5
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 5
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 334,
+            "first": {
+              "shield": 764,
+              "health": 13
+            },
+            "tick": 268,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 2, part 8, Chilling Grasp, 3 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "chilling-grasp",
+              "rank": 5
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 3
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "breaks": [
+          {
+            "layer": "shield",
+            "hit": 200,
+            "first": {
+              "shield": 382,
+              "health": 8
+            },
+            "tick": 161,
+            "ticks": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "round 1, part 1, a white pellet of the breaking shot after the break",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shell-shock",
+              "rank": 3
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 4
+          },
+          "broken": ["shield"]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 12
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

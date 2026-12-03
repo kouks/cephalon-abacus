@@ -16,6 +16,8 @@ export type Step = {
   readonly wentOn: number;
   /** What of the damage came through the break of each layer before. */
   readonly throughBreaks: ReadonlyMap<Layer, number>;
+  /** Shields met in the gate's window: they lose nothing, but show what they took (T-49). */
+  readonly isGated: boolean;
 };
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
@@ -53,11 +55,15 @@ const mergedOf = (steps: readonly Step[], isShownInOwnTerms: boolean): readonly 
   ];
 };
 
+/** A layer shows what it lost, and shields in the gate's window what they took, if anything. */
+const isShown = ({ applied, shown = 0 }: Dealt, step: Step | undefined) =>
+  applied > 0 || (step?.isGated === true && shown > 0);
+
 /** What each layer a hit met shows and loses (BIBLE §15). */
 export const dealtOf = (steps: readonly Step[], isShownInOwnTerms: boolean): readonly Dealt[] => {
   const dealt =
     steps[0]?.layer === 'overguard'
       ? mergedOf(steps, isShownInOwnTerms)
       : eachOf(steps, isShownInOwnTerms);
-  return dealt.filter(({ applied }) => applied > 0);
+  return dealt.filter((entry, index) => isShown(entry, steps[index]));
 };

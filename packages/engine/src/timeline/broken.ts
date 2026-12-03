@@ -27,3 +27,15 @@ export const bothBroken = (first: Broken, second: Broken): Broken => ({
   overguard: Math.min(first.overguard + second.overguard, 1),
   shield: Math.min(first.shield + second.shield, 1),
 });
+
+/**
+ * What is left after a pellet or a tick: its outcomes mixed by share, and the rest of it as none. All
+ * of it lands on the neutral dummy's endless health, which a share of none would make 0 × ∞.
+ */
+export const leftAfter = (left: LayersLeft, outcomes: Outcomes): LayersLeft => {
+  const missed = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
+  const unhit = (layer: keyof LayersLeft) => (missed > 0 ? missed * left[layer] : 0);
+  const mix = (layer: keyof LayersLeft) =>
+    outcomes.reduce((sum, [share, after]) => sum + share * after[layer], unhit(layer));
+  return { overguard: mix('overguard'), shield: mix('shield'), health: mix('health') };
+};
