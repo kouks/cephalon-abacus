@@ -79,9 +79,10 @@ export const ASSUMPTIONS = {
   /**
    * Status damage multiplies a DoT tick's +1 as well as its seed, as the wiki's formula has it:
    * (seed + 1) × the rest × status damage. If not, it multiplies the seed alone, (seed × status
-   * damage + 1) × the rest, as T-49 shows of Magnetic's break proc, whose 578 the first makes 579.
+   * damage + 1) × the rest. Confirmed not: with Shotgun Elementalist, Arca Plasmor's Toxin ticks
+   * 1,426 and 2,284, where the wiki's rule makes them 1,427 and 2,285; Magnetic's break proc too.
    */
-  statusDamageOnTheOne: { default: true, test: 'T-55', bible: '§8' },
+  statusDamageOnTheOne: { default: false, test: 'T-55', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;

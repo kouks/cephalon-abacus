@@ -42,16 +42,16 @@ export const statusDamageFactor = (procTotals: BucketTotals): Factor => {
 };
 
 /**
- * The seed and its +1. Status damage multiplies both, as the wiki's formula has it. Without
- * statusDamageOnTheOne it multiplies the seed alone (T-55): seed × status damage + 1, which is the
- * seed + 1 ÷ status damage before the status damage factor. With no status damage, nothing to keep.
+ * The seed and its +1. Status damage multiplies the seed alone (T-55): seed × status damage + 1,
+ * which is the seed + 1 ÷ status damage before the status damage factor. With statusDamageOnTheOne,
+ * it multiplies both, as the wiki's formula has it. With no status damage, nothing to keep.
  */
 const seedFactor = (seed: number, statusDamage: number, assumptions: Assumptions): Factor => {
   const isOnTheOne = assumptions.statusDamageOnTheOne || statusDamage <= 0;
   return factor('seed', isOnTheOne ? seed + 1 : seed + 1 / statusDamage);
 };
 
-/** (seed + 1) × c × (1 + element) × (1 + faction) × (1 + status damage): faction a second time. */
+/** (seed × (1 + status damage) + 1) × c × (1 + element) × (1 + faction): faction a second time. */
 export const attackerSide = (
   dot: DotRule,
   seed: number,

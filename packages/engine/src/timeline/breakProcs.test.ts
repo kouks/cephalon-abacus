@@ -92,7 +92,7 @@ describe('what breaking shields with Magnetic on gives the enemy (BIBLE §8, T-4
     expect(proc?.dot?.since).toBe(3);
   });
 
-  it('has status damage and faction in it, and status damage in its proc’s seed again', () => {
+  it('has status damage and faction in it, and is its proc’s seed, which ticks multiply again', () => {
     const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
     const bane = mod('bane', [add('damage.faction.grineer', 0.3)]);
     const target = makeTarget({ faction: makeFaction({ factionModGroup: 'grineer' }) });
@@ -100,7 +100,10 @@ describe('what breaking shields with Magnetic on gives the enemy (BIBLE §8, T-4
     const { state, ticks } = breakOf(magnetized(3), SHIELDS, change);
     const hit = 60 * 1.3 * 1.9;
     expect(ticks[0]?.seed).toBeCloseTo(hit, 9);
-    expect(electricityOf(state)[0]?.dot?.seed).toBeCloseTo(hit + 1 / 1.9 - 1, 9);
+    expect(electricityOf(state)[0]?.dot?.seed).toBeCloseTo(hit, 9);
+    const wikis = { ...change, assumptions: { statusDamageOnTheOne: true } };
+    const [proc] = electricityOf(breakOf(magnetized(3), SHIELDS, wikis).state);
+    expect(proc?.dot?.seed).toBeCloseTo(hit + 1 / 1.9 - 1, 9);
   });
 
   it('gives a proc that ticks (hit × status damage + 1) × the rest, whichever rule ticks have', () => {
