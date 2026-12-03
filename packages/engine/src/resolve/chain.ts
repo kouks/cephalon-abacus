@@ -26,6 +26,8 @@ export type Landing = {
   readonly reach?: ModdedStat | undefined;
   /** Metres from the target that the shot lands. Absent: it hits. */
   readonly missBy?: number | undefined;
+  /** How far a beam has ramped up. Absent: all the way, as the closed form has it. */
+  readonly ramp?: number | undefined;
 };
 
 const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
@@ -34,7 +36,7 @@ const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
 /** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
 export const chainOf = (
   built: BuiltAttack,
-  { target, part, distance, reach = built.stats.range, missBy = 0 }: Landing,
+  { target, part, distance, reach = built.stats.range, missBy = 0, ramp = 1 }: Landing,
   { crit, met }: { readonly crit: HitCrit; readonly met: Met | undefined },
 ): readonly Factor[] => [
   ...damageFactors(built.composition),
@@ -44,6 +46,7 @@ export const chainOf = (
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),
   falloffFactor(built, distance),
+  ...(built.attack.beam === undefined ? [] : [factor('ramp', ramp)]),
   landingFactor(built, missBy),
   radialFalloffFactor(built, missBy),
   ...vulnerabilityFactors(built.composition.types.keys(), target),

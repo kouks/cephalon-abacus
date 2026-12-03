@@ -23,7 +23,12 @@ const pelletsOf = ({ built }: Strike, weight: number, { roller }: Fight): readon
 };
 
 /** The strikes of one shot, and how much of a shot it is: 1, or the share of the last of a magazine. */
-export type Shot = { readonly strikes: readonly Strike[]; readonly weight: number };
+export type Shot = {
+  readonly strikes: readonly Strike[];
+  readonly weight: number;
+  /** How far a beam has ramped up. Absent: all the way, or no beam. */
+  readonly ramp?: number;
+};
 
 type Pulled = {
   readonly state: EnemyState;
@@ -52,7 +57,7 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
     (sofar, strike) =>
       pelletsOf(strike, weight, fight).reduce<Pulling>((before, share) => {
         const pellet = { index: before.pellets, weight: share };
-        const next = strikePellet(before.state, strike, { pellet, fight, seen });
+        const next = strikePellet(before.state, strike, { pellet, fight, seen, ramp: shot.ramp });
         const off = atTheirMost(next.state, fight);
         return {
           state: off.state,

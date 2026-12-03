@@ -19,6 +19,8 @@ export type Cycle = {
   readonly reload: number;
   /** The reload starts at the last shot, in place of its delay (Vectis). */
   readonly hidesDelay: boolean;
+  /** Spool-up: the share of the fire rate it starts at, and the shots it takes to reach all of it. */
+  readonly spool?: { readonly startRate: number; readonly shotsToMax: number };
 };
 
 const delayOf = ({ trigger, afterCharge }: Attack, { fireRate }: AttackStats) =>
@@ -42,4 +44,7 @@ export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle 
   magazine: magazineOf(attack, rates),
   reload: stats.reloadTime?.value ?? 0,
   hidesDelay: weapon.ammo?.reloadHidesDelay === true,
+  ...(attack.spool?.startRate === undefined
+    ? {}
+    : { spool: { startRate: attack.spool.startRate, shotsToMax: attack.spool.shotsToMax } }),
 });

@@ -14,6 +14,7 @@ export type FactorName =
   | 'bodyPart'
   | 'range'
   | 'falloff'
+  | 'ramp'
   | 'landing'
   | 'radialFalloff'
   | 'vulnerability'

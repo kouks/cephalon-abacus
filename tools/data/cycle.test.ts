@@ -63,9 +63,25 @@ describe('the seed weapons reload', () => {
   });
 });
 
-describe('every seed weapon', () => {
+describe('Soma Prime spools up (ABA-26)', () => {
+  it('a quarter of its fire rate after its first shot, all of it after its fourth', () => {
+    const times = scheduleFor('soma-prime', 'normal', 1).map(({ at }) => at);
+    const full = 1 / 15;
+    const shares = [0.25, 0.4375, 0.625, 0.8125, 1];
+    shares.forEach((share, index) => {
+      expect(must(times[index + 1], 'A shot') - must(times[index], 'A shot')).toBeCloseTo(
+        full / share,
+        9,
+      );
+    });
+  });
+});
+
+describe('every seed weapon that doesn’t spool up', () => {
   const modes = [...library.weapons.values()].flatMap((weapon) =>
-    firingModes(weapon).map((attack) => [`${weapon.name}, ${attack.name}`, weapon.id, attack.id]),
+    firingModes(weapon)
+      .filter(({ spool }) => spool === undefined)
+      .map((attack) => [`${weapon.name}, ${attack.name}`, weapon.id, attack.id]),
   );
 
   it.each(modes)(
