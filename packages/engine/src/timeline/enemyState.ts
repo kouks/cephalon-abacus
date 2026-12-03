@@ -5,6 +5,8 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { Taken } from '@/resolve/taken';
 
 import type { Gate } from './gate';
+import type { Ramps } from './ramp';
+import { rampedValue } from './ramp';
 import type { Statuses } from './statuses';
 import { NO_STATUSES, stacksAt } from './statuses';
 
@@ -18,6 +20,8 @@ export type EnemyState = {
   readonly statuses: Statuses;
   /** The shield gate's window, once shields broke (BIBLE §10). Absent: shut. */
   readonly gate?: Gate;
+  /** Where each ramping effect began, as Heat's armor strip (BIBLE §8). Absent: none. */
+  readonly ramps?: Ramps;
 };
 
 /** The enemy as the scenario has it, with no statuses yet. */
@@ -47,14 +51,19 @@ export const strengthAt = (effect: StatusEffect, stacks: number, most?: number):
 
 const mostOf = ({ stacking }: Status) => (stacking.kind === 'capped' ? stacking.most : undefined);
 
+const takenOne = (status: Status, { bucket, op, scope }: StatusEffect, value: number): Taken => ({
+  source: { id: status.id, name: status.name },
+  bucket,
+  op,
+  value,
+  ...(scope === undefined ? {} : { scope }),
+});
+
+/** A status's effects at its stacks, a ramping one at its most: as a scenario puts it on. */
 const takenOf = (status: Status, stacks: number) =>
-  (status.effects ?? []).map(({ bucket, op, scope, ...effect }): Taken => ({
-    source: { id: status.id, name: status.name },
-    bucket,
-    op,
-    value: strengthAt({ bucket, op, ...effect }, stacks, mostOf(status)),
-    ...(scope === undefined ? {} : { scope }),
-  }));
+  (status.effects ?? []).map((effect) =>
+    takenOne(status, effect, strengthAt(effect, stacks, mostOf(status))),
+  );
 
 /** What statuses do to the hits that meet the enemy, by their stacks (BIBLE §8). */
 export const takenOfStacks = (
@@ -66,12 +75,26 @@ export const takenOfStacks = (
     return status === undefined || count <= 0 ? [] : takenOf(status, count);
   });
 
-/** What the statuses on the enemy do to the hits that meet it, at the state's time. */
+/** An effect's worth now: at its stacks while it has some, or, if it ramps, at its step. */
+const valueNow = (status: Status, effect: StatusEffect, state: EnemyState) => {
+  if (effect.ramp !== undefined) return rampedValue(status, effect, state);
+  const stacks = stacksAt(state.statuses, status.id, state.at);
+  return stacks > 0 ? strengthAt(effect, stacks, mostOf(status)) : 0;
+};
+
+/**
+ * What the statuses on the enemy do to the hits that meet it, at the state's time: Heat's strip as
+ * far as it has ramped, and on as it comes back, once its stacks have ended (BIBLE §8).
+ */
 export const takenFrom = (
-  { statuses, at }: EnemyState,
+  state: EnemyState,
   library: Pick<Library, 'statuses'>,
 ): readonly Taken[] =>
-  takenOfStacks(
-    [...statuses.keys()].map((id) => [id, stacksAt(statuses, id, at)] as const),
-    library,
-  );
+  [...state.statuses.keys()].flatMap((id) => {
+    const status = library.statuses.get(id);
+    if (status === undefined) return [];
+    return (status.effects ?? []).flatMap((effect) => {
+      const value = valueNow(status, effect, state);
+      return value === 0 ? [] : [takenOne(status, effect, value)];
+    });
+  });

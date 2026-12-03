@@ -20,7 +20,7 @@ import type { EnemyState } from '@/timeline/enemyState';
 import { takenFrom } from '@/timeline/enemyState';
 import type { Fight } from '@/timeline/pellet';
 
-import { enemyCaps, startingStatuses } from './enemyStatuses';
+import { enemyCaps, startingOf } from './enemyStatuses';
 
 /** What a layer's break gives with a status on the enemy that gives a proc for it (T-49). */
 export type BreakResult = Pick<Break, 'layer' | 'status'> & {
@@ -56,7 +56,7 @@ export const breakingOf = (
   const { broken = [] } = scenario.enemy;
   if (broken.length === 0) return undefined;
   const fresh = { at: 0, left: defence.left, statuses: new Map() };
-  const state = { ...fresh, statuses: startingStatuses(scenario, library, fresh) };
+  const state = { ...fresh, ...startingOf(scenario, library, fresh) };
   const enemy = enemyCaps(scenario, library);
   const fight = { target, defence, most: fullOf(stats), library, enemy, roller: EXPECTED_ROLLER };
   const of = (layer: keyof Broken) => (broken.includes(layer) ? 1 : 0);

@@ -53,23 +53,27 @@ describe('statuses.json', () => {
 
   /** What each does to the hits that meet the enemy, by its stacks: the wiki's status pages (BIBLE §8). */
   it('has the wiki’s effects on hits', () => {
-    const table = effects.map(({ id, bucket, op, first, more, atMost, scope }) =>
+    const table = effects.map(({ id, bucket, op, first, more, atMost, scope, ramp }) =>
       [
         id,
         `${bucket} ${op}`,
         `${first} then ${more} a stack`,
         atMost === undefined ? 'no most' : `${atMost} at the most`,
         scope === undefined ? 'every hit' : scope.join(', '),
+        ramp === undefined
+          ? 'at once'
+          : `in ${ramp.steps} steps of ${ramp.every} s, back in steps of ${ramp.back} s`,
       ].join(' | '),
     );
     expect(table).toMatchInlineSnapshot(`
       [
-        "weakened | crit.chanceFlat ADD | 0.05 then 0.05 a stack | no most | direct",
-        "freeze | crit.damageFlat ADD | 0.1 then 0.05 a stack | 1 at the most | direct",
-        "corrosion | enemy.armor MULTIPLY | -0.26 then -0.06 a stack | no most | every hit",
-        "disrupt | enemy.shield STACKING_MULTIPLY | 1 then 0.25 a stack | no most | every hit",
-        "virus | enemy.health STACKING_MULTIPLY | 1 then 0.25 a stack | no most | every hit",
-        "status-vulnerability | enemy.status STACKING_MULTIPLY | 0.1 then 0.1 a stack | no most | every hit",
+        "weakened | crit.chanceFlat ADD | 0.05 then 0.05 a stack | no most | direct | at once",
+        "ignite | enemy.armor MULTIPLY | -0.5 then 0 a stack | no most | every hit | in 4 steps of 0.5 s, back in steps of 1.5 s",
+        "freeze | crit.damageFlat ADD | 0.1 then 0.05 a stack | 1 at the most | direct | at once",
+        "corrosion | enemy.armor MULTIPLY | -0.26 then -0.06 a stack | no most | every hit | at once",
+        "disrupt | enemy.shield STACKING_MULTIPLY | 1 then 0.25 a stack | no most | every hit | at once",
+        "virus | enemy.health STACKING_MULTIPLY | 1 then 0.25 a stack | no most | every hit | at once",
+        "status-vulnerability | enemy.status STACKING_MULTIPLY | 0.1 then 0.1 a stack | no most | every hit | at once",
       ]
     `);
   });

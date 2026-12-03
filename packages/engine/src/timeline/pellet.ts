@@ -18,6 +18,7 @@ import type { Broken, Outcomes } from './broken';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import { branchesOf, opened } from './gate';
 import { procsAdded } from './procsAdded';
+import { rampsAfter } from './ramp';
 import type { Statuses } from './statuses';
 import type { Capped } from './statusRules';
 
@@ -128,6 +129,10 @@ export const strikePellet = (state: EnemyState, strike: Strike, struck: Struck) 
   const { hits, left, broken } = landed(state, strike, struck);
   const scale = strike.built.stats.statusDuration.value;
   const statuses = procsAdded(state, { hits, scale }, struck.fight);
-  const after = { ...state, left: leftAfter(state.left, left), statuses };
+  const ramps = rampsAfter(state, statuses, {
+    ...struck.fight,
+    assumptions: strike.built.assumptions,
+  });
+  const after = { ...state, left: leftAfter(state.left, left), statuses, ramps };
   return { state: opened(after, broken.shield), hits, broken };
 };

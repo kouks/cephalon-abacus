@@ -21,7 +21,7 @@ import { strikesOf } from '@/timeline/strikes';
 import type { BuildMetrics } from './buildMetrics';
 import { buildMetrics } from './buildMetrics';
 import { enemyOf } from './enemyOf';
-import { enemyCaps, startingStatuses } from './enemyStatuses';
+import { enemyCaps, startingOf } from './enemyStatuses';
 
 /** A fight over time against one enemy (BIBLE §9). */
 export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'warnings'> & {
@@ -64,7 +64,7 @@ const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
     cycle: cycleOf(weapon, buildAttack(loadout, attack)),
     strikes: strikesOf(loadout, attack, { target, aim: scenario.aim, distance: scenario.distance }),
     fight,
-    enemy: { ...fresh, statuses: startingStatuses(scenario, library, fresh) },
+    enemy: { ...fresh, ...startingOf(scenario, library, fresh) },
   };
 };
 
