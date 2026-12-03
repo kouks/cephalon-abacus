@@ -1,6 +1,7 @@
 import { must } from '@abacus/data/assert';
 import { LAYERS } from '@abacus/data/schema/damageTypeRule';
-import type { Observed, Pulse, PulseLayered, Tolerance } from '@abacus/data/schema/goldenFixture';
+import type { Observed, Tolerance } from '@abacus/data/schema/goldenFixture';
+import type { Pulse, PulseLayered } from '@abacus/data/schema/goldenObserved';
 import type { LayersLeft, PulseResult, Result } from '@abacus/engine';
 
 import type { Comparison } from './comparison';

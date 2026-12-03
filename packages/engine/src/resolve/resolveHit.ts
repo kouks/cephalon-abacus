@@ -1,24 +1,17 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
 
 import type { BuiltAttack } from '@/build/buildAttack';
-import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor, HitTrace } from '@/trace/hitTrace';
 
+import type { Landing } from './chain';
+import { chainOf } from './chain';
 import type { TierChance } from './crit/critTiers';
 import type { HitCrit } from './crit/hitCrit';
 import { hitCrit } from './crit/hitCrit';
-import { amplifierFactor } from './factors/amplifierFactor';
-import { bodyPartFactor } from './factors/bodyPartFactor';
-import { factionFactor, finalFactors } from './factors/bonusFactors';
-import { effectsOf, factor } from './factors/factor';
-import { falloffFactor } from './factors/falloffFactor';
-import { landingFactor } from './factors/landingFactor';
-import { radialFalloffFactor } from './factors/radialFalloffFactor';
-import { rangeFactor, reachesTarget } from './factors/rangeFactor';
+import { gateFactors } from './factors/gateFactors';
+import { reachesTarget } from './factors/rangeFactor';
 import type { Met } from './factors/layerFactors';
-import { layerFactors } from './factors/layerFactors';
 import { reductionFactor } from './factors/reductionFactor';
-import { damageFactors, vulnerabilityFactors } from './factors/typeFactors';
 import type { TypeDamage } from './leastDamage';
 import { leastFactors, tierTypes } from './leastDamage';
 import type { Defence } from './defence';
@@ -27,7 +20,6 @@ import { rollProcs } from './procs';
 import type { Roller } from './roller';
 import { EXPECTED_ROLLER } from './roller';
 import { armorMet } from './strips';
-import type { Target, TargetPart } from './target';
 
 export type HitResult = {
   readonly perType: ReadonlyMap<DamageType, number>;
@@ -41,43 +33,12 @@ export type HitResult = {
   readonly trace: HitTrace;
 };
 
-type At = {
-  readonly target: Target;
-  readonly part: TargetPart;
-  /** Metres to the target. */
-  readonly distance: number;
-  /** How far the shot goes that sets this attack off. Absent: the attack is the shot. */
-  readonly reach?: ModdedStat | undefined;
-  /** Metres from the target that the shot lands. Absent: it hits. */
-  readonly missBy?: number | undefined;
+type At = Landing & {
   /** The layer it meets, and the armor. Absent: bare health, as on the neutral dummy. */
   readonly defence?: Defence | undefined;
   /** How the procs are rolled. Absent: in expected value. */
   readonly roller?: Roller | undefined;
 };
-
-const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
-  factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals]));
-
-/** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
-const chainOf = (
-  built: BuiltAttack,
-  { target, part, distance, reach = built.stats.range, missBy = 0 }: At,
-  { crit, met }: { readonly crit: HitCrit; readonly met: Met | undefined },
-): readonly Factor[] => [
-  ...damageFactors(built.composition),
-  factionFactor(built.totals, target),
-  ...finalFactors(built.totals),
-  critFactor(crit),
-  bodyPartFactor(built.totals, part),
-  rangeFactor(reach, distance),
-  falloffFactor(built, distance),
-  landingFactor(built, missBy),
-  radialFalloffFactor(built, missBy),
-  ...vulnerabilityFactors(built.composition.types.keys(), target),
-  ...layerFactors(built.composition.types.keys(), met),
-  amplifierFactor(built.totals, met),
-];
 
 const damageOf = (type: DamageType, factors: readonly Factor[]) =>
   factors
@@ -98,8 +59,9 @@ const typesOf = (types: readonly DamageType[], chain: readonly Factor[]): readon
   }));
 };
 
-const reduced = (byType: ReadonlyMap<DamageType, number>, by: number) =>
-  new Map([...byType].map(([type, damage]) => [type, damage * by]));
+/** Each type's damage, times the factors that come after the least of 1. */
+const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor[]) =>
+  new Map([...byType].map(([type, damage]) => [type, damage * damageOf(type, after)]));
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
@@ -130,12 +92,16 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const chain = chainOf(built, at, { crit, met });
   const types = typesOf([...composition.types.keys()], chain);
   const multiplier = crit.multiplier.value;
-  const reduction = reductionFactor(totals);
   const least = leastFactors(types, { tiers: crit.tiers, multiplier });
-  const factors = [...chain, ...least, reduction];
+  const isWeakPoint = at.part.bodyParts.includes('weakPoint');
+  const after = [
+    reductionFactor(totals),
+    ...gateFactors(composition.types.keys(), met, isWeakPoint),
+  ];
+  const factors = [...chain, ...least, ...after];
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
   const tiers = crit.tiers.map(({ tier, chance }) => {
-    const byType = reduced(tierTypes(types, tier, multiplier), reduction.value);
+    const byType = reduced(tierTypes(types, tier, multiplier), after);
     return { tier, chance, total: sum(byType.values()), perType: byType };
   });
   const roller = at.roller ?? EXPECTED_ROLLER;

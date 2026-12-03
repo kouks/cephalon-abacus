@@ -1,5 +1,6 @@
-import { COLOURS } from '@abacus/data/schema/goldenFixture';
-import type { Observed, Tick } from '@abacus/data/schema/goldenFixture';
+import { COLOURS } from '@abacus/data/schema/goldenObserved';
+import type { Observed } from '@abacus/data/schema/goldenFixture';
+import type { Tick } from '@abacus/data/schema/goldenObserved';
 import type { DotTrace, HitResult } from '@abacus/engine';
 
 import type { Comparison } from './comparison';

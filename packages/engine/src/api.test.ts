@@ -82,6 +82,7 @@ describe('evaluate', () => {
     ]);
     expect(Object.keys(result.byAttack[0] ?? {}).sort()).toEqual([
       'attackId',
+      'breaks',
       'burstDps',
       'composition',
       'dot',

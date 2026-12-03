@@ -1,5 +1,4 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Proc } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { ModdedStat } from '@/build/stats/moddedStat';
@@ -7,7 +6,6 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
-import { layerLeft } from '@/resolve/defence';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
@@ -16,12 +14,12 @@ import type { AimedPart, Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
-import { brokenBy } from './broken';
-import { stackDotOf } from './stackDot';
-import type { StackDot, Statuses } from './statuses';
-import { addStack } from './statuses';
+import type { Broken, Outcomes } from './broken';
+import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
+import { branchesOf, opened } from './gate';
+import { procsAdded } from './procsAdded';
+import type { Statuses } from './statuses';
 import type { Capped } from './statusRules';
-import { statusRuleOf } from './statusRules';
 
 /** A part aimed at, with the attack built for what it counts as: some bonuses need a weak point. */
 export type StruckPart = AimedPart & { readonly built: BuiltAttack };
@@ -65,7 +63,9 @@ export type Pellet = { readonly index: number; readonly weight: number };
 type Outcome = {
   readonly hits: readonly PelletHit[];
   /** What is left after each outcome, with how much of the pellet it is. */
-  readonly left: readonly (readonly [number, LayersLeft])[];
+  readonly left: Outcomes;
+  /** How likely it broke each layer, from what there was where it landed. */
+  readonly broken: Broken;
 };
 
 type Struck = {
@@ -75,17 +75,16 @@ type Struck = {
   readonly seen?: Statuses | undefined;
 };
 
+type Meeting = { readonly defence: Defence; readonly weight: number };
+
 /** The pellet on each part it lands on, and the crit tier it shows there, as the roller picks them. */
-const landed = (state: EnemyState, strike: Strike, { pellet, fight, seen }: Struck): Outcome => {
+const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): Outcome => {
+  const { pellet, fight, seen, defence, weight } = struck;
   const { roller, target } = fight;
-  const defence = { ...fight.defence, left: state.left, layer: layerLeft(state.left) };
   const taken = takenFrom({ ...state, statuses: seen ?? state.statuses }, fight.library);
-  const parts = roller.pick(
-    new Map(strike.parts.map((struck) => [struck, struck.share])),
-    pellet.weight,
-  );
+  const parts = roller.pick(new Map(strike.parts.map((each) => [each, each.share])), weight);
   const { distance, reach, missBy } = strike;
-  const outcomes = [...parts].map(([{ part, built: forPart }, amount]): Outcome => {
+  const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = withTaken(forPart, taken);
     const at = { target, part, distance, reach, missBy };
     const hit = resolveHit(built, { ...at, defence, roller });
@@ -97,40 +96,27 @@ const landed = (state: EnemyState, strike: Strike, { pellet, fight, seen }: Stru
       left: [...tiers].map(([tier, share]) => [share, tier.left] as const),
     };
   });
-  return { hits: outcomes.flatMap(({ hits }) => hits), left: outcomes.flatMap(({ left }) => left) };
+  const left = outcomes.flatMap((each) => each.left);
+  const broken = brokenBy(defence.left, left);
+  return { hits: outcomes.flatMap(({ hits }) => hits), left, broken };
 };
 
 /**
- * What is left after a pellet or a tick: its outcomes mixed by share, and the rest of it as none. All
- * of it lands on the neutral dummy's endless health, which a share of none would make 0 × ∞.
+ * The pellet on the enemy as it finds it: with the shield gate's window open, or shut (BIBLE §10).
+ * In expected value it is a mix of both, as likely as each; drawn, the roller picks one.
  */
-export const leftAfter = (left: LayersLeft, outcomes: Outcome['left']): LayersLeft => {
-  const missed = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
-  const unhit = (layer: keyof LayersLeft) => (missed > 0 ? missed * left[layer] : 0);
-  const mix = (layer: keyof LayersLeft) =>
-    outcomes.reduce((sum, [share, after]) => sum + share * after[layer], unhit(layer));
-  return { overguard: mix('overguard'), shield: mix('shield'), health: mix('health') };
-};
-
-type Landed = { readonly hits: readonly PelletHit[]; readonly strike: Strike };
-
-/** The statuses after the pellet: each hit's procs, as shares of it, under the enemy's caps. */
-const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): Statuses => {
-  const enemy = { ...fight.enemy, hasOverguard: state.left.overguard > 0 };
-  const scale = strike.built.stats.statusDuration.value;
-  const procs = hits.flatMap(({ hit, amount, built }) =>
-    hit.trace.procs.map((proc): readonly [Proc, number, StackDot | undefined] => [
-      proc,
-      amount,
-      stackDotOf(proc.status, { built, dots: hit.trace.dots }, state.at),
-    ]),
+const landed = (state: EnemyState, strike: Strike, struck: Struck): Outcome => {
+  const { fight, pellet } = struck;
+  const ways = branchesOf(state, fight.defence);
+  const picked = fight.roller.pick(new Map(ways.map((way) => [way, way.weight])), pellet.weight);
+  const outcomes = [...picked].map(([{ defence }, weight]) =>
+    landedOn(state, strike, { ...struck, defence, weight }),
   );
-  return procs.reduce((statuses, [{ status, count }, amount, dot]) => {
-    const rule = statusRuleOf(status, fight.library, enemy);
-    const duration = (rule.status.duration ?? Number.POSITIVE_INFINITY) * scale;
-    const added = { status, at: state.at, amount: count * amount, duration, dot };
-    return addStack(statuses, added, rule);
-  }, state.statuses);
+  return {
+    hits: outcomes.flatMap(({ hits }) => hits),
+    left: outcomes.flatMap(({ left }) => left),
+    broken: outcomes.reduce((sofar, { broken }) => bothBroken(sofar, broken), NOTHING_BROKEN),
+  };
 };
 
 /**
@@ -139,8 +125,9 @@ const procsAdded = (state: EnemyState, { hits, strike }: Landed, fight: Fight): 
  * mix of every part and crit tier it can land on; drawn, the roller picks one of each.
  */
 export const strikePellet = (state: EnemyState, strike: Strike, struck: Struck) => {
-  const { hits, left } = landed(state, strike, struck);
-  const statuses = procsAdded(state, { hits, strike }, struck.fight);
-  const broken = brokenBy(state.left, left);
-  return { state: { ...state, left: leftAfter(state.left, left), statuses }, hits, broken };
+  const { hits, left, broken } = landed(state, strike, struck);
+  const scale = strike.built.stats.statusDuration.value;
+  const statuses = procsAdded(state, { hits, scale }, struck.fight);
+  const after = { ...state, left: leftAfter(state.left, left), statuses };
+  return { state: opened(after, broken.shield), hits, broken };
 };

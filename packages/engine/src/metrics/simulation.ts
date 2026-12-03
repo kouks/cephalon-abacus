@@ -6,25 +6,22 @@ import type { Assumptions } from '@/assumptions';
 import { buildAttack } from '@/build/buildAttack';
 import type { Loadout } from '@/build/loadout';
 import { makeLoadout } from '@/build/loadout';
+import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
 import { EXPECTED_ROLLER } from '@/resolve/roller';
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import { cycleOf } from '@/timeline/cycle';
-import type { EnemyState } from '@/timeline/enemyState';
 import { stateOf } from '@/timeline/enemyState';
 import { fightUntil } from '@/timeline/fight';
+import { GATE_WINDOW } from '@/timeline/gate';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
-import type { Statuses } from '@/timeline/statuses';
-import { addStack, NO_STATUSES } from '@/timeline/statuses';
-import type { Capped } from '@/timeline/statusRules';
-import { statusRuleOf } from '@/timeline/statusRules';
 import { strikesOf } from '@/timeline/strikes';
 
 import type { BuildMetrics } from './buildMetrics';
 import { buildMetrics } from './buildMetrics';
 import { enemyOf } from './enemyOf';
-import { enemyStatuses } from './enemyStatuses';
+import { enemyCaps, startingStatuses } from './enemyStatuses';
 
 /** A fight over time against one enemy (BIBLE §9). */
 export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'warnings'> & {
@@ -43,27 +40,9 @@ export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'wa
   readonly ticks: readonly TickTrace[];
 };
 
-/**
- * The statuses the scenario puts on the enemy, which stay all fight, at no more stacks than it takes
- * (BIBLE §8).
- */
-const startingStatuses = (scenario: Scenario, library: Library, enemy: EnemyState): Statuses => {
-  const capped = enemyCaps(scenario, library);
-  return enemyStatuses(scenario.enemy, library, enemy).stacks.reduce(
-    (statuses, [status, amount]) =>
-      addStack(
-        statuses,
-        { status, at: 0, amount, duration: Number.POSITIVE_INFINITY },
-        statusRuleOf(status, library, capped),
-      ),
-    NO_STATUSES,
-  );
-};
-
-const enemyCaps = ({ enemy }: Scenario, library: Library): Capped => {
-  const statusCaps = library.enemies.get(enemy.id)?.statusCaps;
-  return statusCaps === undefined ? {} : { statusCaps };
-};
+/** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
+const windowOf = ({ gated }: Defence) =>
+  gated === true ? { gate: { until: GATE_WINDOW, share: 1 } } : {};
 
 const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
   const { library, weapon } = loadout;
@@ -74,13 +53,13 @@ const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
   const { target, defence, stats } = enemyOf(scenario.enemy, library);
   const fight = {
     target,
-    defence,
+    defence: { ...defence, gated: false },
     most: fullOf(stats),
     library,
     enemy: enemyCaps(scenario, library),
     roller: EXPECTED_ROLLER,
   };
-  const fresh = stateOf(defence.left);
+  const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
   return {
     cycle: cycleOf(weapon, buildAttack(loadout, attack)),
     strikes: strikesOf(loadout, attack, { target, aim: scenario.aim, distance: scenario.distance }),

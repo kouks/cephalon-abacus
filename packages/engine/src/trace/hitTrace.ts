@@ -22,6 +22,7 @@ export type FactorName =
   | 'amplifier'
   | 'reduction'
   | 'least'
+  | 'gate'
   | 'seed'
   | 'onBreak'
   | 'coefficient'

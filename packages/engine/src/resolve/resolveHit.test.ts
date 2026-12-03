@@ -56,6 +56,9 @@ describe('a hit on a neutral target', () => {
       'least puncture',
       'least slash',
       'reduction',
+      'gate impact',
+      'gate puncture',
+      'gate slash',
     ]);
   });
 

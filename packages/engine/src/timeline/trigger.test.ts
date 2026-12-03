@@ -66,13 +66,44 @@ const amplifierOf = (factors: readonly { readonly name: string; readonly value: 
 const layersOf = (dealt: readonly { readonly layer: string }[]) => dealt.map(({ layer }) => layer);
 
 describe('the pellets of one trigger pull', () => {
-  it('wear the layers down one at a time, and meet the next layer once one is gone', () => {
+  it('wear the layers down one at a time, and meet the shield gate once shields break', () => {
     const attack = { damage: { impact: 100 }, critChance: 0, statusChance: 0, multishot: 3 };
     const { state, hits } = pull([attack], { left: { shield: 150 } });
     const layers = hits.map(({ dealt }) => layersOf(dealt[0]?.dealt ?? []));
-    expect(layers).toEqual([['shield'], ['shield', 'health'], ['health']]);
+    expect(layers).toEqual([['shield'], ['shield', 'health'], ['shield', 'health']]);
     expect(hits.map(({ hit }) => hit.trace.layer)).toEqual(['shield', 'shield', 'health']);
-    expect(state.left).toEqual({ overguard: 0, shield: 0, health: 1000 - 2.5 - 100 });
+    expect(hits[2]?.hit.total).toBeCloseTo(5, 9);
+    expect(state.left.shield).toBe(0);
+    expect(state.left.health).toBeCloseTo(1000 - 2.5 - 5, 9);
+  });
+
+  it('open the shield gate’s window for 0.1 s, after which hits meet health in full', () => {
+    const attack = { damage: { impact: 100 }, critChance: 0, statusChance: 0, multishot: 3 };
+    const { state } = pull([attack], { left: { shield: 150 }, at: 2 });
+    expect(state.gate).toEqual({ until: 2.1, share: 1 });
+    const fight = fightWith({ left: { shield: 150 } });
+    const shot = { strikes: [strikeOf(attack)], weight: 1 };
+    const later = pullTrigger({ ...state, at: 2.1 }, shot, fight);
+    const layers = later.hits.map(({ dealt }) => layersOf(dealt[0]?.dealt ?? []));
+    expect(layers).toEqual([['health'], ['health'], ['health']]);
+    expect(later.state.left.health).toBeCloseTo(state.left.health - 300, 9);
+  });
+
+  it('in expected value, meet the window as likely as it is open, and the rest as they are', () => {
+    const attack = { damage: { impact: 100 }, critChance: 0.5, statusChance: 0, multishot: 2 };
+    const { state, hits } = pull([attack], { left: { shield: 150 } });
+    const second = hits.filter(({ pellet }) => pellet === 1);
+    expect(second.map(({ amount, hit }) => [amount, hit.trace.layer])).toEqual([
+      [0.5, 'health'],
+      [0.5, 'shield'],
+    ]);
+    const [white, yellow] = must(hits[0], 'A pellet').dealt.map(({ dealt }) => dealt);
+    const yellowRest = must(yellow?.[1], 'The yellow breaks the shields').applied;
+    expect(white?.map(({ layer }) => layer)).toEqual(['shield']);
+    const gated = 0.5 * 0.05 * (100 + yellowRest / 0.05 + 150) * 0.5;
+    const shut = 0.5 * 0.5 * (2.5 + yellowRest + (150 - 50) * 0.05);
+    expect(state.gate?.share).toBeCloseTo(1, 9);
+    expect(state.left.health).toBeCloseTo(1000 - 0.5 * yellowRest - gated - shut, 9);
   });
 
   it('leave the neutral dummy’s endless health endless, though all of each lands', () => {

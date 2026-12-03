@@ -18,7 +18,7 @@ const left = (change: Partial<LayersLeft>): LayersLeft => ({
   ...change,
 });
 
-const BODY = { isWeakPoint: false, isShownInOwnTerms: true };
+const BODY = { isWeakPoint: false, isShownInOwnTerms: true, isGated: false };
 const WEAK_POINT = { ...BODY, isWeakPoint: true };
 
 const rounded = (applied: ReturnType<typeof applyHit>) =>
@@ -178,5 +178,57 @@ describe('a shield a hit breaks, where health takes it differently (T-47)', () =
     const fresh = left({ overguard: 100, shield: 1000 });
     const later = applyHit(fresh, hit, { ...BODY, isShownInOwnTerms: false });
     expect(rounded(later)).toEqual(rounded(applyHit(fresh, hit, BODY)));
+  });
+});
+
+/** Magnetic's break proc's first tick, and on shields that Magnetic amplifies. */
+const magnetized = (tick: number, amplified: number): LayeredHit => ({
+  overguard: new Map([['electricity', tick]]),
+  shield: new Map([['electricity', amplified]]),
+  health: new Map([['electricity', tick]]),
+});
+
+const GATED = { ...BODY, isGated: true };
+
+describe('a hit in the shield gate’s window (BIBLE §10, T-49)', () => {
+  it('meets the shields at none: they show it less 5%, and health 5% of it: 382 and 8', () => {
+    const applied = applyHit(left({ health: 15_208 }), magnetized(160.8, 402), GATED);
+    expect(rounded(applied)).toEqual([
+      ['shield', 382, 0],
+      ['health', 8, 8.04],
+    ]);
+    expect(applied.left.shield).toBe(0);
+    expect(applied.left.health).toBeCloseTo(15_208 - 8.04, 9);
+  });
+
+  it('rounds each number before it takes one from the other, as the game does: 991 and 16', () => {
+    const applied = applyHit(left({ health: 15_208 }), magnetized(320.8, 1042.6), GATED);
+    expect(rounded(applied)).toEqual([
+      ['shield', 991, 0],
+      ['health', 16, 16.04],
+    ]);
+  });
+
+  it('goes past on a weak point: all of it on health, and the shields show nothing', () => {
+    const applied = applyHit(left({}), even({ radiation: 600 }), { ...GATED, isWeakPoint: true });
+    expect(rounded(applied)).toEqual([['health', 600, 600]]);
+  });
+
+  it('lets types that skip shields through in full: Toxin', () => {
+    const toxin = new Map([['toxin', 100]] as const);
+    const hit: LayeredHit = { overguard: toxin, shield: new Map(), health: toxin };
+    expect(rounded(applyHit(left({}), hit, GATED))).toEqual([['health', 100, 100]]);
+  });
+
+  it('is not there outside the window: a hit on shields that are gone meets health in full', () => {
+    expect(rounded(applyHit(left({}), even({ radiation: 600 }), BODY))).toEqual([
+      ['health', 600, 600],
+    ]);
+  });
+
+  it('changes nothing while shields are left', () => {
+    const before = left({ shield: 323.2, health: 15_208 });
+    const hit = even({ radiation: 600 });
+    expect(applyHit(before, hit, GATED)).toEqual(applyHit(before, hit, BODY));
   });
 });

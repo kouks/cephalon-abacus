@@ -5,6 +5,9 @@ import type { Warning } from '@/build/types';
 import type { Defence } from '@/resolve/defence';
 import type { Taken } from '@/resolve/taken';
 import { takenOfStacks } from '@/timeline/enemyState';
+import type { EnemyState } from '@/timeline/enemyState';
+import type { Statuses } from '@/timeline/statuses';
+import { addStack, NO_STATUSES } from '@/timeline/statuses';
 import type { Capped } from '@/timeline/statusRules';
 import { statusRuleOf } from '@/timeline/statusRules';
 
@@ -49,4 +52,30 @@ export const enemyStatuses = (
   ];
   const stacks = known.map(({ status, stacks, most }) => [status, Math.min(stacks, most)] as const);
   return { stacks, taken: takenOfStacks(stacks, library), warnings };
+};
+
+/**
+ * The statuses the scenario puts on the enemy, which stay all fight, at no more stacks than it takes
+ * (BIBLE §8).
+ */
+export const startingStatuses = (
+  scenario: Scenario,
+  library: Library,
+  enemy: EnemyState,
+): Statuses => {
+  const capped = enemyCaps(scenario, library);
+  return enemyStatuses(scenario.enemy, library, enemy).stacks.reduce(
+    (statuses, [status, amount]) =>
+      addStack(
+        statuses,
+        { status, at: 0, amount, duration: Number.POSITIVE_INFINITY },
+        statusRuleOf(status, library, capped),
+      ),
+    NO_STATUSES,
+  );
+};
+
+export const enemyCaps = ({ enemy }: Scenario, library: Library): Capped => {
+  const statusCaps = library.enemies.get(enemy.id)?.statusCaps;
+  return statusCaps === undefined ? {} : { statusCaps };
 };

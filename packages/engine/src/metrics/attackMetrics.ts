@@ -13,6 +13,8 @@ import type { Taken } from '@/resolve/taken';
 import { withTaken } from '@/resolve/taken';
 import type { Target } from '@/resolve/target';
 
+import type { BreakResult, Breaking } from './breakResults';
+import { breakResultsOf } from './breakResults';
 import { withLinked } from './firingModes';
 
 /** The four numbers of a firing mode (BIBLE §9). */
@@ -38,6 +40,8 @@ export type AttackMetrics = Headline & {
   readonly composition: Composition;
   /** The shot itself, then those it sets off. */
   readonly shots: readonly { readonly attackId: string; readonly shot: ExpectedShot }[];
+  /** What the layers the scenario says just broke give, with the statuses on the enemy (T-49). */
+  readonly breaks: readonly BreakResult[];
 };
 
 type Fight = {
@@ -49,6 +53,8 @@ type Fight = {
   readonly taken?: readonly Taken[];
   /** The DoT stacks on it that tick on a pulse, whose pulses each hit shows. Absent: none. */
   readonly dots?: readonly DotStack[];
+  /** The enemy at the moment its layers broke, if the scenario says some just did. */
+  readonly breaking?: Breaking;
 };
 
 /** N × (1 + max ammo ÷ magazine): the loaded magazine, and the rest in reserve. */
@@ -69,8 +75,9 @@ const headline = (perShot: number, stats: AttackStats, rates: AttackRates): Head
 
 /** What a firing mode does to a target on average, in closed form. */
 export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): AttackMetrics => {
-  const { stats, rates, composition } = buildAttack(loadout, attack);
-  const { taken = [], ...at } = fight;
+  const built = buildAttack(loadout, attack);
+  const { stats, rates, composition } = built;
+  const { taken = [], breaking, ...at } = fight;
   const shots = withLinked(attack, loadout.weapon).map((fired) => {
     const buildFor: Parameters<typeof expectedShot>[0]['buildFor'] = (bodyParts) =>
       withTaken(buildAttack(loadout, fired, { bodyParts }), taken);
@@ -92,5 +99,6 @@ export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): A
     rates,
     composition,
     shots,
+    breaks: breaking === undefined ? [] : breakResultsOf(built, breaking),
   };
 };

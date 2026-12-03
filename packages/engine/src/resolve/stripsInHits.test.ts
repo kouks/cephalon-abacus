@@ -55,7 +55,8 @@ describe('a reduction of what the enemy takes', () => {
     const warded = meeting('health', 2700, { modules: [WARD], attack });
     expect(warded.total).toBeCloseTo(0.1, 9);
     expect(warded.tiers[0]?.total).toBeCloseTo(0.1, 9);
-    expect(warded.trace.factors.at(-1)?.name).toBe('reduction');
+    const names = warded.trace.factors.map(({ name }) => name);
+    expect(names.indexOf('reduction')).toBe(names.lastIndexOf('least') + 1);
   });
 
   it('is 1, naming nothing, when nothing reduces', () => {

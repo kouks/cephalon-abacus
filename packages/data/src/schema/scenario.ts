@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { conditionalsSchema } from './conditionals';
-import { layerSchema } from './damageTypeRule';
+import { breakableSchema, layerSchema } from './damageTypeRule';
 import {
   list,
   nonNegative,
@@ -44,6 +44,12 @@ const targetSchema = object({
   layer: layerSchema.exactOptional(),
   /** What it has left of each layer. Absent: all of it. */
   left: z.partialRecord(layerSchema, nonNegative).readonly().exactOptional(),
+  /**
+   * The layers that broke at this moment, which have none left (BIBLE §10). Broken shields' gate is
+   * open: a hit meets them at none, and 5% of what isn't on a weak point reaches health (T-49). A
+   * status that gives a proc when a layer breaks gives it: Magnetic's Electricity. Absent: none.
+   */
+  broken: list(breakableSchema).exactOptional(),
   /** The statuses on it, by their id in statuses.json, and their stacks (BIBLE §8). Absent: none. */
   statuses: z.record(slugSchema, positive).readonly().exactOptional(),
   /**

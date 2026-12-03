@@ -1,8 +1,8 @@
 import { must } from '@abacus/data/assert';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
-import type { Colour } from '@abacus/data/schema/goldenFixture';
+import type { Colour } from '@abacus/data/schema/goldenObserved';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import { COLOURS } from '@abacus/data/schema/goldenFixture';
+import { COLOURS } from '@abacus/data/schema/goldenObserved';
 import type { LayersLeft, Result, TierDealt } from '@abacus/engine';
 
 /** A case's result, and the same scenario evaluated again on an enemy with less left. */
@@ -64,7 +64,7 @@ export const inOrder = (hits: Readonly<Partial<Record<Colour, number>>>): readon
  * the statuses and DoT stacks the case puts on it.
  */
 export const enemyWith = (
-  { id, level, steelPath, modifiers, statuses, dots }: Scenario['enemy'],
+  { id, level, steelPath, modifiers, statuses, dots, broken }: Scenario['enemy'],
   left: LayersLeft,
   layer?: Layer,
 ): Scenario['enemy'] => ({
@@ -76,4 +76,5 @@ export const enemyWith = (
   ...(layer === undefined ? {} : { layer }),
   ...(statuses === undefined ? {} : { statuses }),
   ...(dots === undefined ? {} : { dots }),
+  ...(broken === undefined ? {} : { broken }),
 });
