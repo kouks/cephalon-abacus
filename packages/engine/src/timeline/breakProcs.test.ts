@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { must } from '@abacus/data/assert';
+
 import type { LayersLeft } from '@/resolve/applyHit';
+import { attackerSide, product } from '@/resolve/dot/tick';
 import { add, makeLibrary, mod } from '@/testing/build';
 import { makeFaction, makeTarget } from '@/testing/hit';
 import { fightOn, procOf } from '@/testing/tick';
@@ -98,6 +101,21 @@ describe('what breaking shields with Magnetic on gives the enemy (BIBLE §8, T-4
     const hit = 60 * 1.3 * 1.9;
     expect(ticks[0]?.seed).toBeCloseTo(hit, 9);
     expect(electricityOf(state)[0]?.dot?.seed).toBeCloseTo(hit + 1 / 1.9 - 1, 9);
+  });
+
+  it('gives a proc that ticks (hit × status damage + 1) × the rest, whichever rule ticks have', () => {
+    const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
+    const ticks = [true, false].map((statusDamageOnTheOne) => {
+      const change = { modules: [elementalist], assumptions: { statusDamageOnTheOne } };
+      const { built, dot } = procOf({ status: 'tesla-chain', ...change });
+      const [proc] = electricityOf(breakOf(magnetized(3), SHIELDS, change).state);
+      const seed = must(proc?.dot, 'A proc that ticks').seed;
+      const { procTotals, assumptions } = built;
+      return product(attackerSide(dot, seed, { procTotals, assumptions, target: FIGHT.target }));
+    });
+    const hit = 60 * 1.9;
+    expect(ticks[0]).toBeCloseTo((hit * 1.9 + 1) * 0.5, 9);
+    expect(ticks[1]).toBeCloseTo((hit * 1.9 + 1) * 0.5, 9);
   });
 
   it('gives a proc that lasts as long as status duration makes it', () => {

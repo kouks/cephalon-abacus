@@ -46,13 +46,15 @@ const hitFactors = ({ onBreak, dot, layer, stacks }: Break, { built, fight }: Br
 
 /**
  * The seed of the proc a break gives, whose ticks are (hit × status damage + 1) × the coefficient ×
- * the element × faction (T-49): status damage multiplies the seed again, but not the +1. A pulse
- * multiplies its whole tick by status damage, so that is a seed of the hit + 1 ÷ status damage − 1,
- * and 1 less without a +1 of its own (breakProcHasOne).
+ * the element × faction (T-49): status damage multiplies the seed again, but not the +1. Where a tick
+ * has status damage on its +1 too (statusDamageOnTheOne), that is a seed of the hit + 1 ÷ status
+ * damage − 1; where not, the hit itself. And 1 less without a +1 of its own (breakProcHasOne).
  */
 const seedOf = (hit: number, { built }: Breaking) => {
+  const { breakProcHasOne, statusDamageOnTheOne } = built.assumptions;
+  const own = breakProcHasOne ? 0 : 1;
+  if (!statusDamageOnTheOne) return hit - own;
   const statusDamage = statusDamageFactor(built.procTotals).value;
-  const own = built.assumptions.breakProcHasOne ? 0 : 1;
   return hit + 1 / statusDamage - 1 - own;
 };
 

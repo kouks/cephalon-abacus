@@ -6,6 +6,7 @@ import type { Module } from '#data/schema/module.ts';
 import { moduleSchema } from '#data/schema/module.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
+import type { Assumptions } from '#engine/assumptions.ts';
 import { buildAttack } from '#engine/build/buildAttack.ts';
 import { makeLoadout } from '#engine/build/loadout.ts';
 import { enemyOf } from '#engine/metrics/enemyOf.ts';
@@ -54,14 +55,14 @@ const library: Library = {
 type Run = { readonly level: number; readonly mods: readonly string[]; readonly stacks: number };
 
 /** The Hek's break of a Crewman's shields with so many Magnetic stacks on: its hit, and its tick. */
-const breakOf = ({ level, mods, stacks }: Run) => {
+const breakOf = ({ level, mods, stacks }: Run, assumptions: Partial<Assumptions>) => {
   const modules = ['shotgun-savvy', ...mods].map((moduleId) => ({ moduleId }));
   const parsed = scenarioSchema.parse({
     ...scenario,
     build: { ...scenario.build, weaponId: 'hek', modules },
     enemy: { id: 'crewman', level, steelPath: false, modifiers: [] },
   });
-  const loadout = makeLoadout(parsed, library);
+  const loadout = makeLoadout(parsed, library, assumptions);
   const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'The Hek fires'));
   const { target, defence, stats } = enemyOf(parsed.enemy, library);
   const fight = {
@@ -142,7 +143,15 @@ const READINGS: readonly (readonly [string, Reading])[] = [
 
 describe('Magnetic’s break, from the real Hek on a real Crewman, against T-49 (BIBLE §8)', () => {
   it.each(READINGS)('%s: the hit and the tick to the digit', (_name, { run, hit, tick }) => {
-    const computed = breakOf(run);
+    const computed = breakOf(run, {});
     expect([Math.round(computed.hit), Math.round(computed.tick)]).toEqual([hit, tick]);
+  });
+
+  it.each(READINGS)('%s: the same without statusDamageOnTheOne (T-55)', (_name, reading) => {
+    const computed = breakOf(reading.run, { statusDamageOnTheOne: false });
+    expect([Math.round(computed.hit), Math.round(computed.tick)]).toEqual([
+      reading.hit,
+      reading.tick,
+    ]);
   });
 });

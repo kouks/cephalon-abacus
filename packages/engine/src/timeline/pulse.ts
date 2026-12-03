@@ -63,7 +63,11 @@ export const pulseAt = (state: EnemyState, status: string, target: Target): Tick
   const total = stacks.reduce((sum, stack) => Math.fround(sum + stack.amount * stack.dot.seed), 0);
   const seed = total / share;
   const { built } = oldest.dot;
-  const attacker = attackerSide(dot, seed, { procTotals: built.procTotals, target });
+  const attacker = attackerSide(dot, seed, {
+    procTotals: built.procTotals,
+    assumptions: built.assumptions,
+    target,
+  });
   const traced = stacks.map(({ amount, dot: { seed: own } }) => ({ share: amount, seed: own }));
   return { dot, built, seed, share, stacks: traced, attacker, later: [] };
 };

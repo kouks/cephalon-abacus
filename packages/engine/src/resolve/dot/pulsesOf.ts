@@ -59,7 +59,11 @@ export const pulsesOf = (
         seed: seed * tierMultiplier(tier, hit.crit.multiplier.value),
       }));
     const total = sumOf(stacks);
-    const attacker = attackerSide(dot, total, { procTotals: built.procTotals, target });
+    const attacker = attackerSide(dot, total, {
+      procTotals: built.procTotals,
+      assumptions: built.assumptions,
+      target,
+    });
     const onLayers = tickOnLayers(dot, attacker, { built, target, defence });
     return [{ status, seed: total, stacks, ...onLayers }];
   });

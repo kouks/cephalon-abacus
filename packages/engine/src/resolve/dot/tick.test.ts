@@ -60,6 +60,28 @@ describe('the faction double-dip (the wiki’s Slash page)', () => {
   });
 });
 
+describe('status damage and the +1 (T-55)', () => {
+  const elementalist = mod('elementalist', [add('status.damage', 0.9)]);
+  const toxinTick = (statusDamageOnTheOne: boolean, modules = [elementalist]) =>
+    dotOf({ toxin: 40 }, { modules, assumptions: { statusDamageOnTheOne } });
+
+  it('multiplies the +1 too, as the wiki’s formula has it: (40 + 1) × 0.5 × 1.9', () => {
+    expect(toxinTick(true).damage).toBeCloseTo(41 * 0.5 * 1.9, 5);
+  });
+
+  it('multiplies the seed alone without statusDamageOnTheOne: (40 × 1.9 + 1) × 0.5', () => {
+    const tick = toxinTick(false);
+    expect(tick.damage).toBeCloseTo((40 * 1.9 + 1) * 0.5, 5);
+    const [seed] = tick.factors;
+    expect(seed?.name).toBe('seed');
+    expect(seed?.value).toBeCloseTo(40 + 1 / 1.9, 9);
+  });
+
+  it('changes nothing without status damage', () => {
+    expect(toxinTick(false, []).damage).toBe(toxinTick(true, []).damage);
+  });
+});
+
 describe('what a tick takes, and what it doesn’t', () => {
   it('is in binary32 on the attacker’s side, as the game works it', () => {
     expect(dotOf({ toxin: 40 }, { modules: [element('toxin', 2.25)] }).damage).toBe(

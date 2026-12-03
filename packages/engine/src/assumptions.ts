@@ -76,6 +76,12 @@ export const ASSUMPTIONS = {
    * the hit shows 200 and the ticks (200 + 1) × 0.5 × 1.6 = 161.
    */
   breakProcHasOne: { default: true, test: 'T-49', bible: '§8' },
+  /**
+   * Status damage multiplies a DoT tick's +1 as well as its seed, as the wiki's formula has it:
+   * (seed + 1) × the rest × status damage. If not, it multiplies the seed alone, (seed × status
+   * damage + 1) × the rest, as T-49 shows of Magnetic's break proc, whose 578 the first makes 579.
+   */
+  statusDamageOnTheOne: { default: true, test: 'T-55', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -96,4 +102,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   pelletsSeeEarlierProcs: ASSUMPTIONS.pelletsSeeEarlierProcs.default,
   tickBreakGated: ASSUMPTIONS.tickBreakGated.default,
   breakProcHasOne: ASSUMPTIONS.breakProcHasOne.default,
+  statusDamageOnTheOne: ASSUMPTIONS.statusDamageOnTheOne.default,
 };

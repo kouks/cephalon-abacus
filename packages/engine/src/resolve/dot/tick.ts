@@ -3,6 +3,7 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import { LAYERS } from '@abacus/data/schema/damageTypeRule';
 
 import { aggregate, joinTotals } from '@/build/aggregate';
+import type { Assumptions } from '@/assumptions';
 import type { DotRule } from '@/build/dotRules';
 import { memberTotal } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
@@ -23,6 +24,7 @@ export type TickContext = {
   readonly totals: BucketTotals;
   readonly target: Target;
   readonly met: Met | undefined;
+  readonly assumptions: Assumptions;
 };
 
 const elementFactor = (procTotals: BucketTotals, { elements }: DotRule): Factor => {
@@ -39,18 +41,31 @@ export const statusDamageFactor = (procTotals: BucketTotals): Factor => {
   return factor('statusDamage', aggregate(total, 1), total.contributions);
 };
 
+/**
+ * The seed and its +1. Status damage multiplies both, as the wiki's formula has it. Without
+ * statusDamageOnTheOne it multiplies the seed alone (T-55): seed × status damage + 1, which is the
+ * seed + 1 ÷ status damage before the status damage factor. With no status damage, nothing to keep.
+ */
+const seedFactor = (seed: number, statusDamage: number, assumptions: Assumptions): Factor => {
+  const isOnTheOne = assumptions.statusDamageOnTheOne || statusDamage <= 0;
+  return factor('seed', isOnTheOne ? seed + 1 : seed + 1 / statusDamage);
+};
+
 /** (seed + 1) × c × (1 + element) × (1 + faction) × (1 + status damage): faction a second time. */
 export const attackerSide = (
   dot: DotRule,
   seed: number,
-  context: Pick<TickContext, 'procTotals' | 'target'>,
-): readonly Factor[] => [
-  factor('seed', seed + 1),
-  factor('coefficient', dot.coefficient),
-  elementFactor(context.procTotals, dot),
-  factionFactor(context.procTotals, context.target),
-  statusDamageFactor(context.procTotals),
-];
+  context: Pick<TickContext, 'procTotals' | 'target' | 'assumptions'>,
+): readonly Factor[] => {
+  const statusDamage = statusDamageFactor(context.procTotals);
+  return [
+    seedFactor(seed, statusDamage.value, context.assumptions),
+    factor('coefficient', dot.coefficient),
+    elementFactor(context.procTotals, dot),
+    factionFactor(context.procTotals, context.target),
+    statusDamage,
+  ];
+};
 
 /** The first layer from the one the hit met that the tick's type damages: Toxin's skips shields. */
 export const tickLayer = (dot: DotRule, { layer, rules }: Defence): Layer =>
