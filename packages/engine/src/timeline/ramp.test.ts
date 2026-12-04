@@ -49,6 +49,13 @@ describe('Heat’s armor strip (BIBLE §8, the wiki’s Heat page)', () => {
     expect(steps).toEqual([4, 4, 3, 2, 1, 0, 0]);
   });
 
+  it('comes back slower with status duration too: 12.6 s with Lasting Sting’s +110% (T-57)', () => {
+    const steps = [12.6, 15.7, 15.75, 18.9, 22.05, 25.2].map((at) =>
+      stepAt(RAMP, FROM_NOTHING, lasting(at, { endsAt: 12.6, scale: 2.1 })),
+    );
+    expect(steps).toEqual([4, 4, 3, 2, 1, 0]);
+  });
+
   it('comes back from as far as it got, if the instance ended before the most', () => {
     const short = (at: number) => stepAt(RAMP, FROM_NOTHING, lasting(at, { endsAt: 1.2 }));
     expect([1.2, 2.7, 4.2].map(short)).toEqual([2, 1, 0]);

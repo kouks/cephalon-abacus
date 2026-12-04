@@ -30,13 +30,13 @@ type Lasting = {
 /**
  * How far a ramp has come at a time, from 0 to its steps (the wiki's Heat page): a step every `every`
  * seconds times status duration, from where it began, while the instance lasts, and one back every
- * `back` seconds once it has ended.
+ * `back` seconds times status duration once it has ended (T-57).
  */
 export const stepAt = (ramp: Ramp, start: RampStart, { at, endsAt, scale }: Lasting): number => {
   const upTo = (time: number) =>
     Math.min(ramp.steps, start.from + stepsIn(time - start.since, ramp.every * scale));
   if (at < endsAt) return upTo(at);
-  return Math.max(upTo(endsAt) - stepsIn(at - endsAt, ramp.back), 0);
+  return Math.max(upTo(endsAt) - stepsIn(at - endsAt, ramp.back * scale), 0);
 };
 
 /** A share of what is left, at a step of its ramp: (1 + first)^(step ÷ steps) − 1. */
