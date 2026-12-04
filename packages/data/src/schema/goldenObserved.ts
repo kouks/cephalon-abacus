@@ -47,8 +47,18 @@ export const breakSchema = object({
   ticks: positiveInt.exactOptional(),
 });
 
+/** What the extra hit of a hit of a colour showed on each layer (BIBLE §13, T-61). */
+export const extraSchema = object({
+  colour: colourSchema,
+  shown: z
+    .partialRecord(layerSchema, nonNegative)
+    .readonly()
+    .refine((shown) => Object.keys(shown).length > 0, 'Expected a number on some layer'),
+});
+
 export type Colour = z.infer<typeof colourSchema>;
 export type Tick = z.infer<typeof tickSchema>;
 export type Pulse = z.infer<typeof pulseSchema>;
 export type PulseLayered = z.infer<typeof pulseLayeredSchema>;
 export type BreakSeen = z.infer<typeof breakSchema>;
+export type ExtraSeen = z.infer<typeof extraSchema>;
