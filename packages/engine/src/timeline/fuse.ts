@@ -4,7 +4,8 @@ import type { TickTrace } from '@/trace/hitTrace';
 
 import type { EnemyState } from './enemyState';
 import { landTick } from './landTick';
-import type { Fight } from './pellet';
+import { detonationExtras } from './detonationExtras';
+import type { Fight, PelletHit } from './pellet';
 import type { Stack, StackDot } from './statuses';
 import type { Ticking } from './ticking';
 
@@ -19,7 +20,12 @@ export type FuseEnd = {
 
 type Fused = Stack & { readonly dot: StackDot };
 
-type Landed = { readonly state: EnemyState; readonly ticks: readonly TickTrace[] };
+type Landed = {
+  readonly state: EnemyState;
+  readonly ticks: readonly TickTrace[];
+  /** The extra hits the detonations set off (Xata's Whisper). */
+  readonly hits: readonly PelletHit[];
+};
 
 /** Seconds within which two moments are one, and stacks within which two counts are one. */
 const MOMENT = 1e-9;
@@ -54,9 +60,11 @@ const goOff = (state: EnemyState, { gone, status }: Going, fight: Fight): Landed
     .reduce<Landed>(
       (sofar, ticking) => {
         const landed = landTick(sofar.state, ticking, fight);
-        return { state: landed.state, ticks: [...sofar.ticks, ...landed.ticks] };
+        const extras = detonationExtras(landed.state, ticking, fight);
+        const ticks = [...sofar.ticks, ...landed.ticks];
+        return { state: extras.state, ticks, hits: [...sofar.hits, ...extras.hits] };
       },
-      { state: without, ticks: [] },
+      { state: without, ticks: [], hits: [] },
     );
 };
 
@@ -72,7 +80,7 @@ export const fusesLit = (state: EnemyState): readonly FuseEnd[] =>
 export const onFuseEnd = (state: EnemyState, { status, dot }: FuseEnd, fight: Fight): Landed => {
   const stack = fusedOf(state, status).find((each) => each.dot === dot);
   return stack === undefined
-    ? { state, ticks: [] }
+    ? { state, ticks: [], hits: [] }
     : goOff(state, { gone: [stack], status }, fight);
 };
 
@@ -89,7 +97,8 @@ export const atTheirMost = (state: EnemyState, fight: Fight): Landed =>
       const stacks = live.reduce((sum, { amount }) => sum + amount, 0);
       if (most === undefined || stacks < most - MOMENT) return sofar;
       const off = goOff(sofar.state, { gone: live, status }, fight);
-      return { state: off.state, ticks: [...sofar.ticks, ...off.ticks] };
+      const hits = [...sofar.hits, ...off.hits];
+      return { state: off.state, ticks: [...sofar.ticks, ...off.ticks], hits };
     },
-    { state, ticks: [] },
+    { state, ticks: [], hits: [] },
   );

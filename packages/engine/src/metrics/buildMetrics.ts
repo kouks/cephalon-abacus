@@ -12,7 +12,14 @@ import type { HitTrace } from '@/trace/hitTrace';
 import type { AttackMetrics, Headline } from './attackMetrics';
 import { attackMetrics } from './attackMetrics';
 import { breakingOf } from './breakResults';
-import { checkLanding, checkLayer, checkMerged, checkMetrics, checkRange } from './checkMetrics';
+import {
+  checkDetonations,
+  checkLanding,
+  checkLayer,
+  checkMerged,
+  checkMetrics,
+  checkRange,
+} from './checkMetrics';
 import { enemyOf } from './enemyOf';
 import { enemyDots } from './enemyDots';
 import { enemyStatuses } from './enemyStatuses';
@@ -66,7 +73,6 @@ export const buildMetrics = (
   const byAttack = firingModes(loadout.weapon).map((attack) =>
     attackMetrics(loadout, attack, fight),
   );
-
   const asked = byAttack.find(({ attackId }) => attackId === build.attackId);
   const chosen = asked ?? must(byAttack[0], 'A weapon has a firing mode');
   return {
@@ -83,6 +89,7 @@ export const buildMetrics = (
       ...checkRange(byAttack, distance),
       ...checkLanding(byAttack, aim),
       ...checkMerged(byAttack, library),
+      ...checkDetonations(byAttack, { ...library, spawns: loadout.collected.spawns }),
       ...onEnemy.warnings,
       ...warnings,
     ],

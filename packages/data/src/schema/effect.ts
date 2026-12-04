@@ -60,6 +60,8 @@ export const spawnInstanceSchema = object({
   clearedByReload: z.literal(true).exactOptional(),
   /** Battery weapons don't get it (Resupply). */
   notOnBatteries: z.literal(true).exactOptional(),
+  /** Blast detonations set it off too (Xata's Whisper, the wiki's Blast page). */
+  offDetonations: z.literal(true).exactOptional(),
   procRule: z.enum(['never', 'statusChance', 'always']),
   critRule: z.enum(['never', 'independent']),
   /** Whether faction bonuses apply again on top of the hit's own. */
