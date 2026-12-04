@@ -1,0 +1,348 @@
+{
+  "id": "T-56",
+  "question": "Do the Heat procs on one enemy tick together, as one number a second with one +1, and does each new proc keep them all going?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "| Part | Run | The shots’ colours | The Heat numbers, in order (with the shots landed before each) | How many after the last shot | Anything else | | 1 | 1 | 1416 white | 856x6 | 6 | first with 1 second delay | | 1 | 2 | 2268 yellow | 1371x6 | 6 | | | 2 | 1 | 2268 yellow, 1416 white x2 in that order | 1371x1 after first shot, 2226x1 after second, 3081x6 after third | 6 | | | 2 | 2 | 1416 white x3 | 856x3 after first shot, 1711x1 after second, 2566x6 after third | 6 | |"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, which has no armor or shields, a plain Arca Plasmor at rank 30 with Incendiary Coat (5) and Shotgun Savvy (5), at the body from about 5 m, recorded, and no numbers predicted. Arca Plasmor is in the fixture for the reason in T-27. Its innate Radiation stays apart from the Heat of Incendiary Coat: the wiki’s Damage page says basic elements cannot combine with an innate secondary. Part 1, one proc: 856 and 1,371 are (seed + 1) × 0.5 × 1.9 × 1.5, the Runner’s weakness to Heat, with the white and yellow seeds of T-55, six of them from 1 s after the shot, as the wiki’s Heat page says. Part 2, three procs about 2 s apart: every number after the second shot is one pulse of all the stacks on the enemy with one +1. Run 1’s 2,226 is one yellow and one white stack and 3,081 one yellow and two white; run 2’s 1,711 is two white and 2,566 three. Each stack its own +1 would show 2,227, 3,083, 1,712 and 2,568, or a number for each stack. Six numbers came after the third shot in both runs, the first stack’s among them, so each new proc kept every stack going, as the wiki’s merged instance has it (ABA-79). Each case is one pulse, with the stacks on it put on the enemy (enemy.dots), as in T-51. All the stacks come from one build, so it doesn’t test pulseTakesFirstBonuses (T-13).",
+  "weapons": [
+    {
+      "id": "arca-plasmor",
+      "name": "Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 10,
+        "maxAmmo": 50,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.8
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "radiation": 600
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.1,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 10,
+            "end": 20,
+            "minPct": 0.3333
+          },
+          "range": 30,
+          "projectileSpeed": 60,
+          "flags": ["canCrit"],
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "one Heat proc",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1416
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 2268
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "ignite",
+            "of": "white",
+            "shown": 856,
+            "count": 6
+          },
+          {
+            "status": "ignite",
+            "of": "yellow",
+            "shown": 1371,
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "1 yellow and 1 white Heat stack",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 1,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 2226
+          }
+        ]
+      }
+    },
+    {
+      "name": "1 yellow and 2 white Heat stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 1,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 2
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 3081
+          }
+        ]
+      }
+    },
+    {
+      "name": "2 white Heat stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 2
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 1711
+          }
+        ]
+      }
+    },
+    {
+      "name": "3 white Heat stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 3
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 2566
+          }
+        ]
+      }
+    }
+  ]
+}
