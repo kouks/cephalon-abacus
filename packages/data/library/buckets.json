@@ -402,6 +402,16 @@
       "confidence": "W"
     },
     {
+      "id": "combo.chance",
+      "name": "Additional combo count chance",
+      "source": "https://wiki.warframe.com/w/Melee_Combo",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
       "id": "range",
       "name": "Range",
       "source": "https://wiki.warframe.com/w/Range",

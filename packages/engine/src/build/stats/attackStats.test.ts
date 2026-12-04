@@ -39,6 +39,7 @@ describe('attack stats', () => {
     expect(statusChance.value).toBeCloseTo(0.39, 12);
     expect(statusChance.totals.map(({ bucket }) => bucket)).toEqual([
       'status.chance',
+      'status.chanceCombo',
       'status.chanceFlat',
     ]);
   });

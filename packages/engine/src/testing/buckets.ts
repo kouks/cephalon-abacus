@@ -32,6 +32,7 @@ export const buckets = libraryFile(
   stat('crit.damageFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
   stat('crit.damageFinal', { scope: { direct: 1, aoe: 1 }, op: 'MULTIPLY' }),
   stat('status.chance', { scope: { direct: 1 } }),
+  stat('status.chanceCombo', { scope: { direct: 1, aoe: 1 } }),
   { ...bucket, id: 'status.damage', scope: { proc: 1 }, stage: 'proc' },
   stat('status.duration', { scope: { proc: 1 } }),
   ...[
@@ -39,6 +40,9 @@ export const buckets = libraryFile(
     ...['punchThrough', 'range', 'projectileSpeed', 'aoeRadius'],
   ].map((id) => stat(id, { scope: {} })),
   stat('ammoEfficiency', { scope: {}, op: 'ADD', max: 0.75 }),
+  ...['combo.initial', 'combo.duration', 'combo.chance'].map((id) =>
+    stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),
+  ),
   {
     ...members('enemy', 'armor', 'damage', 'health', 'shield', 'status'),
     scope: {},

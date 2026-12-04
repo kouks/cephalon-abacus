@@ -146,6 +146,7 @@ describe('buckets.json', () => {
         "heavy.windUp | STACKING_MULTIPLY | stats |  |  | ",
         "combo.initial | ADD | combo |  |  | ",
         "combo.duration | ADD | combo |  |  | ",
+        "combo.chance | ADD | combo |  |  | ",
         "range | ADD | stats |  |  | ",
         "aoeRadius | STACKING_MULTIPLY | stats |  |  | ",
         "punchThrough | ADD | stats |  |  | ",

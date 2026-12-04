@@ -38,6 +38,8 @@ describe('the seed mods', () => {
     expect(mods.map(describeMod)).toMatchInlineSnapshot(`
       [
         "Corrosive Projection r5 | primary secondary melee archgun archmelee companion exalted amp railjack: any | enemy.armor -18%",
+        "Blood Rush r10 | melee: any | crit.chanceCombo {"value":0.4,"times":["comboTier"]}",
+        "Weeping Wounds r5 | melee: any | status.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Hornet Strike r10 | secondary: pistol | damage.base 220%",
         "Barrel Diffusion r5 | secondary: pistol | multishot 120% | group barrel-diffusion",
         "Lethal Torrent r5 | secondary: pistol | fireRate 60%, multishot 60%",
@@ -140,6 +142,7 @@ describe('the seed mods', () => {
       [...slots, ':', ...(classes ?? ['any']), ...tags].join(' '),
     );
     expect([...new Set(compat)].sort()).toEqual([
+      'melee : any',
       'primary : any',
       'primary : any BEAM',
       'primary : rifle',

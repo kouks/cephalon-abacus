@@ -1,6 +1,7 @@
 import type { TickTrace } from '@/trace/hitTrace';
 
 import type { BeamRamp } from './beam';
+import type { ComboSetup, ComboState } from './combo';
 import type { Cycle } from './cycle';
 import type { EnemyState } from './enemyState';
 import type { TimelineEvent } from './events';
@@ -21,6 +22,8 @@ export type Fighting = {
   readonly beam?: BeamRamp;
   /** The weapon has reloaded, which clears some extra hits (Resupply). Absent: not yet. */
   readonly reloaded?: true;
+  /** A melee weapon's combo counter (BIBLE §12). Absent: any other weapon. */
+  readonly combo?: ComboState;
   readonly diedAt?: number;
 };
 
@@ -31,6 +34,8 @@ export type TimedHit = PelletHit & { readonly at: number };
 export type Setup = {
   readonly cycle: Cycle;
   readonly strikes: readonly Strike[];
+  /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
+  readonly combo?: ComboSetup;
   readonly fight: Fight;
   readonly enemy: EnemyState;
 };

@@ -65,21 +65,21 @@ const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
+  readonly combo: number | undefined;
 };
 
-/** The layer the hit met, and the armor on it after strips. */
-const traceOf = ({ factors, perType, procs, dots, met }: Traced): HitTrace => {
-  const trace = {
-    t: 0,
-    pellet: 0,
-    factors,
-    perType,
-    layer: met?.defence.layer ?? 'health',
-    procs,
-    dots,
-  };
-  return met === undefined ? trace : { ...trace, armor: met.armor.value };
-};
+/** The layer the hit met, the armor on it after strips, and a melee weapon's combo. */
+const traceOf = ({ factors, perType, procs, dots, met, combo }: Traced): HitTrace => ({
+  t: 0,
+  pellet: 0,
+  factors,
+  perType,
+  layer: met?.defence.layer ?? 'health',
+  procs,
+  dots,
+  ...(met === undefined ? {} : { armor: met.armor.value }),
+  ...(combo === undefined ? {} : { combo }),
+});
 
 /** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */
 export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
@@ -107,6 +107,6 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const roller = at.roller ?? EXPECTED_ROLLER;
   const procs = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
-  const trace = traceOf({ factors, perType, procs, dots, met });
+  const trace = traceOf({ factors, perType, procs, dots, met, combo: built.combo });
   return { perType, total: sum(perType.values()), crit, tiers, trace };
 };
