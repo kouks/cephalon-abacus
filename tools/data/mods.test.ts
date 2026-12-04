@@ -13,7 +13,7 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 import { realAttack } from './realAttack.ts';
 
 const library = loadRealLibrary();
-const mods = [...library.modules.values()];
+const mods = [...library.modules.values()].filter(({ kind }) => kind !== 'buff');
 
 const describeEffect = ({ bucket, op, value }: Effect) => {
   if (typeof value === 'object') return `${bucket} ${JSON.stringify(value)}`;

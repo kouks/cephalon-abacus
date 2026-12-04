@@ -22,8 +22,9 @@ const collect = ({ id, name }: Source, effects: readonly Effect[], share: number
 
 /**
  * The effects of everything in the scenario: the weapon's passives, the build's modules and the
- * mission's modifiers, in that order (BIBLE §5, §13). It scales them by rank, leaves out modules
- * that exclude each other and effects on locked buckets, and lists the build's conditionals.
+ * mission's modifiers, in that order (BIBLE §5, §13), and the extra hits the modules give. It scales
+ * them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
+ * the build's conditionals.
  */
 export const collectEffects = ({ build, enemy }: Scenario, library: Library): Collected => {
   const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
@@ -40,6 +41,13 @@ export const collectEffects = ({ build, enemy }: Scenario, library: Library): Co
   const switches = findConditionals(free.effects, build.conditionals);
   return {
     effects: free.effects,
+    spawns: equipped.flatMap(({ module, share }) =>
+      (module.spawns ?? []).map((spawn) => ({
+        ...spawn,
+        pct: spawn.pct * share,
+        source: { id: module.id, name: module.name },
+      })),
+    ),
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,

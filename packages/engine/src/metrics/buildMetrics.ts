@@ -44,7 +44,9 @@ const headlineOf = ({ perShot, burstDps, sustainedDps, lifetimeDamage, dot }: At
 });
 
 const tracesOf = ({ shots }: AttackMetrics) =>
-  shots.flatMap(({ shot }) => shot.hits.map(({ hit }) => hit.trace));
+  shots.flatMap(({ shot }) =>
+    shot.hits.flatMap(({ hit, extras }) => [hit.trace, ...extras.map((extra) => extra.hit.trace)]),
+  );
 
 export const buildMetrics = (
   scenario: Scenario,

@@ -1,7 +1,7 @@
 import type { ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Trigger } from '@abacus/data/schema/condition';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
-import type { Effect, Op, Variable } from '@abacus/data/schema/effect';
+import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 
 /** Where an effect comes from: a module, or the weapon itself. */
 export type Source = { readonly id: string; readonly name: string };
@@ -86,9 +86,13 @@ export type Warning =
   | { readonly code: 'leftOut'; readonly attackId: string; readonly what: LeftOut }
   | { readonly code: 'enemyLeftOut'; readonly enemyId: string; readonly what: EnemyLeftOut };
 
+/** An extra hit a module gives each hit (BIBLE §13), its share at the module's rank. */
+export type CollectedSpawn = SpawnInstance & { readonly source: Source };
+
 /** Everything a build's modules bring, before stacks, filters and sums. */
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
+  readonly spawns: readonly CollectedSpawn[];
   readonly conditionals: readonly Conditional[];
   readonly warnings: readonly Warning[];
 };

@@ -6,6 +6,7 @@ import { enemySchema } from './enemy';
 import {
   breakSchema,
   colourSchema,
+  extraSchema,
   pulseLayeredSchema,
   pulseSchema,
   tickSchema,
@@ -69,6 +70,8 @@ const observedSchema = object({
   pulsesLayered: z.array(pulseLayeredSchema).min(1).readonly().exactOptional(),
   /** What the layers the case says just broke gave (`enemy.broken`). */
   breaks: list(breakSchema).exactOptional(),
+  /** What the extra hits of the hits showed, by the hits' colours. */
+  extras: list(extraSchema).exactOptional(),
 })
   .refine((observed) => Object.keys(observed).length > 0, 'Expected something observed')
   .refine(({ hits, hitsOf }) => hitsOf === undefined || hits !== undefined, 'hitsOf needs hits');

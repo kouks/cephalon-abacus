@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Extra_Hit",
+  "items": [
+    {
+      "id": "toxic-lash",
+      "name": "Toxic Lash",
+      "source": "https://wiki.warframe.com/w/Toxic_Lash",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.6666666666666666, 0.8, 0.8666666666666667, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "toxic-lash",
+          "pct": 0.3,
+          "damageType": "toxin",
+          "procRule": "always",
+          "critRule": "never",
+          "factionRule": "again"
+        }
+      ]
+    },
+    {
+      "id": "xatas-whisper",
+      "name": "Xata's Whisper",
+      "source": "https://wiki.warframe.com/w/Xata%27s_Whisper",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.6538461538461539, 0.8846153846153846, 0.8846153846153846, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "xatas-whisper",
+          "pct": 0.26,
+          "damageType": "void",
+          "procRule": "statusChance",
+          "critRule": "never",
+          "factionRule": "again"
+        }
+      ]
+    }
+  ]
+}
