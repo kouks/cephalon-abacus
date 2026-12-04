@@ -54,6 +54,8 @@ const meleeSchema = object({
   heavyDamage: nonNegative,
   slideDamage: nonNegative,
   stanceClass: weaponClassSchema,
+  /** The combo multiplier it stops at, where not 12x: Venka Prime's 13x (BIBLE §12). */
+  comboMost: positiveInt.exactOptional(),
 });
 
 const incarnonSchema = object({

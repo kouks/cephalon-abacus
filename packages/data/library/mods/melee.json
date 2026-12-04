@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Mods/data",
+  "items": [
+    {
+      "id": "blood-rush",
+      "name": "Blood Rush",
+      "source": "https://wiki.warframe.com/w/Blood_Rush",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 10,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceCombo",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.4, "times": ["comboTier"] }
+        }
+      ]
+    },
+    {
+      "id": "weeping-wounds",
+      "name": "Weeping Wounds",
+      "source": "https://wiki.warframe.com/w/Weeping_Wounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chanceCombo",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.4, "times": ["comboTier"] }
+        }
+      ]
+    }
+  ]
+}

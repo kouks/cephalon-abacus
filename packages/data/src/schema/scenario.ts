@@ -32,6 +32,11 @@ const buildSchema = object({
   elementOrder: list(z.string().min(1)),
   /** Replaces the progenitor bonus of a weapon that has one. */
   progenitor: progenitorSchema.exactOptional(),
+  /**
+   * A melee weapon's combo count (BIBLE §12): `evaluate` counts every hit at it, and a fight starts
+   * from it. Absent: the initial combo, which it is never below.
+   */
+  combo: nonNegative.exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

@@ -4,6 +4,7 @@ import type { BodyPart } from '@abacus/data/schema/effect';
 import type { Assumptions } from '@/assumptions';
 
 import type { Composition } from './composition/composeDamage';
+import { momentOf } from './combo';
 import { composeDamage } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
@@ -17,7 +18,7 @@ import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
 import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
-import { contributionsTo, startOf, sumBuckets } from './totalBuckets';
+import { contributionsTo, sumBuckets } from './totalBuckets';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -32,6 +33,8 @@ export type BuiltAttack = {
   readonly composition: Composition;
   /** The extra hits each of its hits makes (BIBLE §13). */
   readonly spawns: readonly Spawn[];
+  /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
+  readonly combo?: number;
   readonly assumptions: Assumptions;
 };
 
@@ -43,8 +46,8 @@ type Where = {
 
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {}): BuiltAttack => {
-  const { build, library, weapon, collected, assumptions } = loadout;
-  const { bodyParts = [], moment = startOf(collected) } = where;
+  const { build, library, weapon, collected, combo, assumptions } = loadout;
+  const { bodyParts = [], moment = momentOf(collected, combo) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const contributions = contributionsTo(collected, library, { selection, moment });
   const totals = sumBuckets(contributions, library);
@@ -66,6 +69,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
       assumptions,
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
+    ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     assumptions,
   };
 };
