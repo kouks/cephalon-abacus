@@ -6,7 +6,7 @@ import type { TimelineEvent } from './events';
 import type { Context, Fighting, Setup, TimedHit } from './fighting';
 import { deathOf } from './fighting';
 import { rampAt } from './beam';
-import { comboAfter, comboStart, strikesNow } from './combo';
+import { comboStart, strikesNow } from './combo';
 import { fusesLit } from './fuse';
 import { onFuse, onPulse, onTick } from './onTicks';
 import { pulsesStarted } from './pulse';
@@ -14,6 +14,7 @@ import type { Handler } from './run';
 import { runUntil } from './run';
 import { afterReload } from './strikes';
 import { firstTicks } from './ticking';
+import { firstTurn, meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
 import type { CycleEvent } from './weaponCycle';
 import { advance, loaded } from './weaponCycle';
@@ -26,17 +27,17 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const before = { ...state.enemy, at };
   const beam = context.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
-  const now = strikesNow(context.combo, state.combo, at) ?? context.strikes;
+  const now = strikesNow(swingNow(context, state), state.combo, at) ?? context.strikes;
   const strikes = state.reloaded === true ? afterReload(now) : now;
   const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
   const { roller } = context.fight;
-  const combo = comboAfter(context.combo, state.combo, { at, hits: pulled.hits, roller });
+  const melee = meleeAfter(context, state, { at, hits: pulled.hits, roller });
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
   const ticks = pulled.hits.flatMap((hit) => firstTicks(hit, { at, target }));
   const started = pulsesStarted(pulled.state, state.pulsing);
-  const cycled = advance(context.cycle, { state: state.cycle, event }, roller);
+  const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
   const fuses = fusesLit(pulled.state);
   return {
     state: {
@@ -44,7 +45,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
       enemy: pulled.state,
       cycle: cycled.state,
       pulsing: started.pulsing,
-      ...combo,
+      ...melee.state,
       ...(ramp.ramp === undefined ? {} : { beam: { at, share: ramp.ramp } }),
     },
     next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next, ...fuses],
@@ -94,11 +95,13 @@ export type Fought = {
 export const fightUntil = (setup: Setup, until: number): Fought => {
   const hits: TimedHit[] = [];
   const ticks: TickTrace[] = [];
-  const start = loaded(setup.cycle, 0, setup.fight.roller);
-  const combo = setup.combo === undefined ? {} : { combo: comboStart(setup.combo.rules) };
+  const combo = setup.combo === undefined ? undefined : comboStart(setup.combo.rules);
+  const { cycle, ...turn } = firstTurn(setup, combo);
+  const start = loaded(cycle, 0, setup.fight.roller);
+  const melee = { ...(combo === undefined ? {} : { combo }), ...turn };
   const end = runUntil(
     {
-      state: { enemy: setup.enemy, cycle: start.state, pulsing: new Set<string>(), ...combo },
+      state: { enemy: setup.enemy, cycle: start.state, pulsing: new Set<string>(), ...melee },
       events: start.next,
     },
     handlerOf({ ...setup, hits, ticks }),

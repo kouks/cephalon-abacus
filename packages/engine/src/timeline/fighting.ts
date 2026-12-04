@@ -24,11 +24,20 @@ export type Fighting = {
   readonly reloaded?: true;
   /** A melee weapon's combo counter (BIBLE §12). Absent: any other weapon. */
   readonly combo?: ComboState;
+  /** A rotation's next attack is its heavy attack. Absent: no rotation. */
+  readonly heavyNext?: boolean;
   readonly diedAt?: number;
 };
 
 /** One pellet's hit on one part, and when it landed. */
 export type TimedHit = PelletHit & { readonly at: number };
+
+/** A rotation's heavy attack: the count it waits for, what it strikes, and its cycle (BIBLE §12). */
+export type RotationSetup = {
+  readonly at: number;
+  readonly heavy: ComboSetup;
+  readonly cycle: Cycle;
+};
 
 /** One firing mode against one enemy: how it fires, what each shot strikes, and the enemy. */
 export type Setup = {
@@ -36,6 +45,8 @@ export type Setup = {
   readonly strikes: readonly Strike[];
   /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
   readonly combo?: ComboSetup;
+  /** A melee rotation: its swings are the firing mode's, until its heavy attack. Absent: none. */
+  readonly rotation?: RotationSetup;
   readonly fight: Fight;
   readonly enemy: EnemyState;
 };

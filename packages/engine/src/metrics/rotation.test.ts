@@ -1,0 +1,213 @@
+import { describe, expect, it } from 'vitest';
+
+import type { HitTrace } from '@/trace/hitTrace';
+import { add, mod } from '@/testing/build';
+import { AOE, attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+
+/** A melee weapon whose combo lasts 5 s. */
+const MELEE = { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' };
+
+/** Two swings a second, and a heavy attack that winds up for 0.5 s and takes a second after. */
+const SWING = attackOf('normal', { fireRate: 2, ammoCost: 0, statusChance: 0 });
+const HEAVY = attackOf('heavy', {
+  damage: { impact: 90, puncture: 90, slash: 120 },
+  trigger: 'charge',
+  chargeTime: 0.5,
+  afterCharge: 'fireDelay',
+  fireRate: 1,
+  ammoCost: 0,
+  statusChance: 0,
+  flags: ['canHeadshot', 'heavy'],
+});
+
+/** A glaive's throw, and its recall explosion, its heavy attack. */
+const THROW = attackOf('throw', {
+  fireRate: 1,
+  ammoCost: 0,
+  statusChance: 0,
+  linkedAttacks: ['recall'],
+});
+const RECALL = attackOf('recall', {
+  shotType: 'aoe',
+  aoe: AOE,
+  ammoCost: 0,
+  statusChance: 0,
+  flags: ['isAoE', 'heavy'],
+});
+
+const BLOOD_RUSH = add('crit.chanceCombo', { value: 0.4, times: ['comboTier'] });
+
+type Setup = {
+  readonly attacks?: readonly object[];
+  readonly effects?: readonly object[];
+  readonly build?: object;
+  readonly duration?: number;
+  readonly heavyKeepsWholeCount?: boolean;
+};
+
+const setupOf = ({ attacks = [SWING, HEAVY], effects = [], build = {}, ...rest }: Setup) => ({
+  attacks,
+  weaponChange: { melee: MELEE },
+  modules: [mod('build', effects)],
+  build: { heavyAt: 3, ...build },
+  scenario: { duration: rest.duration ?? 20 },
+  assumptions: { heavyKeepsWholeCount: rest.heavyKeepsWholeCount ?? false },
+});
+
+const rotationOf = (setup: Setup = {}) => {
+  const { rotation, byAttack, warnings } = measureBuild(setupOf(setup));
+  return { rotation, byAttack, warnings };
+};
+
+const stepsOf = (setup: Setup = {}) =>
+  rotationOf(setup).rotation?.steps.map(({ attackId, combo, count }) => [attackId, combo, count]);
+
+const isHeavy = ({ factors }: HitTrace) => factors.some(({ name }) => name === 'combo');
+
+describe('a melee rotation in closed form (BIBLE §12)', () => {
+  it('swings until the count gets to the multiplier, then a heavy attack at it', () => {
+    expect(stepsOf()).toEqual([
+      ['normal', 1, 20],
+      ['normal', 2, 20],
+      ['heavy', 3, 1],
+    ]);
+  });
+
+  it('takes the swings’ time and the heavy attack’s, wind-up and all: 40 × 0.5 + 1.5 s', () => {
+    expect(rotationOf().rotation?.cycleTime).toBeCloseTo(21.5, 12);
+  });
+
+  it('deals the swings and a heavy attack at 3x, per cycle and per second', () => {
+    const { rotation, byAttack } = rotationOf();
+    const [swing, heavy] = byAttack;
+    const perCycle = 40 * (swing?.perShot ?? 0) + 3 * (heavy?.perShot ?? 0);
+    expect(rotation?.perCycle).toBeCloseTo(perCycle, 9);
+    expect(rotation?.dps).toBeCloseTo(perCycle / 21.5, 9);
+  });
+
+  it('names the heavy attack’s combo factor in its trace', () => {
+    const heavy = rotationOf().rotation?.steps.at(-1);
+    const factor = heavy?.trace[0]?.factors.find(({ name }) => name === 'combo');
+    expect(factor?.value).toBe(3);
+  });
+
+  it('climbs back from what Heavy Attack Efficiency keeps', () => {
+    const efficient = [add('heavy.efficiency', 0.5, { op: 'ADD' })];
+    expect(stepsOf({ effects: efficient })).toEqual([
+      ['normal', 2, 20],
+      ['heavy', 3, 1],
+    ]);
+  });
+
+  it('climbs faster with the combo chance: 2 points a swing at 100%', () => {
+    const chance = [add('combo.chance', 1, { op: 'ADD' })];
+    expect(stepsOf({ effects: chance })).toEqual([
+      ['normal', 1, 10],
+      ['normal', 2, 10],
+      ['heavy', 3, 1],
+    ]);
+  });
+
+  it('does a heavy attack every time where the initial combo is at the multiplier', () => {
+    const initial = [add('combo.initial', 30, { op: 'ADD' })];
+    expect(stepsOf({ effects: initial, build: { heavyAt: 2 } })).toEqual([['heavy', 2, 1]]);
+  });
+
+  it('throws a glaive for its heavy attack: the throw’s point is kept with the count', () => {
+    const efficient = [add('heavy.efficiency', 0.5, { op: 'ADD' })];
+    expect(stepsOf({ attacks: [SWING, THROW, RECALL], effects: efficient })).toEqual([
+      ['normal', 2, 20],
+      ['throw', 3, 1],
+    ]);
+  });
+
+  it('keeps the throw’s point: at 90%, whole, 41 keeps 37, and 3 swings get back to 40', () => {
+    const efficient = [add('heavy.efficiency', 0.9, { op: 'ADD' })];
+    const setup = {
+      attacks: [SWING, THROW, RECALL],
+      effects: efficient,
+      heavyKeepsWholeCount: true,
+    };
+    expect(stepsOf(setup)).toEqual([
+      ['normal', 2, 3],
+      ['throw', 3, 1],
+    ]);
+  });
+
+  it('warns, and has none, where the firing mode can’t swing into a heavy attack', () => {
+    const { rotation, warnings } = rotationOf({ build: { attackId: 'heavy' } });
+    expect(rotation).toBeUndefined();
+    expect(warnings).toContainEqual({ code: 'noRotation', attackId: 'heavy' });
+  });
+
+  it('has none where the scenario doesn’t ask', () => {
+    const { rotation, warnings } = measureBuild({
+      attacks: [SWING, HEAVY],
+      weaponChange: { melee: MELEE },
+    });
+    expect(rotation).toBeUndefined();
+    expect(warnings.map(({ code }) => code)).not.toContain('noRotation');
+  });
+});
+
+describe('a melee rotation in a fight deals what the closed form does, cycle by cycle', () => {
+  /** Whole cycles: the last heavy attack lands a second before its cycle ends, the next swing as it does. */
+  const fought = (setup: Setup, cycles: number) => {
+    const rotation = rotationOf(setup).rotation;
+    const duration = cycles * (rotation?.cycleTime ?? 0) - 0.25;
+    return { rotation, fight: simulateBuild(setupOf({ ...setup, duration })) };
+  };
+
+  it('from none: two cycles', () => {
+    const { rotation, fight } = fought({}, 2);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+    expect(fight.trace.filter(isHeavy).map(({ combo }) => combo)).toEqual([3, 3]);
+  });
+
+  it('with Blood Rush, Heavy Attack Efficiency and the combo chance', () => {
+    const effects = [
+      BLOOD_RUSH,
+      add('heavy.efficiency', 0.5, { op: 'ADD' }),
+      add('combo.chance', 0.5, { op: 'ADD' }),
+    ];
+    const { rotation, fight } = fought({ effects, build: { heavyAt: 4, combo: 30 } }, 2);
+    expect(rotation?.steps.map(({ combo, count }) => [combo, count])).toEqual([
+      [2, 7],
+      [3, 13],
+      [4, 1],
+    ]);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+  });
+
+  it('where its cycles go round two counts: 14 and 13 swings', () => {
+    const effects = [
+      add('heavy.efficiency', 0.5, { op: 'ADD' }),
+      add('combo.chance', 0.5, { op: 'ADD' }),
+    ];
+    const { rotation, fight } = fought({ effects, build: { combo: 20 } }, 2);
+    expect(rotation?.steps[0]?.count).toBeCloseTo(13.5, 9);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+  });
+
+  it('with the initial combo grown back before each heavy attack', () => {
+    const effects = [add('combo.initial', 30, { op: 'ADD' })];
+    const { rotation, fight } = fought({ effects, build: { heavyAt: 2 } }, 2);
+    expect(rotation?.cycleTime).toBeCloseTo(1.5, 12);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+  });
+
+  it('with a glaive’s throw for its heavy attack', () => {
+    const efficient = [add('heavy.efficiency', 0.5, { op: 'ADD' })];
+    const setup = { attacks: [SWING, THROW, RECALL], effects: efficient, build: { combo: 20.5 } };
+    const { rotation, fight } = fought(setup, 2);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+  });
+
+  it('with a glaive’s throw whose point the count keeps, whole', () => {
+    const efficient = [add('heavy.efficiency', 0.9, { op: 'ADD' })];
+    const attacks = [SWING, THROW, RECALL];
+    const setup = { attacks, effects: efficient, build: { combo: 37 }, heavyKeepsWholeCount: true };
+    const { rotation, fight } = fought(setup, 3);
+    expect(fight.direct).toBeCloseTo(3 * (rotation?.perCycle ?? 0), 6);
+  });
+});

@@ -62,6 +62,8 @@ export type Warning =
   | { readonly code: 'unusedElement'; readonly sourceId: string }
   | { readonly code: 'noProgenitor'; readonly weaponId: string }
   | { readonly code: 'unknownAttack'; readonly attackId: string }
+  /** A rotation asked of a firing mode that can't swing into a heavy attack (BIBLE §12). */
+  | { readonly code: 'noRotation'; readonly attackId: string }
   | { readonly code: 'unknownPart'; readonly part: string }
   | { readonly code: 'unknownStatus'; readonly status: string }
   /** DoT stacks the scenario put on the enemy of a status whose stacks tick on their own: no pulse. */

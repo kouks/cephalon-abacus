@@ -13,6 +13,7 @@ import type { Defence } from '@/resolve/defence';
 import type { Taken } from '@/resolve/taken';
 import { withTaken } from '@/resolve/taken';
 import type { Target } from '@/resolve/target';
+import type { HitTrace } from '@/trace/hitTrace';
 
 import type { BreakResult, Breaking } from './breakResults';
 import { breakResultsOf } from './breakResults';
@@ -45,7 +46,7 @@ export type AttackMetrics = Headline & {
   readonly breaks: readonly BreakResult[];
 };
 
-type Fight = {
+export type Fight = {
   readonly target: Target;
   readonly defence: Defence;
   readonly aim: Scenario['aim'];
@@ -73,6 +74,12 @@ const headline = (perShot: number, stats: AttackStats, rates: AttackRates): Head
     lifetimeDamage: perShot === 0 ? 0 : perShot * shotsCarried(stats, rates),
   };
 };
+
+/** Every hit of a firing mode's shot, and the extra hits they make. */
+export const tracesOf = ({ shots }: Pick<AttackMetrics, 'shots'>): readonly HitTrace[] =>
+  shots.flatMap(({ shot }) =>
+    shot.hits.flatMap(({ hit, extras }) => [hit.trace, ...extras.map((extra) => extra.hit.trace)]),
+  );
 
 /** What a firing mode does to a target on average, in closed form. */
 export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): AttackMetrics => {
