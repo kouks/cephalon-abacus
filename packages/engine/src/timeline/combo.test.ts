@@ -8,8 +8,6 @@ const MELEE = {
   range: 2.9,
   comboDuration: 5,
   followThrough: 0.6,
-  heavyWindUp: 1.1,
-  heavyDamage: 1800,
   slideDamage: 600,
   stanceClass: 'heavy-blade',
 };

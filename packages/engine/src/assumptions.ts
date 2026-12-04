@@ -101,6 +101,12 @@ export const ASSUMPTIONS = {
    * If not, they have the seed of a beam that has ramped all the way. The wiki doesn't say.
    */
   beamRampInSeeds: { default: true, test: 'T-59', bible: '§9' },
+  /**
+   * A heavy attack keeps a whole count: Heavy Attack Efficiency's share of the combo, rounded to the
+   * nearest. If not, the share as it is, which rounding down never tells apart, as each hit adds a
+   * whole point. 33 at 60% keeps 19.8: 1x as it is, 2x rounded.
+   */
+  heavyKeepsWholeCount: { default: false, test: 'T-15', bible: '§12' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -125,4 +131,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   pulseTakesFirstBonuses: ASSUMPTIONS.pulseTakesFirstBonuses.default,
   rampResumesWhereItIs: ASSUMPTIONS.rampResumesWhereItIs.default,
   beamRampInSeeds: ASSUMPTIONS.beamRampInSeeds.default,
+  heavyKeepsWholeCount: ASSUMPTIONS.heavyKeepsWholeCount.default,
 };

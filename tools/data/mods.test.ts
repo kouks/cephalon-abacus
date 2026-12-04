@@ -40,6 +40,7 @@ describe('the seed mods', () => {
         "Corrosive Projection r5 | primary secondary melee archgun archmelee companion exalted amp railjack: any | enemy.armor -18%",
         "Blood Rush r10 | melee: any | crit.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Weeping Wounds r5 | melee: any | status.chanceCombo {"value":0.4,"times":["comboTier"]}",
+        "Corrupt Charge r3 | melee: any | combo.initial +30, combo.duration -50%",
         "Hornet Strike r10 | secondary: pistol | damage.base 220%",
         "Barrel Diffusion r5 | secondary: pistol | multishot 120% | group barrel-diffusion",
         "Lethal Torrent r5 | secondary: pistol | fireRate 60%, multishot 60%",

@@ -16,6 +16,7 @@ export type FactorName =
   | 'falloff'
   | 'ramp'
   | 'multishot'
+  | 'combo'
   | 'landing'
   | 'radialFalloff'
   | 'vulnerability'
