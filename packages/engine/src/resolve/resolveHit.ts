@@ -105,7 +105,7 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
     return { tier, chance, total: sum(byType.values()), perType: byType };
   });
   const roller = at.roller ?? EXPECTED_ROLLER;
-  const procs = reachesTarget(chain) ? rollProcs(built, at.distance, roller) : [];
+  const procs = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
   const trace = traceOf({ factors, perType, procs, dots, met });
   return { perType, total: sum(perType.values()), crit, tiers, trace };

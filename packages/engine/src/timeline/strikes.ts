@@ -4,10 +4,25 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { buildAttack } from '@/build/buildAttack';
 import type { Loadout } from '@/build/loadout';
 import { withLinked } from '@/metrics/firingModes';
-import type { Target } from '@/resolve/target';
+import type { BuiltAttack } from '@/build/buildAttack';
+import type { ModdedStat } from '@/build/stats/moddedStat';
+import type { AimedPart, Target } from '@/resolve/target';
 import { partsHit } from '@/resolve/target';
 
-import type { Strike } from './pellet';
+/** A part aimed at, with the attack built for what it counts as: some bonuses need a weak point. */
+export type StruckPart = AimedPart & { readonly built: BuiltAttack };
+
+/** An attack's pellets on the parts aimed at: a direct hit, or its explosion. */
+export type Strike = {
+  /** What doesn't depend on the part: its pellets, and how long its procs last. */
+  readonly built: BuiltAttack;
+  readonly parts: readonly StruckPart[];
+  readonly distance: number;
+  /** How far the shot goes that sets this attack off. Absent: the attack is the shot. */
+  readonly reach?: ModdedStat | undefined;
+  /** Metres from the target that the shot lands. Absent: it hits. */
+  readonly missBy?: number | undefined;
+};
 
 type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Target };
 

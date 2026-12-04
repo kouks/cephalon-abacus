@@ -1,16 +1,16 @@
 import type { Library } from '@abacus/data/load/library';
 
 import type { BuiltAttack } from '@/build/buildAttack';
-import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { LayersLeft } from '@/resolve/applyHit';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
 import type { HitResult } from '@/resolve/resolveHit';
+import { countsPicked } from '@/resolve/merged';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
 import { withTaken } from '@/resolve/taken';
-import type { AimedPart, Target } from '@/resolve/target';
+import type { Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
@@ -22,21 +22,7 @@ import { procsAdded } from './procsAdded';
 import { rampsAfter } from './ramp';
 import type { Statuses } from './statuses';
 import type { Capped } from './statusRules';
-
-/** A part aimed at, with the attack built for what it counts as: some bonuses need a weak point. */
-export type StruckPart = AimedPart & { readonly built: BuiltAttack };
-
-/** An attack's pellets on the parts aimed at: a direct hit, or its explosion. */
-export type Strike = {
-  /** What doesn't depend on the part: its pellets, and how long its procs last. */
-  readonly built: BuiltAttack;
-  readonly parts: readonly StruckPart[];
-  readonly distance: number;
-  /** How far the shot goes that sets this attack off. Absent: the attack is the shot. */
-  readonly reach?: ModdedStat | undefined;
-  /** Metres from the target that the shot lands. Absent: it hits. */
-  readonly missBy?: number | undefined;
-};
+import type { Strike } from './strikes';
 
 /** The enemy as the library and the scenario have it, and how the hits are rolled. */
 export type Fight = {
@@ -79,7 +65,8 @@ type Struck = {
   readonly ramp?: number | undefined;
 };
 
-type Meeting = { readonly defence: Defence; readonly weight: number };
+/** The layers it meets, how much of the pellet this is, and how many pellets it sums if merged. */
+type Meeting = { readonly defence: Defence; readonly weight: number; readonly multishot: number };
 
 /** The pellet on each part it lands on, and the crit tier it shows there, as the roller picks them. */
 const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): Outcome => {
@@ -90,7 +77,15 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const { distance, reach, missBy } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = withTaken(forPart, taken);
-    const at = { target, part, distance, reach, missBy, ramp: struck.ramp };
+    const at = {
+      target,
+      part,
+      distance,
+      reach,
+      missBy,
+      ramp: struck.ramp,
+      multishot: struck.multishot,
+    };
     const resolved = resolveHit(built, { ...at, defence, roller });
     const all = dealtOnLayers(built, at, defence);
     const tiers = roller.pick(new Map(all.map((tier) => [tier, tier.chance])), amount);
@@ -107,15 +102,18 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
 };
 
 /**
- * The pellet on the enemy as it finds it: with the shield gate's window open, or shut (BIBLE §10).
- * In expected value it is a mix of both, as likely as each; drawn, the roller picks one.
+ * The pellet on the enemy as it finds it: with the shield gate's window open, or shut (BIBLE §10),
+ * and a beam's merged pellets, as many as it rolls (BIBLE §6). In expected value it is a mix of them,
+ * as likely as each; drawn, the roller picks one.
  */
 const landed = (state: EnemyState, strike: Strike, struck: Struck): Outcome => {
   const { fight, pellet } = struck;
   const ways = branchesOf(state, fight.defence);
   const picked = fight.roller.pick(new Map(ways.map((way) => [way, way.weight])), pellet.weight);
-  const outcomes = [...picked].map(([{ defence }, weight]) =>
-    landedOn(state, strike, { ...struck, defence, weight }),
+  const outcomes = [...picked].flatMap(([{ defence }, share]) =>
+    [...countsPicked(strike.built, fight.roller, share)].map(([multishot, weight]) =>
+      landedOn(state, strike, { ...struck, defence, weight, multishot }),
+    ),
   );
   return {
     hits: outcomes.flatMap(({ hits }) => hits),
