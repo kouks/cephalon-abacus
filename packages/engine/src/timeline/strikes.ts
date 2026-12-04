@@ -44,3 +44,16 @@ export const strikesOf = (loadout: Loadout, attack: Attack, aimed: Aimed): reado
     missBy: aim.missBy,
   }));
 };
+
+const uncleared = (built: BuiltAttack): BuiltAttack => ({
+  ...built,
+  spawns: built.spawns.filter(({ clearedByReload }) => clearedByReload !== true),
+});
+
+/** The strikes once the weapon has reloaded: without the extra hits a reload clears (Resupply). */
+export const afterReload = (strikes: readonly Strike[]): readonly Strike[] =>
+  strikes.map((strike) => ({
+    ...strike,
+    built: uncleared(strike.built),
+    parts: strike.parts.map((part) => ({ ...part, built: uncleared(part.built) })),
+  }));

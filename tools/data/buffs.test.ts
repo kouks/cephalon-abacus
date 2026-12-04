@@ -11,8 +11,13 @@ const describeBuff = ({ name, rank, compat, spawns = [] }: Module) =>
     `${name} r${rank?.max ?? '-'}`,
     compat.slots.join(' '),
     ...spawns.map(
-      ({ pct, damageType, procRule }) =>
-        `extra hit of ${Number((pct * 100).toFixed(4))}% as ${damageType}, procs ${procRule}`,
+      ({ pct, damageType, procRule, doubledFor = [], clearedByReload, notOnBatteries }) =>
+        [
+          `extra hit of ${Number((pct * 100).toFixed(4))}% as ${damageType}, procs ${procRule}`,
+          ...doubledFor.map((each) => `doubled for ${each}`),
+          ...(clearedByReload === true ? ['cleared by a reload'] : []),
+          ...(notOnBatteries === true ? ['not on batteries'] : []),
+        ].join(', '),
     ),
   ].join(' | ');
 
@@ -22,6 +27,7 @@ describe('the seed buffs (BIBLE §13)', () => {
       [
         "Toxic Lash r3 | primary secondary archgun | extra hit of 30% as toxin, procs always",
         "Xata's Whisper r3 | primary secondary archgun | extra hit of 26% as void, procs statusChance",
+        "Resupply r3 | primary secondary | extra hit of 25% as chosen, procs always, doubled for sniper, cleared by a reload, not on batteries",
       ]
     `);
   });

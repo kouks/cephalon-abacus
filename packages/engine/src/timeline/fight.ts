@@ -11,6 +11,7 @@ import { onFuse, onPulse, onTick } from './onTicks';
 import { pulsesStarted } from './pulse';
 import type { Handler } from './run';
 import { runUntil } from './run';
+import { afterReload } from './strikes';
 import { firstTicks } from './ticking';
 import { pullTrigger } from './trigger';
 import type { CycleEvent } from './weaponCycle';
@@ -24,7 +25,8 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const before = { ...state.enemy, at };
   const beam = context.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
-  const pulled = pullTrigger(before, { strikes: context.strikes, weight, ...ramp }, context.fight);
+  const strikes = state.reloaded === true ? afterReload(context.strikes) : context.strikes;
+  const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
@@ -46,7 +48,8 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
 
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
   const cycled = advance(context.cycle, { state: state.cycle, event }, context.fight.roller);
-  return { state: { ...state, cycle: cycled.state }, next: cycled.next };
+  const reloaded = event.kind === 'reloadStart' ? { reloaded: true as const } : {};
+  return { state: { ...state, cycle: cycled.state, ...reloaded }, next: cycled.next };
 };
 
 const handlerOf =

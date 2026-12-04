@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { conditionalsSchema } from './conditionals';
+import { damageTypeSchema } from './damageType';
 import { breakableSchema, layerSchema } from './damageTypeRule';
 import {
   list,
@@ -17,6 +18,8 @@ import { progenitorSchema } from './progenitor';
 export const moduleInstanceSchema = object({
   moduleId: slugSchema,
   rank: nonNegativeInt.exactOptional(),
+  /** The element it adds, where the player picks one: Resupply's (BIBLE §13). */
+  element: damageTypeSchema.exactOptional(),
 });
 
 const buildSchema = object({
