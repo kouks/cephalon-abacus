@@ -68,12 +68,19 @@ describe('a Monte Carlo fight (BIBLE §9)', () => {
   });
 });
 
+/**
+ * None, or a chance of at least 5%: a rarer one may not come up in any run, and then the runs'
+ * spread says nothing of it.
+ */
+const chanceUpTo = (max: number) =>
+  fc.oneof(fc.constant(0), fc.double({ min: 0.05, max, noNaN: true }));
+
 /** Builds whose rules are linear: crits, pellets and bleeding procs, on an enemy that never dies. */
 const linear = fc.record({
-  critChance: fc.double({ min: 0, max: 1.5, noNaN: true }),
+  critChance: chanceUpTo(1.5),
   critMultiplier: fc.double({ min: 1.5, max: 3, noNaN: true }),
   multishot: fc.double({ min: 1, max: 3, noNaN: true }),
-  statusChance: fc.double({ min: 0, max: 1, noNaN: true }),
+  statusChance: chanceUpTo(1),
 });
 
 /** Each run's damage, a run a seed, and their mean and standard deviation. */
