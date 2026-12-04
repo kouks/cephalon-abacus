@@ -16,8 +16,6 @@
         "range": 2.9,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "heavyWindUp": 1.1,
-        "heavyDamage": 1800,
         "slideDamage": 600,
         "stanceClass": "heavy-blade"
       },
@@ -39,6 +37,26 @@
           "fireRate": 0.8,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 360,
+            "puncture": 90,
+            "slash": 1350
+          },
+          "trigger": "charge",
+          "chargeTime": 1.1,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.32,
+          "fireRate": 0.8,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -88,7 +106,7 @@
           "statusChance": 0.1,
           "fireRate": 0.8,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     },
@@ -105,8 +123,6 @@
         "range": 2.5,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "heavyWindUp": 0.5,
-        "heavyDamage": 990,
         "slideDamage": 396,
         "stanceClass": "nikana"
       },
@@ -128,6 +144,32 @@
           "fireRate": 1.08,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 49.5,
+            "puncture": 49.5,
+            "slash": 891
+          },
+          "trigger": "charge",
+          "chargeTime": 0.5,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.28,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -177,7 +219,7 @@
           "statusChance": 0.1,
           "fireRate": 1.08,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     },
@@ -194,8 +236,6 @@
         "range": 3,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "heavyWindUp": 0.9,
-        "heavyDamage": 1404,
         "slideDamage": 468,
         "stanceClass": "polearm"
       },
@@ -217,6 +257,26 @@
           "fireRate": 1.17,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 210.6,
+            "puncture": 210.6,
+            "slash": 982.8
+          },
+          "trigger": "charge",
+          "chargeTime": 0.9,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.36,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -266,7 +326,7 @@
           "statusChance": 0.1,
           "fireRate": 1.17,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     },
@@ -283,8 +343,6 @@
         "range": 1.75,
         "comboDuration": 5,
         "followThrough": 0.9,
-        "heavyWindUp": 0.4,
-        "heavyDamage": 416,
         "slideDamage": 416,
         "stanceClass": "dagger"
       },
@@ -307,6 +365,37 @@
           "fireRate": 0.75,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "heat": 124,
+            "impact": 28,
+            "puncture": 152,
+            "slash": 112
+          },
+          "trigger": "charge",
+          "chargeTime": 0.4,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.14,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -356,7 +445,7 @@
           "statusChance": 0.1,
           "fireRate": 0.75,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     },
@@ -373,8 +462,6 @@
         "range": 1.25,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "heavyWindUp": 1.2,
-        "heavyDamage": 0,
         "slideDamage": 328,
         "stanceClass": "glaive"
       },
@@ -626,7 +713,7 @@
           "statusChance": 0.1,
           "fireRate": 1.25,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     },
@@ -643,8 +730,6 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "heavyWindUp": 0.6,
-        "heavyDamage": 1250,
         "slideDamage": 536,
         "stanceClass": "exalted-weapon"
       },
@@ -669,6 +754,28 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 187.5,
+            "puncture": 187.5,
+            "slash": 875
+          },
+          "trigger": "charge",
+          "chargeTime": 0.6,
+          "afterCharge": "fireDelay",
+          "shotType": "projectile",
+          "range": 40,
+          "projectileSpeed": 15,
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -712,7 +819,7 @@
           "statusChance": 0.1,
           "fireRate": 0.833,
           "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
     }

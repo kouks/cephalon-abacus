@@ -77,15 +77,19 @@ describe('the seed weapons', () => {
     expect(weapons.flatMap(rowsOf)).toMatchInlineSnapshot(`
       [
         "Gram Prime, Normal Attack: semi | 300 (impact 60, puncture 15, slash 225) | crit 32% 2.6x | status 32% | 0.8/s | -",
+        "Gram Prime, Heavy Attack: charge | 1800 (impact 360, puncture 90, slash 1350) | crit 32% 2.6x | status 32% | 0.8/s | -",
         "Gram Prime, Slam Attack: semi | 600 (impact 600) | crit 32% 2.6x | status 10% | 0.8/s | -",
         "Gram Prime, Heavy Slam Attack: semi | 900 (blast 900) | crit 32% 2.6x | status 10% | 0.8/s | -",
         "Nikana Prime, Normal Attack: semi | 198 (impact 9.9, puncture 9.9, slash 178.2) | crit 28% 2.4x | status 28% | 1.08/s | -",
+        "Nikana Prime, Heavy Attack: charge | 990 (impact 49.5, puncture 49.5, slash 891) | crit 28% 2.4x | status 28% | 1.08/s | -",
         "Nikana Prime, Slam Attack: semi | 396 (impact 396) | crit 28% 2.4x | status 10% | 1.08/s | -",
         "Nikana Prime, Heavy Slam Attack: semi | 594 (blast 594) | crit 28% 2.4x | status 10% | 1.08/s | -",
         "Orthos Prime, Normal Attack: semi | 234 (impact 35.1, puncture 35.1, slash 163.8) | crit 24% 2.2x | status 36% | 1.17/s | -",
+        "Orthos Prime, Heavy Attack: charge | 1404 (impact 210.6, puncture 210.6, slash 982.8) | crit 24% 2.2x | status 36% | 1.17/s | -",
         "Orthos Prime, Slam Attack: semi | 468 (blast 468) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Orthos Prime, Heavy Slam Attack: semi | 702 (blast 702) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Heat Dagger, Normal Attack: semi | 208 (heat 62, impact 14, puncture 76, slash 56) | crit 14% 1.6x | status 14% | 0.75/s | -",
+        "Heat Dagger, Heavy Attack: charge | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Slam Attack: semi | 416 (heat 416) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Heat Dagger, Heavy Slam Attack: semi | 624 (heat 624) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Glaive Prime, Normal Attack: semi | 164 (impact 24.6, puncture 24.6, slash 114.8) | crit 22% 2x | status 30% | 1.25/s | -",
@@ -98,6 +102,7 @@ describe('the seed weapons', () => {
         "Glaive Prime, Slam Attack: semi | 328 (impact 328) | crit 22% 2x | status 10% | 1.25/s | -",
         "Glaive Prime, Heavy Slam Attack: semi | 492 (blast 492) | crit 22% 2x | status 10% | 1.25/s | -",
         "Exalted Umbra Blade, Normal Attack: semi | 250 (impact 37.5, puncture 37.5, slash 175) | crit 15% 2x | status 15% | 0.83/s | -",
+        "Exalted Umbra Blade, Heavy Attack: charge | 1250 (impact 187.5, puncture 187.5, slash 875) | crit 15% 2x | status 15% | 0.83/s | -",
         "Exalted Umbra Blade, Slam Attack: semi | 500 (impact 500) | crit 15% 2x | status 10% | 0.83/s | -",
         "Exalted Umbra Blade, Heavy Slam Attack: semi | 750 (blast 750) | crit 15% 2x | status 10% | 0.83/s | -",
         "Braton, Normal Attack: auto | 24 (impact 7.92, puncture 7.92, slash 8.16) | crit 12% 1.6x | status 6% | 8.75/s | 45 / 540, 2 s",
@@ -123,17 +128,21 @@ describe('the seed weapons', () => {
     expect(weapons.flatMap(restOf)).toMatchInlineSnapshot(`
       [
         "Gram Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Gram Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:1.1,afterCharge:fireDelay,flags:[canHeadshot,canCrit,heavy]}",
         "Gram Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Gram Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:9,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Gram Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:9,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Nikana Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Nikana Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.5,afterCharge:fireDelay,forcedProcs:[{status:bleed,count:1}],flags:[canHeadshot,canCrit,heavy]}",
         "Nikana Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Nikana Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Nikana Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Orthos Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Orthos Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.9,afterCharge:fireDelay,flags:[canHeadshot,canCrit,heavy]}",
         "Orthos Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Orthos Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Orthos Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Heat Dagger, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Heat Dagger, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.4,afterCharge:fireDelay,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit,heavy]}",
         "Heat Dagger, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Heat Dagger, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Heat Dagger, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Glaive Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Glaive Prime, Throw: projectile {ammoCost:0,range:50,projectileSpeed:40,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit]}",
         "Glaive Prime, Throw Bounce Explosion: aoe {ammoCost:0,aoe:{radius:4.8,centerPct:1,edgePct:0.6,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
@@ -142,10 +151,11 @@ describe('the seed weapons', () => {
         "Glaive Prime, Charged Throw Bounce Explosion: aoe {ammoCost:0,chargeTime:1.192,afterCharge:none,aoe:{radius:4.8,centerPct:1,edgePct:0.6,losRequired:false},flags:[isAoE,canCrit]}",
         "Glaive Prime, Charged Throw Recall Explosion: aoe {ammoCost:0,chargeTime:1.192,afterCharge:none,aoe:{radius:4.8,centerPct:1,edgePct:1,losRequired:false},forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[isAoE,canCrit]}",
         "Glaive Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Glaive Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Glaive Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Exalted Umbra Blade, Normal Attack: projectile {ammoCost:0,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
+        "Exalted Umbra Blade, Heavy Attack: projectile {ammoCost:0,chargeTime:0.6,afterCharge:fireDelay,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit,heavy]}",
         "Exalted Umbra Blade, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,losRequired:false},flags:[isAoE,canCrit]}",
-        "Exalted Umbra Blade, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit]}",
+        "Exalted Umbra Blade, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Braton, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
         "Soma Prime, Fully Spooled: hitscan {ammoCost:1,spool:{shotsToMax:4,startRate:0.25,perShot:0.3},range:300,flags:[canHeadshot,canCrit]}",
         "Tigris Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.5128},range:300,flags:[canHeadshot,canCrit]}",
@@ -192,14 +202,20 @@ describe('the seed weapons', () => {
   });
 
   it('carry their melee numbers, as the wiki gives them (BIBLE §12)', () => {
-    const melee = weapons.flatMap(({ name, melee, scalesWithAbilityStrength }) =>
+    const heavyOf = (attacks: (typeof weapons)[number]['attacks']) => {
+      const heavy = attacks.find(({ id }) => id === 'heavy');
+      if (heavy === undefined) return 'no heavy';
+      const total = Object.values(heavy.damage).reduce((sum, value) => sum + value, 0);
+      return `heavy ${Math.round(total)} after ${heavy.chargeTime ?? 0} s`;
+    };
+    const melee = weapons.flatMap(({ name, melee, attacks, scalesWithAbilityStrength }) =>
       melee === undefined
         ? []
         : [
             [
               name,
               `range ${melee.range} m, combo ${melee.comboDuration} s, follow-through ${melee.followThrough}`,
-              `heavy ${melee.heavyDamage} after ${melee.heavyWindUp} s, slide ${melee.slideDamage}`,
+              `${heavyOf(attacks)}, slide ${melee.slideDamage}`,
               `stance ${melee.stanceClass}${scalesWithAbilityStrength === true ? ', scales with ability strength' : ''}`,
             ].join(' | '),
           ],
@@ -210,7 +226,7 @@ describe('the seed weapons', () => {
         "Nikana Prime | range 2.5 m, combo 5 s, follow-through 0.7 | heavy 990 after 0.5 s, slide 396 | stance nikana",
         "Orthos Prime | range 3 m, combo 5 s, follow-through 0.6 | heavy 1404 after 0.9 s, slide 468 | stance polearm",
         "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 416 after 0.4 s, slide 416 | stance dagger",
-        "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | heavy 0 after 1.2 s, slide 328 | stance glaive",
+        "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | no heavy, slide 328 | stance glaive",
         "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-weapon, scales with ability strength",
       ]
     `);

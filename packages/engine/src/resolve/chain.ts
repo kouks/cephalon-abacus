@@ -1,4 +1,5 @@
 import type { BuiltAttack } from '@/build/buildAttack';
+import { isHeavy } from '@/build/combo';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -36,6 +37,10 @@ export type Landing = {
 const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
   factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals]));
 
+/** A heavy attack deals × the combo multiplier it is at (the wiki's Melee page). */
+const comboFactors = ({ attack, combo }: BuiltAttack) =>
+  isHeavy(attack) && combo !== undefined ? [factor('combo', combo)] : [];
+
 /** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
 export const chainOf = (
   built: BuiltAttack,
@@ -53,6 +58,7 @@ export const chainOf = (
   ...damageFactors(built.composition),
   factionFactor(built.totals, target),
   ...finalFactors(built.totals),
+  ...comboFactors(built),
   critFactor(crit),
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),

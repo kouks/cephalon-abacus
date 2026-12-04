@@ -1,5 +1,6 @@
 import { must } from '@abacus/data/assert';
 import type { Reference } from '@abacus/data/load/library';
+import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
@@ -26,9 +27,14 @@ export type Combo = {
   readonly duration: number;
   /** The chance of one more point a hit. */
   readonly chance: number;
+  /** The share of the count a heavy attack keeps: Heavy Attack Efficiency, at most 90%. */
+  readonly efficiency: number;
   /** The multiplier it stops at. */
   readonly most: number;
 };
+
+/** A heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
+export const isHeavy = ({ flags }: Attack): boolean => flags?.includes('heavy') === true;
 
 /** 1x below 20 hits, then 1x more every 20, up to the weapon's most: 12x at 220 (BIBLE §12). */
 export const comboMultiplier = (count: number, most = MOST): number =>
@@ -56,6 +62,7 @@ export const comboOf = (
     initial,
     duration: Math.max(modded('combo.duration', melee.comboDuration), SHORTEST),
     chance: modded('combo.chance', 0),
+    efficiency: modded('heavy.efficiency', 0),
     most: melee.comboMost ?? MOST,
   };
 };
