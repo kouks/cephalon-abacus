@@ -21,7 +21,7 @@ import {
   checkRange,
 } from './checkMetrics';
 import { enemyOf } from './enemyOf';
-import { enemyDots } from './enemyDots';
+import { dotsOnEnemy } from './stackBuilds';
 import { enemyStatuses } from './enemyStatuses';
 import { firingModes } from './firingModes';
 
@@ -64,7 +64,7 @@ export const buildMetrics = (
   const loadout = makeLoadout(scenario, library, assumptions);
   const { target, stats, defence } = enemyOf(enemy, library);
   const onEnemy = enemyStatuses(enemy, library, defence);
-  const { dots, warnings } = enemyDots(enemy, library, defence);
+  const { dots, warnings } = dotsOnEnemy(scenario, { library, assumptions, defence });
   const breaking = breakingOf(scenario, library, { target, defence, stats });
   const fight = {
     ...{ target, defence, aim, distance, taken: onEnemy.taken, dots },

@@ -1,11 +1,12 @@
 import type { Attack } from '@abacus/data/schema/attack';
-import type { DotStack, Scenario } from '@abacus/data/schema/scenario';
+import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Composition } from '@/build/composition/composeDamage';
 import type { Loadout } from '@/build/loadout';
 import type { AttackRates } from '@/build/stats/attackRates';
 import type { AttackStats } from '@/build/stats/attackStats';
+import type { PulseStack } from '@/resolve/dot/pulsesOf';
 import type { ExpectedShot } from '@/resolve/expectedShot';
 import { expectedShot } from '@/resolve/expectedShot';
 import type { Defence } from '@/resolve/defence';
@@ -52,7 +53,7 @@ type Fight = {
   /** What the statuses on the enemy do to the hits. Absent: nothing. */
   readonly taken?: readonly Taken[];
   /** The DoT stacks on it that tick on a pulse, whose pulses each hit shows. Absent: none. */
-  readonly dots?: readonly DotStack[];
+  readonly dots?: readonly PulseStack[];
   /** The enemy at the moment its layers broke, if the scenario says some just did. */
   readonly breaking?: Breaking;
 };

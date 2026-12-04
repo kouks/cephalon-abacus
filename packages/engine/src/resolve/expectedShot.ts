@@ -1,6 +1,6 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { BodyPart } from '@abacus/data/schema/effect';
-import type { DotStack, Scenario } from '@abacus/data/schema/scenario';
+import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { AttackStats } from '@/build/stats/attackStats';
@@ -12,7 +12,7 @@ import type { Defence } from './defence';
 import { dotDamageOf } from './dot/dotDamage';
 import type { Extra } from './extras';
 import { extrasOf } from './extras';
-import type { PulseResult } from './dot/pulsesOf';
+import type { PulseResult, PulseStack } from './dot/pulsesOf';
 import { pulsesOf } from './dot/pulsesOf';
 
 import type { HitResult } from './resolveHit';
@@ -56,7 +56,7 @@ type Shot = {
   readonly reach?: ModdedStat | undefined;
   readonly defence?: Defence | undefined;
   /** The DoT stacks on the enemy that tick on a pulse. Absent: none. */
-  readonly dots?: readonly DotStack[] | undefined;
+  readonly dots?: readonly PulseStack[] | undefined;
 };
 
 /** Each hit and the extra hits it makes, with how many of the shot's pellets hit as it does. */
@@ -87,7 +87,7 @@ export const expectedShot = (shot: Shot): ExpectedShot => {
       const built = buildFor(part.bodyParts);
       const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
       const hit = resolveHit(built, { ...at, defence });
-      const pulses = defence === undefined ? [] : pulsesOf(built, { hit, target, defence }, dots);
+      const pulses = defence === undefined ? [] : pulsesOf(built, { hit, at, defence }, dots);
       const extras = extrasOf(built, { hit, at, defence });
       return { share: share * likely, hit, dealt, pulses, extras };
     }),

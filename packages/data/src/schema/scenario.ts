@@ -35,7 +35,13 @@ const buildSchema = object({
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */
-const dotStackSchema = object({ status: slugSchema, tier: nonNegativeInt, count: positiveInt });
+const dotStackSchema = object({
+  status: slugSchema,
+  tier: nonNegativeInt,
+  count: positiveInt,
+  /** The build whose hits left them, if not the scenario's: their seed and bonuses are its (T-13). */
+  build: buildSchema.exactOptional(),
+});
 
 const targetSchema = object({
   id: slugSchema,
