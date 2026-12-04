@@ -1,0 +1,715 @@
+{
+  "id": "T-13",
+  "question": "Does the merged Heat on an enemy keep the bonuses of the proc that started it, its faction bonus and its Heat bonus, whatever later procs bring?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "| Part | Run | The two Heat-procing shots: weapon, number, colour | Every Heat number in order, marking where the second proc came | | 1 | A | arca: 2194 white, aklex: 504 yellow | 2056x2 before aklex shot, 2631x6 after aklex shot | | 1 | B | aklex: 252 white, arca: 3515 yellow | 157x4 before arca shot, 1945x6 after arca shot | | 2 | A | arca: 1416 white, aklex: 459 white | 856x2 before aklex shot, 1042x6 after aklex shot | | 2 | B | aklex: 459 white, arca: 1416 white | 260x4 before arca shot, 1453x6 after arca shot |"
+    },
+    {
+      "on": "2026-12-04",
+      "words": "I've filled in both case 26 and 27. I however edited 27 and used aklex and scorch on in instead of heated charge. still used primed heated charge for part 2"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, one shot at a time, recorded, no numbers predicted, and no melee or abilities. Each run procs Heat with one weapon, then with the other within a few seconds, and reads every Heat number. The second weapon was asked as a Lex Prime; Pavel used an Aklex (13 Impact, 104 Puncture, 13 Slash, 2x crits, from the wiki), and Scorch (+60% Heat and status) in part 1 for Heated Charge, so part 1 varies the Heat bonus with the faction bonus. Part 1: the rank 30 Arca Plasmor with Incendiary Coat, Shotgun Savvy and Primed Cleanse Infested (+90% Heat, 1.55 against Infested), and the rank 30 Aklex with Scorch and Sure Shot (+60% Heat, no faction). Part 2: the Arca Plasmor with Incendiary Coat and Shotgun Savvy (+90%), and the Aklex with Primed Heated Charge and Sure Shot (+165%). Every merged pulse is the two seeds and one +1 with the bonuses of the first proc, the wiki’s Heat inherit: run 1A’s 2,631 is (930 + 260.1 + 1) × 0.5 × 1.9 × 1.55 × 1.5, the Arca Plasmor first; run 1B’s 1,945 is (130 + 1,489.8 + 1) × 0.5 × 1.6 × 1.5, the Aklex first, where the Arca Plasmor’s own bonuses would make 3,580; part 2’s 1,042 and 1,453 are (600 + 130 + 1) × 0.5 × 1.9 and × 2.65, each × 1.5. So pulseTakesFirstBonuses holds. Each case puts on the enemy the stacks that ticked, the first of them the scenario’s own, and the other weapon’s with its build (enemy.dots); the Heat numbers came twice or four times before the second proc and six times after it, as T-56 has it.",
+  "weapons": [
+    {
+      "id": "arca-plasmor",
+      "name": "Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 10,
+        "maxAmmo": 50,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.8
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "radiation": 600
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.1,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 10,
+            "end": 20,
+            "minPct": 0.3333
+          },
+          "range": 30,
+          "projectileSpeed": 60,
+          "flags": ["canCrit"],
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aklex",
+      "name": "Aklex",
+      "uniqueName": "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
+      "source": "https://wiki.warframe.com/w/Aklex",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["dual-pistol"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 12,
+        "reloadStyle": "magazine",
+        "reloadTime": 3
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 13,
+            "puncture": 104,
+            "slash": 13
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 1.58,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "primed-cleanse-infested",
+      "name": "Primed Cleanse Infested",
+      "source": "https://wiki.warframe.com/w/Primed_Cleanse_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 10,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.faction.infested",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.55
+        }
+      ]
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "source": "https://wiki.warframe.com/w/Scorch_(Mod)",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": ["pistol", "dual-pistol"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "1A: the Arca Plasmor alone",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-cleanse-infested",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 2194
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 3515
+            }
+          }
+        ],
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 2056
+          }
+        ]
+      }
+    },
+    {
+      "name": "1A: then a yellow Aklex proc",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-cleanse-infested",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 1,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex",
+                "modules": [
+                  {
+                    "moduleId": "scorch",
+                    "rank": 3
+                  },
+                  {
+                    "moduleId": "sure-shot",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 2631
+          }
+        ]
+      }
+    },
+    {
+      "name": "1B: the Aklex alone",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex",
+          "modules": [
+            {
+              "moduleId": "scorch",
+              "rank": 3
+            },
+            {
+              "moduleId": "sure-shot",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 252
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 504
+            }
+          }
+        ],
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 157
+          }
+        ]
+      }
+    },
+    {
+      "name": "1B: then a yellow Arca Plasmor proc",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex",
+          "modules": [
+            {
+              "moduleId": "scorch",
+              "rank": 3
+            },
+            {
+              "moduleId": "sure-shot",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 1,
+              "count": 1,
+              "build": {
+                "weaponId": "arca-plasmor",
+                "modules": [
+                  {
+                    "moduleId": "incendiary-coat",
+                    "rank": 5
+                  },
+                  {
+                    "moduleId": "shotgun-savvy",
+                    "rank": 5
+                  },
+                  {
+                    "moduleId": "primed-cleanse-infested",
+                    "rank": 10
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 1945
+          }
+        ]
+      }
+    },
+    {
+      "name": "2A: the Arca Plasmor alone",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1416
+            }
+          }
+        ],
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 856
+          }
+        ]
+      }
+    },
+    {
+      "name": "2A: then a white Aklex proc",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1,
+              "build": {
+                "weaponId": "aklex",
+                "modules": [
+                  {
+                    "moduleId": "primed-heated-charge",
+                    "rank": 10
+                  },
+                  {
+                    "moduleId": "sure-shot",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 1042
+          }
+        ]
+      }
+    },
+    {
+      "name": "2B: the Aklex alone",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex",
+          "modules": [
+            {
+              "moduleId": "primed-heated-charge",
+              "rank": 10
+            },
+            {
+              "moduleId": "sure-shot",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 459
+            }
+          }
+        ],
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 260
+          }
+        ]
+      }
+    },
+    {
+      "name": "2B: then a white Arca Plasmor proc",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex",
+          "modules": [
+            {
+              "moduleId": "primed-heated-charge",
+              "rank": 10
+            },
+            {
+              "moduleId": "sure-shot",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1
+            },
+            {
+              "status": "ignite",
+              "tier": 0,
+              "count": 1,
+              "build": {
+                "weaponId": "arca-plasmor",
+                "modules": [
+                  {
+                    "moduleId": "incendiary-coat",
+                    "rank": 5
+                  },
+                  {
+                    "moduleId": "shotgun-savvy",
+                    "rank": 5
+                  }
+                ],
+                "conditionals": {
+                  "all": "off",
+                  "overrides": []
+                },
+                "elementOrder": []
+              }
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "ignite",
+            "shown": 1453
+          }
+        ]
+      }
+    }
+  ]
+}
