@@ -1,0 +1,446 @@
+{
+  "id": "T-58",
+  "question": "What does a Blast proc deal when it goes off, and when? What does status duration change, and what happens at 10 stacks?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "| Part | Run | Each shot’s colour, its Blast number, and seconds after the shot | | 1 | 1 | 1500 white, 180 explosion 1 second after | | 1 | 2 | 2403 yellow, 288 explosion 1 second after | | 2 | 1 | 1500 white, 342 explosion 1 second after | | 2 | 2 | 2403 yellow, 548 explosion 1 second after | | 3 | 1 | 1500 white, 180 explosion ~2 seconds after | | 3 | 2 | 2403 yellow, 288 explosion ~2 second after |"
+    },
+    {
+      "on": "2026-12-04",
+      "words": "I filled in 21 but hek has way too many numbers to make sense of. The final explosion at 10 stacks seems to do 2700 damage. 2 procs from 342 yellows, 8 from 171 whites. Let me know if this is enough or you want me to re-test. But for re-testing we need something more controlled than the number ocean hek is."
+    },
+    {
+      "on": "2026-12-04",
+      "words": "1. it does look closer to 1.5 and 2.85 on closer inspection 2. yes the 2700 was a hit to a runner next to the one being shot. the main target had each fuse explode at the same time but as separate damage instances. Seems like 23*8 and 45*2."
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, recorded, no numbers predicted. Parts 1 to 3: a rank 30 Arca Plasmor with Incendiary Coat (5), Frigid Blast (3) and Shotgun Savvy (5), then with Shotgun Elementalist (5), then with Lingering Torment (5) instead, one shot at a time. Part 4: a rank 30 Hek with Scattering Inferno (3), Frigid Blast (3), Shotgun Savvy (5) and Lingering Torment (5), fired until 10 stacks. Arca Plasmor is in the fixture for the reason in T-27, Scattering Inferno as in T-51, Shotgun Elementalist as in T-55, and Frigid Blast at the wiki’s +60% Cold and +60% status chance at rank 3. Each Blast number is 30% of the hit’s seed, times status damage, with no +1 and no elemental bonus, as the wiki’s Blast page says: 180 and 288 are 0.3 × 600 and 0.3 × 961.17, 342 and 548 those × 1.9, and Lingering Torment leaves them alone. The Runner is no Deimos one, so Blast has no bonus on it. Pavel first read the fuse as about 1 s, and about 2 s with Lingering Torment; asked to step through the recording, he found them closer to the wiki’s 1.5 s and 1.5 × 1.9 = 2.85 s, which unit tests cover. At 10 stacks the target took each stack’s own 30% at once, as separate numbers: 23 for each of the 8 white pellets’ stacks and 45 for the 2 yellow ones (0.3 × 75 and 0.3 × 150.04). The 2,700 he first saw landed on another Runner next to it: 300% of each stack, 3 × (8 × 75 + 2 × 150.04), the wiki’s burst, which spares the enemy the stacks were on. The engine leaves the burst out of a fight with one enemy.",
+  "weapons": [
+    {
+      "id": "arca-plasmor",
+      "name": "Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 10,
+        "maxAmmo": 50,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.8
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "radiation": 600
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.1,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 10,
+            "end": 20,
+            "minPct": 0.3333
+          },
+          "range": 30,
+          "projectileSpeed": 60,
+          "flags": ["canCrit"],
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "scattering-inferno",
+      "name": "Scattering Inferno",
+      "source": "https://wiki.warframe.com/w/Scattering_Inferno",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "frigid-blast",
+      "name": "Frigid Blast",
+      "source": "https://wiki.warframe.com/w/Frigid_Blast",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "shotgun-elementalist",
+      "name": "Shotgun Elementalist",
+      "source": "https://wiki.warframe.com/w/Shotgun_Elementalist",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["shotgun"]
+      },
+      "effects": [
+        {
+          "bucket": "status.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Incendiary Coat, Frigid Blast and Shotgun Savvy",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1500
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 2403
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "detonate",
+            "of": "white",
+            "shown": 180,
+            "count": 1
+          },
+          {
+            "status": "detonate",
+            "of": "yellow",
+            "shown": 288,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "and Shotgun Elementalist",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "shotgun-elementalist",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1500
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 2403
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "detonate",
+            "of": "white",
+            "shown": 342,
+            "count": 1
+          },
+          {
+            "status": "detonate",
+            "of": "yellow",
+            "shown": 548,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "and Lingering Torment",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "incendiary-coat",
+              "rank": 5
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "lingering-torment",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1500
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 2403
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "detonate",
+            "of": "white",
+            "shown": 180,
+            "count": 1
+          },
+          {
+            "status": "detonate",
+            "of": "yellow",
+            "shown": 288,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hek at 10 stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "scattering-inferno",
+              "rank": 3
+            },
+            {
+              "moduleId": "frigid-blast",
+              "rank": 3
+            },
+            {
+              "moduleId": "shotgun-savvy",
+              "rank": 5
+            },
+            {
+              "moduleId": "lingering-torment",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 171
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 342
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "detonate",
+            "of": "white",
+            "shown": 23,
+            "count": 1
+          },
+          {
+            "status": "detonate",
+            "of": "yellow",
+            "shown": 45,
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}
