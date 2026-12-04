@@ -1,15 +1,19 @@
 {
   "id": "T-62",
-  "question": "Does Resupply add an extra hit of the picked element worth its share of each hit, doubled on a sniper rifle, with a sure proc seeded by the extra hit?",
+  "question": "Does Resupply add an extra hit of the picked element worth its share of each hit, doubled on a sniper rifle, with a sure proc seeded by the extra hit, and does a reload clear it?",
   "bible": "§13",
   "gameVersion": "44.1.4.1",
   "reports": [
     {
       "on": "2026-12-04",
       "words": "| Part | Run | Each shot: its number and colour, the Toxin number with it, and the Toxin ticks after | | 1 | 1 | 1688 white + 485 toxin resupply, 243 proc | | 1 | 2 | 2703 yellow + 777 toxin resupply, 389 proc | | 2 | 1 | 661 white + 364 toxin resupply, 182 proc | | 2 | 2 | 1322 yellow + 728 toxin resupply, 364 proc | Cyte-09's ability strength in the arsenal: 115%"
+    },
+    {
+      "on": "2026-12-04",
+      "words": "reload clears it."
     }
   ],
-  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body, one shot at a time, recorded, no numbers predicted. Cyte-09 cast Resupply at max rank set to Toxin, with 115% ability strength in the arsenal, so the fixture carries it at 25% × 1.15 = 28.75%, doubled on a sniper rifle to 57.5%. Cyte-09’s two Tau Violet shards, with its Tau Crimson, give primaries +45% Electricity each and 15% more for each of the three Crimson, Azure or Violet shards, 180% in all (the wiki’s Archon Shard page), which the fixture carries as a module: it shows in the shots, 600 × (1 + 58/32) = 1,687.5 on the Arca Plasmor. Part 1, a plain rank 30 Arca Plasmor from about 5 m: 485 and 777 are 28.75% of the shots of 1,688 and 2,703, and the Toxin ticks 243 and 389 are (485 + 1) × 0.5 and (777 + 1) × 0.5, so the proc takes the extra hit as its seed, as the wiki says. Part 2, a plain rank 30 Vectis from about 10 m: 364 is 57.5% of 633, the hit before the Runner’s 1.5x weakness to its Slash, which the 661 shown includes, so the extra hit is of the hit before the target’s side, as the wiki says; 182 is (364 + 1) × 0.5. The yellow hits are twice and 1.6x the white, of the hit’s crit tier.",
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body, one shot at a time, recorded, no numbers predicted. Cyte-09 cast Resupply at max rank set to Toxin, with 115% ability strength in the arsenal, so the fixture carries it at 25% × 1.15 = 28.75%, doubled on a sniper rifle to 57.5%. Cyte-09’s two Tau Violet shards, with its Tau Crimson, give primaries +45% Electricity each and 15% more for each of the three Crimson, Azure or Violet shards, 180% in all (the wiki’s Archon Shard page), which the fixture carries as a module: it shows in the shots, 600 × (1 + 58/32) = 1,687.5 on the Arca Plasmor. Part 1, a plain rank 30 Arca Plasmor from about 5 m: 485 and 777 are 28.75% of the shots of 1,688 and 2,703, and the Toxin ticks 243 and 389 are (485 + 1) × 0.5 and (777 + 1) × 0.5, so the proc takes the extra hit as its seed, as the wiki says. Part 2, a plain rank 30 Vectis from about 10 m: 364 is 57.5% of 633, the hit before the Runner’s 1.5x weakness to its Slash, which the 661 shown includes, so the extra hit is of the hit before the target’s side, as the wiki says; 182 is (364 + 1) × 0.5. The yellow hits are twice and 1.6x the white, of the hit’s crit tier. A Vectis shot after its reload, without a cast, came with no Toxin number: a reload clears Resupply, which evaluate can’t replay and metrics/resupply.test.ts covers in a fight.",
   "weapons": [
     {
       "id": "arca-plasmor",
