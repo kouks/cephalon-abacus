@@ -73,4 +73,20 @@ describe('the engine in a Web Worker', () => {
     const replies = await Promise.all([braton, braton, braton].map(engine.evaluate));
     expect(replies.map((reply) => reply?.status)).toEqual([undefined, undefined, 'evaluated']);
   });
+
+  it('fights over time in Monte Carlo, telling its progress after each run', async () => {
+    const heard: number[] = [];
+    const fight = { ...braton, mode: 'montecarlo', runs: 3, duration: 2 };
+    const reply = await engine.simulate(fight, (done) => heard.push(done));
+    if (reply?.status !== 'simulated') throw new Error(JSON.stringify(reply));
+    expect(heard).toEqual([1, 2, 3]);
+    expect(reply.result.spread).toMatchObject({ runs: 3, seed: 1 });
+    expect(reply.result.direct).toBeGreaterThan(0);
+  });
+
+  it('says what is wrong with a fight’s scenario', async () => {
+    expect(await engine.simulate({ ...braton, mode: 'average' })).toMatchObject({
+      status: 'invalid',
+    });
+  });
 });

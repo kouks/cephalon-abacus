@@ -2,6 +2,7 @@ import { Label, TextArea, TextField } from 'react-aria-components';
 
 import { BuildPicker } from '@/BuildPicker/BuildPicker';
 import type { Engine } from '@/engine/connectEngine';
+import { FightPanel } from '@/FightPanel/FightPanel';
 import { ResultView } from '@/ResultView/ResultView';
 import { TargetPicker } from '@/TargetPicker/TargetPicker';
 
@@ -33,6 +34,7 @@ export const DebugPage = ({ engine }: DebugPageProps) => {
         </div>
       </TextField>
       <ResultView outcome={page.outcome} />
+      <FightPanel engine={engine} text={page.text} />
     </>
   );
 };

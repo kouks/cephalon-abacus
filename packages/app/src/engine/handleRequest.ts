@@ -1,11 +1,17 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
-import { evaluate } from '@abacus/engine';
+import type { Progress } from '@abacus/engine';
+import { evaluate, simulate } from '@abacus/engine';
 
 import { catalogOf } from './catalog';
-import type { Reply, Request, Response } from './protocol';
+import type { FightReply, Problem, Reply, Request, Response } from './protocol';
 
-const replyTo = (scenario: unknown, library: Library): Reply => {
+/** The answer to a scenario: what `run` makes of it once it is checked, or the problem. */
+const answer = <Answer>(
+  scenario: unknown,
+  run: (checked: Scenario) => Answer,
+): Answer | Problem => {
   const parsed = scenarioSchema.safeParse(scenario);
   if (!parsed.success) {
     const problems = parsed.error.issues.map(
@@ -14,15 +20,30 @@ const replyTo = (scenario: unknown, library: Library): Reply => {
     return { status: 'invalid', problems };
   }
   try {
-    return { status: 'evaluated', result: evaluate(parsed.data, library) };
+    return run(parsed.data);
   } catch (error) {
     return { status: 'failed', message: error instanceof Error ? error.message : String(error) };
   }
 };
 
-export const handleRequest = (request: Request, library: Library): Response => {
+/** A request's response. A fight tells `onProgress` how its Monte Carlo runs go first. */
+export const handleRequest = (
+  request: Request,
+  library: Library,
+  onProgress?: Progress,
+): Response => {
   const { kind, id } = request;
-  return kind === 'catalog'
-    ? { kind, id, catalog: catalogOf(library) }
-    : { kind, id, reply: replyTo(request.scenario, library) };
+  if (kind === 'catalog') return { kind, id, catalog: catalogOf(library) };
+  if (kind === 'evaluate') {
+    const reply: Reply = answer(request.scenario, (checked) => ({
+      status: 'evaluated',
+      result: evaluate(checked, library),
+    }));
+    return { kind, id, reply };
+  }
+  const reply: FightReply = answer(request.scenario, (checked) => ({
+    status: 'simulated',
+    result: simulate(checked, library, { onProgress }),
+  }));
+  return { kind, id, reply };
 };

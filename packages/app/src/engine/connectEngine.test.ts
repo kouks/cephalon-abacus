@@ -76,4 +76,27 @@ describe('the bridge', () => {
     answer({ kind: 'evaluate', id: 2, reply: { status: 'failed', message: 'new' } });
     expect(await replies[2]).toEqual({ status: 'failed', message: 'new' });
   });
+
+  it('tells a fight’s progress to its listener, then its reply', async () => {
+    const { engine, answer, sent } = makeWorker();
+    const heard: (readonly [number, number])[] = [];
+    const reply = engine.simulate('fight', (done, total) => heard.push([done, total]));
+    expect(sent).toEqual([{ kind: 'simulate', id: 1, scenario: 'fight' }]);
+    answer({ kind: 'progress', id: 1, done: 1, total: 2 });
+    answer({ kind: 'progress', id: 9, done: 5, total: 5 });
+    answer({ kind: 'progress', id: 1, done: 2, total: 2 });
+    answer({ kind: 'simulate', id: 1, reply: { status: 'failed', message: 'lost' } });
+    expect(await reply).toEqual({ status: 'failed', message: 'lost' });
+    expect(heard).toEqual([
+      [1, 2],
+      [2, 2],
+    ]);
+  });
+
+  it('refuses an answer to a fight of the wrong kind', async () => {
+    const { engine, answer } = makeWorker();
+    const reply = engine.simulate('fight');
+    answer({ kind: 'evaluate', id: 1, reply: { status: 'failed', message: '' } });
+    expect(await reply).toEqual({ status: 'failed', message: 'Unexpected response: evaluate' });
+  });
 });

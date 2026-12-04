@@ -171,9 +171,9 @@ data  →  importers
 
 ## The app
 
-UI and UX design are the next phase. Until then the app is an unstyled debug page: pick a weapon and mods or edit the scenario, and read the result and its trace. These rules apply from the first component.
+UI and UX design are the next phase. Until then the app is an unstyled debug page: pick a weapon and mods or edit the scenario, read the result and its trace, and run a fight over time. These rules apply from the first component.
 
-- **The app never computes damage.** It sends a `Scenario` to the Worker (`createEngine().evaluate`) and draws what comes back, trace included. The Worker checks the scenario, and a newer scenario replaces one that still waits. Display helpers are pure functions outside components.
+- **The app never computes damage.** It sends a `Scenario` to the Worker (`createEngine().evaluate`) and draws what comes back, trace included. The Worker checks the scenario, and a newer scenario replaces one that still waits. A fight over time goes the same way (`simulate`), and the Worker tells how many of its Monte Carlo runs are done as each ends (`progress` messages, from the engine's `onProgress`, ABA-83). Display helpers are pure functions outside components.
 - **Components:** each in its own PascalCase folder, holding only:
 
   ```

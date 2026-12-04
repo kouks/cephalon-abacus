@@ -11,5 +11,8 @@ if (!loaded.ok) throw new Error(loaded.errors.map(formatError).join('\n'));
 const page: Port<Request, Response> = self;
 
 page.addEventListener('message', ({ data }) => {
-  page.postMessage(handleRequest(data, loaded.library));
+  const onProgress = (done: number, total: number) => {
+    page.postMessage({ kind: 'progress', id: data.id, done, total });
+  };
+  page.postMessage(handleRequest(data, loaded.library, onProgress));
 });

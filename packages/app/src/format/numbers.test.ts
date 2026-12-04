@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatBonus, formatDamage, formatFlat, formatMultiplier } from './numbers';
+import {
+  formatBonus,
+  formatDamage,
+  formatFlat,
+  formatMultiplier,
+  formatSeconds,
+  formatShare,
+} from './numbers';
 
 describe('numbers', () => {
   it.each([
@@ -35,5 +42,19 @@ describe('numbers', () => {
     [-0.5, '-0.5'],
   ])('show %d, added as it is, as %s', (value, text) => {
     expect(formatFlat(value)).toBe(text);
+  });
+
+  it.each([
+    [7.6663, '7.67 s'],
+    [20, '20 s'],
+  ])('show %d seconds as %s', (seconds, text) => {
+    expect(formatSeconds(seconds)).toBe(text);
+  });
+
+  it.each([
+    [0.285, '28.5%'],
+    [1, '100%'],
+  ])('show a share of %d as %s', (share, text) => {
+    expect(formatShare(share)).toBe(text);
   });
 });

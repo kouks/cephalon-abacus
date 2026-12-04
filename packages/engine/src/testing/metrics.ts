@@ -3,6 +3,7 @@ import { weapon } from '@abacus/data/testing/fixtures';
 
 import type { Assumptions } from '@/assumptions';
 import { buildMetrics } from '@/metrics/buildMetrics';
+import type { Progress } from '@/metrics/simulation';
 import { simulation } from '@/metrics/simulation';
 
 import { makeLibrary, makeScenario } from './build';
@@ -16,6 +17,7 @@ type Setup = {
   /** Changes to the rest of the scenario. */
   readonly scenario?: object;
   readonly assumptions?: Partial<Assumptions>;
+  readonly onProgress?: Progress;
 };
 
 const [baseAttack] = weapon.attacks;
@@ -64,5 +66,6 @@ export const measureBuild = (setup: Setup = {}) => {
 /** The same build in a fight over time, for the scenario's duration (20 s) unless it says otherwise. */
 export const simulateBuild = (setup: Setup = {}) => {
   const { scenario, library } = fightOf(setup);
-  return simulation(scenario, library, setup.assumptions);
+  const { assumptions, onProgress } = setup;
+  return simulation(scenario, library, { assumptions, onProgress });
 };

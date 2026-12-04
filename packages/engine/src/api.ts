@@ -4,7 +4,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Assumptions } from '@/assumptions';
 import type { BuildMetrics } from '@/metrics/buildMetrics';
 import { buildMetrics } from '@/metrics/buildMetrics';
-import type { Simulation } from '@/metrics/simulation';
+import type { Simulation, SimulationOptions } from '@/metrics/simulation';
 import { simulation } from '@/metrics/simulation';
 
 export type { Assumptions } from '@/assumptions';
@@ -36,12 +36,18 @@ export const evaluate = (
 /** A fight over time, from the same Scenario. Plain data, as Result is. */
 export type SimulationResult = Simulation & { readonly apiVersion: typeof API_VERSION };
 
+export type { Progress } from '@/metrics/simulation';
+export type { Spread } from '@/metrics/spread';
+
 /**
  * A fight over time against one enemy, until it dies or the scenario's duration is up (BIBLE §9).
- * Throws if there is no such weapon or enemy.
+ * In Monte Carlo, `onProgress` hears after each run. Throws if there is no such weapon or enemy.
  */
 export const simulate = (
   scenario: Scenario,
   library: Library,
-  { assumptions = {} }: Options = {},
-): SimulationResult => ({ apiVersion: API_VERSION, ...simulation(scenario, library, assumptions) });
+  { assumptions = {}, onProgress }: SimulationOptions = {},
+): SimulationResult => ({
+  apiVersion: API_VERSION,
+  ...simulation(scenario, library, { assumptions, onProgress }),
+});

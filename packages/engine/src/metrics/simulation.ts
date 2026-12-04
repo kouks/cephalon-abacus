@@ -100,6 +100,14 @@ const runOf = ({ direct, dot, lasted, timeToKill }: Body): Run => ({
   ...(timeToKill === undefined ? {} : { timeToKill }),
 });
 
+/** Told how many of a Monte Carlo fight's runs are done, of how many, after each. */
+export type Progress = (done: number, total: number) => void;
+
+export type SimulationOptions = {
+  readonly assumptions?: Partial<Assumptions> | undefined;
+  readonly onProgress?: Progress | undefined;
+};
+
 /** Without a seed or a number of runs, Monte Carlo fights this many times from this seed. */
 export const DEFAULT_RUNS = 200;
 export const DEFAULT_SEED = 1;
@@ -112,7 +120,7 @@ export const DEFAULT_SEED = 1;
 export const simulation = (
   scenario: Scenario,
   library: Library,
-  assumptions: Partial<Assumptions> = {},
+  { assumptions = {}, onProgress }: SimulationOptions = {},
 ): Simulation => {
   const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
   const head = { attackId, layer, ...(enemy === undefined ? {} : { enemy }), warnings };
@@ -124,7 +132,11 @@ export const simulation = (
     );
   if (scenario.mode === 'expected') return { ...head, ...fightWith(EXPECTED_ROLLER) };
   const { seed = DEFAULT_SEED, runs = DEFAULT_RUNS } = scenario;
-  const bodies = seedsFrom(seed, runs).map((each) => fightWith(drawingRoller(seededDraws(each))));
+  const bodies = seedsFrom(seed, runs).map((each, index) => {
+    const body = fightWith(drawingRoller(seededDraws(each)));
+    onProgress?.(index + 1, runs);
+    return body;
+  });
   const first = must(bodies[0], 'A Monte Carlo fight runs at least once');
   return { ...head, ...first, spread: spreadOf(bodies.map(runOf), { seed }) };
 };
