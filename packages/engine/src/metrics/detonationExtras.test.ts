@@ -77,6 +77,23 @@ describe('Xata’s Whisper off Blast detonations (the wiki’s Blast page)', () 
     expect(extrasAt(fightWith(lash).trace, 1)).toEqual([]);
   });
 
+  it('lands in the shield gate’s window when its detonation breaks shields (T-49)', () => {
+    const blast = attackOf('normal', { damage: { blast: 100 }, statusChance: 1, fireRate: 0.01 });
+    const shielded = { ...enemy, id: 'shielded', baseShield: 140, baseHealth: 1e9 };
+    const { trace } = simulateBuild({
+      attacks: [blast],
+      modules: [whisperOf()],
+      enemies: [shielded],
+      scenario: {
+        duration: 2,
+        enemy: { id: 'shielded', level: 1, steelPath: false, modifiers: [] },
+      },
+    });
+    const [extra] = extrasAt(trace, 1);
+    const gate = extra?.factors.find(({ name }) => name === 'gate');
+    expect(gate?.value).toBeCloseTo(0.05, 12);
+  });
+
   it('is left out of the closed form, which warns', () => {
     const { warnings } = measureBuild({ attacks: [SHOT], modules: [...MODS, whisperOf()] });
     expect(warnings).toContainEqual({

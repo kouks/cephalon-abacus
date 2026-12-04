@@ -1,15 +1,17 @@
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { Spawn } from '@/build/spawns';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
+import type { Defence } from '@/resolve/defence';
 import { f32Product } from '@/resolve/dot/tick';
 import { extraAttackOf, extraLanding } from '@/resolve/extraHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import { withTaken } from '@/resolve/taken';
 import { bodyOf } from '@/resolve/target';
 
-import { leftAfter } from './broken';
+import { brokenBy, leftAfter } from './broken';
 import { asDrawn } from './drawnTier';
 import type { EnemyState } from './enemyState';
+import { branchesOf, opened } from './gate';
 import { takenFrom } from './enemyState';
 import type { Fight, PelletHit } from './pellet';
 import { procsAdded } from './procsAdded';
@@ -31,35 +33,47 @@ type Making = {
   readonly weaponHit: number;
 };
 
-/** One spawn's extra hit off the detonation, white: the detonation has its crit already. */
-const landOne = (sofar: Landed, spawn: Spawn, { ticking, fight, weaponHit }: Making): Landed => {
-  const { state } = sofar;
+type Way = Making & { readonly defence: Defence; readonly weight: number };
+
+/** One spawn's extra hit off the detonation on the enemy one way, white: the detonation has its crit. */
+const landedOn = (state: EnemyState, spawn: Spawn, way: Way) => {
+  const { ticking, fight, weaponHit, defence } = way;
   const built = withTaken(ticking.built, takenFrom(state, fight.library));
   const landing = extraLanding({ target: fight.target, part: bodyOf(fight.target) });
-  const defence = { ...fight.defence, left: state.left };
   const extra = extraAttackOf(built, spawn, weaponHit);
   const resolved = resolveHit(extra, { ...landing, defence, roller: fight.roller });
   const all = dealtOnLayers(extra, landing, defence);
-  const white = all.filter(({ tier }) => tier === 0);
-  const picked = new Map(white.map((tier) => [tier, ticking.share]));
+  const share = ticking.share * way.weight;
+  const picked = new Map(all.filter(({ tier }) => tier === 0).map((tier) => [tier, share]));
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
   const trace = { ...hit.trace, t: state.at, pellet: 0, extraOf: spawn.source };
   const forPart = extraAttackOf(ticking.built, spawn, weaponHit);
-  const made = { pellet: 0, amount: ticking.share, hit: { ...hit, trace }, dealt, built: forPart };
-  const left = leftAfter(
-    state.left,
-    dealt.map((each) => [ticking.share, each.left] as const),
+  const made = { pellet: 0, amount: share, hit: { ...hit, trace }, dealt, built: forPart };
+  return { made, outcomes: dealt.map((each) => [share, each.left] as const) };
+};
+
+/**
+ * One spawn's extra hit off the detonation on the enemy as the detonation left it: in the shield
+ * gate's window or not, as `landTick` has a tick (T-49), and opening it if it breaks shields.
+ */
+const landOne = (sofar: Landed, spawn: Spawn, making: Making): Landed => {
+  const { state } = sofar;
+  const landed = branchesOf(state, making.fight.defence).map(({ defence, weight }) =>
+    landedOn(state, spawn, { ...making, defence, weight }),
   );
-  const scale = ticking.built.stats.statusDuration.value;
-  const statuses = procsAdded({ ...state, left }, { hits: [made], scale }, fight);
-  return { state: { ...state, left, statuses }, hits: [...sofar.hits, made] };
+  const outcomes = landed.flatMap((each) => each.outcomes);
+  const left = leftAfter(state.left, outcomes);
+  const after = opened({ ...state, left }, brokenBy(state.left, outcomes).shield);
+  const hits = landed.map((each) => each.made);
+  const scale = making.ticking.built.stats.statusDuration.value;
+  const statuses = procsAdded(after, { hits, scale }, making.fight);
+  return { state: { ...after, statuses }, hits: [...sofar.hits, ...hits] };
 };
 
 /**
  * The extra hits a Blast stack makes as it goes off, of the spawns that detonations set off: Xata's
  * Whisper's share of the detonation, times the weapon's elemental bonuses and faction once more (the
  * wiki's Blast page). None once the enemy is dead.
- * shortcut: they land outside the shield gate's window, until a test says otherwise.
  */
 export const detonationExtras = (state: EnemyState, ticking: Ticking, fight: Fight): Landed => {
   const spawns = ticking.built.spawns.filter(({ offDetonations }) => offDetonations === true);
