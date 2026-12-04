@@ -65,7 +65,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
       totals,
       assumptions,
     }),
-    spawns: spawnsOf(loadout.collected.spawns, library),
+    spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     assumptions,
   };
 };

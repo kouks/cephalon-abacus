@@ -19,6 +19,8 @@ export type Fighting = {
   readonly pulsing: Pulsing;
   /** How far a beam had ramped up at its last shot. Absent: no beam, or none fired yet. */
   readonly beam?: BeamRamp;
+  /** The weapon has reloaded, which clears some extra hits (Resupply). Absent: not yet. */
+  readonly reloaded?: true;
   readonly diedAt?: number;
 };
 

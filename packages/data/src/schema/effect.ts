@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { conditionSchema } from './condition';
 import { damageTypeSchema } from './damageType';
 import { list, object, slugSchema } from './primitives';
+import { weaponClassSchema } from './weaponClass';
 
 export const opSchema = z.enum(['STACKING_MULTIPLY', 'MULTIPLY', 'ADD', 'OVERRIDE']);
 
@@ -46,13 +47,19 @@ export const effectSchema = object({
   filter: filterSchema.exactOptional(),
 });
 
-/** A separate hit that a hit creates, e.g. Xata's Whisper (BIBLE §13). Read from ABA-34 on. */
+/** A separate hit that a hit creates, e.g. Xata's Whisper (BIBLE §13). */
 export const spawnInstanceSchema = object({
   id: slugSchema,
   /** Share of the hit that created it. */
   pct: z.number().positive(),
-  /** "weapon" copies the hit's own types. */
-  damageType: z.union([damageTypeSchema, z.literal('weapon')]),
+  /** "weapon" copies the hit's own types; "chosen" is the element the build picks (Resupply). */
+  damageType: z.union([damageTypeSchema, z.literal('weapon'), z.literal('chosen')]),
+  /** The weapon classes its share doubles on: Resupply's sniper rifles. */
+  doubledFor: list(weaponClassSchema).exactOptional(),
+  /** A reload clears it (Resupply). */
+  clearedByReload: z.literal(true).exactOptional(),
+  /** Battery weapons don't get it (Resupply). */
+  notOnBatteries: z.literal(true).exactOptional(),
   procRule: z.enum(['never', 'statusChance', 'always']),
   critRule: z.enum(['never', 'independent']),
   /** Whether faction bonuses apply again on top of the hit's own. */

@@ -1,5 +1,6 @@
 import type { ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Trigger } from '@abacus/data/schema/condition';
+import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 
@@ -34,6 +35,8 @@ export type EnemyLeftOut = 'attenuation';
 export type Warning =
   | { readonly code: 'unknownModule'; readonly moduleId: string }
   | { readonly code: 'duplicateModule'; readonly moduleId: string }
+  /** A module that adds the element the build picks, with none picked (Resupply). */
+  | { readonly code: 'noElementChosen'; readonly moduleId: string }
   | { readonly code: 'exclusiveGroup'; readonly moduleId: string; readonly keptId: string }
   | {
       readonly code: 'rankAboveMax';
@@ -87,7 +90,11 @@ export type Warning =
   | { readonly code: 'enemyLeftOut'; readonly enemyId: string; readonly what: EnemyLeftOut };
 
 /** An extra hit a module gives each hit (BIBLE §13), its share at the module's rank. */
-export type CollectedSpawn = SpawnInstance & { readonly source: Source };
+export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
+  /** A picked element is filled in: "weapon" copies the hit's own types. */
+  readonly damageType: DamageType | 'weapon';
+  readonly source: Source;
+};
 
 /** Everything a build's modules bring, before stacks, filters and sums. */
 export type Collected = {

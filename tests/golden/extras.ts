@@ -14,7 +14,7 @@ export const compareExtras = (
   run: Run,
   { hits = 0 }: Tolerance,
 ): readonly Comparison[] =>
-  extras.flatMap(({ colour, shown }) => {
+  extras.flatMap(({ colour, shown, tick }) => {
     const extra = hitOf(run.result).extras[0];
     const tier = extra?.dealt.find((each) => each.tier === COLOURS.indexOf(colour));
     const explain = () =>
@@ -23,11 +23,27 @@ export const compareExtras = (
         : extra.hit.trace.factors
             .map(({ name, type, value }) => `${name} ${type ?? ''} ${round(value)}`)
             .join('\n');
-    return LAYERS.flatMap((layer): readonly Comparison[] => {
-      const observed = shown[layer];
-      if (observed === undefined) return [];
-      const computed = tier?.dealt.find((entry) => entry.layer === layer)?.shown;
-      const what = `the extra hit of a ${colour} hit, shown on ${layer}`;
-      return [{ what, observed, computed, tolerance: hits, explain }];
-    });
+    const dot = extra?.hit.trace.dots.find((each) => each.tier === COLOURS.indexOf(colour));
+    const ticks: readonly Comparison[] =
+      tick === undefined
+        ? []
+        : [
+            {
+              what: `a tick of the extra hit of a ${colour} hit`,
+              observed: tick,
+              computed: dot?.damage,
+              tolerance: hits,
+              explain,
+            },
+          ];
+    return [
+      ...LAYERS.flatMap((layer): readonly Comparison[] => {
+        const observed = shown[layer];
+        if (observed === undefined) return [];
+        const computed = tier?.dealt.find((entry) => entry.layer === layer)?.shown;
+        const what = `the extra hit of a ${colour} hit, shown on ${layer}`;
+        return [{ what, observed, computed, tolerance: hits, explain }];
+      }),
+      ...ticks,
+    ];
   });

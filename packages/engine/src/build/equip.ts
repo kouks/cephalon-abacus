@@ -1,12 +1,17 @@
 import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
+import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Module } from '@abacus/data/schema/module';
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
 import type { Warning } from './types';
 
-/** A module in use, and the share of its max-rank values it has at its rank. */
-export type Equipped = { readonly module: Module; readonly share: number };
+/** A module in use, the share of its max-rank values it has at its rank, and the element picked. */
+export type Equipped = {
+  readonly module: Module;
+  readonly share: number;
+  readonly element?: DamageType;
+};
 
 type Outcome = { readonly equipped?: Equipped; readonly warning?: Warning };
 
@@ -42,7 +47,12 @@ const equipOne = (
 
   const max = module.rank?.max ?? 0;
   const rank = instance.rank ?? max;
-  const equipped = { module, share: shareAt(module, Math.min(rank, max)) };
+  const { element } = instance;
+  const equipped = {
+    module,
+    share: shareAt(module, Math.min(rank, max)),
+    ...(element === undefined ? {} : { element }),
+  };
   return rank > max
     ? { equipped, warning: { code: 'rankAboveMax', moduleId, rank, max } }
     : { equipped };

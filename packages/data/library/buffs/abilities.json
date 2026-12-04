@@ -52,6 +52,34 @@
           "factionRule": "again"
         }
       ]
+    },
+    {
+      "id": "resupply",
+      "name": "Resupply",
+      "source": "https://wiki.warframe.com/w/Resupply",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "resupply",
+          "pct": 0.25,
+          "damageType": "chosen",
+          "procRule": "always",
+          "critRule": "never",
+          "factionRule": "again",
+          "doubledFor": ["sniper"],
+          "clearedByReload": true,
+          "notOnBatteries": true
+        }
+      ]
     }
   ]
 }

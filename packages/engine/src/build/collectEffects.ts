@@ -7,6 +7,7 @@ import { checkElements } from './composition/checkElements';
 import { findConditionals } from './conditionals';
 import { equip } from './equip';
 import { applyLocks } from './locks';
+import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Source } from './types';
 
 const collect = ({ id, name }: Source, effects: readonly Effect[], share: number) =>
@@ -39,18 +40,14 @@ export const collectEffects = ({ build, enemy }: Scenario, library: Library): Co
     equipped.map(({ module }) => module),
   );
   const switches = findConditionals(free.effects, build.conditionals);
+  const spawned = collectSpawns(equipped);
   return {
     effects: free.effects,
-    spawns: equipped.flatMap(({ module, share }) =>
-      (module.spawns ?? []).map((spawn) => ({
-        ...spawn,
-        pct: spawn.pct * share,
-        source: { id: module.id, name: module.name },
-      })),
-    ),
+    spawns: spawned.spawns,
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,
+      ...spawned.warnings,
       ...free.warnings,
       ...switches.warnings,
       ...checkElements(build, weapon, free.effects),
