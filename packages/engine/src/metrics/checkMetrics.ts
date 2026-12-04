@@ -4,7 +4,7 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import type { EnemyLeftOut, LeftOut, Warning } from '@/build/types';
+import type { CollectedSpawn, EnemyLeftOut, LeftOut, Warning } from '@/build/types';
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import { blastRadius } from '@/resolve/factors/landingFactor';
 import { isInRange } from '@/resolve/factors/rangeFactor';
@@ -100,6 +100,25 @@ export const checkMerged = (
       ),
     )
     .map(({ attackId }) => ({ code: 'leftOut', attackId, what: 'mergedStacks' }) as const);
+
+/**
+ * The firing modes whose procs go off, as Blast's do, with a module whose extra hits detonations set
+ * off: the closed form leaves those extra hits to the fight (Xata's Whisper, ABA-86).
+ */
+export const checkDetonations = (
+  byAttack: readonly AttackMetrics[],
+  { statuses, spawns }: Pick<Library, 'statuses'> & { readonly spawns: readonly CollectedSpawn[] },
+): readonly Warning[] =>
+  spawns.some(({ offDetonations }) => offDetonations === true)
+    ? byAttack
+        .filter(({ composition: { procStatuses, procWeights } }) =>
+          [...procStatuses].some(
+            ([type, status]) =>
+              (procWeights.get(type) ?? 0) > 0 && statuses.get(status)?.dot?.fuse !== undefined,
+          ),
+        )
+        .map(({ attackId }) => ({ code: 'leftOut', attackId, what: 'detonationExtras' }) as const)
+    : [];
 
 /** The firing modes that land beside the target, and set off nothing that gets to it. */
 export const checkLanding = (

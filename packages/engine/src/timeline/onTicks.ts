@@ -6,7 +6,7 @@ import { landTick } from './landTick';
 import type { Pulsing, PulseTick } from './pulse';
 import { nextPulse, pulseAt, pulsesStarted } from './pulse';
 import type { ProcTick, Ticking } from './ticking';
-import { nextTick } from './ticking';
+import { firstTicks, nextTick } from './ticking';
 
 const without = (pulsing: Pulsing, status: string): Pulsing =>
   new Set([...pulsing].filter((each) => each !== status));
@@ -33,12 +33,15 @@ export const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick
 
 /** A stack's fuse running out: it goes off, unless it went off early with the others (BIBLE §8). */
 export const onFuse = (context: Context, state: Fighting, event: FuseEnd) => {
-  const after = onFuseEnd({ ...state.enemy, at: event.at }, event, context.fight);
+  const { at } = event;
+  const after = onFuseEnd({ ...state.enemy, at }, event, context.fight);
   context.ticks.push(...after.ticks);
+  context.hits.push(...after.hits.map((hit) => ({ ...hit, at })));
+  const ticks = after.hits.flatMap((hit) => firstTicks(hit, { at, target: context.fight.target }));
   const started = pulsesStarted(after.state, state.pulsing);
   return {
     state: { ...state, enemy: after.state, pulsing: started.pulsing },
-    next: [...deathOf(after.state, event.at), ...started.next],
+    next: [...deathOf(after.state, at), ...ticks, ...started.next],
   };
 };
 

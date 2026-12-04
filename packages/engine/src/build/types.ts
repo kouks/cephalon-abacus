@@ -26,7 +26,8 @@ export type Conditional = {
 };
 
 /** What the weapon does that the metrics don't count. */
-export type LeftOut = 'beamRamp' | 'spoolUp' | 'sniperCombo' | 'zoom' | 'mergedStacks';
+export type LeftOut =
+  'beamRamp' | 'spoolUp' | 'sniperCombo' | 'zoom' | 'mergedStacks' | 'detonationExtras';
 
 /** What an enemy takes off damage that the metrics don't count: attenuation until ABA-50. */
 export type EnemyLeftOut = 'attenuation';

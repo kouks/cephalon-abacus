@@ -63,7 +63,7 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
         const off = atTheirMost(next.state, fight);
         return {
           state: off.state,
-          hits: [...before.hits, ...next.hits],
+          hits: [...before.hits, ...next.hits, ...off.hits],
           ticks: [...before.ticks, ...off.ticks],
           pellets: before.pellets + 1,
           broken: bothBroken(before.broken, next.broken),
