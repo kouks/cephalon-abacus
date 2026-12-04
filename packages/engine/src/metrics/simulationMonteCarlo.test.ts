@@ -33,6 +33,17 @@ describe('a Monte Carlo fight (BIBLE §9)', () => {
     expect(drawn({ seed: 8, runs: 20 }).spread?.dps).not.toEqual(one.spread?.dps);
   });
 
+  it('says after each run how many are done, of how many', () => {
+    const heard: (readonly [number, number])[] = [];
+    const onProgress = (done: number, total: number) => heard.push([done, total]);
+    simulateBuild({ attacks: [RIFLE], scenario: { mode: 'montecarlo', runs: 3 }, onProgress });
+    expect(heard).toEqual([
+      [1, 3],
+      [2, 3],
+      [3, 3],
+    ]);
+  });
+
   it('runs 200 times from seed 1 when the scenario doesn’t say', () => {
     expect(drawn({}).spread).toMatchObject({ runs: DEFAULT_RUNS, seed: DEFAULT_SEED });
   });

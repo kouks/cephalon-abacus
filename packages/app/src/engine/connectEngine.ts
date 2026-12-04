@@ -1,20 +1,28 @@
+import type { Progress } from '@abacus/engine';
+
 import { latestOnly } from './latestOnly';
-import type { Catalog, Port, Reply, Request, Response } from './protocol';
+import type { Catalog, FightReply, Port, Reply, Request, Response } from './protocol';
 
 /** The engine, as the rest of the app sees it. */
 export type Engine = {
   readonly catalog: () => Promise<Catalog>;
   /** Undefined if a newer scenario came along first. */
   readonly evaluate: (scenario: unknown) => Promise<Reply | undefined>;
+  /** A fight over time, telling `onProgress` how its runs go. Undefined if a newer one came along. */
+  readonly simulate: (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
 };
 
+type Final = Exclude<Response, { readonly kind: 'progress' }>;
+
 type Pending = {
-  readonly resolve: (response: Response) => void;
+  readonly resolve: (response: Final) => void;
   readonly reject: (error: Error) => void;
+  readonly onProgress?: Progress | undefined;
 };
 
 type Body =
-  { readonly kind: 'catalog' } | { readonly kind: 'evaluate'; readonly scenario: unknown };
+  | { readonly kind: 'catalog' }
+  | { readonly kind: 'evaluate' | 'simulate'; readonly scenario: unknown };
 
 /** Sends requests and matches each response to its own. */
 const makeSend = (port: Port<Response, Request>) => {
@@ -22,6 +30,10 @@ const makeSend = (port: Port<Response, Request>) => {
   let lastId = 0;
 
   port.addEventListener('message', ({ data }) => {
+    if (data.kind === 'progress') {
+      pending.get(data.id)?.onProgress?.(data.done, data.total);
+      return;
+    }
     pending.get(data.id)?.resolve(data);
     pending.delete(data.id);
   });
@@ -30,10 +42,10 @@ const makeSend = (port: Port<Response, Request>) => {
     pending.clear();
   });
 
-  return (body: Body) =>
-    new Promise<Response>((resolve, reject) => {
+  return (body: Body, onProgress?: Progress) =>
+    new Promise<Final>((resolve, reject) => {
       lastId += 1;
-      pending.set(lastId, { resolve, reject });
+      pending.set(lastId, { resolve, reject, onProgress });
       port.postMessage({ ...body, id: lastId });
     });
 };
@@ -59,5 +71,21 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
     }
   };
 
-  return { catalog, evaluate: latestOnly(evaluate) };
+  type Fight = { readonly scenario: unknown; readonly onProgress?: Progress | undefined };
+  const fight = async ({ scenario, onProgress }: Fight): Promise<FightReply> => {
+    try {
+      const response = await send({ kind: 'simulate', scenario }, onProgress);
+      if (response.kind !== 'simulate') throw unexpected(response);
+      return response.reply;
+    } catch (error) {
+      return { status: 'failed', message: error instanceof Error ? error.message : String(error) };
+    }
+  };
+  const latestFight = latestOnly(fight);
+
+  return {
+    catalog,
+    evaluate: latestOnly(evaluate),
+    simulate: (scenario, onProgress) => latestFight({ scenario, onProgress }),
+  };
 };

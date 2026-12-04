@@ -1,6 +1,7 @@
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const precise = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
+const hundredths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 
 /** As the game shows it: 12,345. */
 export const formatDamage = (damage: number): string =>
@@ -16,3 +17,9 @@ export const formatBonus = (value: number): string => signed(value, percent.form
 
 /** +0.5, for what is added as it is. */
 export const formatFlat = (value: number): string => signed(value, precise.format(value));
+
+/** 7.67 s. */
+export const formatSeconds = (seconds: number): string => `${hundredths.format(seconds)} s`;
+
+/** 28.5%, for a share of something. */
+export const formatShare = (share: number): string => percent.format(share);

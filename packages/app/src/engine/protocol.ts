@@ -1,4 +1,4 @@
-import type { Result } from '@abacus/engine';
+import type { Result, SimulationResult } from '@abacus/engine';
 
 export type Named = { readonly id: string; readonly name: string };
 
@@ -12,19 +12,33 @@ export type Catalog = {
   readonly targets: readonly Named[];
 };
 
-/** The answer to a scenario: a result, what is wrong with the scenario, or what went wrong. */
-export type Reply =
-  | { readonly status: 'evaluated'; readonly result: Result }
+/** What is wrong with the scenario, or what went wrong. */
+export type Problem =
   | { readonly status: 'invalid'; readonly problems: readonly string[] }
   | { readonly status: 'failed'; readonly message: string };
 
+/** The answer to a scenario: a result, or a problem. */
+export type Reply = { readonly status: 'evaluated'; readonly result: Result } | Problem;
+
+/** The answer to a scenario's fight over time: what happened, or a problem. */
+export type FightReply =
+  { readonly status: 'simulated'; readonly result: SimulationResult } | Problem;
+
 export type Request =
   | { readonly kind: 'catalog'; readonly id: number }
-  | { readonly kind: 'evaluate'; readonly id: number; readonly scenario: unknown };
+  | { readonly kind: 'evaluate' | 'simulate'; readonly id: number; readonly scenario: unknown };
 
 export type Response =
   | { readonly kind: 'catalog'; readonly id: number; readonly catalog: Catalog }
-  | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply };
+  | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply }
+  | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
+  /** How many of a fight's Monte Carlo runs are done, before its reply. */
+  | {
+      readonly kind: 'progress';
+      readonly id: number;
+      readonly done: number;
+      readonly total: number;
+    };
 
 /** One end of a channel: a Worker as the page sees it, or the page as the Worker does. */
 export type Port<Incoming, Outgoing> = {
