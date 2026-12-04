@@ -51,6 +51,14 @@ describe('the pulses of the DoT stacks a scenario puts on the enemy (BIBLE §8, 
     ]);
   });
 
+  it('are Heat’s too, whose stacks merge into one instance (ABA-79)', () => {
+    const heat = attackOf('normal', { damage: { heat: 40 } });
+    const { pulses } = pulsesWith([{ status: 'ignite', tier: 0, count: 2 }], {}, heat);
+    expect(pulses.map(({ status, seed, damage }) => [status, seed, damage])).toEqual([
+      ['ignite', 80, 40.5],
+    ]);
+  });
+
   it('are none of a status whose stacks tick alone, or that the library lacks, which warn', () => {
     const { pulses, warnings } = pulsesWith([
       { status: 'bleed', tier: 0, count: 1 },

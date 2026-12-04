@@ -94,7 +94,7 @@ describe('statuses.json', () => {
     expect(table).toMatchInlineSnapshot(`
       [
         "bleed | 0.35 of the seed | from 1 s | as cinematic | no element | one target | each on its own",
-        "ignite | 0.5 of the seed | from 1 s | as heat | raised by heat | one target | each on its own",
+        "ignite | 0.5 of the seed | from 1 s | as heat | raised by heat | one target | stacks together",
         "tesla-chain | 0.5 of the seed | from 0 s | as electricity | raised by electricity | 3 m | stacks together",
         "poison | 0.5 of the seed | from 1 s | as toxin | raised by toxin | one target | each on its own",
         "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m | stacks together",

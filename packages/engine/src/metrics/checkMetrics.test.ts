@@ -31,6 +31,13 @@ describe('the metrics say that they leave out', () => {
     expect(whats).toEqual(['sniperCombo', 'zoom']);
   });
 
+  it('that Heat’s procs merge into one instance, which it counts each on its own (ABA-79)', () => {
+    expect(leftOut({ damage: { heat: 100 }, statusChance: 0.5 })).toEqual([
+      { code: 'leftOut', attackId: 'normal', what: 'mergedStacks' },
+    ]);
+    expect(leftOut({ damage: { impact: 100 }, statusChance: 0.5 })).toEqual([]);
+  });
+
   it('what an attack that is set off has', () => {
     const blast = { ...BLAST, trigger: 'autoSpool', spool: { shotsToMax: 4 } };
     const warnings = warningsOf({ attacks: [GRENADE, blast] });

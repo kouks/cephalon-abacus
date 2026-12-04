@@ -61,7 +61,11 @@ export const STATUS_ITEMS = [
     effects: [{ ...effect('crit.chanceFlat', 'ADD', [0.05, 0.05]), scope: ['direct'] }],
   }),
   status('bleed', { duration: 6, stacking: INDEPENDENT, dot: ticks(0.35, 1, 'cinematic') }),
-  status('ignite', { duration: 6, stacking: { kind: 'merged' }, dot: ticks(0.5, 1, 'heat') }),
+  status('ignite', {
+    duration: 6,
+    stacking: { kind: 'merged' },
+    dot: { ...ticks(0.5, 1, 'heat'), ticksTogether: true },
+  }),
   status('freeze', {
     duration: 6,
     stacking: capped(10),

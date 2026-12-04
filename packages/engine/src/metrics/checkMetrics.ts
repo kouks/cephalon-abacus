@@ -83,6 +83,24 @@ export const checkRange = (
       : [{ code: 'outOfRange', attackId, range: range.value, distance } as const],
   );
 
+/**
+ * The firing modes whose procs merge into one instance on the enemy, as Heat's do: the closed form
+ * counts each on its own for its ticks, where the instance lasts while procs keep coming and shares
+ * one +1 (BIBLE §8, ABA-79).
+ */
+export const checkMerged = (
+  byAttack: readonly AttackMetrics[],
+  { statuses }: Pick<Library, 'statuses'>,
+): readonly Warning[] =>
+  byAttack
+    .filter(({ composition: { procStatuses, procWeights } }) =>
+      [...procStatuses].some(
+        ([type, status]) =>
+          (procWeights.get(type) ?? 0) > 0 && statuses.get(status)?.stacking.kind === 'merged',
+      ),
+    )
+    .map(({ attackId }) => ({ code: 'leftOut', attackId, what: 'mergedStacks' }) as const);
+
 /** The firing modes that land beside the target, and set off nothing that gets to it. */
 export const checkLanding = (
   byAttack: readonly AttackMetrics[],

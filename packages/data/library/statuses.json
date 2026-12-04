@@ -65,7 +65,8 @@
         "coefficient": 0.5,
         "delay": 1,
         "dealsAs": "heat",
-        "scaledBy": "heat"
+        "scaledBy": "heat",
+        "ticksTogether": true
       },
       "confidence": "W"
     },
