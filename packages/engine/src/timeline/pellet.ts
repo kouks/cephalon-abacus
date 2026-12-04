@@ -17,6 +17,7 @@ import { takenFrom } from './enemyState';
 import type { Broken, Outcomes } from './broken';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import { branchesOf, opened } from './gate';
+import { asDrawn } from './drawnTier';
 import { procsAdded } from './procsAdded';
 import { rampsAfter } from './ramp';
 import type { Statuses } from './statuses';
@@ -90,9 +91,10 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = withTaken(forPart, taken);
     const at = { target, part, distance, reach, missBy, ramp: struck.ramp };
-    const hit = resolveHit(built, { ...at, defence, roller });
-    const dealt = dealtOnLayers(built, at, defence);
-    const tiers = roller.pick(new Map(dealt.map((tier) => [tier, tier.chance])), amount);
+    const resolved = resolveHit(built, { ...at, defence, roller });
+    const all = dealtOnLayers(built, at, defence);
+    const tiers = roller.pick(new Map(all.map((tier) => [tier, tier.chance])), amount);
+    const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, tiers);
     const trace = { ...hit.trace, t: state.at, pellet: pellet.index };
     return {
       hits: [{ pellet: pellet.index, amount, hit: { ...hit, trace }, dealt, built: forPart }],

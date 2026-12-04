@@ -8,10 +8,13 @@ import type { Loadout } from '@/build/loadout';
 import { makeLoadout } from '@/build/loadout';
 import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
-import { EXPECTED_ROLLER } from '@/resolve/roller';
+import type { Roller } from '@/resolve/roller';
+import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
+import { seededDraws, seedsFrom } from '@/resolve/seeded';
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import { cycleOf } from '@/timeline/cycle';
 import { stateOf } from '@/timeline/enemyState';
+import type { Fought } from '@/timeline/fight';
 import { fightUntil } from '@/timeline/fight';
 import { GATE_WINDOW } from '@/timeline/gate';
 import type { Series } from '@/timeline/series';
@@ -22,6 +25,8 @@ import type { BuildMetrics } from './buildMetrics';
 import { buildMetrics } from './buildMetrics';
 import { enemyOf } from './enemyOf';
 import { enemyCaps, startingOf } from './enemyStatuses';
+import type { Run, Spread } from './spread';
+import { spreadOf } from './spread';
 
 /** A fight over time against one enemy (BIBLE §9). */
 export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'warnings'> & {
@@ -38,13 +43,17 @@ export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'wa
   readonly trace: readonly HitTrace[];
   /** Its ticks, as many as are kept, evenly spread. */
   readonly ticks: readonly TickTrace[];
+  /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
+  readonly spread?: Spread;
 };
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
 const windowOf = ({ gated }: Defence) =>
   gated === true ? { gate: { until: GATE_WINDOW, share: 1 } } : {};
 
-const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
+type Setting = { readonly loadout: Loadout; readonly attackId: string; readonly roller: Roller };
+
+const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setting) => {
   const { library, weapon } = loadout;
   const attack = must(
     weapon.attacks.find(({ id }) => id === attackId),
@@ -57,7 +66,7 @@ const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
     most: fullOf(stats),
     library,
     enemy: enemyCaps(scenario, library),
-    roller: EXPECTED_ROLLER,
+    roller,
   };
   const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
   return {
@@ -68,24 +77,13 @@ const setupOf = (scenario: Scenario, loadout: Loadout, attackId: string) => {
   };
 };
 
-/**
- * A build's firing mode against the scenario's enemy, from a full magazine until it dies or the
- * scenario's duration is up, in expected value. Monte Carlo comes with ABA-27.
- */
-export const simulation = (
-  scenario: Scenario,
-  library: Library,
-  assumptions: Partial<Assumptions> = {},
-): Simulation => {
-  const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
-  const loadout = makeLoadout(scenario, library, assumptions);
-  const fought = fightUntil(setupOf(scenario, loadout, attackId), scenario.duration);
+type Body = Omit<Simulation, 'attackId' | 'layer' | 'enemy' | 'warnings' | 'spread'>;
+
+/** What one fight did, until the enemy died or the duration was up. */
+const bodyOf = (fought: Fought, duration: number): Body => {
   const { hits, ticks, diedAt } = fought;
-  const lasted = diedAt ?? scenario.duration;
+  const lasted = diedAt ?? duration;
   return {
-    attackId,
-    layer,
-    ...(enemy === undefined ? {} : { enemy }),
     ...(diedAt === undefined ? {} : { timeToKill: diedAt }),
     lasted,
     direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
@@ -93,6 +91,40 @@ export const simulation = (
     series: seriesOf(fought, lasted),
     trace: sampleTraces(hits.map(({ hit }) => hit.trace)),
     ticks: sampleTraces(ticks),
-    warnings,
   };
+};
+
+const runOf = ({ direct, dot, lasted, timeToKill }: Body): Run => ({
+  damage: direct + dot,
+  lasted,
+  ...(timeToKill === undefined ? {} : { timeToKill }),
+});
+
+/** Without a seed or a number of runs, Monte Carlo fights this many times from this seed. */
+export const DEFAULT_RUNS = 200;
+export const DEFAULT_SEED = 1;
+
+/**
+ * A build's firing mode against the scenario's enemy, from a full magazine until it dies or the
+ * scenario's duration is up (BIBLE §9). In expected value, once; in Monte Carlo, as many times as
+ * the scenario's runs, each with its own seed, and the result is the first run and the spread.
+ */
+export const simulation = (
+  scenario: Scenario,
+  library: Library,
+  assumptions: Partial<Assumptions> = {},
+): Simulation => {
+  const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
+  const head = { attackId, layer, ...(enemy === undefined ? {} : { enemy }), warnings };
+  const loadout = makeLoadout(scenario, library, assumptions);
+  const fightWith = (roller: Roller) =>
+    bodyOf(
+      fightUntil(setupOf(scenario, { loadout, attackId, roller }), scenario.duration),
+      scenario.duration,
+    );
+  if (scenario.mode === 'expected') return { ...head, ...fightWith(EXPECTED_ROLLER) };
+  const { seed = DEFAULT_SEED, runs = DEFAULT_RUNS } = scenario;
+  const bodies = seedsFrom(seed, runs).map((each) => fightWith(drawingRoller(seededDraws(each))));
+  const first = must(bodies[0], 'A Monte Carlo fight runs at least once');
+  return { ...head, ...first, spread: spreadOf(bodies.map(runOf), { seed }) };
 };
