@@ -1,3 +1,4 @@
+import { mergesMultishot } from '@/resolve/merged';
 import type { TickTrace } from '@/trace/hitTrace';
 
 import { afterBreaks } from './breakProcs';
@@ -5,7 +6,8 @@ import type { Broken } from './broken';
 import { bothBroken, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
 import { atTheirMost } from './fuse';
-import type { Fight, PelletHit, Strike } from './pellet';
+import type { Fight, PelletHit } from './pellet';
+import type { Strike } from './strikes';
 import { strikePellet } from './pellet';
 
 /**
@@ -13,7 +15,7 @@ import { strikePellet } from './pellet';
  * of a pellet as the shot is of a shot.
  */
 const pelletsOf = ({ built }: Strike, weight: number, { roller }: Fight): readonly number[] => {
-  const count = roller.count(built.stats.multishot.value);
+  const count = mergesMultishot(built.attack) ? 1 : roller.count(built.stats.multishot.value);
   const whole = Math.floor(count);
   const shares = [
     ...Array.from({ length: whole }, () => 1),

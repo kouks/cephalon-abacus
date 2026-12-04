@@ -4,7 +4,8 @@ import type { BeamRamp } from './beam';
 import type { Cycle } from './cycle';
 import type { EnemyState } from './enemyState';
 import type { TimelineEvent } from './events';
-import type { Fight, PelletHit, Strike } from './pellet';
+import type { Fight, PelletHit } from './pellet';
+import type { Strike } from './strikes';
 import type { Pulsing } from './pulse';
 import type { CycleState } from './weaponCycle';
 

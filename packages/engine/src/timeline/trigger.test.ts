@@ -11,7 +11,8 @@ import { add, makeLibrary, mod } from '@/testing/build';
 import { BODY, HEAD, loadoutOf, makeTarget } from '@/testing/hit';
 
 import { stateOf } from './enemyState';
-import type { Fight, Strike } from './pellet';
+import type { Fight } from './pellet';
+import type { Strike } from './strikes';
 import { stacksAt } from './statuses';
 import { pullTrigger } from './trigger';
 

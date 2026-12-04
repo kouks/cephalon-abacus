@@ -5,6 +5,8 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 import type { BuiltAttack } from '@/build/buildAttack';
 
+import type { Landing } from './chain';
+import { mergesMultishot } from './merged';
 import type { Roller } from './roller';
 
 /** What the statuses on the enemy add to the status chance it takes: Tau's 0.1 a stack (BIBLE §8). */
@@ -50,9 +52,14 @@ const merged = (...counts: readonly ReadonlyMap<string, number>[]): readonly Pro
  * the rest, each of a type picked by its weight; then the forced ones. Above 100%, a type can come up
  * twice. In expected value the counts are shares. Metres to the target, as forced procs can have a reach.
  */
-export const rollProcs = (built: BuiltAttack, distance: number, roller: Roller) => {
+export const rollProcs = (
+  built: BuiltAttack,
+  { distance, multishot = 1 }: Pick<Landing, 'distance' | 'multishot'>,
+  roller: Roller,
+) => {
   const vulnerability = built.totals.get(STATUS_TAKEN)?.stacking ?? 0;
-  const chance = receivedChance(built.stats.statusChance.value, vulnerability, built.assumptions);
+  const own = built.stats.statusChance.value * (mergesMultishot(built.attack) ? multishot : 1);
+  const chance = receivedChance(own, vulnerability, built.assumptions);
   const rolled = roller.pick(built.composition.procWeights, roller.count(chance));
   return merged(forcedAt(built, distance), statusesOf(rolled, built));
 };

@@ -14,17 +14,21 @@ import type { PulseResult } from './dot/pulsesOf';
 import { pulsesOf } from './dot/pulsesOf';
 
 import type { HitResult } from './resolveHit';
+import { countsPicked, mergesMultishot } from './merged';
 import { resolveHit } from './resolveHit';
+import { EXPECTED_ROLLER } from './roller';
 import type { Target } from './target';
 import { partsHit } from './target';
 
 /** One shot on average: its pellets, and where they land. */
 export type ExpectedShot = {
   readonly stats: AttackStats;
+  /** Its pellets: its multishot, or 1 for a beam's, whose pellets merge into one hit (BIBLE §6). */
   readonly pellets: number;
   /**
    * One pellet on each part aimed at, how many of the pellets hit it, and what one of each crit tier
-   * shows and applies on the enemy's layers as they are (empty without a defence).
+   * shows and applies on the enemy's layers as they are (empty without a defence). A beam's merged
+   * hit comes once for each count of pellets it can sum, as likely as each.
    */
   readonly hits: readonly {
     readonly share: number;
@@ -65,15 +69,18 @@ export const expectedShot = (shot: Shot): ExpectedShot => {
   const { target, distance, reach, aim, buildFor, defence, dots = [] } = shot;
   const built = buildFor([]);
   const { stats } = built;
-  const pellets = Math.max(stats.multishot.value, 0);
-  const hits = partsHit(built.attack, shot).map(({ part, share }) => {
-    const at = { target, part, distance, reach, missBy: aim.missBy };
-    const built = buildFor(part.bodyParts);
-    const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
-    const hit = resolveHit(built, { ...at, defence });
-    const pulses = defence === undefined ? [] : pulsesOf(built, { hit, target, defence }, dots);
-    return { share, hit, dealt, pulses };
-  });
+  const pellets = mergesMultishot(built.attack) ? 1 : Math.max(stats.multishot.value, 0);
+  const counts = [...countsPicked(built, EXPECTED_ROLLER, 1)];
+  const hits = partsHit(built.attack, shot).flatMap(({ part, share }) =>
+    counts.map(([multishot, likely]) => {
+      const at = { target, part, distance, reach, missBy: aim.missBy, multishot };
+      const built = buildFor(part.bodyParts);
+      const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
+      const hit = resolveHit(built, { ...at, defence });
+      const pulses = defence === undefined ? [] : pulsesOf(built, { hit, target, defence }, dots);
+      return { share: share * likely, hit, dealt, pulses };
+    }),
+  );
   const perType = addUp(hits, pellets);
   const total = [...perType.values()].reduce((sum, damage) => sum + damage, 0);
   const dot = hits.reduce(

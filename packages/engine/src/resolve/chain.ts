@@ -10,6 +10,7 @@ import { effectsOf, factor } from './factors/factor';
 import { falloffFactor } from './factors/falloffFactor';
 import { landingFactor } from './factors/landingFactor';
 import type { Met } from './factors/layerFactors';
+import { mergesMultishot } from './merged';
 import { layerFactors } from './factors/layerFactors';
 import { radialFalloffFactor } from './factors/radialFalloffFactor';
 import { rangeFactor } from './factors/rangeFactor';
@@ -28,6 +29,8 @@ export type Landing = {
   readonly missBy?: number | undefined;
   /** How far a beam has ramped up. Absent: all the way, as the closed form has it. */
   readonly ramp?: number | undefined;
+  /** How many pellets a merged hit sums (BIBLE §6). Absent: one. */
+  readonly multishot?: number | undefined;
 };
 
 const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
@@ -36,7 +39,15 @@ const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
 /** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
 export const chainOf = (
   built: BuiltAttack,
-  { target, part, distance, reach = built.stats.range, missBy = 0, ramp = 1 }: Landing,
+  {
+    target,
+    part,
+    distance,
+    reach = built.stats.range,
+    missBy = 0,
+    ramp = 1,
+    multishot = 1,
+  }: Landing,
   { crit, met }: { readonly crit: HitCrit; readonly met: Met | undefined },
 ): readonly Factor[] => [
   ...damageFactors(built.composition),
@@ -47,6 +58,7 @@ export const chainOf = (
   rangeFactor(reach, distance),
   falloffFactor(built, distance),
   ...(built.attack.beam === undefined ? [] : [factor('ramp', ramp)]),
+  ...(mergesMultishot(built.attack) ? [factor('multishot', multishot)] : []),
   landingFactor(built, missBy),
   radialFalloffFactor(built, missBy),
   ...vulnerabilityFactors(built.composition.types.keys(), target),

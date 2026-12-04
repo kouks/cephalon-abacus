@@ -10,6 +10,7 @@ import type { Factor, FactorName } from '@/trace/hitTrace';
  */
 const KEPT: ReadonlySet<FactorName> = new Set([
   'base',
+  'multishot',
   'faction',
   'bodyPart',
   'falloff',
