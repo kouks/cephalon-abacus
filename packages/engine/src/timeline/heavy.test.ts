@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { add, mod } from '@/testing/build';
-import { attackOf, simulateBuild } from '@/testing/metrics';
+import { AOE, attackOf, simulateBuild } from '@/testing/metrics';
 
 /** A melee weapon whose combo lasts 5 s. */
 const MELEE = {
   range: 2.9,
   comboDuration: 5,
   followThrough: 0.6,
-  slideDamage: 600,
   stanceClass: 'heavy-blade',
 };
 
@@ -86,6 +85,21 @@ describe('a heavy attack in a fight (the wiki’s Melee Combo)', () => {
   it('leaves the timer the time its wind-up held it for', () => {
     const setup = { every: 1.1, windUp: 0.6, duration: 2, combo: 120, efficiency: 0.9 };
     expect(heaviesOf({ ...setup, melee: { comboDuration: 1 } })).toEqual([7, 6]);
+  });
+});
+
+describe('a glaive’s throw and its recall explosion, its heavy attack (the wiki’s Melee page)', () => {
+  it('adds the throw’s point, then the explosion spends the counter: 119 + 1 at 50% keeps 60', () => {
+    const throwing = attackOf('throw', { fireRate: 5, linkedAttacks: ['recall'] });
+    const recall = attackOf('recall', { shotType: 'aoe', aoe: AOE, flags: ['isAoE', 'heavy'] });
+    const { trace } = simulateBuild({
+      attacks: [throwing, recall],
+      weaponChange: { melee: MELEE },
+      modules: modulesOf({ every: 0.2, duration: 0.35, efficiency: 0.5 }),
+      build: { combo: 119 },
+      scenario: { duration: 0.35 },
+    });
+    expect(trace.map((hit) => hit.combo)).toEqual([6, 6, 4, 4]);
   });
 });
 

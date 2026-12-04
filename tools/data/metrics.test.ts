@@ -102,7 +102,7 @@ describe('every seed weapon', () => {
         "gram-prime: ",
         "nikana-prime: ",
         "orthos-prime: ",
-        "heat-dagger: normal mergedStacks, heavy mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
+        "heat-dagger: normal mergedStacks, heavy mergedStacks, slide mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
         "glaive-prime: ",
         "exalted-umbra-blade: ",
         "braton: ",

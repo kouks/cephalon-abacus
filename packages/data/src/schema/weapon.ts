@@ -45,14 +45,13 @@ const sniperComboSchema = object({
 });
 
 /**
- * A melee weapon's own numbers (BIBLE §12). The slide attack is a total, as the wiki gives it; the
- * heavy attack is an attack of its own, with its wind-up as its charge.
+ * A melee weapon's own numbers (BIBLE §12). Its heavy and slide attacks are attacks of their own, the
+ * heavy attack with its wind-up as its charge.
  */
 const meleeSchema = object({
   range: positive,
   comboDuration: positive,
   followThrough: nonNegative,
-  slideDamage: nonNegative,
   stanceClass: weaponClassSchema,
   /** The combo multiplier it stops at, where not 12x: Venka Prime's 13x (BIBLE §12). */
   comboMost: positiveInt.exactOptional(),
