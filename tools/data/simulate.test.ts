@@ -30,7 +30,7 @@ describe('every seed weapon, in a fight over time', () => {
     expect(lines).toMatchInlineSnapshot(`
       [
         "Braton, Normal Attack: 11.714 s, 1933 direct, 65 DoT",
-        "Soma Prime, Fully Spooled: 7.941 s, 1878 direct, 142 DoT",
+        "Soma Prime, Fully Spooled: 7.666 s, 1878 direct, 142 DoT",
         "Tigris Prime, Normal Attack: 0.500 s, 2559 direct, 0 DoT",
         "Hek, Normal Attack: 3.846 s, 2329 direct, 43 DoT",
         "Vectis, Normal Attack: 7.000 s, 1949 direct, 157 DoT",

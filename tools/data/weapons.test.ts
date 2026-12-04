@@ -99,7 +99,7 @@ describe('the seed weapons', () => {
     expect(weapons.flatMap(restOf)).toMatchInlineSnapshot(`
       [
         "Braton, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
-        "Soma Prime, Fully Spooled: hitscan {ammoCost:1,spool:{shotsToMax:4,startRate:0.25},range:300,flags:[canHeadshot,canCrit]}",
+        "Soma Prime, Fully Spooled: hitscan {ammoCost:1,spool:{shotsToMax:4,startRate:0.25,perShot:0.3},range:300,flags:[canHeadshot,canCrit]}",
         "Tigris Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.5128},range:300,flags:[canHeadshot,canCrit]}",
         "Hek, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.2},range:300,flags:[canHeadshot,canCrit]}",
         "Vectis, Normal Attack: hitscan {ammoCost:1,falloff:{start:400,end:600,minPct:0.5},punchThrough:1,range:1000,flags:[canHeadshot,canCrit]}",

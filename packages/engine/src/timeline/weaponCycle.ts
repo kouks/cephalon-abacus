@@ -31,19 +31,17 @@ export const loaded = (cycle: Cycle, at: number, roller: Roller): Next => {
 };
 
 /**
- * The share of the fire rate after a shot: a weapon that spools up starts at its start rate and
- * reaches all of it in its shots to max, from each reload (BIBLE §9).
+ * The share of the fire rate after a magazine's shots so far: a weapon that spools up starts at its
+ * start rate, and each shot adds its share, up to all of it, from each reload (BIBLE §9, T-59).
  */
 const spoolShare = ({ spool }: Cycle, shots: number) =>
-  spool === undefined
-    ? 1
-    : Math.min(spool.startRate + ((1 - spool.startRate) * shots) / spool.shotsToMax, 1);
+  spool === undefined ? 1 : Math.min(spool.startRate + spool.perShot * shots, 1);
 
 const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next => {
   const left = state.left - weight;
   const fired = state.fired + 1;
   const inBurst = fired < cycle.burst.count;
-  const delay = cycle.delay / spoolShare(cycle, state.shots);
+  const delay = cycle.delay / spoolShare(cycle, state.shots + 1);
   const wait = weight * (inBurst ? cycle.burst.delay : delay);
   if (left <= 0) {
     const reloadAt = at + (cycle.hidesDelay ? 0 : wait);
