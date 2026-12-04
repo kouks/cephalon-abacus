@@ -1,0 +1,147 @@
+{
+  "id": "T-60",
+  "question": "Does a beam’s multishot merge into one number a tick, and do its Toxin procs count multishot twice?",
+  "bible": "§6",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "test 23 part 1 collapsed into single number, mostly 128, about 10% of the time shows 192. 641 and 961 are the yellows. part 2 many numbers. among them are 65, 320, 180, 97, 142, 31. mostly 65 - seems it comes from the 128 white which is the most common damage number."
+    },
+    {
+      "on": "2026-12-04",
+      "words": "20% of the time fits."
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 10 m, recorded, no numbers predicted. T-59’s Kuva Nukor with Pathogen Rounds (5), plus Barrel Diffusion (5) for a multishot of 2.2, so a tick merges 2 beams or, a fifth of the time, 3. Every tick showed one number: 128 or 192 white, 641 or 961 yellow, 2 or 3 times T-59’s 64 and its crit of 5.0012x, one roll for the merged hit, as the wiki’s Multishot page says. Pavel first saw 192 about a tenth of the time, then found a fifth fits. Its Toxin ticks were 65 from a white hit of 2, (2 × 33.6 + 1) × 0.95, 97 from one of 3, and 320 from a yellow one of 2, where T-59’s without Barrel Diffusion were 33: a proc’s seed is the merged hit, so its DoT counts multishot twice. 31, 142 and 180 are procs from ticks while the beam still ramped up (beamRampInSeeds, T-59). Each case is one of the merged hits evaluate mixes, the one of the beams it names (merged).",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "a hit of 2 beams",
+      "scenario": {
+        "build": {
+          "weaponId": "kuva-nukor",
+          "modules": [
+            {
+              "moduleId": "pathogen-rounds",
+              "rank": 5
+            },
+            {
+              "moduleId": "barrel-diffusion",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "merged": 2,
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 128
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 641
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 65
+          },
+          {
+            "status": "poison",
+            "of": "yellow",
+            "shown": 320
+          }
+        ]
+      }
+    },
+    {
+      "name": "a hit of 3 beams",
+      "scenario": {
+        "build": {
+          "weaponId": "kuva-nukor",
+          "modules": [
+            {
+              "moduleId": "pathogen-rounds",
+              "rank": 5
+            },
+            {
+              "moduleId": "barrel-diffusion",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "merged": 3,
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 192
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 961
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 97
+          }
+        ]
+      }
+    }
+  ]
+}

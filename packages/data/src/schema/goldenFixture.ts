@@ -101,7 +101,15 @@ export const goldenFixtureSchema = object({
   enemies: list(enemySchema).exactOptional(),
   tolerance: toleranceSchema,
   cases: z
-    .array(object({ name: z.string().min(1), scenario: scenarioSchema, observed: observedSchema }))
+    .array(
+      object({
+        name: z.string().min(1),
+        scenario: scenarioSchema,
+        /** How many pellets the beam's merged hit summed, where it can sum more than one count. */
+        merged: positiveInt.exactOptional(),
+        observed: observedSchema,
+      }),
+    )
     .min(1)
     .readonly(),
 });
