@@ -38,6 +38,7 @@ const MELEE_CLASSES = [
   'dual-daggers',
   'dual-nikanas',
   'dual-swords',
+  'exalted-weapon',
   'fist',
   'glaive',
   'gunblade',

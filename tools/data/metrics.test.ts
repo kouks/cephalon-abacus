@@ -82,8 +82,12 @@ describe('every seed weapon', () => {
     const { perShot, burstDps, sustainedDps, lifetimeDamage, trace } = metrics;
     for (const value of [perShot, burstDps, sustainedDps, lifetimeDamage]) {
       expect(value).toBeGreaterThan(0);
+    }
+    for (const value of [perShot, burstDps, sustainedDps]) {
       expect(Number.isFinite(value)).toBe(true);
     }
+    const hasAmmo = library.weapons.get(weaponId)?.ammo !== undefined;
+    expect(Number.isFinite(lifetimeDamage)).toBe(hasAmmo);
     expect(sustainedDps).toBeLessThanOrEqual(burstDps);
     expect(trace.length).toBeGreaterThanOrEqual(2);
   });
@@ -95,6 +99,12 @@ describe('every seed weapon', () => {
     });
     expect(lines).toMatchInlineSnapshot(`
       [
+        "gram-prime: ",
+        "nikana-prime: ",
+        "orthos-prime: ",
+        "heat-dagger: normal mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
+        "glaive-prime: ",
+        "exalted-umbra-blade: ",
         "braton: ",
         "soma-prime: normal spoolUp",
         "tigris-prime: ",
