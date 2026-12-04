@@ -37,6 +37,11 @@ const buildSchema = object({
    * from it. Absent: the initial combo, which it is never below.
    */
   combo: nonNegative.exactOptional(),
+  /**
+   * A melee rotation (BIBLE §12): the firing mode's attacks until the combo multiplier gets to this,
+   * then a heavy attack, again and again. Absent: the firing mode alone.
+   */
+  heavyAt: positiveInt.exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

@@ -2,6 +2,8 @@ import { must } from '@abacus/data/assert';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { isHeavy } from '@/build/combo';
+
 /** The attacks a player can fire. The others are set off by one of these: a grenade's explosion. */
 export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
   const linked = new Set(attacks.flatMap(({ linkedAttacks = [] }) => linkedAttacks));
@@ -18,3 +20,14 @@ export const withLinked = (first: Attack, { attacks }: Weapon): readonly Attack[
   }
   return chain;
 };
+
+const hasHeavy = (attack: Attack, weapon: Weapon) => withLinked(attack, weapon).some(isHeavy);
+
+/**
+ * A rotation's heavy attack (BIBLE §12): the weapon's first firing mode with one in it, a heavy
+ * attack or a glaive's throw, if the firing mode that swings has none.
+ */
+export const rotationHeavy = (weapon: Weapon, swing: Attack): Attack | undefined =>
+  hasHeavy(swing, weapon)
+    ? undefined
+    : firingModes(weapon).find((attack) => hasHeavy(attack, weapon));

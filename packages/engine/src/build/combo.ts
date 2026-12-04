@@ -40,6 +40,9 @@ export const isHeavy = ({ flags }: Attack): boolean => flags?.includes('heavy') 
 export const comboMultiplier = (count: number, most = MOST): number =>
   Math.min(1 + Math.floor(count / HITS_PER_TIER), most);
 
+/** The count a multiplier starts at: 120 for 7x. */
+export const comboCount = (multiplier: number): number => HITS_PER_TIER * (multiplier - 1);
+
 type Equipped = {
   readonly weapon: Weapon;
   readonly collected: Collected;
