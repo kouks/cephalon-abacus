@@ -65,6 +65,12 @@ export const STATUS_ITEMS = [
     duration: 6,
     stacking: { kind: 'merged' },
     dot: { ...ticks(0.5, 1, 'heat'), ticksTogether: true },
+    effects: [
+      {
+        ...effect('enemy.armor', 'MULTIPLY', [-0.5, 0]),
+        ramp: { steps: 4, every: 0.5, back: 1.5 },
+      },
+    ],
   }),
   status('freeze', {
     duration: 6,

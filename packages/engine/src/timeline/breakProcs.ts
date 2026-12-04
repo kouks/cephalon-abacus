@@ -16,6 +16,7 @@ import { takenFrom } from './enemyState';
 import type { Broken } from './broken';
 import { leftAfter } from './broken';
 import type { Fight } from './pellet';
+import { rampsAfter } from './ramp';
 import { addStack, stacksAt } from './statuses';
 import { statusRuleOf } from './statusRules';
 
@@ -87,6 +88,8 @@ const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed 
   const added = { status: onBreak.proc, at: state.at, amount: share, duration };
   const stack = { ...added, dot: { seed: procSeedOf(seed, breaking), built, since: state.at } };
   const rule = statusRuleOf(onBreak.proc, fight.library, fight.enemy);
+  const statuses = addStack(state.statuses, stack, rule);
+  const landing = { library: fight.library, assumptions: built.assumptions };
   const { layer, damage } = hit;
   const tick: TickTrace = {
     t: state.at,
@@ -100,7 +103,7 @@ const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed 
   };
   const left = leftAfter(state.left, [[share, hit.applied.left]]);
   return {
-    state: { ...state, left, statuses: addStack(state.statuses, stack, rule) },
+    state: { ...state, left, statuses, ramps: rampsAfter(state, statuses, landing) },
     ticks: [tick],
   };
 };

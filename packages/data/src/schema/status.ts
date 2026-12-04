@@ -24,6 +24,14 @@ const stackingSchema = z.discriminatedUnion('kind', [
 ]);
 
 /**
+ * An effect that comes on in steps rather than at once, as Heat's armor strip does (the wiki's Heat
+ * page): at step k of `steps`, a share of what is left (MULTIPLY) leaves (1 + first)^(k ÷ steps) of it.
+ * A step comes every `every` seconds, times status duration, while the status is on the enemy, and
+ * one goes every `back` seconds once it is gone.
+ */
+const rampSchema = object({ steps: positiveInt, every: positive, back: positive });
+
+/**
  * What a status does to the hits it meets, by its stacks: an effect on a bucket worth `first` at one
  * stack and `more` for each after it (BIBLE §8). `atMost` is what it is worth once the status reaches
  * its most: Cold's +1.0 crit damage while the enemy is frozen.
@@ -36,7 +44,12 @@ const statusEffectSchema = object({
   atMost: z.number().exactOptional(),
   /** The hits it reaches. Absent: all of them. Cold's and Puncture's miss AoE. */
   scope: list(scopeSchema).exactOptional(),
-});
+  /** How it comes on over time. Absent: at once, with the stacks. */
+  ramp: rampSchema.exactOptional(),
+}).refine(
+  ({ ramp, op }) => ramp === undefined || op === 'MULTIPLY',
+  'Expected a ramp only on a share of what is left (MULTIPLY)',
+);
 
 /**
  * How a damage-over-time status ticks (BIBLE §8, the wiki's Damage over Time page): a tick is
@@ -100,6 +113,7 @@ export const statusSchema = object({
 export type Status = z.infer<typeof statusSchema>;
 export type Stacking = z.infer<typeof stackingSchema>;
 export type StatusEffect = z.infer<typeof statusEffectSchema>;
+export type Ramp = z.infer<typeof rampSchema>;
 export type Dot = z.infer<typeof dotSchema>;
 export type OnBreak = z.infer<typeof onBreakSchema>;
 

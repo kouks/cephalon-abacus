@@ -1,0 +1,107 @@
+{
+  "id": "T-57",
+  "question": "How does Heat's armor strip ramp up and come back over time? Does status duration slow the way back, and where does a new instance ramp from while armor is still coming back?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "honestly case 20 timings are quite difficult to pin down nukor goes from 12 to 18 damage per tick when heat is applied (about 2-3 seconds) and back down to 12 over 5-6 seconds when the heat proc expires. especially the expiration seems non-linear (goes to 17 and 16 quite slow and then it drops fast, skipping 13). This is probably the best I can do for this case. Let me know if this is enough or you need something more."
+    },
+    {
+      "on": "2026-12-04",
+      "words": "The melee and its mods, and the Nukor's Magnetic bonus: no mods, 60% magnetic"
+    },
+    {
+      "on": "2026-12-04",
+      "words": "I used heat dagger with molten impact and volcanic edge maxed both. for part 3 I'm using lasting sting maxed. for part 2, the spool up and the fall of the heat armor strip is indeed affected by status duration. it took about 4 seconds to go up and 12 to go down. Part 3 - reproccing seems to start where the fall off stopped dropping off when the heat proc dropped. I was still using lasting sting to make this easier and let the damage drop to 17 per tick when reapplying the heat and when I started shooting again, nukor was doing 17 immediately. Also a separate observation - nukor has some kind of spool up as well. It starts its damage ticks at 4 and builds up to 12 via 6 and 7 in about 0.5s."
+    },
+    {
+      "on": "2026-12-04",
+      "words": "9 and 11 as well is in the build up."
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Lancer at level 100 for each run, an unmodded Kuva Nukor with 60% Magnetic held on the body from about 10 m to read the armor, and one quick melee hit to proc Heat, recorded, no numbers predicted. The melee was a Heat Dagger with Molten Impact and Volcanic Edge at max, and Lasting Sting at max (+110% status duration, the wiki's) in parts 2 and 3. The cases are the beam's settled white number without Heat and with all of Heat's strip, 12 and 18 (12.2 and 18.5 in the engine). Between them, the wiki's steps of 15.9%, 29.3% and 40.5% show 14, 16 and 17, so on the way back the number goes 17 and 16 slowly and then drops, skipping 13, as reported; steps of 12.5% each would show 13 and 15 and never 17. evaluate can't put Heat partway up, so timeline/ramp.test.ts holds the steps and their timing. Up in about 2 to 3 s with the weapon swap, and back over 5 to 6 s, fit the wiki's step every 0.5 s and the engine's step back every 1.5 s. With Lasting Sting, up in about 4 s fits the wiki's step every 1.05 s (4.2 s), and back in about 12 s fits a step back every 1.5 s × 2.1 (12.6 s), not 6 s: status duration slows the way back too, which the wiki doesn't say (ABA-80). Part 3: a second Heat proc while the number had come back to 17 started from 17, so a new instance ramps from where the last has come back to (rampResumesWhereItIs, on). The beam's own ramp, from 4 through 6, 7, 9 and 11 to 12 in about 0.5 s, fits the library's 30% start (3.7) and 0.6 s ramp; T-59 reads it in full.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "no Heat",
+      "scenario": {
+        "build": {
+          "weaponId": "kuva-nukor",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "all of Heat's strip",
+      "scenario": {
+        "build": {
+          "weaponId": "kuva-nukor",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "ignite": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 18
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import type { Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import type { Stack, StackDot } from './statuses';
+import { presenceOf } from './statuses';
 import type { Ticking } from './ticking';
 
 /** The next pulse of a status whose stacks tick together on the enemy (BIBLE §8, T-51). */
@@ -56,10 +57,6 @@ export const pulsesStarted = (state: EnemyState, pulsing: Pulsing): Started => {
   return { pulsing: new Set([...pulsing, ...next.map(({ status }) => status)]), next };
 };
 
-/** How likely a pulse is to have a stack at all: 1 − Π(1 − share), with a share of at most 1. */
-const chanceOfAny = (stacks: readonly OnPulse[]) =>
-  1 - stacks.reduce((none, { amount }) => none * (1 - Math.min(amount, 1)), 1);
-
 type Pulsed = { readonly dot: DotRule; readonly first: OnPulse; readonly target: Target };
 
 /**
@@ -88,7 +85,7 @@ export const pulseAt = (state: EnemyState, status: string, target: Target): Tick
   const [first] = stacks;
   const dot = first === undefined ? undefined : ruleOf(first, status);
   if (first === undefined || dot === undefined) return undefined;
-  const share = chanceOfAny(stacks);
+  const share = presenceOf(stacks);
   const traced = stacks.map((stack) => ({
     share: stack.amount,
     seed: seedIn(stack, { dot, first, target }),

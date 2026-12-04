@@ -47,6 +47,10 @@ const sum = (values: readonly number[]) => values.reduce((total, value) => total
 
 const liveAt = (stacks: readonly Stack[], at: number) => stacks.filter(({ endsAt }) => endsAt > at);
 
+/** How likely some of these stacks are there: 1 − Π(1 − share), with a share of at most 1. */
+export const presenceOf = (stacks: readonly Pick<Stack, 'amount'>[]): number =>
+  1 - stacks.reduce((none, { amount }) => none * (1 - Math.min(amount, 1)), 1);
+
 /** How many stacks of a status are live at a time: a share in expected value. */
 export const stacksAt = (statuses: Statuses, status: string, at: number): number =>
   sum(liveAt(statuses.get(status) ?? [], at).map(({ amount }) => amount));

@@ -90,6 +90,12 @@ export const ASSUMPTIONS = {
    * whose bonuses don't change, both give the same numbers.
    */
   pulseTakesFirstBonuses: { default: true, test: 'T-13', bible: '§8' },
+  /**
+   * A strip that ramps, as Heat's does, ramps up again from where it has come back to when a new
+   * instance begins while armor is still coming back. If not, from none. The wiki's Heat page doesn't
+   * say.
+   */
+  rampResumesWhereItIs: { default: true, test: 'T-57', bible: '§8' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -112,4 +118,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   breakProcHasOne: ASSUMPTIONS.breakProcHasOne.default,
   statusDamageOnTheOne: ASSUMPTIONS.statusDamageOnTheOne.default,
   pulseTakesFirstBonuses: ASSUMPTIONS.pulseTakesFirstBonuses.default,
+  rampResumesWhereItIs: ASSUMPTIONS.rampResumesWhereItIs.default,
 };

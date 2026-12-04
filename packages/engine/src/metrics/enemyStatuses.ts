@@ -7,6 +7,7 @@ import type { Taken } from '@/resolve/taken';
 import { takenOfStacks } from '@/timeline/enemyState';
 import type { EnemyState } from '@/timeline/enemyState';
 import type { Statuses } from '@/timeline/statuses';
+import { rampedUp } from '@/timeline/ramp';
 import { addStack, NO_STATUSES } from '@/timeline/statuses';
 import type { Capped } from '@/timeline/statusRules';
 import { statusRuleOf } from '@/timeline/statusRules';
@@ -73,6 +74,12 @@ export const startingStatuses = (
       ),
     NO_STATUSES,
   );
+};
+
+/** The statuses the scenario puts on the enemy, and their ramps, which are all the way up (BIBLE §8). */
+export const startingOf = (scenario: Scenario, library: Library, enemy: EnemyState) => {
+  const statuses = startingStatuses(scenario, library, enemy);
+  return { statuses, ramps: rampedUp(statuses, library) };
 };
 
 export const enemyCaps = ({ enemy }: Scenario, library: Library): Capped => {
