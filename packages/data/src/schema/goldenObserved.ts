@@ -47,9 +47,13 @@ export const breakSchema = object({
   ticks: positiveInt.exactOptional(),
 });
 
-/** What the extra hit of a hit of a colour showed on each layer (BIBLE §13, T-61). */
+/**
+ * What the extra hit of a hit of a colour showed on each layer (BIBLE §13, T-61), and a tick of the
+ * DoT it procs (T-62).
+ */
 export const extraSchema = object({
   colour: colourSchema,
+  tick: nonNegative.exactOptional(),
   shown: z
     .partialRecord(layerSchema, nonNegative)
     .readonly()

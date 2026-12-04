@@ -1,0 +1,249 @@
+{
+  "id": "T-62",
+  "question": "Does Resupply add an extra hit of the picked element worth its share of each hit, doubled on a sniper rifle, with a sure proc seeded by the extra hit?",
+  "bible": "§13",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "| Part | Run | Each shot: its number and colour, the Toxin number with it, and the Toxin ticks after | | 1 | 1 | 1688 white + 485 toxin resupply, 243 proc | | 1 | 2 | 2703 yellow + 777 toxin resupply, 389 proc | | 2 | 1 | 661 white + 364 toxin resupply, 182 proc | | 2 | 2 | 1322 yellow + 728 toxin resupply, 364 proc | Cyte-09's ability strength in the arsenal: 115%"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body, one shot at a time, recorded, no numbers predicted. Cyte-09 cast Resupply at max rank set to Toxin, with 115% ability strength in the arsenal, so the fixture carries it at 25% × 1.15 = 28.75%, doubled on a sniper rifle to 57.5%. Cyte-09’s two Tau Violet shards, with its Tau Crimson, give primaries +45% Electricity each and 15% more for each of the three Crimson, Azure or Violet shards, 180% in all (the wiki’s Archon Shard page), which the fixture carries as a module: it shows in the shots, 600 × (1 + 58/32) = 1,687.5 on the Arca Plasmor. Part 1, a plain rank 30 Arca Plasmor from about 5 m: 485 and 777 are 28.75% of the shots of 1,688 and 2,703, and the Toxin ticks 243 and 389 are (485 + 1) × 0.5 and (777 + 1) × 0.5, so the proc takes the extra hit as its seed, as the wiki says. Part 2, a plain rank 30 Vectis from about 10 m: 364 is 57.5% of 633, the hit before the Runner’s 1.5x weakness to its Slash, which the 661 shown includes, so the extra hit is of the hit before the target’s side, as the wiki says; 182 is (364 + 1) × 0.5. The yellow hits are twice and 1.6x the white, of the hit’s crit tier.",
+  "weapons": [
+    {
+      "id": "arca-plasmor",
+      "name": "Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 10,
+        "maxAmmo": 50,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.8
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "radiation": 600
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.1,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 10,
+            "end": 20,
+            "minPct": 0.3333
+          },
+          "range": 30,
+          "projectileSpeed": 60,
+          "flags": ["canCrit"],
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "two-tau-violet-shards-and-a-tau-crimson",
+      "name": "Two Tau Violet Archon Shards, with a Tau Crimson",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "44.1.4.1",
+      "kind": "shard",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8
+        }
+      ]
+    },
+    {
+      "id": "resupply-at-115",
+      "name": "Resupply at 115% ability strength",
+      "source": "https://wiki.warframe.com/w/Resupply",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "resupply",
+          "pct": 0.2875,
+          "damageType": "chosen",
+          "procRule": "always",
+          "critRule": "never",
+          "factionRule": "again",
+          "doubledFor": ["sniper"],
+          "clearedByReload": true,
+          "notOnBatteries": true
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Arca Plasmor",
+      "scenario": {
+        "build": {
+          "weaponId": "arca-plasmor",
+          "modules": [
+            {
+              "moduleId": "two-tau-violet-shards-and-a-tau-crimson"
+            },
+            {
+              "moduleId": "resupply-at-115",
+              "element": "toxin"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 1688
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 2703
+            }
+          }
+        ],
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 485
+            },
+            "tick": 243
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 777
+            },
+            "tick": 389
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vectis, a sniper rifle",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis",
+          "modules": [
+            {
+              "moduleId": "two-tau-violet-shards-and-a-tau-crimson"
+            },
+            {
+              "moduleId": "resupply-at-115",
+              "element": "toxin"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 661
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 1322
+            }
+          }
+        ],
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 364
+            },
+            "tick": 182
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 728
+            },
+            "tick": 364
+          }
+        ]
+      }
+    }
+  ]
+}
