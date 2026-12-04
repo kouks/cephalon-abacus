@@ -18,6 +18,7 @@ import type { Broken, Outcomes } from './broken';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import { branchesOf, opened } from './gate';
 import { asDrawn } from './drawnTier';
+import { extrasLanded } from './extraHits';
 import { procsAdded } from './procsAdded';
 import { rampsAfter } from './ramp';
 import type { Statuses } from './statuses';
@@ -77,23 +78,23 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const { distance, reach, missBy } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = withTaken(forPart, taken);
-    const at = {
-      target,
-      part,
-      distance,
-      reach,
-      missBy,
-      ramp: struck.ramp,
-      multishot: struck.multishot,
-    };
+    const { ramp, multishot } = struck;
+    const at = { target, part, distance, reach, missBy, ramp, multishot };
     const resolved = resolveHit(built, { ...at, defence, roller });
     const all = dealtOnLayers(built, at, defence);
     const tiers = roller.pick(new Map(all.map((tier) => [tier, tier.chance])), amount);
     const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, tiers);
     const trace = { ...hit.trace, t: state.at, pellet: pellet.index };
+    const making = { at: state.at, pellet: pellet.index, built, forPart, hit, defence, roller };
+    const extras = [...tiers].map(([tier, share]) =>
+      extrasLanded({ tier, share }, { ...making, landing: { target, part } }),
+    );
     return {
-      hits: [{ pellet: pellet.index, amount, hit: { ...hit, trace }, dealt, built: forPart }],
-      left: [...tiers].map(([tier, share]) => [share, tier.left] as const),
+      hits: [
+        { pellet: pellet.index, amount, hit: { ...hit, trace }, dealt, built: forPart },
+        ...extras.flatMap((extra) => extra.hits),
+      ],
+      left: extras.map(({ share, left }) => [share, left] as const),
     };
   });
   const left = outcomes.flatMap((each) => each.left);

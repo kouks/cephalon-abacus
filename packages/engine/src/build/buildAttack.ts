@@ -9,6 +9,8 @@ import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
 import { dotRulesOf } from './dotRules';
 import type { Loadout } from './loadout';
+import type { Spawn } from './spawns';
+import { spawnsOf } from './spawns';
 import { selectionOf } from './selectEffects';
 import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
@@ -28,6 +30,8 @@ export type BuiltAttack = {
   readonly stats: AttackStats;
   readonly rates: AttackRates;
   readonly composition: Composition;
+  /** The extra hits each of its hits makes (BIBLE §13). */
+  readonly spawns: readonly Spawn[];
   readonly assumptions: Assumptions;
 };
 
@@ -61,6 +65,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
       totals,
       assumptions,
     }),
+    spawns: spawnsOf(loadout.collected.spawns, library),
     assumptions,
   };
 };

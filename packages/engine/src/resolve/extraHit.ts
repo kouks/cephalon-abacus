@@ -1,0 +1,89 @@
+import { totalOf } from '@/build/aggregate';
+import type { BuiltAttack } from '@/build/buildAttack';
+import type { Spawn } from '@/build/spawns';
+import type { BucketTotals } from '@/build/totalBuckets';
+import type { Factor, FactorName } from '@/trace/hitTrace';
+
+import type { Landing } from './chain';
+
+/** The target's side of a hit, and its crit: what the weapon hit's damage leaves out. */
+const NOT_THE_WEAPONS: ReadonlySet<FactorName> = new Set([
+  'crit',
+  'vulnerability',
+  'layer',
+  'armor',
+  'amplifier',
+  'reduction',
+  'least',
+  'gate',
+]);
+
+const productOf = (factors: readonly Factor[]) =>
+  factors.reduce((product, { value }) => product * value, 1);
+
+/**
+ * A hit's damage as the weapon deals it, white (the wiki's Extra Hit page): each of its types with
+ * every factor on the weapon's side, its elements, faction, body part and final multipliers among
+ * them, and none of the target's.
+ */
+export const weaponHitOf = (factors: readonly Factor[]): number => {
+  const weapons = factors.filter(({ name }) => !NOT_THE_WEAPONS.has(name));
+  const types = new Set(weapons.flatMap(({ type }) => (type === undefined ? [] : [type])));
+  return [...types].reduce(
+    (sum, type) =>
+      sum + productOf(weapons.filter((each) => each.type === undefined || each.type === type)),
+    0,
+  );
+};
+
+/** What the weapon hit has counted already, and an extra hit doesn't count again. */
+const isSpent = ({ factionRule }: Spawn, bucket: string) =>
+  bucket.startsWith('damage.final.') ||
+  bucket === 'weakPoint.damage' ||
+  bucket === 'headshot.damage' ||
+  (factionRule === 'once' && bucket.startsWith('damage.faction.'));
+
+const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
+  new Map(
+    [...totals].map(([bucket, total]) => [
+      bucket,
+      isSpent(spawn, bucket) ? totalOf(bucket, [], total) : total,
+    ]),
+  );
+
+/**
+ * An extra hit as an attack of its own (BIBLE §13): its type alone, on the weapon hit's damage times
+ * its share, with faction once more and nothing else the weapon hit has counted. It procs as its rule
+ * says, at the weapon's status chance, and makes no extra hits of its own.
+ */
+export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: number): BuiltAttack => {
+  const { damageType: type, status, procRule, pct } = spawn;
+  const base = weaponHit * pct;
+  const forced = procRule === 'always' && status !== undefined ? [{ status, count: 1 }] : [];
+  const rolls = procRule === 'statusChance' && status !== undefined;
+  return {
+    ...built,
+    attack: { ...built.attack, forcedProcs: forced },
+    totals: unspent(built.totals, spawn),
+    composition: {
+      moddedBase: { base, value: base, totals: [] },
+      types: new Map([[type, { ratio: 1, quantized: 1, damage: base, effects: [] }]]),
+      physical: new Map(),
+      elements: [],
+      procWeights: new Map(rolls ? [[type, 1]] : []),
+      procStatuses: new Map(status === undefined ? [] : [[type, status]]),
+    },
+    spawns: [],
+  };
+};
+
+/**
+ * Where an extra hit lands: on the hit's target and part, with nothing on the weapon's side the hit
+ * has counted already (its range, falloff, ramp, pellets and body part).
+ */
+export const extraLanding = ({ target, part }: Pick<Landing, 'target' | 'part'>): Landing => ({
+  target,
+  part: { ...part, multiplier: 1 },
+  distance: 0,
+  missBy: 0,
+});

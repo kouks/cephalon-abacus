@@ -10,6 +10,8 @@ import type { TierDealt } from './dealtOnLayers';
 import { dealtOnLayers } from './dealtOnLayers';
 import type { Defence } from './defence';
 import { dotDamageOf } from './dot/dotDamage';
+import type { Extra } from './extras';
+import { extrasOf } from './extras';
 import type { PulseResult } from './dot/pulsesOf';
 import { pulsesOf } from './dot/pulsesOf';
 
@@ -36,6 +38,8 @@ export type ExpectedShot = {
     readonly dealt: readonly TierDealt[];
     /** The pulses of the DoT stacks on the enemy, with this hit's seed (empty without a defence). */
     readonly pulses: readonly PulseResult[];
+    /** The extra hits it makes, each on the enemy as it is (BIBLE §13). */
+    readonly extras: readonly Extra[];
   }[];
   readonly perType: ReadonlyMap<DamageType, number>;
   readonly total: number;
@@ -55,9 +59,15 @@ type Shot = {
   readonly dots?: readonly DotStack[] | undefined;
 };
 
+/** Each hit and the extra hits it makes, with how many of the shot's pellets hit as it does. */
+const allOf = (hits: ExpectedShot['hits']) =>
+  hits.flatMap(({ share, hit, extras }) =>
+    [hit, ...extras.map((extra) => extra.hit)].map((each) => ({ share, hit: each })),
+  );
+
 const addUp = (hits: ExpectedShot['hits'], pellets: number) => {
   const perType = new Map<DamageType, number>();
-  for (const { share, hit } of hits) {
+  for (const { share, hit } of allOf(hits)) {
     for (const [type, damage] of hit.perType) {
       perType.set(type, (perType.get(type) ?? 0) + pellets * share * damage);
     }
@@ -78,12 +88,13 @@ export const expectedShot = (shot: Shot): ExpectedShot => {
       const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
       const hit = resolveHit(built, { ...at, defence });
       const pulses = defence === undefined ? [] : pulsesOf(built, { hit, target, defence }, dots);
-      return { share: share * likely, hit, dealt, pulses };
+      const extras = extrasOf(built, { hit, at, defence });
+      return { share: share * likely, hit, dealt, pulses, extras };
     }),
   );
   const perType = addUp(hits, pellets);
   const total = [...perType.values()].reduce((sum, damage) => sum + damage, 0);
-  const dot = hits.reduce(
+  const dot = allOf(hits).reduce(
     (sum, { share, hit }) => sum + pellets * share * dotDamageOf(hit.trace),
     0,
   );

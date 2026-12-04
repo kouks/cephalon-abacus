@@ -1,0 +1,134 @@
+import { describe, expect, it } from 'vitest';
+
+import { must } from '@abacus/data/assert';
+import { enemy } from '@abacus/data/testing/fixtures';
+
+import { add, mod } from '@/testing/build';
+import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import type { HitTrace } from '@/trace/hitTrace';
+
+/** An extra hit of a share of each hit, as one damage type, that procs as its rule says. */
+const spawnOf = (pct: number, damageType: string, procRule = 'always') => ({
+  id: 'extra',
+  pct,
+  damageType,
+  procRule,
+  critRule: 'never',
+  factionRule: 'again',
+});
+
+/** Toxic Lash at its most: 30% of each hit as Toxin, sure to proc it. */
+const LASH = mod('lash', [], { spawns: [spawnOf(0.3, 'toxin')] });
+const INFECTED = mod('infected', [add('damage.element.toxin', 0.9)]);
+
+/** 100 Impact a hit, no crits, no procs of its own. */
+const PLAIN = attackOf('normal', { damage: { impact: 100 }, critChance: 0, statusChance: 0 });
+
+const totalOf = ({ perType }: HitTrace) =>
+  [...perType.values()].reduce((sum, value) => sum + value, 0);
+
+const rowsOf = (setup: Parameters<typeof measureBuild>[0]) => {
+  const [hit, extra] = measureBuild(setup).trace;
+  return { hit: must(hit, 'The hit'), extra: must(extra, 'Its extra hit') };
+};
+
+const TARGET = { ...enemy, id: 'target', baseHealth: 1000 };
+const ON_TARGET = { enemy: { id: 'target', level: 1, steelPath: false, modifiers: [] } };
+
+describe('an extra hit (the wiki’s Extra Hit page, BIBLE §13)', () => {
+  it('is the weapon hit times its share: 100 with 90% Toxin, 190.625 quantized, makes 57.19', () => {
+    const { hit, extra } = rowsOf({ attacks: [PLAIN], modules: [INFECTED, LASH] });
+    expect(totalOf(hit)).toBeCloseTo(190.625, 9);
+    expect([...extra.perType.keys()]).toEqual(['toxin']);
+    expect(extra.perType.get('toxin')).toBeCloseTo(57.1875, 9);
+    expect(extra.extraOf).toEqual({ id: 'lash', name: 'lash' });
+  });
+
+  it('seeds its Toxin with itself, and ticks with the weapon’s Toxin bonus: (57.19 + 1) × 0.5 × 1.9', () => {
+    const { hit, extra } = rowsOf({ attacks: [PLAIN], modules: [INFECTED, LASH] });
+    expect(hit.dots).toEqual([]);
+    const [poison] = extra.dots;
+    expect(poison).toMatchObject({ status: 'poison', count: 1 });
+    expect(poison?.seed).toBeCloseTo(57.1875, 9);
+    expect(poison?.damage).toBeCloseTo((57.1875 + 1) * 0.5 * 1.9, 4);
+  });
+
+  it('counts faction twice, and its DoT three times', () => {
+    const bane = mod('bane', [add('damage.faction.grineer', 0.3)]);
+    const setup = {
+      attacks: [PLAIN],
+      modules: [bane, LASH],
+      enemies: [TARGET],
+      scenario: ON_TARGET,
+    };
+    const { hit, extra } = rowsOf(setup);
+    expect(totalOf(hit)).toBeCloseTo(100 * 1.3 * 1.5, 9);
+    expect(totalOf(extra)).toBeCloseTo(100 * 1.3 * 0.3 * 1.3, 9);
+    expect(extra.dots[0]?.damage).toBeCloseTo((50.7 + 1) * 0.5 * 1.3, 4);
+  });
+
+  it('is of the hit’s crit tier, so it is its share of the hit, crits and all', () => {
+    const critting = { ...PLAIN, critChance: 0.5, critMultiplier: 2, flags: ['canCrit'] };
+    const { hit, extra } = rowsOf({ attacks: [critting], modules: [LASH] });
+    expect(totalOf(extra) / totalOf(hit)).toBeCloseTo(0.3, 12);
+  });
+
+  it('doesn’t combine with the weapon’s elements', () => {
+    const heat = mod('heat', [add('damage.element.heat', 0.9)]);
+    const { hit, extra } = rowsOf({ attacks: [PLAIN], modules: [heat, LASH] });
+    expect([...hit.perType.keys()]).toEqual(['impact', 'heat']);
+    expect([...extra.perType.keys()]).toEqual(['toxin']);
+  });
+
+  it('procs at the weapon’s status chance when its rule says so, and only its own type', () => {
+    const whisper = mod('whisper', [], { spawns: [spawnOf(0.26, 'toxin', 'statusChance')] });
+    const rolling = { ...PLAIN, statusChance: 0.4 };
+    const { extra } = rowsOf({ attacks: [rolling], modules: [whisper] });
+    expect(extra.procs.map(({ status }) => status)).toEqual(['poison']);
+    expect(extra.procs[0]?.count).toBeCloseTo(0.4, 12);
+  });
+
+  it('comes once for each pellet', () => {
+    const three = { ...PLAIN, multishot: 3 };
+    const { perShot } = measureBuild({ attacks: [three], modules: [LASH] });
+    expect(perShot).toBeCloseTo(3 * 100 * 1.3, 9);
+  });
+
+  it('takes its share at the module’s rank', () => {
+    const ranked = mod('ranked', [], {
+      rank: { max: 3, perRank: [17 / 26, 23 / 26, 23 / 26, 1] },
+      spawns: [spawnOf(0.26, 'toxin')],
+    });
+    const setup = {
+      attacks: [PLAIN],
+      modules: [ranked],
+      build: { modules: [{ moduleId: 'ranked', rank: 0 }] },
+    };
+    expect(totalOf(rowsOf(setup).extra)).toBeCloseTo(17, 9);
+  });
+});
+
+describe('an extra hit in a fight (BIBLE §9, §13)', () => {
+  it('follows each hit, at the same time and pellet, and ticks apart from it', () => {
+    const { trace, ticks } = simulateBuild({
+      attacks: [PLAIN],
+      modules: [LASH],
+      scenario: { duration: 2 },
+    });
+    const [hit, extra] = trace;
+    expect(hit?.extraOf).toBeUndefined();
+    expect(extra).toMatchObject({ t: hit?.t, pellet: hit?.pellet, extraOf: { id: 'lash' } });
+    expect(ticks.some(({ status }) => status === 'poison')).toBe(true);
+  });
+
+  it('doesn’t come of a hit that kills', () => {
+    const fragile = { ...TARGET, baseHealth: 50 };
+    const setup = { attacks: [PLAIN], modules: [LASH], enemies: [fragile] };
+    const { trace, timeToKill } = simulateBuild({
+      ...setup,
+      scenario: { ...ON_TARGET, duration: 5 },
+    });
+    expect(timeToKill).toBe(0);
+    expect(trace.map(({ extraOf }) => extraOf)).toEqual([undefined]);
+  });
+});
