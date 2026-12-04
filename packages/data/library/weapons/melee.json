@@ -16,7 +16,6 @@
         "range": 2.9,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "slideDamage": 600,
         "stanceClass": "heavy-blade"
       },
       "attacks": [
@@ -57,6 +56,24 @@
           "fireRate": 0.8,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 120,
+            "puncture": 30,
+            "slash": 450
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.32,
+          "fireRate": 0.8,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
         },
         {
           "id": "slam",
@@ -123,7 +140,6 @@
         "range": 2.5,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "slideDamage": 396,
         "stanceClass": "nikana"
       },
       "attacks": [
@@ -170,6 +186,24 @@
             }
           ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 19.8,
+            "puncture": 19.8,
+            "slash": 356.4
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.28,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
         },
         {
           "id": "slam",
@@ -236,7 +270,6 @@
         "range": 3,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "slideDamage": 468,
         "stanceClass": "polearm"
       },
       "attacks": [
@@ -277,6 +310,24 @@
           "fireRate": 1.17,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 70.2,
+            "puncture": 70.2,
+            "slash": 327.6
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.36,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
         },
         {
           "id": "slam",
@@ -343,7 +394,6 @@
         "range": 1.75,
         "comboDuration": 5,
         "followThrough": 0.9,
-        "slideDamage": 416,
         "stanceClass": "dagger"
       },
       "attacks": [
@@ -396,6 +446,25 @@
             }
           ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "heat": 124,
+            "impact": 28,
+            "puncture": 152,
+            "slash": 112
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.14,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
         },
         {
           "id": "slam",
@@ -462,7 +531,6 @@
         "range": 1.25,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "slideDamage": 328,
         "stanceClass": "glaive"
       },
       "attacks": [
@@ -473,6 +541,24 @@
             "impact": 24.6,
             "puncture": 24.6,
             "slash": 114.8
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 49.2,
+            "puncture": 49.2,
+            "slash": 229.6
           },
           "trigger": "semi",
           "shotType": "hitscan",
@@ -512,35 +598,8 @@
               "count": 1
             }
           ],
+          "linkedAttacks": ["throw-recall-explosion"],
           "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "throw-bounce-explosion",
-          "name": "Throw Bounce Explosion",
-          "damage": {
-            "blast": 296
-          },
-          "trigger": "semi",
-          "shotType": "aoe",
-          "aoe": {
-            "radius": 4.8,
-            "centerPct": 1,
-            "edgePct": 0.6,
-            "losRequired": false
-          },
-          "multishot": 1,
-          "critChance": 0.24,
-          "critMultiplier": 2.2,
-          "statusChance": 0.32,
-          "fireRate": 1.25,
-          "ammoCost": 0,
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1
-            }
-          ],
-          "flags": ["isAoE", "canCrit"]
         },
         {
           "id": "throw-recall-explosion",
@@ -572,7 +631,7 @@
               "count": 1
             }
           ],
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         },
         {
           "id": "charged-throw",
@@ -605,31 +664,8 @@
               "count": 1
             }
           ],
+          "linkedAttacks": ["charged-throw-recall-explosion"],
           "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "charged-throw-bounce-explosion",
-          "name": "Charged Throw Bounce Explosion",
-          "damage": {
-            "blast": 592
-          },
-          "trigger": "charge",
-          "chargeTime": 1.192,
-          "afterCharge": "none",
-          "shotType": "aoe",
-          "aoe": {
-            "radius": 4.8,
-            "centerPct": 1,
-            "edgePct": 0.6,
-            "losRequired": false
-          },
-          "multishot": 1,
-          "critChance": 0.26,
-          "critMultiplier": 2.4,
-          "statusChance": 0.34,
-          "fireRate": 1.25,
-          "ammoCost": 0,
-          "flags": ["isAoE", "canCrit"]
         },
         {
           "id": "charged-throw-recall-explosion",
@@ -663,7 +699,7 @@
               "count": 1
             }
           ],
-          "flags": ["isAoE", "canCrit"]
+          "flags": ["isAoE", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -730,7 +766,6 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "slideDamage": 536,
         "stanceClass": "exalted-weapon"
       },
       "scalesWithAbilityStrength": true,
@@ -776,6 +811,26 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 80.4,
+            "puncture": 80.4,
+            "slash": 375.2
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "range": 40,
+          "projectileSpeed": 15,
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
         },
         {
           "id": "slam",

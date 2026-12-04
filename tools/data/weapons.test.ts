@@ -78,31 +78,35 @@ describe('the seed weapons', () => {
       [
         "Gram Prime, Normal Attack: semi | 300 (impact 60, puncture 15, slash 225) | crit 32% 2.6x | status 32% | 0.8/s | -",
         "Gram Prime, Heavy Attack: charge | 1800 (impact 360, puncture 90, slash 1350) | crit 32% 2.6x | status 32% | 0.8/s | -",
+        "Gram Prime, Slide Attack: semi | 600 (impact 120, puncture 30, slash 450) | crit 32% 2.6x | status 32% | 0.8/s | -",
         "Gram Prime, Slam Attack: semi | 600 (impact 600) | crit 32% 2.6x | status 10% | 0.8/s | -",
         "Gram Prime, Heavy Slam Attack: semi | 900 (blast 900) | crit 32% 2.6x | status 10% | 0.8/s | -",
         "Nikana Prime, Normal Attack: semi | 198 (impact 9.9, puncture 9.9, slash 178.2) | crit 28% 2.4x | status 28% | 1.08/s | -",
         "Nikana Prime, Heavy Attack: charge | 990 (impact 49.5, puncture 49.5, slash 891) | crit 28% 2.4x | status 28% | 1.08/s | -",
+        "Nikana Prime, Slide Attack: semi | 396 (impact 19.8, puncture 19.8, slash 356.4) | crit 28% 2.4x | status 28% | 1.08/s | -",
         "Nikana Prime, Slam Attack: semi | 396 (impact 396) | crit 28% 2.4x | status 10% | 1.08/s | -",
         "Nikana Prime, Heavy Slam Attack: semi | 594 (blast 594) | crit 28% 2.4x | status 10% | 1.08/s | -",
         "Orthos Prime, Normal Attack: semi | 234 (impact 35.1, puncture 35.1, slash 163.8) | crit 24% 2.2x | status 36% | 1.17/s | -",
         "Orthos Prime, Heavy Attack: charge | 1404 (impact 210.6, puncture 210.6, slash 982.8) | crit 24% 2.2x | status 36% | 1.17/s | -",
+        "Orthos Prime, Slide Attack: semi | 468 (impact 70.2, puncture 70.2, slash 327.6) | crit 24% 2.2x | status 36% | 1.17/s | -",
         "Orthos Prime, Slam Attack: semi | 468 (blast 468) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Orthos Prime, Heavy Slam Attack: semi | 702 (blast 702) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Heat Dagger, Normal Attack: semi | 208 (heat 62, impact 14, puncture 76, slash 56) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Heavy Attack: charge | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
+        "Heat Dagger, Slide Attack: semi | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Slam Attack: semi | 416 (heat 416) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Heat Dagger, Heavy Slam Attack: semi | 624 (heat 624) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Glaive Prime, Normal Attack: semi | 164 (impact 24.6, puncture 24.6, slash 114.8) | crit 22% 2x | status 30% | 1.25/s | -",
+        "Glaive Prime, Slide Attack: semi | 328 (impact 49.2, puncture 49.2, slash 229.6) | crit 22% 2x | status 30% | 1.25/s | -",
         "Glaive Prime, Throw: semi | 180 (impact 27, puncture 27, slash 126) | crit 24% 2.2x | status 32% | 1.25/s | -",
-        "Glaive Prime, Throw Bounce Explosion: semi | 296 (blast 296) | crit 24% 2.2x | status 32% | 1.25/s | -",
         "Glaive Prime, Throw Recall Explosion: semi | 592 (blast 592) | crit 24% 2.2x | status 32% | 1.25/s | -",
         "Glaive Prime, Charged Throw: charge | 360 (impact 54, puncture 54, slash 252) | crit 26% 2.4x | status 34% | 0.83/s | -",
-        "Glaive Prime, Charged Throw Bounce Explosion: charge | 592 (blast 592) | crit 26% 2.4x | status 34% | 1.25/s | -",
         "Glaive Prime, Charged Throw Recall Explosion: charge | 1184 (blast 1184) | crit 26% 2.4x | status 34% | 1.25/s | -",
         "Glaive Prime, Slam Attack: semi | 328 (impact 328) | crit 22% 2x | status 10% | 1.25/s | -",
         "Glaive Prime, Heavy Slam Attack: semi | 492 (blast 492) | crit 22% 2x | status 10% | 1.25/s | -",
         "Exalted Umbra Blade, Normal Attack: semi | 250 (impact 37.5, puncture 37.5, slash 175) | crit 15% 2x | status 15% | 0.83/s | -",
         "Exalted Umbra Blade, Heavy Attack: charge | 1250 (impact 187.5, puncture 187.5, slash 875) | crit 15% 2x | status 15% | 0.83/s | -",
+        "Exalted Umbra Blade, Slide Attack: semi | 536 (impact 80.4, puncture 80.4, slash 375.2) | crit 15% 2x | status 15% | 0.83/s | -",
         "Exalted Umbra Blade, Slam Attack: semi | 500 (impact 500) | crit 15% 2x | status 10% | 0.83/s | -",
         "Exalted Umbra Blade, Heavy Slam Attack: semi | 750 (blast 750) | crit 15% 2x | status 10% | 0.83/s | -",
         "Braton, Normal Attack: auto | 24 (impact 7.92, puncture 7.92, slash 8.16) | crit 12% 1.6x | status 6% | 8.75/s | 45 / 540, 2 s",
@@ -129,31 +133,35 @@ describe('the seed weapons', () => {
       [
         "Gram Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Gram Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:1.1,afterCharge:fireDelay,flags:[canHeadshot,canCrit,heavy]}",
+        "Gram Prime, Slide Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Gram Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Gram Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:9,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Nikana Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Nikana Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.5,afterCharge:fireDelay,forcedProcs:[{status:bleed,count:1}],flags:[canHeadshot,canCrit,heavy]}",
+        "Nikana Prime, Slide Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Nikana Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Nikana Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Orthos Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Orthos Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.9,afterCharge:fireDelay,flags:[canHeadshot,canCrit,heavy]}",
+        "Orthos Prime, Slide Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Orthos Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Orthos Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Heat Dagger, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Heat Dagger, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.4,afterCharge:fireDelay,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit,heavy]}",
+        "Heat Dagger, Slide Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Heat Dagger, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Heat Dagger, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Glaive Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
-        "Glaive Prime, Throw: projectile {ammoCost:0,range:50,projectileSpeed:40,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit]}",
-        "Glaive Prime, Throw Bounce Explosion: aoe {ammoCost:0,aoe:{radius:4.8,centerPct:1,edgePct:0.6,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
-        "Glaive Prime, Throw Recall Explosion: aoe {ammoCost:0,aoe:{radius:4.8,centerPct:1,edgePct:1,losRequired:false},forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[isAoE,canCrit]}",
-        "Glaive Prime, Charged Throw: projectile {ammoCost:0,chargeTime:1.192,afterCharge:none,punchThrough:1,range:50,projectileSpeed:55,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit]}",
-        "Glaive Prime, Charged Throw Bounce Explosion: aoe {ammoCost:0,chargeTime:1.192,afterCharge:none,aoe:{radius:4.8,centerPct:1,edgePct:0.6,losRequired:false},flags:[isAoE,canCrit]}",
-        "Glaive Prime, Charged Throw Recall Explosion: aoe {ammoCost:0,chargeTime:1.192,afterCharge:none,aoe:{radius:4.8,centerPct:1,edgePct:1,losRequired:false},forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[isAoE,canCrit]}",
+        "Glaive Prime, Slide Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Glaive Prime, Throw: projectile {ammoCost:0,range:50,projectileSpeed:40,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],linkedAttacks:[throw-recall-explosion],flags:[canHeadshot,canCrit]}",
+        "Glaive Prime, Throw Recall Explosion: aoe {ammoCost:0,aoe:{radius:4.8,centerPct:1,edgePct:1,losRequired:false},forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[isAoE,canCrit,heavy]}",
+        "Glaive Prime, Charged Throw: projectile {ammoCost:0,chargeTime:1.192,afterCharge:none,punchThrough:1,range:50,projectileSpeed:55,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],linkedAttacks:[charged-throw-recall-explosion],flags:[canHeadshot,canCrit]}",
+        "Glaive Prime, Charged Throw Recall Explosion: aoe {ammoCost:0,chargeTime:1.192,afterCharge:none,aoe:{radius:4.8,centerPct:1,edgePct:1,losRequired:false},forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[isAoE,canCrit,heavy]}",
         "Glaive Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false},forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Glaive Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Exalted Umbra Blade, Normal Attack: projectile {ammoCost:0,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
         "Exalted Umbra Blade, Heavy Attack: projectile {ammoCost:0,chargeTime:0.6,afterCharge:fireDelay,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit,heavy]}",
+        "Exalted Umbra Blade, Slide Attack: projectile {ammoCost:0,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
         "Exalted Umbra Blade, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,losRequired:false},flags:[isAoE,canCrit]}",
         "Exalted Umbra Blade, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Braton, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
@@ -202,11 +210,16 @@ describe('the seed weapons', () => {
   });
 
   it('carry their melee numbers, as the wiki gives them (BIBLE §12)', () => {
+    const totalOf = ({ damage }: (typeof weapons)[number]['attacks'][number]) =>
+      Math.round(Object.values(damage).reduce((sum, value) => sum + value, 0));
     const heavyOf = (attacks: (typeof weapons)[number]['attacks']) => {
       const heavy = attacks.find(({ id }) => id === 'heavy');
-      if (heavy === undefined) return 'no heavy';
-      const total = Object.values(heavy.damage).reduce((sum, value) => sum + value, 0);
-      return `heavy ${Math.round(total)} after ${heavy.chargeTime ?? 0} s`;
+      const slide = attacks.find(({ id }) => id === 'slide');
+      const heavyText =
+        heavy === undefined
+          ? 'no heavy'
+          : `heavy ${totalOf(heavy)} after ${heavy.chargeTime ?? 0} s`;
+      return `${heavyText}, slide ${slide === undefined ? 'none' : totalOf(slide)}`;
     };
     const melee = weapons.flatMap(({ name, melee, attacks, scalesWithAbilityStrength }) =>
       melee === undefined
@@ -215,7 +228,7 @@ describe('the seed weapons', () => {
             [
               name,
               `range ${melee.range} m, combo ${melee.comboDuration} s, follow-through ${melee.followThrough}`,
-              `${heavyOf(attacks)}, slide ${melee.slideDamage}`,
+              heavyOf(attacks),
               `stance ${melee.stanceClass}${scalesWithAbilityStrength === true ? ', scales with ability strength' : ''}`,
             ].join(' | '),
           ],
