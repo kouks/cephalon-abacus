@@ -1,5 +1,7 @@
 import type { Context, Fighting } from './fighting';
 import { deathOf } from './fighting';
+import type { FuseEnd } from './fuse';
+import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
 import type { Pulsing, PulseTick } from './pulse';
 import { nextPulse, pulseAt, pulsesStarted } from './pulse';
@@ -26,6 +28,17 @@ export const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick
   return {
     state: { ...state, enemy, pulsing: started.pulsing },
     next: [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next],
+  };
+};
+
+/** A stack's fuse running out: it goes off, unless it went off early with the others (BIBLE §8). */
+export const onFuse = (context: Context, state: Fighting, event: FuseEnd) => {
+  const after = onFuseEnd({ ...state.enemy, at: event.at }, event, context.fight);
+  context.ticks.push(...after.ticks);
+  const started = pulsesStarted(after.state, state.pulsing);
+  return {
+    state: { ...state, enemy: after.state, pulsing: started.pulsing },
+    next: [...deathOf(after.state, event.at), ...started.next],
   };
 };
 

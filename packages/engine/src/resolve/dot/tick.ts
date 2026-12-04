@@ -41,12 +41,20 @@ export const statusDamageFactor = (procTotals: BucketTotals): Factor => {
   return factor('statusDamage', aggregate(total, 1), total.contributions);
 };
 
+type Seeding = {
+  readonly dot: DotRule;
+  readonly statusDamage: number;
+  readonly assumptions: Assumptions;
+};
+
 /**
  * The seed and its +1. Status damage multiplies the seed alone (T-55): seed × status damage + 1,
  * which is the seed + 1 ÷ status damage before the status damage factor. With statusDamageOnTheOne,
- * it multiplies both, as the wiki's formula has it. With no status damage, nothing to keep.
+ * it multiplies both, as the wiki's formula has it. With no status damage, nothing to keep. A fuse
+ * has no +1: Blast's goes off for 30% of its seed (the wiki's Damage/Calculation page).
  */
-const seedFactor = (seed: number, statusDamage: number, assumptions: Assumptions): Factor => {
+const seedFactor = (seed: number, { dot, statusDamage, assumptions }: Seeding): Factor => {
+  if (dot.fuse !== undefined) return factor('seed', seed);
   const isOnTheOne = assumptions.statusDamageOnTheOne || statusDamage <= 0;
   return factor('seed', isOnTheOne ? seed + 1 : seed + 1 / statusDamage);
 };
@@ -59,7 +67,7 @@ export const attackerSide = (
 ): readonly Factor[] => {
   const statusDamage = statusDamageFactor(context.procTotals);
   return [
-    seedFactor(seed, statusDamage.value, context.assumptions),
+    seedFactor(seed, { dot, statusDamage: statusDamage.value, assumptions: context.assumptions }),
     factor('coefficient', dot.coefficient),
     elementFactor(context.procTotals, dot),
     factionFactor(context.procTotals, context.target),

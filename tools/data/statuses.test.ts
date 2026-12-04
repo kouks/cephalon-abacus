@@ -38,7 +38,7 @@ describe('statuses.json', () => {
         "freeze | 6 s | most 10 | W",
         "tesla-chain | 6 s | independent | W",
         "poison | 6 s | independent | W",
-        "detonate | 1.5 s | most 10 | W",
+        "detonate | 1.5 s | independent | W",
         "corrosion | 8 s | most 10 | W",
         "gas-cloud | 6 s | most 10 | W",
         "disrupt | 6 s | most 10 | W",
@@ -92,6 +92,11 @@ describe('statuses.json', () => {
               dot.scaledBy === undefined ? 'no element' : `raised by ${dot.scaledBy}`,
               dot.reach === undefined ? 'one target' : `${dot.reach} m`,
               dot.ticksTogether === true ? 'stacks together' : 'each on its own',
+              ...(dot.fuse === undefined
+                ? []
+                : [
+                    `goes off once, all at ${dot.fuse.goesOffAt}, ${dot.fuse.burst} of the seed to others in ${dot.fuse.reach} m`,
+                  ]),
             ].join(' | '),
           ],
     );
@@ -101,6 +106,7 @@ describe('statuses.json', () => {
         "ignite | 0.5 of the seed | from 1 s | as heat | raised by heat | one target | stacks together",
         "tesla-chain | 0.5 of the seed | from 0 s | as electricity | raised by electricity | 3 m | stacks together",
         "poison | 0.5 of the seed | from 1 s | as toxin | raised by toxin | one target | each on its own",
+        "detonate | 0.3 of the seed | from 0 s | as blast | no element | one target | each on its own | goes off once, all at 10, 3 of the seed to others in 5 m",
         "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m | stacks together",
       ]
     `);

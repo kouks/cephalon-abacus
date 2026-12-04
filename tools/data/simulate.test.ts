@@ -39,7 +39,7 @@ describe('every seed weapon, in a fight over time', () => {
         "Paris, Charged Shot: 7.400 s, 2216 direct, 47 DoT",
         "Burston, Normal Attack: 8.823 s, 1821 direct, 177 DoT",
         "Amprex, Normal Attack: 5.917 s, 1557 direct, 440 DoT",
-        "Penta, Grenade Impact: 7.500 s, 2166 direct, 0 DoT",
+        "Penta, Grenade Impact: 7.500 s, 2166 direct, 41 DoT",
         "Nagantaka Prime, Semi-Auto: 4.000 s, 1805 direct, 458 DoT",
         "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",
         "Kuva Nukor, Normal Attack: 6.500 s, 2015 direct, 0 DoT",

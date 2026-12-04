@@ -1,3 +1,4 @@
+import type { FuseEnd } from './fuse';
 import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
 
@@ -12,6 +13,8 @@ export type TimelineEvent =
   | ProcTick
   /** The stacks of a status that tick together tick on the enemy's pulse, a second on from the last. */
   | PulseTick
+  /** A stack of a status that goes off, as Blast's do, goes off as it ends, if it hasn't yet. */
+  | FuseEnd
   | { readonly kind: 'reloadStart'; readonly at: number }
   | { readonly kind: 'reloadEnd'; readonly at: number }
   /** Its health is gone: the fight ends, and nothing else at that moment happens. */
@@ -23,13 +26,15 @@ export type EventKind = TimelineEvent['kind'];
  * Events at the same moment go in this order: the enemy dies before anything else can happen to it,
  * a reload ends before the shot it lets fire, and the ticks of a moment come after its shots, so
  * they meet the procs the shots inflict: an Electricity proc's first tick meets the Viral of the
- * same hit (the wiki's Viral page).
+ * same hit (the wiki's Viral page). A fuse that runs out goes off before the shots of its moment,
+ * whose stacks of its status would clear one that has just ended.
  */
 export const RANK: Readonly<Record<EventKind, number>> = {
   enemyDeath: 0,
   reloadEnd: 1,
-  fire: 2,
-  procTick: 3,
-  pulseTick: 4,
-  reloadStart: 5,
+  fuseEnd: 2,
+  fire: 3,
+  procTick: 4,
+  pulseTick: 5,
+  reloadStart: 6,
 };
