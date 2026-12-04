@@ -35,9 +35,18 @@ export const linesOf = (events: readonly TimelineEvent[], digits = 4): readonly 
     return event.kind === 'fire' && event.weight !== 1 ? `${at} ×${event.weight}` : at;
   });
 
+/** Shots a second of a weapon that never reloads, a melee weapon's: from its first shot to its last. */
+const evenly = (events: readonly TimelineEvent[]) => {
+  const fires = events.filter(({ kind }) => kind === 'fire');
+  const first = fires[0]?.at ?? Number.NaN;
+  const last = fires.at(-1)?.at ?? Number.NaN;
+  return (fires.length - 1) / (last - first);
+};
+
 /** Shots per second over whole cycles: the shots fired before the last reload ends, by its time. */
 export const shotsPerSecond = (events: readonly TimelineEvent[]): number => {
   const ends = events.filter(({ kind }) => kind === 'reloadEnd');
+  if (ends.length === 0) return evenly(events);
   const last = ends.at(-1)?.at ?? Number.NaN;
   const shots = events
     .filter((event) => event.at < last)
