@@ -5,6 +5,7 @@ import type { TickTrace } from '@/trace/hitTrace';
 import type { TimelineEvent } from './events';
 import type { Context, Fighting, Setup, TimedHit } from './fighting';
 import { deathOf } from './fighting';
+import { rampAt } from './beam';
 import { fusesLit } from './fuse';
 import { onFuse, onPulse, onTick } from './onTicks';
 import { pulsesStarted } from './pulse';
@@ -21,7 +22,9 @@ type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { at, weight } = event;
   const before = { ...state.enemy, at };
-  const pulled = pullTrigger(before, { strikes: context.strikes, weight }, context.fight);
+  const beam = context.strikes[0]?.built.attack.beam;
+  const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
+  const pulled = pullTrigger(before, { strikes: context.strikes, weight, ...ramp }, context.fight);
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
@@ -30,7 +33,13 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const cycled = advance(context.cycle, { state: state.cycle, event }, context.fight.roller);
   const fuses = fusesLit(pulled.state);
   return {
-    state: { enemy: pulled.state, cycle: cycled.state, pulsing: started.pulsing },
+    state: {
+      ...state,
+      enemy: pulled.state,
+      cycle: cycled.state,
+      pulsing: started.pulsing,
+      ...(ramp.ramp === undefined ? {} : { beam: { at, share: ramp.ramp } }),
+    },
     next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next, ...fuses],
   };
 };

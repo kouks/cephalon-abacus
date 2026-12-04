@@ -27,7 +27,7 @@ type Inflicted = {
 export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTrace[] => {
   const { procs, crit, chain, met, target } = inflicted;
   const { procTotals, totals, assumptions, stats } = built;
-  const seed = seedOf(chain);
+  const seed = seedOf(chain, assumptions);
   const context = { procTotals, totals, target, met, assumptions };
   return procs.flatMap(({ status, count }) => {
     const dot = built.dots.get(status);

@@ -1,0 +1,75 @@
+{
+  "id": "T-59",
+  "question": "How does a beam ramp up from cold, and do its Toxin procs ramp too? How does Soma Prime spool up?",
+  "bible": "§9",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-04",
+      "words": "Also a separate observation - nukor has some kind of spool up as well. It starts its damage ticks at 4 and builds up to 12 via 6 and 7 in about 0.5s. 9 and 11 as well is in the build up."
+    },
+    {
+      "on": "2026-12-04",
+      "words": "part 2: tap: 21 damage tick + 12 toxin proc hold: many 33 procs, 1x 12 proc, all separate instances part 3: 60 fps frame count | magazine 30 | 200, 31 | 199, 38 | 198, 43 | 197, 47 | 196, 51 | 195, 55 | 194, 64 | 192, 67 | 191, 71 | 190, 76 | 189, 79 | 188, 83 | 187, 88 | 186, 91 | 185, 96 | 184, 100 | 183, 103 | 182, 107 | 181, 112 | 180, 115 | 179, 120 | 178, 123 | 177, 127 | 176, 131 | 175, 191 | 160 let me know if you need anything else. Feel free to fill out the tables in all the test cases that you can so that we have a record. If you need anything else, let me know"
+    },
+    {
+      "on": "2026-12-04",
+      "words": "22 damage and 12 toxin tick are the damage numbers when tapped after more than 3 seconds of being idle, eventually ramps up to 64 damage per tick. I can confirm the setup. What I think might be the cause is that the first damage number doesn’t come out immediately but only after ~0.2 seconds, but ramping might start at 0.0s already, explaining the discrepancy."
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 10 m, recorded, no numbers predicted. Part 1 was read in T-57 instead, on a level 100 Lancer: an unmodded Kuva Nukor (60% Magnetic) ramps from 4 to 12 in about 0.5 s. Part 2: a Kuva Nukor with Pathogen Rounds (5). Held, its beam settles at 64 and its Toxin ticks are 33: (33.6 + 1) × 0.5 × 1.9, with a seed of its 21 and the 60% Magnetic, as the case replays. Tapped after more than 3 s idle, the beam showed 21, and 22 when asked again, and its Toxin tick 12. 22 of 64 is 34% of the damage, and 12 is the tick of 34% of the seed, so a proc’s seed keeps the share its hit had: beamRampInSeeds, on. The wiki’s ramp from 30% would show 19 and 10 or 11 at its start. 21 and 22 put the first tick about 0.03 to 0.04 s into the ramp, which the engine leaves out. Pavel saw the first number about 0.2 s after the trigger, but at 0.2 s the ramp would be at 53%, so the number’s delay is not the ramp’s. Part 3: an unmodded Soma Prime’s ammo counter at 60 fps shows the wiki’s spool-up, 25% and 30% more a shot. tools/data/cycle.test.ts checks each counted shot against it, and the engine follows it since this test (ABA-26).",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Pathogen Rounds, held",
+      "scenario": {
+        "build": {
+          "weaponId": "kuva-nukor",
+          "modules": [
+            {
+              "moduleId": "pathogen-rounds",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 64
+            }
+          }
+        ],
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 33
+          }
+        ]
+      }
+    }
+  ]
+}

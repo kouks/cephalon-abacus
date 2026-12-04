@@ -1,5 +1,6 @@
 import type { TickTrace } from '@/trace/hitTrace';
 
+import type { BeamRamp } from './beam';
 import type { Cycle } from './cycle';
 import type { EnemyState } from './enemyState';
 import type { TimelineEvent } from './events';
@@ -15,6 +16,8 @@ export type Fighting = {
   readonly enemy: EnemyState;
   readonly cycle: CycleState;
   readonly pulsing: Pulsing;
+  /** How far a beam had ramped up at its last shot. Absent: no beam, or none fired yet. */
+  readonly beam?: BeamRamp;
   readonly diedAt?: number;
 };
 

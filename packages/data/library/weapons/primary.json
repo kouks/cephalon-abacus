@@ -76,7 +76,8 @@
           "ammoCost": 1,
           "spool": {
             "shotsToMax": 4,
-            "startRate": 0.25
+            "startRate": 0.25,
+            "perShot": 0.3
           },
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]

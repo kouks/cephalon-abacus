@@ -74,6 +74,8 @@ type Struck = {
   readonly fight: Fight;
   /** The statuses the pellet meets, if not those on the enemy now: those before the pull. */
   readonly seen?: Statuses | undefined;
+  /** How far a beam has ramped up. Absent: all the way, or no beam. */
+  readonly ramp?: number | undefined;
 };
 
 type Meeting = { readonly defence: Defence; readonly weight: number };
@@ -87,7 +89,7 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const { distance, reach, missBy } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = withTaken(forPart, taken);
-    const at = { target, part, distance, reach, missBy };
+    const at = { target, part, distance, reach, missBy, ramp: struck.ramp };
     const hit = resolveHit(built, { ...at, defence, roller });
     const dealt = dealtOnLayers(built, at, defence);
     const tiers = roller.pick(new Map(dealt.map((tier) => [tier, tier.chance])), amount);

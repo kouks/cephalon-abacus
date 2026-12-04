@@ -30,7 +30,7 @@ describe('every seed weapon, in a fight over time', () => {
     expect(lines).toMatchInlineSnapshot(`
       [
         "Braton, Normal Attack: 11.714 s, 1933 direct, 65 DoT",
-        "Soma Prime, Fully Spooled: 7.600 s, 1878 direct, 142 DoT",
+        "Soma Prime, Fully Spooled: 7.666 s, 1878 direct, 142 DoT",
         "Tigris Prime, Normal Attack: 0.500 s, 2559 direct, 0 DoT",
         "Hek, Normal Attack: 3.846 s, 2329 direct, 43 DoT",
         "Vectis, Normal Attack: 7.000 s, 1949 direct, 157 DoT",
@@ -38,11 +38,11 @@ describe('every seed weapon, in a fight over time', () => {
         "Paris, Uncharged Shot: 19.800 s, 2004 direct, 86 DoT",
         "Paris, Charged Shot: 7.400 s, 2216 direct, 47 DoT",
         "Burston, Normal Attack: 8.823 s, 1821 direct, 177 DoT",
-        "Amprex, Normal Attack: 5.917 s, 1557 direct, 440 DoT",
+        "Amprex, Normal Attack: 6.083 s, 1538 direct, 570 DoT",
         "Penta, Grenade Impact: 7.500 s, 2166 direct, 41 DoT",
         "Nagantaka Prime, Semi-Auto: 4.000 s, 1805 direct, 458 DoT",
         "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",
-        "Kuva Nukor, Normal Attack: 6.500 s, 2015 direct, 0 DoT",
+        "Kuva Nukor, Normal Attack: 6.800 s, 2031 direct, 0 DoT",
       ]
     `);
   });

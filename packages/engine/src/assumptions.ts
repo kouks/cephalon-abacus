@@ -96,6 +96,11 @@ export const ASSUMPTIONS = {
    * say.
    */
   rampResumesWhereItIs: { default: true, test: 'T-57', bible: '§8' },
+  /**
+   * A beam's procs keep how far it had ramped up when they hit, in their seed, as they keep falloff.
+   * If not, they have the seed of a beam that has ramped all the way. The wiki doesn't say.
+   */
+  beamRampInSeeds: { default: true, test: 'T-59', bible: '§9' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -119,4 +124,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   statusDamageOnTheOne: ASSUMPTIONS.statusDamageOnTheOne.default,
   pulseTakesFirstBonuses: ASSUMPTIONS.pulseTakesFirstBonuses.default,
   rampResumesWhereItIs: ASSUMPTIONS.rampResumesWhereItIs.default,
+  beamRampInSeeds: ASSUMPTIONS.beamRampInSeeds.default,
 };

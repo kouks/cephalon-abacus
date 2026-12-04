@@ -19,6 +19,8 @@ export type Cycle = {
   readonly reload: number;
   /** The reload starts at the last shot, in place of its delay (Vectis). */
   readonly hidesDelay: boolean;
+  /** Spool-up: the share of the fire rate it starts at, and what each shot adds to it. */
+  readonly spool?: { readonly startRate: number; readonly perShot: number };
 };
 
 const delayOf = ({ trigger, afterCharge }: Attack, { fireRate }: AttackStats) =>
@@ -33,6 +35,12 @@ const burstOf = ({ burstCount = 1 }: Attack, { burstDelay }: AttackStats) => ({
   delay: burstDelay?.value ?? 0,
 });
 
+/** A spool-up the data says all of: where it starts, and what each shot adds. */
+const spoolOf = ({ spool }: Attack): Pick<Cycle, 'spool'> =>
+  spool?.startRate === undefined || spool.perShot === undefined
+    ? {}
+    : { spool: { startRate: spool.startRate, perShot: spool.perShot } };
+
 type Built = Pick<BuiltAttack, 'attack' | 'stats' | 'rates'>;
 
 export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle => ({
@@ -42,4 +50,5 @@ export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle 
   magazine: magazineOf(attack, rates),
   reload: stats.reloadTime?.value ?? 0,
   hidesDelay: weapon.ammo?.reloadHidesDelay === true,
+  ...spoolOf(attack),
 });

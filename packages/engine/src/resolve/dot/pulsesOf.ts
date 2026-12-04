@@ -48,7 +48,7 @@ export const pulsesOf = (
   { hit, target, defence }: Struck,
   dots: readonly DotStack[],
 ): readonly PulseResult[] => {
-  const seed = seedOf(hit.trace.factors);
+  const seed = seedOf(hit.trace.factors, built.assumptions);
   return statusesOf(dots).flatMap((status) => {
     const dot = built.dots.get(status);
     if (dot === undefined) return [];

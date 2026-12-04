@@ -5,8 +5,11 @@ import type { Roller } from '@/resolve/roller';
 import type { Cycle } from './cycle';
 import type { TimelineEvent } from './events';
 
-/** Where a firing mode is in its cycle: the shots left in the magazine, and those of the burst fired. */
-export type CycleState = { readonly left: number; readonly fired: number };
+/**
+ * Where a firing mode is in its cycle: the shots left in the magazine, those of the burst fired, and
+ * those since the reload, which a weapon that spools up counts.
+ */
+export type CycleState = { readonly left: number; readonly fired: number; readonly shots: number };
 
 type Next = { readonly state: CycleState; readonly next: readonly TimelineEvent[] };
 
@@ -24,20 +27,29 @@ const shotFrom = (cycle: Cycle, from: number, left: number): Fire => {
 /** A full magazine at a time: as many shots as it holds, a chance of one more for a share of one. */
 export const loaded = (cycle: Cycle, at: number, roller: Roller): Next => {
   const left = roller.count(cycle.magazine);
-  return { state: { left, fired: 0 }, next: [shotFrom(cycle, at, left)] };
+  return { state: { left, fired: 0, shots: 0 }, next: [shotFrom(cycle, at, left)] };
 };
+
+/**
+ * The share of the fire rate after a magazine's shots so far: a weapon that spools up starts at its
+ * start rate, and each shot adds its share, up to all of it, from each reload (BIBLE §9, T-59).
+ */
+const spoolShare = ({ spool }: Cycle, shots: number) =>
+  spool === undefined ? 1 : Math.min(spool.startRate + spool.perShot * shots, 1);
 
 const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next => {
   const left = state.left - weight;
   const fired = state.fired + 1;
   const inBurst = fired < cycle.burst.count;
-  const wait = weight * (inBurst ? cycle.burst.delay : cycle.delay);
+  const delay = cycle.delay / spoolShare(cycle, state.shots + 1);
+  const wait = weight * (inBurst ? cycle.burst.delay : delay);
   if (left <= 0) {
     const reloadAt = at + (cycle.hidesDelay ? 0 : wait);
-    return { state: { left: 0, fired: 0 }, next: [{ kind: 'reloadStart', at: reloadAt }] };
+    const next = { kind: 'reloadStart', at: reloadAt } as const;
+    return { state: { left: 0, fired: 0, shots: 0 }, next: [next] };
   }
   return {
-    state: { left, fired: inBurst ? fired : 0 },
+    state: { left, fired: inBurst ? fired : 0, shots: state.shots + 1 },
     next: [shotFrom(cycle, at + wait, left)],
   };
 };

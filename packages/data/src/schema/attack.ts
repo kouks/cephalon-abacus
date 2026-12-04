@@ -29,6 +29,8 @@ const spoolSchema = object({
   shotsToMax: positiveInt,
   /** Share of the full fire rate on the first shot. Absent until someone measures it. */
   startRate: positive.exactOptional(),
+  /** What each shot adds to that share, up to all of it (the wiki's Soma Prime: 30%, T-59). */
+  perShot: positive.exactOptional(),
 });
 
 /** Metres, and the share of the damage that is left at the end. */
