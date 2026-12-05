@@ -1,0 +1,417 @@
+{
+  "id": "T-64",
+  "question": "What do a melee weapon's slide attack, and a glaive's throws and the explosions they set off, deal, and how many combo points does each add?",
+  "bible": "§12",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-05",
+      "words": "Gram Prime normal | combo: 0, 3, 5, 8 | 3879 yellow, 696 yellow + 825 white, 19321 yellow + 266 white | some possibly headshots but it's almost impossible to get body only"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "Gram Prime slide | combo: 0, 2, 4, 6 | 2147 yellow, 2x825 white"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "Umbra normal | combo: 0, 4, 8, 12 | 3326 white (867 slash proc) + 1096 white, 1109 white + 1096 white, 1109 white + 2188 yellow | exalted blade forces a stance [Exalted Blade], the waves seem to have a sharp damage falloff"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "Umbra slide | combo: 0, 2, 4, 6 | 792 white + 778 white, 792 white + 779 white, 792 white + 791 white | umbra also automatically casts some kind of radial blind after"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "charged throw and explosion, at 0 | combo: 0, 4, 0 (after the heavy to explode) | 484 white hit with slash and impact proc. 1184 white explosion with impact and slash (neighbour hit for 2840 yellow with impact, slash and blast) | slash then ticked for 215 and 415. the yellow blast stack explosion hit for 852."
+    },
+    {
+      "on": "2026-12-05",
+      "words": "charged throw and explosion, at 2x or more | combo: 24, 28, 0 (after the heavy to explode) | 1161 yellow hit with slash and impact proc. 2368 white explosion with impact, slash and blast proc | slash then ticked for 303 and 829. blast fuse exploded for 710"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "not fully charged throw and explosion, at 0 | combo: 0, 4, 0 (after the heavy to explode) | 242 white hit with impact and slash proc. 1305 yellow explosion with impact and slash procs | slash ticked for 63 and 457"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "not fully charged throw and explosion, at 2x | combo: 16, 20, 0 (after the heavy) | 533 yellow hit with slash and impact proc. 1184 white explosion with impact and slash proc | slash ticked for 139 and 415"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "not fully charged throw that comes back | combo: 0, 4 | 252 white hit with slash proc and impact proc | slash ticked for 63, can hit the enemy twice but it's random"
+    },
+    {
+      "on": "2026-12-05",
+      "words": "charged throw that comes back | combo: 0, 4 | 484 white hit with slash proc and impact proc | slash ticked for 126, can hit the enemy twice but it's random"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a level 200 Infested Runner, which has no armor or shields and takes 1.5x Slash, each weapon at rank 30 with no mods and no stance, at the middle of the body, recorded, and no numbers predicted. Done without Madurai: the numbers have no Phoenix Talons in them. A slide attack deals the library's slide total, the normal attack's types scaled to it: Gram Prime's 600 is 825 white (× 44/32) and 2,147 yellow. Exalted Umbra Blade's 536 is 792 with Excalibur Umbra's 10% more damage with swords (the wiki's Warframe data), which the fixture's module is; whether it adds to Pressure Point is open (ABA-94). A glaive's throws and their recall explosions deal the library's numbers, the explosions × the combo multiplier at the count after the throw's hit: the case's combo is that count. Their Bleeds are 0.35 × (the hit's seed + 1), combo in it, and a Blast stack goes off for 0.3 × its seed: 710 of the 2,368 explosion, and 852 of the 2,840 yellow that met a second Runner near the first, read there. The counter: each slide added 2, each throw's hit 4, charged or not, and an explosion none before it spent the count (comboPoints, ABA-93); the wiki's Melee Combo page has a hit add its multiplier in the stance table, 2 for a slide at 200%. A fixture doesn't read the counter, so timeline/combo.test.ts and metrics/rotation.test.ts have it. Left out: Gram Prime's normal attacks, which need the multipliers of its class's combo without a stance, 300%, 400% and 500% in the wiki's Module:Stances/data (ABA-36), and some of which met the head; Exalted Umbra Blade's normal attacks, a blade hit at the Exalted Blade stance's 300% and an energy wave, and each slide's wave, which falls off with distance (ABA-94); Part 4's 252 white for an uncharged throw, where Part 3's is 242; and the 215 tick of Part 3's charged throw at 1x, which neither Bleed explains (126 and 415), until both are read again.",
+  "modules": [
+    {
+      "id": "excalibur-umbra-swords",
+      "name": "Excalibur Umbra's passive, with swords",
+      "source": "https://wiki.warframe.com/w/Excalibur_Umbra",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.1
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime, slide",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "slide"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 825,
+          "yellow": 2147
+        }
+      }
+    },
+    {
+      "name": "Exalted Umbra Blade, slide, as Excalibur Umbra",
+      "scenario": {
+        "build": {
+          "weaponId": "exalted-umbra-blade",
+          "modules": [
+            {
+              "moduleId": "excalibur-umbra-swords"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "slide"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 792
+        }
+      }
+    },
+    {
+      "name": "Glaive Prime, throw",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "throw"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 242,
+          "yellow": 533
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 63
+          },
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 139
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime, the throw's explosion at 1x",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "throw",
+          "combo": 4
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 1305
+        },
+        "hitsOf": "throw-recall-explosion",
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 457
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime, the throw's explosion at 2x",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "throw",
+          "combo": 20
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1184
+        },
+        "hitsOf": "throw-recall-explosion",
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 415
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime, charged throw",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "charged-throw"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 484,
+          "yellow": 1161
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 126
+          },
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 303
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime, the charged throw's explosion at 1x",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "charged-throw",
+          "combo": 4
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1184,
+          "yellow": 2840
+        },
+        "hitsOf": "charged-throw-recall-explosion",
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 415
+          },
+          {
+            "status": "detonate",
+            "of": "yellow",
+            "shown": 852,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime, the charged throw's explosion at 2x",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "charged-throw",
+          "combo": 28
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2368
+        },
+        "hitsOf": "charged-throw-recall-explosion",
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 829
+          },
+          {
+            "status": "detonate",
+            "of": "white",
+            "shown": 710,
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -73,6 +73,7 @@
           "statusChance": 0.32,
           "fireRate": 0.8,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -95,6 +96,7 @@
           "statusChance": 0.1,
           "fireRate": 0.8,
           "ammoCost": 0,
+          "comboPoints": 2,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -203,6 +205,7 @@
           "statusChance": 0.28,
           "fireRate": 1.08,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -225,6 +228,7 @@
           "statusChance": 0.1,
           "fireRate": 1.08,
           "ammoCost": 0,
+          "comboPoints": 2,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -327,6 +331,7 @@
           "statusChance": 0.36,
           "fireRate": 1.17,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -349,6 +354,7 @@
           "statusChance": 0.1,
           "fireRate": 1.17,
           "ammoCost": 0,
+          "comboPoints": 2,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -464,6 +470,7 @@
           "statusChance": 0.14,
           "fireRate": 0.75,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -486,6 +493,7 @@
           "statusChance": 0.1,
           "fireRate": 0.75,
           "ammoCost": 0,
+          "comboPoints": 2,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -568,6 +576,7 @@
           "statusChance": 0.3,
           "fireRate": 1.25,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -588,6 +597,7 @@
           "statusChance": 0.32,
           "fireRate": 1.25,
           "ammoCost": 0,
+          "comboPoints": 4,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -653,6 +663,7 @@
           "statusChance": 0.34,
           "fireRate": 0.833,
           "ammoCost": 0,
+          "comboPoints": 4,
           "punchThrough": 1,
           "forcedProcs": [
             {
@@ -721,6 +732,7 @@
           "statusChance": 0.1,
           "fireRate": 1.25,
           "ammoCost": 0,
+          "comboPoints": 2,
           "forcedProcs": [
             {
               "status": "knockback",
@@ -830,6 +842,7 @@
           "statusChance": 0.15,
           "fireRate": 0.833,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -852,6 +865,7 @@
           "statusChance": 0.1,
           "fireRate": 0.833,
           "ammoCost": 0,
+          "comboPoints": 2,
           "flags": ["isAoE", "canCrit"]
         },
         {
