@@ -24,7 +24,7 @@ export type Strike = {
   readonly missBy?: number | undefined;
 };
 
-type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Target };
+export type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Target };
 
 /**
  * What one shot of a firing mode strikes, as `evaluate` has it (BIBLE §9): the shot, then what it

@@ -20,6 +20,7 @@ import { GATE_WINDOW } from '@/timeline/gate';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
 import { comboSetupOf } from '@/timeline/combo';
+import { rotationSetupOf } from '@/timeline/rotation';
 import { strikesOf } from '@/timeline/strikes';
 
 import type { BuildMetrics } from './buildMetrics';
@@ -72,10 +73,12 @@ const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setting) => 
   const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
   const aimed = { target, aim: scenario.aim, distance: scenario.distance };
   const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
+  const rotation = rotationSetupOf(scenario.build.heavyAt, { loadout, swing: attack, aimed });
   return {
     cycle: cycleOf(weapon, buildAttack(loadout, attack)),
     strikes: strikesOf(loadout, attack, aimed),
     ...(combo === undefined ? {} : { combo }),
+    ...(rotation === undefined ? {} : { rotation }),
     fight,
     enemy: { ...fresh, ...startingOf(scenario, library, fresh) },
   };
