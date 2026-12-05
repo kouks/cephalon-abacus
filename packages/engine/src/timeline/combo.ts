@@ -107,15 +107,16 @@ const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =>
 type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly roller: Roller };
 
 /**
- * Each hit of the attack fired that gets to the enemy adds a point, and one more with the combo
- * chance, and starts the timer again. Hits that miss add none, nor do a heavy attack's, nor the
+ * Each hit of the attack fired that gets to the enemy adds its attack's points, and one more with
+ * the combo chance, and starts the timer again. Hits that miss add none, nor do a heavy attack's, nor the
  * explosions a glaive's throw sets off (the wiki's Volatile Rebound).
  */
 const gained = (state: ComboState, { rules, fired }: ComboSetup, { at, hits, roller }: Hits) => {
   if (fired !== undefined && isHeavy(fired)) return state;
+  const each = fired?.comboPoints ?? 1;
   const points = hits
     .filter((hit) => isLanded(hit, fired))
-    .reduce((sum, { amount }) => sum + amount * (1 + roller.count(rules.chance)), 0);
+    .reduce((sum, { amount }) => sum + amount * (each + roller.count(rules.chance)), 0);
   if (points === 0) return state;
   return { count: countAt(state, { at }, rules) + points, since: at, until: at + rules.duration };
 };

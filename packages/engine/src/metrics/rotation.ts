@@ -47,11 +47,11 @@ type Setting = { readonly loadout: Loadout; readonly combo: Combo; readonly figh
 const metricsAt = ({ loadout, combo, fight }: Setting, attack: Attack, count: number) =>
   attackMetrics({ ...loadout, combo: { ...combo, count } }, attack, fight);
 
-/** What a shot's own hits add: a point for each that gets to the enemy, and the chance of one more. */
+/** What a shot's own hits add: its attack's points for each that gets to the enemy, and the chance of one more. */
 const pointsOf = ({ shots: [own] }: AttackMetrics, attack: Attack, { chance }: Combo) => {
   if (own === undefined || isHeavy(attack)) return 0;
   const landed = own.shot.hits.filter(({ hit }) => reachesTarget(hit.trace.factors));
-  return (1 + chance) * landed.reduce((sum, { share }) => sum + share, 0);
+  return ((attack.comboPoints ?? 1) + chance) * landed.reduce((sum, { share }) => sum + share, 0);
 };
 
 const stepOf = (metrics: AttackMetrics, combo: number, count: number): RotationStep => ({

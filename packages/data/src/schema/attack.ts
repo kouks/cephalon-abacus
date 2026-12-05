@@ -84,6 +84,8 @@ const optionalShape = {
   aoe: aoeSchema.exactOptional(),
   beam: beamSchema.exactOptional(),
   punchThrough: nonNegative.exactOptional(),
+  /** The combo points each hit adds, 1 if absent: its multiplier in a stance table (T-64). */
+  comboPoints: positive.exactOptional(),
   range: positive.exactOptional(),
   projectileSpeed: positive.exactOptional(),
   forcedProcs: list(forcedProcSchema).exactOptional(),
