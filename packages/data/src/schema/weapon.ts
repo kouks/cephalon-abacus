@@ -44,11 +44,15 @@ const sniperComboSchema = object({
   reset: positive,
 });
 
+/** A melee weapon's own numbers (BIBLE §12). Heavy and slide attacks are totals, as the wiki gives them. */
 const meleeSchema = object({
   range: positive,
   comboDuration: positive,
   followThrough: nonNegative,
   heavyWindUp: nonNegative,
+  /** The heavy attack's damage, all types together. 0: none, as a glaive's is its charged throw. */
+  heavyDamage: nonNegative,
+  slideDamage: nonNegative,
   stanceClass: weaponClassSchema,
 });
 
@@ -105,6 +109,8 @@ export const weaponSchema = object({
   zoomLevels: list(object({ zoom: positive, effects: list(effectSchema) })).exactOptional(),
   sniperCombo: sniperComboSchema.exactOptional(),
   melee: meleeSchema.exactOptional(),
+  /** Its damage scales with its warframe's ability strength: an exalted weapon (ABA-39 sets it). */
+  scalesWithAbilityStrength: z.literal(true).exactOptional(),
   attacks: z.array(attackSchema).min(1).readonly(),
 }).superRefine((weapon, context) => {
   checkAttacks(weapon, context);

@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Weapons/data/melee",
+  "items": [
+    {
+      "id": "gram-prime",
+      "name": "Gram Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeGram/PrimeGram",
+      "source": "https://wiki.warframe.com/w/Gram_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["heavy-blade"],
+      "maxRank": 30,
+      "melee": {
+        "range": 2.9,
+        "comboDuration": 5,
+        "followThrough": 0.6,
+        "heavyWindUp": 1.1,
+        "heavyDamage": 1800,
+        "slideDamage": 600,
+        "stanceClass": "heavy-blade"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 60,
+            "puncture": 15,
+            "slash": 225
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.32,
+          "fireRate": 0.8,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 600
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 8,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.1,
+          "fireRate": 0.8,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 900
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 9,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.1,
+          "fireRate": 0.8,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "nikana-prime",
+      "name": "Nikana Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeKatana/PrimeNikana",
+      "source": "https://wiki.warframe.com/w/Nikana_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["nikana"],
+      "maxRank": 30,
+      "melee": {
+        "range": 2.5,
+        "comboDuration": 5,
+        "followThrough": 0.7,
+        "heavyWindUp": 0.5,
+        "heavyDamage": 990,
+        "slideDamage": 396,
+        "stanceClass": "nikana"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 9.9,
+            "puncture": 9.9,
+            "slash": 178.2
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.28,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 396
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 6,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.1,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 594
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 7,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.1,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "orthos-prime",
+      "name": "Orthos Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/Polearms/PrimePolearmWeapon",
+      "source": "https://wiki.warframe.com/w/Orthos_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["polearm"],
+      "maxRank": 30,
+      "melee": {
+        "range": 3,
+        "comboDuration": 5,
+        "followThrough": 0.6,
+        "heavyWindUp": 0.9,
+        "heavyDamage": 1404,
+        "slideDamage": 468,
+        "stanceClass": "polearm"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 35.1,
+            "puncture": 35.1,
+            "slash": 163.8
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.36,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "blast": 468
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 7,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.1,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 702
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 8,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.1,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "heat-dagger",
+      "name": "Heat Dagger",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/Dagger/Dagger",
+      "source": "https://wiki.warframe.com/w/Heat_Dagger",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["dagger"],
+      "maxRank": 30,
+      "melee": {
+        "range": 1.75,
+        "comboDuration": 5,
+        "followThrough": 0.9,
+        "heavyWindUp": 0.4,
+        "heavyDamage": 416,
+        "slideDamage": 416,
+        "stanceClass": "dagger"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "heat": 62,
+            "impact": 14,
+            "puncture": 76,
+            "slash": 56
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.14,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "heat": 416
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 5,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "heat": 624
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 6,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "glaive-prime",
+      "name": "Glaive Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",
+      "source": "https://wiki.warframe.com/w/Glaive_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["glaive"],
+      "maxRank": 30,
+      "melee": {
+        "range": 1.25,
+        "comboDuration": 5,
+        "followThrough": 0.7,
+        "heavyWindUp": 1.2,
+        "heavyDamage": 0,
+        "slideDamage": 328,
+        "stanceClass": "glaive"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 24.6,
+            "puncture": 24.6,
+            "slash": 114.8
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "throw",
+          "name": "Throw",
+          "damage": {
+            "impact": 27,
+            "puncture": 27,
+            "slash": 126
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "range": 50,
+          "projectileSpeed": 40,
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.32,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "throw-bounce-explosion",
+          "name": "Throw Bounce Explosion",
+          "damage": {
+            "blast": 296
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 4.8,
+            "centerPct": 1,
+            "edgePct": 0.6,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.32,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "throw-recall-explosion",
+          "name": "Throw Recall Explosion",
+          "damage": {
+            "blast": 592
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 4.8,
+            "centerPct": 1,
+            "edgePct": 1,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.32,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "charged-throw",
+          "name": "Charged Throw",
+          "damage": {
+            "impact": 54,
+            "puncture": 54,
+            "slash": 252
+          },
+          "trigger": "charge",
+          "chargeTime": 1.192,
+          "afterCharge": "none",
+          "shotType": "projectile",
+          "range": 50,
+          "projectileSpeed": 55,
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.4,
+          "statusChance": 0.34,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "punchThrough": 1,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-throw-bounce-explosion",
+          "name": "Charged Throw Bounce Explosion",
+          "damage": {
+            "blast": 592
+          },
+          "trigger": "charge",
+          "chargeTime": 1.192,
+          "afterCharge": "none",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 4.8,
+            "centerPct": 1,
+            "edgePct": 0.6,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.4,
+          "statusChance": 0.34,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "charged-throw-recall-explosion",
+          "name": "Charged Throw Recall Explosion",
+          "damage": {
+            "blast": 1184
+          },
+          "trigger": "charge",
+          "chargeTime": 1.192,
+          "afterCharge": "none",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 4.8,
+            "centerPct": 1,
+            "edgePct": 1,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.4,
+          "statusChance": 0.34,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 328
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 5,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 492
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 6,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "exalted-umbra-blade",
+      "name": "Exalted Umbra Blade",
+      "uniqueName": "/Lotus/Powersuits/Excalibur/DoomSwordUmbra",
+      "source": "https://wiki.warframe.com/w/Exalted_Blade_(Weapon)",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["exalted-weapon"],
+      "maxRank": 30,
+      "melee": {
+        "range": 2.8,
+        "comboDuration": 5,
+        "followThrough": 1,
+        "heavyWindUp": 0.6,
+        "heavyDamage": 1250,
+        "slideDamage": 536,
+        "stanceClass": "exalted-weapon"
+      },
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 37.5,
+            "puncture": 37.5,
+            "slash": 175
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "range": 40,
+          "projectileSpeed": 15,
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 500
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 7,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 750
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 8,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false
+          },
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["isAoE", "canCrit"]
+        }
+      ]
+    }
+  ]
+}
