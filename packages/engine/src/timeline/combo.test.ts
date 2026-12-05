@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { add, mod } from '@/testing/build';
-import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import { AOE, attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 
 /** Gram Prime's melee numbers: a combo lasts 5 s. */
 const MELEE = {
   range: 2.9,
   comboDuration: 5,
   followThrough: 0.6,
-  slideDamage: 600,
   stanceClass: 'heavy-blade',
 };
 
@@ -69,6 +68,17 @@ describe('a melee weapon’s combo in a fight (BIBLE §12)', () => {
     const chance = mod('chance', [add('combo.chance', 1, { op: 'ADD' })]);
     const combos = combosOf({ rate: 10, duration: 1.05, modules: [chance] });
     expect(combos).toEqual([...repeat(1, 10), 2]);
+  });
+
+  it('gains a point for a thrown glaive’s hit, and none for the explosion it sets off', () => {
+    const throwing = attackOf('throw', { fireRate: 10, linkedAttacks: ['explosion'] });
+    const explosion = attackOf('explosion', { shotType: 'aoe', aoe: AOE, flags: ['isAoE'] });
+    const { trace } = simulateBuild({
+      attacks: [throwing, explosion],
+      weaponChange: { melee: MELEE },
+      scenario: { duration: 2.05 },
+    });
+    expect(trace.map((hit) => hit.combo)).toEqual([...repeat(1, 40), 2, 2]);
   });
 
   it('is none on a gun', () => {

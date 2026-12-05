@@ -1,3 +1,5 @@
+import type { Attack } from '@abacus/data/schema/attack';
+
 import type { Combo } from '@/build/combo';
 import { comboMultiplier, isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
@@ -20,21 +22,23 @@ export type ComboState = {
 /** What a heavy attack does to the counter: how long its wind-up holds the timer, and how it keeps a share. */
 type Spends = { readonly windUp: number; readonly keepsWhole: boolean };
 
-/** Its rules, a shot's strikes at each count, and whether the shot spends the counter. */
+/** Its rules, a shot's strikes at each count, the attack fired, and whether the shot spends the counter. */
 export type ComboSetup = {
   readonly rules: Combo;
   readonly strikesAt: (count: number) => readonly Strike[];
-  /** A heavy attack's. Absent: its hits add points. */
+  /** The attack fired: its own hits add points, unless it is heavy; what it sets off adds none. */
+  readonly fired?: Attack;
+  /** A shot with a heavy attack in it: a heavy attack, or a glaive's throw and its recall explosion. */
   readonly spends?: Spends;
 };
 
-const spendsOf = ([first]: readonly Strike[], loadout: Loadout): Spends | undefined =>
-  first === undefined || !isHeavy(first.built.attack)
-    ? undefined
-    : {
-        windUp: first.built.stats.chargeTime?.value ?? 0,
+const spendsOf = (strikes: readonly Strike[], loadout: Loadout): Spends | undefined =>
+  strikes.some(({ built }) => isHeavy(built.attack))
+    ? {
+        windUp: strikes[0]?.built.stats.chargeTime?.value ?? 0,
         keepsWhole: loadout.assumptions.heavyKeepsWholeCount,
-      };
+      }
+    : undefined;
 
 /** A melee weapon's strikes at each combo multiplier, each built once; none for any other weapon. */
 export const comboSetupOf = (
@@ -50,8 +54,15 @@ export const comboSetupOf = (
     built.set(multiplier, strikes);
     return strikes;
   };
-  const spends = spendsOf(strikesAt(combo.count), loadout);
-  return { rules: combo, strikesAt, ...(spends === undefined ? {} : { spends }) };
+  const strikes = strikesAt(combo.count);
+  const fired = strikes[0]?.built.attack;
+  const spends = spendsOf(strikes, loadout);
+  return {
+    rules: combo,
+    strikesAt,
+    ...(fired === undefined ? {} : { fired }),
+    ...(spends === undefined ? {} : { spends }),
+  };
 };
 
 /** A fight starts at the build's count, with the whole of its timer. */
@@ -87,19 +98,23 @@ export const strikesNow = (
     ? undefined
     : setup.strikesAt(countAt(state, { at, paused: setup.spends?.windUp }, setup.rules));
 
-/** A hit of the weapon's own, not an extra hit, that gets to the enemy. */
-const isLanded = ({ hit }: PelletHit) =>
-  hit.trace.extraOf === undefined && reachesTarget(hit.trace.factors);
+/** A hit of the attack fired, not an extra hit or an explosion it sets off, that gets to the enemy. */
+const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =>
+  built.attack.id === fired?.id &&
+  hit.trace.extraOf === undefined &&
+  reachesTarget(hit.trace.factors);
 
 type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly roller: Roller };
 
 /**
- * Each hit that gets to the enemy adds a point, and one more with the combo chance, and starts the
- * timer again. Hits that miss add none.
+ * Each hit of the attack fired that gets to the enemy adds a point, and one more with the combo
+ * chance, and starts the timer again. Hits that miss add none, nor do a heavy attack's, nor the
+ * explosions a glaive's throw sets off (the wiki's Volatile Rebound).
  */
-const gained = (state: ComboState, rules: Combo, { at, hits, roller }: Hits): ComboState => {
+const gained = (state: ComboState, { rules, fired }: ComboSetup, { at, hits, roller }: Hits) => {
+  if (fired !== undefined && isHeavy(fired)) return state;
   const points = hits
-    .filter(isLanded)
+    .filter((hit) => isLanded(hit, fired))
     .reduce((sum, { amount }) => sum + amount * (1 + roller.count(rules.chance)), 0);
   if (points === 0) return state;
   return { count: countAt(state, { at }, rules) + points, since: at, until: at + rules.duration };
@@ -119,14 +134,14 @@ const spent = (
   return { count, since: at, until: state.until + spends.windUp };
 };
 
-/** The counter after a shot (BIBLE §12): its hits add to it, or a heavy attack spends it. */
+/** The counter after a shot (BIBLE §12): its hits add to it, then a heavy attack in it spends it. */
 export const comboAfter = (
   setup: ComboSetup | undefined,
   state: ComboState | undefined,
   hits: Hits,
 ): { readonly combo?: ComboState } => {
   if (setup === undefined || state === undefined) return {};
+  const after = gained(state, setup, hits);
   const { spends } = setup;
-  if (spends !== undefined) return { combo: spent(state, { ...setup, spends }, hits.at) };
-  return { combo: gained(state, setup.rules, hits) };
+  return { combo: spends === undefined ? after : spent(after, { ...setup, spends }, hits.at) };
 };
