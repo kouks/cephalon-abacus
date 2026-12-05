@@ -71,7 +71,7 @@ describe('kills elsewhere, at the scenario’s kill rate (ABA-32)', () => {
       scenario: { killRate: 1 },
     });
 
-  it('gives each stack its own time with decay one: the oldest of 3 ends before the next kill', () => {
+  it('gives each stack its own time with decay one: the oldest of 3 ends first (T-66)', () => {
     expect(stacksOf(killing('one')).slice(2)).toEqual([
       [1, 1],
       [1.5, 1],
@@ -227,5 +227,49 @@ describe('switched on or off (ABA-32)', () => {
     const scenario = { mode: 'montecarlo', runs: 3 };
     const result = fightWith({ module: buffOn('onCrit', 10, { duration: 20 }), attack, scenario });
     expect(stacksOf(result).every(([, stacks]) => Number.isInteger(stacks))).toBe(true);
+  });
+});
+
+describe('what an effect requires, in a fight (BIBLE §13, T-66)', () => {
+  /** +100% damage for 20 s after a headshot, while aiming: Galvanized Scope's shape. */
+  const scope = mod('scope', [
+    add('damage.base', 1, {
+      condition: {
+        trigger: 'onHeadshot',
+        requires: ['whileAiming'],
+        target: 'self',
+        stacks: { max: 1, perTrigger: 1, decay: 'one', duration: 20 },
+      },
+    }),
+  ]);
+
+  const aiming = (state: 'on' | 'off') => {
+    const { trace } = simulateBuild({
+      modules: [scope],
+      attacks: [attackOf('normal', { fireRate: 2, statusChance: 0 })],
+      build: {
+        conditionals: {
+          all: 'off',
+          overrides: [{ sourceId: 'scope', trigger: 'whileAiming', state }],
+        },
+      },
+      scenario: { duration: 1, aim: { head: 1, body: 0 } },
+    });
+    const firstTwo = trace.slice(0, 2);
+    return {
+      damage: firstTwo.map(({ perType }) => perType.get('impact') ?? 0),
+      stacks: firstTwo.map(({ switches = [] }) =>
+        switches.find((on) => on.trigger === 'onHeadshot'),
+      ),
+    };
+  };
+
+  it('earns its stacks from the hip too, and gives them only while aiming', () => {
+    const hip = aiming('off');
+    const aimed = aiming('on');
+    expect(hip.stacks.map((on) => on?.stacks)).toEqual([0, 1]);
+    expect(aimed.stacks.map((on) => on?.stacks)).toEqual([0, 1]);
+    expect(hip.damage[1]).toBe(hip.damage[0]);
+    expect(aimed.damage[1]).toBeCloseTo(2 * (hip.damage[0] ?? 0), 9);
   });
 });
