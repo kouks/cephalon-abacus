@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Arcane_Enhancement",
+  "items": [
+    {
+      "id": "melee-duplicate",
+      "name": "Melee Duplicate",
+      "source": "https://wiki.warframe.com/w/Melee_Duplicate",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1]
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "melee-duplicate",
+          "pct": 1,
+          "damageType": "weapon",
+          "onCrit": 1,
+          "procRule": "statusChance",
+          "critRule": "independent",
+          "factionRule": "once"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { conditionSchema } from './condition';
 import { damageTypeSchema } from './damageType';
 import { list, object, slugSchema } from './primitives';
-import { weaponClassSchema } from './weaponClass';
+import { slotSchema, weaponClassSchema } from './weaponClass';
 
 export const opSchema = z.enum(['STACKING_MULTIPLY', 'MULTIPLY', 'ADD', 'OVERRIDE']);
 
@@ -52,10 +52,15 @@ export const spawnInstanceSchema = object({
   id: slugSchema,
   /** Share of the hit that created it. */
   pct: z.number().positive(),
-  /** "weapon" copies the hit's own types; "chosen" is the element the build picks (Resupply). */
+  /** "weapon" is a copy of the hit (Melee Duplicate); "chosen" is the element the build picks (Resupply). */
   damageType: z.union([damageTypeSchema, z.literal('weapon'), z.literal('chosen')]),
-  /** The weapon classes its share doubles on: Resupply's sniper rifles. */
-  doubledFor: list(weaponClassSchema).exactOptional(),
+  /** The weapon classes or slots its share doubles on: Resupply's sniper rifles, Toxic Lash's melee. */
+  doubledFor: list(z.union([weaponClassSchema, slotSchema])).exactOptional(),
+  /**
+   * Only a crit makes it, as likely as this, which the module's rank scales instead of its share:
+   * Melee Duplicate's 25% to 100%.
+   */
+  onCrit: z.number().positive().max(1).exactOptional(),
   /** A reload clears it (Resupply). */
   clearedByReload: z.literal(true).exactOptional(),
   /** Battery weapons don't get it (Resupply). */
