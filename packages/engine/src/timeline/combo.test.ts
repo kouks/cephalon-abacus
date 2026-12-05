@@ -70,15 +70,20 @@ describe('a melee weapon’s combo in a fight (BIBLE §12)', () => {
     expect(combos).toEqual([...repeat(1, 10), 2]);
   });
 
-  it('gains a point for a thrown glaive’s hit, and none for the explosion it sets off', () => {
-    const throwing = attackOf('throw', { fireRate: 10, linkedAttacks: ['explosion'] });
+  it('gains its attack’s points: 4 for a thrown glaive’s hit, none for its explosion (T-64)', () => {
+    const throwing = attackOf('throw', {
+      fireRate: 10,
+      linkedAttacks: ['explosion'],
+      comboPoints: 4,
+    });
     const explosion = attackOf('explosion', { shotType: 'aoe', aoe: AOE, flags: ['isAoE'] });
     const { trace } = simulateBuild({
       attacks: [throwing, explosion],
       weaponChange: { melee: MELEE },
       scenario: { duration: 2.05 },
     });
-    expect(trace.map((hit) => hit.combo)).toEqual([...repeat(1, 40), 2, 2]);
+    const combos = [1, 2, 3, 4].flatMap((combo) => repeat(combo, 10));
+    expect(trace.map((hit) => hit.combo)).toEqual([...combos, 5, 5]);
   });
 
   it('is none on a gun', () => {
