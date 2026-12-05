@@ -23,6 +23,8 @@ const flagSchema = z.enum([
   'ignoresGunCO',
   'noFactionMods',
   'mergeMultishotHits',
+  /** A melee heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
+  'heavy',
 ]);
 
 const spoolSchema = object({

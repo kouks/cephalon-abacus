@@ -2,7 +2,9 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
+import type { BucketTotal } from '@/build/aggregate';
 import { aggregate, joinTotals } from '@/build/aggregate';
+import { isHeavy } from '@/build/combo';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import { modCritChance } from './critChance';
@@ -76,12 +78,22 @@ const modAmmo = ({ ammo }: Weapon, totals: BucketTotals) => {
   };
 };
 
+/** A heavy attack's charge is its wind-up, which wind-up speed shortens and attack speed doesn't. */
+const chargeOf = (attack: Attack, chargeTime: number, { total, totals }: Speeds) =>
+  isHeavy(attack)
+    ? modTime(chargeTime, totalIn(totals, 'heavy.windUp'))
+    : modChargeTime(chargeTime, total);
+
+type Speeds = { readonly total: BucketTotal; readonly totals: BucketTotals };
+
 const modTiming = (attack: Attack, weapon: Weapon, { totals, assumptions }: Build) => {
   const total = fireRateTotal(totals, weapon, assumptions);
   const { chargeTime, burstDelay } = attack;
   return {
     fireRate: modFireRate(attack, total),
-    ...(chargeTime === undefined ? {} : { chargeTime: modChargeTime(chargeTime, total) }),
+    ...(chargeTime === undefined
+      ? {}
+      : { chargeTime: chargeOf(attack, chargeTime, { total, totals }) }),
     ...(burstDelay === undefined ? {} : { burstDelay: modBurstDelay(burstDelay, total) }),
   };
 };

@@ -14,8 +14,6 @@ const MELEE = {
   range: 2.9,
   comboDuration: 5,
   followThrough: 0.6,
-  heavyWindUp: 1.1,
-  heavyDamage: 1800,
   slideDamage: 600,
   stanceClass: 'heavy-blade',
 };
@@ -67,7 +65,10 @@ describe('the combo multiplier (the wiki’s Melee Combo)', () => {
 describe('a melee weapon’s combo', () => {
   it('starts at the scenario’s count, and at none without one', () => {
     expect(loadoutOf({ combo: 120 }).combo?.count).toBe(120);
-    expect(loadoutOf().combo).toEqual({ count: 0, initial: 0, duration: 5, chance: 0, most: 12 });
+    expect(loadoutOf().combo).toEqual({
+      ...{ count: 0, initial: 0, duration: 5 },
+      ...{ chance: 0, efficiency: 0, most: 12 },
+    });
   });
 
   it('is never below the initial combo, which mods raise: Corrupt Charge’s 30', () => {
@@ -80,6 +81,16 @@ describe('a melee weapon’s combo', () => {
   it('lasts the weapon’s duration and the seconds mods add, and at least 0.1 s', () => {
     expect(comboWith(add('combo.duration', 12, { op: 'ADD' }))?.duration).toBe(17);
     expect(comboWith(add('combo.duration', -6, { op: 'ADD' }))?.duration).toBe(0.1);
+  });
+
+  it('loses Corrupt Charge’s 50% of the weapon’s own duration, before the seconds mods add', () => {
+    const corrupt = add('combo.duration', -0.5);
+    expect(comboWith(corrupt, add('combo.duration', 12, { op: 'ADD' }))?.duration).toBe(14.5);
+  });
+
+  it('keeps Heavy Attack Efficiency’s share, at most 90%', () => {
+    expect(comboWith(add('heavy.efficiency', 0.4, { op: 'ADD' }))?.efficiency).toBe(0.4);
+    expect(comboWith(add('heavy.efficiency', 1.2, { op: 'ADD' }))?.efficiency).toBe(0.9);
   });
 
   it('has the combo chance mods add', () => {

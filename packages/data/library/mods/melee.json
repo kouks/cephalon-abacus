@@ -20,7 +20,10 @@
         {
           "bucket": "crit.chanceCombo",
           "op": "STACKING_MULTIPLY",
-          "value": { "value": 0.4, "times": ["comboTier"] }
+          "value": {
+            "value": 0.4,
+            "times": ["comboTier"]
+          }
         }
       ]
     },
@@ -41,7 +44,36 @@
         {
           "bucket": "status.chanceCombo",
           "op": "STACKING_MULTIPLY",
-          "value": { "value": 0.4, "times": ["comboTier"] }
+          "value": {
+            "value": 0.4,
+            "times": ["comboTier"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "corrupt-charge",
+      "name": "Corrupt Charge",
+      "source": "https://wiki.warframe.com/w/Corrupt_Charge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 30
+        },
+        {
+          "bucket": "combo.duration",
+          "op": "STACKING_MULTIPLY",
+          "value": -0.5
         }
       ]
     }

@@ -43,6 +43,8 @@ export const buckets = libraryFile(
   ...['combo.initial', 'combo.duration', 'combo.chance'].map((id) =>
     stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),
   ),
+  stat('heavy.efficiency', { scope: {}, op: 'ADD', stage: 'combo', max: 0.9 }),
+  stat('heavy.windUp', { scope: {} }),
   {
     ...members('enemy', 'armor', 'damage', 'health', 'shield', 'status'),
     scope: {},
