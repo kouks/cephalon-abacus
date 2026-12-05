@@ -1,0 +1,91 @@
+import type { Library } from '@abacus/data/load/library';
+import type { Trigger } from '@abacus/data/schema/condition';
+import type { BodyPart } from '@abacus/data/schema/effect';
+
+import { reachesTarget } from '@/resolve/factors/rangeFactor';
+import type { HitResult } from '@/resolve/resolveHit';
+import type { Roller } from '@/resolve/roller';
+
+import type { EnemyState } from './enemyState';
+import type { TimelineEvent } from './events';
+import { gateShare } from './gate';
+import type { PelletHit } from './pellet';
+import type { Met } from './switches';
+
+type Counts = readonly (readonly [Trigger, number])[];
+
+/** How likely a hit is to crit: its tiers past white. */
+const critShare = ({ tiers }: HitResult) =>
+  tiers.reduce((sum, { tier, chance }) => (tier > 0 ? sum + chance : sum), 0);
+
+/** A status meets `onStatus:<type>` of each damage type that procs it. */
+const statusTriggers = (status: string, { damageTypes }: Pick<Library, 'damageTypes'>) =>
+  [...damageTypes.values()]
+    .filter(({ proc }) => proc === status)
+    .map(({ id }) => `onStatus:${id}` as const);
+
+const hitCounts = (
+  { hit, part, amount }: PelletHit,
+  library: Pick<Library, 'damageTypes'>,
+): Counts => {
+  const on = (bodyPart: BodyPart) => (part.bodyParts.includes(bodyPart) ? amount : 0);
+  return [
+    ['onHeadshot', on('head')],
+    ['onWeakPointHit', on('weakPoint')],
+    ['onCrit', amount * critShare(hit)],
+    ...hit.trace.procs.flatMap(({ status, count }) =>
+      statusTriggers(status, library).map((trigger) => [trigger, amount * count] as const),
+    ),
+  ];
+};
+
+/** A hit of the weapon's own that gets to the enemy: the extra hits a module makes meet none. */
+const isOwn = ({ hit }: PelletHit) =>
+  hit.trace.extraOf === undefined && reachesTarget(hit.trace.factors);
+
+/** How likely an event broke shields: the shield gate's window it opened, less what was open. */
+const shieldsBroken = (before: EnemyState, after: EnemyState, at: number) =>
+  after.gate === undefined || after.gate === before.gate
+    ? 0
+    : after.gate.share - gateShare({ ...before, at });
+
+const tally = (counts: Counts): Met => {
+  const met = new Map<Trigger, number>();
+  for (const [trigger, times] of counts) {
+    if (times > 0) met.set(trigger, (met.get(trigger) ?? 0) + times);
+  }
+  return met;
+};
+
+/** What happened at a moment: the event, the enemy before and after it, and the hits it made. */
+export type Happened = {
+  readonly event: TimelineEvent;
+  readonly before: EnemyState;
+  readonly after: EnemyState;
+  readonly hits: readonly PelletHit[];
+};
+
+type Reading = {
+  readonly library: Pick<Library, 'damageTypes'>;
+  readonly roller: Roller;
+  /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
+  readonly weakPoint: number;
+};
+
+/**
+ * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, as
+ * likely as each; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
+ * kill elsewhere, on a weak point as often as the shots aim at one.
+ */
+export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
+  tally([
+    ...hits.filter(isOwn).flatMap((hit) => hitCounts(hit, reading.library)),
+    ['onShieldBreak', shieldsBroken(before, after, event.at)],
+    ...(event.kind === 'reloadEnd' ? [['onReload', 1] as const] : []),
+    ...(event.kind === 'kill'
+      ? [
+          ['onKill', 1] as const,
+          ['onWeakPointKill', reading.roller.count(reading.weakPoint)] as const,
+        ]
+      : []),
+  ]);

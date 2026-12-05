@@ -62,7 +62,15 @@ export const extrasLanded = ({ tier, share }: Branch, making: Making): Landed =>
       );
       const trace = { ...hit.trace, t: making.at, pellet: making.pellet, extraOf: spawn.source };
       const built = extraAttackOf(making.forPart, spawn, weaponHit);
-      const made = { pellet: making.pellet, amount: share, hit: { ...hit, trace }, dealt, built };
+      const { part } = making.landing;
+      const made = {
+        pellet: making.pellet,
+        amount: share,
+        hit: { ...hit, trace },
+        dealt,
+        built,
+        part,
+      };
       return { share, left: dealt[0]?.left ?? sofar.left, hits: [...sofar.hits, made] };
     },
     { share, left: tier.left, hits: [] },

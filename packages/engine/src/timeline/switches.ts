@@ -1,0 +1,72 @@
+import type { Trigger } from '@abacus/data/schema/condition';
+
+import type { Stacks } from '@/build/contributions';
+import type { Conditional } from '@/build/types';
+
+import type { StatusRule, Statuses } from './statuses';
+import { addStack, NO_STATUSES, stacksAt } from './statuses';
+
+/** Triggers that are what the player does all fight: they stay as the scenario sets them. */
+const HELD: ReadonlySet<Trigger> = new Set(['whileAiming', 'incarnonFormActive']);
+
+/** How many times each trigger was met at a moment: a share in expected value. */
+export type Met = ReadonlyMap<Trigger, number>;
+
+type Earning = Conditional & { readonly stacking: NonNullable<Conditional['stacking']> };
+
+/** A conditional that earns and loses stacks in a fight: one with stacks, on something that happens. */
+export const isEarning = (conditional: Conditional): conditional is Earning =>
+  conditional.stacking !== undefined && !HELD.has(conditional.trigger);
+
+/**
+ * Its stacks join as statuses' do (BIBLE §13): with `decay: 'one'` each has its own timer and the
+ * oldest goes past the most; with `'all'` a new one renews them all, and they all go together.
+ */
+const ruleOf = ({ stacking: { decay, max } }: Earning): StatusRule => ({
+  stacking: decay === 'one' ? { kind: 'capped', most: max } : { kind: 'merged' },
+  cap: max,
+});
+
+type Gained = { readonly at: number; readonly amount: number };
+
+const withStacks = (switches: Statuses, conditional: Earning, { at, amount }: Gained) =>
+  addStack(
+    switches,
+    { status: conditional.key, at, amount, duration: conditional.stacking.duration },
+    ruleOf(conditional),
+  );
+
+/** A fight's switches as it starts: each with the stacks its switch sets, for their whole duration. */
+export const switchesStart = (conditionals: readonly Conditional[]): Statuses =>
+  conditionals
+    .filter(isEarning)
+    .filter(({ stacks }) => stacks > 0)
+    .reduce(
+      (switches, each) => withStacks(switches, each, { at: 0, amount: each.stacks }),
+      NO_STATUSES,
+    );
+
+/** Each conditional's stacks at a time: those that earn them as they are then, the rest as set. */
+export const stacksNow = (
+  conditionals: readonly Conditional[],
+  switches: Statuses,
+  at: number,
+): Stacks =>
+  new Map(
+    conditionals.map((each) => [
+      each.key,
+      isEarning(each) ? stacksAt(switches, each.key, at) : each.stacks,
+    ]),
+  );
+
+/** The switches once triggers were met at a moment: each time, `perTrigger` more stacks. */
+export const earned = (
+  conditionals: readonly Conditional[],
+  switches: Statuses,
+  { met, at }: { readonly met: Met; readonly at: number },
+): Statuses =>
+  conditionals.filter(isEarning).reduce((sofar, each) => {
+    const times = met.get(each.trigger) ?? 0;
+    const amount = times * each.stacking.perTrigger;
+    return times > 0 ? withStacks(sofar, each, { at, amount }) : sofar;
+  }, switches);

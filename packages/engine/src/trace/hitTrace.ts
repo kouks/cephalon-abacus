@@ -2,7 +2,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Proc } from '@abacus/data/schema/status';
 
-import type { Contribution, Source } from '@/build/types';
+import type { Contribution, Source, Switched } from '@/build/types';
 
 /** The links of the direct-damage chain (BIBLE §3), and of a DoT tick's (§8). A final multiplier has one of its own. */
 export type FactorName =
@@ -61,6 +61,8 @@ export type HitTrace = {
   readonly extraOf?: Source;
   /** The combo multiplier a melee weapon's hit is at (BIBLE §12). */
   readonly combo?: number;
+  /** Each of the build's switches and the stacks it was at (BIBLE §13). Absent: the build has none. */
+  readonly switches?: readonly Switched[];
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */

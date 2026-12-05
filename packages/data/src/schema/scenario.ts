@@ -100,6 +100,11 @@ export const scenarioSchema = object({
   mode: z.enum(['expected', 'montecarlo']),
   seed: z.int().exactOptional(),
   runs: positiveInt.exactOptional(),
+  /**
+   * Kills a second elsewhere in the fight, which on-kill conditionals count in a simulation, as the
+   * enemy fought dies only once (BIBLE §13). Absent: none.
+   */
+  killRate: nonNegative.exactOptional(),
 });
 
 export type ModuleInstance = z.infer<typeof moduleInstanceSchema>;

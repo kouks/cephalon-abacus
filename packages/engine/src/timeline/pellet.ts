@@ -10,7 +10,7 @@ import { countsPicked } from '@/resolve/merged';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
 import { withTaken } from '@/resolve/taken';
-import type { Target } from '@/resolve/target';
+import type { Target, TargetPart } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
@@ -44,6 +44,8 @@ export type PelletHit = {
   readonly dealt: readonly TierDealt[];
   /** The attack as built for the part, without the statuses on the enemy, which its procs' ticks read. */
   readonly built: BuiltAttack;
+  /** The part it landed on. */
+  readonly part: TargetPart;
 };
 
 /** Which pellet of the pull, and how much of one: 1, or a share of the last in expected value. */
@@ -91,7 +93,7 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
     );
     return {
       hits: [
-        { pellet: pellet.index, amount, hit: { ...hit, trace }, dealt, built: forPart },
+        { pellet: pellet.index, amount, hit: { ...hit, trace }, dealt, built: forPart, part },
         ...extras.flatMap((extra) => extra.hits),
       ],
       left: extras.map(({ share, left }) => [share, left] as const),

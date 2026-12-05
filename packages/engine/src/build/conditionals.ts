@@ -1,7 +1,7 @@
 import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Condition, Trigger } from '@abacus/data/schema/condition';
 
-import type { CollectedEffect, Conditional, Source, Warning } from './types';
+import type { Collected, CollectedEffect, Conditional, Source, Switched, Warning } from './types';
 
 export const conditionalKey = (sourceId: string, trigger: Trigger) => `${sourceId} ${trigger}`;
 
@@ -24,7 +24,9 @@ const switchOne = ({ source, condition }: Found, settings: Conditionals): Condit
   const state = override?.state ?? settings.all;
   const maxStacks = condition.stacks?.max ?? 1;
   const key = conditionalKey(source.id, trigger);
-  return { key, source, trigger, state, maxStacks, stacks: startingStacks(state, maxStacks) };
+  const stacks = startingStacks(state, maxStacks);
+  const stacking = condition.stacks === undefined ? {} : { stacking: condition.stacks };
+  return { key, source, trigger, state, maxStacks, stacks, ...stacking };
 };
 
 const warnStacks = (conditionals: readonly Conditional[]): readonly Warning[] =>
@@ -68,3 +70,15 @@ export const findConditionals = (effects: readonly CollectedEffect[], settings: 
     warnings: [...warnStacks(conditionals), ...warnUnused(conditionals, settings)],
   };
 };
+
+/** Each switch, at the stacks of a moment, for the trace (BIBLE §13). */
+export const switchesAt = (
+  { conditionals }: Pick<Collected, 'conditionals'>,
+  stacks: ReadonlyMap<string, number>,
+): readonly Switched[] =>
+  conditionals.map(({ key, source, trigger, maxStacks }) => ({
+    source,
+    trigger,
+    stacks: stacks.get(key) ?? 0,
+    maxStacks,
+  }));

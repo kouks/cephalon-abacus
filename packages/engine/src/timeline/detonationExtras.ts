@@ -39,7 +39,8 @@ type Way = Making & { readonly defence: Defence; readonly weight: number };
 const landedOn = (state: EnemyState, spawn: Spawn, way: Way) => {
   const { ticking, fight, weaponHit, defence } = way;
   const built = withTaken(ticking.built, takenFrom(state, fight.library));
-  const landing = extraLanding({ target: fight.target, part: bodyOf(fight.target) });
+  const part = bodyOf(fight.target);
+  const landing = extraLanding({ target: fight.target, part });
   const extra = extraAttackOf(built, spawn, weaponHit);
   const resolved = resolveHit(extra, { ...landing, defence, roller: fight.roller });
   const all = dealtOnLayers(extra, landing, defence);
@@ -48,7 +49,7 @@ const landedOn = (state: EnemyState, spawn: Spawn, way: Way) => {
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
   const trace = { ...hit.trace, t: state.at, pellet: 0, extraOf: spawn.source };
   const forPart = extraAttackOf(ticking.built, spawn, weaponHit);
-  const made = { pellet: 0, amount: share, hit: { ...hit, trace }, dealt, built: forPart };
+  const made = { pellet: 0, amount: share, hit: { ...hit, trace }, dealt, built: forPart, part };
   return { made, outcomes: dealt.map((each) => [share, each.left] as const) };
 };
 
