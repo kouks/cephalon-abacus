@@ -1,0 +1,70 @@
+import { must } from '@abacus/data/assert';
+import type { Reference } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+import { aggregate } from './aggregate';
+import type { Moment } from './contributions';
+import { NO_VARIABLES } from './contributions';
+import { selectionOf } from './selectEffects';
+import { totalIn } from './stats/moddedStat';
+import { startOf, totalBuckets } from './totalBuckets';
+import type { Collected } from './types';
+
+/** The hits a tier takes, the multiplier most weapons stop at, and the shortest timer (the wiki's Melee Combo). */
+const HITS_PER_TIER = 20;
+const MOST = 12;
+const SHORTEST = 0.1;
+
+/** A melee weapon's combo counter: where it is, and the rules it keeps to (BIBLE §12). */
+export type Combo = {
+  /** The count it is at: the scenario's, and never below the initial combo. */
+  readonly count: number;
+  /** What it falls back to once its timer runs out. */
+  readonly initial: number;
+  /** The seconds a hit keeps it going. */
+  readonly duration: number;
+  /** The chance of one more point a hit. */
+  readonly chance: number;
+  /** The multiplier it stops at. */
+  readonly most: number;
+};
+
+/** 1x below 20 hits, then 1x more every 20, up to the weapon's most: 12x at 220 (BIBLE §12). */
+export const comboMultiplier = (count: number, most = MOST): number =>
+  Math.min(1 + Math.floor(count / HITS_PER_TIER), most);
+
+type Equipped = {
+  readonly weapon: Weapon;
+  readonly collected: Collected;
+  readonly library: Pick<Reference, 'buckets' | 'factions'>;
+};
+
+/** A melee weapon's combo, with its modules; none for any other weapon. */
+export const comboOf = (
+  build: Scenario['build'],
+  { weapon, collected, library }: Equipped,
+): Combo | undefined => {
+  const { melee } = weapon;
+  if (melee === undefined) return undefined;
+  const first = must(weapon.attacks[0], 'A weapon has an attack');
+  const totals = totalBuckets(collected, library, { selection: selectionOf(weapon, first) });
+  const modded = (bucket: string, base: number) => aggregate(totalIn(totals, bucket), base);
+  const initial = modded('combo.initial', 0);
+  return {
+    count: Math.max(build.combo ?? 0, initial),
+    initial,
+    duration: Math.max(modded('combo.duration', melee.comboDuration), SHORTEST),
+    chance: modded('combo.chance', 0),
+    most: melee.comboMost ?? MOST,
+  };
+};
+
+/** How a build starts: its switches' stacks, at its combo's tier. Blood Rush reads the multiplier less 1. */
+export const momentOf = (collected: Collected, combo: Combo | undefined): Moment => ({
+  ...startOf(collected),
+  variables: {
+    ...NO_VARIABLES,
+    comboTier: combo === undefined ? 0 : comboMultiplier(combo.count, combo.most) - 1,
+  },
+});

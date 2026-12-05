@@ -2,6 +2,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
+import { aggregate, joinTotals } from '@/build/aggregate';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import { modCritChance } from './critChance';
@@ -85,6 +86,15 @@ const modTiming = (attack: Attack, weapon: Weapon, { totals, assumptions }: Buil
   };
 };
 
+/** base × (1 + relative + per combo tier) + flat, as crit chance (the wiki's Weeping Wounds). */
+const modStatusChance = (base: number, totals: BucketTotals): ModdedStat => {
+  const relative = totalIn(totals, 'status.chance');
+  const combo = totalIn(totals, 'status.chanceCombo');
+  const flat = totalIn(totals, 'status.chanceFlat');
+  const value = aggregate(flat, aggregate(joinTotals(relative, combo), base));
+  return { base, value, totals: [relative, combo, flat] };
+};
+
 /** The bucket totals of the attack, and the rules to read them by. */
 export type Build = {
   readonly totals: BucketTotals;
@@ -98,7 +108,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
   return {
     critChance: modCritChance(attack, totals),
     critMultiplier: modCritMultiplier(attack, build),
-    statusChance: modStat(totals, attack.statusChance, ['status.chance', 'status.chanceFlat']),
+    statusChance: modStatusChance(attack.statusChance, totals),
     statusDuration: modStat(build.procTotals, 1, ['status.duration']),
     multishot: modStat(totals, attack.multishot, ['multishot']),
     punchThrough: modStat(totals, attack.punchThrough ?? 0, ['punchThrough']),

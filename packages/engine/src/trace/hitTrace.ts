@@ -58,6 +58,8 @@ export type HitTrace = {
   readonly dots: readonly DotTrace[];
   /** An extra hit's: the module that made it, from the hit of the same pellet before it (BIBLE §13). */
   readonly extraOf?: Source;
+  /** The combo multiplier a melee weapon's hit is at (BIBLE §12). */
+  readonly combo?: number;
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */

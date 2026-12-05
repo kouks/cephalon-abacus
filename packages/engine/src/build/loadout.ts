@@ -7,6 +7,8 @@ import type { Assumptions } from '@/assumptions';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 import { collectEffects } from './collectEffects';
+import type { Combo } from './combo';
+import { comboOf } from './combo';
 import type { Collected } from './types';
 
 /** A scenario's weapon with everything on it, read from the library once. */
@@ -15,6 +17,8 @@ export type Loadout = {
   readonly library: Library;
   readonly weapon: Weapon;
   readonly collected: Collected;
+  /** A melee weapon's combo counter (BIBLE §12). Absent: any other weapon. */
+  readonly combo?: Combo;
   readonly assumptions: Assumptions;
 };
 
@@ -24,11 +28,15 @@ export const makeLoadout = (
   assumptions: Partial<Assumptions> = {},
 ): Loadout => {
   const { build } = scenario;
+  const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
+  const collected = collectEffects(scenario, library);
+  const combo = comboOf(build, { weapon, collected, library });
   return {
     build,
     library,
-    weapon: must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`),
-    collected: collectEffects(scenario, library),
+    weapon,
+    collected,
+    ...(combo === undefined ? {} : { combo }),
     assumptions: { ...DEFAULT_ASSUMPTIONS, ...assumptions },
   };
 };
