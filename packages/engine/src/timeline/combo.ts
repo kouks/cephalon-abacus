@@ -1,7 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Combo } from '@/build/combo';
-import { comboMultiplier, isHeavy } from '@/build/combo';
+import { comboMultiplier, isHeavy, keptCount } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { Roller } from '@/resolve/roller';
@@ -121,7 +121,7 @@ const gained = (state: ComboState, { rules, fired }: ComboSetup, { at, hits, rol
 };
 
 /**
- * A heavy attack keeps Heavy Attack Efficiency's share of the count, whole if
+ * A heavy attack keeps Heavy Attack Efficiency's share of the count, whole and rounded up if
  * `heavyKeepsWholeCount` (T-15), and adds none. Its wind-up held the timer.
  */
 const spent = (
@@ -129,8 +129,8 @@ const spent = (
   { rules, spends }: ComboSetup & { spends: Spends },
   at: number,
 ) => {
-  const kept = countAt(state, { at, paused: spends.windUp }, rules) * rules.efficiency;
-  const count = spends.keepsWhole ? Math.round(kept) : kept;
+  const share = countAt(state, { at, paused: spends.windUp }, rules) * rules.efficiency;
+  const count = keptCount(share, spends.keepsWhole);
   return { count, since: at, until: state.until + spends.windUp };
 };
 
