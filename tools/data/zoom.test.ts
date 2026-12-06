@@ -10,11 +10,12 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 const library = loadRealLibrary();
 
 /** Vectis Prime's shot at the head or the body of a Runner, from the hip or at a zoom level. */
-const shotAt = (part: 'head' | 'body', zoom?: number) => {
+const shotAt = (part: 'head' | 'body', zoom?: number, modules: readonly string[] = []) => {
   const build = {
     ...scenario.build,
     weaponId: 'vectis-prime',
-    modules: [],
+    modules: modules.map((moduleId) => ({ moduleId })),
+    conditionals: { all: 'off', overrides: [] },
     ...(zoom === undefined ? {} : { zoom }),
   };
   const enemy = { id: 'runner', level: 1, steelPath: false, modifiers: [] };
@@ -25,7 +26,8 @@ const shotAt = (part: 'head' | 'body', zoom?: number) => {
     hit.trace.factors.find(({ name }) => name === 'bodyPart'),
     'bodyPart',
   );
-  return { total: hit.total, bodyPart, warnings: result.warnings };
+  const switches = (hit.trace.switches ?? []).map(({ trigger, stacks }) => `${trigger} ${stacks}`);
+  return { total: hit.total, bodyPart, switches, warnings: result.warnings };
 };
 
 describe('Vectis Prime’s zoom levels (BIBLE §11, ABA-55)', () => {
@@ -52,5 +54,13 @@ describe('Vectis Prime’s zoom levels (BIBLE §11, ABA-55)', () => {
     const lacking = shotAt('head', 5);
     expect(lacking.warnings).toContainEqual({ code: 'unknownZoom', zoom: 5 });
     expect(lacking.total).toBe(hip.total);
+  });
+
+  it('aim down sights at a zoom level: Galvanized Scope’s whileAiming is on, though all are off', () => {
+    const scope = ['galvanized-scope'];
+    const aiming = (zoom?: number) =>
+      shotAt('head', zoom, scope).switches.filter((each) => each.startsWith('whileAiming'));
+    expect(aiming()).toEqual(['whileAiming 0']);
+    expect(aiming(3.5)).toEqual(['whileAiming 1']);
   });
 });

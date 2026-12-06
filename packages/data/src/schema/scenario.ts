@@ -50,7 +50,8 @@ const buildSchema = object({
   stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
   /**
    * The zoom level aimed at, by its magnification (3.5 for 3.5x): its bonuses join the build's
-   * (BIBLE §11). Absent: none, as from the hip.
+   * (BIBLE §11), and since zooming is aiming down sights, every `whileAiming` switch is on.
+   * Absent: none, and aiming is as the conditionals set it.
    */
   zoom: positive.exactOptional(),
 });

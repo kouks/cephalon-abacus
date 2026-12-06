@@ -54,7 +54,7 @@ export const collectEffects = ({ build, enemy }: Scenario, library: Library): Co
     all,
     equipped.map(({ module }) => module),
   );
-  const switches = findConditionals(free.effects, build.conditionals);
+  const switches = findConditionals(free.effects, build.conditionals, build.zoom !== undefined);
   const spawned = collectSpawns(equipped);
   return {
     effects: free.effects,

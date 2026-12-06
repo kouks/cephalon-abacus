@@ -16,12 +16,18 @@ const startingStacks = (state: ConditionalState, max: number) => {
 
 type Found = { readonly source: Source; readonly condition: Condition };
 
-const switchOne = ({ source, condition }: Found, settings: Conditionals): Conditional => {
+const switchOne = (
+  { source, condition }: Found,
+  settings: Conditionals,
+  isZoomed: boolean,
+): Conditional => {
   const { trigger } = condition;
   const override = settings.overrides.find(
     (entry) => entry.sourceId === source.id && entry.trigger === trigger,
   );
-  const state = override?.state ?? settings.all;
+  // A zoom level is aimed at: zooming is aiming down sights (ABA-55).
+  const isAiming = isZoomed && trigger === 'whileAiming';
+  const state = isAiming ? 'on' : (override?.state ?? settings.all);
   const maxStacks = condition.stacks?.max ?? 1;
   const key = conditionalKey(source.id, trigger);
   const stacks = startingStacks(state, maxStacks);
@@ -57,11 +63,15 @@ const requiredSwitches = (effect: CollectedEffect): readonly Found[] =>
     requires.map((trigger) => ({ source, condition: { trigger, target } })),
   );
 
-/** Every switch in the build, as it is set. */
-export const findConditionals = (effects: readonly CollectedEffect[], settings: Conditionals) => {
+/** Every switch in the build, as it is set, with `whileAiming` on at a zoom level. */
+export const findConditionals = (
+  effects: readonly CollectedEffect[],
+  settings: Conditionals,
+  isZoomed: boolean,
+) => {
   const found = new Map<string, Conditional>();
   for (const entry of [...effects.flatMap(ownSwitch), ...effects.flatMap(requiredSwitches)]) {
-    const conditional = switchOne(entry, settings);
+    const conditional = switchOne(entry, settings, isZoomed);
     if (!found.has(conditional.key)) found.set(conditional.key, conditional);
   }
   const conditionals = [...found.values()];
