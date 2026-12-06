@@ -1,0 +1,87 @@
+name: In-game reading
+description: Numbers you read in the game, for the engine to replay as a golden fixture.
+title: 'Reading: '
+labels: ['in-game test', 'needs confirmation']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To answer an open test, reply on its issue with these same fields instead. Read [CONTRIBUTING.md](https://github.com/kouks/cephalon-abacus/blob/main/CONTRIBUTING.md#in-game-readings) first: one variable at a time, and the numbers exactly as the game shows them.
+  - type: input
+    id: test
+    attributes:
+      label: Test
+      description: The test this answers (T-16), if any.
+  - type: textarea
+    id: question
+    attributes:
+      label: What the reading shows
+      description: The rule it checks, and what the wiki says about it, with a link.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      description: As the game's menu shows it.
+      placeholder: 44.1.4.1
+    validations:
+      required: true
+  - type: input
+    id: weapon
+    attributes:
+      label: Weapon
+      description: Its exact variant (Prime, Kuva, Tenet…), its rank, and the firing mode or attack.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mods
+      description: Every mod and its rank, a riven's stats, and the stance. Write "none" if there are none.
+    validations:
+      required: true
+  - type: textarea
+    id: rest
+    attributes:
+      label: Everything else that was on
+      description: The Warframe and its abilities, aura, arcanes, shards, companion, Focus school and its passives (Madurai's adds damage), and anything else that buffs. Write "none" if nothing was.
+    validations:
+      required: true
+  - type: input
+    id: enemy
+    attributes:
+      label: Enemy
+      description: Its name, its level, and whether Steel Path was on.
+      placeholder: Grineer Lancer, level 100, Steel Path off
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you hit it
+      description: Body part, distance, and whether you aimed down sights.
+      placeholder: Torso, about 5 m, not aiming
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      description: Each number in order, exactly as shown, with its colour (white, yellow, orange, red). With a recording, the frame each appeared on. Say what you couldn't read.
+      placeholder: |
+        179: 3879 yellow
+        226: 228 white
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Video
+      description: A link to the recording. Show the arsenal's stats and mods before the readings.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
