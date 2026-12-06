@@ -113,8 +113,9 @@ export const ASSUMPTIONS = {
    */
   stancePhysicalInProcWeights: { default: true, test: 'T-16', bible: '§12' },
   /**
-   * The swing after a heavy attack is a stance combo's first. If not, the combo goes on where the
-   * heavy attack broke in. The wiki's Stance page doesn't say.
+   * The swing after a heavy attack is a stance combo's first. T-68: "Any time the combo animation
+   * stops, the combo gets reset, heavy animation counts among that so the combo does restart."
+   * If not, the combo goes on where the heavy attack broke in. The wiki's Stance page doesn't say.
    */
   heavyRestartsCombo: { default: true, test: 'T-68', bible: '§12' },
 } as const satisfies Readonly<Record<string, Assumption>>;
