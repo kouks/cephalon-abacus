@@ -2,6 +2,7 @@ import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { checkElements } from './composition/checkElements';
 import { findConditionals } from './conditionals';
@@ -22,17 +23,31 @@ const collect = ({ id, name }: Source, effects: readonly Effect[], share: number
   });
 
 /**
- * The effects of everything in the scenario: the weapon's passives, the build's modules and the
- * mission's modifiers, in that order (BIBLE §5, §13), and the extra hits the modules give. It scales
+ * The bonuses of the zoom level the scenario aims at (BIBLE §11, ABA-55), or a warning of one the
+ * weapon lacks.
+ */
+const zoomOf = ({ zoom }: Scenario['build'], { zoomLevels = [] }: Weapon) => {
+  if (zoom === undefined) return { effects: [], warnings: [] };
+  const level = zoomLevels.find((each) => each.zoom === zoom);
+  if (level === undefined)
+    return { effects: [], warnings: [{ code: 'unknownZoom', zoom } as const] };
+  return { effects: level.effects, warnings: [] };
+};
+
+/**
+ * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
+ * modules and the mission's modifiers, in that order (BIBLE §5, §13), and the extra hits the modules give. It scales
  * them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
  * the build's conditionals.
  */
 export const collectEffects = ({ build, enemy }: Scenario, library: Library): Collected => {
   const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
   const { equipped, warnings } = equip([...build.modules, ...enemy.modifiers], library.modules);
+  const zoom = zoomOf(build, weapon);
 
   const all = [
     ...collect(weapon, weapon.innatePassives ?? [], 1),
+    ...collect(weapon, zoom.effects, 1),
     ...equipped.flatMap(({ module, share }) => collect(module, module.effects, share)),
   ];
   const free = applyLocks(
@@ -47,6 +62,7 @@ export const collectEffects = ({ build, enemy }: Scenario, library: Library): Co
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,
+      ...zoom.warnings,
       ...spawned.warnings,
       ...free.warnings,
       ...switches.warnings,

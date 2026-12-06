@@ -19,7 +19,6 @@ const leftOutOf = (attack: Attack, weapon: Weapon): readonly LeftOut[] => {
     ['beamRamp', attack.beam !== undefined],
     ['spoolUp', attack.spool !== undefined],
     ['sniperCombo', weapon.sniperCombo !== undefined],
-    ['zoom', weapon.zoomLevels !== undefined],
   ];
   return found.filter(([, isLeftOut]) => isLeftOut).map(([what]) => what);
 };

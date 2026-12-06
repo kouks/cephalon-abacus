@@ -48,6 +48,11 @@ const buildSchema = object({
    * multipliers, and the headline is the combo's. Absent: the firing mode alone.
    */
   stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
+  /**
+   * The zoom level aimed at, by its magnification (3.5 for 3.5x): its bonuses join the build's
+   * (BIBLE §11). Absent: none, as from the hip.
+   */
+  zoom: positive.exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */
