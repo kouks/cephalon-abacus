@@ -24,6 +24,20 @@ const contributionOf = ({ source, bucket, op, value }: Taken): Contribution => (
   value,
 });
 
+/** Bucket totals with these contributions added to them. */
+export const withContributions = (
+  totals: BucketTotals,
+  contributions: readonly Contribution[],
+): BucketTotals => {
+  const added = new Map(totals);
+  for (const entry of contributions) {
+    const total = added.get(entry.bucket);
+    const joined = [...(total?.contributions ?? []), entry];
+    added.set(entry.bucket, totalOf(entry.bucket, joined, total ?? {}));
+  }
+  return added;
+};
+
 /** A hit's bucket totals, with what the statuses on the enemy add to them where they reach it. */
 export const totalsWithTaken = (
   totals: BucketTotals,
@@ -31,13 +45,10 @@ export const totalsWithTaken = (
   { scope, assumptions }: Meeting,
 ): BucketTotals => {
   const reaching = taken.filter((entry) => entry.scope?.includes(scope) ?? true);
-  const added = new Map(totals);
-  for (const entry of reaching.map((each) => asAssumed(each, assumptions))) {
-    const total = added.get(entry.bucket);
-    const contributions = [...(total?.contributions ?? []), contributionOf(entry)];
-    added.set(entry.bucket, totalOf(entry.bucket, contributions, total ?? {}));
-  }
-  return added;
+  return withContributions(
+    totals,
+    reaching.map((each) => contributionOf(asAssumed(each, assumptions))),
+  );
 };
 
 /** The scope of an attack's hits: an explosion's, or a direct hit's. */

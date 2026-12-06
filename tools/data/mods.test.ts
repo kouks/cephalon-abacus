@@ -42,6 +42,7 @@ describe('the seed mods', () => {
         "Blood Rush r10 | melee: any | crit.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Weeping Wounds r5 | melee: any | status.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Corrupt Charge r3 | melee: any | combo.initial +30, combo.duration -50%",
+        "Condition Overload r5 | melee: any | damage.base {"value":0.8,"times":["statusType"]}",
         "Hornet Strike r10 | secondary: pistol | damage.base 220%",
         "Barrel Diffusion r5 | secondary: pistol | multishot 120% | group barrel-diffusion",
         "Lethal Torrent r5 | secondary: pistol | fireRate 60%, multishot 60%",

@@ -114,3 +114,15 @@ export const composeDamage = (weapon: Weapon, attack: Attack, context: Context):
   const procWeights = weigh(types, procStatuses, context.assumptions);
   return { moddedBase, types, physical, elements, procWeights, procStatuses };
 };
+
+/** The composition with its modded base from these totals: what status types on the target add (BIBLE §5). */
+export const rebased = (composition: Composition, totals: BucketTotals): Composition => {
+  const moddedBase = modBase(composition.moddedBase.base, totals);
+  const types = new Map(
+    [...composition.types].map(([type, entry]) => [
+      type,
+      { ...entry, damage: entry.quantized * moddedBase.value },
+    ]),
+  );
+  return { ...composition, moddedBase, types };
+};

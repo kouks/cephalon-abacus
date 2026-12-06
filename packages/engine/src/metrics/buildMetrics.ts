@@ -23,7 +23,7 @@ import {
 } from './checkMetrics';
 import { enemyOf } from './enemyOf';
 import { dotsOnEnemy } from './stackBuilds';
-import { enemyStatuses } from './enemyStatuses';
+import { enemyStatuses, statusTypesOf } from './enemyStatuses';
 import { firingModes } from './firingModes';
 import type { Rotation } from './rotation';
 import { rotationOf } from './rotation';
@@ -70,8 +70,9 @@ const fightOf = (scenario: Scenario, library: Library, assumptions: Partial<Assu
   const onEnemy = enemyStatuses(enemy, library, defence);
   const { dots, warnings } = dotsOnEnemy(scenario, { library, assumptions, defence });
   const breaking = breakingOf(scenario, library, { target, defence, stats });
+  const statusTypes = statusTypesOf(onEnemy.stacks, enemy, library);
   const fight = {
-    ...{ target, defence, aim, distance, taken: onEnemy.taken, dots },
+    ...{ target, defence, aim, distance, taken: onEnemy.taken, statusTypes, dots },
     ...(breaking === undefined ? {} : { breaking }),
   };
   return { fight, stats, warnings: [...onEnemy.warnings, ...warnings] };

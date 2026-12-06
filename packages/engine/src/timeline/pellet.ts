@@ -8,6 +8,7 @@ import type { Defence } from '@/resolve/defence';
 import type { HitResult } from '@/resolve/resolveHit';
 import { countsPicked } from '@/resolve/merged';
 import { resolveHit } from '@/resolve/resolveHit';
+import { withStatusTypes } from '@/resolve/statusTypes';
 import type { Roller } from '@/resolve/roller';
 import { withTaken } from '@/resolve/taken';
 import type { Target, TargetPart } from '@/resolve/target';
@@ -22,6 +23,7 @@ import { extrasLanded } from './extraHits';
 import { procsAdded } from './procsAdded';
 import { rampsAfter } from './ramp';
 import type { Statuses } from './statuses';
+import { statusTypesAt } from './statuses';
 import type { Capped } from './statusRules';
 import type { Strike } from './strikes';
 
@@ -75,11 +77,13 @@ type Meeting = { readonly defence: Defence; readonly weight: number; readonly mu
 const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): Outcome => {
   const { pellet, fight, seen, defence, weight } = struck;
   const { roller, target } = fight;
-  const taken = takenFrom({ ...state, statuses: seen ?? state.statuses }, fight.library);
+  const meets = seen ?? state.statuses;
+  const taken = takenFrom({ ...state, statuses: meets }, fight.library);
+  const statusTypes = statusTypesAt(meets, state.at);
   const parts = roller.pick(new Map(strike.parts.map((each) => [each, each.share])), weight);
   const { distance, reach, missBy } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
-    const built = withTaken(forPart, taken);
+    const built = withStatusTypes(withTaken(forPart, taken), statusTypes);
     const { ramp, multishot } = struck;
     const at = { target, part, distance, reach, missBy, ramp, multishot };
     const resolved = resolveHit(built, { ...at, defence, roller });
