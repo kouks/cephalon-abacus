@@ -133,7 +133,7 @@ describe('the seed weapons', () => {
     expect(weapons.flatMap(restOf)).toMatchInlineSnapshot(`
       [
         "Gram Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
-        "Gram Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:1.1,afterCharge:fireDelay,flags:[canHeadshot,canCrit,heavy]}",
+        "Gram Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:1.1,afterCharge:fireDelay,forcedProcs:[{status:lifted,count:1}],flags:[canHeadshot,canCrit,heavy]}",
         "Gram Prime, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
         "Gram Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.5,losRequired:false},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Gram Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:9,centerPct:1,edgePct:0.7,losRequired:false},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy]}",

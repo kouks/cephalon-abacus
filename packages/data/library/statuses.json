@@ -324,7 +324,7 @@
         "kind": "capped",
         "most": 1
       },
-      "confidence": "T"
+      "confidence": "C"
     },
     {
       "id": "ragdoll",
@@ -336,7 +336,7 @@
         "kind": "capped",
         "most": 1
       },
-      "confidence": "T"
+      "confidence": "C"
     }
   ]
 }
