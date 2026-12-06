@@ -418,6 +418,34 @@
       ]
     },
     {
+      "id": "malignant-force",
+      "name": "Malignant Force",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/DualStat/PoisonEventRifleMod",
+      "source": "https://wiki.warframe.com/w/Malignant_Force",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 3,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.toxin",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
       "id": "crash-course",
       "name": "Crash Course",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod",
@@ -709,6 +737,30 @@
       "effects": [
         {
           "bucket": "damage.faction.corpus",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.55
+        }
+      ]
+    },
+    {
+      "id": "primed-bane-of-orokin",
+      "name": "Primed Bane of Orokin",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/PrimedWeaponFactionDamageCorrupted",
+      "source": "https://wiki.warframe.com/w/Primed_Bane_of_Orokin",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 10,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "exclusiveGroup": "bane-of-orokin",
+      "effects": [
+        {
+          "bucket": "damage.faction.orokin",
           "op": "STACKING_MULTIPLY",
           "value": 0.55
         }
