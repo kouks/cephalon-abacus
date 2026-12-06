@@ -1,3 +1,4 @@
+import { must } from '@abacus/data/assert';
 import type { Trigger } from '@abacus/data/schema/condition';
 
 import type { Stacks } from '@/build/contributions';
@@ -20,7 +21,7 @@ export const isEarning = (conditional: Conditional): conditional is Earning =>
 
 /**
  * Its stacks join as statuses' do (BIBLE §13): with `decay: 'one'` each has its own timer and the
- * oldest goes past the most; with `'all'` a new one renews them all, and they all go together.
+ * oldest goes past the most; with `'all'` or `'stepped'` a new one renews them all.
  */
 const ruleOf = ({ stacking: { decay, max } }: Earning): StatusRule => ({
   stacking: decay === 'one' ? { kind: 'capped', most: max } : { kind: 'merged' },
@@ -29,12 +30,30 @@ const ruleOf = ({ stacking: { decay, max } }: Earning): StatusRule => ({
 
 type Gained = { readonly at: number; readonly amount: number };
 
-const withStacks = (switches: Statuses, conditional: Earning, { at, amount }: Gained) =>
-  addStack(
+/**
+ * With `decay: 'stepped'` one stack goes each time their timer runs out, and it starts again (the
+ * Galvanized pages, T-75): in expected value whole stacks first, the share last.
+ */
+const steppedDown = (switches: Statuses, key: string, at: number): Statuses => {
+  const total = stacksAt(switches, key, at);
+  const step = must(switches.get(key)?.[0], `No stacks of "${key}"`).endsAt - at;
+  const stacks = Array.from({ length: Math.ceil(total) }, (_, each) => ({
+    amount: Math.min(total - each, 1),
+    duration: step,
+    endsAt: at + (each + 1) * step,
+  }));
+  return new Map([...switches, [key, stacks]]);
+};
+
+const withStacks = (switches: Statuses, conditional: Earning, { at, amount }: Gained) => {
+  const { key, stacking } = conditional;
+  const added = addStack(
     switches,
-    { status: conditional.key, at, amount, duration: conditional.stacking.duration },
+    { status: key, at, amount, duration: stacking.duration },
     ruleOf(conditional),
   );
+  return stacking.decay === 'stepped' ? steppedDown(added, key, at) : added;
+};
 
 /** A fight's switches as it starts: each with the stacks its switch sets, for their whole duration. */
 export const switchesStart = (conditionals: readonly Conditional[]): Statuses =>

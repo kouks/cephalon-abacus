@@ -295,7 +295,7 @@
             "stacks": {
               "max": 3,
               "perTrigger": 1,
-              "decay": "one",
+              "decay": "stepped",
               "duration": 14
             }
           }
