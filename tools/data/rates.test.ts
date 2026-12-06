@@ -41,6 +41,7 @@ describe('the seed weapons', () => {
         "Orthos Prime, Heavy Slam Attack: 1.17/s, Infinity shots, shooting 100%",
         "Heat Dagger, Normal Attack: 0.75/s, Infinity shots, shooting 100%",
         "Heat Dagger, Heavy Attack: 0.58/s, Infinity shots, shooting 100%",
+        "Heat Dagger, Heavy Attack Second Hit: 0.75/s, Infinity shots, shooting 100%",
         "Heat Dagger, Slide Attack: 0.75/s, Infinity shots, shooting 100%",
         "Heat Dagger, Slam Attack: 0.75/s, Infinity shots, shooting 100%",
         "Heat Dagger, Heavy Slam Attack: 0.75/s, Infinity shots, shooting 100%",

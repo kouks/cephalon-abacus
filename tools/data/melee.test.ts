@@ -81,7 +81,7 @@ describe('every seed melee weapon (BIBLE §12)', () => {
         "gram-prime: normal 363, heavy 1159/8111/13904, rotation 531/483/478",
         "nikana-prime: normal 307, heavy 996/6975/11957, rotation 427/391/388",
         "orthos-prime: normal 353, heavy 1031/7219/12375, rotation 512/468/464",
-        "heat-dagger: normal 174, heavy 268/1879/3220, rotation 197/193/192",
+        "heat-dagger: normal 174, heavy 671/4696/8051, rotation 246/223/221",
         "glaive-prime: normal 250, throw 1244/6966/11735, rotation 343/306/302",
         "exalted-umbra-blade: normal 240, heavy 798/5589/9581, rotation 334/306/303",
       ]
