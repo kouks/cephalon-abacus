@@ -229,7 +229,7 @@
             "stacks": {
               "max": 2,
               "perTrigger": 1,
-              "decay": "one",
+              "decay": "stepped",
               "duration": 20
             }
           }

@@ -118,31 +118,16 @@ export const ASSUMPTIONS = {
    * If not, the combo goes on where the heavy attack broke in. The wiki's Stance page doesn't say.
    */
   heavyRestartsCombo: { default: true, test: 'T-68', bible: '§12' },
+  /**
+   * Where Condition Overload's bonuses add to the damage mods, their part of the base takes no range
+   * falloff (the wiki's Condition Overload (Mechanic) page). If not, falloff takes all of the base.
+   */
+  gunCOSkipsFalloff: { default: true, test: 'T-74', bible: '§5' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
 
-export const DEFAULT_ASSUMPTIONS: Assumptions = {
-  bowFireRateDoubled: ASSUMPTIONS.bowFireRateDoubled.default,
-  headcritScalesModded: ASSUMPTIONS.headcritScalesModded.default,
-  headcritScalesFlat: ASSUMPTIONS.headcritScalesFlat.default,
-  coldCritDamageAbsolute: ASSUMPTIONS.coldCritDamageAbsolute.default,
-  procWeightsQuantized: ASSUMPTIONS.procWeightsQuantized.default,
-  falloffHeadsForZero: ASSUMPTIONS.falloffHeadsForZero.default,
-  breakShownInOwnTerms: ASSUMPTIONS.breakShownInOwnTerms.default,
-  armorCappedBeforeStrips: ASSUMPTIONS.armorCappedBeforeStrips.default,
-  armorStrippedWithFraction: ASSUMPTIONS.armorStrippedWithFraction.default,
-  tauChanceMultiplied: ASSUMPTIONS.tauChanceMultiplied.default,
-  dotsTakeComponentBonuses: ASSUMPTIONS.dotsTakeComponentBonuses.default,
-  immediateDotsTickToTheEnd: ASSUMPTIONS.immediateDotsTickToTheEnd.default,
-  pelletsSeeEarlierProcs: ASSUMPTIONS.pelletsSeeEarlierProcs.default,
-  tickBreakGated: ASSUMPTIONS.tickBreakGated.default,
-  breakProcHasOne: ASSUMPTIONS.breakProcHasOne.default,
-  statusDamageOnTheOne: ASSUMPTIONS.statusDamageOnTheOne.default,
-  pulseTakesFirstBonuses: ASSUMPTIONS.pulseTakesFirstBonuses.default,
-  rampResumesWhereItIs: ASSUMPTIONS.rampResumesWhereItIs.default,
-  beamRampInSeeds: ASSUMPTIONS.beamRampInSeeds.default,
-  heavyKeepsWholeCount: ASSUMPTIONS.heavyKeepsWholeCount.default,
-  stancePhysicalInProcWeights: ASSUMPTIONS.stancePhysicalInProcWeights.default,
-  heavyRestartsCombo: ASSUMPTIONS.heavyRestartsCombo.default,
-};
+/** Each flag at its default. */
+export const DEFAULT_ASSUMPTIONS = Object.fromEntries(
+  Object.entries(ASSUMPTIONS).map(([name, assumption]) => [name, assumption.default]),
+) as Assumptions;

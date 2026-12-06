@@ -34,8 +34,12 @@ export const conditionSchema = object({
   stacks: object({
     max: positiveInt,
     perTrigger: positiveInt,
-    /** Whether a stack timer running out removes every stack or one. */
-    decay: z.enum(['all', 'one']),
+    /**
+     * How stacks run out: `one`, each on its own timer; `all`, a new one renews them all and they go
+     * together; `stepped`, a new one renews them all and they go one at a time, the timer starting
+     * again after each (the Galvanized pages).
+     */
+    decay: z.enum(['all', 'one', 'stepped']),
     duration: positive,
   }).exactOptional(),
 });
