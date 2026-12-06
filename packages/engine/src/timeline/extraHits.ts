@@ -78,7 +78,8 @@ const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spa
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
   const trace = { ...hit.trace, t: making.at, pellet: making.pellet, extraOf: spawn.source };
   const built = extraAttackOf(making.forPart, spawn, weaponHit);
-  const made = { pellet: making.pellet, amount: times, hit: { ...hit, trace }, dealt, built };
+  const { part } = making.landing;
+  const made = { pellet: making.pellet, amount: times, hit: { ...hit, trace }, dealt, built, part };
   const left = leftAfter(
     sofar.left,
     dealt.map((each) => [likely * each.chance, each.left] as const),

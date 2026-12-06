@@ -1,3 +1,5 @@
+import type { Stacks } from '@/build/contributions';
+import type { Conditional } from '@/build/types';
 import type { TickTrace } from '@/trace/hitTrace';
 
 import type { BeamRamp } from './beam';
@@ -8,6 +10,7 @@ import type { TimelineEvent } from './events';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import type { Pulsing } from './pulse';
+import type { Statuses } from './statuses';
 import type { CycleState } from './weaponCycle';
 
 /**
@@ -26,6 +29,8 @@ export type Fighting = {
   readonly combo?: ComboState;
   /** A rotation's next attack is its heavy attack. Absent: no rotation. */
   readonly heavyNext?: boolean;
+  /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
+  readonly switches?: Statuses;
   readonly diedAt?: number;
 };
 
@@ -39,6 +44,19 @@ export type RotationSetup = {
   readonly cycle: Cycle;
 };
 
+/** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
+export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'rotation'>;
+
+/** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
+export type Switching = {
+  readonly conditionals: readonly Conditional[];
+  readonly armedAt: (stacks: Stacks) => Armed;
+  /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
+  readonly weakPoint: number;
+  /** Seconds from one kill elsewhere to the next, at the scenario's kill rate. Absent: none. */
+  readonly killEvery?: number;
+};
+
 /** One firing mode against one enemy: how it fires, what each shot strikes, and the enemy. */
 export type Setup = {
   readonly cycle: Cycle;
@@ -47,6 +65,8 @@ export type Setup = {
   readonly combo?: ComboSetup;
   /** A melee rotation: its swings are the firing mode's, until its heavy attack. Absent: none. */
   readonly rotation?: RotationSetup;
+  /** Conditionals that earn stacks in a fight. Absent: the build has none. */
+  readonly switching?: Switching;
   readonly fight: Fight;
   readonly enemy: EnemyState;
 };

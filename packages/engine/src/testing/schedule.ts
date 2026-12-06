@@ -18,7 +18,7 @@ export const scheduleOf = (
     events.push(event);
     if (event.kind === 'enemyDeath') return { state, next: [], isOver: true };
     const { kind } = event;
-    if (kind === 'procTick' || kind === 'pulseTick' || kind === 'fuseEnd') {
+    if (kind === 'procTick' || kind === 'pulseTick' || kind === 'fuseEnd' || kind === 'kill') {
       return { state, next: [] };
     }
     return advance(cycle, { state, event }, roller);

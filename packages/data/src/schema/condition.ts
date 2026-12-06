@@ -3,6 +3,10 @@ import { z } from 'zod';
 import { damageTypeSchema } from './damageType';
 import { list, object, positive, positiveInt } from './primitives';
 
+/**
+ * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
+ * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
+ */
 const namedTriggerSchema = z.enum([
   'always',
   'onKill',
@@ -12,8 +16,6 @@ const namedTriggerSchema = z.enum([
   'onCrit',
   'onReload',
   'onShieldBreak',
-  'perStatusTypeOnTarget',
-  'perComboTier',
   'whileAiming',
   'incarnonFormActive',
 ]);

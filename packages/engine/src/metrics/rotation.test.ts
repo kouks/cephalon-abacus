@@ -108,6 +108,15 @@ describe('a melee rotation in closed form (BIBLE §12)', () => {
     ]);
   });
 
+  it('climbs by its swing’s points: 2 a slide (T-64)', () => {
+    const slide = { ...SWING, comboPoints: 2 };
+    expect(stepsOf({ attacks: [slide, HEAVY] })).toEqual([
+      ['normal', 1, 10],
+      ['normal', 2, 10],
+      ['heavy', 3, 1],
+    ]);
+  });
+
   it('does a heavy attack every time where the initial combo is at the multiplier', () => {
     const initial = [add('combo.initial', 30, { op: 'ADD' })];
     expect(stepsOf({ effects: initial, build: { heavyAt: 2 } })).toEqual([['heavy', 2, 1]]);
