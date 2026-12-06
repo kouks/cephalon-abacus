@@ -4,12 +4,13 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Assumptions } from '@/assumptions';
+import type { Loadout } from '@/build/loadout';
 import { makeLoadout } from '@/build/loadout';
 import type { Warning } from '@/build/types';
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import type { HitTrace } from '@/trace/hitTrace';
 
-import type { AttackMetrics, Headline } from './attackMetrics';
+import type { AttackMetrics, Fight, Headline } from './attackMetrics';
 import { attackMetrics, tracesOf } from './attackMetrics';
 import { breakingOf } from './breakResults';
 import {
@@ -26,6 +27,9 @@ import { enemyStatuses } from './enemyStatuses';
 import { firingModes } from './firingModes';
 import type { Rotation } from './rotation';
 import { rotationOf } from './rotation';
+import type { StanceCombo } from './stanceCombo';
+import { stanceOf } from './stanceCombo';
+import { stanceResult } from './stanceHeadline';
 
 /** A build's headline numbers, and where they come from. */
 export type BuildMetrics = Headline & {
@@ -36,11 +40,16 @@ export type BuildMetrics = Headline & {
   readonly byAttack: readonly AttackMetrics[];
   /** A melee rotation's numbers, if the scenario asks for one (BIBLE §12). */
   readonly rotation?: Rotation;
+  /**
+   * A stance's combo, if the scenario asks for one (BIBLE §12). With a time, the headline is its:
+   * a swing on average, and the combo's DPS.
+   */
+  readonly stance?: StanceCombo;
   /** The layer the hits meet. */
   readonly layer: Layer;
   /** The enemy at its level. Absent for the neutral dummy, which has no stats. */
   readonly enemy?: EnemyStats;
-  /** Every hit of the headline's shot. */
+  /** Every hit of the headline's shot, or of the stance's combo, at the time its swing starts. */
   readonly trace: readonly HitTrace[];
   readonly warnings: readonly Warning[];
 };
@@ -68,21 +77,46 @@ const fightOf = (scenario: Scenario, library: Library, assumptions: Partial<Assu
   return { fight, stats, warnings: [...onEnemy.warnings, ...warnings] };
 };
 
+type Checked = {
+  readonly loadout: Loadout;
+  readonly fight: Fight;
+  readonly byAttack: readonly AttackMetrics[];
+  readonly stats: EnemyStats | undefined;
+};
+
+/** What doesn't work as written in the build, the enemy and the firing modes. */
+const checksOf = (scenario: Scenario, { loadout, fight, byAttack, stats }: Checked) => {
+  const { library, weapon, collected } = loadout;
+  const { aim, distance } = scenario;
+  return [
+    ...collected.warnings,
+    ...checkMetrics(scenario, { weapon, target: fight.target, library }),
+    ...checkLayer(fight.defence.layer, stats),
+    ...checkRange(byAttack, distance),
+    ...checkLanding(byAttack, aim),
+    ...checkMerged(byAttack, library),
+    ...checkDetonations(byAttack, { ...library, spawns: collected.spawns }),
+  ];
+};
+
 export const buildMetrics = (
   scenario: Scenario,
   library: Library,
   assumptions: Partial<Assumptions> = {},
 ): BuildMetrics => {
-  const { build, aim, distance } = scenario;
+  const { build } = scenario;
   const loadout = makeLoadout(scenario, library, assumptions);
   const { fight, stats, warnings } = fightOf(scenario, library, assumptions);
-  const { target, defence } = fight;
-  const byAttack = firingModes(loadout.weapon).map((attack) =>
-    attackMetrics(loadout, attack, fight),
-  );
+  const modes = firingModes(loadout.weapon);
+  const byAttack = modes.map((attack) => attackMetrics(loadout, attack, fight));
   const asked = byAttack.find(({ attackId }) => attackId === build.attackId);
   const chosen = asked ?? must(byAttack[0], 'A weapon has a firing mode');
   const { attackId } = chosen;
+  const attack = must(
+    modes.find(({ id }) => id === attackId),
+    'The firing mode',
+  );
+  const { stance, warnings: stancing } = stanceOf(build.stance, { loadout, fight, attack });
   const { rotation, warnings: rotating } = rotationOf(
     { heavyAt: build.heavyAt, attackId },
     { loadout, fight },
@@ -92,19 +126,15 @@ export const buildMetrics = (
     ...headlineOf(chosen),
     byAttack,
     ...(rotation === undefined ? {} : { rotation }),
-    layer: defence.layer,
+    layer: fight.defence.layer,
     ...(stats === undefined ? {} : { enemy: stats }),
     trace: tracesOf(chosen),
+    ...stanceResult(stance, chosen),
     warnings: [
-      ...loadout.collected.warnings,
-      ...checkMetrics(scenario, { weapon: loadout.weapon, target, library }),
-      ...checkLayer(defence.layer, stats),
-      ...checkRange(byAttack, distance),
-      ...checkLanding(byAttack, aim),
-      ...checkMerged(byAttack, library),
-      ...checkDetonations(byAttack, { ...library, spawns: loadout.collected.spawns }),
+      ...checksOf(scenario, { loadout, fight, byAttack, stats }),
       ...warnings,
       ...rotating,
+      ...stancing,
     ],
   };
 };

@@ -11,6 +11,7 @@ import type { Selection } from '@/build/selectEffects';
 
 import { buckets } from './buckets';
 import { damageTypeItems } from './damageTypes';
+import { STANCE_ITEMS } from './stances';
 import { STATUS_ITEMS } from './statuses';
 
 const factions = libraryFile('factions.json', faction, {
@@ -96,6 +97,7 @@ export const makeLibrary = (
     libraryFile('mods/a.json', ...modules),
     libraryFile('weapons/a.json', { ...weapon, ...weaponChange }),
     libraryFile('enemies/a.json', ...enemies),
+    libraryFile('stances/a.json', ...STANCE_ITEMS),
   ]);
   if (!result.ok) throw new Error(result.errors.map(formatError).join('\n'));
   return result.library;

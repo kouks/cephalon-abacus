@@ -1,6 +1,7 @@
 import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
+import type { StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
@@ -19,6 +20,8 @@ export type Loadout = {
   readonly collected: Collected;
   /** A melee weapon's combo counter (BIBLE §12). Absent: any other weapon. */
   readonly combo?: Combo;
+  /** The stance hit its attacks are built as (BIBLE §12). Absent: the attacks as they are. */
+  readonly stance?: StanceHit;
   readonly assumptions: Assumptions;
 };
 

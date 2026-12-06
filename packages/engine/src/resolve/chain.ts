@@ -1,5 +1,6 @@
 import type { BuiltAttack } from '@/build/buildAttack';
 import { isHeavy } from '@/build/combo';
+import { stanceFactors } from '@/build/stanceHit';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -59,6 +60,7 @@ export const chainOf = (
   factionFactor(built.totals, target),
   ...finalFactors(built.totals),
   ...comboFactors(built),
+  ...stanceFactors(built.stance, built.composition),
   critFactor(crit),
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),

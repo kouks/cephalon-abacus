@@ -13,6 +13,7 @@ import {
   slugSchema,
 } from './primitives';
 import { progenitorSchema } from './progenitor';
+import { comboInputSchema } from './stance';
 
 /** An equipped module. Without a rank it is at its max. */
 export const moduleInstanceSchema = object({
@@ -42,6 +43,11 @@ const buildSchema = object({
    * then a heavy attack, again and again. Absent: the firing mode alone.
    */
   heavyAt: positiveInt.exactOptional(),
+  /**
+   * A stance's combo (BIBLE §12): each of its hits is the firing mode's attack at the hit's
+   * multipliers, and the headline is the combo's. Absent: the firing mode alone.
+   */
+  stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

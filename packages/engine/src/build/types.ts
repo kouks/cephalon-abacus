@@ -32,7 +32,13 @@ export type Switched = Pick<Conditional, 'source' | 'trigger' | 'stacks' | 'maxS
 
 /** What the weapon does that the metrics don't count. */
 export type LeftOut =
-  'beamRamp' | 'spoolUp' | 'sniperCombo' | 'zoom' | 'mergedStacks' | 'detonationExtras';
+  | 'beamRamp'
+  | 'spoolUp'
+  | 'sniperCombo'
+  | 'zoom'
+  | 'mergedStacks'
+  | 'detonationExtras'
+  | 'statusMultiplier';
 
 /** What an enemy takes off damage that the metrics don't count: attenuation until ABA-50. */
 export type EnemyLeftOut = 'attenuation';
@@ -69,6 +75,10 @@ export type Warning =
   | { readonly code: 'unknownAttack'; readonly attackId: string }
   /** A rotation asked of a firing mode that can't swing into a heavy attack (BIBLE §12). */
   | { readonly code: 'noRotation'; readonly attackId: string }
+  | { readonly code: 'unknownStance'; readonly stanceId: string }
+  | { readonly code: 'otherClassStance'; readonly stanceId: string; readonly stanceClass: string }
+  | { readonly code: 'noStanceCombo'; readonly stanceId: string; readonly combo: string }
+  | { readonly code: 'untimedCombo'; readonly stanceId: string; readonly combo: string }
   | { readonly code: 'unknownPart'; readonly part: string }
   | { readonly code: 'unknownStatus'; readonly status: string }
   /** DoT stacks the scenario put on the enemy of a status whose stacks tick on their own: no pulse. */

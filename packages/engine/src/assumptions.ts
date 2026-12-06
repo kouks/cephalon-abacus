@@ -107,6 +107,11 @@ export const ASSUMPTIONS = {
    * If not, the share as it is: 33 at 60% keeps 19.8, 1x, where rounded up it keeps 20, 2x.
    */
   heavyKeepsWholeCount: { default: true, test: 'T-15', bible: '§12' },
+  /**
+   * A stance hit's physical multipliers (Slash × 1.25) weigh its procs too, as a physical mod's do.
+   * If not, its procs keep the weights of the firing mode's damage. The wiki doesn't say.
+   */
+  stancePhysicalInProcWeights: { default: true, test: 'T-16', bible: '§12' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -132,4 +137,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   rampResumesWhereItIs: ASSUMPTIONS.rampResumesWhereItIs.default,
   beamRampInSeeds: ASSUMPTIONS.beamRampInSeeds.default,
   heavyKeepsWholeCount: ASSUMPTIONS.heavyKeepsWholeCount.default,
+  stancePhysicalInProcWeights: ASSUMPTIONS.stancePhysicalInProcWeights.default,
 };

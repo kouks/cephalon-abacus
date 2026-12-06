@@ -1,5 +1,6 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { BodyPart } from '@abacus/data/schema/effect';
+import type { StanceHit } from '@abacus/data/schema/stance';
 
 import type { Assumptions } from '@/assumptions';
 
@@ -14,6 +15,7 @@ import type { Loadout } from './loadout';
 import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
 import { selectionOf } from './selectEffects';
+import { weighedFor } from './stanceHit';
 import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
@@ -39,6 +41,8 @@ export type BuiltAttack = {
   readonly combo?: number;
   /** The build's switches, at the stacks it was built with (BIBLE §13). Absent: it has none. */
   readonly switches?: readonly Switched[];
+  /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
+  readonly stance?: StanceHit | undefined;
   readonly assumptions: Assumptions;
 };
 
@@ -50,7 +54,7 @@ type Where = {
 
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {}): BuiltAttack => {
-  const { build, library, weapon, collected, combo, assumptions } = loadout;
+  const { build, library, weapon, collected, combo, stance, assumptions } = loadout;
   const { bodyParts = [], moment = momentOf(collected, combo) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const contributions = contributionsTo(collected, library, { selection, moment });
@@ -66,16 +70,15 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     dots: dotRulesOf(library, assumptions),
     stats,
     rates: attackRates(weapon, attack, stats),
-    composition: composeDamage(weapon, attack, {
-      build,
-      library,
-      contributions,
-      totals,
+    composition: weighedFor(
+      composeDamage(weapon, attack, { build, library, contributions, totals, assumptions }),
+      stance,
       assumptions,
-    }),
+    ),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...(switches.length === 0 ? {} : { switches }),
+    ...(stance === undefined ? {} : { stance }),
     assumptions,
   };
 };
