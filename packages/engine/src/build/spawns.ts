@@ -5,10 +5,12 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { Equipped } from './equip';
 import type { CollectedSpawn, Warning } from './types';
 
-/** An extra hit an attack's hits make, of one damage type, and the status it procs (BIBLE §13). */
-export type Spawn = Omit<CollectedSpawn, 'damageType'> & {
-  readonly damageType: DamageType;
-  /** Absent: its type procs none. */
+/**
+ * An extra hit an attack's hits make, of one damage type and the status it procs, or a copy of the
+ * hit (BIBLE §13).
+ */
+export type Spawn = CollectedSpawn & {
+  /** Absent: its type procs none, or it is a copy. */
   readonly status?: string;
 };
 
@@ -25,7 +27,9 @@ export const collectSpawns = (equipped: readonly Equipped[]) => ({
       const damageType = spawn.damageType === 'chosen' ? element : spawn.damageType;
       if (damageType === undefined) return [];
       const source = { id: module.id, name: module.name };
-      return [{ ...spawn, damageType, pct: spawn.pct * share, source }];
+      const { pct, onCrit } = spawn;
+      const ranked = onCrit === undefined ? { pct: pct * share } : { onCrit: onCrit * share };
+      return [{ ...spawn, damageType, source, ...ranked }];
     }),
   ),
   warnings: equipped
@@ -33,28 +37,49 @@ export const collectSpawns = (equipped: readonly Equipped[]) => ({
     .map(({ module }): Warning => ({ code: 'noElementChosen', moduleId: module.id })),
 });
 
-type Fitted = Pick<Weapon, 'class' | 'ammo'>;
+type Fitted = Pick<Weapon, 'class' | 'ammo' | 'slot'>;
 
 const fits = ({ notOnBatteries }: CollectedSpawn, { ammo }: Fitted) =>
   notOnBatteries !== true || ammo?.reloadStyle !== 'battery';
 
 const isDoubledOn = ({ doubledFor = [] }: CollectedSpawn, weapon: Fitted) =>
-  doubledFor.some((each) => weapon.class.includes(each));
+  doubledFor.some((each) => each === weapon.slot || weapon.class.some((type) => type === each));
+
+const statusOf = (
+  damageType: DamageType | 'weapon',
+  { damageTypes }: Pick<Library, 'damageTypes'>,
+) => (damageType === 'weapon' ? undefined : damageTypes.get(damageType)?.proc);
 
 /**
- * The extra hits of an attack's hits on this weapon: doubled on the classes a spawn says, and none
- * on a battery weapon for one that says so (the wiki's Resupply page).
- * shortcut: a spawn of the hit's own types (Melee Duplicate) makes none yet, until ABA-34.
+ * A copy of the hit makes another of the first other extra hit instead, if there is one: a crit
+ * with Melee Duplicate makes two of Toxic Lash's or Xata's Whisper's, and no copy (the wiki's Melee
+ * Duplicate and Extra Hit pages, Bugs). The first stands for the ability in the earlier slot.
+ */
+const copied = (spawns: readonly Spawn[]): readonly Spawn[] => {
+  const other = spawns.find(({ damageType }) => damageType !== 'weapon');
+  if (other === undefined) return spawns;
+  return spawns.map((spawn) => {
+    const { damageType, source, onCrit } = spawn;
+    if (damageType !== 'weapon') return spawn;
+    return { ...other, source, ...(onCrit === undefined ? {} : { onCrit }) };
+  });
+};
+
+/**
+ * The extra hits of an attack's hits on this weapon: doubled on the classes or slots a spawn says,
+ * and none on a battery weapon for one that says so (the wiki's Resupply page).
  */
 export const spawnsOf = (
   spawns: readonly CollectedSpawn[],
-  { damageTypes }: Pick<Library, 'damageTypes'>,
+  library: Pick<Library, 'damageTypes'>,
   weapon: Fitted,
 ): readonly Spawn[] =>
-  spawns.flatMap((spawn) => {
-    const { damageType } = spawn;
-    if (damageType === 'weapon' || !fits(spawn, weapon)) return [];
-    const pct = spawn.pct * (isDoubledOn(spawn, weapon) ? 2 : 1);
-    const status = damageTypes.get(damageType)?.proc;
-    return [{ ...spawn, damageType, pct, ...(status === undefined ? {} : { status }) }];
-  });
+  copied(
+    spawns
+      .filter((spawn) => fits(spawn, weapon))
+      .map((spawn) => {
+        const pct = spawn.pct * (isDoubledOn(spawn, weapon) ? 2 : 1);
+        const status = statusOf(spawn.damageType, library);
+        return { ...spawn, pct, ...(status === undefined ? {} : { status }) };
+      }),
+  );

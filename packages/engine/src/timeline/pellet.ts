@@ -89,7 +89,7 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
     const trace = { ...hit.trace, t: state.at, pellet: pellet.index };
     const making = { at: state.at, pellet: pellet.index, built, forPart, hit, defence, roller };
     const extras = [...tiers].map(([tier, share]) =>
-      extrasLanded({ tier, share }, { ...making, landing: { target, part } }),
+      extrasLanded({ tier, share }, { ...making, landing: at }),
     );
     return {
       hits: [

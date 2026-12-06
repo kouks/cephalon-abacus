@@ -61,9 +61,10 @@ type Shot = {
 
 /** Each hit and the extra hits it makes, with how many of the shot's pellets hit as it does. */
 const allOf = (hits: ExpectedShot['hits']) =>
-  hits.flatMap(({ share, hit, extras }) =>
-    [hit, ...extras.map((extra) => extra.hit)].map((each) => ({ share, hit: each })),
-  );
+  hits.flatMap(({ share, hit, extras }) => [
+    { share, hit },
+    ...extras.map((extra) => ({ share: share * extra.count, hit: extra.hit })),
+  ]);
 
 const addUp = (hits: ExpectedShot['hits'], pellets: number) => {
   const perType = new Map<DamageType, number>();
