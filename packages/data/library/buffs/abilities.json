@@ -14,7 +14,7 @@
         "perRank": [0.6666666666666666, 0.8, 0.8666666666666667, 1]
       },
       "compat": {
-        "slots": ["primary", "secondary", "archgun"]
+        "slots": ["primary", "secondary", "melee", "archgun"]
       },
       "effects": [],
       "spawns": [
@@ -22,6 +22,7 @@
           "id": "toxic-lash",
           "pct": 0.3,
           "damageType": "toxin",
+          "doubledFor": ["melee"],
           "procRule": "always",
           "critRule": "never",
           "factionRule": "again"
@@ -39,7 +40,7 @@
         "perRank": [0.6538461538461539, 0.8846153846153846, 0.8846153846153846, 1]
       },
       "compat": {
-        "slots": ["primary", "secondary", "archgun"]
+        "slots": ["primary", "secondary", "melee", "archgun"]
       },
       "effects": [],
       "spawns": [

@@ -102,6 +102,7 @@ describe('evaluate', () => {
       'pellet',
       'perType',
       'procs',
+      'switches',
       't',
     ]);
   });

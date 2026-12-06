@@ -5,6 +5,7 @@ import type { BucketTotals } from '@/build/totalBuckets';
 import type { Factor, FactorName } from '@/trace/hitTrace';
 
 import type { Landing } from './chain';
+import type { HitResult } from './resolveHit';
 
 /** The target's side of a hit, and its crit: what the weapon hit's damage leaves out. */
 const NOT_THE_WEAPONS: ReadonlySet<FactorName> = new Set([
@@ -54,10 +55,12 @@ const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
 /**
  * An extra hit as an attack of its own (BIBLE §13): its type alone, on the weapon hit's damage times
  * its share, with faction once more and nothing else the weapon hit has counted. It procs as its rule
- * says, at the weapon's status chance, and makes no extra hits of its own.
+ * says, at the weapon's status chance, and makes no extra hits of its own. A copy of the hit (Melee
+ * Duplicate) is the hit's attack again, faction once and all (the wiki's Extra Hit page).
  */
 export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: number): BuiltAttack => {
   const { damageType: type, status, procRule, pct } = spawn;
+  if (type === 'weapon') return { ...built, spawns: [] };
   const base = weaponHit * pct;
   const forced = procRule === 'always' && status !== undefined ? [{ status, count: 1 }] : [];
   const rolls = procRule === 'statusChance' && status !== undefined;
@@ -87,3 +90,11 @@ export const extraLanding = ({ target, part }: Pick<Landing, 'target' | 'part'>)
   distance: 0,
   missBy: 0,
 });
+
+/** Where a spawn's extra hit lands: a copy of the hit where the hit did, with all it counted. */
+export const landingOf = ({ damageType }: Spawn, at: Landing): Landing =>
+  damageType === 'weapon' ? at : extraLanding(at);
+
+/** How likely a hit is to be a yellow crit, the only kind Melee Duplicate copies (the wiki, T-67). */
+export const yellowShareOf = ({ tiers }: Pick<HitResult, 'tiers'>): number =>
+  tiers.reduce((sum, { tier, chance }) => (tier === 1 ? sum + chance : sum), 0);

@@ -5,6 +5,7 @@ import type { Assumptions } from '@/assumptions';
 
 import type { Composition } from './composition/composeDamage';
 import { momentOf } from './combo';
+import { switchesAt } from './conditionals';
 import { composeDamage } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
@@ -19,6 +20,7 @@ import type { AttackStats } from './stats/attackStats';
 import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
 import { contributionsTo, sumBuckets } from './totalBuckets';
+import type { Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -35,6 +37,8 @@ export type BuiltAttack = {
   readonly spawns: readonly Spawn[];
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
+  /** The build's switches, at the stacks it was built with (BIBLE §13). Absent: it has none. */
+  readonly switches?: readonly Switched[];
   readonly assumptions: Assumptions;
 };
 
@@ -54,6 +58,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
   const forProcs = { selection: { ...selection, scope: 'proc' as const }, moment };
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
   const stats = attackStats(weapon, attack, { totals, procTotals, assumptions });
+  const switches = switchesAt(collected, moment.stacks);
   return {
     attack,
     totals,
@@ -70,6 +75,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
+    ...(switches.length === 0 ? {} : { switches }),
     assumptions,
   };
 };

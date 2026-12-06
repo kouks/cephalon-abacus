@@ -37,6 +37,7 @@ describe('the seed mods', () => {
   it('have the max-rank stats of the game', () => {
     expect(mods.map(describeMod)).toMatchInlineSnapshot(`
       [
+        "Melee Duplicate r5 | melee: any | ",
         "Corrosive Projection r5 | primary secondary melee archgun archmelee companion exalted amp railjack: any | enemy.armor -18%",
         "Blood Rush r10 | melee: any | crit.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Weeping Wounds r5 | melee: any | status.chanceCombo {"value":0.4,"times":["comboTier"]}",
