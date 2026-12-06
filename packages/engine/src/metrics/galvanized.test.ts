@@ -71,6 +71,37 @@ describe('the Galvanized mods (the wiki’s Galvanized Aptitude, Savvy and Shot 
   });
 });
 
+describe('the Galvanized mods at range (the wiki’s Condition Overload (Mechanic) page)', () => {
+  /** The test rifle, down to 20% of its damage from 20 m on. */
+  const FALLING = { ...PLAIN, falloff: { start: 10, end: 20, minPct: 0.2 } };
+  const modules = [SERRATION, GALVANIZED_APTITUDE];
+
+  /** A shot at 30 m on one status type, on 100 base damage. */
+  const farOff = (attack: object, assumptions = {}) => {
+    const far = { ...onEnemy(1), distance: 30 };
+    const { perShot } = measureBuild({
+      attacks: [attack],
+      modules,
+      build: ON,
+      scenario: far,
+      assumptions,
+    });
+    return (100 * perShot) / measureBuild({ attacks: [attack], scenario: { distance: 0 } }).perShot;
+  };
+
+  it('leave their part of the base out of falloff where they add: 100 × (2.65 × 0.2 + 0.8)', () => {
+    expect(farOff(FALLING)).toBeCloseTo(133, 9);
+  });
+
+  it('fall off with the rest if gunCOSkipsFalloff is off: 100 × 3.45 × 0.2', () => {
+    expect(farOff(FALLING, { gunCOSkipsFalloff: false })).toBeCloseTo(69, 9);
+  });
+
+  it('fall off with the rest where they multiply: 100 × 2.65 × 1.8 × 0.2', () => {
+    expect(farOff({ ...FALLING, gunCOMode: 'multiplicative' })).toBeCloseTo(95.4, 9);
+  });
+});
+
 const sum = (types: ReadonlyMap<string, number> | undefined) =>
   [...(types?.values() ?? [])].reduce((total, each) => total + each, 0);
 

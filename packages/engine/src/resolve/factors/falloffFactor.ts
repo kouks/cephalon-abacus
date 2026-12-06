@@ -25,15 +25,30 @@ const shareAt = (
   return falloffHeadsForZero ? Math.max(1 - way, minPct) : 1 - (1 - minPct) * way;
 };
 
+/**
+ * Where Condition Overload's bonuses add to the damage mods, falloff leaves their part of the base
+ * alone (the wiki's Condition Overload (Mechanic) page, BIBLE §5): of the share it takes away, only
+ * the part the other mods made goes.
+ */
+const sparingOverload = (share: number, built: BuiltAttack): number => {
+  const { attack, composition, totals, assumptions } = built;
+  const { base, value } = composition.moddedBase;
+  if (!assumptions.gunCOSkipsFalloff || attack.gunCOMode === 'multiplicative' || value === 0) {
+    return share;
+  }
+  return 1 - ((1 - share) * aggregate(totalIn(totals, 'damage.base'), base)) / value;
+};
+
 /** What is left of the damage at a distance. Projectile speed stretches it (BIBLE §11). */
-export const falloffFactor = (
-  { attack: { falloff }, totals, assumptions }: BuiltAttack,
-  distance: number,
-): Factor => {
-  if (falloff === undefined) return factor('falloff', 1);
+export const falloffFactor = (built: BuiltAttack, distance: number): Factor => {
+  const { attack, totals, assumptions } = built;
+  if (attack.falloff === undefined) return factor('falloff', 1);
   const speed = totalIn(totals, 'projectileSpeed');
   const stretch = aggregate(speed, 1);
-  const { start, end, minPct } = falloff;
+  const { start, end, minPct } = attack.falloff;
   const stretched = { start: start * stretch, end: end * stretch, minPct };
-  return factor('falloff', shareAt(distance, stretched, assumptions), effectsOf([speed]));
+  const share = shareAt(distance, stretched, assumptions);
+  const spared = sparingOverload(share, built);
+  const used = spared === share ? [speed] : [speed, totalIn(totals, 'damage.conditionOverload')];
+  return factor('falloff', spared, effectsOf(used));
 };
