@@ -14,6 +14,9 @@ import { attackMetrics, tracesOf } from './attackMetrics';
 type Asked = NonNullable<Scenario['build']['stance']>;
 type Combo = Stance['combos'][number];
 
+/** A combo the wiki times: its seconds at attack speed 1. */
+export type TimedCombo = Combo & { readonly duration: number };
+
 /** One hit of a swing, every time it lands, in closed form. */
 export type StanceHitMetrics = {
   readonly multiplier: number;
@@ -70,9 +73,14 @@ const swingsOf = (setting: Setting, { swings }: Combo, time: number | undefined)
     };
   });
 
+/** A combo's seconds at the weapon's attack speed: the wiki's time at attack speed 1 ÷ attack speed. */
+export const comboTime = (
+  { loadout, attack }: Pick<Setting, 'loadout' | 'attack'>,
+  duration: number,
+) => duration / buildAttack(loadout, attack).stats.fireRate.value;
+
 const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo => {
-  const attackSpeed = buildAttack(setting.loadout, setting.attack).stats.fireRate;
-  const time = combo.duration === undefined ? undefined : combo.duration / attackSpeed.value;
+  const time = combo.duration === undefined ? undefined : comboTime(setting, combo.duration);
   const swings = swingsOf(setting, combo, time);
   const perCombo = sum(swings, ({ damage }) => damage);
   const dot = sum(swings, (swing) => swing.dot);
@@ -102,6 +110,15 @@ const comboOf = (asked: Asked, { library, weapon }: Loadout) => {
   return combo === undefined
     ? { warnings: [{ code: 'noStanceCombo', stanceId, combo: asked.combo } as const] }
     : { combo, warnings: [] };
+};
+
+/**
+ * The combo the scenario asks for, if the library has it for this weapon and the wiki times it: a
+ * fight and a rotation swing it. Otherwise they swing the firing mode, as `evaluate`'s headline does.
+ */
+export const timedCombo = (asked: Asked | undefined, loadout: Loadout): TimedCombo | undefined => {
+  const combo = asked === undefined ? undefined : comboOf(asked, loadout).combo;
+  return combo?.duration === undefined ? undefined : { ...combo, duration: combo.duration };
 };
 
 /** What the closed form leaves out of a combo: its time, if the wiki has none, and StatusMultiplier. */

@@ -15,27 +15,38 @@ import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
 import { rotationSetupOf } from '@/timeline/rotation';
 import type { Aimed } from '@/timeline/strikes';
+import { stanceSwingsOf } from '@/timeline/stance';
 import { strikesOf } from '@/timeline/strikes';
 import { isEarning } from '@/timeline/switches';
 
 import { enemyOf } from './enemyOf';
 import { enemyCaps, startingOf } from './enemyStatuses';
+import type { TimedCombo } from './stanceCombo';
+import { timedCombo } from './stanceCombo';
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
 const windowOf = ({ gated }: Defence) =>
   gated === true ? { gate: { until: GATE_WINDOW, share: 1 } } : {};
 
-type Arming = { readonly attack: Attack; readonly aimed: Aimed; readonly heavyAt?: number };
+type Arming = {
+  readonly attack: Attack;
+  readonly aimed: Aimed;
+  readonly heavyAt?: number;
+  readonly stance?: TimedCombo;
+};
 
 /** How the firing mode fires and what each shot strikes, with the loadout as it is. */
-const armedOf = (loadout: Loadout, { attack, aimed, heavyAt }: Arming): Armed => {
+const armedOf = (loadout: Loadout, { attack, aimed, heavyAt, stance }: Arming): Armed => {
   const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
   const rotation = rotationSetupOf(heavyAt, { loadout, swing: attack, aimed });
+  const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
+  const swinging = stance && stanceSwingsOf(loadout, cycle, { attack, aimed, combo: stance });
   return {
-    cycle: cycleOf(loadout.weapon, buildAttack(loadout, attack)),
+    cycle,
     strikes: strikesOf(loadout, attack, aimed),
     ...(combo === undefined ? {} : { combo }),
     ...(rotation === undefined ? {} : { rotation }),
+    ...swinging,
   };
 };
 
@@ -98,7 +109,12 @@ export const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setti
   const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
   const aimed = { target, aim: scenario.aim, distance: scenario.distance };
   const { heavyAt } = scenario.build;
-  const arming = { attack, aimed, ...(heavyAt === undefined ? {} : { heavyAt }) };
+  const stance = timedCombo(scenario.build.stance, loadout);
+  const arming = {
+    ...{ attack, aimed },
+    ...(heavyAt === undefined ? {} : { heavyAt }),
+    ...(stance === undefined ? {} : { stance }),
+  };
   const armed = armedOf(loadout, arming);
   const switching = switchingOf(scenario, { loadout, arming, armed });
   return {

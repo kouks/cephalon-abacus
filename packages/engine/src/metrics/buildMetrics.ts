@@ -118,7 +118,7 @@ export const buildMetrics = (
   );
   const { stance, warnings: stancing } = stanceOf(build.stance, { loadout, fight, attack });
   const { rotation, warnings: rotating } = rotationOf(
-    { heavyAt: build.heavyAt, attackId },
+    { heavyAt: build.heavyAt, attackId, stance: build.stance },
     { loadout, fight },
   );
   return {

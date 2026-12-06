@@ -29,6 +29,8 @@ export type Fighting = {
   readonly combo?: ComboState;
   /** A rotation's next attack is its heavy attack. Absent: no rotation. */
   readonly heavyNext?: boolean;
+  /** The stance combo's next swing, from 0. Absent: no stance. */
+  readonly swing?: number;
   /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
   readonly switches?: Statuses;
   readonly diedAt?: number;
@@ -45,7 +47,7 @@ export type RotationSetup = {
 };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
-export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'rotation'>;
+export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'swings' | 'rotation'>;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
@@ -63,6 +65,11 @@ export type Setup = {
   readonly strikes: readonly Strike[];
   /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
   readonly combo?: ComboSetup;
+  /**
+   * A stance combo's swings in order, each a shot of its hits, in place of the firing mode's, with
+   * whether a heavy attack starts it again (BIBLE §12). Absent: no stance.
+   */
+  readonly swings?: { readonly each: readonly ComboSetup[]; readonly restart: boolean };
   /** A melee rotation: its swings are the firing mode's, until its heavy attack. Absent: none. */
   readonly rotation?: RotationSetup;
   /** Conditionals that earn stacks in a fight. Absent: the build has none. */
