@@ -28,9 +28,11 @@ const hitSchema = object({
 /** A swing: the wiki's attack, one animation, and the hits it lands. */
 const swingSchema = object({ hits: z.array(hitSchema).min(1).readonly() });
 
+/** How the player does a combo: standing, moving forward, blocking, or both. */
+export const comboInputSchema = z.enum(['neutral', 'forward', 'block', 'forward-block']);
+
 const comboSchema = object({
-  /** How the player does it: standing, moving forward, blocking, or both. */
-  input: z.enum(['neutral', 'forward', 'block', 'forward-block']),
+  input: comboInputSchema,
   /** Absent where the wiki gives it none. */
   name: z.string().min(1).exactOptional(),
   /** Seconds the whole combo takes at attack speed 1: the wiki's Duration. Absent: it has none. */
@@ -65,3 +67,4 @@ export const stanceSchema = object({
 
 export type Stance = z.infer<typeof stanceSchema>;
 export type StanceHit = z.infer<typeof hitSchema>;
+export type ComboInput = z.infer<typeof comboInputSchema>;

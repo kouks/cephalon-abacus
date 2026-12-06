@@ -68,6 +68,8 @@ export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: numbe
     ...built,
     attack: { ...built.attack, forcedProcs: forced },
     totals: unspent(built.totals, spawn),
+    // The weapon hit has the stance's multipliers in it already.
+    stance: undefined,
     composition: {
       moddedBase: { base, value: base, totals: [] },
       types: new Map([[type, { ratio: 1, quantized: 1, damage: base, effects: [] }]]),
