@@ -1,3 +1,6 @@
+import { assertNever } from '@abacus/data/assert';
+
+import type { TimelineEvent } from './events';
 import type { Context, Fighting } from './fighting';
 import { deathOf } from './fighting';
 import type { FuseEnd } from './fuse';
@@ -59,4 +62,25 @@ export const onPulse = (context: Context, state: Fighting, { at, status }: Pulse
     state: { ...state, enemy, pulsing: started.pulsing },
     next: [...deathOf(enemy, at), ...next, ...started.next],
   };
+};
+
+type OverTime = ProcTick | PulseTick | FuseEnd;
+
+const TICKING: ReadonlySet<TimelineEvent['kind']> = new Set(['procTick', 'pulseTick', 'fuseEnd']);
+
+/** A tick, a pulse or a fuse that runs out: what DoTs do over time (BIBLE §8). */
+export const isTicking = (event: TimelineEvent): event is OverTime => TICKING.has(event.kind);
+
+/** What a tick, a pulse or a fuse that runs out does. */
+export const onTicking = (context: Context, state: Fighting, event: OverTime) => {
+  switch (event.kind) {
+    case 'procTick':
+      return onTick(context, state, event);
+    case 'pulseTick':
+      return onPulse(context, state, event);
+    case 'fuseEnd':
+      return onFuse(context, state, event);
+    default:
+      return assertNever(event);
+  }
 };

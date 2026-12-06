@@ -8,7 +8,8 @@ import { deathOf } from './fighting';
 import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
 import { fusesLit } from './fuse';
-import { onFuse, onPulse, onTick } from './onTicks';
+import { isTicking, onTicking } from './onTicks';
+import { armedNow, switched, switchingStart } from './onSwitches';
 import { pulsesStarted } from './pulse';
 import type { Handler } from './run';
 import { runUntil } from './run';
@@ -25,13 +26,14 @@ type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { at, weight } = event;
   const before = { ...state.enemy, at };
-  const beam = context.strikes[0]?.built.attack.beam;
+  const armed = armedNow(context, state, at);
+  const beam = armed.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
-  const now = strikesNow(swingNow(context, state), state.combo, at) ?? context.strikes;
+  const now = strikesNow(swingNow(armed, state), state.combo, at) ?? armed.strikes;
   const strikes = state.reloaded === true ? afterReload(now) : now;
   const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
   const { roller } = context.fight;
-  const melee = meleeAfter(context, state, { at, hits: pulled.hits, roller });
+  const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
@@ -53,7 +55,8 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
 };
 
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
-  const cycled = advance(context.cycle, { state: state.cycle, event }, context.fight.roller);
+  const { cycle } = armedNow(context, state, event.at);
+  const cycled = advance(cycle, { state: state.cycle, event }, context.fight.roller);
   const reloaded = event.kind === 'reloadStart' ? { reloaded: true as const } : {};
   return { state: { ...state, cycle: cycled.state, ...reloaded }, next: cycled.next };
 };
@@ -61,18 +64,15 @@ const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
 const handlerOf =
   (context: Context): Handler<Fighting> =>
   (state, event) => {
+    if (isTicking(event)) return onTicking(context, state, event);
     switch (event.kind) {
       case 'fire':
         return onFire(context, state, event);
-      case 'procTick':
-        return onTick(context, state, event);
-      case 'pulseTick':
-        return onPulse(context, state, event);
-      case 'fuseEnd':
-        return onFuse(context, state, event);
       case 'reloadStart':
       case 'reloadEnd':
         return onCycle(context, state, event);
+      case 'kill':
+        return { state, next: [] };
       case 'enemyDeath':
         return { state: { ...state, diedAt: event.at }, next: [], isOver: true };
       default:
@@ -99,12 +99,20 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const { cycle, ...turn } = firstTurn(setup, combo);
   const start = loaded(cycle, 0, setup.fight.roller);
   const melee = { ...(combo === undefined ? {} : { combo }), ...turn };
+  const switching = switchingStart(setup);
+  const context = { ...setup, hits, ticks };
   const end = runUntil(
     {
-      state: { enemy: setup.enemy, cycle: start.state, pulsing: new Set<string>(), ...melee },
-      events: start.next,
+      state: {
+        enemy: setup.enemy,
+        cycle: start.state,
+        pulsing: new Set<string>(),
+        ...melee,
+        ...switching.state,
+      },
+      events: [...start.next, ...switching.next],
     },
-    handlerOf({ ...setup, hits, ticks }),
+    switched(context, handlerOf(context)),
     until,
   );
   return { hits, ticks, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };

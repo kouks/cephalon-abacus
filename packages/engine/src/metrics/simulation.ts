@@ -3,30 +3,19 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Assumptions } from '@/assumptions';
-import { buildAttack } from '@/build/buildAttack';
-import type { Loadout } from '@/build/loadout';
 import { makeLoadout } from '@/build/loadout';
-import type { Defence } from '@/resolve/defence';
-import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
 import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
 import { seededDraws, seedsFrom } from '@/resolve/seeded';
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
-import { cycleOf } from '@/timeline/cycle';
-import { stateOf } from '@/timeline/enemyState';
 import type { Fought } from '@/timeline/fight';
 import { fightUntil } from '@/timeline/fight';
-import { GATE_WINDOW } from '@/timeline/gate';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
-import { comboSetupOf } from '@/timeline/combo';
-import { rotationSetupOf } from '@/timeline/rotation';
-import { strikesOf } from '@/timeline/strikes';
 
 import type { BuildMetrics } from './buildMetrics';
 import { buildMetrics } from './buildMetrics';
-import { enemyOf } from './enemyOf';
-import { enemyCaps, startingOf } from './enemyStatuses';
+import { setupOf } from './fightSetup';
 import type { Run, Spread } from './spread';
 import { spreadOf } from './spread';
 
@@ -47,41 +36,6 @@ export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'wa
   readonly ticks: readonly TickTrace[];
   /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
   readonly spread?: Spread;
-};
-
-/** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
-const windowOf = ({ gated }: Defence) =>
-  gated === true ? { gate: { until: GATE_WINDOW, share: 1 } } : {};
-
-type Setting = { readonly loadout: Loadout; readonly attackId: string; readonly roller: Roller };
-
-const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setting) => {
-  const { library, weapon } = loadout;
-  const attack = must(
-    weapon.attacks.find(({ id }) => id === attackId),
-    'The metrics name one of its attacks',
-  );
-  const { target, defence, stats } = enemyOf(scenario.enemy, library);
-  const fight = {
-    target,
-    defence: { ...defence, gated: false },
-    most: fullOf(stats),
-    library,
-    enemy: enemyCaps(scenario, library),
-    roller,
-  };
-  const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
-  const aimed = { target, aim: scenario.aim, distance: scenario.distance };
-  const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
-  const rotation = rotationSetupOf(scenario.build.heavyAt, { loadout, swing: attack, aimed });
-  return {
-    cycle: cycleOf(weapon, buildAttack(loadout, attack)),
-    strikes: strikesOf(loadout, attack, aimed),
-    ...(combo === undefined ? {} : { combo }),
-    ...(rotation === undefined ? {} : { rotation }),
-    fight,
-    enemy: { ...fresh, ...startingOf(scenario, library, fresh) },
-  };
 };
 
 type Body = Omit<Simulation, 'attackId' | 'layer' | 'enemy' | 'warnings' | 'spread'>;

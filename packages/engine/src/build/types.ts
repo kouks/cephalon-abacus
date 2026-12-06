@@ -1,5 +1,5 @@
 import type { ConditionalState } from '@abacus/data/schema/conditionals';
-import type { Trigger } from '@abacus/data/schema/condition';
+import type { Condition, Trigger } from '@abacus/data/schema/condition';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
@@ -23,7 +23,12 @@ export type Conditional = {
   readonly maxStacks: number;
   /** The stacks it starts with. */
   readonly stacks: number;
+  /** How it earns and loses stacks in a fight. Absent: it stays as set. */
+  readonly stacking?: NonNullable<Condition['stacks']>;
 };
+
+/** A switch as a hit met it: the stacks it was at (BIBLE §13). */
+export type Switched = Pick<Conditional, 'source' | 'trigger' | 'stacks' | 'maxStacks'>;
 
 /** What the weapon does that the metrics don't count. */
 export type LeftOut =
