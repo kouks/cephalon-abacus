@@ -66,7 +66,7 @@ const beamSchema = object({
  * Nagantaka's Knockback (Impact). `within` is how near the target has to be: Arca Plasmor's reaches
  * 14 m.
  */
-const forcedProcSchema = object({
+export const forcedProcSchema = object({
   status: slugSchema,
   count: positive,
   within: positive.exactOptional(),

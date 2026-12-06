@@ -5,6 +5,7 @@ import type { Enemy } from '@/schema/enemy';
 import type { Faction } from '@/schema/faction';
 import type { Module } from '@/schema/module';
 import type { ScalingRule } from '@/schema/scaling';
+import type { Stance } from '@/schema/stance';
 import type { Status } from '@/schema/status';
 import type { Weapon } from '@/schema/weapon';
 
@@ -23,4 +24,5 @@ export type Library = Reference & {
   readonly weapons: ReadonlyMap<string, Weapon>;
   readonly modules: ReadonlyMap<string, Module>;
   readonly enemies: ReadonlyMap<string, Enemy>;
+  readonly stances: ReadonlyMap<string, Stance>;
 };

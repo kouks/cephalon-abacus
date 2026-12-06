@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+
+import type { Stance, StanceHit } from '#data/schema/stance.ts';
+
+import { loadRealLibrary } from './loadRealLibrary.ts';
+
+const library = loadRealLibrary();
+
+const describeHit = (hit: StanceHit) =>
+  [
+    `${hit.count === 1 ? '' : `${hit.count}x `}${Math.round(hit.multiplier * 100)}%`,
+    ...Object.entries(hit.physical ?? {}).map(([type, times]) => `${type} x${times}`),
+    ...(hit.statusMultiplier === undefined ? [] : [`status x${hit.statusMultiplier}`]),
+    ...(hit.forcedProcs ?? []).map(({ status }) => `+${status}`),
+    ...(hit.kind === undefined ? [] : [hit.kind]),
+  ].join(' ');
+
+const describeCombo = ({ input, name, duration, swings }: Stance['combos'][number]) =>
+  [
+    `${input}${name === undefined ? '' : ` ${name}`} ${duration === undefined ? '?' : `${duration} s`}`,
+    ...swings.map(({ hits }) => hits.map(describeHit).join(', ')),
+  ].join(' | ');
+
+const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
+  `${name}: ${weaponClass}`,
+  ...combos.map(describeCombo),
+];
+
+describe('the seed stances', () => {
+  it('have the hits of the wiki’s Module:Stances/data', () => {
+    expect([...library.stances.values()].map(describeStance)).toMatchInlineSnapshot(`
+      [
+        [
+          "Heavy Blade (no stance): heavy-blade",
+          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% slam",
+          "forward Crowd Fall 2.25 s | 300% | 400% | 500% slam",
+          "block Crowd Fall 2.25 s | 300% | 400% | 500% slam",
+          "forward-block Crowd Fall 2.25 s | 300% | 400% | 500% slam",
+        ],
+        [
+          "Nikana (no stance): nikana",
+          "neutral ? | 100% | 200%",
+          "forward ? | 100% | 200%",
+          "block ? | 100% | 200%",
+          "forward-block ? | 100% | 200%",
+        ],
+        [
+          "Polearm (no stance): polearm",
+          "neutral ? | 100% | 100% | 2x 100%",
+          "forward ? | 100% | 100% | 2x 100%",
+          "block ? | 100% | 100% | 2x 100%",
+          "forward-block ? | 100% | 100% | 2x 100%",
+        ],
+        [
+          "Dagger (no stance): dagger",
+          "neutral ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
+          "forward ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
+          "forward-block ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
+        ],
+        [
+          "Glaive (no stance): glaive",
+          "neutral Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
+          "forward Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
+          "block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
+          "forward-block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
+        ],
+        [
+          "Cleaving Whirlwind: heavy-blade",
+          "neutral Crowd Fall 2.25 s | 300% | 400% | 500%, 100% slam",
+          "forward Broken Bull 5.7 s | 2x 100% spin | 2x 100% spin | 100% spin, 200% spin | 2x 200% spin | 200% spin, 200% +knockback spin | 0%",
+          "block Drifting Stampede 1.9 s | 400% slash x1.25, 100% slam | 500% slash x1.25",
+          "forward-block Sundered Tusk 2.7 s | 500% slash x1.25 +knockback, 100% slam | 300% slash x1.25, 100% slash x1.25, 100% slam, 200% slash x1.25, 100% slam, 400% slash x1.25, 100% +knockback slam",
+        ],
+        [
+          "Blind Justice: nikana",
+          "neutral Guiding Light 2.6 s | 300% slash x2 +knockback | 200% slash x2 | 2x 200% | 2x 200% | 200% +bleed, 400%",
+          "forward Zatōs Creed 3.05 s | 100% | 100% spin, 200% spin | 100% spin, 200% spin, 300% status x2 | 300%",
+          "block Destined Path 1.7 s | 100%, 200% | 100%, 200%, 200% +knockback +bleed | 400% slash x2",
+          "forward-block Heeding Call 2.45 s | 5x 100% | 300% slash x2 +knockback | 200%, 400%, 100% slam",
+        ],
+        [
+          "Bleeding Willow: polearm",
+          "neutral Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
+          "forward Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
+          "block Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
+          "forward-block Drifting Steel 3.5 s | 100% +knockback, 300% +knockback | 200% slash x1.5 | 200%, 2x 100% | 200% +bleed spin, 400% thrust",
+        ],
+      ]
+    `);
+  });
+});

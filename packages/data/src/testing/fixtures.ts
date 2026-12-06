@@ -66,6 +66,27 @@ export const scenario = {
   mode: 'expected',
 };
 
+/** A heavy blade's stance: one combo of two swings, the second with two hits. */
+export const stance = {
+  ...item('test-stance'),
+  class: 'heavy-blade',
+  combos: [
+    {
+      input: 'neutral',
+      duration: 2,
+      swings: [
+        { hits: [{ multiplier: 3, count: 1, physical: { slash: 1.25 } }] },
+        {
+          hits: [
+            { multiplier: 4, count: 1, forcedProcs: [{ status: 'test-status', count: 1 }] },
+            { multiplier: 1, count: 2, kind: 'slam' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /** A library file around some items. */
 export const libraryFile = (path: string, ...items: readonly unknown[]) => ({
   path,

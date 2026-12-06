@@ -17,8 +17,15 @@ export const REFERENCE_FILES = [
 export const WEAPON_FOLDERS = ['weapons'];
 export const MODULE_FOLDERS = ['mods', 'arcanes', 'buffs'];
 export const ENEMY_FOLDERS = ['enemies'];
+export const STANCE_FOLDERS = ['stances'];
 
-const PLACES = [...REFERENCE_FILES, ...WEAPON_FOLDERS, ...MODULE_FOLDERS, ...ENEMY_FOLDERS];
+const PLACES = [
+  ...REFERENCE_FILES,
+  ...WEAPON_FOLDERS,
+  ...MODULE_FOLDERS,
+  ...ENEMY_FOLDERS,
+  ...STANCE_FOLDERS,
+];
 
 /** A file's folder, or its name when it is at the top. */
 const placeOf = ({ path }: LibraryFile) => path.split('/')[0] ?? '';
