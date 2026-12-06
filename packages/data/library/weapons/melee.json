@@ -426,10 +426,10 @@
           "id": "heavy",
           "name": "Heavy Attack",
           "damage": {
-            "heat": 124,
-            "impact": 28,
-            "puncture": 152,
-            "slash": 112
+            "heat": 155,
+            "impact": 35,
+            "puncture": 190,
+            "slash": 140
           },
           "trigger": "charge",
           "chargeTime": 0.4,
@@ -451,6 +451,26 @@
               "count": 1
             }
           ],
+          "linkedAttacks": ["heavy-second-hit"],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "heavy-second-hit",
+          "name": "Heavy Attack Second Hit",
+          "damage": {
+            "heat": 155,
+            "impact": 35,
+            "puncture": 190,
+            "slash": 140
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 1.6,
+          "statusChance": 0.14,
+          "fireRate": 0.75,
+          "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {

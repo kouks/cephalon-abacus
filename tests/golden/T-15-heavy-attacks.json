@@ -29,7 +29,7 @@
       "words": "Gram Prime, no mods, heavy attack, vazarin, ember. | 3x combo - 7425 white, 19321 yellow, consistent. | 4x combo - 9900 white, 25762 yellow, consistent. | 24809 yellow, 3x with madurai is also consistent. | Heat Dagger, no mods, normal attack, vazarin, ember. | 348 white, 557 yellow | Heat Dagger heavy attack, was indeed hitting the head. the runner leans forward after the first attack so you hit the head. | both hits are 691 with vazarin."
     }
   ],
-  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, an Infested Runner at level 200, which has no armor or shields, each weapon at rank 30 with no mods and no stance, at the middle of the body, recorded, and no numbers predicted. Done as Ember with no companion, abilities or shards, and with Madurai's Phoenix Talons but where a case says without Madurai (on Vazarin, whose passives add no damage), the counter's count unread there but its multiplier, which isn't in the library yet (ABA-91). The wiki's Focus/Madurai page has it add 30% of the whole base damage, spread over the physical types by their weights among them, after physical mods: on Gram Prime and Nikana Prime, which have physical damage alone, that is +30% on each physical type, which the fixture's module is. It counts before quantization: Gram Prime's 1x 3,178 is 1,800 × (8 + 2 + 31 × 1.5)/32 of its Impact, Puncture and Slash, the Runner taking 1.5x Slash. Bleeds keep the base, not the types, so Talons leaves them alone: Nikana Prime's 832 is 0.35 × (990 × 2.399 + 1). The heavy attack is × the combo multiplier it is at, 1x below 20 hits, its crit with it, and its Bleed's seed keeps it: 693 at 2x. Left out: Gram Prime's 3x yellow with Talons, 24,809 every time it was read, where 24,810.3 is computed: 3,178.125 × 3 × 2.6022. Without Madurai its 3x and 4x yellows match the quantized crit multiplier to the digit, as Nikana Prime's two yellows do with Talons, so the 1.3 comes with Talons on Gram Prime's crits, and waits for its yellows with Madurai at other multipliers (ABA-91); Nikana Prime's 3,325 at 2x, one number a tick for the two Bleeds of one heavy attack, which one +1 for both fits (3,325.4) and one each doesn't (3,325.8), until a test of its own; and the Heat Dagger, whose heavy attack is two hits of 250% (the wiki's Melee page, ABA-90): 691 each on the body without Madurai, 3x that where the second meets the Runner's head, as the Runner leans forward after the first. Its normal attack's 348 (557 yellow) without Madurai and 419 with it are 26% and 22% above the wiki's base damage, of which a heavy hit is 250% to the digit, which the hit multipliers of the default combo without a stance may explain (the Melee page's note on wall attacks, ABA-36). Part 4: Reflex Coil at rank 5, 60% Heavy Attack Efficiency, kept 29 of 47, 23 of 37 and 46 of 76: a whole count, rounded up (heavyKeepsWholeCount). A fixture doesn't read the counter, so build/combo.test.ts has these.",
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, an Infested Runner at level 200, which has no armor or shields, each weapon at rank 30 with no mods and no stance, at the middle of the body, recorded, and no numbers predicted. Done as Ember with no companion, abilities or shards, and with Madurai's Phoenix Talons but where a case says without Madurai (on Vazarin, whose passives add no damage), the counter's count unread there but its multiplier, which isn't in the library yet (ABA-91). The wiki's Focus/Madurai page has it add 30% of the whole base damage, spread over the physical types by their weights among them, after physical mods: on Gram Prime and Nikana Prime, which have physical damage alone, that is +30% on each physical type, which the fixture's module is. It counts before quantization: Gram Prime's 1x 3,178 is 1,800 × (8 + 2 + 31 × 1.5)/32 of its Impact, Puncture and Slash, the Runner taking 1.5x Slash. Bleeds keep the base, not the types, so Talons leaves them alone: Nikana Prime's 832 is 0.35 × (990 × 2.399 + 1). The heavy attack is × the combo multiplier it is at, 1x below 20 hits, its crit with it, and its Bleed's seed keeps it: 693 at 2x. Left out: Gram Prime's 3x yellow with Talons, 24,809 every time it was read, where 24,810.3 is computed: 3,178.125 × 3 × 2.6022. Without Madurai its 3x and 4x yellows match the quantized crit multiplier to the digit, as Nikana Prime's two yellows do with Talons, so the 1.3 comes with Talons on Gram Prime's crits, and waits for its yellows with Madurai at other multipliers (ABA-91); and Nikana Prime's 3,325 at 2x, one number a tick for the two Bleeds of one heavy attack, which one +1 for both fits (3,325.4) and one each doesn't (3,325.8), until a test of its own. The Heat Dagger's heavy attack is two hits of 250% (the wiki's Melee page, ABA-90): 691 each on the body without Madurai, and 2,072 where the second meets the Runner's head, as the Runner leans forward after the first; with Madurai, 861 and 2,584, which wait for Phoenix Talons on a weapon with an element (ABA-91). Its normal attack's 348 (557 yellow) without Madurai and 419 with it are 26% and 22% above the wiki's base damage, of which a heavy hit is 250% to the digit, which the hit multipliers of the default combo without a stance may explain (the Melee page's note on wall attacks, ABA-36). Part 4: Reflex Coil at rank 5, 60% Heavy Attack Efficiency, kept 29 of 47, 23 of 37 and 46 of 76: a whole count, rounded up (heavyKeepsWholeCount). A fixture doesn't read the counter, so build/combo.test.ts has these.",
   "modules": [
     {
       "id": "phoenix-talons-on-physical-alone",
@@ -373,6 +373,107 @@
             "count": 6
           }
         ]
+      }
+    },
+    {
+      "name": "Heat Dagger, at 1x, without Madurai: the first hit",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 691
+        }
+      }
+    },
+    {
+      "name": "Heat Dagger, at 1x, without Madurai: the second hit",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 691
+        },
+        "hitsOf": "heavy-second-hit"
+      }
+    },
+    {
+      "name": "Heat Dagger, at 1x, without Madurai: the second hit, on the head",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2072
+        },
+        "hitsOf": "heavy-second-hit"
       }
     }
   ]

@@ -92,7 +92,8 @@ describe('the seed weapons', () => {
         "Orthos Prime, Slam Attack: semi | 468 (blast 468) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Orthos Prime, Heavy Slam Attack: semi | 702 (blast 702) | crit 24% 2.2x | status 10% | 1.17/s | -",
         "Heat Dagger, Normal Attack: semi | 208 (heat 62, impact 14, puncture 76, slash 56) | crit 14% 1.6x | status 14% | 0.75/s | -",
-        "Heat Dagger, Heavy Attack: charge | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
+        "Heat Dagger, Heavy Attack: charge | 520 (heat 155, impact 35, puncture 190, slash 140) | crit 14% 1.6x | status 14% | 0.75/s | -",
+        "Heat Dagger, Heavy Attack Second Hit: semi | 520 (heat 155, impact 35, puncture 190, slash 140) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Slide Attack: semi | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Slam Attack: semi | 416 (heat 416) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Heat Dagger, Heavy Slam Attack: semi | 624 (heat 624) | crit 14% 1.6x | status 10% | 0.75/s | -",
@@ -147,7 +148,8 @@ describe('the seed weapons', () => {
         "Orthos Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,losRequired:false},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Orthos Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
         "Heat Dagger, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
-        "Heat Dagger, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.4,afterCharge:fireDelay,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],flags:[canHeadshot,canCrit,heavy]}",
+        "Heat Dagger, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.4,afterCharge:fireDelay,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],linkedAttacks:[heavy-second-hit],flags:[canHeadshot,canCrit,heavy]}",
+        "Heat Dagger, Heavy Attack Second Hit: hitscan {ammoCost:0,flags:[canHeadshot,canCrit,heavy]}",
         "Heat Dagger, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
         "Heat Dagger, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Heat Dagger, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false},flags:[isAoE,canCrit,heavy]}",
@@ -215,10 +217,12 @@ describe('the seed weapons', () => {
     const heavyOf = (attacks: (typeof weapons)[number]['attacks']) => {
       const heavy = attacks.find(({ id }) => id === 'heavy');
       const slide = attacks.find(({ id }) => id === 'slide');
+      const hitsOf = ({ linkedAttacks = [] }: NonNullable<typeof heavy>) =>
+        attacks.filter(({ id }) => linkedAttacks.includes(id));
       const heavyText =
         heavy === undefined
           ? 'no heavy'
-          : `heavy ${totalOf(heavy)} after ${heavy.chargeTime ?? 0} s`;
+          : `heavy ${[heavy, ...hitsOf(heavy)].map(totalOf).join(' + ')} after ${heavy.chargeTime ?? 0} s`;
       return `${heavyText}, slide ${slide === undefined ? 'none' : totalOf(slide)}`;
     };
     const melee = weapons.flatMap(({ name, melee, attacks, scalesWithAbilityStrength }) =>
@@ -238,7 +242,7 @@ describe('the seed weapons', () => {
         "Gram Prime | range 2.9 m, combo 5 s, follow-through 0.6 | heavy 1800 after 1.1 s, slide 600 | stance heavy-blade",
         "Nikana Prime | range 2.5 m, combo 5 s, follow-through 0.7 | heavy 990 after 0.5 s, slide 396 | stance nikana",
         "Orthos Prime | range 3 m, combo 5 s, follow-through 0.6 | heavy 1404 after 0.9 s, slide 468 | stance polearm",
-        "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 416 after 0.4 s, slide 416 | stance dagger",
+        "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 520 + 520 after 0.4 s, slide 416 | stance dagger",
         "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | no heavy, slide 328 | stance glaive",
         "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-weapon, scales with ability strength",
       ]

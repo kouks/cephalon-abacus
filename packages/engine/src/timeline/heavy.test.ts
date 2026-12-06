@@ -104,6 +104,23 @@ describe('a glaive’s throw and its recall explosion, its heavy attack (the wik
   });
 });
 
+describe('a heavy attack of several hits (the wiki’s Melee page, ABA-90)', () => {
+  it('deals each of a dagger’s two hits × the multiplier, and spends the counter once: 80 at 50% keeps 40', () => {
+    const first = attackOf('heavy', { fireRate: 5, linkedAttacks: ['second'], flags: ['heavy'] });
+    const second = attackOf('second', { flags: ['heavy'] });
+    const { trace } = simulateBuild({
+      attacks: [first, second],
+      weaponChange: { melee: MELEE },
+      modules: modulesOf({ every: 0.2, duration: 0.35, efficiency: 0.5 }),
+      build: { combo: 80 },
+      scenario: { duration: 0.35 },
+    });
+    const comboOf = ({ factors }: (typeof trace)[number]) =>
+      factors.find(({ name }) => name === 'combo')?.value;
+    expect(trace.map(comboOf)).toEqual([5, 5, 3, 3]);
+  });
+});
+
 describe('the initial combo after a heavy attack (the wiki’s Melee Combo)', () => {
   it('without heavy attack efficiency, it takes 3 seconds to rebuild a 7x combo', () => {
     expect(heaviesOf({ every: 3, duration: 3.5, initial: 120 })).toEqual([7, 7]);

@@ -45,7 +45,7 @@ describe('every seed weapon, in a fight over time', () => {
         "Orthos Prime, Slam Attack: 3.419 s, 2140 direct, 39 DoT",
         "Orthos Prime, Heavy Slam Attack: 2.564 s, 2568 direct, 39 DoT",
         "Heat Dagger, Normal Attack: 12.000 s, 1742 direct, 321 DoT",
-        "Heat Dagger, Heavy Attack: 5.600 s, 1372 direct, 1555 DoT",
+        "Heat Dagger, Heavy Attack: 3.867 s, 2584 direct, 938 DoT",
         "Heat Dagger, Slide Attack: 6.667 s, 2069 direct, 234 DoT",
         "Heat Dagger, Slam Attack: 6.667 s, 1965 direct, 315 DoT",
         "Heat Dagger, Heavy Slam Attack: 4.000 s, 1947 direct, 147 DoT",
