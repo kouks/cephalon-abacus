@@ -5,16 +5,15 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
-import { aggregate } from '@/build/aggregate';
 import { combineElements } from '@/build/elements/combineElements';
 import type { FinalElement } from '@/build/elements/types';
 import type { ModdedStat } from '@/build/stats/moddedStat';
-import { totalIn } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
 import type { Contribution } from '@/build/types';
 
 import { baseDamage, progenitorOf } from './baseDamage';
 import { elementSources } from './elementSources';
+import { modBase } from './modBase';
 import { physicalShares } from './physicalShares';
 import { quantize } from './quantize';
 
@@ -64,11 +63,6 @@ const elementalType = ({ element, ratio, parts }: FinalElement) => {
   return { type: element, ratio, effects: sources.flatMap((source) => source.contribution ?? []) };
 };
 
-const modBase = (base: number, totals: BucketTotals): ModdedStat => {
-  const bonus = totalIn(totals, 'damage.base');
-  return { base, value: Math.max(aggregate(bonus, base), 0), totals: [bonus] };
-};
-
 /** The status each type procs. A type that procs none is out of the pool, as an immune one is. */
 const statusesOf = (types: ByType<TypeDamage>, { damageTypes }: Library): ByType<string> =>
   new Map(
@@ -96,7 +90,7 @@ const weigh = (
 /** Base damage, its physical and elemental bonuses, quantized, times damage bonuses (BIBLE §6). */
 export const composeDamage = (weapon: Weapon, attack: Attack, context: Context): Composition => {
   const base = baseDamage(attack, progenitorOf(weapon, context.build));
-  const moddedBase = modBase(base.total, context.totals);
+  const moddedBase = modBase(base.total, context.totals, attack);
   const physical = physicalShares(base, context);
   const { explanation: elements } = combineElements(
     elementSources(weapon, base, context),
@@ -116,8 +110,12 @@ export const composeDamage = (weapon: Weapon, attack: Attack, context: Context):
 };
 
 /** The composition with its modded base from these totals: what status types on the target add (BIBLE §5). */
-export const rebased = (composition: Composition, totals: BucketTotals): Composition => {
-  const moddedBase = modBase(composition.moddedBase.base, totals);
+export const rebased = (
+  composition: Composition,
+  totals: BucketTotals,
+  attack: Attack,
+): Composition => {
+  const moddedBase = modBase(composition.moddedBase.base, totals, attack);
   const types = new Map(
     [...composition.types].map(([type, entry]) => [
       type,

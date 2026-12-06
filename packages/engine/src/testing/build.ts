@@ -69,14 +69,10 @@ export const GALVANIZED_SCOPE = mod('galvanized-scope', [
   add('crit.chance', 0.4, when('onWeakPointKill', 5)),
 ]);
 
-/** +80% status chance; on kill +40% damage per status type, up to 2 stacks, direct hits only. */
+/** +80% status chance; on kill +40% damage per status type, up to 2 stacks, never on AoE. */
 export const GALVANIZED_APTITUDE = mod('galvanized-aptitude', [
   add('status.chance', 0.8),
-  add(
-    'damage.base',
-    { value: 0.4, times: ['stack', 'statusType'] },
-    { scope: ['direct'], ...when('onKill', 2) },
-  ),
+  add('damage.conditionOverload', { value: 0.4, times: ['statusType'] }, when('onKill', 2)),
 ]);
 
 export const PRIMARY_ACUITY = mod('primary-acuity', [add('crit.chanceWeakPoint', 3.5)], {

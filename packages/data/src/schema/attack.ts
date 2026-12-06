@@ -91,6 +91,14 @@ const optionalShape = {
   forcedProcs: list(forcedProcSchema).exactOptional(),
   /** Attacks of the same weapon that this one sets off, by id. */
   linkedAttacks: list(slugSchema).exactOptional(),
+  /**
+   * How Condition Overload's bonuses join the base damage mods (the wiki's Condition Overload
+   * (Mechanic) page): times them, or a share of them, as a charged bow's are of its uncharged base.
+   * Absent: added to them, in full.
+   */
+  gunCOMode: z
+    .union([z.literal('multiplicative'), object({ partial: positive.max(1) })])
+    .exactOptional(),
   flags: list(flagSchema).exactOptional(),
 };
 

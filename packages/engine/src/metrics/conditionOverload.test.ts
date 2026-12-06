@@ -5,11 +5,7 @@ import { attackOf, BLAST, measureBuild, simulateBuild } from '@/testing/metrics'
 
 /** Condition Overload at its most: +80% base damage per status type on the target, not on AoE. */
 const CONDITION_OVERLOAD = mod('condition-overload', [
-  add(
-    'damage.base',
-    { value: 0.8, times: ['statusType'] },
-    { scope: ['direct', 'proc', 'extraHit'] },
-  ),
+  add('damage.conditionOverload', { value: 0.8, times: ['statusType'] }),
 ]);
 const PRESSURE_POINT = mod('pressure-point', [add('damage.base', 1.2)]);
 

@@ -154,7 +154,10 @@ describe('scaled values', () => {
     variables: { ...NO_VARIABLES, statusType },
   });
   const damage = (statusType: number, selection = DIRECT) =>
-    value(totals([GALVANIZED_APTITUDE], { moment: moment(statusType), selection }), 'damage.base');
+    value(
+      totals([GALVANIZED_APTITUDE], { moment: moment(statusType), selection }),
+      'damage.conditionOverload',
+    );
 
   it('multiply by each variable: 40% x 2 stacks x 3 status types', () => {
     expect(damage(3)).toBeCloseTo(1 + 0.4 * 2 * 3, 12);

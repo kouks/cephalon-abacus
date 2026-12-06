@@ -92,13 +92,12 @@
       },
       "effects": [
         {
-          "bucket": "damage.base",
+          "bucket": "damage.conditionOverload",
           "op": "STACKING_MULTIPLY",
           "value": {
             "value": 0.8,
             "times": ["statusType"]
-          },
-          "scope": ["direct", "proc", "extraHit"]
+          }
         }
       ]
     }
