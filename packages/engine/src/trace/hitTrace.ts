@@ -75,7 +75,10 @@ export type HitTrace = {
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */
 export type DotTrace = {
   readonly status: string;
-  /** How much of a proc it is: a share in expected value. */
+  /**
+   * How much of a proc it is: a share in expected value. With hitProcsTickAsOne, the one stack all
+   * the hit's procs of a status that ticks alone make (ABA-95).
+   */
   readonly count: number;
   readonly tier: number;
   /** How likely the hit is to be of the tier. */

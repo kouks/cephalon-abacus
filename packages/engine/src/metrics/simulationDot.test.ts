@@ -69,6 +69,18 @@ describe('the ticks of a fight over time (BIBLE §8, §9)', () => {
     },
   );
 
+  it('tick a hit’s two bleeds as one stack with hitProcsTickAsOne, as the closed form does', () => {
+    const twice = slashing({
+      ...ONCE,
+      statusChance: 0,
+      forcedProcs: [{ status: 'bleed', count: 2 }],
+    });
+    const setup = { attacks: [twice], assumptions: { hitProcsTickAsOne: true } };
+    const fight = simulateBuild({ ...setup, scenario: { duration: 7 } });
+    expect(fight.dot).toBeCloseTo(measureBuild(setup).dot.perShot, 9);
+    expect(fight.dot).toBeCloseTo(6 * Math.fround(81 * Math.fround(0.35)), 4);
+  });
+
   it('deal the closed form’s sustained DoT DPS once ticks keep up: a cycle of 7 s from 7 s', () => {
     const setup = { attacks: [slashing({ fireRate: 9 })] };
     const { series } = simulateBuild({ ...setup, scenario: { duration: 14.05 } });
