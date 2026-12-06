@@ -10,25 +10,27 @@ const effects = [...library.statuses.values()].flatMap(({ id, effects = [] }) =>
 );
 
 describe('statuses.json', () => {
-  it('has every status a damage type procs, and Microwave, which no type procs', () => {
+  it('has every status a damage type procs, and those only attacks force', () => {
     const procs = [...library.damageTypes.values()].flatMap(({ proc }) =>
       proc === undefined ? [] : [proc],
     );
     const others = [...library.statuses.keys()].filter((id) => !procs.includes(id));
     expect(procs.every((proc) => library.statuses.has(proc))).toBe(true);
-    expect(others).toEqual(['microwave']);
+    expect(others).toEqual(['microwave', 'lifted', 'knockdown', 'ragdoll']);
   });
 
   /** Checked against the wiki's status pages for Update 44 (BIBLE §8). */
   it('has the wiki’s stacks and durations', () => {
-    const table = [...library.statuses.values()].map(({ id, duration, stacking, confidence }) =>
-      [
+    const table = [...library.statuses.values()].map((status) => {
+      const { id, duration, perComboTier, stacking, confidence } = status;
+      const grows = perComboTier === undefined ? '' : ` + ${perComboTier} s a combo tier`;
+      return [
         id,
-        duration === undefined ? 'until it dies' : `${duration} s`,
+        duration === undefined ? 'until it dies' : `${duration} s${grows}`,
         stacking.kind === 'capped' ? `most ${stacking.most}` : stacking.kind,
         confidence,
-      ].join(' | '),
-    );
+      ].join(' | ');
+    });
     expect(table).toMatchInlineSnapshot(`
       [
         "knockback | 6 s | most 5 | W",
@@ -47,6 +49,9 @@ describe('statuses.json', () => {
         "bullet-attractor | 3 s | independent | C",
         "status-vulnerability | 8 s | most 10 | W",
         "microwave | until it dies | independent | C",
+        "lifted | 1 s + 1 s a combo tier | most 1 | W?",
+        "knockdown | 3 s | most 1 | C",
+        "ragdoll | 3 s | most 1 | C",
       ]
     `);
   });

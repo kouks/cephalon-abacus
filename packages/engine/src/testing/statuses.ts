@@ -123,4 +123,5 @@ export const STATUS_ITEMS = [
     effects: [effect('enemy.status', 'STACKING_MULTIPLY', [0.1, 0.1])],
   }),
   status('microwave', { stacking: INDEPENDENT }),
+  status('lifted', { duration: 1, perComboTier: 1, stacking: capped(1) }),
 ];

@@ -111,6 +111,11 @@ export const statusSchema = object({
   ...itemShape,
   /** How long a stack lasts, in seconds, before status duration bonuses. Absent: until it dies. */
   duration: positive.exactOptional(),
+  /**
+   * Seconds a stack lasts more for each combo tier of the hit that inflicted it, as Lifted's 1 (the
+   * wiki's Lifted page). A status with it isn't extended by status duration (the wiki's Melee page).
+   */
+  perComboTier: positive.exactOptional(),
   stacking: stackingSchema,
   /** The most stacks an enemy takes while it has Overguard left: Cold's 4. */
   overguardMost: positiveInt.exactOptional(),
