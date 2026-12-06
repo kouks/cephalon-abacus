@@ -19,6 +19,20 @@
       "confidence": "W"
     },
     {
+      "id": "damage.conditionOverload",
+      "name": "Condition Overload bonuses",
+      "source": "https://wiki.warframe.com/w/Condition_Overload_(Mechanic)",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1,
+        "proc": 1,
+        "extraHit": 1
+      },
+      "stage": "composition",
+      "confidence": "W?"
+    },
+    {
       "id": "damage.ips",
       "name": "Physical damage",
       "source": "https://wiki.warframe.com/w/Damage/Calculation",

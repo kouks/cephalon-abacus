@@ -22,6 +22,7 @@ export const buckets = libraryFile(
   stat('headshot.damage', { scope: { direct: 1 }, bodyPart: 'head' }),
   members('damage.ips', 'impact', 'puncture', 'slash'),
   { ...bucket, id: 'damage.ipsFromBase', scope: { direct: 1, aoe: 1 } },
+  { ...bucket, id: 'damage.conditionOverload', scope: { direct: 1, proc: 1, extraHit: 1 } },
   { ...members('damage.element', ...ELEMENTS), scope: { direct: 1, proc: 1, aoe: 1 } },
   members('damage.elementNoCombine', ...ELEMENTS),
   stat('multishot', { scope: { direct: 1, aoe: 1 } }),

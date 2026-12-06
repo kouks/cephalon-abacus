@@ -255,6 +255,54 @@
       ]
     },
     {
+      "id": "galvanized-shot",
+      "name": "Galvanized Shot",
+      "source": "https://wiki.warframe.com/w/Galvanized_Shot",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 10,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "sure-shot",
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.8
+        },
+        {
+          "bucket": "damage.conditionOverload",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.4,
+            "times": ["statusType"]
+          },
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": {
+              "max": 3,
+              "perTrigger": 1,
+              "decay": "one",
+              "duration": 14
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "perpetual-agony",
       "name": "Perpetual Agony",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponProcTimeMod",

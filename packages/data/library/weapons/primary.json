@@ -380,7 +380,10 @@
           "punchThrough": 2,
           "projectileSpeed": 85,
           "flags": ["canHeadshot", "canCrit"],
-          "afterCharge": "reload"
+          "afterCharge": "reload",
+          "gunCOMode": {
+            "partial": 0.5
+          }
         }
       ]
     },

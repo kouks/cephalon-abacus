@@ -13,5 +13,10 @@ export const withStatusTypes = (built: BuiltAttack, count: number): BuiltAttack 
   if (count === 0) return { ...built, statusTypes: 0 };
   const added = perStatusType.map((each) => ({ ...each, value: each.value * count }));
   const totals = withContributions(built.totals, added);
-  return { ...built, totals, composition: rebased(built.composition, totals), statusTypes: count };
+  return {
+    ...built,
+    totals,
+    composition: rebased(built.composition, totals, built.attack),
+    statusTypes: count,
+  };
 };
