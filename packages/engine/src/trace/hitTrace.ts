@@ -65,6 +65,11 @@ export type HitTrace = {
   readonly combo?: number;
   /** Each of the build's switches and the stacks it was at (BIBLE §13). Absent: the build has none. */
   readonly switches?: readonly Switched[];
+  /**
+   * How many status types the hit met, which Condition Overload counts (BIBLE §5): a sum of shares in
+   * expected value. Absent: nothing in the build counts them.
+   */
+  readonly statusTypes?: number;
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */

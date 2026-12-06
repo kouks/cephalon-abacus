@@ -14,6 +14,7 @@ import { dotRulesOf } from './dotRules';
 import type { Loadout } from './loadout';
 import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
+import { perStatusTypeOf } from './statusTypes';
 import { selectionOf } from './selectEffects';
 import { weighedFor } from './stanceHit';
 import type { AttackRates } from './stats/attackRates';
@@ -22,7 +23,7 @@ import type { AttackStats } from './stats/attackStats';
 import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
 import { contributionsTo, sumBuckets } from './totalBuckets';
-import type { Switched } from './types';
+import type { Contribution, Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -43,6 +44,10 @@ export type BuiltAttack = {
   readonly switches?: readonly Switched[];
   /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
   readonly stance?: StanceHit | undefined;
+  /** What each status type on the target adds to its buckets (BIBLE §5). Absent: nothing. */
+  readonly perStatusType?: readonly Contribution[];
+  /** How many status types the hit met, once it has met them. */
+  readonly statusTypes?: number;
   readonly assumptions: Assumptions;
 };
 
@@ -63,6 +68,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
   const stats = attackStats(weapon, attack, { totals, procTotals, assumptions });
   const switches = switchesAt(collected, moment.stacks);
+  const perStatusType = perStatusTypeOf(collected, library, { selection, moment });
   return {
     attack,
     totals,
@@ -79,6 +85,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...(switches.length === 0 ? {} : { switches }),
     ...(stance === undefined ? {} : { stance }),
+    ...(perStatusType.length === 0 ? {} : { perStatusType }),
     assumptions,
   };
 };

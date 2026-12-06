@@ -65,10 +65,10 @@ const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
-  readonly built: Pick<BuiltAttack, 'combo' | 'switches'>;
+  readonly built: Pick<BuiltAttack, 'combo' | 'switches' | 'statusTypes'>;
 };
 
-/** The layer the hit met, the armor on it after strips, a melee weapon's combo, and the switches. */
+/** The layer the hit met, its armor after strips, a melee weapon's combo, the switches and status types. */
 const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrace => ({
   t: 0,
   pellet: 0,
@@ -80,6 +80,7 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   ...(met === undefined ? {} : { armor: met.armor.value }),
   ...(built.combo === undefined ? {} : { combo: built.combo }),
   ...(built.switches === undefined ? {} : { switches: built.switches }),
+  ...(built.statusTypes === undefined ? {} : { statusTypes: built.statusTypes }),
 });
 
 /** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */

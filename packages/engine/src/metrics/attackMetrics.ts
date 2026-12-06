@@ -11,6 +11,7 @@ import type { ExpectedShot } from '@/resolve/expectedShot';
 import { expectedShot } from '@/resolve/expectedShot';
 import type { Defence } from '@/resolve/defence';
 import type { Taken } from '@/resolve/taken';
+import { withStatusTypes } from '@/resolve/statusTypes';
 import { withTaken } from '@/resolve/taken';
 import type { Target } from '@/resolve/target';
 import type { HitTrace } from '@/trace/hitTrace';
@@ -53,6 +54,8 @@ export type Fight = {
   readonly distance: number;
   /** What the statuses on the enemy do to the hits. Absent: nothing. */
   readonly taken?: readonly Taken[];
+  /** How many status types are on it, which Condition Overload counts (BIBLE §5). Absent: none. */
+  readonly statusTypes?: number;
   /** The DoT stacks on it that tick on a pulse, whose pulses each hit shows. Absent: none. */
   readonly dots?: readonly PulseStack[];
   /** The enemy at the moment its layers broke, if the scenario says some just did. */
@@ -85,10 +88,10 @@ export const tracesOf = ({ shots }: Pick<AttackMetrics, 'shots'>): readonly HitT
 export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): AttackMetrics => {
   const built = buildAttack(loadout, attack);
   const { stats, rates, composition } = built;
-  const { taken = [], breaking, ...at } = fight;
+  const { taken = [], statusTypes = 0, breaking, ...at } = fight;
   const shots = withLinked(attack, loadout.weapon).map((fired) => {
     const buildFor: Parameters<typeof expectedShot>[0]['buildFor'] = (bodyParts) =>
-      withTaken(buildAttack(loadout, fired, { bodyParts }), taken);
+      withStatusTypes(withTaken(buildAttack(loadout, fired, { bodyParts }), taken), statusTypes);
     return { attackId: fired.id, shot: expectedShot({ buildFor, ...at, reach: stats.range }) };
   });
   const perShot = shots.reduce((sum, { shot }) => sum + shot.total, 0);

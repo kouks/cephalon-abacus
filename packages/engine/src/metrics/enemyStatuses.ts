@@ -55,6 +55,17 @@ export const enemyStatuses = (
   return { stacks, taken: takenOfStacks(stacks, library), warnings };
 };
 
+/** How many status types the scenario puts on the enemy, with its statuses and its DoT stacks (BIBLE §5). */
+export const statusTypesOf = (
+  stacks: OnEnemy['stacks'],
+  { dots = [] }: Scenario['enemy'],
+  library: Library,
+): number => {
+  const presence = new Map(stacks.map(([status, count]) => [status, Math.min(count, 1)]));
+  for (const { status } of dots) if (library.statuses.has(status)) presence.set(status, 1);
+  return [...presence.values()].reduce((sum, share) => sum + share, 0);
+};
+
 /**
  * The statuses the scenario puts on the enemy, which stay all fight, at no more stacks than it takes
  * (BIBLE §8).
