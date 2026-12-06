@@ -9,13 +9,13 @@ import { aggregate } from '@/build/aggregate';
 import { combineElements } from '@/build/elements/combineElements';
 import type { FinalElement } from '@/build/elements/types';
 import type { ModdedStat } from '@/build/stats/moddedStat';
-import { memberTotal, totalIn } from '@/build/stats/moddedStat';
+import { totalIn } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
 import type { Contribution } from '@/build/types';
 
-import type { BaseDamage } from './baseDamage';
 import { baseDamage, progenitorOf } from './baseDamage';
 import { elementSources } from './elementSources';
+import { physicalShares } from './physicalShares';
 import { quantize } from './quantize';
 
 /** One damage type of a hit, as shares of total base damage and as damage. */
@@ -52,27 +52,6 @@ type Context = {
   readonly contributions: readonly Contribution[];
   readonly totals: BucketTotals;
   readonly assumptions: Assumptions;
-};
-
-/**
- * Physical bonuses scale what the attack has: +Slash does nothing for one without Slash. A type they
- * take below zero is gone.
- */
-const physicalShares = (
-  { total, parts }: BaseDamage,
-  { library, totals }: Context,
-): ByType<ModdedStat> => {
-  const shares = new Map<DamageType, number>();
-  for (const { type, amount } of parts) {
-    if (library.damageTypes.get(type)?.group !== 'physical') continue;
-    shares.set(type, (shares.get(type) ?? 0) + amount / total);
-  }
-  return new Map(
-    [...shares].map(([type, base]) => {
-      const bonus = memberTotal(totals, `damage.ips.${type}`);
-      return [type, { base, value: Math.max(aggregate(bonus, base), 0), totals: [bonus] }];
-    }),
-  );
 };
 
 const physicalTypes = (physical: ByType<ModdedStat>) =>

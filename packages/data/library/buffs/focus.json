@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Focus",
+  "items": [
+    {
+      "id": "phoenix-talons",
+      "name": "Phoenix Talons",
+      "source": "https://wiki.warframe.com/w/Focus/Madurai",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.16666666666666666, 0.3333333333333333, 0.6666666666666666, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "exalted"]
+      },
+      "effects": [{ "bucket": "damage.ipsFromBase", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    }
+  ]
+}

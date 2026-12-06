@@ -118,6 +118,7 @@ describe('buckets.json', () => {
       [
         "damage.base | STACKING_MULTIPLY | composition | direct 1, proc 1, extraHit 1, aoe 1 |  | ",
         "damage.ips | STACKING_MULTIPLY | composition | direct 1, aoe 1 | impact,puncture,slash | ",
+        "damage.ipsFromBase | STACKING_MULTIPLY | composition | direct 1, aoe 1 |  | ",
         "damage.element | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral | ",
         "damage.elementNoCombine | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral | ",
         "damage.faction | STACKING_MULTIPLY | hit | direct 1, proc 2, extraHit 2, aoe 1 | factionModGroup | ",

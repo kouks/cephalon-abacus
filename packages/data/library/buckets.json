@@ -33,6 +33,19 @@
       "members": ["impact", "puncture", "slash"]
     },
     {
+      "id": "damage.ipsFromBase",
+      "name": "Physical damage from the whole base",
+      "source": "https://wiki.warframe.com/w/Focus/Madurai",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "composition",
+      "confidence": "W"
+    },
+    {
       "id": "damage.element",
       "name": "Elemental damage",
       "source": "https://wiki.warframe.com/w/Damage/Calculation",
