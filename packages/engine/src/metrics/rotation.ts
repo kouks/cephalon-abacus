@@ -1,33 +1,18 @@
+import { must } from '@abacus/data/assert';
 import type { Attack } from '@abacus/data/schema/attack';
+import type { Scenario } from '@abacus/data/schema/scenario';
 
-import type { Combo } from '@/build/combo';
-import { comboCount, isHeavy, keptCount } from '@/build/combo';
-import type { Loadout } from '@/build/loadout';
+import { comboCount, keptCount } from '@/build/combo';
 import type { Warning } from '@/build/types';
-import { reachesTarget } from '@/resolve/factors/rangeFactor';
-import type { HitTrace } from '@/trace/hitTrace';
 
-import type { AttackMetrics, Fight } from './attackMetrics';
-import { attackMetrics, tracesOf } from './attackMetrics';
 import { rotationHeavy } from './firingModes';
-import type { ByMultiplier } from './rotationCount';
 import { steadyCounts } from './rotationCount';
+import type { RotationStep, Setting } from './rotationSwings';
+import { pointsOf, stepOf, swingPoints, swingsOf } from './rotationSwings';
+import type { TimedCombo } from './stanceCombo';
+import { timedCombo } from './stanceCombo';
 
-/** One step of a rotation's cycle: its swings at one multiplier, or its heavy attack. */
-export type RotationStep = {
-  readonly attackId: string;
-  /** The combo multiplier it is at. */
-  readonly combo: number;
-  /** How many of it a cycle has: in expected value, a share of one. */
-  readonly count: number;
-  /** Seconds each takes. */
-  readonly seconds: number;
-  readonly perShot: number;
-  /** What its procs deal over time (BIBLE §8). */
-  readonly dot: number;
-  /** Every hit of one of its shots. */
-  readonly trace: readonly HitTrace[];
-};
+export type { RotationStep } from './rotationSwings';
 
 /** A melee rotation once it is steady (BIBLE §12): swings until a multiplier, then a heavy attack. */
 export type Rotation = {
@@ -41,34 +26,6 @@ export type Rotation = {
   /** The same of what its procs deal over time, apart (BIBLE §8). */
   readonly dot: { readonly perCycle: number; readonly dps: number };
 };
-
-type Setting = { readonly loadout: Loadout; readonly combo: Combo; readonly fight: Fight };
-
-const metricsAt = ({ loadout, combo, fight }: Setting, attack: Attack, count: number) =>
-  attackMetrics({ ...loadout, combo: { ...combo, count } }, attack, fight);
-
-/** What a shot's own hits add: its attack's points for each that gets to the enemy, and the chance of one more. */
-const pointsOf = ({ shots: [own] }: AttackMetrics, attack: Attack, { chance }: Combo) => {
-  if (own === undefined || isHeavy(attack)) return 0;
-  const landed = own.shot.hits.filter(({ hit }) => reachesTarget(hit.trace.factors));
-  return ((attack.comboPoints ?? 1) + chance) * landed.reduce((sum, { share }) => sum + share, 0);
-};
-
-const stepOf = (metrics: AttackMetrics, combo: number, count: number): RotationStep => ({
-  attackId: metrics.attackId,
-  combo,
-  count,
-  seconds: 1 / metrics.rates.effectiveFireRate,
-  perShot: metrics.perShot,
-  dot: metrics.dot.perShot,
-  trace: tracesOf(metrics),
-});
-
-/** A step for each multiplier an attack is at, as many of it as a cycle has. */
-const stepsOf = (setting: Setting, attack: Attack, counts: readonly ByMultiplier[]) =>
-  counts.map(({ multiplier, count }) =>
-    stepOf(metricsAt(setting, attack, comboCount(multiplier)), multiplier, count),
-  );
 
 const sum = (steps: readonly RotationStep[], of: (step: RotationStep) => number) =>
   steps.reduce((total, step) => total + step.count * of(step), 0);
@@ -87,40 +44,50 @@ const totalsOf = (heavyAt: number, steps: readonly RotationStep[]): Rotation => 
   };
 };
 
-type Rotating = Setting & { readonly swing: Attack; readonly heavy: Attack };
+type Rotating = Setting & {
+  readonly swing: Attack;
+  readonly heavy: Attack;
+  readonly stance: TimedCombo | undefined;
+};
 
 /**
  * Each cycle once steady: swings until the count gets to the one the heavy attack waits for, then
  * the heavy attack at the count they got to. It keeps its share of that and of its own points (a
  * glaive's throw), or the initial combo if more, which grows back at 40 a second before the next
- * swing (BIBLE §12).
+ * swing (BIBLE §12). With a stance, the swings are its combo's, in order from its first.
  */
-const steadyOf = (heavyAt: number, { swing, heavy, ...setting }: Rotating) => {
+const steadyOf = (heavyAt: number, { swing, heavy, stance, ...setting }: Rotating) => {
   const { combo, loadout } = setting;
-  const own = pointsOf(metricsAt(setting, heavy, combo.initial), heavy, combo);
-  const points = pointsOf(metricsAt(setting, swing, combo.initial), swing, combo);
-  if (points === 0) return undefined;
+  const swings = swingsOf(setting, swing, stance);
+  const points = swings.map((each) => swingPoints(setting, each));
+  if (points.every((each) => each === 0)) return undefined;
+  const own = pointsOf(setting, { attack: heavy });
   const whole = loadout.assumptions.heavyKeepsWholeCount;
   // shortcut: the initial combo is all back by the next swing (40 a second over the heavy attack's
   // delay; Corrupt Charge's 30 takes 0.75 s), as a fight has it; work the regrowth out if one isn't.
   const keep = (count: number) =>
     Math.max(keptCount(combo.efficiency * (count + own), whole), combo.initial);
-  const climb = { from: combo.initial, to: comboCount(heavyAt), points };
-  const { swings, heavies } = steadyCounts(keep, climb, combo.most);
+  const restarts = loadout.assumptions.heavyRestartsCombo;
+  const climb = { from: combo.initial, to: comboCount(heavyAt), points, restarts };
+  const counts = steadyCounts(keep, climb, combo.most);
   return totalsOf(heavyAt, [
-    ...stepsOf(setting, swing, swings),
-    ...stepsOf(setting, heavy, heavies),
+    ...counts.swings.map((each) => stepOf(setting, must(swings[each.swing], 'Its swing'), each)),
+    ...counts.heavies.map((each) => stepOf(setting, { landings: [{ attack: heavy }] }, each)),
   ]);
 };
 
-type Asked = { readonly heavyAt: number | undefined; readonly attackId: string };
+type Asked = {
+  readonly heavyAt: number | undefined;
+  readonly attackId: string;
+  readonly stance?: Scenario['build']['stance'];
+};
 
 /**
  * A melee rotation's numbers, in closed form, if the scenario asks for one: none, and a warning,
  * if the weapon has no combo or no heavy attack, its firing mode is one, or its swings never land.
  */
 export const rotationOf = (
-  { heavyAt, attackId }: Asked,
+  { heavyAt, attackId, stance }: Asked,
   { loadout, fight }: Omit<Setting, 'combo'>,
 ): { readonly rotation?: Rotation; readonly warnings: readonly Warning[] } => {
   if (heavyAt === undefined) return { warnings: [] };
@@ -130,7 +97,10 @@ export const rotationOf = (
   const rotation =
     combo === undefined || swing === undefined || heavy === undefined
       ? undefined
-      : steadyOf(heavyAt, { loadout, combo, fight, swing, heavy });
+      : steadyOf(heavyAt, {
+          ...{ loadout, combo, fight, swing, heavy },
+          stance: timedCombo(stance, loadout),
+        });
   return rotation === undefined
     ? { warnings: [{ code: 'noRotation', attackId }] }
     : { rotation, warnings: [] };

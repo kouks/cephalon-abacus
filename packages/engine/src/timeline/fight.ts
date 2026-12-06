@@ -98,7 +98,11 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const combo = setup.combo === undefined ? undefined : comboStart(setup.combo.rules);
   const { cycle, ...turn } = firstTurn(setup, combo);
   const start = loaded(cycle, 0, setup.fight.roller);
-  const melee = { ...(combo === undefined ? {} : { combo }), ...turn };
+  const melee = {
+    ...(combo === undefined ? {} : { combo }),
+    ...(setup.swings === undefined ? {} : { swing: 0 }),
+    ...turn,
+  };
   const switching = switchingStart(setup);
   const context = { ...setup, hits, ticks };
   const end = runUntil(

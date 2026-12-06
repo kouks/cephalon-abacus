@@ -112,6 +112,11 @@ export const ASSUMPTIONS = {
    * If not, its procs keep the weights of the firing mode's damage. The wiki doesn't say.
    */
   stancePhysicalInProcWeights: { default: true, test: 'T-16', bible: '§12' },
+  /**
+   * The swing after a heavy attack is a stance combo's first. If not, the combo goes on where the
+   * heavy attack broke in. The wiki's Stance page doesn't say.
+   */
+  heavyRestartsCombo: { default: true, test: 'T-68', bible: '§12' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;
@@ -138,4 +143,5 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   beamRampInSeeds: ASSUMPTIONS.beamRampInSeeds.default,
   heavyKeepsWholeCount: ASSUMPTIONS.heavyKeepsWholeCount.default,
   stancePhysicalInProcWeights: ASSUMPTIONS.stancePhysicalInProcWeights.default,
+  heavyRestartsCombo: ASSUMPTIONS.heavyRestartsCombo.default,
 };

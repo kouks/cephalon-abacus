@@ -56,8 +56,8 @@ describe('a stance’s combo (BIBLE §12)', () => {
     const rows = neutral.trace.map((trace) => [trace.t, stanceValues(trace)]);
     expect(rows).toEqual([
       [0, [3]],
-      [1, [2]],
-      [1, [1, 1.25]],
+      [1.5, [2]],
+      [1.5, [1, 1.25]],
     ]);
   });
 
@@ -73,8 +73,8 @@ describe('a stance’s combo (BIBLE §12)', () => {
 
   it('takes the wiki’s time ÷ attack speed, at +0% and +50%', () => {
     const fast = measureOf({ stance: NEUTRAL, modules: [mod('fast', [add('fireRate', 0.5)])] });
-    expect([combo.time, fast.stance?.time]).toEqual([2, expect.closeTo(2 / 1.5, 12)]);
-    expect(fast.stance?.swings.map(({ at }) => at)).toEqual([0, expect.closeTo(2 / 3, 12)]);
+    expect([combo.time, fast.stance?.time]).toEqual([3, expect.closeTo(3 / 1.5, 12)]);
+    expect(fast.stance?.swings.map(({ at }) => at)).toEqual([0, expect.closeTo(1, 12)]);
   });
 
   it('is the headline: a swing on average, and the combo’s DPS', () => {
@@ -88,7 +88,7 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(neutral.trace.map(statusesOf)).toEqual([[], ['bleed'], []]);
     expect(first?.dot).toBe(0);
     expect(second?.dot).toBeGreaterThan(0);
-    expect(neutral.dot.burstDps).toBeCloseTo((second?.dot ?? 0) / 2, 9);
+    expect(neutral.dot.burstDps).toBeCloseTo((second?.dot ?? 0) / 3, 9);
   });
 
   it('weighs its procs by its physical multipliers, if stancePhysicalInProcWeights (T-16)', () => {

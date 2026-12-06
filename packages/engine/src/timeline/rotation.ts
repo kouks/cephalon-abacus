@@ -10,6 +10,7 @@ import { comboAfter, comboSetupOf, countAt } from './combo';
 import type { Cycle } from './cycle';
 import { cycleOf } from './cycle';
 import type { Fighting, RotationSetup, Setup } from './fighting';
+import { swingAfter } from './stance';
 import type { Aimed } from './strikes';
 import { strikesOf } from './strikes';
 
@@ -28,9 +29,14 @@ export const rotationSetupOf = (
   return { at: comboCount(heavyAt), heavy: setup, cycle };
 };
 
-/** What a melee weapon fires now: its swing, or a rotation's heavy attack once it has turned to it. */
-export const swingNow = ({ combo, rotation }: Setup, { heavyNext }: Pick<Fighting, 'heavyNext'>) =>
-  heavyNext === true ? rotation?.heavy : combo;
+/**
+ * What a melee weapon fires now: its swing, a stance combo's swing it is at, or a rotation's heavy
+ * attack once it has turned to it.
+ */
+export const swingNow = (
+  { combo, swings, rotation }: Setup,
+  { heavyNext, swing = 0 }: Pick<Fighting, 'heavyNext' | 'swing'>,
+) => (heavyNext === true ? rotation?.heavy : (swings?.each[swing] ?? combo));
 
 type Turn = { readonly cycle: Cycle; readonly heavyNext?: boolean };
 
@@ -63,5 +69,5 @@ export const meleeAfter = (
   const heavy = state.heavyNext === true ? setup.rotation?.cycle : undefined;
   const from = heavy ?? setup.cycle;
   const { cycle, ...turn } = turnOf(setup, after.combo, { from, at: hits.at + from.delay });
-  return { cycle, state: { ...after, ...turn } };
+  return { cycle, state: { ...after, ...turn, ...swingAfter(setup, state) } };
 };

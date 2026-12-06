@@ -11,7 +11,7 @@ export const TEST_STANCE = {
   combos: [
     {
       input: 'neutral',
-      duration: 2,
+      duration: 3,
       swings: [
         { hits: [{ multiplier: 3, count: 1 }] },
         {
