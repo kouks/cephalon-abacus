@@ -43,10 +43,10 @@ const facing = (defence: Defence, left: LayersLeft): Defence => ({
   gated: defence.gated === true || (defence.left.shield > 0 && left.shield <= 0),
 });
 
-/** How much of the branch makes it: all, or on a crit as likely as its chance (Melee Duplicate). */
+/** How much of the branch makes it: all, or a yellow crit's chance of it (Melee Duplicate). */
 const madeOf = ({ onCrit }: Spawn, { tier }: Branch, roller: Roller) => {
   if (onCrit === undefined) return 1;
-  return tier.tier > 0 ? roller.count(onCrit) : 0;
+  return tier.tier === 1 ? roller.count(onCrit) : 0;
 };
 
 type Picking = { readonly roller: Roller; readonly times: number };
@@ -89,8 +89,9 @@ const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spa
 /**
  * The extra hits a pellet's hit of one crit tier makes (BIBLE §13), one after another on the enemy as
  * the hit left it. Each is of the hit's crit tier, or rolls its own (Melee Duplicate's copy), and one
- * that only a crit makes comes as likely as its chance. A hit that kills makes none (the wiki's Extra
- * Hit page). In expected value, what one leaves is a mix of its tiers and of not being made.
+ * that only a yellow crit makes comes as likely as its chance. A hit that kills makes none (the
+ * wiki's Extra Hit page). In expected value, what one leaves is a mix of its tiers and of not being
+ * made.
  */
 export const extrasLanded = (branch: Branch, making: Making): Landed => {
   const weaponHit = weaponHitOf(making.hit.trace.factors);

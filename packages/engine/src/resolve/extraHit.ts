@@ -95,6 +95,6 @@ export const extraLanding = ({ target, part }: Pick<Landing, 'target' | 'part'>)
 export const landingOf = ({ damageType }: Spawn, at: Landing): Landing =>
   damageType === 'weapon' ? at : extraLanding(at);
 
-/** How likely a hit is to crit: its tiers past white. */
-export const critShareOf = ({ tiers }: Pick<HitResult, 'tiers'>): number =>
-  tiers.reduce((sum, { tier, chance }) => (tier > 0 ? sum + chance : sum), 0);
+/** How likely a hit is to be a yellow crit, the only kind Melee Duplicate copies (the wiki, T-67). */
+export const yellowShareOf = ({ tiers }: Pick<HitResult, 'tiers'>): number =>
+  tiers.reduce((sum, { tier, chance }) => (tier === 1 ? sum + chance : sum), 0);

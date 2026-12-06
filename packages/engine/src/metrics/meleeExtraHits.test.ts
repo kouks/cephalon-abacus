@@ -89,6 +89,13 @@ describe('Melee Duplicate (the wiki’s Melee Duplicate and Extra Hit pages, ABA
     expect(hitOf({ modules: [DUPLICATE], critChance: 0 }).extras[0]?.count).toBe(0);
   });
 
+  it('copies yellow crits only: an orange crit makes none (the wiki, T-67)', () => {
+    const countAt = (critChance: number) => hitOf({ modules: [DUPLICATE], critChance }).extras[0];
+    expect(countAt(1)?.count).toBe(1);
+    expect(countAt(1.5)?.count).toBeCloseTo(0.5, 12);
+    expect(countAt(2)?.count).toBe(0);
+  });
+
   it('copies the hit whole, with faction once and its own crit', () => {
     const bane = mod('bane', [add('damage.faction.grineer', 0.3)], {
       compat: { slots: ['melee'] },
@@ -157,6 +164,17 @@ describe('Melee Duplicate in a fight (ABA-34)', () => {
   it('deals in expected value what the closed form does, shot by shot', () => {
     const perShot = measureOf({ modules: [DUPLICATE] }).perShot;
     expect(fightOf('expected', 1).direct).toBeCloseTo(8 * perShot, 6);
+  });
+
+  it('makes no copy of an orange crit (the wiki, T-67)', () => {
+    const { trace } = simulateBuild({
+      modules: [DUPLICATE],
+      attacks: [swing(2)],
+      weaponChange: SWORD,
+      scenario: { duration: 5, mode: 'montecarlo', runs: 1 },
+    });
+    expect(trace.length).toBeGreaterThan(0);
+    expect(trace.some(({ extraOf }) => extraOf !== undefined)).toBe(false);
   });
 
   it('copies only crits, and rolls its own: a copy can be white', () => {

@@ -57,8 +57,8 @@ export const spawnInstanceSchema = object({
   /** The weapon classes or slots its share doubles on: Resupply's sniper rifles, Toxic Lash's melee. */
   doubledFor: list(z.union([weaponClassSchema, slotSchema])).exactOptional(),
   /**
-   * Only a crit makes it, as likely as this, which the module's rank scales instead of its share:
-   * Melee Duplicate's 25% to 100%.
+   * Only a yellow crit makes it, as likely as this, which the module's rank scales instead of its
+   * share: Melee Duplicate's 25% to 100% (an orange crit makes none, the wiki and T-67).
    */
   onCrit: z.number().positive().max(1).exactOptional(),
   /** A reload clears it (Resupply). */
