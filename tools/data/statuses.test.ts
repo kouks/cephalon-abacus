@@ -50,8 +50,8 @@ describe('statuses.json', () => {
         "status-vulnerability | 8 s | most 10 | W",
         "microwave | until it dies | independent | C",
         "lifted | 1 s + 1 s a combo tier | most 1 | W?",
-        "knockdown | 3 s | most 1 | T",
-        "ragdoll | 3 s | most 1 | T",
+        "knockdown | 3 s | most 1 | C",
+        "ragdoll | 3 s | most 1 | C",
       ]
     `);
   });

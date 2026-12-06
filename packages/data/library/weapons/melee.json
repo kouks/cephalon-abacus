@@ -55,6 +55,12 @@
           "statusChance": 0.32,
           "fireRate": 0.8,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
