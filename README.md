@@ -31,4 +31,8 @@ pnpm dev      # the app
 | `tests/golden`       | Fixtures recorded in the game                                  |
 | `CLAUDE.md`          | Architecture and conventions                                   |
 
+## Contributing
+
+You can help without writing code: the engine needs numbers read in the game. [CONTRIBUTING.md](CONTRIBUTING.md) says how, and the [open in-game tests](https://github.com/kouks/cephalon-abacus/issues?q=is%3Aissue+is%3Aopen+label%3A%22in-game+test%22) say what.
+
 Cephalon Abacus is a fan project. It is not affiliated with Digital Extremes.

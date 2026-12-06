@@ -111,7 +111,7 @@ export const ASSUMPTIONS = {
    * A stance hit's physical multipliers (Slash × 1.25) weigh its procs too, as a physical mod's do.
    * If not, its procs keep the weights of the firing mode's damage. The wiki doesn't say.
    */
-  stancePhysicalInProcWeights: { default: true, test: 'T-16', bible: '§12' },
+  stancePhysicalInProcWeights: { default: true, test: 'T-69', bible: '§12' },
   /**
    * The swing after a heavy attack is a stance combo's first. T-68: "Any time the combo animation
    * stops, the combo gets reset, heavy animation counts among that so the combo does restart."

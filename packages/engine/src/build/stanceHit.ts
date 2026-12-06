@@ -27,7 +27,7 @@ const physicalOf = ({ physical = {} }: StanceHit, composition: Composition) =>
     return value === undefined || !composition.types.has(type) ? [] : [{ type, value }];
   });
 
-/** Its procs weigh its physical multipliers too, if `stancePhysicalInProcWeights` (T-16). */
+/** Its procs weigh its physical multipliers too, if `stancePhysicalInProcWeights` (T-69). */
 export const weighedFor = (
   composition: Composition,
   hit: StanceHit | undefined,

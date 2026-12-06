@@ -91,7 +91,7 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(neutral.dot.burstDps).toBeCloseTo((second?.dot ?? 0) / 3, 9);
   });
 
-  it('weighs its procs by its physical multipliers, if stancePhysicalInProcWeights (T-16)', () => {
+  it('weighs its procs by its physical multipliers, if stancePhysicalInProcWeights (T-69)', () => {
     const slashShare = (stancePhysicalInProcWeights: boolean) =>
       measureBuild({
         attacks: [attackOf('normal', { fireRate: 1, ammoCost: 0, statusChance: 1 })],
