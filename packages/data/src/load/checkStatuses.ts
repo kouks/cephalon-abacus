@@ -1,4 +1,5 @@
 import type { DamageTypeRule } from '@/schema/damageTypeRule';
+import type { Stance, StanceHit } from '@/schema/stance';
 import type { Status } from '@/schema/status';
 import type { Weapon } from '@/schema/weapon';
 
@@ -21,25 +22,38 @@ const checkProcs = (
       : [errorAt(file, ['items', index, 'proc'], missing(item.proc))],
   );
 
-/** Every status an attack always inflicts is in statuses.json. */
-const checkForced = (
-  located: readonly Located<Weapon>[],
+type Path = readonly (string | number)[];
+
+/** A status an item names, and where. */
+type Named = readonly [path: Path, status: string];
+
+const forcedIn = (
+  procs: readonly { readonly status: string }[] | undefined,
+  path: Path,
+): readonly Named[] =>
+  (procs ?? []).map(({ status }, at) => [[...path, 'forcedProcs', at, 'status'], status] as const);
+
+const hitProcs = (hits: readonly StanceHit[], path: Path) =>
+  hits.flatMap(({ forcedProcs }, at) => forcedIn(forcedProcs, [...path, 'hits', at]));
+
+const stanceProcs = ({ combos }: Stance): readonly Named[] =>
+  combos.flatMap(({ swings }, combo) =>
+    swings.flatMap(({ hits }, swing) => hitProcs(hits, ['combos', combo, 'swings', swing])),
+  );
+
+const weaponProcs = ({ attacks }: Weapon): readonly Named[] =>
+  attacks.flatMap(({ forcedProcs }, at) => forcedIn(forcedProcs, ['attacks', at]));
+
+/** Every status that attacks and stance hits always inflict is in statuses.json. */
+const checkForced = <Item>(
+  located: readonly Located<Item>[],
+  namedIn: (item: Item) => readonly Named[],
   { statuses }: Pick<Library, 'statuses'>,
 ): readonly LibraryError[] =>
   located.flatMap(({ item, file, index }) =>
-    item.attacks.flatMap((attack, at) =>
-      (attack.forcedProcs ?? []).flatMap(({ status }, forced) =>
-        statuses.has(status)
-          ? []
-          : [
-              errorAt(
-                file,
-                ['items', index, 'attacks', at, 'forcedProcs', forced, 'status'],
-                missing(status),
-              ),
-            ],
-      ),
-    ),
+    namedIn(item)
+      .filter(([, status]) => !statuses.has(status))
+      .map(([path, status]) => errorAt(file, ['items', index, ...path], missing(status))),
   );
 
 /** The proc a status gives on break is in statuses.json, and ticks on the enemy's pulse. */
@@ -57,16 +71,18 @@ const checkBreakProcs = (
       : [errorAt(file, path, `"${proc}" doesn't tick on the enemy's pulse (ticksTogether)`)];
   });
 
-/** The statuses that damage types, attacks and other statuses name are all in statuses.json. */
+/** The statuses that damage types, attacks, stances and other statuses name are all in statuses.json. */
 export const checkStatuses = (
   found: {
     readonly damageTypes: readonly Located<DamageTypeRule>[];
     readonly weapons: readonly Located<Weapon>[];
+    readonly stances: readonly Located<Stance>[];
     readonly statuses: readonly Located<Status>[];
   },
   library: Pick<Library, 'statuses'>,
 ): readonly LibraryError[] => [
   ...checkProcs(found.damageTypes, library),
-  ...checkForced(found.weapons, library),
+  ...checkForced(found.weapons, weaponProcs, library),
+  ...checkForced(found.stances, stanceProcs, library),
   ...checkBreakProcs(found.statuses, library),
 ];

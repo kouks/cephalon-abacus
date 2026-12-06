@@ -4,6 +4,7 @@ import { enemySchema } from '@/schema/enemy';
 import { factionSchema } from '@/schema/faction';
 import { moduleSchema } from '@/schema/module';
 import { scalingRuleSchema } from '@/schema/scaling';
+import { stanceSchema } from '@/schema/stance';
 import { statusSchema } from '@/schema/status';
 import { weaponSchema } from '@/schema/weapon';
 
@@ -26,6 +27,7 @@ import {
   MODULE_FOLDERS,
   REFERENCE_FILES,
   SCALING_FILE,
+  STANCE_FOLDERS,
   STATUSES_FILE,
   straysIn,
   WEAPON_FOLDERS,
@@ -47,6 +49,7 @@ const read = (files: readonly LibraryFile[]) => ({
   weapons: readItems(weaponSchema, filesAt(files, WEAPON_FOLDERS)),
   modules: readItems(moduleSchema, filesAt(files, MODULE_FOLDERS)),
   enemies: readItems(enemySchema, filesAt(files, ENEMY_FOLDERS)),
+  stances: readItems(stanceSchema, filesAt(files, STANCE_FOLDERS)),
 });
 
 type Read = ReturnType<typeof read>;
@@ -63,6 +66,7 @@ const toLibrary = (found: Read): Library => ({
   weapons: byId(found.weapons.items),
   modules: byId(found.modules.items),
   enemies: byId(found.enemies.items),
+  stances: byId(found.stances.items),
 });
 
 /** What is wrong with the files one by one. */
@@ -85,6 +89,7 @@ const checkReferences = (found: Read, library: Library): readonly LibraryError[]
     {
       damageTypes: found.damageTypes.items,
       weapons: found.weapons.items,
+      stances: found.stances.items,
       statuses: found.statuses.items,
     },
     library,

@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Stances/data",
+  "items": [
+    {
+      "id": "stanceless-heavy-blade",
+      "name": "Heavy Blade (no stance)",
+      "source": "https://wiki.warframe.com/w/Module:Stances/data",
+      "gameVersion": "44.1.4.1",
+      "class": "heavy-blade",
+      "stanceless": true,
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Crowd Fall",
+          "duration": 2.25,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Crowd Fall",
+          "duration": 2.25,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Crowd Fall",
+          "duration": 2.25,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Crowd Fall",
+          "duration": 2.25,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stanceless-nikana",
+      "name": "Nikana (no stance)",
+      "source": "https://wiki.warframe.com/w/Module:Stances/data",
+      "gameVersion": "44.1.4.1",
+      "class": "nikana",
+      "stanceless": true,
+      "combos": [
+        {
+          "input": "neutral",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stanceless-polearm",
+      "name": "Polearm (no stance)",
+      "source": "https://wiki.warframe.com/w/Module:Stances/data",
+      "gameVersion": "44.1.4.1",
+      "class": "polearm",
+      "stanceless": true,
+      "combos": [
+        {
+          "input": "neutral",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stanceless-dagger",
+      "name": "Dagger (no stance)",
+      "source": "https://wiki.warframe.com/w/Module:Stances/data",
+      "gameVersion": "44.1.4.1",
+      "class": "dagger",
+      "stanceless": true,
+      "combos": [
+        {
+          "input": "neutral",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "puncture": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.5
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "puncture": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.5
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "puncture": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.5
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stanceless-glaive",
+      "name": "Glaive (no stance)",
+      "source": "https://wiki.warframe.com/w/Module:Stances/data",
+      "gameVersion": "44.1.4.1",
+      "class": "glaive",
+      "stanceless": true,
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Ruin",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "impact": 1.1,
+                    "puncture": 1.1,
+                    "slash": 1.1
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Ruin",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "impact": 1.1,
+                    "puncture": 1.1,
+                    "slash": 1.1
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Ruin",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "impact": 1.1,
+                    "puncture": 1.1,
+                    "slash": 1.1
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Ruin",
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "impact": 1.1,
+                    "puncture": 1.1,
+                    "slash": 1.1
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cleaving-whirlwind",
+      "name": "Cleaving Whirlwind",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/AxeCmbTwoMeleeTree",
+      "source": "https://wiki.warframe.com/w/Cleaving_Whirlwind",
+      "gameVersion": "44.1.4.1",
+      "class": "heavy-blade",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Crowd Fall",
+          "duration": 2.25,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Broken Bull",
+          "duration": 5.7,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2,
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2,
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 2,
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ],
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 0.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Drifting Stampede",
+          "duration": 1.9,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Sundered Tusk",
+          "duration": 2.7,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 5.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                },
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ],
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blind-justice",
+      "name": "Blind Justice",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/KatanaCmbThreeMeleeTree",
+      "source": "https://wiki.warframe.com/w/Blind_Justice",
+      "gameVersion": "44.1.4.1",
+      "class": "nikana",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Guiding Light",
+          "duration": 2.6,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Zat\u014ds Creed",
+          "duration": 3.05,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "kind": "spin"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "statusMultiplier": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Destined Path",
+          "duration": 1.7,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    },
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Heeding Call",
+          "duration": 2.45,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 2
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 4.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bleeding-willow",
+      "name": "Bleeding Willow",
+      "uniqueName": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/PolearmCmbTwoMeleeTree",
+      "source": "https://wiki.warframe.com/w/Bleeding_Willow",
+      "gameVersion": "44.1.4.1",
+      "class": "polearm",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Lethal Gust",
+          "duration": 0.95,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Lethal Gust",
+          "duration": 0.95,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Lethal Gust",
+          "duration": 0.95,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                },
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Drifting Steel",
+          "duration": 3.5,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "multiplier": 3.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockback",
+                      "count": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.5
+                  }
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1.0,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2.0,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "bleed",
+                      "count": 1
+                    }
+                  ],
+                  "kind": "spin"
+                },
+                {
+                  "multiplier": 4.0,
+                  "count": 1,
+                  "kind": "thrust"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
