@@ -102,11 +102,11 @@ export const ASSUMPTIONS = {
    */
   beamRampInSeeds: { default: true, test: 'T-59', bible: '§9' },
   /**
-   * A heavy attack keeps a whole count: Heavy Attack Efficiency's share of the combo, rounded to the
-   * nearest. If not, the share as it is, which rounding down never tells apart, as each hit adds a
-   * whole point. 33 at 60% keeps 19.8: 1x as it is, 2x rounded.
+   * A heavy attack keeps a whole count: Heavy Attack Efficiency's share of the combo, rounded up.
+   * T-15 read 47, 37 and 76 at 60% keep 29, 23 and 46, which rounding to the nearest doesn't give.
+   * If not, the share as it is: 33 at 60% keeps 19.8, 1x, where rounded up it keeps 20, 2x.
    */
-  heavyKeepsWholeCount: { default: false, test: 'T-15', bible: '§12' },
+  heavyKeepsWholeCount: { default: true, test: 'T-15', bible: '§12' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;

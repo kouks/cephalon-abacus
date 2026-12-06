@@ -1,7 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Combo } from '@/build/combo';
-import { comboCount, isHeavy } from '@/build/combo';
+import { comboCount, isHeavy, keptCount } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 import type { Warning } from '@/build/types';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
@@ -100,10 +100,11 @@ const steadyOf = (heavyAt: number, { swing, heavy, ...setting }: Rotating) => {
   const own = pointsOf(metricsAt(setting, heavy, combo.initial), heavy, combo);
   const points = pointsOf(metricsAt(setting, swing, combo.initial), swing, combo);
   if (points === 0) return undefined;
-  const whole = loadout.assumptions.heavyKeepsWholeCount ? Math.round : (kept: number) => kept;
+  const whole = loadout.assumptions.heavyKeepsWholeCount;
   // shortcut: the initial combo is all back by the next swing (40 a second over the heavy attack's
   // delay; Corrupt Charge's 30 takes 0.75 s), as a fight has it; work the regrowth out if one isn't.
-  const keep = (count: number) => Math.max(whole(combo.efficiency * (count + own)), combo.initial);
+  const keep = (count: number) =>
+    Math.max(keptCount(combo.efficiency * (count + own), whole), combo.initial);
   const climb = { from: combo.initial, to: comboCount(heavyAt), points };
   const { swings, heavies } = steadyCounts(keep, climb, combo.most);
   return totalsOf(heavyAt, [

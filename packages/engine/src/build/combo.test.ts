@@ -6,7 +6,7 @@ import { weapon } from '@abacus/data/testing/fixtures';
 import { add, makeLibrary, makeScenario, mod } from '@/testing/build';
 
 import { buildAttack } from './buildAttack';
-import { comboMultiplier } from './combo';
+import { comboMultiplier, keptCount } from './combo';
 import { makeLoadout } from './loadout';
 
 /** Gram Prime's melee numbers: a combo lasts 5 s. */
@@ -58,6 +58,24 @@ describe('the combo multiplier (the wiki’s Melee Combo)', () => {
   it('goes on to 13x at 240 hits on a weapon that allows it: Venka Prime', () => {
     expect(comboMultiplier(240, 13)).toBe(13);
     expect(loadoutOf({ melee: { comboMost: 13 } }).combo?.most).toBe(13);
+  });
+});
+
+describe('the count a heavy attack keeps (T-15)', () => {
+  it.each([
+    [47, 29],
+    [37, 23],
+    [76, 46],
+  ])('at 60%% keeps %s as %s, rounded up', (count, kept) => {
+    expect(keptCount(count * 0.6, true)).toBe(kept);
+  });
+
+  it('keeps a share that is whole as it is, though floats make it a hair more', () => {
+    expect(keptCount(50 * 0.1 * 6, true)).toBe(30);
+  });
+
+  it('keeps the share as it is without heavyKeepsWholeCount', () => {
+    expect(keptCount(28.2, false)).toBe(28.2);
   });
 });
 

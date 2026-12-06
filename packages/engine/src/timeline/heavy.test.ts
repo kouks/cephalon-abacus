@@ -72,9 +72,10 @@ describe('a heavy attack in a fight (the wiki’s Melee Combo)', () => {
     expect(heavies).toEqual([2, 1]);
   });
 
-  it('keeps a whole count, rounded, if heavyKeepsWholeCount (T-15)', () => {
-    const setup = { every: 0.2, duration: 0.35, combo: 22, efficiency: 0.9 };
+  it('keeps a whole count, rounded up, if heavyKeepsWholeCount (T-15): 22 at 88% keeps 20', () => {
+    const setup = { every: 0.2, duration: 0.35, combo: 22, efficiency: 0.88 };
     expect(heaviesOf({ ...setup, heavyKeepsWholeCount: true })).toEqual([2, 2]);
+    expect(heaviesOf(setup)).toEqual([2, 1]);
   });
 
   it('holds the timer while it winds up: a 1.2 s wind-up on a 1 s combo is still at 7x', () => {
