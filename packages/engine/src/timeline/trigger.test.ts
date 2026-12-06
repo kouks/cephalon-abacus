@@ -30,12 +30,17 @@ type Pull = {
   /** How much of a shot the pull is. */
   readonly weight?: number;
   readonly assumptions?: Partial<Assumptions>;
+  /** The combo multiplier a melee hit is at. */
+  readonly combo?: number;
 };
 
 const strikeOf = (attack: object, setup: Pull = {}): Strike => {
   const { parts = ON_BODY, modules = [], assumptions = {} } = setup;
   const loadout = loadoutOf({ attack, modules, assumptions });
-  const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'An attack'));
+  const built = {
+    ...buildAttack(loadout, must(loadout.weapon.attacks[0], 'An attack')),
+    ...(setup.combo === undefined ? {} : { combo: setup.combo }),
+  };
   return { built, parts: parts.map((aimed) => ({ ...aimed, built })), distance: 10 };
 };
 
@@ -214,6 +219,14 @@ describe('the statuses they leave', () => {
     const attack = { ...magnetic, forcedProcs: [{ status: 'disrupt', count: 1 }] };
     const { state } = pull([attack], { left: { shield: 1000 } });
     expect(state.left.shield).toBeCloseTo(1000 - 100 - 200, 9);
+  });
+
+  it('lift for 1 s more each combo tier, which status duration leaves alone (the wiki’s Lifted page)', () => {
+    const attack = { ...TAU, statusChance: 0, forcedProcs: [{ status: 'lifted', count: 1 }] };
+    const lasting = mod('lasting', [add('status.duration', 1)]);
+    const lifted = (combo: number) => pull([attack], { combo, modules: [lasting] }).state.statuses;
+    expect([2.9, 3].map((at) => stacksAt(lifted(3), 'lifted', at))).toEqual([1, 0]);
+    expect([0.9, 1].map((at) => stacksAt(lifted(1), 'lifted', at))).toEqual([1, 0]);
   });
 
   it('can last until the enemy dies: Microwave', () => {

@@ -125,6 +125,12 @@
           "statusChance": 0.1,
           "fireRate": 0.8,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
@@ -257,6 +263,12 @@
           "statusChance": 0.1,
           "fireRate": 1.08,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
@@ -383,6 +395,12 @@
           "statusChance": 0.1,
           "fireRate": 1.17,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
@@ -542,6 +560,12 @@
           "statusChance": 0.1,
           "fireRate": 0.75,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
@@ -781,6 +805,12 @@
           "statusChance": 0.1,
           "fireRate": 1.25,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]
@@ -886,6 +916,12 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "comboPoints": 2,
+          "forcedProcs": [
+            {
+              "status": "ragdoll",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit"]
         },
         {
@@ -908,6 +944,12 @@
           "statusChance": 0.1,
           "fireRate": 0.833,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
           "flags": ["isAoE", "canCrit", "heavy"]
         }
       ]

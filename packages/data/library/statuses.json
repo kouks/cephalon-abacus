@@ -300,6 +300,43 @@
         "kind": "independent"
       },
       "confidence": "C"
+    },
+    {
+      "id": "lifted",
+      "name": "Lifted",
+      "source": "https://wiki.warframe.com/w/Lifted",
+      "gameVersion": "44.1.4.1",
+      "duration": 1,
+      "perComboTier": 1,
+      "stacking": {
+        "kind": "capped",
+        "most": 1
+      },
+      "confidence": "W?"
+    },
+    {
+      "id": "knockdown",
+      "name": "Knockdown",
+      "source": "https://wiki.warframe.com/w/Knockdown",
+      "gameVersion": "44.1.4.1",
+      "duration": 3,
+      "stacking": {
+        "kind": "capped",
+        "most": 1
+      },
+      "confidence": "T"
+    },
+    {
+      "id": "ragdoll",
+      "name": "Ragdoll",
+      "source": "https://wiki.warframe.com/w/Ragdoll",
+      "gameVersion": "44.1.4.1",
+      "duration": 3,
+      "stacking": {
+        "kind": "capped",
+        "most": 1
+      },
+      "confidence": "T"
     }
   ]
 }

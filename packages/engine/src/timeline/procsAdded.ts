@@ -1,5 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Proc } from '@abacus/data/schema/status';
+import type { Proc, Status } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { HitResult } from '@/resolve/resolveHit';
@@ -22,19 +22,29 @@ type Landed = {
 
 type Where = { readonly library: Library; readonly enemy: Capped };
 
+/**
+ * How long a proc's stack lasts: its status's duration × status duration, or, for one that grows with
+ * the combo (Lifted), more by each tier of the hit's, and not extended (the wiki's Lifted page).
+ */
+const durationOf = (status: Status, scale: number, combo = 1) => {
+  const { duration = Number.POSITIVE_INFINITY, perComboTier } = status;
+  return perComboTier === undefined ? duration * scale : duration + perComboTier * (combo - 1);
+};
+
 /** The statuses after a pellet: each hit's procs, as shares of it, under the enemy's caps. */
 export const procsAdded = (state: EnemyState, { hits, scale }: Landed, where: Where): Statuses => {
   const enemy = { ...where.enemy, hasOverguard: state.left.overguard > 0 };
   const procs = hits.flatMap(({ hit, amount, built }) =>
-    hit.trace.procs.map((proc): readonly [Proc, number, StackDot | undefined] => [
+    hit.trace.procs.map((proc): readonly [Proc, number, StackDot | undefined, BuiltAttack] => [
       proc,
       amount,
       stackDotOf(proc.status, { built, dots: hit.trace.dots }, state.at),
+      built,
     ]),
   );
-  return procs.reduce((statuses, [{ status, count }, amount, dot]) => {
+  return procs.reduce((statuses, [{ status, count }, amount, dot, built]) => {
     const rule = statusRuleOf(status, where.library, enemy);
-    const duration = (rule.status.duration ?? Number.POSITIVE_INFINITY) * scale;
+    const duration = durationOf(rule.status, scale, built.combo);
     const added = { status, at: state.at, amount: count * amount, duration, dot };
     return addStack(statuses, added, rule);
   }, state.statuses);

@@ -37,6 +37,12 @@
                 {
                   "multiplier": 5.0,
                   "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ],
                   "kind": "slam"
                 }
               ]
@@ -69,6 +75,12 @@
                 {
                   "multiplier": 5.0,
                   "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ],
                   "kind": "slam"
                 }
               ]
@@ -101,6 +113,12 @@
                 {
                   "multiplier": 5.0,
                   "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ],
                   "kind": "slam"
                 }
               ]
@@ -133,6 +151,12 @@
                 {
                   "multiplier": 5.0,
                   "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ],
                   "kind": "slam"
                 }
               ]
@@ -564,7 +588,13 @@
                     "impact": 1.1,
                     "puncture": 1.1,
                     "slash": 1.1
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             },
@@ -607,7 +637,13 @@
                     "impact": 1.1,
                     "puncture": 1.1,
                     "slash": 1.1
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             },
@@ -650,7 +686,13 @@
                     "impact": 1.1,
                     "puncture": 1.1,
                     "slash": 1.1
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             },
@@ -693,7 +735,13 @@
                     "impact": 1.1,
                     "puncture": 1.1,
                     "slash": 1.1
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             },
@@ -742,7 +790,13 @@
               "hits": [
                 {
                   "multiplier": 5.0,
-                  "count": 1
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ]
                 },
                 {
                   "multiplier": 1.0,
@@ -857,7 +911,13 @@
                   "count": 1,
                   "physical": {
                     "slash": 1.25
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "ragdoll",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             }
@@ -928,7 +988,13 @@
                   "count": 1,
                   "physical": {
                     "slash": 1.25
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 },
                 {
                   "multiplier": 1.0,
@@ -1018,7 +1084,13 @@
                 },
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             }
@@ -1066,7 +1138,13 @@
                 {
                   "multiplier": 3.0,
                   "count": 1,
-                  "statusMultiplier": 2
+                  "statusMultiplier": 2,
+                  "forcedProcs": [
+                    {
+                      "status": "lifted",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             },
@@ -1130,7 +1208,13 @@
                   "count": 1,
                   "physical": {
                     "slash": 2
-                  }
+                  },
+                  "forcedProcs": [
+                    {
+                      "status": "ragdoll",
+                      "count": 1
+                    }
+                  ]
                 }
               ]
             }
@@ -1174,7 +1258,13 @@
                 },
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ]
                 },
                 {
                   "multiplier": 1.0,
@@ -1344,6 +1434,12 @@
                 {
                   "multiplier": 4.0,
                   "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ],
                   "kind": "thrust"
                 }
               ]

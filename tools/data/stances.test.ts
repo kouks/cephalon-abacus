@@ -32,10 +32,10 @@ describe('the seed stances', () => {
       [
         [
           "Heavy Blade (no stance): heavy-blade",
-          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% slam",
-          "forward Crowd Fall 2.25 s | 300% | 400% | 500% slam",
-          "block Crowd Fall 2.25 s | 300% | 400% | 500% slam",
-          "forward-block Crowd Fall 2.25 s | 300% | 400% | 500% slam",
+          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
+          "forward Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
+          "block Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
+          "forward-block Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
         ],
         [
           "Nikana (no stance): nikana",
@@ -59,31 +59,31 @@ describe('the seed stances', () => {
         ],
         [
           "Glaive (no stance): glaive",
-          "neutral Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
-          "forward Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
-          "block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
-          "forward-block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 | 400%",
+          "neutral Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
+          "forward Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
+          "block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
+          "forward-block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
         ],
         [
           "Cleaving Whirlwind: heavy-blade",
-          "neutral Crowd Fall 2.25 s | 300% | 400% | 500%, 100% slam",
+          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown, 100% slam",
           "forward Broken Bull 5.7 s | 2x 100% spin | 2x 100% spin | 100% spin, 200% spin | 2x 200% spin | 200% spin, 200% +knockback spin | 0%",
-          "block Drifting Stampede 1.9 s | 400% slash x1.25, 100% slam | 500% slash x1.25",
-          "forward-block Sundered Tusk 2.7 s | 500% slash x1.25 +knockback, 100% slam | 300% slash x1.25, 100% slash x1.25, 100% slam, 200% slash x1.25, 100% slam, 400% slash x1.25, 100% +knockback slam",
+          "block Drifting Stampede 1.9 s | 400% slash x1.25, 100% slam | 500% slash x1.25 +ragdoll",
+          "forward-block Sundered Tusk 2.7 s | 500% slash x1.25 +knockback, 100% slam | 300% slash x1.25, 100% slash x1.25, 100% slam, 200% slash x1.25, 100% slam, 400% slash x1.25 +lifted, 100% +knockback slam",
         ],
         [
           "Blind Justice: nikana",
-          "neutral Guiding Light 2.6 s | 300% slash x2 +knockback | 200% slash x2 | 2x 200% | 2x 200% | 200% +bleed, 400%",
-          "forward Zatōs Creed 3.05 s | 100% | 100% spin, 200% spin | 100% spin, 200% spin, 300% status x2 | 300%",
-          "block Destined Path 1.7 s | 100%, 200% | 100%, 200%, 200% +knockback +bleed | 400% slash x2",
-          "forward-block Heeding Call 2.45 s | 5x 100% | 300% slash x2 +knockback | 200%, 400%, 100% slam",
+          "neutral Guiding Light 2.6 s | 300% slash x2 +knockback | 200% slash x2 | 2x 200% | 2x 200% | 200% +bleed, 400% +knockdown",
+          "forward Zatōs Creed 3.05 s | 100% | 100% spin, 200% spin | 100% spin, 200% spin, 300% status x2 +lifted | 300%",
+          "block Destined Path 1.7 s | 100%, 200% | 100%, 200%, 200% +knockback +bleed | 400% slash x2 +ragdoll",
+          "forward-block Heeding Call 2.45 s | 5x 100% | 300% slash x2 +knockback | 200%, 400% +knockdown, 100% slam",
         ],
         [
           "Bleeding Willow: polearm",
           "neutral Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
           "forward Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
           "block Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
-          "forward-block Drifting Steel 3.5 s | 100% +knockback, 300% +knockback | 200% slash x1.5 | 200%, 2x 100% | 200% +bleed spin, 400% thrust",
+          "forward-block Drifting Steel 3.5 s | 100% +knockback, 300% +knockback | 200% slash x1.5 | 200%, 2x 100% | 200% +bleed spin, 400% +knockdown thrust",
         ],
       ]
     `);
