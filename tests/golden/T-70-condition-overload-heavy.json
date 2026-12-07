@@ -1,0 +1,162 @@
+{
+  "id": "T-70",
+  "question": "Does Condition Overload add 80% per status type, to the hit and its Bleed?",
+  "bible": "§5",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Part 1, fresh Runner, one heavy attack, no icons: 2475 white, Bleed 630; got lifted, 630 continued ticking even after the enemy stood up. Part 2, 1st time, Magnetic + Radiation + Microwave: 21894 yellow, Bleed 5573. 2nd time, Microwave: 4455 white, Bleed 1134. 3rd time, Magnetic + Radiation + Microwave: 5048 white, Bleed 1285."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "It doesn't fit because it had follow-through penalty of 1. The 21k hit and the 5k hit were from 1 swing."
+    }
+  ],
+  "notes": "Read as a table in https://github.com/kouks/cephalon-abacus/issues/84. Gram Prime at rank 30, no stance, Condition Overload at rank 5 alone, no Madurai, heavy attacks at 1x on the body of level 200 Infested Runners. Microwave shows no icon; the Runners that had it had been hit by a Kuva Nukor, as in T-76. Condition Overload is 6 × 13.33% = 79.98% a status type, as the game keeps its rank-0 value: the yellow 21,894 and its Bleed's 5,573 need 79.979% to 79.984%, where 80% gives 21,897 and 5,574. Left out until the engine has follow-through (ABA-104): the third run, 5,048 white with a Bleed of 1,285 under Magnetic, Radiation and Microwave, was the second Runner the swing of the 21,894 hit, so it took Gram Prime's follow-through of 0.6 once: 2,475 × (1 + 3 × 0.7998) × 0.6 = 5,048.1, and its Bleed 0.6 × 2,141.6 = 1,285, so follow-through reaches the Bleed's seed too.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "no statuses",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "condition-overload"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2475
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 630
+          }
+        ]
+      }
+    },
+    {
+      "name": "Magnetic, Radiation and Microwave",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "condition-overload"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "disrupt": 1,
+            "confusion": 1,
+            "microwave": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 21894
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 5573
+          }
+        ]
+      }
+    },
+    {
+      "name": "Microwave alone",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "attackId": "heavy",
+          "modules": [
+            {
+              "moduleId": "condition-overload"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "microwave": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 4455
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 1134
+          }
+        ]
+      }
+    }
+  ]
+}

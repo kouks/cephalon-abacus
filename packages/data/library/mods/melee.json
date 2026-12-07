@@ -95,7 +95,7 @@
           "bucket": "damage.conditionOverload",
           "op": "STACKING_MULTIPLY",
           "value": {
-            "value": 0.8,
+            "value": 0.7998,
             "times": ["statusType"]
           }
         }
