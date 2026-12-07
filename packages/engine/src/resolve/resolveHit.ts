@@ -1,6 +1,8 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
+import type { Proc } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
+import { inflictedBy } from '@/build/inflicts';
 import type { Factor, HitTrace } from '@/trace/hitTrace';
 
 import type { Landing } from './chain';
@@ -65,7 +67,12 @@ const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
-  readonly built: Pick<BuiltAttack, 'combo' | 'switches' | 'statusTypes'>;
+  readonly built: Pick<BuiltAttack, 'combo' | 'switches' | 'statusTypes' | 'inflicts'>;
+};
+
+const inflictedOf = (procs: readonly Proc[], inflicts: BuiltAttack['inflicts']) => {
+  const inflicted = inflictedBy(procs, inflicts);
+  return inflicted.length === 0 ? {} : { inflicted };
 };
 
 /** The layer the hit met, its armor after strips, a melee weapon's combo, the switches and status types. */
@@ -77,6 +84,7 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   layer: met?.defence.layer ?? 'health',
   procs,
   dots,
+  ...inflictedOf(procs, built.inflicts),
   ...(met === undefined ? {} : { armor: met.armor.value }),
   ...(built.combo === undefined ? {} : { combo: built.combo }),
   ...(built.switches === undefined ? {} : { switches: built.switches }),

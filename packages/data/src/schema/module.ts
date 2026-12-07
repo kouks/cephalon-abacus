@@ -9,6 +9,7 @@ import {
   nonNegative,
   nonNegativeInt,
   object,
+  positive,
   slugSchema,
 } from './primitives';
 import { compatTagSchema, slotSchema, weaponClassSchema } from './weaponClass';
@@ -57,6 +58,13 @@ export const moduleSchema = object({
   /** Buckets nothing may change while this is equipped. Acuity locks multishot. */
   locks: list(bucketNameSchema).exactOptional(),
   spawns: list(spawnInstanceSchema).exactOptional(),
+  /**
+   * Status stacks it puts on the enemy for each proc of a status the weapon inflicts (BIBLE §13):
+   * Secondary Cryogenic's 3 Cold (freeze) for each Puncture (weakened). Scaled by rank.
+   */
+  inflicts: list(
+    object({ onProc: slugSchema, status: slugSchema, count: positive }),
+  ).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
 }).superRefine(({ effects }, context) => {
   checkSharedStacks(effects, context);

@@ -101,6 +101,7 @@ const checkReferences = (found: Read, library: Library): readonly LibraryError[]
       weapons: found.weapons.items,
       stances: found.stances.items,
       statuses: found.statuses.items,
+      modules: found.modules.items,
     },
     library,
   ),
