@@ -50,6 +50,14 @@ describe('how kill stacks run out (BIBLE §13)', () => {
   it('drops whole stacks first in expected value, the share last', () => {
     expect(after('stepped', [0.5, 1])).toEqual([1.5, 1.5, 1.5, 0.5, 0.5, 0]);
   });
+
+  it('keeps them all fight without a duration (Melee Crescendo)', () => {
+    const stacking = { max: 2, perTrigger: 1, decay: 'all' } as const;
+    const conditionals = [{ ...galvanized('all'), stacking }];
+    const met = new Map<Trigger, number>([['onKill', 1]]);
+    const switches = earned(conditionals, NO_STATUSES, { met, at: 0, roller: EXPECTED_ROLLER });
+    expect(stacksNow(conditionals, switches, 1e6).get('buff')).toBe(1);
+  });
 });
 
 /** Arcane Rage: on a headshot, 15% of the time, one stack for 24 s. */

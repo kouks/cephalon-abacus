@@ -18,7 +18,9 @@ const describeArcane = ({ name, rank, compat, effects }: Module) =>
       const { trigger, stacks } = must(condition, `${name} is conditional`);
       const on = stacks === undefined ? trigger : `${trigger} ${JSON.stringify(stacks)}`;
       const only = filter?.attackTags === undefined ? '' : ` [${filter.attackTags.join(' ')}]`;
-      return `${bucket} ${op} ${JSON.stringify(value)} on ${on}${only}`;
+      const except =
+        filter?.exceptTags === undefined ? '' : ` not [${filter.exceptTags.join(' ')}]`;
+      return `${bucket} ${op} ${JSON.stringify(value)} on ${on}${only}${except}`;
     }),
   ].join(' | ');
 
@@ -52,6 +54,7 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
     expect(arcanes.map(describeArcane)).toMatchInlineSnapshot(`
       [
         "Melee Duplicate r5 melee",
+        "Melee Crescendo r5 melee | combo.initial ADD 6 on onFinisherKill {"max":40,"perTrigger":1,"decay":"all"}",
         "Primary Merciless r5 primary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4}",
         "Primary Deadhead r5 primary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24}",
         "Primary Dexterity r5 primary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
@@ -67,6 +70,9 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
         "Arcane Rise r5 primary | damage.base STACKING_MULTIPLY 1.5 on onReload {"max":1,"perTrigger":1,"chance":0.6,"decay":"all","duration":24} [primary]",
         "Arcane Awakening r5 secondary | damage.base STACKING_MULTIPLY 1.5 on onReload {"max":1,"perTrigger":1,"chance":0.6,"decay":"all","duration":24} [secondary]",
         "Arcane Primary Charger r5 primary | damage.base STACKING_MULTIPLY 3 on onMeleeKill {"max":1,"perTrigger":1,"chance":0.3,"decay":"all","duration":12} [primary]",
+        "Arcane Acceleration r5 primary | fireRate.undoubled STACKING_MULTIPLY 0.9 on onCrit {"max":1,"perTrigger":1,"chance":0.3,"decay":"all","duration":9} [primary] not [shotgun]",
+        "Arcane Velocity r5 secondary | fireRate STACKING_MULTIPLY 1.2 on onCrit {"max":1,"perTrigger":1,"chance":0.9,"decay":"all","duration":9} [secondary]",
+        "Arcane Tempo r5 primary | fireRate STACKING_MULTIPLY 0.9 on onCrit {"max":1,"perTrigger":1,"chance":0.15,"decay":"all","duration":12} [shotgun]",
         "Arcane Avenger r5 primary secondary melee | crit.chanceFlat ADD 0.45 on onDamaged {"max":1,"perTrigger":1,"chance":0.21,"decay":"all","duration":12} [primary secondary melee]",
         "Arcane Arachne r5 primary secondary | damage.final.arachne MULTIPLY 1.5 on onWallLatch {"max":1,"perTrigger":1,"decay":"all","duration":30} [primary secondary]",
       ]
@@ -113,6 +119,38 @@ describe('arcanes at their most stacks, on a Braton', () => {
       2.2,
       2,
     );
+  });
+});
+
+describe('the fire rate arcanes and Melee Crescendo (BIBLE §9, §13, ABA-128)', () => {
+  const fireRate = (weaponId: string, modules: readonly object[]) =>
+    attackOf({ weaponId, modules }).stats.fireRate.value /
+    attackOf({ weaponId }).stats.fireRate.value;
+
+  it.each([
+    ['arcane-acceleration', 'braton', 1.9],
+    ['arcane-acceleration', 'hek', 1],
+    ['arcane-acceleration', 'lex', 1],
+    ['arcane-tempo', 'hek', 1.9],
+    ['arcane-tempo', 'braton', 1],
+    ['arcane-velocity', 'lex', 2.2],
+    ['arcane-velocity', 'braton', 1],
+  ])('%s on a %s: × %s fire rate', (arcane, weaponId, times) => {
+    expect(fireRate(weaponId, id(arcane))).toBeCloseTo(times, 9);
+  });
+
+  it("Arcane Acceleration isn't doubled on a bow, as Vigilante Fervor is", () => {
+    const fervor = must(library.modules.get('vigilante-fervor'), 'Vigilante Fervor').effects[0];
+    const bonus = typeof fervor?.value === 'number' ? fervor.value : Number.NaN;
+    const both = [...id('vigilante-fervor'), ...id('arcane-acceleration')];
+    expect(fireRate('paris', both)).toBeCloseTo(1 + 2 * bonus + 0.9, 9);
+  });
+
+  it('Melee Crescendo: 6 initial combo a finisher kill, 40 at most, puts a Heat Dagger at 12x', () => {
+    const comboOf = (modules: readonly object[]) =>
+      hitOf({ weaponId: 'heat-dagger', modules }).trace.combo;
+    expect(comboOf(id('melee-crescendo'))).toBe(12);
+    expect(comboOf([])).toBe(1);
   });
 });
 

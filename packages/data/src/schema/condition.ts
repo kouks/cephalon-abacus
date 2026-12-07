@@ -6,7 +6,8 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
- * A fight never meets `onDamaged`, `onMeleeKill` or `onWallLatch`: they stay as the scenario sets them.
+ * A fight never meets `onDamaged`, `onMeleeKill`, `onWallLatch` or `onFinisherKill`: they stay as the
+ * scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -20,6 +21,7 @@ const namedTriggerSchema = z.enum([
   'onDamaged',
   'onMeleeKill',
   'onWallLatch',
+  'onFinisherKill',
   'whileAiming',
   'incarnonFormActive',
 ]);
@@ -46,7 +48,8 @@ export const conditionSchema = object({
      * again after each (the Galvanized pages).
      */
     decay: z.enum(['all', 'one', 'stepped']),
-    duration: positive,
+    /** Seconds. Absent: for the rest of the mission (Melee Crescendo). */
+    duration: positive.exactOptional(),
   }).exactOptional(),
 });
 
