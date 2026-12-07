@@ -82,6 +82,8 @@ export type Warning =
   | { readonly code: 'unknownStance'; readonly stanceId: string }
   /** A zoom level the weapon doesn't have: the hits are as from the hip (ABA-55). */
   | { readonly code: 'unknownZoom'; readonly zoom: number }
+  /** A hook the weapon or a module names that the registry lacks (BIBLE §14). */
+  | { readonly code: 'unknownHook'; readonly hookId: string }
   | { readonly code: 'otherClassStance'; readonly stanceId: string; readonly stanceClass: string }
   | { readonly code: 'noStanceCombo'; readonly stanceId: string; readonly combo: string }
   | { readonly code: 'untimedCombo'; readonly stanceId: string; readonly combo: string }

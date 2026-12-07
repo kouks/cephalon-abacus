@@ -12,8 +12,9 @@ import { equip } from './equip';
 import { applyLocks } from './locks';
 import { setsWorn } from './sets';
 import { collectSpawns } from './spawns';
-import type { Collected, CollectedEffect, Source } from './types';
+import type { Collected, CollectedEffect, Source, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
+import { unknownHooks } from '@/hooks/patchAttack';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 /** A module's rank, and its caster's ability strength, which doesn't change in a fight (BIBLE §13). */
@@ -66,6 +67,21 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
   ),
 ];
 
+type Checked = {
+  readonly weapon: Weapon;
+  readonly equipped: readonly Equipped[];
+  readonly effects: Collected['effects'];
+};
+
+/** What the build can't do as written: elements that won't combine, and hooks nobody wrote. */
+const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Checked) => [
+  ...checkElements(build, weapon, effects),
+  ...unknownHooks([
+    ...(weapon.perkHooks ?? []),
+    ...equipped.flatMap(({ module }) => module.hooks ?? []),
+  ]).map((hookId): Warning => ({ code: 'unknownHook', hookId })),
+];
+
 /**
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
  * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
@@ -109,7 +125,7 @@ export const collectEffects = (
       ...spawned.warnings,
       ...free.warnings,
       ...switches.warnings,
-      ...checkElements(build, weapon, free.effects),
+      ...checksOf(build, { weapon, equipped, effects: free.effects }),
     ],
   };
 };
