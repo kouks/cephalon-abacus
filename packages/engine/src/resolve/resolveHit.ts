@@ -67,7 +67,7 @@ const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
-  readonly built: Pick<BuiltAttack, 'combo' | 'switches' | 'statusTypes' | 'inflicts'>;
+  readonly built: Pick<BuiltAttack, 'combo' | 'switches' | 'statusTypes' | 'inflicts' | 'hooks'>;
 };
 
 const inflictedOf = (procs: readonly Proc[], inflicts: BuiltAttack['inflicts']) => {
@@ -85,6 +85,7 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   procs,
   dots,
   ...inflictedOf(procs, built.inflicts),
+  ...(built.hooks.length === 0 ? {} : { hooks: built.hooks }),
   ...(met === undefined ? {} : { armor: met.armor.value }),
   ...(built.combo === undefined ? {} : { combo: built.combo }),
   ...(built.switches === undefined ? {} : { switches: built.switches }),
