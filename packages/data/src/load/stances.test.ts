@@ -16,6 +16,7 @@ const errorsOf = (...stances: readonly object[]) => {
 
 const [neutral] = stance.combos;
 const combo = must(neutral, 'The combo');
+const swing = { hits: [{ multiplier: 1, count: 1 }] };
 
 describe('a stance', () => {
   it('loads as written, by id', () => {
@@ -44,6 +45,11 @@ describe('a stance', () => {
       'two combos for one input',
       { combos: [combo, combo] },
       'combos[1].input: Another combo has the input "neutral"',
+    ],
+    [
+      'a combo with some swings timed and some not',
+      { combos: [{ ...combo, swings: [{ ...swing, seconds: 1 }, swing] }] },
+      'combos[0].swings: Time every swing, or none',
     ],
     ['an unknown class', { class: 'greatsword' }, 'class: "greatsword" is not a weapon class'],
   ])('refuses %s', (_name, change, message) => {

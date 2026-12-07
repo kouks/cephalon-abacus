@@ -9,7 +9,7 @@ import type { Warning } from '@/build/types';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { AttackMetrics, Fight } from './attackMetrics';
-import { comboOf } from './comboOf';
+import { comboOf, swingTimes } from './comboOf';
 import { attackMetrics, tracesOf } from './attackMetrics';
 
 type Asked = NonNullable<Scenario['build']['stance']>;
@@ -36,13 +36,13 @@ export type StanceSwing = {
   readonly dot: number;
 };
 
-/** A stance's combo once round (BIBLE §12), DoT apart. Its time and DPS need the wiki's time. */
+/** A stance's combo once round (BIBLE §12), DoT apart. Its time and DPS need it timed. */
 export type StanceCombo = {
   readonly stanceId: string;
   readonly combo: Asked['combo'];
   readonly swings: readonly StanceSwing[];
   readonly perCombo: number;
-  /** Seconds, at the weapon's attack speed: the wiki's time at attack speed 1 ÷ attack speed. */
+  /** Seconds, at the weapon's attack speed: its swings' times at attack speed 1 ÷ attack speed. */
   readonly time?: number;
   readonly dps?: number;
   readonly dot: { readonly perCombo: number; readonly dps?: number };
@@ -64,28 +64,36 @@ const hitOf = ({ loadout, fight, attack }: Setting, hit: StanceHit): StanceHitMe
 const sum = <Item>(items: readonly Item[], of: (item: Item) => number) =>
   items.reduce((total, item) => total + of(item), 0);
 
-/** Each swing at an even share of the combo's time (shortcut: the wiki gives the combo's, T-16 times each). */
-const swingsOf = (setting: Setting, { swings }: Combo, time: number | undefined) =>
+/** Each swing at its time (BIBLE §12), from the combo's start. */
+const swingsOf = (setting: Setting, { swings }: Combo, times: readonly number[] | undefined) =>
   swings.map(({ hits }, index): StanceSwing => {
     const metrics = hits.map((hit) => hitOf(setting, hit));
-    const seconds = time === undefined ? undefined : time / swings.length;
+    const seconds = times?.[index];
+    const at = sum(times?.slice(0, index) ?? [], (each) => each);
     return {
-      ...(seconds === undefined ? {} : { at: index * seconds, seconds }),
+      ...(seconds === undefined ? {} : { at, seconds }),
       hits: metrics,
       damage: sum(metrics, ({ damage }) => damage),
       dot: sum(metrics, ({ dot }) => dot),
     };
   });
 
-/** A combo's seconds at the weapon's attack speed: the wiki's time at attack speed 1 ÷ attack speed. */
-export const comboTime = (
+/**
+ * Each swing's seconds at the weapon's attack speed (BIBLE §12): its time at attack speed 1 ÷ attack
+ * speed, as the wiki's Stance page has a combo's. None where the combo has no time.
+ */
+export const swingSeconds = (
   { loadout, attack }: Pick<Setting, 'loadout' | 'attack'>,
-  duration: number,
-) => duration / buildAttack(loadout, attack).stats.fireRate.value;
+  combo: Combo,
+): readonly number[] | undefined => {
+  const speed = buildAttack(loadout, attack).stats.fireRate.value;
+  return swingTimes(combo)?.map((time) => time / speed);
+};
 
 const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo => {
-  const time = combo.duration === undefined ? undefined : comboTime(setting, combo.duration);
-  const swings = swingsOf(setting, combo, time);
+  const times = swingSeconds(setting, combo);
+  const time = times === undefined ? undefined : sum(times, (each) => each);
+  const swings = swingsOf(setting, combo, times);
   const perCombo = sum(swings, ({ damage }) => damage);
   const dot = sum(swings, (swing) => swing.dot);
   const perSecond = (damage: number) => (time === undefined ? {} : { dps: damage / time });
@@ -100,9 +108,9 @@ const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo
   };
 };
 
-/** What the closed form leaves out of a combo: its time, if the wiki has none, and StatusMultiplier. */
+/** What the closed form leaves out of a combo: its time, if it has none, and StatusMultiplier. */
 const warningsOf = (asked: Asked, combo: Combo, { id }: Attack): readonly Warning[] => [
-  ...(combo.duration === undefined
+  ...(swingTimes(combo) === undefined
     ? [{ code: 'untimedCombo', stanceId: asked.id, combo: asked.combo } as const]
     : []),
   ...(combo.swings.some(({ hits }) => hits.some((hit) => hit.statusMultiplier !== undefined))

@@ -816,7 +816,8 @@
                   "multiplier": 3.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.587
             },
             {
               "hits": [
@@ -824,7 +825,8 @@
                   "multiplier": 4.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.947
             },
             {
               "hits": [
@@ -843,7 +845,8 @@
                   "count": 1,
                   "kind": "slam"
                 }
-              ]
+              ],
+              "seconds": 0.587
             }
           ]
         },
@@ -942,7 +945,8 @@
                   "count": 1,
                   "kind": "slam"
                 }
-              ]
+              ],
+              "seconds": 0.883
             },
             {
               "hits": [
@@ -959,7 +963,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "seconds": 0.964
             }
           ]
         },

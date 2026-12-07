@@ -6,6 +6,8 @@ import { add, mod } from '@/testing/build';
 import { attackOf, measureBuild } from '@/testing/metrics';
 import type { HitTrace } from '@/trace/hitTrace';
 
+import { swingTimes } from './comboOf';
+
 /** A heavy blade whose combo lasts 5 s, in the test stance's class. */
 const MELEE = { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' };
 
@@ -57,8 +59,8 @@ describe('a stance’s combo (BIBLE §12)', () => {
     const rows = neutral.trace.map((trace) => [trace.t, stanceValues(trace)]);
     expect(rows).toEqual([
       [0, [3]],
-      [1.5, [2]],
-      [1.5, [1]],
+      [1, [2]],
+      [1, [1]],
     ]);
   });
 
@@ -83,10 +85,19 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(plain.trace[0]?.perType.get('slash')).toBeCloseTo((13 / 32) * 100, 9);
   });
 
-  it('takes the wiki’s time ÷ attack speed, at +0% and +50%', () => {
+  it('takes each swing’s own time ÷ attack speed (T-16), at +0% and +50%', () => {
     const fast = measureOf({ stance: NEUTRAL, modules: [mod('fast', [add('fireRate', 0.5)])] });
     expect([combo.time, fast.stance?.time]).toEqual([3, expect.closeTo(3 / 1.5, 12)]);
-    expect(fast.stance?.swings.map(({ at }) => at)).toEqual([0, expect.closeTo(1, 12)]);
+    expect(fast.stance?.swings.map(({ at, seconds }) => [at, seconds])).toEqual([
+      [0, expect.closeTo(1 / 1.5, 12)],
+      [expect.closeTo(1 / 1.5, 12), expect.closeTo(2 / 1.5, 12)],
+    ]);
+  });
+
+  it('shares the wiki’s time evenly where the game hasn’t timed each swing', () => {
+    const swings = [{ hits: [{ multiplier: 1, count: 1 }] }, { hits: [] }];
+    expect(swingTimes({ input: 'neutral', duration: 3, swings })).toEqual([1.5, 1.5]);
+    expect(swingTimes({ input: 'neutral', swings })).toBeUndefined();
   });
 
   it('is the headline: a swing on average, and the combo’s DPS', () => {

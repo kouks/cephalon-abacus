@@ -26,7 +26,11 @@ const hitSchema = object({
 });
 
 /** A swing: the wiki's attack, one animation, and the hits it lands. */
-const swingSchema = object({ hits: z.array(hitSchema).min(1).readonly() });
+const swingSchema = object({
+  hits: z.array(hitSchema).min(1).readonly(),
+  /** Seconds from its hit to the next swing's at attack speed 1, timed in the game (T-16). */
+  seconds: positive.exactOptional(),
+});
 
 /** How the player does a combo: standing, moving forward, blocking, or both. */
 export const comboInputSchema = z.enum(['neutral', 'forward', 'block', 'forward-block']);
@@ -40,15 +44,22 @@ const comboSchema = object({
   swings: z.array(swingSchema).min(1).readonly(),
 });
 
-/** Each input names one combo. */
-const checkInputs = (combos: readonly { readonly input: string }[], context: z.RefinementCtx) => {
-  combos.forEach(({ input }, index) => {
-    if (combos.findIndex((each) => each.input === input) === index) return;
-    context.addIssue({
-      code: 'custom',
-      path: ['combos', index, 'input'],
-      message: `Another combo has the input "${input}"`,
-    });
+type Checked = {
+  readonly input: string;
+  readonly swings: readonly { readonly seconds?: number }[];
+};
+
+/** Each input names one combo, and a combo's swings are timed all or none. */
+const checkCombos = (combos: readonly Checked[], context: z.RefinementCtx) => {
+  combos.forEach(({ input, swings }, index) => {
+    const report = (key: string, message: string) => {
+      context.addIssue({ code: 'custom', path: ['combos', index, key], message });
+    };
+    if (combos.findIndex((each) => each.input === input) !== index) {
+      report('input', `Another combo has the input "${input}"`);
+    }
+    const timed = swings.filter(({ seconds }) => seconds !== undefined).length;
+    if (timed > 0 && timed < swings.length) report('swings', 'Time every swing, or none');
   });
 };
 
@@ -62,7 +73,7 @@ export const stanceSchema = object({
   stanceless: z.literal(true).exactOptional(),
   combos: z.array(comboSchema).min(1).readonly(),
 }).superRefine(({ combos }, context) => {
-  checkInputs(combos, context);
+  checkCombos(combos, context);
 });
 
 export type Stance = z.infer<typeof stanceSchema>;

@@ -7,7 +7,7 @@ import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 /** A heavy blade whose combo lasts 5 s, in the test stance's class. */
 const MELEE = { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' };
 
-/** One swing a second at attack speed 1: the test stance's neutral combo takes 3 s, 1.5 s a swing. */
+/** One swing a second at attack speed 1: the test stance's neutral combo takes 1 s, then 2 s. */
 const SWING = attackOf('normal', { fireRate: 1, ammoCost: 0, statusChance: 0 });
 
 /** A heavy attack that winds up for 0.5 s and takes a second after. */
@@ -46,13 +46,14 @@ const stanceOf = ({ factors }: HitTrace) => factors.find(({ name }) => name === 
 
 describe('a stance combo in a fight (BIBLE §12)', () => {
   const combo = measureBuild(setupOf({})).stance;
-  /** Whole combos: the last swing lands 1.5 s before its combo ends. */
+  /** Whole combos: the fight ends before the next one starts. */
   const fought = (combos: number, build = {}) =>
     simulateBuild(setupOf({ build, duration: combos * 3 - 0.75 }));
 
-  it('swings the combo’s hits in order, round and round, 1.5 s a swing', () => {
+  it('swings the combo’s hits in order, round and round, each swing for its own time', () => {
     const { trace } = fought(2);
     expect(trace.map(stanceOf)).toEqual([3, 2, 2, 1, 3, 2, 2, 1]);
+    expect(trace.map(({ t }) => t)).toEqual([0, 1, 1, 1, 3, 4, 4, 4]);
   });
 
   it('deals what the closed form does, combo by combo, below 2x', () => {
@@ -84,7 +85,7 @@ describe('a melee rotation with a stance (BIBLE §12)', () => {
 
   it('takes the stance’s seconds a swing, and the heavy attack’s', () => {
     const { rotation } = measureBuild(setupOf({ build: { heavyAt: 2 } }));
-    expect(rotation?.cycleTime).toBeCloseTo(6 * 1.5 + 1.5, 12);
+    expect(rotation?.cycleTime).toBeCloseTo(3 * 1 + 3 * 2 + 1.5, 12);
   });
 
   it('goes on where the heavy attack broke in, if not heavyRestartsCombo (T-68)', () => {
@@ -123,9 +124,8 @@ describe('a melee rotation with a stance (BIBLE §12)', () => {
     const afterHeavy = (heavyRestartsCombo: boolean) => {
       const setup = setupOf({ build: { heavyAt: 2, combo: 1 }, duration: 10, heavyRestartsCombo });
       const trace = simulateBuild(setup).trace.map((hit) => stanceOf(hit) ?? 'heavy');
-      return trace.slice(trace.indexOf('heavy') + 1);
+      return trace[trace.indexOf('heavy') + 1];
     };
-    expect(afterHeavy(true)).toEqual([3]);
-    expect(afterHeavy(false)).toEqual([2, 2, 1]);
+    expect([afterHeavy(true), afterHeavy(false)]).toEqual([3, 2]);
   });
 });

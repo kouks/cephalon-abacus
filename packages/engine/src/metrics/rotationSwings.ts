@@ -13,7 +13,7 @@ import type { AttackMetrics, Fight } from './attackMetrics';
 import { attackMetrics, tracesOf } from './attackMetrics';
 import type { ByMultiplier } from './rotationCount';
 import type { TimedCombo } from './comboOf';
-import { comboTime } from './stanceCombo';
+import { swingSeconds } from './stanceCombo';
 
 export type Setting = { readonly loadout: Loadout; readonly combo: Combo; readonly fight: Fight };
 
@@ -75,9 +75,9 @@ export const swingPoints = (setting: Setting, { landings }: Swing) =>
 /** A rotation's swings: the firing mode's, or a stance combo's in order (BIBLE §12). */
 export const swingsOf = (setting: Setting, swing: Attack, stance: TimedCombo | undefined) => {
   if (stance === undefined) return [{ landings: [{ attack: swing }] }];
-  const time = comboTime({ loadout: setting.loadout, attack: swing }, stance.duration);
-  const seconds = time / stance.swings.length;
+  const times = swingSeconds({ loadout: setting.loadout, attack: swing }, stance) ?? [];
   return stance.swings.map(({ hits }, place): Swing => {
+    const seconds = must(times[place], 'A timed combo times every swing');
     const landings = hits.map((hit) => ({
       attack: stanceAttackOf(swing, hit, setting.loadout.weapon),
       stance: hit,

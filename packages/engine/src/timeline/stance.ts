@@ -3,7 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Loadout } from '@/build/loadout';
 import { stanceAttackOf } from '@/build/stanceHit';
 import type { TimedCombo } from '@/metrics/comboOf';
-import { comboTime } from '@/metrics/stanceCombo';
+import { swingSeconds } from '@/metrics/stanceCombo';
 
 import { comboSetupOf } from './combo';
 import type { Cycle } from './cycle';
@@ -15,8 +15,7 @@ type Swinging = { readonly attack: Attack; readonly aimed: Aimed; readonly combo
 
 /**
  * A stance combo in a fight (BIBLE §12): each swing a shot of its hits, the firing mode's attack at
- * each, and each an even share of the combo's time (shortcut: the wiki times only the combo; T-16
- * times each swing). None for a weapon without a combo counter.
+ * each, followed by its own time, its delay. None for a weapon without a combo counter.
  */
 export const stanceSwingsOf = (loadout: Loadout, cycle: Cycle, swinging: Swinging) => {
   const { attack, aimed, combo } = swinging;
@@ -29,11 +28,17 @@ export const stanceSwingsOf = (loadout: Loadout, cycle: Cycle, swinging: Swingin
   );
   if (each.some((swing) => swing === undefined)) return undefined;
   const restart = loadout.assumptions.heavyRestartsCombo;
-  const delay = comboTime({ loadout, attack }, combo.duration) / combo.swings.length;
+  const delays = swingSeconds({ loadout, attack }, combo) ?? [];
   return {
-    swings: { each: each.flatMap((swing) => swing ?? []), restart },
-    cycle: { ...cycle, delay },
+    swings: { each: each.flatMap((swing) => swing ?? []), restart, delays },
+    cycle: { ...cycle, delay: delays[0] ?? cycle.delay },
   };
+};
+
+/** The cycle a swing goes on by: the firing mode's, with the swing's own delay if a stance's. */
+export const swingCycle = ({ swings, cycle }: Pick<Setup, 'swings' | 'cycle'>, state: Fighting) => {
+  const delay = swings?.delays[state.swing ?? 0];
+  return delay === undefined ? cycle : { ...cycle, delay };
 };
 
 /**

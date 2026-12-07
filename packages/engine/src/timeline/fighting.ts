@@ -69,7 +69,12 @@ export type Setup = {
    * A stance combo's swings in order, each a shot of its hits, in place of the firing mode's, with
    * whether a heavy attack starts it again (BIBLE §12). Absent: no stance.
    */
-  readonly swings?: { readonly each: readonly ComboSetup[]; readonly restart: boolean };
+  readonly swings?: {
+    readonly each: readonly ComboSetup[];
+    readonly restart: boolean;
+    /** Each swing's seconds before the next, at the weapon's attack speed. */
+    readonly delays: readonly number[];
+  };
   /** A melee rotation: its swings are the firing mode's, until its heavy attack. Absent: none. */
   readonly rotation?: RotationSetup;
   /** Conditionals that earn stacks in a fight. Absent: the build has none. */

@@ -18,7 +18,10 @@ const describeHit = (hit: StanceHit) =>
 const describeCombo = ({ input, name, duration, swings }: Stance['combos'][number]) =>
   [
     `${input}${name === undefined ? '' : ` ${name}`} ${duration === undefined ? '?' : `${duration} s`}`,
-    ...swings.map(({ hits }) => hits.map(describeHit).join(', ')),
+    ...swings.map(
+      ({ hits, seconds }) =>
+        `${hits.map(describeHit).join(', ')}${seconds === undefined ? '' : ` (${seconds} s)`}`,
+    ),
   ].join(' | ');
 
 const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
@@ -27,7 +30,7 @@ const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
 ];
 
 describe('the seed stances', () => {
-  it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119, ABA-120)', () => {
+  it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119 to ABA-121)', () => {
     expect([...library.stances.values()].map(describeStance)).toMatchInlineSnapshot(`
       [
         [
@@ -66,9 +69,9 @@ describe('the seed stances', () => {
         ],
         [
           "Cleaving Whirlwind: heavy-blade",
-          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown, 100% slam",
+          "neutral Crowd Fall 2.25 s | 300% (0.587 s) | 400% (0.947 s) | 500% +knockdown, 100% slam (0.587 s)",
           "forward Broken Bull 5.7 s | 2x 100% spin | 2x 100% spin | 100% spin, 200% spin | 2x 200% spin | 200% spin, 200% +knockback spin | 0%",
-          "block Drifting Stampede 1.9 s | 400% slash x1.25, 100% slam | 500% slash x1.25 +ragdoll",
+          "block Drifting Stampede 1.9 s | 400% slash x1.25, 100% slam (0.883 s) | 500% slash x1.25 +ragdoll (0.964 s)",
           "forward-block Sundered Tusk 2.7 s | 500% slash x1.25 +knockback, 100% slam | 300% slash x1.25, 100% slash x1.25, 100% slam, 200% slash x1.25, 100% slam, 400% slash x1.25 +lifted, 100% +knockback slam",
         ],
         [
