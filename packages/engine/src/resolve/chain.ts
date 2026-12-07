@@ -65,7 +65,7 @@ export const chainOf = (
   ...finalFactors(built.totals),
   ...comboFactors(built),
   ...sniperFactors(built),
-  ...stanceFactors(built.stance),
+  ...stanceFactors(built.stance, built.attack, distance),
   critFactor(crit),
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),

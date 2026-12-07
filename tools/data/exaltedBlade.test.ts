@@ -26,9 +26,9 @@ describe("Exalted Blade's energy waves (the wiki's Exalted Blade page, ABA-94)",
     expect(wave?.damage).toBeCloseTo(blade?.damage ?? 0, 9);
   });
 
-  it('fall off linearly to nothing over 70 m', () => {
+  it('fall off linearly to nothing over 75 m (T-86)', () => {
     const near = must(swingAt(0)[1], 'A wave').damage;
-    expect(must(swingAt(35)[1], 'A wave').damage / near).toBeCloseTo(0.5, 9);
-    expect(must(swingAt(14)[1], 'A wave').damage / near).toBeCloseTo(0.8, 9);
+    expect(must(swingAt(37.5)[1], 'A wave').damage / near).toBeCloseTo(0.5, 9);
+    expect(must(swingAt(15)[1], 'A wave').damage / near).toBeCloseTo(0.8, 9);
   });
 });

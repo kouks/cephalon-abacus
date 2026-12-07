@@ -885,9 +885,10 @@
           "flags": ["canHeadshot", "canCrit"],
           "falloff": {
             "start": 0,
-            "end": 70,
+            "end": 75,
             "minPct": 0
-          }
+          },
+          "stanceWithin": 5.5
         },
         {
           "id": "heavy",
@@ -952,7 +953,7 @@
           "flags": ["canHeadshot", "canCrit"],
           "falloff": {
             "start": 0,
-            "end": 70,
+            "end": 75,
             "minPct": 0
           }
         },
