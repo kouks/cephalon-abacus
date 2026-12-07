@@ -58,6 +58,8 @@ const meleeSchema = object({
   comboMost: positiveInt.exactOptional(),
   /** The attack a stance's slam hits are: its slam attack (BIBLE §12, T-16). Absent: the firing mode. */
   slam: slugSchema.exactOptional(),
+  /** The attack a stance's ranged hits are: Exalted Blade's energy wave (BIBLE §12). */
+  ranged: slugSchema.exactOptional(),
 });
 
 const incarnonSchema = object({
@@ -73,10 +75,10 @@ const incarnonSchema = object({
 type AttackLists = {
   readonly attacks: readonly Attack[];
   readonly incarnon?: { readonly form: Attack };
-  readonly melee?: { readonly slam?: string };
+  readonly melee?: { readonly slam?: string; readonly ranged?: string };
 };
 
-/** Attack ids are unique in a weapon, and linked attacks and its slam name one of them. */
+/** Attack ids are unique in a weapon, and linked attacks, its slam and its ranged name one of them. */
 const checkAttacks = ({ attacks, incarnon, melee }: AttackLists, context: z.RefinementCtx) => {
   const all = [
     ...attacks.map((attack, index) => ({ attack, path: ['attacks', index] })),
@@ -95,8 +97,11 @@ const checkAttacks = ({ attacks, incarnon, melee }: AttackLists, context: z.Refi
       report([...path, 'linkedAttacks', index], `No other attack here has the id "${target}"`);
     }
   });
-  if (melee?.slam !== undefined && !ids.includes(melee.slam)) {
-    report(['melee', 'slam'], `No attack here has the id "${melee.slam}"`);
+  for (const key of ['slam', 'ranged'] as const) {
+    const target = melee?.[key];
+    if (target !== undefined && !ids.includes(target)) {
+      report(['melee', key], `No attack here has the id "${target}"`);
+    }
   }
 };
 
