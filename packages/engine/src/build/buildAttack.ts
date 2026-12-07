@@ -24,7 +24,7 @@ import type { AttackStats } from './stats/attackStats';
 import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
 import { contributionsTo, sumBuckets } from './totalBuckets';
-import type { Contribution, Switched } from './types';
+import type { Contribution, Inflict, Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -39,6 +39,8 @@ export type BuiltAttack = {
   readonly composition: Composition;
   /** The extra hits each of its hits makes (BIBLE §13). */
   readonly spawns: readonly Spawn[];
+  /** Status stacks modules inflict on its procs (BIBLE §13). */
+  readonly inflicts: readonly Inflict[];
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
   /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo. */
@@ -96,6 +98,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
       assumptions,
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
+    inflicts: loadout.collected.inflicts,
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...sniperOf(sniper, stats.multishot.value),
     ...(switches.length === 0 ? {} : { switches }),

@@ -5,6 +5,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { checkElements } from './composition/checkElements';
+import { collectInflicts } from './inflicts';
 import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
@@ -68,8 +69,9 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
 /**
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
  * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
- * of (BIBLE §5, §13), and the extra hits the modules give. It scales them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
- * the build's conditionals.
+ * of (BIBLE §5, §13), and the extra hits and status stacks the modules give. It scales them by rank,
+ * leaves out modules that exclude each other and effects on locked buckets, and lists the build's
+ * conditionals.
  */
 export const collectEffects = (
   { build, enemy }: Scenario,
@@ -81,7 +83,6 @@ export const collectEffects = (
   const instances = [...build.modules, ...enemy.modifiers];
   const { equipped, warnings } = equip(instances, { modules: library.modules, strength });
   const zoom = zoomOf(build, weapon);
-
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
@@ -100,6 +101,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
+    inflicts: collectInflicts(equipped),
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,

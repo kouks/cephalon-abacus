@@ -7,6 +7,16 @@ import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/ef
 /** Where an effect comes from: a module, or the weapon itself. */
 export type Source = { readonly id: string; readonly name: string };
 
+/** Stacks a hit's procs made a module inflict: a share in expected value. */
+export type Inflicted = {
+  readonly status: string;
+  readonly count: number;
+  readonly source: Source;
+};
+
+/** Stacks a module inflicts for each proc of `onProc` the weapon inflicts, at its rank (BIBLE §13). */
+export type Inflict = Inflicted & { readonly onProc: string };
+
 /** An effect of the build, scaled by rank. Stacks and the other variables still multiply it. */
 export type CollectedEffect = Omit<Effect, 'value'> & {
   readonly source: Source;
@@ -115,6 +125,8 @@ export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
   readonly spawns: readonly CollectedSpawn[];
+  /** Status stacks modules inflict on a weapon's procs (BIBLE §13). */
+  readonly inflicts: readonly Inflict[];
   readonly conditionals: readonly Conditional[];
   readonly warnings: readonly Warning[];
 };

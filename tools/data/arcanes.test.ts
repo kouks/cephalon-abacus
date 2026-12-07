@@ -11,9 +11,10 @@ import { realLibrary as library } from './realAttack.ts';
 
 const arcanes = [...library.modules.values()].filter(({ kind }) => kind === 'arcane');
 
-const describeArcane = ({ name, rank, compat, effects }: Module) =>
+const describeArcane = ({ name, rank, compat, effects, inflicts = [] }: Module) =>
   [
     `${name} r${rank?.max ?? '-'} ${compat.slots.join(' ')}`,
+    ...inflicts.map(({ onProc, status, count }) => `inflicts ${count} ${status} on ${onProc}`),
     ...effects.map(({ bucket, op, value, condition, filter }) => {
       const { trigger, stacks } = must(condition, `${name} is conditional`);
       const on = stacks === undefined ? trigger : `${trigger} ${JSON.stringify(stacks)}`;
@@ -64,6 +65,7 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
         "Secondary Deadhead r5 secondary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24}",
         "Secondary Dexterity r5 secondary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
         "Cascadia Flare r5 secondary | damage.base STACKING_MULTIPLY 0.12 on onStatus:heat {"max":40,"perTrigger":1,"decay":"all","duration":10}",
+        "Secondary Cryogenic r5 secondary | inflicts 3 freeze on weakened",
         "Arcane Rage r5 primary | damage.base STACKING_MULTIPLY 1.8 on onHeadshot {"max":1,"perTrigger":1,"chance":0.15,"decay":"all","duration":24} [primary]",
         "Arcane Precision r5 secondary | damage.base STACKING_MULTIPLY 3 on onWeakPointHit {"max":1,"perTrigger":1,"decay":"all","duration":18} [secondary]",
         "Arcane Fury r5 melee | damage.base STACKING_MULTIPLY 1.8 on onCrit {"max":1,"perTrigger":1,"chance":0.6,"decay":"all","duration":18} [melee]",
@@ -170,5 +172,35 @@ describe('a chance trigger in a fight', () => {
     const stacks = riseStacks();
     expect(stacks[0]).toBe(0);
     expect(stacks.at(-1)).toBeCloseTo(0.6, 12);
+  });
+});
+
+describe('Secondary Cryogenic (BIBLE §13, ABA-129)', () => {
+  /** A Lex at the body of a level 200 Heavy Gunner, for 5 s. */
+  const traceOf = (modules: readonly object[], mode: 'expected' | 'montecarlo' = 'expected') => {
+    const build = { ...scenario.build, weaponId: 'lex', modules };
+    const enemy = { id: 'heavy-gunner', level: 200, steelPath: false, modifiers: [] };
+    const fight = { ...scenario, build, enemy, aim: { head: 0, body: 1 }, duration: 5, mode };
+    return simulate(scenarioSchema.parse(fight), library).trace;
+  };
+  const critOf = (hit: { readonly factors: readonly { name: string; value: number }[] }) =>
+    hit.factors.find(({ name }) => name === 'crit')?.value ?? Number.NaN;
+  const CRYOGENIC = id('secondary-cryogenic');
+
+  it('inflicts 3 Cold for each Puncture proc, which crit the next shot harder', () => {
+    const [first, second] = traceOf(CRYOGENIC);
+    const punctures = first?.procs.find(({ status }) => status === 'weakened')?.count ?? 0;
+    const source = { id: 'secondary-cryogenic', name: 'Secondary Cryogenic' };
+    expect(punctures).toBeGreaterThan(0);
+    expect(first?.inflicted).toEqual([{ status: 'freeze', count: 3 * punctures, source }]);
+    const plain = must(traceOf([])[1], 'A second hit');
+    expect(critOf(must(second, 'A second hit'))).toBeGreaterThan(critOf(plain));
+  });
+
+  it('inflicts whole stacks in Monte Carlo, 3 for each Puncture proc', () => {
+    const inflicted = traceOf(CRYOGENIC, 'montecarlo').flatMap(({ inflicted = [] }) => inflicted);
+    const counts = inflicted.map(({ count }) => count);
+    expect(counts.length).toBeGreaterThan(0);
+    for (const count of counts) expect(count % 3).toBe(0);
   });
 });

@@ -1,4 +1,5 @@
 import type { DamageTypeRule } from '@/schema/damageTypeRule';
+import type { Module } from '@/schema/module';
 import type { Stance, StanceHit } from '@/schema/stance';
 import type { Status } from '@/schema/status';
 import type { Weapon } from '@/schema/weapon';
@@ -44,7 +45,13 @@ const stanceProcs = ({ combos }: Stance): readonly Named[] =>
 const weaponProcs = ({ attacks }: Weapon): readonly Named[] =>
   attacks.flatMap(({ forcedProcs }, at) => forcedIn(forcedProcs, ['attacks', at]));
 
-/** Every status that attacks and stance hits always inflict is in statuses.json. */
+const moduleProcs = ({ inflicts = [] }: Module): readonly Named[] =>
+  inflicts.flatMap(({ onProc, status }, at) => [
+    [['inflicts', at, 'onProc'], onProc] as const,
+    [['inflicts', at, 'status'], status] as const,
+  ]);
+
+/** Every status that attacks, stance hits and modules always inflict is in statuses.json. */
 const checkForced = <Item>(
   located: readonly Located<Item>[],
   namedIn: (item: Item) => readonly Named[],
@@ -71,18 +78,20 @@ const checkBreakProcs = (
       : [errorAt(file, path, `"${proc}" doesn't tick on the enemy's pulse (ticksTogether)`)];
   });
 
-/** The statuses that damage types, attacks, stances and other statuses name are all in statuses.json. */
+/** The statuses that damage types, attacks, stances, modules and other statuses name are in statuses.json. */
 export const checkStatuses = (
   found: {
     readonly damageTypes: readonly Located<DamageTypeRule>[];
     readonly weapons: readonly Located<Weapon>[];
     readonly stances: readonly Located<Stance>[];
     readonly statuses: readonly Located<Status>[];
+    readonly modules: readonly Located<Module>[];
   },
   library: Pick<Library, 'statuses'>,
 ): readonly LibraryError[] => [
   ...checkProcs(found.damageTypes, library),
   ...checkForced(found.weapons, weaponProcs, library),
   ...checkForced(found.stances, stanceProcs, library),
+  ...checkForced(found.modules, moduleProcs, library),
   ...checkBreakProcs(found.statuses, library),
 ];

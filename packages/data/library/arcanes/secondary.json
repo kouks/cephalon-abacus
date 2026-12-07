@@ -126,6 +126,30 @@
           }
         }
       ]
+    },
+    {
+      "id": "secondary-cryogenic",
+      "name": "Secondary Cryogenic",
+      "source": "https://wiki.warframe.com/w/Secondary_Cryogenic",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": [
+          0.3333333333333333, 0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1, 1
+        ]
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [],
+      "inflicts": [
+        {
+          "onProc": "weakened",
+          "status": "freeze",
+          "count": 3
+        }
+      ]
     }
   ]
 }
