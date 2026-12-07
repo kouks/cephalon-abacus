@@ -1,0 +1,135 @@
+{
+  "id": "T-71",
+  "question": "What does Phoenix Talons do to Gram Prime's yellow heavy attacks, at each combo multiplier?",
+  "bible": "§7",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "T-71 | 1x | 0 combo: 8270 | T-71 | 2x | 23 combo: 16540 | T-71 | 3x | 46 combo: 24809 | T-71 | 4x | 63 combo: 33080"
+    },
+    {
+      "on": "2026-12-07",
+      "words": "All yellows indeed."
+    }
+  ],
+  "notes": "Read as a table in https://github.com/kouks/cephalon-abacus/issues/85, as T-15 asked it: the Simulacrum, Steel Path off, Gram Prime at rank 30 with no mods and no stance, Madurai's Phoenix Talons at its most, heavy attacks on the body of level 200 Infested Runners. All four are yellows, each 2.602 times a white T-15 read with Talons (3,178, 6,356 and 12,713). The yellows at 1x, 2x and 4x match to the digit. Left out: 24,809 at 3x, as T-15 read it at 53 hits too, 1.33 below the 24,810.33 computed. The gap doesn't grow with the multiplier: it is at 3x alone. 4x's 33,080 needs a yellow multiplier of at least 2.60212 on 3,178.125, and 3x's 24,809 at most 2.60211, so no one multiplier fits both, and rounding each type to a whole number before or after the Runner's Slash weakness breaks the readings that match. Without Talons, 3x's yellow 19,321 matches (T-15).",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime, at 1x (0 hits)",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "phoenix-talons"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 8270
+        }
+      }
+    },
+    {
+      "name": "Gram Prime, at 2x (23 hits)",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "phoenix-talons"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy",
+          "combo": 23
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 16540
+        }
+      }
+    },
+    {
+      "name": "Gram Prime, at 4x (63 hits)",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "phoenix-talons"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy",
+          "combo": 63
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 33080
+        }
+      }
+    }
+  ]
+}
