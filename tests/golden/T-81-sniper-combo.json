@@ -15,9 +15,13 @@
     {
       "on": "2026-12-07",
       "words": "Shooting 2 pellets at 3 combo gives both pellets the 1.5x multiplier at 1042."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "I used maxed Split Chamber so it was 110% multishot, but I only got 2 pellets in my testing (only 10% chance to get 3)."
     }
   ],
-  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/113. Vectis Prime at rank 30 with Infected Clip at rank 5, aiming at the first zoom level (3.5x), at the body of level 200 Infested Runners about 10 m away. sniperCombo is the counter before the shot; the hit counts itself. The 500 tick is white: a yellow one would be 999. The later reports add 100% multishot, from a mod the report doesn't name, here a stand-in that adds multishot alone; 695 a pellet shows it adds no damage. Every pellet of a shot counts the whole shot: at counter 3, a 2-pellet shot takes it to 5, and both pellets are 1.5x.",
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/113. Vectis Prime at rank 30 with Infected Clip at rank 5, aiming at the first zoom level (3.5x), at the body of level 200 Infested Runners about 10 m away. sniperCombo is the counter before the shot; the hit counts itself. The 500 tick is white: a yellow one would be 999. The later reports add Split Chamber at rank 5, +90% multishot (the report says 110%, but the mod's maximum is 90%): 1.9 pellets, 2 at 90% and 1 at 10%. Every shot read had 2 pellets, so a stand-in of +100% multishot pins the shot to the 2 pellets read; with Split Chamber, the hit would be the average of both draws. Every pellet of a shot counts the whole shot: at counter 3, a 2-pellet shot takes it to 5, and both pellets are 1.5x.",
   "tolerance": {
     "hits": 0.5
   },
@@ -232,7 +236,7 @@
   "modules": [
     {
       "id": "multishot-100",
-      "name": "100% multishot (stand-in)",
+      "name": "Split Chamber's 2-pellet shots (stand-in)",
       "source": "https://github.com/kouks/cephalon-abacus/issues/113",
       "gameVersion": "44.1.4.1",
       "kind": "mod",

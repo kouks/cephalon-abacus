@@ -33,11 +33,19 @@ export const sniperComboOf = (
 /**
  * The multiplier of a shot's hits at the counter before it, which counts every pellet of the shot
  * (T-81: Vectis Prime's hit that took the counter from 4 to 5 was 1.5x, and with 2 pellets a shot
- * from 3, both were). shortcut: a fractional multishot counts as its share, not the pellets a shot
- * draws; revisit if a Monte Carlo fight on a multishot sniper needs it.
+ * from 3, both were). A fractional multishot fires its whole part, or one more as likely as the
+ * rest: Split Chamber's 1.9 is 2 pellets 90% of the time and 1 the rest. Each draw's pellets are at
+ * its own multiplier, so the hits are at their average, weighed by pellets. shortcut: a Monte Carlo
+ * fight weighs them too rather than drawing; revisit if one needs a shot's own draw.
  */
-export const hitMultiplier = ({ count, minHits }: SniperCombo, pellets: number): number =>
-  sniperMultiplier(count + pellets, minHits);
+export const hitMultiplier = ({ count, minHits }: SniperCombo, pellets: number): number => {
+  const whole = Math.floor(pellets);
+  const more = pellets - whole;
+  const drawn = (n: number, chance: number) => chance * n * sniperMultiplier(count + n, minHits);
+  return more === 0
+    ? sniperMultiplier(count + whole, minHits)
+    : (drawn(whole, 1 - more) + drawn(whole + 1, more)) / pellets;
+};
 
 /** What a built attack carries of it: the multiplier its hits are at, with its own pellets. */
 export const sniperOf = (
