@@ -125,6 +125,8 @@ describe('the seed weapons', () => {
         "Penta, Grenade Impact: active | 75 (impact 75) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
         "Penta, Grenade Detonation: active | 350 (blast 350) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
         "Nagantaka Prime, Semi-Auto: semi | 173 (impact 1.73, puncture 15.57, slash 155.7) | crit 25% 2.3x | status 39% | 2.5/s | 11 / 540, 2.3 s",
+        "Kohm, Fully Spooled: autoSpool | 30 (impact 6, puncture 6, slash 18) x12 | crit 11% 2.3x | status 6.25% | 3.67/s | 245 / 960, 2 s",
+        "Kuva Kohm, Fully Spooled: autoSpool | 20 (impact 4, puncture 4, slash 12) x12 | crit 19% 2.3x | status 7.5% | 4.17/s | 209 / 836, 2 s",
         "Lex, Normal Attack: semi | 130 (impact 13, puncture 104, slash 13) | crit 20% 2x | status 10% | 1.08/s | 6 / 210, 2.35 s",
         "Kuva Nukor, Normal Attack: held | 21 (radiation 21) | crit 7% 5x | status 50% | 10/s | 77 / 210, 2 s",
       ]
@@ -183,6 +185,8 @@ describe('the seed weapons', () => {
         "Penta, Grenade Impact: projectile {ammoCost:1,projectileSpeed:20,linkedAttacks:[grenade-detonation],flags:[canHeadshot,canCrit]}",
         "Penta, Grenade Detonation: aoe {ammoCost:0,aoe:{radius:4,centerPct:1,edgePct:0.5,losRequired:false},flags:[canCrit,isAoE]}",
         "Nagantaka Prime, Semi-Auto: projectile {ammoCost:1,projectileSpeed:100,forcedProcs:[{status:knockback,count:1}],flags:[canHeadshot,canCrit]}",
+        "Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:15,end:25,minPct:0.53333},range:300,flags:[canHeadshot,canCrit]}",
+        "Kuva Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:13,end:26,minPct:0.1},range:300,flags:[canHeadshot,canCrit]}",
         "Lex, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
         "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,forcedProcs:[{status:microwave,count:1}],flags:[canHeadshot,canCrit,mergeMultishotHits]}",
       ]
@@ -209,6 +213,8 @@ describe('the seed weapons', () => {
         "amprex | primary | rifle | BEAM,ASSAULT_AMMO,AOE | ",
         "penta | primary | launcher | PROJECTILE,AOE,SINGLESHOT | ",
         "nagantaka-prime | primary | crossbow | PROJECTILE,ZHUGE,CROSSBOW | ",
+        "kohm | primary | shotgun |  | ",
+        "kuva-kohm | primary | shotgun |  | ",
         "lex | secondary | pistol |  | ",
         "kuva-nukor | secondary | pistol | BEAM | ",
       ]

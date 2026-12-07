@@ -23,6 +23,13 @@ import { advance, loaded } from './weaponCycle';
 
 type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 
+/** What a shot strikes: a stance's swing, a combo's or sniper combo's count, or its hooks' shot. */
+const shotStrikes = (armed: Setup, state: Fighting, at: number) =>
+  strikesNow(swingNow(armed, state), state.combo, at) ??
+  sniperStrikes(armed.sniper, state.sniper, at) ??
+  armed.hooked?.(state.cycle.shots) ??
+  armed.strikes;
+
 /** A shot against the enemy as it is then: stacks that have ended by then do nothing (BIBLE §3). */
 const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { at, weight } = event;
@@ -30,10 +37,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const armed = armedNow(context, state, at);
   const beam = armed.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
-  const now =
-    strikesNow(swingNow(armed, state), state.combo, at) ??
-    sniperStrikes(armed.sniper, state.sniper, at) ??
-    armed.strikes;
+  const now = shotStrikes(armed, state, at);
   const strikes = state.reloaded === true ? afterReload(now) : now;
   const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
   const { roller } = context.fight;

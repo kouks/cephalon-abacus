@@ -50,7 +50,10 @@ export type RotationSetup = {
 };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
-export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'sniper' | 'swings' | 'rotation'>;
+export type Armed = Pick<
+  Setup,
+  'cycle' | 'strikes' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked'
+>;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
@@ -70,6 +73,8 @@ export type Setup = {
   readonly combo?: ComboSetup;
   /** A sniper rifle's shot combo, and its strikes at each count. Absent: none, or from the hip. */
   readonly sniper?: SniperSetup;
+  /** A weapon with hooks: a shot's strikes at each shot since the reload (BIBLE §14). Absent: none. */
+  readonly hooked?: (shot: number) => readonly Strike[];
   /**
    * A stance combo's swings in order, each a shot of its hits, in place of the firing mode's, with
    * whether a heavy attack starts it again (BIBLE §12). Absent: no stance.
