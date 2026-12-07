@@ -38,6 +38,15 @@ describe('a sniper rifle’s shot combo in closed form (BIBLE §4)', () => {
     expect(none.trace[0] && sniperOf(none.trace[0])).toBe(1);
   });
 
+  it('counts every pellet of the shot: 2 pellets at 3 are 1.5x, at 2 not (T-81)', () => {
+    const twin = (sniperCombo: number) =>
+      measureBuild({
+        ...setupOf({ build: { sniperCombo } }),
+        attacks: [{ ...SHOT, multishot: 2 }],
+      });
+    expect([twin(2), twin(3)].map(({ trace }) => trace[0] && sniperOf(trace[0]))).toEqual([1, 1.5]);
+  });
+
   it('counts only while aiming, and says nothing of it', () => {
     const hip = measureBuild(setupOf({ build: { aiming: false, sniperCombo: 15 } }));
     expect([hip.trace[0] && sniperOf(hip.trace[0]), hip.perShot]).toEqual([

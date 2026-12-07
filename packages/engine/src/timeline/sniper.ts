@@ -25,15 +25,17 @@ export const sniperSetupOf = (
 ): SniperSetup | undefined => {
   const { sniper } = loadout;
   if (sniper === undefined) return undefined;
-  const built = new Map<number, readonly Strike[]>();
+  const first = strikesOf(loadout);
+  const pellets = first[0]?.built.stats.multishot.value ?? 1;
+  const built = new Map([[hitMultiplier(sniper, pellets), first]]);
   const strikesAt = (count: number) => {
-    const multiplier = hitMultiplier({ ...sniper, count });
+    const multiplier = hitMultiplier({ ...sniper, count }, pellets);
     const strikes =
       built.get(multiplier) ?? strikesOf({ ...loadout, sniper: { ...sniper, count } });
     built.set(multiplier, strikes);
     return strikes;
   };
-  const fired = strikesAt(sniper.count)[0]?.built.attack;
+  const fired = first[0]?.built.attack;
   return { rules: sniper, strikesAt, ...(fired === undefined ? {} : { fired }) };
 };
 
@@ -46,10 +48,7 @@ const stepsBy = ({ since }: SniperState, at: number, { reset }: SniperCombo) =>
 const countAt = (state: SniperState, at: number, rules: SniperCombo) =>
   Math.max(0, state.count - stepsBy(state, at, rules));
 
-/**
- * What a shot strikes, at the count it fires at, and its own hit (T-81).
- * shortcut: a shot's later pellets don't count the earlier ones; fine for Vectis Prime's multishot 1, revisit for multishot snipers.
- */
+/** What a shot strikes, at the count it fires at and its own pellets (T-81). */
 export const sniperStrikes = (
   setup: SniperSetup | undefined,
   state: SniperState | undefined,

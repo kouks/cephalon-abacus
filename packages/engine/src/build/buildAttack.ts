@@ -97,7 +97,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
-    ...sniperOf(sniper),
+    ...sniperOf(sniper, stats.multishot.value),
     ...(switches.length === 0 ? {} : { switches }),
     ...(stance === undefined ? {} : { stance }),
     ...(perStatusType.length === 0 ? {} : { perStatusType }),

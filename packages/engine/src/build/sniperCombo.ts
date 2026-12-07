@@ -31,12 +31,17 @@ export const sniperComboOf = (
     : { count: sniperCombo, ...weapon.sniperCombo };
 
 /**
- * The multiplier of a hit at the counter before it, which counts the hit itself (T-81: Vectis
- * Prime's hit that took the counter from 4 to 5 was 1.5x).
+ * The multiplier of a shot's hits at the counter before it, which counts every pellet of the shot
+ * (T-81: Vectis Prime's hit that took the counter from 4 to 5 was 1.5x, and with 2 pellets a shot
+ * from 3, both were). shortcut: a fractional multishot counts as its share, not the pellets a shot
+ * draws; revisit if a Monte Carlo fight on a multishot sniper needs it.
  */
-export const hitMultiplier = ({ count, minHits }: SniperCombo): number =>
-  sniperMultiplier(count + 1, minHits);
+export const hitMultiplier = ({ count, minHits }: SniperCombo, pellets: number): number =>
+  sniperMultiplier(count + pellets, minHits);
 
-/** What a built attack carries of it: the multiplier its hits are at. */
-export const sniperOf = (sniper: SniperCombo | undefined): { readonly sniperCombo?: number } =>
-  sniper === undefined ? {} : { sniperCombo: hitMultiplier(sniper) };
+/** What a built attack carries of it: the multiplier its hits are at, with its own pellets. */
+export const sniperOf = (
+  sniper: SniperCombo | undefined,
+  pellets: number,
+): { readonly sniperCombo?: number } =>
+  sniper === undefined ? {} : { sniperCombo: hitMultiplier(sniper, pellets) };
