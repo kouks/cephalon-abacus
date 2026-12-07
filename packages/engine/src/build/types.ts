@@ -75,6 +75,7 @@ export type Warning =
   | { readonly code: 'otherClassStance'; readonly stanceId: string; readonly stanceClass: string }
   | { readonly code: 'noStanceCombo'; readonly stanceId: string; readonly combo: string }
   | { readonly code: 'untimedCombo'; readonly stanceId: string; readonly combo: string }
+  | { readonly code: 'approximateComboTime'; readonly stanceId: string; readonly combo: string }
   | { readonly code: 'unknownPart'; readonly part: string }
   | { readonly code: 'unknownStatus'; readonly status: string }
   /** DoT stacks the scenario put on the enemy of a status whose stacks tick on their own: no pulse. */
