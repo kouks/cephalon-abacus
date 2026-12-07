@@ -69,7 +69,7 @@ export const chainOf = (
   ...(mergesMultishot(built.attack) ? [factor('multishot', multishot)] : []),
   landingFactor(built, missBy),
   radialFalloffFactor(built, missBy),
-  ...vulnerabilityFactors(built.composition.types.keys(), target),
+  ...vulnerabilityFactors(built.composition.types.keys(), target, met),
   ...layerFactors(built.composition.types.keys(), met),
   amplifierFactor(built.totals, met),
 ];

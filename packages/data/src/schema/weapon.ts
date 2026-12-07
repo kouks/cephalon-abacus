@@ -12,6 +12,7 @@ import {
   object,
   positive,
   positiveInt,
+  slugSchema,
 } from './primitives';
 import { progenitorSchema } from './progenitor';
 import { checkSharedStacks } from './sharedStacks';
@@ -55,6 +56,8 @@ const meleeSchema = object({
   stanceClass: weaponClassSchema,
   /** The combo multiplier it stops at, where not 12x: Venka Prime's 13x (BIBLE §12). */
   comboMost: positiveInt.exactOptional(),
+  /** The attack a stance's slam hits are: its slam attack (BIBLE §12, T-16). Absent: the firing mode. */
+  slam: slugSchema.exactOptional(),
 });
 
 const incarnonSchema = object({
@@ -70,10 +73,11 @@ const incarnonSchema = object({
 type AttackLists = {
   readonly attacks: readonly Attack[];
   readonly incarnon?: { readonly form: Attack };
+  readonly melee?: { readonly slam?: string };
 };
 
-/** Attack ids are unique in a weapon, and linked attacks name one of them. */
-const checkAttacks = ({ attacks, incarnon }: AttackLists, context: z.RefinementCtx) => {
+/** Attack ids are unique in a weapon, and linked attacks and its slam name one of them. */
+const checkAttacks = ({ attacks, incarnon, melee }: AttackLists, context: z.RefinementCtx) => {
   const all = [
     ...attacks.map((attack, index) => ({ attack, path: ['attacks', index] })),
     ...(incarnon === undefined ? [] : [{ attack: incarnon.form, path: ['incarnon', 'form'] }]),
@@ -91,6 +95,9 @@ const checkAttacks = ({ attacks, incarnon }: AttackLists, context: z.RefinementC
       report([...path, 'linkedAttacks', index], `No other attack here has the id "${target}"`);
     }
   });
+  if (melee?.slam !== undefined && !ids.includes(melee.slam)) {
+    report(['melee', 'slam'], `No attack here has the id "${melee.slam}"`);
+  }
 };
 
 /** A weapon is data only: weapon-level fields plus its attacks (BIBLE §4). */

@@ -128,7 +128,7 @@ export const compare = (
     ...compareProcs(observed, side),
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),
-    ...compareExtras(observed, run, tolerance),
+    ...compareExtras(observed, attack, tolerance),
     ...compareTicks(observed, () => hitOf(attack, observed.hitsOf), tolerance.hits ?? 0),
     ...comparePulses(observed, run, tolerance),
     ...compareBreaks(observed, attack, tolerance.hits ?? 0),

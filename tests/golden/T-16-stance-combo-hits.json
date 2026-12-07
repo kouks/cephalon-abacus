@@ -1,0 +1,277 @@
+{
+  "id": "T-16",
+  "question": "What does each hit of a stance combo deal, how long does each swing take, and what does each add to the combo counter?",
+  "bible": "§12",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "| Test | Part | What | Each number: frame, value, colour, counter after it | Notes | | T-16 | 1 | Arsenal, no mods | cc: 32%, cd: 2.6x, sc: 32%, as: 0.8, dmg: 300, i: 60, p: 15, s: 225 | | | T-16 | 2 | No stance, hold attack for 8 s | isn't this already done in the other timing test? case 30 | | | T-16 | 3 | Cleaving Whirlwind, hold attack for 8 s | 88: 900 white; 133: 3123 yellow; 205: 1500 white + 259 white; 250: 2342 yellow; 292: 1200 white slash proc (420 tick); 364: 1500 white + 515 white impact; 407: 900 white; 452: 1200 white; 521: 3903 yellow + 586 white | | | T-16 | 4 | Cleaving Whirlwind, block and attack, 8 s | 206: 1425 white; 211: 780 yellow; 274: 1781 white; 346: 1425 white; 350: 246 white; 412: 1781 white impact proc; 484: 1425 white; 489: 1361 yellow; 550: 1781 white; 623: 3708 yellow slash proc (1093 tick); 626: 540 white; 688: 1781 white | | Part 3 combo (after each hit): 3, 7, 12, 15, 19, 24, 27, 31, 36. Part 4 combo (after each hit): 4, 9, 13, 18, 22, 27, 31, 36. Done on Charger Eximus 200, no SP. Recording is 60 fps."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "I can confirm that 3903 was the hit's crit and the slam part was the other number."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "Sorry, it was 1500. Feel free to edit the ticket as well, my mistake."
+    }
+  ],
+  "notes": "Asked for on a level 100 Lancer; read on a level 200 Charger Eximus instead, so the combo's knockdowns and ragdolls don't fling the target. Simulacrum, AI paused, Steel Path off, Gram Prime at rank 30, no mods, Cleaving Whirlwind, on the torso. Every type counts x 1 on its Overguard, so 100% of the normal attack is 300 and a yellow is x 2.6022. Neutral: 300% (900, 2,342 yellow), 400% (1,200, 3,123 yellow) and 500% (1,500, 3,903 yellow), as the wiki's Module:Stances/data. Block: 400% and 500% with Slash x 1.25 before quantization (1,425, 3,708 yellow, and 1,781.25). The Bleed ticks keep the stance's multiplier and leave its Slash x 1.25 out: (1,200 + 1) x 0.35 = 420 and (1,200 x 2.6022 + 1) x 0.35 = 1,093. The small numbers after a swing (259, 515, 586, 780 yellow, 246, 1,361 yellow, 540) are its slam hit: Gram Prime's slam attack, 600 Impact falling off with distance, which a fixture can't replay without the distance (ABA-120). The counter: neutral adds 3, 4 and 5, block 4 and 5, so slam hits add no points. The 1,550s first reported at frames 205 and 364 were 1,500 (Pavel). Part 2 is T-65's. The timings wait for ABA-121.",
+  "tolerance": {
+    "arsenal": 0.005,
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime's arsenal, no mods",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal"
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenalDamage": {
+          "impact": 60,
+          "puncture": 15,
+          "slash": 225
+        },
+        "arsenalTotal": 300,
+        "arsenal": {
+          "critChance": 0.32,
+          "critMultiplier": 2.6,
+          "statusChance": 0.32,
+          "fireRate": 0.8
+        }
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's neutral first swing, 300%",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 900,
+          "yellow": 2342
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's neutral second swing, 400%, and its Bleed",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1200,
+          "yellow": 3123
+        },
+        "swing": 2,
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 420
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's neutral third swing, 500%",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1500,
+          "yellow": 3903
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's block first swing, 400% with Slash x 1.25, and a yellow's Bleed",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "block"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1425,
+          "yellow": 3708
+        },
+        "swing": 1,
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 1093
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's block second swing, 500% with Slash x 1.25",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "block"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1781
+        },
+        "swing": 2
+      }
+    }
+  ]
+}

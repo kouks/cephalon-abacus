@@ -22,7 +22,9 @@ export const stanceSwingsOf = (loadout: Loadout, cycle: Cycle, swinging: Swingin
   const { attack, aimed, combo } = swinging;
   const each = combo.swings.map(({ hits }) =>
     comboSetupOf(loadout, (at) =>
-      hits.flatMap((hit) => strikesOf({ ...at, stance: hit }, stanceAttackOf(attack, hit), aimed)),
+      hits.flatMap((hit) =>
+        strikesOf({ ...at, stance: hit }, stanceAttackOf(attack, hit, loadout.weapon), aimed),
+      ),
     ),
   );
   if (each.some((swing) => swing === undefined)) return undefined;

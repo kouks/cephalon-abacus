@@ -16,7 +16,8 @@
         "range": 2.9,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "stanceClass": "heavy-blade"
+        "stanceClass": "heavy-blade",
+        "slam": "slam"
       },
       "attacks": [
         {
@@ -154,7 +155,8 @@
         "range": 2.5,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "stanceClass": "nikana"
+        "stanceClass": "nikana",
+        "slam": "slam"
       },
       "attacks": [
         {
@@ -292,7 +294,8 @@
         "range": 3,
         "comboDuration": 5,
         "followThrough": 0.6,
-        "stanceClass": "polearm"
+        "stanceClass": "polearm",
+        "slam": "slam"
       },
       "attacks": [
         {
@@ -424,7 +427,8 @@
         "range": 1.75,
         "comboDuration": 5,
         "followThrough": 0.9,
-        "stanceClass": "dagger"
+        "stanceClass": "dagger",
+        "slam": "slam"
       },
       "attacks": [
         {
@@ -589,7 +593,8 @@
         "range": 1.25,
         "comboDuration": 5,
         "followThrough": 0.7,
-        "stanceClass": "glaive"
+        "stanceClass": "glaive",
+        "slam": "slam"
       },
       "attacks": [
         {
@@ -834,7 +839,8 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon"
+        "stanceClass": "exalted-weapon",
+        "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
       "attacks": [

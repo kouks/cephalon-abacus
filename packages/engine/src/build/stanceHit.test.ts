@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import type { Attack } from '@abacus/data/schema/attack';
 import { attackSchema } from '@abacus/data/schema/attack';
-import { attack } from '@abacus/data/testing/fixtures';
+import { weaponSchema } from '@abacus/data/schema/weapon';
+import { attack, weapon } from '@abacus/data/testing/fixtures';
 
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 import { seedOf } from '@/resolve/dot/seed';
@@ -15,10 +16,24 @@ const knocks: Attack = attackSchema.parse({
   forcedProcs: [{ status: 'knockback', count: 1 }],
 });
 
+/** An area slam of 600 Impact that forces Knockback. */
+const SLAM = { ...attack, id: 'slam', damage: { impact: 600 }, shotType: 'aoe', comboPoints: 2 };
+const MELEE = { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' };
+const blade = weaponSchema.parse({
+  ...weapon,
+  slot: 'melee',
+  class: ['heavy-blade'],
+  melee: { ...MELEE, slam: 'slam' },
+  attacks: [
+    attack,
+    { ...SLAM, aoe: { radius: 8, centerPct: 1, edgePct: 0.5, losRequired: false } },
+  ],
+});
+
 describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
   it('lands as many times as it says, with the attack’s forced procs and its own', () => {
     const hit = { multiplier: 2, count: 3, forcedProcs: [{ status: 'bleed', count: 1 }] };
-    const { multishot, forcedProcs } = stanceAttackOf(knocks, hit);
+    const { multishot, forcedProcs } = stanceAttackOf(knocks, hit, blade);
     expect([multishot, forcedProcs?.map(({ status }) => status)]).toEqual([
       3,
       ['knockback', 'bleed'],
@@ -27,9 +42,17 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
 
   it('adds its multiplier in combo points, rounded (the wiki’s calcTotalComboGain)', () => {
     const points = [0, 0.4, 0.5, 2.5, 3].map(
-      (multiplier) => stanceAttackOf(knocks, { multiplier, count: 1 }).comboPoints,
+      (multiplier) => stanceAttackOf(knocks, { multiplier, count: 1 }, blade).comboPoints,
     );
     expect(points).toEqual([0, 0, 1, 3, 3]);
+  });
+
+  it('is the weapon’s slam attack for a slam, which adds no combo points (T-16)', () => {
+    const hit = { multiplier: 1, count: 1, kind: 'slam' as const };
+    const { id, damage, comboPoints } = stanceAttackOf(knocks, hit, blade);
+    expect([id, damage, comboPoints]).toEqual(['slam', { impact: 600 }, 0]);
+    const unnamed = weaponSchema.parse({ ...blade, melee: MELEE });
+    expect(stanceAttackOf(knocks, hit, unnamed).id).toBe('normal');
   });
 });
 

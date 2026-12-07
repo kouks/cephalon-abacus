@@ -1,21 +1,23 @@
 import { LAYERS } from '@abacus/data/schema/damageTypeRule';
 import type { Observed, Tolerance } from '@abacus/data/schema/goldenFixture';
 import { COLOURS } from '@abacus/data/schema/goldenObserved';
+import type { AttackMetrics } from '@abacus/engine';
 
 import type { Comparison } from './comparison';
-import type { Run } from './replay';
-import { hitOf } from './replay';
 
 const round = (value: number) => Number(value.toPrecision(8));
 
-/** The extra hits of a hit of each colour, each layer's number against the engine's (BIBLE §13). */
+/**
+ * The extra hits of a hit of each colour, of the attack whose hits were read, each layer's number
+ * against the engine's (BIBLE §13).
+ */
 export const compareExtras = (
   { extras = [] }: Observed,
-  run: Run,
+  attack: AttackMetrics,
   { hits = 0 }: Tolerance,
 ): readonly Comparison[] =>
   extras.flatMap(({ colour, shown, tick }) => {
-    const extra = hitOf(run.result).extras[0];
+    const extra = attack.shots[0]?.shot.hits[0]?.extras[0];
     const tier = extra?.dealt.find((each) => each.tier === COLOURS.indexOf(colour));
     const explain = () =>
       extra === undefined

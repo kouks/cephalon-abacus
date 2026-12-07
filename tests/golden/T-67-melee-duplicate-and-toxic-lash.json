@@ -1,0 +1,213 @@
+{
+  "id": "T-67",
+  "question": "Which crits does Melee Duplicate copy, what crit tier does a copy have, does it add to the combo, and what do Toxic Lash's extra hits on melee show, with and without Melee Duplicate?",
+  "bible": "§13",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-06",
+      "words": "| Part | What | Each swing's numbers and colours, kills, combo counter | Notes | | 1 | Melee Duplicate, no mods, 20 swings | 1088 yellow + 418 white, 1088 yellow x2, 418 white, 418 white, 1088 yellow x2, 1088 yellow + 418 white, 418 white, 418 white, 1088 yellow x2, 418 white, 418 white, 418 white, 1088 yellow + 418 white, 418 white, 418 white, 418 white, 1088 yellow + 418 white, 418 white, 418 white, 1088 yellow + 418 white; combo at the end: 60 (4x) | each hit gave 3 combo regardless of duplicate hits. singular attacks are separated by a comma | | 2 | Melee Duplicate, Sacrificial Steel, Blood Rush, 20 swings from 3x | the duplicated hit can orange crit. orange crits do not duplicate. combo behaves the same as part 1 | | | 3 | Toxic Lash, no mods, 10 swings | 1088 yellow crit + 605 lash with 711 toxin proc; 418 white hit + 232 lash with 273 toxin proc | my saryn has 3 emerald +45% toxin status damage shards. numbers are consistent | | 4 | Toxic Lash and Melee Duplicate, 15 swings | the display is weird. game only shows one 1088 yellow crit + 605 lash. But 2 toxin procs are applied and ticking for 1421 damage. I suspect that the numbers are displayed once but applied twice. | |"
+    }
+  ],
+  "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a level 100 Lancer's torso, rank 30 Gram Prime, normal attacks about a second apart, recorded, no numbers predicted. Saryn carried three Tauforged Emerald Archon Shards with +45% Toxin status damage each, +135% in all (the wiki's Archon Shard page), which the fixture carries as status damage: only Toxin ticks are compared. The report's '418 yellow hit' in part 3 is read as white: 418 is the white number of part 1. Part 1: 8 of 20 swings crit and each made a copy, 5 white and 3 yellow, of the same numbers as the hit, and every swing added 3 to the counter, copies none. Part 2 (no numbers): orange crits made no copy, though a copy could be orange (the wiki: base, yellow, crits). metrics/meleeExtraHits.test.ts covers it. Part 3: the ticks fit (232 × 2.35 + 1) × 0.5 = 273 and (605 × 2.35 + 1) × 0.5 = 711. Part 4: one 605 Toxin number shown, two Toxin procs ticking as one number, 1,421. Each swing was the stanceless combo's first, 300% with Slash × 1.25 before quantization (3 points; ABA-119), so each case reads swing 1 of the combo without a stance.",
+  "modules": [
+    {
+      "id": "three-tau-emerald-shards",
+      "name": "Three Tauforged Emerald Archon Shards",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "44.1.4.1",
+      "kind": "shard",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.35
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime with Melee Duplicate",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "melee-duplicate",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 418,
+          "yellow": 1088
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 418
+            }
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 1088
+            }
+          }
+        ],
+        "swing": 1
+      }
+    },
+    {
+      "name": "Gram Prime with Toxic Lash",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "toxic-lash",
+              "rank": 3
+            },
+            {
+              "moduleId": "three-tau-emerald-shards"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 418,
+          "yellow": 1088
+        },
+        "extras": [
+          {
+            "colour": "white",
+            "shown": {
+              "health": 232
+            },
+            "tick": 273
+          },
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 605
+            },
+            "tick": 711
+          }
+        ],
+        "swing": 1
+      }
+    },
+    {
+      "name": "Gram Prime with Toxic Lash and Melee Duplicate",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "toxic-lash",
+              "rank": 3
+            },
+            {
+              "moduleId": "melee-duplicate",
+              "rank": 5
+            },
+            {
+              "moduleId": "three-tau-emerald-shards"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 1088
+        },
+        "extras": [
+          {
+            "colour": "yellow",
+            "shown": {
+              "health": 605
+            }
+          }
+        ],
+        "swing": 1
+      }
+    }
+  ]
+}
