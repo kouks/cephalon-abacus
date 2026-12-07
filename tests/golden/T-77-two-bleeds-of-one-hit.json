@@ -1,0 +1,209 @@
+{
+  "id": "T-77",
+  "question": "Do two Bleeds of one hit tick as one?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Heavy attack 1: 1470 white, 2 Slash stacks, 693, one tick, not separate numbers. Heavy attack 2: 3525 yellow, 2 Slash stacks, 1663, same. Heavy attack 3: 1470, 1 Slash stack, 347, same."
+    }
+  ],
+  "notes": "Read as a table in https://github.com/kouks/cephalon-abacus/issues/96. Nikana Prime at rank 30, no mods, no stance, no Madurai, heavy attacks at 1x on the body of a level 200 Infested Runner, 8 s apart. Its heavy attack forces one Bleed and rolls 28% status chance, so the fixture brings a copy whose heavy attack forces the Bleeds each hit showed and rolls none. One +1 for both Bleeds fits the white 693, 0.35 × (2 × 990 + 1) = 693.35, where one each gives 2 × 346.85 = 693.7; the yellow fits both. The one Bleed's 347 is 0.35 × (990 + 1).",
+  "weapons": [
+    {
+      "id": "nikana-prime-two-bleeds",
+      "name": "Nikana Prime, two Bleeds",
+      "source": "https://wiki.warframe.com/w/Nikana_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["nikana"],
+      "maxRank": 30,
+      "melee": {
+        "range": 2.5,
+        "comboDuration": 5,
+        "followThrough": 0.7,
+        "stanceClass": "nikana"
+      },
+      "attacks": [
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 49.5,
+            "puncture": 49.5,
+            "slash": 891
+          },
+          "trigger": "charge",
+          "chargeTime": 0.5,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "bleed",
+              "count": 2
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "heavy-one-bleed",
+          "name": "Heavy Attack, one Bleed",
+          "damage": {
+            "impact": 49.5,
+            "puncture": 49.5,
+            "slash": 891
+          },
+          "trigger": "charge",
+          "chargeTime": 0.5,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "two Bleeds of a white hit",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime-two-bleeds",
+          "attackId": "heavy",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1470
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 693
+          }
+        ]
+      }
+    },
+    {
+      "name": "two Bleeds of a yellow hit",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime-two-bleeds",
+          "attackId": "heavy",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3525
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "yellow",
+            "shown": 1663
+          }
+        ]
+      }
+    },
+    {
+      "name": "one Bleed of a white hit",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime-two-bleeds",
+          "attackId": "heavy-one-bleed",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1470
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 347
+          }
+        ]
+      }
+    }
+  ]
+}
