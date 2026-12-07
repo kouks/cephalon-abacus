@@ -10,6 +10,7 @@ import type { TimelineEvent } from './events';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import type { Pulsing } from './pulse';
+import type { SniperSetup, SniperState } from './sniper';
 import type { Statuses } from './statuses';
 import type { CycleState } from './weaponCycle';
 
@@ -27,6 +28,8 @@ export type Fighting = {
   readonly reloaded?: true;
   /** A melee weapon's combo counter (BIBLE §12). Absent: any other weapon. */
   readonly combo?: ComboState;
+  /** A sniper rifle's shot combo counter, while aiming (BIBLE §4). Absent: none. */
+  readonly sniper?: SniperState;
   /** A rotation's next attack is its heavy attack. Absent: no rotation. */
   readonly heavyNext?: boolean;
   /** The stance combo's next swing, from 0. Absent: no stance. */
@@ -47,7 +50,7 @@ export type RotationSetup = {
 };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
-export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'swings' | 'rotation'>;
+export type Armed = Pick<Setup, 'cycle' | 'strikes' | 'combo' | 'sniper' | 'swings' | 'rotation'>;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
@@ -65,6 +68,8 @@ export type Setup = {
   readonly strikes: readonly Strike[];
   /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
   readonly combo?: ComboSetup;
+  /** A sniper rifle's shot combo, and its strikes at each count. Absent: none, or from the hip. */
+  readonly sniper?: SniperSetup;
   /**
    * A stance combo's swings in order, each a shot of its hits, in place of the firing mode's, with
    * whether a heavy attack starts it again (BIBLE §12). Absent: no stance.

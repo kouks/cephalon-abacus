@@ -14,11 +14,10 @@ import type { Target } from '@/resolve/target';
 import type { AttackMetrics } from './attackMetrics';
 import { firingModes, withLinked } from './firingModes';
 
-const leftOutOf = (attack: Attack, weapon: Weapon): readonly LeftOut[] => {
+const leftOutOf = (attack: Attack): readonly LeftOut[] => {
   const found: readonly (readonly [LeftOut, boolean])[] = [
     ['beamRamp', attack.beam !== undefined],
     ['spoolUp', attack.spool !== undefined],
-    ['sniperCombo', weapon.sniperCombo !== undefined],
   ];
   return found.filter(([, isLeftOut]) => isLeftOut).map(([what]) => what);
 };
@@ -28,7 +27,7 @@ const warnLeftOut = (weapon: Weapon): readonly Warning[] =>
   firingModes(weapon)
     .flatMap((mode) => withLinked(mode, weapon))
     .flatMap((attack) =>
-      leftOutOf(attack, weapon).map((what): Warning => ({
+      leftOutOf(attack).map((what): Warning => ({
         code: 'leftOut',
         attackId: attack.id,
         what,

@@ -11,6 +11,7 @@ import { fusesLit } from './fuse';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow, switched, switchingStart } from './onSwitches';
 import { pulsesStarted } from './pulse';
+import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
 import type { Handler } from './run';
 import { runUntil } from './run';
 import { afterReload } from './strikes';
@@ -29,11 +30,15 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const armed = armedNow(context, state, at);
   const beam = armed.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
-  const now = strikesNow(swingNow(armed, state), state.combo, at) ?? armed.strikes;
+  const now =
+    strikesNow(swingNow(armed, state), state.combo, at) ??
+    sniperStrikes(armed.sniper, state.sniper, at) ??
+    armed.strikes;
   const strikes = state.reloaded === true ? afterReload(now) : now;
   const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
   const { roller } = context.fight;
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
+  const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
   context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
   context.ticks.push(...pulled.ticks);
   const { target } = context.fight;
@@ -48,6 +53,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
       cycle: cycled.state,
       pulsing: started.pulsing,
       ...melee.state,
+      ...sniper,
       ...(ramp.ramp === undefined ? {} : { beam: { at, share: ramp.ramp } }),
     },
     next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next, ...fuses],
@@ -101,6 +107,7 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const melee = {
     ...(combo === undefined ? {} : { combo }),
     ...(setup.swings === undefined ? {} : { swing: 0 }),
+    ...(setup.sniper === undefined ? {} : { sniper: sniperStart(setup.sniper.rules) }),
     ...turn,
   };
   const switching = switchingStart(setup);

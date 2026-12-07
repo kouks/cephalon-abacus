@@ -108,6 +108,12 @@ export const ASSUMPTIONS = {
    */
   beamRampInSeeds: { default: true, test: 'T-59', bible: '§9' },
   /**
+   * A sniper rifle's procs keep its shot combo multiplier in their seeds, as they do the other final
+   * multipliers. If not, its DoTs are those of a shot at no combo. The wiki doesn't say; T-81 saw a
+   * 1.5x Vectis Prime hit's Toxin tick at 500, where 333 is the tick at no combo.
+   */
+  sniperComboInSeeds: { default: true, test: 'T-81', bible: '§4' },
+  /**
    * A heavy attack keeps a whole count: Heavy Attack Efficiency's share of the combo, rounded up.
    * T-15 read 47, 37 and 76 at 60% keep 29, 23 and 46, which rounding to the nearest doesn't give.
    * If not, the share as it is: 33 at 60% keeps 19.8, 1x, where rounded up it keeps 20, 2x.

@@ -1,0 +1,255 @@
+{
+  "id": "T-81",
+  "question": "How does the sniper shot combo build, drop and reach ticks?",
+  "bible": "§4",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Note: Multishot affects combo building. Hitting 3 pellets from 1 shot gives 3 combo. Part 1: 5 and 15 etc. already count towards the next tier. Shot at 4 combo that brought the counter to 5 hit for 2084 yellow. Otherwise numbers match. Part 2: 1.5x hit ticked for 500 so the bonus does apply. Numbers match the left column. Part 3: 2,779 yellow after combo decayed from 16 to 14."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "I added 100% multishot and first 2 shots were both white (4x695) and ended at 4 combo. The next shot was 2 pellets as well and both did 1,042 white."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "Shooting 2 pellets at 3 combo gives both pellets the 1.5x multiplier at 1042."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "I used maxed Split Chamber so it was 110% multishot, but I only got 2 pellets in my testing (only 10% chance to get 3)."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/113. Vectis Prime at rank 30 with Infected Clip at rank 5, aiming at the first zoom level (3.5x), at the body of level 200 Infested Runners about 10 m away. sniperCombo is the counter before the shot; the hit counts itself. The 500 tick is white: a yellow one would be 999. The later reports add Split Chamber at rank 5, +90% multishot (the report says 110%, but the mod's maximum is 90%): 1.9 pellets, 2 at 90% and 1 at 10%. Every shot read had 2 pellets, so a stand-in of +100% multishot pins the shot to the 2 pellets read; with Split Chamber, the hit would be the average of both draws. Every pellet of a shot counts the whole shot: at counter 3, a 2-pellet shot takes it to 5, and both pellets are 1.5x.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "the hit that takes the counter from 4 to 5 is 1.5x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [
+            {
+              "moduleId": "infected-clip"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 4
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 2084
+        },
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 500
+          }
+        ]
+      }
+    },
+    {
+      "name": "after the counter decays from 16 to 14, the hit that takes it to 15 is 2x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [
+            {
+              "moduleId": "infected-clip"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 14
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 2779
+        }
+      }
+    },
+    {
+      "name": "2 pellets a shot from counter 2: 1x, as it takes the counter to 4",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "multishot-100"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 2
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 695
+        }
+      }
+    },
+    {
+      "name": "2 pellets a shot from counter 3: both 1.5x, as it takes the counter to 5",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "multishot-100"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 3
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1042
+        }
+      }
+    },
+    {
+      "name": "2 pellets a shot from counter 4: both 1.5x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "multishot-100"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 4
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1042
+        }
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "multishot-100",
+      "name": "Split Chamber's 2-pellet shots (stand-in)",
+      "source": "https://github.com/kouks/cephalon-abacus/issues/113",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

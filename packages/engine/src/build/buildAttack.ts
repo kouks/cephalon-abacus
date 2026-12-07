@@ -17,6 +17,7 @@ import { spawnsOf } from './spawns';
 import { perStatusTypeOf } from './statusTypes';
 import { selectionOf } from './selectEffects';
 import { stanceBonuses } from './stanceHit';
+import { sniperOf } from './sniperCombo';
 import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
@@ -40,6 +41,8 @@ export type BuiltAttack = {
   readonly spawns: readonly Spawn[];
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
+  /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo. */
+  readonly sniperCombo?: number;
   /** The build's switches, at the stacks it was built with (BIBLE §13). Absent: it has none. */
   readonly switches?: readonly Switched[];
   /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
@@ -65,7 +68,7 @@ const stanceOf = ({ build, library }: Loadout) => {
 
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {}): BuiltAttack => {
-  const { build, library, weapon, collected, combo, stance, assumptions } = loadout;
+  const { build, library, weapon, collected, combo, sniper, stance, assumptions } = loadout;
   const { bodyParts = [], moment = momentOf(collected, combo) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const contributions = [
@@ -94,6 +97,7 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
+    ...sniperOf(sniper, stats.multishot.value),
     ...(switches.length === 0 ? {} : { switches }),
     ...(stance === undefined ? {} : { stance }),
     ...(perStatusType.length === 0 ? {} : { perStatusType }),
