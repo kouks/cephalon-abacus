@@ -17,10 +17,11 @@
       "words": "Sorry, it was 1500. Feel free to edit the ticket as well, my mistake."
     }
   ],
-  "notes": "Asked for on a level 100 Lancer; read on a level 200 Charger Eximus instead, so the combo's knockdowns and ragdolls don't fling the target. Simulacrum, AI paused, Steel Path off, Gram Prime at rank 30, no mods, Cleaving Whirlwind, on the torso. Every type counts x 1 on its Overguard, so 100% of the normal attack is 300 and a yellow is x 2.6022. Neutral: 300% (900, 2,342 yellow), 400% (1,200, 3,123 yellow) and 500% (1,500, 3,903 yellow), as the wiki's Module:Stances/data. Block: 400% and 500% with Slash x 1.25 before quantization (1,425, 3,708 yellow, and 1,781.25). The Bleed ticks keep the stance's multiplier and leave its Slash x 1.25 out: (1,200 + 1) x 0.35 = 420 and (1,200 x 2.6022 + 1) x 0.35 = 1,093. The small numbers after a swing (259, 515, 586, 780 yellow, 246, 1,361 yellow, 540) are its slam hit: Gram Prime's slam attack, 600 Impact falling off with distance, which a fixture can't replay without the distance (ABA-120). The counter: neutral adds 3, 4 and 5, block 4 and 5, so slam hits add no points. The 1,550s first reported at frames 205 and 364 were 1,500 (Pavel). Part 2 is T-65's. The timings wait for ABA-121.",
+  "notes": "Asked for on a level 100 Lancer; read on a level 200 Charger Eximus instead, so the combo's knockdowns and ragdolls don't fling the target. Simulacrum, AI paused, Steel Path off, Gram Prime at rank 30, no mods, Cleaving Whirlwind, on the torso. Every type counts x 1 on its Overguard, so 100% of the normal attack is 300 and a yellow is x 2.6022. Neutral: 300% (900, 2,342 yellow), 400% (1,200, 3,123 yellow) and 500% (1,500, 3,903 yellow), as the wiki's Module:Stances/data. Block: 400% and 500% with Slash x 1.25 before quantization (1,425, 3,708 yellow, and 1,781.25). The Bleed ticks keep the stance's multiplier and leave its Slash x 1.25 out: (1,200 + 1) x 0.35 = 420 and (1,200 x 2.6022 + 1) x 0.35 = 1,093. The small numbers after a swing (259, 515, 586, 780 yellow, 246, 1,361 yellow, 540) are its slam hit: Gram Prime's slam attack, 600 Impact falling off with distance, which a fixture can't replay without the distance (ABA-120). The counter: neutral adds 3, 4 and 5, block 4 and 5, so slam hits add no points. The 1,550s first reported at frames 205 and 364 were 1,500 (Pavel). Part 2 is T-65's. Timings, from each swing's first number at 60 fps at attack speed 0.8: neutral 44, 71 and 44 frames between swings on average (2.65 s round, the wiki's 2.25 s ÷ 0.8 being 2.81 s), block 66.25 and 72.33 (2.31 s, the wiki's 2.38 s). The library times these swings at attack speed 1 (ABA-121); the cases check the longest spans read, to two frames.",
   "tolerance": {
     "arsenal": 0.005,
-    "hits": 0.5
+    "hits": 0.5,
+    "seconds": 0.034
   },
   "cases": [
     {
@@ -271,6 +272,86 @@
           "white": 1781
         },
         "swing": 2
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's neutral combo twice round, frames 88 to 407",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 6,
+            "seconds": 5.317
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's block combo three times round, frames 206 to 623",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "block"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 6,
+            "seconds": 6.95
+          }
+        ]
       }
     }
   ]

@@ -10,6 +10,7 @@ import { compareBreaks } from './breaks';
 import { comparePulses } from './pulses';
 import { compareDepleted } from './depleted';
 import { compareExtras } from './extras';
+import { compareFiring } from './firing';
 import { compareLayered } from './layered';
 import type { Run } from './replay';
 import { explainHit } from './explain';
@@ -84,18 +85,6 @@ const compareArsenal = (observed: Observed, { attack, tolerance }: Side): readon
   return [...damage, ...others];
 };
 
-const compareFiring = ({ firing = [] }: Observed, { attack, tolerance }: Side) =>
-  firing.map(({ shots, seconds }): Comparison => {
-    const { effectiveFireRate, shotsPerMagazine } = attack.rates;
-    const count = shots === 'magazine' ? shotsPerMagazine : shots;
-    return {
-      what: `seconds for ${shots === 'magazine' ? 'a magazine' : `${shots} shots`}`,
-      observed: seconds,
-      computed: count / effectiveFireRate,
-      tolerance: tolerance.seconds ?? 0,
-    };
-  });
-
 const compareProcs = ({ neverProcs = [] }: Observed, { attack }: Side) =>
   neverProcs.map((type): Comparison => {
     const computed = attack.composition.procWeights.get(type) ?? 0;
@@ -124,7 +113,7 @@ export const compare = (
     ...observedIn(COLOURS, observed.hits).map(([colour, value]) => compareHit(colour, value, side)),
     ...compareArsenal(observed, side),
     ...compareTotal(observed.arsenalTotal, side),
-    ...compareFiring(observed, side),
+    ...compareFiring(observed, { attack, stance: run.result.stance }, tolerance),
     ...compareProcs(observed, side),
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),

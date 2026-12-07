@@ -56,7 +56,7 @@ const observedSchema = object({
   hitsOf: slugSchema.exactOptional(),
   /** The swing of the scenario's stance combo, from 1, whose first hit they are. Absent: the firing mode's. */
   swing: positiveInt.exactOptional(),
-  /** The seconds that some shots took, or a whole magazine. */
+  /** The seconds that some shots took (a timed stance combo's swings from its first), or a magazine. */
   firing: list(
     object({ shots: z.union([positive, z.literal('magazine')]), seconds: positive }),
   ).exactOptional(),

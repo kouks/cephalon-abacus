@@ -10,7 +10,7 @@ import { comboAfter, comboSetupOf, countAt } from './combo';
 import type { Cycle } from './cycle';
 import { cycleOf } from './cycle';
 import type { Fighting, RotationSetup, Setup } from './fighting';
-import { swingAfter } from './stance';
+import { swingAfter, swingCycle } from './stance';
 import type { Aimed } from './strikes';
 import { strikesOf } from './strikes';
 
@@ -67,7 +67,7 @@ export const meleeAfter = (
 ) => {
   const after = comboAfter(swingNow(setup, state), state.combo, hits);
   const heavy = state.heavyNext === true ? setup.rotation?.cycle : undefined;
-  const from = heavy ?? setup.cycle;
+  const from = heavy ?? swingCycle(setup, state);
   const { cycle, ...turn } = turnOf(setup, after.combo, { from, at: hits.at + from.delay });
   return { cycle, state: { ...after, ...turn, ...swingAfter(setup, state) } };
 };
