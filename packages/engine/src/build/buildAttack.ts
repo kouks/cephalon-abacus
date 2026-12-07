@@ -16,7 +16,7 @@ import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
 import { perStatusTypeOf } from './statusTypes';
 import { selectionOf } from './selectEffects';
-import { weighedFor } from './stanceHit';
+import { stanceBonuses } from './stanceHit';
 import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
@@ -57,12 +57,21 @@ type Where = {
   readonly moment?: Moment;
 };
 
+/** The stance the build swings, as the source of its hits' bonuses. */
+const stanceOf = ({ build, library }: Loadout) => {
+  const id = build.stance?.id ?? '';
+  return { id, name: library.stances.get(id)?.name ?? id };
+};
+
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {}): BuiltAttack => {
   const { build, library, weapon, collected, combo, stance, assumptions } = loadout;
   const { bodyParts = [], moment = momentOf(collected, combo) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
-  const contributions = contributionsTo(collected, library, { selection, moment });
+  const contributions = [
+    ...contributionsTo(collected, library, { selection, moment }),
+    ...stanceBonuses(stance, stanceOf(loadout)),
+  ];
   const totals = sumBuckets(contributions, library);
   const forProcs = { selection: { ...selection, scope: 'proc' as const }, moment };
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
@@ -76,11 +85,13 @@ export const buildAttack = (loadout: Loadout, attack: Attack, where: Where = {})
     dots: dotRulesOf(library, assumptions),
     stats,
     rates: attackRates(weapon, attack, stats),
-    composition: weighedFor(
-      composeDamage(weapon, attack, { build, library, contributions, totals, assumptions }),
-      stance,
+    composition: composeDamage(weapon, attack, {
+      build,
+      library,
+      contributions,
+      totals,
       assumptions,
-    ),
+    }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...(switches.length === 0 ? {} : { switches }),

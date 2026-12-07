@@ -2,7 +2,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Loadout } from '@/build/loadout';
 import { stanceAttackOf } from '@/build/stanceHit';
-import type { TimedCombo } from '@/metrics/stanceCombo';
+import type { TimedCombo } from '@/metrics/comboOf';
 import { comboTime } from '@/metrics/stanceCombo';
 
 import { comboSetupOf } from './combo';

@@ -8,14 +8,12 @@ import { stanceAttackOf } from '@/build/stanceHit';
 import type { Warning } from '@/build/types';
 import type { HitTrace } from '@/trace/hitTrace';
 
-import type { Fight } from './attackMetrics';
+import type { AttackMetrics, Fight } from './attackMetrics';
+import { comboOf } from './comboOf';
 import { attackMetrics, tracesOf } from './attackMetrics';
 
 type Asked = NonNullable<Scenario['build']['stance']>;
 type Combo = Stance['combos'][number];
-
-/** A combo the wiki times: its seconds at attack speed 1. */
-export type TimedCombo = Combo & { readonly duration: number };
 
 /** One hit of a swing, every time it lands, in closed form. */
 export type StanceHitMetrics = {
@@ -25,6 +23,8 @@ export type StanceHitMetrics = {
   /** What its procs deal over time, apart (BIBLE §8). */
   readonly dot: number;
   readonly trace: readonly HitTrace[];
+  /** The hit as an attack, as `byAttack` has the firing modes: what golden fixtures read. */
+  readonly attack: AttackMetrics;
 };
 
 /** A swing: its hits, and when it starts in the combo and how long it takes, if the combo has a time. */
@@ -54,7 +54,7 @@ const hitOf = ({ loadout, fight, attack }: Setting, hit: StanceHit): StanceHitMe
   const metrics = attackMetrics({ ...loadout, stance: hit }, stanceAttackOf(attack, hit), fight);
   const { multiplier, count } = hit;
   const { perShot: damage, dot } = metrics;
-  return { multiplier, count, damage, dot: dot.perShot, trace: tracesOf(metrics) };
+  return { multiplier, count, damage, dot: dot.perShot, trace: tracesOf(metrics), attack: metrics };
 };
 
 const sum = <Item>(items: readonly Item[], of: (item: Item) => number) =>
@@ -94,31 +94,6 @@ const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo
     ...perSecond(perCombo),
     dot: { perCombo: dot, ...perSecond(dot) },
   };
-};
-
-/** The combo the scenario asks for, or why there is none. */
-const comboOf = (asked: Asked, { library, weapon }: Loadout) => {
-  const stanceId = asked.id;
-  const stance = library.stances.get(stanceId);
-  if (stance === undefined) return { warnings: [{ code: 'unknownStance', stanceId } as const] };
-  if (stance.class !== weapon.melee?.stanceClass) {
-    return {
-      warnings: [{ code: 'otherClassStance', stanceId, stanceClass: stance.class } as const],
-    };
-  }
-  const combo = stance.combos.find(({ input }) => input === asked.combo);
-  return combo === undefined
-    ? { warnings: [{ code: 'noStanceCombo', stanceId, combo: asked.combo } as const] }
-    : { combo, warnings: [] };
-};
-
-/**
- * The combo the scenario asks for, if the library has it for this weapon and the wiki times it: a
- * fight and a rotation swing it. Otherwise they swing the firing mode, as `evaluate`'s headline does.
- */
-export const timedCombo = (asked: Asked | undefined, loadout: Loadout): TimedCombo | undefined => {
-  const combo = asked === undefined ? undefined : comboOf(asked, loadout).combo;
-  return combo?.duration === undefined ? undefined : { ...combo, duration: combo.duration };
 };
 
 /** What the closed form leaves out of a combo: its time, if the wiki has none, and StatusMultiplier. */

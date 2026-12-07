@@ -8,7 +8,7 @@ import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 import { seedOf } from '@/resolve/dot/seed';
 import type { Factor } from '@/trace/hitTrace';
 
-import { stanceAttackOf } from './stanceHit';
+import { stanceAttackOf, stanceBonuses } from './stanceHit';
 
 const knocks: Attack = attackSchema.parse({
   ...attack,
@@ -33,14 +33,28 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
   });
 });
 
+describe('a stance hit’s physical multipliers', () => {
+  const source = { id: 'cleaving-whirlwind', name: 'Cleaving Whirlwind' };
+
+  it('are bonuses to their types, multiplied with physical mods', () => {
+    const hit = { multiplier: 4, count: 1, physical: { slash: 1.25, puncture: 2 } };
+    expect(stanceBonuses(hit, source)).toEqual([
+      { source, bucket: 'damage.ips.puncture', op: 'MULTIPLY', value: 1 },
+      { source, bucket: 'damage.ips.slash', op: 'MULTIPLY', value: 0.25 },
+    ]);
+    expect(stanceBonuses({ multiplier: 3, count: 1 }, source)).toEqual([]);
+    expect(stanceBonuses(undefined, source)).toEqual([]);
+  });
+});
+
 describe('a stance hit’s DoT seed', () => {
   const factors: readonly Factor[] = [
     { name: 'base', value: 100, effects: [] },
+    { name: 'share', type: 'slash', value: 0.5, effects: [] },
     { name: 'stance', value: 3, effects: [] },
-    { name: 'stancePhysical', type: 'slash', value: 1.25, effects: [] },
   ];
 
-  it('keeps its multiplier, not its physical multipliers, which act as physical mods', () => {
+  it('keeps its multiplier, not its physical multipliers, which are in its shares', () => {
     expect(seedOf(factors, DEFAULT_ASSUMPTIONS)).toBe(300);
   });
 });

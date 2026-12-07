@@ -1,0 +1,98 @@
+{
+  "id": "T-65",
+  "question": "How long do swings and heavy attacks take, and what do the swings of Gram Prime's combo without a stance deal?",
+  "bible": "§12",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-06",
+      "words": "Gram Prime, swings in a row: 179: 3879 yellow; 226: 228 white; 275: 19321 yellow; 281: 261 white; 344: 5172 yellow; 411: 825 white; 464: 4950 white; 511: 3879 yellow. Last frame counter is the first hit of another no-stance combo."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "The 19k hit is probably headshot. It's very hard to guide the heavy blade attacks to always hit body in these enemies that get ragdolled around. The small 200 ish numbers are secondary hits from the combos."
+    }
+  ],
+  "notes": "Read at 60 fps in the Simulacrum, AI paused, Steel Path off, Gram Prime at rank 30 with no mods and no stance, no Focus passive adding damage, on level 200 Infested Runners. 3,879 and 5,172 yellow are the first two swings of the combo without a stance, 300% and 400%, on the body, with Slash × 1.25 before quantization, which the wiki's Module:Stances/data doesn't have (ABA-119): 300 × (6 + 2 + 30 × 1.5)/32 = 496.875 a 100%, × 3 and × 4, × 2.6022. Left out: 19,321 yellow and 4,950 white, which fit 300% and 400% on the Runner's head without the × 1.25; 825 white; and 228 and 261 white, the combo's slams. The timings wait for ABA-100.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime's first swing without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3879
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Gram Prime's second swing without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 5172
+        },
+        "swing": 2
+      }
+    }
+  ]
+}

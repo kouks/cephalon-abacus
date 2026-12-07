@@ -27,15 +27,15 @@ const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
 ];
 
 describe('the seed stances', () => {
-  it('have the hits of the wiki’s Module:Stances/data', () => {
+  it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119)', () => {
     expect([...library.stances.values()].map(describeStance)).toMatchInlineSnapshot(`
       [
         [
           "Heavy Blade (no stance): heavy-blade",
-          "neutral Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
-          "forward Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
-          "block Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
-          "forward-block Crowd Fall 2.25 s | 300% | 400% | 500% +knockdown slam",
+          "neutral Crowd Fall 2.25 s | 300% slash x1.25 | 400% slash x1.25 | 500% +knockdown slam",
+          "forward Crowd Fall 2.25 s | 300% slash x1.25 | 400% slash x1.25 | 500% +knockdown slam",
+          "block Crowd Fall 2.25 s | 300% slash x1.25 | 400% slash x1.25 | 500% +knockdown slam",
+          "forward-block Crowd Fall 2.25 s | 300% slash x1.25 | 400% slash x1.25 | 500% +knockdown slam",
         ],
         [
           "Nikana (no stance): nikana",

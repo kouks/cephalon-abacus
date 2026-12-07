@@ -6,7 +6,7 @@ import { loadFixtures } from './loadFixtures';
 import { runOf } from './runOf';
 
 /** What a result says about itself even when it is right: a test can be about a miss. */
-const FINE = ['leftOut', 'enemyLeftOut', 'missesTarget'];
+const FINE = ['leftOut', 'enemyLeftOut', 'missesTarget', 'untimedCombo'];
 
 describe.each(loadFixtures())('$fixture.id: $fixture.question', ({ file, fixture }) => {
   it('is in a file of its name', () => {

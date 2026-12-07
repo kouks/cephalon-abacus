@@ -49,7 +49,8 @@ const statusesOf = ({ procs }: HitTrace) => procs.map(({ status }) => status);
 const plain = measureOf();
 const neutral = measureOf({ stance: NEUTRAL });
 const combo = must(neutral.stance, 'The combo');
-const slash = must(plain.trace[0]?.perType.get('slash'), 'The swing’s Slash');
+/** The third hit's Slash × 1.25 makes 40% Slash 16/32, not 13/32: 36/32 where the swing is 33/32. */
+const SLASHED = 36 / 33;
 
 describe('a stance’s combo (BIBLE §12)', () => {
   it('shows each hit in the trace, at its multiplier and the time its swing starts', () => {
@@ -57,7 +58,7 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(rows).toEqual([
       [0, [3]],
       [1.5, [2]],
-      [1.5, [1, 1.25]],
+      [1.5, [1]],
     ]);
   });
 
@@ -66,9 +67,20 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(first?.damage).toBeCloseTo(3 * plain.perShot, 9);
     expect(second?.hits.map(({ damage }) => damage)).toEqual([
       expect.closeTo(2 * 2 * plain.perShot, 9),
-      expect.closeTo(plain.perShot + 0.25 * slash, 9),
+      expect.closeTo(SLASHED * plain.perShot, 9),
     ]);
-    expect(combo.perCombo).toBeCloseTo(8 * plain.perShot + 0.25 * slash, 9);
+    expect(combo.perCombo).toBeCloseTo((7 + SLASHED) * plain.perShot, 9);
+  });
+
+  it('multiplies a type by its physical multiplier before quantization (T-15, ABA-119)', () => {
+    const share = neutral.trace[2]?.factors.find(
+      ({ name, type }) => name === 'share' && type === 'slash',
+    );
+    expect(share?.value).toBe(16 / 32);
+    expect(share?.effects.map(({ source, bucket, value }) => [source.id, bucket, value])).toEqual([
+      ['test-stance', 'damage.ips.slash', 0.25],
+    ]);
+    expect(plain.trace[0]?.perType.get('slash')).toBeCloseTo((13 / 32) * 100, 9);
   });
 
   it('takes the wiki’s time ÷ attack speed, at +0% and +50%', () => {
@@ -91,18 +103,13 @@ describe('a stance’s combo (BIBLE §12)', () => {
     expect(neutral.dot.burstDps).toBeCloseTo((second?.dot ?? 0) / 3, 9);
   });
 
-  it('weighs its procs by its physical multipliers, if stancePhysicalInProcWeights (T-69)', () => {
-    const slashShare = (stancePhysicalInProcWeights: boolean) =>
-      measureBuild({
-        attacks: [attackOf('normal', { fireRate: 1, ammoCost: 0, statusChance: 1 })],
-        weaponChange: { melee: MELEE },
-        build: { stance: NEUTRAL },
-        assumptions: { stancePhysicalInProcWeights },
-      }).trace[2]?.procs.find(({ status }) => status === 'bleed')?.count;
-    expect([slashShare(false), slashShare(true)]).toEqual([
-      expect.closeTo(13 / 33, 12),
-      expect.closeTo((13 * 1.25) / (33 + 13 * 0.25), 12),
-    ]);
+  it('weighs its procs by its physical multipliers, through the quantized shares (T-14)', () => {
+    const slashShare = measureBuild({
+      attacks: [attackOf('normal', { fireRate: 1, ammoCost: 0, statusChance: 1 })],
+      weaponChange: { melee: MELEE },
+      build: { stance: NEUTRAL },
+    }).trace[2]?.procs.find(({ status }) => status === 'bleed')?.count;
+    expect(slashShare).toBeCloseTo(16 / 36, 12);
   });
 
   it('gives Toxic Lash the hit with its multiplier, once', () => {

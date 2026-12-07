@@ -9,8 +9,8 @@ import { rotationHeavy } from './firingModes';
 import { steadyCounts } from './rotationCount';
 import type { RotationStep, Setting } from './rotationSwings';
 import { pointsOf, stepOf, swingPoints, swingsOf } from './rotationSwings';
-import type { TimedCombo } from './stanceCombo';
-import { timedCombo } from './stanceCombo';
+import type { TimedCombo } from './comboOf';
+import { timedCombo } from './comboOf';
 
 export type { RotationStep } from './rotationSwings';
 
