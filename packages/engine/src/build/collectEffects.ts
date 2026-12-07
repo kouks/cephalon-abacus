@@ -23,14 +23,15 @@ const collect = ({ id, name }: Source, effects: readonly Effect[], share: number
   });
 
 /**
- * The bonuses of the zoom level the scenario aims at (BIBLE §11, ABA-55), or a warning of one the
- * weapon lacks.
+ * The bonuses of the zoom level the scenario aims at, the first unless it names one (BIBLE §11,
+ * ABA-55), or a warning of one the weapon lacks.
  */
-const zoomOf = ({ zoom }: Scenario['build'], { zoomLevels = [] }: Weapon) => {
-  if (zoom === undefined) return { effects: [], warnings: [] };
-  const level = zoomLevels.find((each) => each.zoom === zoom);
+const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weapon) => {
+  if (aiming === false) return { effects: [], warnings: [] };
+  if (aiming === true) return { effects: zoomLevels[0]?.effects ?? [], warnings: [] };
+  const level = zoomLevels.find(({ zoom }) => zoom === aiming);
   if (level === undefined)
-    return { effects: [], warnings: [{ code: 'unknownZoom', zoom } as const] };
+    return { effects: [], warnings: [{ code: 'unknownZoom', zoom: aiming } as const] };
   return { effects: level.effects, warnings: [] };
 };
 
@@ -54,7 +55,11 @@ export const collectEffects = ({ build, enemy }: Scenario, library: Library): Co
     all,
     equipped.map(({ module }) => module),
   );
-  const switches = findConditionals(free.effects, build.conditionals, build.zoom !== undefined);
+  const switches = findConditionals(
+    free.effects,
+    build.conditionals,
+    (build.aiming ?? false) !== false,
+  );
   const spawned = collectSpawns(equipped);
   return {
     effects: free.effects,

@@ -9,14 +9,16 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 
 const library = loadRealLibrary();
 
-/** Vectis Prime's shot at the head or the body of a Runner, from the hip or at a zoom level. */
-const shotAt = (part: 'head' | 'body', zoom?: number, modules: readonly string[] = []) => {
+type Aiming = boolean | number;
+
+/** Vectis Prime's shot at the head or the body of a Runner, from the hip or aiming. */
+const shotAt = (part: 'head' | 'body', aiming: Aiming = false, modules: readonly string[] = []) => {
   const build = {
     ...scenario.build,
     weaponId: 'vectis-prime',
     modules: modules.map((moduleId) => ({ moduleId })),
     conditionals: { all: 'off', overrides: [] },
-    ...(zoom === undefined ? {} : { zoom }),
+    aiming,
   };
   const enemy = { id: 'runner', level: 1, steelPath: false, modifiers: [] };
   const aim = part === 'head' ? { head: 1, body: 0 } : { head: 0, body: 1 };
@@ -34,12 +36,13 @@ describe('Vectis Prime’s zoom levels (BIBLE §11, ABA-55)', () => {
   const hip = shotAt('head');
 
   it.each([
-    { zoom: 3.5, more: 1.4 },
-    { zoom: 6, more: 1.6 },
+    { aiming: true, more: 1.4 },
+    { aiming: 3.5, more: 1.4 },
+    { aiming: 6, more: 1.6 },
   ])(
-    'multiply its headshots by $more at $zoom x, the weapon named as the source',
-    ({ zoom, more }) => {
-      const zoomed = shotAt('head', zoom);
+    'multiply its headshots by $more aiming at $aiming, the weapon named as the source',
+    ({ aiming, more }) => {
+      const zoomed = shotAt('head', aiming);
       expect(zoomed.bodyPart.value / hip.bodyPart.value).toBeCloseTo(more, 12);
       expect(zoomed.bodyPart.effects.map(({ source }) => source.name)).toEqual(['Vectis Prime']);
     },
@@ -56,11 +59,12 @@ describe('Vectis Prime’s zoom levels (BIBLE §11, ABA-55)', () => {
     expect(lacking.total).toBe(hip.total);
   });
 
-  it('aim down sights at a zoom level: Galvanized Scope’s whileAiming is on, though all are off', () => {
+  it('switch Galvanized Scope’s whileAiming on while aiming, though all are off', () => {
     const scope = ['galvanized-scope'];
-    const aiming = (zoom?: number) =>
-      shotAt('head', zoom, scope).switches.filter((each) => each.startsWith('whileAiming'));
-    expect(aiming()).toEqual(['whileAiming 0']);
-    expect(aiming(3.5)).toEqual(['whileAiming 1']);
+    const aimed = (aiming: Aiming) =>
+      shotAt('head', aiming, scope).switches.filter((each) => each.startsWith('whileAiming'));
+    expect(aimed(false)).toEqual(['whileAiming 0']);
+    expect(aimed(true)).toEqual(['whileAiming 1']);
+    expect(aimed(6)).toEqual(['whileAiming 1']);
   });
 });

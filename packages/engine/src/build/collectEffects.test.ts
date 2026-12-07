@@ -274,6 +274,19 @@ describe('conditionals', () => {
     expect(collect({ modules: [always, SERRATION] }).conditionals).toEqual([]);
   });
 
+  it('switch whileAiming as the build aims, and warn of an override of it (ABA-55)', () => {
+    const passive = { innatePassives: [add('damage.base', 1, when('whileAiming'))] };
+    const override = { sourceId: 'test-rifle', trigger: 'whileAiming', state: 'on' };
+    const conditionals = { all: 'on', overrides: [override] };
+    const aimed = (aiming: boolean) =>
+      collect({ modules: [], change: { conditionals, aiming } }, passive);
+    expect(aimed(false).conditionals.map(({ stacks }) => stacks)).toEqual([0]);
+    expect(aimed(true).conditionals.map(({ stacks }) => stacks)).toEqual([1]);
+    expect(aimed(true).warnings).toEqual([
+      { code: 'unusedOverride', sourceId: 'test-rifle', trigger: 'whileAiming' },
+    ]);
+  });
+
   it('include the weapon itself', () => {
     const passive = { innatePassives: [add('damage.base', 1, when('whileAiming'))] };
     const { conditionals } = collect({ modules: [] }, passive);

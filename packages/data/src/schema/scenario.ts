@@ -49,11 +49,11 @@ const buildSchema = object({
    */
   stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
   /**
-   * The zoom level aimed at, by its magnification (3.5 for 3.5x): its bonuses join the build's
-   * (BIBLE §11), and since zooming is aiming down sights, every `whileAiming` switch is on.
-   * Absent: none, and aiming is as the conditionals set it.
+   * Aiming down sights, which alone switches `whileAiming` on (BIBLE §13): `true` at the weapon's
+   * default zoom level, or a zoom level by its magnification (6 for 6x). A scoped weapon's level
+   * adds its bonuses (BIBLE §11). Absent or `false`: from the hip.
    */
-  zoom: positive.exactOptional(),
+  aiming: z.union([z.boolean(), positive]).exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

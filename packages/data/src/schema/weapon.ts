@@ -107,6 +107,7 @@ export const weaponSchema = object({
   perkHooks: list(hookRefSchema).exactOptional(),
   incarnon: incarnonSchema.exactOptional(),
   ammo: ammoSchema.exactOptional(),
+  /** A scoped weapon's zoom levels and their bonuses. Aiming starts at the first, its default. */
   zoomLevels: list(object({ zoom: positive, effects: list(effectSchema) })).exactOptional(),
   sniperCombo: sniperComboSchema.exactOptional(),
   melee: meleeSchema.exactOptional(),

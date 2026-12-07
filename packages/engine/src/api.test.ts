@@ -65,8 +65,8 @@ describe('evaluate', () => {
 
   it('has these fields, in this version', () => {
     const result = evaluate(scenarioOf(), library);
-    expect(result.apiVersion).toBe(2);
-    expect(API_VERSION).toBe(2);
+    expect(result.apiVersion).toBe(3);
+    expect(API_VERSION).toBe(3);
     expect(Object.keys(result).sort()).toEqual([
       'apiVersion',
       'attackId',
