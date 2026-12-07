@@ -44,6 +44,9 @@ describe('the seed mods', () => {
         "Weeping Wounds r5 | melee: any | status.chanceCombo {"value":0.4,"times":["comboTier"]}",
         "Corrupt Charge r3 | melee: any | combo.initial +30, combo.duration -50%",
         "Condition Overload r5 | melee: any | damage.conditionOverload {"value":0.7998,"times":["statusType"]}",
+        "Gladiator Might r5 | melee: any | crit.damage 60% | set gladiator",
+        "Gladiator Rush r5 | melee: any | combo.duration +6 | set gladiator",
+        "Gladiator Vice r5 | melee: any | fireRate 30% | set gladiator",
         "Hornet Strike r10 | secondary: pistol | damage.base 220%",
         "Barrel Diffusion r5 | secondary: pistol | multishot 120% | group barrel-diffusion",
         "Lethal Torrent r5 | secondary: pistol | fireRate 60%, multishot 60%",
@@ -136,6 +139,11 @@ describe('the seed mods', () => {
         "Shredder r5 | primary: shotgun | damage.ips.slash 90%",
         "Cleanse Grineer r5 | primary: shotgun | damage.faction.grineer 30% | group cleanse-grineer",
         "Primed Cleanse Grineer r10 | primary: shotgun | damage.faction.grineer 55% | group cleanse-grineer",
+        "Vigilante Pursuit r5 | warframe: any |  | set vigilante",
+        "Vigilante Vigor r5 | warframe: any |  | set vigilante",
+        "Gladiator Aegis r5 | warframe: any |  | set gladiator",
+        "Gladiator Finesse r5 | warframe: any |  | set gladiator",
+        "Gladiator Resolve r5 | warframe: any |  | set gladiator",
       ]
     `);
   });
@@ -146,7 +154,7 @@ describe('the seed mods', () => {
     expect(unknown).toEqual([]);
   });
 
-  it('fit one kind of weapon each, or all of them for an aura', () => {
+  it('fit one kind of weapon each, all of them for an aura, or the warframe', () => {
     const compat = mods.map(({ compat: { slots, classes, tags = [] } }) =>
       [...slots, ':', ...(classes ?? ['any']), ...tags].join(' '),
     );
@@ -161,6 +169,7 @@ describe('the seed mods', () => {
       'primary secondary melee archgun archmelee companion exalted amp railjack : any',
       'secondary : any BEAM',
       'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow',
+      'warframe : any',
     ]);
   });
 

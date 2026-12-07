@@ -10,6 +10,7 @@ export const slotSchema = z.enum([
   'exalted',
   'amp',
   'railjack',
+  'warframe',
 ]);
 
 const GUN_CLASSES = [

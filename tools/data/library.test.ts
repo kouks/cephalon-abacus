@@ -131,6 +131,7 @@ describe('buckets.json', () => {
         "crit.damage | STACKING_MULTIPLY | stats | direct 1, proc 1, aoe 1 |  | ",
         "crit.damageFlat | ADD | crit | direct 1, aoe 1 |  | ",
         "crit.damageFinal | MULTIPLY | crit | direct 1, aoe 1 |  | ",
+        "crit.enhance | ADD | crit | direct 1, aoe 1 |  | ",
         "status.chance | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "status.chanceCombo | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "status.chanceFlat | ADD | stats | direct 1, aoe 1 |  | ",
