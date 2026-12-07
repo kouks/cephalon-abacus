@@ -18,7 +18,6 @@ export type FactorName =
   | 'multishot'
   | 'combo'
   | 'stance'
-  | 'stancePhysical'
   | 'landing'
   | 'radialFalloff'
   | 'vulnerability'

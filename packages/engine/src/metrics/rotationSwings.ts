@@ -12,7 +12,7 @@ import type { HitTrace } from '@/trace/hitTrace';
 import type { AttackMetrics, Fight } from './attackMetrics';
 import { attackMetrics, tracesOf } from './attackMetrics';
 import type { ByMultiplier } from './rotationCount';
-import type { TimedCombo } from './stanceCombo';
+import type { TimedCombo } from './comboOf';
 import { comboTime } from './stanceCombo';
 
 export type Setting = { readonly loadout: Loadout; readonly combo: Combo; readonly fight: Fight };

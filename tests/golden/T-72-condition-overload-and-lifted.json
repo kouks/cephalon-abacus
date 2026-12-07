@@ -1,0 +1,123 @@
+{
+  "id": "T-72",
+  "question": "Does Condition Overload count Lifted, on a normal attack's hit and its Bleed?",
+  "bible": "§5",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Lifted status for CO: hit on lifted enemy: 2683 white with slash proc (ticks for 567); hit on non-lifted enemy: 1491 white slash proc (ticks for 315)."
+    },
+    {
+      "on": "2026-12-07",
+      "words": "They were both normal attacks - the higher one on the lifted enemy. No combo counter. No Madurai."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/88. Gram Prime at rank 30, no stance, Condition Overload at rank 5 alone, no Madurai, on the body of level 200 Infested Runners, the first swing of the combo without a stance: 300% with Slash × 1.25 before quantization, where the wiki's Module:Stances/data has no Slash multiplier, as T-65's yellows and a Charger Eximus's Overguard show too (ABA-119): 300 × 3 × (6 + 2 + 30 × 1.5)/32 = 1,490.625, the Runner taking 1.5x Slash. Its Bleed keeps the 300% and leaves the Slash × 1.25 out: 0.35 × (900 + 1) = 315.35. On the Lifted Runner, Condition Overload counts Lifted as a status type: 1,490.625 × 1.7998 = 2,682.8 and 0.35 × (900 × 1.7998 + 1) = 567.3. The case puts Lifted on the Runner; the hit's own Bleed doesn't count for it. Lifted's duration from the same issue is in statuses.json.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime's first swing without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "condition-overload"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1491
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 315
+          }
+        ],
+        "swing": 1
+      }
+    },
+    {
+      "name": "Gram Prime's first swing without a stance, on a Lifted Runner",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [
+            {
+              "moduleId": "condition-overload"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "lifted": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2683
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 567
+          }
+        ],
+        "swing": 1
+      }
+    }
+  ]
+}

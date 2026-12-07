@@ -54,6 +54,8 @@ const observedSchema = object({
   hits: z.partialRecord(colourSchema, nonNegative).readonly().exactOptional(),
   /** The attack they are of, of those the shot sets off: an explosion. Absent: the shot's own. */
   hitsOf: slugSchema.exactOptional(),
+  /** The swing of the scenario's stance combo, from 1, whose first hit they are. Absent: the firing mode's. */
+  swing: positiveInt.exactOptional(),
   /** The seconds that some shots took, or a whole magazine. */
   firing: list(
     object({ shots: z.union([positive, z.literal('magazine')]), seconds: positive }),

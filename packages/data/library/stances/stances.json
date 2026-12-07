@@ -20,7 +20,10 @@
               "hits": [
                 {
                   "multiplier": 3.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -28,7 +31,10 @@
               "hits": [
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -58,7 +64,10 @@
               "hits": [
                 {
                   "multiplier": 3.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -66,7 +75,10 @@
               "hits": [
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -96,7 +108,10 @@
               "hits": [
                 {
                   "multiplier": 3.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -104,7 +119,10 @@
               "hits": [
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -134,7 +152,10 @@
               "hits": [
                 {
                   "multiplier": 3.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -142,7 +163,10 @@
               "hits": [
                 {
                   "multiplier": 4.0,
-                  "count": 1
+                  "count": 1,
+                  "physical": {
+                    "slash": 1.25
+                  }
                 }
               ]
             },
@@ -1098,7 +1122,7 @@
         },
         {
           "input": "forward",
-          "name": "Zat\u014ds Creed",
+          "name": "Zatōs Creed",
           "duration": 3.05,
           "swings": [
             {

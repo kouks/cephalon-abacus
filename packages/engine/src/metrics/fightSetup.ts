@@ -21,8 +21,8 @@ import { isEarning } from '@/timeline/switches';
 
 import { enemyOf } from './enemyOf';
 import { enemyCaps, startingOf } from './enemyStatuses';
-import type { TimedCombo } from './stanceCombo';
-import { timedCombo } from './stanceCombo';
+import type { TimedCombo } from './comboOf';
+import { timedCombo } from './comboOf';
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
 const windowOf = ({ gated }: Defence) =>
