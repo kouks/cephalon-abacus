@@ -334,6 +334,16 @@
       "confidence": "W"
     },
     {
+      "id": "fireRate.undoubled",
+      "name": "Fire rate that bows don't double",
+      "source": "https://wiki.warframe.com/w/Arcane_Acceleration",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "reload",
       "name": "Reload speed",
       "source": "https://wiki.warframe.com/w/Reload_Speed",

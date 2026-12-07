@@ -139,6 +139,7 @@ describe('buckets.json', () => {
         "status.damage | STACKING_MULTIPLY | proc | proc 1 |  | ",
         "multishot | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "fireRate | STACKING_MULTIPLY | stats |  |  | ",
+        "fireRate.undoubled | STACKING_MULTIPLY | stats |  |  | ",
         "reload | STACKING_MULTIPLY | stats |  |  | ",
         "magazine | STACKING_MULTIPLY | stats |  |  | ",
         "ammoMax | STACKING_MULTIPLY | stats |  |  | ",

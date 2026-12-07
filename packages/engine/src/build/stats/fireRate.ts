@@ -15,15 +15,23 @@ const SEMI_AUTO_CAP = 10;
 /** A charge takes at most ten times its base, whatever slows it (BIBLE §9). */
 const MIN_CHARGE_SPEED = 0.1;
 
-/** The fire rate bucket as this weapon feels it: bows count its bonuses twice. */
+/**
+ * The fire rate bucket as this weapon feels it: bows count its bonuses twice, but not those of
+ * `fireRate.undoubled` (the wiki's Arcane Acceleration page), which add to them after.
+ */
 export const fireRateTotal = (
   totals: BucketTotals,
   weapon: Weapon,
   { bowFireRateDoubled }: Assumptions,
 ): BucketTotal => {
   const total = totalIn(totals, 'fireRate');
+  const undoubled = totalIn(totals, 'fireRate.undoubled');
   const scale = bowFireRateDoubled ? (weapon.fireRateBonusScale ?? 1) : 1;
-  return { ...total, stacking: total.stacking * scale };
+  return {
+    ...total,
+    stacking: total.stacking * scale + undoubled.stacking,
+    contributions: [...total.contributions, ...undoubled.contributions],
+  };
 };
 
 export const modFireRate = ({ trigger, fireRate }: Attack, total: BucketTotal): ModdedStat => {

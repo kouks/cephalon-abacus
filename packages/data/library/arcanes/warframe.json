@@ -55,7 +55,7 @@
         {
           "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
-          "value": 3.0,
+          "value": 3,
           "condition": {
             "trigger": "onWeakPointHit",
             "target": "self",
@@ -194,7 +194,7 @@
         {
           "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
-          "value": 3.0,
+          "value": 3,
           "condition": {
             "trigger": "onMeleeKill",
             "target": "self",
@@ -208,6 +208,112 @@
           },
           "filter": {
             "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-acceleration",
+      "name": "Arcane Acceleration",
+      "source": "https://wiki.warframe.com/w/Arcane_Acceleration",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate.undoubled",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 9,
+              "chance": 0.3
+            }
+          },
+          "filter": {
+            "attackTags": ["primary"],
+            "exceptTags": ["shotgun"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-velocity",
+      "name": "Arcane Velocity",
+      "source": "https://wiki.warframe.com/w/Arcane_Velocity",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 9,
+              "chance": 0.9
+            }
+          },
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-tempo",
+      "name": "Arcane Tempo",
+      "source": "https://wiki.warframe.com/w/Arcane_Tempo",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 12,
+              "chance": 0.15
+            }
+          },
+          "filter": {
+            "attackTags": ["shotgun"]
           }
         }
       ]

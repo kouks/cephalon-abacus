@@ -39,7 +39,7 @@ export const buckets = libraryFile(
   { ...bucket, id: 'status.damage', scope: { proc: 1 }, stage: 'proc' },
   stat('status.duration', { scope: { proc: 1 } }),
   ...[
-    ...['fireRate', 'status.chanceFlat', 'magazine', 'ammoMax', 'reload'],
+    ...['fireRate', 'fireRate.undoubled', 'status.chanceFlat', 'magazine', 'ammoMax', 'reload'],
     ...['punchThrough', 'range', 'projectileSpeed', 'aoeRadius'],
   ].map((id) => stat(id, { scope: {} })),
   stat('ammoEfficiency', { scope: {}, op: 'ADD', max: 0.75 }),

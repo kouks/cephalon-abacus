@@ -17,14 +17,18 @@ export type Selection = {
 };
 
 /**
- * What `filter.attackTags` can name: the attack's trigger, shot type and flags, and the weapon's slot
- * and tags (an Entropic Eximus takes less from primary and secondary weapons alone).
+ * What `filter.attackTags` can name: the attack's trigger, shot type and flags, and the weapon's slot,
+ * classes and tags (an Entropic Eximus takes less from primary and secondary weapons alone).
  */
-export const attackTagsOf = (
-  { slot, compatTags = [] }: Weapon,
-  attack: Attack,
-): ReadonlySet<string> =>
-  new Set([attack.trigger, attack.shotType, ...(attack.flags ?? []), slot, ...compatTags]);
+export const attackTagsOf = (weapon: Weapon, attack: Attack): ReadonlySet<string> =>
+  new Set([
+    attack.trigger,
+    attack.shotType,
+    ...(attack.flags ?? []),
+    weapon.slot,
+    ...weapon.class,
+    ...(weapon.compatTags ?? []),
+  ]);
 
 /** The selection for an attack's own stats. */
 export const selectionOf = (weapon: Weapon, attack: Attack): Selection => ({
@@ -45,6 +49,7 @@ const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) =>
   const parts = filter.bodyPart === undefined ? undefined : [filter.bodyPart];
   return (
     matches(filter.attackTags, (tag) => selection.attackTags.has(tag)) &&
+    !(filter.exceptTags ?? []).some((tag) => selection.attackTags.has(tag)) &&
     matches(filter.damageTypes, (type) => type === selection.damageType) &&
     matches(parts, (part) => selection.bodyParts?.has(part) === true)
   );

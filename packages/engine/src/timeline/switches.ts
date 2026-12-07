@@ -18,6 +18,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'onDamaged',
   'onMeleeKill',
   'onWallLatch',
+  'onFinisherKill',
 ]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */
@@ -59,7 +60,7 @@ const withStacks = (switches: Statuses, conditional: Earning, { at, amount }: Ga
   const { key, stacking } = conditional;
   const added = addStack(
     switches,
-    { status: key, at, amount, duration: stacking.duration },
+    { status: key, at, amount, duration: stacking.duration ?? Number.POSITIVE_INFINITY },
     ruleOf(conditional),
   );
   return stacking.decay === 'stepped' ? steppedDown(added, key, at) : added;

@@ -28,6 +28,36 @@
           "factionRule": "once"
         }
       ]
+    },
+    {
+      "id": "melee-crescendo",
+      "name": "Melee Crescendo",
+      "source": "https://wiki.warframe.com/w/Melee_Crescendo",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 6,
+          "condition": {
+            "trigger": "onFinisherKill",
+            "target": "self",
+            "stacks": {
+              "max": 40,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
     }
   ]
 }
