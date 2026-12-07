@@ -8,14 +8,14 @@ import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 import { realLibrary as library } from './realAttack.ts';
 
 /** The seed melee weapons, unmodded, on the body of the neutral dummy. */
-const metricsOf = (weaponId: string, build: object = {}) => {
+const metricsOf = (weaponId: string, build: object = {}, assumptions = {}) => {
   const parsed = scenarioSchema.parse({
     ...scenario,
     build: { ...scenario.build, weaponId, modules: [], ...build },
     enemy: { ...scenario.enemy, id: 'neutral-dummy' },
     aim: { head: 0, body: 1 },
   });
-  return buildMetrics(parsed, library);
+  return buildMetrics(parsed, library, assumptions);
 };
 
 const MELEE = [...library.weapons.values()].filter(({ melee }) => melee !== undefined);
@@ -86,5 +86,19 @@ describe('every seed melee weapon (BIBLE §12)', () => {
         "exalted-umbra-blade: normal 240, heavy 798/5589/9581, rotation 334/306/303",
       ]
     `);
+  });
+});
+
+describe('an exalted weapon and ability strength (BIBLE §13, ABA-123)', () => {
+  it('deals × its warframe’s strength if exaltedScalesWithStrength, which the trace names (T-82)', () => {
+    const at = (abilityStrength: number, exaltedScalesWithStrength = true) =>
+      metricsOf('exalted-umbra-blade', { abilityStrength }, { exaltedScalesWithStrength });
+    const [plain, strong] = [at(1), at(1.5)];
+    expect(at(1.5, false).perShot).toBe(plain.perShot);
+    expect(strong.perShot).toBeCloseTo(1.5 * plain.perShot, 9);
+    const base = strong.trace[0]?.factors.find(({ name }) => name === 'base');
+    expect(base?.effects.map(({ source, op, value }) => [source.id, op, value])).toEqual([
+      ['exalted-umbra-blade', 'MULTIPLY', expect.closeTo(0.5, 12)],
+    ]);
   });
 });

@@ -18,16 +18,18 @@ const choosesElement = ({ module }: Equipped) =>
   (module.spawns ?? []).some(({ damageType }) => damageType === 'chosen');
 
 /**
- * The extra hits the equipped modules give, each at its module's rank, of the element the build
+ * The extra hits the equipped modules give, each at its module's rank and its caster's ability
+ * strength where it scales with it (BIBLE §13), of the element the build
  * picked where it picks one (Resupply). A module that needs a pick and has none gives none.
  */
 export const collectSpawns = (equipped: readonly Equipped[]) => ({
-  spawns: equipped.flatMap(({ module, share, element }) =>
+  spawns: equipped.flatMap(({ module, share, strength, element }) =>
     (module.spawns ?? []).flatMap((spawn): readonly CollectedSpawn[] => {
       const damageType = spawn.damageType === 'chosen' ? element : spawn.damageType;
       if (damageType === undefined) return [];
       const source = { id: module.id, name: module.name };
-      const { pct, onCrit } = spawn;
+      const { onCrit } = spawn;
+      const pct = spawn.pct * (spawn.scalesWithAbilityStrength === true ? strength : 1);
       const ranked = onCrit === undefined ? { pct: pct * share } : { onCrit: onCrit * share };
       return [{ ...spawn, damageType, source, ...ranked }];
     }),

@@ -36,7 +36,8 @@ export const makeLoadout = (
 ): Loadout => {
   const { build } = scenario;
   const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
-  const collected = collectEffects(scenario, library);
+  const settled = { ...DEFAULT_ASSUMPTIONS, ...assumptions };
+  const collected = collectEffects(scenario, library, settled);
   const combo = comboOf(build, { weapon, collected, library });
   const sniper = sniperComboOf(build, weapon);
   return {
@@ -46,6 +47,6 @@ export const makeLoadout = (
     collected,
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
-    assumptions: { ...DEFAULT_ASSUMPTIONS, ...assumptions },
+    assumptions: settled,
   };
 };

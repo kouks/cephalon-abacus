@@ -114,6 +114,12 @@ export const ASSUMPTIONS = {
    */
   sniperComboInSeeds: { default: true, test: 'T-81', bible: '§4' },
   /**
+   * An exalted weapon deals × its warframe's ability strength. The wiki says only that its damage
+   * "depends on the rank of the weapon's ability", which reads as no. If on, its base damage takes a
+   * MULTIPLY of strength less 1, sourced to the weapon.
+   */
+  exaltedScalesWithStrength: { default: false, test: 'T-82', bible: '§13' },
+  /**
    * A heavy attack keeps a whole count: Heavy Attack Efficiency's share of the combo, rounded up.
    * T-15 read 47, 37 and 76 at 60% keep 29, 23 and 46, which rounding to the nearest doesn't give.
    * If not, the share as it is: 33 at 60% keeps 19.8, 1x, where rounded up it keeps 20, 2x.

@@ -32,13 +32,15 @@ type Options = {
   readonly aiming?: boolean;
   readonly selection?: Selection;
   readonly moment?: Moment;
+  readonly build?: object;
 };
 
 const totals = (modules: readonly { id: string }[], options: Options = {}) => {
-  const { conditionals = OFF, aiming = false, selection = DIRECT, moment } = options;
+  const { conditionals = OFF, aiming = false, selection = DIRECT, moment, build = {} } = options;
   const library = makeLibrary(modules);
   const ids = modules.map(({ id }) => ({ moduleId: id }));
-  const collected = collectEffects(makeScenario(ids, { conditionals, aiming }), library);
+  const scenario = makeScenario(ids, { conditionals, aiming, ...build });
+  const collected = collectEffects(scenario, library);
   return totalBuckets(collected, library, {
     selection,
     ...(moment === undefined ? {} : { moment }),
@@ -183,19 +185,27 @@ describe('scaled values', () => {
   it('follow ability strength and the combo', () => {
     const roar = mod('roar', [add('damage.base', { value: 0.5, times: ['abilityStrength'] })]);
     const rush = mod('rush', [add('crit.chance', { value: 0.4, times: ['comboTier'] })]);
-    const variables = { statusType: 0, comboTier: 6, abilityStrength: 1.4 };
-    const all = totals([roar, rush], { moment: { stacks: new Map(), variables } });
+    const variables = { statusType: 0, comboTier: 6 };
+    const all = totals([roar, rush], {
+      moment: { stacks: new Map(), variables },
+      build: { abilityStrength: 1.4 },
+    });
     expect(value(all, 'damage.base')).toBeCloseTo(1.7, 12);
     expect(value(all, 'crit.chance')).toBeCloseTo(3.4, 12);
   });
 
-  it('start with nothing on the target and abilities at 100%', () => {
+  it('take a module’s own caster’s strength over the build’s: a squadmate’s Roar (BIBLE §13)', () => {
+    const roar = mod('roar', [add('damage.base', { value: 0.5, times: ['abilityStrength'] })]);
+    const library = makeLibrary([roar]);
+    const modules = [{ moduleId: 'roar', abilityStrength: 2 }];
+    const scenario = makeScenario(modules, { abilityStrength: 1.4 });
+    const all = totalBuckets(collectEffects(scenario, library), library, { selection: DIRECT });
+    expect(value(all, 'damage.base')).toBeCloseTo(2, 12);
+  });
+
+  it('start with nothing on the target and no combo', () => {
     const collected = collectEffects(makeScenario([]), makeLibrary([]));
-    expect(startOf(collected).variables).toEqual({
-      statusType: 0,
-      comboTier: 0,
-      abilityStrength: 1,
-    });
+    expect(startOf(collected).variables).toEqual({ statusType: 0, comboTier: 0 });
   });
 
   it('keep an override to zero', () => {
