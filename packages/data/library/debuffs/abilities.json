@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Sonar",
+  "items": [
+    {
+      "id": "sonar",
+      "name": "Sonar",
+      "source": "https://wiki.warframe.com/w/Sonar",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.final.sonar",
+          "op": "OVERRIDE",
+          "value": { "value": 5, "times": ["abilityStrength"] }
+        }
+      ]
+    }
+  ]
+}

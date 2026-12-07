@@ -13,7 +13,9 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 import { realAttack } from './realAttack.ts';
 
 const library = loadRealLibrary();
-const mods = [...library.modules.values()].filter(({ kind }) => kind !== 'buff');
+/** Buffs, debuffs and mission modifiers have tests of their own. */
+const OTHERS = new Set(['buff', 'enemyDebuff', 'mission']);
+const mods = [...library.modules.values()].filter(({ kind }) => !OTHERS.has(kind));
 
 const describeEffect = ({ bucket, op, value }: Effect) => {
   if (typeof value === 'object') return `${bucket} ${JSON.stringify(value)}`;
