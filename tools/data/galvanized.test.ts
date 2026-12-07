@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
-import { evaluate } from '#engine/api.ts';
+import { evaluate, simulate } from '#engine/api.ts';
 
 import { loadRealLibrary } from './loadRealLibrary.ts';
 
@@ -33,5 +33,25 @@ describe('Galvanized Aptitude on the Paris (the wiki’s Condition Overload (Mec
 
   it('adds it on the uncharged base to the charged shot: 320 × (1 + 0.5 × 0.8)', () => {
     expect(baseOf('charged')).toBeCloseTo(448, 9);
+  });
+});
+
+describe('the Kuva Nukor’s Microwave (T-76, ABA-116)', () => {
+  /** The Kuva Nukor's first two hits on a level 200 Runner with Galvanized Shot's 3 stacks. */
+  const firstTwo = () => {
+    const modules = [{ moduleId: 'galvanized-shot' }];
+    const conditionals = { all: 'on', overrides: [] };
+    const build = { ...scenario.build, weaponId: 'kuva-nukor', modules, conditionals };
+    const enemy = { id: 'runner', level: 200, steelPath: false, modifiers: [] };
+    const fight = { ...scenario, build, enemy, aim: { head: 0, body: 1 }, duration: 1 };
+    return simulate(scenarioSchema.parse(fight), library).trace.slice(0, 2);
+  };
+
+  it('comes with every hit, and counts as a status type for the hits after it', () => {
+    const [first, second] = firstTwo();
+    expect(first?.procs).toContainEqual({ status: 'microwave', count: 1 });
+    expect(second?.procs).toContainEqual({ status: 'microwave', count: 1 });
+    expect(first?.statusTypes).toBe(0);
+    expect(second?.statusTypes).toBeGreaterThanOrEqual(1);
   });
 });

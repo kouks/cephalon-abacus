@@ -180,7 +180,7 @@ describe('the seed weapons', () => {
         "Penta, Grenade Detonation: aoe {ammoCost:0,aoe:{radius:4,centerPct:1,edgePct:0.5,losRequired:false},flags:[canCrit,isAoE]}",
         "Nagantaka Prime, Semi-Auto: projectile {ammoCost:1,projectileSpeed:100,forcedProcs:[{status:knockback,count:1}],flags:[canHeadshot,canCrit]}",
         "Lex, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
-        "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,flags:[canHeadshot,canCrit,mergeMultishotHits]}",
+        "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,forcedProcs:[{status:microwave,count:1}],flags:[canHeadshot,canCrit,mergeMultishotHits]}",
       ]
     `);
   });
