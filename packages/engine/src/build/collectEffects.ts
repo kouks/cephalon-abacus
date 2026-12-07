@@ -10,17 +10,37 @@ import { equip } from './equip';
 import { applyLocks } from './locks';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Source } from './types';
+import type { Assumptions } from '@/assumptions';
+import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
-const collect = ({ id, name }: Source, effects: readonly Effect[], share: number) =>
+/** A module's rank, and its caster's ability strength, which doesn't change in a fight (BIBLE §13). */
+type Scale = { readonly share: number; readonly strength: number };
+
+const NONE: Scale = { share: 1, strength: 1 };
+
+const collect = ({ id, name }: Source, effects: readonly Effect[], { share, strength }: Scale) =>
   effects.map(({ value, ...effect }): CollectedEffect => {
-    const isScaled = typeof value === 'object';
+    const times = typeof value === 'object' ? value.times : [];
+    const strong = times.includes('abilityStrength') ? strength : 1;
     return {
       ...effect,
       source: { id, name },
-      value: (isScaled ? value.value : value) * share,
-      times: isScaled ? value.times : [],
+      value: (typeof value === 'object' ? value.value : value) * share * strong,
+      times: times.filter((each) => each !== 'abilityStrength'),
     };
   });
+
+type Exalting = Pick<Assumptions, 'exaltedScalesWithStrength'>;
+
+/** An exalted weapon deals × its warframe's ability strength, if `exaltedScalesWithStrength` (T-82). */
+const exaltedOf = (
+  { scalesWithAbilityStrength }: Weapon,
+  strength: number,
+  { exaltedScalesWithStrength }: Exalting,
+): readonly Effect[] =>
+  scalesWithAbilityStrength === true && exaltedScalesWithStrength
+    ? [{ bucket: 'damage.base', op: 'MULTIPLY', value: strength - 1 }]
+    : [];
 
 /**
  * The bonuses of the zoom level the scenario aims at, the first unless it names one (BIBLE §11,
@@ -41,15 +61,21 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
  * them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
  * the build's conditionals.
  */
-export const collectEffects = ({ build, enemy }: Scenario, library: Library): Collected => {
+export const collectEffects = (
+  { build, enemy }: Scenario,
+  library: Library,
+  assumptions: Exalting = DEFAULT_ASSUMPTIONS,
+): Collected => {
   const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
-  const { equipped, warnings } = equip([...build.modules, ...enemy.modifiers], library.modules);
+  const strength = build.abilityStrength ?? 1;
+  const instances = [...build.modules, ...enemy.modifiers];
+  const { equipped, warnings } = equip(instances, { modules: library.modules, strength });
   const zoom = zoomOf(build, weapon);
 
   const all = [
-    ...collect(weapon, weapon.innatePassives ?? [], 1),
-    ...collect(weapon, zoom.effects, 1),
-    ...equipped.flatMap(({ module, share }) => collect(module, module.effects, share)),
+    ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
+    ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
+    ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
   ];
   const free = applyLocks(
     all,

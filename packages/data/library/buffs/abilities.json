@@ -25,7 +25,8 @@
           "doubledFor": ["melee"],
           "procRule": "always",
           "critRule": "never",
-          "factionRule": "again"
+          "factionRule": "again",
+          "scalesWithAbilityStrength": true
         }
       ]
     },
@@ -51,7 +52,8 @@
           "procRule": "statusChance",
           "critRule": "never",
           "factionRule": "again",
-          "offDetonations": true
+          "offDetonations": true,
+          "scalesWithAbilityStrength": true
         }
       ]
     },
@@ -79,7 +81,8 @@
           "factionRule": "again",
           "doubledFor": ["sniper"],
           "clearedByReload": true,
-          "notOnBatteries": true
+          "notOnBatteries": true,
+          "scalesWithAbilityStrength": true
         }
       ]
     }

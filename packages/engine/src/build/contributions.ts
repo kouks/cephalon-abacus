@@ -4,11 +4,11 @@ import type { Variable } from '@abacus/data/schema/effect';
 import { conditionalKey, switchOf } from './conditionals';
 import type { Collected, CollectedEffect, Conditional, Contribution } from './types';
 
-/** What effects scale with, besides stacks. */
-export type Variables = Readonly<Record<Exclude<Variable, 'stack'>, number>>;
+/** What effects scale with in a fight, besides stacks. Ability strength is taken as they're collected. */
+export type Variables = Readonly<Record<Exclude<Variable, 'stack' | 'abilityStrength'>, number>>;
 
-/** No statuses on the target, no combo, and abilities at 100% strength. */
-export const NO_VARIABLES: Variables = { statusType: 0, comboTier: 0, abilityStrength: 1 };
+/** No statuses on the target, and no combo. */
+export const NO_VARIABLES: Variables = { statusType: 0, comboTier: 0 };
 
 /** Stacks by conditional key. */
 export type Stacks = ReadonlyMap<string, number>;
@@ -21,7 +21,8 @@ export type Moment = { readonly stacks: Stacks; readonly variables: Variables };
 
 const valueOf = ({ value, times }: CollectedEffect, stacks: number, variables: Variables) =>
   times.reduce(
-    (product, name) => (name === 'stack' ? product : product * variables[name]),
+    (product, name) =>
+      name === 'stack' || name === 'abilityStrength' ? product : product * variables[name],
     value * stacks,
   );
 

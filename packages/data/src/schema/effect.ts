@@ -65,6 +65,8 @@ export const spawnInstanceSchema = object({
   clearedByReload: z.literal(true).exactOptional(),
   /** Battery weapons don't get it (Resupply). */
   notOnBatteries: z.literal(true).exactOptional(),
+  /** Its share scales with its caster's ability strength (BIBLE §13). */
+  scalesWithAbilityStrength: z.literal(true).exactOptional(),
   /** Blast detonations set it off too (Xata's Whisper, the wiki's Blast page). */
   offDetonations: z.literal(true).exactOptional(),
   procRule: z.enum(['never', 'statusChance', 'always']),

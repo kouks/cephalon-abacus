@@ -21,6 +21,8 @@ export const moduleInstanceSchema = object({
   rank: nonNegativeInt.exactOptional(),
   /** The element it adds, where the player picks one: Resupply's (BIBLE §13). */
   element: damageTypeSchema.exactOptional(),
+  /** Its caster's ability strength, where not the build's: a squadmate's buff (BIBLE §13). */
+  abilityStrength: positive.exactOptional(),
 });
 
 const buildSchema = object({
@@ -38,6 +40,11 @@ const buildSchema = object({
    * from it. Absent: the initial combo, which it is never below.
    */
   combo: nonNegative.exactOptional(),
+  /**
+   * The player's ability strength (BIBLE §13): 1.45 for 145%. Their buffs and exalted weapons scale
+   * with it. Absent: 100%.
+   */
+  abilityStrength: positive.exactOptional(),
   /**
    * A sniper rifle's shot combo, the hits on its counter before the shot (BIBLE §4): while aiming,
    * `evaluate` counts every hit at it and one more, the hit's own (T-81), and a fight starts from it.
