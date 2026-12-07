@@ -35,8 +35,8 @@ export type Landing = {
   readonly multishot?: number | undefined;
 };
 
-const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
-  factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals]));
+const critFactor = ({ chance, multiplier, raised, expected }: HitCrit) =>
+  factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals, ...raised]));
 
 /** A heavy attack deals × the combo multiplier it is at (the wiki's Melee page). */
 const comboFactors = ({ attack, combo }: BuiltAttack) =>

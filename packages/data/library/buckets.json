@@ -235,6 +235,19 @@
       "confidence": "C"
     },
     {
+      "id": "crit.enhance",
+      "name": "Chance to raise a crit's tier",
+      "source": "https://wiki.warframe.com/w/Vigilante_Set",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "crit",
+      "confidence": "W"
+    },
+    {
       "id": "status.chance",
       "name": "Status chance",
       "source": "https://wiki.warframe.com/w/Status_Effect",

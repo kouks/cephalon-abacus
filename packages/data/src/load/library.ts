@@ -3,6 +3,7 @@ import type { DamageType } from '@/schema/damageType';
 import type { DamageTypeRule } from '@/schema/damageTypeRule';
 import type { Enemy } from '@/schema/enemy';
 import type { Faction } from '@/schema/faction';
+import type { ModSet } from '@/schema/modSet';
 import type { Module } from '@/schema/module';
 import type { ScalingRule } from '@/schema/scaling';
 import type { Stance } from '@/schema/stance';
@@ -25,4 +26,5 @@ export type Library = Reference & {
   readonly modules: ReadonlyMap<string, Module>;
   readonly enemies: ReadonlyMap<string, Enemy>;
   readonly stances: ReadonlyMap<string, Stance>;
+  readonly sets: ReadonlyMap<string, ModSet>;
 };

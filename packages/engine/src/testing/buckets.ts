@@ -33,6 +33,7 @@ export const buckets = libraryFile(
   stat('crit.damage', { scope: { direct: 1, proc: 1, aoe: 1 } }),
   stat('crit.damageFlat', { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
   stat('crit.damageFinal', { scope: { direct: 1, aoe: 1 }, op: 'MULTIPLY' }),
+  { ...bucket, id: 'crit.enhance', scope: { direct: 1, aoe: 1 }, op: 'ADD', stage: 'crit' },
   stat('status.chance', { scope: { direct: 1 } }),
   stat('status.chanceCombo', { scope: { direct: 1, aoe: 1 } }),
   { ...bucket, id: 'status.damage', scope: { proc: 1 }, stage: 'proc' },

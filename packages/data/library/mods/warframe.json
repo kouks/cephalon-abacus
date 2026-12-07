@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Set_Mods",
+  "items": [
+    {
+      "id": "vigilante-pursuit",
+      "name": "Vigilante Pursuit",
+      "source": "https://wiki.warframe.com/w/Vigilante_Pursuit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["warframe"]
+      },
+      "set": "vigilante",
+      "effects": []
+    },
+    {
+      "id": "vigilante-vigor",
+      "name": "Vigilante Vigor",
+      "source": "https://wiki.warframe.com/w/Vigilante_Vigor",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["warframe"]
+      },
+      "set": "vigilante",
+      "effects": []
+    },
+    {
+      "id": "gladiator-aegis",
+      "name": "Gladiator Aegis",
+      "source": "https://wiki.warframe.com/w/Gladiator_Aegis",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["warframe"]
+      },
+      "set": "gladiator",
+      "effects": []
+    },
+    {
+      "id": "gladiator-finesse",
+      "name": "Gladiator Finesse",
+      "source": "https://wiki.warframe.com/w/Gladiator_Finesse",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["warframe"]
+      },
+      "set": "gladiator",
+      "effects": []
+    },
+    {
+      "id": "gladiator-resolve",
+      "name": "Gladiator Resolve",
+      "source": "https://wiki.warframe.com/w/Gladiator_Resolve",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["warframe"]
+      },
+      "set": "gladiator",
+      "effects": []
+    }
+  ]
+}

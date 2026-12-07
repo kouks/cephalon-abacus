@@ -100,6 +100,72 @@
           }
         }
       ]
+    },
+    {
+      "id": "gladiator-might",
+      "name": "Gladiator Might",
+      "source": "https://wiki.warframe.com/w/Gladiator_Might",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "set": "gladiator",
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gladiator-rush",
+      "name": "Gladiator Rush",
+      "source": "https://wiki.warframe.com/w/Gladiator_Rush",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "set": "gladiator",
+      "effects": [
+        {
+          "bucket": "combo.duration",
+          "op": "ADD",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "gladiator-vice",
+      "name": "Gladiator Vice",
+      "source": "https://wiki.warframe.com/w/Gladiator_Vice",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "set": "gladiator",
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3
+        }
+      ]
     }
   ]
 }

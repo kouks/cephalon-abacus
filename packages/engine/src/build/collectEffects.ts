@@ -6,8 +6,10 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { checkElements } from './composition/checkElements';
 import { findConditionals } from './conditionals';
+import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
+import { setsWorn } from './sets';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Source } from './types';
 import type { Assumptions } from '@/assumptions';
@@ -55,10 +57,18 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
   return { effects: level.effects, warnings: [] };
 };
 
+/** The modules' effects, then their sets' bonuses, × the pieces that count (BIBLE §13). */
+const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
+  ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
+  ...setsWorn(equipped, sets).flatMap(({ set, count }) =>
+    collect(set, set.effects, { share: count, strength: 1 }),
+  ),
+];
+
 /**
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
- * modules and the mission's modifiers, in that order (BIBLE §5, §13), and the extra hits the modules give. It scales
- * them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
+ * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
+ * of (BIBLE §5, §13), and the extra hits the modules give. It scales them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
  * the build's conditionals.
  */
 export const collectEffects = (
@@ -75,7 +85,7 @@ export const collectEffects = (
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
-    ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
+    ...moduleEffectsOf(equipped, library),
   ];
   const free = applyLocks(
     all,
