@@ -78,7 +78,10 @@ export const swingsOf = (setting: Setting, swing: Attack, stance: TimedCombo | u
   const time = comboTime({ loadout: setting.loadout, attack: swing }, stance.duration);
   const seconds = time / stance.swings.length;
   return stance.swings.map(({ hits }, place): Swing => {
-    const landings = hits.map((hit) => ({ attack: stanceAttackOf(swing, hit), stance: hit }));
+    const landings = hits.map((hit) => ({
+      attack: stanceAttackOf(swing, hit, setting.loadout.weapon),
+      stance: hit,
+    }));
     return { landings, place, seconds };
   });
 };

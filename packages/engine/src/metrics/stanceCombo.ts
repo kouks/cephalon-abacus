@@ -51,7 +51,11 @@ export type StanceCombo = {
 type Setting = { readonly loadout: Loadout; readonly fight: Fight; readonly attack: Attack };
 
 const hitOf = ({ loadout, fight, attack }: Setting, hit: StanceHit): StanceHitMetrics => {
-  const metrics = attackMetrics({ ...loadout, stance: hit }, stanceAttackOf(attack, hit), fight);
+  const metrics = attackMetrics(
+    { ...loadout, stance: hit },
+    stanceAttackOf(attack, hit, loadout.weapon),
+    fight,
+  );
   const { multiplier, count } = hit;
   const { perShot: damage, dot } = metrics;
   return { multiplier, count, damage, dot: dot.perShot, trace: tracesOf(metrics), attack: metrics };

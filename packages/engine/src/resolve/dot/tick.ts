@@ -95,7 +95,7 @@ export const targetSide = (
 ): readonly Factor[] => {
   const { met, totals } = context;
   return [
-    ...vulnerabilityFactors([dot.dealsAs], context.target),
+    ...vulnerabilityFactors([dot.dealsAs], context.target, met),
     ...layerFactors([dot.dealsAs], met),
     amplifierFactor(totals, met),
     reductionFactor(totals),

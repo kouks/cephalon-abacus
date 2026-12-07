@@ -4,7 +4,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 
 import { add, mod, SERRATION } from '@/testing/build';
 import { elementMod, physicalMod } from '@/testing/composition';
-import { factorOf, HEAD, hit, makeFaction, makeTarget } from '@/testing/hit';
+import { factorOf, HEAD, hit, LAYER_RULES, makeFaction, makeTarget } from '@/testing/hit';
 import type { FactorName } from '@/trace/hitTrace';
 
 const VITAL_SENSE = mod('vital-sense', [add('crit.damage', 1.2)]);
@@ -91,6 +91,14 @@ describe('a hit’s factors', () => {
     const values = types.map((type) => factorOf(result, 'vulnerability', type).value);
     expect(values).toEqual([1, 0.5, 1.5]);
     expect((result.perType.get('slash') ?? 0) / (hit().perType.get('slash') ?? 1)).toBe(1.5);
+  });
+
+  it('leave Overguard alone, which is neutral to every type but Void (T-16)', () => {
+    const left = { overguard: 1000, shield: 0, health: 1000 };
+    const defence = { layer: 'overguard', armor: 0, rules: LAYER_RULES, left } as const;
+    const result = hit({ target: CHARGER, defence });
+    const types = ['impact', 'puncture', 'slash'] as const;
+    expect(types.map((type) => factorOf(result, 'vulnerability', type).value)).toEqual([1, 1, 1]);
   });
 
   it('know the head: 3x, and twice the crit multiplier', () => {
