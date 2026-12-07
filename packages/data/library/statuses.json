@@ -306,13 +306,13 @@
       "name": "Lifted",
       "source": "https://wiki.warframe.com/w/Lifted",
       "gameVersion": "44.1.4.1",
-      "duration": 1,
+      "duration": 1.5,
       "perComboTier": 1,
       "stacking": {
         "kind": "capped",
         "most": 1
       },
-      "confidence": "W?"
+      "confidence": "C"
     },
     {
       "id": "knockdown",
