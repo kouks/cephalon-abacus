@@ -116,6 +116,8 @@ describe('every seed weapon', () => {
         "amprex: normal beamRamp",
         "penta: ",
         "nagantaka-prime: ",
+        "kohm: normal spoolUp",
+        "kuva-kohm: normal spoolUp",
         "lex: ",
         "kuva-nukor: normal beamRamp",
       ]

@@ -70,6 +70,8 @@ describe('the seed weapons', () => {
         "Penta, Grenade Impact: impact 75 to 75",
         "Penta, Grenade Detonation: blast 350 to 350",
         "Nagantaka Prime, Semi-Auto: impact 1.73 to 0, puncture 15.57 to 16.22, slash 155.7 to 156.78",
+        "Kohm, Fully Spooled: impact 6 to 5.63, puncture 6 to 5.63, slash 18 to 17.81",
+        "Kuva Kohm, Fully Spooled: impact 4 to 3.75, puncture 4 to 3.75, slash 12 to 11.88",
         "Lex, Normal Attack: impact 13 to 12.19, puncture 104 to 105.63, slash 13 to 12.19",
         "Kuva Nukor, Normal Attack: radiation 21 to 21, magnetic 12.6 to 12.6",
       ]
