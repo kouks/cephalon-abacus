@@ -279,10 +279,16 @@ describe('filters', () => {
     expect(filtered(filter, { damageType: 'heat' })).toBe(1);
   });
 
-  it("read an attack's tags from its trigger, shot type, flags and weapon", () => {
+  it("read an attack's tags from its trigger, shot type, flags, and the weapon's slot and tags", () => {
     const library = makeLibrary([], { compatTags: ['BEAM'] });
     const weapon = must(library.weapons.get('test-rifle'), 'no weapon');
     const attack = { ...must(weapon.attacks[0], 'no attack'), flags: ['isAoE'] as const };
-    expect([...attackTagsOf(weapon, attack)]).toEqual(['auto', 'hitscan', 'isAoE', 'BEAM']);
+    expect([...attackTagsOf(weapon, attack)]).toEqual([
+      'auto',
+      'hitscan',
+      'isAoE',
+      'primary',
+      'BEAM',
+    ]);
   });
 });

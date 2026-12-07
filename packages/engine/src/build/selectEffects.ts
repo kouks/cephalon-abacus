@@ -16,9 +16,15 @@ export type Selection = {
   readonly damageType?: DamageType;
 };
 
-/** What `filter.attackTags` can name: the attack's trigger, shot type and flags, and the weapon's tags. */
-export const attackTagsOf = ({ compatTags = [] }: Weapon, attack: Attack): ReadonlySet<string> =>
-  new Set([attack.trigger, attack.shotType, ...(attack.flags ?? []), ...compatTags]);
+/**
+ * What `filter.attackTags` can name: the attack's trigger, shot type and flags, and the weapon's slot
+ * and tags (an Entropic Eximus takes less from primary and secondary weapons alone).
+ */
+export const attackTagsOf = (
+  { slot, compatTags = [] }: Weapon,
+  attack: Attack,
+): ReadonlySet<string> =>
+  new Set([attack.trigger, attack.shotType, ...(attack.flags ?? []), slot, ...compatTags]);
 
 /** The selection for an attack's own stats. */
 export const selectionOf = (weapon: Weapon, attack: Attack): Selection => ({

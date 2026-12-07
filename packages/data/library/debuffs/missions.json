@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Eximus",
+  "items": [
+    {
+      "id": "entropic-eximus",
+      "name": "Entropic Eximus",
+      "source": "https://wiki.warframe.com/w/Eximus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mission",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.damage",
+          "op": "MULTIPLY",
+          "value": -0.9,
+          "filter": { "attackTags": ["primary", "secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "guardian-eximus-ward",
+      "name": "Guardian Eximus's ward",
+      "source": "https://wiki.warframe.com/w/Eximus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mission",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.damage",
+          "op": "MULTIPLY",
+          "value": -0.9
+        }
+      ]
+    },
+    {
+      "id": "bold-venture",
+      "name": "Bold Venture",
+      "source": "https://wiki.warframe.com/w/Deep_Archimedea",
+      "gameVersion": "44.1.4.1",
+      "kind": "mission",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.damage",
+          "op": "MULTIPLY",
+          "value": 0.15
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ export const REFERENCE_FILES = [
 ];
 
 export const WEAPON_FOLDERS = ['weapons'];
-export const MODULE_FOLDERS = ['mods', 'arcanes', 'buffs'];
+export const MODULE_FOLDERS = ['mods', 'arcanes', 'buffs', 'debuffs'];
 export const ENEMY_FOLDERS = ['enemies'];
 export const STANCE_FOLDERS = ['stances'];
 
