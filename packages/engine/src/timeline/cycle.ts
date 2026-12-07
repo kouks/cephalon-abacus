@@ -2,6 +2,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { BuiltAttack } from '@/build/buildAttack';
+import { patchAttack } from '@/hooks/patchAttack';
 import type { AttackRates } from '@/build/stats/attackRates';
 import type { AttackStats } from '@/build/stats/attackStats';
 
@@ -21,6 +22,8 @@ export type Cycle = {
   readonly hidesDelay: boolean;
   /** Spool-up: the share of the fire rate it starts at, and what each shot adds to it. */
   readonly spool?: { readonly startRate: number; readonly perShot: number };
+  /** The share of a shot's rounds each shot since the reload spends, from 0, as its hooks have it. */
+  readonly ammoAt?: (shot: number) => number;
 };
 
 const delayOf = ({ trigger, afterCharge }: Attack, { fireRate }: AttackStats) =>
@@ -41,6 +44,16 @@ const spoolOf = ({ spool }: Attack): Pick<Cycle, 'spool'> =>
     ? {}
     : { spool: { startRate: spool.startRate, perShot: spool.perShot } };
 
+/** A weapon whose hooks patch its attack's rounds a shot (the Kohm, T-89). None for any other. */
+const ammoOf = ({ perkHooks = [] }: Weapon, attack: Attack): Pick<Cycle, 'ammoAt'> =>
+  perkHooks.length === 0 || attack.ammoCost === 0
+    ? {}
+    : {
+        ammoAt: (shot) =>
+          patchAttack(attack, { ids: perkHooks, context: { shot } }).attack.ammoCost /
+          attack.ammoCost,
+      };
+
 type Built = Pick<BuiltAttack, 'attack' | 'stats' | 'rates'>;
 
 export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle => ({
@@ -51,4 +64,5 @@ export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle 
   reload: stats.reloadTime?.value ?? 0,
   hidesDelay: weapon.ammo?.reloadHidesDelay === true,
   ...spoolOf(attack),
+  ...ammoOf(weapon, attack),
 });
