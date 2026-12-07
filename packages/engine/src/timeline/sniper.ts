@@ -2,7 +2,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Loadout } from '@/build/loadout';
 import type { SniperCombo } from '@/build/sniperCombo';
-import { sniperMultiplier } from '@/build/sniperCombo';
+import { hitMultiplier } from '@/build/sniperCombo';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
 
 import type { PelletHit } from './pellet';
@@ -27,7 +27,7 @@ export const sniperSetupOf = (
   if (sniper === undefined) return undefined;
   const built = new Map<number, readonly Strike[]>();
   const strikesAt = (count: number) => {
-    const multiplier = sniperMultiplier(count, sniper.minHits);
+    const multiplier = hitMultiplier({ ...sniper, count });
     const strikes =
       built.get(multiplier) ?? strikesOf({ ...loadout, sniper: { ...sniper, count } });
     built.set(multiplier, strikes);
@@ -46,7 +46,10 @@ const stepsBy = ({ since }: SniperState, at: number, { reset }: SniperCombo) =>
 const countAt = (state: SniperState, at: number, rules: SniperCombo) =>
   Math.max(0, state.count - stepsBy(state, at, rules));
 
-/** What a shot strikes, at the count it fires at. */
+/**
+ * What a shot strikes, at the count it fires at, and its own hit (T-81).
+ * shortcut: a shot's later pellets don't count the earlier ones; fine for Vectis Prime's multishot 1, revisit for multishot snipers.
+ */
 export const sniperStrikes = (
   setup: SniperSetup | undefined,
   state: SniperState | undefined,

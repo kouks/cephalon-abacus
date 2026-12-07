@@ -29,8 +29,8 @@ describe('a sniper rifle’s shot combo in closed form (BIBLE §4)', () => {
     measureBuild(setupOf({ build: { sniperCombo }, ...setup }));
   const none = at(0);
 
-  it('multiplies every hit: Vectis Prime below, at and above its 5 hits', () => {
-    expect([4, 5, 15].map((hits) => at(hits).perShot / none.perShot)).toEqual([
+  it('multiplies every hit, its own counted: Vectis Prime at 3, 4 and 14 before it (T-81)', () => {
+    expect([3, 4, 14].map((hits) => at(hits).perShot / none.perShot)).toEqual([
       1,
       expect.closeTo(1.5, 12),
       expect.closeTo(2, 12),
@@ -60,13 +60,13 @@ describe('a sniper rifle’s shot combo in a fight (BIBLE §4)', () => {
 
   it('adds each hit: 1.5x from the 2nd hit at 2, and 2x from the 6th', () => {
     const fought = shots({ minHits: 2, scenario: { duration: 6.5 } });
-    expect(fought).toEqual([1, 1, 1.5, 1.5, 1.5, 1.5, 2]);
+    expect(fought).toEqual([1, 1.5, 1.5, 1.5, 1.5, 2, 2]);
   });
 
-  it('drops one hit each 2 s without one: from 3 at 2, shots 5 s apart are at 3, 2 and 1', () => {
+  it('drops one hit each 2 s without one: from 2 at 2, shots 5 s apart are at 2, 1 and 0', () => {
     const slow = { ...SHOT, fireRate: 0.2 };
     const fought = simulateBuild({
-      ...setupOf({ minHits: 2, build: { sniperCombo: 3 }, scenario: { duration: 10.5 } }),
+      ...setupOf({ minHits: 2, build: { sniperCombo: 2 }, scenario: { duration: 10.5 } }),
       attacks: [slow],
     }).trace.map(sniperOf);
     expect(fought).toEqual([1.5, 1.5, 1]);
@@ -78,6 +78,6 @@ describe('a sniper rifle’s shot combo in a fight (BIBLE §4)', () => {
       ...missing,
       scenario: { duration: 4.5, aim: { head: 0, body: 1, missBy: 100 } },
     });
-    expect(fought).toEqual([2, 1.5, 1.5, 1.5, 1]);
+    expect(fought).toEqual([2, 2, 1.5, 1.5, 1]);
   });
 });

@@ -1,0 +1,61 @@
+{
+  "id": "T-81",
+  "question": "How does the sniper shot combo build, drop and reach ticks?",
+  "bible": "§4",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Note: Multishot affects combo building. Hitting 3 pellets from 1 shot gives 3 combo. Part 1: 5 and 15 etc. already count towards the next tier. Shot at 4 combo that brought the counter to 5 hit for 2084 yellow. Otherwise numbers match. Part 2: 1.5x hit ticked for 500 so the bonus does apply. Numbers match the left column. Part 3: 2,779 yellow after combo decayed from 16 to 14."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/113. Vectis Prime at rank 30 with Infected Clip at rank 5, aiming at the first zoom level (3.5x), at the body of level 200 Infested Runners about 10 m away. sniperCombo is the counter before the shot; the hit counts itself. The 500 tick is white: a yellow one would be 999.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "the hit that takes the counter from 4 to 5 is 1.5x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [{ "moduleId": "infected-clip" }],
+          "conditionals": { "all": "off", "overrides": [] },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 4
+        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": { "yellow": 2084 },
+        "ticks": [{ "status": "poison", "of": "white", "shown": 500 }]
+      }
+    },
+    {
+      "name": "after the counter decays from 16 to 14, the hit that takes it to 15 is 2x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [{ "moduleId": "infected-clip" }],
+          "conditionals": { "all": "off", "overrides": [] },
+          "elementOrder": [],
+          "aiming": true,
+          "sniperCombo": 14
+        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": { "yellow": 2779 }
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 /** A sniper rifle's shot combo (BIBLE §4): where its counter is, and the weapon's inputs. */
 export type SniperCombo = {
-  /** The hits it is at: the scenario's, while aiming. */
+  /** The hits on the counter before a shot: the scenario's, while aiming. */
   readonly count: number;
   /** Hits before the first multiplier. */
   readonly minHits: number;
@@ -30,6 +30,13 @@ export const sniperComboOf = (
     ? undefined
     : { count: sniperCombo, ...weapon.sniperCombo };
 
+/**
+ * The multiplier of a hit at the counter before it, which counts the hit itself (T-81: Vectis
+ * Prime's hit that took the counter from 4 to 5 was 1.5x).
+ */
+export const hitMultiplier = ({ count, minHits }: SniperCombo): number =>
+  sniperMultiplier(count + 1, minHits);
+
 /** What a built attack carries of it: the multiplier its hits are at. */
 export const sniperOf = (sniper: SniperCombo | undefined): { readonly sniperCombo?: number } =>
-  sniper === undefined ? {} : { sniperCombo: sniperMultiplier(sniper.count, sniper.minHits) };
+  sniper === undefined ? {} : { sniperCombo: hitMultiplier(sniper) };

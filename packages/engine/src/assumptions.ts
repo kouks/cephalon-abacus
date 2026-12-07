@@ -109,7 +109,8 @@ export const ASSUMPTIONS = {
   beamRampInSeeds: { default: true, test: 'T-59', bible: '§9' },
   /**
    * A sniper rifle's procs keep its shot combo multiplier in their seeds, as they do the other final
-   * multipliers. If not, its DoTs are those of a shot at no combo. The wiki doesn't say.
+   * multipliers. If not, its DoTs are those of a shot at no combo. The wiki doesn't say; T-81 saw a
+   * 1.5x Vectis Prime hit's Toxin tick at 500, where 333 is the tick at no combo.
    */
   sniperComboInSeeds: { default: true, test: 'T-81', bible: '§4' },
   /**
