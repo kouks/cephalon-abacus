@@ -86,6 +86,7 @@
             }
           },
           "range": 29,
+          "forcedProcs": [{ "status": "microwave", "count": 1 }],
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
