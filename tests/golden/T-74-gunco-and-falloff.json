@@ -1,0 +1,103 @@
+{
+  "id": "T-74",
+  "question": "Does falloff take Galvanized Savvy's bonus?",
+  "bible": "§5",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Part 1, no stacks: 16 whites, 33 yellow. Part 2, 1 Puncture proc before the shot: 82 whites, 164 yellows."
+    }
+  ],
+  "notes": "Read as a table in https://github.com/kouks/cephalon-abacus/issues/91. Hek at rank 30, Galvanized Savvy at rank 10 alone, no Madurai, on the body of level 200 Infested Runners 24 m away, where the Hek's falloff is at its least, 20%. In part 2 Galvanized Savvy had 2 kill stacks, +80% for the one status type on the Runner, Puncture.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 24,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 16,
+          "yellow": 33
+        }
+      }
+    },
+    {
+      "name": "2 stacks, on a Runner with Puncture",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 24,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 82,
+          "yellow": 164
+        }
+      }
+    }
+  ]
+}

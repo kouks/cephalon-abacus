@@ -127,6 +127,8 @@ export const ASSUMPTIONS = {
   /**
    * Where Condition Overload's bonuses add to the damage mods, their part of the base takes no range
    * falloff (the wiki's Condition Overload (Mechanic) page). If not, falloff takes all of the base.
+   * Confirmed: a Hek at 24 m with Galvanized Savvy's 2 stacks on one status type shows 82, where
+   * falloff on all of it would show 30.
    */
   gunCOSkipsFalloff: { default: true, test: 'T-74', bible: '§5' },
 } as const satisfies Readonly<Record<string, Assumption>>;
