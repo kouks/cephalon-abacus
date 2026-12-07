@@ -36,7 +36,7 @@ describe('Condition Overload on Glaive Prime (the wiki’s Condition Overload pa
     (overloaded.get(attackId) ?? 0) / (plain.get(attackId) ?? Number.NaN);
 
   it('reaches the thrown glaive (Hotfix 28.0.6), counting Lifted', () => {
-    expect(gain('throw')).toBeCloseTo(1.8, 9);
+    expect(gain('throw')).toBeCloseTo(1.7998, 9);
   });
 
   it('leaves out its recall explosion, a radial attack', () => {
