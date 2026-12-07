@@ -19,6 +19,18 @@ describe('statuses.json', () => {
     expect(others).toEqual(['microwave', 'lifted', 'knockdown', 'ragdoll']);
   });
 
+  it.each([
+    [0, 92],
+    [1, 154],
+    [2, 211],
+  ])(
+    'lifts at combo tier %i for the %i frames T-72 timed at 60 fps, to 5 frames',
+    (tier, frames) => {
+      const { duration = 0, perComboTier = 0 } = library.statuses.get('lifted') ?? {};
+      expect(Math.abs(duration + tier * perComboTier - frames / 60)).toBeLessThan(5 / 60);
+    },
+  );
+
   /** Checked against the wiki's status pages for Update 44 (BIBLE §8). */
   it('has the wiki’s stacks and durations', () => {
     const table = [...library.statuses.values()].map((status) => {
@@ -49,7 +61,7 @@ describe('statuses.json', () => {
         "bullet-attractor | 3 s | independent | C",
         "status-vulnerability | 8 s | most 10 | W",
         "microwave | until it dies | independent | C",
-        "lifted | 1 s + 1 s a combo tier | most 1 | W?",
+        "lifted | 1.5 s + 1 s a combo tier | most 1 | C",
         "knockdown | 3 s | most 1 | C",
         "ragdoll | 3 s | most 1 | C",
       ]
