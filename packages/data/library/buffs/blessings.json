@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/True_Master%27s_Font",
+  "items": [
+    {
+      "id": "damage-blessing",
+      "name": "Damage Blessing",
+      "source": "https://wiki.warframe.com/w/True_Master%27s_Font",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.faction.all",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.25
+        }
+      ]
+    }
+  ]
+}

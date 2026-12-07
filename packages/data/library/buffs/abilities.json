@@ -85,6 +85,178 @@
           "scalesWithAbilityStrength": true
         }
       ]
+    },
+    {
+      "id": "roar",
+      "name": "Roar",
+      "source": "https://wiki.warframe.com/w/Roar",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.2, 0.3, 0.5, 1.0]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "exclusiveGroup": "roar",
+      "effects": [
+        {
+          "bucket": "damage.faction.all",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "roar-subsumed",
+      "name": "Roar (subsumed)",
+      "source": "https://wiki.warframe.com/w/Roar",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.06666666666666667, 0.3, 0.5, 1.0]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "exclusiveGroup": "roar",
+      "effects": [
+        {
+          "bucket": "damage.faction.all",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse (Solar)",
+      "source": "https://wiki.warframe.com/w/Eclipse",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.25, 0.5, 0.75, 1.0]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "exclusiveGroup": "eclipse",
+      "effects": [
+        {
+          "bucket": "damage.final.eclipse",
+          "op": "MULTIPLY",
+          "value": {
+            "value": 2.0,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eclipse-subsumed",
+      "name": "Eclipse (Solar, subsumed)",
+      "source": "https://wiki.warframe.com/w/Eclipse",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.06666666666666667, 0.3, 0.5, 1.0]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "exclusiveGroup": "eclipse",
+      "effects": [
+        {
+          "bucket": "damage.final.eclipse",
+          "op": "MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vex-armor",
+      "name": "Vex Armor (Fury at its most)",
+      "source": "https://wiki.warframe.com/w/Vex_Armor",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.7272727272727273, 0.8181818181818182, 0.9090909090909091, 1.0]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 2.75,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "covenant",
+      "name": "Covenant (at its caps)",
+      "source": "https://wiki.warframe.com/w/Covenant",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.5
+        },
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 1.5,
+          "filter": {
+            "bodyPart": "weakPoint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-shield",
+      "name": "Electric Shield",
+      "source": "https://wiki.warframe.com/w/Electric_Shield",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damageFinal",
+          "op": "MULTIPLY",
+          "value": 1.0
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5,
+          "scope": ["direct", "aoe"]
+        }
+      ]
     }
   ]
 }
