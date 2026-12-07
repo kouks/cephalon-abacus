@@ -6,6 +6,7 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
+ * A fight never meets `onDamaged`, `onMeleeKill` or `onWallLatch`: they stay as the scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -16,6 +17,9 @@ const namedTriggerSchema = z.enum([
   'onCrit',
   'onReload',
   'onShieldBreak',
+  'onDamaged',
+  'onMeleeKill',
+  'onWallLatch',
   'whileAiming',
   'incarnonFormActive',
 ]);
@@ -34,6 +38,8 @@ export const conditionSchema = object({
   stacks: object({
     max: positiveInt,
     perTrigger: positiveInt,
+    /** How likely each trigger is to give them: Arcane Rage's 15% of headshots. Absent: always. */
+    chance: z.number().positive().max(1).exactOptional(),
     /**
      * How stacks run out: `one`, each on its own timer; `all`, a new one renews them all and they go
      * together; `stepped`, a new one renews them all and they go one at a time, the timer starting

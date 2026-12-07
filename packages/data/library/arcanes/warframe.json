@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Arcane/data",
+  "items": [
+    {
+      "id": "arcane-rage",
+      "name": "Arcane Rage",
+      "source": "https://wiki.warframe.com/w/Arcane_Rage",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8,
+          "condition": {
+            "trigger": "onHeadshot",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 24,
+              "chance": 0.15
+            }
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-precision",
+      "name": "Arcane Precision",
+      "source": "https://wiki.warframe.com/w/Arcane_Precision",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.0,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 18
+            }
+          },
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-fury",
+      "name": "Arcane Fury",
+      "source": "https://wiki.warframe.com/w/Arcane_Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 18,
+              "chance": 0.6
+            }
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-rise",
+      "name": "Arcane Rise",
+      "source": "https://wiki.warframe.com/w/Arcane_Rise",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onReload",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 24,
+              "chance": 0.6
+            }
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-awakening",
+      "name": "Arcane Awakening",
+      "source": "https://wiki.warframe.com/w/Arcane_Awakening",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onReload",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 24,
+              "chance": 0.6
+            }
+          },
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-primary-charger",
+      "name": "Arcane Primary Charger",
+      "source": "https://wiki.warframe.com/w/Arcane_Primary_Charger",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.0,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 12,
+              "chance": 0.3
+            }
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-avenger",
+      "name": "Arcane Avenger",
+      "source": "https://wiki.warframe.com/w/Arcane_Avenger",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.45,
+          "condition": {
+            "trigger": "onDamaged",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 12,
+              "chance": 0.21
+            }
+          },
+          "filter": {
+            "attackTags": ["primary", "secondary", "melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane-arachne",
+      "name": "Arcane Arachne",
+      "source": "https://wiki.warframe.com/w/Arcane_Arachne",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.final.arachne",
+          "op": "MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onWallLatch",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 30
+            }
+          },
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        }
+      ]
+    }
+  ]
+}
