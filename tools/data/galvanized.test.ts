@@ -55,3 +55,39 @@ describe('the Kuva Nukor’s Microwave (T-76, ABA-116)', () => {
     expect(second?.statusTypes).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('status types Pavel read through Condition Overload and Galvanized Shot (T-72, T-76)', () => {
+  const RUNNER = { id: 'runner', level: 200, steelPath: false, modifiers: [] };
+
+  /** A white hit's total on a level 200 Runner with these statuses on it. */
+  const whiteOn = (build: object, statuses: Readonly<Record<string, number>>) => {
+    const enemy = { ...RUNNER, statuses };
+    const met = scenarioSchema.parse({
+      ...scenario,
+      build: { ...scenario.build, ...build },
+      enemy,
+    });
+    const hit = evaluate(met, library).byAttack[0]?.shots[0]?.shot.hits[0]?.hit;
+    return hit?.tiers.find(({ tier }) => tier === 0)?.total ?? Number.NaN;
+  };
+
+  const gram = { weaponId: 'gram-prime', modules: [{ moduleId: 'condition-overload' }] };
+  const SHOWN = { confusion: 1, disrupt: 1, microwave: 1 };
+
+  it('Gram Prime: 2,683 ÷ 1,491 is Lifted, 5,067 ÷ 1,491 Radiation, Magnetic and Microwave', () => {
+    const none = whiteOn(gram, {});
+    expect(whiteOn(gram, { lifted: 1 }) / none).toBeCloseTo(2683 / 1491, 2);
+    expect(whiteOn(gram, SHOWN) / none).toBeCloseTo(5067 / 1491, 2);
+    expect(whiteOn(gram, { confusion: 1 }) / none).toBeCloseTo(2683 / 1491, 2);
+  });
+
+  it('Kuva Nukor: 155 with Galvanized Shot’s 3 stacks against 34 without, on the same three', () => {
+    const shot = { weaponId: 'kuva-nukor', modules: [{ moduleId: 'galvanized-shot' }] };
+    const at = (all: 'on' | 'off') =>
+      whiteOn({ ...shot, conditionals: { all, overrides: [] } }, SHOWN);
+    const ratio = at('on') / at('off');
+    expect(ratio).toBeCloseTo(1 + 3 * 1.2, 9);
+    expect(ratio).toBeGreaterThan(154.5 / 34.5);
+    expect(ratio).toBeLessThan(155.5 / 33.5);
+  });
+});

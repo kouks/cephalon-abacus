@@ -48,7 +48,7 @@ describe('statuses.json', () => {
         "virus | 6 s | most 10 | W",
         "bullet-attractor | 3 s | independent | C",
         "status-vulnerability | 8 s | most 10 | W",
-        "microwave | until it dies | independent | C",
+        "microwave | 5 s | independent | C",
         "lifted | 1 s + 1 s a combo tier | most 1 | W?",
         "knockdown | 3 s | most 1 | C",
         "ragdoll | 3 s | most 1 | C",
