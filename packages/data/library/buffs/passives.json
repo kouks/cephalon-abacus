@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Excalibur_Umbra",
+  "items": [
+    {
+      "id": "excalibur-umbra-swords",
+      "name": "Excalibur Umbra's passive, with swords",
+      "source": "https://wiki.warframe.com/w/Excalibur_Umbra",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.1
+        }
+      ]
+    }
+  ]
+}

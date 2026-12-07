@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Arcane/data",
+  "items": [
+    {
+      "id": "secondary-merciless",
+      "name": "Secondary Merciless",
+      "source": "https://wiki.warframe.com/w/Secondary_Merciless",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": {
+              "max": 12,
+              "perTrigger": 1,
+              "decay": "stepped",
+              "duration": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary-deadhead",
+      "name": "Secondary Deadhead",
+      "source": "https://wiki.warframe.com/w/Secondary_Deadhead",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": {
+            "trigger": "onWeakPointKill",
+            "target": "self",
+            "stacks": {
+              "max": 3,
+              "perTrigger": 1,
+              "decay": "stepped",
+              "duration": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary-dexterity",
+      "name": "Secondary Dexterity",
+      "source": "https://wiki.warframe.com/w/Secondary_Dexterity",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": {
+              "max": 6,
+              "perTrigger": 1,
+              "decay": "stepped",
+              "duration": 20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cascadia-flare",
+      "name": "Cascadia Flare",
+      "source": "https://wiki.warframe.com/w/Cascadia_Flare",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": "linear"
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.12,
+          "condition": {
+            "trigger": "onStatus:heat",
+            "target": "self",
+            "stacks": {
+              "max": 40,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary-cryogenic",
+      "name": "Secondary Cryogenic",
+      "source": "https://wiki.warframe.com/w/Secondary_Cryogenic",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": {
+        "max": 5,
+        "perRank": [
+          0.3333333333333333, 0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1, 1
+        ]
+      },
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [],
+      "inflicts": [
+        {
+          "onProc": "weakened",
+          "status": "freeze",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

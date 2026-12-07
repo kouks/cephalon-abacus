@@ -235,6 +235,19 @@
       "confidence": "C"
     },
     {
+      "id": "crit.enhance",
+      "name": "Chance to raise a crit's tier",
+      "source": "https://wiki.warframe.com/w/Vigilante_Set",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "crit",
+      "confidence": "W"
+    },
+    {
       "id": "status.chance",
       "name": "Status chance",
       "source": "https://wiki.warframe.com/w/Status_Effect",
@@ -314,6 +327,16 @@
       "id": "fireRate",
       "name": "Fire rate",
       "source": "https://wiki.warframe.com/w/Fire_Rate",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
+      "id": "fireRate.undoubled",
+      "name": "Fire rate that bows don't double",
+      "source": "https://wiki.warframe.com/w/Arcane_Acceleration",
       "gameVersion": "44.1.4.1",
       "op": "STACKING_MULTIPLY",
       "scope": {},

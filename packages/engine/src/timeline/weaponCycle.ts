@@ -15,19 +15,22 @@ type Next = { readonly state: CycleState; readonly next: readonly TimelineEvent[
 
 type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 
+/** What a shot spends of the magazine, in the settled shots it holds: less while a Kohm spools. */
+const costOf = ({ ammoAt }: Cycle, shot: number) => ammoAt?.(shot) ?? 1;
+
 /**
  * The next shot, after its charge. The last of a magazine can be a share of one in expected value,
  * and it takes that share of the time (BIBLE §9).
  */
-const shotFrom = (cycle: Cycle, from: number, left: number): Fire => {
-  const weight = Math.min(left, 1);
+const shotFrom = (cycle: Cycle, from: number, { left, shots }: Omit<CycleState, 'fired'>): Fire => {
+  const weight = Math.min(left / costOf(cycle, shots), 1);
   return { kind: 'fire', at: from + weight * cycle.charge, weight };
 };
 
 /** A full magazine at a time: as many shots as it holds, a chance of one more for a share of one. */
 export const loaded = (cycle: Cycle, at: number, roller: Roller): Next => {
   const left = roller.count(cycle.magazine);
-  return { state: { left, fired: 0, shots: 0 }, next: [shotFrom(cycle, at, left)] };
+  return { state: { left, fired: 0, shots: 0 }, next: [shotFrom(cycle, at, { left, shots: 0 })] };
 };
 
 /**
@@ -38,7 +41,7 @@ const spoolShare = ({ spool }: Cycle, shots: number) =>
   spool === undefined ? 1 : Math.min(spool.startRate + spool.perShot * shots, 1);
 
 const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next => {
-  const left = state.left - weight;
+  const left = state.left - weight * costOf(cycle, state.shots);
   const fired = state.fired + 1;
   const inBurst = fired < cycle.burst.count;
   const delay = cycle.delay / spoolShare(cycle, state.shots + 1);
@@ -50,7 +53,7 @@ const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next 
   }
   return {
     state: { left, fired: inBurst ? fired : 0, shots: state.shots + 1 },
-    next: [shotFrom(cycle, at + wait, left)],
+    next: [shotFrom(cycle, at + wait, { left, shots: state.shots + 1 })],
   };
 };
 

@@ -10,6 +10,7 @@ import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
 import { comboSetupOf } from '@/timeline/combo';
 import { cycleOf } from '@/timeline/cycle';
+import { hookedOf } from '@/timeline/hooked';
 import { stateOf } from '@/timeline/enemyState';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
@@ -40,6 +41,7 @@ type Arming = {
 const armedOf = (loadout: Loadout, { attack, aimed, heavyAt, stance }: Arming): Armed => {
   const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
   const sniper = sniperSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
+  const hooked = hookedOf(loadout, (shot) => strikesOf(loadout, attack, { ...aimed, shot }));
   const rotation = rotationSetupOf(heavyAt, { loadout, swing: attack, aimed });
   const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
   const swinging = stance && stanceSwingsOf(loadout, cycle, { attack, aimed, combo: stance });
@@ -48,6 +50,7 @@ const armedOf = (loadout: Loadout, { attack, aimed, heavyAt, stance }: Arming): 
     strikes: strikesOf(loadout, attack, aimed),
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
+    ...(hooked === undefined ? {} : { hooked }),
     ...(rotation === undefined ? {} : { rotation }),
     ...swinging,
   };

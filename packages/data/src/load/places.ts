@@ -18,6 +18,7 @@ export const WEAPON_FOLDERS = ['weapons'];
 export const MODULE_FOLDERS = ['mods', 'arcanes', 'buffs', 'debuffs'];
 export const ENEMY_FOLDERS = ['enemies'];
 export const STANCE_FOLDERS = ['stances'];
+export const SET_FOLDERS = ['sets'];
 
 const PLACES = [
   ...REFERENCE_FILES,
@@ -25,6 +26,7 @@ const PLACES = [
   ...MODULE_FOLDERS,
   ...ENEMY_FOLDERS,
   ...STANCE_FOLDERS,
+  ...SET_FOLDERS,
 ];
 
 /** A file's folder, or its name when it is at the top. */

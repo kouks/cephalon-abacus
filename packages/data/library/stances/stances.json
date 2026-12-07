@@ -1143,7 +1143,7 @@
         },
         {
           "input": "forward",
-          "name": "Zatōs Creed",
+          "name": "Zat\u014ds Creed",
           "duration": 3.05,
           "swings": [
             {
@@ -1486,6 +1486,263 @@
                     }
                   ],
                   "kind": "thrust"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exalted-blade",
+      "name": "Exalted Blade",
+      "source": "https://wiki.warframe.com/w/Exalted_Blade",
+      "gameVersion": "44.1.4.1",
+      "class": "exalted-weapon",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Cutting Poise",
+          "duration": 3.2,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "knockdown",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Lancing Justice",
+          "duration": 1.4,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Equal Laceration",
+          "duration": 2.8,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [
+                    {
+                      "status": "ragdoll",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Virtuous Slash",
+          "duration": 2.4,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1
+                },
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "kind": "ranged"
                 }
               ]
             }

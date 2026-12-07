@@ -5,12 +5,16 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { checkElements } from './composition/checkElements';
+import { collectInflicts } from './inflicts';
 import { findConditionals } from './conditionals';
+import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
+import { setsWorn } from './sets';
 import { collectSpawns } from './spawns';
-import type { Collected, CollectedEffect, Source } from './types';
+import type { Collected, CollectedEffect, Source, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
+import { unknownHooks } from '@/hooks/patchAttack';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 /** A module's rank, and its caster's ability strength, which doesn't change in a fight (BIBLE §13). */
@@ -55,11 +59,35 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
   return { effects: level.effects, warnings: [] };
 };
 
+/** The modules' effects, then their sets' bonuses, × the pieces that count (BIBLE §13). */
+const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
+  ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
+  ...setsWorn(equipped, sets).flatMap(({ set, count }) =>
+    collect(set, set.effects, { share: count, strength: 1 }),
+  ),
+];
+
+type Checked = {
+  readonly weapon: Weapon;
+  readonly equipped: readonly Equipped[];
+  readonly effects: Collected['effects'];
+};
+
+/** What the build can't do as written: elements that won't combine, and hooks nobody wrote. */
+const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Checked) => [
+  ...checkElements(build, weapon, effects),
+  ...unknownHooks([
+    ...(weapon.perkHooks ?? []),
+    ...equipped.flatMap(({ module }) => module.hooks ?? []),
+  ]).map((hookId): Warning => ({ code: 'unknownHook', hookId })),
+];
+
 /**
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
- * modules and the mission's modifiers, in that order (BIBLE §5, §13), and the extra hits the modules give. It scales
- * them by rank, leaves out modules that exclude each other and effects on locked buckets, and lists
- * the build's conditionals.
+ * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
+ * of (BIBLE §5, §13), and the extra hits and status stacks the modules give. It scales them by rank,
+ * leaves out modules that exclude each other and effects on locked buckets, and lists the build's
+ * conditionals.
  */
 export const collectEffects = (
   { build, enemy }: Scenario,
@@ -71,11 +99,10 @@ export const collectEffects = (
   const instances = [...build.modules, ...enemy.modifiers];
   const { equipped, warnings } = equip(instances, { modules: library.modules, strength });
   const zoom = zoomOf(build, weapon);
-
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
-    ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
+    ...moduleEffectsOf(equipped, library),
   ];
   const free = applyLocks(
     all,
@@ -90,6 +117,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
+    inflicts: collectInflicts(equipped),
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,
@@ -97,7 +125,7 @@ export const collectEffects = (
       ...spawned.warnings,
       ...free.warnings,
       ...switches.warnings,
-      ...checkElements(build, weapon, free.effects),
+      ...checksOf(build, { weapon, equipped, effects: free.effects }),
     ],
   };
 };

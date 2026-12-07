@@ -2,6 +2,7 @@ import { bucketSchema } from '@/schema/bucket';
 import { damageTypeRuleSchema } from '@/schema/damageTypeRule';
 import { enemySchema } from '@/schema/enemy';
 import { factionSchema } from '@/schema/faction';
+import { modSetSchema } from '@/schema/modSet';
 import { moduleSchema } from '@/schema/module';
 import { scalingRuleSchema } from '@/schema/scaling';
 import { stanceSchema } from '@/schema/stance';
@@ -9,7 +10,12 @@ import { statusSchema } from '@/schema/status';
 import { weaponSchema } from '@/schema/weapon';
 
 import { checkDamageTypes } from './checkDamageTypes';
-import { checkModuleEffects, checkStatusEffects, checkWeaponEffects } from './checkEffects';
+import {
+  checkModuleEffects,
+  checkSetEffects,
+  checkStatusEffects,
+  checkWeaponEffects,
+} from './checkEffects';
 import { checkEnemies } from './checkEnemies';
 import { checkScaling } from './checkScaling';
 import { checkStatuses } from './checkStatuses';
@@ -27,6 +33,7 @@ import {
   MODULE_FOLDERS,
   REFERENCE_FILES,
   SCALING_FILE,
+  SET_FOLDERS,
   STANCE_FOLDERS,
   STATUSES_FILE,
   straysIn,
@@ -50,6 +57,7 @@ const read = (files: readonly LibraryFile[]) => ({
   modules: readItems(moduleSchema, filesAt(files, MODULE_FOLDERS)),
   enemies: readItems(enemySchema, filesAt(files, ENEMY_FOLDERS)),
   stances: readItems(stanceSchema, filesAt(files, STANCE_FOLDERS)),
+  sets: readItems(modSetSchema, filesAt(files, SET_FOLDERS)),
 });
 
 type Read = ReturnType<typeof read>;
@@ -67,6 +75,7 @@ const toLibrary = (found: Read): Library => ({
   modules: byId(found.modules.items),
   enemies: byId(found.enemies.items),
   stances: byId(found.stances.items),
+  sets: byId(found.sets.items),
 });
 
 /** What is wrong with the files one by one. */
@@ -83,6 +92,7 @@ const checkReferences = (found: Read, library: Library): readonly LibraryError[]
   ...checkDamageTypes(found.damageTypes.items),
   ...checkWeaponEffects(found.weapons.items, library),
   ...checkModuleEffects(found.modules.items, library),
+  ...checkSetEffects(found.sets.items, library),
   ...checkStatusEffects(found.statuses.items, library),
   ...checkScaling(found.scaling.items),
   ...checkStatuses(
@@ -91,6 +101,7 @@ const checkReferences = (found: Read, library: Library): readonly LibraryError[]
       weapons: found.weapons.items,
       stances: found.stances.items,
       statuses: found.statuses.items,
+      modules: found.modules.items,
     },
     library,
   ),

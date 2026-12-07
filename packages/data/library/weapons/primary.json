@@ -576,6 +576,102 @@
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
+    },
+    {
+      "id": "kohm",
+      "name": "Kohm",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+      "source": "https://wiki.warframe.com/w/Kohm",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "perkHooks": ["weapon.kohm.spool"],
+      "ammo": {
+        "magazine": 245,
+        "maxAmmo": 960,
+        "reloadStyle": "magazine",
+        "reloadTime": 2
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Fully Spooled",
+          "damage": {
+            "impact": 6,
+            "puncture": 6,
+            "slash": 18
+          },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.11,
+          "critMultiplier": 2.3,
+          "statusChance": 0.0625,
+          "fireRate": 3.67,
+          "ammoCost": 4,
+          "spool": {
+            "shotsToMax": 5,
+            "startRate": 0.2,
+            "perShot": 0.2
+          },
+          "falloff": {
+            "start": 15,
+            "end": 25,
+            "minPct": 0.53333
+          },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-kohm",
+      "name": "Kuva Kohm",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
+      "source": "https://wiki.warframe.com/w/Kuva_Kohm",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 40,
+      "perkHooks": ["weapon.kohm.spool"],
+      "ammo": {
+        "magazine": 209,
+        "maxAmmo": 836,
+        "reloadStyle": "magazine",
+        "reloadTime": 2
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Fully Spooled",
+          "damage": {
+            "impact": 4,
+            "puncture": 4,
+            "slash": 12
+          },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.19,
+          "critMultiplier": 2.3,
+          "statusChance": 0.075,
+          "fireRate": 4.17,
+          "ammoCost": 4,
+          "spool": {
+            "shotsToMax": 5,
+            "startRate": 0.2,
+            "perShot": 0.2
+          },
+          "falloff": {
+            "start": 13,
+            "end": 26,
+            "minPct": 0.1
+          },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
     }
   ]
 }

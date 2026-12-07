@@ -33,6 +33,8 @@ export const bodyPartSchema = z.enum(['head', 'weakPoint']);
 
 const filterSchema = object({
   attackTags: list(z.string().min(1)).exactOptional(),
+  /** Tags it leaves out, of those `attackTags` lets in: Arcane Acceleration's shotguns. */
+  exceptTags: list(z.string().min(1)).exactOptional(),
   damageTypes: list(damageTypeSchema).exactOptional(),
   bodyPart: bodyPartSchema.exactOptional(),
 });

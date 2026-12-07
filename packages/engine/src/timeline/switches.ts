@@ -3,12 +3,23 @@ import type { Trigger } from '@abacus/data/schema/condition';
 
 import type { Stacks } from '@/build/contributions';
 import type { Conditional } from '@/build/types';
+import type { Roller } from '@/resolve/roller';
 
 import type { StatusRule, Statuses } from './statuses';
 import { addStack, NO_STATUSES, stacksAt } from './statuses';
 
-/** Triggers that are what the player does all fight: they stay as the scenario sets them. */
-const HELD: ReadonlySet<Trigger> = new Set(['whileAiming', 'incarnonFormActive']);
+/**
+ * Triggers that are what the player does all fight, or that a fight with one weapon at one enemy
+ * never meets: they stay as the scenario sets them.
+ */
+const HELD: ReadonlySet<Trigger> = new Set([
+  'whileAiming',
+  'incarnonFormActive',
+  'onDamaged',
+  'onMeleeKill',
+  'onWallLatch',
+  'onFinisherKill',
+]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */
 export type Met = ReadonlyMap<Trigger, number>;
@@ -49,7 +60,7 @@ const withStacks = (switches: Statuses, conditional: Earning, { at, amount }: Ga
   const { key, stacking } = conditional;
   const added = addStack(
     switches,
-    { status: key, at, amount, duration: stacking.duration },
+    { status: key, at, amount, duration: stacking.duration ?? Number.POSITIVE_INFINITY },
     ruleOf(conditional),
   );
   return stacking.decay === 'stepped' ? steppedDown(added, key, at) : added;
@@ -78,14 +89,31 @@ export const stacksNow = (
     ]),
   );
 
+/** How many of the times a trigger was met give stacks: each as likely as its chance. */
+const givingOf = (times: number, chance: number | undefined, roller: Roller) =>
+  chance === undefined
+    ? times
+    : (roller
+        .pick(
+          new Map([
+            [true, chance],
+            [false, 1 - chance],
+          ]),
+          times,
+        )
+        .get(true) ?? 0);
+
+type Meeting = { readonly met: Met; readonly at: number; readonly roller: Roller };
+
 /** The switches once triggers were met at a moment: each time, `perTrigger` more stacks. */
 export const earned = (
   conditionals: readonly Conditional[],
   switches: Statuses,
-  { met, at }: { readonly met: Met; readonly at: number },
+  { met, at, roller }: Meeting,
 ): Statuses =>
   conditionals.filter(isEarning).reduce((sofar, each) => {
-    const times = met.get(each.trigger) ?? 0;
-    const amount = times * each.stacking.perTrigger;
+    const { chance, perTrigger } = each.stacking;
+    const times = givingOf(met.get(each.trigger) ?? 0, chance, roller);
+    const amount = times * perTrigger;
     return times > 0 ? withStacks(sofar, each, { at, amount }) : sofar;
   }, switches);

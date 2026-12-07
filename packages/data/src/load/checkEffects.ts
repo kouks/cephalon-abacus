@@ -1,10 +1,11 @@
 import type { Effect } from '@/schema/effect';
+import type { ModSet } from '@/schema/modSet';
 import type { Module } from '@/schema/module';
 import type { Status } from '@/schema/status';
 import type { Weapon } from '@/schema/weapon';
 
 import { findBucket } from './findBucket';
-import type { Reference } from './library';
+import type { Library, Reference } from './library';
 import type { LibraryError } from './libraryError';
 import { errorAt } from './libraryError';
 import type { Located } from './readItems';
@@ -45,8 +46,21 @@ const check = <Item>(
       ),
   );
 
-export const checkModuleEffects = (modules: readonly Located<Module>[], reference: Reference) =>
-  check(modules, inModule, reference);
+/** Every bucket a module names exists, and so does the set it is a piece of. */
+export const checkModuleEffects = (
+  modules: readonly Located<Module>[],
+  reference: Reference & Pick<Library, 'sets'>,
+): readonly LibraryError[] => [
+  ...check(modules, inModule, reference),
+  ...modules
+    .filter(({ item: { set } }) => set !== undefined && !reference.sets.has(set))
+    .map(({ item, file, index }) =>
+      errorAt(file, ['items', index, 'set'], `"${item.set ?? ''}" is not a set (sets/)`),
+    ),
+];
+
+export const checkSetEffects = (sets: readonly Located<ModSet>[], reference: Reference) =>
+  check(sets, ({ effects }) => place(effects, ['effects']), reference);
 
 export const checkWeaponEffects = (weapons: readonly Located<Weapon>[], reference: Reference) =>
   check(weapons, inWeapon, reference);

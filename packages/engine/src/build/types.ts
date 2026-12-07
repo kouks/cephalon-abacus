@@ -7,6 +7,16 @@ import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/ef
 /** Where an effect comes from: a module, or the weapon itself. */
 export type Source = { readonly id: string; readonly name: string };
 
+/** Stacks a hit's procs made a module inflict: a share in expected value. */
+export type Inflicted = {
+  readonly status: string;
+  readonly count: number;
+  readonly source: Source;
+};
+
+/** Stacks a module inflicts for each proc of `onProc` the weapon inflicts, at its rank (BIBLE §13). */
+export type Inflict = Inflicted & { readonly onProc: string };
+
 /** An effect of the build, scaled by rank. Stacks and the other variables still multiply it. */
 export type CollectedEffect = Omit<Effect, 'value'> & {
   readonly source: Source;
@@ -72,6 +82,8 @@ export type Warning =
   | { readonly code: 'unknownStance'; readonly stanceId: string }
   /** A zoom level the weapon doesn't have: the hits are as from the hip (ABA-55). */
   | { readonly code: 'unknownZoom'; readonly zoom: number }
+  /** A hook the weapon or a module names that the registry lacks (BIBLE §14). */
+  | { readonly code: 'unknownHook'; readonly hookId: string }
   | { readonly code: 'otherClassStance'; readonly stanceId: string; readonly stanceClass: string }
   | { readonly code: 'noStanceCombo'; readonly stanceId: string; readonly combo: string }
   | { readonly code: 'untimedCombo'; readonly stanceId: string; readonly combo: string }
@@ -115,6 +127,8 @@ export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
   readonly spawns: readonly CollectedSpawn[];
+  /** Status stacks modules inflict on a weapon's procs (BIBLE §13). */
+  readonly inflicts: readonly Inflict[];
   readonly conditionals: readonly Conditional[];
   readonly warnings: readonly Warning[];
 };

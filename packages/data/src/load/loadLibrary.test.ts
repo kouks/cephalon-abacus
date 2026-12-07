@@ -96,7 +96,7 @@ describe('a bad file', () => {
 
   it('in an unknown folder', () => {
     expect(errorsOf(libraryFile('rifles/a.json', weapon))).toEqual([
-      'rifles/a.json: No schema for this file. Places: damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json, weapons, mods, arcanes, buffs, debuffs, enemies, stances',
+      'rifles/a.json: No schema for this file. Places: damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json, weapons, mods, arcanes, buffs, debuffs, enemies, stances, sets',
     ]);
   });
 });
@@ -277,6 +277,20 @@ describe('a forced proc', () => {
     ]);
     expect(result.ok ? [] : result.errors.map(formatError)).toEqual([
       'weapons/a.json: items[0].attacks[0].forcedProcs[0].status: No status "nowhere" in statuses.json',
+    ]);
+  });
+});
+
+describe('a module that inflicts statuses', () => {
+  it('names statuses in statuses.json, both the proc it is on and what it inflicts', () => {
+    const inflicts = [{ onProc: 'somewhere', status: 'nowhere', count: 3 }];
+    const result = loadLibrary([
+      ...referenceFiles,
+      libraryFile('mods/a.json', { ...module, inflicts }),
+    ]);
+    expect(result.ok ? [] : result.errors.map(formatError)).toEqual([
+      'mods/a.json: items[0].inflicts[0].onProc: No status "somewhere" in statuses.json',
+      'mods/a.json: items[0].inflicts[0].status: No status "nowhere" in statuses.json',
     ]);
   });
 });

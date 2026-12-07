@@ -9,6 +9,7 @@ import {
   nonNegative,
   nonNegativeInt,
   object,
+  positive,
   slugSchema,
 } from './primitives';
 import { compatTagSchema, slotSchema, weaponClassSchema } from './weaponClass';
@@ -51,12 +52,19 @@ export const moduleSchema = object({
   compat: compatSchema,
   /** Modules of one group exclude each other, e.g. Serration and Amalgam Serration. */
   exclusiveGroup: slugSchema.exactOptional(),
-  /** The mod set it counts toward. Set bonuses come with ABA-38. */
+  /** The mod set it is a piece of (sets/). */
   set: slugSchema.exactOptional(),
   effects: list(effectSchema),
   /** Buckets nothing may change while this is equipped. Acuity locks multishot. */
   locks: list(bucketNameSchema).exactOptional(),
   spawns: list(spawnInstanceSchema).exactOptional(),
+  /**
+   * Status stacks it puts on the enemy for each proc of a status the weapon inflicts (BIBLE §13):
+   * Secondary Cryogenic's 3 Cold (freeze) for each Puncture (weakened). Scaled by rank.
+   */
+  inflicts: list(
+    object({ onProc: slugSchema, status: slugSchema, count: positive }),
+  ).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
 }).superRefine(({ effects }, context) => {
   checkSharedStacks(effects, context);

@@ -2,7 +2,8 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Proc } from '@abacus/data/schema/status';
 
-import type { Contribution, Source, Switched } from '@/build/types';
+import type { Contribution, Inflicted, Source, Switched } from '@/build/types';
+import type { Patched } from '@/hooks/patchAttack';
 
 /** The links of the direct-damage chain (BIBLE §3), and of a DoT tick's (§8). A final multiplier has one of its own. */
 export type FactorName =
@@ -59,6 +60,10 @@ export type HitTrace = {
   readonly procs: readonly Proc[];
   /** The DoT procs among them, once for each crit tier the hit can be of. */
   readonly dots: readonly DotTrace[];
+  /** Status stacks modules inflicted on its procs (BIBLE §13). Absent: none. */
+  readonly inflicted?: readonly Inflicted[];
+  /** The hooks that changed its attack, and the fields they changed (BIBLE §14). Absent: none. */
+  readonly hooks?: readonly Patched[];
   /** An extra hit's: the module that made it, from the hit of the same pellet before it (BIBLE §13). */
   readonly extraOf?: Source;
   /** The combo multiplier a melee weapon's hit is at (BIBLE §12). */

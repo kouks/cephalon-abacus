@@ -56,3 +56,24 @@ it('shows Cold as a source of its own', () => {
   );
   expect(sources).toEqual(['freeze 0.1']);
 });
+
+it('raises every crit tier once with the Vigilante set, never a white hit (Pavel, T-87)', () => {
+  const { tiers } = measureCrit({
+    attack: attackWith(1.35, 2),
+    effects: [add('crit.enhance', 0.3, { op: 'ADD' })],
+  });
+  const shares = tiers.map(({ tier, chance }) => [tier, Number(chance.toFixed(6))]);
+  expect(shares).toEqual([
+    [1, 0.455],
+    [2, 0.195 + 0.245],
+    [3, 0.105],
+  ]);
+  const white = measureCrit({
+    attack: attackWith(0.2, 2),
+    effects: [add('crit.enhance', 1, { op: 'ADD' })],
+  });
+  expect(white.tiers.map(({ tier, chance }) => [tier, Number(chance.toFixed(6))])).toEqual([
+    [0, 0.8],
+    [2, 0.2],
+  ]);
+});

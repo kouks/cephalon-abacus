@@ -46,7 +46,11 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
     };
     const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint });
     const before = handled.state.switches ?? NO_STATUSES;
-    const switches = earned(switching.conditionals, before, { met, at: event.at });
+    const switches = earned(switching.conditionals, before, {
+      met,
+      at: event.at,
+      roller: fight.roller,
+    });
     return {
       ...handled,
       state: { ...handled.state, switches },

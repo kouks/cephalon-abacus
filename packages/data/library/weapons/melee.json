@@ -840,13 +840,33 @@
         "comboDuration": 5,
         "followThrough": 1,
         "stanceClass": "exalted-weapon",
-        "slam": "slam"
+        "slam": "slam",
+        "ranged": "wave"
       },
       "scalesWithAbilityStrength": true,
       "attacks": [
         {
           "id": "normal",
           "name": "Normal Attack",
+          "damage": {
+            "impact": 37.5,
+            "puncture": 37.5,
+            "slash": 175
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"],
+          "linkedAttacks": ["wave"]
+        },
+        {
+          "id": "wave",
+          "name": "Energy Wave",
           "damage": {
             "impact": 37.5,
             "puncture": 37.5,
@@ -862,7 +882,13 @@
           "statusChance": 0.15,
           "fireRate": 0.833,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit"],
+          "falloff": {
+            "start": 0,
+            "end": 75,
+            "minPct": 0
+          },
+          "stanceWithin": 5.5
         },
         {
           "id": "heavy",
@@ -895,6 +921,26 @@
             "slash": 375.2
           },
           "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"],
+          "linkedAttacks": ["slide-wave"]
+        },
+        {
+          "id": "slide-wave",
+          "name": "Slide Energy Wave",
+          "damage": {
+            "impact": 80.4,
+            "puncture": 80.4,
+            "slash": 375.2
+          },
+          "trigger": "semi",
           "shotType": "projectile",
           "range": 40,
           "projectileSpeed": 15,
@@ -904,8 +950,12 @@
           "statusChance": 0.15,
           "fireRate": 0.833,
           "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit"],
+          "falloff": {
+            "start": 0,
+            "end": 75,
+            "minPct": 0
+          }
         },
         {
           "id": "slam",

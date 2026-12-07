@@ -30,14 +30,19 @@ export type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Targ
  * What one shot of a firing mode strikes, as `evaluate` has it (BIBLE §9): the shot, then what it
  * sets off, each built for every part it hits, at the shot's range and where it lands.
  */
-export const strikesOf = (loadout: Loadout, attack: Attack, aimed: Aimed): readonly Strike[] => {
+export const strikesOf = (
+  loadout: Loadout,
+  attack: Attack,
+  aimed: Aimed & { readonly shot?: number },
+): readonly Strike[] => {
   const reach = buildAttack(loadout, attack).stats.range;
-  const { distance, aim } = aimed;
+  const { distance, aim, shot } = aimed;
+  const at = shot === undefined ? {} : { shot };
   return withLinked(attack, loadout.weapon).map((fired) => ({
-    built: buildAttack(loadout, fired),
+    built: buildAttack(loadout, fired, at),
     parts: partsHit(fired, aimed).map((struck) => ({
       ...struck,
-      built: buildAttack(loadout, fired, { bodyParts: struck.part.bodyParts }),
+      built: buildAttack(loadout, fired, { ...at, bodyParts: struck.part.bodyParts }),
     })),
     distance,
     reach,

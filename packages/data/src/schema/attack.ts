@@ -87,6 +87,8 @@ const optionalShape = {
   /** The combo points each hit adds, 1 if absent: its multiplier in a stance table (T-64). */
   comboPoints: positive.exactOptional(),
   range: positive.exactOptional(),
+  /** Metres within which a stance's ranged hit of it is × the hit's multiplier, and × 1 beyond (T-86). */
+  stanceWithin: positive.exactOptional(),
   projectileSpeed: positive.exactOptional(),
   forcedProcs: list(forcedProcSchema).exactOptional(),
   /** Attacks of the same weapon that this one sets off, by id. */

@@ -1,0 +1,105 @@
+{
+  "id": "T-82",
+  "question": "Does Ability Strength raise an exalted weapon's damage?",
+  "bible": "§13",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "Part | Ability Strength | Swings: number and colour | Notes. 1 | 100% | 1094 white + 1109 white | up close so that waves don't fall off 1094 is probably the wave and fluctuates a bit. 2 | 199% (full blind rage) | 2174 white + 2204 white | up close so that waves don't fall off 2174 is probably the wave and fluctuates a bit"
+    },
+    {
+      "on": "2026-12-07",
+      "words": "the numbers fluctuate a bit because even close-up the waves get some falloff. So this is not rounding but just falloff. If the calculated no falloff number is close I'd consider it closed."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/115. Excalibur Umbra with Exalted Blade at max rank, Exalted Umbra Blade unmodded, the Exalted Blade stance's first swing, at the body of a level 200 Infested Runner up close. Part 2 has Blind Rage at max rank, 199% strength. Strength scales the damage, 1.987x on both the blade and the wave. The blade at 199% is 2,206.1 by plain × 1.99, 2 above the 2,204 read; Pavel reads the gap as the fluctuation the numbers show up close, and considers the test closed, so the tolerance here is 2.5. A base rounded down to a whole number first (250 × 1.99 = 497.5, down to 497) would give 2,203.6, which a blade hit at 155% (1,718 or 1,716) could tell apart. The waves are left out until T-86 settles their falloff.",
+  "tolerance": {
+    "hits": 2.5
+  },
+  "cases": [
+    {
+      "name": "at 100% strength",
+      "scenario": {
+        "build": {
+          "weaponId": "exalted-umbra-blade",
+          "modules": [
+            {
+              "moduleId": "excalibur-umbra-swords"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "exalted-blade",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1109
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "at 199% strength, Blind Rage at max rank",
+      "scenario": {
+        "build": {
+          "weaponId": "exalted-umbra-blade",
+          "modules": [
+            {
+              "moduleId": "excalibur-umbra-swords"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "exalted-blade",
+            "combo": "neutral"
+          },
+          "abilityStrength": 1.99
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2204
+        },
+        "swing": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Set_Mods",
+  "items": [
+    {
+      "id": "vigilante",
+      "name": "Vigilante Set",
+      "source": "https://wiki.warframe.com/w/Vigilante_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 6,
+      "effects": [
+        {
+          "bucket": "crit.enhance",
+          "op": "ADD",
+          "value": 0.05,
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gladiator",
+      "name": "Gladiator Set",
+      "source": "https://wiki.warframe.com/w/Gladiator_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 6,
+      "effects": [
+        {
+          "bucket": "crit.chanceCombo",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.1,
+            "times": ["comboTier"]
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    }
+  ]
+}

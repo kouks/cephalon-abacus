@@ -8,18 +8,29 @@ import type { Contribution, Source } from './types';
 
 const PHYSICAL = ['impact', 'puncture', 'slash'] as const;
 
-/** The attack a hit is: the weapon's slam attack for a slam, or the firing mode's. */
+/** The attack a hit is: the weapon's slam or ranged attack for a slam or a wave, or the firing mode's. */
 const baseOf = (attack: Attack, hit: StanceHit, weapon: Weapon) => {
-  const slam = hit.kind === 'slam' ? weapon.melee?.slam : undefined;
-  return weapon.attacks.find(({ id }) => id === slam) ?? attack;
+  const key = hit.kind === 'slam' || hit.kind === 'ranged' ? hit.kind : undefined;
+  const id = key === undefined ? undefined : weapon.melee?.[key];
+  return weapon.attacks.find((each) => each.id === id) ?? attack;
 };
 
 /**
- * A stance hit as an attack (BIBLE §12): the firing mode's, or for a slam the weapon's slam attack,
+ * A hit's combo points (the wiki's calcTotalComboGain): its multiplier, rounded, but a slam adds
+ * none (T-16), and a wave its attack's own, 1 (T-64: Exalted Blade's 300% swing and its 300% wave
+ * add 4 together).
+ */
+const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
+  if (base === attack) return Math.round(hit.multiplier);
+  return hit.kind === 'ranged' ? (base.comboPoints ?? 1) : 0;
+};
+
+/**
+ * A stance hit as an attack (BIBLE §12): the firing mode's, for a slam the weapon's slam attack,
  * "the area-of-effect component of the melee slam attack" (the wiki's Module:Stances/data), which
- * T-16 read at 600 Impact or less with falloff. It lands as many times as the stance says, with the
- * attack's forced procs and its own, and each time adds its multiplier, rounded, in combo points
- * (the wiki's calcTotalComboGain), but a slam adds none (T-16).
+ * T-16 read at 600 Impact or less with falloff, and for a ranged hit the weapon's wave. It lands as
+ * many times as the stance says, with the attack's forced procs and its own, and sets off nothing:
+ * what the firing mode sets off, Exalted Blade's wave, is the stance's other hits.
  */
 export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): Attack => {
   const base = baseOf(attack, hit, weapon);
@@ -27,7 +38,8 @@ export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): 
     ...base,
     multishot: base.multishot * hit.count,
     forcedProcs: [...(base.forcedProcs ?? []), ...(hit.forcedProcs ?? [])],
-    comboPoints: base === attack ? Math.round(hit.multiplier) : 0,
+    comboPoints: pointsOf(attack, base, hit),
+    linkedAttacks: [],
   };
 };
 
@@ -47,6 +59,16 @@ export const stanceBonuses = (
     return [{ source, bucket: `damage.ips.${type}`, op: 'MULTIPLY' as const, value: value - 1 }];
   });
 
-/** A stance hit's multiplier (BIBLE §12). */
-export const stanceFactors = (hit: StanceHit | undefined): readonly Factor[] =>
-  hit === undefined ? [] : [{ name: 'stance', value: hit.multiplier, effects: [] }];
+/**
+ * A stance hit's multiplier (BIBLE §12), which a wave keeps only for its first metres: Exalted
+ * Blade's 300% wave read 1,040 at 6 m and 340 at 7 m (T-86), 300% and 100% of the same line.
+ */
+export const stanceFactors = (
+  hit: StanceHit | undefined,
+  { stanceWithin = Number.POSITIVE_INFINITY }: Attack,
+  distance: number,
+): readonly Factor[] => {
+  if (hit === undefined) return [];
+  const value = distance <= stanceWithin ? hit.multiplier : 1;
+  return [{ name: 'stance', value, effects: [] }];
+};
