@@ -9,7 +9,7 @@ import type { Warning } from '@/build/types';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { AttackMetrics, Fight } from './attackMetrics';
-import { comboOf, swingTimes } from './comboOf';
+import { comboOf, isApproximate, swingTimes } from './comboOf';
 import { attackMetrics, tracesOf } from './attackMetrics';
 
 type Asked = NonNullable<Scenario['build']['stance']>;
@@ -80,14 +80,14 @@ const swingsOf = (setting: Setting, { swings }: Combo, times: readonly number[] 
 
 /**
  * Each swing's seconds at the weapon's attack speed (BIBLE §12): its time at attack speed 1 ÷ attack
- * speed, as the wiki's Stance page has a combo's. None where the combo has no time.
+ * speed, as the wiki's Stance page has a combo's. None only where the library times no combo.
  */
 export const swingSeconds = (
   { loadout, attack }: Pick<Setting, 'loadout' | 'attack'>,
   combo: Combo,
 ): readonly number[] | undefined => {
   const speed = buildAttack(loadout, attack).stats.fireRate.value;
-  return swingTimes(combo)?.map((time) => time / speed);
+  return swingTimes(combo, loadout)?.map((time) => time / speed);
 };
 
 const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo => {
@@ -108,13 +108,22 @@ const comboMetrics = (setting: Setting, asked: Asked, combo: Combo): StanceCombo
   };
 };
 
+/** How a combo is timed, if not by the game or the wiki (ABA-122). */
+const timingWarnings = (asked: Asked, combo: Combo, loadout: Loadout): readonly Warning[] => {
+  const where = { stanceId: asked.id, combo: asked.combo };
+  if (swingTimes(combo, loadout) === undefined) return [{ code: 'untimedCombo', ...where }];
+  return isApproximate(combo) ? [{ code: 'approximateComboTime', ...where }] : [];
+};
+
 /** What the closed form leaves out of a combo: its time, if it has none, and StatusMultiplier. */
-const warningsOf = (asked: Asked, combo: Combo, { id }: Attack): readonly Warning[] => [
-  ...(swingTimes(combo) === undefined
-    ? [{ code: 'untimedCombo', stanceId: asked.id, combo: asked.combo } as const]
-    : []),
+const warningsOf = (
+  asked: Asked,
+  combo: Combo,
+  { loadout, attack }: Setting,
+): readonly Warning[] => [
+  ...timingWarnings(asked, combo, loadout),
   ...(combo.swings.some(({ hits }) => hits.some((hit) => hit.statusMultiplier !== undefined))
-    ? [{ code: 'leftOut', attackId: id, what: 'statusMultiplier' } as const]
+    ? [{ code: 'leftOut', attackId: attack.id, what: 'statusMultiplier' } as const]
     : []),
 ];
 
@@ -132,6 +141,6 @@ export const stanceOf = (
   if (combo === undefined) return { warnings };
   return {
     stance: comboMetrics(setting, asked, combo),
-    warnings: warningsOf(asked, combo, setting.attack),
+    warnings: warningsOf(asked, combo, setting),
   };
 };

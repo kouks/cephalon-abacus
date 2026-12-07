@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { add, mod } from '@/testing/build';
+import { add, makeLibrary, mod } from '@/testing/build';
 import { attackOf, measureBuild } from '@/testing/metrics';
 import type { HitTrace } from '@/trace/hitTrace';
 
@@ -95,9 +95,14 @@ describe('a stance’s combo (BIBLE §12)', () => {
   });
 
   it('shares the wiki’s time evenly where the game hasn’t timed each swing', () => {
+    const library = makeLibrary([], { melee: MELEE });
+    const timing = { library, weapon: must([...library.weapons.values()][0], 'The weapon') };
     const swings = [{ hits: [{ multiplier: 1, count: 1 }] }, { hits: [] }];
-    expect(swingTimes({ input: 'neutral', duration: 3, swings })).toEqual([1.5, 1.5]);
-    expect(swingTimes({ input: 'neutral', swings })).toBeUndefined();
+    expect(swingTimes({ input: 'neutral', duration: 3, swings }, timing)).toEqual([1.5, 1.5]);
+    /** Without it, the class's typical swing: the median of neutral's 3 s ÷ 2 and forward's 1 s ÷ 1. */
+    expect(swingTimes({ input: 'neutral', swings }, timing)).toEqual([1.25, 1.25]);
+    const untimed = { ...timing, library: { ...library, stances: new Map() } };
+    expect(swingTimes({ input: 'neutral', swings }, untimed)).toBeUndefined();
   });
 
   it('is the headline: a swing on average, and the combo’s DPS', () => {
@@ -154,17 +159,19 @@ describe('a stance’s combo that doesn’t work as written', () => {
     },
   );
 
-  it('warns of a combo with no time, and gives its hits without a DPS', () => {
-    const { warnings, perShot, stance, trace } = measureOf({
+  it('times a combo the wiki doesn’t by its class’s typical swing, and says so (ABA-122)', () => {
+    const { warnings, perShot, stance } = measureOf({
       stance: { id: 'test-stance', combo: 'block' },
     });
-    expect(warnings).toContainEqual(expect.objectContaining({ code: 'untimedCombo' }));
-    expect([perShot, stance?.perCombo, stance?.dps, trace.length]).toEqual([
+    expect(warnings).toContainEqual(expect.objectContaining({ code: 'approximateComboTime' }));
+    expect([perShot, stance?.time, stance?.dps]).toEqual([
       plain.perShot,
-      plain.perShot,
-      undefined,
-      1,
+      1.25,
+      expect.closeTo(plain.perShot / 1.25, 9),
     ]);
+    expect(neutral.warnings).not.toContainEqual(
+      expect.objectContaining({ code: 'approximateComboTime' }),
+    );
   });
 
   it('leaves out the wiki’s StatusMultiplier, and says so', () => {

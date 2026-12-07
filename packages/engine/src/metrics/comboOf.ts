@@ -9,14 +9,51 @@ type Combo = Stance['combos'][number];
 /** A timed combo: each swing's seconds at attack speed 1 (BIBLE §12). */
 export type TimedCombo = Combo & { readonly times: readonly number[] };
 
-/**
- * Each swing's seconds at attack speed 1: its own, where the game has timed every swing (T-16), or
- * an even share of the wiki's time. None where the wiki has no time.
- */
-export const swingTimes = ({ swings, duration }: Combo): readonly number[] | undefined => {
+/** What a combo's time comes from: the library's stances of the weapon's class. */
+type Timing = Pick<Loadout, 'library' | 'weapon'>;
+
+/** The game's times of every swing, where it has timed them all (T-16). */
+const ownTimes = ({ swings }: Combo) => {
   const own = swings.map(({ seconds }) => seconds);
-  if (own.every((seconds) => seconds !== undefined)) return own;
-  return duration === undefined ? undefined : swings.map(() => duration / swings.length);
+  return own.every((seconds) => seconds !== undefined) ? own : undefined;
+};
+
+const median = (values: readonly number[]) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = (sorted.length - 1) / 2;
+  const [low, high] = [sorted[Math.floor(middle)], sorted[Math.ceil(middle)]];
+  return low === undefined || high === undefined ? undefined : (low + high) / 2;
+};
+
+/** Each timed combo's seconds a swing at attack speed 1: its time ÷ its swings. */
+const perSwing = (stances: readonly Stance[]) =>
+  stances.flatMap(({ combos }) =>
+    combos.flatMap((combo) => {
+      const time = ownTimes(combo)?.reduce((sum, each) => sum + each, 0) ?? combo.duration;
+      return time === undefined ? [] : [time / combo.swings.length];
+    }),
+  );
+
+/** A swing's typical seconds at attack speed 1: the median of its class's combos, or every class's. */
+const typicalSwing = ({ library, weapon }: Timing) => {
+  const all = [...library.stances.values()];
+  const own = all.filter((stance) => stance.class === weapon.melee?.stanceClass);
+  return median(perSwing(own)) ?? median(perSwing(all));
+};
+
+/** A combo with no time of the wiki's or the game's, which `swingTimes` times approximately. */
+export const isApproximate = (combo: Combo) =>
+  combo.duration === undefined && ownTimes(combo) === undefined;
+
+/**
+ * Each swing's seconds at attack speed 1 (BIBLE §12, ABA-122): its own, where the game has timed
+ * every swing (T-16); an even share of the wiki's time; or, where the wiki has none, its class's
+ * typical swing. None only where the library has no timed combo at all.
+ */
+export const swingTimes = (combo: Combo, timing: Timing): readonly number[] | undefined => {
+  const { swings, duration } = combo;
+  const each = duration === undefined ? typicalSwing(timing) : duration / swings.length;
+  return ownTimes(combo) ?? (each === undefined ? undefined : swings.map(() => each));
 };
 
 /** The combo the scenario asks for, or why there is none. */
@@ -41,6 +78,6 @@ export const comboOf = (asked: Asked, { library, weapon }: Loadout) => {
  */
 export const timedCombo = (asked: Asked | undefined, loadout: Loadout): TimedCombo | undefined => {
   const combo = asked === undefined ? undefined : comboOf(asked, loadout).combo;
-  const times = combo === undefined ? undefined : swingTimes(combo);
+  const times = combo === undefined ? undefined : swingTimes(combo, loadout);
   return combo === undefined || times === undefined ? undefined : { ...combo, times };
 };
