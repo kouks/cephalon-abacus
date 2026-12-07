@@ -59,6 +59,16 @@ export const stanceBonuses = (
     return [{ source, bucket: `damage.ips.${type}`, op: 'MULTIPLY' as const, value: value - 1 }];
   });
 
-/** A stance hit's multiplier (BIBLE §12). */
-export const stanceFactors = (hit: StanceHit | undefined): readonly Factor[] =>
-  hit === undefined ? [] : [{ name: 'stance', value: hit.multiplier, effects: [] }];
+/**
+ * A stance hit's multiplier (BIBLE §12), which a wave keeps only for its first metres: Exalted
+ * Blade's 300% wave read 1,040 at 6 m and 340 at 7 m (T-86), 300% and 100% of the same line.
+ */
+export const stanceFactors = (
+  hit: StanceHit | undefined,
+  { stanceWithin = Number.POSITIVE_INFINITY }: Attack,
+  distance: number,
+): readonly Factor[] => {
+  if (hit === undefined) return [];
+  const value = distance <= stanceWithin ? hit.multiplier : 1;
+  return [{ name: 'stance', value, effects: [] }];
+};
