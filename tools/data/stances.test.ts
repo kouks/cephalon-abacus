@@ -88,6 +88,13 @@ describe('the seed stances', () => {
           "block Lethal Gust 0.95 s | 100% | 2x 100%, 200%",
           "forward-block Drifting Steel 3.5 s | 100% +knockback, 300% +knockback | 200% slash x1.5 | 200%, 2x 100% | 200% +bleed spin, 400% +knockdown thrust",
         ],
+        [
+          "Exalted Blade: exalted-weapon",
+          "neutral Cutting Poise 3.2 s | 300%, 300% ranged | 300%, 100% ranged | 200%, 100% ranged | 100%, 100% ranged | 300% +knockdown, 300% ranged",
+          "forward Lancing Justice 1.4 s | 100%, 100% ranged | 100%, 100% ranged | 100%, 100% ranged | 100%, 100% ranged",
+          "block Equal Laceration 2.8 s | 300%, 300% ranged | 200%, 200% ranged | 300% +ragdoll, 300% ranged",
+          "forward-block Virtuous Slash 2.4 s | 200%, 200% ranged | 100%, 100% ranged | 100%, 100% ranged | 200%, 200% ranged",
+        ],
       ]
     `);
   });

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Attack } from '@abacus/data/schema/attack';
 import { attackSchema } from '@abacus/data/schema/attack';
 import { weaponSchema } from '@abacus/data/schema/weapon';
+import { must } from '@abacus/data/assert';
 import { attack, weapon } from '@abacus/data/testing/fixtures';
 
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
@@ -19,14 +20,17 @@ const knocks: Attack = attackSchema.parse({
 /** An area slam of 600 Impact that forces Knockback. */
 const SLAM = { ...attack, id: 'slam', damage: { impact: 600 }, shotType: 'aoe', comboPoints: 2 };
 const MELEE = { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' };
+/** An energy wave, as Exalted Blade's. */
+const WAVE = { ...attack, id: 'wave', damage: { slash: 250 } };
 const blade = weaponSchema.parse({
   ...weapon,
   slot: 'melee',
   class: ['heavy-blade'],
-  melee: { ...MELEE, slam: 'slam' },
+  melee: { ...MELEE, slam: 'slam', ranged: 'wave' },
   attacks: [
-    attack,
+    { ...attack, linkedAttacks: ['wave'] },
     { ...SLAM, aoe: { radius: 8, centerPct: 1, edgePct: 0.5, losRequired: false } },
+    WAVE,
   ],
 });
 
@@ -53,6 +57,17 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
     expect([id, damage, comboPoints]).toEqual(['slam', { impact: 600 }, 0]);
     const unnamed = weaponSchema.parse({ ...blade, melee: MELEE });
     expect(stanceAttackOf(knocks, hit, unnamed).id).toBe('normal');
+  });
+
+  it('is the weapon’s wave for a ranged hit, which adds its own point (T-64)', () => {
+    const hit = { multiplier: 3, count: 1, kind: 'ranged' as const };
+    const { id, comboPoints } = stanceAttackOf(knocks, hit, blade);
+    expect([id, comboPoints]).toEqual(['wave', 1]);
+  });
+
+  it('sets off nothing: the wave the firing mode sets off is the stance’s other hits', () => {
+    const swing = must(blade.attacks[0], 'The normal attack');
+    expect(stanceAttackOf(swing, { multiplier: 3, count: 1 }, blade).linkedAttacks).toEqual([]);
   });
 });
 
