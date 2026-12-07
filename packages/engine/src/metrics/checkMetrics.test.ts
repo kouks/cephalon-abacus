@@ -28,7 +28,7 @@ describe('the metrics say that they leave out', () => {
       zoomLevels: [{ zoom: 2, effects: [] }],
     };
     const whats = leftOut({}, { weaponChange }).map((warning) => 'what' in warning && warning.what);
-    expect(whats).toEqual(['sniperCombo', 'zoom']);
+    expect(whats).toEqual(['sniperCombo']);
   });
 
   it('that Heat’s procs merge into one instance, which it counts each on its own (ABA-79)', () => {

@@ -1,0 +1,119 @@
+{
+  "id": "T-78",
+  "question": "What does Vectis Prime's zoom add to its headshots?",
+  "bible": "\u00a711",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "From hip: white 1132, yellow 4529. 3.5x: white 1585, yellow 6341. 6x: white 1811, yellow 7247."
+    }
+  ],
+  "notes": "Read as a table in https://github.com/kouks/cephalon-abacus/issues/98. Headshots on a level 200 Infested Runner, about 10 m, 3 s apart so the sniper combo stays at 0. Aiming starts at the first zoom level, 3.5x.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "from the hip",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1132,
+          "yellow": 4529
+        }
+      }
+    },
+    {
+      "name": "aiming, at the first zoom level, 3.5x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1585,
+          "yellow": 6341
+        }
+      }
+    },
+    {
+      "name": "at the second zoom level, 6x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": 6
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1811,
+          "yellow": 7247
+        }
+      }
+    }
+  ]
+}

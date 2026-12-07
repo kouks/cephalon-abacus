@@ -247,12 +247,7 @@ describe('what an effect requires, in a fight (BIBLE §13, T-66)', () => {
     const { trace } = simulateBuild({
       modules: [scope],
       attacks: [attackOf('normal', { fireRate: 2, statusChance: 0 })],
-      build: {
-        conditionals: {
-          all: 'off',
-          overrides: [{ sourceId: 'scope', trigger: 'whileAiming', state }],
-        },
-      },
+      build: { conditionals: { all: 'off', overrides: [] }, aiming: state === 'on' },
       scenario: { duration: 1, aim: { head: 1, body: 0 } },
     });
     const firstTwo = trace.slice(0, 2);

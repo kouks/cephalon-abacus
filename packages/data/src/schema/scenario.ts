@@ -48,6 +48,12 @@ const buildSchema = object({
    * multipliers, and the headline is the combo's. Absent: the firing mode alone.
    */
   stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
+  /**
+   * Aiming down sights, which alone switches `whileAiming` on (BIBLE §13): `true` at the weapon's
+   * default zoom level, or a zoom level by its magnification (6 for 6x). A scoped weapon's level
+   * adds its bonuses (BIBLE §11). Absent or `false`: from the hip.
+   */
+  aiming: z.union([z.boolean(), positive]).exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

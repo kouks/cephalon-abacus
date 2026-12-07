@@ -39,15 +39,10 @@
           ],
           "conditionals": {
             "all": "off",
-            "overrides": [
-              {
-                "sourceId": "galvanized-scope",
-                "trigger": "whileAiming",
-                "state": "on"
-              }
-            ]
+            "overrides": []
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "aiming": true
         },
         "enemy": {
           "id": "runner",
@@ -94,17 +89,13 @@
             "overrides": [
               {
                 "sourceId": "galvanized-scope",
-                "trigger": "whileAiming",
-                "state": "on"
-              },
-              {
-                "sourceId": "galvanized-scope",
                 "trigger": "onWeakPointHit",
                 "state": "on"
               }
             ]
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "aiming": true
         },
         "enemy": {
           "id": "runner",
@@ -151,17 +142,13 @@
             "overrides": [
               {
                 "sourceId": "galvanized-scope",
-                "trigger": "whileAiming",
-                "state": "on"
-              },
-              {
-                "sourceId": "galvanized-scope",
                 "trigger": "onWeakPointHit",
                 "state": "on"
               }
             ]
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "aiming": true
         },
         "enemy": {
           "id": "runner",

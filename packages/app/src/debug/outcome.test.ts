@@ -7,7 +7,7 @@ import { outcomeOf } from './outcome';
 const TEXT = { isJson: true, value: {} } as const;
 
 const result: Result = {
-  apiVersion: 2,
+  apiVersion: 3,
   attackId: 'charged',
   perShot: 1234.5,
   burstDps: 9999.4,

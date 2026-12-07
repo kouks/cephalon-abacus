@@ -29,15 +29,16 @@ const ON = { all: 'on', overrides: [] };
 
 type Options = {
   readonly conditionals?: object;
+  readonly aiming?: boolean;
   readonly selection?: Selection;
   readonly moment?: Moment;
 };
 
 const totals = (modules: readonly { id: string }[], options: Options = {}) => {
-  const { conditionals = OFF, selection = DIRECT, moment } = options;
+  const { conditionals = OFF, aiming = false, selection = DIRECT, moment } = options;
   const library = makeLibrary(modules);
   const ids = modules.map(({ id }) => ({ moduleId: id }));
-  const collected = collectEffects(makeScenario(ids, { conditionals }), library);
+  const collected = collectEffects(makeScenario(ids, { conditionals, aiming }), library);
   return totalBuckets(collected, library, {
     selection,
     ...(moment === undefined ? {} : { moment }),
@@ -130,21 +131,24 @@ describe('an effect that requires something else', () => {
       condition: { trigger: 'onWeakPointHit', requires: ['whileAiming'], target: 'self' },
     }),
   ]);
-  const chance = (...triggers: readonly string[]) => {
+  const chance = (aiming: boolean, ...triggers: readonly string[]) => {
     const overrides = triggers.map((trigger) => ({ sourceId: 'scope', trigger, state: 'on' }));
     const conditionals = { all: 'off', overrides };
-    return value(totals([SCOPE], { conditionals }), 'crit.chance');
+    return value(totals([SCOPE], { conditionals, aiming }), 'crit.chance');
   };
 
-  it('counts only if both hold', () => {
-    expect(chance('onWeakPointHit', 'whileAiming')).toBeCloseTo(2.2, 12);
-    expect(chance('onWeakPointHit')).toBe(1);
-    expect(chance('whileAiming')).toBe(1);
-    expect(chance()).toBe(1);
+  it('counts only if both hold: whileAiming is the build’s aiming (ABA-55)', () => {
+    expect(chance(true, 'onWeakPointHit')).toBeCloseTo(2.2, 12);
+    expect(chance(false, 'onWeakPointHit')).toBe(1);
+    expect(chance(true)).toBe(1);
+    expect(chance(false)).toBe(1);
   });
 
-  it('counts when everything is on', () => {
-    expect(value(totals([SCOPE], { conditionals: ON }), 'crit.chance')).toBeCloseTo(2.2, 12);
+  it('counts when everything is on, aiming', () => {
+    const on = (aiming: boolean) =>
+      value(totals([SCOPE], { conditionals: ON, aiming }), 'crit.chance');
+    expect(on(true)).toBeCloseTo(2.2, 12);
+    expect(on(false)).toBe(1);
   });
 });
 
