@@ -92,10 +92,10 @@ export const ASSUMPTIONS = {
   pulseTakesFirstBonuses: { default: true, test: 'T-13', bible: '§8' },
   /**
    * A hit's procs of one status that ticks alone (Bleed, Toxin) are one stack whose seed is their sum,
-   * with one +1. If not, each ticks with its own. Two bleeds of one hit, read as one number, fit it:
-   * Nikana Prime's 3,325 (T-15) and Glaive Prime's 252 (T-64), where one +1 each gives 3,326 and 253.
+   * with one +1. If not, each ticks with its own. Confirmed: two Bleeds of a white Nikana Prime heavy
+   * attack tick 693, one number, where one +1 each gives 694; so do T-15's 3,325 and T-64's 252.
    */
-  hitProcsTickAsOne: { default: false, test: 'T-77', bible: '§8' },
+  hitProcsTickAsOne: { default: true, test: 'T-77', bible: '§8' },
   /**
    * A strip that ramps, as Heat's does, ramps up again from where it has come back to when a new
    * instance begins while armor is still coming back. If not, from none. The wiki's Heat page doesn't

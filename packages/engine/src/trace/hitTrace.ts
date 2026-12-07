@@ -76,8 +76,8 @@ export type HitTrace = {
 export type DotTrace = {
   readonly status: string;
   /**
-   * How much of a proc it is: a share in expected value. With hitProcsTickAsOne, the one stack all
-   * the hit's procs of a status that ticks alone make (ABA-95).
+   * How much of a proc it is: a share in expected value. With hitProcsTickAsOne, how likely the one
+   * stack all the hit's procs of a status that ticks alone make is of the procs its seed sums (T-77).
    */
   readonly count: number;
   readonly tier: number;

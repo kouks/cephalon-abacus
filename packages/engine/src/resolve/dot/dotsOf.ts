@@ -22,21 +22,31 @@ type Inflicted = {
   readonly target: Target;
 };
 
+/** A stack of a hit's procs of a status: how many procs it is of, and how likely it is. */
+type Stack = { readonly procs: number; readonly share: number };
+
 /**
- * How much of a stack the hit's procs of a status are: each its own, or with hitProcsTickAsOne one for
- * all of a status that ticks alone, as likely as one came up (ABA-95, T-77).
- * shortcut: one is as likely as their count, at most 1, which is exact up to 100% status chance or
- * with a forced proc of the status and too likely above it; work it out from the roll if T-77 says so.
+ * The stacks the hit's procs of a status make: each its own, or with hitProcsTickAsOne one for all
+ * of a status that ticks alone (ABA-95, T-77), of the whole count or one more, as likely as that.
+ * shortcut: the count is a whole number or the one more, which is exact up to 100% status chance or
+ * with forced procs and a chance of one more; work it out from the roll for more.
  */
-const stacksOf = (dot: DotRule, count: number, { hitProcsTickAsOne }: Assumptions) =>
-  hitProcsTickAsOne && dot.ticksTogether !== true && dot.fuse === undefined
-    ? Math.min(count, 1)
-    : count;
+const stacksOf = (dot: DotRule, count: number, { hitProcsTickAsOne }: Assumptions) => {
+  if (!hitProcsTickAsOne || dot.ticksTogether === true || dot.fuse !== undefined)
+    return [{ procs: 1, share: count }];
+  const whole = Math.floor(count);
+  const more = count - whole;
+  const stacks: readonly Stack[] = [
+    { procs: whole, share: 1 - more },
+    { procs: whole + 1, share: more },
+  ];
+  return stacks.filter(({ procs, share }) => procs > 0 && share > 0);
+};
 
 /**
  * Each DoT proc the hit inflicts, once for each crit tier it can be of (BIBLE §8): its seed carries
  * the tier's multiplier, as the game's crit DoTs do (the wiki's Damage/Calculation page), and the
- * seeds of the procs it stands for.
+ * seeds of the procs its stack is of.
  */
 export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTrace[] => {
   const { procs, crit, chain, met, target } = inflicted;
@@ -47,18 +57,19 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
     const dot = built.dots.get(status);
     if (dot === undefined) return [];
     const times = tickTimes(dot, stats.statusDuration.value, assumptions);
-    const stacks = stacksOf(dot, count, assumptions);
-    return crit.tiers.map(({ tier, chance }): DotTrace => {
-      const tierSeed = seed * tierMultiplier(tier, crit.multiplier.value) * (count / stacks);
-      return {
-        status,
-        count: stacks,
-        tier,
-        chance,
-        seed: tierSeed,
-        times,
-        ...tickOf(dot, tierSeed, context),
-      };
-    });
+    return stacksOf(dot, count, assumptions).flatMap(({ procs: many, share }) =>
+      crit.tiers.map(({ tier, chance }): DotTrace => {
+        const tierSeed = seed * tierMultiplier(tier, crit.multiplier.value) * many;
+        return {
+          status,
+          count: share,
+          tier,
+          chance,
+          seed: tierSeed,
+          times,
+          ...tickOf(dot, tierSeed, context),
+        };
+      }),
+    );
   });
 };

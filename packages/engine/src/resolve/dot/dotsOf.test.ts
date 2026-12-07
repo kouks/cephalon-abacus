@@ -32,6 +32,13 @@ describe('a hit’s procs of one status (BIBLE §8, ABA-95)', () => {
     expect(dotsOf({ statusChance: 0.5 }, true)[0]?.count).toBe(0.5);
   });
 
+  it('are a stack of the whole count, or of one more, as likely as each (T-77)', () => {
+    expect(dotsOf({ ...forced('bleed', 1), statusChance: 0.5 }, true)).toEqual([
+      { status: 'bleed', count: 0.5, seed: 40, damage: bleed(40) },
+      { status: 'bleed', count: 0.5, seed: 80, damage: bleed(80) },
+    ]);
+  });
+
   it('leave statuses that tick together on a pulse, which has one +1 already, as they are', () => {
     const zaps = forced('tesla-chain', 2);
     const electric = { damage: { electricity: 40 }, ...zaps };
