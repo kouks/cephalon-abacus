@@ -74,11 +74,11 @@ describe('status types Pavel read through Condition Overload and Galvanized Shot
   const gram = { weaponId: 'gram-prime', modules: [{ moduleId: 'condition-overload' }] };
   const SHOWN = { confusion: 1, disrupt: 1, microwave: 1 };
 
-  it('Gram Prime: 2,683 ÷ 1,491 is Lifted, 5,067 ÷ 1,491 Radiation, Magnetic and Microwave', () => {
+  it('Gram Prime: 2,683 ÷ 1,491 is Lifted or Microwave, 5,067 ÷ 1,491 Radiation, Magnetic and Microwave', () => {
     const none = whiteOn(gram, {});
     expect(whiteOn(gram, { lifted: 1 }) / none).toBeCloseTo(2683 / 1491, 2);
+    expect(whiteOn(gram, { microwave: 1 }) / none).toBeCloseTo(2683 / 1491, 2);
     expect(whiteOn(gram, SHOWN) / none).toBeCloseTo(5067 / 1491, 2);
-    expect(whiteOn(gram, { confusion: 1 }) / none).toBeCloseTo(2683 / 1491, 2);
   });
 
   it('Kuva Nukor: 155 with Galvanized Shot’s 3 stacks against 34 without, on the same three', () => {

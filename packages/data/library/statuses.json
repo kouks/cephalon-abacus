@@ -296,7 +296,6 @@
       "name": "Microwave",
       "source": "https://wiki.warframe.com/w/Microwave",
       "gameVersion": "44.1.4.1",
-      "duration": 5,
       "stacking": {
         "kind": "independent"
       },
