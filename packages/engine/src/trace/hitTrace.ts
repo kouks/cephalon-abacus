@@ -17,6 +17,7 @@ export type FactorName =
   | 'ramp'
   | 'multishot'
   | 'combo'
+  | 'sniperCombo'
   | 'stance'
   | 'landing'
   | 'radialFalloff'

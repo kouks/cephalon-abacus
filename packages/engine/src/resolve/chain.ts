@@ -42,6 +42,10 @@ const critFactor = ({ chance, multiplier, expected }: HitCrit) =>
 const comboFactors = ({ attack, combo }: BuiltAttack) =>
   isHeavy(attack) && combo !== undefined ? [factor('combo', combo)] : [];
 
+/** A sniper rifle's shot combo multiplies every hit while aiming, its explosions too (BIBLE §4). */
+const sniperFactors = ({ sniperCombo }: BuiltAttack) =>
+  sniperCombo === undefined ? [] : [factor('sniperCombo', sniperCombo)];
+
 /** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
 export const chainOf = (
   built: BuiltAttack,
@@ -60,6 +64,7 @@ export const chainOf = (
   factionFactor(built.totals, target),
   ...finalFactors(built.totals),
   ...comboFactors(built),
+  ...sniperFactors(built),
   ...stanceFactors(built.stance),
   critFactor(crit),
   bodyPartFactor(built.totals, part),

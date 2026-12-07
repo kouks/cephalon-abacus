@@ -1,0 +1,35 @@
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+/** A sniper rifle's shot combo (BIBLE §4): where its counter is, and the weapon's inputs. */
+export type SniperCombo = {
+  /** The hits it is at: the scenario's, while aiming. */
+  readonly count: number;
+  /** Hits before the first multiplier. */
+  readonly minHits: number;
+  /** Seconds without a hit before the counter drops by one. */
+  readonly reset: number;
+};
+
+/**
+ * 1.5x from `minHits` hits, and 0.5x more each time they triple (the wiki's Sniper Rifle page):
+ * Vectis Prime's 5 hits are 1.5x, 15 are 2x, 45 are 2.5x. A hair keeps 15 ÷ 5 at a whole power of 3.
+ */
+export const sniperMultiplier = (count: number, minHits: number): number =>
+  count < minHits ? 1 : 1.5 + 0.5 * Math.floor(Math.log(count / minHits) / Math.log(3) + 1e-9);
+
+/**
+ * A sniper rifle's combo, which builds and counts only while aiming (the wiki's Sniper Rifle page);
+ * none for any other weapon, or from the hip.
+ */
+export const sniperComboOf = (
+  { aiming = false, sniperCombo = 0 }: Scenario['build'],
+  weapon: Weapon,
+): SniperCombo | undefined =>
+  weapon.sniperCombo === undefined || aiming === false
+    ? undefined
+    : { count: sniperCombo, ...weapon.sniperCombo };
+
+/** What a built attack carries of it: the multiplier its hits are at. */
+export const sniperOf = (sniper: SniperCombo | undefined): { readonly sniperCombo?: number } =>
+  sniper === undefined ? {} : { sniperCombo: sniperMultiplier(sniper.count, sniper.minHits) };

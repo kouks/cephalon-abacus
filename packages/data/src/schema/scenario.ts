@@ -39,6 +39,11 @@ const buildSchema = object({
    */
   combo: nonNegative.exactOptional(),
   /**
+   * A sniper rifle's shot combo, in hits (BIBLE §4): `evaluate` counts every hit at it while aiming,
+   * and a fight starts from it. Absent: none.
+   */
+  sniperCombo: nonNegative.exactOptional(),
+  /**
    * A melee rotation (BIBLE §12): the firing mode's attacks until the combo multiplier gets to this,
    * then a heavy attack, again and again. Absent: the firing mode alone.
    */

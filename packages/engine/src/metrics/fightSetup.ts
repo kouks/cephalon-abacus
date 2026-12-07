@@ -14,6 +14,7 @@ import { stateOf } from '@/timeline/enemyState';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
 import { rotationSetupOf } from '@/timeline/rotation';
+import { sniperSetupOf } from '@/timeline/sniper';
 import type { Aimed } from '@/timeline/strikes';
 import { stanceSwingsOf } from '@/timeline/stance';
 import { strikesOf } from '@/timeline/strikes';
@@ -38,6 +39,7 @@ type Arming = {
 /** How the firing mode fires and what each shot strikes, with the loadout as it is. */
 const armedOf = (loadout: Loadout, { attack, aimed, heavyAt, stance }: Arming): Armed => {
   const combo = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
+  const sniper = sniperSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
   const rotation = rotationSetupOf(heavyAt, { loadout, swing: attack, aimed });
   const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
   const swinging = stance && stanceSwingsOf(loadout, cycle, { attack, aimed, combo: stance });
@@ -45,6 +47,7 @@ const armedOf = (loadout: Loadout, { attack, aimed, heavyAt, stance }: Arming): 
     cycle,
     strikes: strikesOf(loadout, attack, aimed),
     ...(combo === undefined ? {} : { combo }),
+    ...(sniper === undefined ? {} : { sniper }),
     ...(rotation === undefined ? {} : { rotation }),
     ...swinging,
   };

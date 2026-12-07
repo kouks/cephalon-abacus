@@ -22,13 +22,13 @@ describe('the metrics say that they leave out', () => {
     expect(leftOut(attack)).toEqual([{ code: 'leftOut', attackId: 'normal', what }]);
   });
 
-  it('what a sniper rifle adds', () => {
+  it('nothing of a sniper rifle’s shot combo, which it counts (ABA-54)', () => {
     const weaponChange = {
       sniperCombo: { minHits: 5, reset: 2 },
       zoomLevels: [{ zoom: 2, effects: [] }],
     };
     const whats = leftOut({}, { weaponChange }).map((warning) => 'what' in warning && warning.what);
-    expect(whats).toEqual(['sniperCombo']);
+    expect(whats).toEqual([]);
   });
 
   it('that Heat’s procs merge into one instance, which it counts each on its own (ABA-79)', () => {
