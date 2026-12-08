@@ -1,4 +1,4 @@
-/** What the weapon does that the metrics don't count: `incarnonCharge`, a form's own ammo (ABA-146). */
+/** What the weapon does that the metrics don't count: `incarnonCharge`, the time a form's gauge fills. */
 export type LeftOut =
   | 'beamRamp'
   | 'spoolUp'

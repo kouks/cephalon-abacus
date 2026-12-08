@@ -1,16 +1,36 @@
 import type { TimelineEvent } from './events';
-import type { Context, Fighting, Setup, Switching } from './fighting';
+import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import type { Handler } from './run';
 import { NO_STATUSES } from './statuses';
 import { earned, stacksNow, switchesStart } from './switches';
 import { metAt } from './triggers';
 
-/** The firing mode at the stacks the build's switches are at, at a time (BIBLE §13). */
-export const armedNow = <Given extends Setup>(setup: Given, state: Fighting, at: number): Given => {
-  const { switching } = setup;
-  if (switching === undefined) return setup;
-  const stacks = stacksNow(switching.conditionals, state.switches ?? NO_STATUSES, at);
-  return { ...setup, ...switching.armedAt(stacks) };
+/** The setup firing another mode: none of the one before's combo, sniper combo, swings or hooks. */
+const firing = ({ switching, incarnon, fight, enemy }: Setup, armed: Armed): Setup => ({
+  ...armed,
+  fight,
+  enemy,
+  ...(switching === undefined ? {} : { switching }),
+  ...(incarnon === undefined ? {} : { incarnon }),
+});
+
+/** The stacks the build's switches are at: those they start with where none earn any. */
+const stacksOf = (switching: Switching | undefined, state: Fighting, at: number) =>
+  switching === undefined
+    ? new Map<string, number>()
+    : stacksNow(switching.conditionals, state.switches ?? NO_STATUSES, at);
+
+/**
+ * The firing mode at the stacks the build's switches are at, at a time (BIBLE §13): an Incarnon
+ * gun's form while it is in it (BIBLE §14).
+ */
+export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
+  const { switching, incarnon } = setup;
+  const stacks = stacksOf(switching, state, at);
+  if (state.incarnon?.isForm === true && incarnon !== undefined) {
+    return firing(setup, incarnon.armedAt(stacks));
+  }
+  return switching === undefined ? setup : { ...setup, ...switching.armedAt(stacks) };
 };
 
 const killAt = (at: number): TimelineEvent => ({ kind: 'kill', at });

@@ -36,6 +36,8 @@ export type Fighting = {
   readonly swing?: number;
   /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
   readonly switches?: Statuses;
+  /** An Incarnon gun's gauge, in rounds, and whether it is in its form (BIBLE §14). Absent: none. */
+  readonly incarnon?: { readonly charge: number; readonly isForm: boolean };
   readonly diedAt?: number;
 };
 
@@ -65,6 +67,19 @@ export type Switching = {
   readonly killEvery?: number;
 };
 
+/**
+ * An Incarnon form in a fight (BIBLE §14): what fills its gauge, in rounds, and its firing mode, at
+ * the stacks of the build's switches.
+ */
+export type IncarnonSetup = {
+  readonly charge: {
+    readonly source: 'weakPointHit' | 'directHit';
+    readonly perHit: number;
+    readonly max: number;
+  };
+  readonly armedAt: (stacks: Stacks) => Armed;
+};
+
 /** One firing mode against one enemy: how it fires, what each shot strikes, and the enemy. */
 export type Setup = {
   readonly cycle: Cycle;
@@ -89,12 +104,22 @@ export type Setup = {
   readonly rotation?: RotationSetup;
   /** Conditionals that earn stacks in a fight. Absent: the build has none. */
   readonly switching?: Switching;
+  /** An Incarnon gun's form, which the scenario fires once its gauge is full. Absent: none. */
+  readonly incarnon?: IncarnonSetup;
   readonly fight: Fight;
   readonly enemy: EnemyState;
 };
 
 /** The handlers' own: the setup, and the hits and ticks as they land. */
-export type Context = Setup & { readonly hits: TimedHit[]; readonly ticks: TickTrace[] };
+export type Context = Setup & {
+  readonly hits: TimedHit[];
+  readonly ticks: TickTrace[];
+  /** When an Incarnon gun swapped, and whether to its form. */
+  readonly swaps: Swap[];
+};
+
+/** An Incarnon gun's swap: when it started, and whether to its form or back (BIBLE §14). */
+export type Swap = { readonly at: number; readonly toForm: boolean };
 
 /** The enemy dies at the moment its health is gone. */
 export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>

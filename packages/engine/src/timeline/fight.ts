@@ -3,13 +3,14 @@ import { assertNever } from '@abacus/data/assert';
 import type { TickTrace } from '@/trace/hitTrace';
 
 import type { TimelineEvent } from './events';
-import type { Context, Fighting, Setup, TimedHit } from './fighting';
+import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
 import { deathOf } from './fighting';
 import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
 import { fusesLit } from './fuse';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow, switched, switchingStart } from './onSwitches';
+import { afterShot, onSwap } from './incarnon';
 import { pulsesStarted } from './pulse';
 import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
 import type { Handler } from './run';
@@ -76,8 +77,12 @@ const handlerOf =
   (state, event) => {
     if (isTicking(event)) return onTicking(context, state, event);
     switch (event.kind) {
-      case 'fire':
-        return onFire(context, state, event);
+      case 'fire': {
+        const from = context.hits.length;
+        return afterShot(context, state, { handled: onFire(context, state, event), from });
+      }
+      case 'incarnonSwap':
+        return onSwap(context, state, event.at);
       case 'reloadStart':
       case 'reloadEnd':
         return onCycle(context, state, event);
@@ -94,6 +99,7 @@ const handlerOf =
 export type Fought = {
   readonly hits: readonly TimedHit[];
   readonly ticks: readonly TickTrace[];
+  readonly swaps: readonly Swap[];
   readonly diedAt?: number;
 };
 
@@ -105,6 +111,7 @@ export type Fought = {
 export const fightUntil = (setup: Setup, until: number): Fought => {
   const hits: TimedHit[] = [];
   const ticks: TickTrace[] = [];
+  const swaps: Swap[] = [];
   const combo = setup.combo === undefined ? undefined : comboStart(setup.combo.rules);
   const { cycle, ...turn } = firstTurn(setup, combo);
   const start = loaded(cycle, 0, setup.fight.roller);
@@ -115,7 +122,7 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
     ...turn,
   };
   const switching = switchingStart(setup);
-  const context = { ...setup, hits, ticks };
+  const context = { ...setup, hits, ticks, swaps };
   const end = runUntil(
     {
       state: {
@@ -130,5 +137,5 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
     switched(context, handlerOf(context)),
     until,
   );
-  return { hits, ticks, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };
+  return { hits, ticks, swaps, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };
 };
