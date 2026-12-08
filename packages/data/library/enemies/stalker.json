@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Enemies/data/stalker",
+  "items": [
+    {
+      "id": "angst",
+      "name": "Angst",
+      "source": "https://wiki.warframe.com/w/Angst",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    },
+    {
+      "id": "malice",
+      "name": "Malice",
+      "source": "https://wiki.warframe.com/w/Malice",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    },
+    {
+      "id": "mania",
+      "name": "Mania",
+      "source": "https://wiki.warframe.com/w/Mania",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    },
+    {
+      "id": "misery",
+      "name": "Misery",
+      "source": "https://wiki.warframe.com/w/Misery",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    },
+    {
+      "id": "torment",
+      "name": "Torment",
+      "source": "https://wiki.warframe.com/w/Torment",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    },
+    {
+      "id": "violence",
+      "name": "Violence",
+      "source": "https://wiki.warframe.com/w/Violence",
+      "gameVersion": "44.1.4.1",
+      "faction": "stalker",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 1500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "statusCaps": {
+        "cold": 4
+      },
+      "flags": ["boss", "hasAttenuation"]
+    }
+  ]
+}

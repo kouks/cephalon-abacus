@@ -159,12 +159,12 @@
     },
     {
       "id": "corrupted-shield",
-      "name": "Corrupted and Anarchs shields",
+      "name": "Corrupted, Anarchs and unaffiliated shields",
       "source": "https://wiki.warframe.com/w/Enemy_Level_Scaling",
       "gameVersion": "44.1.4.1",
       "kind": "curve",
       "stat": "shield",
-      "profiles": ["orokin", "anarchs"],
+      "profiles": ["orokin", "anarchs", "unaffiliated"],
       "above": "base",
       "low": {
         "coefficient": 0.02,

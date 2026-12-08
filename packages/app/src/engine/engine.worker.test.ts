@@ -38,13 +38,13 @@ describe('the engine in a Web Worker', () => {
     expect(modsOf('braton')).not.toContain('sinister-reach');
   });
 
-  it('lists the real library’s enemies, which can all be shot at', async () => {
+  it('lists the real library’s enemies, all of which a Braton hurts but Thrax spectral forms', async () => {
     const { targets } = await engine.catalog();
     expect(targets.map(({ id }) => id)).toContain('techrot-obsolyte');
-    expect(targets).toHaveLength(21);
+    expect(targets).toHaveLength(31);
     for (const { id } of targets) {
       const { perShot, enemy } = await evaluated({ ...braton, enemy: { ...braton.enemy, id } });
-      expect(perShot).toBeGreaterThan(0);
+      expect(perShot > 0).toBe(!id.endsWith('-spectral'));
       expect(enemy === undefined).toBe(id === 'neutral-dummy');
     }
   });
