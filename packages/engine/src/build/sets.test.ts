@@ -18,6 +18,7 @@ const SET: ModSet = {
 const piece = (id: string, set?: string): Equipped => ({
   module: { id, ...(set === undefined ? {} : { set }) } as unknown as Module,
   share: 1,
+  rank: 0,
   strength: 1,
 });
 

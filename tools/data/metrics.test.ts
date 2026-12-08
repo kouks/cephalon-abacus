@@ -110,6 +110,7 @@ describe('every seed weapon', () => {
         "soma-prime: normal spoolUp",
         "tigris-prime: ",
         "hek: ",
+        "felarx: incarnon-form incarnonCharge",
         "vectis: ",
         "vectis-prime: ",
         "paris: ",

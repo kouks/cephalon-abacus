@@ -121,6 +121,7 @@ describe('what a tick takes, and what it doesn’t', () => {
       'coefficient',
       'element',
       'faction',
+      'headshot',
       'statusDamage',
       'vulnerability toxin',
       'layer toxin',

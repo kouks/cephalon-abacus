@@ -61,7 +61,13 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
 
 /** The modules' effects, then their sets' bonuses, × the pieces that count (BIBLE §13). */
 const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
-  ...equipped.flatMap((each) => collect(each.module, each.module.effects, each)),
+  ...equipped.flatMap((each) =>
+    collect(
+      each.module,
+      each.module.effects.filter(({ fromRank = 0 }) => each.rank >= fromRank),
+      each,
+    ),
+  ),
   ...setsWorn(equipped, sets).flatMap(({ set, count }) =>
     collect(set, set.effects, { share: count, strength: 1 }),
   ),

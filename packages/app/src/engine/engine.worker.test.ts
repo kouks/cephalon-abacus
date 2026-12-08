@@ -25,7 +25,7 @@ const evaluated = async (input: unknown) => {
 describe('the engine in a Web Worker', () => {
   it('lists the real library’s weapons and the mods that fit them', async () => {
     const { weapons } = await engine.catalog();
-    expect(weapons).toHaveLength(23);
+    expect(weapons).toHaveLength(24);
     const ids = weapons.map(({ id }) => id);
     expect(ids).toContain('gram-prime');
     expect(ids).toContain('exalted-umbra-blade');

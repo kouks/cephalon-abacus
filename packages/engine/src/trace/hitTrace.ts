@@ -36,6 +36,7 @@ export type FactorName =
   | 'onBreak'
   | 'coefficient'
   | 'element'
+  | 'headshot'
   | 'statusDamage';
 
 /** One multiplier of a hit. */

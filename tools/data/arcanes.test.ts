@@ -11,13 +11,18 @@ import { realLibrary as library } from './realAttack.ts';
 
 const arcanes = [...library.modules.values()].filter(({ kind }) => kind === 'arcane');
 
+/** What turns an effect on: its trigger and stacks, or always. */
+const onOf = (condition: Module['effects'][number]['condition']) => {
+  const { trigger = 'always', stacks } = condition ?? {};
+  return stacks === undefined ? trigger : `${trigger} ${JSON.stringify(stacks)}`;
+};
+
 const describeArcane = ({ name, rank, compat, effects, inflicts = [] }: Module) =>
   [
     `${name} r${rank?.max ?? '-'} ${compat.slots.join(' ')}`,
     ...inflicts.map(({ onProc, status, count }) => `inflicts ${count} ${status} on ${onProc}`),
-    ...effects.map(({ bucket, op, value, condition, filter }) => {
-      const { trigger, stacks } = must(condition, `${name} is conditional`);
-      const on = stacks === undefined ? trigger : `${trigger} ${JSON.stringify(stacks)}`;
+    ...effects.map(({ bucket, op, value, condition, filter, fromRank }) => {
+      const on = `${onOf(condition)}${fromRank === undefined ? '' : ` from r${String(fromRank)}`}`;
       const only = filter?.attackTags === undefined ? '' : ` [${filter.attackTags.join(' ')}]`;
       const except =
         filter?.exceptTags === undefined ? '' : ` not [${filter.exceptTags.join(' ')}]`;
@@ -57,12 +62,12 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
         "Melee Duplicate r5 melee",
         "Melee Crescendo r5 melee | combo.initial ADD 6 on onFinisherKill {"max":40,"perTrigger":1,"decay":"all"}",
         "Primary Merciless r5 primary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4}",
-        "Primary Deadhead r5 primary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24}",
+        "Primary Deadhead r5 primary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24} | headshot.damage STACKING_MULTIPLY 0.3 on always from r5",
         "Primary Dexterity r5 primary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
         "Primary Frostbite r5 primary | crit.damage STACKING_MULTIPLY 0.03 on onStatus:cold {"max":40,"perTrigger":1,"decay":"all","duration":12} | multishot STACKING_MULTIPLY 0.0225 on onStatus:cold {"max":40,"perTrigger":1,"decay":"all","duration":12}",
         "Primary Blight r5 primary | crit.damage STACKING_MULTIPLY 0.036 on onStatus:toxin {"max":40,"perTrigger":1,"decay":"all","duration":12} | multishot STACKING_MULTIPLY 0.018 on onStatus:toxin {"max":40,"perTrigger":1,"decay":"all","duration":12}",
         "Secondary Merciless r5 secondary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4}",
-        "Secondary Deadhead r5 secondary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24}",
+        "Secondary Deadhead r5 secondary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24} | headshot.damage STACKING_MULTIPLY 0.3 on always from r5",
         "Secondary Dexterity r5 secondary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
         "Cascadia Flare r5 secondary | damage.base STACKING_MULTIPLY 0.12 on onStatus:heat {"max":40,"perTrigger":1,"decay":"all","duration":10}",
         "Secondary Cryogenic r5 secondary | inflicts 3 freeze on weakened",
