@@ -83,4 +83,33 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     const { notes } = meleeFrom(weaponOf('Tonfa'));
     expect(notes).toEqual(['Attacks: "Spectral Dagger"', 'HeavyAttack.ForcedProcs: "tonfa"']);
   });
+
+  it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
+    const innodem = weaponOf('Dagger')
+      .replace('Name = "Sharp Thing"', 'Name = "Innodem", Traits = { "Zariman", "Incarnon" }')
+      .replace(
+        'Damage = { Heat = 1 }',
+        'Damage = { Radiation = 360 }, ShotType = "Projectile", ShotSpeed = 60, Range = 21',
+      );
+    const { weapon, attacks } = meleeFrom(innodem);
+    expect(attacks.map(({ id }) => id)).not.toContain('spectral-dagger');
+    expect(weapon).toMatchObject({
+      incarnon: {
+        attacks: [
+          { id: 'spectral-dagger', shotType: 'projectile', projectileSpeed: 60, range: 21 },
+        ],
+        charge: { source: 'heavyAtCombo', combo: 5, duration: 90 },
+      },
+    });
+  });
+
+  it('notes a Genesis form with no attacks of its own', () => {
+    const genesis = weaponOf('Dagger').replace(
+      'MaxRank = 30,',
+      'MaxRank = 30, IncarnonDuration = 180,',
+    );
+    const { weapon, notes } = meleeFrom(genesis);
+    expect(weapon).not.toHaveProperty('incarnon');
+    expect(notes).toContain('Incarnon: "a form with no attacks of its own"');
+  });
 });

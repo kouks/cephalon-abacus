@@ -4,8 +4,24 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/techrot",
   "items": [
     {
+      "id": "techrot-miasmite",
+      "name": "Techrot Miasmite",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Infested/InfestedMaggot/InfestedMaggot1999Agent",
+      "source": "https://wiki.warframe.com/w/Techrot_Miasmite",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 20,
+      "baseShield": 5,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
       "id": "techrot-obsolyte",
       "name": "Techrot Obsolyte",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Infested/InfestedAncient/InfestedAncient1999Agent",
       "source": "https://wiki.warframe.com/w/Techrot_Obsolyte",
       "gameVersion": "44.1.4.1",
       "faction": "techrot",
@@ -16,16 +32,8 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        },
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
         {
           "id": "monitors",
           "multiplier": 1.5,
@@ -34,6 +42,122 @@
           "promotes": true
         }
       ]
+    },
+    {
+      "id": "techrot-obsolyte-eximus",
+      "name": "Techrot Obsolyte Eximus",
+      "source": "https://wiki.warframe.com/w/Techrot_Obsolyte",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 200,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        {
+          "id": "monitors",
+          "multiplier": 1.5,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2,
+          "promotes": true
+        }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "techrot-scaart",
+      "name": "Techrot Scaart",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Infested/InfestedJugulus/TechrotBoneBladeAgent",
+      "source": "https://wiki.warframe.com/w/Techrot_Scaart",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "techrot-scaart-eximus",
+      "name": "Techrot Scaart Eximus",
+      "source": "https://wiki.warframe.com/w/Techrot_Scaart",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "techrot-volatile-galliflex",
+      "name": "Techrot Volatile Galliflex",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Infested/InfestedVolatileRunner/InfestedVolatileRunner1999Agent",
+      "source": "https://wiki.warframe.com/w/Techrot_Volatile_Galliflex",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 80,
+      "baseShield": 50,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "propane-tank", "multiplier": 1.5, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "h-09-apex-techrot",
+      "name": "H-09 Apex",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Lasrian/LasrianTank/LasrianTankHardModeInfestedAgent",
+      "source": "https://wiki.warframe.com/w/H-09_Apex",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 30000,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "h-09-efervon-tank-techrot",
+      "name": "H-09 Efervon Tank",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Lasrian/LasrianTank/LasrianTankInfestedAgent",
+      "source": "https://wiki.warframe.com/w/H-09_Efervon_Tank",
+      "gameVersion": "44.1.4.1",
+      "faction": "techrot",
+      "scalingProfile": "techrot",
+      "baseLevel": 1,
+      "baseHealth": 30000,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "chassis", "multiplier": 0.15 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
     }
   ]
 }

@@ -9,7 +9,7 @@ export type Assumption = {
 
 /** Every such rule the engine reads. Each is added by the ticket whose code first needs it. */
 export const ASSUMPTIONS = {
-  /** Fire rate bonuses count double on bows. Confirmed: Paris charges in 0.23 s with +60%. */
+  /** Fire rate bonuses count double on bows and crossbows (T-91). Paris charges in 0.23 s with +60%. */
   bowFireRateDoubled: { default: true, test: 'T-10', bible: '§9' },
   /** A headcrit multiplies the modded crit multiplier, not the base alone. Confirmed. */
   headcritScalesModded: { default: true, test: 'T-4', bible: '§7' },

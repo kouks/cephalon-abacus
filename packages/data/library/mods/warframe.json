@@ -1,86 +1,66 @@
 {
   "schemaVersion": 1,
   "gameVersion": "44.1.4.1",
-  "source": "https://wiki.warframe.com/w/Set_Mods",
+  "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
-    {
-      "id": "vigilante-pursuit",
-      "name": "Vigilante Pursuit",
-      "source": "https://wiki.warframe.com/w/Vigilante_Pursuit",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["warframe"]
-      },
-      "set": "vigilante",
-      "effects": []
-    },
-    {
-      "id": "vigilante-vigor",
-      "name": "Vigilante Vigor",
-      "source": "https://wiki.warframe.com/w/Vigilante_Vigor",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["warframe"]
-      },
-      "set": "vigilante",
-      "effects": []
-    },
     {
       "id": "gladiator-aegis",
       "name": "Gladiator Aegis",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorAegisMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Aegis",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["warframe"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
     },
     {
       "id": "gladiator-finesse",
       "name": "Gladiator Finesse",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorFinesseMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Finesse",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["warframe"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
     },
     {
       "id": "gladiator-resolve",
       "name": "Gladiator Resolve",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorResolveMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Resolve",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["warframe"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["warframe"] },
       "set": "gladiator",
+      "effects": []
+    },
+    {
+      "id": "vigilante-pursuit",
+      "name": "Vigilante Pursuit",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/WarframeVigilantePursuitMod",
+      "source": "https://wiki.warframe.com/w/Vigilante_Pursuit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["warframe"] },
+      "set": "vigilante",
+      "effects": []
+    },
+    {
+      "id": "vigilante-vigor",
+      "name": "Vigilante Vigor",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/WarframeVigilanteVigorMod",
+      "source": "https://wiki.warframe.com/w/Vigilante_Vigor",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["warframe"] },
+      "set": "vigilante",
       "effects": []
     }
   ]

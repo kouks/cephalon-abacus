@@ -51,10 +51,17 @@ export const comboMultiplier = (count: number, most = MOST): number =>
 /** The count a multiplier starts at: 120 for 7x. */
 export const comboCount = (multiplier: number): number => HITS_PER_TIER * (multiplier - 1);
 
-type Equipped = {
+export type Equipped = {
   readonly weapon: Weapon;
   readonly collected: Collected;
   readonly library: Pick<Reference, 'buckets' | 'factions'>;
+};
+
+/** A stat of the weapon's first attack as its modules leave it: a combo's buckets. */
+export const moddedOf = ({ weapon, collected, library }: Equipped) => {
+  const first = must(weapon.attacks[0], 'A weapon has an attack');
+  const totals = totalBuckets(collected, library, { selection: selectionOf(weapon, first) });
+  return (bucket: string, base: number): number => aggregate(totalIn(totals, bucket), base);
 };
 
 /** A melee weapon's combo, with its modules; none for any other weapon. */
@@ -64,9 +71,7 @@ export const comboOf = (
 ): Combo | undefined => {
   const { melee } = weapon;
   if (melee === undefined) return undefined;
-  const first = must(weapon.attacks[0], 'A weapon has an attack');
-  const totals = totalBuckets(collected, library, { selection: selectionOf(weapon, first) });
-  const modded = (bucket: string, base: number) => aggregate(totalIn(totals, bucket), base);
+  const modded = moddedOf({ weapon, collected, library });
   const initial = modded('combo.initial', 0);
   return {
     count: Math.max(build.combo ?? 0, initial),

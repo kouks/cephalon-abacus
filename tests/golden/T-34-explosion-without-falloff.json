@@ -18,68 +18,6 @@
     }
   ],
   "notes": "A level 200 Runner, paused in the Simulacrum, and no numbers were predicted to Pavel. One dart at a time, in the floor. An explosion counts up to the enemy's body, which is taken to be 0.4 m nearer, as in T-33. It agrees with the wiki. That a dart in the body shows 80 twice is not in the engine: the second one is left out here. Zakti is not in the library yet.",
-  "weapons": [
-    {
-      "id": "zakti",
-      "name": "Zakti",
-      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/TnGuandoPistol/TnGuandoPistolGun",
-      "source": "https://wiki.warframe.com/w/Zakti",
-      "gameVersion": "44.1.4.1",
-      "slot": "secondary",
-      "class": ["pistol"],
-      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 3,
-        "maxAmmo": 210,
-        "reloadStyle": "magazine",
-        "reloadTime": 0.8
-      },
-      "attacks": [
-        {
-          "id": "dart-impact",
-          "name": "Dart Impact",
-          "damage": {
-            "impact": 12,
-            "puncture": 18
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.02,
-          "critMultiplier": 1.5,
-          "statusChance": 0.2,
-          "fireRate": 5,
-          "ammoCost": 1,
-          "projectileSpeed": 80,
-          "linkedAttacks": ["gas-cloud"],
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "gas-cloud",
-          "name": "Gas Cloud",
-          "damage": {
-            "gas": 80
-          },
-          "shotType": "aoe",
-          "multishot": 1,
-          "critChance": 0.02,
-          "critMultiplier": 1.5,
-          "statusChance": 0.2,
-          "fireRate": 5,
-          "ammoCost": 0,
-          "trigger": "semi",
-          "aoe": {
-            "radius": 3.5,
-            "centerPct": 1,
-            "edgePct": 1,
-            "losRequired": false
-          },
-          "flags": ["canCrit", "isAoE"]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 0.5
   },

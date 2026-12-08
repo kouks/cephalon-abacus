@@ -6,7 +6,7 @@ import { scenario } from '#data/testing/fixtures.ts';
 import type { Warning } from '#engine/build/types.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
-import { realLibrary as library } from './realAttack.ts';
+import { realLibrary as library, seedWeapons } from './realAttack.ts';
 
 const metricsOf = (weaponId: string, change: object = {}, mods: readonly string[] = []) => {
   const modules = mods.map((moduleId) => ({ moduleId }));
@@ -77,7 +77,7 @@ const describeWarning = (warning: Warning) =>
   warning.code === 'leftOut' ? `${warning.attackId} ${warning.what}` : warning.code;
 
 describe('every seed weapon', () => {
-  it.each([...library.weapons.keys()])('%s has four metrics and a trace', (weaponId) => {
+  it.each(seedWeapons.map(({ id }) => id))('%s has four metrics and a trace', (weaponId) => {
     const metrics = metricsOf(weaponId, { aim: { head: 0.5, body: 0.5 } });
     const { perShot, burstDps, sustainedDps, lifetimeDamage, trace } = metrics;
     for (const value of [perShot, burstDps, sustainedDps, lifetimeDamage]) {
@@ -93,19 +93,14 @@ describe('every seed weapon', () => {
   });
 
   it('says what its numbers leave out', () => {
-    const lines = [...library.weapons.keys()].map((weaponId) => {
-      const { warnings } = metricsOf(weaponId);
-      return `${weaponId}: ${warnings.map(describeWarning).join(', ')}`;
-    });
+    const lines = seedWeapons
+      .map(({ id }) => id)
+      .map((weaponId) => {
+        const { warnings } = metricsOf(weaponId);
+        return `${weaponId}: ${warnings.map(describeWarning).join(', ')}`;
+      });
     expect(lines).toMatchInlineSnapshot(`
       [
-        "gram-prime: ",
-        "nikana-prime: ",
-        "orthos-prime: ",
-        "heat-dagger: normal mergedStacks, heavy mergedStacks, slide mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
-        "innodem: incarnon-projectile incarnonCharge",
-        "glaive-prime: ",
-        "exalted-umbra-blade: ",
         "braton: ",
         "soma-prime: normal spoolUp",
         "tigris-prime: ",
@@ -124,7 +119,14 @@ describe('every seed weapon', () => {
         "kuva-kohm: normal spoolUp",
         "lex: ",
         "kuva-nukor: normal beamRamp",
-        "laetum: incarnon-form incarnonCharge, incarnon-radial incarnonCharge",
+        "laetum: incarnon-form incarnonCharge, auto-radial-attack incarnonCharge",
+        "gram-prime: ",
+        "nikana-prime: ",
+        "orthos-prime: ",
+        "heat-dagger: normal mergedStacks, heavy mergedStacks, slide mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
+        "innodem: dagger-projectile incarnonCharge",
+        "glaive-prime: ",
+        "exalted-umbra-blade: ",
       ]
     `);
   });

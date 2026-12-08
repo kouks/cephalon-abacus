@@ -1,5 +1,5 @@
 import luaparse from 'luaparse';
-import type { Expression, TableConstructorExpression } from 'luaparse';
+import type { Expression, Statement, TableConstructorExpression } from 'luaparse';
 
 /** A Lua value as plain data: a table with no keys is a list, any other an object. */
 export type LuaValue = string | number | boolean | null | readonly LuaValue[] | LuaTable;
@@ -51,11 +51,24 @@ const valueOf = (node: Expression): LuaValue => {
   throw new Error(`An expression the importer can't read: ${node.type}`);
 };
 
-/** What a data module (`return { … }`) returns. */
+/** The tables a module keeps in locals before it returns one (`local modData = { … }`). */
+const localsOf = (body: readonly Statement[]): ReadonlyMap<string, Expression> =>
+  new Map(
+    body.flatMap((statement) =>
+      statement.type === 'LocalStatement'
+        ? statement.variables.flatMap((variable, index) => {
+            const init = statement.init[index];
+            return init === undefined ? [] : [[variable.name, init] as const];
+          })
+        : [],
+    ),
+  );
+
+/** What a data module returns: `return { … }`, or a local it built (`return modData`). */
 export const luaModule = (source: string): LuaValue => {
-  const [statement] = luaparse.parse(source).body;
-  if (statement?.type !== 'ReturnStatement' || statement.arguments[0] === undefined) {
-    throw new Error('A data module returns one table');
-  }
-  return valueOf(statement.arguments[0]);
+  const { body } = luaparse.parse(source);
+  const returned = body.find((statement) => statement.type === 'ReturnStatement')?.arguments[0];
+  const value = returned?.type === 'Identifier' ? localsOf(body).get(returned.name) : returned;
+  if (value === undefined) throw new Error('A data module returns one table');
+  return valueOf(value);
 };

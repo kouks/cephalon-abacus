@@ -1,5 +1,7 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Weapon } from '@abacus/data/schema/weapon';
+
+import type { Equipped } from './combo';
+import { moddedOf } from './combo';
 
 /** A sniper rifle's shot combo (BIBLE §4): where its counter is, and the weapon's inputs. */
 export type SniperCombo = {
@@ -7,7 +9,7 @@ export type SniperCombo = {
   readonly count: number;
   /** Hits before the first multiplier. */
   readonly minHits: number;
-  /** Seconds without a hit before the counter drops by one. */
+  /** Seconds without a hit before the counter drops by one: its combo duration, with mods. */
   readonly reset: number;
 };
 
@@ -20,15 +22,18 @@ export const sniperMultiplier = (count: number, minHits: number): number =>
 
 /**
  * A sniper rifle's combo, which builds and counts only while aiming (the wiki's Sniper Rifle page);
- * none for any other weapon, or from the hip.
+ * none for any other weapon, or from the hip. Combo duration adds to its reset: Harkonar Scope's
+ * +12 s makes 2 s 14 s (the wiki's Harkonar Scope page).
  */
 export const sniperComboOf = (
   { aiming = false, sniperCombo = 0 }: Scenario['build'],
-  weapon: Weapon,
-): SniperCombo | undefined =>
-  weapon.sniperCombo === undefined || aiming === false
-    ? undefined
-    : { count: sniperCombo, ...weapon.sniperCombo };
+  equipped: Equipped,
+): SniperCombo | undefined => {
+  const rules = equipped.weapon.sniperCombo;
+  if (rules === undefined || aiming === false) return undefined;
+  const reset = moddedOf(equipped)('combo.duration', rules.reset);
+  return { count: sniperCombo, minHits: rules.minHits, reset };
+};
 
 /**
  * The multiplier of a shot's hits at the counter before it, which counts every pellet of the shot

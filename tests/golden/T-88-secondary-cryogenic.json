@@ -10,45 +10,6 @@
     }
   ],
   "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/129. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body of a level 100 Heavy Gunner and of a level 200 Infested Runner, Steel Path off. Part 2 has Secondary Cryogenic at rank 5. After the first Puncture the Cold icon showed 3, and yellows rose from 31 to 35 and 314 to 346: the cases put the Puncture and 3 Cold stacks on the enemy, whose +0.2 adds to the crit multiplier, 2.0005 to 2.2005. Aklex Prime is not in the library.",
-  "weapons": [
-    {
-      "id": "aklex-prime",
-      "name": "Aklex Prime",
-      "uniqueName": "/Lotus/Weapons/Tenno/Akimbo/AkLexPrimePistols",
-      "source": "https://wiki.warframe.com/w/Aklex_Prime",
-      "gameVersion": "44.1.4.1",
-      "slot": "secondary",
-      "class": ["dual-pistol"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 16,
-        "maxAmmo": 210,
-        "reloadStyle": "magazine",
-        "reloadTime": 3
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 15,
-            "puncture": 120,
-            "slash": 15
-          },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 2.67,
-          "ammoCost": 1,
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 0.5
   },

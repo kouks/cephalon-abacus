@@ -1,0 +1,146 @@
+{
+  "overrides": [
+    {
+      "module": "primary-acuity",
+      "reason": "The game keeps a rank-0 value that the text rounds: 11 × 31.8% is 349.8%, not 350% (CLAUDE.md, Gotchas).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "weakPoint.damage",
+            "op": "ADD",
+            "value": 3.498
+          },
+          {
+            "bucket": "crit.chanceWeakPoint",
+            "op": "STACKING_MULTIPLY",
+            "value": 3.498
+          }
+        ]
+      }
+    },
+    {
+      "module": "pistol-acuity",
+      "reason": "The game keeps a rank-0 value that the text rounds: 11 × 31.8% is 349.8%, not 350% (CLAUDE.md, Gotchas).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "weakPoint.damage",
+            "op": "ADD",
+            "value": 3.498
+          },
+          {
+            "bucket": "crit.chanceWeakPoint",
+            "op": "STACKING_MULTIPLY",
+            "value": 3.498
+          }
+        ]
+      }
+    },
+    {
+      "module": "condition-overload",
+      "reason": "The game keeps a rank-0 value that the text rounds: 6 × 13.33% is 79.98%, not 80% (T-70: a yellow 21,894 where 80% gives 21,897).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.conditionOverload",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.7998,
+              "times": ["statusType"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "amalgam-serration",
+      "reason": "The game keeps a rank-0 value that the text rounds: 11 × 14.1% is 155.1%, not 155%. Its sprint speed is the Warframe's.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.551
+          }
+        ]
+      }
+    },
+    {
+      "module": "critical-delay",
+      "reason": "The game keeps a rank-0 value that the text rounds: 6 × −3.33% is −19.98%, not −20%.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 2
+          },
+          {
+            "bucket": "fireRate",
+            "op": "STACKING_MULTIPLY",
+            "value": -0.1998
+          }
+        ]
+      }
+    },
+    {
+      "module": "galvanized-scope",
+      "reason": "The game keeps a rank-0 value that the text rounds: 11 × 10.91% is 120.01%. Its kill stacks run out each on its own timer, not one at a time as the other Galvanized mods' do (T-66).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2001,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "requires": ["whileAiming"],
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "one",
+                "duration": 12
+              }
+            }
+          },
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.4,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "requires": ["whileAiming"],
+              "target": "self",
+              "stacks": {
+                "max": 5,
+                "perTrigger": 1,
+                "decay": "one",
+                "duration": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "ruinous-extension",
+      "reason": "It can only be equipped on weapons with the hidden BEAM compatibility tag (its wiki page), which its Type doesn't say.",
+      "fields": {
+        "compat": {
+          "classes": null,
+          "tags": ["BEAM"]
+        }
+      }
+    },
+    {
+      "module": "sinister-reach",
+      "reason": "It can only be equipped on weapons with the hidden BEAM compatibility tag (its wiki page), which its Type doesn't say.",
+      "fields": {
+        "compat": {
+          "tags": ["BEAM"]
+        }
+      }
+    }
+  ]
+}

@@ -4,8 +4,60 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/themurmur",
   "items": [
     {
+      "id": "gruzzling",
+      "name": "Gruzzling",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/TreasureBox/MITWTreasureBoxAgent",
+      "source": "https://wiki.warframe.com/w/Gruzzling",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "gruzzling-eximus",
+      "name": "Gruzzling Eximus",
+      "source": "https://wiki.warframe.com/w/Gruzzling",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "hurling-fragment",
+      "name": "Hurling Fragment",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/Octopede/Arm/ArmTurret/MITWOctopedeArmTurretAgent",
+      "source": "https://wiki.warframe.com/w/Hurling_Fragment",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
       "id": "rogue-arcocanid",
       "name": "Rogue Arcocanid",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/NecramechMelee/NecramechMeleeAgent",
       "source": "https://wiki.warframe.com/w/Rogue_Arcocanid",
       "gameVersion": "44.1.4.1",
       "faction": "murmur",
@@ -16,21 +68,32 @@
       "baseArmor": 100,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1.5,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
+    },
+    {
+      "id": "rogue-arcocanid-eximus",
+      "name": "Rogue Arcocanid Eximus",
+      "source": "https://wiki.warframe.com/w/Rogue_Arcocanid",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 80,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
     },
     {
       "id": "rogue-culverin",
       "name": "Rogue Culverin",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/NecramechRanged/NecramechRangedAgent",
       "source": "https://wiki.warframe.com/w/Rogue_Culverin",
       "gameVersion": "44.1.4.1",
       "faction": "murmur",
@@ -41,24 +104,188 @@
       "baseArmor": 175,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
+        { "id": "body", "multiplier": 1 },
         {
           "id": "canisters",
           "multiplier": 1.5,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2,
           "promotes": true,
-          "health": {
-            "amount": 4,
-            "grows": true,
-            "count": 2,
-            "selfDestruct": 3
-          }
+          "health": { "amount": 4, "grows": true, "count": 2, "selfDestruct": 3 }
         }
       ]
+    },
+    {
+      "id": "rogue-culverin-eximus",
+      "name": "Rogue Culverin Eximus",
+      "source": "https://wiki.warframe.com/w/Rogue_Culverin",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 175,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        {
+          "id": "canisters",
+          "multiplier": 1.5,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2,
+          "promotes": true,
+          "health": { "amount": 4, "grows": true, "count": 2, "selfDestruct": 3 }
+        }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "rupturing-fragment",
+      "name": "Rupturing Fragment",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/Octopede/Arm/ExplosiveArm/MITWOctopedeExplosiveArmAgent",
+      "source": "https://wiki.warframe.com/w/Rupturing_Fragment",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "shuffling-fragment",
+      "name": "Shuffling Fragment",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/Octopede/Arm/MITWOctopedeArmAgent",
+      "source": "https://wiki.warframe.com/w/Shuffling_Fragment",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "shuffling-fragment-eximus",
+      "name": "Shuffling Fragment Eximus",
+      "source": "https://wiki.warframe.com/w/Shuffling_Fragment",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "the-anatomizer",
+      "name": "The Anatomizer",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/HandBomber/HandBomberAgent",
+      "source": "https://wiki.warframe.com/w/The_Anatomizer",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 6000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "the-anatomizer-eximus",
+      "name": "The Anatomizer Eximus",
+      "source": "https://wiki.warframe.com/w/The_Anatomizer",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 6000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "the-severed-warden",
+      "name": "The Severed Warden",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/Triangle/MITWSupportTriangleAgent",
+      "source": "https://wiki.warframe.com/w/The_Severed_Warden",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "arms", "multiplier": 1, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "the-severed-warden-eximus",
+      "name": "The Severed Warden Eximus",
+      "source": "https://wiki.warframe.com/w/The_Severed_Warden",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "arms", "multiplier": 1, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "the-unseeing-herald",
+      "name": "The Unseeing Herald",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/Murmur/MITWMurmurAgent",
+      "source": "https://wiki.warframe.com/w/The_Unseeing_Herald",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "orb-inside-mouth", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "the-unseeing-herald-eximus",
+      "name": "The Unseeing Herald Eximus",
+      "source": "https://wiki.warframe.com/w/The_Unseeing_Herald",
+      "gameVersion": "44.1.4.1",
+      "faction": "murmur",
+      "scalingProfile": "murmur",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "orb-inside-mouth", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
     }
   ]
 }

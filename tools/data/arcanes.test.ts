@@ -8,8 +8,10 @@ import { simulate } from '#engine/api.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
 import { realLibrary as library } from './realAttack.ts';
+import { SEED_ARCANES } from './seedModules.ts';
 
 const arcanes = [...library.modules.values()].filter(({ kind }) => kind === 'arcane');
+const seeds = SEED_ARCANES.map((id) => must(library.modules.get(id), `No seed arcane "${id}"`));
 
 /** What turns an effect on: its trigger and stacks, or always. */
 const onOf = (condition: Module['effects'][number]['condition']) => {
@@ -57,16 +59,16 @@ const id = (moduleId: string) => [{ moduleId }];
 
 describe('the arcanes (BIBLE §13, ABA-126)', () => {
   it("have the wiki's max-rank stats", () => {
-    expect(arcanes.map(describeArcane)).toMatchInlineSnapshot(`
+    expect(seeds.map(describeArcane)).toMatchInlineSnapshot(`
       [
         "Melee Duplicate r5 melee",
         "Melee Crescendo r5 melee | combo.initial ADD 6 on onFinisherKill {"max":40,"perTrigger":1,"decay":"all"}",
-        "Primary Merciless r5 primary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4}",
+        "Primary Merciless r5 primary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4} | reload STACKING_MULTIPLY 0.3 on always from r5",
         "Primary Deadhead r5 primary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24} | headshot.damage STACKING_MULTIPLY 0.3 on always from r5",
         "Primary Dexterity r5 primary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
         "Primary Frostbite r5 primary | crit.damage STACKING_MULTIPLY 0.03 on onStatus:cold {"max":40,"perTrigger":1,"decay":"all","duration":12} | multishot STACKING_MULTIPLY 0.0225 on onStatus:cold {"max":40,"perTrigger":1,"decay":"all","duration":12}",
         "Primary Blight r5 primary | crit.damage STACKING_MULTIPLY 0.036 on onStatus:toxin {"max":40,"perTrigger":1,"decay":"all","duration":12} | multishot STACKING_MULTIPLY 0.018 on onStatus:toxin {"max":40,"perTrigger":1,"decay":"all","duration":12}",
-        "Secondary Merciless r5 secondary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4}",
+        "Secondary Merciless r5 secondary | damage.base STACKING_MULTIPLY 0.3 on onKill {"max":12,"perTrigger":1,"decay":"stepped","duration":4} | reload STACKING_MULTIPLY 0.3 on always from r5",
         "Secondary Deadhead r5 secondary | damage.base STACKING_MULTIPLY 1.2 on onWeakPointKill {"max":3,"perTrigger":1,"decay":"stepped","duration":24} | headshot.damage STACKING_MULTIPLY 0.3 on always from r5",
         "Secondary Dexterity r5 secondary | damage.base STACKING_MULTIPLY 0.6 on onMeleeKill {"max":6,"perTrigger":1,"decay":"stepped","duration":20}",
         "Cascadia Flare r5 secondary | damage.base STACKING_MULTIPLY 0.12 on onStatus:heat {"max":40,"perTrigger":1,"decay":"all","duration":10}",

@@ -22,109 +22,7 @@
     }
   ],
   "notes": "Asked for in two rounds in the Simulacrum, AI paused, Steel Path off, a fresh Corpus Crewman for each run at level 100 (150 in part 5), a plain Hek at rank 30 with Shotgun Savvy (5), Frigid Blast (3) and Shell Shock (3), whose Cold and Electricity make Magnetic, and the part's mod: Shotgun Elementalist (5), Cleanse Corpus (5), Lingering Torment (5), Point Blank (5), Charged Shell (5) in place of Shell Shock, or Chilling Grasp (5) in place of Frigid Blast. One shot at a time at the body from 4 m until the shields were gone, recorded, no numbers predicted. Frigid Blast, Shell Shock and Shotgun Elementalist are T-50's and T-55's; Cleanse Corpus is the wiki's +30% against the Corpus at rank 5. Each case is the enemy at the moment the shields broke (enemy.broken), with the Magnetic stacks after the breaking shot: the hit, 2 × round(stacks × the most shields ÷ 240) with faction and status damage in it, lands in full on health; its Electricity proc's first tick lands at once, in the shield gate's window, so the shield shows round(H) − round(5% of H) for H the tick on shields, and health 5% of the tick; the ticks after it land in full. Runs that ended alike are one case. Pavel's first report had 312 for part 4 run 1 and 882+8 for part 6 run 2's first tick; he corrected them to 321 and 382+8 from the recording. The breaking shot's own numbers before the break need its pellets one at a time, which simulate does and the runner doesn't; its white pellets after the break show 12 on health, which the last case replays in the window. Conditions confirmed by Pavel, 2026-11-28.",
-  "modules": [
-    {
-      "id": "frigid-blast",
-      "name": "Frigid Blast",
-      "source": "https://wiki.warframe.com/w/Frigid_Blast",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.cold",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "shell-shock",
-      "name": "Shell Shock",
-      "source": "https://wiki.warframe.com/w/Shell_Shock",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "shotgun-elementalist",
-      "name": "Shotgun Elementalist",
-      "source": "https://wiki.warframe.com/w/Shotgun_Elementalist",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "status.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "cleanse-corpus",
-      "name": "Cleanse Corpus",
-      "source": "https://wiki.warframe.com/w/Cleanse_Corpus",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.faction.corpus",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.3
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "round 1, part 1, 4 stacks (runs 1 and 2)",
@@ -132,23 +30,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -156,15 +42,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 4
-          },
+          "statuses": { "disrupt": 4 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -174,10 +55,7 @@
           {
             "layer": "shield",
             "hit": 266,
-            "first": {
-              "shield": 558,
-              "health": 11
-            },
+            "first": { "shield": 558, "health": 11 },
             "tick": 214,
             "ticks": 6
           }
@@ -190,23 +68,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -214,15 +80,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -232,10 +93,7 @@
           {
             "layer": "shield",
             "hit": 200,
-            "first": {
-              "shield": 382,
-              "health": 8
-            },
+            "first": { "shield": 382, "health": 8 },
             "tick": 161,
             "ticks": 6
           }
@@ -248,27 +106,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "shotgun-elementalist",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "shotgun-elementalist", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -276,15 +119,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -294,10 +132,7 @@
           {
             "layer": "shield",
             "hit": 380,
-            "first": {
-              "shield": 1374,
-              "health": 29
-            },
+            "first": { "shield": 1374, "health": 29 },
             "tick": 578,
             "ticks": 6
           }
@@ -310,27 +145,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "cleanse-corpus",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "cleanse-corpus", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -338,15 +158,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 4
-          },
+          "statuses": { "disrupt": 4 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -356,10 +171,7 @@
           {
             "layer": "shield",
             "hit": 346,
-            "first": {
-              "shield": 942,
-              "health": 18
-            },
+            "first": { "shield": 942, "health": 18 },
             "tick": 361,
             "ticks": 6
           }
@@ -372,27 +184,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "cleanse-corpus",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "cleanse-corpus", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -400,15 +197,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -418,10 +210,7 @@
           {
             "layer": "shield",
             "hit": 260,
-            "first": {
-              "shield": 645,
-              "health": 14
-            },
+            "first": { "shield": 645, "health": 14 },
             "tick": 271,
             "ticks": 6
           }
@@ -434,27 +223,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "lingering-torment",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "lingering-torment", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -462,15 +236,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 6
-          },
+          "statuses": { "disrupt": 6 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -480,10 +249,7 @@
           {
             "layer": "shield",
             "hit": 400,
-            "first": {
-              "shield": 991,
-              "health": 16
-            },
+            "first": { "shield": 991, "health": 16 },
             "tick": 321,
             "ticks": 12
           }
@@ -496,27 +262,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "lingering-torment",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "lingering-torment", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -524,15 +275,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 4
-          },
+          "statuses": { "disrupt": 4 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -542,10 +288,7 @@
           {
             "layer": "shield",
             "hit": 266,
-            "first": {
-              "shield": 558,
-              "health": 11
-            },
+            "first": { "shield": 558, "health": 11 },
             "tick": 214,
             "ticks": 12
           }
@@ -558,23 +301,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -582,15 +313,10 @@
           "level": 150,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -600,10 +326,7 @@
           {
             "layer": "shield",
             "hit": 272,
-            "first": {
-              "shield": 519,
-              "health": 11
-            },
+            "first": { "shield": 519, "health": 11 },
             "tick": 218,
             "ticks": 6
           }
@@ -616,23 +339,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -640,15 +351,10 @@
           "level": 150,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 6
-          },
+          "statuses": { "disrupt": 6 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -658,10 +364,7 @@
           {
             "layer": "shield",
             "hit": 544,
-            "first": {
-              "shield": 1346,
-              "health": 22
-            },
+            "first": { "shield": 1346, "health": 22 },
             "tick": 436,
             "ticks": 6
           }
@@ -674,27 +377,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "point-blank",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "point-blank", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -702,15 +390,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 2
-          },
+          "statuses": { "disrupt": 2 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -720,10 +403,7 @@
           {
             "layer": "shield",
             "hit": 134,
-            "first": {
-              "shield": 231,
-              "health": 5
-            },
+            "first": { "shield": 231, "health": 5 },
             "tick": 108,
             "ticks": 6
           }
@@ -736,27 +416,12 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "point-blank",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "point-blank", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -764,15 +429,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -782,10 +442,7 @@
           {
             "layer": "shield",
             "hit": 200,
-            "first": {
-              "shield": 382,
-              "health": 8
-            },
+            "first": { "shield": 382, "health": 8 },
             "tick": 161,
             "ticks": 6
           }
@@ -798,23 +455,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "charged-shell",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "charged-shell", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -822,15 +467,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -840,10 +480,7 @@
           {
             "layer": "shield",
             "hit": 200,
-            "first": {
-              "shield": 453,
-              "health": 10
-            },
+            "first": { "shield": 453, "health": 10 },
             "tick": 191,
             "ticks": 6
           }
@@ -856,23 +493,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "charged-shell",
-              "rank": 5
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "charged-shell", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -880,15 +505,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 6
-          },
+          "statuses": { "disrupt": 6 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -898,10 +518,7 @@
           {
             "layer": "shield",
             "hit": 400,
-            "first": {
-              "shield": 1176,
-              "health": 19
-            },
+            "first": { "shield": 1176, "health": 19 },
             "tick": 381,
             "ticks": 6
           }
@@ -914,23 +531,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "chilling-grasp",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "chilling-grasp", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -938,15 +543,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 5
-          },
+          "statuses": { "disrupt": 5 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -956,10 +556,7 @@
           {
             "layer": "shield",
             "hit": 334,
-            "first": {
-              "shield": 764,
-              "health": 13
-            },
+            "first": { "shield": 764, "health": 13 },
             "tick": 268,
             "ticks": 6
           }
@@ -972,23 +569,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "chilling-grasp",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "chilling-grasp", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -996,15 +581,10 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 3
-          },
+          "statuses": { "disrupt": 3 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
@@ -1014,10 +594,7 @@
           {
             "layer": "shield",
             "hit": 200,
-            "first": {
-              "shield": 382,
-              "health": 8
-            },
+            "first": { "shield": 382, "health": 8 },
             "tick": 161,
             "ticks": 6
           }
@@ -1030,23 +607,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -1054,29 +619,15 @@
           "level": 100,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "disrupt": 4
-          },
+          "statuses": { "disrupt": 4 },
           "broken": ["shield"]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 12
-            }
-          }
-        ]
-      }
+      "observed": { "layered": [{ "colour": "white", "shown": { "health": 12 } }] }
     }
   ]
 }

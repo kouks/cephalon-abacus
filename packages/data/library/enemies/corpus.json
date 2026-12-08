@@ -4,69 +4,65 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/corpus",
   "items": [
     {
-      "id": "crewman",
-      "name": "Crewman",
-      "source": "https://wiki.warframe.com/w/Crewman",
+      "id": "alad-v",
+      "name": "Alad V",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Vip/AladV/AladBossAgent",
+      "source": "https://wiki.warframe.com/w/Alad_V",
       "gameVersion": "44.1.4.1",
-      "faction": "corpus",
+      "faction": "corpus-amalgam",
       "scalingProfile": "corpus",
       "baseLevel": 1,
-      "baseHealth": 90,
-      "baseShield": 120,
+      "baseHealth": 900,
+      "baseShield": 1500,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "amalgam-alkonost",
+      "name": "Amalgam Alkonost",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusOverrideAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Alkonost",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 650,
+      "baseShield": 300,
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "health": {
-            "amount": 100,
-            "grows": false
-          }
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ]
     },
     {
-      "id": "moa",
-      "name": "MOA",
-      "source": "https://wiki.warframe.com/w/MOA",
+      "id": "amalgam-alkonost-eximus",
+      "name": "Amalgam Alkonost Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Alkonost",
       "gameVersion": "44.1.4.1",
-      "faction": "corpus",
+      "faction": "corpus-amalgam",
       "scalingProfile": "corpus",
       "baseLevel": 1,
-      "baseHealth": 90,
-      "baseShield": 120,
+      "baseHealth": 650,
+      "baseShield": 300,
       "baseArmor": 0,
-      "baseOverguard": 0,
+      "baseOverguard": 12,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "gun",
-          "multiplier": 0.5
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"]
-        },
-        {
-          "id": "fanny-pack",
-          "multiplier": 3,
-          "countsAs": ["weakPoint"]
-        }
-      ]
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
     },
     {
       "id": "amalgam-heqet",
       "name": "Amalgam Heqet",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusSniperAgent",
       "source": "https://wiki.warframe.com/w/Amalgam_Heqet",
       "gameVersion": "44.1.4.1",
       "faction": "corpus-amalgam",
@@ -77,20 +73,1431 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "backpack", "multiplier": 2, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "amalgam-heqet-eximus",
+      "name": "Amalgam Heqet Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Heqet",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 400,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "backpack", "multiplier": 2, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "amalgam-kucumatz",
+      "name": "Amalgam Kucumatz",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCarrusAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Kucumatz",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 100,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "amalgam-kucumatz-eximus",
+      "name": "Amalgam Kucumatz Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Kucumatz",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 100,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "amalgam-moa",
+      "name": "Amalgam MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamMoaAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Moa",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "connector", "multiplier": 0.5 },
+        { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "amalgam-moa-eximus",
+      "name": "Amalgam MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Moa",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "connector", "multiplier": 0.5 },
+        { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "amalgam-osprey",
+      "name": "Amalgam Osprey",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamOspreyAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Osprey",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "amalgam-osprey-eximus",
+      "name": "Amalgam Osprey Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Osprey",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "amalgam-phase-moa",
+      "name": "Amalgam Phase MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/Prototypes/AmalgamPrototypeMoaAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Phase_Moa",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 800,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "connector", "multiplier": 0.5 },
+        { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "amalgam-satyr",
+      "name": "Amalgam Satyr",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamMoaSatyrAgent",
+      "source": "https://wiki.warframe.com/w/Amalgam_Satyr",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "standing-left-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "aloft-right-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "amalgam-satyr-eximus",
+      "name": "Amalgam Satyr Eximus",
+      "source": "https://wiki.warframe.com/w/Amalgam_Satyr",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "standing-left-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "aloft-right-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "ambulas",
+      "name": "Ambulas",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Vip/Ambulas/BossAmbulasRangedAgent",
+      "source": "https://wiki.warframe.com/w/Ambulas",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1100,
+      "baseShield": 500,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.1 },
+        { "id": "fanny-pack", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "anti-moa",
+      "name": "Anti MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/LaserDiscBipedAgent",
+      "source": "https://wiki.warframe.com/w/Anti_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "rear", "multiplier": 2 }
+      ]
+    },
+    {
+      "id": "anti-moa-eximus",
+      "name": "Anti MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Anti_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "rear", "multiplier": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "armaments-director",
+      "name": "Armaments Director",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Commanders/VenusCommanderAquaAgent",
+      "source": "https://wiki.warframe.com/w/Armaments_Director",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1750,
+      "baseShield": 1200,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "attack-drone",
+      "name": "Attack Drone",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Drones/DroneAttackAgent",
+      "source": "https://wiki.warframe.com/w/Attack_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 75,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "attack-drone-eximus",
+      "name": "Attack Drone Eximus",
+      "source": "https://wiki.warframe.com/w/Attack_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 75,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "aurax-atloc-raknoid",
+      "name": "Aurax Atloc Raknoid",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/SpecOpsArachnoidAgent",
+      "source": "https://wiki.warframe.com/w/Aurax_Atloc_Raknoid",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 150,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "legs", "multiplier": 3.5 }
+      ],
+      "damageReduction": 0.7
+    },
+    {
+      "id": "cannon-battery-corpus",
+      "name": "Cannon Battery",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusSpaceTurretAgent",
+      "source": "https://wiki.warframe.com/w/Turret#Corpus",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 8000,
+      "baseShield": 4000,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "coolant-raknoid",
+      "name": "Coolant Raknoid",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCoolantAgent",
+      "source": "https://wiki.warframe.com/w/Coolant_Raknoid",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 2000,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "coolant-tank", "multiplier": 2.25, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "corpus-tech",
+      "name": "Corpus Tech",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Spaceman/AIWeek/DeployableSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Corpus_Tech",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 15,
+      "baseHealth": 700,
+      "baseShield": 250,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "corpus-tech-eximus",
+      "name": "Corpus Tech Eximus",
+      "source": "https://wiki.warframe.com/w/Corpus_Tech",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 15,
+      "baseHealth": 700,
+      "baseShield": 250,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "crewman",
+      "name": "Crewman",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Spaceman/AIWeek/RifleSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Crewman",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
         {
           "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"]
-        },
-        {
-          "id": "backpack",
-          "multiplier": 2,
-          "countsAs": ["weakPoint"]
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "health": { "amount": 100, "grows": false }
         }
+      ]
+    },
+    {
+      "id": "crewman-eximus",
+      "name": "Crewman Eximus",
+      "source": "https://wiki.warframe.com/w/Crewman",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        {
+          "id": "head",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "health": { "amount": 100, "grows": false }
+        }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "demolisher-anti-moa",
+      "name": "Demolisher Anti MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Disruption/DisruptionLaserDiscBipedAgent",
+      "source": "https://wiki.warframe.com/w/Demolisher_Anti_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 800,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "disc", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "fusion-moa",
+      "name": "Fusion MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/SuperMoaBipedAgent",
+      "source": "https://wiki.warframe.com/w/Fusion_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2 }
+      ]
+    },
+    {
+      "id": "fusion-moa-eximus",
+      "name": "Fusion MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Fusion_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "hyena-ln2",
+      "name": "Hyena LN2",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Vip/Hyena/HyenaIceAgent",
+      "source": "https://wiki.warframe.com/w/Hyena_Pack#Hyena_LN2",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 1000,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "isolator-bursa",
+      "name": "Isolator Bursa",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/RiotBipedDispersionAgent",
+      "source": "https://wiki.warframe.com/w/Isolator_Bursa",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 700,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "riot-shield", "multiplier": 0 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "back-console", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "jackal",
+      "name": "Jackal",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/QuadRobot/QuadRobotAgentNEW",
+      "source": "https://wiki.warframe.com/w/Jackal",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1500,
+      "baseShield": 2000,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "juno-disc-moa",
+      "name": "Juno Disc MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/CorpusShipRemastered/ShipMoaDiscAgent",
+      "source": "https://wiki.warframe.com/w/Juno_Disc_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 60,
+      "baseShield": 200,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "juno-disc-moa-eximus",
+      "name": "Juno Disc MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Juno_Disc_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 200,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "juno-glaxion-moa",
+      "name": "Juno Glaxion MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/CorpusShipRemastered/ShipMoaGlaxionAgent",
+      "source": "https://wiki.warframe.com/w/Juno_Glaxion_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 210,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "juno-glaxion-moa-eximus",
+      "name": "Juno Glaxion MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Juno_Glaxion_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 210,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kyta-raknoid",
+      "name": "Kyta Raknoid",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidWraithAgent",
+      "source": "https://wiki.warframe.com/w/Kyta_Raknoid",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 4000,
+      "baseShield": 10000,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "laser-turret", "multiplier": 2.25, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "leech-osprey",
+      "name": "Leech Osprey",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Drones/AIWeek/LeechDroneAgent",
+      "source": "https://wiki.warframe.com/w/Leech_Osprey",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 25,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "leech-osprey-eximus",
+      "name": "Leech Osprey Eximus",
+      "source": "https://wiki.warframe.com/w/Leech_Osprey",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 25,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "lynx",
+      "name": "Lynx",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/QuadRobot/MiniBoss/QuadRobotMiniBossAgent",
+      "source": "https://wiki.warframe.com/w/Lynx",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "machinist",
+      "name": "Machinist",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/CorpusCarrusPilotAgent",
+      "source": "https://wiki.warframe.com/w/Machinist",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 230,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "moa",
+      "name": "MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/LaserCannonBipedAgent",
+      "source": "https://wiki.warframe.com/w/MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "moa-eximus",
+      "name": "MOA Eximus",
+      "source": "https://wiki.warframe.com/w/MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "nemes",
+      "name": "Nemes",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/SpecialEvents/ArtificerSuicideDroneAgent",
+      "source": "https://wiki.warframe.com/w/Nemes",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 750,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "railgun-moa",
+      "name": "Railgun MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/RailgunBipedAgent",
+      "source": "https://wiki.warframe.com/w/Railgun_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "railgun-moa-eximus",
+      "name": "Railgun MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Railgun_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "raptor-rx",
+      "name": "Raptor Rx",
+      "uniqueName": "/Lotus/Types/Enemies/CorpusChampions/TeamB/CCTeamBOspreyAgent",
+      "source": "https://wiki.warframe.com/w/Raptor_RX",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 2500,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "ratel",
+      "name": "Ratel",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/QuadRobot/MicroHyenaAgent",
+      "source": "https://wiki.warframe.com/w/Ratel",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 10,
+      "baseShield": 30,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "razorback",
+      "name": "Razorback",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/SpecialEvents/ArmoredJackal/ArmoredJackalAgent",
+      "source": "https://wiki.warframe.com/w/Razorback",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 6000,
+      "baseShield": 2000,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "scavenger-drone",
+      "name": "Scavenger Drone",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Drones/AIWeek/VacuumDroneAgent",
+      "source": "https://wiki.warframe.com/w/Scavenger_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 25,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "scavenger-drone-eximus",
+      "name": "Scavenger Drone Eximus",
+      "source": "https://wiki.warframe.com/w/Scavenger_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 25,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "scrofa-decoy-moa",
+      "name": "Scrofa Decoy MOA",
+      "uniqueName": "/Lotus/Types/Enemies/NokkoColony/Agents/NokkoSuicideBipedAgent",
+      "source": "https://wiki.warframe.com/w/Scrofa_Decoy_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "torso", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "rear", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "scrofa-laser-moa",
+      "name": "Scrofa Laser MOA",
+      "uniqueName": "/Lotus/Types/Enemies/NokkoColony/Agents/NokkoLaserCannonBipedAgent",
+      "source": "https://wiki.warframe.com/w/Scrofa_Laser_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "senta-turret-corpus",
+      "name": "Senta Turret",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Turrets/AutoTurretHeavyAgent",
+      "source": "https://wiki.warframe.com/w/Turret#Corpus",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "senta-turret-orb-vallis",
+      "name": "Senta Turret",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Turrets/CartTurretLaserAgent",
+      "source": "https://wiki.warframe.com/w/Turret#Corpus",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 100,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "shockwave-moa",
+      "name": "Shockwave MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/ShockwaveBipedAgent",
+      "source": "https://wiki.warframe.com/w/Shockwave_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ]
+    },
+    {
+      "id": "shockwave-moa-eximus",
+      "name": "Shockwave MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Shockwave_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 90,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "gun", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "spectralyst",
+      "name": "Spectralyst",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamSniperReplicaAgent",
+      "source": "https://wiki.warframe.com/w/Spectralyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 100,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "taro-basilisk",
+      "name": "Taro Basilisk",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Ships/SpaceFighterChargeAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Basilisk",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 190,
+      "baseShield": 175,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "taro-crewship",
+      "name": "Taro Crewship",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/DeepSpace/DeepSpaceCrpCrewshipCaptain",
+      "source": "https://wiki.warframe.com/w/Taro_Crewship",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1500,
+      "baseShield": 2000,
+      "baseArmor": 205,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        {
+          "id": "upper-engines",
+          "multiplier": 5,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        },
+        { "id": "lower-engines", "multiplier": 5, "countsAs": ["weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "taro-engineer",
+      "name": "Taro Engineer",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/CrpTechEngineerAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Engineer",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 250,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "taro-gox",
+      "name": "Taro Gox",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Fighters/SpaceFighterGoxAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Gox",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 650,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "taro-harpi",
+      "name": "Taro Harpi",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Ships/SpaceFighterLaserAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Harpi",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 100,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "taro-numon",
+      "name": "Taro Numon",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/BoardingShotgunSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Numon",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 750,
+      "baseShield": 450,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "taro-pilot",
+      "name": "Taro Pilot",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/CrpCrewshipCaptain",
+      "source": "https://wiki.warframe.com/w/Taro_Pilot",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1100,
+      "baseShield": 400,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "taro-vambac",
+      "name": "Taro Vambac",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/BoardingRifleSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Vambac",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 750,
+      "baseShield": 450,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "taro-zerca",
+      "name": "Taro Zerca",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/BoardingMeleeSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Taro_Zerca",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 750,
+      "baseShield": 450,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-jailer",
+      "name": "Terra Jailer",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusGuardSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Jailer",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 500,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-manker",
+      "name": "Terra Manker",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusCombatSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Manker",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 900,
+      "baseShield": 800,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-manker-eximus",
+      "name": "Terra Manker Eximus",
+      "source": "https://wiki.warframe.com/w/Terra_Manker",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 900,
+      "baseShield": 800,
+      "baseArmor": 25,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "terra-overtaker",
+      "name": "Terra Overtaker",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusGrenadierSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Overtaker",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 250,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-overtaker-eximus",
+      "name": "Terra Overtaker Eximus",
+      "source": "https://wiki.warframe.com/w/Terra_Overtaker",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 250,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "terra-provisor",
+      "name": "Terra Provisor",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusFlyingSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Provisor",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 450,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-provisor-eximus",
+      "name": "Terra Provisor Eximus",
+      "source": "https://wiki.warframe.com/w/Terra_Provisor",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 450,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "terra-raptor-sx",
+      "name": "Terra Raptor SX",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusHeavyDroneAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Raptor_SX",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 750,
+      "baseShield": 1000,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "terra-trencher",
+      "name": "Terra Trencher",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Venus/Heavies/VenusHeavyMeleeSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Terra_Trencher",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "terra-trencher-eximus",
+      "name": "Terra Trencher Eximus",
+      "source": "https://wiki.warframe.com/w/Terra_Trencher",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 300,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "the-sergeant",
+      "name": "The Sergeant",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Spaceman/Vip/SniperAgent",
+      "source": "https://wiki.warframe.com/w/The_Sergeant",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 1000,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "vapos-bioengineer",
+      "name": "Vapos Bioengineer",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/GasCity/GasScientistAgent",
+      "source": "https://wiki.warframe.com/w/Vapos_Bioengineer",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 16,
+      "baseHealth": 25,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "zanuka",
+      "name": "Zanuka",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/AladVPet/AladVPet",
+      "source": "https://wiki.warframe.com/w/Zanuka",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus-amalgam",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 15000,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ]
     }
   ]

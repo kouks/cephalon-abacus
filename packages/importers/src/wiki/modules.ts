@@ -1,11 +1,65 @@
-/** The wiki's weapon data modules the importers read (`Module:Weapons/data/<name>`). */
-export const WIKI_MODULES = ['primary', 'secondary', 'melee'] as const;
+/** The partitions of `Module:Enemies/data`, one a faction, in the module's order. */
+export const ENEMY_PARTITIONS = [
+  'grineer',
+  'corpus',
+  'infestation',
+  'orokin',
+  'sentient',
+  'stalker',
+  'narmer',
+  'themurmur',
+  'techrot',
+  'scaldra',
+  'anarchs',
+  'unaffiliated',
+] as const;
+
+export type EnemyPartition = (typeof ENEMY_PARTITIONS)[number];
+
+export type SavedModule =
+  | 'primary'
+  | 'secondary'
+  | 'melee'
+  | 'mods'
+  | 'arcanes'
+  | `enemies/${EnemyPartition}`
+  | 'enemyBodyParts';
+
+/** The wiki's pages the importers read, by the name of the file each is saved as. */
+const PAGES: Readonly<Record<SavedModule, string>> = {
+  primary: 'Module:Weapons/data/primary',
+  secondary: 'Module:Weapons/data/secondary',
+  melee: 'Module:Weapons/data/melee',
+  mods: 'Module:Mods/data',
+  arcanes: 'Module:Arcane/data',
+  ...(Object.fromEntries(
+    ENEMY_PARTITIONS.map((name) => [`enemies/${name}`, `Module:Enemies/data/${name}`]),
+  ) as Record<`enemies/${EnemyPartition}`, string>),
+  enemyBodyParts: 'Enemy_Body_Parts',
+};
+
+/** Every page `pnpm data:wiki` saves. */
+export const SAVED_MODULES = Object.keys(PAGES) as readonly SavedModule[];
+
+/** The weapon data modules (`Module:Weapons/data/<name>`). */
+export const WIKI_MODULES = [
+  'primary',
+  'secondary',
+  'melee',
+] as const satisfies readonly SavedModule[];
 
 /** The modules of guns, which `gunOf` maps; `melee` is `meleeOf`'s. */
 export const GUN_MODULES = ['primary', 'secondary'] as const satisfies readonly WikiModule[];
 
 export type WikiModule = (typeof WIKI_MODULES)[number];
 
-/** The module's raw Lua source. */
-export const wikiModuleUrl = (name: WikiModule): string =>
-  `https://wiki.warframe.com/w/Module:Weapons/data/${name}?action=raw`;
+/** The page on the wiki. */
+export const wikiPage = (name: SavedModule): string => PAGES[name];
+
+/** The page's raw source. */
+export const wikiModuleUrl = (name: SavedModule): string =>
+  `https://wiki.warframe.com/w/${PAGES[name]}?action=raw`;
+
+/** The file it is saved as in `packages/importers/wiki/`: a module's Lua, or an article's wikitext. */
+export const wikiFile = (name: SavedModule): string =>
+  `${name}.${PAGES[name].startsWith('Module:') ? 'lua' : 'wiki'}`;

@@ -29,7 +29,7 @@ describe('an Incarnon form (BIBLE §14, ABA-145)', () => {
     const result = laetum();
     expect(result.byAttack.map(({ attackId }) => attackId)).toEqual(['normal', 'incarnon-form']);
     const shots = modeOf(result, 'incarnon-form').shots.map(({ attackId }) => attackId);
-    expect(shots).toEqual(['incarnon-form', 'incarnon-radial']);
+    expect(shots).toEqual(['incarnon-form', 'auto-radial-attack']);
   });
 
   it('warns that its own ammo, its charge, is left to the fight', () => {

@@ -6,6 +6,7 @@
     {
       "id": "battalyst",
       "name": "Battalyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Troopers/SentientBaseTrooperAgent",
       "source": "https://wiki.warframe.com/w/Battalyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -16,41 +17,84 @@
       "baseArmor": 150,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
         "lasting": 0.4,
         "hitCap": [
-          {
-            "above": 0.75,
-            "most": 0.25
-          },
-          {
-            "above": 0.35,
-            "most": 0.2
-          },
-          {
-            "above": 0.2,
-            "most": 0.15
-          }
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
         ],
         "ignores": ["true", "finisher", "cinematic"]
       }
     },
     {
+      "id": "brachiolyst",
+      "name": "Brachiolyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Brachiolyst/SentientBrachiolystAgent",
+      "source": "https://wiki.warframe.com/w/Brachiolyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 10,
+      "baseHealth": 300,
+      "baseShield": 450,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "choralyst",
+      "name": "Choralyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Eidolon/SentientEidolonGhostCasterAgent",
+      "source": "https://wiki.warframe.com/w/Choralyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 75,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      },
+      "damageReduction": 0.25
+    },
+    {
       "id": "conculyst",
       "name": "Conculyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Troopers/SentientMeleeTrooperAgent",
       "source": "https://wiki.warframe.com/w/Conculyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -61,34 +105,99 @@
       "baseArmor": 150,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
         "lasting": 0.4,
         "hitCap": [
-          {
-            "above": 0.75,
-            "most": 0.25
-          },
-          {
-            "above": 0.35,
-            "most": 0.2
-          },
-          {
-            "above": 0.2,
-            "most": 0.15
-          }
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "eidolon-vomvalyst",
+      "name": "Eidolon Vomvalyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Eidolon/SentientVomvalystAgent",
+      "source": "https://wiki.warframe.com/w/Eidolon_Vomvalyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 700,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "mimic",
+      "name": "Mimic",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Mimics/SentientTrooperMimicAgent",
+      "source": "https://wiki.warframe.com/w/Mimic",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      },
+      "damageReduction": 0.15
+    },
+    {
+      "id": "oculyst",
+      "name": "Oculyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Scouts/ScoutAvatar",
+      "source": "https://wiki.warframe.com/w/Oculyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 0 }],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
         ],
         "ignores": ["true", "finisher", "cinematic"]
       }
@@ -96,6 +205,7 @@
     {
       "id": "ortholyst",
       "name": "Ortholyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Ortholyst/SentientOrtholystAgent",
       "source": "https://wiki.warframe.com/w/Ortholyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -106,86 +216,26 @@
       "baseArmor": 125,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
         "lasting": 0.4,
         "hitCap": [
-          {
-            "above": 0.75,
-            "most": 0.25
-          },
-          {
-            "above": 0.35,
-            "most": 0.2
-          },
-          {
-            "above": 0.2,
-            "most": 0.15
-          }
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
         ],
         "ignores": ["true", "finisher", "cinematic"]
-      }
-    },
-    {
-      "id": "symbilyst",
-      "name": "Symbilyst",
-      "source": "https://wiki.warframe.com/w/Symbilyst",
-      "gameVersion": "44.1.4.1",
-      "faction": "sentient",
-      "scalingProfile": "sentient",
-      "baseLevel": 10,
-      "baseHealth": 1000,
-      "baseShield": 0,
-      "baseArmor": 300,
-      "baseOverguard": 0,
-      "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
-      ],
-      "adaptation": {
-        "gates": [0.25, 0.45, 0.65, 0.8],
-        "resistances": [0.9, 0.8, 0.75, 0.7],
-        "lasting": 0.4,
-        "hitCap": [
-          {
-            "above": 0.75,
-            "most": 0.25
-          },
-          {
-            "above": 0.35,
-            "most": 0.2
-          },
-          {
-            "above": 0.2,
-            "most": 0.15
-          }
-        ],
-        "ignores": ["true", "finisher", "cinematic"]
-      }
+      },
+      "damageReduction": 0.15
     },
     {
       "id": "summulyst",
       "name": "Summulyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Dolicholyst/SentientDolicholystAgent",
       "source": "https://wiki.warframe.com/w/Summulyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -196,37 +246,51 @@
       "baseArmor": 200,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
         "lasting": 0.4,
         "hitCap": [
-          {
-            "above": 0.75,
-            "most": 0.25
-          },
-          {
-            "above": 0.35,
-            "most": 0.2
-          },
-          {
-            "above": 0.2,
-            "most": 0.15
-          }
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
         ],
         "ignores": ["true", "finisher", "cinematic"]
-      }
+      },
+      "damageReduction": 0.3
+    },
+    {
+      "id": "symbilyst",
+      "name": "Symbilyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Symbilyst/SentientSymbilystAgent",
+      "source": "https://wiki.warframe.com/w/Symbilyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 10,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          { "above": 0.75, "most": 0.25 },
+          { "above": 0.35, "most": 0.2 },
+          { "above": 0.2, "most": 0.15 }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      },
+      "damageReduction": 0.15
     }
   ]
 }

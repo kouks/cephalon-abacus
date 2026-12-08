@@ -1,0 +1,41 @@
+/** The words of a mod's or arcane's text about when and where its stats apply (ABA-159, ABA-160). */
+
+/** `On <event>:` headers: the trigger of the lines under them. A status's is `On <type> Status Effect:`. */
+export const TRIGGERS: Readonly<Record<string, string>> = {
+  Kill: 'onKill',
+  Headshot: 'onHeadshot',
+  'Weak Point Hit': 'onWeakPointHit',
+  'Weak Point Kill': 'onWeakPointKill',
+  'Critical Hit': 'onCrit',
+  Reload: 'onReload',
+  'Melee Kill': 'onMeleeKill',
+  'Finisher Kill': 'onFinisherKill',
+  'Wall Latch': 'onWallLatch',
+  Damaged: 'onDamaged',
+};
+
+/** What a stat reaches: the slots its module fits and the attacks it applies to (ABA-160). */
+export type Target = {
+  readonly slots: readonly string[];
+  readonly attackTags: readonly string[];
+  readonly exceptTags?: readonly string[];
+};
+
+const ONLY = (slot: string): Target => ({ slots: [slot], attackTags: [slot] });
+
+/** `to Primary Weapons` and the like, longest first, so the one with an exception wins. */
+export const TARGETS: readonly (readonly [string, Target])[] = [
+  [
+    ' to Primary Weapons (Excludes Shotguns)',
+    { slots: ['primary'], attackTags: ['primary'], exceptTags: ['shotgun'] },
+  ],
+  [
+    ' to Primary and Secondary weapons',
+    { slots: ['primary', 'secondary'], attackTags: ['primary', 'secondary'] },
+  ],
+  [' to Primary Weapons', ONLY('primary')],
+  [' on Secondary Weapon', ONLY('secondary')],
+  [' to Pistols', ONLY('secondary')],
+  [' to Melee Weapons', ONLY('melee')],
+  [' to Shotguns', { slots: ['primary'], attackTags: ['shotgun'] }],
+];

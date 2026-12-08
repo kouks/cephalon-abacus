@@ -20,6 +20,7 @@ export const enemyOf = (enemy: Scenario['enemy'], library: Library) => {
     ...{ layer, left, broken, stats, rules, armorRounding },
     ...{ attenuation, adaptation, adapted: enemy.adapted },
     parts: partsOf(found, stats, enemy.parts),
+    reduction: found?.damageReduction,
   });
   return { target, stats, defence };
 };

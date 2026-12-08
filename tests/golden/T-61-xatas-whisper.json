@@ -10,143 +10,31 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, one shot at a time, recorded, no numbers predicted. Xaku cast Xata's Whisper at max rank with Pavel’s three Crimson shards and no other ability strength: 145% in the arsenal, so the fixture sets that strength on the library's Xata's Whisper, 26% × 1.45 = 37.7% (ABA-123). A rank 30 Arca Plasmor, unmodded, then with Primed Cleanse Infested at rank 10, +55% against Infested on the wiki. Arca Plasmor is in the fixture for the reason in T-27. The extra Void hit is the shot’s own times 37.7%, and with the faction mod times 1.55 again, as the wiki’s Extra Hit page says: 226 and 362 are 600 × 0.377 and 961.17 × 0.377, and 543 and 871 are 930 × 0.377 × 1.55 and 1,489.8 × 0.377 × 1.55. Counted once, they would show 351 and 562. The Void hit is of the shot’s crit tier, as its rule has it. The colours of the Void numbers weren’t asked for.",
-  "weapons": [
-    {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "modules": [
-    {
-      "id": "primed-cleanse-infested",
-      "name": "Primed Cleanse Infested",
-      "source": "https://wiki.warframe.com/w/Primed_Cleanse_Infested",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.faction.infested",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.55
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "Xata's Whisper",
       "scenario": {
         "build": {
           "weaponId": "arca-plasmor",
-          "modules": [
-            {
-              "moduleId": "xatas-whisper",
-              "abilityStrength": 1.45
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "xatas-whisper", "abilityStrength": 1.45 }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 5,
         "duration": 1,
         "mode": "expected"
       },
       "observed": {
         "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 600
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 961
-            }
-          }
+          { "colour": "white", "shown": { "health": 600 } },
+          { "colour": "yellow", "shown": { "health": 961 } }
         ],
         "extras": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 226
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 362
-            }
-          }
+          { "colour": "white", "shown": { "health": 226 } },
+          { "colour": "yellow", "shown": { "health": 362 } }
         ]
       }
     },
@@ -156,63 +44,26 @@
         "build": {
           "weaponId": "arca-plasmor",
           "modules": [
-            {
-              "moduleId": "xatas-whisper",
-              "abilityStrength": 1.45
-            },
-            {
-              "moduleId": "primed-cleanse-infested",
-              "rank": 10
-            }
+            { "moduleId": "xatas-whisper", "abilityStrength": 1.45 },
+            { "moduleId": "primed-cleanse-infested", "rank": 10 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 5,
         "duration": 1,
         "mode": "expected"
       },
       "observed": {
         "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 930
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 1490
-            }
-          }
+          { "colour": "white", "shown": { "health": 930 } },
+          { "colour": "yellow", "shown": { "health": 1490 } }
         ],
         "extras": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 543
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 871
-            }
-          }
+          { "colour": "white", "shown": { "health": 543 } },
+          { "colour": "yellow", "shown": { "health": 871 } }
         ]
       }
     }

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Enemies/data/anarchs",
+  "items": [
+    {
+      "id": "anarch-arcus",
+      "name": "Anarch Arcus",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Dax/TauDaxArcher/AnarchTauDaxArcherAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Arcus",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 35,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "anarch-capsarii",
+      "name": "Anarch Capsarii",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Dax/TauDaxMedic/AnarchTauDaxMedicAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Capsarii",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 75,
+      "baseShield": 0,
+      "baseArmor": 20,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "anarch-gladius",
+      "name": "Anarch Gladius",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Dax/TauDaxSwordsman/AnarchTauDaxSwordsmanAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Gladius",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 175,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "anarch-grineer-lancer",
+      "name": "Anarch Grineer Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Grineer/TauGrineerLancer/AnarchTauGrineerLancerAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Grineer_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 125,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "anarch-grineer-trapper",
+      "name": "Anarch Grineer Trapper",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Grineer/TauGrineerTrapper/AnarchTauGrineerTrapperAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Grineer_Trapper",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "anarch-libritor",
+      "name": "Anarch Libritor",
+      "uniqueName": "/Lotus/Types/Enemies/Tau/Dax/TauDaxHeavyArch/AnarchTauDaxHeavyArchgunAgent",
+      "source": "https://wiki.warframe.com/w/Anarch_Libritor",
+      "gameVersion": "44.1.4.1",
+      "faction": "anarchs",
+      "scalingProfile": "anarchs",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    }
+  ]
+}

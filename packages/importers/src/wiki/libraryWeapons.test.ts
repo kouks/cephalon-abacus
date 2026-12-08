@@ -3,13 +3,14 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { GUN_MODULES } from './modules';
+import { GUN_MODULES, WIKI_MODULES } from './modules';
 import { gunOf } from './gun';
 import { importGuns } from './importGuns';
 import { luaModule } from './lua';
 import { meleeOf } from './melee';
 import { overridesFileSchema } from './overrides';
 import { tablesIn } from './read';
+import { weaponFiles } from './weaponFiles';
 
 const root = path.resolve(import.meta.dirname, '../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
@@ -26,13 +27,9 @@ const procs = new Map(
 const overridesIn = (file: string) =>
   overridesFileSchema.parse(JSON.parse(read(`packages/importers/overrides/${file}`))).overrides;
 
-/** The library's weapons of some slots, without their Incarnon forms, which ABA-157 imports. */
+/** The library's weapons of some slots. */
 const libraryOf = (slots: readonly string[]) =>
-  slots.flatMap((slot) =>
-    itemsOf(`weapons/${slot}.json`).map((weapon) =>
-      Object.fromEntries(Object.entries(weapon).filter(([key]) => key !== 'incarnon')),
-    ),
-  );
+  slots.flatMap((slot) => itemsOf(`weapons/${slot}.json`));
 
 const SETS = [
   {
@@ -87,5 +84,21 @@ describe.each(SETS)('the wiki’s $title, imported', ({ modules, slots, file, ma
     const ids = imported.weapons.map(({ id }) => id);
     expect(overrides.filter(({ weapon }) => !ids.includes(weapon))).toEqual([]);
     expect(imported.notes.filter(({ field }) => field === 'override')).toEqual([]);
+  });
+});
+
+describe('the library’s weapon files (ABA-158)', () => {
+  it('are what data:weapons writes: every weapon mapped in full, and the seed weapons', () => {
+    const files = weaponFiles({
+      modules: Object.fromEntries(
+        WIKI_MODULES.map((name) => [name, read(`packages/importers/wiki/${name}.lua`)]),
+      ) as Record<(typeof WIKI_MODULES)[number], string>,
+      overrides: { guns: overridesIn('weapons.json'), melee: overridesIn('melee.json') },
+      procs,
+      gameVersion: '44.1.4.1',
+    });
+    for (const name of WIKI_MODULES) {
+      expect(files[name]).toEqual(JSON.parse(read(`packages/data/library/weapons/${name}.json`)));
+    }
   });
 });

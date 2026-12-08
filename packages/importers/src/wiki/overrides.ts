@@ -30,7 +30,7 @@ const isFields = (value: unknown): value is Fields =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** Changes laid over fields: objects merge, lists and values replace, and `null` removes. */
-const merged = (fields: Fields, changes: Fields = {}): Fields =>
+export const merged = (fields: Fields, changes: Fields = {}): Fields =>
   Object.fromEntries(
     Object.entries({ ...fields, ...changes })
       .filter(([, value]) => value !== null)
@@ -51,9 +51,16 @@ const withoutLinks = (attack: Fields, omitted: readonly string[]): Fields => {
   return { ...attack, linkedAttacks: kept.length === 0 ? null : kept };
 };
 
+/** A weapon's attacks and its Incarnon form's, which an override names alike. */
+const formAttacksOf = (weapon: Fields): readonly Fields[] => {
+  const incarnon = weapon['incarnon'];
+  const attacks = isFields(incarnon) ? incarnon['attacks'] : undefined;
+  return Array.isArray(attacks) ? attacks.filter(isFields) : [];
+};
+
 /** The attack ids an override names that the weapon doesn't have: a stale override. */
-export const staleAttacks = ({ attacks }: Mapped, override: Override): readonly string[] => {
-  const ids = attacks.map(idOf);
+export const staleAttacks = (weapon: Mapped, override: Override): readonly string[] => {
+  const ids = [...weapon.attacks, ...formAttacksOf(weapon)].map(idOf);
   const named = [
     ...Object.keys(override.attacks ?? {}),
     ...(override.omitAttacks ?? []),
@@ -62,16 +69,23 @@ export const staleAttacks = ({ attacks }: Mapped, override: Override): readonly 
   return named.filter((id) => !ids.includes(id));
 };
 
-/** The weapon with an override applied: its fields first, then each attack's. */
-export const applyOverride = (weapon: Mapped, override: Override): Mapped => {
+/** A list of attacks with an override's attack changes: those it leaves out, changes and adds. */
+const patchedAttacks = (list: readonly Fields[], override: Override): readonly Fields[] => {
   const { attacks = {}, omitAttacks = [], addAttacks = [] } = override;
-  return {
-    ...merged(weapon, override.fields),
-    attacks: weapon.attacks
-      .filter((attack) => !omitAttacks.includes(idOf(attack)))
-      .flatMap((attack) => [
-        merged(withoutLinks(attack, omitAttacks), attacks[idOf(attack)] ?? {}),
-        ...addAttacks.filter(({ after }) => after === idOf(attack)).map((added) => added.attack),
-      ]),
-  };
+  return list
+    .filter((attack) => !omitAttacks.includes(idOf(attack)))
+    .flatMap((attack) => [
+      merged(withoutLinks(attack, omitAttacks), attacks[idOf(attack)] ?? {}),
+      ...addAttacks.filter(({ after }) => after === idOf(attack)).map((added) => added.attack),
+    ]);
+};
+
+/** The weapon with an override applied: its fields first, then each attack's, its form's too. */
+export const applyOverride = (weapon: Mapped, override: Override): Mapped => {
+  const fields = merged(weapon, override.fields);
+  const incarnon = fields['incarnon'];
+  const form = isFields(incarnon)
+    ? { incarnon: { ...incarnon, attacks: patchedAttacks(formAttacksOf(fields), override) } }
+    : {};
+  return { ...fields, ...form, attacks: patchedAttacks(weapon.attacks, override) };
 };

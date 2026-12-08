@@ -7,7 +7,17 @@ import { scaleEnemy } from '#engine/enemy/scaleEnemy.ts';
 import { loadRealLibrary } from './loadRealLibrary.ts';
 
 const library = loadRealLibrary();
-const enemies = [...library.enemies.values()];
+
+/** The library's enemies before it was written from the wiki (ABA-163): what the snapshots cover. */
+const SEED_ENEMIES = [
+  ...['crewman', 'moa', 'amalgam-heqet', 'corrupted-lancer', 'corrupted-heavy-gunner', 'butcher'],
+  ...['lancer', 'heavy-gunner', 'kuva-lancer', 'drekar-lancer-eximus', 'charger', 'runner'],
+  ...['charger-eximus', 'deimos-runner', 'zealoid-prelate', 'rogue-arcocanid', 'rogue-culverin'],
+  ...['scaldra-jaeger', 'scaldra-eradicator', 'battalyst', 'conculyst', 'ortholyst', 'symbilyst'],
+  ...['summulyst', 'angst', 'malice', 'mania', 'misery', 'torment', 'violence', 'techrot-obsolyte'],
+  ...['thrax-centurion', 'thrax-centurion-spectral', 'thrax-legatus', 'thrax-legatus-spectral'],
+];
+const enemies = SEED_ENEMIES.map((id) => must(library.enemies.get(id), `No ${id}`));
 
 /** Body parts as the wiki's table has them, e.g. "head 3x head weakPoint headcrit 2". */
 const partsOf = ({ bodyParts }: (typeof enemies)[number]) =>
@@ -37,9 +47,9 @@ it('the enemies have the body parts of the game', () => {
     ['heavy-gunner', HEAD],
     ['kuva-lancer', HEAD],
     ['drekar-lancer-eximus', HEAD],
-    ['charger', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['charger', 'body 1x, mouth 1x head weakPoint headcrit 2'],
     ['runner', HEAD],
-    ['charger-eximus', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['charger-eximus', 'body 1x, mouth 1x head weakPoint headcrit 2'],
     ['deimos-runner', HEAD],
     ['zealoid-prelate', HEAD],
     ['rogue-arcocanid', 'body 1x, head 1.5x head weakPoint headcrit 2'],
@@ -48,9 +58,9 @@ it('the enemies have the body parts of the game', () => {
     ['scaldra-eradicator', HEAD],
     ['battalyst', HEAD],
     ['conculyst', HEAD],
-    ['ortholyst', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['ortholyst', 'body 1x, head 3x head weakPoint headcrit 2'],
     ['symbilyst', HEAD],
-    ['summulyst', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['summulyst', 'body 1x, head 3x head weakPoint headcrit 2'],
     ['angst', 'body 1x, head 1x head weakPoint headcrit 2'],
     ['malice', 'body 1x, head 1x head weakPoint headcrit 2'],
     ['mania', 'body 1x, head 1x head weakPoint headcrit 2'],
@@ -175,7 +185,7 @@ describe('the enemies at levels 50 and 150', () => {
     expect(rounded(statsAt(id, 150))).toEqual(at150);
   });
 
-  it.each(enemies.map(({ id }) => id))('%s on the Steel Path', (id) => {
+  it.each([...library.enemies.keys()])('%s on the Steel Path', (id) => {
     for (const level of [50, 150]) {
       const [plain, steel] = [statsAt(id, level), statsAt(id, level, true)];
       expect(steel.health.value / plain.health.value).toBeCloseTo(2.5, 5);

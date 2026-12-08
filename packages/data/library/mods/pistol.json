@@ -4,16 +4,13 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
-      "id": "hornet-strike",
-      "name": "Hornet Strike",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
-      "source": "https://wiki.warframe.com/w/Hornet_Strike",
+      "id": "accelerated-isotope",
+      "name": "Accelerated Isotope",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/RadiationFireratePistolMod",
+      "source": "https://wiki.warframe.com/w/Accelerated_Isotope",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
+      "rank": { "max": 3, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -26,11 +23,32 @@
         ]
       },
       "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 2.2
-        }
+        { "bucket": "damage.element.radiation", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "anemic-agility",
+      "name": "Anemic Agility",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedFireRateDamagePistol",
+      "source": "https://wiki.warframe.com/w/Anemic_Agility",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 },
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": -0.15 }
       ]
     },
     {
@@ -40,10 +58,753 @@
       "source": "https://wiki.warframe.com/w/Barrel_Diffusion",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
       },
+      "exclusiveGroup": "barrel-diffusion",
+      "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "bore",
+      "name": "Bore",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponEventPunctureDamageMod",
+      "source": "https://wiki.warframe.com/w/Bore",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "concussion-rounds",
+      "name": "Concussion Rounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod",
+      "source": "https://wiki.warframe.com/w/Concussion_Rounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "convulsion",
+      "name": "Convulsion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponElectricityDamageMod",
+      "source": "https://wiki.warframe.com/w/Convulsion",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "convulsion",
+      "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.9 }
+      ]
+    },
+    {
+      "id": "creeping-bullseye",
+      "name": "Creeping Bullseye",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritChanceFireRatePistol",
+      "source": "https://wiki.warframe.com/w/Creeping_Bullseye",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "pistol-gambit",
+      "effects": [
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 2 },
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": -0.2 }
+      ]
+    },
+    {
+      "id": "deep-freeze",
+      "name": "Deep Freeze",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFreezeDamageMod",
+      "source": "https://wiki.warframe.com/w/Deep_Freeze",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "expel-corpus",
+      "name": "Expel Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageCorpus",
+      "source": "https://wiki.warframe.com/w/Expel_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "expel-orokin",
+      "name": "Expel Orokin",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageCorrupted",
+      "source": "https://wiki.warframe.com/w/Expel_Orokin",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-orokin",
+      "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "expel-grineer",
+      "name": "Expel Grineer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageGrineer",
+      "source": "https://wiki.warframe.com/w/Expel_Grineer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-grineer",
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "expel-infested",
+      "name": "Expel Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageInfested",
+      "source": "https://wiki.warframe.com/w/Expel_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "expel-the-murmur",
+      "name": "Expel The Murmur",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageMurmurs",
+      "source": "https://wiki.warframe.com/w/Expel_The_Murmur",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-the-murmur",
+      "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "flawed-barrel-diffusion",
+      "name": "Flawed Barrel Diffusion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireIterationsModBeginner",
+      "source": "https://wiki.warframe.com/w/Barrel_Diffusion",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "barrel-diffusion",
+      "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "flawed-concussion-rounds",
+      "name": "Flawed Concussion Rounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponImpactDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Concussion_Rounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.32 }]
+    },
+    {
+      "id": "flawed-convulsion",
+      "name": "Flawed Convulsion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponElectricityDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Convulsion",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "convulsion",
+      "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "flawed-deep-freeze",
+      "name": "Flawed Deep Freeze",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFreezeDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Deep_Freeze",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-expel-corpus",
+      "name": "Flawed Expel Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageCorpusBeginner",
+      "source": "https://wiki.warframe.com/w/Expel_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.1 }]
+    },
+    {
+      "id": "flawed-expel-grineer",
+      "name": "Flawed Expel Grineer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageGrineerBeginner",
+      "source": "https://wiki.warframe.com/w/Expel_Grineer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-grineer",
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.1 }]
+    },
+    {
+      "id": "flawed-expel-infested",
+      "name": "Flawed Expel Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPistolFactionDamageInfestedBeginner",
+      "source": "https://wiki.warframe.com/w/Expel_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.1 }]
+    },
+    {
+      "id": "flawed-gunslinger",
+      "name": "Flawed Gunslinger",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireRateModBeginner",
+      "source": "https://wiki.warframe.com/w/Gunslinger",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "flawed-heated-charge",
+      "name": "Flawed Heated Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Heated_Charge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "heated-charge",
+      "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "flawed-hornet-strike",
+      "name": "Flawed Hornet Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponDamageAmountModBeginner",
+      "source": "https://wiki.warframe.com/w/Hornet_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "flawed-no-return",
+      "name": "Flawed No Return",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponArmorPiercingDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/No_Return",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-pathogen-rounds",
+      "name": "Flawed Pathogen Rounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponToxinDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Pathogen_Rounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "flawed-pistol-gambit",
+      "name": "Flawed Pistol Gambit",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritChanceModBeginner",
+      "source": "https://wiki.warframe.com/w/Pistol_Gambit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "pistol-gambit",
+      "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-quickdraw",
+      "name": "Flawed Quickdraw",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponReloadSpeedModBeginner",
+      "source": "https://wiki.warframe.com/w/Quickdraw",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "quickdraw",
+      "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-razor-shot",
+      "name": "Flawed Razor Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponSlashDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Razor_Shot",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "flawed-seeker",
+      "name": "Flawed Seeker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponPunctureDepthModBeginner",
+      "source": "https://wiki.warframe.com/w/Seeker_(Mod)",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-slip-magazine",
+      "name": "Flawed Slip Magazine",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponClipMaxModBeginner",
+      "source": "https://wiki.warframe.com/w/Slip_Magazine",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "slip-magazine",
+      "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.1 }]
+    },
+    {
+      "id": "flawed-target-cracker",
+      "name": "Flawed Target Cracker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Target_Cracker",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "target-cracker",
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "flawed-trick-mag",
+      "name": "Flawed Trick Mag",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponAmmoMaxModBeginner",
+      "source": "https://wiki.warframe.com/w/Trick_Mag",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "frostbite",
+      "name": "Frostbite",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/IceEventPistolMod",
+      "source": "https://wiki.warframe.com/w/Frostbite",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "fulmination",
+      "name": "Fulmination",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/AmbulasEvent/SecondaryExplosionRadiusMod",
+      "source": "https://wiki.warframe.com/w/Fulmination",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "fulmination",
+      "effects": [{ "bucket": "aoeRadius", "op": "STACKING_MULTIPLY", "value": 0.24 }]
+    },
+    {
+      "id": "galvanized-crosshairs",
+      "name": "Galvanized Crosshairs",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolSPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Crosshairs",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "hydraulic-crosshairs",
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 12 }
+          }
+        },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.4,
+          "condition": {
+            "trigger": "onWeakPointKill",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 12 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "galvanized-diffusion",
+      "name": "Galvanized Diffusion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Diffusion",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -57,213 +818,27 @@
       },
       "exclusiveGroup": "barrel-diffusion",
       "effects": [
+        { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 1.1 },
         {
           "bucket": "multishot",
           "op": "STACKING_MULTIPLY",
-          "value": 1.2
-        }
-      ]
-    },
-    {
-      "id": "lethal-torrent",
-      "name": "Lethal Torrent",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/GrinderMod",
-      "source": "https://wiki.warframe.com/w/Lethal_Torrent",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "fireRate",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "multishot",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "pistol-gambit",
-      "name": "Pistol Gambit",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
-      "source": "https://wiki.warframe.com/w/Pistol_Gambit",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "pistol-gambit",
-      "effects": [
-        {
-          "bucket": "crit.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.2
-        }
-      ]
-    },
-    {
-      "id": "primed-pistol-gambit",
-      "name": "Primed Pistol Gambit",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponCritChanceModBeginnerExpert",
-      "source": "https://wiki.warframe.com/w/Primed_Pistol_Gambit",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "pistol-gambit",
-      "effects": [
-        {
-          "bucket": "crit.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.87
-        }
-      ]
-    },
-    {
-      "id": "target-cracker",
-      "name": "Target Cracker",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponCritDamageMod",
-      "source": "https://wiki.warframe.com/w/Target_Cracker",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "target-cracker",
-      "effects": [
-        {
-          "bucket": "crit.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "primed-target-cracker",
-      "name": "Primed Target Cracker",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/PrimedWeaponCritDamageMod",
-      "source": "https://wiki.warframe.com/w/Primed_Target_Cracker",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "target-cracker",
-      "effects": [
-        {
-          "bucket": "crit.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.1
-        }
-      ]
-    },
-    {
-      "id": "sure-shot",
-      "name": "Sure Shot",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponStunChanceMod",
-      "source": "https://wiki.warframe.com/w/Sure_Shot",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "sure-shot",
-      "effects": [
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
+          "value": 0.3,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+          }
         }
       ]
     },
     {
       "id": "galvanized-shot",
       "name": "Galvanized Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod",
       "source": "https://wiki.warframe.com/w/Galvanized_Shot",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -277,367 +852,16 @@
       },
       "exclusiveGroup": "sure-shot",
       "effects": [
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.8
-        },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.8 },
         {
           "bucket": "damage.conditionOverload",
           "op": "STACKING_MULTIPLY",
-          "value": {
-            "value": 0.4,
-            "times": ["statusType"]
-          },
+          "value": { "value": 0.4, "times": ["statusType"] },
           "condition": {
             "trigger": "onKill",
             "target": "self",
-            "stacks": {
-              "max": 3,
-              "perTrigger": 1,
-              "decay": "stepped",
-              "duration": 14
-            }
+            "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 14 }
           }
-        }
-      ]
-    },
-    {
-      "id": "perpetual-agony",
-      "name": "Perpetual Agony",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponProcTimeMod",
-      "source": "https://wiki.warframe.com/w/Perpetual_Agony",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "status.duration",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "heated-charge",
-      "name": "Heated Charge",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireDamageMod",
-      "source": "https://wiki.warframe.com/w/Heated_Charge",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "heated-charge",
-      "effects": [
-        {
-          "bucket": "damage.element.heat",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "primed-heated-charge",
-      "name": "Primed Heated Charge",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponFireDamageModExpert",
-      "source": "https://wiki.warframe.com/w/Primed_Heated_Charge",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "heated-charge",
-      "effects": [
-        {
-          "bucket": "damage.element.heat",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.65
-        }
-      ]
-    },
-    {
-      "id": "deep-freeze",
-      "name": "Deep Freeze",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFreezeDamageMod",
-      "source": "https://wiki.warframe.com/w/Deep_Freeze",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.cold",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "convulsion",
-      "name": "Convulsion",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponElectricityDamageMod",
-      "source": "https://wiki.warframe.com/w/Convulsion",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "convulsion",
-      "effects": [
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "primed-convulsion",
-      "name": "Primed Convulsion",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/PrimedWeaponElectricityDamageMod",
-      "source": "https://wiki.warframe.com/w/Primed_Convulsion",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "exclusiveGroup": "convulsion",
-      "effects": [
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.65
-        }
-      ]
-    },
-    {
-      "id": "pathogen-rounds",
-      "name": "Pathogen Rounds",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponToxinDamageMod",
-      "source": "https://wiki.warframe.com/w/Pathogen_Rounds",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.toxin",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "magnetic-might",
-      "name": "Magnetic Might",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
-      "source": "https://wiki.warframe.com/w/Magnetic_Might",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.magnetic",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "crit.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.4
-        }
-      ]
-    },
-    {
-      "id": "concussion-rounds",
-      "name": "Concussion Rounds",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod",
-      "source": "https://wiki.warframe.com/w/Concussion_Rounds",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.ips.impact",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "no-return",
-      "name": "No Return",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
-      "source": "https://wiki.warframe.com/w/No_Return",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.ips.puncture",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    },
-    {
-      "id": "razor-shot",
-      "name": "Razor Shot",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponSlashDamageMod",
-      "source": "https://wiki.warframe.com/w/Razor_Shot",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "classes": [
-          "pistol",
-          "dual-pistol",
-          "shotgun-sidearm",
-          "dual-shotgun",
-          "thrown",
-          "crossbow"
-        ]
-      },
-      "effects": [
-        {
-          "bucket": "damage.ips.slash",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
         }
       ]
     },
@@ -648,10 +872,470 @@
       "source": "https://wiki.warframe.com/w/Gunslinger",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
       },
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.72 }]
+    },
+    {
+      "id": "heated-charge",
+      "name": "Heated Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireDamageMod",
+      "source": "https://wiki.warframe.com/w/Heated_Charge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "heated-charge",
+      "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "hollow-point",
+      "name": "Hollow Point",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritDamagePistol",
+      "source": "https://wiki.warframe.com/w/Hollow_Point",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": -0.15 }
+      ]
+    },
+    {
+      "id": "hornet-strike",
+      "name": "Hornet Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
+      "source": "https://wiki.warframe.com/w/Hornet_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.2 }]
+    },
+    {
+      "id": "hydraulic-crosshairs",
+      "name": "Hydraulic Crosshairs",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/CritChanceWhileAimingPistolMod",
+      "source": "https://wiki.warframe.com/w/Hydraulic_Crosshairs",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "hydraulic-crosshairs",
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.35,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ice-storm",
+      "name": "Ice Storm",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/IceStormMod",
+      "source": "https://wiki.warframe.com/w/Ice_Storm",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.4 },
+        { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "jolt",
+      "name": "Jolt",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/ElectEventPistolMod",
+      "source": "https://wiki.warframe.com/w/Jolt",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "lethal-momentum",
+      "name": "Lethal Momentum",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponProjectileSpeedMod",
+      "source": "https://wiki.warframe.com/w/Lethal_Momentum",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.4 }]
+    },
+    {
+      "id": "lethal-torrent",
+      "name": "Lethal Torrent",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/GrinderMod",
+      "source": "https://wiki.warframe.com/w/Lethal_Torrent",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "magnetic-might",
+      "name": "Magnetic Might",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+      "source": "https://wiki.warframe.com/w/Magnetic_Might",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.magnetic", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "magnum-force",
+      "name": "Magnum Force",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedDamageRecoilPistol",
+      "source": "https://wiki.warframe.com/w/Magnum_Force",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
+    },
+    {
+      "id": "maim",
+      "name": "Maim",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponEventSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Maim",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "merciless-gunfight",
+      "name": "Merciless Gunfight",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CriticalDamagePunchThroughMod",
+      "source": "https://wiki.warframe.com/w/Merciless_Gunfight",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.45 },
+        { "bucket": "punchThrough", "op": "ADD", "value": 1.2 }
+      ]
+    },
+    {
+      "id": "no-return",
+      "name": "No Return",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
+      "source": "https://wiki.warframe.com/w/No_Return",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "pathogen-rounds",
+      "name": "Pathogen Rounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponToxinDamageMod",
+      "source": "https://wiki.warframe.com/w/Pathogen_Rounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "perpetual-agony",
+      "name": "Perpetual Agony",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponProcTimeMod",
+      "source": "https://wiki.warframe.com/w/Perpetual_Agony",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "pistol-acuity",
+      "name": "Pistol Acuity",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointCriticalChanceMod",
+      "source": "https://wiki.warframe.com/w/Pistol_Acuity",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "weakPoint.damage", "op": "ADD", "value": 3.498 },
+        { "bucket": "crit.chanceWeakPoint", "op": "STACKING_MULTIPLY", "value": 3.498 }
+      ],
+      "locks": ["multishot"]
+    },
+    {
+      "id": "pistol-elementalist",
+      "name": "Pistol Elementalist",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/PistolStatusDamageDuoMod",
+      "source": "https://wiki.warframe.com/w/Pistol_Elementalist",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "status.damage", "op": "STACKING_MULTIPLY", "value": 0.9 },
+        { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "pistol-gambit",
+      "name": "Pistol Gambit",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponCritChanceMod",
+      "source": "https://wiki.warframe.com/w/Pistol_Gambit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "pistol-gambit",
+      "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "pistol-pestilence",
+      "name": "Pistol Pestilence",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/PoisonEventPistolMod",
+      "source": "https://wiki.warframe.com/w/Pistol_Pestilence",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "pressurized-magazine",
+      "name": "Pressurized Magazine",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/FireRateWhileAimingPistolMod",
+      "source": "https://wiki.warframe.com/w/Pressurized_Magazine",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -667,21 +1351,24 @@
         {
           "bucket": "fireRate",
           "op": "STACKING_MULTIPLY",
-          "value": 0.72
+          "value": 0.9,
+          "condition": {
+            "trigger": "onReload",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
         }
       ]
     },
     {
-      "id": "expel-grineer",
-      "name": "Expel Grineer",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageGrineer",
-      "source": "https://wiki.warframe.com/w/Expel_Grineer",
+      "id": "primed-convulsion",
+      "name": "Primed Convulsion",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/PrimedWeaponElectricityDamageMod",
+      "source": "https://wiki.warframe.com/w/Primed_Convulsion",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -693,14 +1380,54 @@
           "crossbow"
         ]
       },
-      "exclusiveGroup": "expel-grineer",
+      "exclusiveGroup": "convulsion",
       "effects": [
-        {
-          "bucket": "damage.faction.grineer",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.3
-        }
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 1.65 }
       ]
+    },
+    {
+      "id": "primed-expel-corpus",
+      "name": "Primed Expel Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageCorpusExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Expel_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-expel-orokin",
+      "name": "Primed Expel Orokin",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageCorruptedExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Expel_Orokin",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "expel-orokin",
+      "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.55 }]
     },
     {
       "id": "primed-expel-grineer",
@@ -709,10 +1436,7 @@
       "source": "https://wiki.warframe.com/w/Primed_Expel_Grineer",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -725,25 +1449,16 @@
         ]
       },
       "exclusiveGroup": "expel-grineer",
-      "effects": [
-        {
-          "bucket": "damage.faction.grineer",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.55
-        }
-      ]
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.55 }]
     },
     {
-      "id": "pistol-acuity",
-      "name": "Pistol Acuity",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointCriticalChanceMod",
-      "source": "https://wiki.warframe.com/w/Pistol_Acuity",
+      "id": "primed-expel-infested",
+      "name": "Primed Expel Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageInfestedExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Expel_Infested",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -755,54 +1470,17 @@
           "crossbow"
         ]
       },
-      "effects": [
-        {
-          "bucket": "weakPoint.damage",
-          "op": "ADD",
-          "value": 3.498
-        },
-        {
-          "bucket": "crit.chanceWeakPoint",
-          "op": "STACKING_MULTIPLY",
-          "value": 3.498
-        }
-      ],
-      "locks": ["multishot"]
+      "exclusiveGroup": "expel-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.55 }]
     },
     {
-      "id": "ruinous-extension",
-      "name": "Ruinous Extension",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponBeamDistanceMod",
-      "source": "https://wiki.warframe.com/w/Ruinous_Extension",
+      "id": "primed-expel-the-murmur",
+      "name": "Primed Expel The Murmur",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageMurmursExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Expel_The_Murmur",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"],
-        "tags": ["BEAM"]
-      },
-      "effects": [
-        {
-          "bucket": "range",
-          "op": "ADD",
-          "value": 8
-        }
-      ]
-    },
-    {
-      "id": "fulmination",
-      "name": "Fulmination",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/AmbulasEvent/SecondaryExplosionRadiusMod",
-      "source": "https://wiki.warframe.com/w/Fulmination",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -814,14 +1492,8 @@
           "crossbow"
         ]
       },
-      "exclusiveGroup": "fulmination",
-      "effects": [
-        {
-          "bucket": "aoeRadius",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.24
-        }
-      ]
+      "exclusiveGroup": "expel-the-murmur",
+      "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
     },
     {
       "id": "primed-fulmination",
@@ -830,10 +1502,7 @@
       "source": "https://wiki.warframe.com/w/Primed_Fulmination",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
+      "rank": { "max": 10, "perRank": "linear" },
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -846,13 +1515,449 @@
         ]
       },
       "exclusiveGroup": "fulmination",
+      "effects": [{ "bucket": "aoeRadius", "op": "STACKING_MULTIPLY", "value": 0.44 }]
+    },
+    {
+      "id": "primed-heated-charge",
+      "name": "Primed Heated Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponFireDamageModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Heated_Charge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "heated-charge",
+      "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 1.65 }]
+    },
+    {
+      "id": "primed-pistol-gambit",
+      "name": "Primed Pistol Gambit",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponCritChanceModBeginnerExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Pistol_Gambit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "pistol-gambit",
+      "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 1.87 }]
+    },
+    {
+      "id": "primed-quickdraw",
+      "name": "Primed Quickdraw",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponReloadSpeedModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Quickdraw",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "quickdraw",
+      "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.88 }]
+    },
+    {
+      "id": "primed-slip-magazine",
+      "name": "Primed Slip Magazine",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponClipMaxModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Slip_Magazine",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "slip-magazine",
+      "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-steady-hands",
+      "name": "Primed Steady Hands",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponRecoilReductionModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Steady_Hands",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "steady-hands",
+      "effects": []
+    },
+    {
+      "id": "primed-target-cracker",
+      "name": "Primed Target Cracker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/PrimedWeaponCritDamageMod",
+      "source": "https://wiki.warframe.com/w/Primed_Target_Cracker",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "target-cracker",
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 1.1 }]
+    },
+    {
+      "id": "pummel",
+      "name": "Pummel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponEventPistolImpactDamageMod",
+      "source": "https://wiki.warframe.com/w/Pummel",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "quickdraw",
+      "name": "Quickdraw",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponReloadSpeedMod",
+      "source": "https://wiki.warframe.com/w/Quickdraw",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "quickdraw",
+      "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.48 }]
+    },
+    {
+      "id": "razor-shot",
+      "name": "Razor Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Razor_Shot",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "ruinous-extension",
+      "name": "Ruinous Extension",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponBeamDistanceMod",
+      "source": "https://wiki.warframe.com/w/Ruinous_Extension",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["secondary"], "tags": ["BEAM"] },
+      "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/FireEventPistolMod",
+      "source": "https://wiki.warframe.com/w/Scorch_(Mod)",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "seeker",
+      "name": "Seeker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPunctureDepthMod",
+      "source": "https://wiki.warframe.com/w/Seeker_(Mod)",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 2.1 }]
+    },
+    {
+      "id": "sharpened-bullets",
+      "name": "Sharpened Bullets",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/CritDamageWhileAimingPistolMod",
+      "source": "https://wiki.warframe.com/w/Sharpened_Bullets",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
       "effects": [
         {
-          "bucket": "aoeRadius",
+          "bucket": "crit.damage",
           "op": "STACKING_MULTIPLY",
-          "value": 0.44
+          "value": 0.75,
+          "condition": {
+            "trigger": "onKill",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
         }
       ]
+    },
+    {
+      "id": "slip-magazine",
+      "name": "Slip Magazine",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponClipMaxMod",
+      "source": "https://wiki.warframe.com/w/Slip_Magazine",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "slip-magazine",
+      "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "steady-hands",
+      "name": "Steady Hands",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponRecoilReductionMod",
+      "source": "https://wiki.warframe.com/w/Steady_Hands",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "steady-hands",
+      "effects": []
+    },
+    {
+      "id": "stunning-speed",
+      "name": "Stunning Speed",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/StunningSpeedMod",
+      "source": "https://wiki.warframe.com/w/Stunning_Speed",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.4 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.3 }
+      ]
+    },
+    {
+      "id": "sure-shot",
+      "name": "Sure Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponStunChanceMod",
+      "source": "https://wiki.warframe.com/w/Sure_Shot",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "sure-shot",
+      "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "tainted-clip",
+      "name": "Tainted Clip",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedMaxClipReloadSpeedPistol",
+      "source": "https://wiki.warframe.com/w/Tainted_Clip",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": -0.3 }
+      ]
+    },
+    {
+      "id": "target-cracker",
+      "name": "Target Cracker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponCritDamageMod",
+      "source": "https://wiki.warframe.com/w/Target_Cracker",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "target-cracker",
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "trick-mag",
+      "name": "Trick Mag",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponAmmoMaxMod",
+      "source": "https://wiki.warframe.com/w/Trick_Mag",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     }
   ]
 }

@@ -39,7 +39,7 @@ export const makeLoadout = (
   const settled = { ...DEFAULT_ASSUMPTIONS, ...assumptions };
   const collected = collectEffects(scenario, library, settled);
   const combo = comboOf(build, { weapon, collected, library });
-  const sniper = sniperComboOf(build, weapon);
+  const sniper = sniperComboOf(build, { weapon, collected, library });
   return {
     build,
     library,

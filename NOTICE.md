@@ -1,0 +1,41 @@
+# Notices and attributions
+
+Cephalon Abacus is a fan project. It is not affiliated with or endorsed by Digital Extremes. Warframe, the Warframe logo and Evolution Engine are registered trademarks of Digital Extremes Ltd.
+
+## Game data from the Warframe Wiki
+
+The game library (`packages/data/library/`) and the wiki's data modules saved in `packages/importers/wiki/` come from the [Warframe Wiki](https://wiki.warframe.com), by its contributors. The library is written from the wiki's data modules and the hand corrections in `packages/importers/overrides/`. Each item's `source` field links the wiki page it came from.
+
+The wiki declares its content [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Its [Licensing page](https://wiki.warframe.com/w/WARFRAME_Wiki:Licensing) names CC BY-SA in its text but links the NonCommercial licence, so we follow the stricter one. **The files above, and the library derived from them, are shared under CC BY-NC-SA 3.0:**
+
+- **Attribution:** credit the Warframe Wiki and its contributors, and link the licence.
+- **NonCommercial:** no paid access to them, or to a product built on them.
+- **ShareAlike:** changes to them go out under the same licence.
+
+The in-game readings in `tests/golden/` are the project's own. Each one records who took it.
+
+## What ships where
+
+| Source                                                                                       | Licence                                                                         | Decision                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [Warframe Wiki](https://wiki.warframe.com) data modules and pages                            | CC BY-NC-SA 3.0 (declared by the site)                                          | Saved in the repo and bundled in the app as the library, with this notice and the app's credits line      |
+| [WFCD `warframe-items`](https://github.com/WFCD/warframe-items)                              | MIT                                                                             | Not used. If adopted, it ships in the repo with its MIT notice added here                                 |
+| [`warframe-public-export-plus`](https://github.com/calamity-inc/warframe-public-export-plus) | MIT                                                                             | Not used. Same rule as WFCD                                                                               |
+| DE's Public Export                                                                           | No licence given; DE's [content policy](https://www.warframe.com/contentpolicy) | Not used, and not bundled. If needed, the user's browser fetches it, so the repo holds none of DE's files |
+| warframe.com patch notes                                                                     | DE's                                                                            | Cited by link for what changed, never copied                                                              |
+| Game images, icons and logos                                                                 | DE's                                                                            | None ship. A decision of their own comes before any does                                                  |
+
+## DE's content policy
+
+The project follows Digital Extremes' [content policy](https://www.warframe.com/contentpolicy):
+
+- **Non-commercial:** no charge for access.
+- **Ads:** passive ads at most, if ever.
+- **Logos:** no Warframe or Digital Extremes logos.
+- **Name:** no DE trademark in the product's name. Descriptions say "a damage calculator for Warframe".
+
+## In the app
+
+The app shows this credits line in its footer, on every screen (the UI phase builds it):
+
+> Game data from the [Warframe Wiki](https://wiki.warframe.com) ([CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)). A fan project, not affiliated with Digital Extremes.

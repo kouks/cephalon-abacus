@@ -4,99 +4,430 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
-      "id": "blood-rush",
-      "name": "Blood Rush",
-      "source": "https://wiki.warframe.com/w/Blood_Rush",
+      "id": "auger-strike",
+      "name": "Auger Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponEventPunctureDamageMod",
+      "source": "https://wiki.warframe.com/w/Auger_Strike",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 10,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "berserker-fury",
+      "name": "Berserker Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod",
+      "source": "https://wiki.warframe.com/w/Berserker_Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fury",
       "effects": [
         {
-          "bucket": "crit.chanceCombo",
+          "bucket": "fireRate",
           "op": "STACKING_MULTIPLY",
-          "value": {
-            "value": 0.4,
-            "times": ["comboTier"]
+          "value": 0.35,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped", "duration": 10 }
           }
         }
       ]
     },
     {
-      "id": "weeping-wounds",
-      "name": "Weeping Wounds",
-      "source": "https://wiki.warframe.com/w/Weeping_Wounds",
+      "id": "blood-rush",
+      "name": "Blood Rush",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ComboCritChanceMod",
+      "source": "https://wiki.warframe.com/w/Blood_Rush",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "effects": [
         {
-          "bucket": "status.chanceCombo",
+          "bucket": "crit.chanceCombo",
           "op": "STACKING_MULTIPLY",
-          "value": {
-            "value": 0.4,
-            "times": ["comboTier"]
-          }
+          "value": { "value": 0.4, "times": ["comboTier"] }
+        }
+      ]
+    },
+    {
+      "id": "body-count",
+      "name": "Body Count",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ComboDurationMod",
+      "source": "https://wiki.warframe.com/w/Body_Count",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "body-count",
+      "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 12 }]
+    },
+    {
+      "id": "buzz-kill",
+      "name": "Buzz Kill",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponEventSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Buzz_Kill",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "collision-force",
+      "name": "Collision Force",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponEventMeleeImpactDamageMod",
+      "source": "https://wiki.warframe.com/w/Collision_Force",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "condition-overload",
+      "name": "Condition Overload",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponDamageIfVictimProcActive",
+      "source": "https://wiki.warframe.com/w/Condition_Overload",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.conditionOverload",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.7998, "times": ["statusType"] }
         }
       ]
     },
     {
       "id": "corrupt-charge",
       "name": "Corrupt Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedHeavyDamageChargeSpeedMod",
       "source": "https://wiki.warframe.com/w/Corrupt_Charge",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "combo.initial", "op": "ADD", "value": 30 },
+        { "bucket": "combo.duration", "op": "STACKING_MULTIPLY", "value": -0.5 }
+      ]
+    },
+    {
+      "id": "drifting-contact",
+      "name": "Drifting Contact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/ComboTimeStatusChanceMod",
+      "source": "https://wiki.warframe.com/w/Drifting_Contact",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "combo.duration", "op": "ADD", "value": 10 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "fever-strike",
+      "name": "Fever Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponToxinDamageMod",
+      "source": "https://wiki.warframe.com/w/Fever_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fever-strike",
+      "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "flawed-berserker-fury",
+      "name": "Flawed Berserker Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner",
+      "source": "https://wiki.warframe.com/w/Berserker_Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fury",
       "effects": [
         {
-          "bucket": "combo.initial",
-          "op": "ADD",
-          "value": 30
-        },
-        {
-          "bucket": "combo.duration",
+          "bucket": "fireRate",
           "op": "STACKING_MULTIPLY",
-          "value": -0.5
+          "value": 0.233,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+          }
         }
       ]
     },
     {
-      "id": "condition-overload",
-      "name": "Condition Overload",
-      "source": "https://wiki.warframe.com/w/Condition_Overload",
+      "id": "flawed-fever-strike",
+      "name": "Flawed Fever Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponToxinDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Fever_Strike",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fever-strike",
+      "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-fury",
+      "name": "Flawed Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+      "source": "https://wiki.warframe.com/w/Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fury",
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-heavy-trauma",
+      "name": "Flawed Heavy Trauma",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponImpactDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Heavy_Trauma",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "heavy-trauma",
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-jagged-edge",
+      "name": "Flawed Jagged Edge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponSlashDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Jagged_Edge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-melee-prowess",
+      "name": "Flawed Melee Prowess",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponStunChanceModBeginner",
+      "source": "https://wiki.warframe.com/w/Melee_Prowess",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-molten-impact",
+      "name": "Flawed Molten Impact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Molten_Impact",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-north-wind",
+      "name": "Flawed North Wind",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFreezeDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/North_Wind",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-organ-shatter",
+      "name": "Flawed Organ Shatter",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Organ_Shatter",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "organ-shatter",
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-pressure-point",
+      "name": "Flawed Pressure Point",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Pressure_Point",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "pressure-point",
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.8 }]
+    },
+    {
+      "id": "flawed-reflex-coil",
+      "name": "Flawed Reflex Coil",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeChargeRateModBeginner",
+      "source": "https://wiki.warframe.com/w/Reflex_Coil",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "reflex-coil",
+      "effects": [{ "bucket": "heavy.efficiency", "op": "ADD", "value": 0.4 }]
+    },
+    {
+      "id": "flawed-shocking-touch",
+      "name": "Flawed Shocking Touch",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponElectricityDamageModBeginner",
+      "source": "https://wiki.warframe.com/w/Shocking_Touch",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "flawed-smite-corpus",
+      "name": "Flawed Smite Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageCorpusBeginner",
+      "source": "https://wiki.warframe.com/w/Smite_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-smite-grineer",
+      "name": "Flawed Smite Grineer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageGrineerBeginner",
+      "source": "https://wiki.warframe.com/w/Smite_Grineer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-grineer",
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-smite-infested",
+      "name": "Flawed Smite Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponMeleeFactionDamageInfestedBeginner",
+      "source": "https://wiki.warframe.com/w/Smite_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+    },
+    {
+      "id": "flawed-sundering-strike",
+      "name": "Flawed Sundering Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponArmorPiercingDamageMod",
+      "source": "https://wiki.warframe.com/w/Sundering_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "focus-energy",
+      "name": "Focus Energy",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/FocusEnergyMod",
+      "source": "https://wiki.warframe.com/w/Focus_Energy",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "heavy.efficiency", "op": "ADD", "value": 0.4 },
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "focus-radon",
+      "name": "Focus Radon",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/RadiationEfficiencyMeleeMod",
+      "source": "https://wiki.warframe.com/w/Focus_Radon",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.radiation", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "heavy.efficiency", "op": "ADD", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "fury",
+      "name": "Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFireRateMod",
+      "source": "https://wiki.warframe.com/w/Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fury",
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "galvanized-elementalist",
+      "name": "Galvanized Elementalist",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Elementalist",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "melee-elementalist",
+      "effects": [
+        { "bucket": "status.damage", "op": "STACKING_MULTIPLY", "value": 0.8 },
         {
-          "bucket": "damage.conditionOverload",
+          "bucket": "status.chance",
           "op": "STACKING_MULTIPLY",
-          "value": {
-            "value": 0.7998,
-            "times": ["statusType"]
+          "value": 0.3,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "galvanized-reflex",
+      "name": "Galvanized Reflex",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Reflex",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "reflex-coil",
+      "effects": [
+        { "bucket": "heavy.efficiency", "op": "ADD", "value": 0.5 },
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 20,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 20 }
           }
         }
       ]
@@ -104,66 +435,446 @@
     {
       "id": "gladiator-might",
       "name": "Gladiator Might",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorMightMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Might",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "set": "gladiator",
-      "effects": [
-        {
-          "bucket": "crit.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
     {
       "id": "gladiator-rush",
       "name": "Gladiator Rush",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorRushMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Rush",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "set": "gladiator",
-      "effects": [
-        {
-          "bucket": "combo.duration",
-          "op": "ADD",
-          "value": 6
-        }
-      ]
+      "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
     },
     {
       "id": "gladiator-vice",
       "name": "Gladiator Vice",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorViceMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Vice",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "set": "gladiator",
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "heavy-trauma",
+      "name": "Heavy Trauma",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponImpactDamageMod",
+      "source": "https://wiki.warframe.com/w/Heavy_Trauma",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "heavy-trauma",
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "jagged-edge",
+      "name": "Jagged Edge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Jagged_Edge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "lasting-sting",
+      "name": "Lasting Sting",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponProcTimeMod",
+      "source": "https://wiki.warframe.com/w/Lasting_Sting",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 1.1 }]
+    },
+    {
+      "id": "magnetic-rush",
+      "name": "Magnetic Rush",
+      "uniqueName": "/Lotus/Interface/Cards/Images/Melee/MagneticAttackSpeedMeleeMod",
+      "source": "https://wiki.warframe.com/w/Magnetic_Rush",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.magnetic", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }
+      ]
+    },
+    {
+      "id": "melee-prowess",
+      "name": "Melee Prowess",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponStunChanceMod",
+      "source": "https://wiki.warframe.com/w/Melee_Prowess",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "molten-impact",
+      "name": "Molten Impact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFireDamageMod",
+      "source": "https://wiki.warframe.com/w/Molten_Impact",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "north-wind",
+      "name": "North Wind",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFreezeDamageMod",
+      "source": "https://wiki.warframe.com/w/North_Wind",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "organ-shatter",
+      "name": "Organ Shatter",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritDamageMod",
+      "source": "https://wiki.warframe.com/w/Organ_Shatter",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "organ-shatter",
+      "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "pressure-point",
+      "name": "Pressure Point",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod",
+      "source": "https://wiki.warframe.com/w/Pressure_Point",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "pressure-point",
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
+      "id": "primed-fever-strike",
+      "name": "Primed Fever Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponToxinDamageModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Fever_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fever-strike",
+      "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 1.65 }]
+    },
+    {
+      "id": "primed-fury",
+      "name": "Primed Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "fury",
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-heavy-trauma",
+      "name": "Primed Heavy Trauma",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponImpactDamageModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Heavy_Trauma",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "heavy-trauma",
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.65 }]
+    },
+    {
+      "id": "primed-pressure-point",
+      "name": "Primed Pressure Point",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeDamageModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Pressure_Point",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "pressure-point",
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
+    },
+    {
+      "id": "primed-smite-corpus",
+      "name": "Primed Smite Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageCorpusExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Smite_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-smite-orokin",
+      "name": "Primed Smite Orokin",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageCorruptedExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Smite_Orokin",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-orokin",
+      "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-smite-grineer",
+      "name": "Primed Smite Grineer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageGrineerExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Smite_Grineer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-grineer",
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-smite-infested",
+      "name": "Primed Smite Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageInfestedExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Smite_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "primed-smite-the-murmur",
+      "name": "Primed Smite The Murmur",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageMurmursExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Smite_The_Murmur",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-the-murmur",
+      "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "reflex-coil",
+      "name": "Reflex Coil",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod",
+      "source": "https://wiki.warframe.com/w/Reflex_Coil",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "reflex-coil",
+      "effects": [{ "bucket": "heavy.efficiency", "op": "ADD", "value": 0.6 }]
+    },
+    {
+      "id": "rending-strike",
+      "name": "Rending Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod",
+      "source": "https://wiki.warframe.com/w/Rending_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.8 }
+      ]
+    },
+    {
+      "id": "shocking-touch",
+      "name": "Shocking Touch",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponElectricityDamageMod",
+      "source": "https://wiki.warframe.com/w/Shocking_Touch",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.9 }
+      ]
+    },
+    {
+      "id": "smite-corpus",
+      "name": "Smite Corpus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageCorpus",
+      "source": "https://wiki.warframe.com/w/Smite_Corpus",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-corpus",
+      "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "smite-orokin",
+      "name": "Smite Orokin",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageCorrupted",
+      "source": "https://wiki.warframe.com/w/Smite_Orokin",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-orokin",
+      "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "smite-grineer",
+      "name": "Smite Grineer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageGrineer",
+      "source": "https://wiki.warframe.com/w/Smite_Grineer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-grineer",
+      "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "smite-infested",
+      "name": "Smite Infested",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageInfested",
+      "source": "https://wiki.warframe.com/w/Smite_Infested",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-infested",
+      "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "smite-the-murmur",
+      "name": "Smite The Murmur",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFactionDamageMurmurs",
+      "source": "https://wiki.warframe.com/w/Smite_The_Murmur",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "smite-the-murmur",
+      "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+    },
+    {
+      "id": "spoiled-strike",
+      "name": "Spoiled Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedDamageSpeedMod",
+      "source": "https://wiki.warframe.com/w/Spoiled_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1 },
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": -0.2 }
+      ]
+    },
+    {
+      "id": "sundering-strike",
+      "name": "Sundering Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod",
+      "source": "https://wiki.warframe.com/w/Sundering_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "vicious-frost",
+      "name": "Vicious Frost",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/IceEventMeleeMod",
+      "source": "https://wiki.warframe.com/w/Vicious_Frost",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "virulent-scourge",
+      "name": "Virulent Scourge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/PoisonEventMeleeMod",
+      "source": "https://wiki.warframe.com/w/Virulent_Scourge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "volcanic-edge",
+      "name": "Volcanic Edge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/FireEventMeleeMod",
+      "source": "https://wiki.warframe.com/w/Volcanic_Edge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "voltaic-strike",
+      "name": "Voltaic Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/ElectEventMeleeMod",
+      "source": "https://wiki.warframe.com/w/Voltaic_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "weeping-wounds",
+      "name": "Weeping Wounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ComboStatusChanceMod",
+      "source": "https://wiki.warframe.com/w/Weeping_Wounds",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
       "effects": [
         {
-          "bucket": "fireRate",
+          "bucket": "status.chanceCombo",
           "op": "STACKING_MULTIPLY",
-          "value": 0.3
+          "value": { "value": 0.4, "times": ["comboTier"] }
         }
       ]
     }

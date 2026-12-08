@@ -6,6 +6,7 @@
     {
       "id": "angst",
       "name": "Angst",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/StrikerAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Angst",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -16,25 +17,16 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
       "id": "malice",
       "name": "Malice",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/HeavyAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Malice",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -45,25 +37,16 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
       "id": "mania",
       "name": "Mania",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/RogueAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Mania",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -74,25 +57,16 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
       "id": "misery",
       "name": "Misery",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/AreaCasterAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Misery",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -103,25 +77,16 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
       "id": "torment",
       "name": "Torment",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/ControlAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Torment",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -132,25 +97,16 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
       "id": "violence",
       "name": "Violence",
+      "uniqueName": "/Lotus/Types/Enemies/Acolytes/DuellistAcolyteAgent",
       "source": "https://wiki.warframe.com/w/Violence",
       "gameVersion": "44.1.4.1",
       "faction": "stalker",
@@ -161,20 +117,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     }
   ]

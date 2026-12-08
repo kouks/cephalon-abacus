@@ -93,6 +93,8 @@ export const enemySchema = object({
   flags: list(z.enum(['boss', 'eximus', 'hasAttenuation'])).exactOptional(),
   attenuation: attenuationSchema.exactOptional(),
   adaptation: adaptationSchema.exactOptional(),
+  /** What it takes less of, besides armor: the Summulyst's innate 30% is 0.3 (BIBLE §10, T-93). */
+  damageReduction: z.number().positive().lt(1).exactOptional(),
   /** Damage reductions of its own, by hook. */
   drHooks: list(hookRefSchema).exactOptional(),
 });

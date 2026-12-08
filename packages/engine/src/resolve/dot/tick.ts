@@ -105,7 +105,7 @@ export const targetSide = (
     ...adaptationFactors([dot.dealsAs], met?.defence.adaptation),
     ...layerFactors([dot.dealsAs], met),
     amplifierFactor(totals, met),
-    reductionFactor(totals),
+    reductionFactor(totals, met?.defence.reduction),
   ];
 };
 

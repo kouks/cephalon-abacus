@@ -4,33 +4,153 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/orokin",
   "items": [
     {
-      "id": "corrupted-lancer",
-      "name": "Corrupted Lancer",
-      "source": "https://wiki.warframe.com/w/Corrupted_Lancer",
+      "id": "corrupted-bombard",
+      "name": "Corrupted Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/OrokinRocketBombard",
+      "source": "https://wiki.warframe.com/w/Corrupted_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "corrupted-bombard-eximus",
+      "name": "Corrupted Bombard Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "corrupted-butcher",
+      "name": "Corrupted Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/OrokinBladeSawman",
+      "source": "https://wiki.warframe.com/w/Corrupted_Butcher",
       "gameVersion": "44.1.4.1",
       "faction": "orokin",
       "scalingProfile": "orokin",
       "baseLevel": 1,
       "baseHealth": 100,
       "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "corrupted-butcher-eximus",
+      "name": "Corrupted Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "corrupted-crewman",
+      "name": "Corrupted Crewman",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/RifleSpacemanAgent",
+      "source": "https://wiki.warframe.com/w/Corrupted_Crewman",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "corrupted-crewman-eximus",
+      "name": "Corrupted Crewman Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_Crewman",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 120,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "corrupted-drahk",
+      "name": "Corrupted Drahk",
+      "uniqueName": "/Lotus/Types/Enemies/Corrupted/CorruptedCombatKubrowAgent",
+      "source": "https://wiki.warframe.com/w/Corrupted_Drahk",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "corrupted-drahk-master",
+      "name": "Corrupted Drahk Master",
+      "uniqueName": "/Lotus/Types/Enemies/Corrupted/CorruptedBeastMaster",
+      "source": "https://wiki.warframe.com/w/Corrupted_Drahk_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
       "baseArmor": 200,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
       "id": "corrupted-heavy-gunner",
       "name": "Corrupted Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/OrokinMinigunBombard",
       "source": "https://wiki.warframe.com/w/Corrupted_Heavy_Gunner",
       "gameVersion": "44.1.4.1",
       "faction": "orokin",
@@ -41,17 +161,121 @@
       "baseArmor": 500,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
+    },
+    {
+      "id": "corrupted-heavy-gunner-eximus",
+      "name": "Corrupted Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 8,
+      "baseHealth": 700,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "corrupted-jackal",
+      "name": "Corrupted Jackal",
+      "uniqueName": "/Lotus/Types/Enemies/Duviri/Jackal/QuadRobotAgentDuviri",
+      "source": "https://wiki.warframe.com/w/Corrupted_Jackal",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 2150,
+      "baseShield": 2000,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "corrupted-lancer",
+      "name": "Corrupted Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/RifleLancer",
+      "source": "https://wiki.warframe.com/w/Corrupted_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "corrupted-lancer-eximus",
+      "name": "Corrupted Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "corrupted-moa",
+      "name": "Corrupted MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/OrokinMoaBipedAgent",
+      "source": "https://wiki.warframe.com/w/Corrupted_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2 }
+      ]
+    },
+    {
+      "id": "corrupted-moa-eximus",
+      "name": "Corrupted MOA Eximus",
+      "source": "https://wiki.warframe.com/w/Corrupted_MOA",
+      "gameVersion": "44.1.4.1",
+      "faction": "orokin",
+      "scalingProfile": "orokin",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 150,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "fanny-pack", "multiplier": 2 }
+      ],
+      "flags": ["eximus"]
     }
   ]
 }

@@ -1,0 +1,154 @@
+{
+  "id": "T-91",
+  "question": "Do fire rate bonuses count double on crossbows, as on bows?",
+  "bible": "§9",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-08",
+      "words": "Arsenal screenshots: Nagantaka Prime [30], Fire Rate 2.5 ▸ 5.5 with Speed Trigger at rank 5 (+60% Fire Rate (x2 for Bows)); Zhuge Prime [30], Fire Rate 5.5 ▸ 12.1 with the same Speed Trigger. Also fire rate doubles on crossbows."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/163, from two arsenal screenshots, each with Speed Trigger at rank 5 and no other mod. Counted once, +60% would give 4 and 8.8; counted double, +120% gives 5.5 and 12.1, which the arsenal shows. So crossbows double fire rate bonuses as bows do, and the importer counts every crossbow as one (Zhuge, Zhuge Prime and Nagantaka join Nagantaka Prime).",
+  "tolerance": {
+    "arsenal": 0.05
+  },
+  "cases": [
+    {
+      "name": "Nagantaka Prime without mods",
+      "scenario": {
+        "build": {
+          "weaponId": "nagantaka-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 2.5
+        }
+      }
+    },
+    {
+      "name": "Nagantaka Prime with Speed Trigger",
+      "scenario": {
+        "build": {
+          "weaponId": "nagantaka-prime",
+          "modules": [
+            {
+              "moduleId": "speed-trigger"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 5.5
+        }
+      }
+    },
+    {
+      "name": "Zhuge Prime without mods",
+      "scenario": {
+        "build": {
+          "weaponId": "zhuge-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 5.5
+        }
+      }
+    },
+    {
+      "name": "Zhuge Prime with Speed Trigger",
+      "scenario": {
+        "build": {
+          "weaponId": "zhuge-prime",
+          "modules": [
+            {
+              "moduleId": "speed-trigger"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 12.1
+        }
+      }
+    }
+  ]
+}

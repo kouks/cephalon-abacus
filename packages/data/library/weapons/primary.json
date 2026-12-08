@@ -4,6 +4,494 @@
   "source": "https://wiki.warframe.com/w/Module:Weapons/data/primary",
   "items": [
     {
+      "id": "ax-52",
+      "name": "AX-52",
+      "uniqueName": "/Lotus/Weapons/Lasria/AK47/TC2024AK47Weapon",
+      "source": "https://wiki.warframe.com/w/AX-52",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 40, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 40 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.4,
+          "statusChance": 0.18,
+          "fireRate": 10,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "acceltra",
+      "name": "Acceltra",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/SapientPrimary/SapientPrimaryWeapon",
+      "source": "https://wiki.warframe.com/w/Acceltra",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "AOE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 48, "maxAmmo": 96, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "rocket-impact",
+          "name": "Rocket Impact",
+          "damage": { "impact": 35 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.8,
+          "statusChance": 0.06,
+          "fireRate": 12,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["rocket-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "rocket-explosion",
+          "name": "Rocket Explosion",
+          "damage": { "puncture": 35.2, "slash": 8.8 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.8,
+          "statusChance": 0.06,
+          "fireRate": 12,
+          "ammoCost": 0,
+          "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0.5 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "acceltra-prime",
+      "name": "Acceltra Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeAcceltra/PrimeAcceltraWeapon",
+      "source": "https://wiki.warframe.com/w/Acceltra_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "AOE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 48, "maxAmmo": 96, "reloadStyle": "magazine", "reloadTime": 1.6 },
+      "attacks": [
+        {
+          "id": "rocket-impact",
+          "name": "Rocket Impact",
+          "damage": { "impact": 44 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 3,
+          "statusChance": 0.18,
+          "fireRate": 10,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["rocket-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "rocket-explosion",
+          "name": "Rocket Explosion",
+          "damage": { "puncture": 42.4, "slash": 10.6 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 3,
+          "statusChance": 0.18,
+          "fireRate": 10,
+          "ammoCost": 0,
+          "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.5 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "amprex",
+      "name": "Amprex",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
+      "source": "https://wiki.warframe.com/w/Amprex",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO", "AOE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 100, "maxAmmo": 700, "reloadStyle": "magazine", "reloadTime": 2.6 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "electricity": 22 },
+          "trigger": "held",
+          "shotType": "continuous",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.2,
+          "statusChance": 0.22,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "beam": {
+            "rampStartPct": 0.3,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": { "targets": 3, "range": 10 }
+          },
+          "range": 18,
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+        }
+      ]
+    },
+    {
+      "id": "arca-plasmor",
+      "name": "Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
+      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 10, "maxAmmo": 50, "reloadStyle": "magazine", "reloadTime": 2.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "radiation": 600 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.1,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.3333 },
+          "range": 30,
+          "projectileSpeed": 60,
+          "forcedProcs": [{ "status": "knockback", "count": 1, "within": 14 }],
+          "flags": ["canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "astilla",
+      "name": "Astilla",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
+      "source": "https://wiki.warframe.com/w/Astilla",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 16, "maxAmmo": 112, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "slug-impact",
+          "name": "Slug Impact",
+          "damage": { "impact": 70 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.17,
+          "critMultiplier": 1.9,
+          "statusChance": 0.33,
+          "fireRate": 4.33,
+          "ammoCost": 1,
+          "falloff": { "start": 40, "end": 60, "minPct": 0.5 },
+          "projectileSpeed": 120,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["glass-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "glass-explosion",
+          "name": "Glass Explosion",
+          "damage": { "puncture": 42, "slash": 78 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.17,
+          "critMultiplier": 1.9,
+          "statusChance": 0.33,
+          "fireRate": 4.33,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.4, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "astilla-prime",
+      "name": "Astilla Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeAstilla/AstillaPrimeWeapon",
+      "source": "https://wiki.warframe.com/w/Astilla_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 24, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "slug-impact",
+          "name": "Slug Impact",
+          "damage": { "impact": 100 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 1.9,
+          "statusChance": 0.37,
+          "fireRate": 4.33,
+          "ammoCost": 1,
+          "falloff": { "start": 60, "end": 100, "minPct": 0.5 },
+          "projectileSpeed": 120,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["glass-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "glass-explosion",
+          "name": "Glass Explosion",
+          "damage": { "puncture": 49, "slash": 91 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 1.9,
+          "statusChance": 0.37,
+          "fireRate": 4.33,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.4, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "attica",
+      "name": "Attica",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnoPrmryXbow/TnoPrmryXbowWeapon",
+      "source": "https://wiki.warframe.com/w/Attica",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["crossbow"],
+      "compatTags": ["PROJECTILE", "ATTICA", "CROSSBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "ammo": { "magazine": 20, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.83 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 4, "puncture": 60, "slash": 16 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 3.67,
+          "ammoCost": 1,
+          "projectileSpeed": 90,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "baza",
+      "name": "Baza",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnSMG/TnSMGWeapon",
+      "source": "https://wiki.warframe.com/w/Baza",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 40, "maxAmmo": 800, "reloadStyle": "magazine", "reloadTime": 1.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 5.76, "puncture": 6.72, "slash": 3.52 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 16.67,
+          "ammoCost": 1,
+          "falloff": { "start": 22, "end": 34, "minPct": 0.5 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "baza-prime",
+      "name": "Baza Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeBaza/PrimeBazaGun",
+      "source": "https://wiki.warframe.com/w/Baza_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 840, "reloadStyle": "magazine", "reloadTime": 1.1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 5.76, "puncture": 6.72, "slash": 3.52 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 3,
+          "statusChance": 0.14,
+          "fireRate": 16.67,
+          "ammoCost": 1,
+          "falloff": { "start": 30, "end": 60, "minPct": 0.5 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "boar",
+      "name": "Boar",
+      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun",
+      "source": "https://wiki.warframe.com/w/Boar",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 20, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 2.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 12.1, "puncture": 3.3, "slash": 6.6 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 8,
+          "critChance": 0.1,
+          "critMultiplier": 1.5,
+          "statusChance": 0.075,
+          "fireRate": 4.17,
+          "ammoCost": 1,
+          "falloff": { "start": 15, "end": 25, "minPct": 0.5 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "boar-prime",
+      "name": "Boar Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/PrimeBoar",
+      "source": "https://wiki.warframe.com/w/Boar_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 20, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 2.75 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 26, "puncture": 6, "slash": 8 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 8,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.1125,
+          "fireRate": 4.67,
+          "ammoCost": 1,
+          "falloff": { "start": 18, "end": 25, "minPct": 0.3 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "boltor",
+      "name": "Boltor",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "source": "https://wiki.warframe.com/w/Boltor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.6 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 2.5, "puncture": 20, "slash": 2.5 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 1.8,
+          "statusChance": 0.14,
+          "fireRate": 8.75,
+          "ammoCost": 1,
+          "projectileSpeed": 85,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "boltor-prime",
+      "name": "Boltor Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeBoltor/PrimeBoltor",
+      "source": "https://wiki.warframe.com/w/Boltor_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 4.6, "puncture": 41.4 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 2,
+          "statusChance": 0.34,
+          "fireRate": 10,
+          "ammoCost": 1,
+          "projectileSpeed": 120,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "braton",
       "name": "Braton",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/Rifle",
@@ -13,21 +501,12 @@
       "class": ["rifle"],
       "compatTags": ["ASSAULT_AMMO"],
       "maxRank": 30,
-      "ammo": {
-        "magazine": 45,
-        "maxAmmo": 540,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
+      "ammo": { "magazine": 45, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
           "id": "normal",
           "name": "Normal Attack",
-          "damage": {
-            "impact": 7.92,
-            "puncture": 7.92,
-            "slash": 8.16
-          },
+          "damage": { "impact": 7.92, "puncture": 7.92, "slash": 8.16 },
           "trigger": "auto",
           "shotType": "hitscan",
           "multishot": 1,
@@ -42,1096 +521,6 @@
       ]
     },
     {
-      "id": "soma-prime",
-      "name": "Soma Prime",
-      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
-      "source": "https://wiki.warframe.com/w/Soma_Prime",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["rifle"],
-      "compatTags": ["ASSAULT_AMMO"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 200,
-        "maxAmmo": 800,
-        "reloadStyle": "magazine",
-        "reloadTime": 3
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Fully Spooled",
-          "damage": {
-            "impact": 1.2,
-            "puncture": 4.8,
-            "slash": 6
-          },
-          "trigger": "autoSpool",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.3,
-          "critMultiplier": 3,
-          "statusChance": 0.1,
-          "fireRate": 15,
-          "ammoCost": 1,
-          "spool": {
-            "shotsToMax": 4,
-            "startRate": 0.25,
-            "perShot": 0.3
-          },
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "tigris-prime",
-      "name": "Tigris Prime",
-      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeTigris/PrimeTigris",
-      "source": "https://wiki.warframe.com/w/Tigris_Prime",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "compatTags": ["SINGLESHOT"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 2,
-        "maxAmmo": 120,
-        "reloadStyle": "magazine",
-        "reloadTime": 1.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 19.5,
-            "puncture": 19.5,
-            "slash": 156
-          },
-          "trigger": "duplex",
-          "shotType": "hitscan",
-          "multishot": 8,
-          "critChance": 0.1,
-          "critMultiplier": 2,
-          "statusChance": 0.1125,
-          "fireRate": 2,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.5128
-          },
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "hek",
-      "name": "Hek",
-      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
-      "source": "https://wiki.warframe.com/w/Hek",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 4,
-        "maxAmmo": 120,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 11.25,
-            "puncture": 48.75,
-            "slash": 15
-          },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 7,
-          "critChance": 0.1,
-          "critMultiplier": 2,
-          "statusChance": 0.107143,
-          "fireRate": 2.166667,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.2
-          },
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "felarx",
-      "name": "Felarx",
-      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
-      "source": "https://wiki.warframe.com/w/Felarx",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "compatTags": ["PROJECTILE"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 6,
-        "maxAmmo": 60,
-        "reloadStyle": "perShell",
-        "reloadTime": 3.7
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 38,
-            "puncture": 68.4,
-            "slash": 83.6
-          },
-          "trigger": "auto",
-          "shotType": "projectile",
-          "multishot": 4,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.055,
-          "fireRate": 3,
-          "ammoCost": 1,
-          "projectileSpeed": 100,
-          "falloff": {
-            "start": 14,
-            "end": 28,
-            "minPct": 0.0053
-          },
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ],
-      "incarnon": {
-        "attacks": [
-          {
-            "id": "incarnon-form",
-            "name": "Incarnon Form",
-            "damage": {
-              "impact": 200,
-              "radiation": 400
-            },
-            "trigger": "semi",
-            "shotType": "projectile",
-            "multishot": 1,
-            "critChance": 0.2,
-            "critMultiplier": 3,
-            "statusChance": 0.2,
-            "fireRate": 1.5,
-            "ammoCost": 1,
-            "projectileSpeed": 100,
-            "range": 56,
-            "forcedProcs": [
-              {
-                "status": "knockback",
-                "count": 1
-              }
-            ],
-            "flags": ["canCrit"]
-          }
-        ],
-        "charge": {
-          "source": "weakPointHit",
-          "perHit": 2,
-          "max": 60
-        },
-        "evolutions": [
-          {
-            "tier": 2,
-            "choices": [
-              {
-                "id": "felarx-attuned-accuracy",
-                "name": "Attuned Accuracy",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "felarx-kinetic-baffle",
-                "name": "Kinetic Baffle",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "felarx-frictionless-flight",
-                "name": "Frictionless Flight",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "projectileSpeed",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.5,
-                    "condition": {
-                      "trigger": "whileAiming",
-                      "target": "self"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tier": 3,
-            "choices": [
-              {
-                "id": "felarx-dual-mode-chamber",
-                "name": "Dual-Mode Chamber",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "felarx-evolved-autoloader",
-                "name": "Evolved Autoloader",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "felarx-mounting-momentum",
-                "name": "Mounting Momentum",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          },
-          {
-            "tier": 4,
-            "choices": [
-              {
-                "id": "felarx-brutal-edge",
-                "name": "Brutal Edge",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "crit.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.1
-                  },
-                  {
-                    "bucket": "status.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.025
-                  }
-                ]
-              },
-              {
-                "id": "felarx-incarnon-catalyst",
-                "name": "Incarnon Catalyst",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "incarnon.charge",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.5
-                  }
-                ]
-              },
-              {
-                "id": "felarx-racking-wrath",
-                "name": "Racking Wrath",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "status.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.05
-                  },
-                  {
-                    "bucket": "crit.chanceFlat",
-                    "op": "ADD",
-                    "value": -0.1
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tier": 5,
-            "choices": [
-              {
-                "id": "felarx-devastating-attrition",
-                "name": "Devastating Attrition",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "attrition.chance",
-                    "op": "ADD",
-                    "value": 0.5
-                  },
-                  {
-                    "bucket": "attrition.damage",
-                    "op": "ADD",
-                    "value": 20
-                  }
-                ]
-              },
-              {
-                "id": "felarx-ruptured-plentitude",
-                "name": "Ruptured Plentitude",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "felarx-agile-executor",
-                "name": "Agile Executor",
-                "source": "https://wiki.warframe.com/w/Felarx",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "phenmor",
-      "name": "Phenmor",
-      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle",
-      "source": "https://wiki.warframe.com/w/Phenmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["rifle"],
-      "compatTags": ["ASSAULT_AMMO", "PROJECTILE"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 30,
-        "maxAmmo": 540,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "puncture": 42,
-            "slash": 98
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.2,
-          "fireRate": 3,
-          "ammoCost": 1,
-          "projectileSpeed": 120,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ],
-      "incarnon": {
-        "attacks": [
-          {
-            "id": "incarnon-form",
-            "name": "Incarnon Form",
-            "damage": {
-              "slash": 80,
-              "radiation": 60
-            },
-            "trigger": "auto",
-            "shotType": "projectile",
-            "multishot": 1,
-            "critChance": 0.2,
-            "critMultiplier": 2,
-            "statusChance": 0.2,
-            "fireRate": 13.33,
-            "ammoCost": 1,
-            "projectileSpeed": 80,
-            "range": 300,
-            "flags": ["canHeadshot", "canCrit"]
-          }
-        ],
-        "charge": {
-          "source": "weakPointHit",
-          "perHit": 34,
-          "max": 408
-        },
-        "evolutions": [
-          {
-            "tier": 2,
-            "choices": [
-              {
-                "id": "phenmor-voids-guidance",
-                "name": "Void's Guidance",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "phenmor-rapid-wrath",
-                "name": "Rapid Wrath",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "fireRate",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.2
-                  }
-                ]
-              },
-              {
-                "id": "phenmor-swift-deliverance",
-                "name": "Swift Deliverance",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "projectileSpeed",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.8
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tier": 3,
-            "choices": [
-              {
-                "id": "phenmor-retributions-vessel",
-                "name": "Retribution's Vessel",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "magazine",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.5,
-                    "filter": {
-                      "exceptTags": ["incarnon"]
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "phenmor-ready-retaliation",
-                "name": "Ready Retaliation",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "phenmor-executioners-fortune",
-                "name": "Executioner's Fortune",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          },
-          {
-            "tier": 4,
-            "choices": [
-              {
-                "id": "phenmor-survivors-edge",
-                "name": "Survivor's Edge",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "crit.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.1
-                  },
-                  {
-                    "bucket": "status.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.1
-                  }
-                ]
-              },
-              {
-                "id": "phenmor-incarnon-efficiency",
-                "name": "Incarnon Efficiency",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "incarnon.charge",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.5
-                  }
-                ]
-              },
-              {
-                "id": "phenmor-elemental-excess",
-                "name": "Elemental Excess",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "status.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.2
-                  },
-                  {
-                    "bucket": "crit.chanceFlat",
-                    "op": "ADD",
-                    "value": -0.1
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tier": 5,
-            "choices": [
-              {
-                "id": "phenmor-devouring-attrition",
-                "name": "Devouring Attrition",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "attrition.chance",
-                    "op": "ADD",
-                    "value": 0.5
-                  },
-                  {
-                    "bucket": "attrition.damage",
-                    "op": "ADD",
-                    "value": 20
-                  }
-                ]
-              },
-              {
-                "id": "phenmor-spiteful-defilement",
-                "name": "Spiteful Defilement",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "phenmor-lingering-judgement",
-                "name": "Lingering Judgement",
-                "source": "https://wiki.warframe.com/w/Phenmor",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "torid",
-      "name": "Torid",
-      "uniqueName": "/Lotus/Weapons/ClanTech/Bio/BioWeapon",
-      "source": "https://wiki.warframe.com/w/Torid",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["launcher"],
-      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 5,
-        "maxAmmo": 60,
-        "reloadStyle": "magazine",
-        "reloadTime": 1.7
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Grenade Impact",
-          "damage": {
-            "toxin": 100
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.15,
-          "critMultiplier": 2,
-          "statusChance": 0.23,
-          "fireRate": 1.5,
-          "ammoCost": 1,
-          "projectileSpeed": 40,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ],
-      "incarnon": {
-        "attacks": [
-          {
-            "id": "incarnon-form",
-            "name": "Incarnon Form",
-            "damage": {
-              "toxin": 51
-            },
-            "trigger": "auto",
-            "shotType": "hitscan",
-            "multishot": 1,
-            "critChance": 0.29,
-            "critMultiplier": 3.1,
-            "statusChance": 0.39,
-            "fireRate": 8,
-            "ammoCost": 1,
-            "range": 37,
-            "flags": ["canHeadshot", "canCrit"]
-          }
-        ],
-        "charge": {
-          "source": "directHit",
-          "perHit": 34,
-          "max": 170
-        },
-        "evolutions": [
-          {
-            "tier": 2,
-            "choices": [
-              {
-                "id": "torid-final-fusillade",
-                "name": "Final Fusillade",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "torid-plentiful-mayhem",
-                "name": "Plentiful Mayhem",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          },
-          {
-            "tier": 3,
-            "choices": [
-              {
-                "id": "torid-swift-deliverance",
-                "name": "Swift Deliverance",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "projectileSpeed",
-                    "op": "STACKING_MULTIPLY",
-                    "value": 0.5
-                  }
-                ]
-              },
-              {
-                "id": "torid-renewed-horror",
-                "name": "Renewed Horror",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "torid-extended-volley",
-                "name": "Extended Volley",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          },
-          {
-            "tier": 4,
-            "choices": [
-              {
-                "id": "torid-commodores-fortune",
-                "name": "Commodore's Fortune",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              },
-              {
-                "id": "torid-survivors-edge",
-                "name": "Survivor's Edge",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": [
-                  {
-                    "bucket": "crit.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.15
-                  },
-                  {
-                    "bucket": "status.chanceFlat",
-                    "op": "ADD",
-                    "value": 0.15
-                  }
-                ]
-              },
-              {
-                "id": "torid-elemental-balance",
-                "name": "Elemental Balance",
-                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                "gameVersion": "44.1.4.1",
-                "kind": "evolution",
-                "compat": {
-                  "slots": ["primary"]
-                },
-                "effects": []
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "vectis",
-      "name": "Vectis",
-      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
-      "source": "https://wiki.warframe.com/w/Vectis",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["sniper"],
-      "compatTags": ["SNIPER_AMMO", "SINGLESHOT"],
-      "maxRank": 30,
-      "zoomLevels": [
-        {
-          "zoom": 3,
-          "effects": [
-            {
-              "bucket": "headshot.damage",
-              "op": "STACKING_MULTIPLY",
-              "value": 0.3,
-              "filter": {
-                "bodyPart": "head"
-              }
-            }
-          ]
-        },
-        {
-          "zoom": 4.5,
-          "effects": [
-            {
-              "bucket": "headshot.damage",
-              "op": "STACKING_MULTIPLY",
-              "value": 0.5,
-              "filter": {
-                "bodyPart": "head"
-              }
-            }
-          ]
-        }
-      ],
-      "sniperCombo": {
-        "minHits": 1,
-        "reset": 2
-      },
-      "ammo": {
-        "magazine": 1,
-        "maxAmmo": 72,
-        "reloadStyle": "magazine",
-        "reloadTime": 1,
-        "reloadHidesDelay": true
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 90,
-            "puncture": 78.75,
-            "slash": 56.25
-          },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 1.5,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 400,
-            "end": 600,
-            "minPct": 0.5
-          },
-          "punchThrough": 1,
-          "range": 1000,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "vectis-prime",
-      "name": "Vectis Prime",
-      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle",
-      "source": "https://wiki.warframe.com/w/Vectis_Prime",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["sniper"],
-      "compatTags": ["SNIPER_AMMO", "SINGLESHOT"],
-      "maxRank": 30,
-      "zoomLevels": [
-        {
-          "zoom": 3.5,
-          "effects": [
-            {
-              "bucket": "headshot.damage",
-              "op": "STACKING_MULTIPLY",
-              "value": 0.4,
-              "filter": {
-                "bodyPart": "head"
-              }
-            }
-          ]
-        },
-        {
-          "zoom": 6,
-          "effects": [
-            {
-              "bucket": "headshot.damage",
-              "op": "STACKING_MULTIPLY",
-              "value": 0.6,
-              "filter": {
-                "bodyPart": "head"
-              }
-            }
-          ]
-        }
-      ],
-      "sniperCombo": {
-        "minHits": 5,
-        "reset": 2
-      },
-      "ammo": {
-        "magazine": 2,
-        "maxAmmo": 72,
-        "reloadStyle": "magazine",
-        "reloadTime": 0.85,
-        "reloadHidesDelay": true
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 140,
-            "puncture": 157.5,
-            "slash": 52.5
-          },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.3,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 2.666667,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 400,
-            "end": 600,
-            "minPct": 0.5
-          },
-          "punchThrough": 1,
-          "range": 1000,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "paris",
-      "name": "Paris",
-      "uniqueName": "/Lotus/Weapons/Tenno/Bows/HuntingBow",
-      "source": "https://wiki.warframe.com/w/Paris",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["bow"],
-      "compatTags": ["PROJECTILE"],
-      "maxRank": 30,
-      "fireRateBonusScale": 2,
-      "ammo": {
-        "magazine": 1,
-        "maxAmmo": 72,
-        "reloadStyle": "magazine",
-        "reloadTime": 0.65
-      },
-      "attacks": [
-        {
-          "id": "uncharged",
-          "name": "Uncharged Shot",
-          "damage": {
-            "impact": 8,
-            "puncture": 120,
-            "slash": 32
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.3,
-          "critMultiplier": 2,
-          "statusChance": 0.1,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "projectileSpeed": 70,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "charged",
-          "name": "Charged Shot",
-          "damage": {
-            "impact": 16,
-            "puncture": 256,
-            "slash": 48
-          },
-          "trigger": "charge",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.3,
-          "critMultiplier": 2,
-          "statusChance": 0.1,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "chargeTime": 0.5,
-          "punchThrough": 2,
-          "projectileSpeed": 85,
-          "flags": ["canHeadshot", "canCrit"],
-          "afterCharge": "reload",
-          "gunCOMode": {
-            "partial": 0.5
-          }
-        }
-      ]
-    },
-    {
       "id": "burston",
       "name": "Burston",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/BurstRifle",
@@ -1141,21 +530,12 @@
       "class": ["rifle"],
       "compatTags": ["ASSAULT_AMMO"],
       "maxRank": 30,
-      "ammo": {
-        "magazine": 45,
-        "maxAmmo": 540,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
+      "ammo": { "magazine": 45, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
           "id": "normal",
           "name": "Normal Attack",
-          "damage": {
-            "impact": 10,
-            "puncture": 10,
-            "slash": 10
-          },
+          "damage": { "impact": 10, "puncture": 10, "slash": 10 },
           "trigger": "burst",
           "shotType": "hitscan",
           "multishot": 1,
@@ -1172,48 +552,1581 @@
       ]
     },
     {
-      "id": "amprex",
-      "name": "Amprex",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
-      "source": "https://wiki.warframe.com/w/Amprex",
+      "id": "carmine-penta",
+      "name": "Carmine Penta",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta",
+      "source": "https://wiki.warframe.com/w/Carmine_Penta",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 10, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "attacks": [
+        {
+          "id": "grenade-impact",
+          "name": "Grenade Impact",
+          "damage": { "impact": 75 },
+          "trigger": "active",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 2.7,
+          "ammoCost": 1,
+          "projectileSpeed": 20,
+          "linkedAttacks": ["grenade-detonation"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "grenade-detonation",
+          "name": "Grenade Detonation",
+          "damage": { "blast": 350 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 2.7,
+          "ammoCost": 0,
+          "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0.5 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "coda-sporothrix",
+      "name": "Coda Sporothrix",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSporothrix",
+      "source": "https://wiki.warframe.com/w/Coda_Sporothrix",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO", "PROJECTILE"],
+      "maxRank": 40,
+      "ammo": { "magazine": 11, "maxAmmo": 45, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "zoomLevels": [
+        {
+          "zoom": 2.7,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.5,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 1, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 101.52, "puncture": 116.56, "slash": 157.92 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 3,
+          "statusChance": 0.55,
+          "fireRate": 1.83,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "projectileSpeed": 270,
+          "linkedAttacks": ["aoe"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "aoe",
+          "name": "AoE",
+          "damage": { "slash": 25, "viral": 23 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 3,
+          "statusChance": 0.55,
+          "fireRate": 1.83,
+          "ammoCost": 0,
+          "aoe": { "radius": 2, "centerPct": 1, "edgePct": 0.9 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "coda-synapse",
+      "name": "Coda Synapse",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSynapse",
+      "source": "https://wiki.warframe.com/w/Coda_Synapse",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 76, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "corrosive": 26 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 2.7,
+          "statusChance": 0.15,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "punchThrough": 1.2,
+          "range": 32,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "convectrix",
+      "name": "Convectrix",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser",
+      "source": "https://wiki.warframe.com/w/Convectrix",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["BEAM"],
+      "maxRank": 30,
+      "ammo": { "magazine": 70, "maxAmmo": 700, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 1.2, "puncture": 1.2, "slash": 9.6 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 2,
+          "critChance": 0.16,
+          "critMultiplier": 2.4,
+          "statusChance": 0.45,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "punchThrough": 0.6,
+          "range": 30,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "impact": 0.9, "puncture": 0.9, "slash": 7.2 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 2,
+          "critChance": 0.16,
+          "critMultiplier": 2.4,
+          "statusChance": 0.45,
+          "fireRate": 16,
+          "ammoCost": 0.5,
+          "punchThrough": 0.6,
+          "range": 30,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "corinth",
+      "name": "Corinth",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun",
+      "source": "https://wiki.warframe.com/w/Corinth",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 5, "maxAmmo": 135, "reloadStyle": "perShell", "reloadTime": 2.3 },
+      "attacks": [
+        {
+          "id": "buckshot",
+          "name": "Buckshot",
+          "damage": { "impact": 25.2, "puncture": 37.8, "slash": 27 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 6,
+          "critChance": 0.3,
+          "critMultiplier": 2.8,
+          "statusChance": 0.06,
+          "fireRate": 1.17,
+          "ammoCost": 1,
+          "falloff": { "start": 18, "end": 36, "minPct": 0.3333 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "air-burst-projectile",
+          "name": "Air Burst Projectile",
+          "damage": { "impact": 100 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.17,
+          "ammoCost": 1,
+          "projectileSpeed": 80,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["air-burst-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "air-burst-explosion",
+          "name": "Air Burst Explosion",
+          "damage": { "blast": 404 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.6,
+          "statusChance": 0.28,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "aoe": { "radius": 9.4, "centerPct": 1, "edgePct": 0.1 },
+          "forcedProcs": [{ "status": "knockdown", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "corinth-prime",
+      "name": "Corinth Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeCorinth/PrimeCorinth",
+      "source": "https://wiki.warframe.com/w/Corinth_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 20, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "buckshot",
+          "name": "Buckshot",
+          "damage": { "impact": 25.2, "puncture": 37.8, "slash": 27 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 6,
+          "critChance": 0.3,
+          "critMultiplier": 2.8,
+          "statusChance": 0.09,
+          "fireRate": 1.42,
+          "ammoCost": 1,
+          "falloff": { "start": 18, "end": 36, "minPct": 0.35556 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "air-burst-projectile",
+          "name": "Air Burst Projectile",
+          "damage": { "impact": 100 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.6,
+          "statusChance": 0.5,
+          "fireRate": 0.667,
+          "ammoCost": 4,
+          "projectileSpeed": 50,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["air-burst-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "air-burst-explosion",
+          "name": "Air Burst Explosion",
+          "damage": { "blast": 2200 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.6,
+          "statusChance": 0.5,
+          "fireRate": 0.667,
+          "ammoCost": 4,
+          "aoe": { "radius": 9.8, "centerPct": 1, "edgePct": 0.1 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "dera",
+      "name": "Dera",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/EnergyRifle",
+      "source": "https://wiki.warframe.com/w/Dera",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 45, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 6, "puncture": 22.5, "slash": 1.5 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 1.6,
+          "statusChance": 0.22,
+          "fireRate": 11.25,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "dera-vandal",
+      "name": "Dera Vandal",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/DeraVandal",
+      "source": "https://wiki.warframe.com/w/Dera_Vandal",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 6.4, "puncture": 24, "slash": 1.6 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 11.25,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "dex-sybaris",
+      "name": "Dex Sybaris",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird",
+      "source": "https://wiki.warframe.com/w/Dex_Sybaris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 14, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 22.5, "puncture": 18.75, "slash": 33.75 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.35,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "burstCount": 2,
+          "burstDelay": 0.09,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "exergis",
+      "name": "Exergis",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
+      "source": "https://wiki.warframe.com/w/Exergis",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE", "SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 1, "maxAmmo": 47, "reloadStyle": "magazine", "reloadTime": 1.6 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 20, "puncture": 120, "radiation": 140, "slash": 260 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 3,
+          "critChance": 0.08,
+          "critMultiplier": 1.4,
+          "statusChance": 0.36,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "falloff": { "start": 30, "end": 60, "minPct": 0.492 },
+          "punchThrough": 0.5,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "felarx",
+      "name": "Felarx",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
+      "source": "https://wiki.warframe.com/w/Felarx",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 200, "radiation": 400 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 1.5,
+            "ammoCost": 1,
+            "range": 56,
+            "projectileSpeed": 100,
+            "forcedProcs": [{ "status": "knockback", "count": 1 }],
+            "flags": ["canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 2, "max": 60 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "felarx-attuned-accuracy",
+                "name": "Attuned Accuracy",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "felarx-kinetic-baffle",
+                "name": "Kinetic Baffle",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "felarx-frictionless-flight",
+                "name": "Frictionless Flight",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "condition": { "trigger": "whileAiming", "target": "self" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "felarx-dual-mode-chamber",
+                "name": "Dual-Mode Chamber",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "felarx-evolved-autoloader",
+                "name": "Evolved Autoloader",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "felarx-mounting-momentum",
+                "name": "Mounting Momentum",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "felarx-brutal-edge",
+                "name": "Brutal Edge",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.025 }
+                ]
+              },
+              {
+                "id": "felarx-incarnon-catalyst",
+                "name": "Incarnon Catalyst",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "incarnon.charge", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "felarx-racking-wrath",
+                "name": "Racking Wrath",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.05 },
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "felarx-devastating-attrition",
+                "name": "Devastating Attrition",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "attrition.chance", "op": "ADD", "value": 0.5 },
+                  { "bucket": "attrition.damage", "op": "ADD", "value": 20 }
+                ]
+              },
+              {
+                "id": "felarx-ruptured-plentitude",
+                "name": "Ruptured Plentitude",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "felarx-agile-executor",
+                "name": "Agile Executor",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 6, "maxAmmo": 60, "reloadStyle": "perShell", "reloadTime": 3.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 38, "puncture": 68.4, "slash": 83.6 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 4,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.055,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "falloff": { "start": 14, "end": 28, "minPct": 0.0053 },
+          "range": 300,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "glaxion",
+      "name": "Glaxion",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
+      "source": "https://wiki.warframe.com/w/Glaxion",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 80, "maxAmmo": 720, "reloadStyle": "magazine", "reloadTime": 2.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "cold": 26 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 2,
+          "statusChance": 0.34,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "range": 24,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "glaxion-vandal",
+      "name": "Glaxion Vandal",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/Vandal/CrpFreezeRayVandalRifle",
+      "source": "https://wiki.warframe.com/w/Glaxion_Vandal",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 100, "maxAmmo": 800, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "cold": 29 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 2,
+          "statusChance": 0.38,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "range": 28,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "gotva-prime",
+      "name": "Gotva Prime",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnOrokinRifle/GrnOrokinRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Gotva_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 84, "maxAmmo": 840, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 25 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.23,
+          "critMultiplier": 2.5,
+          "statusChance": 0.27,
+          "fireRate": 13.33,
+          "ammoCost": 1,
+          "punchThrough": 0.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "grakata",
+      "name": "Grakata",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerAssaultRifle/GrnAssaultRifle",
+      "source": "https://wiki.warframe.com/w/Grakata",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 750, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 4.4, "puncture": 3.7, "slash": 2.9 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 20,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "grinlok",
+      "name": "Grinlok",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/GLARifle",
+      "source": "https://wiki.warframe.com/w/Grinlok",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 9, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 93.5, "puncture": 18.7, "slash": 74.8 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2.5,
+          "statusChance": 0.35,
+          "fireRate": 1.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "harpak",
+      "name": "Harpak",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
+      "source": "https://wiki.warframe.com/w/Harpak",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 45, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 5, "puncture": 37.5, "slash": 7.5 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2.3,
+          "statusChance": 0.17,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.1,
+          "projectileSpeed": 80,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "harpoon",
+          "name": "Harpoon",
+          "damage": { "impact": 40, "puncture": 50, "slash": 10 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.3,
+          "statusChance": 0.13,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "range": 40,
+          "projectileSpeed": 60,
+          "forcedProcs": [{ "status": "weakened", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "hek",
+      "name": "Hek",
+      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/QuadShotgun",
+      "source": "https://wiki.warframe.com/w/Hek",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 4, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 11.25, "puncture": 48.75, "slash": 15 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 7,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.107143,
+          "fireRate": 2.166667,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.2 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "ignis",
+      "name": "Ignis",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Chemical/FlameThrower",
+      "source": "https://wiki.warframe.com/w/Ignis",
       "gameVersion": "44.1.4.1",
       "slot": "primary",
       "class": ["rifle"],
       "compatTags": ["BEAM", "ASSAULT_AMMO", "AOE"],
       "maxRank": 30,
-      "ammo": {
-        "magazine": 100,
-        "maxAmmo": 700,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.6
-      },
+      "ammo": { "magazine": 150, "maxAmmo": 150, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
           "id": "normal",
           "name": "Normal Attack",
-          "damage": {
-            "electricity": 22
-          },
+          "damage": { "heat": 33 },
           "trigger": "held",
-          "shotType": "continuous",
+          "shotType": "hitscan",
           "multishot": 1,
-          "critChance": 0.32,
-          "critMultiplier": 2.2,
-          "statusChance": 0.22,
-          "fireRate": 12,
+          "critChance": 0.11,
+          "critMultiplier": 2,
+          "statusChance": 0.27,
+          "fireRate": 8,
           "ammoCost": 0.5,
-          "beam": {
-            "rampStartPct": 0.3,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
-            "chain": {
-              "targets": 3,
-              "range": 10
-            }
-          },
-          "range": 18,
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          "range": 20,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "ignis-wraith",
+      "name": "Ignis Wraith",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerWraith",
+      "source": "https://wiki.warframe.com/w/Ignis_Wraith",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO", "AOE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 200, "maxAmmo": 200, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 35 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.17,
+          "critMultiplier": 2.5,
+          "statusChance": 0.29,
+          "fireRate": 8,
+          "ammoCost": 0.5,
+          "range": 27,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "karak",
+      "name": "Karak",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",
+      "source": "https://wiki.warframe.com/w/Karak",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 30, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 13.05, "puncture": 8.7, "slash": 7.25 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.09,
+          "critMultiplier": 1.5,
+          "statusChance": 0.15,
+          "fireRate": 11.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "karak-wraith",
+      "name": "Karak Wraith",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/KarakWraith",
+      "source": "https://wiki.warframe.com/w/Karak_Wraith",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 13.95, "puncture": 9.3, "slash": 7.75 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.13,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 11.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kohm",
+      "name": "Kohm",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
+      "source": "https://wiki.warframe.com/w/Kohm",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "perkHooks": ["weapon.kohm.spool"],
+      "ammo": { "magazine": 245, "maxAmmo": 960, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Fully Spooled",
+          "damage": { "impact": 6, "puncture": 6, "slash": 18 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.11,
+          "critMultiplier": 2.3,
+          "statusChance": 0.0625,
+          "fireRate": 3.67,
+          "ammoCost": 4,
+          "spool": { "shotsToMax": 5, "startRate": 0.2, "perShot": 0.2 },
+          "falloff": { "start": 15, "end": 25, "minPct": 0.53333 },
+          "punchThrough": 1.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-chakkhurr",
+      "name": "Kuva Chakkhurr",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Kuva_Chakkhurr",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "maxRank": 40,
+      "ammo": { "magazine": 11, "maxAmmo": 55, "reloadStyle": "magazine", "reloadTime": 3.3 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 260 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2.3,
+          "statusChance": 0.27,
+          "fireRate": 1.17,
+          "ammoCost": 1,
+          "projectileSpeed": 200,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "damage": { "blast": 25, "puncture": 52, "slash": 29 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2.3,
+          "statusChance": 0.27,
+          "fireRate": 1.17,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.9, "centerPct": 1, "edgePct": 0.7 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-hek",
+      "name": "Kuva Hek",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
+      "source": "https://wiki.warframe.com/w/Kuva_Hek",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["SINGLESHOT"],
+      "maxRank": 40,
+      "ammo": { "magazine": 4, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.9 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 13.05, "puncture": 56.55, "slash": 17.4 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 7,
+          "critChance": 0.23,
+          "critMultiplier": 2.1,
+          "statusChance": 0.133,
+          "fireRate": 2.17,
+          "ammoCost": 1,
+          "falloff": { "start": 15, "end": 30, "minPct": 0.172 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "impact": 13.05, "puncture": 56.55, "slash": 17.4 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 28,
+          "critChance": 0.23,
+          "critMultiplier": 2.1,
+          "statusChance": 0.0332,
+          "fireRate": 1.17,
+          "ammoCost": 4,
+          "falloff": { "start": 15, "end": 30, "minPct": 0.011 },
+          "punchThrough": 0.3,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-hind",
+      "name": "Kuva Hind",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
+      "source": "https://wiki.warframe.com/w/Kuva_Hind",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 90, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.3 },
+      "attacks": [
+        {
+          "id": "burst",
+          "name": "Burst",
+          "damage": { "impact": 7.5, "puncture": 7.5, "slash": 15 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.1,
+          "statusChance": 0.33,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "burstCount": 5,
+          "burstDelay": 0.07,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "semi-auto",
+          "name": "Semi-Auto",
+          "damage": { "impact": 18, "puncture": 18, "slash": 54 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.37,
+          "critMultiplier": 2.9,
+          "statusChance": 0.21,
+          "fireRate": 2.5,
+          "ammoCost": 3,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": { "impact": 6, "puncture": 6, "slash": 18 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 1.9,
+          "statusChance": 0.33,
+          "fireRate": 10,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-karak",
+      "name": "Kuva Karak",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
+      "source": "https://wiki.warframe.com/w/Kuva_Karak",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 70, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 7.13, "puncture": 6.21, "slash": 9.66 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.23,
+          "critMultiplier": 2.1,
+          "statusChance": 0.31,
+          "fireRate": 11.67,
+          "ammoCost": 1,
+          "punchThrough": 0.2,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-kohm",
+      "name": "Kuva Kohm",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
+      "source": "https://wiki.warframe.com/w/Kuva_Kohm",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 40,
+      "perkHooks": ["weapon.kohm.spool"],
+      "ammo": { "magazine": 209, "maxAmmo": 836, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Fully Spooled",
+          "damage": { "impact": 4, "puncture": 4, "slash": 12 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.19,
+          "critMultiplier": 2.3,
+          "statusChance": 0.075,
+          "fireRate": 4.17,
+          "ammoCost": 4,
+          "spool": { "shotsToMax": 5, "startRate": 0.2, "perShot": 0.2 },
+          "falloff": { "start": 13, "end": 26, "minPct": 0.1 },
+          "punchThrough": 1.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-ogris",
+      "name": "Kuva Ogris",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris",
+      "source": "https://wiki.warframe.com/w/Kuva_Ogris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
+      "maxRank": 40,
+      "ammo": { "magazine": 3, "maxAmmo": 7, "reloadStyle": "magazine", "reloadTime": 2.1 },
+      "attacks": [
+        {
+          "id": "rocket-impact",
+          "name": "Rocket Impact",
+          "damage": { "impact": 18.9, "puncture": 8.1 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.09,
+          "critMultiplier": 2,
+          "statusChance": 0.47,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "projectileSpeed": 60,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["rocket-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "rocket-explosion",
+          "name": "Rocket Explosion",
+          "damage": { "blast": 349, "puncture": 183, "slash": 155 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.09,
+          "critMultiplier": 2,
+          "statusChance": 0.47,
+          "fireRate": 1.5,
+          "ammoCost": 0,
+          "aoe": { "radius": 7.9, "centerPct": 1, "edgePct": 0.2 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-quartakk",
+      "name": "Kuva Quartakk",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
+      "source": "https://wiki.warframe.com/w/Kuva_Quartakk",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 88, "maxAmmo": 880, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "full-auto",
+          "name": "Full-Auto",
+          "damage": { "impact": 19.98, "puncture": 15.66, "slash": 18.36 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 1.9,
+          "statusChance": 0.33,
+          "fireRate": 4.83,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "burst-fire-while-aiming",
+          "name": "Burst-Fire While Aiming",
+          "damage": { "impact": 19.98, "puncture": 15.66, "slash": 18.36 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.31,
+          "critMultiplier": 2.3,
+          "statusChance": 0.27,
+          "fireRate": 1.58,
+          "ammoCost": 1,
+          "burstCount": 4,
+          "burstDelay": 0,
+          "punchThrough": 0.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-sobek",
+      "name": "Kuva Sobek",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
+      "source": "https://wiki.warframe.com/w/Kuva_Sobek",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 40,
+      "ammo": { "magazine": 20, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 2.1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 57.75, "puncture": 9.625, "slash": 9.625 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 5,
+          "critChance": 0.21,
+          "critMultiplier": 2.3,
+          "statusChance": 0.21,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "falloff": { "start": 25, "end": 40, "minPct": 0.5195 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-tonkor",
+      "name": "Kuva Tonkor",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
+      "source": "https://wiki.warframe.com/w/Kuva_Tonkor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "maxRank": 40,
+      "ammo": { "magazine": 1, "maxAmmo": 30, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "grenade-impact",
+          "name": "Grenade Impact",
+          "damage": { "puncture": 59 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.5,
+          "statusChance": 0.17,
+          "fireRate": 3.17,
+          "ammoCost": 1,
+          "projectileSpeed": 40,
+          "forcedProcs": [{ "status": "knockdown", "count": 1 }],
+          "linkedAttacks": ["grenade-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "grenade-explosion",
+          "name": "Grenade Explosion",
+          "damage": { "blast": 302, "puncture": 168, "slash": 204 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.5,
+          "statusChance": 0.17,
+          "fireRate": 3.17,
+          "ammoCost": 0,
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 0.3 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "latron",
+      "name": "Latron",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/SemiAutoRifle",
+      "source": "https://wiki.warframe.com/w/Latron",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 15, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 8.25, "puncture": 38.5, "slash": 8.25 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 2,
+          "statusChance": 0.12,
+          "fireRate": 4.17,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "latron-prime",
+      "name": "Latron Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/LatronPrime",
+      "source": "https://wiki.warframe.com/w/Latron_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 15, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 9, "puncture": 72, "slash": 9 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2.8,
+          "statusChance": 0.26,
+          "fireRate": 4.17,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "latron-wraith",
+      "name": "Latron Wraith",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/WraithLatron/WraithLatron",
+      "source": "https://wiki.warframe.com/w/Latron_Wraith",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 15, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 15.5, "puncture": 43.4, "slash": 3.1 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.8,
+          "statusChance": 0.14,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "mk1-strun",
+      "name": "Mk1-Strun",
+      "uniqueName": "/Lotus/Weapons/MK1Series/MK1Strun",
+      "source": "https://wiki.warframe.com/w/Mk1-Strun",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 6, "maxAmmo": 120, "reloadStyle": "perShell", "reloadTime": 3.75 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 9.9, "puncture": 2.7, "slash": 5.4 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 10,
+          "critChance": 0.075,
+          "critMultiplier": 2,
+          "statusChance": 0.06,
+          "fireRate": 2.08,
+          "ammoCost": 1,
+          "falloff": { "start": 15, "end": 25, "minPct": 0.5 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "nagantaka-prime",
+      "name": "Nagantaka Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeNagantaka/PrimeNagantakaWeapon",
+      "source": "https://wiki.warframe.com/w/Nagantaka_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["crossbow"],
+      "compatTags": ["PROJECTILE", "ZHUGE", "CROSSBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "ammo": { "magazine": 11, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.3 },
+      "attacks": [
+        {
+          "id": "semi-auto",
+          "name": "Semi-Auto",
+          "damage": { "impact": 1.73, "puncture": 15.57, "slash": 155.7 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.3,
+          "statusChance": 0.39,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/HuntingBow",
+      "source": "https://wiki.warframe.com/w/Paris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.65 },
+      "attacks": [
+        {
+          "id": "uncharged",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 8, "puncture": 120, "slash": 32 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged",
+          "name": "Charged Shot",
+          "damage": { "impact": 16, "puncture": 256, "slash": 48 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 2,
+          "projectileSpeed": 85,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -1227,19 +2140,12 @@
       "class": ["launcher"],
       "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
-      "ammo": {
-        "magazine": 5,
-        "maxAmmo": 20,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.5
-      },
+      "ammo": { "magazine": 5, "maxAmmo": 20, "reloadStyle": "magazine", "reloadTime": 2.5 },
       "attacks": [
         {
           "id": "grenade-impact",
           "name": "Grenade Impact",
-          "damage": {
-            "impact": 75
-          },
+          "damage": { "impact": 75 },
           "trigger": "active",
           "shotType": "projectile",
           "multishot": 1,
@@ -1255,9 +2161,7 @@
         {
           "id": "grenade-detonation",
           "name": "Grenade Detonation",
-          "damage": {
-            "blast": 350
-          },
+          "damage": { "blast": 350 },
           "trigger": "active",
           "shotType": "aoe",
           "multishot": 1,
@@ -1266,155 +2170,1841 @@
           "statusChance": 0.1,
           "fireRate": 1,
           "ammoCost": 0,
-          "aoe": {
-            "radius": 4,
-            "centerPct": 1,
-            "edgePct": 0.5
-          },
+          "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0.5 },
           "flags": ["canCrit", "isAoE"]
         }
       ]
     },
     {
-      "id": "nagantaka-prime",
-      "name": "Nagantaka Prime",
-      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeNagantaka/PrimeNagantakaWeapon",
-      "source": "https://wiki.warframe.com/w/Nagantaka_Prime",
+      "id": "phage",
+      "name": "Phage",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/Tentacluster/InfestedShotgun",
+      "source": "https://wiki.warframe.com/w/Phage",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["BEAM"],
+      "maxRank": 30,
+      "ammo": { "magazine": 90, "maxAmmo": 720, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "viral": 5 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 7,
+          "critChance": 0.19,
+          "critMultiplier": 2,
+          "statusChance": 0.155,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "range": 25,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "phenmor",
+      "name": "Phenmor",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle",
+      "source": "https://wiki.warframe.com/w/Phenmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE"],
+      "maxRank": 30,
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "radiation": 60, "slash": 80 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 2,
+            "statusChance": 0.2,
+            "fireRate": 13.33,
+            "ammoCost": 1,
+            "punchThrough": 3,
+            "projectileSpeed": 80,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 34, "max": 408 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "phenmor-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "phenmor-rapid-wrath",
+                "name": "Rapid Wrath",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+              },
+              {
+                "id": "phenmor-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.8 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "phenmor-retributions-vessel",
+                "name": "Retribution's Vessel",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  {
+                    "bucket": "magazine",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "filter": { "exceptTags": ["incarnon"] }
+                  }
+                ]
+              },
+              {
+                "id": "phenmor-ready-retaliation",
+                "name": "Ready Retaliation",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "phenmor-executioners-fortune",
+                "name": "Executioner's Fortune",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "phenmor-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.1 }
+                ]
+              },
+              {
+                "id": "phenmor-incarnon-efficiency",
+                "name": "Incarnon Efficiency",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "incarnon.charge", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "phenmor-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "phenmor-devouring-attrition",
+                "name": "Devouring Attrition",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "attrition.chance", "op": "ADD", "value": 0.5 },
+                  { "bucket": "attrition.damage", "op": "ADD", "value": 20 }
+                ]
+              },
+              {
+                "id": "phenmor-spiteful-defilement",
+                "name": "Spiteful Defilement",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "phenmor-lingering-judgement",
+                "name": "Lingering Judgement",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 30, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 42, "slash": 98 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "projectileSpeed": 120,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "prisma-grakata",
+      "name": "Prisma Grakata",
+      "uniqueName": "/Lotus/Weapons/VoidTrader/PrismaGrakata",
+      "source": "https://wiki.warframe.com/w/Prisma_Grakata",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 120, "maxAmmo": 1000, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 6, "puncture": 5, "slash": 4 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.5,
+          "statusChance": 0.21,
+          "fireRate": 21.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "prisma-grinlok",
+      "name": "Prisma Grinlok",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/PrismaGrinlokWeapon",
+      "source": "https://wiki.warframe.com/w/Prisma_Grinlok",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 21, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 74.8, "puncture": 18.7, "slash": 93.5 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 2.9,
+          "statusChance": 0.37,
+          "fireRate": 1.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "prisma-tetra",
+      "name": "Prisma Tetra",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/PrismaCorpusUMP",
+      "source": "https://wiki.warframe.com/w/Prisma_Tetra",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 7.6, "puncture": 30.4 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.24,
+          "fireRate": 7.08,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "purgator-1",
+      "name": "Purgator 1",
+      "uniqueName": "/Lotus/Weapons/Lasria/LasGrenadeLauncher/LasrianNoxPlayerWeapon",
+      "source": "https://wiki.warframe.com/w/Purgator_1",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 9, "maxAmmo": 20, "reloadStyle": "magazine", "reloadTime": 2.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 351.45, "puncture": 429.55 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.31,
+          "critMultiplier": 2.3,
+          "statusChance": 0.19,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "punchThrough": 1.1,
+          "projectileSpeed": 200,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "quartakk",
+      "name": "Quartakk",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Quartakk",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 84, "maxAmmo": 840, "reloadStyle": "magazine", "reloadTime": 1.9 },
+      "attacks": [
+        {
+          "id": "burst-fire",
+          "name": "Burst-Fire",
+          "damage": { "impact": 18.13, "puncture": 14.21, "slash": 16.66 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.19,
+          "critMultiplier": 2.3,
+          "statusChance": 0.27,
+          "fireRate": 1.58,
+          "ammoCost": 1,
+          "burstCount": 4,
+          "burstDelay": 0,
+          "punchThrough": 0.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "rauta",
+      "name": "Rauta",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PaxDuviricusShotgun/PaxDuviricusShotgun",
+      "source": "https://wiki.warframe.com/w/Rauta",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 4, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 26, "puncture": 26, "slash": 78 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 8,
+          "critChance": 0.06,
+          "critMultiplier": 2,
+          "statusChance": 0.12,
+          "fireRate": 0.8,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.2 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "reconifex",
+      "name": "Reconifex",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Reconifex",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 200, "maxAmmo": 1000, "reloadStyle": "magazine", "reloadTime": 5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 16, "puncture": 24 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.8,
+          "statusChance": 0.16,
+          "fireRate": 8,
+          "ammoCost": 1,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "sancti-tigris",
+      "name": "Sancti Tigris",
+      "uniqueName": "/Lotus/Weapons/Syndicates/NewLoka/LongGuns/NLTigris",
+      "source": "https://wiki.warframe.com/w/Sancti_Tigris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 2, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 21, "puncture": 21, "slash": 168 },
+          "trigger": "duplex",
+          "shotType": "hitscan",
+          "multishot": 6,
+          "critChance": 0.15,
+          "critMultiplier": 1.5,
+          "statusChance": 0.14,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "falloff": { "start": 8, "end": 20, "minPct": 0.4286 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "secura-penta",
+      "name": "Secura Penta",
+      "uniqueName": "/Lotus/Weapons/Syndicates/PerrinSequence/LongGuns/PSPenta",
+      "source": "https://wiki.warframe.com/w/Secura_Penta",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 7, "maxAmmo": 28, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "attacks": [
+        {
+          "id": "grenade-impact",
+          "name": "Grenade Impact",
+          "damage": { "impact": 75 },
+          "trigger": "active",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "projectileSpeed": 25,
+          "linkedAttacks": ["grenade-detonation"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "grenade-detonation",
+          "name": "Grenade Detonation",
+          "damage": { "blast": 300 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "snipetron",
+      "name": "Snipetron",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/SniperRifle",
+      "source": "https://wiki.warframe.com/w/Snipetron",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 4, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 3.5 },
+      "zoomLevels": [
+        {
+          "zoom": 2.5,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.3,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        },
+        {
+          "zoom": 6,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.5,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 3, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 18, "puncture": 144, "slash": 18 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 1.5,
+          "statusChance": 0.12,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "punchThrough": 2.5,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "snipetron-vandal",
+      "name": "Snipetron Vandal",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/VandalSniperRifle",
+      "source": "https://wiki.warframe.com/w/Snipetron_Vandal",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 6, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2 },
+      "zoomLevels": [
+        {
+          "zoom": 2.5,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.3,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        },
+        {
+          "zoom": 6,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.5,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 3, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 10, "puncture": 180, "slash": 10 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2,
+          "statusChance": 0.16,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "punchThrough": 3,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "sobek",
+      "name": "Sobek",
+      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/DoubleBarrelShotgun",
+      "source": "https://wiki.warframe.com/w/Sobek",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 20, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 2.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 52.5, "puncture": 8.75, "slash": 8.75 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 5,
+          "critChance": 0.11,
+          "critMultiplier": 2,
+          "statusChance": 0.162,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "falloff": { "start": 20, "end": 30, "minPct": 0.5 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "soma",
+      "name": "Soma",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/TennoAR",
+      "source": "https://wiki.warframe.com/w/Soma",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 100, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 1.2, "puncture": 4.8, "slash": 6 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 3,
+          "statusChance": 0.07,
+          "fireRate": 15,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 6 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "soma-prime",
+      "name": "Soma Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeSoma/PrimeSomaRifle",
+      "source": "https://wiki.warframe.com/w/Soma_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 200, "maxAmmo": 800, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Fully Spooled",
+          "damage": { "impact": 1.2, "puncture": 4.8, "slash": 6 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 15,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 4, "startRate": 0.25, "perShot": 0.3 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "sporothrix",
+      "name": "Sporothrix",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/InfSniperRifle/InfSniperRifle",
+      "source": "https://wiki.warframe.com/w/Sporothrix",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO", "PROJECTILE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 9, "maxAmmo": 45, "reloadStyle": "magazine", "reloadTime": 2.7 },
+      "zoomLevels": [
+        {
+          "zoom": 2.7,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.5,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 1, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 100.17, "puncture": 115.01, "slash": 155.82 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.01,
+          "critMultiplier": 3,
+          "statusChance": 0.53,
+          "fireRate": 1.83,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "projectileSpeed": 270,
+          "linkedAttacks": ["aoe"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "aoe",
+          "name": "AoE",
+          "damage": { "slash": 22, "viral": 19 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.01,
+          "critMultiplier": 3,
+          "statusChance": 0.53,
+          "fireRate": 1.83,
+          "ammoCost": 0,
+          "aoe": { "radius": 1.7, "centerPct": 1, "edgePct": 0.9 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "steflos",
+      "name": "Steflos",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnoLotusPodShotgun/TnoLotusPodShotgun",
+      "source": "https://wiki.warframe.com/w/Steflos",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 12, "maxAmmo": 36, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 190, "impact": 130 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 2.2,
+          "statusChance": 0.22,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "falloff": { "start": 8, "end": 16, "minPct": 0.03125 },
+          "projectileSpeed": 20,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "steflos-prime",
+      "name": "Steflos Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeSteflos/PrimeSteflosShotgun",
+      "source": "https://wiki.warframe.com/w/Steflos_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 12, "maxAmmo": 36, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 285, "impact": 195 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.18,
+          "critMultiplier": 2.2,
+          "statusChance": 0.28,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "falloff": { "start": 8, "end": 24, "minPct": 0.375 },
+          "projectileSpeed": 20,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "strun",
+      "name": "Strun",
+      "uniqueName": "/Lotus/Weapons/Tenno/Shotgun/Shotgun",
+      "source": "https://wiki.warframe.com/w/Strun",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 6, "maxAmmo": 120, "reloadStyle": "perShell", "reloadTime": 3.75 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 13.75, "puncture": 3.75, "slash": 7.5 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.075,
+          "critMultiplier": 1.5,
+          "statusChance": 0.05,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "falloff": { "start": 12, "end": 25, "minPct": 0.6 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "strun-prime",
+      "name": "Strun Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeStrun/PrimeStrunWeapon",
+      "source": "https://wiki.warframe.com/w/Strun_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": { "magazine": 10, "maxAmmo": 120, "reloadStyle": "perShell", "reloadTime": 4.6 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 24.3, "puncture": 8.1, "slash": 21.6 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 12,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.0667,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "falloff": { "start": 26, "end": 52, "minPct": 0.22 },
+          "punchThrough": 0.8,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "supra",
+      "name": "Supra",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/CrpHeavyRifle",
+      "source": "https://wiki.warframe.com/w/Supra",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 180, "maxAmmo": 1080, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 4, "puncture": 30, "slash": 6 },
+          "trigger": "autoSpool",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 1.8,
+          "statusChance": 0.3,
+          "fireRate": 12.5,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 5 },
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "supra-vandal",
+      "name": "Supra Vandal",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/Machinegun/SupraVandal",
+      "source": "https://wiki.warframe.com/w/Supra_Vandal",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 300, "maxAmmo": 1600, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 4, "puncture": 30, "slash": 6 },
+          "trigger": "autoSpool",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.16,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 12.5,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 4 },
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "sybaris",
+      "name": "Sybaris",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnoLeverAction/TnoLeverActionRifle",
+      "source": "https://wiki.warframe.com/w/Sybaris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 10, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 26.4, "puncture": 26.4, "slash": 27.2 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "burstCount": 2,
+          "burstDelay": 0.101,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "sybaris-prime",
+      "name": "Sybaris Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeSybaris/PrimeSybarisRifle",
+      "source": "https://wiki.warframe.com/w/Sybaris_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 20, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 29.04, "puncture": 29.04, "slash": 29.92 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "burstCount": 2,
+          "burstDelay": 0.062,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "synapse",
+      "name": "Synapse",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/InfestedRifle",
+      "source": "https://wiki.warframe.com/w/Synapse",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 70, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "corrosive": 20 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.39,
+          "critMultiplier": 2.7,
+          "statusChance": 0.13,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "range": 27,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "telos-boltor",
+      "name": "Telos Boltor",
+      "uniqueName": "/Lotus/Weapons/Syndicates/ArbitersOfHexis/LongGuns/AHBoltor",
+      "source": "https://wiki.warframe.com/w/Telos_Boltor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 90, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 3, "puncture": 27 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.4,
+          "statusChance": 0.16,
+          "fireRate": 9.33,
+          "ammoCost": 1,
+          "projectileSpeed": 90,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-arca-plasmor",
+      "name": "Tenet Arca Plasmor",
+      "uniqueName": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
+      "source": "https://wiki.warframe.com/w/Tenet_Arca_Plasmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 40,
+      "ammo": { "magazine": 10, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "radiation": 760 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.34,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "falloff": { "start": 18, "end": 36, "minPct": 0.5 },
+          "range": 44.4,
+          "projectileSpeed": 120,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-envoy",
+      "name": "Tenet Envoy",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
+      "source": "https://wiki.warframe.com/w/Tenet_Envoy",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "maxRank": 40,
+      "ammo": { "magazine": 8, "maxAmmo": 16, "reloadStyle": "magazine", "reloadTime": 4 },
+      "attacks": [
+        {
+          "id": "grenade-impact",
+          "name": "Grenade Impact",
+          "damage": { "impact": 100 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.6,
+          "statusChance": 0.24,
+          "fireRate": 0.83,
+          "ammoCost": 1,
+          "projectileSpeed": 40,
+          "linkedAttacks": ["rocket-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "rocket-explosion",
+          "name": "Rocket Explosion",
+          "damage": { "cold": 640 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.6,
+          "statusChance": 0.24,
+          "fireRate": 0.83,
+          "ammoCost": 0,
+          "aoe": { "radius": 8, "centerPct": 1, "edgePct": 0.2 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-flux-rifle",
+      "name": "Tenet Flux Rifle",
+      "uniqueName": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle",
+      "source": "https://wiki.warframe.com/w/Tenet_Flux_Rifle",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 120, "maxAmmo": 1200, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 4.84, "slash": 17.16 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 1.8,
+          "statusChance": 0.26,
+          "fireRate": 15,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-glaxion",
+      "name": "Tenet Glaxion",
+      "uniqueName": "/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
+      "source": "https://wiki.warframe.com/w/Tenet_Glaxion",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO"],
+      "maxRank": 40,
+      "ammo": { "magazine": 90, "maxAmmo": 810, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "cold": 34 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2.2,
+          "statusChance": 0.4,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "range": 30,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tetra",
+      "name": "Tetra",
+      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
+      "source": "https://wiki.warframe.com/w/Tetra",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 6.4, "puncture": 25.6 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.5,
+          "statusChance": 0.2,
+          "fireRate": 6.67,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "thornbak",
+      "name": "Thornbak",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Thornbak",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 52, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 9.3324, "puncture": 9.3324, "slash": 9.3352 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.06,
+          "critMultiplier": 1.4,
+          "statusChance": 0.36,
+          "fireRate": 6,
+          "ammoCost": 1,
+          "burstCount": 4,
+          "burstDelay": 0.066,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tiberon",
+      "name": "Tiberon",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/DrakeRifle/DrakeRifle",
+      "source": "https://wiki.warframe.com/w/Tiberon",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 30, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.26 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 11, "puncture": 22, "slash": 11 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.4,
+          "statusChance": 0.16,
+          "fireRate": 6.67,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.06,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tigris",
+      "name": "Tigris",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun",
+      "source": "https://wiki.warframe.com/w/Tigris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 2, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 21, "puncture": 21, "slash": 168 },
+          "trigger": "duplex",
+          "shotType": "hitscan",
+          "multishot": 5,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.168,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.4762 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tigris-prime",
+      "name": "Tigris Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeTigris/PrimeTigris",
+      "source": "https://wiki.warframe.com/w/Tigris_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": { "magazine": 2, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 19.5, "puncture": 19.5, "slash": 156 },
+          "trigger": "duplex",
+          "shotType": "hitscan",
+          "multishot": 8,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.1125,
+          "fireRate": 2,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.5128 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tonkor",
+      "name": "Tonkor",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnGrenadeLauncher/GrnGrenadeLauncher",
+      "source": "https://wiki.warframe.com/w/Tonkor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "maxRank": 30,
+      "ammo": { "magazine": 1, "maxAmmo": 30, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "grenade-impact",
+          "name": "Grenade Impact",
+          "damage": { "puncture": 75 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.5,
+          "statusChance": 0.1,
+          "fireRate": 3.17,
+          "ammoCost": 1,
+          "projectileSpeed": 40,
+          "forcedProcs": [{ "status": "knockdown", "count": 1 }],
+          "linkedAttacks": ["grenade-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "grenade-explosion",
+          "name": "Grenade Explosion",
+          "damage": { "blast": 650 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.5,
+          "statusChance": 0.1,
+          "fireRate": 3.17,
+          "ammoCost": 0,
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 0.3 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "torid",
+      "name": "Torid",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Bio/BioWeapon",
+      "source": "https://wiki.warframe.com/w/Torid",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
+      "maxRank": 30,
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "toxin": 51 },
+            "trigger": "auto",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.29,
+            "critMultiplier": 3.1,
+            "statusChance": 0.39,
+            "fireRate": 8,
+            "ammoCost": 1,
+            "range": 37,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "directHit", "perHit": 34, "max": 170 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "torid-final-fusillade",
+                "name": "Final Fusillade",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "torid-plentiful-mayhem",
+                "name": "Plentiful Mayhem",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "torid-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "torid-renewed-horror",
+                "name": "Renewed Horror",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "torid-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "torid-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "torid-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.15 },
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.15 }
+                ]
+              },
+              {
+                "id": "torid-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 5, "maxAmmo": 60, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Grenade Impact",
+          "damage": { "toxin": 100 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.23,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "projectileSpeed": 40,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "vaykor-hek",
+      "name": "Vaykor Hek",
+      "uniqueName": "/Lotus/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek",
+      "source": "https://wiki.warframe.com/w/Vaykor_Hek",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["SYNDICATEMODBLOCKED", "SEMI_AUTO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 8, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 2.25 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 11.25, "puncture": 48.75, "slash": 15 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.107,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "falloff": { "start": 10, "end": 25, "minPct": 0.2667 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "vectis",
+      "name": "Vectis",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",
+      "source": "https://wiki.warframe.com/w/Vectis",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO", "SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 1,
+        "maxAmmo": 72,
+        "reloadHidesDelay": true,
+        "reloadStyle": "magazine",
+        "reloadTime": 1
+      },
+      "zoomLevels": [
+        {
+          "zoom": 3,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.3,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        },
+        {
+          "zoom": 4.5,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.5,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 1, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 90, "puncture": 78.75, "slash": 56.25 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "punchThrough": 1,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "vectis-prime",
+      "name": "Vectis Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle",
+      "source": "https://wiki.warframe.com/w/Vectis_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO", "SINGLESHOT"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 2,
+        "maxAmmo": 72,
+        "reloadHidesDelay": true,
+        "reloadStyle": "magazine",
+        "reloadTime": 0.85
+      },
+      "zoomLevels": [
+        {
+          "zoom": 3.5,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.4,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        },
+        {
+          "zoom": 6,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.6,
+              "filter": { "bodyPart": "head" }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": { "minHits": 5, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 140, "puncture": 157.5, "slash": 52.5 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 2.666667,
+          "ammoCost": 1,
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
+          "punchThrough": 1,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "veldt",
+      "name": "Veldt",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnRevolverRifle/TnRevolverRifleGun",
+      "source": "https://wiki.warframe.com/w/Veldt",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 26, "maxAmmo": 546, "reloadStyle": "magazine", "reloadTime": 1.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 23.4, "puncture": 23.4, "slash": 43.2 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2.2,
+          "statusChance": 0.22,
+          "fireRate": 3.67,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "vinquibus-primary",
+      "name": "Vinquibus (Primary)",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bayonet/TnBayonetRifleWeapon",
+      "source": "https://wiki.warframe.com/w/Vinquibus",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "ammo": { "magazine": 8, "maxAmmo": 80, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 280, "slash": 120 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 3.2,
+          "statusChance": 0.2,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "zhuge",
+      "name": "Zhuge",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/RepeatingCrossbow/RepeatingCrossbow",
+      "source": "https://wiki.warframe.com/w/Zhuge",
       "gameVersion": "44.1.4.1",
       "slot": "primary",
       "class": ["crossbow"],
       "compatTags": ["PROJECTILE", "ZHUGE", "CROSSBOW"],
       "maxRank": 30,
       "fireRateBonusScale": 2,
-      "ammo": {
-        "magazine": 11,
-        "maxAmmo": 540,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.3
-      },
+      "ammo": { "magazine": 20, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.5 },
       "attacks": [
         {
-          "id": "semi-auto",
-          "name": "Semi-Auto",
-          "damage": {
-            "impact": 1.73,
-            "puncture": 15.57,
-            "slash": 155.7
-          },
-          "trigger": "semi",
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 5, "puncture": 75, "slash": 20 },
+          "trigger": "auto",
           "shotType": "projectile",
           "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2.3,
-          "statusChance": 0.39,
-          "fireRate": 2.5,
-          "ammoCost": 1,
-          "projectileSpeed": 100,
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1
-            }
-          ],
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "kohm",
-      "name": "Kohm",
-      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnSpark/GrnSparkRifle",
-      "source": "https://wiki.warframe.com/w/Kohm",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "perkHooks": ["weapon.kohm.spool"],
-      "ammo": {
-        "magazine": 245,
-        "maxAmmo": 960,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Fully Spooled",
-          "damage": {
-            "impact": 6,
-            "puncture": 6,
-            "slash": 18
-          },
-          "trigger": "autoSpool",
-          "shotType": "hitscan",
-          "multishot": 12,
-          "critChance": 0.11,
-          "critMultiplier": 2.3,
-          "statusChance": 0.0625,
-          "fireRate": 3.67,
-          "ammoCost": 4,
-          "spool": {
-            "shotsToMax": 5,
-            "startRate": 0.2,
-            "perShot": 0.2
-          },
-          "falloff": {
-            "start": 15,
-            "end": 25,
-            "minPct": 0.53333
-          },
-          "range": 300,
-          "punchThrough": 1.5,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    },
-    {
-      "id": "kuva-kohm",
-      "name": "Kuva Kohm",
-      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
-      "source": "https://wiki.warframe.com/w/Kuva_Kohm",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 40,
-      "perkHooks": ["weapon.kohm.spool"],
-      "ammo": {
-        "magazine": 209,
-        "maxAmmo": 836,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Fully Spooled",
-          "damage": {
-            "impact": 4,
-            "puncture": 4,
-            "slash": 12
-          },
-          "trigger": "autoSpool",
-          "shotType": "hitscan",
-          "multishot": 12,
-          "critChance": 0.19,
-          "critMultiplier": 2.3,
-          "statusChance": 0.075,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.35,
           "fireRate": 4.17,
-          "ammoCost": 4,
-          "spool": {
-            "shotsToMax": 5,
-            "startRate": 0.2,
-            "perShot": 0.2
-          },
-          "falloff": {
-            "start": 13,
-            "end": 26,
-            "minPct": 0.1
-          },
-          "range": 300,
-          "punchThrough": 1.5,
+          "ammoCost": 1,
+          "projectileSpeed": 90,
           "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "zhuge-prime",
+      "name": "Zhuge Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeZhuge/PrimeZhugeCrossbow",
+      "source": "https://wiki.warframe.com/w/Zhuge_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["crossbow"],
+      "compatTags": ["PROJECTILE", "ZHUGE", "CROSSBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "ammo": { "magazine": 30, "maxAmmo": 270, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "arrow-impact",
+          "name": "Arrow Impact",
+          "damage": { "impact": 10, "puncture": 22.5, "slash": 17.5 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 5.5,
+          "ammoCost": 1,
+          "projectileSpeed": 80,
+          "linkedAttacks": ["arrow-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "arrow-explosion",
+          "name": "Arrow Explosion",
+          "damage": { "impact": 11.2, "puncture": 4, "slash": 24.8 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 5.5,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.6, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     }

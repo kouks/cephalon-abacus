@@ -210,16 +210,872 @@
       "omitAttacks": ["burst-shot"]
     },
     {
-      "weapon": "nagantaka-prime",
-      "reason": "The library counts it as a bow for fire rate bonuses. T-10 confirmed the doubling on the Paris only, and the wiki's Fire Rate page doesn't say which weapons it covers. T-91 asks (https://github.com/kouks/cephalon-abacus/issues/163).",
+      "weapon": "felarx",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Felarx page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
       "fields": {
-        "fireRateBonusScale": 2
+        "incarnon": {
+          "evolutions": [
+            {
+              "tier": 2,
+              "choices": [
+                {
+                  "id": "felarx-attuned-accuracy",
+                  "name": "Attuned Accuracy",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "felarx-kinetic-baffle",
+                  "name": "Kinetic Baffle",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "felarx-frictionless-flight",
+                  "name": "Frictionless Flight",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "projectileSpeed",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5,
+                      "condition": {
+                        "trigger": "whileAiming",
+                        "target": "self"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tier": 3,
+              "choices": [
+                {
+                  "id": "felarx-dual-mode-chamber",
+                  "name": "Dual-Mode Chamber",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "felarx-evolved-autoloader",
+                  "name": "Evolved Autoloader",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "felarx-mounting-momentum",
+                  "name": "Mounting Momentum",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 4,
+              "choices": [
+                {
+                  "id": "felarx-brutal-edge",
+                  "name": "Brutal Edge",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.1
+                    },
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.025
+                    }
+                  ]
+                },
+                {
+                  "id": "felarx-incarnon-catalyst",
+                  "name": "Incarnon Catalyst",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "incarnon.charge",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "felarx-racking-wrath",
+                  "name": "Racking Wrath",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.05
+                    },
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": -0.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tier": 5,
+              "choices": [
+                {
+                  "id": "felarx-devastating-attrition",
+                  "name": "Devastating Attrition",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "attrition.chance",
+                      "op": "ADD",
+                      "value": 0.5
+                    },
+                    {
+                      "bucket": "attrition.damage",
+                      "op": "ADD",
+                      "value": 20
+                    }
+                  ]
+                },
+                {
+                  "id": "felarx-ruptured-plentitude",
+                  "name": "Ruptured Plentitude",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "felarx-agile-executor",
+                  "name": "Agile Executor",
+                  "source": "https://wiki.warframe.com/w/Felarx",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weapon": "phenmor",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Phenmor page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "fields": {
+        "incarnon": {
+          "evolutions": [
+            {
+              "tier": 2,
+              "choices": [
+                {
+                  "id": "phenmor-voids-guidance",
+                  "name": "Void's Guidance",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "phenmor-rapid-wrath",
+                  "name": "Rapid Wrath",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "fireRate",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.2
+                    }
+                  ]
+                },
+                {
+                  "id": "phenmor-swift-deliverance",
+                  "name": "Swift Deliverance",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "projectileSpeed",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.8
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tier": 3,
+              "choices": [
+                {
+                  "id": "phenmor-retributions-vessel",
+                  "name": "Retribution's Vessel",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "magazine",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5,
+                      "filter": {
+                        "exceptTags": ["incarnon"]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "phenmor-ready-retaliation",
+                  "name": "Ready Retaliation",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "phenmor-executioners-fortune",
+                  "name": "Executioner's Fortune",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 4,
+              "choices": [
+                {
+                  "id": "phenmor-survivors-edge",
+                  "name": "Survivor's Edge",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.1
+                    },
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.1
+                    }
+                  ]
+                },
+                {
+                  "id": "phenmor-incarnon-efficiency",
+                  "name": "Incarnon Efficiency",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "incarnon.charge",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "phenmor-elemental-excess",
+                  "name": "Elemental Excess",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.2
+                    },
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": -0.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tier": 5,
+              "choices": [
+                {
+                  "id": "phenmor-devouring-attrition",
+                  "name": "Devouring Attrition",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "attrition.chance",
+                      "op": "ADD",
+                      "value": 0.5
+                    },
+                    {
+                      "bucket": "attrition.damage",
+                      "op": "ADD",
+                      "value": 20
+                    }
+                  ]
+                },
+                {
+                  "id": "phenmor-spiteful-defilement",
+                  "name": "Spiteful Defilement",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "phenmor-lingering-judgement",
+                  "name": "Lingering Judgement",
+                  "source": "https://wiki.warframe.com/w/Phenmor",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weapon": "torid",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Torid page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "fields": {
+        "incarnon": {
+          "evolutions": [
+            {
+              "tier": 2,
+              "choices": [
+                {
+                  "id": "torid-final-fusillade",
+                  "name": "Final Fusillade",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "torid-plentiful-mayhem",
+                  "name": "Plentiful Mayhem",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 3,
+              "choices": [
+                {
+                  "id": "torid-swift-deliverance",
+                  "name": "Swift Deliverance",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "projectileSpeed",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "torid-renewed-horror",
+                  "name": "Renewed Horror",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "torid-extended-volley",
+                  "name": "Extended Volley",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 4,
+              "choices": [
+                {
+                  "id": "torid-commodores-fortune",
+                  "name": "Commodore's Fortune",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "torid-survivors-edge",
+                  "name": "Survivor's Edge",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.15
+                    },
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.15
+                    }
+                  ]
+                },
+                {
+                  "id": "torid-elemental-balance",
+                  "name": "Elemental Balance",
+                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["primary"]
+                  },
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
       "weapon": "laetum",
-      "reason": "Its Incarnon form's radial attack, which the library has in its incarnon (ABA-157 imports it).",
-      "omitAttacks": ["auto-radial-attack"]
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Laetum page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "fields": {
+        "incarnon": {
+          "evolutions": [
+            {
+              "tier": 2,
+              "choices": [
+                {
+                  "id": "laetum-marksmans-hand",
+                  "name": "Marksman's Hand",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "laetum-rapid-wrath",
+                  "name": "Rapid Wrath",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "fireRate",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.2
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-raptors-chase",
+                  "name": "Raptor's Chase",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 3,
+              "choices": [
+                {
+                  "id": "laetum-lethal-rearmament",
+                  "name": "Lethal Rearmament",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "reload",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.3,
+                      "condition": {
+                        "trigger": "onHeadshot",
+                        "target": "self",
+                        "stacks": {
+                          "max": 3,
+                          "perTrigger": 1,
+                          "decay": "stepped",
+                          "duration": 12
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-awakened-readiness",
+                  "name": "Awakened Readiness",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "laetum-feather-of-justice",
+                  "name": "Feather of Justice",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 4,
+              "choices": [
+                {
+                  "id": "laetum-caput-mortuum",
+                  "name": "Caput Mortuum",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "headshot.damage",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-incarnon-efficiency",
+                  "name": "Incarnon Efficiency",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "incarnon.charge",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-elemental-excess",
+                  "name": "Elemental Excess",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "status.chanceFlat",
+                      "op": "ADD",
+                      "value": 0.2
+                    },
+                    {
+                      "bucket": "crit.chanceFlat",
+                      "op": "ADD",
+                      "value": -0.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tier": 5,
+              "choices": [
+                {
+                  "id": "laetum-devouring-attrition",
+                  "name": "Devouring Attrition",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "attrition.chance",
+                      "op": "ADD",
+                      "value": 0.5
+                    },
+                    {
+                      "bucket": "attrition.damage",
+                      "op": "ADD",
+                      "value": 20
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-reapers-plenty",
+                  "name": "Reaper's Plenty",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "ammoEfficiency",
+                      "op": "ADD",
+                      "value": 0.4,
+                      "condition": {
+                        "trigger": "onHeadshot",
+                        "target": "self",
+                        "stacks": {
+                          "max": 1,
+                          "perTrigger": 1,
+                          "decay": "all",
+                          "duration": 6
+                        }
+                      },
+                      "filter": {
+                        "exceptTags": ["incarnon"]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "laetum-overwhelming-attrition",
+                  "name": "Overwhelming Attrition",
+                  "source": "https://wiki.warframe.com/w/Laetum",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["secondary"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 4,
+                      "condition": {
+                        "trigger": "onPlainHit",
+                        "target": "self",
+                        "stacks": {
+                          "max": 3,
+                          "perTrigger": 1,
+                          "decay": "stepped",
+                          "duration": 10
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weapon": "torid",
+      "reason": "Its form is a beam that chains, which the library leaves out (ABA-148, ABA-154): a plain hitscan attack at its 8 a second, where the wiki has a held trigger.",
+      "attacks": {
+        "incarnon-form": {
+          "trigger": "auto"
+        }
+      }
+    },
+    {
+      "weapon": "laetum",
+      "reason": "Its form's radial attack goes off with each of the form's auto shots, where the wiki's trigger reads \"Semi / Auto\".",
+      "attacks": {
+        "auto-radial-attack": {
+          "trigger": "auto"
+        }
+      }
+    },
+    {
+      "weapon": "felarx",
+      "reason": "Its form's projectile gets no headshot bonus (Pavel, T-90): its hits land on the body. T-92 asks whether it can headshot at all (ABA-150, https://github.com/kouks/cephalon-abacus/issues/167).",
+      "attacks": {
+        "incarnon-form": {
+          "flags": ["canCrit"]
+        }
+      }
+    },
+    {
+      "weapon": "arca-plasmor",
+      "reason": "Its forced Impact procs only within 14 m, and it has a 1x headshot multiplier (the wiki's Arca Plasmor page; Pavel saw no headshot bonus). The weapon data has neither.",
+      "attacks": {
+        "normal": {
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ],
+          "flags": ["canCrit"]
+        }
+      }
+    },
+    {
+      "weapon": "aegrit",
+      "reason": "Its explosion crits for 1.9x by the arsenal, as Pavel read it in T-35, where the wiki says 2x.",
+      "attacks": {
+        "detonation": {
+          "critMultiplier": 1.9
+        }
+      }
     }
   ]
 }
