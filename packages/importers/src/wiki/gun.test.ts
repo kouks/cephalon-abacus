@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+
+import { gunOf } from './gun';
+import { luaModule } from './lua';
+import type { LuaTable } from './lua';
+import type { Note } from './read';
+import { notesFor } from './read';
+
+const gunFrom = (lua: string) => {
+  const notes: Note[] = [];
+  const gun = gunOf(luaModule(`return ${lua}`) as LuaTable, {
+    notes: notesFor('Gun', notes),
+    gameVersion: '44.1.4.1',
+    procs: new Map([['impact', 'knockback']]),
+  });
+  return { gun, notes: notes.map(({ field, value }) => `${field}: ${value}`) };
+};
+
+const LAUNCHER = `{
+  Name = "Big Gun", Link = "Big Gun", Slot = "Primary", Class = "Launcher", MaxRank = 30,
+  Magazine = 5, Reload = 2.5, AmmoMax = math.huge, Trigger = "Active",
+  Zoom = { "3x Zoom (+30% Headshot Damage)", "6x (+20% Critical Chance)" },
+  Attacks = {
+    { AttackIndex = 1, AttackName = "Normal Attack", Damage = { Impact = 75 }, AmmoCost = 1,
+      CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1, FireRate = 1, Multishot = 1,
+      ShotType = "Projectile", ShotSpeed = 20, PunchThrough = 0, ForcedProcs = { "Impact", "Stagger" } },
+    { AttackIndex = 2, AttackParentIndex = 1, AttackName = "Grenade Detonation",
+      Damage = { Blast = 350 }, CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1,
+      FireRate = 1, Multishot = 1, ShotType = "AoE", Range = 4,
+      Falloff = { StartRange = 0, EndRange = 4, Reduction = 0.8 } },
+    { AttackIndex = 3, AttackName = "Incarnon Form", Damage = { Heat = 1 } },
+  },
+}`;
+
+describe('a wiki gun, as our weapon (ABA-155)', () => {
+  it('maps its fields, its explosion and what sets it off', () => {
+    const { gun } = gunFrom(LAUNCHER);
+    expect(gun).toMatchObject({
+      id: 'big-gun',
+      source: 'https://wiki.warframe.com/w/Big_Gun',
+      slot: 'primary',
+      class: ['launcher'],
+      ammo: { magazine: 5, reloadStyle: 'magazine', reloadTime: 2.5 },
+      zoomLevels: [
+        {
+          zoom: 3,
+          effects: [{ bucket: 'headshot.damage', value: 0.3, filter: { bodyPart: 'head' } }],
+        },
+      ],
+    });
+    expect(gun.ammo).not.toHaveProperty('maxAmmo');
+    expect(gun.attacks).toEqual([
+      expect.objectContaining({
+        id: 'normal',
+        trigger: 'active',
+        shotType: 'projectile',
+        projectileSpeed: 20,
+        forcedProcs: [{ status: 'knockback', count: 1 }],
+        linkedAttacks: ['grenade-detonation'],
+        flags: ['canHeadshot', 'canCrit'],
+      }),
+      expect.objectContaining({
+        id: 'grenade-detonation',
+        ammoCost: 0,
+        aoe: { radius: 4, centerPct: 1, edgePct: 0.2 },
+        flags: ['canCrit', 'isAoE'],
+      }),
+    ]);
+    expect(gun.attacks[0]).not.toHaveProperty('punchThrough');
+    expect(gun.attacks[1]).not.toHaveProperty('range');
+  });
+
+  it('notes what it has no rule for, rather than guess', () => {
+    expect(gunFrom(LAUNCHER).notes).toEqual([
+      'Zoom: "6x (+20% Critical Chance)"',
+      'Attacks: "Incarnon Form"',
+      'Normal Attack.ForcedProcs: "Stagger"',
+    ]);
+    const odd = LAUNCHER.replace('"Launcher"', '"Arch-Gun"').replace('"Active"', '"Mag Burst"');
+    expect(gunFrom(odd).notes).toEqual(
+      expect.arrayContaining(['Class: "Arch-Gun"', 'Normal Attack.Trigger: "Mag Burst"']),
+    );
+  });
+
+  it('reads a battery and a sniper combo, and doubles a bow’s fire rate bonuses', () => {
+    const battery = LAUNCHER.replace(
+      'Reload = 2.5,',
+      'Reload = 2.5, ReloadStyle = "Regenerate", ReloadRate = 10, ReloadDelay = 1, SniperComboMin = 5, SniperComboReset = 2,',
+    ).replace('"Launcher"', '"Bow"');
+    const { gun } = gunFrom(battery);
+    expect(gun.ammo).toEqual({ magazine: 5, reloadStyle: 'battery', regenRate: 10, regenDelay: 1 });
+    expect(gun).toMatchObject({ fireRateBonusScale: 2, sniperCombo: { minHits: 5, reset: 2 } });
+  });
+});

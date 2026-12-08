@@ -1,0 +1,53 @@
+import { weaponSchema } from '@abacus/data/schema/weapon';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+import { gunOf } from './gun';
+import { luaModule } from './lua';
+import type { Mapped, Override } from './overrides';
+import { applyOverride, staleAttacks } from './overrides';
+import type { Note, Notes } from './read';
+import { notesFor, tablesIn } from './read';
+
+export type GunImport = {
+  /** Each data module's raw Lua. */
+  readonly sources: readonly string[];
+  readonly gameVersion: string;
+  /** The status each damage type procs, by the type's id (damageTypes.json). */
+  readonly procs: ReadonlyMap<string, string>;
+  readonly overrides: readonly Override[];
+};
+
+export type Imported = {
+  readonly weapons: readonly Weapon[];
+  /** What the importer couldn't map, and why a weapon didn't pass the schema. */
+  readonly notes: readonly Note[];
+};
+
+const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =>
+  overrides
+    .filter(({ weapon }) => weapon === mapped['id'])
+    .reduce<Mapped>((weapon, override) => {
+      for (const id of staleAttacks(weapon, override)) notes.add('override', `no attack "${id}"`);
+      return applyOverride(weapon, override);
+    }, mapped);
+
+/**
+ * The wiki's guns as our weapons (ABA-155): each mapped, its overrides applied, and checked by the
+ * schema. One that fails it is left out, its problems among the notes.
+ */
+export const importGuns = ({ sources, gameVersion, procs, overrides }: GunImport): Imported => {
+  const notes: Note[] = [];
+  const weapons = sources
+    .flatMap((source) => tablesIn(luaModule(source)))
+    .flatMap(([key, gun]) => {
+      const own = notesFor(key, notes);
+      const parsed = weaponSchema.safeParse(
+        patched(gunOf(gun, { notes: own, gameVersion, procs }), overrides, own),
+      );
+      for (const { path, message } of parsed.error?.issues ?? []) {
+        own.add(`schema.${path.join('.')}`, message);
+      }
+      return parsed.success ? [parsed.data] : [];
+    });
+  return { weapons, notes };
+};
