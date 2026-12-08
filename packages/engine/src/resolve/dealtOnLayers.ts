@@ -47,7 +47,7 @@ export const dealtOnLayers = (
         shield: tierOf('shield', index),
         health: tierOf('health', index),
       },
-      { isWeakPoint, isShownInOwnTerms, isGated },
+      { isWeakPoint, isShownInOwnTerms, isGated, partLeft: defence.parts?.get(at.part.id) },
     ),
   }));
 };

@@ -23,7 +23,11 @@
         {
           "id": "head",
           "multiplier": 3,
-          "countsAs": ["head", "weakPoint"]
+          "countsAs": ["head", "weakPoint"],
+          "health": {
+            "amount": 100,
+            "grows": false
+          }
         }
       ]
     },

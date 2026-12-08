@@ -5,10 +5,13 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { COLOURS } from '@abacus/data/schema/goldenObserved';
 import type { LayersLeft, Result, TierDealt } from '@abacus/engine';
 
+/** What the enemy has left of each layer, and of the part aimed at, where it has health of its own. */
+export type Left = LayersLeft & { readonly part?: number };
+
 /** A case's result, and the same scenario evaluated again on an enemy with less left. */
 export type Run = {
   readonly result: Result;
-  readonly again: (left: LayersLeft, layer?: Layer) => Result;
+  readonly again: (left: Left, layer?: Layer) => Result;
 };
 
 /** The one hit a fixture aims: the headline shot's own, on one part. */
@@ -32,7 +35,7 @@ export const dealtOf = (result: Result, colour: Colour): TierDealt =>
   );
 
 /** What a hit of a colour deals to a layer, whatever is in its way. */
-export const damageOn = (run: Run, left: LayersLeft, { layer, colour }: Aimed): number =>
+export const damageOn = (run: Run, left: Left, { layer, colour }: Aimed): number =>
   must(
     hitOf(run.again(left, layer)).hit.tiers.find(({ tier }) => tier === tierOf(colour)),
     `No ${colour} hit can happen at this crit chance`,
@@ -41,17 +44,20 @@ export const damageOn = (run: Run, left: LayersLeft, { layer, colour }: Aimed): 
 type Aimed = { readonly layer: Layer; readonly colour: Colour };
 
 /** The result on an enemy with this much left: the case's own if it is fresh. */
-export const resultAt = (run: Run, left: LayersLeft | undefined) =>
+export const resultAt = (run: Run, left: Left | undefined) =>
   left === undefined ? run.result : run.again(left);
+
+const leftAfter = ({ left, partLeft }: TierDealt): Left =>
+  partLeft === undefined ? left : { ...left, part: partLeft };
 
 /** Hits one after another, as the engine applies them: what is left after them. */
 export const replay = (
   run: Run,
-  from: LayersLeft | undefined,
+  from: Left | undefined,
   colours: readonly Colour[],
-): LayersLeft | undefined =>
-  colours.reduce<LayersLeft | undefined>(
-    (left, colour) => dealtOf(resultAt(run, left), colour).left,
+): Left | undefined =>
+  colours.reduce<Left | undefined>(
+    (left, colour) => leftAfter(dealtOf(resultAt(run, left), colour)),
     from,
   );
 
@@ -60,12 +66,12 @@ export const inOrder = (hits: Readonly<Partial<Record<Colour, number>>>): readon
   COLOURS.flatMap((colour) => Array.from({ length: hits[colour] ?? 0 }, () => colour));
 
 /**
- * The case's enemy with this much left, meeting this layer, or the first it has left, and still with
- * the statuses and DoT stacks the case puts on it.
+ * The case's enemy with this much left, of the part aimed at too, meeting this layer, or the first it
+ * has left, and still with the statuses and DoT stacks the case puts on it.
  */
 export const enemyWith = (
-  { id, level, steelPath, modifiers, statuses, dots, broken }: Scenario['enemy'],
-  left: LayersLeft,
+  { enemy: { id, level, steelPath, modifiers, statuses, dots, broken }, aim }: Scenario,
+  { part, ...left }: Left,
   layer?: Layer,
 ): Scenario['enemy'] => ({
   id,
@@ -73,6 +79,7 @@ export const enemyWith = (
   steelPath,
   modifiers,
   left,
+  ...(part === undefined ? {} : { parts: { [aim.weakPoint ?? 'head']: part } }),
   ...(layer === undefined ? {} : { layer }),
   ...(statuses === undefined ? {} : { statuses }),
   ...(dots === undefined ? {} : { dots }),

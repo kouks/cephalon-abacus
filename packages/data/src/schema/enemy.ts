@@ -25,6 +25,11 @@ const enemyPartSchema = object({
   headcrit: positive.exactOptional(),
   /** It raises every hit by a crit tier, white ones too (BIBLE §7). */
   promotes: z.literal(true).exactOptional(),
+  /**
+   * Its own health, which the number health shows for each hit on it wears down (BIBLE §11): the hit
+   * that breaks it shows 2 × the hit − what it had left (T-43). `grows`: as the enemy's health does.
+   */
+  health: object({ amount: positive, grows: z.boolean() }).exactOptional(),
 });
 
 /**

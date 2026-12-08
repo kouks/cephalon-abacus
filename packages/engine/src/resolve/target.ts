@@ -11,6 +11,7 @@ import type { CritLocation } from './crit/hitCrit';
 
 /** A part of a target: its multiplier, and what it counts as (BIBLE §11). */
 export type TargetPart = CritLocation & {
+  readonly id: string;
   readonly multiplier: number;
   readonly bodyParts: readonly BodyPart[];
 };
@@ -23,12 +24,12 @@ export type Target = {
   readonly parts: ReadonlyMap<string, TargetPart>;
 };
 
-const BODY: TargetPart = { multiplier: 1, bodyParts: [] };
+const BODY: TargetPart = { id: 'body', multiplier: 1, bodyParts: [] };
 
 /** Most humanoids: 3x, and a headcrit doubles the crit multiplier. */
 const STANDARD_PARTS: Target['parts'] = new Map([
   ['body', BODY],
-  ['head', { multiplier: 3, bodyParts: ['head', 'weakPoint'], headcrit: 2 }],
+  ['head', { id: 'head', multiplier: 3, bodyParts: ['head', 'weakPoint'], headcrit: 2 }],
 ]);
 
 /** No armor, shields, Overguard or faction weaknesses. */
@@ -44,7 +45,8 @@ const BUILT_IN: ReadonlyMap<string, Target> = new Map([[NEUTRAL_DUMMY.id, NEUTRA
 /** Every hit, white ones too, is of one tier more. */
 const PROMOTION: TierRaise = { chance: 1, from: 0 };
 
-const partOf = ({ multiplier, countsAs = [], headcrit, promotes }: EnemyPart): TargetPart => ({
+const partOf = ({ id, multiplier, countsAs = [], headcrit, promotes }: EnemyPart): TargetPart => ({
+  id,
   multiplier,
   bodyParts: countsAs,
   ...(headcrit === undefined ? {} : { headcrit }),

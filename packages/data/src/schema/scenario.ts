@@ -107,6 +107,8 @@ const targetSchema = object({
    * against them, and a fight starts from them. Absent: none.
    */
   adapted: list(damageTypeSchema).exactOptional(),
+  /** What its parts with health of their own have left, by the part's id (BIBLE §11). Absent: all. */
+  parts: z.record(slugSchema, nonNegative).readonly().exactOptional(),
 });
 
 const TOLERANCE = 1e-9;

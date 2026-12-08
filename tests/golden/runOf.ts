@@ -36,7 +36,6 @@ export const runOf = (fixture: GoldenFixture, scenario: Scenario, merged?: numbe
   const evaluated = (scenario: Scenario) => onlyMerged(evaluate(scenario, library), merged);
   return {
     result: evaluated(scenario),
-    again: (left, layer) =>
-      evaluated({ ...scenario, enemy: enemyWith(scenario.enemy, left, layer) }),
+    again: (left, layer) => evaluated({ ...scenario, enemy: enemyWith(scenario, left, layer) }),
   };
 };

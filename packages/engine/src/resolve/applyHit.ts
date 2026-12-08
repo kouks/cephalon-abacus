@@ -2,6 +2,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import { LAYERS } from '@abacus/data/schema/damageTypeRule';
 
+import { breakShown, partLost } from './parts';
 import type { Dealt, Step } from './shown';
 import { dealtOf } from './shown';
 
@@ -13,7 +14,12 @@ export type LayeredHit = Readonly<Record<Layer, ReadonlyMap<DamageType, number>>
 
 export type { Dealt };
 
-export type Applied = { readonly dealt: readonly Dealt[]; readonly left: LayersLeft };
+export type Applied = {
+  readonly dealt: readonly Dealt[];
+  readonly left: LayersLeft;
+  /** What the part it landed on has left, where the part has health of its own (BIBLE §11). */
+  readonly partLeft?: number;
+};
 
 /** Of what is left of a hit that breaks shields, this share reaches health (BIBLE §10, T-38). */
 export const SHIELD_GATE = 0.05;
@@ -28,6 +34,8 @@ type Options = {
    * not on a weak point reaches health at 5% (BIBLE §10, T-49).
    */
   readonly isGated: boolean;
+  /** What the part it lands on has left, where the part has health of its own. */
+  readonly partLeft?: number | undefined;
 };
 
 type Context = { readonly hit: LayeredHit; readonly options: Options };
@@ -79,6 +87,23 @@ const isMet = (layer: Layer, left: number, { isGated }: Options) =>
   layer === 'health' || left > 0 || (layer === 'shield' && isGated);
 
 /**
+ * A part with health of its own loses what health shows for hits on it, so a helmet breaks only once
+ * the shields are gone (T-7), and the hit that breaks it shows 2 × the hit − what it had left (T-43).
+ */
+const onPart = (applied: Applied, partLeft: number | undefined): Applied => {
+  if (partLeft === undefined) return applied;
+  const lost = partLost(applied.dealt);
+  if (partLeft <= 0 || lost < partLeft)
+    return { ...applied, partLeft: Math.max(partLeft - lost, 0) };
+  const dealt = applied.dealt.map((entry) =>
+    entry.layer === 'health' && entry.shown !== undefined
+      ? { ...entry, shown: breakShown(entry.shown, partLeft) }
+      : entry,
+  );
+  return { ...applied, dealt, partLeft: 0 };
+};
+
+/**
  * One hit on an enemy's layers, in order: Overguard, shields, health (BIBLE §10). A layer that is gone
  * is skipped; a hit that breaks one goes on with what is left of it.
  */
@@ -96,5 +121,6 @@ export const applyHit = (left: LayersLeft, hit: LayeredHit, options: Options): A
     steps.push({ layer, damage, applied, wentOn, throughBreaks, isGated });
     carry = met.next;
   }
-  return { dealt: dealtOf(steps, options.isShownInOwnTerms), left: remaining };
+  const applied = { dealt: dealtOf(steps, options.isShownInOwnTerms), left: remaining };
+  return onPart(applied, options.partLeft);
 };

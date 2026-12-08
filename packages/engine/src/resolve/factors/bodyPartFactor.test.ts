@@ -44,7 +44,7 @@ describe('the body part multiplier', () => {
 
   it('counts each kind only where it belongs', () => {
     expect(multiplier(WEAK_POINT, DEADHEAD)).toBe(1);
-    const skull: TargetPart = { multiplier: 3, bodyParts: ['head'] };
+    const skull: TargetPart = { id: 'skull', multiplier: 3, bodyParts: ['head'] };
     expect(multiplier(skull, ACUITY)).toBe(3);
     expect(multiplier(skull, DEADHEAD)).toBeCloseTo(3.9, 12);
   });
@@ -55,7 +55,7 @@ describe('the body part multiplier', () => {
   });
 
   it('can be 0x', () => {
-    const shell: TargetPart = { multiplier: 0, bodyParts: [] };
+    const shell: TargetPart = { id: 'shell', multiplier: 0, bodyParts: [] };
     expect(hit({}, shell).total).toBe(0);
   });
 });

@@ -31,7 +31,11 @@
           "multiplier": 1.5,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2,
-          "promotes": true
+          "promotes": true,
+          "health": {
+            "amount": 200,
+            "grows": false
+          }
         }
       ]
     },
