@@ -4,6 +4,166 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/infestation",
   "items": [
     {
+      "id": "ancient-disruptor",
+      "name": "Ancient Disruptor",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Ancients/AncientAvatar",
+      "source": "https://wiki.warframe.com/w/Ancient_Disruptor",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ancient-disruptor-eximus",
+      "name": "Ancient Disruptor Eximus",
+      "source": "https://wiki.warframe.com/w/Ancient_Disruptor",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "ancient-healer",
+      "name": "Ancient Healer",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Ancients/HealingAncient",
+      "source": "https://wiki.warframe.com/w/Ancient_Healer",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ancient-healer-eximus",
+      "name": "Ancient Healer Eximus",
+      "source": "https://wiki.warframe.com/w/Ancient_Healer",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Ancients/SpawningAncient",
+      "source": "https://wiki.warframe.com/w/Boiler",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 12,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        {
+          "id": "orange-pustules",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ]
+    },
+    {
+      "id": "boiler-eximus",
+      "name": "Boiler Eximus",
+      "source": "https://wiki.warframe.com/w/Boiler",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 12,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        {
+          "id": "orange-pustules",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "brood-mother",
+      "name": "Brood Mother",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Ancients/DiseasedAncient",
+      "source": "https://wiki.warframe.com/w/Brood_Mother",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 12,
+      "baseHealth": 700,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "exposed-chest-heart", "multiplier": 2 }
+      ]
+    },
+    {
+      "id": "brood-mother-eximus",
+      "name": "Brood Mother Eximus",
+      "source": "https://wiki.warframe.com/w/Brood_Mother",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 12,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "exposed-chest-heart", "multiplier": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
       "id": "charger",
       "name": "Charger",
       "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Quadrupeds/Quadruped",
@@ -17,42 +177,8 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "mouth",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
-      ]
-    },
-    {
-      "id": "runner",
-      "name": "Runner",
-      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Runners/MeleeRunner",
-      "source": "https://wiki.warframe.com/w/Runner",
-      "gameVersion": "44.1.4.1",
-      "faction": "infested",
-      "scalingProfile": "infested",
-      "baseLevel": 1,
-      "baseHealth": 100,
-      "baseShield": 0,
-      "baseArmor": 0,
-      "baseOverguard": 0,
-      "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "mouth", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
@@ -68,16 +194,156 @@
       "baseArmor": 0,
       "baseOverguard": 12,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "mouth",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "mouth", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "crawler",
+      "name": "Crawler",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Crawlers/MeleeCrawler",
+      "source": "https://wiki.warframe.com/w/Crawler",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "crawler-eximus",
+      "name": "Crawler Eximus",
+      "source": "https://wiki.warframe.com/w/Crawler",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "deimos-carnis",
+      "name": "Deimos Carnis",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/Ashen/AshenAgent",
+      "source": "https://wiki.warframe.com/w/Deimos_Carnis",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "deimos-carnis-eximus",
+      "name": "Deimos Carnis Eximus",
+      "source": "https://wiki.warframe.com/w/Deimos_Carnis",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 50,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "deimos-charger",
+      "name": "Deimos Charger",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/QuadrupedMicroPlanet",
+      "source": "https://wiki.warframe.com/w/Charger#Deimos",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 80,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "carapace", "multiplier": 0.05 },
+        { "id": "face", "multiplier": 0.2 },
+        { "id": "grineer-head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "deimos-charger-eximus",
+      "name": "Deimos Charger Eximus",
+      "source": "https://wiki.warframe.com/w/Charger#Deimos",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 80,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "carapace", "multiplier": 0.05 },
+        { "id": "face", "multiplier": 0.2 },
+        { "id": "grineer-head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "deimos-jugulus",
+      "name": "Deimos Jugulus",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/GreyStrain/BoneBlade/BoneBladeAgent",
+      "source": "https://wiki.warframe.com/w/Deimos_Jugulus",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "deimos-jugulus-eximus",
+      "name": "Deimos Jugulus Eximus",
+      "source": "https://wiki.warframe.com/w/Deimos_Jugulus",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "flags": ["eximus"]
     },
@@ -95,16 +361,375 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "deimos-runner-eximus",
+      "name": "Deimos Runner Eximus",
+      "source": "https://wiki.warframe.com/w/Runner#Deimos",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "deimos-tendril-drone",
+      "name": "Deimos Tendril Drone",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/Drones/Tendril/InfestedTendrilDroneAgent",
+      "source": "https://wiki.warframe.com/w/Deimos_Tendril_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 60,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "deimos-therid",
+      "name": "Deimos Therid",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Emissary/AncientShellAgent",
+      "source": "https://wiki.warframe.com/w/Deimos_Therid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "demolisher-thrasher",
+      "name": "Demolisher Thrasher",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/Disruption/DisruptionAncientTankAgent",
+      "source": "https://wiki.warframe.com/w/Leaping_Thrasher#Demolisher",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 3250,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "boils", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "left-shoulder", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "back-skull", "multiplier": 3 }
+      ]
+    },
+    {
+      "id": "feral-diploid",
+      "name": "Feral Diploid",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/Splitter/SplitterTopSplitAgent",
+      "source": "https://wiki.warframe.com/w/Feral_Diploid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "feral-diploid-eximus",
+      "name": "Feral Diploid Eximus",
+      "source": "https://wiki.warframe.com/w/Feral_Diploid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "jordas-golem",
+      "name": "Jordas Golem",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/Vip/J3Golem/JuniorGolemSpaceAgent",
+      "source": "https://wiki.warframe.com/w/Jordas_Golem",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 20000,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "engines", "multiplier": 1 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "leaper",
+      "name": "Leaper",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Runners/LeapingRunner",
+      "source": "https://wiki.warframe.com/w/Leaper",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "leaper-eximus",
+      "name": "Leaper Eximus",
+      "source": "https://wiki.warframe.com/w/Leaper",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "leaping-thrasher",
+      "name": "Leaping Thrasher",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Emissary/AncientTankAgent",
+      "source": "https://wiki.warframe.com/w/Leaping_Thrasher",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "left-shoulder", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
+        { "id": "back-skull", "multiplier": 3 }
+      ]
+    },
+    {
+      "id": "lephantis",
+      "name": "Lephantis",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/Vip/GolemFullAgent",
+      "source": "https://wiki.warframe.com/w/Lephantis",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 3000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "mouths", "multiplier": 1 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "mitosid",
+      "name": "Mitosid",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/Splitter/SplitterAgent",
+      "source": "https://wiki.warframe.com/w/Mitosid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "mitosid-eximus",
+      "name": "Mitosid Eximus",
+      "source": "https://wiki.warframe.com/w/Mitosid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested-deimos",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "mutalist-osprey",
+      "name": "Mutalist Osprey",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/InfestedDrones/PoisonDroneAgent",
+      "source": "https://wiki.warframe.com/w/Mutalist_Osprey",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 10,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "phorid",
+      "name": "Phorid",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/Vip/QuadrupedVIP",
+      "source": "https://wiki.warframe.com/w/Phorid",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 5000,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "runner",
+      "name": "Runner",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Runners/MeleeRunner",
+      "source": "https://wiki.warframe.com/w/Runner",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "toxic-ancient",
+      "name": "Toxic Ancient",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Ancients/ToxicAncient",
+      "source": "https://wiki.warframe.com/w/Toxic_Ancient",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "toxic-ancient-eximus",
+      "name": "Toxic Ancient Eximus",
+      "source": "https://wiki.warframe.com/w/Toxic_Ancient",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "upper-back", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "venin-mutalist",
+      "name": "Venin Mutalist",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/InfestedDrones/InfestedAttackDroneAgent",
+      "source": "https://wiki.warframe.com/w/Venin_Mutalist",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 5,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "zealoid-bastion",
+      "name": "Zealoid Bastion",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/WeaveMutalist/DecodeSpawn",
+      "source": "https://wiki.warframe.com/w/Zealoid_Bastion",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 950,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
@@ -121,22 +746,66 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"],
       "attenuation": { "perTrigger": 1000000, "shotgun": 0.8 }
+    },
+    {
+      "id": "zealot-baptizer",
+      "name": "Zealot Baptizer",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotSwordAgent",
+      "source": "https://wiki.warframe.com/w/Zealot_Baptizer",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "zealot-herald",
+      "name": "Zealot Herald",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotGunAgent",
+      "source": "https://wiki.warframe.com/w/Zealot_Herald",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "zealot-proselytizer",
+      "name": "Zealot Proselytizer",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotDual/ArloZealotDualSwordGunAgent",
+      "source": "https://wiki.warframe.com/w/Zealot_Proselytizer",
+      "gameVersion": "44.1.4.1",
+      "faction": "infested",
+      "scalingProfile": "infested",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
     }
   ]
 }

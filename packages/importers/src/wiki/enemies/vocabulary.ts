@@ -43,6 +43,9 @@ export const PROFILES: Readonly<Record<string, string>> = {
   Unknown: 'unaffiliated',
 };
 
+/** The profiles scaling.json has no shield curve for: an enemy of one with shields needs a person. */
+export const UNSHIELDED: ReadonlySet<string> = new Set(['infested', 'murmur', 'scaldra']);
+
 /** Its `Type`s that are bosses, which take at most 4 Cold stacks (the wiki's Cold page). */
 export const BOSS_TYPES: ReadonlySet<string> = new Set([
   'Boss',

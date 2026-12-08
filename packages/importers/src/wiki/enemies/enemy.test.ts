@@ -12,7 +12,12 @@ const entryOf = (faction: string, multis: readonly string[]) => ({
 
 const read = (faction: string, multis: readonly string[]) => {
   const notes: Note[] = [];
-  const context = { notes: notesFor('Somebody', notes), gameVersion: '44.1.4.1', table: new Map() };
+  const context = {
+    notes: notesFor('Somebody', notes),
+    gameVersion: '44.1.4.1',
+    table: new Map(),
+    key: 'Somebody',
+  };
   return { enemy: enemyOf(entryOf(faction, multis), context), notes };
 };
 

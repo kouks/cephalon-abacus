@@ -4,6 +4,386 @@
   "source": "https://wiki.warframe.com/w/Module:Enemies/data/grineer",
   "items": [
     {
+      "id": "aerial-commander",
+      "name": "Aerial Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/Vip/EidolonVipPilotAgent",
+      "source": "https://wiki.warframe.com/w/Aerial_Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-butcher",
+      "name": "Arid Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/BladeSawman",
+      "source": "https://wiki.warframe.com/w/Butcher#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-butcher-eximus",
+      "name": "Arid Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Butcher#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "arid-eviscerator",
+      "name": "Arid Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/EvisceratorLancer",
+      "source": "https://wiki.warframe.com/w/Eviscerator#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-eviscerator-eximus",
+      "name": "Arid Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Eviscerator#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "arid-heavy-gunner",
+      "name": "Arid Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/MinigunBombard",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-heavy-gunner-eximus",
+      "name": "Arid Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "arid-hellion",
+      "name": "Arid Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/JetpackMarine",
+      "source": "https://wiki.warframe.com/w/Hellion#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-lancer",
+      "name": "Arid Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/RifleLancer",
+      "source": "https://wiki.warframe.com/w/Lancer#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-lancer-eximus",
+      "name": "Arid Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Lancer#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "arid-seeker",
+      "name": "Arid Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/GrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Seeker#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-seeker-eximus",
+      "name": "Arid Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Seeker#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "arid-trooper",
+      "name": "Arid Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/ShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Trooper#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "arid-trooper-eximus",
+      "name": "Arid Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Trooper#Arid",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "bailiff",
+      "name": "Bailiff",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/GrineerCharger",
+      "source": "https://wiki.warframe.com/w/Bailiff",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "armor-plates", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "bailiff-eximus",
+      "name": "Bailiff Eximus",
+      "source": "https://wiki.warframe.com/w/Bailiff",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "armor-plates", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "ballista",
+      "name": "Ballista",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/GrineerFemale",
+      "source": "https://wiki.warframe.com/w/Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ballista-eximus",
+      "name": "Ballista Eximus",
+      "source": "https://wiki.warframe.com/w/Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "blite-captain",
+      "name": "Blite Captain",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/AdmiralPoisonAgent",
+      "source": "https://wiki.warframe.com/w/Blite_Captain",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 750,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 2.9, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "bombard",
+      "name": "Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/RocketBombard",
+      "source": "https://wiki.warframe.com/w/Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "bombard-eximus",
+      "name": "Bombard Eximus",
+      "source": "https://wiki.warframe.com/w/Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
       "id": "butcher",
       "name": "Butcher",
       "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/BladeSawman",
@@ -17,23 +397,247 @@
       "baseArmor": 5,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
-      "id": "lancer",
-      "name": "Lancer",
-      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer",
-      "source": "https://wiki.warframe.com/w/Lancer",
+      "id": "butcher-eximus",
+      "name": "Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "cannon-battery-grineer",
+      "name": "Cannon Battery",
+      "source": "https://wiki.warframe.com/w/Turret#Grineer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 8000,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "cannon-battery-captain-vor",
+      "name": "Cannon Battery",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/VorRework/VorArenaTurret/VorArenaTurretAgent",
+      "source": "https://wiki.warframe.com/w/Cannon_Battery_(Captain_Vor)",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "captain-vor",
+      "name": "Captain Vor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/CaptainVorBossAgent",
+      "source": "https://wiki.warframe.com/w/Captain_Vor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 900,
+      "baseShield": 900,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "commander",
+      "name": "Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/GrineerMarineLeader",
+      "source": "https://wiki.warframe.com/w/Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 3,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 95,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "commander-eximus",
+      "name": "Commander Eximus",
+      "source": "https://wiki.warframe.com/w/Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 3,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 95,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "councilor-vay-hek",
+      "name": "Councilor Vay Hek",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/Hek/HekDroneStage1Agent",
+      "source": "https://wiki.warframe.com/w/Councilor_Vay_Hek",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1800,
+      "baseShield": 0,
+      "baseArmor": 225,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "energy-coil", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "drones-head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "dargyn-pilot",
+      "name": "Dargyn Pilot",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonSkiffPilotAgent",
+      "source": "https://wiki.warframe.com/w/Dargyn_Pilot",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "demolisher-expired",
+      "name": "Demolisher Expired",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Disruption/DemoExpiredAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Expired#Demolisher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1500,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "demolisher-heavy-gunner",
+      "name": "Demolisher Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Disruption/DisruptionMinigunBombard",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner#Demolisher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "demolisher-kuva-guardian",
+      "name": "Demolisher Kuva Guardian",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Disruption/DisruptionRoyalGuardAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Guardian#Demolisher",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drahk",
+      "name": "Drahk",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/CombatKubrowAgent",
+      "source": "https://wiki.warframe.com/w/Drahk",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drahk-master",
+      "name": "Drahk Master",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/BeastMaster",
+      "source": "https://wiki.warframe.com/w/Drahk_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 12,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-ballista",
+      "name": "Drekar Ballista",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/GrineerFemaleSniper",
+      "source": "https://wiki.warframe.com/w/Ballista#Drekar",
       "gameVersion": "44.1.4.1",
       "faction": "grineer",
       "scalingProfile": "grineer",
@@ -43,16 +647,1572 @@
       "baseArmor": 100,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-ballista-eximus",
+      "name": "Drekar Ballista Eximus",
+      "source": "https://wiki.warframe.com/w/Ballista#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-butcher",
+      "name": "Drekar Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/BladeSawman",
+      "source": "https://wiki.warframe.com/w/Butcher#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-butcher-eximus",
+      "name": "Drekar Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Butcher#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-elite-lancer",
+      "name": "Drekar Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/EliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Elite_Lancer#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-elite-lancer-eximus",
+      "name": "Drekar Elite Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Elite_Lancer#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-eviscerator",
+      "name": "Drekar Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/EvisceratorLancer",
+      "source": "https://wiki.warframe.com/w/Eviscerator#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-eviscerator-eximus",
+      "name": "Drekar Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Eviscerator#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-heavy-gunner",
+      "name": "Drekar Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/GrineerFemaleHeavy",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-heavy-gunner-eximus",
+      "name": "Drekar Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-hellion",
+      "name": "Drekar Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/JetpackMarine",
+      "source": "https://wiki.warframe.com/w/Hellion#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-hellion-eximus",
+      "name": "Drekar Hellion Eximus",
+      "source": "https://wiki.warframe.com/w/Hellion#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-lancer",
+      "name": "Drekar Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/RifleLancer",
+      "source": "https://wiki.warframe.com/w/Lancer#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-lancer-eximus",
+      "name": "Drekar Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Lancer#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-manic",
+      "name": "Drekar Manic",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/SeaLabManicGrineer",
+      "source": "https://wiki.warframe.com/w/Manic#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-manic-bombard",
+      "name": "Drekar Manic Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/SeaLabManicRocketBombard",
+      "source": "https://wiki.warframe.com/w/Manic_Bombard#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1750,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-scorpion",
+      "name": "Drekar Scorpion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/GrineerFemaleMachete",
+      "source": "https://wiki.warframe.com/w/Scorpion#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-scorpion-eximus",
+      "name": "Drekar Scorpion Eximus",
+      "source": "https://wiki.warframe.com/w/Scorpion#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-seeker",
+      "name": "Drekar Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/GrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Seeker#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-seeker-eximus",
+      "name": "Drekar Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Seeker#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "drekar-trooper",
+      "name": "Drekar Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SeaLab/ShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Trooper#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "drekar-trooper-eximus",
+      "name": "Drekar Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Trooper#Drekar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "eidolon-lure",
+      "name": "Eidolon Lure",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/VomvalystLure/EidolonVomLureAgent",
+      "source": "https://wiki.warframe.com/w/Eidolon_Lure",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 600,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "elite-arid-lancer",
+      "name": "Elite Arid Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Desert/EliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Elite_Arid_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "elite-arid-lancer-eximus",
+      "name": "Elite Arid Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Elite_Arid_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "elite-frontier-lancer",
+      "name": "Elite Frontier Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/EliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Elite_Frontier_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "elite-frontier-lancer-eximus",
+      "name": "Elite Frontier Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Elite_Frontier_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "elite-lancer",
+      "name": "Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/EliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "elite-lancer-eximus",
+      "name": "Elite Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "elite-shield-lancer",
+      "name": "Elite Shield Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/EliteShieldLancer",
+      "source": "https://wiki.warframe.com/w/Elite_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "elite-shield-lancer-eximus",
+      "name": "Elite Shield Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Elite_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "eviscerator",
+      "name": "Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/EviseratorLancer",
+      "source": "https://wiki.warframe.com/w/Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "eviscerator-eximus",
+      "name": "Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "executioner-dhurnam",
+      "name": "Executioner Dhurnam",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionHeavyAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Dhurnam",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 600,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-dok-thul",
+      "name": "Executioner Dok Thul",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionHealerAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Dok_Thul",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 600,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-garesh",
+      "name": "Executioner Garesh",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionChargerAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Garesh",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 600,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-gorth",
+      "name": "Executioner Gorth",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionTankAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Gorth",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 800,
+      "baseArmor": 325,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-harkonar",
+      "name": "Executioner Harkonar",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionSniperAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Harkonar",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 500,
+      "baseArmor": 75,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-nok",
+      "name": "Executioner Nok",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionGruntAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Nok",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 500,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-reth",
+      "name": "Executioner Reth",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionEngineerAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Reth",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 350,
+      "baseArmor": 75,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-vay-molta",
+      "name": "Executioner Vay Molta",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionJetpackAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Vay_Molta",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 750,
+      "baseArmor": 225,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "executioner-zura",
+      "name": "Executioner Zura",
+      "uniqueName": "/Lotus/Types/Enemies/GrineerChampions/GrineerChampionBeastmasterAgent",
+      "source": "https://wiki.warframe.com/w/Executioner_Zura",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 500,
+      "baseArmor": 75,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "exo-butcher",
+      "name": "Exo Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSCrewBladeAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-elite-lancer",
+      "name": "Exo Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSCrewEliteRifleAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-eviscerator",
+      "name": "Exo Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSCrewEvisceratorAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-gokstad-officer",
+      "name": "Exo Gokstad Officer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSCaptainHeavyAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Gokstad_Officer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-gokstad-pilot",
+      "name": "Exo Gokstad Pilot",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSPilotAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Gokstad_Pilot",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-raider",
+      "name": "Exo Raider",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSBoardingDemoAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Raider",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-raider-carver",
+      "name": "Exo Raider Carver",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSBoardingMeleeAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Raider_Carver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-raider-eviscerator",
+      "name": "Exo Raider Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSBoardingShotgunAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Raider_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "exo-supressor",
+      "name": "Exo Supressor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSCrewFlameAgent",
+      "source": "https://wiki.warframe.com/w/Exo_Supressor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "flameblade",
+      "name": "Flameblade",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/BlowtorchSawman",
+      "source": "https://wiki.warframe.com/w/Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-butcher",
+      "name": "Frontier Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/BladeSawman",
+      "source": "https://wiki.warframe.com/w/Frontier_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-butcher-eximus",
+      "name": "Frontier Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-eviscerator",
+      "name": "Frontier Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/EvisceratorLancer",
+      "source": "https://wiki.warframe.com/w/Frontier_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-eviscerator-eximus",
+      "name": "Frontier Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-heavy-gunner",
+      "name": "Frontier Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/MinigunBombard",
+      "source": "https://wiki.warframe.com/w/Frontier_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-heavy-gunner-eximus",
+      "name": "Frontier Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-hellion",
+      "name": "Frontier Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/JetpackMarine",
+      "source": "https://wiki.warframe.com/w/Frontier_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-hellion-eximus",
+      "name": "Frontier Hellion Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 180,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-lancer",
+      "name": "Frontier Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/RifleLancer",
+      "source": "https://wiki.warframe.com/w/Frontier_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-lancer-eximus",
+      "name": "Frontier Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-seeker",
+      "name": "Frontier Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/GrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Frontier_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-seeker-eximus",
+      "name": "Frontier Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "frontier-trooper",
+      "name": "Frontier Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Forest/ShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Frontier_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 65,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "frontier-trooper-eximus",
+      "name": "Frontier Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Frontier_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 65,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "garv",
+      "name": "Garv",
+      "source": "https://wiki.warframe.com/w/Garv",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "general-sargas-ruk",
+      "name": "General Sargas Ruk",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/SargasRuk/SargasRukBossAgent",
+      "source": "https://wiki.warframe.com/w/General_Sargas_Ruk",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 2000,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "vents", "multiplier": 1 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "ghoul-auger",
+      "name": "Ghoul Auger",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulDrillAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Auger",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ghoul-auger-alpha",
+      "name": "Ghoul Auger Alpha",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Ghouls/Vip/GhoulDrillVipAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Auger_Alpha",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ghoul-devourer",
+      "name": "Ghoul Devourer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulDevourerAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Devourer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ghoul-rictus",
+      "name": "Ghoul Rictus",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulSawmanAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Rictus",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ghoul-rictus-alpha",
+      "name": "Ghoul Rictus Alpha",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Ghouls/Vip/GhoulSawmanVipAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Rictus_Alpha",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "ghoul-target",
+      "name": "Ghoul Target",
+      "uniqueName": "/Lotus/Types/Enemies/CaptureTargets/CaptureTargetGhoulAgent",
+      "source": "https://wiki.warframe.com/w/Ghoul_Target",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 60,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "glacik-commander",
+      "name": "Glacik Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/AdmiralIceAvatar",
+      "source": "https://wiki.warframe.com/w/Glacik_Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 750,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "grineer-manic",
+      "name": "Grineer Manic",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/ManicGrineer",
+      "source": "https://wiki.warframe.com/w/Grineer_Manic",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "grineer-power-carrier",
+      "name": "Grineer Power Carrier",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/CarrierRifleLancer",
+      "source": "https://wiki.warframe.com/w/Grineer_Power_Carrier",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 15,
+      "baseHealth": 650,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "guardsman",
+      "name": "Guardsman",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/GrineerMeleeStaffAgent",
+      "source": "https://wiki.warframe.com/w/Guardsman",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-butcher",
+      "name": "Gyre Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnCrewBladeAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-elite-lancer",
+      "name": "Gyre Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnCrewEliteRifleAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-eviscerator",
+      "name": "Gyre Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnBoardingShotgunAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-gokstad-officer",
+      "name": "Gyre Gokstad Officer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnCaptainHeavyAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Gokstad_Officer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-gokstad-pilot",
+      "name": "Gyre Gokstad Pilot",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnPilotAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Gokstad_Pilot",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-raider",
+      "name": "Gyre Raider",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingDemoAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Raider",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-raider-carver",
+      "name": "Gyre Raider Carver",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingMeleeAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Raider_Carver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-raider-eviscerator",
+      "name": "Gyre Raider Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingShotgunAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Raider_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "gyre-supressor",
+      "name": "Gyre Supressor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Saturn/GrnSaturnCrewFlameAgent",
+      "source": "https://wiki.warframe.com/w/Gyre_Supressor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
@@ -69,16 +2229,832 @@
       "baseArmor": 500,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "heavy-gunner-eximus",
+      "name": "Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "hellion",
+      "name": "Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/JetpackMarine",
+      "source": "https://wiki.warframe.com/w/Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "hellion-dargyn",
+      "name": "Hellion Dargyn",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Grineer/Skiffs/MissileSkiff",
+      "source": "https://wiki.warframe.com/w/Hellion_Dargyn",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "hellion-dargyn-eximus",
+      "name": "Hellion Dargyn Eximus",
+      "source": "https://wiki.warframe.com/w/Hellion_Dargyn",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "hellion-power-carrier",
+      "name": "Hellion Power Carrier",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/CarrierJetpack",
+      "source": "https://wiki.warframe.com/w/Hellion_Power_Carrier",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "hyekka",
+      "name": "Hyekka",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/CombatCatbrowAgent",
+      "source": "https://wiki.warframe.com/w/Hyekka",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 175,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "hyekka-master",
+      "name": "Hyekka Master",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/CatMaster",
+      "source": "https://wiki.warframe.com/w/Hyekka_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 650,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "instigator-ghoul",
+      "name": "Instigator Ghoul",
+      "uniqueName": "/Lotus/Types/Enemies/CaptureTargets/CaptureTargetGrineerGhoulShip",
+      "source": "https://wiki.warframe.com/w/Instigator_Ghoul",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 3000,
+      "baseShield": 0,
+      "baseArmor": 60,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 2, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "janus-captain-vor",
+      "name": "Janus Captain Vor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/VorRework/CaptainVorBossReworkHardModeAgent",
+      "source": "https://wiki.warframe.com/w/Janus_Captain_Vor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 7500,
+      "baseShield": 2750,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "kela-de-thaym",
+      "name": "Kela De Thaym",
+      "source": "https://wiki.warframe.com/w/Kela_De_Thaym",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 7250,
+      "baseShield": 1400,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "kosma-butcher",
+      "name": "Kosma Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnCrewBladeAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-cutter",
+      "name": "Kosma Cutter",
+      "source": "https://wiki.warframe.com/w/Kosma_Cutter",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "kosma-elite-lancer",
+      "name": "Kosma Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnCrewEliteRifleAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-eviscerator",
+      "name": "Kosma Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnCrewEvisceratorAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-gokstad-crewship",
+      "name": "Kosma Gokstad Crewship",
+      "source": "https://wiki.warframe.com/w/Kosma_Gokstad_Crewship",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 3000,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "engines", "multiplier": 5, "countsAs": ["head", "weakPoint"] }
+      ]
+    },
+    {
+      "id": "kosma-gokstad-officer",
+      "name": "Kosma Gokstad Officer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnCaptainHeavyAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Gokstad_Officer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 1000,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-gokstad-pilot",
+      "name": "Kosma Gokstad Pilot",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnPilotAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Gokstad_Pilot",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-raider",
+      "name": "Kosma Raider",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingDemoAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Raider",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-raider-carver",
+      "name": "Kosma Raider Carver",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingMeleeAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Raider_Carver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-raider-eviscerator",
+      "name": "Kosma Raider Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnBoardingShotgunAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Raider_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-supressor",
+      "name": "Kosma Supressor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/GrnCrewFlameAgent",
+      "source": "https://wiki.warframe.com/w/Kosma_Supressor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 7,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kosma-taktis",
+      "name": "Kosma Taktis",
+      "source": "https://wiki.warframe.com/w/Kosma_Taktis",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "kuva-bailiff",
+      "name": "Bailiff",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressGrineerCharger",
+      "source": "https://wiki.warframe.com/w/Bailiff",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "armor-plates", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-bailiff-eximus",
+      "name": "Bailiff Eximus",
+      "source": "https://wiki.warframe.com/w/Bailiff",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "armor-plates", "multiplier": 0.5 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-ballista",
+      "name": "Kuva Ballista",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressGrineerFemale",
+      "source": "https://wiki.warframe.com/w/Kuva_Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-ballista-eximus",
+      "name": "Kuva Ballista Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-bombard",
+      "name": "Kuva Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressRocketBombard",
+      "source": "https://wiki.warframe.com/w/Kuva_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-bombard-eximus",
+      "name": "Kuva Bombard Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-butcher",
+      "name": "Kuva Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressBladeSawman",
+      "source": "https://wiki.warframe.com/w/Kuva_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-butcher-eximus",
+      "name": "Kuva Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-drahk",
+      "name": "Kuva Drahk",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressCombatKubrowAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Drahk",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-drahk-master",
+      "name": "Kuva Drahk Master",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressBeastMaster",
+      "source": "https://wiki.warframe.com/w/Kuva_Drahk_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 12,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-elite-lancer",
+      "name": "Kuva Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressEliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Kuva_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-elite-lancer-eximus",
+      "name": "Kuva Elite Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-eviscerator",
+      "name": "Kuva Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressEviseratorLancer",
+      "source": "https://wiki.warframe.com/w/Kuva_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-eviscerator-eximus",
+      "name": "Kuva Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-flameblade",
+      "name": "Kuva Flameblade",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressBlowtorchSawman",
+      "source": "https://wiki.warframe.com/w/Kuva_Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-flameblade-eximus",
+      "name": "Kuva Flameblade Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-guardian",
+      "name": "Kuva Guardian",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/GrineerRoyalGuard/GrineerRoyalGuardAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Guardian",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-heavy-gunner",
+      "name": "Kuva Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressMinigunBombard",
+      "source": "https://wiki.warframe.com/w/Kuva_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-heavy-gunner-eximus",
+      "name": "Kuva Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-hellion",
+      "name": "Kuva Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressJetpackMarine",
+      "source": "https://wiki.warframe.com/w/Kuva_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-hellion-eximus",
+      "name": "Kuva Hellion Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-hyekka",
+      "name": "Kuva Hyekka",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressCombatCatbrowAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Hyekka",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 175,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-hyekka-master",
+      "name": "Kuva Hyekka Master",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressCatMaster",
+      "source": "https://wiki.warframe.com/w/Kuva_Hyekka_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 650,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-jester",
+      "name": "Kuva Jester",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/RoyalJester/RoyalJesterAvatar",
+      "source": "https://wiki.warframe.com/w/Kuva_Jester",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
@@ -95,21 +3071,355 @@
       "baseArmor": 100,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
     },
     {
-      "id": "drekar-lancer-eximus",
-      "name": "Drekar Lancer Eximus",
+      "id": "kuva-lancer-eximus",
+      "name": "Kuva Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-larvling",
+      "name": "Kuva Larvling",
+      "uniqueName": "/Lotus/Types/Enemies/KuvaLich/KuvaLarvlingAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Larvling",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-larvling-female",
+      "name": "Kuva Larvling",
+      "uniqueName": "/Lotus/Types/Enemies/KuvaLich/KuvaLarvlingFemaleAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Larvling",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 800,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-napalm",
+      "name": "Kuva Napalm",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressIncendiaryBombard",
+      "source": "https://wiki.warframe.com/w/Kuva_Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-napalm-eximus",
+      "name": "Kuva Napalm Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-powerclaw",
+      "name": "Kuva Powerclaw",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressPistonSawman",
+      "source": "https://wiki.warframe.com/w/Kuva_Powerclaw",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-powerclaw-eximus",
+      "name": "Kuva Powerclaw Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Powerclaw",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-scorch",
+      "name": "Kuva Scorch",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressFlameLancer",
+      "source": "https://wiki.warframe.com/w/Kuva_Scorch",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-scorch-eximus",
+      "name": "Kuva Scorch Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Scorch",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-scorpion",
+      "name": "Kuva Scorpion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressMacheteWoman",
+      "source": "https://wiki.warframe.com/w/Kuva_Scorpion",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-scorpion-eximus",
+      "name": "Kuva Scorpion Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Scorpion",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-seeker",
+      "name": "Kuva Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressGrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Kuva_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-seeker-eximus",
+      "name": "Kuva Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-shield-lancer",
+      "name": "Kuva Shield Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressShieldLancer",
+      "source": "https://wiki.warframe.com/w/Kuva_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-shield-lancer-eximus",
+      "name": "Kuva Shield Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "kuva-trokarian",
+      "name": "Kuva Trokarian",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Zariman/GrnAntiWarframeAgent",
+      "source": "https://wiki.warframe.com/w/Kuva_Trokarian",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 15,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 2,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-trooper",
+      "name": "Kuva Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Kuva_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "kuva-trooper-eximus",
+      "name": "Kuva Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Kuva_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "lancer",
+      "name": "Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer",
+      "source": "https://wiki.warframe.com/w/Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "lancer-eximus",
+      "name": "Lancer Eximus",
       "source": "https://wiki.warframe.com/w/Lancer",
       "gameVersion": "44.1.4.1",
       "faction": "grineer",
@@ -120,18 +3430,1540 @@
       "baseArmor": 100,
       "baseOverguard": 12,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "flags": ["eximus"]
+    },
+    {
+      "id": "lancer-survivor",
+      "name": "Lancer Survivor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/InfestedMicroPlanet/GrineerShotgunSurvivorAgent",
+      "source": "https://wiki.warframe.com/w/Lancer_Survivor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "leekter",
+      "name": "Leekter",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/DeathSquad/DeathSquadB",
+      "source": "https://wiki.warframe.com/w/Leekter",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 6,
+      "baseHealth": 1700,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "lektro-commander",
+      "name": "Lektro Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/AdmiralLightningAgent",
+      "source": "https://wiki.warframe.com/w/Lektro_Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 750,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 2.9, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "lieutenant-lech-kril",
+      "name": "Lt Lech Kril",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/BossLechKrilAgent",
+      "source": "https://wiki.warframe.com/w/Lieutenant_Lech_Kril",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 4000,
+      "baseShield": 400,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "manic-bombard",
+      "name": "Manic Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/ManicRocketBombard",
+      "source": "https://wiki.warframe.com/w/Manic_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 1500,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "manic-bombard-eximus",
+      "name": "Manic Bombard Eximus",
+      "source": "https://wiki.warframe.com/w/Manic_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 4,
+      "baseHealth": 1500,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "napalm",
+      "name": "Napalm",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/IncendiaryBombard",
+      "source": "https://wiki.warframe.com/w/Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 6,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "napalm-eximus",
+      "name": "Napalm Eximus",
+      "source": "https://wiki.warframe.com/w/Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 6,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "nightwatch-bombard",
+      "name": "Nightwatch Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightwatchHeavyGunnerAvatar",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-brunt-lancer",
+      "name": "Nightwatch Brunt Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchShieldLancer",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-brunt-lancer-eximus",
+      "name": "Nightwatch Brunt Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Brunt_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "nightwatch-carrier",
+      "name": "Nightwatch Carrier",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchCarrierRifleLancer",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Carrier",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 15,
+      "baseHealth": 650,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-flameblade",
+      "name": "Nightwatch Flameblade",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchFlamebladeSawman",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-gunner",
+      "name": "Nightwatch Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchHeavyGunner",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 8,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-hyekka-master",
+      "name": "Nightwatch Hyekka Master",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchCatMaster",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Hyekka_Master",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 650,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-lancer",
+      "name": "Nightwatch Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchRifleLancer",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-manic",
+      "name": "Nightwatch Manic",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchManic",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Manic",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 350,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-powerclaw",
+      "name": "Nightwatch Powerclaw",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchPowerfist",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Powerclaw",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-powerclaw-eximus",
+      "name": "Nightwatch Powerclaw Eximus",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Powerclaw",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "nightwatch-reaver",
+      "name": "Nightwatch Reaver",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/JetpackHeavyMarine",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Reaver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "nightwatch-reaver-eximus",
+      "name": "Nightwatch Reaver Eximus",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Reaver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "nightwatch-seeker",
+      "name": "Nightwatch Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/NightwatchGrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "orbital-strike-drone",
+      "name": "Orbital Strike Drone",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/Hek/PropDrones/StrikeDroneAvatar",
+      "source": "https://wiki.warframe.com/w/Orbital_Strike_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "plains-commander",
+      "name": "Plains Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/Vip/EidolonVipGruntAgent",
+      "source": "https://wiki.warframe.com/w/Plains_Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "powerfist",
+      "name": "Powerfist",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/PistonSawman",
+      "source": "https://wiki.warframe.com/w/Powerfist",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "powerfist-eximus",
+      "name": "Powerfist Eximus",
+      "source": "https://wiki.warframe.com/w/Powerfist",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "propaganda-drone",
+      "name": "Propaganda Drone",
+      "source": "https://wiki.warframe.com/w/Propaganda_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 500,
+      "baseShield": 0,
+      "baseArmor": 25,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "energy-coil", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "prosecutor",
+      "name": "Prosecutor",
+      "source": "https://wiki.warframe.com/w/Prosecutor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 1500,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "pyr-captain",
+      "name": "Pyr Captain",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/AdmiralFireAvatar",
+      "source": "https://wiki.warframe.com/w/Pyr_Captain",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 750,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 2.9, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "recon-commander",
+      "name": "Recon Commander",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/Vip/Avatars/EidolonVipSniperAvatar",
+      "source": "https://wiki.warframe.com/w/Recon_Commander",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1200,
+      "baseShield": 0,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "regulator",
+      "name": "Regulator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/SpecialEvents/SurveillanceDroneAvatar",
+      "source": "https://wiki.warframe.com/w/Regulator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "roller",
+      "name": "Roller",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/GrineerRollingDrone",
+      "source": "https://wiki.warframe.com/w/Roller",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 12,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "roller-eximus",
+      "name": "Roller Eximus",
+      "source": "https://wiki.warframe.com/w/Roller",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 12,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "roller-sentry",
+      "name": "Roller Sentry",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/RollerAutoTurret",
+      "source": "https://wiki.warframe.com/w/Roller_Sentry",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/FlameLancer",
+      "source": "https://wiki.warframe.com/w/Scorch",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 7,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "scorch-eximus",
+      "name": "Scorch Eximus",
+      "source": "https://wiki.warframe.com/w/Scorch",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 7,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/MacheteWoman",
+      "source": "https://wiki.warframe.com/w/Scorpion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "scorpion-eximus",
+      "name": "Scorpion Eximus",
+      "source": "https://wiki.warframe.com/w/Scorpion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 10,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "seeker",
+      "name": "Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/GrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "seeker-eximus",
+      "name": "Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "senta-turret-kuva-fortress",
+      "name": "Senta Turret",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/GrineerAutoTurretStaticAgent",
+      "source": "https://wiki.warframe.com/w/Turret#Grineer",
+      "gameVersion": "44.1.4.1",
+      "faction": "kuva-grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "shield-hellion-dargyn",
+      "name": "Shield-Hellion Dargyn",
+      "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Grineer/Skiffs/MissileShieldSkiff",
+      "source": "https://wiki.warframe.com/w/Shield-Hellion_Dargyn",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "shield-hellion-dargyn-eximus",
+      "name": "Shield-Hellion Dargyn Eximus",
+      "source": "https://wiki.warframe.com/w/Shield-Hellion_Dargyn",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "shik-tal",
+      "name": "Shik Tal",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/DeathSquad/DeathSquadC",
+      "source": "https://wiki.warframe.com/w/Shik_Tal",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 6,
+      "baseHealth": 1700,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "sprag",
+      "name": "Sprag",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/JetpackMeleeMarine",
+      "source": "https://wiki.warframe.com/w/Sprag",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "jetpack", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "trooper",
+      "name": "Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/ShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "trooper-eximus",
+      "name": "Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "trooper-survivor",
+      "name": "Trooper Survivor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/InfestedMicroPlanet/GrineerShotgunSurvivorAvatar",
+      "source": "https://wiki.warframe.com/w/Trooper_Survivor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-ballista",
+      "name": "Tusk Ballista",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonGrineerFemale",
+      "source": "https://wiki.warframe.com/w/Tusk_Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-ballista-eximus",
+      "name": "Tusk Ballista Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Ballista",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-bolkor",
+      "name": "Tusk Bolkor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/GrineerDropship/GrineerBigDropshipAgent",
+      "source": "https://wiki.warframe.com/w/Tusk_Bolkor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 10000,
+      "baseShield": 0,
+      "baseArmor": 600,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "tusk-bombard",
+      "name": "Tusk Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonRocketBombard",
+      "source": "https://wiki.warframe.com/w/Tusk_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-bombard-eximus",
+      "name": "Tusk Bombard Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-butcher",
+      "name": "Tusk Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonBladeSawman",
+      "source": "https://wiki.warframe.com/w/Tusk_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-butcher-eximus",
+      "name": "Tusk Butcher Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Butcher",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-elite-lancer",
+      "name": "Tusk Elite Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonEliteRifleLancer",
+      "source": "https://wiki.warframe.com/w/Tusk_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-elite-lancer-eximus",
+      "name": "Tusk Elite Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Elite_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-eviscerator",
+      "name": "Tusk Eviscerator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonEviseratorLancer",
+      "source": "https://wiki.warframe.com/w/Tusk_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-eviscerator-eximus",
+      "name": "Tusk Eviscerator Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Eviscerator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 150,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-firbolg",
+      "name": "Tusk Firbolg",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/GrineerDropship/GrineerDropshipAgent",
+      "source": "https://wiki.warframe.com/w/Tusk_Firbolg",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 8000,
+      "baseShield": 0,
+      "baseArmor": 600,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+    },
+    {
+      "id": "tusk-flameblade",
+      "name": "Tusk Flameblade",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonBlowtorchSawman",
+      "source": "https://wiki.warframe.com/w/Tusk_Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-flameblade-eximus",
+      "name": "Tusk Flameblade Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Flameblade",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-heavy-gunner",
+      "name": "Tusk Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonMinigunBombard",
+      "source": "https://wiki.warframe.com/w/Tusk_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-heavy-gunner-eximus",
+      "name": "Tusk Heavy Gunner Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Heavy_Gunner",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-hellion",
+      "name": "Tusk Hellion",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonJetpackMarine",
+      "source": "https://wiki.warframe.com/w/Tusk_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-hellion-eximus",
+      "name": "Tusk Hellion Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Hellion",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-lancer",
+      "name": "Tusk Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonRifleLancer",
+      "source": "https://wiki.warframe.com/w/Tusk_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-lancer-eximus",
+      "name": "Tusk Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-mortar-bombard",
+      "name": "Tusk Mortar Bombard",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonMortarBombard",
+      "source": "https://wiki.warframe.com/w/Tusk_Mortar_Bombard",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-napalm",
+      "name": "Tusk Napalm",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonIncendiaryBombard",
+      "source": "https://wiki.warframe.com/w/Tusk_Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-napalm-eximus",
+      "name": "Tusk Napalm Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Napalm",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 450,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-predator",
+      "name": "Tusk Predator",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonPredator",
+      "source": "https://wiki.warframe.com/w/Tusk_Predator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 75,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-predator-eximus",
+      "name": "Tusk Predator Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Predator",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 75,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-reaver",
+      "name": "Tusk Reaver",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonJetpackMelee",
+      "source": "https://wiki.warframe.com/w/Tusk_Reaver",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 200,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-seeker",
+      "name": "Tusk Seeker",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonGrineerMarinePistol",
+      "source": "https://wiki.warframe.com/w/Tusk_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-seeker-eximus",
+      "name": "Tusk Seeker Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Seeker",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 100,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-seeker-drone",
+      "name": "Tusk Seeker Drone",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Narmer/NarmerEidolonAlarmDroneAgent",
+      "source": "https://wiki.warframe.com/w/Tusk_Seeker_Drone",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 250,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "energy-coil", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-shield-lancer",
+      "name": "Tusk Shield Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonShieldLancer",
+      "source": "https://wiki.warframe.com/w/Tusk_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 5,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-shield-lancer-eximus",
+      "name": "Tusk Shield Lancer Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Shield_Lancer",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 5,
+      "baseHealth": 40,
+      "baseShield": 0,
+      "baseArmor": 5,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tusk-target",
+      "name": "Tusk Target",
+      "source": "https://wiki.warframe.com/w/Tusk_Target",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 60,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-trooper",
+      "name": "Tusk Trooper",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Eidolon/EidolonShotgunLancer",
+      "source": "https://wiki.warframe.com/w/Tusk_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "tusk-trooper-eximus",
+      "name": "Tusk Trooper Eximus",
+      "source": "https://wiki.warframe.com/w/Tusk_Trooper",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 120,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "tyl-regor",
+      "name": "Tyl Regor",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/TylRegor/TylRegorAgent",
+      "source": "https://wiki.warframe.com/w/Tyl_Regor",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 3000,
+      "baseShield": 800,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "vay-hek-terra-frame",
+      "name": "Vay Hek Terra Frame",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Vip/Hek/HekBipedAgent",
+      "source": "https://wiki.warframe.com/w/Vay_Hek_Terra_Frame",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 2500,
+      "baseShield": 0,
+      "baseArmor": 225,
+      "baseOverguard": 0,
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
+    },
+    {
+      "id": "vem-tabook",
+      "name": "Vem Tabook",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/DeathSquad/DeathSquadA",
+      "source": "https://wiki.warframe.com/w/Vem_Tabook",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 6,
+      "baseHealth": 1700,
+      "baseShield": 0,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "venkra-tel",
+      "name": "Ven'kra Tel",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/JetpackSniper",
+      "source": "https://wiki.warframe.com/w/Ven'kra_Tel",
+      "gameVersion": "44.1.4.1",
+      "faction": "grineer",
+      "scalingProfile": "grineer",
+      "baseLevel": 1,
+      "baseHealth": 400,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 0 },
+        { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        { "id": "jetpack", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
+      ],
+      "statusCaps": { "cold": 4 },
+      "flags": ["boss"]
     }
   ]
 }

@@ -17,20 +17,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
@@ -47,20 +37,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
@@ -77,20 +57,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
@@ -107,20 +77,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
@@ -137,20 +97,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     },
     {
@@ -167,20 +117,10 @@
       "baseArmor": 50,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 1,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "statusCaps": {
-        "cold": 4
-      },
+      "statusCaps": { "cold": 4 },
       "flags": ["boss", "hasAttenuation"]
     }
   ]

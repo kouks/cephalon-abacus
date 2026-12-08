@@ -17,28 +17,79 @@
       "baseArmor": 100,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        },
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
         {
           "id": "backpack",
           "multiplier": 1.5,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2,
           "promotes": true,
-          "health": {
-            "amount": 200,
-            "grows": false
-          }
+          "health": { "amount": 200, "grows": false }
         }
       ]
+    },
+    {
+      "id": "scaldra-jaeger-eximus",
+      "name": "Scaldra Jaeger Eximus",
+      "source": "https://wiki.warframe.com/w/Scaldra_Jaeger",
+      "gameVersion": "44.1.4.1",
+      "faction": "scaldra",
+      "scalingProfile": "scaldra",
+      "baseLevel": 1,
+      "baseHealth": 125,
+      "baseShield": 0,
+      "baseArmor": 100,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+        {
+          "id": "backpack",
+          "multiplier": 1.5,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2,
+          "promotes": true,
+          "health": { "amount": 200, "grows": false }
+        }
+      ],
+      "flags": ["eximus"]
+    },
+    {
+      "id": "scaldra-flayer",
+      "name": "Scaldra Flayer",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Lasrian/LasrianButcher/LasrianButcher1999Agent",
+      "source": "https://wiki.warframe.com/w/Scaldra_Flayer",
+      "gameVersion": "44.1.4.1",
+      "faction": "scaldra",
+      "scalingProfile": "scaldra",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 10,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "scaldra-flayer-eximus",
+      "name": "Scaldra Flayer Eximus",
+      "source": "https://wiki.warframe.com/w/Scaldra_Flayer",
+      "gameVersion": "44.1.4.1",
+      "faction": "scaldra",
+      "scalingProfile": "scaldra",
+      "baseLevel": 1,
+      "baseHealth": 50,
+      "baseShield": 0,
+      "baseArmor": 10,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
     },
     {
       "id": "scaldra-eradicator",
@@ -54,17 +105,27 @@
       "baseArmor": 500,
       "baseOverguard": 0,
       "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        },
-        {
-          "id": "head",
-          "multiplier": 3,
-          "countsAs": ["head", "weakPoint"],
-          "headcrit": 2
-        }
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
+    },
+    {
+      "id": "scaldra-eradicator-eximus",
+      "name": "Scaldra Eradicator Eximus",
+      "source": "https://wiki.warframe.com/w/Scaldra_Eradicator",
+      "gameVersion": "44.1.4.1",
+      "faction": "scaldra",
+      "scalingProfile": "scaldra",
+      "baseLevel": 1,
+      "baseHealth": 325,
+      "baseShield": 0,
+      "baseArmor": 500,
+      "baseOverguard": 12,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ],
+      "flags": ["eximus"]
     }
   ]
 }
