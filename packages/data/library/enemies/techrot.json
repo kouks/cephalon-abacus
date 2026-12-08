@@ -6,6 +6,7 @@
     {
       "id": "techrot-obsolyte",
       "name": "Techrot Obsolyte",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Infested/InfestedAncient/InfestedAncient1999Agent",
       "source": "https://wiki.warframe.com/w/Techrot_Obsolyte",
       "gameVersion": "44.1.4.1",
       "faction": "techrot",

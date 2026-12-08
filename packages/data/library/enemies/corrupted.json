@@ -6,6 +6,7 @@
     {
       "id": "corrupted-lancer",
       "name": "Corrupted Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/RifleLancer",
       "source": "https://wiki.warframe.com/w/Corrupted_Lancer",
       "gameVersion": "44.1.4.1",
       "faction": "orokin",
@@ -31,6 +32,7 @@
     {
       "id": "corrupted-heavy-gunner",
       "name": "Corrupted Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Orokin/OrokinMinigunBombard",
       "source": "https://wiki.warframe.com/w/Corrupted_Heavy_Gunner",
       "gameVersion": "44.1.4.1",
       "faction": "orokin",

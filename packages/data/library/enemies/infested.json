@@ -6,7 +6,7 @@
     {
       "id": "charger",
       "name": "Charger",
-      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Quadrupeds/QuadrupedAvatar",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Quadrupeds/Quadruped",
       "source": "https://wiki.warframe.com/w/Charger",
       "gameVersion": "44.1.4.1",
       "faction": "infested",
@@ -22,7 +22,7 @@
           "multiplier": 1
         },
         {
-          "id": "head",
+          "id": "mouth",
           "multiplier": 1,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2
@@ -32,7 +32,7 @@
     {
       "id": "runner",
       "name": "Runner",
-      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Runners/RunnerAvatar",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/Runners/MeleeRunner",
       "source": "https://wiki.warframe.com/w/Runner",
       "gameVersion": "44.1.4.1",
       "faction": "infested",
@@ -73,7 +73,7 @@
           "multiplier": 1
         },
         {
-          "id": "head",
+          "id": "mouth",
           "multiplier": 1,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2
@@ -84,7 +84,8 @@
     {
       "id": "deimos-runner",
       "name": "Deimos Runner",
-      "source": "https://wiki.warframe.com/w/Runner",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/InfestedMicroplanet/MeleeMicroPlanetRunner",
+      "source": "https://wiki.warframe.com/w/Runner#Deimos",
       "gameVersion": "44.1.4.1",
       "faction": "infested-deimos",
       "scalingProfile": "infested",
@@ -109,6 +110,7 @@
     {
       "id": "zealoid-prelate",
       "name": "Zealoid Prelate",
+      "uniqueName": "/Lotus/Types/Enemies/Infested/AiWeek/WeaveMutalist/WeaveMutalist",
       "source": "https://wiki.warframe.com/w/Zealoid_Prelate",
       "gameVersion": "44.1.4.1",
       "faction": "infested",

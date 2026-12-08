@@ -1,0 +1,108 @@
+import type { LuaTable } from '../lua';
+import type { Notes } from '../read';
+import { field, listAt, lookup, numberAt, slugOf, stringAt, tableAt } from '../read';
+
+import type { TablePart, TableRow } from './bodyParts';
+import {
+  ADAPTATION,
+  BOSS_TYPES,
+  FACTIONS,
+  HEADCRIT_FACTIONS,
+  PROFILES,
+  VARIANT_PREFIXES,
+} from './vocabulary';
+
+export type EnemyContext = {
+  readonly notes: Notes;
+  readonly gameVersion: string;
+  /** The Enemy Body Parts page's rows, by unit. */
+  readonly table: ReadonlyMap<string, TableRow>;
+};
+
+/** Its row in the table: its own, or the one its Corrupted or Narmer variant shares. */
+const rowOf = (name: string, table: ReadonlyMap<string, TableRow>) =>
+  table.get(name) ??
+  VARIANT_PREFIXES.filter((prefix) => name.startsWith(prefix))
+    .map((prefix) => table.get(name.slice(prefix.length)))
+    .find((row) => row !== undefined);
+
+const HEAD = /^Head: ([\d.]+)x$/;
+
+/**
+ * Its head from its `Multis`, where the table doesn't list it: a headshot weak point, with the
+ * headcrit where its faction's heads all take it. Anything else needs a person.
+ */
+const multisOf = (stats: LuaTable, faction: string | undefined, notes: Notes): TablePart[] => {
+  const multis = listAt(stats, 'Multis').filter(
+    (multi): multi is string => typeof multi === 'string' && multi !== '',
+  );
+  if (multis.length === 0) notes.add('bodyParts', 'neither the table nor its Multis give them');
+  return multis.flatMap((multi) => {
+    const head = HEAD.exec(multi)?.[1];
+    if (head === undefined) notes.add('Multis', multi);
+    if (head === undefined) return [];
+    const headcrit = faction !== undefined && HEADCRIT_FACTIONS.has(faction);
+    if (!headcrit) notes.add('Multis', `whether its head takes the headcrit: ${multi}`);
+    const part = { id: 'head', multiplier: Number(head), countsAs: ['head', 'weakPoint'] as const };
+    return [{ ...part, ...(headcrit ? { headcrit: 2 } : {}) }];
+  });
+};
+
+type Named = { readonly name: string; readonly stats: LuaTable; readonly faction?: string };
+
+const partsOf = ({ name, stats, faction }: Named, context: EnemyContext) => {
+  const row = rowOf(name, context.table);
+  for (const problem of row?.problems ?? []) context.notes.add('bodyParts', problem);
+  return row?.parts ?? [{ id: 'body', multiplier: 1 }, ...multisOf(stats, faction, context.notes)];
+};
+
+/** The faction it takes damage as: its override, unless that is an internal path. */
+const factionWordOf = (general: LuaTable) => {
+  const override = stringAt(general, 'FactionDamageOverride');
+  return override === undefined || override === '' || override.startsWith('/')
+    ? stringAt(general, 'Faction')
+    : override;
+};
+
+const bossOf = (general: LuaTable) =>
+  BOSS_TYPES.has(stringAt(general, 'Type') ?? '')
+    ? { statusCaps: { cold: 4 }, flags: ['boss'] }
+    : {};
+
+/** Its stats at its base level: a layer it doesn't list it hasn't. */
+const statsOf = (stats: LuaTable) => ({
+  ...field('baseLevel', numberAt(stats, 'BaseLevel')),
+  ...field('baseHealth', numberAt(stats, 'Health')),
+  baseShield: numberAt(stats, 'Shield') ?? 0,
+  baseArmor: numberAt(stats, 'Armor') ?? 0,
+  baseOverguard: numberAt(stats, 'Overguard') ?? 0,
+});
+
+/** Many entries have an empty `InternalName`: none. */
+const nonEmpty = (text: string | undefined) => (text === '' ? undefined : text);
+
+/** One of the wiki's enemies as ours (ABA-162), for its overrides and then the schema. */
+export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
+  const { notes, gameVersion } = context;
+  const general = tableAt(entry, 'General') ?? {};
+  const stats = tableAt(entry, 'Stats') ?? {};
+  const name = stringAt(general, 'Name') ?? '';
+  const faction = lookup(FACTIONS, factionWordOf(general), { notes, at: 'Faction' });
+  const link = (stringAt(general, 'Link') ?? name).replaceAll(' ', '_');
+  return {
+    id: slugOf(name),
+    name,
+    ...field('uniqueName', nonEmpty(stringAt(general, 'InternalName'))),
+    source: `https://wiki.warframe.com/w/${link}`,
+    gameVersion,
+    ...field('faction', faction),
+    ...field(
+      'scalingProfile',
+      lookup(PROFILES, stringAt(general, 'Faction'), { notes, at: 'scaling' }),
+    ),
+    ...statsOf(stats),
+    bodyParts: partsOf({ name, stats, ...field('faction', faction) }, context),
+    ...bossOf(general),
+    ...(faction === 'sentient' ? { adaptation: ADAPTATION } : {}),
+  };
+};

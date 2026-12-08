@@ -6,6 +6,7 @@
     {
       "id": "battalyst",
       "name": "Battalyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Troopers/SentientBaseTrooperAgent",
       "source": "https://wiki.warframe.com/w/Battalyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -51,6 +52,7 @@
     {
       "id": "conculyst",
       "name": "Conculyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Troopers/SentientMeleeTrooperAgent",
       "source": "https://wiki.warframe.com/w/Conculyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -96,6 +98,7 @@
     {
       "id": "ortholyst",
       "name": "Ortholyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Ortholyst/SentientOrtholystAgent",
       "source": "https://wiki.warframe.com/w/Ortholyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -112,7 +115,7 @@
         },
         {
           "id": "head",
-          "multiplier": 1,
+          "multiplier": 3,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2
         }
@@ -141,6 +144,7 @@
     {
       "id": "symbilyst",
       "name": "Symbilyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Symbilyst/SentientSymbilystAgent",
       "source": "https://wiki.warframe.com/w/Symbilyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -186,6 +190,7 @@
     {
       "id": "summulyst",
       "name": "Summulyst",
+      "uniqueName": "/Lotus/Types/Enemies/Sentients/Dolicholyst/SentientDolicholystAgent",
       "source": "https://wiki.warframe.com/w/Summulyst",
       "gameVersion": "44.1.4.1",
       "faction": "sentient",
@@ -202,7 +207,7 @@
         },
         {
           "id": "head",
-          "multiplier": 1,
+          "multiplier": 3,
           "countsAs": ["head", "weakPoint"],
           "headcrit": 2
         }

@@ -1,0 +1,1078 @@
+Certain '''Enemy Body Parts''' will apply damage multipliers to incoming damage that is inflicted on them. These special enemy body parts are specific to each enemy type, and the multipliers are applied to all damage inflicted, independent of their damage type. Targeting these body parts will also completely bypass their [[Shield Gating]].
+
+{{clr}}
+
+==Body Part Types==
+An internal set of flags for each enemy body part hitbox determines how the game handles the damage it receives, the bonuses that apply, and any effects that result. There are flags for "weak point" and "headshot" (which are distinct, but mostly overlapping categories), and a third category for the [[Critical_Hit#Critical_Headshots|critical headshot bonus]] that is narrower.
+
+Each body part also has a built-in damage multiplier, which can be increased by Weak Point Damage bonuses, such as from {{M|Primary Acuity}}, if it is a weak point. Generally, parts flagged as "weak point" and/or  "headshot" have a multiplier above 1, and the rest of the body usually¹ has a multiplier of 1 or below. 
+
+===Weak Point Hits===
+Weak points include organic and robotic heads, but also includes many body parts that are not literally a head (such as {{E|Techrot Skuzzi}}'s speakers, {{E|Rogue Voidrig|Voidrig}}'s back, {{E|Scyto Raknoid}}'s glue sac, among many others) as well as nodes highlighted by {{WF|Banshee}}'s {{A|Sonar}}. When a weak point is hit, the following occurs:
+*The weak point damage multiplier is applied. 
+**Typical multiplier for headshots against {{Faction|Grineer}}, {{Faction|Corpus}}, {{Faction|Infested}}, {{Faction|Sentient}}, {{Faction|Anarchs}}, {{Faction|Narmer}}, and {{Faction|Orokin|Corrupted}} variants is 3.0x. 
+**For {{Faction|The Murmur}} and {{Faction|Techrot}}, the usual multiplier is closer to 1.5x.
+*The effects of any "weak point damage" bonuses are applied additively to the weak point multiplier. If the weak point is also a head, then bonuses apply at 1.5x rate.
+**Ex: a headshot on a weak point with a 3x multiplier, with {{A|Seek}} and a max rank {{M|Primary Acuity}}, has the following multiplier:
+***(3 + 1.5 * (3.5 + 0.75)) = 9.375x.
+**Ex: the above example, but on a non-headshot 1x weak point:
+***(1 + 3.5 + 0.75) = 5.25x.
+*The effects of any "weak point critical chance" bonuses are applied to the shot, additive with bonuses like {{M|Point Strike}}.
+*Any "on Weak Point hit" or "on Weak Point kill" effects are activated.
+*Ranged [[Incarnon]] weapons generate charge.
+
+===Headshots===
+With a few exceptions², most weak point hits also count as a headshot. Nodes highlighted by {{A|Sonar}} retain their original body/head designation. When a head is hit, the following additionally occurs:
+*The effects of any "headshot multiplier" bonuses (from sources like {{Arcane|Primary Deadhead|Deadhead}}, {{A|Prowl}}, [[Sniper Rifle|Sniper]] zoom bonuses, etc.) are applied to the damage of the shot.
+**Ex: the first example given in the weak point section, but with Primary Deadhead and Prowl:
+***(3 + 1.5 * (3.5 + 0.75)) * (1 + 0.3 + 0.4) = 15.9375x.
+*Any "on headshot" or "on headshot kill" effects are activated.
+
+For a list of categorized enemy body parts, see [[Enemy_Body_Parts#Special_Body_Part_Multipliers|Special Body Part Multipliers]] below.
+
+'''Bodyshots'''<br>
+There are no positive bonuses for body hits, although they can receive a damage penalty from {{M|Meticulous Aim}}. 
+
+'''Non-Body Hits''' <br>
+Enemies sometimes have hitboxes that are flagged as neither bodyshot nor headshot locations (no effect from {{M|Meticulous Aim}}), such as the shield of {{E|Symbilyst}}, the canisters of {{E|Aerolyst}}, and growths on the {{E|H-09 Efervon Tank (Techrot)}}. Similar to objects, they cannot be afflicted with a [[Status Effect|status effect]], lack [[armor]], resistances and weaknesses, and can usually be destroyed independently of the main body. However, they are distinct from [[Damage/Object|object health]], since critical damage applies. 
+* Although the {{E|H-09 Efervon Tank (Techrot)|H-09 Efervon Tank}}'s growths activate "on weak point hits" effects and generate Incarnon charge, the damage dealt on hits to them is not increased by Acuity mods.
+
+¹ There are exceptions, for example, {{E|Leaping Thrasher}} has a skull sticking out of its back that takes 3x damage, but is strictly a bodyshot location. <br>
+² {{E|The Severed Warden}}'s arms, {{E|Scaldra Harbinger}}'s balloon, and {{E|Amalgam Heqet}}'s backpack are weak points, but not headshots. With Update 44, {{E|Isolator Bursa|Bursa}} units and {{E|MOA}}s (except Anti, Disc and Fusion variants) have had hitboxes on their rear ends changed to non-headshot weak points, and {{E|Lumbering Fragment}}'s weak point has become a non-headshot weak point as well.
+
+==Critical Headshots== 
+The critical headshot, or "headcrit", flag activates the [[Critical_Hit#Critical_Headshots|critical headshot bonus]]. This is applied  more narrowly and literally than the headshot flag. As a result, many enemies cannot be headcrit. Although it activates reliably on the heads of {{Faction|Grineer}} (along with {{Faction|Orokin|Corrupted}}/{{Faction|Narmer}}/{{Faction|Anarchs}} variants of Grineer), {{Faction|Anarchs|Dax Anarchs}}, {{Faction|Scaldra}} and most {{Faction|Infested}} and {{Faction|Sentient}} foes, it excludes the heads of all {{Faction|Corpus}} humanoids and ground units, most of the {{Faction|The Murmur}}, and much of {{Faction|Techrot}}. 
+*Applies a 2x multiplier to the weapon's base [[Critical Hit|critical multiplier]] (Critical Damage)
+**There are some enemies that have a different critical multiplier. For example, the {{E|Juggernaut}}'s maw and belly both have a 4x multiplier, and the {{E|Ropalolyst}}'s head has a 0.2x multiplier.
+
+===Critical Promotion=== 
+Some weak points, like {{E|Rogue Culverin}}'s arm canisters and {{Faction|Scaldra}} backpacks, will increase the [[Critical_Hit#Critical_Tiers|critical tier]] of incoming hits. For example, a non-crit would become a tier 1 yellow crit, a tier 1 yellow crit would become a tier 2 orange crit, and so forth. 
+
+==Bonuses to Headshots and Weak Points==
+===Weak Point Damage and Critical Chance Bonuses===
+
+<div class="tabber-borderless">{{#tag:tabber|
+Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+PrimaryAcuityMod.png|link=Primary Acuity|{{M|Primary Acuity}}|alt=Primary Acuity
+PistolAcuityMod.png|link=Pistol Acuity|{{M|Pistol Acuity}}|alt=Pistol Acuity
+WorthyComraderyMod.png|link=Worthy Comradery|{{M|Worthy Comradery}}|alt=Worthy Comradery
+File:RivenSplicer.png|link=Riven_Splicer|[[Riven_Splicer#Ranged_Weapon_Traits|Riven Splicer]]<br />225% Weak Point Damage or 247.5% Weak Point Critical Chance as possible spliced traits (base value is then further modified according to the [[Riven_Mods#Attribute_Value_Formula|attribute Value Formula]])
+</gallery>
+{{!}}-{{!}}
+
+Abilities ={{#tag:tabber|
+Cyte-09 ={{#tag:tabber|
+Passive =
+{{:Cyte-09/Abilities/Passive}}
+{{!}}-{{!}}
+
+Seek=
+{{:Seek|cardonly}}
+{{!}}-{{!}}
+}}
+}}
+{{!}}-{{!}}
+
+Arcanes = 
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+CascadiaAccuracy.png|link=Cascadia Accuracy|{{Arcane|Cascadia Accuracy}}|alt=Cascadia Accuracy
+</gallery>
+{{!}}-{{!}}
+}}
+</div>
+
+===Headshot Multiplier Bonuses===
+
+<div class="tabber-borderless">{{#tag:tabber|
+
+Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+TargetAcquiredMod.png|link=Target Acquired|{{M|Target Acquired}}<br>+60% Headshot Multiplier|alt=Target Acquired
+AmalgamDaikyuTargetAcquiredMod.png|link=Amalgam Daikyu Target Acquired|{{M|Amalgam Daikyu Target Acquired}}<br>+75% Headshot Multiplier|alt=Amalgam Daikyu Target Acquired
+MeticulousAimMod.png|link=Meticulous Aim|{{M|Meticulous Aim}}<br>+105% Headshot Multiplier<br>-45% Bodyshot Multiplier|alt=Meticulous Aim
+</gallery>
+{{!}}-{{!}}
+
+Abilities ={{#tag:tabber|
+Ivara =
+{{:Prowl|cardonly}}
+}}
+{{!}}-{{!}}
+
+Arcanes=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+PrimaryDeadhead.png|link=Primary Deadhead|{{Arcane|Primary Deadhead}}<br>+30% Headshot Multiplier|alt=Primary Deadhead
+SecondaryDeadhead.png|link=Secondary Deadhead|{{Arcane|Secondary Deadhead}}<br>+30% Headshot Multiplier|alt=Secondary Deadhead
+</gallery>
+{{!}}-{{!}}
+
+Weapons=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+Epitaph.png|link=Epitaph|{{Weapon|Epitaph}} ({{Weapon|Epitaph Prime|Prime}})<br>+20% Headshot Multiplier<br>When used by {{WF|Sevagoth}} ({{WF|Sevagoth Prime|Prime}})|alt=Epitaph
+KuvaChakkhurr.png|link=Kuva Chakkhurr|{{Weapon|Kuva Chakkhurr}}<br>+50% Headshot Multiplier|alt=Kuva Chakkhurr
+Laetum.png|link=Laetum|{{Weapon|Laetum}}<br>+50% Headshot Multiplier<br>Evolution IV Perk 1|alt=Laetum
+LatronIncarnonGenesis.png|link=Latron Incarnon Genesis|{{Resource|Latron Incarnon Genesis}}<br>+100% Headshot Multiplier<br>Evolution IV Perk 2|alt=Latron Incarnon Genesis
+Phenmor.png|link=Phenmor|{{Weapon|Phenmor}}<br>+50% Headshot Multiplier for 8 seconds<br>Evolution V Perk 3<br>Upon 2 headshots within 2 seconds|alt=Phenmor
+Snipetron.png|link=Snipetron|{{Weapon|Snipetron}} ({{Weapon|Snipetron Vandal|Vandal}})<br>+30% at 2.5x zoom<br>+50% at 6.0x zoom|alt=Snipetron
+Sporothrix.png|link=Sporothrix|{{Weapon|Sporothrix}} ({{Weapon|Coda Sporothrix|Coda}})<br>+50% at 2.7x zoom|alt=Sporothrix
+Synapse.png|link=Synapse|{{Weapon|Synapse}} ({{Weapon|Coda Synapse|Coda}})<br>+20% Headshot Multiplier|alt=Synapse
+Vectis.png|link=Vectis|{{Weapon|Vectis}}<br>+30% at 3.0x zoom<br>+50% at 4.5x zoom|alt=Vectis
+VectisPrime.png|link=Vectis Prime|{{Weapon|Vectis Prime}}<br>+40% at 3.5x zoom<br>+60% at 6.0x zoom|alt=Vectis Prime
+Vulkar.png|link=Vulkar|{{Weapon|Vulkar}} ({{Weapon|Vulkar Wraith|Wraith}})<br>+35% at 2.5x zoom<br>+55% at 4.0x zoom<br>+70% at 8.0x zoom|alt=Vulkar
+</gallery>
+{{!}}-{{!}}
+
+Focus=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+FocusTemporalShot.png|link=Temporal Shot|{{Focus|Temporal Shot}}<br>Amp damage only|alt=Temporal Shot
+</gallery>
+}}
+</div>
+
+==Headshot and Weak Point Activated Effects==
+Certain weapons and equipment possess bonuses that take effect upon striking heads and weak points. Effects that specify headshots do not apply against non-headshot weak points.
+<div class="tabber-borderless">{{#tag:tabber|
+Mods=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+ArgonScopeMod.png|link=Argon Scope|{{M|Argon Scope}}|alt=Argon Scope
+GalvanizedScopeMod.png|link=Galvanized Scope|{{M|Galvanized Scope}}|alt=Galvanized Scope
+HydraulicCrosshairsMod.png|link=Hydraulic Crosshairs|{{M|Hydraulic Crosshairs}}|alt=Hydraulic Crosshairs
+GalvanizedCrosshairsMod.png|link=Galvanized Crosshairs|{{M|Galvanized Crosshairs}}|alt=Galvanized Crosshairs
+LaserSightMod.png|link=Laser Sight|{{M|Laser Sight}}|alt=Laser Sight
+SharpshooterMod.png|link=Sharpshooter|{{M|Sharpshooter}}|alt=Sharpshooter
+AerialBondMod.png|link=Aerial Bond|{{M|Aerial Bond}}|alt=Aerial Bond
+TenaciousBondMod.png|link=Tenacious Bond|{{M|Tenacious Bond}}|alt=Tenacious Bond
+</gallery>
+{{!}}-{{!}}
+
+Abilities={{#tag:tabber|
+Harrow ={{#tag:tabber|
+Thurible=
+{{:Thurible|cardonly}}
+{{!}}-{{!}}
+Covenant=
+{{:Covenant|cardonly}}
+}}
+{{!}}-{{!}}
+
+Ivara=
+[[File:ConcentratedArrowMod.png|200px|left]]
+{{main|Concentrated Arrow}}
+{{#lst:Concentrated Arrow|intro}}
+{{#lsth:Concentrated Arrow|Stats}}
+{{clr}}
+<noinclude>
+{{!}}-{{!}}
+
+Voruna =
+{{:Lycath's Hunt|cardonly}}
+}}
+{{!}}-{{!}}
+
+Arcanes=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+ArcaneConsequence.png|link=Arcane Consequence|{{Arcane|Arcane Consequence}}
+ArcanePistoleer.png|link=Arcane Pistoleer|{{Arcane|Arcane Pistoleer}}
+ArcanePrecision.png|link=Arcane Precision|{{Arcane|Arcane Precision}}
+ArcaneRage.png|link=Arcane Rage|{{Arcane|Arcane Rage}}
+ArcaneVictory.png|link=Arcane Victory|{{Arcane|Arcane Victory}}
+LongbowSharpshot.png|link=Longbow Sharpshot|{{Arcane|Longbow Sharpshot}}
+PaxBolt.png|link=Pax Bolt|{{Arcane|Pax Bolt}}
+PaxSeeker.png|link=Pax Seeker|{{Arcane|Pax Seeker}}
+PrimaryCrux.png|link=Primary Crux|{{Arcane|Primary Crux}}
+PrimaryDeadhead.png|link=Primary Deadhead|{{Arcane|Primary Deadhead}}
+SecondaryDeadhead.png|link=Secondary Deadhead|{{Arcane|Secondary Deadhead}}
+VirtuosShadow.png|link=Virtuos Shadow|{{Arcane|Virtuos Shadow}}
+VirtuosGhost.png|link=Virtuos Ghost|{{Arcane|Virtuos Ghost}}
+</gallery>
+{{!}}-{{!}}
+
+
+Weapon Augments=
+<gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+PainPointsMod.png|link=Pain Points|{{M|Pain Points}}|alt=Pain Points
+BioticRoundsMod.png|link=Biotic Rounds|{{M|Biotic Rounds}}|alt=Biotic Rounds
+BrainStormMod.png|link=Brain Storm|{{M|Brain Storm}}|alt=Brain Storm
+CriticalPrecisionMod.png|link=Critical Precision|{{M|Critical Precision}}|alt=Critical Precision
+LeadedGasMod.png|link=Leaded Gas|{{M|Leaded Gas}}|alt=Leaded Gas
+SkullShotsMod.png|link=Skull Shots|{{M|Skull Shots}}|alt=Skull Shots
+EximusAdvantageMod.png|link=Eximus Advantage|{{M|Eximus Advantage}}|alt=Eximus Advantage
+</gallery>
+}}
+====Weapon-Activated Effects====
+{|class="wikitable" style="text-align: left; width: 100%;"
+|-
+! Weapon
+! Effect
+|-
+| {{Weapon|Athodai}}<br />{{Weapon|Athodai Prime}}
+| Weak point kills grant the '''Overdrive''' buff for '''8''' seconds, increasing [[fire rate]] by '''100%''' and granting [[infinite ammo]], but increases [[recoil]] and disables use of [[Alternate Fire]]
+|-
+| {{Weapon|Cernos Prime}}
+| Unique '''+50% Damage Multiplier''' bonus on headshots,  multiplicative with other Headshot Multiplier bonuses. 
+|-
+| {{Weapon|Dual Toxocyst}}
+| Headshot hits grants the '''Frenzy''' buff for '''3''' seconds, increasing [[fire rate]] by '''150%''', granting [[infinite ammo]], and reduces [[recoil]]
+|-
+| {{Weapon|Hystrix}}<br />{{Weapon|Hystrix Prime}}
+| When used by {{WF|Khora}}/{{WF|Khora Prime}}, '''8%''' chance to instantly reload on headshot hits
+|-
+| {{Weapon|Knell}}<br />{{Weapon|Knell Prime}}
+| Headshot hits grants the '''Death Knell''' buff for '''2''' seconds, increasing [[critical multiplier]] by '''0.5x''' and [[status chance]] by '''20%''' per stack for up to '''3''' stacks, and granting [[infinite ammo]]
+|-
+| {{Weapon|Laetum}}
+| Headshots charge the '''Incarnon Transmutation''' gauge, allowing [[Alternate Fire]] to activate Incarnon Form<br />Evolution III Perk 1: On headshot, '''+30%''' reload speed for '''12''' seconds, stacks '''3x'''<br />Evolution IV Perk 1: '''+50%''' headshot damage<br />Evolution V Perk 2: On headshot, '''+40%''' [[Ammo Efficiency]] for '''6''' seconds
+|-
+| {{Weapon|Nagantaka}}<br />{{Weapon|Nagantaka Prime}}
+| Headshot kills increases [[reload speed]] by '''50%'''
+|-
+| {{Weapon|Pandero}}<br />{{Weapon|Pandero Prime}}
+| When used by {{WF|Octavia}}/{{WF|Octavia Prime}}, [[Alternate Fire]] headshot kills increases [[reload speed]] by '''20%'''
+|-
+| {{Weapon|Perigale}}<br />{{Weapon|Perigale Prime}}
+| '''4''' consecutive headshots or a headshot kill grants the '''Gale Force''' buff for '''4''' seconds, granting [[infinite ammo]]
+|-
+| {{Weapon|Phenmor}}
+| Headshots charge the '''Incarnon Transmutation''' gauge, allowing [[Alternate Fire]] to activate Incarnon Form<br />Evolution III Perk 3: Headshot kills have a '''20%''' to instantly reload<br />Evolution V Perk 3: 2 headshots within 2 seconds grants '''+50%''' headshot damage for '''8''' seconds
+|-
+| {{Weapon|Tenet Spirex}}
+| Headshot hits grants the '''Bullseye Reload''' buff for '''4''' seconds, increasing [[reload speed]] by '''25%''' for up to '''2''' stacks
+|-
+| {{Weapon|Tenora}}<br />{{Weapon|Tenora Prime}}
+| When used by {{WF|Octavia}}/{{WF|Octavia Prime}}, [[Alternate Fire]] headshot kills has a '''20%''' chance to instantly refill magazine
+|}
+
+</div>
+
+==Detecting Weak Points==
+Some effects will visually highlight specific Weak Points for the player:
+*{{A|Seek}} highlights some Weak Points (see [[Seek#Bugs]]).
+*{{Weapon|Zenith}}'s Alt-Fire highlights heads.
+*{{Weapon|Scourge}}'s Alt-Fire highlights heads.
+*{{Weapon|Vesper 77}}'s aim highlights heads.
+*{{Weapon|AX-52}} can detect weak points after firing, as its passive results in over 100% final critical chance when zoomed and attacking a weak point, causing damage numbers to shift from being white and yellow damage numbers to being yellow and orange.
+
+==Special Body Part Multipliers==
+{{UpdateMe|Perita, Duviri yet to be added}} 
+Below is a list of enemy hitboxes, divided into General, Weak Point, and Other. 
+* The General column contains bodyshots with a value of 1 or below. 
+* The Weak Point column contains weak points, and should be assumed to count as headshots and apply the critical headshot bonus, unless marked otherwise.
+** Non-headshot weak points will be marked with †, and non-headcrit weak points will be marked with *. 
+* The Other column contains bodyshot locations that have a multiplier above 1, or a noteworthy interaction. 
+** Unique interactions will be described in footnotes. 
+
+<nowiki>*</nowiki> Indicates no critical headshot bonus. <br>
+† Indicates not a headshot. 
+
+Stats apply to all variants unless stated otherwise, including {{Faction|Orokin|Corrupted}} and {{Faction|Narmer}} versions.
+
+'''Grineer Body Parts'''<br>
+All humanoid {{Faction|Grineer}} have a 3x headshot multiplier and can activate effects like Deadhead, effects like Acuity, and the critical headshot bonus. 
+
+{{CustomCollapsible|Soldiers|Soldiers}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Aerial Commander}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Bailiff}} || Body (1x)<br>Armor Plates (0.5x) || Head (3x) ||
+|-
+| {{E|Ballista}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Bombard}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Butcher}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Commander}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Drahk}} || Body (1x) || Head (1.875x) ||
+|-
+| {{E|Drahk Master}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Dargyn Pilot}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Eviscerator}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Flameblade}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Ghoul Auger}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Ghoul Devourer}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Ghoul Expired}} || Body (1x) || Head (3x) || Bombs¹ (1x)
+|-
+| {{E|Ghoul Rictus}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Guardsman}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Heavy Gunner}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Hellion}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Hyekka}} || Body (1x) || Head (1.875x) ||
+|-
+| {{E|Hyekka Master}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kuva Guardian}} || Body (1x) || Head (3x)† ||
+|-
+| {{E|Kuva Jester}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Lancer}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Grineer Manic}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Napalm}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Nightwatch Brunt Lancer}} || Body (1x)<br>Shield (1x)<br> || Head (3x) ||
+|-
+| {{E|Nox}} || Body (1x) || Helmet² (2x)<br />Head (3x) ||
+|-
+| {{E|Plains Commander}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Powerfist}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Tusk Reaver|Reaver}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Recon Commander}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Scorch}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Shield Lancer}} || Body (1x)<br>Shield³<br> || Head (3x) ||
+|-
+| {{E|Seeker}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Trooper}} || Body (1x) || Head (3x) ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus.<br> 
+¹ Non-body hitbox. Breaks, exploding. Dies when both have exploded.<br>
+² Breakable, revealing head (3x). <br>
+³ Treated as level geometry. Weapons with punch through can hit the Shield Lancer behind it. <br>
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Machines|Machines}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Eidolon Lure}} || Chassis (1x) || ||
+|-
+| {{E|Orbital Strike Drone}} || Chassis (1x) || ||
+|-
+| {{E|Propaganda Drone}} || Chassis (1x) || Energy Coil (3x) ||
+|-
+| {{E|Roller}} || Chassis (1x) || ||
+|-
+| {{E|Roller Sentry}} || Chassis (1x) || ||
+|-
+| {{E|Regulator}} || Chassis (1x) || ||
+|-
+| {{E|Tusk Seeker Drone|Seeker Drone}} || Chassis (1x) || Energy Coil (3x) ||
+|-
+| {{E|Senta Turret|Turret}} || Chassis (1x) || ||
+|}
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Vehicles|GrineerVehicles}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Tusk Firbolg}} || Chassis (1x) || ||
+|-
+| {{E|Tusk Bolkor}} || Chassis (1x) || ||
+|}
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Railjack|Railjack}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Blite Captain}} || Body (1x) || Head (2.9x) ||
+|-
+| {{E|Kosma Cutter|Cutter}} || Hull (1x) || ||
+|-
+| {{E|Kosma Raider Carver|Carver}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kosma Gokstad Officer|Crewship Officer}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kosma Gokstad Pilot|Crewship Pilot}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kosma Flak|Flak}} || Hull (1x)<br>Frontal Shield¹ (0x) || || 
+|-
+| {{E|Glacik Commander}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kosma Gokstad Crewship|Gokstad Crewship}} || Hull (1x) || Engines (5x)* ||
+|-
+| [[Skold Crewship]] || Hull (1x) || Engines (5x)* || Shield Generators² (15x)
+|-
+| {{E|Lektro Commander}} || Body (1x) || Head (2.9x) ||
+|-
+| {{E|Kosma Outrider|Outrider}} || Hull (1x) || || Red Nodes²³ (15x)
+|-
+| {{E|Pyr Captain}} || Body (1x) || Head (2.9x) ||
+|-
+| {{E|Kosma Supressor|Supressor}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Kosma Taktis|Taktis}} || Hull (1x) || ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Not counted as a hit. <br>
+² Destructible. <br>
+³ When destroyed, causes Outrider to lose 50% of its ''current'' HP. Destroying all four nodes deals at most 93.75% max HP.
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Bosses|GrineerBosses}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Captain Vor}} || Body (1x) || Head (3x) ||
+|-
+| {{E|General Sargas Ruk}} || Body (0x) || || Vents (1x)
+|-
+| {{E|Councilor Vay Hek}} || Body (0x) ||Energy Coil (1x)<br>Drone's Head (1x) ||
+|-
+| {{E|Vay Hek Terra Frame}} || Body (1x) || ||
+|-
+| [[The Grustrag Three]] || Body (1x) || Head (3x) ||
+|-
+| {{E|Kela De Thaym}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Lieutenant Lech Kril}} ||  <br>Back Equipment (1x)<br>Tubing (0x)<br>Body¹ (1x)<br>Head¹ (1x) || Nape of Neck¹ (1x) ||
+|-
+| {{E|Sprag}} || Body (0x) || Head (1.5x)<br />Jetpack (1x)* ||
+|-
+| {{E|Tyl Regor}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Ven'kra Tel}} || Body (0x) || Head (1.5x)<br />Jetpack (1x)* ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Body, head, and nape weak point are 0x until second phase of the fight. <br>
+{{CustomCollapsible/End}}
+
+'''Corpus Body Parts'''<br>
+Almost all humanoid {{Faction|Corpus}} have a 3x headshot multiplier, and bipedal drones have a 1x multiplier, but both tend to not activate the [[Critical Hit#Critical_Headshots|critical headshot]] bonus. Airborne Corpus units like Ospreys and Raptors have a 3x headshot multiplier and headcrit applies to them.
+
+{{CustomCollapsible|Crewmen|Crewmen}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Vapos Bioengineer|Bioengineer}} || Body (1x) || Head (3x)* ||
+|-
+| [[Comba]] || Body (1x) || Head (3x)* ||
+|-
+| {{E|Corpus Tech}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Crewman}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Armaments Director|Director}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Terra Jailer|Jailer}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Machinist}} || Body (1x) || Head (1x)* ||
+|-
+| {{E|Terra Manker|Manker}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Terra Overtaker|Overtaker}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Terra Provisor|Proviser}} || Body (1x) || Head (3x)* ||
+|-
+| [[Scrambus]] || Body (1x) || Head (3x)* ||
+|-
+| {{E|Terra Trencher|Trencher}} || Body (1x) || Head (3x)* ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus, even with exposed face. 
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Proxies|Proxies}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Anti MOA}}¹ || Legs (1x) || Head (1x)* || Rear (2x)
+|-
+| {{E|Attack Drone}} || Body (1x) || Face (3x) ||
+|-
+| {{E|Isolator Bursa|Bursa}}<br>60% damage reduction from sources in front of it || Body (1x)<br />Gun (0.5x)<br />Riot Shield (0x) || Head (1x)*<br>Back Console (3x)* || 
+|-
+| {{E|Coolant Raknoid}} || Body (1x)|| Coolant Tank (2.25x)* ||
+|-
+| {{E|Demolisher Anti MOA}} || Legs (1x)<br>Disc (0.5x) || Head (1x)*<br>Fanny Pack (3x)*† ||
+|-
+| {{E|Juno Disc MOA|Disc MOA}}¹ || Legs (1x)<br>Gun (1x) || Head (1x)*<br>Fanny Pack (2x)*† ||
+|-
+| {{E|Fusion MOA}}¹<br>({{E|Corrupted MOA}} is a variant) || Legs (1x) || Head (1x)* || Fanny Pack (2x)
+|-
+| {{E|Hyena LN2|Hyena}} || Body (1x) || Head (1x)* ||
+|-
+| {{E|Kyta Raknoid}} || Body (1x)|| Laser Turret (2.25x)* ||
+|-
+| {{E|MOA}}<br>(and most variants, {{E|Railgun MOA|Railgun}}, {{E|Shockwave MOA|Shockwave}}, {{E|Juno Glaxion MOA|Glaxion}}, etc) || Legs (1x)<br>Gun (0.5x) || Head (1x)*<br>Fanny Pack (3x)*† ||
+|-
+| {{E|Nemes}} || Chassis (1x)|| ||
+|-
+| {{E|Leech Osprey|Osprey}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Ratel}} || Body (1x) || ||
+|-
+| {{E|Terra Raptor SX|Raptor SX}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Scavenger Drone}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Scrofa Decoy MOA}}¹ || Legs (1x)<br>Torso (0.5x) || Head (1x)*<br>Rear (3x)*† || 
+|-
+| {{E|Scyto Raknoid}} || Body (1x) || Glue Sac² (2x)*<br>Innards (2x)* ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Don't confuse a MOA's head with its gun, the head is small and on its front, not on top.<br>
+² Breaks, revealing innards.
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Railjack|Railjack}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Aurax Atloc Raknoid}}<br>Innate 70% Damage Reduction || Body (1x) || || Legs (3.5x)
+|-
+| {{E|Taro Basilisk|Basilisk}} || Hull (1x) || ||
+|-
+| {{E|Taro Crewship|Crewship}} || Hull (1x) || Upper Engines (5x)<br>Lower Engines (5x)† || 
+|-
+| {{E|Taro Engineer|Engineer}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Taro Gox|Gox}} || Hull (1x) || ||
+|-
+| {{E|Taro Harpi|Harpi}} || Hull (1x) || ||
+|-
+| {{E|Taro Numon|Numon}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Taro Pilot|Pilot}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Taro Ranger Crewman|Ranger Crewman}} || Hull (1x) || Head (3x)* || Jetpack¹ (1x)
+|-
+| {{E|Taro Vambac|Vambac}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Taro Weaver|Weaver}} || Hull (1x) || Orb Generator² (1x) ||
+|-
+| {{E|Taro Zerca|Zerca}} || Body (1x) || Head (3x)* ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Breakable, has 200 HP. Takes 2 extra hits that bypass shields. <br>
+² Attacks will destroy the orb being charged. 
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Bosses|CorpusBosses}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Alad V}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Ambulas}} || Legs (1x)<br>Gun (0.1x)<br />Fanny Pack (0.5x) || Head (3x)* ||
+|-
+| [[Hyena Pack]] || Body (1x) || Head (1x)* ||
+|-
+| {{E|Jackal}} || Body (1x)<br>Limbs (1x) || Head (1x)* || 
+|-
+| {{E|Lynx}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Razorback}} || || ||
+|-
+| {{E|The Sergeant}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Zanuka}} || Body (1x) || Head (1x)* ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. 
+{{CustomCollapsible/End}}
+
+'''Infested Body Parts'''<br>
+Almost all {{Faction|Infested}} have a 3x headshot multiplier, and those with heads can be headcrit.
+
+{{CustomCollapsible|Infested|Infested}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Charger}} || Body (1x) || Mouth (1x) ||
+|-
+| {{E|Crawler}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Leaper}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Leaping Thrasher}} || Body (1x)<br>Upper Back (0.5x) || Head (3x)<br>Left Shoulder (1x)* || Back Skull (3x) 
+|-
+| {{E|Demolisher Thrasher}} || Body (1x)<br>Upper Back (0.5x)<br>Boils (0.5x) || Head (3x)<br>Left Shoulder (1x)* || Back Skull (3x) 
+|-
+| {{E|Runner}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Undying Flyer}} || Body (1x) || Head¹ (2x)*<br>Jetpack (0x) ||
+|-
+| {{E|Zealoid Bastion}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Zealot Baptizer}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Zealot Herald}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Zealot Proselytizer}} || Body (1x) || Head (3x) ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Breaks, causing a release of {{D|Toxin}} gas, and lowering mult to 0x. 
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Mutalists|Mutalists}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Mutalist Osprey}}¹ || Body (1x) || ||
+|-
+| {{E|Swarm Mutalist MOA}} || Legs (1x)<br>Tail (0.5x) || Head² (4.5x) || 
+|-
+| {{E|Tar Mutalist MOA}} || Legs (1x)<br>Tail (0.5x) || Central Purple Orb² (4.5x)*<br>Side Purple Orbs² (2x)* || 
+|-
+| {{E|Venin Mutalist}} || Body (1x) || ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Infested [[Osprey]]s do not have "heads".<br>
+² Infested MOAs have their head weak point where the gun would otherwise be. 
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Ancients|Ancients}}
+
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Unit''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Ancient Healer}} || Body (1x)<br>Upper Back (0.5x) || Head (3x) || 
+|-
+| {{E|Ancient Disruptor}} || Body (1x)<br>Upper Back (0.5x) || Head (3x) ||
+|-
+| {{E|Boiler}} || Body (1x) || Orange Pustules (3x) ||
+|-
+| {{E|Brood Mother}} || Body (1x) || Face (3x) || Exposed Chest/Heart (2x)
+|-
+| {{E|Toxic Ancient}}<br>80% {{D|Toxin}} Resistance || Body (1x)<br>Upper Back (0.5x) || Head (3x) || 
+|}
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Bosses|InfestedBosses}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Juggernaut}}<br>Innate 90% Damage Reduction || Body¹ (1x)|| || Maw² (10x)<br>Belly² (10x)
+|-
+| {{E|Demolisher Juggernaut}}<br>Innate 20% Damage Reduction || Body¹ (1x)<br>Boils (0.5x) || || Maw² (10x)<br>Belly² (10x)
+|-
+| {{E|Jordas Golem}} || Body (0x) || || Engines (1x)
+|-
+| {{E|Lephantis}} || Body (0x) || || Mouths (1x)
+|-
+| {{E|Mutalist Alad V}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Phorid}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Zealoid Prelate}} || Body (1x) || Head (3x) ||
+|}
+¹ Bodyshot, but applies critical headshot bonus.<br>
+² Bodyshot, but applies critical headshot bonus at 4x base mult.<br>
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Cambion Drift|Deimos}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center; " width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Deimos Carnis}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Deimos Charger}} || Body (1x)<br>Carapace (0.05x)<br>Face (0.2x) || Grineer Head (3x)  ||
+|-
+| {{E|Deimos Juggernaut}}<br>Innate 90% Damage Reduction || Body¹ (1x) || ||  Maw² (10x)<br>Belly² (10x)
+|-
+| {{E|Deimos Jugulus}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Deimos Saxum}} || Body³ (0.2x) || || Femur, shoulder area⁴ (1x)
+|-
+| {{E|Deimos Tendril Drone}} || Body (1x)  ||  ||
+|-
+| {{E|Deimos Therid}} || Body (1x)<br>Upper Back(0.5x) || Head (3x) || 
+|-
+| {{E|Feral Diploid}} || Body (0.5x) || Head (3x) ||
+|-
+| {{E|Mitosid}} || Body (0.5x) || Head (3x) ||
+|}
+¹ Bodyshot, but applies critical headshot bonus.<br>
+² Bodyshot, but applies critical headshot bonus at 4x base mult.<br>
+³ Becomes 1x if both Femurs are broken.<br>
+⁴ Breaks, causing opposite Femur to increase to 2x. 
+{{CustomCollapsible/End}}
+
+'''Wild Body Parts'''<br>
+{{CustomCollapsible|Zariman|Zariman}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Thrax Legatus}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Thrax Centurion}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Void Angel}} || Body (1x) || Head (3x)* ||
+|-
+| {{E|Ethereal Void Angel|Ethereal Void Angel}} || Body (1x) || Head (2x)* ||
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. 
+{{CustomCollapsible/End}}
+
+'''Sentient Body Parts'''<br>
+All {{Faction|Sentient}} drones have a 3x headshot multiplier, and most can be headcrit.  
+{{CustomCollapsible|Drones|Drones}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Aerolyst}}<br>Invulnerable until canisters are destroyed || Body (1x) || Head (1x)*|| Canisters¹ (1x)
+|-
+| {{E|Battalyst}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Brachiolyst}} || Body (1x) || Head (3x)*||
+|-
+| {{E|Choralyst}}<br>Innate 25% Damage Reduction || Body (1x) || Head (3x) ||
+|-
+| {{E|Conculyst}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Mimic}}<br>Innate 15% Damage Reduction || Body (1x) || Head (3x) ||
+|-
+| {{E|Oculyst}}<br>Projectiles blocked by an invulnerable shield. || Body (0x) ||  ||
+|-
+| {{E|Ortholyst}}<br>Innate 15% Damage Reduction || Body (1x) || Head (3x) ||
+|-
+| {{E|Spectralyst}} || Body (1x) || Head (1x)* ||
+|-
+| {{E|Summulyst}}<br>Innate 30% Damage Reduction || Body (1x) || Head (3x)
+|-
+| {{E|Symbilyst}}<br>Innate 15% Damage Reduction || Body (1x) || Head (3x)|| Shield² (1x)
+|-
+| {{E|Eidolon Vomvalyst|Vomvalyst}} || Body (1x) || ||
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Non-body hitbox, individually breakable. When all canisters have broken, body is vulnerable to attack. <br>
+² Non-body hitbox. Breakable, removing right arm. Damage from hits near the center of the shield are received multiple times. 
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Amalgams|SentientAmalgams}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Amalgam Alkonost}} || Body (1x) || Head (1x)* ||
+|-
+| {{E|Amalgam Heqet}} || Body (1x) || Head (1x)*<br>Backpack (2x)*† ||
+|-
+| {{E|Amalgam Machinist}}<br>50% Damage Reduction with shields up || Body (1x) || Head (1x)* ||
+|-
+| {{E|Amalgam Kucumatz}} || Chassis (1x) || Face (1x)* || 
+|-
+| {{E|Amalgam MOA}}¹ || Legs (1x)<br />Connector (0.5x) || Sentient Gun (1x)*<br>Fanny Pack (3x)*† || 
+|-
+| {{E|Amalgam MOA}}¹ ({{E|Amalgam Phase MOA|Phase}})|| Legs (1x)<br />Connector (0.5x) || Sentient Gun (1x)*<br>Fanny Pack (3x)*† || 
+|-
+| {{E|Amalgam Osprey}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Amalgam Satyr}}² || Body (1x)<br>Standing Right Leg (1x)<br>Aloft Left Leg (1x) || Standing Left Leg (1x)*<br>Aloft Right Leg (1x)*  ||
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Don't confuse a MOA's head with its gun, the head is small and on its front, not on top.<br>
+² Because Amalgam Satyr's two weak point legs are diagonal from each other, they are in the player's upper left and lower right regardless of which orientation the Satyr has. <br>
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Bosses|SentientBosses}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Condrix}} || Body (0x) || Mouth¹  (1x) ||
+|-
+| [[Eidolon]] || Body (1x) || Head (1x) || Synovia (1x)
+|-
+| {{E|Ropalolyst}} || Body (1x)<br>Head¹ (1x) ||  || Synovia (1x)
+|-
+|}
+¹ Non-weakpoint headshot location, affected by Acuity and granting Incarnon charge, but not triggering "on weak point hit" effects or interactions like {{Weapon|AX-52}} or {{Weapon|Vesper 77}}. Applies a critical headshot bonus of 0.2x. Sometimes registers hits with no damage number. 
+{{CustomCollapsible/End}}
+
+'''Narmer Body Parts'''<br>
+{{CustomCollapsible|Archons|Archons}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Archon Amar}} || Body (1x) || Head (3x)<br>Archon Shard¹ (4.5x) ||
+|-
+| {{E|Archon Boreal}} || Body (1x) || Head (3x)<br>Archon Shard¹ (4.5x) ||
+|-
+| {{E|Archon Nira}} || Body (1x) || Head (3x)<br>Archon Shard¹ (4.5x) ||
+|-
+|}
+¹ Applies the critical headshot bonus at a value of 3x, rather than 2x. 
+{{CustomCollapsible/End}}
+
+'''Murmur Body Parts'''<br>
+Most creations of {{Faction|The Murmur}} have unique anatomical weak points with a 1.5x multiplier that generally count as headshots, sometimes headcrit, and sometimes upgrade critical tier. 
+{{CustomCollapsible|Fragments|Fragments}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Hurling Fragment}} || Arm (1x)<br>Shoulder (1x) ||  ||
+|-
+| {{E|Lumbering Fragment}} || Legs (1x) || Blocks¹² (1x)† ||
+|-
+| {{E|Shuffling Fragment}} || Arm (1x)<br>Shoulder (1x) ||  ||
+|-
+| {{E|Rupturing Fragment}} || Arm (1x)<br>Shoulder (1x) ||  ||
+|-
+| {{E|Scathing Whisper}} || Body (1x) || Head¹³ (1x) ||
+|-
+| {{E|Mocking Whisper}} || Body (1x) || Head¹³ (1x) ||
+|-
+| {{E|The Fragmented}} || Body (1x)|| Head (2x)<br>Teal Spheres¹ (2x)  ||
+|-
+|}
+† Not a headshot. <br>
+¹ Promotes hits to next crit tier.<br>
+² Applies the critical headshot bonus at a value of 3x, rather than 2x.<br>
+³ Applies the critical headshot bonus at a value of 1.5x, rather than 2x.
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Constructs|Constructs}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Gruzzling}} || Body (1x) || Face (2x)*
+|-
+| {{E|The Anatomizer}} || Arms (1x) ||  ||
+|-
+| {{E|The Hollow Vein}} || Body (1x) || Head (1.5x)*<br>"Elbow" Energy Emissions¹ (1x) ||
+|-
+| {{E|The Severed Warden}} || Body (0x) || Arms (1x)*†|| 
+|-
+| {{E|The Unseeing Herald}} || Mouth (1x) || Orb inside Mouth (2x)* || 
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Promotes hits to next crit tier.<br>
+{{CustomCollapsible/End}}
+
+{{CustomCollapsible|Rogue Necramechs|Rogue}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Rogue Arcocanid}} || Body (1x) || Head (1.5x)  ||
+|-
+| {{E|Rogue Culverin}} || Body (1x) || Arm Canisters¹² (1.5x) ||
+|-
+| {{E|Rogue Bonewidow}} || Body (1x) || Back¹ (1.5x) || 
+|-
+| {{E|Rogue Voidrig}} || Body (1x) || Back¹ (1.5x) ||
+|-
+| {{E|Demolisher Bonewidow}} || Body (1x) || Back¹³ (1.5x) ||
+|-
+| {{E|Demolisher Voidrig}} || Body (1x) || Back¹³ (1.5x) ||
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+¹ Promotes hits to next crit tier.<br>
+² Self destructs if both are destroyed.<br>
+³ Applies the critical headshot bonus at a value of 1.25x, rather than 2x.
+{{CustomCollapsible/End}}
+
+'''Scaldra Body Parts'''<br>
+Except for {{E|Scaldra Dedicant}} and {{E|Scaldra Screamer|Screamer}}, all humanoid {{Faction|Scaldra}} units have a 3x headshot multiplier and can be headcrit. Scaldra backpacks are destructible weakpoints with 200 HP.
+{{CustomCollapsible|Scaldra|Scaldra}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Scaldra Jaeger}} || Body (1x) || Head (3x)<br>Backpack¹ (1.5x)* ||
+|-
+| {{E|Scaldra Flayer}} || Body (1x) || Head (3x) ||
+|-
+| {{E|Scaldra Barbican}} || Body (1x)<br>Efervon Shield² (0x) || Head (3x)<br>Backpack¹ (1.5x)* ||
+|-
+| {{E|Scaldra Eradicator}} || Body (1x) ||Head (3x) ||
+|-
+| {{E|Scaldra Dedicant}} || Upper Body³ (2x)<br>Arms (1x)<br>Legs (1x) || Backpack¹⁴ (1.5x)<br>Abdominal Flask¹⁴ (1.5x) || 
+|-
+| {{E|Scaldra Screamer}}<br>Innate 20% Damage Reduction || Upper Body³ (2x)<br>Arms (1x)<br>Legs (1x) || Backpack¹ (1.5x)<br>Abdominal Flask¹ (1.5x)<br>Propane Tank Hands¹ (1.5x) || 
+|-
+| {{E|Scaldra Harbinger}} || Body (1x)<br>Gun (1x) || Balloon¹ (1x)† ||
+|-
+| {{E|Scaldra TI-92}} || Chassis (1x) || || Turret⁶ (0.667x)
+|-
+| {{E|H-09 Efervon Tank}} || Chassis (0.15x) || Efervon Nodes¹ (1.5x)* ||
+|-
+| {{E|H-09 Efervon Tank (Techrot)|H-09 Efervon Tank (Techrot)}} || Chassis (0.15x) || || Techrot Proboscis⁷ (1x)* 
+|-
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Promotes hits to next crit tier.<br>
+² Shield has an glowing spot that destroys it after 5 ranged attacks (but does not register those attacks as hits). Shield and glowing spot unaffected by punch through.<br>
+³ Not a weak point or headshot, but grants headcrit bonus.<br>
+⁴ Damage reduction of 30%. Can break, nullifying damage reduction. <br>
+⁵ Damage reduction of 30%. Can break, destroying all Overguard, removing hitbox, and resulting in increased enemy fire rate. <br>
+⁶ Distinct health pool from the rest of the TI-92. No armor, downgrades all hits to non-crits. <br>
+⁷ Non-weakpoint headshot location, not affected by Acuity. Distinct health pool from the rest of the tank. No armor. Breaks, damaging tank for 5% of its maximum HP.
+{{CustomCollapsible/End}}
+
+'''Techrot Body Parts'''<br>
+The {{Faction|Techrot}} have technology-based weak points of varying value that usually count as headshots, often upgrade the critical tier of incomign hits, and sometimes apply the critical headshot bonus. 
+{{CustomCollapsible|Techrot|Techrot}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Techrot Galliflex}} || Body (1x) || Monitors¹ (1x)†||
+|-
+| {{E|Techrot Volatile Galliflex}} || Body (1x) || Propane Tank (1.5x)* ||
+|-
+| {{E|Techrot Miasmite}} || Body (1x) || ||
+|-
+| {{E|Techrot Matmas}} || Body (1x) || Head (1.875x)<br>Balloon Sacs¹ (1.5x)*|| Sac Pouch²  (1.25x)
+|-
+| {{E|Techrot Skuzzi}} || Body (1x)<br>Tail³ (0.5x) || Glowing Speakers¹⁴ (1x)<br>Monitor (4.5x)* ||
+|-
+| {{E|Techrot Obsolyte}} || Body (1x) || Head (3x)<br>Monitors¹ (1x)||
+|-
+| {{E|Techrot Babau}} || Body (1x) || Phone Head¹ (1x)<br>Tendril Bulbs¹ (1x)||
+|-
+| {{E|Techrot Scaart}} || Body (1x) || Head (1x) ||
+|-
+| {{E|Legacyte}} || Body (1x) || Head (3x)*<br>Left Arm CRT Monitor¹ (3x) ||
+|}
+<nowiki>*</nowiki> No critical headshot bonus. <br>
+† Not a headshot. <br>
+¹ Promotes hits to next crit tier.<br>
+² Bodyshot, but applies critical headshot bonus.<br>
+³ Tail seems to take 1.4x damage sometimes. Cause unclear.<br> 
+⁴ Breaks, disabling Skuzzi abilities.
+{{CustomCollapsible/End}}
+
+'''Anarchs Body Parts'''<br>
+All {{Faction|Anarchs}} have a 3x headshot multiplier and can be headcrit. 
+{{CustomCollapsible|Anarchs|Anarchs}}
+{| border="0" cellpadding="1" cellspacing="1" class="article-table" style="text-align: center;" width="100%"
+|- style="font-weight: 600; "
+| style="width: 25%;" | '''Target''' || General (Multiplier) || Weak Point (Multiplier) || Other (Multiplier)
+|-
+| {{E|Anarch Arcus}} || Body (1x) || Head (3x)
+|-
+| {{E|Anarch Capsarii}} || Body (1x) || Head (3x)
+|-
+| {{E|Anarch Gladius}} || Body (1x) || Head (3x)
+|-
+| {{E|Anarch Libritor}} || Body (1x) || Head (3x)
+|-
+| {{E|Anarch Grineer Trapper}}|| Body (1x) || Head (3x)
+|-
+| {{E|Anarch Grineer Lancer}}|| Body (1x) || Head (3x)
+|-
+|}
+{{CustomCollapsible/End}}
+
+==Notes==
+*Certain weapons do not have bonus damage on headshots, always defaulting to the 1x multiplier. This means they are not affected by the Weak Point Damage stat; they are, however, still affected by Deadhead's unique multiplier. This list includes:
+**{{Weapon|Arca Plasmor}} ({{Weapon|Tenet Arca Plasmor|Tenet}})
+**{{Weapon|Alternox}} ({{Weapon|Alternox Prime}})'s primary fire
+**{{Weapon|Argo & Vel}}'s Heavy Attack Glaive
+**{{Weapon|Athodai}} ({{Weapon|Athodai Prime}})'s Alternate Fire
+**{{Weapon|Catchmoon}}
+**{{Weapon|Catchmoon (Secondary)}}
+**{{Weapon|Corufell}}'s shots
+**{{Weapon|Cyanex}}'s Primary Fire
+**{{Resource|Dread Incarnon Genesis}}
+**{{Weapon|Fulmin}} in semi-auto mode
+**{{Weapon|Ignis}} ({{Weapon|Ignis Wraith}})
+**{{Resource|Lex Incarnon Genesis}}
+**{{Weapon|Lizzie}}'s Primary Fire and Waves
+**{{Weapon|Nataruk}}'s charged and perfect shots
+**{{Weapon|Nepheri}}'s Fireballs
+**{{Resource|Paris Incarnon Genesis}}
+**{{Weapon|Steflos}}
+**{{Weapon|Stropha}}'s shots
+**{{Weapon|Tenet Agendus}}'s Energy Disks
+**{{D|Electricity}} and {{D|Gas}} status procs
+**{{A|Resupply}}, {{A|Silken Stride}}, [[Uriel/Abilities/Passive#Vythelas|Demonium Rune]], [[Narin/Abilities/Passive|Sangodae]], and {{M|Gastroparesis}}
+*Most Headshot bonuses stack their effects additively. For example, a {{Weapon|Daikyu}} using {{Arcane|Primary Deadhead}} and {{M|Amalgam Daikyu Target Acquired}} on an enemy with a 3x headshot multiplier will have a {{Math|3 * (1 + {{Arcane|Primary Deadhead|30%}} + {{M|Amalgam Daikyu Target Acquired|75%}})|b=y|bf=y}}x headshot multiplier.
+*Weakpoint damage multiplier and headshot multiplier effects are different from, and multiplicative with, {{A|Sonar}}'s damage mult, the [[Sniper_Rifle#Shot_Combo_Counter|Sniper Combo]] multiplier, and the unique {{Weapon|Cernos Prime}} 50% damage bonus on headshot. 
+* On weak points highlighted by {{WF|Banshee}}'s {{A|Sonar}}, damage scales depending on whether the highlighted spot is on the body or the head:
+** '''Bodyshot Weak Point:''' Base Damage × (Body Multiplier + Weak Point Bonuses) × Sonar Multiplier
+*** Ex: a 40-damage pistol hit on a 1x body weak point with {{M|Pistol Acuity}} (+350%) and {{A|Seek}} (+75%):
+**** 40 × (1.0 + 3.5 + 0.75) × 5.0 = 1,050 damage.
+** '''Headshot Weak Point:''' Base Damage × (Head Multiplier + 1.5 × Weak Point Bonuses) × Sonar Multiplier
+*** Ex: hitting a 3x headshot weak point with the above setup:
+**** 40 × (3.0 + 1.5 × (3.5 + 0.75)) × 5.0 = 1,875 damage.
+*Radial parts of all [[Area of Effect Weapons]] have a 1x headshot multiplier and additionally cannot trigger headshot conditions.
+**This does not apply to the projectile itself, such as {{Weapon|Kuva Bramma}}'s arrows or {{Weapon|Kuva Chakkhurr}}'s precision shots.
+
+==Patch History==
+{{Scrollbox/Article|
+{{ver|44}}
+;Weak Point Standardization
+
+With our changes to Banshee’s Sonar, we are working on a wider standardization of Weak Points. There are a variety of Abilities and enhancements that trigger “On Headshot”, but enemies have a variety of weak points outside of just their heads (if they even have a head, depending on the enemy). As a result, we are working to convert all “On Headshot” triggers to be “On Weakpoint” instead. This is a large undertaking considering the vast array of Incarnons, Mods, Arcanes, Unique Traits, and more, so we’re prioritizing the most popular enhancements to start.
+
+*Converted the following triggers from “On Headshot” to “On Weakpoint”:
+**Longbow Sharpshot
+**Argon Scope
+**Hydraulic Crosshairs
+**Galvanized Crosshairs
+**Galvanized Scope
+**Primary Deadhead
+**Secondary Deadhead
+**Arcane Precision
+**Arcane Pistoleer
+**Sharpshooter
+**Harrow’s Thurible, Covenant and Lasting Covenant Augment
+
+In addition, we have converted Helios’ Detect Vulnerability Precept to apply Weak Points instead of weak spots so it matches Banshee’s updated Sonar.
+
+{{ver|39}}
+*Fixed instances of “Weak Points” being written as “weakpoints”.
+
+{{ver|32}}
+;Headshot Damage Changes
+
+During playtesting, the ammo changes alone weren’t enough to significantly change things for AoE weapons. So instead of tightening these values to be overly restrictive, we chose to address other factors that make these weapons so strong, such as headshot damage. 
+
+Our approach here is two-fold, to reduce the impact of headshots for AOE weapons, but to also make precision headshots pack a larger punch overall.
+
+*Radial damage no longer gains extra headshot damage or triggers headshot conditions.
+**This is primarily targeted at the Ignis Wraith - as a “flamethrower” weapon, it’s hard to imagine a blanket of elements being precise enough to target weak points specifically. Explosive projectiles themselves can still land headshots, so there is still a reason to aim with most weapons for maximum damage.
+*Increased the base damage multiplier on headshots from 2x to 3x. 
+**This means precision weapons are more rewarded for skillful usage, leveling the playing field even further!
+
+{{ver|21}}
+*Corpus Ospreys can now receive headshots! You may now unleash devastating shots to their “faces”.
+}}
+
+{{DamageNav}}
+[[de:Gegnerischer_Körperteil_Modifikator]]
+[[es:Partes del cuerpo del enemigo]]
+[[Category:Damage 2.0]]
+[[Category:Mechanics]]

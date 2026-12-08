@@ -6,6 +6,7 @@
     {
       "id": "rogue-arcocanid",
       "name": "Rogue Arcocanid",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/NecramechMelee/NecramechMeleeAgent",
       "source": "https://wiki.warframe.com/w/Rogue_Arcocanid",
       "gameVersion": "44.1.4.1",
       "faction": "murmur",
@@ -31,6 +32,7 @@
     {
       "id": "rogue-culverin",
       "name": "Rogue Culverin",
+      "uniqueName": "/Lotus/Types/Enemies/ManInTheWall/NecramechRanged/NecramechRangedAgent",
       "source": "https://wiki.warframe.com/w/Rogue_Culverin",
       "gameVersion": "44.1.4.1",
       "faction": "murmur",
