@@ -3,8 +3,12 @@ import { z } from 'zod';
 import { breakableSchema, layerSchema } from './damageTypeRule';
 import { nonNegative, object, positiveInt, slugSchema } from './primitives';
 
-/** The colours of damage numbers, by crit tier. */
-export const COLOURS = ['white', 'yellow', 'orange', 'red'] as const;
+/**
+ * The colours of damage numbers, by crit tier: past red the game marks tiers 4 to 6 with one to three
+ * exclamation marks, and shows every tier above 6 as red!!! too (Pavel, BIBLE §7), so a fixture
+ * records red!!! only where its crit chance can't reach tier 7.
+ */
+export const COLOURS = ['white', 'yellow', 'orange', 'red', 'red!', 'red!!', 'red!!!'] as const;
 
 export const colourSchema = z.enum(COLOURS);
 

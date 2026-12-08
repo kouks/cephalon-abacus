@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { GoldenFixture, Observed } from '@abacus/data/schema/goldenFixture';
 
+import { moduleSchema } from '@abacus/data/schema/module';
+
 import { compare } from './compare';
 import { describeMismatch, isMatch } from './comparison';
 import { loadFixtures } from './loadFixtures';
@@ -52,6 +54,28 @@ describe('a mismatch', () => {
     expect(line).toBe(
       'orange hit: reported 64, computed nothing\nNo orange hit can happen at this crit chance',
     );
+  });
+
+  it('can be red! and beyond, tiers 4 to 6 (BIBLE §7)', () => {
+    const fixture = fixtureOf('T-1');
+    const { scenario } = must(fixture.cases[0], 'No case');
+    const crits = moduleSchema.parse({
+      id: 'crits',
+      name: 'Crits',
+      source: 'https://wiki.warframe.com/w/Critical_Hit',
+      gameVersion: '44.1.4.1',
+      kind: 'mod',
+      rank: { max: 0, perRank: 'linear' },
+      compat: { slots: ['primary'] },
+      effects: [{ bucket: 'crit.chanceFlat', op: 'ADD', value: 3.5 }],
+    });
+    const build = { ...scenario.build, modules: [{ moduleId: 'crits' }] };
+    const run = runOf({ ...fixture, modules: [crits] }, { ...scenario, build });
+    const seen = { hits: { red: 1, 'red!': 1, 'red!!': 1 } };
+    const [red, bang, bangs] = compare(seen, run, {}).map(({ computed }) => computed);
+    expect(red).toBeGreaterThan(0);
+    expect(bang).toBeGreaterThan(red ?? 0);
+    expect(bangs).toBeUndefined();
   });
 
   it('can be in the arsenal', () => {
