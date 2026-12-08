@@ -5,6 +5,7 @@ import type { DotRule } from '@/build/dotRules';
 import type { Applied, LayeredHit } from '@/resolve/applyHit';
 import { applyHit } from '@/resolve/applyHit';
 import type { Defence } from '@/resolve/defence';
+import { tickAttenuation } from '@/resolve/attenuation';
 import { gateFactors } from '@/resolve/factors/gateFactors';
 import { armorMet } from '@/resolve/strips';
 import type { Target } from '@/resolve/target';
@@ -45,7 +46,9 @@ export const tickOnLayers = (
     return targetSide(dot, { totals: built.totals, target, met });
   };
   const sides = { overguard: on('overguard'), shield: on('shield'), health: on('health') };
-  const damageOn = (layer: Layer) => f32Product(attacker) * product(sides[layer]);
+  const raw = (layer: Layer) => f32Product(attacker) * product(sides[layer]);
+  const capOn = (layer: Layer) => tickAttenuation(defence.attenuation, raw(layer));
+  const damageOn = (layer: Layer) => raw(layer) * product(capOn(layer));
   const hitOf = (layer: Layer) => new Map([[dot.dealsAs, damageOn(layer)]]);
   const layered: LayeredHit = {
     overguard: hitOf('overguard'),
@@ -67,7 +70,7 @@ export const tickOnLayers = (
   );
   return {
     layer,
-    factors: [...attacker, ...sides[layer], ...gate],
+    factors: [...attacker, ...sides[layer], ...capOn(layer), ...gate],
     damage: damageOn(layer) * product(gate),
     applied: applyHit(defence.left, layered, options),
   };

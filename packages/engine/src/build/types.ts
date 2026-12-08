@@ -44,7 +44,7 @@ export type Switched = Pick<Conditional, 'source' | 'trigger' | 'stacks' | 'maxS
 export type LeftOut =
   'beamRamp' | 'spoolUp' | 'mergedStacks' | 'detonationExtras' | 'statusMultiplier';
 
-/** What an enemy takes off damage that the metrics don't count: attenuation until ABA-50. */
+/** What an enemy takes off damage that the metrics don't count: attenuation per second, until ABA-138. */
 export type EnemyLeftOut = 'attenuation';
 
 /** Something about the build that doesn't work as written. The result is still usable. */

@@ -5,6 +5,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import { inflictedBy } from '@/build/inflicts';
 import type { Factor, HitTrace } from '@/trace/hitTrace';
 
+import { attenuated } from './attenuation';
 import type { Landing } from './chain';
 import { chainOf } from './chain';
 import type { TierChance } from './crit/critTiers';
@@ -109,12 +110,17 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
     reductionFactor(totals),
     ...gateFactors(composition.types.keys(), met, isWeakPoint),
   ];
-  const factors = [...chain, ...least, ...after];
+  const capped = attenuated(
+    built,
+    at.defence?.attenuation,
+    crit.tiers.map(({ tier, chance }) => {
+      const byType = reduced(tierTypes(types, tier, multiplier), after);
+      return { tier, chance, total: sum(byType.values()), perType: byType };
+    }),
+  );
+  const factors = [...chain, ...least, ...after, ...capped.factors];
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
-  const tiers = crit.tiers.map(({ tier, chance }) => {
-    const byType = reduced(tierTypes(types, tier, multiplier), after);
-    return { tier, chance, total: sum(byType.values()), perType: byType };
-  });
+  const { tiers } = capped;
   const roller = at.roller ?? EXPECTED_ROLLER;
   const procs = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
