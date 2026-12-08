@@ -8,6 +8,7 @@ import type { Applied } from './applyHit';
 import { applyHit } from './applyHit';
 import type { TierChance } from './crit/critTiers';
 import type { Defence } from './defence';
+import { partLeftOf } from './parts';
 import type { HitResult } from './resolveHit';
 import { resolveHit } from './resolveHit';
 
@@ -47,7 +48,7 @@ export const dealtOnLayers = (
         shield: tierOf('shield', index),
         health: tierOf('health', index),
       },
-      { isWeakPoint, isShownInOwnTerms, isGated, partLeft: defence.parts?.get(at.part.id) },
+      { isWeakPoint, isShownInOwnTerms, isGated, partLeft: partLeftOf(defence.parts, at.part.id) },
     ),
   }));
 };
