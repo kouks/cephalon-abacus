@@ -1,4 +1,5 @@
 import type { TierDealt } from '@/resolve/dealtOnLayers';
+import { isSameTier } from '@/resolve/crit/critTiers';
 import type { HitResult } from '@/resolve/resolveHit';
 
 type Drawn = { readonly hit: HitResult; readonly dealt: readonly TierDealt[] };
@@ -10,10 +11,10 @@ type Drawn = { readonly hit: HitResult; readonly dealt: readonly TierDealt[] };
  */
 export const asDrawn = ({ hit, dealt }: Drawn, picked: ReadonlyMap<TierDealt, number>): Drawn => {
   const [only, ...more] = [...picked.keys()];
-  const tier = hit.tiers.find((each) => each.tier === only?.tier);
+  const tier = only && hit.tiers.find((each) => isSameTier(each, only));
   if (only === undefined || more.length > 0 || tier === undefined) return { hit, dealt };
   const dots = hit.trace.dots
-    .filter((dot) => dot.tier === only.tier)
+    .filter((dot) => isSameTier({ ...dot, chance: 0 }, only))
     .map((dot) => ({ ...dot, chance: 1 }));
   const { perType, total } = tier;
   return {

@@ -12,6 +12,7 @@ export type FactorName =
   | 'faction'
   | `final.${string}`
   | 'crit'
+  | 'attrition'
   | 'bodyPart'
   | 'range'
   | 'falloff'
@@ -98,6 +99,8 @@ export type DotTrace = {
    */
   readonly count: number;
   readonly tier: number;
+  /** What else multiplies the hit's tier: Attrition's ×21 (absent: 1). */
+  readonly boost?: number;
   /** How likely the hit is to be of the tier. */
   readonly chance: number;
   readonly seed: number;

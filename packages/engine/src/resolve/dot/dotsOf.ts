@@ -3,7 +3,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { DotRule } from '@/build/dotRules';
-import { tierMultiplier } from '@/resolve/crit/critTiers';
+import { shareMultiplier } from '@/resolve/crit/critTiers';
 import type { HitCrit } from '@/resolve/crit/hitCrit';
 import type { Met } from '@/resolve/factors/layerFactors';
 import type { Target } from '@/resolve/target';
@@ -58,12 +58,14 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
     if (dot === undefined) return [];
     const times = tickTimes(dot, stats.statusDuration.value, assumptions);
     return stacksOf(dot, count, assumptions).flatMap(({ procs: many, share }) =>
-      crit.tiers.map(({ tier, chance }): DotTrace => {
-        const tierSeed = seed * tierMultiplier(tier, crit.multiplier.value) * many;
+      crit.tiers.map((entry): DotTrace => {
+        const { tier, chance, boost } = entry;
+        const tierSeed = seed * shareMultiplier(entry, crit.multiplier.value) * many;
         return {
           status,
           count: share,
           tier,
+          ...(boost === undefined ? {} : { boost }),
           chance,
           seed: tierSeed,
           times,

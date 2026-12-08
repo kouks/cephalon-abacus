@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import type { TierChance, TierRaise } from './critTiers';
-import { critTiers, expectedCrit, tierMultiplier } from './critTiers';
+import { critTiers, expectedCrit, isSameTier, tierMultiplier } from './critTiers';
 
 const VIGILANTE: TierRaise = { chance: 0.3, from: 1 };
 const PROMOTION: TierRaise = { chance: 1, from: 0 };
@@ -108,5 +108,33 @@ describe('the expected multiplier', () => {
         expect(raised).toBeGreaterThanOrEqual(expectedCrit(critTiers(chance), value) - 1e-9);
       }),
     );
+  });
+});
+
+describe('boosts (Attrition, ABA-152)', () => {
+  const ATTRITION = { tier: 0, chance: 0.5, times: 21 };
+
+  it('split white hits into a plain half and a ×21 half, and leave crits alone', () => {
+    expect(critTiers(0.2, [], [ATTRITION])).toEqual([
+      { tier: 0, chance: 0.4 },
+      { tier: 0, chance: 0.4, boost: 21 },
+      { tier: 1, chance: 0.2 },
+    ]);
+    expect(critTiers(1.5, [], [ATTRITION])).toEqual(critTiers(1.5));
+  });
+
+  it('come after raises, so a promoted hit is never boosted', () => {
+    expect(critTiers(0, [PROMOTION], [ATTRITION])).toEqual([{ tier: 1, chance: 1 }]);
+  });
+
+  it('multiply the mean by the white share of the boost', () => {
+    const tiers = critTiers(0.2, [], [ATTRITION]);
+    expect(expectedCrit(tiers, 2)).toBeCloseTo(0.4 + 0.4 * 21 + 0.2 * 2, 12);
+    expect(sumOf(tiers)).toBeCloseTo(1, 12);
+  });
+
+  it('tell a boosted share from a plain one of the same tier', () => {
+    expect(isSameTier({ tier: 0, chance: 1 }, { tier: 0, chance: 0.5 })).toBe(true);
+    expect(isSameTier({ tier: 0, chance: 1 }, { tier: 0, chance: 1, boost: 21 })).toBe(false);
   });
 });

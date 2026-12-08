@@ -20,6 +20,7 @@ type Side = {
   readonly attack: AttackMetrics;
   readonly tolerance: Tolerance;
   readonly hitsOf?: string | undefined;
+  readonly boosted?: boolean;
 };
 
 /** The observed keys of a list, each with its value. */
@@ -43,12 +44,15 @@ const hitOf = ({ shots, attackId }: AttackMetrics, hitsOf = attackId) => {
 const compareHit = (
   colour: Colour,
   observed: number,
-  { attack, tolerance, hitsOf }: Side,
+  { attack, tolerance, hitsOf, boosted }: Side,
 ): Comparison => {
   const hit = hitOf(attack, hitsOf);
-  const tier = hit.tiers.find((entry) => entry.tier === COLOURS.indexOf(colour));
+  const tier = hit.tiers.find(
+    (entry) =>
+      entry.tier === COLOURS.indexOf(colour) && (entry.boost !== undefined) === (boosted ?? false),
+  );
   const comparison = {
-    what: `${colour} hit`,
+    what: `${colour} hit${boosted ? ', boosted' : ''}`,
     observed,
     computed: tier?.total,
     tolerance: tolerance.hits ?? 0,
@@ -112,7 +116,7 @@ export const compare = (
   tolerance: Tolerance,
 ): readonly Comparison[] => {
   const attack = attackOf(observed, run.result);
-  const side = { attack, tolerance, hitsOf: observed.hitsOf };
+  const side = { attack, tolerance, hitsOf: observed.hitsOf, boosted: observed.boosted === true };
   return [
     ...observedIn(COLOURS, observed.hits).map(([colour, value]) => compareHit(colour, value, side)),
     ...compareArsenal(observed, side),
