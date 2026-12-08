@@ -7,9 +7,13 @@
     {
       "on": "2026-12-08",
       "words": "Ortholyst Body - 96. Ortholyst Head - 151. Summulyst Body - 63. Summulyst Head - 189. Unmodded Aklex Prime, all white numbers."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Shooting Summulyst on health (depleting shields) goes like this: on health it's 79/238. They don't seem to have the adaptation that the Ortholysts have; even a 2nd or 3rd shot still gives the same number."
     }
   ],
-  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/173. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body and head of a fresh level 10 Ortholyst and Summulyst, Steel Path off, white hits. The Ortholyst's body shows 96: 113.3 through its 125 armor, less the innate 15% damage reduction the Enemy Body Parts table gives it, which the library now has. Its head reads 151, and the Summulyst's body and head 63 and 189, exactly 3 to 1, so both heads are 3x as the table says, not the 1x of the wiki's enemy data. Those three wait for the conditions to be stated back, so they aren't cases yet: a 3x Ortholyst head hit is capped at 25% of its 600 health, 150, not 151, and the Summulyst's numbers are 150 less its innate 30% and its 200 armor's 40%, as if they landed on health, where the wiki gives it 5,000 shields that armor doesn't reduce.",
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/173. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body and head of a fresh level 10 Ortholyst and Summulyst, Steel Path off, white hits. The Ortholyst's body shows 96: 113.3 through its 125 armor, less the innate 15% damage reduction the Enemy Body Parts table gives it. The Summulyst's first hits, 63 and 189, landed on its shields; once those were gone, its health showed 79 and 238, which its 200 armor and innate 30% give, and the cases replay them. Both pairs are 3 to 1, so its head is 3x, as the table says, not the 1x of the wiki's enemy data. Its health doesn't adapt over a few hits, as the wiki's gates say: it adapts once it has lost 750 of its 3,000. Two readings wait for their conditions to be stated back, so they aren't cases yet: the Ortholyst's head at 151, where 25% of its 600 health caps a hit at 150, and the Summulyst's shields at 63 and 189, where the wiki gives no reduction on shields but its innate 30%, which would show 105 and 315.",
   "tolerance": {
     "hits": 0.5
   },
@@ -43,6 +47,76 @@
       "observed": {
         "hits": {
           "white": 96
+        }
+      }
+    },
+    {
+      "name": "Summulyst, body, on health",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "summulyst",
+          "level": 10,
+          "steelPath": false,
+          "modifiers": [],
+          "left": {
+            "shield": 0
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 79
+        }
+      }
+    },
+    {
+      "name": "Summulyst, head, on health",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "summulyst",
+          "level": 10,
+          "steelPath": false,
+          "modifiers": [],
+          "left": {
+            "shield": 0
+          }
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 238
         }
       }
     }
