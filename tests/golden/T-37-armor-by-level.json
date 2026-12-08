@@ -10,56 +10,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum with AI paused, Steel Path off, one enemy at a time, at its body from about 5 m, with an unmodded Arca Plasmor (600 Radiation, to which Grineer are neutral), and no numbers were predicted to Pavel. Plain Lancers, Butchers and Heavy Gunners. A straight line, 1 − 0.9 × armor ÷ 2700, would show 544 on the level 30 Lancer, and 300 ÷ (300 + armor) 310. Arca Plasmor is in the fixture for the reason in T-27.",
-  "weapons": [
-    {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 0.5
   },

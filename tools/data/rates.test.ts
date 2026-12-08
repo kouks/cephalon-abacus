@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Weapon } from '#data/schema/weapon.ts';
 
-import { realAttack, realLibrary as library } from './realAttack.ts';
+import { realAttack, seedWeapons } from './realAttack.ts';
 
 type Modules = NonNullable<Parameters<typeof realAttack>[2]>['modules'];
 
@@ -22,8 +22,29 @@ const describeRates = ({ id, name, attacks }: Weapon) =>
 
 describe('the seed weapons', () => {
   it('have an effective fire rate each', () => {
-    expect([...library.weapons.values()].flatMap(describeRates)).toMatchInlineSnapshot(`
+    expect(seedWeapons.flatMap(describeRates)).toMatchInlineSnapshot(`
       [
+        "Braton, Normal Attack: 8.75/s, 45 shots, shooting 72%",
+        "Soma Prime, Fully Spooled: 15/s, 200 shots, shooting 81.63%",
+        "Tigris Prime, Normal Attack: 2/s, 2 shots, shooting 35.71%",
+        "Hek, Normal Attack: 2.17/s, 4 shots, shooting 48%",
+        "Felarx, Normal Attack: 3/s, 6 shots, shooting 35.09%",
+        "Phenmor, Normal Attack: 3/s, 30 shots, shooting 78.13%",
+        "Torid, Grenade Impact: 1.5/s, 5 shots, shooting 66.23%",
+        "Vectis, Normal Attack: 1.5/s, 1 shots, shooting 66.67%",
+        "Vectis Prime, Normal Attack: 2.67/s, 2 shots, shooting 61.22%",
+        "Paris, Uncharged Shot: 1/s, 1 shots, shooting 60.61%",
+        "Paris, Charged Shot: 0.87/s, 1 shots, shooting 100%",
+        "Burston, Normal Attack: 9.32/s, 45 shots, shooting 70.72%",
+        "Amprex, Normal Attack: 12/s, 200 shots, shooting 86.51%",
+        "Penta, Grenade Impact: 1/s, 5 shots, shooting 66.67%",
+        "Penta, Grenade Detonation: 1/s, Infinity shots, shooting 100%",
+        "Nagantaka Prime, Semi-Auto: 2.5/s, 11 shots, shooting 65.67%",
+        "Kohm, Fully Spooled: 3.67/s, 61.25 shots, shooting 89.3%",
+        "Kuva Kohm, Fully Spooled: 4.17/s, 52.25 shots, shooting 86.24%",
+        "Lex, Normal Attack: 1.08/s, 6 shots, shooting 70.21%",
+        "Kuva Nukor, Normal Attack: 10/s, 154 shots, shooting 88.51%",
+        "Laetum, Normal Attack: 2.5/s, 12 shots, shooting 70.59%",
         "Gram Prime, Normal Attack: 0.8/s, Infinity shots, shooting 100%",
         "Gram Prime, Heavy Attack: 0.43/s, Infinity shots, shooting 100%",
         "Gram Prime, Slide Attack: 0.8/s, Infinity shots, shooting 100%",
@@ -66,27 +87,6 @@ describe('the seed weapons', () => {
         "Exalted Umbra Blade, Slide Energy Wave: 0.83/s, Infinity shots, shooting 100%",
         "Exalted Umbra Blade, Slam Attack: 0.83/s, Infinity shots, shooting 100%",
         "Exalted Umbra Blade, Heavy Slam Attack: 0.83/s, Infinity shots, shooting 100%",
-        "Braton, Normal Attack: 8.75/s, 45 shots, shooting 72%",
-        "Soma Prime, Fully Spooled: 15/s, 200 shots, shooting 81.63%",
-        "Tigris Prime, Normal Attack: 2/s, 2 shots, shooting 35.71%",
-        "Hek, Normal Attack: 2.17/s, 4 shots, shooting 48%",
-        "Felarx, Normal Attack: 3/s, 6 shots, shooting 35.09%",
-        "Phenmor, Normal Attack: 3/s, 30 shots, shooting 78.13%",
-        "Torid, Grenade Impact: 1.5/s, 5 shots, shooting 66.23%",
-        "Vectis, Normal Attack: 1.5/s, 1 shots, shooting 66.67%",
-        "Vectis Prime, Normal Attack: 2.67/s, 2 shots, shooting 61.22%",
-        "Paris, Uncharged Shot: 1/s, 1 shots, shooting 60.61%",
-        "Paris, Charged Shot: 0.87/s, 1 shots, shooting 100%",
-        "Burston, Normal Attack: 9.32/s, 45 shots, shooting 70.72%",
-        "Amprex, Normal Attack: 12/s, 200 shots, shooting 86.51%",
-        "Penta, Grenade Impact: 1/s, 5 shots, shooting 66.67%",
-        "Penta, Grenade Detonation: 1/s, Infinity shots, shooting 100%",
-        "Nagantaka Prime, Semi-Auto: 2.5/s, 11 shots, shooting 65.67%",
-        "Kohm, Fully Spooled: 3.67/s, 61.25 shots, shooting 89.3%",
-        "Kuva Kohm, Fully Spooled: 4.17/s, 52.25 shots, shooting 86.24%",
-        "Lex, Normal Attack: 1.08/s, 6 shots, shooting 70.21%",
-        "Kuva Nukor, Normal Attack: 10/s, 154 shots, shooting 88.51%",
-        "Laetum, Normal Attack: 2.5/s, 12 shots, shooting 70.59%",
       ]
     `);
   });

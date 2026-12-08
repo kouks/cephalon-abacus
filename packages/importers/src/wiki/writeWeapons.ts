@@ -1,0 +1,54 @@
+/**
+ * `pnpm data:weapons --game-version <v>`: writes `library/weapons/` from the wiki's modules in
+ * `packages/importers/wiki/` and the overrides (ABA-158). Only this writes those files.
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { format, resolveConfig } from 'prettier';
+
+import { WIKI_MODULES } from './modules';
+import { overridesFileSchema } from './overrides';
+import { weaponFiles } from './weaponFiles';
+
+const root = path.resolve(import.meta.dirname, '../../../..');
+const read = (file: string) => readFile(path.join(root, file), 'utf8');
+
+const { values } = parseArgs({
+  options: { 'game-version': { type: 'string' } },
+  allowPositionals: true,
+});
+const gameVersion = values['game-version'];
+if (gameVersion === undefined) throw new Error('Say which game version: --game-version 44.1.4.1');
+
+const overridesIn = async (file: string) =>
+  overridesFileSchema.parse(JSON.parse(await read(`packages/importers/overrides/${file}`)))
+    .overrides;
+
+const damageTypes = JSON.parse(await read('packages/data/library/damageTypes.json')) as {
+  readonly items: readonly { readonly id: string; readonly proc?: string }[];
+};
+const procs = new Map(
+  damageTypes.items.flatMap(({ id, proc }) => (proc === undefined ? [] : [[id, proc] as const])),
+);
+
+const modules = Object.fromEntries(
+  await Promise.all(
+    WIKI_MODULES.map(async (name) => [name, await read(`packages/importers/wiki/${name}.lua`)]),
+  ),
+) as Record<(typeof WIKI_MODULES)[number], string>;
+
+const files = weaponFiles({
+  modules,
+  overrides: { guns: await overridesIn('weapons.json'), melee: await overridesIn('melee.json') },
+  procs,
+  gameVersion,
+});
+
+for (const name of WIKI_MODULES) {
+  const target = path.join(root, `packages/data/library/weapons/${name}.json`);
+  const options = { ...(await resolveConfig(target)), filepath: target };
+  await writeFile(target, await format(JSON.stringify(files[name]), options));
+  console.log(`Wrote ${String(files[name].items.length)} weapons to weapons/${name}.json`);
+}

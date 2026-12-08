@@ -6,10 +6,16 @@ import { scenario } from '#data/testing/fixtures.ts';
 import type { Assumptions } from '#engine/assumptions.ts';
 import { buildAttack } from '#engine/build/buildAttack.ts';
 import { makeLoadout } from '#engine/build/loadout.ts';
+import { SEED_WEAPONS } from '#importers/wiki/weaponFiles.ts';
 
 import { loadRealLibrary } from './loadRealLibrary.ts';
 
 export const realLibrary = loadRealLibrary();
+
+/** The library's weapons before it was written from the wiki, in their order: what snapshots cover. */
+export const seedWeapons = SEED_WEAPONS.map((id) =>
+  must(realLibrary.weapons.get(id), `No seed weapon "${id}"`),
+);
 
 type With = {
   /** At max rank, unless an instance says otherwise. */

@@ -5,10 +5,7 @@ import type { Attack } from '#data/schema/attack.ts';
 import { attackTriggerSchema } from '#data/schema/attack.ts';
 import type { Weapon } from '#data/schema/weapon.ts';
 
-import { loadRealLibrary } from './loadRealLibrary.ts';
-
-const library = loadRealLibrary();
-const weapons = [...library.weapons.values()];
+import { realLibrary as library, seedWeapons as weapons } from './realAttack.ts';
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
@@ -76,6 +73,27 @@ describe('the seed weapons', () => {
   it('have the unmodded stats of the wiki', () => {
     expect(weapons.flatMap(rowsOf)).toMatchInlineSnapshot(`
       [
+        "Braton, Normal Attack: auto | 24 (impact 7.92, puncture 7.92, slash 8.16) | crit 12% 1.6x | status 6% | 8.75/s | 45 / 540, 2 s",
+        "Soma Prime, Fully Spooled: autoSpool | 12 (impact 1.2, puncture 4.8, slash 6) | crit 30% 3x | status 10% | 15/s | 200 / 800, 3 s",
+        "Tigris Prime, Normal Attack: duplex | 195 (impact 19.5, puncture 19.5, slash 156) x8 | crit 10% 2x | status 11.25% | 2/s | 2 / 120, 1.8 s",
+        "Hek, Normal Attack: semi | 75 (impact 11.25, puncture 48.75, slash 15) x7 | crit 10% 2x | status 10.71% | 2.17/s | 4 / 120, 2 s",
+        "Felarx, Normal Attack: auto | 190 (impact 38, puncture 68.4, slash 83.6) x4 | crit 20% 2x | status 5.5% | 3/s | -",
+        "Phenmor, Normal Attack: semi | 140 (puncture 42, slash 98) | crit 20% 2x | status 20% | 3/s | 30 / 540, 2.8 s",
+        "Torid, Grenade Impact: semi | 100 (toxin 100) | crit 15% 2x | status 23% | 1.5/s | 5 / 60, 1.7 s",
+        "Vectis, Normal Attack: semi | 225 (impact 90, puncture 78.75, slash 56.25) | crit 25% 2x | status 30% | 1.5/s | 1 / 72, 1 s",
+        "Vectis Prime, Normal Attack: semi | 350 (impact 140, puncture 157.5, slash 52.5) | crit 30% 2x | status 30% | 2.67/s | 2 / 72, 0.85 s",
+        "Paris, Uncharged Shot: semi | 160 (impact 8, puncture 120, slash 32) | crit 30% 2x | status 10% | 1/s | 1 / 72, 0.65 s",
+        "Paris, Charged Shot: charge | 320 (impact 16, puncture 256, slash 48) | crit 30% 2x | status 10% | 1/s | 1 / 72, 0.65 s",
+        "Burston, Normal Attack: burst | 30 (impact 10, puncture 10, slash 10) | crit 6% 1.6x | status 18% | 5/s | 45 / 540, 2 s",
+        "Amprex, Normal Attack: held | 22 (electricity 22) | crit 32% 2.2x | status 22% | 12/s | 100 / 700, 2.6 s",
+        "Penta, Grenade Impact: active | 75 (impact 75) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
+        "Penta, Grenade Detonation: active | 350 (blast 350) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
+        "Nagantaka Prime, Semi-Auto: semi | 173 (impact 1.73, puncture 15.57, slash 155.7) | crit 25% 2.3x | status 39% | 2.5/s | 11 / 540, 2.3 s",
+        "Kohm, Fully Spooled: autoSpool | 30 (impact 6, puncture 6, slash 18) x12 | crit 11% 2.3x | status 6.25% | 3.67/s | 245 / 960, 2 s",
+        "Kuva Kohm, Fully Spooled: autoSpool | 20 (impact 4, puncture 4, slash 12) x12 | crit 19% 2.3x | status 7.5% | 4.17/s | 209 / 836, 2 s",
+        "Lex, Normal Attack: semi | 130 (impact 13, puncture 104, slash 13) | crit 20% 2x | status 10% | 1.08/s | 6 / 210, 2.35 s",
+        "Kuva Nukor, Normal Attack: held | 21 (radiation 21) | crit 7% 5x | status 50% | 10/s | 77 / 210, 2 s",
+        "Laetum, Normal Attack: semi | 160 (impact 64, slash 96) | crit 22% 2.2x | status 22% | 2.5/s | 12 / 210, 2 s",
         "Gram Prime, Normal Attack: semi | 300 (impact 60, puncture 15, slash 225) | crit 32% 2.6x | status 32% | 0.8/s | -",
         "Gram Prime, Heavy Attack: charge | 1800 (impact 360, puncture 90, slash 1350) | crit 32% 2.6x | status 32% | 0.8/s | -",
         "Gram Prime, Slide Attack: semi | 600 (impact 120, puncture 30, slash 450) | crit 32% 2.6x | status 32% | 0.8/s | -",
@@ -118,27 +136,6 @@ describe('the seed weapons', () => {
         "Exalted Umbra Blade, Slide Energy Wave: semi | 536 (impact 80.4, puncture 80.4, slash 375.2) | crit 15% 2x | status 15% | 0.83/s | -",
         "Exalted Umbra Blade, Slam Attack: semi | 500 (impact 500) | crit 15% 2x | status 10% | 0.83/s | -",
         "Exalted Umbra Blade, Heavy Slam Attack: semi | 750 (blast 750) | crit 15% 2x | status 10% | 0.83/s | -",
-        "Braton, Normal Attack: auto | 24 (impact 7.92, puncture 7.92, slash 8.16) | crit 12% 1.6x | status 6% | 8.75/s | 45 / 540, 2 s",
-        "Soma Prime, Fully Spooled: autoSpool | 12 (impact 1.2, puncture 4.8, slash 6) | crit 30% 3x | status 10% | 15/s | 200 / 800, 3 s",
-        "Tigris Prime, Normal Attack: duplex | 195 (impact 19.5, puncture 19.5, slash 156) x8 | crit 10% 2x | status 11.25% | 2/s | 2 / 120, 1.8 s",
-        "Hek, Normal Attack: semi | 75 (impact 11.25, puncture 48.75, slash 15) x7 | crit 10% 2x | status 10.71% | 2.17/s | 4 / 120, 2 s",
-        "Felarx, Normal Attack: auto | 190 (impact 38, puncture 68.4, slash 83.6) x4 | crit 20% 2x | status 5.5% | 3/s | -",
-        "Phenmor, Normal Attack: semi | 140 (puncture 42, slash 98) | crit 20% 2x | status 20% | 3/s | 30 / 540, 2.8 s",
-        "Torid, Grenade Impact: semi | 100 (toxin 100) | crit 15% 2x | status 23% | 1.5/s | 5 / 60, 1.7 s",
-        "Vectis, Normal Attack: semi | 225 (impact 90, puncture 78.75, slash 56.25) | crit 25% 2x | status 30% | 1.5/s | 1 / 72, 1 s",
-        "Vectis Prime, Normal Attack: semi | 350 (impact 140, puncture 157.5, slash 52.5) | crit 30% 2x | status 30% | 2.67/s | 2 / 72, 0.85 s",
-        "Paris, Uncharged Shot: semi | 160 (impact 8, puncture 120, slash 32) | crit 30% 2x | status 10% | 1/s | 1 / 72, 0.65 s",
-        "Paris, Charged Shot: charge | 320 (impact 16, puncture 256, slash 48) | crit 30% 2x | status 10% | 1/s | 1 / 72, 0.65 s",
-        "Burston, Normal Attack: burst | 30 (impact 10, puncture 10, slash 10) | crit 6% 1.6x | status 18% | 5/s | 45 / 540, 2 s",
-        "Amprex, Normal Attack: held | 22 (electricity 22) | crit 32% 2.2x | status 22% | 12/s | 100 / 700, 2.6 s",
-        "Penta, Grenade Impact: active | 75 (impact 75) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
-        "Penta, Grenade Detonation: active | 350 (blast 350) | crit 10% 2x | status 10% | 1/s | 5 / 20, 2.5 s",
-        "Nagantaka Prime, Semi-Auto: semi | 173 (impact 1.73, puncture 15.57, slash 155.7) | crit 25% 2.3x | status 39% | 2.5/s | 11 / 540, 2.3 s",
-        "Kohm, Fully Spooled: autoSpool | 30 (impact 6, puncture 6, slash 18) x12 | crit 11% 2.3x | status 6.25% | 3.67/s | 245 / 960, 2 s",
-        "Kuva Kohm, Fully Spooled: autoSpool | 20 (impact 4, puncture 4, slash 12) x12 | crit 19% 2.3x | status 7.5% | 4.17/s | 209 / 836, 2 s",
-        "Lex, Normal Attack: semi | 130 (impact 13, puncture 104, slash 13) | crit 20% 2x | status 10% | 1.08/s | 6 / 210, 2.35 s",
-        "Kuva Nukor, Normal Attack: held | 21 (radiation 21) | crit 7% 5x | status 50% | 10/s | 77 / 210, 2 s",
-        "Laetum, Normal Attack: semi | 160 (impact 64, slash 96) | crit 22% 2.2x | status 22% | 2.5/s | 12 / 210, 2 s",
       ]
     `);
   });
@@ -146,6 +143,27 @@ describe('the seed weapons', () => {
   it('have the timing and geometry of the wiki', () => {
     expect(weapons.flatMap(restOf)).toMatchInlineSnapshot(`
       [
+        "Braton, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
+        "Soma Prime, Fully Spooled: hitscan {ammoCost:1,spool:{shotsToMax:4,startRate:0.25,perShot:0.3},range:300,flags:[canHeadshot,canCrit]}",
+        "Tigris Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.5128},range:300,flags:[canHeadshot,canCrit]}",
+        "Hek, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.2},range:300,flags:[canHeadshot,canCrit]}",
+        "Felarx, Normal Attack: projectile {ammoCost:1,falloff:{start:14,end:28,minPct:0.0053},range:300,projectileSpeed:100,flags:[canHeadshot,canCrit]}",
+        "Phenmor, Normal Attack: projectile {ammoCost:1,projectileSpeed:120,flags:[canHeadshot,canCrit]}",
+        "Torid, Grenade Impact: projectile {ammoCost:1,projectileSpeed:40,flags:[canHeadshot,canCrit]}",
+        "Vectis, Normal Attack: hitscan {ammoCost:1,falloff:{start:400,end:600,minPct:0.5},punchThrough:1,range:1000,flags:[canHeadshot,canCrit]}",
+        "Vectis Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:400,end:600,minPct:0.5},punchThrough:1,range:1000,flags:[canHeadshot,canCrit]}",
+        "Paris, Uncharged Shot: projectile {ammoCost:1,projectileSpeed:70,flags:[canHeadshot,canCrit]}",
+        "Paris, Charged Shot: projectile {ammoCost:1,chargeTime:0.5,afterCharge:reload,punchThrough:2,projectileSpeed:85,gunCOMode:{partial:0.5},flags:[canHeadshot,canCrit]}",
+        "Burston, Normal Attack: hitscan {ammoCost:1,burstCount:3,burstDelay:0.061,range:300,flags:[canHeadshot,canCrit]}",
+        "Amprex, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:3,range:10}},range:18,flags:[canHeadshot,canCrit,mergeMultishotHits]}",
+        "Penta, Grenade Impact: projectile {ammoCost:1,projectileSpeed:20,linkedAttacks:[grenade-detonation],flags:[canHeadshot,canCrit]}",
+        "Penta, Grenade Detonation: aoe {ammoCost:0,aoe:{radius:4,centerPct:1,edgePct:0.5},flags:[canCrit,isAoE]}",
+        "Nagantaka Prime, Semi-Auto: projectile {ammoCost:1,projectileSpeed:100,forcedProcs:[{status:knockback,count:1}],flags:[canHeadshot,canCrit]}",
+        "Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:15,end:25,minPct:0.53333},punchThrough:1.5,range:300,flags:[canHeadshot,canCrit]}",
+        "Kuva Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:13,end:26,minPct:0.1},punchThrough:1.5,range:300,flags:[canHeadshot,canCrit]}",
+        "Lex, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
+        "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,forcedProcs:[{status:microwave,count:1}],flags:[canHeadshot,canCrit,mergeMultishotHits]}",
+        "Laetum, Normal Attack: projectile {ammoCost:1,projectileSpeed:100,flags:[canHeadshot,canCrit]}",
         "Gram Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Gram Prime, Heavy Attack: hitscan {ammoCost:0,chargeTime:1.1,afterCharge:fireDelay,forcedProcs:[{status:lifted,count:1}],flags:[canHeadshot,canCrit,heavy]}",
         "Gram Prime, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
@@ -188,27 +206,6 @@ describe('the seed weapons', () => {
         "Exalted Umbra Blade, Slide Energy Wave: projectile {ammoCost:0,falloff:{start:0,end:75,minPct:0},range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
         "Exalted Umbra Blade, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,curve:linear},comboPoints:2,forcedProcs:[{status:ragdoll,count:1}],flags:[isAoE,canCrit]}",
         "Exalted Umbra Blade, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,curve:linear},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy]}",
-        "Braton, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
-        "Soma Prime, Fully Spooled: hitscan {ammoCost:1,spool:{shotsToMax:4,startRate:0.25,perShot:0.3},range:300,flags:[canHeadshot,canCrit]}",
-        "Tigris Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.5128},range:300,flags:[canHeadshot,canCrit]}",
-        "Hek, Normal Attack: hitscan {ammoCost:1,falloff:{start:10,end:20,minPct:0.2},range:300,flags:[canHeadshot,canCrit]}",
-        "Felarx, Normal Attack: projectile {ammoCost:1,falloff:{start:14,end:28,minPct:0.0053},range:300,projectileSpeed:100,flags:[canHeadshot,canCrit]}",
-        "Phenmor, Normal Attack: projectile {ammoCost:1,projectileSpeed:120,flags:[canHeadshot,canCrit]}",
-        "Torid, Grenade Impact: projectile {ammoCost:1,projectileSpeed:40,flags:[canHeadshot,canCrit]}",
-        "Vectis, Normal Attack: hitscan {ammoCost:1,falloff:{start:400,end:600,minPct:0.5},punchThrough:1,range:1000,flags:[canHeadshot,canCrit]}",
-        "Vectis Prime, Normal Attack: hitscan {ammoCost:1,falloff:{start:400,end:600,minPct:0.5},punchThrough:1,range:1000,flags:[canHeadshot,canCrit]}",
-        "Paris, Uncharged Shot: projectile {ammoCost:1,projectileSpeed:70,flags:[canHeadshot,canCrit]}",
-        "Paris, Charged Shot: projectile {ammoCost:1,chargeTime:0.5,afterCharge:reload,punchThrough:2,projectileSpeed:85,gunCOMode:{partial:0.5},flags:[canHeadshot,canCrit]}",
-        "Burston, Normal Attack: hitscan {ammoCost:1,burstCount:3,burstDelay:0.061,range:300,flags:[canHeadshot,canCrit]}",
-        "Amprex, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:3,range:10}},range:18,flags:[canHeadshot,canCrit,mergeMultishotHits]}",
-        "Penta, Grenade Impact: projectile {ammoCost:1,projectileSpeed:20,linkedAttacks:[grenade-detonation],flags:[canHeadshot,canCrit]}",
-        "Penta, Grenade Detonation: aoe {ammoCost:0,aoe:{radius:4,centerPct:1,edgePct:0.5},flags:[canCrit,isAoE]}",
-        "Nagantaka Prime, Semi-Auto: projectile {ammoCost:1,projectileSpeed:100,forcedProcs:[{status:knockback,count:1}],flags:[canHeadshot,canCrit]}",
-        "Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:15,end:25,minPct:0.53333},punchThrough:1.5,range:300,flags:[canHeadshot,canCrit]}",
-        "Kuva Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:13,end:26,minPct:0.1},punchThrough:1.5,range:300,flags:[canHeadshot,canCrit]}",
-        "Lex, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
-        "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,forcedProcs:[{status:microwave,count:1}],flags:[canHeadshot,canCrit,mergeMultishotHits]}",
-        "Laetum, Normal Attack: projectile {ammoCost:1,projectileSpeed:100,flags:[canHeadshot,canCrit]}",
       ]
     `);
   });
@@ -216,13 +213,6 @@ describe('the seed weapons', () => {
   it('carry what applies to the whole weapon', () => {
     expect(weapons.map(describeWhole)).toMatchInlineSnapshot(`
       [
-        "gram-prime | melee | heavy-blade | HEAVY_BLADE_STANCE | ",
-        "nikana-prime | melee | nikana | NIKANAS_STANCE | ",
-        "orthos-prime | melee | polearm | POLEARMS_STANCE | ",
-        "heat-dagger | melee | dagger | DAGGERS_STANCE | ",
-        "innodem | melee | dagger | DAGGERS_STANCE | ",
-        "glaive-prime | melee | glaive | GLAIVES_STANCE | ",
-        "exalted-umbra-blade | melee | exalted-weapon | POWER_WEAPON | ",
         "braton | primary | rifle | ASSAULT_AMMO | ",
         "soma-prime | primary | rifle | ASSAULT_AMMO | ",
         "tigris-prime | primary | shotgun | SINGLESHOT | ",
@@ -242,6 +232,13 @@ describe('the seed weapons', () => {
         "lex | secondary | pistol |  | ",
         "kuva-nukor | secondary | pistol | BEAM | ",
         "laetum | secondary | pistol | PROJECTILE,AOE | ",
+        "gram-prime | melee | heavy-blade | HEAVY_BLADE_STANCE | ",
+        "nikana-prime | melee | nikana | NIKANAS_STANCE | ",
+        "orthos-prime | melee | polearm | POLEARMS_STANCE | ",
+        "heat-dagger | melee | dagger | DAGGERS_STANCE | ",
+        "innodem | melee | dagger | DAGGERS_STANCE | ",
+        "glaive-prime | melee | glaive | GLAIVES_STANCE | ",
+        "exalted-umbra-blade | melee | exalted-weapon | POWER_WEAPON | ",
       ]
     `);
   });

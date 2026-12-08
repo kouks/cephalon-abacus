@@ -5,7 +5,7 @@ import { scenario } from '#data/testing/fixtures.ts';
 import { simulate } from '#engine/api.ts';
 import { firingModes } from '#engine/metrics/firingModes.ts';
 
-import { realLibrary as library } from './realAttack.ts';
+import { realLibrary as library, seedWeapons } from './realAttack.ts';
 
 const LANCER = { id: 'lancer', level: 30, steelPath: false, modifiers: [] };
 
@@ -16,7 +16,7 @@ const fightWith = (weaponId: string, attackId: string) => {
   return simulate(scenarioSchema.parse(fight), library);
 };
 
-const modes = [...library.weapons.values()].flatMap((weapon) =>
+const modes = seedWeapons.flatMap((weapon) =>
   firingModes(weapon).map((attack) => ({ name: `${weapon.name}, ${attack.name}`, weapon, attack })),
 );
 
@@ -29,6 +29,26 @@ describe('every seed weapon, in a fight over time', () => {
     });
     expect(lines).toMatchInlineSnapshot(`
       [
+        "Braton, Normal Attack: 11.714 s, 1933 direct, 65 DoT",
+        "Soma Prime, Fully Spooled: 7.666 s, 1878 direct, 142 DoT",
+        "Tigris Prime, Normal Attack: 0.500 s, 2559 direct, 0 DoT",
+        "Hek, Normal Attack: 3.846 s, 2329 direct, 43 DoT",
+        "Felarx, Normal Attack: 0.667 s, 2134 direct, 0 DoT",
+        "Phenmor, Normal Attack: 4.667 s, 1821 direct, 213 DoT",
+        "Torid, Grenade Impact: 15.100 s, 1306 direct, 729 DoT",
+        "Vectis, Normal Attack: 7.000 s, 1949 direct, 157 DoT",
+        "Vectis Prime, Normal Attack: 2.825 s, 2361 direct, 45 DoT",
+        "Paris, Uncharged Shot: 19.800 s, 2004 direct, 86 DoT",
+        "Paris, Charged Shot: 7.400 s, 2216 direct, 47 DoT",
+        "Burston, Normal Attack: 8.823 s, 1821 direct, 177 DoT",
+        "Amprex, Normal Attack: 6.083 s, 1538 direct, 570 DoT",
+        "Penta, Grenade Impact: 7.500 s, 2166 direct, 41 DoT",
+        "Nagantaka Prime, Semi-Auto: 4.000 s, 1805 direct, 458 DoT",
+        "Kohm, Fully Spooled: 3.656 s, 2145 direct, 76 DoT",
+        "Kuva Kohm, Fully Spooled: 3.697 s, 2073 direct, 82 DoT",
+        "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",
+        "Kuva Nukor, Normal Attack: 6.800 s, 2031 direct, 0 DoT",
+        "Laetum, Normal Attack: 4.000 s, 1901 direct, 149 DoT",
         "Gram Prime, Normal Attack: 5.000 s, 1765 direct, 382 DoT",
         "Gram Prime, Heavy Attack: 3.450 s, 4229 direct, 458 DoT",
         "Gram Prime, Slide Attack: 2.500 s, 2116 direct, 229 DoT",
@@ -65,26 +85,6 @@ describe('every seed weapon, in a fight over time', () => {
         "Exalted Umbra Blade, Slide Attack: 2.401 s, 2648 direct, 125 DoT",
         "Exalted Umbra Blade, Slam Attack: 3.601 s, 2448 direct, 0 DoT",
         "Exalted Umbra Blade, Heavy Slam Attack: 3.601 s, 2448 direct, 37 DoT",
-        "Braton, Normal Attack: 11.714 s, 1933 direct, 65 DoT",
-        "Soma Prime, Fully Spooled: 7.666 s, 1878 direct, 142 DoT",
-        "Tigris Prime, Normal Attack: 0.500 s, 2559 direct, 0 DoT",
-        "Hek, Normal Attack: 3.846 s, 2329 direct, 43 DoT",
-        "Felarx, Normal Attack: 0.667 s, 2134 direct, 0 DoT",
-        "Phenmor, Normal Attack: 4.667 s, 1821 direct, 213 DoT",
-        "Torid, Grenade Impact: 15.100 s, 1306 direct, 729 DoT",
-        "Vectis, Normal Attack: 7.000 s, 1949 direct, 157 DoT",
-        "Vectis Prime, Normal Attack: 2.825 s, 2361 direct, 45 DoT",
-        "Paris, Uncharged Shot: 19.800 s, 2004 direct, 86 DoT",
-        "Paris, Charged Shot: 7.400 s, 2216 direct, 47 DoT",
-        "Burston, Normal Attack: 8.823 s, 1821 direct, 177 DoT",
-        "Amprex, Normal Attack: 6.083 s, 1538 direct, 570 DoT",
-        "Penta, Grenade Impact: 7.500 s, 2166 direct, 41 DoT",
-        "Nagantaka Prime, Semi-Auto: 4.000 s, 1805 direct, 458 DoT",
-        "Kohm, Fully Spooled: 3.656 s, 2145 direct, 76 DoT",
-        "Kuva Kohm, Fully Spooled: 3.697 s, 2073 direct, 82 DoT",
-        "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",
-        "Kuva Nukor, Normal Attack: 6.800 s, 2031 direct, 0 DoT",
-        "Laetum, Normal Attack: 4.000 s, 1901 direct, 149 DoT",
       ]
     `);
   });
