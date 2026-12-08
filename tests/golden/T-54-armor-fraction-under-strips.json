@@ -28,19 +28,12 @@
       "slot": "primary",
       "class": ["sniper"],
       "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 72,
-        "reloadStyle": "magazine",
-        "reloadTime": 2
-      },
+      "ammo": { "magazine": 10, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
           "id": "partially-charged",
           "name": "Partially Charged Shot",
-          "damage": {
-            "electricity": 200
-          },
+          "damage": { "electricity": 200 },
           "trigger": "charge",
           "chargeTime": 0.33,
           "afterCharge": "none",
@@ -51,11 +44,7 @@
           "statusChance": 0.25,
           "fireRate": 1,
           "ammoCost": 1,
-          "falloff": {
-            "start": 400,
-            "end": 600,
-            "minPct": 0.5
-          },
+          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
           "projectileSpeed": 200,
           "punchThrough": 1.5,
           "flags": ["canHeadshot", "canCrit"]
@@ -63,9 +52,7 @@
         {
           "id": "charged",
           "name": "Charged Shot",
-          "damage": {
-            "electricity": 525
-          },
+          "damage": { "electricity": 525 },
           "trigger": "charge",
           "chargeTime": 1,
           "afterCharge": "none",
@@ -83,38 +70,7 @@
       ]
     }
   ],
-  "modules": [
-    {
-      "id": "radiated-reload",
-      "name": "Radiated Reload",
-      "source": "https://wiki.warframe.com/w/Radiated_Reload",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.radiation",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "reload",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.4
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "a fresh Lancer",
@@ -123,56 +79,23 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "lancer",
-          "level": 50,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "lancer", "level": 50, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 5619
-        }
-      }
+      "observed": { "hits": { "yellow": 5619 } }
     },
     {
       "name": "with 1 Corrosive stack",
@@ -181,35 +104,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -217,23 +119,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 1
-          }
+          "statuses": { "corrosion": 1 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 6159
-        }
-      }
+      "observed": { "hits": { "yellow": 6159 } }
     },
     {
       "name": "with 2 Corrosive stacks",
@@ -242,35 +135,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -278,23 +150,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 2
-          }
+          "statuses": { "corrosion": 2 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 6296
-        }
-      }
+      "observed": { "hits": { "yellow": 6296 } }
     },
     {
       "name": "with 3 Corrosive stacks",
@@ -303,35 +166,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -339,24 +181,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 3
-          }
+          "statuses": { "corrosion": 3 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 3219,
-          "yellow": 6439
-        }
-      }
+      "observed": { "hits": { "white": 3219, "yellow": 6439 } }
     },
     {
       "name": "with 4 Corrosive stacks",
@@ -365,35 +197,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -401,23 +212,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 4
-          }
+          "statuses": { "corrosion": 4 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 6589
-        }
-      }
+      "observed": { "hits": { "yellow": 6589 } }
     },
     {
       "name": "with 7 Corrosive stacks, twice",
@@ -426,35 +228,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -462,23 +243,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 7
-          }
+          "statuses": { "corrosion": 7 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 7101
-        }
-      }
+      "observed": { "hits": { "yellow": 7101 } }
     },
     {
       "name": "with 8 Corrosive stacks",
@@ -487,35 +259,14 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -523,23 +274,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 8
-          }
+          "statuses": { "corrosion": 8 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 7296
-        }
-      }
+      "observed": { "hits": { "yellow": 7296 } }
     },
     {
       "name": "a fresh Lancer, with Corrosive Projection",
@@ -548,61 +290,24 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            },
-            {
-              "moduleId": "corrosive-projection",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 },
+            { "moduleId": "corrosive-projection", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "lancer",
-          "level": 50,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "lancer", "level": 50, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 2990,
-          "yellow": 5982
-        }
-      }
+      "observed": { "hits": { "white": 2990, "yellow": 5982 } }
     },
     {
       "name": "with Corrosive Projection and 1 Corrosive stack",
@@ -611,39 +316,15 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            },
-            {
-              "moduleId": "corrosive-projection",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 },
+            { "moduleId": "corrosive-projection", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -651,23 +332,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 1
-          }
+          "statuses": { "corrosion": 1 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 6470
-        }
-      }
+      "observed": { "hits": { "yellow": 6470 } }
     },
     {
       "name": "with Corrosive Projection and 4 Corrosive stacks",
@@ -676,39 +348,15 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            },
-            {
-              "moduleId": "corrosive-projection",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 },
+            { "moduleId": "corrosive-projection", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -716,23 +364,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 4
-          }
+          "statuses": { "corrosion": 4 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 3431
-        }
-      }
+      "observed": { "hits": { "white": 3431 } }
     },
     {
       "name": "with Corrosive Projection and 5 Corrosive stacks",
@@ -741,39 +380,15 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            },
-            {
-              "moduleId": "corrosive-projection",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 },
+            { "moduleId": "corrosive-projection", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -781,23 +396,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 5
-          }
+          "statuses": { "corrosion": 5 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 7006
-        }
-      }
+      "observed": { "hits": { "yellow": 7006 } }
     },
     {
       "name": "with Corrosive Projection and 9 Corrosive stacks",
@@ -806,39 +412,15 @@
           "weaponId": "lanka",
           "attackId": "charged",
           "modules": [
-            {
-              "moduleId": "serration",
-              "rank": 10
-            },
-            {
-              "moduleId": "radiated-reload",
-              "rank": 3
-            },
-            {
-              "moduleId": "primed-bane-of-corpus",
-              "rank": 10
-            },
-            {
-              "moduleId": "stormbringer",
-              "rank": 5
-            },
-            {
-              "moduleId": "hellfire",
-              "rank": 5
-            },
-            {
-              "moduleId": "critical-delay",
-              "rank": 5
-            },
-            {
-              "moduleId": "corrosive-projection",
-              "rank": 5
-            }
+            { "moduleId": "serration", "rank": 10 },
+            { "moduleId": "radiated-reload", "rank": 3 },
+            { "moduleId": "primed-bane-of-corpus", "rank": 10 },
+            { "moduleId": "stormbringer", "rank": 5 },
+            { "moduleId": "hellfire", "rank": 5 },
+            { "moduleId": "critical-delay", "rank": 5 },
+            { "moduleId": "corrosive-projection", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -846,23 +428,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 9
-          }
+          "statuses": { "corrosion": 9 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 10,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 7697
-        }
-      }
+      "observed": { "hits": { "yellow": 7697 } }
     }
   ]
 }

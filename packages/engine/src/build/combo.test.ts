@@ -146,3 +146,22 @@ describe('a melee weapon’s hits (the wiki’s Blood Rush and Weeping Wounds)',
     expect([critChance.value, statusChance.value]).toEqual([0.2 * 2.2, 0.2 * 1.6]);
   });
 });
+
+describe('a sniper rifle’s combo duration (the wiki’s Harkonar Scope)', () => {
+  const sniperOf = (modules: readonly { readonly id: string }[]) => {
+    const scenario = makeScenario(
+      modules.map(({ id }) => ({ moduleId: id })),
+      { aiming: true },
+    );
+    const change = { sniperCombo: { minHits: 5, reset: 2 } };
+    return makeLoadout(scenario, makeLibrary(modules, change)).sniper;
+  };
+
+  it('is the weapon’s 2 s with no mods', () => {
+    expect(sniperOf([])?.reset).toBe(2);
+  });
+
+  it('is 14 s with Harkonar Scope’s +12 s', () => {
+    expect(sniperOf([mod('harkonar', [add('combo.duration', 12, { op: 'ADD' })])])?.reset).toBe(14);
+  });
+});

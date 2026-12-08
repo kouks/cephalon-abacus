@@ -8,6 +8,8 @@ import type { LuaTable } from '../lua';
 import { tablesIn } from '../read';
 
 import { importArcanes, importMods, modOverridesFileSchema } from './importMods';
+import type { ModuleSources } from './moduleFiles';
+import { judged, moduleFiles } from './moduleFiles';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
@@ -62,5 +64,44 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
   it('has no override for an entry the wiki doesn’t have', () => {
     const ids = imported.modules.map(({ id }) => id);
     expect(overrides.filter(({ module }) => !ids.includes(module))).toEqual([]);
+  });
+});
+
+describe('the library’s mod and arcane files (ABA-161)', () => {
+  const sets = JSON.parse(read('packages/data/library/sets/sets.json')) as {
+    items: { id: string }[];
+  };
+  const sources: ModuleSources = {
+    modules: {
+      mods: read('packages/importers/wiki/mods.lua'),
+      arcanes: read('packages/importers/wiki/arcanes.lua'),
+    },
+    overrides: {
+      mods: modOverridesFileSchema.parse(JSON.parse(read('packages/importers/overrides/mods.json')))
+        .overrides,
+      arcanes: modOverridesFileSchema.parse(
+        JSON.parse(read('packages/importers/overrides/arcanes.json')),
+      ).overrides,
+    },
+    sets: new Set(sets.items.map(({ id }) => id)),
+    gameVersion: '44.1.4.1',
+  };
+
+  it.each(['mods', 'arcanes'] as const)('writes %s as the library has them', (folder) => {
+    for (const [file, content] of Object.entries(moduleFiles(folder, sources))) {
+      expect(content).toEqual(JSON.parse(read(`packages/data/library/${folder}/${file}.json`)));
+    }
+  });
+
+  it.each([
+    ['blind-shot', 'pvp'],
+    ['augur-message', 'noSet'],
+    ['vitality', 'warframe'],
+    ['vigilante-pursuit', 'mapped'],
+    ['primary-acuity', 'overridden'],
+  ])('judges %s %s', (id, outcome) => {
+    expect(judged('mods', sources).each.find(({ module }) => module.id === id)?.outcome).toBe(
+      outcome,
+    );
   });
 });

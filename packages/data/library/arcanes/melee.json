@@ -1,8 +1,30 @@
 {
   "schemaVersion": 1,
   "gameVersion": "44.1.4.1",
-  "source": "https://wiki.warframe.com/w/Arcane_Enhancement",
+  "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
+    {
+      "id": "melee-crescendo",
+      "name": "Melee Crescendo",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
+      "source": "https://wiki.warframe.com/w/Melee_Crescendo",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 6,
+          "condition": {
+            "trigger": "onFinisherKill",
+            "target": "self",
+            "stacks": { "max": 40, "perTrigger": 1, "decay": "all" }
+          }
+        }
+      ]
+    },
     {
       "id": "melee-duplicate",
       "name": "Melee Duplicate",
@@ -10,13 +32,8 @@
       "source": "https://wiki.warframe.com/w/Melee_Duplicate",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1]
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
+      "rank": { "max": 5, "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1] },
+      "compat": { "slots": ["melee"] },
       "effects": [],
       "spawns": [
         {
@@ -27,37 +44,6 @@
           "procRule": "statusChance",
           "critRule": "independent",
           "factionRule": "once"
-        }
-      ]
-    },
-    {
-      "id": "melee-crescendo",
-      "name": "Melee Crescendo",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
-      "source": "https://wiki.warframe.com/w/Melee_Crescendo",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
-      "effects": [
-        {
-          "bucket": "combo.initial",
-          "op": "ADD",
-          "value": 6,
-          "condition": {
-            "trigger": "onFinisherKill",
-            "target": "self",
-            "stacks": {
-              "max": 40,
-              "perTrigger": 1,
-              "decay": "all"
-            }
-          }
         }
       ]
     }

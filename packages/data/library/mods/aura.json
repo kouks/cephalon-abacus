@@ -10,10 +10,7 @@
       "source": "https://wiki.warframe.com/w/Corrosive_Projection",
       "gameVersion": "44.1.4.1",
       "kind": "aura",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
+      "rank": { "max": 5, "perRank": "linear" },
       "compat": {
         "slots": [
           "primary",
@@ -27,13 +24,7 @@
           "railjack"
         ]
       },
-      "effects": [
-        {
-          "bucket": "enemy.armor",
-          "op": "STACKING_MULTIPLY",
-          "value": -0.18
-        }
-      ]
+      "effects": [{ "bucket": "enemy.armor", "op": "STACKING_MULTIPLY", "value": -0.18 }]
     }
   ]
 }

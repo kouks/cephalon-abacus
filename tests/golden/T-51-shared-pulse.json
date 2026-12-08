@@ -14,89 +14,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Deimos Venin Mutalist at level 200 for each run, a plain Hek at rank 30 with Shotgun Savvy (5) and Scattering Inferno and Toxic Barrage (3) for Gas, or Shell Shock (3) for Electricity, at the body from 4 m, recorded, no numbers predicted. The 60/60 mods are the wiki's: +60% of their element and +60% status chance at rank 3. Every pulse showed one number with one +1, as the wiki's Damage/Calculation page says, and the timing Pavel gave is the pulse of BIBLE §9 (ABA-74), which unit tests cover. Each case is one pulse, with the stacks on it put on the enemy (enemy.dots), each with the seed of a body hit of its crit tier; which stacks a pulse had is read off its number and the stacks shown. Gas, part 1: 57 is one white stack, 170 three, 113 two; run 2's 395 is five white and one yellow, and its last 226 the three stacks of the later shots, two white and one yellow (four white would show the same). Electricity, part 2: 121 is two white stacks. Part 3: run 1's 181 is three white stacks, before the last shot, 301 those and a yellow from it, and 121 that yellow alone; one white and one yellow, then two white, would show the same numbers. Run 2's 121 is two white stacks, 181 three, and 61 the last shot's alone. One stack's own +1 apiece would show 171 for three white Gas stacks and 122 for two Electricity, or a number for each stack.",
-  "modules": [
-    {
-      "id": "scattering-inferno",
-      "name": "Scattering Inferno",
-      "source": "https://wiki.warframe.com/w/Scattering_Inferno",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.heat",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "toxic-barrage",
-      "name": "Toxic Barrage",
-      "source": "https://wiki.warframe.com/w/Toxic_Barrage",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.toxin",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "shell-shock",
-      "name": "Shell Shock",
-      "source": "https://wiki.warframe.com/w/Shell_Shock",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    }
-  ],
   "enemies": [
     {
       "id": "deimos-venin-mutalist",
@@ -110,17 +27,10 @@
       "baseShield": 0,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [
-        {
-          "id": "body",
-          "multiplier": 1
-        }
-      ]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }]
     }
   ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "1 white Gas stack",
@@ -128,23 +38,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "scattering-inferno",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "scattering-inferno", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -152,30 +50,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "gas-cloud",
-              "tier": 0,
-              "count": 1
-            }
-          ]
+          "dots": [{ "status": "gas-cloud", "tier": 0, "count": 1 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "gas-cloud",
-            "shown": 57
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "gas-cloud", "shown": 57 }] }
     },
     {
       "name": "2 white Gas stacks",
@@ -183,23 +65,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "scattering-inferno",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "scattering-inferno", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -207,30 +77,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "gas-cloud",
-              "tier": 0,
-              "count": 2
-            }
-          ]
+          "dots": [{ "status": "gas-cloud", "tier": 0, "count": 2 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "gas-cloud",
-            "shown": 113
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "gas-cloud", "shown": 113 }] }
     },
     {
       "name": "3 white Gas stacks",
@@ -238,23 +92,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "scattering-inferno",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "scattering-inferno", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -262,30 +104,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "gas-cloud",
-              "tier": 0,
-              "count": 3
-            }
-          ]
+          "dots": [{ "status": "gas-cloud", "tier": 0, "count": 3 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "gas-cloud",
-            "shown": 170
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "gas-cloud", "shown": 170 }] }
     },
     {
       "name": "2 white and 1 yellow Gas stacks",
@@ -293,23 +119,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "scattering-inferno",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "scattering-inferno", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -318,34 +132,16 @@
           "steelPath": false,
           "modifiers": [],
           "dots": [
-            {
-              "status": "gas-cloud",
-              "tier": 0,
-              "count": 2
-            },
-            {
-              "status": "gas-cloud",
-              "tier": 1,
-              "count": 1
-            }
+            { "status": "gas-cloud", "tier": 0, "count": 2 },
+            { "status": "gas-cloud", "tier": 1, "count": 1 }
           ]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "gas-cloud",
-            "shown": 226
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "gas-cloud", "shown": 226 }] }
     },
     {
       "name": "5 white and 1 yellow Gas stacks",
@@ -353,23 +149,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "scattering-inferno",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "scattering-inferno", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -378,34 +162,16 @@
           "steelPath": false,
           "modifiers": [],
           "dots": [
-            {
-              "status": "gas-cloud",
-              "tier": 0,
-              "count": 5
-            },
-            {
-              "status": "gas-cloud",
-              "tier": 1,
-              "count": 1
-            }
+            { "status": "gas-cloud", "tier": 0, "count": 5 },
+            { "status": "gas-cloud", "tier": 1, "count": 1 }
           ]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "gas-cloud",
-            "shown": 395
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "gas-cloud", "shown": 395 }] }
     },
     {
       "name": "1 white Electricity stack",
@@ -413,19 +179,10 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -433,30 +190,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "tesla-chain",
-              "tier": 0,
-              "count": 1
-            }
-          ]
+          "dots": [{ "status": "tesla-chain", "tier": 0, "count": 1 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "tesla-chain",
-            "shown": 61
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "tesla-chain", "shown": 61 }] }
     },
     {
       "name": "2 white Electricity stacks",
@@ -464,19 +205,10 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -484,30 +216,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "tesla-chain",
-              "tier": 0,
-              "count": 2
-            }
-          ]
+          "dots": [{ "status": "tesla-chain", "tier": 0, "count": 2 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "tesla-chain",
-            "shown": 121
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "tesla-chain", "shown": 121 }] }
     },
     {
       "name": "3 white Electricity stacks",
@@ -515,19 +231,10 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -535,30 +242,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "tesla-chain",
-              "tier": 0,
-              "count": 3
-            }
-          ]
+          "dots": [{ "status": "tesla-chain", "tier": 0, "count": 3 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "tesla-chain",
-            "shown": 181
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "tesla-chain", "shown": 181 }] }
     },
     {
       "name": "1 yellow Electricity stack",
@@ -566,19 +257,10 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -586,30 +268,14 @@
           "level": 200,
           "steelPath": false,
           "modifiers": [],
-          "dots": [
-            {
-              "status": "tesla-chain",
-              "tier": 1,
-              "count": 1
-            }
-          ]
+          "dots": [{ "status": "tesla-chain", "tier": 1, "count": 1 }]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "tesla-chain",
-            "shown": 121
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "tesla-chain", "shown": 121 }] }
     },
     {
       "name": "3 white and 1 yellow Electricity stacks",
@@ -617,19 +283,10 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -638,34 +295,16 @@
           "steelPath": false,
           "modifiers": [],
           "dots": [
-            {
-              "status": "tesla-chain",
-              "tier": 0,
-              "count": 3
-            },
-            {
-              "status": "tesla-chain",
-              "tier": 1,
-              "count": 1
-            }
+            { "status": "tesla-chain", "tier": 0, "count": 3 },
+            { "status": "tesla-chain", "tier": 1, "count": 1 }
           ]
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "pulses": [
-          {
-            "status": "tesla-chain",
-            "shown": 301
-          }
-        ]
-      }
+      "observed": { "pulses": [{ "status": "tesla-chain", "shown": 301 }] }
     }
   ]
 }

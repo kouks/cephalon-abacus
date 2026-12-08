@@ -8,14 +8,8 @@
       "on": "2026-12-07",
       "words": "Part | Distance | Numbers (white) | Counter after each swing | Notes. 1 | 4 m | 1064, 1066 | - | Each enemy hit with the wave only generates 1 combo. 1 | 12 m | 315, 317 | - |. 1 | 20 m | 275, 277, 277 | - |. 2 | 12 m | 316, 313 | - |. 3 | up close | 2295, 2287, 2295 | +4 |. Did multiple hits from each distance"
     },
-    {
-      "on": "2026-12-07",
-      "words": "yes it showed 2 numbers and the other was 2318 each time."
-    },
-    {
-      "on": "2026-12-07",
-      "words": "8m: 335, 16m: 297, 28m: 233, 40m: 176"
-    },
+    { "on": "2026-12-07", "words": "yes it showed 2 numbers and the other was 2318 each time." },
+    { "on": "2026-12-07", "words": "8m: 335, 16m: 297, 28m: 233, 40m: 176" },
     {
       "on": "2026-12-07",
       "words": "the melee hit still connects at ~4m so you get the 300% bonus"
@@ -26,366 +20,151 @@
     }
   ],
   "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/124. Excalibur Umbra with Exalted Blade at max rank, no strength mods, Exalted Umbra Blade unmodded but for Pressure Point at max rank in the last case, the Exalted Blade stance's neutral first swing (300% blade, 300% wave), at the body of a level 200 Infested Runner. Distances are counted on the floor's 4 m lines: as in T-25 and T-28, a reading of 12 m is taken as the middle of its metre, and the body is about half a metre nearer, so the cases are 1 m nearer than read. The waves fall off in a line to nothing at 75 m, the wiki's 40% a second at 30 m/s, not its 70 m; and a wave keeps the swing's 300% only for its first 5 to 6 m (~1040 at 6 m, ~340 at 7 m, left out as approximate), whether or not the blade connects, and is × 1 beyond. The tolerance is half a metre of the 300% line and half a point. Each wave added 1 to the counter and a close swing 4, as T-64 has it. The Pressure Point swing's other numbers, 2,295, 2,287 and 2,295, are its wave, under a metre away. Pressure Point is not in the library.",
-  "modules": [
-    {
-      "id": "pressure-point",
-      "name": "Pressure Point",
-      "source": "https://wiki.warframe.com/w/Pressure_Point",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "compat": {
-        "slots": ["melee"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.2
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 8
-  },
+  "tolerance": { "hits": 8 },
   "cases": [
     {
       "name": "a wave read at 4 m (300%)",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 3,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 1064
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 1064 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 8 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 7,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 335
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 335 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 12 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 11,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 315
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 315 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 16 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 15,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 297
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 297 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 20 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 19,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 275
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 275 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 28 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 27,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 233
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 233 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "a wave read at 40 m",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 39,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 176
-        },
-        "swing": 1,
-        "hitsOf": "wave"
-      }
+      "observed": { "hits": { "white": 176 }, "swing": 1, "hitsOf": "wave" }
     },
     {
       "name": "the blade up close with Pressure Point at max rank",
       "scenario": {
         "build": {
           "weaponId": "exalted-umbra-blade",
-          "modules": [
-            {
-              "moduleId": "excalibur-umbra-swords"
-            },
-            {
-              "moduleId": "pressure-point"
-            }
-          ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "modules": [{ "moduleId": "excalibur-umbra-swords" }, { "moduleId": "pressure-point" }],
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": [],
-          "stance": {
-            "id": "exalted-blade",
-            "combo": "neutral"
-          }
+          "stance": { "id": "exalted-blade", "combo": "neutral" }
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 1,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 2318
-        },
-        "swing": 1
-      }
+      "observed": { "hits": { "white": 2318 }, "swing": 1 }
     }
   ]
 }

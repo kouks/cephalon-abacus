@@ -8,48 +8,14 @@
       "on": "2026-12-04",
       "words": "| Run | Each shot: its number and colour and its Void; then its Blast number and the Void with it | | 1 | 1500 white + 718 xata, 180 blast + 215 xata | | 2 | 2403 yellow + 1149 xata, 288 blast + 344 xata |"
     },
-    {
-      "on": "2026-12-04",
-      "words": "my bad, xaku was on 184% strength this time"
-    },
+    { "on": "2026-12-04", "words": "my bad, xaku was on 184% strength this time" },
     {
       "on": "2026-12-04",
       "words": "the numbers are correct, the strength came from the 3 shards (45%) and max rank blind rage and max rank overextended: +~99% and -~60%. I don't know the scaling of those mods so maybe that's where the discrepancy comes from."
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, one shot every 3 s, recorded, no numbers predicted. T-58’s rank 30 Arca Plasmor with Incendiary Coat (5), Frigid Blast (3) and Shotgun Savvy (5), Blast from +90% Heat and +60% Cold, and Xaku’s Xata’s Whisper at max rank. Its strength was 184%: three Tau Crimson shards’ 45%, Blind Rage’s 99% and Overextended’s −60%, each exact on the wiki, so the fixture sets that strength on the library's Xata’s Whisper, 26% × 1.84 = 47.84% (ABA-123). The shots, 1,500 and 2,403, and their Blast numbers, 180 and 288, are T-58’s. The white shot’s Void hit, 718, is 47.84% of 1,500, and the white detonation’s, 215, is 47.84% of 180 × (1 + 1.5), the weapon’s elemental bonuses from mods, unquantized, as the wiki’s Blast page says: counting the Arca Plasmor’s innate Radiation among them would make 301. evaluate leaves detonations’ extra hits to a fight, so the fixture has the shots’ alone; metrics/detonationExtras.test.ts has the rule. The two yellow Void hits read one lower than the engine: 1,149 where 47.84% of 2,402.93 is 1,149.56, and 344 where 47.84% of 288.35 × 2.5 is 344.86. Pavel checked both on the recording, and T-61’s yellow Void hits matched to the digit, so the gap is in the game, unexplained: under a point, 0.05% and 0.25%. The fixture keeps every reading, with a tolerance of 1 for the 1,149.",
-  "modules": [
-    {
-      "id": "frigid-blast",
-      "name": "Frigid Blast",
-      "source": "https://wiki.warframe.com/w/Frigid_Blast",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.cold",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 1
-  },
+  "tolerance": { "hits": 1 },
   "cases": [
     {
       "name": "T-58's Blast build with Xata's Whisper at 184%",
@@ -57,83 +23,32 @@
         "build": {
           "weaponId": "arca-plasmor",
           "modules": [
-            {
-              "moduleId": "incendiary-coat",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "xatas-whisper",
-              "abilityStrength": 1.84
-            }
+            { "moduleId": "incendiary-coat", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "xatas-whisper", "abilityStrength": 1.84 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "runner",
-          "level": 200,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "runner", "level": 200, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 5,
         "duration": 1,
         "mode": "expected"
       },
       "observed": {
         "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 1500
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 2403
-            }
-          }
+          { "colour": "white", "shown": { "health": 1500 } },
+          { "colour": "yellow", "shown": { "health": 2403 } }
         ],
         "extras": [
-          {
-            "colour": "white",
-            "shown": {
-              "health": 718
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "health": 1149
-            }
-          }
+          { "colour": "white", "shown": { "health": 718 } },
+          { "colour": "yellow", "shown": { "health": 1149 } }
         ],
         "ticks": [
-          {
-            "status": "detonate",
-            "of": "white",
-            "shown": 180
-          },
-          {
-            "status": "detonate",
-            "of": "yellow",
-            "shown": 288
-          }
+          { "status": "detonate", "of": "white", "shown": 180 },
+          { "status": "detonate", "of": "yellow", "shown": 288 }
         ]
       }
     }

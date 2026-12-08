@@ -8,8 +8,10 @@ import { simulate } from '#engine/api.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
 import { realLibrary as library } from './realAttack.ts';
+import { SEED_ARCANES } from './seedModules.ts';
 
 const arcanes = [...library.modules.values()].filter(({ kind }) => kind === 'arcane');
+const seeds = SEED_ARCANES.map((id) => must(library.modules.get(id), `No seed arcane "${id}"`));
 
 /** What turns an effect on: its trigger and stacks, or always. */
 const onOf = (condition: Module['effects'][number]['condition']) => {
@@ -57,7 +59,7 @@ const id = (moduleId: string) => [{ moduleId }];
 
 describe('the arcanes (BIBLE §13, ABA-126)', () => {
   it("have the wiki's max-rank stats", () => {
-    expect(arcanes.map(describeArcane)).toMatchInlineSnapshot(`
+    expect(seeds.map(describeArcane)).toMatchInlineSnapshot(`
       [
         "Melee Duplicate r5 melee",
         "Melee Crescendo r5 melee | combo.initial ADD 6 on onFinisherKill {"max":40,"perTrigger":1,"decay":"all"}",

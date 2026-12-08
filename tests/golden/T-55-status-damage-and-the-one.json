@@ -14,60 +14,7 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Corpus Crewman at level 100 for each run, which has no armor and lived through the ticks, a plain Arca Plasmor at rank 30 with Contagious Spread (5) and Toxic Barrage (3), and Shotgun Elementalist (5) in the second case, one shot at the body from about 5 m, and no numbers predicted. Arca Plasmor is in the fixture for the reason in T-27, Toxic Barrage as in T-50, and Shotgun Elementalist at the wiki's +90% status damage at rank 5, which T-49 confirms. The wiki's Damage/Calculation page has status damage among the multipliers of the whole tick, (seed + 1) × C × M. Without it the two rules agree: 751 and 1,203 are (600 + 1) × 0.5 × 2.5 and (961.17 + 1) × 0.5 × 2.5. With Shotgun Elementalist the ticks are 1,426 and 2,284, which is (seed × 1.9 + 1) × 0.5 × 2.5; status damage on the +1 too would show 1,427 and 2,285. So status damage multiplies the seed and not the +1, as with Magnetic's break proc (T-49): the assumption statusDamageOnTheOne, off. Pavel checked 2,284 in the recording and sent a screenshot of it. Conditions confirmed by Pavel, 2026-12-03.",
-  "modules": [
-    {
-      "id": "toxic-barrage",
-      "name": "Toxic Barrage",
-      "source": "https://wiki.warframe.com/w/Toxic_Barrage",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.toxin",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "shotgun-elementalist",
-      "name": "Shotgun Elementalist",
-      "source": "https://wiki.warframe.com/w/Shotgun_Elementalist",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "status.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "Contagious Spread and Toxic Barrage",
@@ -75,65 +22,26 @@
         "build": {
           "weaponId": "arca-plasmor",
           "modules": [
-            {
-              "moduleId": "contagious-spread",
-              "rank": 5
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "contagious-spread", "rank": 5 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "crewman",
-          "level": 100,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "crewman", "level": 100, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 5,
         "duration": 1,
         "mode": "expected"
       },
       "observed": {
         "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "shield": 600,
-              "health": 900
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "shield": 961,
-              "health": 1442
-            }
-          }
+          { "colour": "white", "shown": { "shield": 600, "health": 900 } },
+          { "colour": "yellow", "shown": { "shield": 961, "health": 1442 } }
         ],
         "ticks": [
-          {
-            "status": "poison",
-            "of": "white",
-            "shown": 751,
-            "count": 6
-          },
-          {
-            "status": "poison",
-            "of": "yellow",
-            "shown": 1203,
-            "count": 6
-          }
+          { "status": "poison", "of": "white", "shown": 751, "count": 6 },
+          { "status": "poison", "of": "yellow", "shown": 1203, "count": 6 }
         ]
       }
     },
@@ -143,69 +51,27 @@
         "build": {
           "weaponId": "arca-plasmor",
           "modules": [
-            {
-              "moduleId": "contagious-spread",
-              "rank": 5
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            },
-            {
-              "moduleId": "shotgun-elementalist",
-              "rank": 5
-            }
+            { "moduleId": "contagious-spread", "rank": 5 },
+            { "moduleId": "toxic-barrage", "rank": 3 },
+            { "moduleId": "shotgun-elementalist", "rank": 5 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "crewman",
-          "level": 100,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "crewman", "level": 100, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 5,
         "duration": 1,
         "mode": "expected"
       },
       "observed": {
         "layered": [
-          {
-            "colour": "white",
-            "shown": {
-              "shield": 600,
-              "health": 900
-            }
-          },
-          {
-            "colour": "yellow",
-            "shown": {
-              "shield": 961,
-              "health": 1442
-            }
-          }
+          { "colour": "white", "shown": { "shield": 600, "health": 900 } },
+          { "colour": "yellow", "shown": { "shield": 961, "health": 1442 } }
         ],
         "ticks": [
-          {
-            "status": "poison",
-            "of": "white",
-            "shown": 1426,
-            "count": 6
-          },
-          {
-            "status": "poison",
-            "of": "yellow",
-            "shown": 2284,
-            "count": 6
-          }
+          { "status": "poison", "of": "white", "shown": 1426, "count": 6 },
+          { "status": "poison", "of": "yellow", "shown": 2284, "count": 6 }
         ]
       }
     }

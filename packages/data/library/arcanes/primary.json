@@ -4,40 +4,34 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
-      "id": "primary-merciless",
-      "name": "Primary Merciless",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
-      "source": "https://wiki.warframe.com/w/Primary_Merciless",
+      "id": "primary-blight",
+      "name": "Primary Blight",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
+      "source": "https://wiki.warframe.com/w/Primary_Blight",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
-          "bucket": "damage.base",
+          "bucket": "crit.damage",
           "op": "STACKING_MULTIPLY",
-          "value": 0.3,
+          "value": 0.036,
           "condition": {
-            "trigger": "onKill",
+            "trigger": "onStatus:toxin",
             "target": "self",
-            "stacks": {
-              "max": 12,
-              "perTrigger": 1,
-              "decay": "stepped",
-              "duration": 4
-            }
+            "stacks": { "max": 40, "perTrigger": 1, "decay": "all", "duration": 12 }
           }
         },
         {
-          "bucket": "reload",
+          "bucket": "multishot",
           "op": "STACKING_MULTIPLY",
-          "value": 0.3,
-          "fromRank": 5
+          "value": 0.018,
+          "condition": {
+            "trigger": "onStatus:toxin",
+            "target": "self",
+            "stacks": { "max": 40, "perTrigger": 1, "decay": "all", "duration": 12 }
+          }
         }
       ]
     },
@@ -48,13 +42,8 @@
       "source": "https://wiki.warframe.com/w/Primary_Deadhead",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
           "bucket": "damage.base",
@@ -63,20 +52,10 @@
           "condition": {
             "trigger": "onWeakPointKill",
             "target": "self",
-            "stacks": {
-              "max": 3,
-              "perTrigger": 1,
-              "decay": "stepped",
-              "duration": 24
-            }
+            "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 24 }
           }
         },
-        {
-          "bucket": "headshot.damage",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.3,
-          "fromRank": 5
-        }
+        { "bucket": "headshot.damage", "op": "STACKING_MULTIPLY", "value": 0.3, "fromRank": 5 }
       ]
     },
     {
@@ -86,13 +65,8 @@
       "source": "https://wiki.warframe.com/w/Primary_Dexterity",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
           "bucket": "damage.base",
@@ -101,12 +75,7 @@
           "condition": {
             "trigger": "onMeleeKill",
             "target": "self",
-            "stacks": {
-              "max": 6,
-              "perTrigger": 1,
-              "decay": "stepped",
-              "duration": 20
-            }
+            "stacks": { "max": 6, "perTrigger": 1, "decay": "stepped", "duration": 20 }
           }
         }
       ]
@@ -118,13 +87,8 @@
       "source": "https://wiki.warframe.com/w/Primary_Frostbite",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
           "bucket": "crit.damage",
@@ -133,12 +97,7 @@
           "condition": {
             "trigger": "onStatus:cold",
             "target": "self",
-            "stacks": {
-              "max": 40,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12
-            }
+            "stacks": { "max": 40, "perTrigger": 1, "decay": "all", "duration": 12 }
           }
         },
         {
@@ -148,61 +107,32 @@
           "condition": {
             "trigger": "onStatus:cold",
             "target": "self",
-            "stacks": {
-              "max": 40,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12
-            }
+            "stacks": { "max": 40, "perTrigger": 1, "decay": "all", "duration": 12 }
           }
         }
       ]
     },
     {
-      "id": "primary-blight",
-      "name": "Primary Blight",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
-      "source": "https://wiki.warframe.com/w/Primary_Blight",
+      "id": "primary-merciless",
+      "name": "Primary Merciless",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
+      "source": "https://wiki.warframe.com/w/Primary_Merciless",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
-          "bucket": "crit.damage",
+          "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
-          "value": 0.036,
+          "value": 0.3,
           "condition": {
-            "trigger": "onStatus:toxin",
+            "trigger": "onKill",
             "target": "self",
-            "stacks": {
-              "max": 40,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12
-            }
+            "stacks": { "max": 12, "perTrigger": 1, "decay": "stepped", "duration": 4 }
           }
         },
-        {
-          "bucket": "multishot",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.018,
-          "condition": {
-            "trigger": "onStatus:toxin",
-            "target": "self",
-            "stacks": {
-              "max": 40,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12
-            }
-          }
-        }
+        { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.3, "fromRank": 5 }
       ]
     }
   ]
