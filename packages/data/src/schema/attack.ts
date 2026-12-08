@@ -25,6 +25,8 @@ const flagSchema = z.enum([
   'mergeMultishotHits',
   /** A melee heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
   'heavy',
+  /** An Incarnon form's: what its perks filter on. The engine sets it on the form's attacks. */
+  'incarnon',
 ]);
 
 const spoolSchema = object({

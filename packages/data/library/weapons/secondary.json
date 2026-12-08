@@ -86,10 +86,312 @@
             }
           },
           "range": 29,
-          "forcedProcs": [{ "status": "microwave", "count": 1 }],
+          "forcedProcs": [
+            {
+              "status": "microwave",
+              "count": 1
+            }
+          ],
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
+    },
+    {
+      "id": "laetum",
+      "name": "Laetum",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol",
+      "source": "https://wiki.warframe.com/w/Laetum",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 12,
+        "maxAmmo": 210,
+        "reloadStyle": "magazine",
+        "reloadTime": 2
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 64,
+            "slash": 96
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2.2,
+          "statusChance": 0.22,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ],
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": {
+              "impact": 100
+            },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.22,
+            "critMultiplier": 2.2,
+            "statusChance": 0.22,
+            "fireRate": 6.67,
+            "ammoCost": 1,
+            "projectileSpeed": 40,
+            "linkedAttacks": ["incarnon-radial"],
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-radial",
+            "name": "Auto Radial Attack",
+            "damage": {
+              "radiation": 300
+            },
+            "trigger": "auto",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.22,
+            "critMultiplier": 2.2,
+            "statusChance": 0.22,
+            "fireRate": 6.67,
+            "ammoCost": 0,
+            "aoe": {
+              "radius": 2,
+              "centerPct": 1,
+              "edgePct": 0.8,
+              "losRequired": false
+            },
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": {
+          "source": "weakPointHit",
+          "perHit": 18,
+          "max": 216
+        },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "laetum-marksmans-hand",
+                "name": "Marksman's Hand",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "laetum-rapid-wrath",
+                "name": "Rapid Wrath",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2
+                  }
+                ]
+              },
+              {
+                "id": "laetum-raptors-chase",
+                "name": "Raptor's Chase",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "laetum-lethal-rearmament",
+                "name": "Lethal Rearmament",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": {
+                        "max": 3,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "duration": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "laetum-awakened-readiness",
+                "name": "Awakened Readiness",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "laetum-feather-of-justice",
+                "name": "Feather of Justice",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "laetum-caput-mortuum",
+                "name": "Caput Mortuum",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "headshot.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "laetum-incarnon-efficiency",
+                "name": "Incarnon Efficiency",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "laetum-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.2
+                  },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": -0.1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "laetum-devouring-attrition",
+                "name": "Devouring Attrition",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "laetum-reapers-plenty",
+                "name": "Reaper's Plenty",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "all",
+                        "duration": 6
+                      }
+                    },
+                    "filter": {
+                      "exceptTags": ["incarnon"]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "laetum-overwhelming-attrition",
+                "name": "Overwhelming Attrition",
+                "source": "https://wiki.warframe.com/w/Laetum",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["secondary"]
+                },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

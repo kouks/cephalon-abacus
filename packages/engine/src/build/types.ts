@@ -4,6 +4,8 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 
+import type { EnemyLeftOut, LeftOut } from './leftOut';
+
 /** Where an effect comes from: a module, or the weapon itself. */
 export type Source = { readonly id: string; readonly name: string };
 
@@ -39,13 +41,6 @@ export type Conditional = {
 
 /** A switch as a hit met it: the stacks it was at (BIBLE §13). */
 export type Switched = Pick<Conditional, 'source' | 'trigger' | 'stacks' | 'maxStacks'>;
-
-/** What the weapon does that the metrics don't count. */
-export type LeftOut =
-  'beamRamp' | 'spoolUp' | 'mergedStacks' | 'detonationExtras' | 'statusMultiplier';
-
-/** What an enemy takes off damage that the metrics don't count: attenuation per second, until ABA-138. */
-export type EnemyLeftOut = 'attenuation';
 
 /** Something about the build that doesn't work as written. The result is still usable. */
 export type Warning =

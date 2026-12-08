@@ -30,6 +30,8 @@ const buildSchema = object({
   /** The firing mode the headline numbers are for. Absent: the weapon's first. */
   attackId: slugSchema.exactOptional(),
   modules: list(moduleInstanceSchema),
+  /** The Incarnon evolution choices it took, by id, one a tier (BIBLE §14). Absent: none. */
+  evolutions: list(slugSchema).exactOptional(),
   conditionals: conditionalsSchema,
   /** Ids of the elemental modules, first slot first (BIBLE §6). The rest follow as listed above. */
   elementOrder: list(z.string().min(1)),

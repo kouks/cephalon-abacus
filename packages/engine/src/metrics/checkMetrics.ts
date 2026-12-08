@@ -4,7 +4,8 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import type { CollectedSpawn, EnemyLeftOut, LeftOut, Warning } from '@/build/types';
+import type { EnemyLeftOut, LeftOut } from '@/build/leftOut';
+import type { CollectedSpawn, Warning } from '@/build/types';
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import { blastRadius } from '@/resolve/factors/landingFactor';
 import { isInRange } from '@/resolve/factors/rangeFactor';
@@ -18,6 +19,7 @@ const leftOutOf = (attack: Attack): readonly LeftOut[] => {
   const found: readonly (readonly [LeftOut, boolean])[] = [
     ['beamRamp', attack.beam !== undefined],
     ['spoolUp', attack.spool !== undefined],
+    ['incarnonCharge', attack.flags?.includes('incarnon') === true],
   ];
   return found.filter(([, isLeftOut]) => isLeftOut).map(([what]) => what);
 };
