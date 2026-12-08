@@ -6,6 +6,7 @@
     {
       "id": "crewman",
       "name": "Crewman",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Spaceman/AIWeek/RifleSpacemanAgent",
       "source": "https://wiki.warframe.com/w/Crewman",
       "gameVersion": "44.1.4.1",
       "faction": "corpus",
@@ -34,6 +35,7 @@
     {
       "id": "moa",
       "name": "MOA",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/LaserCannonBipedAgent",
       "source": "https://wiki.warframe.com/w/MOA",
       "gameVersion": "44.1.4.1",
       "faction": "corpus",
@@ -67,6 +69,7 @@
     {
       "id": "amalgam-heqet",
       "name": "Amalgam Heqet",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Amalgams/AmalgamCorpusSniperAgent",
       "source": "https://wiki.warframe.com/w/Amalgam_Heqet",
       "gameVersion": "44.1.4.1",
       "faction": "corpus-amalgam",

@@ -6,6 +6,7 @@
     {
       "id": "scaldra-jaeger",
       "name": "Scaldra Jaeger",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Lasrian/LasrianRifleLancer/LasrianLancer1999Agent",
       "source": "https://wiki.warframe.com/w/Scaldra_Jaeger",
       "gameVersion": "44.1.4.1",
       "faction": "scaldra",
@@ -42,6 +43,7 @@
     {
       "id": "scaldra-eradicator",
       "name": "Scaldra Eradicator",
+      "uniqueName": "/Lotus/Types/Enemies/WF1999Lasrian/LasrianGoonadier/LasrianGoonadier1999Agent",
       "source": "https://wiki.warframe.com/w/Scaldra_Eradicator",
       "gameVersion": "44.1.4.1",
       "faction": "scaldra",

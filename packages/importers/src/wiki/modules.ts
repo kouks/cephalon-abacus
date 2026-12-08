@@ -1,15 +1,44 @@
-/** The wiki's data modules the importers read, by the name of the file each is saved as. */
-const PAGES = {
+/** The partitions of `Module:Enemies/data`, one a faction, in the module's order. */
+export const ENEMY_PARTITIONS = [
+  'grineer',
+  'corpus',
+  'infestation',
+  'orokin',
+  'sentient',
+  'stalker',
+  'narmer',
+  'themurmur',
+  'techrot',
+  'scaldra',
+  'anarchs',
+  'unaffiliated',
+] as const;
+
+export type EnemyPartition = (typeof ENEMY_PARTITIONS)[number];
+
+export type SavedModule =
+  | 'primary'
+  | 'secondary'
+  | 'melee'
+  | 'mods'
+  | 'arcanes'
+  | `enemies/${EnemyPartition}`
+  | 'enemyBodyParts';
+
+/** The wiki's pages the importers read, by the name of the file each is saved as. */
+const PAGES: Readonly<Record<SavedModule, string>> = {
   primary: 'Module:Weapons/data/primary',
   secondary: 'Module:Weapons/data/secondary',
   melee: 'Module:Weapons/data/melee',
   mods: 'Module:Mods/data',
   arcanes: 'Module:Arcane/data',
-} as const;
+  ...(Object.fromEntries(
+    ENEMY_PARTITIONS.map((name) => [`enemies/${name}`, `Module:Enemies/data/${name}`]),
+  ) as Record<`enemies/${EnemyPartition}`, string>),
+  enemyBodyParts: 'Enemy_Body_Parts',
+};
 
-export type SavedModule = keyof typeof PAGES;
-
-/** Every module `pnpm data:wiki` saves. */
+/** Every page `pnpm data:wiki` saves. */
 export const SAVED_MODULES = Object.keys(PAGES) as readonly SavedModule[];
 
 /** The weapon data modules (`Module:Weapons/data/<name>`). */
@@ -24,9 +53,13 @@ export const GUN_MODULES = ['primary', 'secondary'] as const satisfies readonly 
 
 export type WikiModule = (typeof WIKI_MODULES)[number];
 
-/** The module's page on the wiki. */
+/** The page on the wiki. */
 export const wikiPage = (name: SavedModule): string => PAGES[name];
 
-/** The module's raw Lua source. */
+/** The page's raw source. */
 export const wikiModuleUrl = (name: SavedModule): string =>
   `https://wiki.warframe.com/w/${PAGES[name]}?action=raw`;
+
+/** The file it is saved as in `packages/importers/wiki/`: a module's Lua, or an article's wikitext. */
+export const wikiFile = (name: SavedModule): string =>
+  `${name}.${PAGES[name].startsWith('Module:') ? 'lua' : 'wiki'}`;

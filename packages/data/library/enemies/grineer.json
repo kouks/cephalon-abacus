@@ -6,6 +6,7 @@
     {
       "id": "butcher",
       "name": "Butcher",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/BladeSawman",
       "source": "https://wiki.warframe.com/w/Butcher",
       "gameVersion": "44.1.4.1",
       "faction": "grineer",
@@ -31,6 +32,7 @@
     {
       "id": "lancer",
       "name": "Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/RifleLancer",
       "source": "https://wiki.warframe.com/w/Lancer",
       "gameVersion": "44.1.4.1",
       "faction": "grineer",
@@ -56,6 +58,7 @@
     {
       "id": "heavy-gunner",
       "name": "Heavy Gunner",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/AIWeek/MinigunBombard",
       "source": "https://wiki.warframe.com/w/Heavy_Gunner",
       "gameVersion": "44.1.4.1",
       "faction": "grineer",
@@ -81,6 +84,7 @@
     {
       "id": "kuva-lancer",
       "name": "Kuva Lancer",
+      "uniqueName": "/Lotus/Types/Enemies/Grineer/Fortress/FortressRifleLancer",
       "source": "https://wiki.warframe.com/w/Kuva_Lancer",
       "gameVersion": "44.1.4.1",
       "faction": "kuva-grineer",
