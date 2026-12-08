@@ -106,6 +106,180 @@
           }
         }
       ]
+    },
+    {
+      "weapon": "innodem",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Innodem page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "fields": {
+        "incarnon": {
+          "evolutions": [
+            {
+              "tier": 2,
+              "choices": [
+                {
+                  "id": "innodem-orokin-reach",
+                  "name": "Orokin Reach",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "range",
+                      "op": "ADD",
+                      "value": 0.5
+                    }
+                  ]
+                },
+                {
+                  "id": "innodem-bladed-harmony",
+                  "name": "Bladed Harmony",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": [
+                    {
+                      "bucket": "fireRate",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.25
+                    }
+                  ]
+                },
+                {
+                  "id": "innodem-striking-swiftness",
+                  "name": "Striking Swiftness",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 3,
+              "choices": [
+                {
+                  "id": "innodem-hawk-momentum",
+                  "name": "Hawk Momentum",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-skyborne-hunter",
+                  "name": "Skyborne Hunter",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-blade-twister",
+                  "name": "Blade Twister",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 4,
+              "choices": [
+                {
+                  "id": "innodem-incarnon-imago",
+                  "name": "Incarnon Imago",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-swooping-lunge",
+                  "name": "Swooping Lunge",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-protracted-execution",
+                  "name": "Protracted Execution",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "tier": 5,
+              "choices": [
+                {
+                  "id": "innodem-blood-anointed",
+                  "name": "Blood Anointed",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-stunning-brutality",
+                  "name": "Stunning Brutality",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                },
+                {
+                  "id": "innodem-armed-inspiration",
+                  "name": "Armed Inspiration",
+                  "source": "https://wiki.warframe.com/w/Innodem",
+                  "gameVersion": "44.1.4.1",
+                  "kind": "evolution",
+                  "compat": {
+                    "slots": ["melee"]
+                  },
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

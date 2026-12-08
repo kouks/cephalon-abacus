@@ -1,4 +1,5 @@
 import { attackIdOf, damageOf, forcedOf, leftAfter } from './attackParts';
+import { reachOf } from './gunAttack';
 import type { LuaTable } from './lua';
 import type { Notes } from './read';
 import { field, numberAt, stringAt, tableAt } from './read';
@@ -98,6 +99,15 @@ const recallOf = (attack: LuaTable, context: MeleeContext) => ({
   flags: ['isAoE', 'canCrit', 'heavy'],
 });
 
+/** An Incarnon form's own attack (Innodem's Dagger Projectile): a shot, as a gun's (BIBLE §14). */
+export const formAttackOf = (attack: LuaTable, context: MeleeContext): Fields => ({
+  ...named(attack, attackIdOf(stringAt(attack, 'AttackName') ?? ''), context),
+  shotType: stringAt(attack, 'ShotType') === 'Projectile' ? 'projectile' : 'hitscan',
+  ...field('projectileSpeed', numberAt(attack, 'ShotSpeed')),
+  ...reachOf(attack, false, context.notes),
+  flags: ['canHeadshot', 'canCrit'],
+});
+
 type AttackRule = (attack: LuaTable, context: MeleeContext) => Fields;
 
 const ruleOf = (attack: LuaTable): AttackRule | undefined => {
@@ -108,6 +118,9 @@ const ruleOf = (attack: LuaTable): AttackRule | undefined => {
   if (stringAt(attack, 'ShotType') === 'Thrown') return throwOf;
   return name.endsWith(' Recall Explosion') ? recallOf : undefined;
 };
+
+/** Whether a rule maps the attack: on an Incarnon weapon, one that none does is its form's. */
+export const hasRule = (attack: LuaTable): boolean => ruleOf(attack) !== undefined;
 
 /**
  * One of the wiki's melee attacks, as ours, or a note: a glaive's bounce explosions come only with

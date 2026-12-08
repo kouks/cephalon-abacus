@@ -1,7 +1,9 @@
 import type { LuaTable } from './lua';
+import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { field, listAt, lookup, numberAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
+import { gunFormOf, isFormAttack } from './incarnon';
 import { CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
 import { zoomLevelsOf } from './zoom';
 
@@ -12,10 +14,6 @@ export type GunContext = {
   /** The status each damage type procs, by the type's id. */
   readonly procs: ReadonlyMap<string, string>;
 };
-
-/** An Incarnon form's attacks join the weapon's `incarnon`, which ABA-157 maps. */
-const isIncarnon = (attack: LuaTable) =>
-  (stringAt(attack, 'AttackName') ?? '').startsWith('Incarnon');
 
 /** A magazine and its reload, a reload round by round, or a battery that refills (BIBLE §4). */
 const ammoOf = (gun: LuaTable, notes: Notes) => {
@@ -50,11 +48,11 @@ const sniperComboOf = (gun: LuaTable) => {
   return minHits === undefined || reset === undefined ? {} : { sniperCombo: { minHits, reset } };
 };
 
+/** Its attacks, and its Incarnon form's apart (ABA-157). */
 const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
   const all = listAt(gun, 'Attacks').filter(
     (attack): attack is LuaTable => typeof attack === 'object' && attack !== null,
   );
-  for (const attack of all.filter(isIncarnon)) notes.add('Attacks', stringAt(attack, 'AttackName'));
   const context = {
     notes,
     procs,
@@ -62,11 +60,17 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
     spool: numberAt(gun, 'Spool'),
     siblings: all,
   };
-  return all.filter((attack) => !isIncarnon(attack)).map((attack) => gunAttackOf(attack, context));
+  const form = all.filter((attack) => isFormAttack(attack, all));
+  const mapped = (attacks: readonly LuaTable[]) =>
+    attacks.map((attack) => gunAttackOf(attack, context));
+  return {
+    attacks: mapped(all.filter((attack) => !form.includes(attack))),
+    ...gunFormOf(gun, { form, attacks: mapped(form) }),
+  };
 };
 
 /** One of the wiki's guns, as our weapon (BIBLE §4); the schema checks it once overrides apply. */
-export const gunOf = (gun: LuaTable, context: GunContext) => {
+export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
   const { notes } = context;
   const name = stringAt(gun, 'Name') ?? '';
   const weaponClass = lookup(CLASSES, stringAt(gun, 'Class'), { notes, at: 'Class' });
@@ -86,6 +90,6 @@ export const gunOf = (gun: LuaTable, context: GunContext) => {
     ammo: ammoOf(gun, notes),
     ...zoomLevelsOf(gun, notes),
     ...sniperComboOf(gun),
-    attacks: attacksOf(gun, context),
+    ...attacksOf(gun, context),
   };
 };

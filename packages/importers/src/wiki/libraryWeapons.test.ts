@@ -26,13 +26,9 @@ const procs = new Map(
 const overridesIn = (file: string) =>
   overridesFileSchema.parse(JSON.parse(read(`packages/importers/overrides/${file}`))).overrides;
 
-/** The library's weapons of some slots, without their Incarnon forms, which ABA-157 imports. */
+/** The library's weapons of some slots. */
 const libraryOf = (slots: readonly string[]) =>
-  slots.flatMap((slot) =>
-    itemsOf(`weapons/${slot}.json`).map((weapon) =>
-      Object.fromEntries(Object.entries(weapon).filter(([key]) => key !== 'incarnon')),
-    ),
-  );
+  slots.flatMap((slot) => itemsOf(`weapons/${slot}.json`));
 
 const SETS = [
   {

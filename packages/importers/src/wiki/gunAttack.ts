@@ -18,7 +18,7 @@ export type AttackContext = {
 };
 
 /** A shot's falloff with distance, or an explosion's from its centre (BIBLE §4). */
-const reachOf = (attack: LuaTable, isAoE: boolean, notes: Notes) => {
+export const reachOf = (attack: LuaTable, isAoE: boolean, notes: Notes) => {
   const falloff = tableAt(attack, 'Falloff') ?? {};
   const [start, end, reduction] = ['StartRange', 'EndRange', 'Reduction'].map((key) =>
     numberAt(falloff, key),
@@ -44,10 +44,14 @@ const linkedOf = (attack: LuaTable, siblings: readonly LuaTable[]) => {
   return ids.length === 0 ? {} : { linkedAttacks: ids };
 };
 
-/** Ammo a shot uses: what it says, or none for one another attack sets off (an explosion). */
+/**
+ * Ammo a shot uses: what it says, none for one another attack sets off (an explosion), and a round of
+ * the gauge for an Incarnon form's, whose magazine is its gauge in rounds (BIBLE §14).
+ */
 const ammoCostOf = (attack: LuaTable, notes: Notes) => {
   const cost = numberAt(attack, 'AmmoCost');
   if (cost !== undefined || numberAt(attack, 'AttackParentIndex') !== undefined) return cost ?? 0;
+  if (numberAt(attack, 'IncarnonCharges') !== undefined) return 1;
   notes.add('AmmoCost', null);
   return undefined;
 };

@@ -18,7 +18,7 @@ const gunFrom = (lua: string) => {
 
 const LAUNCHER = `{
   Name = "Big Gun", Link = "Big Gun", Slot = "Primary", Class = "Launcher", MaxRank = 30,
-  Magazine = 5, Reload = 2.5, AmmoMax = math.huge, Trigger = "Active",
+  Magazine = 5, Reload = 2.5, AmmoMax = math.huge, Trigger = "Active", IncarnonChargeGain = 3,
   Zoom = { "3x Zoom (+30% Headshot Damage)", "6x (+20% Critical Chance)" },
   Attacks = {
     { AttackIndex = 1, AttackName = "Normal Attack", Damage = { Impact = 75 }, AmmoCost = 1,
@@ -28,7 +28,12 @@ const LAUNCHER = `{
       Damage = { Blast = 350 }, CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1,
       FireRate = 1, Multishot = 1, ShotType = "AoE", Range = 4,
       Falloff = { StartRange = 0, EndRange = 4, Reduction = 0.8 } },
-    { AttackIndex = 3, AttackName = "Incarnon Form", Damage = { Heat = 1 } },
+    { AttackIndex = 3, AttackName = "Incarnon Form", Damage = { Heat = 50 }, CritChance = 0.3,
+      CritMultiplier = 3, StatusChance = 0.2, FireRate = 8, Multishot = 1, ShotType = "Hit-Scan",
+      Trigger = "Auto", IncarnonCharges = 30 },
+    { AttackIndex = 4, AttackParentIndex = 3, AttackName = "Form Burst", Damage = { Heat = 20 },
+      CritChance = 0.3, CritMultiplier = 3, StatusChance = 0.2, FireRate = 8, Multishot = 1,
+      ShotType = "AoE", Falloff = { StartRange = 0, EndRange = 2, Reduction = 0 } },
   },
 }`;
 
@@ -48,7 +53,7 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
         },
       ],
     });
-    expect(gun.ammo).not.toHaveProperty('maxAmmo');
+    expect(gun['ammo']).not.toHaveProperty('maxAmmo');
     expect(gun.attacks).toEqual([
       expect.objectContaining({
         id: 'normal',
@@ -73,7 +78,6 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
   it('notes what it has no rule for, rather than guess', () => {
     expect(gunFrom(LAUNCHER).notes).toEqual([
       'Zoom: "6x (+20% Critical Chance)"',
-      'Attacks: "Incarnon Form"',
       'Normal Attack.ForcedProcs: "Stagger"',
     ]);
     const odd = LAUNCHER.replace('"Launcher"', '"Arch-Gun"').replace('"Active"', '"Mag Burst"');
@@ -82,13 +86,35 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     );
   });
 
+  it('maps its Incarnon form apart, charged on weak point hits (ABA-157)', () => {
+    const { gun } = gunFrom(LAUNCHER);
+    expect(gun.attacks.map(({ id }) => id)).toEqual(['normal', 'grenade-detonation']);
+    expect(gun).toMatchObject({
+      incarnon: {
+        attacks: [
+          { id: 'incarnon-form', trigger: 'auto', ammoCost: 1, linkedAttacks: ['form-burst'] },
+          { id: 'form-burst', shotType: 'aoe', ammoCost: 0 },
+        ],
+        charge: { source: 'weakPointHit', perHit: 3, max: 30 },
+        evolutions: [],
+      },
+    });
+    const torid = gunFrom(LAUNCHER.replace('Name = "Big Gun"', 'Name = "Torid"')).gun;
+    expect(torid).toMatchObject({ incarnon: { charge: { source: 'directHit' } } });
+  });
+
   it('reads a battery and a sniper combo, and doubles a bow’s fire rate bonuses', () => {
     const battery = LAUNCHER.replace(
       'Reload = 2.5,',
       'Reload = 2.5, ReloadStyle = "Regenerate", ReloadRate = 10, ReloadDelay = 1, SniperComboMin = 5, SniperComboReset = 2,',
     ).replace('"Launcher"', '"Bow"');
     const { gun } = gunFrom(battery);
-    expect(gun.ammo).toEqual({ magazine: 5, reloadStyle: 'battery', regenRate: 10, regenDelay: 1 });
+    expect(gun['ammo']).toEqual({
+      magazine: 5,
+      reloadStyle: 'battery',
+      regenRate: 10,
+      regenDelay: 1,
+    });
     expect(gun).toMatchObject({ fireRateBonusScale: 2, sniperCombo: { minHits: 5, reset: 2 } });
   });
 });

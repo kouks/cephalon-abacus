@@ -81,3 +81,18 @@ export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
   'two-handed-nikana': ['bleed'],
   whip: ['bleed'],
 };
+
+/** Families whose Incarnon form charges on direct hits, not weak point hits (the wiki's Incarnon page). */
+export const DIRECT_HIT_CHARGE: readonly string[] = ['angstrum', 'torid'];
+
+/** A melee form turns on with a heavy attack at 6x and lasts 180 s (the wiki's Incarnon page)... */
+export const MELEE_FORM = { combo: 6, duration: 180 } as const;
+
+/** ...but for these families. */
+export const MELEE_FORM_EXCEPTIONS: Readonly<
+  Record<string, { readonly combo?: number; readonly duration?: number }>
+> = {
+  innodem: { combo: 5, duration: 90 },
+  ruvox: { duration: 90 },
+  obex: { duration: 90 },
+};
