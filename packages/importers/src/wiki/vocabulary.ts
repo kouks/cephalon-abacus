@@ -20,8 +20,8 @@ export const CLASSES: Readonly<Record<string, WeaponClass>> = {
   Tome: 'tome',
 };
 
-/** Fire rate bonuses count double on bows (BIBLE §9, T-10's Paris). */
-export const DOUBLED_FIRE_RATE: readonly WeaponClass[] = ['bow'];
+/** Fire rate bonuses count double on bows and crossbows (BIBLE §9: T-10's Paris, T-91's Zhuge Prime). */
+export const DOUBLED_FIRE_RATE: readonly WeaponClass[] = ['bow', 'crossbow'];
 
 export const TRIGGERS: Readonly<Record<string, Attack['trigger']>> = {
   Auto: 'auto',
