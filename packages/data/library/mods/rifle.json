@@ -252,6 +252,7 @@
     {
       "id": "galvanized-aptitude",
       "name": "Galvanized Aptitude",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponStatusChanceSPMod",
       "source": "https://wiki.warframe.com/w/Galvanized_Aptitude",
       "gameVersion": "44.1.4.1",
       "kind": "mod",

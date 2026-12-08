@@ -14,6 +14,13 @@ describe('a wiki data module, as plain data (ABA-155)', () => {
     });
   });
 
+  it('reads a module that returns a table it kept in a local (ABA-159)', () => {
+    const source = `-- comments first
+      local modData = { Mods = { Serration = { MaxRank = 10 } } }
+      return modData`;
+    expect(luaModule(source)).toEqual({ Mods: { Serration: { MaxRank: 10 } } });
+  });
+
   it('refuses what isn’t a literal, rather than guess', () => {
     expect(() => luaModule('return { A = f() }')).toThrow(/can't read/);
     expect(() => luaModule('local a = 1')).toThrow(/returns one table/);

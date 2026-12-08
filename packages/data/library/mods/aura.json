@@ -6,6 +6,7 @@
     {
       "id": "corrosive-projection",
       "name": "Corrosive Projection",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/EnemyArmorReductionAuraMod",
       "source": "https://wiki.warframe.com/w/Corrosive_Projection",
       "gameVersion": "44.1.4.1",
       "kind": "aura",
