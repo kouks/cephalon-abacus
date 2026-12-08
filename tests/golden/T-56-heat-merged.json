@@ -10,56 +10,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, which has no armor or shields, a plain Arca Plasmor at rank 30 with Incendiary Coat (5) and Shotgun Savvy (5), at the body from about 5 m, recorded, and no numbers predicted. Arca Plasmor is in the fixture for the reason in T-27. Its innate Radiation stays apart from the Heat of Incendiary Coat: the wiki’s Damage page says basic elements cannot combine with an innate secondary. Part 1, one proc: 856 and 1,371 are (seed + 1) × 0.5 × 1.9 × 1.5, the Runner’s weakness to Heat, with the white and yellow seeds of T-55, six of them from 1 s after the shot, as the wiki’s Heat page says. Part 2, three procs about 2 s apart: every number after the second shot is one pulse of all the stacks on the enemy with one +1. Run 1’s 2,226 is one yellow and one white stack and 3,081 one yellow and two white; run 2’s 1,711 is two white and 2,566 three. Each stack its own +1 would show 2,227, 3,083, 1,712 and 2,568, or a number for each stack. Six numbers came after the third shot in both runs, the first stack’s among them, so each new proc kept every stack going, as the wiki’s merged instance has it (ABA-79). Each case is one pulse, with the stacks on it put on the enemy (enemy.dots), as in T-51. All the stacks come from one build, so it doesn’t test pulseTakesFirstBonuses (T-13).",
-  "weapons": [
-    {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 0.5
   },

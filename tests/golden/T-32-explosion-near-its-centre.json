@@ -10,67 +10,6 @@
     }
   ],
   "notes": "A level 200 Runner, paused in the Simulacrum, and no numbers were predicted to Pavel. The report said level 220; the level doesn't matter here. The numbers were read off the screenshots, one for each row: 350, 350, 330, 614 (yellow), 278; 350, 347, 669 (yellow), 628 (yellow), 286. They are taken to be at 0 to 2 m, in steps of 0.5 m. An explosion counts up to the enemy's body, which is about half a metre out from where the distance is taken to. Placed by eye. Adhesive Blast only makes the grenades stick, so it is left out. Carmine Penta is not in the library yet.",
-  "weapons": [
-    {
-      "id": "carmine-penta",
-      "name": "Carmine Penta",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta",
-      "source": "https://wiki.warframe.com/w/Carmine_Penta",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["launcher"],
-      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 40,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.5
-      },
-      "attacks": [
-        {
-          "id": "grenade-impact",
-          "name": "Grenade Impact",
-          "damage": {
-            "impact": 75
-          },
-          "trigger": "active",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.1,
-          "critMultiplier": 2,
-          "statusChance": 0.1,
-          "fireRate": 2.7,
-          "ammoCost": 1,
-          "projectileSpeed": 20,
-          "linkedAttacks": ["grenade-detonation"],
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "grenade-detonation",
-          "name": "Grenade Detonation",
-          "damage": {
-            "blast": 350
-          },
-          "shotType": "aoe",
-          "multishot": 1,
-          "critChance": 0.1,
-          "critMultiplier": 2,
-          "statusChance": 0.1,
-          "fireRate": 2.7,
-          "ammoCost": 0,
-          "trigger": "active",
-          "aoe": {
-            "radius": 4,
-            "centerPct": 1,
-            "edgePct": 0.5,
-            "losRequired": false
-          },
-          "flags": ["canCrit", "isAoE"]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 25
   },

@@ -18,56 +18,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, one shot every 3 s, recorded, no numbers predicted. T-58’s rank 30 Arca Plasmor with Incendiary Coat (5), Frigid Blast (3) and Shotgun Savvy (5), Blast from +90% Heat and +60% Cold, and Xaku’s Xata’s Whisper at max rank. Its strength was 184%: three Tau Crimson shards’ 45%, Blind Rage’s 99% and Overextended’s −60%, each exact on the wiki, so the fixture sets that strength on the library's Xata’s Whisper, 26% × 1.84 = 47.84% (ABA-123). The shots, 1,500 and 2,403, and their Blast numbers, 180 and 288, are T-58’s. The white shot’s Void hit, 718, is 47.84% of 1,500, and the white detonation’s, 215, is 47.84% of 180 × (1 + 1.5), the weapon’s elemental bonuses from mods, unquantized, as the wiki’s Blast page says: counting the Arca Plasmor’s innate Radiation among them would make 301. evaluate leaves detonations’ extra hits to a fight, so the fixture has the shots’ alone; metrics/detonationExtras.test.ts has the rule. The two yellow Void hits read one lower than the engine: 1,149 where 47.84% of 2,402.93 is 1,149.56, and 344 where 47.84% of 288.35 × 2.5 is 344.86. Pavel checked both on the recording, and T-61’s yellow Void hits matched to the digit, so the gap is in the game, unexplained: under a point, 0.05% and 0.25%. The fixture keeps every reading, with a tolerance of 1 for the 1,149.",
-  "weapons": [
-    {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "modules": [
     {
       "id": "frigid-blast",

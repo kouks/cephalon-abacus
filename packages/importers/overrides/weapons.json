@@ -1058,6 +1058,31 @@
           "flags": ["canCrit"]
         }
       }
+    },
+    {
+      "weapon": "arca-plasmor",
+      "reason": "Its forced Impact procs only within 14 m, and it has a 1x headshot multiplier (the wiki's Arca Plasmor page; Pavel saw no headshot bonus). The weapon data has neither.",
+      "attacks": {
+        "normal": {
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1,
+              "within": 14
+            }
+          ],
+          "flags": ["canCrit"]
+        }
+      }
+    },
+    {
+      "weapon": "aegrit",
+      "reason": "Its explosion crits for 1.9x by the arsenal, as Pavel read it in T-35, where the wiki says 2x.",
+      "attacks": {
+        "detonation": {
+          "critMultiplier": 1.9
+        }
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@ import { resolveHit } from '#engine/resolve/resolveHit.ts';
 import type { Target } from '#engine/resolve/target.ts';
 import { findTarget } from '#engine/resolve/target.ts';
 
-import { realAttack, realLibrary as library } from './realAttack.ts';
+import { realAttack, realLibrary as library, seedWeapons } from './realAttack.ts';
 
 const DUMMY = findTarget('neutral-dummy', library);
 
@@ -35,7 +35,7 @@ const numbers = (...args: Parameters<typeof resolve>) => {
 };
 
 describe('every seed weapon', () => {
-  const attacks = [...library.weapons.values()].flatMap(({ id, attacks: own }) =>
+  const attacks = seedWeapons.flatMap(({ id, attacks: own }) =>
     own.map((attack) => [id, attack.id] as const),
   );
 

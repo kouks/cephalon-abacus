@@ -16,54 +16,6 @@
   "notes": "Asked for in the Simulacrum with AI paused, one enemy at a time, at its body from about 5 m, with Arca Plasmor, and no numbers were predicted to Pavel. The hits are counted until the shield is gone, so all but the last of them were not enough. Loadout A has no mods. Its rows at level 150 have no case: they don't agree with one another, as the shields could grow back during a reload. The second report replaces them, with single shots of Lanka that each break a whole shield: 5% of what is left of one reaches health, so the shield is the number on it less 19 times the one on health. That puts it at 2,364 to 2,384 at level 50, 5,375 to 5,395 at 75, 8,004 to 8,024 at 100, 10,864 to 10,884 at 150 and 13,524 to 13,544 at 200, where the wiki says 2,384.4, 5,376.5, 8,006.7, 10,880.5 and 13,527.2. Level 50 is on the edge: with 2,384.4 shields, 615.495 would reach health, and 616 was seen. T-46 settles it: the game keeps shields whole, rounded to the nearest, so 2,384 and 615.516. They replay through the layers, as do the two numbers of each shot that broke a shield in the first report: the shield shows the rounded hit less the rounded health number. Lanka's charged shot is in the fixture, with Radiated Reload, neither of which the library has; Pavel used Serration, Radiated Reload, Primed Bane of Corpus, Stormbringer, Hellfire and Critical Delay, all at max. Arca Plasmor is in the fixture for the reason in T-27.",
   "weapons": [
     {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "lanka",
       "name": "Lanka",
       "uniqueName": "/Lotus/Weapons/ClanTech/Energy/Railgun",

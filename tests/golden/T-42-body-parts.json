@@ -18,45 +18,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum at level 10, Steel Path off, with an unmodded Lex, single hits from about 10 m, and no numbers were predicted to Pavel. Aklex was used, which has Lex's damage, crit and status per shot. Pavel has a MOA's legs as its body. The Obsolyte's screen was shot again with its shield gone, at level 40 in the screenshots, which changes nothing on a target without armor: 780 yellow and 1365 orange are 1.5x, a headcrit and a promotion, as the wiki's enemy data has the screen (the parts table has 1x, which would show 520 and 910). The outliers have no case: 1172 in the first report, 783, 1461 yellow and 2386 orange; Pavel takes them for a bug of the game. The Jaeger's backpack and the Culverin's canisters have no case: their numbers agree with neither of the wiki's answers, and the Jaeger's two with one another neither. The Jaeger's and the Culverin's bodies and the Jaeger's head are on armored health. Aklex is not in the library yet.",
-  "weapons": [
-    {
-      "id": "aklex",
-      "name": "Aklex",
-      "uniqueName": "/Lotus/Weapons/Tenno/Akimbo/AkLexPistols",
-      "source": "https://wiki.warframe.com/w/Aklex",
-      "gameVersion": "44.1.4.1",
-      "slot": "secondary",
-      "class": ["dual-pistol"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 12,
-        "maxAmmo": 210,
-        "reloadStyle": "magazine",
-        "reloadTime": 3
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "impact": 13,
-            "puncture": 104,
-            "slash": 13
-          },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.1,
-          "fireRate": 1.58,
-          "ammoCost": 1,
-          "range": 300,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
   "tolerance": {
     "hits": 0.5
   },

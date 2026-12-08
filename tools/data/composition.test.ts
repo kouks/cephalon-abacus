@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Weapon } from '#data/schema/weapon.ts';
 
-import { realAttack, realLibrary as library } from './realAttack.ts';
+import { realAttack, seedWeapons } from './realAttack.ts';
 
 const compose = (weaponId: string, attackId: string, modules: readonly string[] = []) =>
   realAttack(weaponId, attackId, { modules }).composition;
@@ -19,8 +19,29 @@ const describeDamage = ({ id, name, attacks }: Weapon) =>
 
 describe('the seed weapons', () => {
   it('have damage for every type, before and after quantization', () => {
-    expect([...library.weapons.values()].flatMap(describeDamage)).toMatchInlineSnapshot(`
+    expect(seedWeapons.flatMap(describeDamage)).toMatchInlineSnapshot(`
       [
+        "Braton, Normal Attack: impact 7.92 to 8.25, puncture 7.92 to 8.25, slash 8.16 to 8.25",
+        "Soma Prime, Fully Spooled: impact 1.2 to 1.13, puncture 4.8 to 4.88, slash 6 to 6",
+        "Tigris Prime, Normal Attack: impact 19.5 to 18.28, puncture 19.5 to 18.28, slash 156 to 158.44",
+        "Hek, Normal Attack: impact 11.25 to 11.72, puncture 48.75 to 49.22, slash 15 to 14.06",
+        "Felarx, Normal Attack: impact 38 to 35.63, puncture 68.4 to 71.25, slash 83.6 to 83.13",
+        "Phenmor, Normal Attack: puncture 42 to 43.75, slash 98 to 96.25",
+        "Torid, Grenade Impact: toxin 100 to 100",
+        "Vectis, Normal Attack: impact 90 to 91.41, puncture 78.75 to 77.34, slash 56.25 to 56.25",
+        "Vectis Prime, Normal Attack: impact 140 to 142.19, puncture 157.5 to 153.13, slash 52.5 to 54.69",
+        "Paris, Uncharged Shot: impact 8 to 10, puncture 120 to 120, slash 32 to 30",
+        "Paris, Charged Shot: impact 16 to 20, puncture 256 to 260, slash 48 to 50",
+        "Burston, Normal Attack: impact 10 to 10.31, puncture 10 to 10.31, slash 10 to 10.31",
+        "Amprex, Normal Attack: electricity 22 to 22",
+        "Penta, Grenade Impact: impact 75 to 75",
+        "Penta, Grenade Detonation: blast 350 to 350",
+        "Nagantaka Prime, Semi-Auto: impact 1.73 to 0, puncture 15.57 to 16.22, slash 155.7 to 156.78",
+        "Kohm, Fully Spooled: impact 6 to 5.63, puncture 6 to 5.63, slash 18 to 17.81",
+        "Kuva Kohm, Fully Spooled: impact 4 to 3.75, puncture 4 to 3.75, slash 12 to 11.88",
+        "Lex, Normal Attack: impact 13 to 12.19, puncture 104 to 105.63, slash 13 to 12.19",
+        "Kuva Nukor, Normal Attack: radiation 21 to 21, magnetic 12.6 to 12.6",
+        "Laetum, Normal Attack: impact 64 to 65, slash 96 to 95",
         "Gram Prime, Normal Attack: impact 60 to 56.25, puncture 15 to 18.75, slash 225 to 225",
         "Gram Prime, Heavy Attack: impact 360 to 337.5, puncture 90 to 112.5, slash 1350 to 1350",
         "Gram Prime, Slide Attack: impact 120 to 112.5, puncture 30 to 37.5, slash 450 to 450",
@@ -63,27 +84,6 @@ describe('the seed weapons', () => {
         "Exalted Umbra Blade, Slide Energy Wave: impact 80.4 to 83.75, puncture 80.4 to 83.75, slash 375.2 to 368.5",
         "Exalted Umbra Blade, Slam Attack: impact 500 to 500",
         "Exalted Umbra Blade, Heavy Slam Attack: blast 750 to 750",
-        "Braton, Normal Attack: impact 7.92 to 8.25, puncture 7.92 to 8.25, slash 8.16 to 8.25",
-        "Soma Prime, Fully Spooled: impact 1.2 to 1.13, puncture 4.8 to 4.88, slash 6 to 6",
-        "Tigris Prime, Normal Attack: impact 19.5 to 18.28, puncture 19.5 to 18.28, slash 156 to 158.44",
-        "Hek, Normal Attack: impact 11.25 to 11.72, puncture 48.75 to 49.22, slash 15 to 14.06",
-        "Felarx, Normal Attack: impact 38 to 35.63, puncture 68.4 to 71.25, slash 83.6 to 83.13",
-        "Phenmor, Normal Attack: puncture 42 to 43.75, slash 98 to 96.25",
-        "Torid, Grenade Impact: toxin 100 to 100",
-        "Vectis, Normal Attack: impact 90 to 91.41, puncture 78.75 to 77.34, slash 56.25 to 56.25",
-        "Vectis Prime, Normal Attack: impact 140 to 142.19, puncture 157.5 to 153.13, slash 52.5 to 54.69",
-        "Paris, Uncharged Shot: impact 8 to 10, puncture 120 to 120, slash 32 to 30",
-        "Paris, Charged Shot: impact 16 to 20, puncture 256 to 260, slash 48 to 50",
-        "Burston, Normal Attack: impact 10 to 10.31, puncture 10 to 10.31, slash 10 to 10.31",
-        "Amprex, Normal Attack: electricity 22 to 22",
-        "Penta, Grenade Impact: impact 75 to 75",
-        "Penta, Grenade Detonation: blast 350 to 350",
-        "Nagantaka Prime, Semi-Auto: impact 1.73 to 0, puncture 15.57 to 16.22, slash 155.7 to 156.78",
-        "Kohm, Fully Spooled: impact 6 to 5.63, puncture 6 to 5.63, slash 18 to 17.81",
-        "Kuva Kohm, Fully Spooled: impact 4 to 3.75, puncture 4 to 3.75, slash 12 to 11.88",
-        "Lex, Normal Attack: impact 13 to 12.19, puncture 104 to 105.63, slash 13 to 12.19",
-        "Kuva Nukor, Normal Attack: radiation 21 to 21, magnetic 12.6 to 12.6",
-        "Laetum, Normal Attack: impact 64 to 65, slash 96 to 95",
       ]
     `);
   });

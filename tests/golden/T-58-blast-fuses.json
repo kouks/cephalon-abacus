@@ -18,56 +18,6 @@
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh Infested Runner at level 200 for each run, at the body from about 5 m, recorded, no numbers predicted. Parts 1 to 3: a rank 30 Arca Plasmor with Incendiary Coat (5), Frigid Blast (3) and Shotgun Savvy (5), then with Shotgun Elementalist (5), then with Lingering Torment (5) instead, one shot at a time. Part 4: a rank 30 Hek with Scattering Inferno (3), Frigid Blast (3), Shotgun Savvy (5) and Lingering Torment (5), fired until 10 stacks. Arca Plasmor is in the fixture for the reason in T-27, Scattering Inferno as in T-51, Shotgun Elementalist as in T-55, and Frigid Blast at the wiki’s +60% Cold and +60% status chance at rank 3. Each Blast number is 30% of the hit’s seed, times status damage, with no +1 and no elemental bonus, as the wiki’s Blast page says: 180 and 288 are 0.3 × 600 and 0.3 × 961.17, 342 and 548 those × 1.9, and Lingering Torment leaves them alone. The Runner is no Deimos one, so Blast has no bonus on it. Pavel first read the fuse as about 1 s, and about 2 s with Lingering Torment; asked to step through the recording, he found them closer to the wiki’s 1.5 s and 1.5 × 1.9 = 2.85 s, which unit tests cover. At 10 stacks the target took each stack’s own 30% at once, as separate numbers: 23 for each of the 8 white pellets’ stacks and 45 for the 2 yellow ones (0.3 × 75 and 0.3 × 150.04). The 2,700 he first saw landed on another Runner next to it: 300% of each stack, 3 × (8 × 75 + 2 × 150.04), the wiki’s burst, which spares the enemy the stacks were on. The engine leaves the burst out of a fight with one enemy.",
-  "weapons": [
-    {
-      "id": "arca-plasmor",
-      "name": "Arca Plasmor",
-      "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShotgun/CrpShotgun",
-      "source": "https://wiki.warframe.com/w/Arca_Plasmor",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["shotgun"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 10,
-        "maxAmmo": 50,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.8
-      },
-      "attacks": [
-        {
-          "id": "normal",
-          "name": "Normal Attack",
-          "damage": {
-            "radiation": 600
-          },
-          "trigger": "semi",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.22,
-          "critMultiplier": 1.6,
-          "statusChance": 0.28,
-          "fireRate": 1.1,
-          "ammoCost": 1,
-          "falloff": {
-            "start": 10,
-            "end": 20,
-            "minPct": 0.3333
-          },
-          "range": 30,
-          "projectileSpeed": 60,
-          "flags": ["canCrit"],
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1,
-              "within": 14
-            }
-          ]
-        }
-      ]
-    }
-  ],
   "modules": [
     {
       "id": "scattering-inferno",

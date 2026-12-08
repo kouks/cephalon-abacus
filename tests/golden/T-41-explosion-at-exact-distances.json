@@ -12,67 +12,6 @@
   "notes": "Follie's barrel with its middle on a crossing of the floor's lines, 4 m apart, in the Simulacrum, no mods, and no numbers were predicted to Pavel. The barrel is a neutral target. Opticor charged fully. The numbers are up to 9 cm nearer and 2 cm further than the crossings, so the tolerance is a decimetre. Aegrit's explosion crits for 1.9x by the arsenal, as Pavel read it, where the wiki says 2x. The wiki's straight line would show 549, 446 and 301, and 240 and 174. Aegrit and Opticor are not in the library yet.",
   "weapons": [
     {
-      "id": "aegrit",
-      "name": "Aegrit",
-      "uniqueName": "/Lotus/Weapons/Grineer/ThrowingWeapons/GrnVorStickyBomb/GrnVorStickyBomb",
-      "source": "https://wiki.warframe.com/w/Aegrit",
-      "gameVersion": "44.1.4.1",
-      "slot": "secondary",
-      "class": ["thrown"],
-      "compatTags": ["PROJECTILE", "THROWN", "AOE"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 2,
-        "maxAmmo": 4,
-        "reloadStyle": "magazine",
-        "reloadTime": 1.3
-      },
-      "attacks": [
-        {
-          "id": "direct-hit",
-          "name": "Direct Hit",
-          "damage": {
-            "impact": 4.5,
-            "puncture": 1.8,
-            "slash": 2.7
-          },
-          "trigger": "active",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.37,
-          "critMultiplier": 1.9,
-          "statusChance": 0.19,
-          "fireRate": 2,
-          "ammoCost": 1,
-          "projectileSpeed": 30,
-          "linkedAttacks": ["detonation"],
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "detonation",
-          "name": "Detonation",
-          "damage": {
-            "blast": 797
-          },
-          "shotType": "aoe",
-          "multishot": 1,
-          "critChance": 0.37,
-          "critMultiplier": 1.9,
-          "statusChance": 0.19,
-          "fireRate": 2,
-          "ammoCost": 0,
-          "trigger": "active",
-          "aoe": {
-            "radius": 9,
-            "centerPct": 1,
-            "edgePct": 0.3,
-            "losRequired": false
-          },
-          "flags": ["canCrit", "isAoE"]
-        }
-      ]
-    },
-    {
       "id": "opticor",
       "name": "Opticor",
       "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpBFG/CrpBFG",

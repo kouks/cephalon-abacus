@@ -6,9 +6,9 @@ import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
-import { realLibrary as library } from './realAttack.ts';
+import { realLibrary as library, seedWeapons } from './realAttack.ts';
 
-const weapons = [...library.weapons.values()];
+const weapons = seedWeapons;
 
 /** The seed melee weapons, unmodded, on the body of the neutral dummy. */
 const metricsOf = (weaponId: string, build: object = {}, assumptions = {}) => {
@@ -21,7 +21,7 @@ const metricsOf = (weaponId: string, build: object = {}, assumptions = {}) => {
   return buildMetrics(parsed, library, assumptions);
 };
 
-const MELEE = [...library.weapons.values()].filter(({ melee }) => melee !== undefined);
+const MELEE = seedWeapons.filter(({ melee }) => melee !== undefined);
 
 /** A base crit multiplier as the game stores it. */
 const stored = (multiplier: number) => (Math.round((multiplier * 4095) / 32) * 32) / 4095;
