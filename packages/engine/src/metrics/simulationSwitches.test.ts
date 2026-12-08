@@ -134,6 +134,22 @@ describe('triggers a fight’s own hits meet (ABA-32)', () => {
     expect(stacksOf(fightWith({ module, attack })).every(([, stacks]) => stacks === 0)).toBe(true);
   });
 
+  it('earns from a hit that neither crits nor procs, as likely as both (ABA-153)', () => {
+    const attack = { critChance: 0.25, statusChance: 0.5, flags: ['canCrit'] };
+    const result = fightWith({ module: buffOn('onPlainHit', 10, { duration: 20 }), attack });
+    expect(stacksOf(result).slice(0, 3)).toEqual([
+      [0, 0],
+      [0.5, 0.38],
+      [1, 0.75],
+    ]);
+  });
+
+  it('earns nothing from a plain hit where it always procs', () => {
+    const attack = { statusChance: 1.2 };
+    const result = fightWith({ module: buffOn('onPlainHit', 10, { duration: 20 }), attack });
+    expect(stacksOf(result).every(([, stacks]) => stacks === 0)).toBe(true);
+  });
+
   it('earns from a crit, as likely as the hit is to crit', () => {
     const attack = { critChance: 0.25, flags: ['canCrit'] };
     const result = fightWith({ module: buffOn('onCrit', 10, { duration: 20 }), attack });
