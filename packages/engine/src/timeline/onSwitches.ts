@@ -1,5 +1,6 @@
 import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
+import { isInForm } from './fighting';
 import type { Handler } from './run';
 import { NO_STATUSES } from './statuses';
 import { earned, stacksNow, switchesStart } from './switches';
@@ -27,7 +28,7 @@ const stacksOf = (switching: Switching | undefined, state: Fighting, at: number)
 export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
   const { switching, incarnon } = setup;
   const stacks = stacksOf(switching, state, at);
-  if (state.incarnon?.isForm === true && incarnon !== undefined) {
+  if (isInForm(state, at) && incarnon !== undefined) {
     return firing(setup, incarnon.armedAt(stacks));
   }
   return switching === undefined ? setup : { ...setup, ...switching.armedAt(stacks) };

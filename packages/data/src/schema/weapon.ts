@@ -62,18 +62,26 @@ const meleeSchema = object({
   ranged: slugSchema.exactOptional(),
 });
 
+const gauge = { perHit: positive, max: positive };
+/**
+ * What turns a form on: a gun's gauge full, in rounds (Laetum: 18 a weak point hit, 216 at most); a
+ * melee weapon's heavy attack at this combo multiplier or more, for this many seconds, unrenewed.
+ */
+const chargeSchema = z.discriminatedUnion('source', [
+  object({ source: z.literal('weakPointHit'), ...gauge }),
+  object({ source: z.literal('directHit'), ...gauge }),
+  object({ source: z.literal('heavyAtCombo'), combo: positive, duration: positive }),
+]);
+
 /**
  * An Incarnon form (BIBLE §14): its attacks, which join the weapon's with the `incarnon` flag, the
- * first its firing mode; its charge, in rounds (Laetum: 18 for each weak point hit, 216 at most); and
- * its evolutions from tier 2 on, tier 1 being the form, each choice a module a build can take.
+ * first a gun's form's firing mode; what turns it on; and its evolutions from tier 2 on, tier 1
+ * being the form, each choice a module a build can take. Its bonuses are the weapon's passives on
+ * `incarnonFormActive`.
  */
 const incarnonSchema = object({
   attacks: z.array(attackSchema).min(1).readonly(),
-  charge: object({
-    source: z.enum(['weakPointHit', 'directHit', 'heavyAtCombo']),
-    perHit: positive,
-    max: positive,
-  }),
+  charge: chargeSchema,
   evolutions: list(object({ tier: positiveInt, choices: z.array(moduleSchema).min(1).readonly() })),
 });
 

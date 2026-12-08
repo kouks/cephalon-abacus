@@ -103,6 +103,7 @@ describe('every seed weapon', () => {
         "nikana-prime: ",
         "orthos-prime: ",
         "heat-dagger: normal mergedStacks, heavy mergedStacks, slide mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
+        "innodem: incarnon-projectile incarnonCharge",
         "glaive-prime: ",
         "exalted-umbra-blade: ",
         "braton: ",

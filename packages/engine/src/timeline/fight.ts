@@ -79,7 +79,8 @@ const handlerOf =
     switch (event.kind) {
       case 'fire': {
         const from = context.hits.length;
-        return afterShot(context, state, { handled: onFire(context, state, event), from });
+        const handled = onFire(context, state, event);
+        return afterShot(context, state, { handled, from, at: event.at });
       }
       case 'incarnonSwap':
         return onSwap(context, state, event.at);

@@ -17,7 +17,7 @@ type Ammo = { readonly magazine?: ModdedStat; readonly reloadTime?: ModdedStat }
  * is the weapon's.
  */
 export const formAmmo = ({ incarnon }: Weapon, attack: Attack, ammo: Ammo): Ammo =>
-  incarnon === undefined || !isForm(attack)
+  incarnon === undefined || incarnon.charge.source === 'heavyAtCombo' || !isForm(attack)
     ? ammo
     : {
         magazine: unmodded(incarnon.charge.max),

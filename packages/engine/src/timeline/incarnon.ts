@@ -9,7 +9,7 @@ type Handled = ReturnType<Handler<Fighting>>;
 /** A gauge this close to full is full: expected value adds shares that may never sum exactly. */
 const FULL = 1e-9;
 
-const NORMAL = { charge: 0, isForm: false } as const;
+const NORMAL: NonNullable<Fighting['incarnon']> = { charge: 0, isForm: false };
 
 /**
  * Whether a hit fills the gauge: a pellet on a weak point, or any direct hit, as the weapon says.
@@ -18,13 +18,15 @@ const NORMAL = { charge: 0, isForm: false } as const;
 const isDirect = ({ hit, built }: TimedHit) =>
   hit.trace.extraOf === undefined && built.attack.flags?.includes('isAoE') !== true;
 
+type Gauge = Extract<IncarnonSetup['charge'], { readonly perHit: number }>;
+
 const fills =
-  ({ source }: IncarnonSetup['charge']) =>
+  ({ source }: Gauge) =>
   (hit: TimedHit) =>
     isDirect(hit) && (source === 'directHit' || hit.part.bodyParts.includes('weakPoint'));
 
 /** What a shot's hits add to the gauge, in rounds: its share of each pellet in expected value. */
-const chargedBy = (charge: IncarnonSetup['charge'], hits: readonly TimedHit[]) =>
+const chargedBy = (charge: Gauge, hits: readonly TimedHit[]) =>
   hits.filter(fills(charge)).reduce((sum, { amount }) => sum + amount * charge.perHit, 0);
 
 const isCycle = ({ kind }: TimelineEvent) => kind === 'fire' || kind === 'reloadStart';
@@ -45,28 +47,68 @@ const traced = (context: Context, from: number, incarnon: NonNullable<Fighting['
   }
 };
 
+type Shot = { readonly handled: Handled; readonly from: number; readonly at: number };
+type Swing = Extract<IncarnonSetup['charge'], { readonly source: 'heavyAtCombo' }>;
+
 /**
  * After a shot of an Incarnon gun (BIBLE §14): out of its form, its hits fill the gauge, and once it
  * is full the gun swaps to its form instead of firing again; in the form, it swaps back once its
  * rounds are spent, instead of reloading.
  */
-export const afterShot = (
+const afterGunShot = (
   context: Context,
   before: Fighting,
-  { handled, from }: { readonly handled: Handled; readonly from: number },
-): Handled => {
-  const { incarnon } = context;
-  if (incarnon === undefined) return handled;
+  { handled, from, charge }: Shot & { readonly charge: Gauge },
+) => {
   const now = before.incarnon ?? NORMAL;
   traced(context, from, now);
-  const { max } = incarnon.charge;
-  const added = now.isForm ? 0 : chargedBy(incarnon.charge, context.hits.slice(from));
-  const charge = Math.min(now.charge + added, max);
+  const added = now.isForm ? 0 : chargedBy(charge, context.hits.slice(from));
+  const filled = Math.min(now.charge + added, charge.max);
   const isDue = now.isForm
     ? handled.next.some(({ kind }) => kind === 'reloadStart')
-    : charge >= max - FULL;
-  const state = { ...handled.state, incarnon: { ...now, charge } };
+    : filled >= charge.max - FULL;
+  const state = { ...handled.state, incarnon: { ...now, charge: filled } };
   return { ...handled, state, ...(isDue ? { next: swapInstead(handled.next) } : {}) };
+};
+
+/** A melee form that ran out before the shot, back to normal, with its swap back. */
+const expired = (context: Context, before: Fighting, at: number) => {
+  const now = before.incarnon ?? NORMAL;
+  if (now.until === undefined || at < now.until) return now;
+  context.swaps.push({ at: now.until, toForm: false });
+  return NORMAL;
+};
+
+/** Whether a hit is a heavy attack at the combo multiplier that turns the form on, or more. */
+const turnsOn =
+  (combo: number) =>
+  ({ hit, built, amount }: TimedHit) =>
+    amount > 0 && built.attack.flags?.includes('heavy') === true && (hit.trace.combo ?? 1) >= combo;
+
+/**
+ * After a swing of an Incarnon melee weapon (BIBLE §14): a heavy attack at its combo multiplier or
+ * more turns the form on, for its duration, and one in the form doesn't renew it.
+ */
+const afterSwing = (
+  context: Context,
+  before: Fighting,
+  { handled, from, at, charge: { combo, duration } }: Shot & { readonly charge: Swing },
+) => {
+  const now = expired(context, before, at);
+  traced(context, from, now);
+  const isOn = !now.isForm && context.hits.slice(from).some(turnsOn(combo));
+  if (isOn) context.swaps.push({ at, toForm: true });
+  const incarnon = isOn ? { charge: 0, isForm: true, until: at + duration } : now;
+  return { ...handled, state: { ...handled.state, incarnon } };
+};
+
+/** After a shot of an Incarnon weapon whose form the fight fires (BIBLE §14). */
+export const afterShot = (context: Context, before: Fighting, shot: Shot): Handled => {
+  const charge = context.incarnon?.charge;
+  if (charge === undefined) return shot.handled;
+  return charge.source === 'heavyAtCombo'
+    ? afterSwing(context, before, { ...shot, charge })
+    : afterGunShot(context, before, { ...shot, charge });
 };
 
 /**
