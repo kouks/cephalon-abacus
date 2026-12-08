@@ -4,6 +4,7 @@ const PAGES = {
   secondary: 'Module:Weapons/data/secondary',
   melee: 'Module:Weapons/data/melee',
   mods: 'Module:Mods/data',
+  arcanes: 'Module:Arcane/data',
 } as const;
 
 export type SavedModule = keyof typeof PAGES;

@@ -1,5 +1,5 @@
 /**
- * `pnpm data:wiki`: saves the wiki's data modules (weapons, mods) as raw Lua in `packages/importers/wiki/`,
+ * `pnpm data:wiki`: saves the wiki's data modules (weapons, mods, arcanes) as raw Lua in `packages/importers/wiki/`,
  * which the importers read, so a refresh is a reviewable diff of the wiki's own source.
  */
 import { writeFile } from 'node:fs/promises';

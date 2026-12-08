@@ -4,15 +4,19 @@ import { moduleSchema } from '@abacus/data/schema/module';
 import type { Module } from '@abacus/data/schema/module';
 
 import { luaModule } from '../lua';
+import type { LuaTable } from '../lua';
 import { merged } from '../overrides';
 import type { Note } from '../read';
 import { notesFor, tablesIn } from '../read';
 
+import { arcaneOf } from './arcane';
+import type { ModContext } from './mod';
 import { modOf } from './mod';
 
-/** A hand correction to a mod, with the reason it is right: fields merge, lists replace. */
+/** A hand correction to a mod or arcane, with the reason it is right: fields merge, lists replace. */
 const modOverrideSchema = z.strictObject({
-  mod: z.string().min(1),
+  /** Its id. */
+  module: z.string().min(1),
   reason: z.string().min(1),
   fields: z.record(z.string(), z.unknown()),
 });
@@ -22,35 +26,45 @@ export const modOverridesFileSchema = z.strictObject({ overrides: z.array(modOve
 export type ModOverride = z.infer<typeof modOverrideSchema>;
 
 export type ModImport = {
-  /** `Module:Mods/data`'s raw Lua. */
+  /** The data module's raw Lua: `Module:Mods/data` or `Module:Arcane/data`. */
   readonly source: string;
   readonly gameVersion: string;
   readonly overrides: readonly ModOverride[];
 };
 
+type Table = {
+  readonly key: 'Mods' | 'Arcanes';
+  readonly mapOf: (entry: LuaTable, context: ModContext) => Readonly<Record<string, unknown>>;
+};
+
 /**
- * The wiki's mods as ours (ABA-159): each mapped, its overrides applied, and checked by the schema.
+ * The wiki's mods or arcanes as ours: each mapped, its overrides applied, and checked by the schema.
  * One that fails it is left out, its problems among the notes. Entries the wiki marks to ignore are.
  */
-export const importMods = ({ source, gameVersion, overrides }: ModImport) => {
+const importModules = ({ source, gameVersion, overrides }: ModImport, { key, mapOf }: Table) => {
   const notes: Note[] = [];
-  const [, table = {}] = tablesIn(luaModule(source)).find(([key]) => key === 'Mods') ?? [];
-  const mods = tablesIn(table)
-    .filter(([, mod]) => mod['_IgnoreEntry'] !== true)
-    .flatMap(([key, mod]): Module[] => {
-      const own = notesFor(key, notes);
-      const mapped = modOf(mod, { notes: own, gameVersion });
+  const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === key) ?? [];
+  const modules = tablesIn(table)
+    .filter(([, entry]) => entry['_IgnoreEntry'] !== true)
+    .flatMap(([name, entry]): Module[] => {
+      const own = notesFor(name, notes);
+      const mapped = mapOf(entry, { notes: own, gameVersion });
       const patched = overrides
-        .filter((override) => override.mod === mapped.id)
-        .reduce<Readonly<Record<string, unknown>>>(
-          (fields, { fields: changes }) => merged(fields, changes),
-          mapped,
-        );
+        .filter((override) => override.module === mapped['id'])
+        .reduce((fields, { fields: changes }) => merged(fields, changes), mapped);
       const parsed = moduleSchema.safeParse(patched);
       for (const { path, message } of parsed.error?.issues ?? []) {
         own.add(`schema.${path.join('.')}`, message);
       }
       return parsed.success ? [parsed.data] : [];
     });
-  return { mods, notes };
+  return { modules, notes };
 };
+
+/** The wiki's mods (ABA-159). */
+export const importMods = (options: ModImport) =>
+  importModules(options, { key: 'Mods', mapOf: modOf });
+
+/** The wiki's arcanes (ABA-160). */
+export const importArcanes = (options: ModImport) =>
+  importModules(options, { key: 'Arcanes', mapOf: arcaneOf });

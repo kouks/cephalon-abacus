@@ -32,7 +32,7 @@ const readOf = (mod: LuaTable, isFrame: boolean, notes: Notes) =>
   isFrame ? { effects: [], locks: [] } : readDescription(stringAt(mod, 'Description') ?? '', notes);
 
 /** Its page on the wiki. */
-const sourceOf = (mod: LuaTable, name: string) =>
+export const sourceOf = (mod: LuaTable, name: string) =>
   `https://wiki.warframe.com/w/${(stringAt(mod, 'Link') ?? name).replaceAll(' ', '_')}`;
 
 /** One of the wiki's mods as ours (ABA-159), for its overrides and then the schema. */
