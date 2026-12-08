@@ -33,6 +33,7 @@
     "data:weapons": "node tools/run.ts packages/importers/src/wiki/writeWeapons.ts",
     "data:modules": "node tools/run.ts packages/importers/src/wiki/mods/writeModules.ts",
     "data:enemies": "node tools/run.ts packages/importers/src/wiki/enemies/writeEnemies.ts",
+    "data:update": "node tools/data/update/dataUpdate.ts",
     "bench": "node tools/run.ts tools/bench/buildPhase.ts",
     "deps:audit": "pnpm audit --audit-level high",
     "commit:check": "node tools/git/commitCheck.ts",

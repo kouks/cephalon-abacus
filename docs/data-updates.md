@@ -1,0 +1,50 @@
+# Refreshing the library for a new game version
+
+The library's weapons, mods, arcanes and enemies come from the official wiki's data modules, with hand corrections (overrides) applied on top. The rest of the library is written by hand: the reference files, buffs, debuffs, stances and sets. An update has three steps: fetch the wiki's data, write the library from it, and review what changed.
+
+## 1. Fetch the wiki's data
+
+```bash
+pnpm data:wiki
+```
+
+This saves these wiki pages, raw, to `packages/importers/wiki/`:
+
+- `Module:Weapons/data`
+- `Module:Mods/data`
+- `Module:Arcane/data`
+- `Module:Enemies/data`
+- the Enemy Body Parts page
+
+`git diff packages/importers/wiki` then shows the wiki's own changes. Read that diff before going on: it is what the update brings in.
+
+## 2. Write the library
+
+```bash
+pnpm data:update --game-version 44.2
+```
+
+The command:
+
+1. runs `data:weapons`, `data:modules` and `data:enemies`, which write `library/weapons/`, `library/mods/`, `library/arcanes/` and `library/enemies/`, stamping every item with the version;
+2. validates the whole library (`data:validate`);
+3. writes `packages/data/CHANGELOG/<version>.md`.
+
+The changelog lists:
+
+- each item added or removed;
+- each item that changed, field by field: `attacks[normal].critChance: 0.32 → 0.34`. A version stamp alone doesn't count as a change.
+- the golden fixtures that name an item that changed or went. A change to a reference file touches every fixture.
+
+If validation fails, the command stops before it writes the changelog. The library files are written by then, so `git checkout packages/data/library` puts them back.
+
+Each writer also prints what it left out and why: notes with no override, entries the schema refused, Conclave mods and the like. A count that jumps is worth a look.
+
+## 3. Review
+
+- **New notes:** an item the importer has no rule for is left out with a note. To bring it in, write an override in `packages/importers/overrides/` with its reason, then run `data:update` again. Never edit a generated library file: the next update overwrites it, and `libraryWeapons.test.ts`, `libraryModules.test.ts` and `libraryEnemies.test.ts` fail on any difference.
+- **Golden fixtures:** for each fixture the changelog flags, run `pnpm test:golden`. A fixture that fails, or one whose item changed in a field it reads, needs its in-game test asked for again (see In-game tests in `CLAUDE.md`). Never change an observed value to make a fixture pass.
+- **Hand-written files:** check the patch notes for changes to what isn't imported: damage types, statuses, scaling, buffs and stances. Edit those files by hand, with their `gameVersion`.
+- **Checks:** run `pnpm lint && pnpm typecheck && pnpm test && pnpm test:golden`, then commit the wiki's Lua, the library and the changelog together.
+
+CI validates the library on every pull request (`data:validate` in `ci.yml`), so an item without `source` or `gameVersion` can't be merged.
