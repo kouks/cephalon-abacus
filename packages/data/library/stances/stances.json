@@ -222,7 +222,8 @@
                   "multiplier": 1.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.482
             },
             {
               "hits": [
@@ -230,7 +231,8 @@
                   "multiplier": 2.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.434
             }
           ]
         },
@@ -316,7 +318,8 @@
                   "multiplier": 1.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.588
             },
             {
               "hits": [
@@ -324,7 +327,8 @@
                   "multiplier": 1.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.638
             },
             {
               "hits": [
@@ -332,7 +336,17 @@
                   "multiplier": 1.0,
                   "count": 2
                 }
-              ]
+              ],
+              "seconds": 0.438
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ],
+              "seconds": 0.545
             }
           ]
         },
@@ -360,6 +374,14 @@
                 {
                   "multiplier": 1.0,
                   "count": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
                 }
               ]
             }
@@ -420,6 +442,14 @@
                   "count": 2
                 }
               ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
             }
           ]
         }
@@ -445,7 +475,8 @@
                     "puncture": 2
                   }
                 }
-              ]
+              ],
+              "seconds": 0.276
             },
             {
               "hits": [
@@ -456,7 +487,8 @@
                     "slash": 2
                   }
                 }
-              ]
+              ],
+              "seconds": 0.206
             },
             {
               "hits": [
@@ -467,7 +499,8 @@
                     "slash": 1.5
                   }
                 }
-              ]
+              ],
+              "seconds": 0.404
             },
             {
               "hits": [
@@ -481,7 +514,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "seconds": 0.517
             }
           ]
         },
@@ -609,7 +643,8 @@
                   "multiplier": 2.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.68
             },
             {
               "hits": [
@@ -617,7 +652,8 @@
                   "multiplier": 3.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.68
             },
             {
               "hits": [
@@ -636,7 +672,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "seconds": 0.806
             },
             {
               "hits": [
@@ -644,7 +681,8 @@
                   "multiplier": 4.0,
                   "count": 1
                 }
-              ]
+              ],
+              "seconds": 0.872
             }
           ]
         },
