@@ -70,6 +70,8 @@ describe('every seed weapon, in a fight over time', () => {
         "Tigris Prime, Normal Attack: 0.500 s, 2559 direct, 0 DoT",
         "Hek, Normal Attack: 3.846 s, 2329 direct, 43 DoT",
         "Felarx, Normal Attack: 0.667 s, 2134 direct, 0 DoT",
+        "Phenmor, Normal Attack: 4.667 s, 1821 direct, 213 DoT",
+        "Torid, Grenade Impact: 15.100 s, 1306 direct, 729 DoT",
         "Vectis, Normal Attack: 7.000 s, 1949 direct, 157 DoT",
         "Vectis Prime, Normal Attack: 2.825 s, 2361 direct, 45 DoT",
         "Paris, Uncharged Shot: 19.800 s, 2004 direct, 86 DoT",

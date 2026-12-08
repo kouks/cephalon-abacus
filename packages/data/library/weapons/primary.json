@@ -365,7 +365,13 @@
                 "compat": {
                   "slots": ["primary"]
                 },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "incarnon.charge",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5
+                  }
+                ]
               },
               {
                 "id": "felarx-racking-wrath",
@@ -420,6 +426,458 @@
                 "id": "felarx-agile-executor",
                 "name": "Agile Executor",
                 "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "phenmor",
+      "name": "Phenmor",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/SemiAutoRifle/ZarimanSemiAutoRifle",
+      "source": "https://wiki.warframe.com/w/Phenmor",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 30,
+        "maxAmmo": 540,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.8
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "puncture": 42,
+            "slash": 98
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "projectileSpeed": 120,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ],
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": {
+              "slash": 80,
+              "radiation": 60
+            },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 2,
+            "statusChance": 0.2,
+            "fireRate": 13.33,
+            "ammoCost": 1,
+            "projectileSpeed": 80,
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": {
+          "source": "weakPointHit",
+          "perHit": 34,
+          "max": 408
+        },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "phenmor-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "phenmor-rapid-wrath",
+                "name": "Rapid Wrath",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2
+                  }
+                ]
+              },
+              {
+                "id": "phenmor-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.8
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "phenmor-retributions-vessel",
+                "name": "Retribution's Vessel",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "magazine",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "filter": {
+                      "exceptTags": ["incarnon"]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "phenmor-ready-retaliation",
+                "name": "Ready Retaliation",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "phenmor-executioners-fortune",
+                "name": "Executioner's Fortune",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "phenmor-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1
+                  },
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1
+                  }
+                ]
+              },
+              {
+                "id": "phenmor-incarnon-efficiency",
+                "name": "Incarnon Efficiency",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "incarnon.charge",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "phenmor-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.2
+                  },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": -0.1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "phenmor-devouring-attrition",
+                "name": "Devouring Attrition",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "phenmor-spiteful-defilement",
+                "name": "Spiteful Defilement",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "phenmor-lingering-judgement",
+                "name": "Lingering Judgement",
+                "source": "https://wiki.warframe.com/w/Phenmor",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "torid",
+      "name": "Torid",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Bio/BioWeapon",
+      "source": "https://wiki.warframe.com/w/Torid",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["launcher"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 5,
+        "maxAmmo": 60,
+        "reloadStyle": "magazine",
+        "reloadTime": 1.7
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Grenade Impact",
+          "damage": {
+            "toxin": 100
+          },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.23,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "projectileSpeed": 40,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ],
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": {
+              "toxin": 51
+            },
+            "trigger": "auto",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.29,
+            "critMultiplier": 3.1,
+            "statusChance": 0.39,
+            "fireRate": 8,
+            "ammoCost": 1,
+            "range": 37,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": {
+          "source": "directHit",
+          "perHit": 34,
+          "max": 170
+        },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "torid-final-fusillade",
+                "name": "Final Fusillade",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "torid-plentiful-mayhem",
+                "name": "Plentiful Mayhem",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "torid-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "torid-renewed-horror",
+                "name": "Renewed Horror",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "torid-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "torid-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "torid-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.15
+                  },
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.15
+                  }
+                ]
+              },
+              {
+                "id": "torid-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "compat": {

@@ -1,3 +1,6 @@
+import { aggregate } from '@/build/aggregate';
+import { totalIn } from '@/build/stats/moddedStat';
+
 import type { TimelineEvent } from './events';
 import type { Context, Fighting, IncarnonSetup, TimedHit } from './fighting';
 import { armedNow } from './onSwitches';
@@ -25,9 +28,18 @@ const fills =
   (hit: TimedHit) =>
     isDirect(hit) && (source === 'directHit' || hit.part.bodyParts.includes('weakPoint'));
 
-/** What a shot's hits add to the gauge, in rounds: its share of each pellet in expected value. */
+/**
+ * What a shot's hits add to the gauge, in rounds: its share of each pellet in expected value, each
+ * with what its bonuses on a head add (Incarnon Efficiency's +50%, the wiki's Laetum page).
+ */
 const chargedBy = (charge: Gauge, hits: readonly TimedHit[]) =>
-  hits.filter(fills(charge)).reduce((sum, { amount }) => sum + amount * charge.perHit, 0);
+  hits
+    .filter(fills(charge))
+    .reduce(
+      (sum, { amount, built }) =>
+        sum + amount * charge.perHit * aggregate(totalIn(built.totals, 'incarnon.charge'), 1),
+      0,
+    );
 
 const isCycle = ({ kind }: TimelineEvent) => kind === 'fire' || kind === 'reloadStart';
 

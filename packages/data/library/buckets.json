@@ -493,6 +493,19 @@
       "confidence": "W"
     },
     {
+      "id": "incarnon.charge",
+      "name": "Incarnon charge",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1
+      },
+      "stage": "stats",
+      "bodyPart": "head",
+      "confidence": "W"
+    },
+    {
       "id": "projectileSpeed",
       "name": "Projectile speed",
       "source": "https://wiki.warframe.com/w/Projectile_Speed",

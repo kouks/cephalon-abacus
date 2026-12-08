@@ -68,6 +68,8 @@ describe('the seed weapons', () => {
         "Tigris Prime, Normal Attack: impact 19.5 to 18.28, puncture 19.5 to 18.28, slash 156 to 158.44",
         "Hek, Normal Attack: impact 11.25 to 11.72, puncture 48.75 to 49.22, slash 15 to 14.06",
         "Felarx, Normal Attack: impact 38 to 35.63, puncture 68.4 to 71.25, slash 83.6 to 83.13",
+        "Phenmor, Normal Attack: puncture 42 to 43.75, slash 98 to 96.25",
+        "Torid, Grenade Impact: toxin 100 to 100",
         "Vectis, Normal Attack: impact 90 to 91.41, puncture 78.75 to 77.34, slash 56.25 to 56.25",
         "Vectis Prime, Normal Attack: impact 140 to 142.19, puncture 157.5 to 153.13, slash 52.5 to 54.69",
         "Paris, Uncharged Shot: impact 8 to 10, puncture 120 to 120, slash 32 to 30",

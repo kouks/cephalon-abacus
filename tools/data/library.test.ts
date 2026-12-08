@@ -101,7 +101,7 @@ describe('factions.json', () => {
 describe('buckets.json', () => {
   const all = [...buckets.values()];
 
-  it('limits three buckets to a body part', () => {
+  it('limits four buckets to a body part', () => {
     const limited = all.flatMap(({ id, bodyPart }) =>
       bodyPart === undefined ? [] : [[id, bodyPart]],
     );
@@ -109,6 +109,7 @@ describe('buckets.json', () => {
       ['crit.chanceWeakPoint', 'weakPoint'],
       ['weakPoint.damage', 'weakPoint'],
       ['headshot.damage', 'head'],
+      ['incarnon.charge', 'head'],
     ]);
   });
 
@@ -156,6 +157,7 @@ describe('buckets.json', () => {
         "range | ADD | stats |  |  | ",
         "aoeRadius | STACKING_MULTIPLY | stats |  |  | ",
         "punchThrough | ADD | stats |  |  | ",
+        "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
         "projectileSpeed | STACKING_MULTIPLY | stats |  |  | ",
         "enemy | MULTIPLY | target |  | armor,damage,health,shield,status | ",
       ]

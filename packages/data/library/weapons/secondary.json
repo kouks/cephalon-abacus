@@ -307,7 +307,13 @@
                 "compat": {
                   "slots": ["secondary"]
                 },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "incarnon.charge",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5
+                  }
+                ]
               },
               {
                 "id": "laetum-elemental-excess",
