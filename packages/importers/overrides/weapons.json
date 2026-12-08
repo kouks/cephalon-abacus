@@ -1,0 +1,225 @@
+{
+  "overrides": [
+    {
+      "weapon": "soma-prime",
+      "reason": "The library's id for its one firing mode, and the wiki's Soma Prime page: it starts at 25% of its fire rate and each shot adds 30% (T-59), where the data module has only the shots it takes.",
+      "attacks": {
+        "fully-spooled": {
+          "id": "normal",
+          "spool": {
+            "startRate": 0.25,
+            "perShot": 0.3
+          }
+        }
+      }
+    },
+    {
+      "weapon": "hek",
+      "reason": "The data module rounds it; the library keeps the fraction it rounds: 13 shots in 6 s, and 75% over 7 pellets.",
+      "attacks": {
+        "normal": {
+          "fireRate": 2.166667,
+          "statusChance": 0.107143
+        }
+      }
+    },
+    {
+      "weapon": "lex",
+      "reason": "The data module rounds it; the library keeps the fraction it rounds: 13 shots in 12 s.",
+      "attacks": {
+        "normal": {
+          "fireRate": 1.083333
+        }
+      }
+    },
+    {
+      "weapon": "vectis",
+      "reason": "Its reload starts at the last shot, in place of the fire delay (BIBLE §4 and §9), which the data module has no field for.",
+      "fields": {
+        "ammo": {
+          "reloadHidesDelay": true
+        }
+      }
+    },
+    {
+      "weapon": "vectis-prime",
+      "reason": "Its reload starts at the last shot, in place of the fire delay (BIBLE §4 and §9), which the data module has no field for.",
+      "fields": {
+        "ammo": {
+          "reloadHidesDelay": true
+        }
+      }
+    },
+    {
+      "weapon": "vectis-prime",
+      "reason": "The data module rounds it; the library keeps the fraction it rounds: 8 shots in 3 s.",
+      "attacks": {
+        "normal": {
+          "fireRate": 2.666667
+        }
+      }
+    },
+    {
+      "weapon": "amprex",
+      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, its chain the wiki's page on the weapon, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60).",
+      "attacks": {
+        "normal": {
+          "shotType": "continuous",
+          "beam": {
+            "rampStartPct": 0.3,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": {
+              "targets": 3,
+              "range": 10
+            }
+          },
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+        }
+      }
+    },
+    {
+      "weapon": "kuva-nukor",
+      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, its chain the wiki's page on the weapon, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60).",
+      "attacks": {
+        "normal": {
+          "shotType": "continuous",
+          "beam": {
+            "rampStartPct": 0.3,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": {
+              "targets": 2,
+              "range": 9
+            }
+          },
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+        }
+      }
+    },
+    {
+      "weapon": "kuva-nukor",
+      "reason": "T-18: a magazine of 77 takes 15 s at 10 ticks a second, so 0.5 ammo a tick, as the wiki's Kuva Nukor page says, where its data module says 1.",
+      "attacks": {
+        "normal": {
+          "ammoCost": 0.5
+        }
+      }
+    },
+    {
+      "weapon": "kuva-nukor",
+      "reason": "Its beam forces Microwave on every hit, which lasts until the enemy dies (T-76).",
+      "attacks": {
+        "normal": {
+          "forcedProcs": [
+            {
+              "status": "microwave",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weapon": "kuva-nukor",
+      "reason": "A Kuva weapon's progenitor bonus is the lich's, not the weapon's: the library's is 60% Magnetic, as T-57's Nukor had.",
+      "fields": {
+        "progenitor": {
+          "element": "magnetic",
+          "pct": 0.6
+        }
+      }
+    },
+    {
+      "weapon": "kohm",
+      "reason": "Its hook spools the fully spooled attack down shot by shot (weapon.kohm.spool, ABA-131), so the single pellet isn't an attack of its own, and the library's id for its firing mode.",
+      "fields": {
+        "perkHooks": ["weapon.kohm.spool"]
+      },
+      "omitAttacks": ["single-pellet"],
+      "attacks": {
+        "fully-spooled": {
+          "id": "normal",
+          "spool": {
+            "startRate": 0.2,
+            "perShot": 0.2
+          }
+        }
+      }
+    },
+    {
+      "weapon": "kuva-kohm",
+      "reason": "Its hook spools the fully spooled attack down shot by shot (weapon.kohm.spool, ABA-131), so the single pellet isn't an attack of its own, and the library's id for its firing mode.",
+      "fields": {
+        "perkHooks": ["weapon.kohm.spool"]
+      },
+      "omitAttacks": ["single-pellet"],
+      "attacks": {
+        "fully-spooled": {
+          "id": "normal",
+          "spool": {
+            "startRate": 0.2,
+            "perShot": 0.2
+          }
+        }
+      }
+    },
+    {
+      "weapon": "torid",
+      "reason": "The library leaves its grenade's poison cloud out (ABA-148), and its id for the firing mode.",
+      "omitAttacks": ["poison-cloud"],
+      "attacks": {
+        "grenade-impact": {
+          "id": "normal"
+        }
+      }
+    },
+    {
+      "weapon": "paris",
+      "reason": "The library's ids; a bow reloads after each charged shot (afterCharge, BIBLE §4); and its charged shot adds half of Condition Overload's bonus (the wiki's Condition Overload (Mechanic) page).",
+      "attacks": {
+        "uncharged-shot": {
+          "id": "uncharged"
+        },
+        "charged-shot": {
+          "id": "charged",
+          "afterCharge": "reload",
+          "gunCOMode": {
+            "partial": 0.5
+          }
+        }
+      }
+    },
+    {
+      "weapon": "nagantaka-prime",
+      "reason": "The data module rounds to one place; the library's are 1% and 9% of its 173 (BIBLE §6's worked example, composeDamage.test.ts).",
+      "attacks": {
+        "semi-auto": {
+          "damage": {
+            "impact": 1.73,
+            "puncture": 15.57
+          }
+        }
+      }
+    },
+    {
+      "weapon": "nagantaka-prime",
+      "reason": "Its burst shot's trigger, \"Mag Burst\", has no rule yet, so the library has its semi-automatic shot alone.",
+      "omitAttacks": ["burst-shot"]
+    },
+    {
+      "weapon": "nagantaka-prime",
+      "reason": "The library counts it as a bow for fire rate bonuses. T-10 confirmed the doubling on the Paris only, and the wiki's Fire Rate page doesn't say which weapons it covers. T-91 asks (https://github.com/kouks/cephalon-abacus/issues/163).",
+      "fields": {
+        "fireRateBonusScale": 2
+      }
+    },
+    {
+      "weapon": "laetum",
+      "reason": "Its Incarnon form's radial attack, which the library has in its incarnon (ABA-157 imports it).",
+      "omitAttacks": ["auto-radial-attack"]
+    }
+  ]
+}

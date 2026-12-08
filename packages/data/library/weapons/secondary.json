@@ -104,6 +104,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "secondary",
       "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
       "ammo": {
         "magazine": 12,
@@ -168,8 +169,7 @@
             "aoe": {
               "radius": 2,
               "centerPct": 1,
-              "edgePct": 0.8,
-              "losRequired": false
+              "edgePct": 0.8
             },
             "flags": ["canCrit", "isAoE"]
           }

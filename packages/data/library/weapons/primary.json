@@ -177,6 +177,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "primary",
       "class": ["shotgun"],
+      "compatTags": ["PROJECTILE"],
       "maxRank": 30,
       "ammo": {
         "magazine": 6,
@@ -457,6 +458,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "primary",
       "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE"],
       "maxRank": 30,
       "ammo": {
         "magazine": 30,
@@ -481,7 +483,6 @@
           "fireRate": 3,
           "ammoCost": 1,
           "projectileSpeed": 120,
-          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ],
@@ -736,6 +737,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "primary",
       "class": ["launcher"],
+      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
       "maxRank": 30,
       "ammo": {
         "magazine": 5,
@@ -759,7 +761,6 @@
           "fireRate": 1.5,
           "ammoCost": 1,
           "projectileSpeed": 40,
-          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ],
@@ -1268,8 +1269,7 @@
           "aoe": {
             "radius": 4,
             "centerPct": 1,
-            "edgePct": 0.5,
-            "losRequired": false
+            "edgePct": 0.5
           },
           "flags": ["canCrit", "isAoE"]
         }
@@ -1364,6 +1364,7 @@
             "minPct": 0.53333
           },
           "range": 300,
+          "punchThrough": 1.5,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -1412,6 +1413,7 @@
             "minPct": 0.1
           },
           "range": 300,
+          "punchThrough": 1.5,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

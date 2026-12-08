@@ -44,12 +44,12 @@ const falloffSchema = object({
   minPct: nonNegative.max(1),
 }).refine(({ start, end }) => start < end, 'Falloff ends further away than it starts');
 
-/** Shares of the damage: at the centre, and what the arsenal and the wiki say is left at the radius. */
+/** Shares of the damage at the centre and left at the radius; losRequired absent where unknown. */
 const aoeSchema = object({
   radius: positive,
   centerPct: positive,
   edgePct: nonNegative,
-  losRequired: z.boolean(),
+  losRequired: z.boolean().exactOptional(),
   /**
    * How it falls to its edge. Absent: as a power, as guns' explosions do (T-28 to T-35). `linear`:
    * in a straight line, as slams do (the wiki's Melee page, T-79).
