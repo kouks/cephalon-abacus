@@ -1,0 +1,69 @@
+/**
+ * `pnpm data:modules --game-version <v>`: writes `library/mods/` and `library/arcanes/` from the
+ * wiki's modules in `packages/importers/wiki/` and the overrides (ABA-161), and says what it left
+ * out and why. Only this writes those files.
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { format, resolveConfig } from 'prettier';
+
+import { modOverridesFileSchema } from './importMods';
+import type { Folder, ModuleSources } from './moduleFiles';
+import { judged, moduleFiles } from './moduleFiles';
+
+const root = path.resolve(import.meta.dirname, '../../../../..');
+const read = (file: string) => readFile(path.join(root, file), 'utf8');
+
+const { values } = parseArgs({
+  options: { 'game-version': { type: 'string' } },
+  allowPositionals: true,
+});
+const gameVersion = values['game-version'];
+if (gameVersion === undefined) throw new Error('Say which game version: --game-version 44.1.4.1');
+
+const FOLDERS: readonly Folder[] = ['mods', 'arcanes'];
+
+const overridesOf = async (folder: Folder) =>
+  modOverridesFileSchema.parse(
+    JSON.parse(await read(`packages/importers/overrides/${folder}.json`)),
+  ).overrides;
+
+const sets = JSON.parse(await read('packages/data/library/sets/sets.json')) as {
+  readonly items: readonly { readonly id: string }[];
+};
+
+const sources: ModuleSources = {
+  modules: {
+    mods: await read('packages/importers/wiki/mods.lua'),
+    arcanes: await read('packages/importers/wiki/arcanes.lua'),
+  },
+  overrides: { mods: await overridesOf('mods'), arcanes: await overridesOf('arcanes') },
+  sets: new Set(sets.items.map(({ id }) => id)),
+  gameVersion,
+};
+
+const REASONS = {
+  mapped: 'mapped in full',
+  overridden: 'with overrides',
+  notes: 'left out: notes with no override',
+  pvp: 'left out: Conclave (PvP) only',
+  noSet: 'left out: a set the library lacks',
+  warframe: 'left out: a Warframe mod outside a set',
+} as const;
+
+for (const folder of FOLDERS) {
+  for (const [file, content] of Object.entries(moduleFiles(folder, sources))) {
+    const target = path.join(root, `packages/data/library/${folder}/${file}.json`);
+    const options = { ...(await resolveConfig(target)), filepath: target };
+    await writeFile(target, await format(JSON.stringify(content), options));
+    console.log(`Wrote ${String(content.items.length)} to ${folder}/${file}.json`);
+  }
+  const { each, failed } = judged(folder, sources);
+  console.log(`${folder}: left out: the schema refused ${String(failed)}`);
+  for (const [outcome, reason] of Object.entries(REASONS)) {
+    const count = each.filter((one) => one.outcome === outcome).length;
+    console.log(`${folder}: ${reason} ${String(count)}`);
+  }
+}

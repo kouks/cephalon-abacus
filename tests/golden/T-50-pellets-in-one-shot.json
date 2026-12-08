@@ -16,102 +16,14 @@
       "on": "2026-11-28",
       "words": "I confirm and I also filled out the \"not legible\" stacks after first shot to the table. it's pretty clear that pellets do see earlier shots. already in part 1 run 1, we can see a white 201 which is the doubling from 1 viral stack."
     },
-    {
-      "on": "2026-11-28",
-      "words": "the number is clearly 291 in the video"
-    },
+    { "on": "2026-11-28", "words": "the number is clearly 291 in the video" },
     {
       "on": "2026-11-28",
       "words": "I agree to leave the 291 vs 292 as open and noted somewhere, maybe future testing will reveal the cause for the discrepancy."
     }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a fresh plain Lancer at level 50 for each run, a plain Hek at rank 30 with Shotgun Savvy (5) and Toxic Barrage (3), and Frigid Blast (3) for Viral or Shell Shock (3) for Corrosive, at the body from 4 m, two shots, no numbers predicted. The 60/60 mods are the wiki's: +60% of their element and +60% status chance at rank 3. The wiki contradicts itself: its Viral page says multishot hits of one shot don't benefit from each other's Viral procs, its Galvanized Savvy page that they are sequential hits. Every first shot had pellets that met an earlier pellet's proc: Viral run 1's shows white 101s beside a white 201 on a Lancer that had no Viral before it. The runner can't draw one shot's pellets in order, so each case is a pellet at the stacks it met, put on the enemy; the order is the assumption pelletsSeeEarlierProcs. Corrosive run 3's yellow 291 at three stacks fits once strips work from armor with its fraction: 553.75 less 38% leaves 343 (armorStrippedWithFraction, T-54), where the whole 553 leaves 342 and shows 291.59. It was left out of the cases until then, and T-54 settles which rule the game has.",
-  "modules": [
-    {
-      "id": "frigid-blast",
-      "name": "Frigid Blast",
-      "source": "https://wiki.warframe.com/w/Frigid_Blast",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.cold",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "toxic-barrage",
-      "name": "Toxic Barrage",
-      "source": "https://wiki.warframe.com/w/Toxic_Barrage",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.toxin",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    },
-    {
-      "id": "shell-shock",
-      "name": "Shell Shock",
-      "source": "https://wiki.warframe.com/w/Shell_Shock",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "rank": {
-        "max": 3,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["shotgun"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        },
-        {
-          "bucket": "status.chance",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.6
-        }
-      ]
-    }
-  ],
-  "tolerance": {
-    "hits": 0.5
-  },
+  "tolerance": { "hits": 0.5 },
   "cases": [
     {
       "name": "a pellet that meets no Viral",
@@ -119,45 +31,20 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "lancer",
-          "level": 50,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "lancer", "level": 50, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 101,
-          "yellow": 201
-        }
-      }
+      "observed": { "hits": { "white": 101, "yellow": 201 } }
     },
     {
       "name": "a pellet that meets 1 Viral stack",
@@ -165,23 +52,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -189,24 +64,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 1
-          }
+          "statuses": { "virus": 1 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 201,
-          "yellow": 403
-        }
-      }
+      "observed": { "hits": { "white": 201, "yellow": 403 } }
     },
     {
       "name": "a pellet that meets 2 Viral stacks",
@@ -214,23 +79,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -238,23 +91,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 2
-          }
+          "statuses": { "virus": 2 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 227
-        }
-      }
+      "observed": { "hits": { "white": 227 } }
     },
     {
       "name": "a pellet that meets 3 Viral stacks",
@@ -262,23 +106,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -286,23 +118,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 3
-          }
+          "statuses": { "virus": 3 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 252
-        }
-      }
+      "observed": { "hits": { "white": 252 } }
     },
     {
       "name": "a pellet that meets 4 Viral stacks",
@@ -310,23 +133,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -334,23 +145,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 4
-          }
+          "statuses": { "virus": 4 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 277
-        }
-      }
+      "observed": { "hits": { "white": 277 } }
     },
     {
       "name": "a pellet that meets 5 Viral stacks",
@@ -358,23 +160,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -382,23 +172,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 5
-          }
+          "statuses": { "virus": 5 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 302
-        }
-      }
+      "observed": { "hits": { "white": 302 } }
     },
     {
       "name": "a pellet that meets 6 Viral stacks",
@@ -406,23 +187,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "frigid-blast",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "frigid-blast", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -430,23 +199,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "virus": 6
-          }
+          "statuses": { "virus": 6 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "yellow": 655
-        }
-      }
+      "observed": { "hits": { "yellow": 655 } }
     },
     {
       "name": "a pellet that meets no Corrosive",
@@ -454,45 +214,20 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
-        "enemy": {
-          "id": "lancer",
-          "level": 50,
-          "steelPath": false,
-          "modifiers": []
-        },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "enemy": { "id": "lancer", "level": 50, "steelPath": false, "modifiers": [] },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 127,
-          "yellow": 254
-        }
-      }
+      "observed": { "hits": { "white": 127, "yellow": 254 } }
     },
     {
       "name": "a pellet that meets 1 Corrosive stack",
@@ -500,23 +235,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -524,24 +247,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 1
-          }
+          "statuses": { "corrosion": 1 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 139,
-          "yellow": 279
-        }
-      }
+      "observed": { "hits": { "white": 139, "yellow": 279 } }
     },
     {
       "name": "a pellet that meets 2 Corrosive stacks",
@@ -549,23 +262,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -573,24 +274,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 2
-          }
+          "statuses": { "corrosion": 2 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 142,
-          "yellow": 285
-        }
-      }
+      "observed": { "hits": { "white": 142, "yellow": 285 } }
     },
     {
       "name": "a pellet that meets 3 Corrosive stacks",
@@ -598,23 +289,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -622,24 +301,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 3
-          }
+          "statuses": { "corrosion": 3 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 146,
-          "yellow": 291
-        }
-      }
+      "observed": { "hits": { "white": 146, "yellow": 291 } }
     },
     {
       "name": "a pellet that meets 4 Corrosive stacks",
@@ -647,23 +316,11 @@
         "build": {
           "weaponId": "hek",
           "modules": [
-            {
-              "moduleId": "shotgun-savvy",
-              "rank": 5
-            },
-            {
-              "moduleId": "shell-shock",
-              "rank": 3
-            },
-            {
-              "moduleId": "toxic-barrage",
-              "rank": 3
-            }
+            { "moduleId": "shotgun-savvy", "rank": 5 },
+            { "moduleId": "shell-shock", "rank": 3 },
+            { "moduleId": "toxic-barrage", "rank": 3 }
           ],
-          "conditionals": {
-            "all": "off",
-            "overrides": []
-          },
+          "conditionals": { "all": "off", "overrides": [] },
           "elementOrder": []
         },
         "enemy": {
@@ -671,23 +328,14 @@
           "level": 50,
           "steelPath": false,
           "modifiers": [],
-          "statuses": {
-            "corrosion": 4
-          }
+          "statuses": { "corrosion": 4 }
         },
-        "aim": {
-          "head": 0,
-          "body": 1
-        },
+        "aim": { "head": 0, "body": 1 },
         "distance": 4,
         "duration": 1,
         "mode": "expected"
       },
-      "observed": {
-        "hits": {
-          "white": 149
-        }
-      }
+      "observed": { "hits": { "white": 149 } }
     }
   ]
 }

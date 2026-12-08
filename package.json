@@ -31,6 +31,7 @@
     "data:validate": "node tools/run.ts tools/data/validateLibrary.ts",
     "data:wiki": "node tools/run.ts packages/importers/src/wiki/fetchModules.ts",
     "data:weapons": "node tools/run.ts packages/importers/src/wiki/writeWeapons.ts",
+    "data:modules": "node tools/run.ts packages/importers/src/wiki/mods/writeModules.ts",
     "bench": "node tools/run.ts tools/bench/buildPhase.ts",
     "deps:audit": "pnpm audit --audit-level high",
     "commit:check": "node tools/git/commitCheck.ts",

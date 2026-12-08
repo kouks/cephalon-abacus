@@ -4,234 +4,14 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
-      "id": "arcane-rage",
-      "name": "Arcane Rage",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
-      "source": "https://wiki.warframe.com/w/Arcane_Rage",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.8,
-          "condition": {
-            "trigger": "onHeadshot",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 24,
-              "chance": 0.15
-            }
-          },
-          "filter": {
-            "attackTags": ["primary"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-precision",
-      "name": "Arcane Precision",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
-      "source": "https://wiki.warframe.com/w/Arcane_Precision",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 3,
-          "condition": {
-            "trigger": "onWeakPointHit",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 18
-            }
-          },
-          "filter": {
-            "attackTags": ["secondary"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-fury",
-      "name": "Arcane Fury",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
-      "source": "https://wiki.warframe.com/w/Arcane_Fury",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["melee"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.8,
-          "condition": {
-            "trigger": "onCrit",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 18,
-              "chance": 0.6
-            }
-          },
-          "filter": {
-            "attackTags": ["melee"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-rise",
-      "name": "Arcane Rise",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload",
-      "source": "https://wiki.warframe.com/w/Arcane_Rise",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.5,
-          "condition": {
-            "trigger": "onReload",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 24,
-              "chance": 0.6
-            }
-          },
-          "filter": {
-            "attackTags": ["primary"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-awakening",
-      "name": "Arcane Awakening",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
-      "source": "https://wiki.warframe.com/w/Arcane_Awakening",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.5,
-          "condition": {
-            "trigger": "onReload",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 24,
-              "chance": 0.6
-            }
-          },
-          "filter": {
-            "attackTags": ["secondary"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-primary-charger",
-      "name": "Arcane Primary Charger",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDmgOnMeleeKill",
-      "source": "https://wiki.warframe.com/w/Arcane_Primary_Charger",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 3,
-          "condition": {
-            "trigger": "onMeleeKill",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12,
-              "chance": 0.3
-            }
-          },
-          "filter": {
-            "attackTags": ["primary"]
-          }
-        }
-      ]
-    },
-    {
       "id": "arcane-acceleration",
       "name": "Arcane Acceleration",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
       "source": "https://wiki.warframe.com/w/Arcane_Acceleration",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
       "effects": [
         {
           "bucket": "fireRate.undoubled",
@@ -240,126 +20,9 @@
           "condition": {
             "trigger": "onCrit",
             "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 9,
-              "chance": 0.3
-            }
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.3, "decay": "all", "duration": 9 }
           },
-          "filter": {
-            "attackTags": ["primary"],
-            "exceptTags": ["shotgun"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-velocity",
-      "name": "Arcane Velocity",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
-      "source": "https://wiki.warframe.com/w/Arcane_Velocity",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["secondary"]
-      },
-      "effects": [
-        {
-          "bucket": "fireRate",
-          "op": "STACKING_MULTIPLY",
-          "value": 1.2,
-          "condition": {
-            "trigger": "onCrit",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 9,
-              "chance": 0.9
-            }
-          },
-          "filter": {
-            "attackTags": ["secondary"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-tempo",
-      "name": "Arcane Tempo",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
-      "source": "https://wiki.warframe.com/w/Arcane_Tempo",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary"]
-      },
-      "effects": [
-        {
-          "bucket": "fireRate",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.9,
-          "condition": {
-            "trigger": "onCrit",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12,
-              "chance": 0.15
-            }
-          },
-          "filter": {
-            "attackTags": ["shotgun"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "arcane-avenger",
-      "name": "Arcane Avenger",
-      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
-      "source": "https://wiki.warframe.com/w/Arcane_Avenger",
-      "gameVersion": "44.1.4.1",
-      "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary", "secondary", "melee"]
-      },
-      "effects": [
-        {
-          "bucket": "crit.chanceFlat",
-          "op": "ADD",
-          "value": 0.45,
-          "condition": {
-            "trigger": "onDamaged",
-            "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 12,
-              "chance": 0.21
-            }
-          },
-          "filter": {
-            "attackTags": ["primary", "secondary", "melee"]
-          }
+          "filter": { "attackTags": ["primary"], "exceptTags": ["shotgun"] }
         }
       ]
     },
@@ -370,13 +33,8 @@
       "source": "https://wiki.warframe.com/w/Arcane_Arachne",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
-      "rank": {
-        "max": 5,
-        "perRank": "linear"
-      },
-      "compat": {
-        "slots": ["primary", "secondary"]
-      },
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary", "secondary"] },
       "effects": [
         {
           "bucket": "damage.final.arachne",
@@ -385,16 +43,216 @@
           "condition": {
             "trigger": "onWallLatch",
             "target": "self",
-            "stacks": {
-              "max": 1,
-              "perTrigger": 1,
-              "decay": "all",
-              "duration": 30
-            }
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 30 }
           },
-          "filter": {
-            "attackTags": ["primary", "secondary"]
-          }
+          "filter": { "attackTags": ["primary", "secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-avenger",
+      "name": "Arcane Avenger",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+      "source": "https://wiki.warframe.com/w/Arcane_Avenger",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary", "secondary", "melee"] },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.45,
+          "condition": {
+            "trigger": "onDamaged",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.21, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["primary", "secondary", "melee"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-awakening",
+      "name": "Arcane Awakening",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+      "source": "https://wiki.warframe.com/w/Arcane_Awakening",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onReload",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 24 }
+          },
+          "filter": { "attackTags": ["secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-fury",
+      "name": "Arcane Fury",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+      "source": "https://wiki.warframe.com/w/Arcane_Fury",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 18 }
+          },
+          "filter": { "attackTags": ["melee"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-precision",
+      "name": "Arcane Precision",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+      "source": "https://wiki.warframe.com/w/Arcane_Precision",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 18 }
+          },
+          "filter": { "attackTags": ["secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-primary-charger",
+      "name": "Arcane Primary Charger",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDmgOnMeleeKill",
+      "source": "https://wiki.warframe.com/w/Arcane_Primary_Charger",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.3, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["primary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-rage",
+      "name": "Arcane Rage",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+      "source": "https://wiki.warframe.com/w/Arcane_Rage",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8,
+          "condition": {
+            "trigger": "onHeadshot",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.15, "decay": "all", "duration": 24 }
+          },
+          "filter": { "attackTags": ["primary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-rise",
+      "name": "Arcane Rise",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload",
+      "source": "https://wiki.warframe.com/w/Arcane_Rise",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onReload",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 24 }
+          },
+          "filter": { "attackTags": ["primary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-tempo",
+      "name": "Arcane Tempo",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+      "source": "https://wiki.warframe.com/w/Arcane_Tempo",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.15, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["shotgun"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-velocity",
+      "name": "Arcane Velocity",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+      "source": "https://wiki.warframe.com/w/Arcane_Velocity",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.9, "decay": "all", "duration": 9 }
+          },
+          "filter": { "attackTags": ["secondary"] }
         }
       ]
     }

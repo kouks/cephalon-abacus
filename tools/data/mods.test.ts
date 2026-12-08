@@ -9,13 +9,13 @@ import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
 import { collectEffects } from '#engine/build/collectEffects.ts';
 
-import { loadRealLibrary } from './loadRealLibrary.ts';
-import { realAttack } from './realAttack.ts';
+import { realAttack, realLibrary as library } from './realAttack.ts';
+import { SEED_MODS } from './seedModules.ts';
 
-const library = loadRealLibrary();
 /** Arcanes, buffs, debuffs and mission modifiers have tests of their own. */
 const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission']);
 const mods = [...library.modules.values()].filter(({ kind }) => !OTHERS.has(kind));
+const seeds = SEED_MODS.map((id) => must(library.modules.get(id), `No seed mod "${id}"`));
 
 const describeEffect = ({ bucket, op, value }: Effect) => {
   if (typeof value === 'object') return `${bucket} ${JSON.stringify(value)}`;
@@ -37,7 +37,7 @@ const describeMod = ({ name, rank, compat, effects, exclusiveGroup, set, locks =
 
 describe('the seed mods', () => {
   it('have the max-rank stats of the game', () => {
-    expect(mods.map(describeMod)).toMatchInlineSnapshot(`
+    expect(seeds.map(describeMod)).toMatchInlineSnapshot(`
       [
         "Corrosive Projection r5 | primary secondary melee archgun archmelee companion exalted amp railjack: any | enemy.armor -18%",
         "Blood Rush r10 | melee: any | crit.chanceCombo {"value":0.4,"times":["comboTier"]}",
