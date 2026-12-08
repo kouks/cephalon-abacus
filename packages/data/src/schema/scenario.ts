@@ -32,6 +32,8 @@ const buildSchema = object({
   modules: list(moduleInstanceSchema),
   /** The Incarnon evolution choices it took, by id, one a tier (BIBLE §14). Absent: none. */
   evolutions: list(slugSchema).exactOptional(),
+  /** In a fight, an Incarnon gun swaps to its form whenever its gauge fills (BIBLE §14). */
+  incarnonForm: z.boolean().exactOptional(),
   conditionals: conditionalsSchema,
   /** Ids of the elemental modules, first slot first (BIBLE §6). The rest follow as listed above. */
   elementOrder: list(z.string().min(1)),

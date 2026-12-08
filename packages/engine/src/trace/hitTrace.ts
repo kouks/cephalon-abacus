@@ -80,6 +80,8 @@ export type HitTrace = {
   readonly statusTypes?: number;
   /** The part it landed on and what it had left before it, where it has health of its own (BIBLE §11). */
   readonly part?: { readonly id: string; readonly health: number };
+  /** An Incarnon gun's gauge, in rounds, as the shot fired, and whether in its form (BIBLE §14). */
+  readonly incarnon?: { readonly charge: number; readonly isForm: boolean };
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */

@@ -10,6 +10,7 @@ import type { BucketTotals } from '@/build/totalBuckets';
 import { modCritChance } from './critChance';
 import type { CritMultiplier } from './critMultiplier';
 import { modCritMultiplier } from './critMultiplier';
+import { formAmmo, formEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
 import type { ModdedStat } from './moddedStat';
 import { modStat, modTime, totalIn } from './moddedStat';
@@ -124,9 +125,9 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     statusDuration: modStat(build.procTotals, 1, ['status.duration']),
     multishot: modStat(totals, attack.multishot, ['multishot']),
     punchThrough: modStat(totals, attack.punchThrough ?? 0, ['punchThrough']),
-    ammoEfficiency: modStat(totals, 0, ['ammoEfficiency']),
+    ammoEfficiency: formEfficiency(attack, modStat(totals, 0, ['ammoEfficiency'])),
     ...modTiming(attack, weapon, build),
     ...modGeometry(attack, totals),
-    ...modAmmo(weapon, totals),
+    ...formAmmo(weapon, attack, modAmmo(weapon, totals)),
   };
 };

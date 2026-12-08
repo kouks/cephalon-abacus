@@ -17,6 +17,8 @@ export type TimelineEvent =
   | FuseEnd
   | { readonly kind: 'reloadStart'; readonly at: number }
   | { readonly kind: 'reloadEnd'; readonly at: number }
+  /** An Incarnon gun swaps to its form, or back, which takes as long as a reload (BIBLE §14). */
+  | { readonly kind: 'incarnonSwap'; readonly at: number }
   /** An enemy dies elsewhere in the fight, at the scenario's kill rate (BIBLE §13). */
   | { readonly kind: 'kill'; readonly at: number }
   /** Its health is gone: the fight ends, and nothing else at that moment happens. */
@@ -30,7 +32,7 @@ export type EventKind = TimelineEvent['kind'];
  * they meet the procs the shots inflict: an Electricity proc's first tick meets the Viral of the
  * same hit (the wiki's Viral page). A fuse that runs out goes off before the shots of its moment,
  * whose stacks of its status would clear one that has just ended. A kill elsewhere counts for the shots
- * of its moment.
+ * of its moment. A swap to or from an Incarnon form starts, as a reload does, after them all.
  */
 export const RANK: Readonly<Record<EventKind, number>> = {
   enemyDeath: 0,
@@ -41,4 +43,5 @@ export const RANK: Readonly<Record<EventKind, number>> = {
   procTick: 5,
   pulseTick: 6,
   reloadStart: 7,
+  incarnonSwap: 8,
 };

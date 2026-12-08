@@ -10,6 +10,7 @@ import { seededDraws, seedsFrom } from '@/resolve/seeded';
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import type { Fought } from '@/timeline/fight';
 import { fightUntil } from '@/timeline/fight';
+import type { Swap } from '@/timeline/fighting';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
 
@@ -34,6 +35,8 @@ export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'wa
   readonly trace: readonly HitTrace[];
   /** Its ticks, as many as are kept, evenly spread. */
   readonly ticks: readonly TickTrace[];
+  /** When an Incarnon gun swapped to its form, and back (BIBLE §14). Absent: it never did. */
+  readonly swaps?: readonly Swap[];
   /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
   readonly spread?: Spread;
 };
@@ -42,7 +45,7 @@ type Body = Omit<Simulation, 'attackId' | 'layer' | 'enemy' | 'warnings' | 'spre
 
 /** What one fight did, until the enemy died or the duration was up. */
 const bodyOf = (fought: Fought, duration: number): Body => {
-  const { hits, ticks, diedAt } = fought;
+  const { hits, ticks, swaps, diedAt } = fought;
   const lasted = diedAt ?? duration;
   return {
     ...(diedAt === undefined ? {} : { timeToKill: diedAt }),
@@ -52,6 +55,7 @@ const bodyOf = (fought: Fought, duration: number): Body => {
     series: seriesOf(fought, lasted),
     trace: sampleTraces(hits.map(({ hit }) => hit.trace)),
     ticks: sampleTraces(ticks),
+    ...(swaps.length === 0 ? {} : { swaps }),
   };
 };
 

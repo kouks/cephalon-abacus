@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '#data/assert.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
-import { evaluate } from '#engine/api.ts';
+import { evaluate, simulate } from '#engine/api.ts';
 
 import { loadRealLibrary } from './loadRealLibrary.ts';
 
@@ -68,5 +68,67 @@ describe('an Incarnon form (BIBLE §14, ABA-145)', () => {
       keptId: 'laetum-rapid-wrath',
     });
     expect(warnings).toContainEqual({ code: 'unknownModule', moduleId: 'laetum-nothing' });
+  });
+});
+
+/** Laetum in a fight at the neutral dummy, this much at its head, firing its form once its gauge is full. */
+const fight = (incarnonForm: boolean, mode: 'expected' | 'montecarlo' = 'expected', head = 1) => {
+  const build = { ...scenario.build, weaponId: 'laetum', modules: [], incarnonForm };
+  const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
+  const aim = { head, body: 1 - head };
+  const parsed = scenarioSchema.parse({
+    ...scenario,
+    build,
+    enemy,
+    aim,
+    duration: 45,
+    mode,
+    runs: 2,
+  });
+  return simulate(parsed, library);
+};
+
+describe('an Incarnon gun in a fight (BIBLE §14, ABA-146)', () => {
+  /**
+   * 12 headshots fill the gauge: the 12th shot at 4.4 s empties the magazine too, and the swap takes
+   * the 2 s reload from 4.8 s. The form fires its 216 rounds at 6.67 a second from 6.8 s, and swaps
+   * back after its last.
+   */
+  it('swaps to its form once 12 weak point hits fill the gauge, and back once its rounds are spent', () => {
+    const { swaps = [] } = fight(true);
+    expect(swaps.map(({ toForm }) => toForm)).toEqual([true, false]);
+    expect(swaps[0]?.at).toBeCloseTo(4.8, 9);
+    expect(swaps[1]?.at).toBeCloseTo(6.8 + 216 / 6.67, 6);
+  });
+
+  it('traces the gauge each shot fired at, 18 a headshot before it, and the form’s hits', () => {
+    const { trace } = fight(true);
+    const before = trace.filter(({ t }) => t < 4.8);
+    expect(before.length).toBeGreaterThan(0);
+    for (const { t, incarnon } of before) {
+      expect(incarnon).toEqual({ charge: 18 * Math.round(t / 0.4), isForm: false });
+    }
+    const form = trace.filter(({ t }) => t >= 6.8 && t < 39);
+    expect(form.length).toBeGreaterThan(0);
+    expect(form.every(({ incarnon }) => incarnon?.isForm === true)).toBe(true);
+  });
+
+  it('fills the gauge with drawn pellets in Monte Carlo too', () => {
+    expect(fight(true, 'montecarlo').swaps?.[0]?.at).toBeCloseTo(4.8, 9);
+  });
+
+  it('never swaps unless the scenario says to', () => {
+    expect(fight(false).swaps).toBeUndefined();
+  });
+
+  it('fills the gauge from weak points alone: half of the shots on the head take twice as long', () => {
+    expect(fight(true, 'expected', 0).swaps).toBeUndefined();
+    expect(fight(true, 'expected', 0.5).swaps?.[0]?.at).toBeCloseTo(23 * 0.4 + 2 + 0.4, 9);
+  });
+
+  it('has the form’s gauge as its magazine, which mods don’t change', () => {
+    const { stats, rates } = modeOf(laetum(), 'incarnon-form');
+    expect(stats.magazine?.value).toBe(216);
+    expect(rates.shotsPerMagazine).toBe(216);
   });
 });
