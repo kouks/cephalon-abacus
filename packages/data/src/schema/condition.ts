@@ -16,6 +16,8 @@ const namedTriggerSchema = z.enum([
   'onWeakPointHit',
   'onWeakPointKill',
   'onCrit',
+  /** A hit that neither crits nor procs a status: Laetum's Overwhelming Attrition. */
+  'onPlainHit',
   'onReload',
   'onShieldBreak',
   'onDamaged',

@@ -403,7 +403,23 @@
                 "compat": {
                   "slots": ["secondary"]
                 },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 4,
+                    "condition": {
+                      "trigger": "onPlainHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 3,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "duration": 10
+                      }
+                    }
+                  }
+                ]
               }
             ]
           }

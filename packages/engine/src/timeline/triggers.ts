@@ -18,6 +18,13 @@ type Counts = readonly (readonly [Trigger, number])[];
 const critShare = ({ tiers }: HitResult) =>
   tiers.reduce((sum, { tier, chance }) => (tier > 0 ? sum + chance : sum), 0);
 
+/**
+ * How likely a hit is to proc nothing: 1 − its procs in expected value, as its procs are one sure
+ * proc a whole 100% of status chance and one more as likely as the rest, and forced ones are sure.
+ */
+const noProcShare = ({ trace }: HitResult) =>
+  Math.max(1 - trace.procs.reduce((sum, { count }) => sum + count, 0), 0);
+
 /** A status meets `onStatus:<type>` of each damage type that procs it. */
 const statusTriggers = (status: string, { damageTypes }: Pick<Library, 'damageTypes'>) =>
   [...damageTypes.values()]
@@ -33,6 +40,7 @@ const hitCounts = (
     ['onHeadshot', on('head')],
     ['onWeakPointHit', on('weakPoint')],
     ['onCrit', amount * critShare(hit)],
+    ['onPlainHit', amount * (1 - critShare(hit)) * noProcShare(hit)],
     ...hit.trace.procs.flatMap(({ status, count }) =>
       statusTriggers(status, library).map((trigger) => [trigger, amount * count] as const),
     ),
@@ -73,8 +81,8 @@ type Reading = {
 };
 
 /**
- * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, as
- * likely as each; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
+ * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
+ * that it did neither (crits and procs are rolled apart), as likely as each; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
  * kill elsewhere, on a weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>

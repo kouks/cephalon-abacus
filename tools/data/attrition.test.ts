@@ -79,3 +79,32 @@ describe('Devastating Attrition (BIBLE §14, ABA-152)', () => {
     expect(near(21 * white)).toBe(true);
   });
 });
+
+describe('Overwhelming Attrition (BIBLE §14, ABA-153)', () => {
+  const OVERWHELMING = 'laetum-overwhelming-attrition';
+  const laetum = (state: 'on' | 'off', change: object = {}) =>
+    scenarioOf([OVERWHELMING], {
+      build: {
+        ...scenario.build,
+        weaponId: 'laetum',
+        modules: [],
+        evolutions: [OVERWHELMING],
+        conditionals: { all: state, overrides: [] },
+      },
+      ...change,
+    });
+
+  it('is +400% base damage a stack, at most 3, in evaluate', () => {
+    const perShot = (state: 'on' | 'off') =>
+      must(evaluate(laetum(state), library).byAttack[0], 'A firing mode').perShot;
+    expect(perShot('on') / perShot('off')).toBeCloseTo(13, 6);
+  });
+
+  it('earns its stacks in a fight from hits that neither crit nor proc', () => {
+    const { trace } = simulate(laetum('off', { duration: 10 }), library);
+    const stacks = trace.map(({ switches = [] }) => switches[0]?.stacks ?? 0);
+    expect(stacks[0]).toBe(0);
+    expect(stacks[1]).toBeCloseTo((1 - 0.22) * (1 - 0.22), 6);
+    expect(Math.max(...stacks)).toBeCloseTo(3, 6);
+  });
+});
