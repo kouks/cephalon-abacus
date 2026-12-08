@@ -21,19 +21,24 @@ const gramOn = (build: object) =>
     library,
   );
 
-const slamOf = (id: string) => {
-  const hit = gramOn({ stance: { id, combo: 'neutral' } }).stance?.swings[2]?.hits[1];
+const slamOf = (id: string, combo = 0) => {
+  const hit = gramOn({ stance: { id, combo: 'neutral' }, combo }).stance?.swings[2]?.hits[1];
   return must(hit, 'The third swing has a slam').attack;
 };
 
-describe('a stance’s slam hits (T-16, ABA-120)', () => {
+const ownSlam = () => {
+  const own = gramOn({ attackId: 'slam' }).byAttack.find(({ attackId }) => attackId === 'slam');
+  return must(own, 'Gram Prime slams').perShot;
+};
+
+describe('a stance’s slam hits (T-16, T-79, ABA-120, ABA-140)', () => {
   it.each(['cleaving-whirlwind', 'stanceless-heavy-blade'])(
-    '%s: the third swing’s slam is Gram Prime’s slam attack',
+    '%s: the third swing’s slam is half Gram Prime’s slam attack, × the combo multiplier',
     (id) => {
-      const own = gramOn({ attackId: 'slam' }).byAttack.find(({ attackId }) => attackId === 'slam');
       const { attackId, perShot } = slamOf(id);
       expect(attackId).toBe('slam');
-      expect(perShot).toBeCloseTo(must(own, 'Gram Prime slams').perShot, 9);
+      expect(perShot).toBeCloseTo(ownSlam() / 2, 9);
+      expect(slamOf(id, 40).perShot).toBeCloseTo((ownSlam() / 2) * 3, 9);
     },
   );
 });

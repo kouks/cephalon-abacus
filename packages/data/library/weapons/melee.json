@@ -95,7 +95,8 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.32,
@@ -124,7 +125,8 @@
             "radius": 9,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.32,
@@ -234,7 +236,8 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.28,
@@ -263,7 +266,8 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.28,
@@ -367,7 +371,8 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.24,
@@ -396,7 +401,8 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.24,
@@ -533,7 +539,8 @@
             "radius": 5,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.14,
@@ -562,7 +569,8 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.14,
@@ -779,7 +787,8 @@
             "radius": 5,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.22,
@@ -808,7 +817,8 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.22,
@@ -969,7 +979,8 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.15,
@@ -998,7 +1009,8 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false
+            "losRequired": false,
+            "curve": "linear"
           },
           "multishot": 1,
           "critChance": 0.15,

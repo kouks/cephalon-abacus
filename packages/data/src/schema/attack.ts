@@ -48,6 +48,11 @@ const aoeSchema = object({
   centerPct: positive,
   edgePct: nonNegative,
   losRequired: z.boolean(),
+  /**
+   * How it falls to its edge. Absent: as a power, as guns' explosions do (T-28 to T-35). `linear`:
+   * in a straight line, as slams do (the wiki's Melee page, T-79).
+   */
+  curve: z.literal('linear').exactOptional(),
 }).refine(
   ({ centerPct, edgePct }) => edgePct <= centerPct,
   'An explosion is no stronger at its radius than in its centre',

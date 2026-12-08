@@ -8,6 +8,12 @@ import type { Contribution, Source } from './types';
 
 const PHYSICAL = ['impact', 'puncture', 'slash'] as const;
 
+/** A slam attack deals 2x weapon damage (the wiki's Melee page), and a stance's 100% slam 1x (T-79). */
+const SLAM_SHARE = 0.5;
+
+const halved = (damage: Attack['damage']) =>
+  Object.fromEntries(Object.entries(damage).map(([type, value]) => [type, value * SLAM_SHARE]));
+
 /** The attack a hit is: the weapon's slam or ranged attack for a slam or a wave, or the firing mode's. */
 const baseOf = (attack: Attack, hit: StanceHit, weapon: Weapon) => {
   const key = hit.kind === 'slam' || hit.kind === 'ranged' ? hit.kind : undefined;
@@ -26,16 +32,18 @@ const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
 };
 
 /**
- * A stance hit as an attack (BIBLE §12): the firing mode's, for a slam the weapon's slam attack,
- * "the area-of-effect component of the melee slam attack" (the wiki's Module:Stances/data), which
- * T-16 read at 600 Impact or less with falloff, and for a ranged hit the weapon's wave. It lands as
- * many times as the stance says, with the attack's forced procs and its own, and sets off nothing:
- * what the firing mode sets off, Exalted Blade's wave, is the stance's other hits.
+ * A stance hit as an attack (BIBLE §12): the firing mode's, for a slam the weapon's slam attack at
+ * the weapon's damage, "the area-of-effect component of the melee slam attack" (the wiki's
+ * Module:Stances/data), which T-79 read at 300 Impact or less on Gram Prime at 1x, and for a ranged
+ * hit the weapon's wave. It lands as many times as the stance says, with the attack's forced procs
+ * and its own, and sets off nothing: what the firing mode sets off, Exalted Blade's wave, is the
+ * stance's other hits.
  */
 export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): Attack => {
   const base = baseOf(attack, hit, weapon);
   return {
     ...base,
+    ...(hit.kind === 'slam' && base !== attack && { damage: halved(base.damage) }),
     multishot: base.multishot * hit.count,
     forcedProcs: [...(base.forcedProcs ?? []), ...(hit.forcedProcs ?? [])],
     comboPoints: pointsOf(attack, base, hit),
