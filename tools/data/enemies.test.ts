@@ -46,7 +46,17 @@ it('the enemies have the body parts of the game', () => {
     ['rogue-culverin', 'body 1x, canisters 1.5x head weakPoint headcrit 2 promotes'],
     ['scaldra-jaeger', `${HEAD}, backpack 1.5x head weakPoint headcrit 2 promotes`],
     ['scaldra-eradicator', HEAD],
+    ['angst', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['malice', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['mania', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['misery', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['torment', 'body 1x, head 1x head weakPoint headcrit 2'],
+    ['violence', 'body 1x, head 1x head weakPoint headcrit 2'],
     ['techrot-obsolyte', `${HEAD}, monitors 1.5x head weakPoint headcrit 2 promotes`],
+    ['thrax-centurion', HEAD],
+    ['thrax-centurion-spectral', HEAD],
+    ['thrax-legatus', HEAD],
+    ['thrax-legatus-spectral', HEAD],
   ]);
 });
 
@@ -82,7 +92,17 @@ it('the enemies have the base stats of the game', () => {
     'rogue-culverin: murmur 1, 500 health, 0 shield, 175 armor, 0 overguard',
     'scaldra-jaeger: scaldra 1, 125 health, 0 shield, 100 armor, 0 overguard',
     'scaldra-eradicator: scaldra 1, 325 health, 0 shield, 500 armor, 0 overguard',
+    'angst: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
+    'malice: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
+    'mania: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
+    'misery: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
+    'torment: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
+    'violence: stalker 1, 2500 health, 1500 shield, 50 armor, 0 overguard, boss, hasAttenuation',
     'techrot-obsolyte: techrot 1, 400 health, 200 shield, 0 armor, 0 overguard',
+    'thrax-centurion: zariman 1, 3600 health, 0 shield, 200 armor, 15 overguard',
+    'thrax-centurion-spectral: thrax-spectral 1, 1440 health, 0 shield, 0 armor, 0 overguard',
+    'thrax-legatus: zariman 1, 3200 health, 0 shield, 200 armor, 10 overguard',
+    'thrax-legatus-spectral: thrax-spectral 1, 1280 health, 0 shield, 0 armor, 0 overguard',
   ]);
 });
 
@@ -98,7 +118,10 @@ it('cover every faction that the ticket asked for', () => {
     'murmur',
     'orokin',
     'scaldra',
+    'stalker',
     'techrot',
+    'thrax-spectral',
+    'zariman',
   ]);
   const boss = must(library.enemies.get('zealoid-prelate'), 'No boss');
   expect(boss.statusCaps).toEqual({ cold: 4 });
