@@ -9,6 +9,7 @@ import {
   FACTIONS,
   HEADCRIT_FACTIONS,
   PROFILES,
+  UNSHIELDED,
   VARIANT_PREFIXES,
 } from './vocabulary';
 
@@ -17,6 +18,8 @@ export type EnemyContext = {
   readonly gameVersion: string;
   /** The Enemy Body Parts page's rows, by unit. */
   readonly table: ReadonlyMap<string, TableRow>;
+  /** Its key in the data: unique where names aren't (Kuva Bailiff, Cannon Battery (Grineer)). */
+  readonly key: string;
 };
 
 /** Its row in the table: its own, or the one its Corrupted or Narmer variant shares. */
@@ -81,6 +84,14 @@ const statsOf = (stats: LuaTable) => ({
 /** Many entries have an empty `InternalName`: none. */
 const nonEmpty = (text: string | undefined) => (text === '' ? undefined : text);
 
+/** Shields on an enemy whose curves don't grow them (Mutalist Alad V): a note. */
+const noteShields = (profile: string | undefined, stats: LuaTable, notes: Notes) => {
+  if (profile === undefined || !UNSHIELDED.has(profile)) return;
+  if ((numberAt(stats, 'Shield') ?? 0) > 0) {
+    notes.add('Shield', `shields, which ${profile}'s curves don't grow`);
+  }
+};
+
 /** One of the wiki's enemies as ours (ABA-162), for its overrides and then the schema. */
 export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
   const { notes, gameVersion } = context;
@@ -88,18 +99,17 @@ export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
   const stats = tableAt(entry, 'Stats') ?? {};
   const name = stringAt(general, 'Name') ?? '';
   const faction = lookup(FACTIONS, factionWordOf(general), { notes, at: 'Faction' });
+  const profile = lookup(PROFILES, stringAt(general, 'Faction'), { notes, at: 'scaling' });
+  noteShields(profile, stats, notes);
   const link = (stringAt(general, 'Link') ?? name).replaceAll(' ', '_');
   return {
-    id: slugOf(name),
+    id: slugOf(context.key),
     name,
     ...field('uniqueName', nonEmpty(stringAt(general, 'InternalName'))),
     source: `https://wiki.warframe.com/w/${link}`,
     gameVersion,
     ...field('faction', faction),
-    ...field(
-      'scalingProfile',
-      lookup(PROFILES, stringAt(general, 'Faction'), { notes, at: 'scaling' }),
-    ),
+    ...field('scalingProfile', profile),
     ...statsOf(stats),
     bodyParts: partsOf({ name, stats, ...field('faction', faction) }, context),
     ...bossOf(general),

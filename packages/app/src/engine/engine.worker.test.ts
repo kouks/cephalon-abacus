@@ -16,6 +16,12 @@ const braton = {
   aim: { head: 0, body: 1 },
 };
 
+/** Those whose body the wiki's parts table gives 0x: only their weak points take damage. */
+const BODY_IMMUNE = new Set([
+  ...['councilor-vay-hek', 'general-sargas-ruk', 'jordas-golem', 'lephantis', 'oculyst', 'sprag'],
+  ...['the-severed-warden', 'the-severed-warden-eximus', 'venkra-tel'],
+]);
+
 const evaluated = async (input: unknown) => {
   const reply = must(await engine.evaluate(input), 'Nothing newer came along');
   if (reply.status !== 'evaluated') throw new Error(JSON.stringify(reply));
@@ -38,13 +44,13 @@ describe('the engine in a Web Worker', () => {
     expect(modsOf('braton')).not.toContain('sinister-reach');
   });
 
-  it('lists the real library’s enemies, all of which a Braton hurts but Thrax spectral forms', async () => {
+  it('lists the real library’s enemies, each of which a Braton hurts on the body but some', async () => {
     const { targets } = await engine.catalog();
     expect(targets.map(({ id }) => id)).toContain('techrot-obsolyte');
-    expect(targets).toHaveLength(36);
+    expect(targets).toHaveLength(475);
     for (const { id } of targets) {
       const { perShot, enemy } = await evaluated({ ...braton, enemy: { ...braton.enemy, id } });
-      expect(perShot > 0).toBe(!id.endsWith('-spectral'));
+      expect(perShot > 0, id).toBe(!id.endsWith('-spectral') && !BODY_IMMUNE.has(id));
       expect(enemy === undefined).toBe(id === 'neutral-dummy');
     }
   });

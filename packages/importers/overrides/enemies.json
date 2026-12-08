@@ -5,12 +5,18 @@
       "reason": "T-7: its helmet has 100 health that doesn't grow, and breaks only once its shields are gone.",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
+          {
+            "id": "body",
+            "multiplier": 1
+          },
           {
             "id": "head",
             "multiplier": 3,
             "countsAs": ["head", "weakPoint"],
-            "health": { "amount": 100, "grows": false }
+            "health": {
+              "amount": 100,
+              "grows": false
+            }
           }
         ]
       }
@@ -20,8 +26,16 @@
       "reason": "The parts table's Runner row: 3x with the headcrit, which covers its Infested Deimos variant, as the page says stats apply to all variants.",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ]
       }
     },
@@ -30,7 +44,10 @@
       "reason": "The wiki's Zealoid Prelate page: at most 1,000,000 damage a trigger pull, a weapon of more than one pellet counting 0.8 of a trigger (BIBLE \u00a710, ABA-137).",
       "fields": {
         "flags": ["boss", "hasAttenuation"],
-        "attenuation": { "perTrigger": 1000000, "shotgun": 0.8 }
+        "attenuation": {
+          "perTrigger": 1000000,
+          "shotgun": 0.8
+        }
       }
     },
     {
@@ -38,14 +55,22 @@
       "reason": "T-42 and T-43: its arm canisters are 1.5x headshots with the headcrit that raise the crit tier, and have 4 health that grows (the parts table's footnotes say they break). The wiki's Rogue Culverin page: there are two, and it destroys itself 3 s after both break (ABA-144).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
+          {
+            "id": "body",
+            "multiplier": 1
+          },
           {
             "id": "canisters",
             "multiplier": 1.5,
             "countsAs": ["head", "weakPoint"],
             "headcrit": 2,
             "promotes": true,
-            "health": { "amount": 4, "grows": true, "count": 2, "selfDestruct": 3 }
+            "health": {
+              "amount": 4,
+              "grows": true,
+              "count": 2,
+              "selfDestruct": 3
+            }
           }
         ]
       }
@@ -55,15 +80,26 @@
       "reason": "T-42 and T-43: its backpack is a 1.5x headshot with the headcrit that raises the crit tier (1,958 orange), where the parts table marks no headcrit, and has 200 health that doesn't grow.",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          },
           {
             "id": "backpack",
             "multiplier": 1.5,
             "countsAs": ["head", "weakPoint"],
             "headcrit": 2,
             "promotes": true,
-            "health": { "amount": 200, "grows": false }
+            "health": {
+              "amount": 200,
+              "grows": false
+            }
           }
         ]
       }
@@ -73,8 +109,16 @@
       "reason": "T-42: its monitors are 1.5x headshots with the headcrit that raise the crit tier (780 yellow, 1,365 orange), as the wiki's enemy data has them, where the parts table has 1x.",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 },
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          },
           {
             "id": "monitors",
             "multiplier": 1.5,
@@ -90,8 +134,16 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
       }
@@ -101,8 +153,16 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
       }
@@ -112,8 +172,16 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
       }
@@ -123,8 +191,16 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
       }
@@ -134,8 +210,16 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
       }
@@ -145,10 +229,100 @@
       "reason": "An Acolyte, which the parts table doesn't list: its head is 1x as its Multis say, with the headcrit the library has given it since ABA-106, and it is a boss whose attenuation no source gives numbers for, so it warns (enemyLeftOut).",
       "fields": {
         "bodyParts": [
-          { "id": "body", "multiplier": 1 },
-          { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 1,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
         ],
         "flags": ["boss", "hasAttenuation"]
+      }
+    },
+    {
+      "enemy": "ortholyst",
+      "reason": "The parts table's row, with its innate 15% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x.",
+      "fields": {
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "summulyst",
+      "reason": "The parts table's row, with its innate 30% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x.",
+      "fields": {
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "symbilyst",
+      "reason": "The parts table's row, with its innate 15% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x. Its shield, which the parts table says is neither body nor head, isn't a part.",
+      "fields": {
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    }
+  ],
+  "additions": [
+    {
+      "enemy": "thrax-centurion-spectral",
+      "from": "thrax-centurion",
+      "reason": "A Thrax's spectral form, which the wiki's data doesn't list: 40% of its health, no armor or Overguard, and only Void, at 10x, which its faction thrax-spectral says (the wiki's Thrax Centurion page, ABA-106).",
+      "fields": {
+        "name": "Thrax Centurion (spectral form)",
+        "uniqueName": null,
+        "faction": "thrax-spectral",
+        "baseHealth": 1440,
+        "baseArmor": 0,
+        "baseOverguard": 0
+      }
+    },
+    {
+      "enemy": "thrax-legatus-spectral",
+      "from": "thrax-legatus",
+      "reason": "A Thrax's spectral form, which the wiki's data doesn't list: 40% of its health, no armor or Overguard, and only Void, at 10x, which its faction thrax-spectral says (the wiki's Thrax Legatus page, ABA-106).",
+      "fields": {
+        "name": "Thrax Legatus (spectral form)",
+        "uniqueName": null,
+        "faction": "thrax-spectral",
+        "baseHealth": 1280,
+        "baseArmor": 0,
+        "baseOverguard": 0
       }
     }
   ]
