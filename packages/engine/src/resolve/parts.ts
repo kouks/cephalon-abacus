@@ -38,3 +38,9 @@ export const partLost = (dealt: readonly Dealt[]): number => {
 /** A part that breaks shows 2 × the hit − what it had left, each rounded; the enemy loses the hit (T-43). */
 export const breakShown = (shown: number, partLeft: number): number =>
   2 * shown - Math.round(partLeft);
+
+/** For the trace: the part a hit lands on and what it has left, where it has health of its own. */
+export const partTraced = ({ id }: { readonly id: string }, parts: PartsLeft | undefined) => {
+  const health = parts?.get(id);
+  return health === undefined ? {} : { part: { id, health } };
+};

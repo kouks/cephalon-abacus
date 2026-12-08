@@ -15,6 +15,7 @@ import { hitCrit } from './crit/hitCrit';
 import { gateFactors } from './factors/gateFactors';
 import { reachesTarget } from './factors/rangeFactor';
 import type { Met } from './factors/layerFactors';
+import { partTraced } from './parts';
 import { reductionFactor } from './factors/reductionFactor';
 import type { TypeDamage } from './leastDamage';
 import { leastFactors, tierTypes } from './leastDamage';
@@ -136,6 +137,9 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const roller = at.roller ?? EXPECTED_ROLLER;
   const procs = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
-  const trace = traceOf({ factors, perType, procs, dots, met, built });
+  const trace = {
+    ...traceOf({ factors, perType, procs, dots, met, built }),
+    ...partTraced(at.part, at.defence?.parts),
+  };
   return { perType, total: sum(perType.values()), crit, tiers, trace };
 };

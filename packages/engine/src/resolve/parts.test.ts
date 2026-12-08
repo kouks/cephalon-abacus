@@ -5,6 +5,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 
 import type { LayeredHit, LayersLeft } from './applyHit';
 import { applyHit } from './applyHit';
+import { partTraced } from './parts';
 
 const even = (type: DamageType, damage: number): LayeredHit => {
   const map = new Map([[type, damage]]);
@@ -57,5 +58,13 @@ describe('a part with health of its own (BIBLE §11)', () => {
 
   it('changes nothing on a part without health of its own', () => {
     expect(applyHit(left({}), even('slash', 183), ON).partLeft).toBeUndefined();
+  });
+});
+
+describe('the trace of a hit on a part', () => {
+  it('names the part and what it had left, where it has health of its own', () => {
+    const parts = new Map([['backpack', 17]]);
+    expect(partTraced({ id: 'backpack' }, parts)).toEqual({ part: { id: 'backpack', health: 17 } });
+    expect(partTraced({ id: 'body' }, parts)).toEqual({});
   });
 });

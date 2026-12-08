@@ -78,6 +78,8 @@ export type HitTrace = {
    * expected value. Absent: nothing in the build counts them.
    */
   readonly statusTypes?: number;
+  /** The part it landed on and what it had left before it, where it has health of its own (BIBLE §11). */
+  readonly part?: { readonly id: string; readonly health: number };
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */
