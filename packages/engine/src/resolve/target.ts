@@ -14,6 +14,8 @@ export type TargetPart = CritLocation & {
   readonly id: string;
   readonly multiplier: number;
   readonly bodyParts: readonly BodyPart[];
+  /** The seconds after its last copy breaks that the enemy dies (BIBLE §11). Absent: it doesn't. */
+  readonly selfDestruct?: number;
 };
 
 export type Target = {
@@ -45,12 +47,20 @@ const BUILT_IN: ReadonlyMap<string, Target> = new Map([[NEUTRAL_DUMMY.id, NEUTRA
 /** Every hit, white ones too, is of one tier more. */
 const PROMOTION: TierRaise = { chance: 1, from: 0 };
 
-const partOf = ({ id, multiplier, countsAs = [], headcrit, promotes }: EnemyPart): TargetPart => ({
+const partOf = ({
+  id,
+  multiplier,
+  countsAs = [],
+  headcrit,
+  promotes,
+  health,
+}: EnemyPart): TargetPart => ({
   id,
   multiplier,
   bodyParts: countsAs,
   ...(headcrit === undefined ? {} : { headcrit }),
   ...(promotes === undefined ? {} : { raises: [PROMOTION] }),
+  ...(health?.selfDestruct === undefined ? {} : { selfDestruct: health.selfDestruct }),
 });
 
 export const findTarget = (id: string, { enemies, factions }: Library): Target => {

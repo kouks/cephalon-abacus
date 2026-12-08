@@ -53,7 +53,9 @@
           "promotes": true,
           "health": {
             "amount": 4,
-            "grows": true
+            "grows": true,
+            "count": 2,
+            "selfDestruct": 3
           }
         }
       ]

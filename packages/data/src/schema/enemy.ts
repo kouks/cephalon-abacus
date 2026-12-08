@@ -28,8 +28,15 @@ const enemyPartSchema = object({
   /**
    * Its own health, which the number health shows for each hit on it wears down (BIBLE §11): the hit
    * that breaks it shows 2 × the hit − what it had left (T-43). `grows`: as the enemy's health does.
+   * `count`: how many it has, each with that health, which hits break one after another (a Rogue
+   * Culverin's two canisters). `selfDestruct`: the seconds after the last breaks that the enemy dies.
    */
-  health: object({ amount: positive, grows: z.boolean() }).exactOptional(),
+  health: object({
+    amount: positive,
+    grows: z.boolean(),
+    count: z.int().min(2).exactOptional(),
+    selfDestruct: positive.exactOptional(),
+  }).exactOptional(),
 });
 
 /**

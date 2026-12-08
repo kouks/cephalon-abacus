@@ -5,6 +5,7 @@ import type { TickTrace } from '@/trace/hitTrace';
 import type { TimelineEvent } from './events';
 import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
 import { deathOf } from './fighting';
+import { selfDestructOf } from './parts';
 import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
 import { fusesLit } from './fuse';
@@ -61,7 +62,14 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
       ...sniper,
       ...(ramp.ramp === undefined ? {} : { beam: { at, share: ramp.ramp } }),
     },
-    next: [...deathOf(pulled.state, at), ...cycled.next, ...ticks, ...started.next, ...fuses],
+    next: [
+      ...deathOf(pulled.state, at),
+      ...selfDestructOf(before.parts, pulled.state.parts, { target, at }),
+      ...cycled.next,
+      ...ticks,
+      ...started.next,
+      ...fuses,
+    ],
   };
 };
 
