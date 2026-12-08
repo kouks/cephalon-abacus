@@ -242,44 +242,8 @@
       }
     },
     {
-      "enemy": "ortholyst",
-      "reason": "The parts table's row, with its innate 15% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x.",
-      "fields": {
-        "bodyParts": [
-          {
-            "id": "body",
-            "multiplier": 1
-          },
-          {
-            "id": "head",
-            "multiplier": 3,
-            "countsAs": ["head", "weakPoint"],
-            "headcrit": 2
-          }
-        ]
-      }
-    },
-    {
-      "enemy": "summulyst",
-      "reason": "The parts table's row, with its innate 30% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x.",
-      "fields": {
-        "bodyParts": [
-          {
-            "id": "body",
-            "multiplier": 1
-          },
-          {
-            "id": "head",
-            "multiplier": 3,
-            "countsAs": ["head", "weakPoint"],
-            "headcrit": 2
-          }
-        ]
-      }
-    },
-    {
       "enemy": "symbilyst",
-      "reason": "The parts table's row, with its innate 15% damage reduction left out, as the engine has no hook for it yet; T-93 asks whether the head is 3x. Its shield, which the parts table says is neither body nor head, isn't a part.",
+      "reason": "The parts table's row: its shield, which the table's footnote says is neither body nor head, isn't a part.",
       "fields": {
         "bodyParts": [
           {

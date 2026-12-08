@@ -37,6 +37,8 @@ export type Defence = {
   readonly adaptation?: Adapting;
   /** What its parts with health of their own have left (BIBLE §11). Absent: it has none. */
   readonly parts?: PartsLeft;
+  /** What it takes less of, besides armor (T-93). Absent: none. */
+  readonly reduction?: number;
 };
 
 /** Armor at which the square root ends, at 90% (BIBLE §10). */
@@ -75,6 +77,7 @@ type Met = {
   readonly adaptation?: Adaptation | undefined;
   readonly adapted?: Adapting['adapted'] | undefined;
   readonly parts?: PartsLeft | undefined;
+  readonly reduction?: number | undefined;
 };
 
 /** All of each layer, and endless health on the neutral dummy, which has no stats. */
@@ -111,6 +114,8 @@ const adaptingOf = ({ adaptation: rule, adapted = [], stats }: Met) =>
 
 const partsIn = ({ parts }: Met) => (parts === undefined ? {} : { parts });
 
+const reductionIn = ({ reduction }: Met) => (reduction === undefined ? {} : { reduction });
+
 export const defenceOf = (from: Met): Defence => {
   const { layer, left = {}, stats, rules, armorRounding, broken = [] } = from;
   const full = { ...fullOf(stats), ...left, ...noneOf(broken) };
@@ -126,5 +131,6 @@ export const defenceOf = (from: Met): Defence => {
     ...(from.attenuation === undefined ? {} : { attenuation: capOf(from.attenuation, stats) }),
     ...adaptingOf(from),
     ...partsIn(from),
+    ...reductionIn(from),
   };
 };

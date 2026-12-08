@@ -1,7 +1,8 @@
 /**
  * The Enemy Body Parts page's tables (ABA-162): a row a unit, its general parts, weak points and
  * other parts, each "Name (Nx)", with `*` for no headcrit and `†` for not a headshot. A footnote
- * mark, a part with no multiplier, or a damage reduction in the unit's cell is a note.
+ * mark, or a part with no multiplier, is a note; so is a damage reduction in the unit's cell but an
+ * innate one, which the enemy takes as its own (T-93).
  */
 import { slugOf } from '../read';
 
@@ -12,10 +13,22 @@ export type TablePart = {
   readonly headcrit?: number;
 };
 
-/** A unit's parts as the table gives them, or what it says that has no rule. */
+/** A unit's parts as the table gives them, its innate damage reduction, or what has no rule. */
 export type TableRow = {
   readonly parts: readonly TablePart[];
+  /** "Innate 30% Damage Reduction" in its cell: 0.3. */
+  readonly reduction?: number;
   readonly problems: readonly string[];
+};
+
+const INNATE = /Innate (\d+)% Damage Reduction/;
+
+/** The unit's innate damage reduction, or a note for one of another kind (with shields up). */
+const reductionOf = (unit: string) => {
+  const innate = INNATE.exec(unit)?.[1];
+  if (innate !== undefined) return { reduction: Number(innate) / 100, problems: [] };
+  const other = unit.includes('Damage Reduction');
+  return { problems: other ? ['a damage reduction the table puts conditions on'] : [] };
 };
 
 const PART = /^([^(¹²³⁴⁵⁶*†]+?)\s*([¹²³⁴⁵⁶]*)\s*\(([\d.]+)x\)\s*([*†¹²³⁴⁵⁶]*)$/;
@@ -61,8 +74,12 @@ const rowOf = (cells: readonly string[]): TableRow => {
   const read = [cellOf(general, 'general'), cellOf(weak, 'weak'), cellOf(other, 'other')];
   const [first = [], ...rest] = read.map((each) => each.filter(isPart));
   const problems = read.flat().filter((part) => typeof part === 'string');
-  const reduced = unit.includes('Damage Reduction') ? ['a damage reduction of its own'] : [];
-  return { parts: [...bodyOf(first), ...rest.flat()], problems: [...reduced, ...problems] };
+  const { problems: reduced, ...reduction } = reductionOf(unit);
+  return {
+    parts: [...bodyOf(first), ...rest.flat()],
+    ...reduction,
+    problems: [...reduced, ...problems],
+  };
 };
 
 /** Every unit the tables list, by each name in its cell: variants share their row. */

@@ -382,6 +382,25 @@
       "flags": ["eximus"]
     },
     {
+      "id": "aurax-atloc-raknoid",
+      "name": "Aurax Atloc Raknoid",
+      "uniqueName": "/Lotus/Types/Enemies/Corpus/Railjack/SpecOpsArachnoidAgent",
+      "source": "https://wiki.warframe.com/w/Aurax_Atloc_Raknoid",
+      "gameVersion": "44.1.4.1",
+      "faction": "corpus",
+      "scalingProfile": "corpus",
+      "baseLevel": 1,
+      "baseHealth": 300,
+      "baseShield": 150,
+      "baseArmor": 250,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "legs", "multiplier": 3.5 }
+      ],
+      "damageReduction": 0.7
+    },
+    {
       "id": "cannon-battery-corpus",
       "name": "Cannon Battery",
       "uniqueName": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusSpaceTurretAgent",

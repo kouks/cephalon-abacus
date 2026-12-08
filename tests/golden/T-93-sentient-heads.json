@@ -1,0 +1,50 @@
+{
+  "id": "T-93",
+  "question": "How much do the Ortholyst's and Summulyst's heads take: the 1x of the wiki's enemy data, or the 3x of its Enemy Body Parts table?",
+  "bible": "§10",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-08",
+      "words": "Ortholyst Body - 96. Ortholyst Head - 151. Summulyst Body - 63. Summulyst Head - 189. Unmodded Aklex Prime, all white numbers."
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/173. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body and head of a fresh level 10 Ortholyst and Summulyst, Steel Path off, white hits. The Ortholyst's body shows 96: 113.3 through its 125 armor, less the innate 15% damage reduction the Enemy Body Parts table gives it, which the library now has. Its head reads 151, and the Summulyst's body and head 63 and 189, exactly 3 to 1, so both heads are 3x as the table says, not the 1x of the wiki's enemy data. Those three wait for the conditions to be stated back, so they aren't cases yet: a 3x Ortholyst head hit is capped at 25% of its 600 health, 150, not 151, and the Summulyst's numbers are 150 less its innate 30% and its 200 armor's 40%, as if they landed on health, where the wiki gives it 5,000 shields that armor doesn't reduce.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Ortholyst, body",
+      "scenario": {
+        "build": {
+          "weaponId": "aklex-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "ortholyst",
+          "level": 10,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 96
+        }
+      }
+    }
+  ]
+}
