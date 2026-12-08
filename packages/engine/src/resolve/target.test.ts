@@ -25,8 +25,8 @@ describe('a target', () => {
     const dummy = findTarget('neutral-dummy', library);
     expect(dummy.faction).toBeUndefined();
     expect([...dummy.parts]).toEqual([
-      ['body', { multiplier: 1, bodyParts: [] }],
-      ['head', { multiplier: 3, bodyParts: ['head', 'weakPoint'], headcrit: 2 }],
+      ['body', { id: 'body', multiplier: 1, bodyParts: [] }],
+      ['head', { id: 'head', multiplier: 3, bodyParts: ['head', 'weakPoint'], headcrit: 2 }],
     ]);
   });
 
@@ -38,10 +38,13 @@ describe('a target', () => {
   it('has the parts of its preset, and no others', () => {
     const { parts } = findTarget('test-charger', library);
     expect([...parts]).toEqual([
-      ['body', { multiplier: 0.5, bodyParts: [] }],
-      ['head', { multiplier: 1, bodyParts: ['head', 'weakPoint'] }],
-      ['maw', { multiplier: 10, bodyParts: ['weakPoint'], headcrit: 4 }],
-      ['tank', { multiplier: 1.5, bodyParts: ['weakPoint'], raises: [{ chance: 1, from: 0 }] }],
+      ['body', { id: 'body', multiplier: 0.5, bodyParts: [] }],
+      ['head', { id: 'head', multiplier: 1, bodyParts: ['head', 'weakPoint'] }],
+      ['maw', { id: 'maw', multiplier: 10, bodyParts: ['weakPoint'], headcrit: 4 }],
+      [
+        'tank',
+        { id: 'tank', multiplier: 1.5, bodyParts: ['weakPoint'], raises: [{ chance: 1, from: 0 }] },
+      ],
     ]);
   });
 

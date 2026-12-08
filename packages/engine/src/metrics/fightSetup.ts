@@ -112,7 +112,11 @@ export const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setti
     enemy: enemyCaps(scenario, library),
     roller,
   };
-  const fresh = { ...stateOf(defence.left), ...windowOf(defence) };
+  const fresh = {
+    ...stateOf(defence.left),
+    ...windowOf(defence),
+    ...(defence.parts === undefined ? {} : { parts: defence.parts }),
+  };
   const aimed = { target, aim: scenario.aim, distance: scenario.distance };
   const { heavyAt } = scenario.build;
   const stance = timedCombo(scenario.build.stance, loadout);

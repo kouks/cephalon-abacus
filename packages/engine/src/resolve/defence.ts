@@ -9,6 +9,7 @@ import type { Adapting } from './adaptation';
 import type { LayersLeft } from './applyHit';
 import type { Cap } from './attenuation';
 import { capOf } from './attenuation';
+import type { PartsLeft } from './parts';
 
 /** What a hit meets on an enemy: the layer, and the armor on its health (BIBLE §10). */
 export type Defence = {
@@ -34,6 +35,8 @@ export type Defence = {
   readonly attenuation?: Cap;
   /** A Sentient's adaptation, and the types it resists now (BIBLE §10). Absent: it has none. */
   readonly adaptation?: Adapting;
+  /** What its parts with health of their own have left (BIBLE §11). Absent: it has none. */
+  readonly parts?: PartsLeft;
 };
 
 /** Armor at which the square root ends, at 90% (BIBLE §10). */
@@ -71,6 +74,7 @@ type Met = {
   /** The enemy's adaptation, and the types the scenario says it has adapted to. */
   readonly adaptation?: Adaptation | undefined;
   readonly adapted?: Adapting['adapted'] | undefined;
+  readonly parts?: PartsLeft | undefined;
 };
 
 /** All of each layer, and endless health on the neutral dummy, which has no stats. */
@@ -105,6 +109,8 @@ const adaptingOf = ({ adaptation: rule, adapted = [], stats }: Met) =>
     ? {}
     : { adaptation: { rule, adapted, most: stats?.health.value ?? Number.POSITIVE_INFINITY } };
 
+const partsIn = ({ parts }: Met) => (parts === undefined ? {} : { parts });
+
 export const defenceOf = (from: Met): Defence => {
   const { layer, left = {}, stats, rules, armorRounding, broken = [] } = from;
   const full = { ...fullOf(stats), ...left, ...noneOf(broken) };
@@ -119,5 +125,6 @@ export const defenceOf = (from: Met): Defence => {
     ...windowOf(broken),
     ...(from.attenuation === undefined ? {} : { attenuation: capOf(from.attenuation, stats) }),
     ...adaptingOf(from),
+    ...partsIn(from),
   };
 };

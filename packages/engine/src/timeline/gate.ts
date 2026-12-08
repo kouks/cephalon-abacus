@@ -3,6 +3,7 @@ import type { Defence } from '@/resolve/defence';
 import { layerLeft } from '@/resolve/defence';
 
 import { facingNow } from './adapt';
+import { partsNow } from './parts';
 import type { EnemyState } from './enemyState';
 
 /** How long the shield gate's window lasts once shields break, in seconds (BIBLE §10). */
@@ -42,7 +43,7 @@ const meeting = (defence: Defence, left: LayersLeft, gated: boolean): Defence =>
  * none. Everything else is the enemy's, as it is.
  */
 export const branchesOf = (state: EnemyState, facing: Defence): readonly Branch[] => {
-  const defence = facingNow(facing, state);
+  const defence = partsNow(facingNow(facing, state), state);
   const open = gateShare(state);
   const gated = { weight: open, defence: meeting(defence, { ...state.left, shield: 0 }, true) };
   if (open >= 1) return [gated];

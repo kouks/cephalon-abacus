@@ -3,6 +3,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Status, StatusEffect } from '@abacus/data/schema/status';
 
 import type { LayersLeft } from '@/resolve/applyHit';
+import type { PartsLeft } from '@/resolve/parts';
 import type { Taken } from '@/resolve/taken';
 
 import type { Gate } from './gate';
@@ -31,6 +32,8 @@ export type EnemyState = {
   readonly ramps?: Ramps;
   /** What a Sentient has adapted to (BIBLE §10). Absent: what the scenario says. */
   readonly adaptation?: Adapted;
+  /** What its parts with health of their own have left (BIBLE §11). Absent: it has none. */
+  readonly parts?: PartsLeft;
 };
 
 /** The enemy as the scenario has it, with no statuses yet. */

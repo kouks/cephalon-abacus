@@ -45,7 +45,9 @@ describe('an average shot', () => {
   it('hits the body where the target has no such part', () => {
     const aim = { head: 1, body: 0, weakPoint: 'tail' };
     expect(shot({ attack, aim }).total).toBeCloseTo(body, 9);
-    const blob = makeTarget({ parts: new Map([['body', { multiplier: 0.5, bodyParts: [] }]]) });
+    const blob = makeTarget({
+      parts: new Map([['body', { id: 'body', multiplier: 0.5, bodyParts: [] }]]),
+    });
     expect(shot({ attack, aim: { head: 1, body: 0 }, target: blob }).total).toBeCloseTo(
       body / 2,
       9,

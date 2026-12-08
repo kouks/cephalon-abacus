@@ -42,9 +42,14 @@ type Setup = {
 
 const [baseAttack] = weapon.attacks;
 
-export const BODY: TargetPart = { multiplier: 1, bodyParts: [] };
-export const HEAD: TargetPart = { multiplier: 3, bodyParts: ['head', 'weakPoint'], headcrit: 2 };
-export const WEAK_POINT: TargetPart = { multiplier: 1, bodyParts: ['weakPoint'] };
+export const BODY: TargetPart = { id: 'body', multiplier: 1, bodyParts: [] };
+export const HEAD: TargetPart = {
+  id: 'head',
+  multiplier: 3,
+  bodyParts: ['head', 'weakPoint'],
+  headcrit: 2,
+};
+export const WEAK_POINT: TargetPart = { id: 'weak-point', multiplier: 1, bodyParts: ['weakPoint'] };
 
 export const makeTarget = (change: Partial<Target> = {}): Target => ({
   id: 'dummy',
