@@ -3609,6 +3609,7 @@ return {
 		Class = "Pistol",
 		CompatibilityTags = { "PROJECTILE", "SINGLESHOT", "AOE" },
 		Conclave = false,
+		CalcIgnoresReload = true,
 		DefaultUpgrades = { "/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmInnateUpgrade" },
 		Disposition = 1.2,
 		_RetiredDisposition = 0.6,

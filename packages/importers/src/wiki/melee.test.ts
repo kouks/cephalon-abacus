@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+
+import { luaModule } from './lua';
+import type { LuaTable } from './lua';
+import { meleeOf } from './melee';
+import type { Note } from './read';
+import { notesFor } from './read';
+
+const meleeFrom = (lua: string) => {
+  const notes: Note[] = [];
+  const weapon = meleeOf(luaModule(`return ${lua}`) as LuaTable, {
+    notes: notesFor('Melee', notes),
+    gameVersion: '44.1.4.1',
+    procs: new Map([['impact', 'knockback']]),
+  });
+  const attacks = weapon.attacks as readonly Record<string, unknown>[];
+  return { weapon, attacks, notes: notes.map(({ field, value }) => `${field}: ${value}`) };
+};
+
+const weaponOf = (weaponClass: string) => `{
+  Name = "Sharp Thing", Class = "${weaponClass}", MaxRank = 30, MeleeRange = 2, ComboDur = 5,
+  FollowThrough = 0.7, WindUp = 0.4, HeavyAttack = 200, SlideAttack = 300,
+  CompatibilityTags = { "DAGGERS_STANCE" },
+  Attacks = {
+    { AttackName = "Normal Attack", Damage = { Impact = 20, Slash = 80 }, CritChance = 0.1,
+      CritMultiplier = 2, StatusChance = 0.2, FireRate = 1 },
+    { AttackName = "Slam Attack", Damage = { Impact = 300 }, CritChance = 0.1, CritMultiplier = 2,
+      StatusChance = 0.2, FireRate = 1, ShotType = "AoE", Range = 5,
+      Falloff = { StartRange = 0, EndRange = 5, Reduction = 0.5 }, ForcedProcs = { "Impact" } },
+    { AttackName = "Spectral Dagger", Damage = { Heat = 1 } },
+  },
+}`;
+
+describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
+  it('splits a dagger’s heavy attack into two hits of 250%, the first with its procs', () => {
+    const { attacks } = meleeFrom(weaponOf('Dagger'));
+    expect(attacks.map(({ id }) => id)).toEqual([
+      'normal',
+      'heavy',
+      'heavy-second-hit',
+      'slide',
+      'slam',
+    ]);
+    expect(attacks[1]).toMatchObject({
+      damage: { impact: 50, slash: 200 },
+      trigger: 'charge',
+      chargeTime: 0.4,
+      afterCharge: 'fireDelay',
+      forcedProcs: [
+        { status: 'knockback', count: 1 },
+        { status: 'bleed', count: 1 },
+      ],
+      linkedAttacks: ['heavy-second-hit'],
+      flags: ['canHeadshot', 'canCrit', 'heavy'],
+    });
+    expect(attacks[2]).toMatchObject({ damage: { impact: 50, slash: 200 }, trigger: 'semi' });
+    expect(attacks[2]).not.toHaveProperty('forcedProcs');
+  });
+
+  it('scales the heavy and slide attacks to the wiki’s totals, and slams fall in a line', () => {
+    const { weapon, attacks } = meleeFrom(weaponOf('Heavy Blade'));
+    expect(weapon).toMatchObject({
+      slot: 'melee',
+      class: ['heavy-blade'],
+      melee: { range: 2, comboDuration: 5, followThrough: 0.7, stanceClass: 'heavy-blade' },
+    });
+    expect(attacks.find(({ id }) => id === 'heavy')).toMatchObject({
+      damage: { impact: 40, slash: 160 },
+      forcedProcs: [{ status: 'lifted', count: 1 }],
+    });
+    expect(attacks.find(({ id }) => id === 'slide')).toMatchObject({
+      damage: { impact: 60, slash: 240 },
+      comboPoints: 2,
+    });
+    expect(attacks.find(({ id }) => id === 'slam')).toMatchObject({
+      aoe: { radius: 5, curve: 'linear' },
+      comboPoints: 2,
+      flags: ['isAoE', 'canCrit'],
+    });
+  });
+
+  it('notes an attack it has no rule for, and a class whose heavy procs it doesn’t know', () => {
+    const { notes } = meleeFrom(weaponOf('Tonfa'));
+    expect(notes).toEqual(['Attacks: "Spectral Dagger"', 'HeavyAttack.ForcedProcs: "tonfa"']);
+  });
+});

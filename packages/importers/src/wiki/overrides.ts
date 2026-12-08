@@ -5,7 +5,7 @@ const fieldsSchema = z.record(z.string(), z.unknown());
 
 /**
  * A hand correction to what the wiki gives, with the reason it is right (CLAUDE.md: importers never
- * guess): weapon fields, an attack's fields by its imported id, or attacks to leave out.
+ * guess): weapon fields, an attack's fields by its imported id, attacks to leave out or to add.
  */
 const overrideSchema = z.strictObject({
   weapon: z.string().min(1),
@@ -13,6 +13,8 @@ const overrideSchema = z.strictObject({
   fields: fieldsSchema.optional(),
   attacks: z.record(z.string(), fieldsSchema).optional(),
   omitAttacks: z.array(z.string()).optional(),
+  /** Attacks the wiki doesn't have, each after the one it names (Exalted Umbra Blade's waves). */
+  addAttacks: z.array(z.strictObject({ after: z.string(), attack: fieldsSchema })).optional(),
 });
 
 export const overridesFileSchema = z.strictObject({ overrides: z.array(overrideSchema) });
@@ -52,17 +54,24 @@ const withoutLinks = (attack: Fields, omitted: readonly string[]): Fields => {
 /** The attack ids an override names that the weapon doesn't have: a stale override. */
 export const staleAttacks = ({ attacks }: Mapped, override: Override): readonly string[] => {
   const ids = attacks.map(idOf);
-  const named = [...Object.keys(override.attacks ?? {}), ...(override.omitAttacks ?? [])];
+  const named = [
+    ...Object.keys(override.attacks ?? {}),
+    ...(override.omitAttacks ?? []),
+    ...(override.addAttacks ?? []).map(({ after }) => after),
+  ];
   return named.filter((id) => !ids.includes(id));
 };
 
 /** The weapon with an override applied: its fields first, then each attack's. */
 export const applyOverride = (weapon: Mapped, override: Override): Mapped => {
-  const { attacks = {}, omitAttacks = [] } = override;
+  const { attacks = {}, omitAttacks = [], addAttacks = [] } = override;
   return {
     ...merged(weapon, override.fields),
     attacks: weapon.attacks
       .filter((attack) => !omitAttacks.includes(idOf(attack)))
-      .map((attack) => merged(withoutLinks(attack, omitAttacks), attacks[idOf(attack)] ?? {})),
+      .flatMap((attack) => [
+        merged(withoutLinks(attack, omitAttacks), attacks[idOf(attack)] ?? {}),
+        ...addAttacks.filter(({ after }) => after === idOf(attack)).map((added) => added.attack),
+      ]),
   };
 };

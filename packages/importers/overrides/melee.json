@@ -1,0 +1,111 @@
+{
+  "overrides": [
+    {
+      "weapon": "innodem",
+      "reason": "Its Incarnon form's +3 range and +40% attack speed (the wiki's Innodem page, ABA-147), which the weapon data doesn't list.",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "range",
+            "op": "ADD",
+            "value": 3,
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          },
+          {
+            "bucket": "fireRate",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.4,
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "weapon": "exalted-umbra-blade",
+      "reason": "Its normal and slide attacks set off an energy wave of their damage, falling off to nothing over 75 m at 15 m/s, whose stance multiplier counts for its first 5.5 m alone, and its heavy attack is a wave too (T-86, ABA-94). The weapon data has no waves.",
+      "fields": {
+        "melee": {
+          "ranged": "wave"
+        }
+      },
+      "attacks": {
+        "normal": {
+          "linkedAttacks": ["wave"]
+        },
+        "slide": {
+          "linkedAttacks": ["slide-wave"]
+        },
+        "heavy": {
+          "shotType": "projectile",
+          "range": 40,
+          "projectileSpeed": 15
+        }
+      },
+      "addAttacks": [
+        {
+          "after": "normal",
+          "attack": {
+            "id": "wave",
+            "name": "Energy Wave",
+            "damage": {
+              "impact": 37.5,
+              "puncture": 37.5,
+              "slash": 175
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "range": 40,
+            "projectileSpeed": 15,
+            "multishot": 1,
+            "critChance": 0.15,
+            "critMultiplier": 2,
+            "statusChance": 0.15,
+            "fireRate": 0.833,
+            "ammoCost": 0,
+            "flags": ["canHeadshot", "canCrit"],
+            "falloff": {
+              "start": 0,
+              "end": 75,
+              "minPct": 0
+            },
+            "stanceWithin": 5.5
+          }
+        },
+        {
+          "after": "slide",
+          "attack": {
+            "id": "slide-wave",
+            "name": "Slide Energy Wave",
+            "damage": {
+              "impact": 80.4,
+              "puncture": 80.4,
+              "slash": 375.2
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "range": 40,
+            "projectileSpeed": 15,
+            "multishot": 1,
+            "critChance": 0.15,
+            "critMultiplier": 2,
+            "statusChance": 0.15,
+            "fireRate": 0.833,
+            "ammoCost": 0,
+            "flags": ["canHeadshot", "canCrit"],
+            "falloff": {
+              "start": 0,
+              "end": 75,
+              "minPct": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
