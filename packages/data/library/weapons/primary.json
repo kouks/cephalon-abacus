@@ -295,6 +295,7 @@
       "class": ["crossbow"],
       "compatTags": ["PROJECTILE", "ATTICA", "CROSSBOW"],
       "maxRank": 30,
+      "fireRateBonusScale": 2,
       "ammo": { "magazine": 20, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.83 },
       "attacks": [
         {
@@ -3941,6 +3942,7 @@
       "class": ["crossbow"],
       "compatTags": ["PROJECTILE", "ZHUGE", "CROSSBOW"],
       "maxRank": 30,
+      "fireRateBonusScale": 2,
       "ammo": { "magazine": 20, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.5 },
       "attacks": [
         {
@@ -3970,6 +3972,7 @@
       "class": ["crossbow"],
       "compatTags": ["PROJECTILE", "ZHUGE", "CROSSBOW"],
       "maxRank": 30,
+      "fireRateBonusScale": 2,
       "ammo": { "magazine": 30, "maxAmmo": 270, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
