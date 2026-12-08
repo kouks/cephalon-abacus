@@ -129,6 +129,7 @@ describe('the seed weapons', () => {
         "Kuva Kohm, Fully Spooled: autoSpool | 20 (impact 4, puncture 4, slash 12) x12 | crit 19% 2.3x | status 7.5% | 4.17/s | 209 / 836, 2 s",
         "Lex, Normal Attack: semi | 130 (impact 13, puncture 104, slash 13) | crit 20% 2x | status 10% | 1.08/s | 6 / 210, 2.35 s",
         "Kuva Nukor, Normal Attack: held | 21 (radiation 21) | crit 7% 5x | status 50% | 10/s | 77 / 210, 2 s",
+        "Laetum, Normal Attack: semi | 160 (impact 64, slash 96) | crit 22% 2.2x | status 22% | 2.5/s | 12 / 210, 2 s",
       ]
     `);
   });
@@ -189,6 +190,7 @@ describe('the seed weapons', () => {
         "Kuva Kohm, Fully Spooled: hitscan {ammoCost:4,spool:{shotsToMax:5,startRate:0.2,perShot:0.2},falloff:{start:13,end:26,minPct:0.1},range:300,flags:[canHeadshot,canCrit]}",
         "Lex, Normal Attack: hitscan {ammoCost:1,range:300,flags:[canHeadshot,canCrit]}",
         "Kuva Nukor, Normal Attack: continuous {ammoCost:0.5,beam:{rampStartPct:0.3,rampTime:0.6,decayDelay:0.8,decayTime:2,chain:{targets:2,range:9}},range:29,forcedProcs:[{status:microwave,count:1}],flags:[canHeadshot,canCrit,mergeMultishotHits]}",
+        "Laetum, Normal Attack: projectile {ammoCost:1,projectileSpeed:100,flags:[canHeadshot,canCrit]}",
       ]
     `);
   });
@@ -217,6 +219,7 @@ describe('the seed weapons', () => {
         "kuva-kohm | primary | shotgun |  | ",
         "lex | secondary | pistol |  | ",
         "kuva-nukor | secondary | pistol | BEAM | ",
+        "laetum | secondary | pistol |  | ",
       ]
     `);
   });

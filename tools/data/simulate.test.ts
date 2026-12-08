@@ -76,6 +76,7 @@ describe('every seed weapon, in a fight over time', () => {
         "Kuva Kohm, Fully Spooled: 3.697 s, 2073 direct, 82 DoT",
         "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",
         "Kuva Nukor, Normal Attack: 6.800 s, 2031 direct, 0 DoT",
+        "Laetum, Normal Attack: 4.000 s, 1901 direct, 149 DoT",
       ]
     `);
   });

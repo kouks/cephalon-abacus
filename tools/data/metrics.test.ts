@@ -120,6 +120,7 @@ describe('every seed weapon', () => {
         "kuva-kohm: normal spoolUp",
         "lex: ",
         "kuva-nukor: normal beamRamp",
+        "laetum: incarnon-form incarnonCharge, incarnon-radial incarnonCharge",
       ]
     `);
   });

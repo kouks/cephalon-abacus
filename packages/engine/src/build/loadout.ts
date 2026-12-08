@@ -1,4 +1,3 @@
-import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { StanceHit } from '@abacus/data/schema/stance';
@@ -9,6 +8,7 @@ import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 import { collectEffects } from './collectEffects';
 import type { Combo } from './combo';
+import { findWeapon } from './incarnon';
 import { comboOf } from './combo';
 import type { SniperCombo } from './sniperCombo';
 import { sniperComboOf } from './sniperCombo';
@@ -35,7 +35,7 @@ export const makeLoadout = (
   assumptions: Partial<Assumptions> = {},
 ): Loadout => {
   const { build } = scenario;
-  const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
+  const weapon = findWeapon(library, build.weaponId);
   const settled = { ...DEFAULT_ASSUMPTIONS, ...assumptions };
   const collected = collectEffects(scenario, library, settled);
   const combo = comboOf(build, { weapon, collected, library });

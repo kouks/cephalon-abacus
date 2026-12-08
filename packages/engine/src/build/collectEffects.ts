@@ -1,10 +1,10 @@
-import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { checkElements } from './composition/checkElements';
+import { findWeapon, withEvolutions } from './incarnon';
 import { collectInflicts } from './inflicts';
 import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
@@ -94,10 +94,10 @@ export const collectEffects = (
   library: Library,
   assumptions: Exalting = DEFAULT_ASSUMPTIONS,
 ): Collected => {
-  const weapon = must(library.weapons.get(build.weaponId), `No weapon "${build.weaponId}"`);
+  const weapon = findWeapon(library, build.weaponId);
   const strength = build.abilityStrength ?? 1;
-  const instances = [...build.modules, ...enemy.modifiers];
-  const { equipped, warnings } = equip(instances, { modules: library.modules, strength });
+  const { modules, instances } = withEvolutions(build, weapon, library);
+  const { equipped, warnings } = equip([...instances, ...enemy.modifiers], { modules, strength });
   const zoom = zoomOf(build, weapon);
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),

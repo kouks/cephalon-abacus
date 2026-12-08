@@ -47,6 +47,8 @@ export const moduleSchema = object({
     'riven',
     'enemyDebuff',
     'mission',
+    /** A choice of an Incarnon evolution, on the weapon (BIBLE §14). */
+    'evolution',
   ]),
   rank: rankSchema.exactOptional(),
   compat: compatSchema,

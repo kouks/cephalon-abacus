@@ -62,8 +62,13 @@ const meleeSchema = object({
   ranged: slugSchema.exactOptional(),
 });
 
+/**
+ * An Incarnon form (BIBLE §14): its attacks, which join the weapon's with the `incarnon` flag, the
+ * first its firing mode; its charge, in rounds (Laetum: 18 for each weak point hit, 216 at most); and
+ * its evolutions from tier 2 on, tier 1 being the form, each choice a module a build can take.
+ */
 const incarnonSchema = object({
-  form: attackSchema,
+  attacks: z.array(attackSchema).min(1).readonly(),
   charge: object({
     source: z.enum(['weakPointHit', 'directHit', 'heavyAtCombo']),
     perHit: positive,
@@ -74,7 +79,7 @@ const incarnonSchema = object({
 
 type AttackLists = {
   readonly attacks: readonly Attack[];
-  readonly incarnon?: { readonly form: Attack };
+  readonly incarnon?: { readonly attacks: readonly Attack[] };
   readonly melee?: { readonly slam?: string; readonly ranged?: string };
 };
 
@@ -82,7 +87,10 @@ type AttackLists = {
 const checkAttacks = ({ attacks, incarnon, melee }: AttackLists, context: z.RefinementCtx) => {
   const all = [
     ...attacks.map((attack, index) => ({ attack, path: ['attacks', index] })),
-    ...(incarnon === undefined ? [] : [{ attack: incarnon.form, path: ['incarnon', 'form'] }]),
+    ...(incarnon?.attacks ?? []).map((attack, index) => ({
+      attack,
+      path: ['incarnon', 'attacks', index],
+    })),
   ];
   const ids = all.map(({ attack }) => attack.id);
   const report = (path: (string | number)[], message: string) => {

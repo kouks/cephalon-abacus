@@ -151,7 +151,7 @@ describe('effects', () => {
   const attack = must(weapon.attacks[0], 'no attack');
   const choice = { ...module, id: 'choice', effects: [ok, typo] };
   const incarnon = {
-    form: { ...attack, id: 'form' },
+    attacks: [{ ...attack, id: 'form' }],
     charge: { source: 'weakPointHit', perHit: 1, max: 10 },
     evolutions: [{ tier: 2, choices: [module, choice] }],
   };

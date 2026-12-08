@@ -74,6 +74,7 @@ describe('the seed weapons', () => {
         "Kuva Kohm, Fully Spooled: impact 4 to 3.75, puncture 4 to 3.75, slash 12 to 11.88",
         "Lex, Normal Attack: impact 13 to 12.19, puncture 104 to 105.63, slash 13 to 12.19",
         "Kuva Nukor, Normal Attack: radiation 21 to 21, magnetic 12.6 to 12.6",
+        "Laetum, Normal Attack: impact 64 to 65, slash 96 to 95",
       ]
     `);
   });

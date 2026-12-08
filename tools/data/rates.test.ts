@@ -77,6 +77,7 @@ describe('the seed weapons', () => {
         "Kuva Kohm, Fully Spooled: 4.17/s, 52.25 shots, shooting 86.24%",
         "Lex, Normal Attack: 1.08/s, 6 shots, shooting 70.21%",
         "Kuva Nukor, Normal Attack: 10/s, 154 shots, shooting 88.51%",
+        "Laetum, Normal Attack: 2.5/s, 12 shots, shooting 70.59%",
       ]
     `);
   });
