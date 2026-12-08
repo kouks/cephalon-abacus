@@ -111,6 +111,8 @@ describe('every seed weapon', () => {
         "tigris-prime: ",
         "hek: ",
         "felarx: incarnon-form incarnonCharge",
+        "phenmor: incarnon-form incarnonCharge",
+        "torid: incarnon-form incarnonCharge",
         "vectis: ",
         "vectis-prime: ",
         "paris: ",

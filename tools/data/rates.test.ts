@@ -71,6 +71,8 @@ describe('the seed weapons', () => {
         "Tigris Prime, Normal Attack: 2/s, 2 shots, shooting 35.71%",
         "Hek, Normal Attack: 2.17/s, 4 shots, shooting 48%",
         "Felarx, Normal Attack: 3/s, 6 shots, shooting 35.09%",
+        "Phenmor, Normal Attack: 3/s, 30 shots, shooting 78.13%",
+        "Torid, Grenade Impact: 1.5/s, 5 shots, shooting 66.23%",
         "Vectis, Normal Attack: 1.5/s, 1 shots, shooting 66.67%",
         "Vectis Prime, Normal Attack: 2.67/s, 2 shots, shooting 61.22%",
         "Paris, Uncharged Shot: 1/s, 1 shots, shooting 60.61%",
