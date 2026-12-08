@@ -19,6 +19,7 @@ This file describes the architecture and the conventions. When a convention chan
 - **Work:** Linear, team **ABA** (`linear.app/kx-abacus`). One project per phase: Abacus 1: Core engine, Abacus 2: Status and enemies, Abacus 3: Melee and buffs, Abacus 4: Breadth and hooks, Abacus 5: The app, Abacus 6: Encounters. Each project has acceptance criteria and ends in a gate ticket of in-game tests. Each ticket has Goal, Steps, Done when and Spec.
 - **Game data:** wiki.warframe.com, the official wiki since 2025. **Never the Fandom wiki:** it is a stale fork. Then WFCD's `@wfcd/items`, DE's Public Export, and warframe.com patch notes for every hotfix.
 - **Ground truth:** in-game tests, Pavel's and, once confirmed, other players' (see In-game tests). But the wiki is right most of the time, so a test that disagrees with it doesn't win by itself: push back first. Only what the tester then confirms, with every condition and result stated back, overrules the wiki, and the BIBLE records why.
+- **Licences:** the wiki declares its content CC BY-NC-SA 3.0, so its saved data modules and the library written from them are shared under it: credit, non-commercial, share-alike. `NOTICE.md` records each source's licence and whether it ships (ABA-46). Nothing of DE's (Public Export, images, logos) ships without a decision there first, and no DE trademark goes in the product's name.
 - **Game version:** the library targets one version at a time, currently Update 44, Hotfix 44.1.4.1. Every item records the version it was checked against.
 
 ## Commands
@@ -196,6 +197,7 @@ data  →  importers
 
 UI and UX design are the next phase. Until then the app is an unstyled debug page: pick a weapon and mods or edit the scenario, read the result and its trace, and run a fight over time. These rules apply from the first component.
 
+- **Credits:** the app's footer, on every screen, credits the Warframe Wiki and its licence and says the project isn't affiliated with Digital Extremes, as `NOTICE.md` words it.
 - **The app never computes damage.** It sends a `Scenario` to the Worker (`createEngine().evaluate`) and draws what comes back, trace included. The Worker checks the scenario, and a newer scenario replaces one that still waits. A fight over time goes the same way (`simulate`), and the Worker tells how many of its Monte Carlo runs are done as each ends (`progress` messages, from the engine's `onProgress`, ABA-83). Display helpers are pure functions outside components.
 - **Components:** each in its own PascalCase folder, holding only:
 
