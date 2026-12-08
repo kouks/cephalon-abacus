@@ -100,7 +100,7 @@ describe('the library’s enemy files (ABA-163)', () => {
     ['grineer', 'lancer', 'mapped'],
     ['grineer', 'drekar-lancer-eximus', 'mapped'],
     ['corpus', 'crewman', 'overridden'],
-    ['sentient', 'ortholyst', 'overridden'],
+    ['sentient', 'symbilyst', 'overridden'],
     ['sentient', 'aerolyst', 'notes'],
     ['unaffiliated', 'thrax-centurion-spectral', 'added'],
   ] as const)('judges, in %s, %s %s', (partition, id, outcome) => {

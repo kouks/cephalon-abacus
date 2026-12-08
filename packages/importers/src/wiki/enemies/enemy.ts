@@ -112,6 +112,7 @@ export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
     ...field('scalingProfile', profile),
     ...statsOf(stats),
     bodyParts: partsOf({ name, stats, ...field('faction', faction) }, context),
+    ...field('damageReduction', rowOf(name, context.table)?.reduction),
     ...bossOf(general),
     ...(faction === 'sentient' ? { adaptation: ADAPTATION } : {}),
   };

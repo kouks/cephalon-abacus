@@ -120,7 +120,7 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const least = leastFactors(types, { tiers: crit.tiers, multiplier });
   const isWeakPoint = at.part.bodyParts.includes('weakPoint');
   const after = [
-    reductionFactor(totals),
+    reductionFactor(totals, at.defence?.reduction),
     ...gateFactors(composition.types.keys(), met, isWeakPoint),
   ];
   const capped = capsOf(
