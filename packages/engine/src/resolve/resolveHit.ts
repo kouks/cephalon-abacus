@@ -5,6 +5,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import { inflictedBy } from '@/build/inflicts';
 import type { Factor, HitTrace } from '@/trace/hitTrace';
 
+import { hitCapped } from './adaptation';
 import { attenuated } from './attenuation';
 import type { Landing } from './chain';
 import { chainOf } from './chain';
@@ -93,6 +94,17 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   ...(built.statusTypes === undefined ? {} : { statusTypes: built.statusTypes }),
 });
 
+type Tiers = HitResult['tiers'];
+
+/** A boss's cap on the trigger, then a Sentient's on its health, each tier on its own (BIBLE §10). */
+const capsOf = (built: BuiltAttack, defence: Defence | undefined, tiers: Tiers) => {
+  const attenuation = attenuated(built, defence?.attenuation, tiers);
+  const health = defence?.left.health ?? Number.POSITIVE_INFINITY;
+  const where = { ...defence, layer: defence?.layer ?? 'health', health } as const;
+  const most = hitCapped(attenuation.tiers, where);
+  return { tiers: most.tiers, factors: [...attenuation.factors, ...most.factors] };
+};
+
 /** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */
 export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const { attack, totals, assumptions, composition } = built;
@@ -110,9 +122,9 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
     reductionFactor(totals),
     ...gateFactors(composition.types.keys(), met, isWeakPoint),
   ];
-  const capped = attenuated(
+  const capped = capsOf(
     built,
-    at.defence?.attenuation,
+    at.defence,
     crit.tiers.map(({ tier, chance }) => {
       const byType = reduced(tierTypes(types, tier, multiplier), after);
       return { tier, chance, total: sum(byType.values()), perType: byType };

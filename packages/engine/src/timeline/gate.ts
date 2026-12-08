@@ -2,6 +2,7 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { Defence } from '@/resolve/defence';
 import { layerLeft } from '@/resolve/defence';
 
+import { facingNow } from './adapt';
 import type { EnemyState } from './enemyState';
 
 /** How long the shield gate's window lasts once shields break, in seconds (BIBLE §10). */
@@ -40,7 +41,8 @@ const meeting = (defence: Defence, left: LayersLeft, gated: boolean): Defence =>
  * in expected value, those the enemy has left over how likely it is shut, as the window's share has
  * none. Everything else is the enemy's, as it is.
  */
-export const branchesOf = (state: EnemyState, defence: Defence): readonly Branch[] => {
+export const branchesOf = (state: EnemyState, facing: Defence): readonly Branch[] => {
+  const defence = facingNow(facing, state);
   const open = gateShare(state);
   const gated = { weight: open, defence: meeting(defence, { ...state.left, shield: 0 }, true) };
   if (open >= 1) return [gated];

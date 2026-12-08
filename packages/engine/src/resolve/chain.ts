@@ -4,6 +4,7 @@ import { stanceFactors } from '@/build/stanceHit';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
+import { adaptationFactors } from './adaptation';
 import type { HitCrit } from './crit/hitCrit';
 import { amplifierFactor } from './factors/amplifierFactor';
 import { bodyPartFactor } from './factors/bodyPartFactor';
@@ -80,6 +81,7 @@ export const chainOf = (
   landingFactor(built, missBy),
   radialFalloffFactor(built, missBy),
   ...vulnerabilityFactors(built.composition.types.keys(), target, met),
+  ...adaptationFactors(built.composition.types.keys(), met?.defence.adaptation),
   ...layerFactors(built.composition.types.keys(), met),
   amplifierFactor(built.totals, met),
 ];

@@ -102,6 +102,11 @@ const targetSchema = object({
    * deal (T-51); `simulate` leaves them out, as its own shots make the stacks. Absent: none.
    */
   dots: list(dotStackSchema).exactOptional(),
+  /**
+   * The types a Sentient has adapted to, in the order it did (BIBLE §10): `evaluate` counts every hit
+   * against them, and a fight starts from them. Absent: none.
+   */
+  adapted: list(damageTypeSchema).exactOptional(),
 });
 
 const TOLERANCE = 1e-9;

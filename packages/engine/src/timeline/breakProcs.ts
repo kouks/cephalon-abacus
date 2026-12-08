@@ -11,6 +11,7 @@ import { factionFactor } from '@/resolve/factors/bonusFactors';
 import { withTaken } from '@/resolve/taken';
 import type { Factor, TickTrace } from '@/trace/hitTrace';
 
+import { facingNow } from './adapt';
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
 import type { Broken } from './broken';
@@ -71,7 +72,12 @@ export const breakHitOf = (state: EnemyState, broke: Break, { built, fight }: Br
   const factors: Factor[] = hitFactors(broke, { built, fight });
   const seed = factors.reduce((product, { value }) => product * value, 1);
   const { left } = state;
-  const defence = { ...fight.defence, left, layer: layerLeft(left), gated: false };
+  const defence = {
+    ...facingNow(fight.defence, state),
+    left,
+    layer: layerLeft(left),
+    gated: false,
+  };
   const taken = withTaken(built, takenFrom(state, fight.library));
   return {
     seed,

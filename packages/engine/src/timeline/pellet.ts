@@ -18,6 +18,7 @@ import { takenFrom } from './enemyState';
 import type { Broken, Outcomes } from './broken';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import { branchesOf, opened } from './gate';
+import { adaptedAfter, receivedBy } from './adapt';
 import { asDrawn } from './drawnTier';
 import { extrasLanded } from './extraHits';
 import { procsAdded } from './procsAdded';
@@ -143,5 +144,6 @@ export const strikePellet = (state: EnemyState, strike: Strike, struck: Struck) 
     assumptions: strike.built.assumptions,
   });
   const after = { ...state, left: leftAfter(state.left, left), statuses, ramps };
-  return { state: opened(after, broken.shield), hits, broken };
+  const adapted = adaptedAfter(after, receivedBy(hits), struck.fight.defence);
+  return { state: opened(adapted, broken.shield), hits, broken };
 };
