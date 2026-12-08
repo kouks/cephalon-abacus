@@ -211,7 +211,7 @@
     },
     {
       "weapon": "nagantaka-prime",
-      "reason": "The library counts it as a bow for fire rate bonuses. T-10 confirmed the doubling on the Paris only, and the wiki's Fire Rate page doesn't say which weapons it covers.",
+      "reason": "The library counts it as a bow for fire rate bonuses. T-10 confirmed the doubling on the Paris only, and the wiki's Fire Rate page doesn't say which weapons it covers. T-91 asks (https://github.com/kouks/cephalon-abacus/issues/163).",
       "fields": {
         "fireRateBonusScale": 2
       }
