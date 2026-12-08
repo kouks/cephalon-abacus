@@ -8,9 +8,14 @@ import { blastRadius } from './landingFactor';
 
 type Aoe = NonNullable<Attack['aoe']>;
 
-/** `way` is 0 at the centre and 1 at the radius. The falloff is a power, so 0% is even all over. */
-const shareAt = (way: number, { centerPct, edgePct }: Aoe) =>
-  centerPct * (1 - way) ** (1 - edgePct / centerPct);
+/**
+ * `way` is 0 at the centre and 1 at the radius. An explosion's falloff is a power, so 0% is even all
+ * over; a slam's is a line to its edge share (BIBLE §11).
+ */
+const shareAt = (way: number, { centerPct, edgePct, curve }: Aoe) =>
+  curve === 'linear'
+    ? centerPct - (centerPct - edgePct) * way
+    : centerPct * (1 - way) ** (1 - edgePct / centerPct);
 
 /** What is left of an explosion's damage away from its centre. A wider radius stretches it (BIBLE §11). */
 export const radialFalloffFactor = (

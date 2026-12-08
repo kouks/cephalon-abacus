@@ -51,10 +51,10 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
     expect(points).toEqual([0, 0, 1, 3, 3]);
   });
 
-  it('is the weapon’s slam attack for a slam, which adds no combo points (T-16)', () => {
+  it('is the weapon’s slam attack at the weapon’s damage for a slam, with no combo points (T-79)', () => {
     const hit = { multiplier: 1, count: 1, kind: 'slam' as const };
     const { id, damage, comboPoints } = stanceAttackOf(knocks, hit, blade);
-    expect([id, damage, comboPoints]).toEqual(['slam', { impact: 600 }, 0]);
+    expect([id, damage, comboPoints]).toEqual(['slam', { impact: 300 }, 0]);
     const unnamed = weaponSchema.parse({ ...blade, melee: MELEE });
     expect(stanceAttackOf(knocks, hit, unnamed).id).toBe('normal');
   });

@@ -1,0 +1,175 @@
+{
+  "id": "T-79",
+  "question": "What does a stance's slam hit deal, and how does a slam fall off?",
+  "bible": "§12",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-07",
+      "words": "| T-79 | 1 | Slam attack next to it | 600 | | T-79 | 1 | Slam attack at 4 m | 335 | | T-79 | 1 | Slam attack at 6 m | doesn't hit | | T-79 | 2 | Cleaving Whirlwind neutral, next to it, two combos | anywhere from 3100 to over 3300 | | T-79 | 3 | No stance, next to it, two combos, with the counter | 1810 white + 825 on first slam. 3217 yellow + 1999 white on second slam in the combo | not sure which is the slam and which is the melee hit. Normal slams give 1 combo per enemy hit. Slams that are part of a combo give no combo counter. 100 Charger Eximus."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "About T-79 and slam attacks: the range depends on how high a person is when they slam. Gram Prime actually hits a normal slam attack at 12 meters if I jump really high: did 340 damage; 3 meters did about 540. So there is another variable to this that is incredibly tough to test and also to simulate, because how high you jump depends on the map (a low ceiling won't allow for high jumps) and also on that specific person's playstyle. I think our best bet is to go with some kind of middle value for now. For example, if I just tap jump and immediately slam, the slam doesn't do any damage even from 3 meters. The Cleaving Whirlwind combo slam did 300 damage (along a 1499 hit) at 0 combo. The slam did 1703 damage at 6x (112) combo. It seems that the combo slams benefit from the combo counter. No combo, no stance, the Gram combo slam did 300 damage; sometimes there is some fluctuation due to falloff. 3x combo, no stance, the Gram combo slam did 900. It seems that the combo slam damage is just some base × combo multiplier. All testing is done on level 100 Charger Eximus enemies."
+    }
+  ],
+  "notes": "Simulacrum, AI paused, Steel Path off, a level 100 Charger Eximus, whose Overguard takes every type at x 1, Gram Prime at rank 30, no mods. A slam attack is 2x the weapon's damage (the wiki's Melee page): Gram Prime's is 600 Impact, and a stance's 100% slam hit is 1x, 300, at 1x combo, and x the combo multiplier: 300 at 0, 900 at 3x without a stance, and 1,703 at 6x (counter 112) with Cleaving Whirlwind, 1,800 less a little falloff, which a case can't replay without where it landed. T-16's slam numbers fit too, with the counter after the swing's own hit: 259 at 12 (1x), 515 at 24 and 586 at 36 (2x), a yellow 780 at 4 (300 x 2.6022 is 780.66 at the centre), 246, a yellow 1,361 at 31 (2x) and 540 at 36. A slam's radius grows with the drop, from 2.5 m to 150% of its base (the wiki's Melee page): 335 at 4 m and nothing at 6 m on a low jump, about 540 at 3 m and 340 at 12 m on a high one, which a line from 600 to 300 at about 13 m fits and the power curve of guns' explosions doesn't. The engine keeps the wiki's 8 m, between the two, and doesn't model the drop. The 500% hit beside the slam showed 1,499, where T-16 read 1,500. The first readings of part 3 (1,810 + 825, 3,217 yellow + 1,999) came before the counter was asked for, and aren't replayed.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Gram Prime's slam attack, landing next to the Charger",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "slam"
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 600
+        }
+      }
+    },
+    {
+      "name": "Cleaving Whirlwind's neutral third swing's slam at 1x",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "cleaving-whirlwind",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 300
+        },
+        "hitsOf": "slam",
+        "swing": 3
+      }
+    },
+    {
+      "name": "the stanceless third swing's slam at 1x",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          },
+          "combo": 0
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 300
+        },
+        "hitsOf": "slam",
+        "swing": 3
+      }
+    },
+    {
+      "name": "the stanceless third swing's slam at 3x",
+      "scenario": {
+        "build": {
+          "weaponId": "gram-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-heavy-blade",
+            "combo": "neutral"
+          },
+          "combo": 40
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 900
+        },
+        "hitsOf": "slam",
+        "swing": 3
+      }
+    }
+  ]
+}

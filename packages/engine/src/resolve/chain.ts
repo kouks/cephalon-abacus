@@ -38,9 +38,14 @@ export type Landing = {
 const critFactor = ({ chance, multiplier, raised, expected }: HitCrit) =>
   factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals, ...raised]));
 
-/** A heavy attack deals × the combo multiplier it is at (the wiki's Melee page). */
-const comboFactors = ({ attack, combo }: BuiltAttack) =>
-  isHeavy(attack) && combo !== undefined ? [factor('combo', combo)] : [];
+/**
+ * A heavy attack deals × the combo multiplier it is at (the wiki's Melee page), and so does a
+ * stance's slam hit, which doesn't spend it (T-79: 300, 900 and 1,703 at 1x, 3x and 6x).
+ */
+const comboFactors = ({ attack, combo, stance }: BuiltAttack) =>
+  (isHeavy(attack) || stance?.kind === 'slam') && combo !== undefined
+    ? [factor('combo', combo)]
+    : [];
 
 /** A sniper rifle's shot combo multiplies every hit while aiming, its explosions too (BIBLE §4). */
 const sniperFactors = ({ sniperCombo }: BuiltAttack) =>

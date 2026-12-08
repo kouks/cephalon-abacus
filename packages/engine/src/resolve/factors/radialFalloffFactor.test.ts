@@ -59,6 +59,19 @@ describe('an explosion', () => {
   });
 });
 
+describe('a slam', () => {
+  const SLAM = { radius: 8, centerPct: 1, edgePct: 0.5, losRequired: false, curve: 'linear' };
+
+  it('of Gram Prime falls in a line to 50% at its 8 m, and hits nothing beyond (T-79)', () => {
+    expect(sharesAt([0, 2, 4, 8], SLAM)).toEqual([1, 0.875, 0.75, 0.5]);
+    expect(hit({ attack: { aoe: SLAM }, missBy: 8.1 }).total).toBe(0);
+  });
+
+  it('heavy, to 70%', () => {
+    expect(sharesAt([0, 4.5, 9], { ...SLAM, radius: 9, edgePct: 0.7 })).toEqual([1, 0.85, 0.7]);
+  });
+});
+
 it('a shot without an explosion has none', () => {
   const none = { name: 'radialFalloff', value: 1, effects: [] };
   expect(factorOf(hit({ modules: [radius(0.24)] }), 'radialFalloff')).toEqual(none);
