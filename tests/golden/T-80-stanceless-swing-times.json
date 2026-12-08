@@ -1,0 +1,851 @@
+{
+  "id": "T-80",
+  "question": "How fast do the combos without a stance swing, on four classes?",
+  "bible": "§12",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-08",
+      "words": "Glaive Prime Test 01 (https://youtu.be/goGQeNlrhOs) 203: 328 white, 235: 984 yellow, 268: 717 white, 307: 656 white, 349: 328 white puncture, 382: 492 white puncture, 414: 718 white slash, 454: 1.3k yellow, 495: 656 yellow, 527: 492 white, 560: 1.4k yellow, 598: 1.3k yellow slash, 641: 328 white, 673: 492 white, 706: 718 white Test 02 (https://youtu.be/H1W0M7Uz3_U) 208: 656 yellow puncture, 240: 492 white slash, 274: 718 white, 311: 1.3k yellow, 354: 656 yellow, 386: 984 yellow, 419: 718 white, 458: 656 white, 499: 656 yellow impact, 532: 984 yellow, 565: 1.4k yellow slash, 604: 656 white, 645: 328 white, 680: 492 white, 710: 718 white combo count : 2, 5, 9, 13, 15, 18, 22, 26, 28, 31, 35, 39, 41, 44, 48"
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Heat Dagger Test 01 (https://youtu.be/7datKUThxSs) 205: 286 white, 228: 800 white, 244: 241 white, 271: 429 white slash, 318: 458 yellow heat, 340: 1.3k yellow, 355: 241 white, 385: 429 white slash, 430: 286 white, 469: 241 white, 501: 429 white slash, 543: 286 white, 565: 1.3k yellow, 582: 241 white, 611: 429 white slash, 655: 286 white, 677: 800 white, 694: 241 white, 721: 429 white slash, combo count : 1, 4, 5, 7, 8, 11, 12, 14, 15, 16, 18, 19, 22, 23, 25, 26, 29, 30, 32 Test 02 (https://youtu.be/_GXz6t0cPKw) 195: 286 white, 217: 800 white puncture, 235: 240 white, 264: 429 white slash, 307: 286 white, 328: 800 white, 343: 385 yellow, 418: 286 white, 440: 800 white, 458: 385 yellow, 500: 429 white slash, 530: 286 white, 552: 800 white, 567: 241 white, 607: 429 white slash, 643: 286 white, 664: 800 white, 680: 241 white, 712: 429 white slash, combo count : 1, 4, 5, 7, 8, 11, 12, 13, 16, 17, 19, 20, 23, 24, 26, 27, 30, 31, 33"
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Nikana Prime Test 01 (https://youtu.be/fOjPTjzk3aw) 153: 204 white, 180: 980 yellow, 204: 490 yellow, 231: 408 white, 254: 204 white, 281: 980 yellow, 306: 204 white, 333: 408 white, 357: 204 white, 384: 408 white slash, 407: 204 white, 434: 408 white slash, 459: 204 white, 486: 408 white, 510: 204 white slash, 537: 408 white slash, 561: 204 white, 587: 980 yellow, 612: 490 yellow, 639: 408 white, 662: 490 yellow Test 02 (https://youtu.be/20iynWbraNA) 97: 204 white, 123: 408 white impact, 148: 204 white slash, 175: 980 yellow slash, 199: 204 white slash, 226: 408 white impact, 250: 490 yellow slash, 277: 408 white, 301: 204 white slash, 328: 408 white, 351: 204 white, 379: 408 white slash, 403: 204 white, 430: 408 white, 454: 204 white, 480: 979 yellow, 505: 204 white slash, 531: 408 white, 556: 490 yellow, 582: 408 white, 606: 490 yellow slash Combo count : 1, 3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31"
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Orthos Prime (https://youtu.be/i_A-_EN_72M) 208: 234 white, 236: 234 white, 269: 234 white, 275: 234 white slash, 291: 234 white puncture, 320: 234 white impact, 350: 234 white, 383: 234 white, 389: 234 white, 406: 234 white, 433: 516 yellow slash, 464: 234 white, 497: 234 white, 503: 234 white puncture, 520: 234 white, 548: 516 yellow, 578: 234 white, 611: 234 white slash, 617: 516 yellow, 633: 234 white, 661: 516 yellow, 693: 234 white slash, 725: 234 white, 731: 516 yellow slash combo count : 1 to 24 (increments of 1)"
+    },
+    {
+      "on": "2026-12-08",
+      "words": "The data seems to be wrong. From my in-game test it seems to have an extra swing at 100%, so rho/the recordings are correct."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Slash, stab, double slash, stab is the Orthos Prime neutral no stance combo."
+    }
+  ],
+  "notes": "Read at 60 fps by rho-94 in the Simulacrum, AI paused, Steel Path off, each weapon at rank 30 with no mods and no stance, on a level 200 Charger Eximus; confirmed by Pavel, who found the same fourth swing on Orthos Prime. The white hits match the engine to the digit, and the counter adds each swing's multiplier, rounded: Nikana Prime 1 and 2, Orthos Prime 1 a hit, Heat Dagger 1, 3, 1 and 2, Glaive Prime 2, 3, 4 and 4. 717 and 718 white are Glaive Prime's third swing, 717.5; 240 and 241 the Heat Dagger's third, 240.5. Orthos Prime's neutral combo without a stance is slash, stab, double slash and stab (Pavel): its double slash's two hits come 6 frames apart, and the stab 22 frames after them, a fourth swing of 1x that the wiki's Module:Stances/data and Polearm page lack. Each swing's seconds in stances.json are its average frames to the next swing's first number, scaled to the combo's whole time from start to start, × attack speed (1.08, 1.17, 0.75 and 1.25). Missing numbers (the Heat Dagger's 3x near frame 452 of test 1 and its 2x near frame 372 of test 2) leave out the gaps they would close. ABA-122's guess, its class's typical swing, was off per swing by +45% on Nikana Prime (0.615 s, where the game's is 0.424 s), −14% on Orthos Prime (0.406 s, 0.472 s), +114% on the Heat Dagger (1.000 s, 0.468 s) and −1% on Glaive Prime (0.600 s, 0.608 s) (ABA-151).",
+  "tolerance": {
+    "hits": 0.5,
+    "seconds": 0.034
+  },
+  "cases": [
+    {
+      "name": "Nikana Prime's combo without a stance 10 times round, test 2, frames 97 to 606",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-nikana",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 20,
+            "seconds": 8.483
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nikana Prime's combo without a stance 10 times round, test 1, frames 153 to 662",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-nikana",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 20,
+            "seconds": 8.483
+          }
+        ]
+      }
+    },
+    {
+      "name": "Orthos Prime's combo without a stance 4 times round, the video, frames 208 to 661",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-polearm",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 16,
+            "seconds": 7.55
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heat Dagger's combo without a stance 4 times round, test 1, frames 205 to 655",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 16,
+            "seconds": 7.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heat Dagger's combo without a stance 4 times round, test 2, frames 195 to 643",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 16,
+            "seconds": 7.467
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime's combo without a stance 3 times round, test 1, frames 203 to 641",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 12,
+            "seconds": 7.3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glaive Prime's combo without a stance 3 times round, test 2, frames 208 to 645",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 12,
+            "seconds": 7.283
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nikana Prime's swing 1 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-nikana",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 204
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Nikana Prime's swing 2 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "nikana-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-nikana",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 408
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Orthos Prime's swing 1 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-polearm",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 234
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Orthos Prime's swing 2 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-polearm",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 234
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Orthos Prime's swing 3 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-polearm",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 234
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Orthos Prime's swing 4 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "orthos-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-polearm",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 234
+        },
+        "swing": 4
+      }
+    },
+    {
+      "name": "Heat Dagger's swing 1 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 286
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Heat Dagger's swing 2 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 800
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Heat Dagger's swing 3 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 241
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Heat Dagger's swing 4 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "heat-dagger",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-dagger",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 429
+        },
+        "swing": 4
+      }
+    },
+    {
+      "name": "Glaive Prime's swing 1 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 328
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Glaive Prime's swing 2 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 492
+        },
+        "swing": 2
+      }
+    },
+    {
+      "name": "Glaive Prime's swing 3 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 718
+        },
+        "swing": 3
+      }
+    },
+    {
+      "name": "Glaive Prime's swing 4 without a stance",
+      "scenario": {
+        "build": {
+          "weaponId": "glaive-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "normal",
+          "stance": {
+            "id": "stanceless-glaive",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger-eximus",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 656
+        },
+        "swing": 4
+      }
+    }
+  ]
+}

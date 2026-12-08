@@ -30,7 +30,7 @@ const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
 ];
 
 describe('the seed stances', () => {
-  it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119 to ABA-121)', () => {
+  it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119 to ABA-121, ABA-151)', () => {
     expect([...library.stances.values()].map(describeStance)).toMatchInlineSnapshot(`
       [
         [
@@ -42,27 +42,27 @@ describe('the seed stances', () => {
         ],
         [
           "Nikana (no stance): nikana",
-          "neutral ? | 100% | 200%",
+          "neutral ? | 100% (0.482 s) | 200% (0.434 s)",
           "forward ? | 100% | 200%",
           "block ? | 100% | 200%",
           "forward-block ? | 100% | 200%",
         ],
         [
           "Polearm (no stance): polearm",
-          "neutral ? | 100% | 100% | 2x 100%",
+          "neutral ? | 100% (0.588 s) | 100% (0.638 s) | 2x 100% (0.438 s) | 100% (0.545 s)",
           "forward ? | 100% | 100% | 2x 100%",
           "block ? | 100% | 100% | 2x 100%",
           "forward-block ? | 100% | 100% | 2x 100%",
         ],
         [
           "Dagger (no stance): dagger",
-          "neutral ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
+          "neutral ? | 100% puncture x2 (0.276 s) | 300% slash x2 (0.206 s) | 100% slash x1.5 (0.404 s) | 200% +bleed (0.517 s)",
           "forward ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
           "forward-block ? | 100% puncture x2 | 300% slash x2 | 100% slash x1.5 | 200% +bleed",
         ],
         [
           "Glaive (no stance): glaive",
-          "neutral Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
+          "neutral Ruin ? | 200% (0.68 s) | 300% (0.68 s) | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted (0.806 s) | 400% (0.872 s)",
           "forward Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
           "block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
           "forward-block Ruin ? | 200% | 300% | 400% impact x1.1 puncture x1.1 slash x1.1 +lifted | 400%",
