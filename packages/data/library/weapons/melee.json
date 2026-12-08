@@ -779,7 +779,7 @@
       "incarnon": {
         "attacks": [
           {
-            "id": "incarnon-projectile",
+            "id": "dagger-projectile",
             "name": "Dagger Projectile",
             "damage": {
               "radiation": 360

@@ -149,11 +149,11 @@
             "fireRate": 6.67,
             "ammoCost": 1,
             "projectileSpeed": 40,
-            "linkedAttacks": ["incarnon-radial"],
+            "linkedAttacks": ["auto-radial-attack"],
             "flags": ["canHeadshot", "canCrit"]
           },
           {
-            "id": "incarnon-radial",
+            "id": "auto-radial-attack",
             "name": "Auto Radial Attack",
             "damage": {
               "radiation": 300

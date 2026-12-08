@@ -503,8 +503,8 @@
             "statusChance": 0.2,
             "fireRate": 13.33,
             "ammoCost": 1,
+            "punchThrough": 3,
             "projectileSpeed": 80,
-            "range": 300,
             "flags": ["canHeadshot", "canCrit"]
           }
         ],

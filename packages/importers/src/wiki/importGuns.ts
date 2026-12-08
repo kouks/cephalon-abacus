@@ -3,6 +3,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { GunContext } from './gun';
 import { gunOf } from './gun';
+import { withWrittenForm } from './incarnon';
 import type { LuaTable } from './lua';
 import { luaModule } from './lua';
 import type { Mapped, Override } from './overrides';
@@ -50,7 +51,10 @@ export const importGuns = (options: GunImport): Imported => {
     .flatMap(([key, gun]) => {
       const own = notesFor(key, notes);
       const parsed = weaponSchema.safeParse(
-        patched(mapOf(gun, { notes: own, gameVersion, procs }), overrides, own),
+        withWrittenForm(
+          patched(mapOf(gun, { notes: own, gameVersion, procs }), overrides, own),
+          own,
+        ),
       );
       for (const { path, message } of parsed.error?.issues ?? []) {
         own.add(`schema.${path.join('.')}`, message);

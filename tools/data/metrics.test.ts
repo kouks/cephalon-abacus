@@ -103,7 +103,7 @@ describe('every seed weapon', () => {
         "nikana-prime: ",
         "orthos-prime: ",
         "heat-dagger: normal mergedStacks, heavy mergedStacks, slide mergedStacks, slam mergedStacks, heavy-slam mergedStacks",
-        "innodem: incarnon-projectile incarnonCharge",
+        "innodem: dagger-projectile incarnonCharge",
         "glaive-prime: ",
         "exalted-umbra-blade: ",
         "braton: ",
@@ -124,7 +124,7 @@ describe('every seed weapon', () => {
         "kuva-kohm: normal spoolUp",
         "lex: ",
         "kuva-nukor: normal beamRamp",
-        "laetum: incarnon-form incarnonCharge, incarnon-radial incarnonCharge",
+        "laetum: incarnon-form incarnonCharge, auto-radial-attack incarnonCharge",
       ]
     `);
   });

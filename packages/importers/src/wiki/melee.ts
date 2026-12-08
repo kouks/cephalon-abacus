@@ -2,7 +2,8 @@ import { weaponClassSchema } from '@abacus/data/schema/weaponClass';
 
 import type { GunContext } from './gun';
 import type { LuaTable } from './lua';
-import { meleeAttackOf } from './meleeAttacks';
+import { formAttackOf, hasRule, meleeAttackOf } from './meleeAttacks';
+import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { MeleeContext } from './meleeAttacks';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
@@ -80,10 +81,11 @@ const slideOf = (gun: LuaTable, normal: Fields) => {
 
 type Classed = MeleeContext & { readonly weaponClass: string | undefined };
 
-const attacksOf = (gun: LuaTable, context: Classed): readonly Fields[] => {
-  const all = listAt(gun, 'Attacks').filter(
-    (attack): attack is LuaTable => typeof attack === 'object' && attack !== null,
-  );
+const attacksOf = (
+  all: readonly LuaTable[],
+  gun: LuaTable,
+  context: Classed,
+): readonly Fields[] => {
   const [normal, ...rest] = all.flatMap((attack) => meleeAttackOf(attack, context));
   if (normal?.['id'] !== 'normal')
     return [normal, ...rest].filter((attack) => attack !== undefined);
@@ -97,7 +99,14 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
   const siblings = listAt(gun, 'Attacks').filter(
     (attack): attack is LuaTable => typeof attack === 'object' && attack !== null,
   );
-  const attacks = attacksOf(gun, { notes, procs, siblings, weaponClass });
+  const context = { notes, procs, siblings, weaponClass };
+  const isForm = (attack: LuaTable) => isIncarnonMelee(gun) && !hasRule(attack);
+  const attacks = attacksOf(
+    siblings.filter((attack) => !isForm(attack)),
+    gun,
+    context,
+  );
+  const form = siblings.filter(isForm).map((attack) => formAttackOf(attack, context));
   const tags = listAt(gun, 'CompatibilityTags');
   return {
     id: slugOf(name),
@@ -118,5 +127,6 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
       ...(attacks.some(({ id }) => id === 'slam') ? { slam: 'slam' } : {}),
     },
     attacks,
+    ...meleeFormOf(gun, form, notes),
   };
 };
