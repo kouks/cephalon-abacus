@@ -1,10 +1,13 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
+import type { Attenuation } from '@abacus/data/schema/enemy';
 import type { Breakable, DamageTypeRule, Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { EnemyStat, EnemyStats } from '@/enemy/scaleEnemy';
 import type { Rounding } from '@/enemy/whole';
 
 import type { LayersLeft } from './applyHit';
+import type { Cap } from './attenuation';
+import { capOf } from './attenuation';
 
 /** What a hit meets on an enemy: the layer, and the armor on its health (BIBLE §10). */
 export type Defence = {
@@ -26,6 +29,8 @@ export type Defence = {
   readonly gated?: boolean;
   /** What each type does to each layer, from damageTypes.json. */
   readonly rules: ReadonlyMap<DamageType, DamageTypeRule>;
+  /** A boss's cap on what a trigger pull deals (BIBLE §10). Absent: none. */
+  readonly attenuation?: Cap;
 };
 
 /** Armor at which the square root ends, at 90% (BIBLE §10). */
@@ -58,6 +63,8 @@ type Met = {
   readonly rules: Defence['rules'];
   /** How the game keeps armor whole, from scaling.json. */
   readonly armorRounding?: Rounding | undefined;
+  /** The enemy's cap on what a trigger pull deals. */
+  readonly attenuation?: Attenuation | undefined;
 };
 
 /** All of each layer, and endless health on the neutral dummy, which has no stats. */
@@ -99,5 +106,6 @@ export const defenceOf = (from: Met): Defence => {
     rules,
     ...armorExtras(stats?.armor, armorRounding),
     ...windowOf(broken),
+    ...(from.attenuation === undefined ? {} : { attenuation: capOf(from.attenuation, stats) }),
   };
 };

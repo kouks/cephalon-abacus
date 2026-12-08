@@ -27,6 +27,16 @@ const enemyPartSchema = object({
   promotes: z.literal(true).exactOptional(),
 });
 
+/**
+ * A boss's cap on what one trigger pull deals (BIBLE §10): damage, or a share of its max health,
+ * health alone (Update 40). The wiki's Hemocyte page gives its curve.
+ */
+const attenuationSchema = object({
+  perTrigger: z.union([positive, object({ ofHealth: positive })]),
+  /** What a trigger of a weapon with more than one pellet counts as: 0.8 on the Zealoid Prelate. */
+  shotgun: positive.exactOptional(),
+});
+
 const partsSchema = list(enemyPartSchema)
   .refine((parts) => parts.some(({ id }) => id === 'body'), 'Expected a part "body"')
   .refine(
@@ -49,10 +59,12 @@ export const enemySchema = object({
   /** The most stacks of a status it takes: 4 of Cold on bosses. Absent: the status' own cap. */
   statusCaps: z.partialRecord(damageTypeSchema, positiveInt).readonly().exactOptional(),
   flags: list(z.enum(['boss', 'eximus', 'hasAttenuation'])).exactOptional(),
+  attenuation: attenuationSchema.exactOptional(),
   /** Damage reductions of its own, by hook. */
   drHooks: list(hookRefSchema).exactOptional(),
 });
 
+export type Attenuation = z.infer<typeof attenuationSchema>;
 export type EnemyPart = z.infer<typeof enemyPartSchema>;
 export type Enemy = z.infer<typeof enemySchema>;
 

@@ -133,7 +133,8 @@
       "statusCaps": {
         "cold": 4
       },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "attenuation": { "perTrigger": 1000000, "shotgun": 0.8 }
     }
   ]
 }

@@ -8,6 +8,7 @@ import type { DotRule } from '@/build/dotRules';
 import { memberTotal } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
 import type { Defence } from '@/resolve/defence';
+import { tickAttenuation } from '@/resolve/attenuation';
 import { amplifierFactor } from '@/resolve/factors/amplifierFactor';
 import { factionFactor } from '@/resolve/factors/bonusFactors';
 import { effectsOf, factor } from '@/resolve/factors/factor';
@@ -127,5 +128,7 @@ export const tickOf = (dot: DotRule, seed: number, context: TickContext) => {
       : { ...met, defence: { ...met.defence, layer: tickLayer(dot, met.defence) } };
   const attacker = attackerSide(dot, seed, context);
   const target = targetSide(dot, { ...context, met: at });
-  return { factors: [...attacker, ...target], damage: f32Product(attacker) * product(target) };
+  const damage = f32Product(attacker) * product(target);
+  const capped = tickAttenuation(met?.defence.attenuation, damage);
+  return { factors: [...attacker, ...target, ...capped], damage: damage * product(capped) };
 };
