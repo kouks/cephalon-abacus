@@ -54,7 +54,7 @@ const sum = (values: Iterable<number>) => [...values].reduce((total, value) => t
 
 /** Each type before crits, and whether armor reduced it. */
 const typesOf = (types: readonly DamageType[], chain: readonly Factor[]): readonly TypeDamage[] => {
-  const withoutCrit = chain.filter(({ name }) => name !== 'crit');
+  const withoutCrit = chain.filter(({ name }) => name !== 'crit' && name !== 'attrition');
   return types.map((type) => ({
     type,
     white: damageOf(type, withoutCrit),
@@ -126,9 +126,9 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const capped = capsOf(
     built,
     at.defence,
-    crit.tiers.map(({ tier, chance }) => {
-      const byType = reduced(tierTypes(types, tier, multiplier), after);
-      return { tier, chance, total: sum(byType.values()), perType: byType };
+    crit.tiers.map((share) => {
+      const byType = reduced(tierTypes(types, share, multiplier), after);
+      return { ...share, total: sum(byType.values()), perType: byType };
     }),
   );
   const factors = [...chain, ...least, ...after, ...capped.factors];

@@ -2,6 +2,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import type { Spawn } from '@/build/spawns';
 import type { LayersLeft } from '@/resolve/applyHit';
 import type { Landing } from '@/resolve/chain';
+import { isSameTier } from '@/resolve/crit/critTiers';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
@@ -59,7 +60,7 @@ const tiersOf = (
 ) =>
   spawn.critRule === 'independent'
     ? roller.pick(new Map(all.map((each) => [each, each.chance])), times)
-    : new Map(all.filter((each) => each.tier === tier.tier).map((each) => [each, times]));
+    : new Map(all.filter((each) => isSameTier(each, tier)).map((each) => [each, times]));
 
 type Spawning = { readonly branch: Branch; readonly making: Making; readonly weaponHit: number };
 

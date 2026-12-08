@@ -10,6 +10,7 @@ import type { HitResult } from './resolveHit';
 /** The target's side of a hit, and its crit: what the weapon hit's damage leaves out. */
 const NOT_THE_WEAPONS: ReadonlySet<FactorName> = new Set([
   'crit',
+  'attrition',
   'vulnerability',
   'layer',
   'armor',

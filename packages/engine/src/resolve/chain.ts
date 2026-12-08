@@ -36,8 +36,10 @@ export type Landing = {
   readonly multishot?: number | undefined;
 };
 
-const critFactor = ({ chance, multiplier, raised, expected }: HitCrit) =>
-  factor('crit', expected, effectsOf([...chance.totals, ...multiplier.totals, ...raised]));
+const critFactors = ({ chance, multiplier, raised, boosted, critOnly, expected }: HitCrit) => [
+  factor('crit', critOnly, effectsOf([...chance.totals, ...multiplier.totals, ...raised])),
+  ...(boosted.length === 0 ? [] : [factor('attrition', expected / critOnly, effectsOf(boosted))]),
+];
 
 /**
  * A heavy attack deals × the combo multiplier it is at (the wiki's Melee page), and so does a
@@ -72,7 +74,7 @@ export const chainOf = (
   ...comboFactors(built),
   ...sniperFactors(built),
   ...stanceFactors(built.stance, built.attack, distance),
-  critFactor(crit),
+  ...critFactors(crit),
   bodyPartFactor(built.totals, part),
   rangeFactor(reach, distance),
   falloffFactor(built, distance),

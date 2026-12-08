@@ -56,6 +56,8 @@ const observedSchema = object({
   hitsOf: slugSchema.exactOptional(),
   /** The swing of the scenario's stance combo, from 1, whose first hit or hit of `hitsOf` they are. */
   swing: positiveInt.exactOptional(),
+  /** The hits read are those that Attrition multiplied (BIBLE §14). Absent: those it didn't. */
+  boosted: z.literal(true).exactOptional(),
   /** The seconds that some shots took (a timed stance combo's swings from its first), or a magazine. */
   firing: list(
     object({ shots: z.union([positive, z.literal('magazine')]), seconds: positive }),
@@ -112,6 +114,8 @@ export const goldenFixtureSchema = object({
         scenario: scenarioSchema,
         /** How many pellets the beam's merged hit summed, where it can sum more than one count. */
         merged: positiveInt.exactOptional(),
+        /** Where this case needs more than the fixture's: a hit that multiplies a rounded input. */
+        tolerance: toleranceSchema.exactOptional(),
         observed: observedSchema,
       }),
     )

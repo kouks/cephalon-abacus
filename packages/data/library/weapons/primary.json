@@ -409,7 +409,18 @@
                 "compat": {
                   "slots": ["primary"]
                 },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "attrition.chance",
+                    "op": "ADD",
+                    "value": 0.5
+                  },
+                  {
+                    "bucket": "attrition.damage",
+                    "op": "ADD",
+                    "value": 20
+                  }
+                ]
               },
               {
                 "id": "felarx-ruptured-plentitude",
@@ -677,7 +688,18 @@
                 "compat": {
                   "slots": ["primary"]
                 },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "attrition.chance",
+                    "op": "ADD",
+                    "value": 0.5
+                  },
+                  {
+                    "bucket": "attrition.damage",
+                    "op": "ADD",
+                    "value": 20
+                  }
+                ]
               },
               {
                 "id": "phenmor-spiteful-defilement",

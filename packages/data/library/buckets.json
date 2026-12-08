@@ -248,6 +248,32 @@
       "confidence": "W"
     },
     {
+      "id": "attrition.chance",
+      "name": "Chance of more damage on a non-critical hit",
+      "source": "https://wiki.warframe.com/w/Felarx",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "crit",
+      "confidence": "W"
+    },
+    {
+      "id": "attrition.damage",
+      "name": "More damage on a non-critical hit",
+      "source": "https://wiki.warframe.com/w/Felarx",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "crit",
+      "confidence": "W"
+    },
+    {
       "id": "status.chance",
       "name": "Status chance",
       "source": "https://wiki.warframe.com/w/Status_Effect",

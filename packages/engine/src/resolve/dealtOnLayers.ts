@@ -37,9 +37,10 @@ export const dealtOnLayers = (
   const isShownInOwnTerms = built.assumptions.breakShownInOwnTerms;
   const isGated = defence.gated === true;
   const { tiers } = must(byLayer.get('health'), 'Health is a layer');
-  return tiers.map(({ tier, chance }, index) => ({
+  return tiers.map(({ tier, chance, boost }, index) => ({
     tier,
     chance,
+    ...(boost === undefined ? {} : { boost }),
     ...applyHit(
       defence.left,
       {
