@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Enemies/data/sentient",
+  "items": [
+    {
+      "id": "battalyst",
+      "name": "Battalyst",
+      "source": "https://wiki.warframe.com/w/Battalyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 1150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          {
+            "above": 0.75,
+            "most": 0.25
+          },
+          {
+            "above": 0.35,
+            "most": 0.2
+          },
+          {
+            "above": 0.2,
+            "most": 0.15
+          }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "conculyst",
+      "name": "Conculyst",
+      "source": "https://wiki.warframe.com/w/Conculyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 1,
+      "baseHealth": 1150,
+      "baseShield": 0,
+      "baseArmor": 150,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          {
+            "above": 0.75,
+            "most": 0.25
+          },
+          {
+            "above": 0.35,
+            "most": 0.2
+          },
+          {
+            "above": 0.2,
+            "most": 0.15
+          }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "ortholyst",
+      "name": "Ortholyst",
+      "source": "https://wiki.warframe.com/w/Ortholyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 10,
+      "baseHealth": 600,
+      "baseShield": 0,
+      "baseArmor": 125,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          {
+            "above": 0.75,
+            "most": 0.25
+          },
+          {
+            "above": 0.35,
+            "most": 0.2
+          },
+          {
+            "above": 0.2,
+            "most": 0.15
+          }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "symbilyst",
+      "name": "Symbilyst",
+      "source": "https://wiki.warframe.com/w/Symbilyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 10,
+      "baseHealth": 1000,
+      "baseShield": 0,
+      "baseArmor": 300,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 3,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          {
+            "above": 0.75,
+            "most": 0.25
+          },
+          {
+            "above": 0.35,
+            "most": 0.2
+          },
+          {
+            "above": 0.2,
+            "most": 0.15
+          }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    },
+    {
+      "id": "summulyst",
+      "name": "Summulyst",
+      "source": "https://wiki.warframe.com/w/Summulyst",
+      "gameVersion": "44.1.4.1",
+      "faction": "sentient",
+      "scalingProfile": "sentient",
+      "baseLevel": 10,
+      "baseHealth": 3000,
+      "baseShield": 5000,
+      "baseArmor": 200,
+      "baseOverguard": 0,
+      "bodyParts": [
+        {
+          "id": "body",
+          "multiplier": 1
+        },
+        {
+          "id": "head",
+          "multiplier": 1,
+          "countsAs": ["head", "weakPoint"],
+          "headcrit": 2
+        }
+      ],
+      "adaptation": {
+        "gates": [0.25, 0.45, 0.65, 0.8],
+        "resistances": [0.9, 0.8, 0.75, 0.7],
+        "lasting": 0.4,
+        "hitCap": [
+          {
+            "above": 0.75,
+            "most": 0.25
+          },
+          {
+            "above": 0.35,
+            "most": 0.2
+          },
+          {
+            "above": 0.2,
+            "most": 0.15
+          }
+        ],
+        "ignores": ["true", "finisher", "cinematic"]
+      }
+    }
+  ]
+}

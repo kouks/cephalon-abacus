@@ -5,6 +5,7 @@ import type { DotRule } from '@/build/dotRules';
 import type { Applied, LayeredHit } from '@/resolve/applyHit';
 import { applyHit } from '@/resolve/applyHit';
 import type { Defence } from '@/resolve/defence';
+import { tickHitCap } from '@/resolve/adaptation';
 import { tickAttenuation } from '@/resolve/attenuation';
 import { gateFactors } from '@/resolve/factors/gateFactors';
 import { armorMet } from '@/resolve/strips';
@@ -29,6 +30,13 @@ export type TickOnLayers = {
   readonly applied: Applied;
 };
 
+/** A boss's cap on the tick, then a Sentient's on its health: a tick is an instance of its own. */
+const capsOn = (defence: Defence, damage: number): readonly Factor[] => {
+  const attenuation = tickAttenuation(defence.attenuation, damage);
+  const health = defence.left.health;
+  return [...attenuation, ...tickHitCap({ ...defence, health }, damage * product(attenuation))];
+};
+
 /**
  * A tick on the enemy as it is (BIBLE §8): the attacker's side, then the enemy's on each layer, on the
  * first layer it has left that the tick's type damages. It wears its layers down as a hit does, on no
@@ -47,7 +55,7 @@ export const tickOnLayers = (
   };
   const sides = { overguard: on('overguard'), shield: on('shield'), health: on('health') };
   const raw = (layer: Layer) => f32Product(attacker) * product(sides[layer]);
-  const capOn = (layer: Layer) => tickAttenuation(defence.attenuation, raw(layer));
+  const capOn = (layer: Layer) => capsOn({ ...defence, layer }, raw(layer));
   const damageOn = (layer: Layer) => raw(layer) * product(capOn(layer));
   const hitOf = (layer: Layer) => new Map([[dot.dealsAs, damageOn(layer)]]);
   const layered: LayeredHit = {

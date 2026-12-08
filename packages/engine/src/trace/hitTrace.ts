@@ -30,6 +30,8 @@ export type FactorName =
   | 'least'
   | 'gate'
   | 'attenuation'
+  | 'adaptation'
+  | 'hitCap'
   | 'seed'
   | 'onBreak'
   | 'coefficient'

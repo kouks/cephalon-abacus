@@ -7,6 +7,7 @@ import type { Assumptions } from '@/assumptions';
 import type { DotRule } from '@/build/dotRules';
 import { memberTotal } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
+import { adaptationFactors, tickHitCap } from '@/resolve/adaptation';
 import type { Defence } from '@/resolve/defence';
 import { tickAttenuation } from '@/resolve/attenuation';
 import { amplifierFactor } from '@/resolve/factors/amplifierFactor';
@@ -97,6 +98,7 @@ export const targetSide = (
   const { met, totals } = context;
   return [
     ...vulnerabilityFactors([dot.dealsAs], context.target, met),
+    ...adaptationFactors([dot.dealsAs], met?.defence.adaptation),
     ...layerFactors([dot.dealsAs], met),
     amplifierFactor(totals, met),
     reductionFactor(totals),
@@ -129,6 +131,11 @@ export const tickOf = (dot: DotRule, seed: number, context: TickContext) => {
   const attacker = attackerSide(dot, seed, context);
   const target = targetSide(dot, { ...context, met: at });
   const damage = f32Product(attacker) * product(target);
-  const capped = tickAttenuation(met?.defence.attenuation, damage);
+  const capped = [
+    ...tickAttenuation(met?.defence.attenuation, damage),
+    ...(at === undefined
+      ? []
+      : tickHitCap({ ...at.defence, health: at.defence.left.health }, damage)),
+  ];
   return { factors: [...attacker, ...target, ...capped], damage: damage * product(capped) };
 };

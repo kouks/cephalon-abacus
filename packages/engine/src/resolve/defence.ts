@@ -1,10 +1,11 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
-import type { Attenuation } from '@abacus/data/schema/enemy';
+import type { Adaptation, Attenuation } from '@abacus/data/schema/enemy';
 import type { Breakable, DamageTypeRule, Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { EnemyStat, EnemyStats } from '@/enemy/scaleEnemy';
 import type { Rounding } from '@/enemy/whole';
 
+import type { Adapting } from './adaptation';
 import type { LayersLeft } from './applyHit';
 import type { Cap } from './attenuation';
 import { capOf } from './attenuation';
@@ -31,6 +32,8 @@ export type Defence = {
   readonly rules: ReadonlyMap<DamageType, DamageTypeRule>;
   /** A boss's cap on what a trigger pull deals (BIBLE §10). Absent: none. */
   readonly attenuation?: Cap;
+  /** A Sentient's adaptation, and the types it resists now (BIBLE §10). Absent: it has none. */
+  readonly adaptation?: Adapting;
 };
 
 /** Armor at which the square root ends, at 90% (BIBLE §10). */
@@ -65,6 +68,9 @@ type Met = {
   readonly armorRounding?: Rounding | undefined;
   /** The enemy's cap on what a trigger pull deals. */
   readonly attenuation?: Attenuation | undefined;
+  /** The enemy's adaptation, and the types the scenario says it has adapted to. */
+  readonly adaptation?: Adaptation | undefined;
+  readonly adapted?: Adapting['adapted'] | undefined;
 };
 
 /** All of each layer, and endless health on the neutral dummy, which has no stats. */
@@ -94,6 +100,11 @@ const noneOf = (layers: readonly Layer[]) => Object.fromEntries(layers.map((laye
 const windowOf = (broken: readonly Breakable[]) =>
   broken.includes('shield') ? { gated: true } : {};
 
+const adaptingOf = ({ adaptation: rule, adapted = [], stats }: Met) =>
+  rule === undefined
+    ? {}
+    : { adaptation: { rule, adapted, most: stats?.health.value ?? Number.POSITIVE_INFINITY } };
+
 export const defenceOf = (from: Met): Defence => {
   const { layer, left = {}, stats, rules, armorRounding, broken = [] } = from;
   const full = { ...fullOf(stats), ...left, ...noneOf(broken) };
@@ -107,5 +118,6 @@ export const defenceOf = (from: Met): Defence => {
     ...armorExtras(stats?.armor, armorRounding),
     ...windowOf(broken),
     ...(from.attenuation === undefined ? {} : { attenuation: capOf(from.attenuation, stats) }),
+    ...adaptingOf(from),
   };
 };

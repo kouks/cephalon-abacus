@@ -13,7 +13,10 @@ export const enemyOf = (enemy: Scenario['enemy'], library: Library) => {
   const { layer, left, broken } = enemy;
   const armorRounding = roundingOf('armor', library);
   const rules = library.damageTypes;
-  const { attenuation } = library.enemies.get(enemy.id) ?? {};
-  const defence = defenceOf({ layer, left, broken, stats, rules, armorRounding, attenuation });
+  const { attenuation, adaptation } = library.enemies.get(enemy.id) ?? {};
+  const defence = defenceOf({
+    ...{ layer, left, broken, stats, rules, armorRounding },
+    ...{ attenuation, adaptation, adapted: enemy.adapted },
+  });
   return { target, stats, defence };
 };

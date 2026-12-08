@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Status, StatusEffect } from '@abacus/data/schema/status';
 
 import type { LayersLeft } from '@/resolve/applyHit';
@@ -9,6 +10,12 @@ import type { Ramps } from './ramp';
 import { rampedValue } from './ramp';
 import type { Statuses } from './statuses';
 import { NO_STATUSES, stacksAt } from './statuses';
+
+/** What a Sentient has adapted to in a fight, and the damage of each type since its last gate. */
+export type Adapted = {
+  readonly adapted: readonly DamageType[];
+  readonly tally: ReadonlyMap<DamageType, number>;
+};
 
 /**
  * One enemy as the hits find it: when, what is left of each layer, and the statuses on it, which
@@ -22,6 +29,8 @@ export type EnemyState = {
   readonly gate?: Gate;
   /** Where each ramping effect began, as Heat's armor strip (BIBLE §8). Absent: none. */
   readonly ramps?: Ramps;
+  /** What a Sentient has adapted to (BIBLE §10). Absent: what the scenario says. */
+  readonly adaptation?: Adapted;
 };
 
 /** The enemy as the scenario has it, with no statuses yet. */

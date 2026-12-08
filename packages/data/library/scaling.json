@@ -159,12 +159,12 @@
     },
     {
       "id": "corrupted-shield",
-      "name": "Corrupted, Anarchs and unaffiliated shields",
+      "name": "Corrupted and Anarchs shields",
       "source": "https://wiki.warframe.com/w/Enemy_Level_Scaling",
       "gameVersion": "44.1.4.1",
       "kind": "curve",
       "stat": "shield",
-      "profiles": ["orokin", "anarchs", "unaffiliated"],
+      "profiles": ["orokin", "anarchs"],
       "above": "base",
       "low": {
         "coefficient": 0.02,
@@ -181,12 +181,12 @@
     },
     {
       "id": "grineer-shield",
-      "name": "Grineer and Sentient shields",
+      "name": "Grineer, Sentient and unaffiliated shields",
       "source": "https://wiki.warframe.com/w/Enemy_Level_Scaling",
       "gameVersion": "44.1.4.1",
       "kind": "curve",
       "stat": "shield",
-      "profiles": ["grineer", "sentient"],
+      "profiles": ["grineer", "sentient", "unaffiliated"],
       "above": "base",
       "low": {
         "coefficient": 0.02,

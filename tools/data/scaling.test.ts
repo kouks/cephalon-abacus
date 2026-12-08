@@ -55,6 +55,7 @@ describe('the wiki’s curves, at levels 1, 50, 75, 100, 150 and 300', () => {
     ['anarchs', [100, 1914.99, 4295.91, 6377.06, 8629.42, 14480.81]],
     ['grineer', [100, 1914.99, 3940.67, 5121.65, 6923.54, 11604.65]],
     ['sentient', [100, 1914.99, 3940.67, 5121.65, 6923.54, 11604.65]],
+    ['unaffiliated', [100, 1914.99, 3940.67, 5121.65, 6923.54, 11604.65]],
     ['techrot', [100, 1987.01, 5871.2, 11601.4, 15792.41, 26742.69]],
   ])('shields: %s, kept whole (T-46)', (scalingProfile, expected) => {
     const change = { scalingProfile, baseShield: 100 };

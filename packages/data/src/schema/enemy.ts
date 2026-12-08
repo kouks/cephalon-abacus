@@ -37,6 +37,26 @@ const attenuationSchema = object({
   shotgun: positive.exactOptional(),
 });
 
+const share = nonNegative.max(1);
+
+/**
+ * A Sentient's damage adaptation (the wiki's Sentient page, BIBLE §10): at each gate of health lost
+ * it resists the type it took most since the last, by the next of its resistances and its lasting
+ * share too, and while its health is above a band's share no hit deals more than its most of it.
+ */
+const adaptationSchema = object({
+  gates: z.array(share).min(1).readonly(),
+  resistances: z.array(share).min(1).readonly(),
+  /** What each adapted type keeps when the others are reset: 40%. */
+  lasting: share,
+  hitCap: list(object({ above: share, most: share })),
+  /** Types that don't count towards it: True, Finisher and Cinematic, Bleed's ticks included. */
+  ignores: list(damageTypeSchema),
+}).refine(
+  ({ gates, resistances }) => gates.length === resistances.length,
+  'Expected a resistance for each gate',
+);
+
 const partsSchema = list(enemyPartSchema)
   .refine((parts) => parts.some(({ id }) => id === 'body'), 'Expected a part "body"')
   .refine(
@@ -60,10 +80,12 @@ export const enemySchema = object({
   statusCaps: z.partialRecord(damageTypeSchema, positiveInt).readonly().exactOptional(),
   flags: list(z.enum(['boss', 'eximus', 'hasAttenuation'])).exactOptional(),
   attenuation: attenuationSchema.exactOptional(),
+  adaptation: adaptationSchema.exactOptional(),
   /** Damage reductions of its own, by hook. */
   drHooks: list(hookRefSchema).exactOptional(),
 });
 
+export type Adaptation = z.infer<typeof adaptationSchema>;
 export type Attenuation = z.infer<typeof attenuationSchema>;
 export type EnemyPart = z.infer<typeof enemyPartSchema>;
 export type Enemy = z.infer<typeof enemySchema>;

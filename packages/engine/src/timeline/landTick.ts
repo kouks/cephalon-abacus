@@ -5,6 +5,7 @@ import { tickOnLayers } from '@/resolve/dot/tickOnLayers';
 import { withTaken } from '@/resolve/taken';
 import type { TickTrace } from '@/trace/hitTrace';
 
+import { adaptedAfter } from './adapt';
 import { afterBreaks } from './breakProcs';
 import { bothBroken, brokenBy, leftAfter, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
@@ -50,7 +51,9 @@ export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
     state.left,
     landed.map(({ outcome }) => outcome),
   );
-  const after = opened({ ...state, left }, broken.shield);
+  const received = landed.map(({ tick }) => [proc.dot.dealsAs, tick.damage * tick.share] as const);
+  const adapted = adaptedAfter({ ...state, left }, received, fight.defence);
+  const after = opened(adapted, broken.shield);
   const breaks = afterBreaks(after, broken, { built: proc.built, fight });
   return { state: breaks.state, ticks: [...landed.map(({ tick }) => tick), ...breaks.ticks] };
 };
