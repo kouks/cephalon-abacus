@@ -47,7 +47,7 @@ describe('every seed weapon, in a fight over time', () => {
         "Heat Dagger, Normal Attack: 12.000 s, 1742 direct, 321 DoT",
         "Heat Dagger, Heavy Attack: 3.867 s, 2584 direct, 938 DoT",
         "Heat Dagger, Slide Attack: 6.667 s, 2069 direct, 234 DoT",
-        "Heat Dagger, Slam Attack: 6.667 s, 1965 direct, 315 DoT",
+        "Heat Dagger, Slam Attack: 3.000 s, 1020 direct, 1175 DoT",
         "Heat Dagger, Heavy Slam Attack: 4.000 s, 1947 direct, 147 DoT",
         "Innodem, Normal Attack: 6.667 s, 1976 direct, 289 DoT",
         "Innodem, Heavy Attack: 2.133 s, 3281 direct, 469 DoT",

@@ -11,6 +11,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["heavy-blade"],
+      "compatTags": ["HEAVY_BLADE_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 2.9,
@@ -95,7 +96,6 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -125,7 +125,6 @@
             "radius": 9,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -152,6 +151,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["nikana"],
+      "compatTags": ["NIKANAS_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 2.5,
@@ -236,7 +236,6 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -266,7 +265,6 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -293,6 +291,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["polearm"],
+      "compatTags": ["POLEARMS_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 3,
@@ -338,6 +337,12 @@
           "statusChance": 0.36,
           "fireRate": 1.17,
           "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockdown",
+              "count": 1
+            }
+          ],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -371,7 +376,6 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -401,7 +405,6 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -428,6 +431,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["dagger"],
+      "compatTags": ["DAGGERS_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 1.75,
@@ -539,7 +543,6 @@
             "radius": 5,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -552,6 +555,10 @@
           "forcedProcs": [
             {
               "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "ignite",
               "count": 1
             }
           ],
@@ -569,7 +576,6 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -596,6 +602,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["dagger"],
+      "compatTags": ["DAGGERS_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 1.8,
@@ -703,7 +710,6 @@
             "radius": 5,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -733,7 +739,6 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -984,6 +989,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["glaive"],
+      "compatTags": ["GLAIVES_STANCE"],
       "maxRank": 30,
       "melee": {
         "range": 1.25,
@@ -1073,8 +1079,7 @@
           "aoe": {
             "radius": 4.8,
             "centerPct": 1,
-            "edgePct": 1,
-            "losRequired": false
+            "edgePct": 1
           },
           "multishot": 1,
           "critChance": 0.24,
@@ -1142,8 +1147,7 @@
           "aoe": {
             "radius": 4.8,
             "centerPct": 1,
-            "edgePct": 1,
-            "losRequired": false
+            "edgePct": 1
           },
           "multishot": 1,
           "critChance": 0.26,
@@ -1175,7 +1179,6 @@
             "radius": 5,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -1205,7 +1208,6 @@
             "radius": 6,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -1232,6 +1234,7 @@
       "gameVersion": "44.1.4.1",
       "slot": "melee",
       "class": ["exalted-weapon"],
+      "compatTags": ["POWER_WEAPON"],
       "maxRank": 30,
       "melee": {
         "range": 2.8,
@@ -1367,7 +1370,6 @@
             "radius": 7,
             "centerPct": 1,
             "edgePct": 0.5,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,
@@ -1397,7 +1399,6 @@
             "radius": 8,
             "centerPct": 1,
             "edgePct": 0.7,
-            "losRequired": false,
             "curve": "linear"
           },
           "multishot": 1,

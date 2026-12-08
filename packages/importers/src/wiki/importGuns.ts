@@ -1,12 +1,17 @@
 import { weaponSchema } from '@abacus/data/schema/weapon';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { GunContext } from './gun';
 import { gunOf } from './gun';
+import type { LuaTable } from './lua';
 import { luaModule } from './lua';
 import type { Mapped, Override } from './overrides';
 import { applyOverride, staleAttacks } from './overrides';
 import type { Note, Notes } from './read';
 import { notesFor, tablesIn } from './read';
+
+/** Maps one of the wiki's entries to a weapon, for the schema to check: `gunOf` or `meleeOf`. */
+export type MapEntry = (entry: LuaTable, context: GunContext) => Mapped;
 
 export type GunImport = {
   /** Each data module's raw Lua. */
@@ -15,6 +20,8 @@ export type GunImport = {
   /** The status each damage type procs, by the type's id (damageTypes.json). */
   readonly procs: ReadonlyMap<string, string>;
   readonly overrides: readonly Override[];
+  /** Absent: `gunOf`. */
+  readonly mapOf?: MapEntry;
 };
 
 export type Imported = {
@@ -32,17 +39,18 @@ const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =
     }, mapped);
 
 /**
- * The wiki's guns as our weapons (ABA-155): each mapped, its overrides applied, and checked by the
+ * The wiki's weapons as ours (ABA-155, ABA-156): each mapped, its overrides applied, and checked by the
  * schema. One that fails it is left out, its problems among the notes.
  */
-export const importGuns = ({ sources, gameVersion, procs, overrides }: GunImport): Imported => {
+export const importGuns = (options: GunImport): Imported => {
+  const { sources, gameVersion, procs, overrides, mapOf = gunOf } = options;
   const notes: Note[] = [];
   const weapons = sources
     .flatMap((source) => tablesIn(luaModule(source)))
     .flatMap(([key, gun]) => {
       const own = notesFor(key, notes);
       const parsed = weaponSchema.safeParse(
-        patched(gunOf(gun, { notes: own, gameVersion, procs }), overrides, own),
+        patched(mapOf(gun, { notes: own, gameVersion, procs }), overrides, own),
       );
       for (const { path, message } of parsed.error?.issues ?? []) {
         own.add(`schema.${path.join('.')}`, message);

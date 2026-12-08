@@ -35,6 +35,20 @@ describe('an override (ABA-155)', () => {
     expect(patched.attacks).toEqual([{ id: 'grenade-impact', fireRate: 1 }]);
   });
 
+  it('adds an attack after the one it names', () => {
+    const wave = { id: 'wave', fireRate: 1 };
+    const patched = applyOverride(weapon, {
+      weapon: 'penta',
+      reason: 'a test',
+      addAttacks: [{ after: 'grenade-impact', attack: wave }],
+    });
+    expect(patched.attacks.map(({ id }) => id)).toEqual([
+      'grenade-impact',
+      'wave',
+      'grenade-detonation',
+    ]);
+  });
+
   it('names the attacks it changes that the weapon doesn’t have', () => {
     const override = {
       weapon: 'penta',

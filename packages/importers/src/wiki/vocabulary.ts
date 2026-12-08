@@ -46,4 +46,38 @@ export const SHOT_TYPES: Readonly<Record<string, Attack['shotType']>> = {
 export const PROC_STATUSES: Readonly<Record<string, string>> = {
   Knockdown: 'knockdown',
   Ragdoll: 'ragdoll',
+  Lifted: 'lifted',
+};
+
+/**
+ * A class's first heavy attack's forced procs, from the wiki's Melee page (BIBLE §12): Lifted on a
+ * heavy blade, which the weapon data lacks (Pavel saw it), and a dagger's Knockback and Bleed on its
+ * first hit. A class whose heavy attack is several hits that proc apart (ABA-90) is missing, so its
+ * weapons get a note for a person to split, as the dagger's are.
+ */
+/**
+ * A class whose heavy attack is two hits, each this many times the normal attack (the wiki's Melee
+ * page, T-15): a dagger's 250% and 250%, where its weapon data has one hit of 200% (ABA-90).
+ */
+export const TWO_HIT_HEAVIES: Readonly<Record<string, number>> = { dagger: 2.5 };
+
+export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
+  'blade-and-whip': ['knockdown'],
+  claws: ['bleed'],
+  dagger: ['knockback', 'bleed'],
+  'exalted-weapon': [],
+  fist: ['knockdown'],
+  hammer: ['lifted'],
+  'heavy-blade': ['lifted'],
+  nikana: ['bleed'],
+  nunchaku: ['knockdown'],
+  polearm: ['knockdown'],
+  rapier: ['bleed'],
+  scythe: ['bleed'],
+  sparring: [],
+  staff: ['knockdown'],
+  sword: ['lifted'],
+  'sword-and-shield': ['knockdown'],
+  'two-handed-nikana': ['bleed'],
+  whip: ['bleed'],
 };
