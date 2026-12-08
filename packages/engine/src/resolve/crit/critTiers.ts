@@ -1,4 +1,4 @@
-/** How likely a hit is to be of a tier: 0 white, 1 yellow, 2 orange, 3 and up red. */
+/** How likely a hit is to be of a tier: 0 white, 1 yellow, 2 orange, 3 red, 4 to 6 red! to red!!!, and up. */
 export type TierChance = { readonly tier: number; readonly chance: number };
 
 /** A chance to raise a hit's tier by one: a body part that promotes hits, or the Vigilante set. */
