@@ -198,6 +198,7 @@
     {
       "id": "galvanized-savvy",
       "name": "Galvanized Savvy",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponStatusChanceSPMod",
       "source": "https://wiki.warframe.com/w/Galvanized_Savvy",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -545,6 +546,7 @@
     {
       "id": "atomic-fallout",
       "name": "Atomic Fallout",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/DualStat/RadiationClipShotgunMod",
       "source": "https://wiki.warframe.com/w/Atomic_Fallout",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -572,6 +574,7 @@
     {
       "id": "galvanized-hell",
       "name": "Galvanized Hell",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponFireIterationsSPMod",
       "source": "https://wiki.warframe.com/w/Galvanized_Hell",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -610,6 +613,7 @@
     {
       "id": "primed-ammo-stock",
       "name": "Primed Ammo Stock",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponClipMaxModExpert",
       "source": "https://wiki.warframe.com/w/Primed_Ammo_Stock",
       "gameVersion": "44.1.4.1",
       "kind": "mod",

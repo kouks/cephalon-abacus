@@ -30,7 +30,7 @@ const isFields = (value: unknown): value is Fields =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** Changes laid over fields: objects merge, lists and values replace, and `null` removes. */
-const merged = (fields: Fields, changes: Fields = {}): Fields =>
+export const merged = (fields: Fields, changes: Fields = {}): Fields =>
   Object.fromEntries(
     Object.entries({ ...fields, ...changes })
       .filter(([, value]) => value !== null)

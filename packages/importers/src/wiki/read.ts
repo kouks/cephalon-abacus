@@ -63,9 +63,10 @@ export const lookup = <T>(
   return found;
 };
 
-/** A lower-kebab slug, as library ids are. */
+/** A lower-kebab slug, as library ids are: an apostrophe joins its words (Hell's → hells). */
 export const slugOf = (name: string): string =>
   name
     .toLowerCase()
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');

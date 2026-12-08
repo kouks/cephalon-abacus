@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+
+import { luaModule } from '../lua';
+import type { LuaTable } from '../lua';
+import type { Note } from '../read';
+import { notesFor } from '../read';
+
+import { modOf } from './mod';
+
+const modFrom = (lua: string) => {
+  const notes: Note[] = [];
+  const mod = modOf(luaModule(`return ${lua}`) as LuaTable, {
+    notes: notesFor('Mod', notes),
+    gameVersion: '44.1.4.1',
+  });
+  return { mod, notes: notes.map(({ field, value }) => `${field}: ${value}`) };
+};
+
+describe('a wiki mod, as our module (ABA-159)', () => {
+  it('maps its fields, and names its group after the shortest mod it excludes', () => {
+    const { mod } = modFrom(`{
+      Name = "Primed Hell's Chamber", Type = "Shotgun", MaxRank = 10, Set = "Hunter Set",
+      InternalName = "/Lotus/Mod", Link = "Primed Hell's Chamber", Description = "+165% Multishot",
+      Incompatible = { "Hell's Chamber", "Flawed Hell's Chamber", "Galvanized Hell" },
+    }`);
+    expect(mod).toEqual({
+      id: 'primed-hells-chamber',
+      name: "Primed Hell's Chamber",
+      uniqueName: '/Lotus/Mod',
+      source: "https://wiki.warframe.com/w/Primed_Hell's_Chamber",
+      gameVersion: '44.1.4.1',
+      kind: 'mod',
+      rank: { max: 10, perRank: 'linear' },
+      compat: { slots: ['primary'], classes: ['shotgun'] },
+      exclusiveGroup: 'hells-chamber',
+      set: 'hunter',
+      effects: [{ bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 1.65 }],
+    });
+  });
+
+  it('has no group where it excludes only a Flawed mod', () => {
+    const { mod } = modFrom(
+      `{ Name = "Hellfire", Type = "Rifle", Incompatible = { "Flawed Hellfire" }, Description = "" }`,
+    );
+    expect(mod).not.toHaveProperty('exclusiveGroup');
+  });
+
+  it('gives a Warframe mod no effects, and notes a type it has no rule for', () => {
+    expect(modFrom(`{ Name = "Vigor", Type = "Warframe", Description = "+40% Health" }`)).toEqual(
+      expect.objectContaining({ notes: [] }),
+    );
+    expect(modFrom(`{ Name = "Kavat Grace", Type = "Kavat", Description = "" }`).notes).toEqual([
+      'Type: "Kavat"',
+    ]);
+  });
+});

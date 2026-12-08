@@ -6,6 +6,7 @@
     {
       "id": "vigilante-pursuit",
       "name": "Vigilante Pursuit",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/WarframeVigilantePursuitMod",
       "source": "https://wiki.warframe.com/w/Vigilante_Pursuit",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -22,6 +23,7 @@
     {
       "id": "vigilante-vigor",
       "name": "Vigilante Vigor",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/WarframeVigilanteVigorMod",
       "source": "https://wiki.warframe.com/w/Vigilante_Vigor",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -38,6 +40,7 @@
     {
       "id": "gladiator-aegis",
       "name": "Gladiator Aegis",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorAegisMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Aegis",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -54,6 +57,7 @@
     {
       "id": "gladiator-finesse",
       "name": "Gladiator Finesse",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorFinesseMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Finesse",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -70,6 +74,7 @@
     {
       "id": "gladiator-resolve",
       "name": "Gladiator Resolve",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/WarframeGladiatorResolveMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Resolve",
       "gameVersion": "44.1.4.1",
       "kind": "mod",

@@ -6,6 +6,7 @@
     {
       "id": "blood-rush",
       "name": "Blood Rush",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ComboCritChanceMod",
       "source": "https://wiki.warframe.com/w/Blood_Rush",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -30,6 +31,7 @@
     {
       "id": "weeping-wounds",
       "name": "Weeping Wounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/ComboStatusChanceMod",
       "source": "https://wiki.warframe.com/w/Weeping_Wounds",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -54,6 +56,7 @@
     {
       "id": "corrupt-charge",
       "name": "Corrupt Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedHeavyDamageChargeSpeedMod",
       "source": "https://wiki.warframe.com/w/Corrupt_Charge",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -80,6 +83,7 @@
     {
       "id": "condition-overload",
       "name": "Condition Overload",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponDamageIfVictimProcActive",
       "source": "https://wiki.warframe.com/w/Condition_Overload",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -104,6 +108,7 @@
     {
       "id": "gladiator-might",
       "name": "Gladiator Might",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorMightMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Might",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -126,6 +131,7 @@
     {
       "id": "gladiator-rush",
       "name": "Gladiator Rush",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorRushMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Rush",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
@@ -148,6 +154,7 @@
     {
       "id": "gladiator-vice",
       "name": "Gladiator Vice",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorViceMod",
       "source": "https://wiki.warframe.com/w/Gladiator_Vice",
       "gameVersion": "44.1.4.1",
       "kind": "mod",

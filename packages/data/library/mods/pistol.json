@@ -257,6 +257,7 @@
     {
       "id": "galvanized-shot",
       "name": "Galvanized Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod",
       "source": "https://wiki.warframe.com/w/Galvanized_Shot",
       "gameVersion": "44.1.4.1",
       "kind": "mod",
