@@ -3,12 +3,13 @@ import { describe, expect, it } from 'vitest';
 import type { Note } from '../read';
 import { notesFor } from '../read';
 
+import { ARCANE_DECAY } from './conditions';
 import { readDescription } from './lines';
 
-const read = (description: string) => {
+const read = (description: string, decay = undefined as typeof ARCANE_DECAY | undefined) => {
   const notes: Note[] = [];
-  const { effects, locks } = readDescription(description, notesFor('Mod', notes));
-  return { effects, locks, notes: notes.map(({ value }) => JSON.parse(value) as string) };
+  const { effects, locks, slots } = readDescription(description, notesFor('Mod', notes), decay);
+  return { effects, locks, slots, notes: notes.map(({ value }) => JSON.parse(value) as string) };
 };
 
 describe('a mod’s description, as effects (ABA-159)', () => {
@@ -88,9 +89,62 @@ describe('a mod’s description, as effects (ABA-159)', () => {
 
   it('notes a phrase or a header with no rule, and leaves the header’s lines out', () => {
     const description =
-      '+30% Holster Speed\n+20% Reload Speed for 4s\nOn Ability Cast:\n+50% Damage for 5s';
+      '+30% Holster Speed\n+20% Reload Speed for 4s\nOn Ability Cast:\n+50% Damage for 5s\n\n' +
+      'On Puncture: +3 Cold';
     const { effects, notes } = read(description);
     expect(effects).toEqual([]);
-    expect(notes).toEqual(['+30% Holster Speed', '+20% Reload Speed for 4s', 'On Ability Cast:']);
+    expect(notes).toEqual([
+      '+30% Holster Speed',
+      '+20% Reload Speed for 4s',
+      'On Ability Cast:',
+      'On Puncture: +3 Cold',
+    ]);
+  });
+});
+
+describe('an arcane’s description, as effects (ABA-160)', () => {
+  it('reads a chance, a target and stacks that renew together', () => {
+    const { effects, slots } = read(
+      'On Critical Hit:\r\n30% chance for +90% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s',
+      ARCANE_DECAY,
+    );
+    expect(effects).toEqual([
+      {
+        bucket: 'fireRate',
+        op: 'STACKING_MULTIPLY',
+        value: 0.9,
+        condition: {
+          trigger: 'onCrit',
+          target: 'self',
+          stacks: { max: 1, perTrigger: 1, decay: 'all', duration: 9, chance: 0.3 },
+        },
+        filter: { attackTags: ['primary'], exceptTags: ['shotgun'] },
+      },
+    ]);
+    expect(slots).toEqual(['primary']);
+  });
+
+  it('reads a status header, and two stats joined by "and" under one condition', () => {
+    const { effects } = read(
+      'On <DT_FREEZE_COLOR>Cold Status Effect:\n+3% Critical Damage and +2.25% Multishot for 12s. Stacks up to 40x.',
+      ARCANE_DECAY,
+    );
+    const condition = {
+      trigger: 'onStatus:cold',
+      target: 'self',
+      stacks: { max: 40, perTrigger: 1, decay: 'all', duration: 12 },
+    };
+    expect(effects).toEqual([
+      { bucket: 'crit.damage', op: 'STACKING_MULTIPLY', value: 0.03, condition },
+      { bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 0.0225, condition },
+    ]);
+  });
+
+  it('reads a header on the line of its sentence', () => {
+    const { effects } = read('On Weak Point Hit: +300% Damage for 18s on Secondary Weapon');
+    expect(effects[0]).toMatchObject({
+      condition: { trigger: 'onWeakPointHit' },
+      filter: { attackTags: ['secondary'] },
+    });
   });
 });

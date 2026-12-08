@@ -6,6 +6,7 @@
     {
       "id": "melee-duplicate",
       "name": "Melee Duplicate",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
       "source": "https://wiki.warframe.com/w/Melee_Duplicate",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
@@ -32,6 +33,7 @@
     {
       "id": "melee-crescendo",
       "name": "Melee Crescendo",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
       "source": "https://wiki.warframe.com/w/Melee_Crescendo",
       "gameVersion": "44.1.4.1",
       "kind": "arcane",

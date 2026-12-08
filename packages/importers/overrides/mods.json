@@ -1,7 +1,7 @@
 {
   "overrides": [
     {
-      "mod": "primary-acuity",
+      "module": "primary-acuity",
       "reason": "The game keeps a rank-0 value that the text rounds: 11 × 31.8% is 349.8%, not 350% (CLAUDE.md, Gotchas).",
       "fields": {
         "effects": [
@@ -19,7 +19,7 @@
       }
     },
     {
-      "mod": "pistol-acuity",
+      "module": "pistol-acuity",
       "reason": "The game keeps a rank-0 value that the text rounds: 11 × 31.8% is 349.8%, not 350% (CLAUDE.md, Gotchas).",
       "fields": {
         "effects": [
@@ -37,7 +37,7 @@
       }
     },
     {
-      "mod": "condition-overload",
+      "module": "condition-overload",
       "reason": "The game keeps a rank-0 value that the text rounds: 6 × 13.33% is 79.98%, not 80% (T-70: a yellow 21,894 where 80% gives 21,897).",
       "fields": {
         "effects": [
@@ -53,7 +53,7 @@
       }
     },
     {
-      "mod": "amalgam-serration",
+      "module": "amalgam-serration",
       "reason": "The game keeps a rank-0 value that the text rounds: 11 × 14.1% is 155.1%, not 155%. Its sprint speed is the Warframe's.",
       "fields": {
         "effects": [
@@ -66,7 +66,7 @@
       }
     },
     {
-      "mod": "critical-delay",
+      "module": "critical-delay",
       "reason": "The game keeps a rank-0 value that the text rounds: 6 × −3.33% is −19.98%, not −20%.",
       "fields": {
         "effects": [
@@ -84,7 +84,7 @@
       }
     },
     {
-      "mod": "galvanized-scope",
+      "module": "galvanized-scope",
       "reason": "The game keeps a rank-0 value that the text rounds: 11 × 10.91% is 120.01%. Its kill stacks run out each on its own timer, not one at a time as the other Galvanized mods' do (T-66).",
       "fields": {
         "effects": [
@@ -124,7 +124,7 @@
       }
     },
     {
-      "mod": "ruinous-extension",
+      "module": "ruinous-extension",
       "reason": "It can only be equipped on weapons with the hidden BEAM compatibility tag (its wiki page), which its Type doesn't say.",
       "fields": {
         "compat": {
@@ -134,7 +134,7 @@
       }
     },
     {
-      "mod": "sinister-reach",
+      "module": "sinister-reach",
       "reason": "It can only be equipped on weapons with the hidden BEAM compatibility tag (its wiki page), which its Type doesn't say.",
       "fields": {
         "compat": {

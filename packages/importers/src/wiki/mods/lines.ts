@@ -1,65 +1,54 @@
 import type { Notes } from '../read';
-import { field } from '../read';
 
+import type { Context, Decay, Qualifiers } from './conditions';
+import { MOD_DECAY, conditionOf, headerOf, qualifiersOf } from './conditions';
 import type { Bare } from './stats';
 import { isIgnored, statOf } from './stats';
-import { LOCKS, TRIGGERS } from './vocabulary';
+import { LOCKS } from './vocabulary';
 
-/** An effect as the schema has it: a stat sentence and its condition. */
-export type Effect = Bare & { readonly condition?: object };
+/** An effect as the schema has it: a stat, its condition and what it reaches. */
+export type Effect = Bare & { readonly condition?: object; readonly filter?: object };
 
-/** What a mod's description says: its effects, and the stats it locks. */
-export type Read = { readonly effects: readonly Effect[]; readonly locks: readonly string[] };
-
-type Context = { readonly trigger: string | undefined; readonly stacks: number | undefined };
-
-/**
- * When a sentence applies (BIBLE §13): on its header's trigger, or while aiming, for its seconds, up
- * to its stacks. Stacks run out one at a time, the timer starting again after each, as the
- * Galvanized pages say; one with no stacks is one stack.
- */
-const conditionOf = (context: Context, aiming: boolean, duration: number | undefined) => {
-  const { trigger, stacks } = context;
-  const on = trigger ?? (aiming ? 'whileAiming' : undefined);
-  if (on === undefined) return undefined;
-  return {
-    trigger: on,
-    ...(trigger !== undefined && aiming ? { requires: ['whileAiming'] } : {}),
-    target: 'self',
-    ...stacksOf(stacks, duration),
-  };
+/** What a description says: its effects, the stats it locks, and the slots its targets name. */
+export type Read = {
+  readonly effects: readonly Effect[];
+  readonly locks: readonly string[];
+  readonly slots: readonly string[];
 };
 
-const stacksOf = (stacks: number | undefined, duration: number | undefined) => {
-  if (duration === undefined && stacks === undefined) return {};
-  const decay = stacks === undefined ? 'one' : 'stepped';
-  return { stacks: { max: stacks ?? 1, perTrigger: 1, decay, ...field('duration', duration) } };
+const filterOf = ({ target }: Qualifiers) =>
+  target === undefined
+    ? {}
+    : {
+        filter: {
+          attackTags: target.attackTags,
+          ...(target.exceptTags === undefined ? {} : { exceptTags: target.exceptTags }),
+        },
+      };
+
+/** A sentence's effects, two where it joins stats with "and", or undefined where one has no rule. */
+const effectsOf = (sentence: string, context: Context): readonly Effect[] | undefined => {
+  const qualifiers = qualifiersOf(sentence);
+  const stats = qualifiers.body.split(/ and (?=[+-]\d)/).map(statOf);
+  const condition = conditionOf(context, qualifiers);
+  const untimed = condition === undefined && qualifiers.duration !== undefined;
+  if (untimed || stats.some((stat) => stat === undefined)) return undefined;
+  return stats.flatMap((stat) =>
+    stat === undefined
+      ? []
+      : [{ ...stat, ...(condition === undefined ? {} : { condition }), ...filterOf(qualifiers) }],
+  );
 };
 
-const QUALIFIED = /^(.*?)( when Aiming)?(?: for ([\d.]+)s)?$/;
-
-/** A stat sentence's effect and condition, or undefined where it has no rule. */
-const statSentenceOf = (sentence: string, context: Context): Effect | undefined => {
-  const [, body = '', aiming, seconds] = QUALIFIED.exec(sentence) ?? [];
-  const stat = statOf(body);
-  const duration = seconds === undefined ? undefined : Number(seconds);
-  const condition = conditionOf(context, aiming !== undefined, duration);
-  if (stat === undefined || (condition === undefined && duration !== undefined)) return undefined;
-  return condition === undefined ? stat : { ...stat, condition };
-};
-
-/** One sentence's effect, the stat it locks, or a note that it has no rule. */
-const sentenceOf = (
-  sentence: string,
-  context: Context,
-  notes: Notes,
-): Effect | string | undefined => {
+/** One sentence's read, or a note that it has no rule. */
+const sentenceOf = (sentence: string, context: Context, notes: Notes): Read => {
   const lock = LOCKS[sentence];
-  if (lock !== undefined) return lock;
-  if (isIgnored(sentence)) return undefined;
-  const effect = statSentenceOf(sentence, context);
-  if (effect === undefined) notes.add('Description', sentence);
-  return effect;
+  if (lock !== undefined) return { effects: [], locks: [lock], slots: [] };
+  if (isIgnored(sentence)) return { effects: [], locks: [], slots: [] };
+  const effects = effectsOf(sentence, context);
+  if (effects === undefined) notes.add('Description', sentence);
+  const slots = qualifiersOf(sentence).target?.slots ?? [];
+  return { effects: effects ?? [], locks: [], slots: effects === undefined ? [] : slots };
 };
 
 const STACKS = /\. Stacks up to (\d+)x\.?$/;
@@ -75,34 +64,40 @@ const sentencesOf = (line: string) => {
   return { sentences, stacks: stacks === undefined ? undefined : Number(stacks) };
 };
 
-/** `On Kill:` and the like: the trigger of the lines under it, or null where it has no rule. */
-const headerOf = (line: string): string | null | undefined => {
-  const event = /^On (.+):$/.exec(line)?.[1];
-  return event === undefined ? undefined : (TRIGGERS[event] ?? null);
-};
+const joined = (reads: readonly Read[]): Read => ({
+  effects: reads.flatMap(({ effects }) => effects),
+  locks: reads.flatMap(({ locks }) => locks),
+  slots: [...new Set(reads.flatMap(({ slots }) => slots))],
+});
 
-/** A line's effects, and the stats it locks. */
-const readLine = (line: string, trigger: string | undefined, notes: Notes): Read => {
+/** A line's effects, under its header's trigger. */
+const readLine = (line: string, trigger: string | undefined, context: ReadContext): Read => {
   const { sentences, stacks } = sentencesOf(line);
-  const read = sentences.map((sentence) => sentenceOf(sentence, { trigger, stacks }, notes));
-  return {
-    effects: read.filter((each) => typeof each === 'object'),
-    locks: read.filter((each) => typeof each === 'string'),
-  };
+  const { notes, decay } = context;
+  return joined(
+    sentences.map((sentence) => sentenceOf(sentence, { trigger, stacks, decay }, notes)),
+  );
 };
 
-/** A mod's description, line by line (ABA-159): a line under a header with no rule is left out. */
-export const readDescription = (description: string, notes: Notes): Read => {
-  const lines: Read[] = [];
+type ReadContext = { readonly notes: Notes; readonly decay: Decay };
+
+/**
+ * A mod's or arcane's description, line by line (ABA-159, ABA-160). A header's trigger holds for
+ * the lines after it, and a line under a header with no rule is left out.
+ */
+export const readDescription = (
+  description: string,
+  notes: Notes,
+  decay: Decay = MOD_DECAY,
+): Read => {
+  const reads: Read[] = [];
   let trigger: string | null | undefined;
   for (const line of description.split(/\r?\n/).map((each) => each.trim())) {
     const header = headerOf(line);
-    if (header !== undefined) trigger = header;
-    if (header === null) notes.add('Description', line);
-    if (header === undefined && trigger !== null) lines.push(readLine(line, trigger, notes));
+    if (header?.trigger === null) notes.add('Description', line);
+    const { trigger: next, rest } = header ?? { trigger, rest: line };
+    trigger = next;
+    if (trigger !== null && rest !== '') reads.push(readLine(rest, trigger, { notes, decay }));
   }
-  return {
-    effects: lines.flatMap(({ effects }) => effects),
-    locks: lines.flatMap(({ locks }) => locks),
-  };
+  return joined(reads);
 };

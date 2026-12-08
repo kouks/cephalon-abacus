@@ -106,16 +106,6 @@ export const FACTIONS: Readonly<Record<string, string>> = {
   Sentients: 'sentient',
 };
 
-/** `On <event>:` headers: the trigger of the lines under them. */
-export const TRIGGERS: Readonly<Record<string, string>> = {
-  Kill: 'onKill',
-  Headshot: 'onHeadshot',
-  'Weak Point Hit': 'onWeakPointHit',
-  'Weak Point Kill': 'onWeakPointKill',
-  Reload: 'onReload',
-  'Melee Kill': 'onMeleeKill',
-};
-
 /** Stats the engine has nothing to do with: they map to no effect, and need no note. */
 export const IGNORED_STATS: ReadonlySet<string> = new Set([
   'Accuracy',
