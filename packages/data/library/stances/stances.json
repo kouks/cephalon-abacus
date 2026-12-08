@@ -376,6 +376,14 @@
                   "count": 2
                 }
               ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
+                }
+              ]
             }
           ]
         },
@@ -432,6 +440,14 @@
                 {
                   "multiplier": 1.0,
                   "count": 2
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1.0,
+                  "count": 1
                 }
               ]
             }

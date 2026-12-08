@@ -50,9 +50,9 @@ describe('the seed stances', () => {
         [
           "Polearm (no stance): polearm",
           "neutral ? | 100% (0.588 s) | 100% (0.638 s) | 2x 100% (0.438 s) | 100% (0.545 s)",
-          "forward ? | 100% | 100% | 2x 100%",
+          "forward ? | 100% | 100% | 2x 100% | 100%",
           "block ? | 100% | 100% | 2x 100%",
-          "forward-block ? | 100% | 100% | 2x 100%",
+          "forward-block ? | 100% | 100% | 2x 100% | 100%",
         ],
         [
           "Dagger (no stance): dagger",
