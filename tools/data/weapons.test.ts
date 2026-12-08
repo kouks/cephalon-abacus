@@ -97,6 +97,12 @@ describe('the seed weapons', () => {
         "Heat Dagger, Slide Attack: semi | 416 (heat 124, impact 28, puncture 152, slash 112) | crit 14% 1.6x | status 14% | 0.75/s | -",
         "Heat Dagger, Slam Attack: semi | 416 (heat 416) | crit 14% 1.6x | status 10% | 0.75/s | -",
         "Heat Dagger, Heavy Slam Attack: semi | 624 (heat 624) | crit 14% 1.6x | status 10% | 0.75/s | -",
+        "Innodem, Normal Attack: semi | 360 (impact 36, puncture 144, slash 180) | crit 22% 2x | status 22% | 0.75/s | -",
+        "Innodem, Heavy Attack: charge | 900 (impact 90, puncture 360, slash 450) | crit 22% 2x | status 22% | 0.75/s | -",
+        "Innodem, Heavy Attack Second Hit: semi | 900 (impact 90, puncture 360, slash 450) | crit 22% 2x | status 22% | 0.75/s | -",
+        "Innodem, Slide Attack: semi | 720 (impact 72, puncture 288, slash 360) | crit 22% 2x | status 22% | 0.75/s | -",
+        "Innodem, Slam Attack: semi | 720 (impact 720) | crit 22% 2x | status 10% | 0.75/s | -",
+        "Innodem, Heavy Slam Attack: semi | 1080 (blast 1080) | crit 22% 2x | status 10% | 0.75/s | -",
         "Glaive Prime, Normal Attack: semi | 164 (impact 24.6, puncture 24.6, slash 114.8) | crit 22% 2x | status 30% | 1.25/s | -",
         "Glaive Prime, Slide Attack: semi | 328 (impact 49.2, puncture 49.2, slash 229.6) | crit 22% 2x | status 30% | 1.25/s | -",
         "Glaive Prime, Throw: semi | 180 (impact 27, puncture 27, slash 126) | crit 24% 2.2x | status 32% | 1.25/s | -",
@@ -158,6 +164,12 @@ describe('the seed weapons', () => {
         "Heat Dagger, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
         "Heat Dagger, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false,curve:linear},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
         "Heat Dagger, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false,curve:linear},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy]}",
+        "Innodem, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
+        "Innodem, Heavy Attack: hitscan {ammoCost:0,chargeTime:0.4,afterCharge:fireDelay,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],linkedAttacks:[heavy-second-hit],flags:[canHeadshot,canCrit,heavy]}",
+        "Innodem, Heavy Attack Second Hit: hitscan {ammoCost:0,flags:[canHeadshot,canCrit,heavy]}",
+        "Innodem, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
+        "Innodem, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,losRequired:false,curve:linear},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit]}",
+        "Innodem, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,losRequired:false,curve:linear},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy]}",
         "Glaive Prime, Normal Attack: hitscan {ammoCost:0,flags:[canHeadshot,canCrit]}",
         "Glaive Prime, Slide Attack: hitscan {ammoCost:0,comboPoints:2,flags:[canHeadshot,canCrit]}",
         "Glaive Prime, Throw: projectile {ammoCost:0,comboPoints:4,range:50,projectileSpeed:40,forcedProcs:[{status:knockback,count:1},{status:bleed,count:1}],linkedAttacks:[throw-recall-explosion],flags:[canHeadshot,canCrit]}",
@@ -202,6 +214,7 @@ describe('the seed weapons', () => {
         "nikana-prime | melee | nikana |  | ",
         "orthos-prime | melee | polearm |  | ",
         "heat-dagger | melee | dagger |  | ",
+        "innodem | melee | dagger |  | ",
         "glaive-prime | melee | glaive |  | ",
         "exalted-umbra-blade | melee | exalted-weapon |  | ",
         "braton | primary | rifle | ASSAULT_AMMO | ",
@@ -220,44 +233,6 @@ describe('the seed weapons', () => {
         "lex | secondary | pistol |  | ",
         "kuva-nukor | secondary | pistol | BEAM | ",
         "laetum | secondary | pistol |  | ",
-      ]
-    `);
-  });
-
-  it('carry their melee numbers, as the wiki gives them (BIBLE §12)', () => {
-    const totalOf = ({ damage }: (typeof weapons)[number]['attacks'][number]) =>
-      Math.round(Object.values(damage).reduce((sum, value) => sum + value, 0));
-    const heavyOf = (attacks: (typeof weapons)[number]['attacks']) => {
-      const heavy = attacks.find(({ id }) => id === 'heavy');
-      const slide = attacks.find(({ id }) => id === 'slide');
-      const hitsOf = ({ linkedAttacks = [] }: NonNullable<typeof heavy>) =>
-        attacks.filter(({ id }) => linkedAttacks.includes(id));
-      const heavyText =
-        heavy === undefined
-          ? 'no heavy'
-          : `heavy ${[heavy, ...hitsOf(heavy)].map(totalOf).join(' + ')} after ${heavy.chargeTime ?? 0} s`;
-      return `${heavyText}, slide ${slide === undefined ? 'none' : totalOf(slide)}`;
-    };
-    const melee = weapons.flatMap(({ name, melee, attacks, scalesWithAbilityStrength }) =>
-      melee === undefined
-        ? []
-        : [
-            [
-              name,
-              `range ${melee.range} m, combo ${melee.comboDuration} s, follow-through ${melee.followThrough}`,
-              heavyOf(attacks),
-              `stance ${melee.stanceClass}${scalesWithAbilityStrength === true ? ', scales with ability strength' : ''}`,
-            ].join(' | '),
-          ],
-    );
-    expect(melee).toMatchInlineSnapshot(`
-      [
-        "Gram Prime | range 2.9 m, combo 5 s, follow-through 0.6 | heavy 1800 after 1.1 s, slide 600 | stance heavy-blade",
-        "Nikana Prime | range 2.5 m, combo 5 s, follow-through 0.7 | heavy 990 after 0.5 s, slide 396 | stance nikana",
-        "Orthos Prime | range 3 m, combo 5 s, follow-through 0.6 | heavy 1404 after 0.9 s, slide 468 | stance polearm",
-        "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 520 + 520 after 0.4 s, slide 416 | stance dagger",
-        "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | no heavy, slide 328 | stance glaive",
-        "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-weapon, scales with ability strength",
       ]
     `);
   });

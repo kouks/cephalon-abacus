@@ -589,6 +589,394 @@
       ]
     },
     {
+      "id": "innodem",
+      "name": "Innodem",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/Melee/Dagger/ZarimanDaggerWeapon",
+      "source": "https://wiki.warframe.com/w/Innodem",
+      "gameVersion": "44.1.4.1",
+      "slot": "melee",
+      "class": ["dagger"],
+      "maxRank": 30,
+      "melee": {
+        "range": 1.8,
+        "comboDuration": 5,
+        "followThrough": 0.9,
+        "stanceClass": "dagger",
+        "slam": "slam"
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 36,
+            "puncture": 144,
+            "slash": 180
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.22,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Attack",
+          "damage": {
+            "impact": 90.0,
+            "puncture": 360.0,
+            "slash": 450.0
+          },
+          "trigger": "charge",
+          "chargeTime": 0.4,
+          "afterCharge": "fireDelay",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.22,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            },
+            {
+              "status": "bleed",
+              "count": 1
+            }
+          ],
+          "linkedAttacks": ["heavy-second-hit"],
+          "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "heavy-second-hit",
+          "name": "Heavy Attack Second Hit",
+          "damage": {
+            "impact": 90.0,
+            "puncture": 360.0,
+            "slash": 450.0
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.22,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "slide",
+          "name": "Slide Attack",
+          "damage": {
+            "impact": 72,
+            "puncture": 288,
+            "slash": 360
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.22,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "slam",
+          "name": "Slam Attack",
+          "damage": {
+            "impact": 720
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 5,
+            "centerPct": 1,
+            "edgePct": 0.5,
+            "losRequired": false,
+            "curve": "linear"
+          },
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "comboPoints": 2,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
+          "id": "heavy-slam",
+          "name": "Heavy Slam Attack",
+          "damage": {
+            "blast": 1080
+          },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "aoe": {
+            "radius": 6,
+            "centerPct": 1,
+            "edgePct": 0.7,
+            "losRequired": false,
+            "curve": "linear"
+          },
+          "multishot": 1,
+          "critChance": 0.22,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "forcedProcs": [
+            {
+              "status": "lifted",
+              "count": 1
+            }
+          ],
+          "flags": ["isAoE", "canCrit", "heavy"]
+        }
+      ],
+      "innatePassives": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 3,
+          "condition": {
+            "trigger": "incarnonFormActive",
+            "target": "self"
+          }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.4,
+          "condition": {
+            "trigger": "incarnonFormActive",
+            "target": "self"
+          }
+        }
+      ],
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-projectile",
+            "name": "Dagger Projectile",
+            "damage": {
+              "radiation": 360
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.22,
+            "critMultiplier": 2,
+            "statusChance": 0.22,
+            "fireRate": 0.75,
+            "ammoCost": 0,
+            "projectileSpeed": 60,
+            "falloff": {
+              "start": 12,
+              "end": 20,
+              "minPct": 0.2778
+            },
+            "range": 21,
+            "forcedProcs": [
+              {
+                "status": "knockback",
+                "count": 1
+              }
+            ],
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": {
+          "source": "heavyAtCombo",
+          "combo": 5,
+          "duration": 90
+        },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "innodem-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": [
+                  {
+                    "bucket": "range",
+                    "op": "ADD",
+                    "value": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "innodem-bladed-harmony",
+                "name": "Bladed Harmony",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25
+                  }
+                ]
+              },
+              {
+                "id": "innodem-striking-swiftness",
+                "name": "Striking Swiftness",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "innodem-hawk-momentum",
+                "name": "Hawk Momentum",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-skyborne-hunter",
+                "name": "Skyborne Hunter",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-blade-twister",
+                "name": "Blade Twister",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "innodem-incarnon-imago",
+                "name": "Incarnon Imago",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-swooping-lunge",
+                "name": "Swooping Lunge",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-protracted-execution",
+                "name": "Protracted Execution",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "innodem-blood-anointed",
+                "name": "Blood Anointed",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-stunning-brutality",
+                "name": "Stunning Brutality",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              },
+              {
+                "id": "innodem-armed-inspiration",
+                "name": "Armed Inspiration",
+                "source": "https://wiki.warframe.com/w/Innodem",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["melee"]
+                },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "glaive-prime",
       "name": "Glaive Prime",
       "uniqueName": "/Lotus/Weapons/Tenno/Melee/Glaives/PrimeGlaive/PrimeGlaiveWeapon",

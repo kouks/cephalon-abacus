@@ -13,7 +13,7 @@ import { isEarning } from '@/timeline/switches';
 import type { Arming } from './arming';
 import { armedAtStacks, armedOf } from './arming';
 import { enemyOf } from './enemyOf';
-import { incarnonSetupOf } from './incarnonSetup';
+import { incarnonSetupOf, outOfForm } from './incarnonSetup';
 import { enemyCaps, startingOf } from './enemyStatuses';
 import { timedCombo } from './comboOf';
 
@@ -42,11 +42,25 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed }: Armable) =>
   return killRate > 0 ? { ...switching, killEvery: 1 / killRate } : switching;
 };
 
+/** What the firing mode fires: its attack, and a melee weapon's rotation or stance combo. */
+const armingOf = (build: Scenario['build'], loadout: Loadout, base: Arming): Arming => {
+  const { heavyAt } = build;
+  const stance = timedCombo(build.stance, loadout);
+  return {
+    ...base,
+    ...(heavyAt === undefined ? {} : { heavyAt }),
+    ...(stance === undefined ? {} : { stance }),
+  };
+};
+
 type Setting = { readonly loadout: Loadout; readonly attackId: string; readonly roller: Roller };
 
 /** The scenario's firing mode against its enemy, as a fight starts (BIBLE §9). */
-export const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setting): Setup => {
-  const { library, weapon } = loadout;
+export const setupOf = (
+  scenario: Scenario,
+  { loadout: given, attackId, roller }: Setting,
+): Setup => {
+  const { library, weapon } = given;
   const attack = must(
     weapon.attacks.find(({ id }) => id === attackId),
     'The metrics name one of its attacks',
@@ -66,16 +80,11 @@ export const setupOf = (scenario: Scenario, { loadout, attackId, roller }: Setti
     ...(defence.parts === undefined ? {} : { parts: defence.parts }),
   };
   const aimed = { target, aim: scenario.aim, distance: scenario.distance };
-  const { heavyAt } = scenario.build;
-  const stance = timedCombo(scenario.build.stance, loadout);
-  const arming = {
-    ...{ attack, aimed },
-    ...(heavyAt === undefined ? {} : { heavyAt }),
-    ...(stance === undefined ? {} : { stance }),
-  };
+  const arming = armingOf(scenario.build, given, { attack, aimed });
+  const loadout = outOfForm(scenario.build, given, arming);
   const armed = armedOf(loadout, arming);
   const switching = switchingOf(scenario, { loadout, arming, armed });
-  const incarnon = incarnonSetupOf(scenario.build, { loadout, attack, aimed });
+  const incarnon = incarnonSetupOf(scenario.build, { loadout, arming });
   return {
     ...armed,
     ...(switching === undefined ? {} : { switching }),

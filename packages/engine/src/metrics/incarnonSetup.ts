@@ -1,34 +1,62 @@
 import { must } from '@abacus/data/assert';
-import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import type { Stacks } from '@/build/contributions';
 import type { Loadout } from '@/build/loadout';
+import { isForm } from '@/build/stats/formAmmo';
 import type { IncarnonSetup } from '@/timeline/fighting';
-import type { Aimed } from '@/timeline/strikes';
 
+import type { Arming } from './arming';
 import { armedAtStacks } from './arming';
 
-type Firing = { readonly loadout: Loadout; readonly attack: Attack; readonly aimed: Aimed };
+const isFormSwitch = ({ trigger }: { readonly trigger: string }) =>
+  trigger === 'incarnonFormActive';
 
-/**
- * An Incarnon gun's form in a fight, if the scenario fires it and the firing mode isn't the form
- * already (BIBLE §14). A melee weapon's form, which a heavy attack turns on, is ABA-147's.
- */
-export const incarnonSetupOf = (
-  { incarnonForm }: Scenario['build'],
-  { loadout, attack, aimed }: Firing,
-): IncarnonSetup | undefined => {
-  const { incarnon, attacks } = loadout.weapon;
-  if (incarnonForm !== true || incarnon === undefined) return undefined;
-  const { source, perHit, max } = incarnon.charge;
-  if (source === 'heavyAtCombo' || attack.flags?.includes('incarnon') === true) return undefined;
+/** The stacks with every `incarnonFormActive` switch on: the form's bonuses (BIBLE §14). */
+const inForm = ({ collected }: Loadout, stacks: Stacks): Stacks =>
+  new Map([
+    ...stacks,
+    ...collected.conditionals
+      .filter(isFormSwitch)
+      .map(({ key, maxStacks }) => [key, maxStacks] as const),
+  ]);
+
+/** Whether the fight turns the weapon's form on: the scenario says so, and it isn't firing it. */
+const isFought = ({ incarnonForm }: Scenario['build'], { weapon }: Loadout, { attack }: Arming) =>
+  incarnonForm === true && weapon.incarnon !== undefined && !isForm(attack);
+
+/** A fight that turns the form on starts out of it, its bonuses off whatever the scenario says. */
+export const outOfForm = (build: Scenario['build'], loadout: Loadout, arming: Arming): Loadout => {
+  if (!isFought(build, loadout, arming)) return loadout;
+  const { collected } = loadout;
+  const conditionals = collected.conditionals.map((each) =>
+    isFormSwitch(each) ? { ...each, stacks: 0 } : each,
+  );
+  return { ...loadout, collected: { ...collected, conditionals } };
+};
+
+/** What the form fires: a gun's form's first attack, or a melee weapon's own, with its bonuses. */
+const formArming = ({ weapon }: Loadout, arming: Arming): Arming => {
+  const incarnon = must(weapon.incarnon, 'An Incarnon weapon');
+  if (incarnon.charge.source === 'heavyAtCombo') return arming;
   const first = must(incarnon.attacks[0], 'The schema requires an attack').id;
-  const form = must(
-    attacks.find(({ id }) => id === first),
+  const attack = must(
+    weapon.attacks.find(({ id }) => id === first),
     'The form’s attacks join the weapon’s',
   );
-  return {
-    charge: { source, perHit, max },
-    armedAt: armedAtStacks(loadout, { attack: form, aimed }),
-  };
+  return { attack, aimed: arming.aimed };
+};
+
+/**
+ * An Incarnon weapon's form in a fight, if the scenario fires it and the firing mode isn't a gun's
+ * form already (BIBLE §14): its firing mode at each stack count, with its bonuses on.
+ */
+export const incarnonSetupOf = (
+  build: Scenario['build'],
+  { loadout, arming }: { readonly loadout: Loadout; readonly arming: Arming },
+): IncarnonSetup | undefined => {
+  const { incarnon } = loadout.weapon;
+  if (!isFought(build, loadout, arming) || incarnon === undefined) return undefined;
+  const armedAt = armedAtStacks(loadout, formArming(loadout, arming));
+  return { charge: incarnon.charge, armedAt: (stacks) => armedAt(inForm(loadout, stacks)) };
 };

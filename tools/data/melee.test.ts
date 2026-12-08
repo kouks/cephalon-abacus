@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { must } from '#data/assert.ts';
+import type { Weapon } from '#data/schema/weapon.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
 import { buildMetrics } from '#engine/metrics/buildMetrics.ts';
 
 import { realLibrary as library } from './realAttack.ts';
+
+const weapons = [...library.weapons.values()];
 
 /** The seed melee weapons, unmodded, on the body of the neutral dummy. */
 const metricsOf = (weaponId: string, build: object = {}, assumptions = {}) => {
@@ -82,6 +85,7 @@ describe('every seed melee weapon (BIBLE §12)', () => {
         "nikana-prime: normal 307, heavy 996/6975/11957, rotation 427/391/388",
         "orthos-prime: normal 353, heavy 1031/7219/12375, rotation 512/468/464",
         "heat-dagger: normal 174, heavy 671/4696/8051, rotation 246/223/221",
+        "innodem: normal 329, heavy 1267/8869/15204, rotation 464/421/417",
         "glaive-prime: normal 250, throw 1244/6966/11735, rotation 343/306/302",
         "exalted-umbra-blade: normal 447, heavy 798/5589/9581, rotation 527/511/509",
       ]
@@ -101,4 +105,43 @@ describe('an exalted weapon and ability strength (BIBLE §13, ABA-123)', () => {
       ['exalted-umbra-blade', 'MULTIPLY', expect.closeTo(0.5, 12)],
     ]);
   });
+});
+
+it('the seed melee weapons carry their melee numbers, as the wiki gives them (BIBLE §12)', () => {
+  const totalOf = ({ damage }: Weapon['attacks'][number]) =>
+    Math.round(Object.values(damage).reduce((sum, value) => sum + value, 0));
+  const heavyOf = (attacks: Weapon['attacks']) => {
+    const heavy = attacks.find(({ id }) => id === 'heavy');
+    const slide = attacks.find(({ id }) => id === 'slide');
+    const hitsOf = ({ linkedAttacks = [] }: NonNullable<typeof heavy>) =>
+      attacks.filter(({ id }) => linkedAttacks.includes(id));
+    const heavyText =
+      heavy === undefined
+        ? 'no heavy'
+        : `heavy ${[heavy, ...hitsOf(heavy)].map(totalOf).join(' + ')} after ${heavy.chargeTime ?? 0} s`;
+    return `${heavyText}, slide ${slide === undefined ? 'none' : totalOf(slide)}`;
+  };
+  const melee = weapons.flatMap(({ name, melee, attacks, scalesWithAbilityStrength }) =>
+    melee === undefined
+      ? []
+      : [
+          [
+            name,
+            `range ${melee.range} m, combo ${melee.comboDuration} s, follow-through ${melee.followThrough}`,
+            heavyOf(attacks),
+            `stance ${melee.stanceClass}${scalesWithAbilityStrength === true ? ', scales with ability strength' : ''}`,
+          ].join(' | '),
+        ],
+  );
+  expect(melee).toMatchInlineSnapshot(`
+    [
+      "Gram Prime | range 2.9 m, combo 5 s, follow-through 0.6 | heavy 1800 after 1.1 s, slide 600 | stance heavy-blade",
+      "Nikana Prime | range 2.5 m, combo 5 s, follow-through 0.7 | heavy 990 after 0.5 s, slide 396 | stance nikana",
+      "Orthos Prime | range 3 m, combo 5 s, follow-through 0.6 | heavy 1404 after 0.9 s, slide 468 | stance polearm",
+      "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 520 + 520 after 0.4 s, slide 416 | stance dagger",
+      "Innodem | range 1.8 m, combo 5 s, follow-through 0.9 | heavy 900 + 900 after 0.4 s, slide 720 | stance dagger",
+      "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | no heavy, slide 328 | stance glaive",
+      "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-weapon, scales with ability strength",
+    ]
+  `);
 });

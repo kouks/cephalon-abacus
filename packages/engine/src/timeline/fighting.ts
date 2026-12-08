@@ -1,3 +1,5 @@
+import type { Weapon } from '@abacus/data/schema/weapon';
+
 import type { Stacks } from '@/build/contributions';
 import type { Conditional } from '@/build/types';
 import type { TickTrace } from '@/trace/hitTrace';
@@ -36,8 +38,15 @@ export type Fighting = {
   readonly swing?: number;
   /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
   readonly switches?: Statuses;
-  /** An Incarnon gun's gauge, in rounds, and whether it is in its form (BIBLE §14). Absent: none. */
-  readonly incarnon?: { readonly charge: number; readonly isForm: boolean };
+  /**
+   * An Incarnon weapon's gauge, in rounds, whether it is in its form, and until when, for a melee
+   * weapon's (BIBLE §14). Absent: none.
+   */
+  readonly incarnon?: {
+    readonly charge: number;
+    readonly isForm: boolean;
+    readonly until?: number;
+  };
   readonly diedAt?: number;
 };
 
@@ -68,15 +77,11 @@ export type Switching = {
 };
 
 /**
- * An Incarnon form in a fight (BIBLE §14): what fills its gauge, in rounds, and its firing mode, at
- * the stacks of the build's switches.
+ * An Incarnon form in a fight (BIBLE §14): what turns it on, and its firing mode, at the stacks of
+ * the build's switches.
  */
 export type IncarnonSetup = {
-  readonly charge: {
-    readonly source: 'weakPointHit' | 'directHit';
-    readonly perHit: number;
-    readonly max: number;
-  };
+  readonly charge: NonNullable<Weapon['incarnon']>['charge'];
   readonly armedAt: (stacks: Stacks) => Armed;
 };
 
@@ -124,3 +129,7 @@ export type Swap = { readonly at: number; readonly toForm: boolean };
 /** The enemy dies at the moment its health is gone. */
 export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>
   left.health <= 0 ? [{ kind: 'enemyDeath', at }] : [];
+
+/** Whether an Incarnon weapon is in its form at a time: a melee weapon's lasts until it runs out. */
+export const isInForm = ({ incarnon }: Fighting, at: number): boolean =>
+  incarnon?.isForm === true && (incarnon.until === undefined || at < incarnon.until);
