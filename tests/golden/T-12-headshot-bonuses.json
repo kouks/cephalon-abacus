@@ -1,0 +1,210 @@
+{
+  "id": "T-12",
+  "question": "Do two headshot bonuses add up or multiply?",
+  "bible": "§5",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-08",
+      "words": "Hipfire: 2102, 10514. 3.5x: 2749, 13749. 6x: 3073, 15367. Incarnon evolutions: Crit Parallel (II) and Lone Enforcer (IV)."
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/158, with a video of each part, and confirmed by Pavel: T-78 again with Primary Deadhead at rank 5, and the Vectis Incarnon Genesis's Lone Enforcer (+150 base damage on Vectis Prime) and Critical Parallel (+8% crit chance, +0.5x crit multiplier), which the fixture's weapon has in its base stats. The zoom's +40% and +60% and Deadhead's +30% add up, 1.7x and 1.9x on a head, as the wiki's Enemy Body Parts page says; multiplied, the 3.5x white would be about 2,943.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "weapons": [
+    {
+      "id": "vectis-prime-genesis",
+      "name": "Vectis Prime (Lone Enforcer, Critical Parallel)",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeVectis/PrimeVectisRifle",
+      "source": "https://wiki.warframe.com/w/Vectis_Incarnon_Genesis",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["SNIPER_AMMO", "SINGLESHOT"],
+      "maxRank": 30,
+      "zoomLevels": [
+        {
+          "zoom": 3.5,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.4,
+              "filter": {
+                "bodyPart": "head"
+              }
+            }
+          ]
+        },
+        {
+          "zoom": 6,
+          "effects": [
+            {
+              "bucket": "headshot.damage",
+              "op": "STACKING_MULTIPLY",
+              "value": 0.6,
+              "filter": {
+                "bodyPart": "head"
+              }
+            }
+          ]
+        }
+      ],
+      "sniperCombo": {
+        "minHits": 5,
+        "reset": 2
+      },
+      "ammo": {
+        "magazine": 2,
+        "maxAmmo": 72,
+        "reloadStyle": "magazine",
+        "reloadTime": 0.85,
+        "reloadHidesDelay": true
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 200.0,
+            "puncture": 225.0,
+            "slash": 75.0
+          },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.38,
+          "critMultiplier": 2.5,
+          "statusChance": 0.3,
+          "fireRate": 2.666667,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 400,
+            "end": 600,
+            "minPct": 0.5
+          },
+          "punchThrough": 1,
+          "range": 1000,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "from the hip",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime-genesis",
+          "modules": [
+            {
+              "moduleId": "primary-deadhead"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2102,
+          "yellow": 10514
+        }
+      }
+    },
+    {
+      "name": "aiming, at the first zoom level, 3.5x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime-genesis",
+          "modules": [
+            {
+              "moduleId": "primary-deadhead"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": true
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2749,
+          "yellow": 13749
+        }
+      }
+    },
+    {
+      "name": "at the second zoom level, 6x",
+      "scenario": {
+        "build": {
+          "weaponId": "vectis-prime-genesis",
+          "modules": [
+            {
+              "moduleId": "primary-deadhead"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": 6
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 3073,
+          "yellow": 15367
+        }
+      }
+    }
+  ]
+}
