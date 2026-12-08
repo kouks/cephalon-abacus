@@ -1,0 +1,206 @@
+{
+  "id": "T-90",
+  "question": "What does a Felarx headshot deal on a Steel Path Corrupted Heavy Gunner, in both forms, and its Electricity tick?",
+  "bible": "§8",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-08",
+      "words": "Given the attached Felarx build and riven. Relevant Incarnon evolutions are: IV: Racking Wrath. V: Devastating Attrition. The shot was base, not with Incarnon form. The enemy is Steel Path level 210 Corrupted Heavy Gunner. I shot his head once with no conditional buffs on. 1 headshot. I saw 6 white numbers without the Devastating Attrition proc, 2 of which procced electric. Another 8 hits got the attrition bonus. No other effects should be active."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "Same conditions: same build, evolutions, riven, no conditionals, same enemy, 1 headshot but this time with Incarnon form. I saw 3 white numbers, first of which procced viral. None procced attrition."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "part 1: 3396 whites + 1610 elec proc, 71310 whites from attrition, about 10% hp left. part 2: 1398 viral, 2797, 2797"
+    },
+    {
+      "on": "2026-12-08",
+      "words": "that would probably be Primary Deadhead. it has a passive +30% to headshot multi and -50% recoil that's always active regardless of stacks. it does look like the Incarnon form cannot actually headshot on these enemies."
+    },
+    {
+      "on": "2026-12-08",
+      "words": "16% is possible, hard to judge on just the tiny healthbar"
+    }
+  ],
+  "notes": "The arsenal (screenshot): Primed Point Blank, Atomic Fallout, Galvanized Hell, Primed Chilling Grasp, Felarx Eni-toxican (+136.7% Multishot, +276% Weak Point Damage, +110.1% Toxin, -88.7% Critical Chance), Primed Charged Shell, Galvanized Savvy, Primed Ammo Stock; Primary Deadhead at max rank; Fatal Acceleration. It shows multishot 13.9, crit chance -7.7%, status 14.9% a pellet, Viral 1,385.2, Electricity 830.8 and Radiation 302.1, which the library's mods give. Closer than 19.6 m, where falloff starts with Fatal Acceleration. The 3,396 is 1.3 times what the build gives without Deadhead's passive +30% headshot multiplier, and the Electricity tick 1.3 times again: it counts in the seed and on the tick. The form's 1,398 and 2,797 are not replayed: they are 1.3 times a body hit's 1,076 and 2,151, as if Deadhead's +30% counted on a hit that has neither the head's 3x nor weak point damage, which no rule explains yet. Devastating Attrition (50% on non-crits, +2000%) has no effect in the library yet, so its 71,310 is not replayed: 21 times this build's 3,395.58 is 71,307. The health left after the shot and the first tick is 17.1% of 714,493, which the health bar fits.",
+  "modules": [
+    {
+      "id": "felarx-eni-toxican",
+      "name": "Felarx Eni-toxican",
+      "source": "https://wiki.warframe.com/w/Riven_Mods",
+      "gameVersion": "44.1.4.1",
+      "kind": "riven",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.367
+        },
+        {
+          "bucket": "weakPoint.damage",
+          "op": "ADD",
+          "value": 2.76
+        },
+        {
+          "bucket": "damage.element.toxin",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.101
+        },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": -0.887
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "a white pellet on the head",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "atomic-fallout"
+            },
+            {
+              "moduleId": "galvanized-hell"
+            },
+            {
+              "moduleId": "primed-chilling-grasp"
+            },
+            {
+              "moduleId": "felarx-eni-toxican"
+            },
+            {
+              "moduleId": "primed-charged-shell"
+            },
+            {
+              "moduleId": "galvanized-savvy"
+            },
+            {
+              "moduleId": "primed-ammo-stock"
+            },
+            {
+              "moduleId": "primary-deadhead"
+            },
+            {
+              "moduleId": "fatal-acceleration"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": ["primed-chilling-grasp", "felarx-eni-toxican", "primed-charged-shell"],
+          "evolutions": ["felarx-racking-wrath", "felarx-devastating-attrition"]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 210,
+          "steelPath": true,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 3396
+        }
+      }
+    },
+    {
+      "name": "two white Electricity stacks from the head",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "atomic-fallout"
+            },
+            {
+              "moduleId": "galvanized-hell"
+            },
+            {
+              "moduleId": "primed-chilling-grasp"
+            },
+            {
+              "moduleId": "felarx-eni-toxican"
+            },
+            {
+              "moduleId": "primed-charged-shell"
+            },
+            {
+              "moduleId": "galvanized-savvy"
+            },
+            {
+              "moduleId": "primed-ammo-stock"
+            },
+            {
+              "moduleId": "primary-deadhead"
+            },
+            {
+              "moduleId": "fatal-acceleration"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": ["primed-chilling-grasp", "felarx-eni-toxican", "primed-charged-shell"],
+          "evolutions": ["felarx-racking-wrath", "felarx-devastating-attrition"]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 210,
+          "steelPath": true,
+          "modifiers": [],
+          "dots": [
+            {
+              "status": "tesla-chain",
+              "tier": 0,
+              "count": 2
+            }
+          ]
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "pulses": [
+          {
+            "status": "tesla-chain",
+            "shown": 1610
+          }
+        ]
+      }
+    }
+  ]
+}

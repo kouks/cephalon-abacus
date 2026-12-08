@@ -170,6 +170,269 @@
       ]
     },
     {
+      "id": "felarx",
+      "name": "Felarx",
+      "uniqueName": "/Lotus/Weapons/Tenno/Zariman/LongGuns/PumpShotgun/ZarimanPumpShotgun",
+      "source": "https://wiki.warframe.com/w/Felarx",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 6,
+        "maxAmmo": 60,
+        "reloadStyle": "perShell",
+        "reloadTime": 3.7
+      },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": {
+            "impact": 38,
+            "puncture": 68.4,
+            "slash": 83.6
+          },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 4,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.055,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "projectileSpeed": 100,
+          "falloff": {
+            "start": 14,
+            "end": 28,
+            "minPct": 0.0053
+          },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ],
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": {
+              "impact": 200,
+              "radiation": 400
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 1.5,
+            "ammoCost": 1,
+            "projectileSpeed": 100,
+            "range": 56,
+            "forcedProcs": [
+              {
+                "status": "knockback",
+                "count": 1
+              }
+            ],
+            "flags": ["canCrit"]
+          }
+        ],
+        "charge": {
+          "source": "weakPointHit",
+          "perHit": 2,
+          "max": 60
+        },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "felarx-attuned-accuracy",
+                "name": "Attuned Accuracy",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-kinetic-baffle",
+                "name": "Kinetic Baffle",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-frictionless-flight",
+                "name": "Frictionless Flight",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "whileAiming",
+                      "target": "self"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "felarx-dual-mode-chamber",
+                "name": "Dual-Mode Chamber",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-evolved-autoloader",
+                "name": "Evolved Autoloader",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-mounting-momentum",
+                "name": "Mounting Momentum",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "felarx-brutal-edge",
+                "name": "Brutal Edge",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1
+                  },
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.025
+                  }
+                ]
+              },
+              {
+                "id": "felarx-incarnon-catalyst",
+                "name": "Incarnon Catalyst",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-racking-wrath",
+                "name": "Racking Wrath",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": [
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.05
+                  },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": -0.1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "felarx-devastating-attrition",
+                "name": "Devastating Attrition",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-ruptured-plentitude",
+                "name": "Ruptured Plentitude",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              },
+              {
+                "id": "felarx-agile-executor",
+                "name": "Agile Executor",
+                "source": "https://wiki.warframe.com/w/Felarx",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "compat": {
+                  "slots": ["primary"]
+                },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "vectis",
       "name": "Vectis",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/TennoSniperRifle",

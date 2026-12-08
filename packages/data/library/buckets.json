@@ -404,7 +404,8 @@
       "gameVersion": "44.1.4.1",
       "op": "STACKING_MULTIPLY",
       "scope": {
-        "direct": 1
+        "direct": 1,
+        "proc": 2
       },
       "stage": "hit",
       "bodyPart": "head",

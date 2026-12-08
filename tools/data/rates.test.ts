@@ -70,6 +70,7 @@ describe('the seed weapons', () => {
         "Soma Prime, Fully Spooled: 15/s, 200 shots, shooting 81.63%",
         "Tigris Prime, Normal Attack: 2/s, 2 shots, shooting 35.71%",
         "Hek, Normal Attack: 2.17/s, 4 shots, shooting 48%",
+        "Felarx, Normal Attack: 3/s, 6 shots, shooting 35.09%",
         "Vectis, Normal Attack: 1.5/s, 1 shots, shooting 66.67%",
         "Vectis Prime, Normal Attack: 2.67/s, 2 shots, shooting 61.22%",
         "Paris, Uncharged Shot: 1/s, 1 shots, shooting 60.61%",

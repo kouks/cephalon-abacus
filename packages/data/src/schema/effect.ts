@@ -47,6 +47,8 @@ export const effectSchema = object({
   scope: z.array(scopeSchema).min(1).readonly().exactOptional(),
   condition: conditionSchema.exactOptional(),
   filter: filterSchema.exactOptional(),
+  /** The least rank its module needs for it: Deadhead's headshot bonus is its max rank's alone. */
+  fromRank: z.int().min(1).exactOptional(),
 });
 
 /** A separate hit that a hit creates, e.g. Xata's Whisper (BIBLE §13). */

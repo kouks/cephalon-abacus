@@ -25,3 +25,12 @@ export const finalFactors = (totals: BucketTotals): readonly Factor[] =>
     .map(([bucket, total]) =>
       factor(`final.${bucket.slice(FINAL.length)}`, aggregate(total, 1), effectsOf([total])),
     );
+
+/**
+ * Headshot damage a second time, on the ticks of a head hit's procs, as faction counts: Primary
+ * Deadhead's +30% is in the seed and on the tick (T-90). Elsewhere: none.
+ */
+export const headshotFactor = (procTotals: BucketTotals): Factor => {
+  const total = memberTotal(procTotals, 'headshot.damage');
+  return factor('headshot', aggregate(total, 1), total.contributions);
+};

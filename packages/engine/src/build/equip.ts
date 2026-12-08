@@ -13,6 +13,8 @@ import type { Warning } from './types';
 export type Equipped = {
   readonly module: Module;
   readonly share: number;
+  /** Its rank, which some effects need (`fromRank`). */
+  readonly rank: number;
   readonly strength: number;
   readonly element?: DamageType;
 };
@@ -51,6 +53,7 @@ const equippedOf = (
 ): Equipped => ({
   module,
   share: shareAt(module, rank),
+  rank,
   strength: abilityStrength ?? strength,
   ...(element === undefined ? {} : { element }),
 });
