@@ -21,3 +21,11 @@ it('is disabled with its reason as its description', () => {
     screen.getByText("Melee weapons can't aim").id,
   );
 });
+
+it('says its state beside it, keeping its name', async () => {
+  render(<Switch label="Aiming" isLabelHidden states={{ on: 'On', off: 'Off' }} />);
+  expect(screen.getByText('Off')).toBeTruthy();
+  await userEvent.click(screen.getByText('Off'));
+  expect(screen.getByText('On')).toBeTruthy();
+  expect(screen.getByRole<HTMLInputElement>('switch', { name: 'Aiming' }).checked).toBe(true);
+});

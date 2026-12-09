@@ -1,5 +1,5 @@
 /** What a number field or slider counts (ABA-176). */
-export type Unit = 'count' | 'percent' | 'metre' | 'second' | 'multiplier';
+export type Unit = 'count' | 'percent' | 'metre' | 'second' | 'multiplier' | 'perSecond';
 
 type UnitFormat = {
   /** How the field shows and reads its number. */
@@ -12,7 +12,7 @@ type UnitFormat = {
 
 /**
  * Percentages are fractions, as everywhere in the engine: the field shows 0.285 as 28.5% and
- * reads "28.5%" back as 0.285. Metres, seconds and multipliers are numbers with a suffix.
+ * reads "28.5%" back as 0.285. Metres, seconds, multipliers and rates are numbers with a suffix.
  */
 export const UNITS: Readonly<Record<Unit, UnitFormat>> = {
   count: { format: { maximumFractionDigits: 0 } },
@@ -20,6 +20,7 @@ export const UNITS: Readonly<Record<Unit, UnitFormat>> = {
   metre: { format: { maximumFractionDigits: 1 }, suffix: 'm', spoken: 'metres' },
   second: { format: { maximumFractionDigits: 2 }, suffix: 's', spoken: 'seconds' },
   multiplier: { format: { maximumFractionDigits: 2 }, suffix: 'x', spoken: 'multiplier' },
+  perSecond: { format: { maximumFractionDigits: 2 }, suffix: '/s', spoken: 'a second' },
 };
 
 /** A value as its field shows it: `28.5%`, `12 m`, `2.2x`. */
@@ -27,5 +28,5 @@ export const formatUnit = (value: number, unit: Unit): string => {
   const { format, suffix } = UNITS[unit];
   const text = new Intl.NumberFormat('en-US', format).format(value);
   if (suffix === undefined) return text;
-  return suffix === 'x' ? `${text}x` : `${text} ${suffix}`;
+  return suffix === 'x' || suffix === '/s' ? `${text}${suffix}` : `${text} ${suffix}`;
 };
