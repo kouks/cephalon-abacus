@@ -75,13 +75,21 @@ export const bodyOf = ({ parts }: Target): TargetPart => parts.get('body') ?? BO
 
 export type AimedPart = { readonly part: TargetPart; readonly share: number };
 
+/** Where the head's share lands when the aim names no part: the head, or what counts as one (a Charger's mouth). */
+const headOf = ({ parts }: Target) =>
+  parts.get('head') ?? [...parts.values()].find(({ bodyParts }) => bodyParts.includes('head'));
+
 /** The parts hit, with the share of hits on each. A part the target lacks counts as its body. */
 export const aimAt = (
-  { head, body, weakPoint = 'head' }: Scenario['aim'],
+  { head, body, weakPoint }: Scenario['aim'],
   target: Target,
 ): readonly AimedPart[] =>
   [
-    { part: target.parts.get(weakPoint) ?? bodyOf(target), share: head },
+    {
+      part:
+        (weakPoint === undefined ? headOf(target) : target.parts.get(weakPoint)) ?? bodyOf(target),
+      share: head,
+    },
     { part: bodyOf(target), share: body },
   ].filter(({ share }) => share > 0);
 

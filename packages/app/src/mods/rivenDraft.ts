@@ -40,7 +40,8 @@ export const unitOf = (stat: RivenStatId): Unit => {
 const shownOf = (stat: RivenStatId, value: number) =>
   unitOf(stat) === 'percent' ? value * 100 : value;
 
-const slugOf = (name: string) =>
+/** A name as an id's slug: "My Lancer" is my-lancer. */
+export const slugOf = (name: string) =>
   name
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/g, '-')

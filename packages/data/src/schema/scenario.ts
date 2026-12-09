@@ -121,7 +121,7 @@ const TOLERANCE = 1e-9;
 const aimSchema = object({
   head: nonNegative,
   body: nonNegative,
-  /** The part that the head's share hits instead. */
+  /** The part that the head's share hits. Absent: the head, or else the part that counts as one (a Charger's mouth). */
   weakPoint: slugSchema.exactOptional(),
   /** Metres from the target's body that the shot lands: only an explosion gets to it. Absent: it hits. */
   missBy: nonNegative.exactOptional(),
