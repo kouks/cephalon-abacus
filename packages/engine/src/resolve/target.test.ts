@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { enemy, libraryFile, referenceFiles } from '@abacus/data/testing/fixtures';
 import { loadLibrary } from '@abacus/data/load/loadLibrary';
 
-import { findTarget } from './target';
+import { aimAt, findTarget } from './target';
 
 const CHARGER = {
   ...enemy,
@@ -16,7 +16,20 @@ const CHARGER = {
   ],
 };
 
-const result = loadLibrary([...referenceFiles, libraryFile('enemies/a.json', enemy, CHARGER)]);
+/** A Charger's weak point is its mouth, which counts as a head. */
+const MOUTHED = {
+  ...enemy,
+  id: 'test-mouthed',
+  bodyParts: [
+    { id: 'body', multiplier: 1 },
+    { id: 'mouth', multiplier: 1, countsAs: ['head', 'weakPoint'], headcrit: 2 },
+  ],
+};
+
+const result = loadLibrary([
+  ...referenceFiles,
+  libraryFile('enemies/a.json', enemy, CHARGER, MOUTHED),
+]);
 if (!result.ok) throw new Error('The fixtures are valid');
 const { library } = result;
 
@@ -50,5 +63,13 @@ describe('a target', () => {
 
   it('has to exist', () => {
     expect(() => findTarget('nobody', library)).toThrow('No enemy "nobody"');
+  });
+
+  it('aims the head share at the head, or else at what counts as one, where no part is named', () => {
+    const aim = { head: 0.6, body: 0.4 };
+    const mouthed = findTarget('test-mouthed', library);
+    expect(aimAt(aim, mouthed).map(({ part }) => part.id)).toEqual(['mouth', 'body']);
+    expect(aimAt({ ...aim, weakPoint: 'body' }, mouthed)[0]?.part.id).toBe('body');
+    expect(aimAt(aim, findTarget('test-charger', library))[0]?.part.id).toBe('head');
   });
 });

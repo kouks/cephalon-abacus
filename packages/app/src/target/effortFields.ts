@@ -8,8 +8,12 @@ import type { EnemyContext } from './enemyFields';
 
 const nameOf = (id: string) => `${id[0]?.toUpperCase() ?? ''}${id.slice(1).replaceAll('-', ' ')}`;
 
-/** The parts a headshot can hit: the body, and a head, a mouth, a backpack. */
-const partsOf = (enemy: Enemy | undefined) => (enemy?.bodyParts ?? []).map(({ id }) => id);
+/** Where the engine aims the head's share when no part is named: the head, or what counts as one. */
+const headOf = (enemy: Enemy | undefined) =>
+  (
+    enemy?.bodyParts.find(({ id }) => id === 'head') ??
+    enemy?.bodyParts.find(({ countsAs = [] }) => countsAs.includes('head'))
+  )?.id;
 
 /** The aim with its part and misses: none for the first part, and none for a miss of 0. */
 const withAim = (scenario: Scenario, weakPoint: string | undefined, missBy: number): Scenario => {
@@ -23,19 +27,18 @@ const withAim = (scenario: Scenario, weakPoint: string | undefined, missBy: numb
   return withScenario(scenario, { aim });
 };
 
-/**
- * Which part the head's share hits: the engine's `head` where none is named, or the body where the
- * enemy has no head (a Charger's weak point is its mouth). Only where the enemy has another part.
- */
+/** Which part the head's share hits, where the enemy has one besides its body and its head. */
 const partField = ({ scenario, library, onChange }: EnemyContext) => {
-  const parts = partsOf(library.enemies.get(scenario.enemy.id));
-  if (parts.every((id) => id === 'body' || id === 'head')) return undefined;
+  const enemy = library.enemies.get(scenario.enemy.id);
+  const head = headOf(enemy);
+  const parts = (enemy?.bodyParts ?? []).map(({ id }) => id);
+  if (parts.every((id) => id === 'body' || id === head)) return undefined;
   return {
     label: 'Headshots hit',
     options: parts.map((id) => ({ id, label: nameOf(id) })),
-    value: scenario.aim.weakPoint ?? (parts.includes('head') ? 'head' : 'body'),
+    value: scenario.aim.weakPoint ?? head ?? 'body',
     onChange: (id: string) =>
-      onChange(withAim(scenario, id === 'head' ? undefined : id, scenario.aim.missBy ?? 0)),
+      onChange(withAim(scenario, id === head ? undefined : id, scenario.aim.missBy ?? 0)),
   };
 };
 

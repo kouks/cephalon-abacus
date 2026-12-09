@@ -27,15 +27,19 @@ it('writes headshots, the body taking the rest, and misses, by keyboard', async 
   expect(last()?.aim).toEqual({ head: 0.6, body: 0.4, missBy: 2 });
 });
 
-it('aims the head share at a part by keyboard, where the enemy has more than a head', async () => {
-  renderFields(lancerFight);
-  expect(screen.queryByRole('button', { name: /Headshots hit/ })).toBeNull();
+const at = (id: string) => ({ ...lancerFight, enemy: { ...lancerFight.enemy, id } });
 
-  const charger = { ...lancerFight, enemy: { ...lancerFight.enemy, id: 'charger' } };
-  const last = renderFields(charger);
+it('has no part to pick where headshots can only hit a head, or what counts as one', () => {
+  renderFields(lancerFight);
+  renderFields(at('charger'));
+  expect(screen.queryByRole('button', { name: /Headshots hit/ })).toBeNull();
+});
+
+it('aims the head share at another part by keyboard', async () => {
+  const last = renderFields(at('ancient-disruptor'));
   const part = screen.getByRole('button', { name: /Headshots hit/ });
-  expect(part.textContent).toContain('Body');
+  expect(part.textContent).toContain('Head');
   part.focus();
-  await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
-  expect(last()?.aim.weakPoint).toBe('mouth');
+  await userEvent.keyboard('{Enter}{ArrowUp}{Enter}');
+  expect(last()?.aim.weakPoint).toBe('upper-back');
 });
