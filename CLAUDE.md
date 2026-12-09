@@ -66,7 +66,7 @@ Before you call any change done, run `pnpm lint && pnpm typecheck && pnpm test`.
 | Workshop   | Storybook 10                                                                | Once the design system exists.                                                |
 | Lint       | ESLint 10 flat config, typescript-eslint, import-x, check-file, react-hooks |                                                                               |
 | Tests      | Vitest 5, fast-check, Playwright 1                                          | Unit, property, golden fixtures; e2e once the app has screens.                |
-| Hosting    | not decided                                                                 | The app is static. Record the choice here.                                    |
+| Hosting    | Cloudflare Workers, static assets                                           | The app is static: no server, single-page-app fallback. DNS is on Cloudflare. |
 
 ## Directory map
 
