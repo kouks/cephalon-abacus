@@ -3,16 +3,14 @@ import type { EvolutionPickerProps } from './EvolutionPicker';
 
 /** The form's switch, how it charges, and each tier's choices and what the chosen one does. */
 export const useEvolutionPicker = (props: EvolutionPickerProps) => {
-  const { weapon, evolutions, isFormUsed, onEvolutionsChange, onFormChange } = props;
-  const { incarnon } = weapon;
+  const { evolutions, isFormUsed, onEvolutionsChange, onFormChange } = props;
+  const { incarnon } = props.weapon;
   return {
     form: {
       label: 'Use form in fight',
-      isSelected: incarnon !== undefined && isFormUsed,
+      isSelected: isFormUsed,
       onChange: onFormChange,
-      ...(incarnon === undefined && { disabledReason: `${weapon.name} has no Incarnon form` }),
     },
-    emptyText: 'Only an Incarnon weapon has a form and evolutions to choose.',
     charge: incarnon === undefined ? undefined : chargeWords(incarnon.charge),
     tiers: (incarnon?.evolutions ?? []).map((tier) => {
       const chosen = chosenIn(evolutions, tier);

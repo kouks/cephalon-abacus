@@ -67,6 +67,3 @@ export const Innodem: Story = {
 
 /** Torid with its Genesis: three tiers, and direct hits charge it. */
 export const Torid: Story = { args: { weapon: weaponOf('torid'), evolutions: [] } };
-
-/** Soma Prime has no form, so the switch says why it can't change. */
-export const NotIncarnon: Story = { args: { weapon: weaponOf('soma-prime'), evolutions: [] } };

@@ -23,6 +23,7 @@ const renderPicker = (weaponId = 'felarx', evolutions: readonly string[] = []) =
 
 it('shows the form and what the chosen evolution does', () => {
   renderPicker('felarx', ['felarx-devastating-attrition']);
+  expect(screen.getByRole('region', { name: 'Incarnon' })).toBeTruthy();
   expect(screen.getByText('30 weak point hits fill it')).toBeTruthy();
   expect(screen.getByText('50% chance to deal +2000% damage on non-critical hits')).toBeTruthy();
   expect(screen.getAllByText('None chosen')).toHaveLength(3);
@@ -51,8 +52,7 @@ it('turns the form off', async () => {
   expect(handleForm).toHaveBeenCalledWith(false);
 });
 
-it('says why a weapon without a form cannot use one', () => {
+it('shows nothing for a weapon without a form', () => {
   renderPicker('soma-prime');
-  expect(screen.getByRole<HTMLInputElement>('switch').disabled).toBe(true);
-  expect(screen.getByText('Soma Prime has no Incarnon form')).toBeTruthy();
+  expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
 });
