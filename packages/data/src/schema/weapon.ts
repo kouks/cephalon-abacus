@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-import type { Attack } from './attack';
 import { attackSchema } from './attack';
+import { checkAttacks } from './weaponAttacks';
 import { effectSchema } from './effect';
-import { moduleSchema } from './module';
+import { moduleSchema, polaritySchema } from './module';
 import {
   hookRefSchema,
   itemShape,
@@ -85,42 +85,6 @@ const incarnonSchema = object({
   evolutions: list(object({ tier: positiveInt, choices: z.array(moduleSchema).min(1).readonly() })),
 });
 
-type AttackLists = {
-  readonly attacks: readonly Attack[];
-  readonly incarnon?: { readonly attacks: readonly Attack[] };
-  readonly melee?: { readonly slam?: string; readonly ranged?: string };
-};
-
-/** Attack ids are unique in a weapon, and linked attacks, its slam and its ranged name one of them. */
-const checkAttacks = ({ attacks, incarnon, melee }: AttackLists, context: z.RefinementCtx) => {
-  const all = [
-    ...attacks.map((attack, index) => ({ attack, path: ['attacks', index] })),
-    ...(incarnon?.attacks ?? []).map((attack, index) => ({
-      attack,
-      path: ['incarnon', 'attacks', index],
-    })),
-  ];
-  const ids = all.map(({ attack }) => attack.id);
-  const report = (path: (string | number)[], message: string) => {
-    context.addIssue({ code: 'custom', path, message });
-  };
-  all.forEach(({ attack, path }, position) => {
-    if (ids.indexOf(attack.id) !== position) {
-      report([...path, 'id'], `Another attack of this weapon has the id "${attack.id}"`);
-    }
-    for (const [index, target] of (attack.linkedAttacks ?? []).entries()) {
-      if (target !== attack.id && ids.includes(target)) continue;
-      report([...path, 'linkedAttacks', index], `No other attack here has the id "${target}"`);
-    }
-  });
-  for (const key of ['slam', 'ranged'] as const) {
-    const target = melee?.[key];
-    if (target !== undefined && !ids.includes(target)) {
-      report(['melee', key], `No attack here has the id "${target}"`);
-    }
-  }
-};
-
 /** A weapon is data only: weapon-level fields plus its attacks (BIBLE §4). */
 export const weaponSchema = object({
   ...itemShape,
@@ -130,6 +94,9 @@ export const weaponSchema = object({
   maxRank: z.union([z.literal(30), z.literal(40)], { error: 'Expected 30 or 40' }),
   /** What fire rate bonuses are multiplied by: 2 on bows and what counts as one (BIBLE §9). */
   fireRateBonusScale: positive.exactOptional(),
+  /** The polarities its slots come with, one for each slot that has one. */
+  polarities: list(polaritySchema).exactOptional(),
+  exilusPolarity: polaritySchema.exactOptional(),
   progenitor: progenitorSchema.exactOptional(),
   innatePassives: list(effectSchema).exactOptional(),
   perkHooks: list(hookRefSchema).exactOptional(),

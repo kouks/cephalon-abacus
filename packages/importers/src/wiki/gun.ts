@@ -1,6 +1,7 @@
 import type { LuaTable } from './lua';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
+import { slotPolaritiesOf } from './polarity';
 import { field, listAt, lookup, numberAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
 import { gunFormOf, isFormAttack } from './incarnon';
@@ -87,6 +88,7 @@ export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
     ...(tags.length === 0 ? {} : { compatTags: tags }),
     maxRank: numberAt(gun, 'MaxRank'),
     ...(doubled ? { fireRateBonusScale: 2 } : {}),
+    ...slotPolaritiesOf(gun, notes),
     ammo: ammoOf(gun, notes),
     ...zoomLevelsOf(gun, notes),
     ...sniperComboOf(gun),

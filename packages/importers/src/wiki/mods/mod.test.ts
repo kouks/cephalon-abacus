@@ -31,11 +31,32 @@ describe('a wiki mod, as our module (ABA-159)', () => {
       gameVersion: '44.1.4.1',
       kind: 'mod',
       rank: { max: 10, perRank: 'linear' },
+      description: ['+165% Multishot'],
       compat: { slots: ['primary'], classes: ['shotgun'] },
       exclusiveGroup: 'hells-chamber',
       set: 'hunter',
       effects: [{ bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 1.65 }],
     });
+  });
+
+  it('reads what its card shows: rarity, family, drain, polarity, text and exilus (ABA-195)', () => {
+    const { mod, notes } = modFrom(`{
+      Name = "Galvanized Chamber", Type = "Sniper", Rarity = "Rare",
+      Description = "+60% <DT_FIRE_COLOR>Heat\\r\\n\\r\\n+20% Multishot",
+      Class = "Galvanized", BaseDrain = 6, Polarity = "Madurai", IsExilus = true,
+    }`);
+    expect(mod).toMatchObject({
+      rarity: 'rare',
+      family: 'galvanized',
+      drain: 6,
+      polarity: 'madurai',
+      exilus: true,
+      description: ['+60% Heat', '+20% Multishot'],
+    });
+    expect(notes).toEqual([]);
+    expect(
+      modFrom(`{ Name = "Hush", Type = "Rifle", Class = "Antivirus", Description = "" }`).mod,
+    ).not.toHaveProperty('family');
   });
 
   it('has no group where it excludes only a Flawed mod', () => {

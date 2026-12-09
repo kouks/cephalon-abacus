@@ -11,6 +11,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Radiation", "+40% Fire Rate"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -35,6 +39,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+90% Fire Rate", "-15% Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -59,6 +67,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+120% Multishot"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -81,6 +93,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+120% Puncture"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -102,6 +118,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Impact"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -123,6 +143,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+90% Electricity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -147,6 +171,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+200% Critical Chance", "-20% Fire Rate"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -172,6 +200,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
+      "description": ["+90% Cold"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -193,6 +225,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.3 Damage to Corpus"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -215,6 +251,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.3 Damage to Orokin"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -237,6 +277,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.3 Damage to Grineer"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -259,6 +303,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.3 Damage to Infested"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -281,6 +329,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.3 Damage to Murmur"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -303,6 +355,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+40% Multishot"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -325,6 +381,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+32% Impact"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -346,6 +406,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+40% Electricity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -370,6 +434,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
+      "description": ["+20% Cold"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -391,6 +459,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["x1.1 Damage to Corpus"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -413,6 +485,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["x1.1 Damage to Grineer"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -435,6 +511,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["x1.1 Damage to Infested"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -457,6 +537,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+30% Fire Rate"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -478,6 +562,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+40% Heat"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -500,6 +588,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+40% Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -521,6 +613,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+20% Puncture"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -542,6 +638,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+40% Toxin"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -563,6 +663,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+60% Critical Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -585,6 +689,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+20% Reload Speed"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -607,6 +715,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+30% Slash"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -628,6 +740,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+0.6 Punch Through"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -649,6 +765,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+10% Magazine Capacity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -671,6 +791,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+30% Critical Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -693,6 +817,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+40% Ammo Maximum"],
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -714,6 +843,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Cold", "+60% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -738,6 +871,13 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": [
+        "Improves the Blast Radius of weapons with Radial Attacks.",
+        "+24% Blast Range"
+      ],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -760,6 +900,16 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": [
+        "On Weak Point Hit:",
+        "+120% Critical Chance when Aiming for 12s",
+        "On Weak Point Kill:",
+        "+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
+      ],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -805,6 +955,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+110% Multishot", "On Kill:", "+30% Multishot for 20s. Stacks up to 4x."],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -839,6 +994,15 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "vazarin",
+      "description": [
+        "+80% Status Chance",
+        "On Kill:",
+        "+40% Direct Damage per Status Type affecting the target for 14s. Stacks up to 3x."
+      ],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -873,6 +1037,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+72% Fire Rate"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -894,6 +1062,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+90% Heat"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -916,6 +1088,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+60% Critical Damage", "-15% Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -940,6 +1116,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+220% Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -961,6 +1141,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["On Weak Point Hit:", "+135% Critical Chance when Aiming for 9s"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -995,6 +1179,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+40% Magazine Capacity", "+40% Cold"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1019,6 +1207,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Electricity", "+60% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1043,6 +1235,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+40% Projectile Speed"],
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1064,6 +1261,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+60% Fire Rate", "+60% Multishot"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1088,6 +1289,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Magnetic", "+40% Critical Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1112,6 +1317,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+165% Damage", "-55% Accuracy"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1133,6 +1342,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+120% Slash"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1154,6 +1367,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "naramon",
+      "description": ["+45% Critical Damage", "+1.2 Punch Through"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1178,6 +1395,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Puncture"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1199,6 +1420,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+90% Toxin"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1220,6 +1445,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+90% Status Duration"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1241,6 +1470,13 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": [
+        "+350% Weak Point Damage",
+        "+350% Weak Point Critical Chance. Multishot cannot be modified."
+      ],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1266,6 +1502,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["+90% Status Damage", "+60% Reload Speed"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1290,6 +1530,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+120% Critical Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1312,6 +1556,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Toxin", "+60% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1336,6 +1584,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["On Reload:", "+90% Fire Rate when Aiming for 9s"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1369,6 +1621,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+165% Electricity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1393,6 +1649,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.55 Damage to Corpus"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1415,6 +1675,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.55 Damage to Orokin"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1437,6 +1701,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.55 Damage to Grineer"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1459,6 +1727,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.55 Damage to Infested"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1481,6 +1753,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["x1.55 Damage to Murmur"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1503,6 +1779,13 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": [
+        "Improves the Blast Radius of weapons with Radial Attacks.",
+        "+44% Blast Range"
+      ],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1525,6 +1808,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+165% Heat"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1547,6 +1834,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+187% Critical Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1569,6 +1860,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+88% Reload Speed"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1591,6 +1886,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+55% Magazine Capacity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1613,6 +1912,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["-85% Weapon Recoil"],
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1635,6 +1939,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+110% Critical Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1657,6 +1965,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+120% Impact"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1678,6 +1990,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+48% Reload Speed"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1700,6 +2016,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Slash"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1721,6 +2041,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+8m Beam Range"],
+      "exilus": true,
       "compat": { "slots": ["secondary"], "tags": ["BEAM"] },
       "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
     },
@@ -1732,6 +2057,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Heat", "+60% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1756,6 +2085,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+2.1 Punch Through"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1777,6 +2110,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["On Kill:", "+75% Critical Damage when Aiming for 9s"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1810,6 +2147,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+30% Magazine Capacity"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1832,6 +2173,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["-60% Weapon Recoil"],
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1854,6 +2200,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+40% Reload Speed", "+30% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1878,6 +2228,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
+      "description": ["+90% Status Chance"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1900,6 +2254,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+60% Magazine Capacity", "-30% Reload Speed"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1924,6 +2282,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Critical Damage"],
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1946,6 +2308,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Ammo Maximum"],
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [

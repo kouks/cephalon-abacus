@@ -11,6 +11,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Toxin Status Effect:",
+        "+3.6% Critical Damage and +1.8% Multishot for 12s. Stacks up to 40x."
+      ],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -43,6 +48,13 @@
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Weak Point Kill:",
+        "+120% Damage for 24s. Stacks up to 3x.",
+        "+30% to Headshot Multiplier",
+        "-50% Weapon Recoil"
+      ],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -66,6 +78,12 @@
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Melee Kill:",
+        "+60% Damage for 20s. Stacks up to 6x.",
+        "+7.5s Combo Duration"
+      ],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -88,6 +106,11 @@
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Cold Status Effect:",
+        "+3% Critical Damage and +2.25% Multishot for 12s. Stacks up to 40x."
+      ],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -120,6 +143,8 @@
       "gameVersion": "44.1.4.1",
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["On Kill:", "+30% Damage for 4s. Stacks up to 12x.", "+30% Reload Speed"],
       "compat": { "slots": ["primary"] },
       "effects": [
         {

@@ -1,0 +1,42 @@
+import type { z } from 'zod';
+
+import type { Attack } from './attack';
+
+type AttackLists = {
+  readonly attacks: readonly Attack[];
+  readonly incarnon?: { readonly attacks: readonly Attack[] };
+  readonly melee?: { readonly slam?: string; readonly ranged?: string };
+};
+
+/** Attack ids are unique in a weapon, and linked attacks, its slam and its ranged name one of them. */
+export const checkAttacks = (
+  { attacks, incarnon, melee }: AttackLists,
+  context: z.RefinementCtx,
+) => {
+  const all = [
+    ...attacks.map((attack, index) => ({ attack, path: ['attacks', index] })),
+    ...(incarnon?.attacks ?? []).map((attack, index) => ({
+      attack,
+      path: ['incarnon', 'attacks', index],
+    })),
+  ];
+  const ids = all.map(({ attack }) => attack.id);
+  const report = (path: (string | number)[], message: string) => {
+    context.addIssue({ code: 'custom', path, message });
+  };
+  all.forEach(({ attack, path }, position) => {
+    if (ids.indexOf(attack.id) !== position) {
+      report([...path, 'id'], `Another attack of this weapon has the id "${attack.id}"`);
+    }
+    for (const [index, target] of (attack.linkedAttacks ?? []).entries()) {
+      if (target !== attack.id && ids.includes(target)) continue;
+      report([...path, 'linkedAttacks', index], `No other attack here has the id "${target}"`);
+    }
+  });
+  for (const key of ['slam', 'ranged'] as const) {
+    const target = melee?.[key];
+    if (target !== undefined && !ids.includes(target)) {
+      report(['melee', key], `No attack here has the id "${target}"`);
+    }
+  }
+};
