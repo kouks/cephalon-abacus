@@ -159,6 +159,7 @@ data  →  importers
 
 - Every file uses the envelope `{ schemaVersion, gameVersion, source, items[] }`, and every item carries `source` (a URL) and `gameVersion`. `data:validate` fails without them.
 - `id` is a stable lower-kebab slug; store DE's `uniqueName` beside it when known. Never change an id: fixtures and saved builds point at it.
+- **A user's items** (`load/userItems.ts`, ABA-169): a user's weapons, modules and enemies are library items whose id is `user:` and a slug, so none collides with the library's. They load beside it from files under `user/`, in the library's folders (`user/mods/rivens.json`); an item there must have a `user:` id, and only it may (`load/origins.ts`). `cloneAsUser` copies a library item to change, and `userFilesOf` exports a library's user items as library files, which `loadLibrary` takes back as they were. The engine evaluates them as it does the library's. Keeping them in the browser is the app's.
 - Percentages are fractions. Per-rank values follow the linear rule or an explicit array of shares of the max-rank value.
 - **Schemas refuse unknown keys** and fill in no defaults, so a misspelt field is an error and the data says what it means. Checks inside one item live in its schema, so items players write get them too; checks across items live in the loader.
 - **The loader reads no files:** it takes their text and returns a library or every error, so it runs in the browser, in tests and in `data:validate` alike.

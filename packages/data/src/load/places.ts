@@ -20,8 +20,7 @@ export const ENEMY_FOLDERS = ['enemies'];
 export const STANCE_FOLDERS = ['stances'];
 export const SET_FOLDERS = ['sets'];
 
-const PLACES = [
-  ...REFERENCE_FILES,
+const ITEM_FOLDERS = [
   ...WEAPON_FOLDERS,
   ...MODULE_FOLDERS,
   ...ENEMY_FOLDERS,
@@ -29,8 +28,18 @@ const PLACES = [
   ...SET_FOLDERS,
 ];
 
-/** A file's folder, or its name when it is at the top. */
-const placeOf = ({ path }: LibraryFile) => path.split('/')[0] ?? '';
+const PLACES = [...REFERENCE_FILES, ...ITEM_FOLDERS];
+
+/** A user's items sit in the library's item folders under it: "user/mods/rivens.json". */
+export const USER_FOLDER = 'user';
+
+export const isUserFile = (path: string) => path.startsWith(`${USER_FOLDER}/`);
+
+/** A file's folder, or its name when it is at the top. A user's file has its item folder's. */
+const placeOf = ({ path }: LibraryFile) => {
+  const [first = '', second = ''] = path.split('/');
+  return first === USER_FOLDER && ITEM_FOLDERS.includes(second) ? second : first;
+};
 
 export const filesAt = (files: readonly LibraryFile[], places: readonly string[]) =>
   files.filter((file) => places.includes(placeOf(file)));

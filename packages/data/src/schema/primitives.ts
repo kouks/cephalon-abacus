@@ -11,6 +11,17 @@ export const slugSchema = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Expected a lower-kebab id, e.g. "primed-bane"');
 
+/** What starts a user's item id, so it never collides with the library's (ABA-169). */
+export const USER_PREFIX = 'user:';
+
+/** An item's id: a slug, or a user's, "user:" and a slug. */
+export const itemIdSchema = z
+  .string()
+  .regex(
+    /^(?:user:)?[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    'Expected a lower-kebab id, e.g. "primed-bane", or a user\'s, e.g. "user:my-riven"',
+  );
+
 /** The game version an item was checked against, e.g. "44.1.4.1". */
 export const gameVersionSchema = z
   .string()
@@ -34,7 +45,7 @@ export const nonNegativeInt = z.int().nonnegative();
 
 /** What every library item carries. */
 export const itemShape = {
-  id: slugSchema,
+  id: itemIdSchema,
   name: z.string().min(1),
   /** DE's path, stable across renames. */
   uniqueName: z.string().startsWith('/Lotus/').exactOptional(),

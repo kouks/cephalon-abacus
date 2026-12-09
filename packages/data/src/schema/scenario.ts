@@ -4,6 +4,7 @@ import { conditionalsSchema } from './conditionals';
 import { damageTypeSchema } from './damageType';
 import { breakableSchema, layerSchema } from './damageTypeRule';
 import {
+  itemIdSchema,
   list,
   nonNegative,
   nonNegativeInt,
@@ -17,7 +18,7 @@ import { comboInputSchema } from './stance';
 
 /** An equipped module. Without a rank it is at its max. */
 export const moduleInstanceSchema = object({
-  moduleId: slugSchema,
+  moduleId: itemIdSchema,
   rank: nonNegativeInt.exactOptional(),
   /** The element it adds, where the player picks one: Resupply's (BIBLE §13). */
   element: damageTypeSchema.exactOptional(),
@@ -26,12 +27,12 @@ export const moduleInstanceSchema = object({
 });
 
 const buildSchema = object({
-  weaponId: slugSchema,
+  weaponId: itemIdSchema,
   /** The firing mode the headline numbers are for. Absent: the weapon's first. */
   attackId: slugSchema.exactOptional(),
   modules: list(moduleInstanceSchema),
   /** The Incarnon evolution choices it took, by id, one a tier (BIBLE §14). Absent: none. */
-  evolutions: list(slugSchema).exactOptional(),
+  evolutions: list(itemIdSchema).exactOptional(),
   /** In a fight, an Incarnon gun swaps to its form whenever its gauge fills (BIBLE §14). */
   incarnonForm: z.boolean().exactOptional(),
   conditionals: conditionalsSchema,
@@ -64,7 +65,7 @@ const buildSchema = object({
    * A stance's combo (BIBLE §12): each of its hits is the firing mode's attack at the hit's
    * multipliers, and the headline is the combo's. Absent: the firing mode alone.
    */
-  stance: object({ id: slugSchema, combo: comboInputSchema }).exactOptional(),
+  stance: object({ id: itemIdSchema, combo: comboInputSchema }).exactOptional(),
   /**
    * Aiming down sights, which alone switches `whileAiming` on (BIBLE §13): `true` at the weapon's
    * default zoom level, or a zoom level by its magnification (6 for 6x). A scoped weapon's level
@@ -83,7 +84,7 @@ const dotStackSchema = object({
 });
 
 const targetSchema = object({
-  id: slugSchema,
+  id: itemIdSchema,
   level: z.int().min(1).max(9999),
   /** More health and shields. It leaves the level alone. */
   steelPath: z.boolean(),
