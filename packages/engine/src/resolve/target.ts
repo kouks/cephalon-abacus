@@ -85,9 +85,20 @@ export const aimAt = (
     { part: bodyOf(target), share: body },
   ].filter(({ share }) => share > 0);
 
-/** The parts an attack hits: an attack that can't headshot hits the body, wherever it is aimed (most AoE). */
+/** A direct hit that can't headshot lands on the body, but where aimed at a head it takes headshot bonuses (T-92). */
+const unaimed = (target: Target, { part, share }: AimedPart): AimedPart => ({
+  part: part.bodyParts.includes('head')
+    ? { ...bodyOf(target), bodyParts: ['head'] }
+    : bodyOf(target),
+  share,
+});
+
+/** The parts an attack hits: AoE that can't headshot hits the body, wherever it is aimed. */
 export const partsHit = (
   { flags = [] }: Attack,
   { aim, target }: { readonly aim: Scenario['aim']; readonly target: Target },
-): readonly AimedPart[] =>
-  flags.includes('canHeadshot') ? aimAt(aim, target) : [{ part: bodyOf(target), share: 1 }];
+): readonly AimedPart[] => {
+  if (flags.includes('canHeadshot')) return aimAt(aim, target);
+  if (flags.includes('isAoE')) return [{ part: bodyOf(target), share: 1 }];
+  return aimAt(aim, target).map((aimed) => unaimed(target, aimed));
+};

@@ -1,0 +1,260 @@
+{
+  "id": "T-92",
+  "question": "Can Felarx's Incarnon form headshot, and does Primary Deadhead's +30% headshot damage count on it?",
+  "bible": "§11",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-09",
+      "words": "Corrupted Heavy Gunner (No Deadhead): 1. 40. 2. 40. Corrupted Heavy Gunner (Deadhead R5): 4. 40. 5. 52. Infested Runner (No Deadhead). Remarks: Unable to get a runner \"without helmet\", so tested on different runners (infested, volatile, deimos). All yielding same results (all had helmets though). 7. 600. 8. 600. Incarnon evolutions from 2 to 5: frictionless flight, evolved autoloader, racking wrath, ruptured plenitude"
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/167, with videos, which Pavel checked against the numbers. Felarx at rank 30, no mods, its Incarnon form, about 10 m away, Steel Path off; the report numbers the parts 1, 2, 4, 5, 7 and 8 for the sheet's 1 to 6. The form's hit is 40 on a level 100 Corrupted Heavy Gunner's torso and head alike, so it neither takes the head's 3x nor headcrits; with Primary Deadhead at rank 5 the head reads 52, 1.3 times 40.31, where the torso stays 40. So a direct hit that can't headshot lands on the body, and where aimed at a head it still takes headshot damage, which T-90's 1,398 needs too. The Runners all had helmets; their form hits read 600 on the torso and head, the form's 600 on an unarmored Infested body.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Heavy Gunner, torso",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40
+        }
+      }
+    },
+    {
+      "name": "Heavy Gunner, head",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40
+        }
+      }
+    },
+    {
+      "name": "Heavy Gunner, torso, Deadhead",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [
+            {
+              "moduleId": "primary-deadhead"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40
+        }
+      }
+    },
+    {
+      "name": "Heavy Gunner, head, Deadhead",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [
+            {
+              "moduleId": "primary-deadhead"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 52
+        }
+      }
+    },
+    {
+      "name": "Runner, torso",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 600
+        }
+      }
+    },
+    {
+      "name": "Runner, head",
+      "scenario": {
+        "build": {
+          "weaponId": "felarx",
+          "attackId": "incarnon-form",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "evolutions": [
+            "felarx-frictionless-flight",
+            "felarx-evolved-autoloader",
+            "felarx-racking-wrath",
+            "felarx-ruptured-plentitude"
+          ]
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 600
+        }
+      }
+    }
+  ]
+}
