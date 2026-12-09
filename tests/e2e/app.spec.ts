@@ -4,6 +4,12 @@ import { expect, type Page, test } from '@playwright/test';
 /** What the app must meet on every screen (CLAUDE.md, Accessibility). */
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
+/** 200 Monte Carlo runs take several seconds in the Worker on a slow CI runner. */
+const RUNS_DONE = { timeout: 30_000 };
+
+// A test may wait for two fights.
+test.describe.configure({ timeout: 90_000 });
+
 const violationsOn = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   return violations.map(({ id, help }) => `${id}: ${help}`);
@@ -16,11 +22,11 @@ test('the build screen shows the default build’s results, and runs again on a 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cephalon Abacus');
   await expect(page.getByText('Burst DPS')).toBeVisible();
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
-  await expect(runs).toHaveAttribute('aria-valuenow', '200');
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   const seed = page.getByRole('textbox', { name: 'Seed' });
   await seed.fill('7');
   await seed.press('Enter');
-  await expect(runs).toHaveAttribute('aria-valuenow', '200');
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await page.getByRole('radio', { name: 'Expected value' }).click();
   await expect(page.getByText('Expected value runs the fight once')).toBeVisible();
 });
@@ -30,6 +36,7 @@ test('axe finds nothing on the build screen', async ({ page }) => {
   await expect(page.getByRole('progressbar', { name: 'Monte Carlo runs' })).toHaveAttribute(
     'aria-valuenow',
     '200',
+    RUNS_DONE,
   );
   expect(await violationsOn(page)).toEqual([]);
 });
