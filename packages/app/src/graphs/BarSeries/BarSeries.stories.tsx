@@ -1,0 +1,32 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+import { felarx } from '@/testing/fight';
+import { barsOf } from '@/testing/fightGraphs';
+
+import { PlotFrame } from '../PlotFrame/PlotFrame';
+import { BarSeries } from './BarSeries';
+
+const end = felarx.fight.lasted;
+const bars = barsOf(felarx.result, felarx.fight);
+
+const meta = {
+  title: 'Graphs/BarSeries',
+  component: BarSeries,
+  args: { label: 'Damage', bars, end, onSelect: fn() },
+  render: (args) => (
+    <PlotFrame end={end} label="Damage">
+      <BarSeries {...args} />
+    </PlotFrame>
+  ),
+} satisfies Meta<typeof BarSeries>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Felarx's damage each half second, by crit tier, from `simulate`. */
+export const ByCritTier: Story = {};
+
+/** One bar picked. */
+export const Picked: Story = { args: { selected: bars[6]?.id ?? '' } };
