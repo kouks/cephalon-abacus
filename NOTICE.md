@@ -2,9 +2,14 @@
 
 Cephalon Abacus is a fan project. It is not affiliated with or endorsed by Digital Extremes. Warframe, the Warframe logo and Evolution Engine are registered trademarks of Digital Extremes Ltd.
 
+## Licences
+
+- **Code:** the [MIT licence](LICENSE), at the root.
+- **Game data:** CC BY-NC-SA 3.0, as below. `packages/data/library/`, `packages/importers/wiki/` and `packages/importers/overrides/` each hold its legal code as `LICENSE`.
+
 ## Game data from the Warframe Wiki
 
-The game library (`packages/data/library/`) and the wiki's data modules saved in `packages/importers/wiki/` come from the [Warframe Wiki](https://wiki.warframe.com), by its contributors. The library is written from the wiki's data modules and the hand corrections in `packages/importers/overrides/`. Each item's `source` field links the wiki page it came from.
+The game library (`packages/data/library/`) and the wiki's data modules saved in `packages/importers/wiki/` come from the [Warframe Wiki](https://wiki.warframe.com), by its contributors. The library is written from the wiki's data modules and the hand corrections in `packages/importers/overrides/`, which are shared under the same licence. Each item's `source` field links the wiki page it came from.
 
 The wiki declares its content [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Its [Licensing page](https://wiki.warframe.com/w/WARFRAME_Wiki:Licensing) names CC BY-SA in its text but links the NonCommercial licence, so we follow the stricter one. **The files above, and the library derived from them, are shared under CC BY-NC-SA 3.0:**
 
