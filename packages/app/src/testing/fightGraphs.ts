@@ -5,6 +5,8 @@ import type { FightEvent } from '@/graphs/events';
 import { formatDamage, formatStat } from '@/format/numbers';
 import { theme } from '@/theme/Theme.css';
 
+import { sourcesOf } from './fightSources';
+
 /**
  * shortcut: what the graphs draw, worked out from what `simulate` gives today (damage per 0.1 s,
  * 200 hit traces, the swaps): health as all layers less the damage, crit tiers as `evaluate`
@@ -34,9 +36,13 @@ const tierShares = (result: Result) => {
 const binned = (values: readonly number[], step: number, index: number) =>
   values.slice((index * BIN) / step, ((index + 1) * BIN) / step).reduce((a, b) => a + b, 0);
 
-/** A bar for each half second: its direct damage by crit tier, then its DoT, hatched. */
-export const barsOf = (result: Result, { series, lasted }: SimulationResult): readonly Bar[] => {
+/** A bar for each half second: its direct damage by crit tier, then its DoT, hatched in the colour of the status that ticked most. */
+export const barsOf = (result: Result, fight: SimulationResult): readonly Bar[] => {
+  const { series, lasted } = fight;
   const shares = tierShares(result);
+  const dotColor = sourcesOf(fight)
+    .slice(1)
+    .sort((a, b) => b.value - a.value)[0]?.color;
   return Array.from({ length: Math.ceil(lasted / BIN) }, (_, index) => {
     const direct = binned(series.direct, series.step, index);
     const dot = binned(series.dot, series.step, index);
@@ -52,7 +58,7 @@ export const barsOf = (result: Result, { series, lasted }: SimulationResult): re
           value: direct * (shares[i] ?? 0),
           color: theme.color.crit[tier],
         })),
-        { key: 'dot', value: dot, color: theme.color.status.poison, isHatched: true },
+        { key: 'dot', value: dot, color: dotColor ?? theme.color.text.muted, isHatched: true },
       ].filter(({ value }) => value > 0),
     };
   });

@@ -1,8 +1,8 @@
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { type PointerEvent, useId } from 'react';
 
-import { barAt, type Bar, nearestBar } from '../series';
-import { heightOf, leftOf, widthOf } from '../time';
+import { barAt, type Bar, barToward } from '../series';
+import { heightOf, leftOf, shareAcross, widthOf } from '../time';
 import type { BarSeriesProps } from './BarSeries';
 import * as styles from './BarSeries.css';
 
@@ -11,13 +11,21 @@ const totalOf = (segments: Bar['segments']) => segments.reduce((sum, { value }) 
 /** The slider's step: the narrowest bar, so the arrow keys reach each one. */
 const stepOf = (bars: readonly Bar[]) => Math.min(...bars.map(({ t, until }) => until - t));
 
-const barStyles = (bars: readonly Bar[], end: number) => {
+type Scale = { readonly start: number; readonly end: number };
+
+/** A stretch's place across the plot, which runs from `start` to `end`. */
+const placeOf = (t: number, until: number, { start, end }: Scale) => ({
+  left: leftOf(t - start, end - start),
+  width: widthOf(t - start, until - start, end - start),
+});
+
+const barStyles = (bars: readonly Bar[], scale: Scale) => {
   const most = Math.max(0, ...bars.map(({ segments }) => totalOf(segments)));
   return bars.map(({ id, t, until, segments }) => {
     const total = totalOf(segments);
     return {
       id,
-      style: { left: leftOf(t, end), width: widthOf(t, until, end), height: heightOf(total, most) },
+      style: { ...placeOf(t, until, scale), height: heightOf(total, most) },
       segments: segments.map(({ key, value, color, isHatched = false }) => ({
         key,
         isHatched,
@@ -40,7 +48,9 @@ const sliderOf = (bars: readonly Bar[], on: Bar | undefined) => ({
 });
 
 /** Each bar's place and height against the tallest, and the slider that picks one. */
-export const useBarSeries = ({ label, bars, end, selected, onSelect }: BarSeriesProps) => {
+export const useBarSeries = (props: BarSeriesProps) => {
+  const { label, bars, start = 0, end, selected, onSelect } = props;
+  const scale = { start, end };
   const descriptionId = useId();
   const picked = bars.find(({ id }) => id === selected);
   const on = picked ?? bars[0];
@@ -49,27 +59,23 @@ export const useBarSeries = ({ label, bars, end, selected, onSelect }: BarSeries
   };
   return {
     plot: {
-      onPointerDown: ({ clientX, currentTarget }: PointerEvent<HTMLElement>) => {
-        const { left, width } = currentTarget.getBoundingClientRect();
-        pick(barAt(bars, ((clientX - left) / width) * end));
+      onPointerDown: (event: PointerEvent<HTMLElement>) => {
+        pick(barAt(bars, start + shareAcross(event) * (end - start)));
       },
     },
     slider: {
       ...sliderOf(bars, on),
       'aria-label': label,
       onChange: (t: number) => {
-        pick(nearestBar(bars, t));
+        pick(barToward(bars, on?.t ?? 0, t));
       },
     },
     thumb: {
       'aria-describedby': descriptionId,
       className: picked === undefined ? styles.thumb : styles.picked,
-      style:
-        on === undefined
-          ? {}
-          : { left: leftOf(on.t, end), width: widthOf(on.t, on.until, end), transform: 'none' },
+      style: on === undefined ? {} : { ...placeOf(on.t, on.until, scale), transform: 'none' },
     },
     description: { id: descriptionId, text: picked?.label ?? 'None picked' },
-    bars: barStyles(bars, end),
+    bars: barStyles(bars, scale),
   };
 };
