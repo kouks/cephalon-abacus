@@ -8,6 +8,9 @@ import { formatError } from '#data/load/libraryError.ts';
 import { loadLibrary } from '#data/load/loadLibrary.ts';
 import type { LibraryFile } from '#data/load/readItems.ts';
 import { cloneAsUser, userFilesOf } from '#data/load/userItems.ts';
+import { rivenOf } from '#data/riven/rivenOf.ts';
+import { RIVEN_STATS } from '#data/riven/rivenStats.ts';
+import { findBucket } from '#data/load/findBucket.ts';
 import type { Module } from '#data/schema/module.ts';
 import type { Scenario } from '#data/schema/scenario.ts';
 import { goldenFixtureSchema } from '#data/schema/goldenFixture.ts';
@@ -32,7 +35,20 @@ const load = (...files: readonly LibraryFile[]) => {
 };
 
 const felarx = must(load().weapons.get('felarx'), 'Felarx');
-const mine: Module = cloneAsUser(riven);
+/** T-90's riven as the game shows it (ABA-170). */
+const made = rivenOf({
+  id: 'user:felarx-eni-toxican',
+  name: riven.name,
+  gameVersion: riven.gameVersion,
+  slot: 'primary',
+  stats: [
+    { stat: 'multishot', shown: 136.7 },
+    { stat: 'weakPointDamage', shown: 276 },
+    { stat: 'toxin', shown: 110.1 },
+    { stat: 'critChance', shown: -88.7 },
+  ],
+});
+const mine: Module = made.ok ? made.module : must(undefined, made.problems.join('\n'));
 const userLibrary = load(
   fileOf('user/mods/rivens.json', [mine]),
   fileOf('user/weapons/weapons.json', [cloneAsUser(felarx)]),
@@ -53,7 +69,7 @@ const userScenario: Scenario = {
 
 const perShot = (result: ReturnType<typeof evaluate>) => result.byAttack.map((a) => a.perShot);
 
-describe("a user's weapon and riven (ABA-169)", () => {
+describe("a user's weapon and riven (ABA-169, ABA-170)", () => {
   it('evaluate as the library and the fixture do', () => {
     const shipped = evaluate(scenario, load(fileOf('mods/fixture.json', [riven])));
     expect(perShot(evaluate(userScenario, userLibrary))).toEqual(perShot(shipped));
@@ -66,5 +82,19 @@ describe("a user's weapon and riven (ABA-169)", () => {
 
   it('export and load again as they were', () => {
     expect(load(...userFilesOf(userLibrary))).toEqual(userLibrary);
+  });
+});
+
+describe('the riven stats (ABA-170)', () => {
+  it('each add to a bucket the library has, or say why not', () => {
+    const library = load();
+    const stats = Object.entries(RIVEN_STATS).map(([id, stat]) => {
+      const bucket = 'bucket' in stat ? stat.bucket : undefined;
+      return [
+        id,
+        bucket === undefined ? 'leftOut' in stat : findBucket(bucket, library) !== undefined,
+      ];
+    });
+    expect(stats.filter(([, isSound]) => !isSound)).toEqual([]);
   });
 });
