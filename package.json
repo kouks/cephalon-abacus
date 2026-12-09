@@ -32,6 +32,8 @@
     "test:coverage": "vitest run --project '!golden' --coverage",
     "test:golden": "vitest run --project golden",
     "test:e2e": "playwright test",
+    "storybook": "pnpm --filter @abacus/app storybook",
+    "storybook:build": "pnpm --filter @abacus/app storybook:build",
     "data:validate": "node tools/run.ts tools/data/validateLibrary.ts",
     "data:wiki": "node tools/run.ts packages/importers/src/wiki/fetchModules.ts",
     "data:weapons": "node tools/run.ts packages/importers/src/wiki/writeWeapons.ts",

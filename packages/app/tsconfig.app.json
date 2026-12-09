@@ -9,6 +9,6 @@
     "tsBuildInfoFile": "node_modules/.cache/tsconfig.app.tsbuildinfo",
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src"],
+  "include": ["src", ".storybook/main.ts", ".storybook/preview.ts"],
   "references": [{ "path": "../data" }, { "path": "../engine" }]
 }

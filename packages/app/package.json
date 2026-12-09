@@ -7,11 +7,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "storybook": "storybook dev --port 6006",
+    "storybook:build": "storybook build --quiet"
   },
   "dependencies": {
     "@abacus/data": "workspace:*",
     "@abacus/engine": "workspace:*",
+    "@fontsource/saira": "^5.3.1",
+    "@fontsource/saira-semi-condensed": "^5.3.1",
     "@vanilla-extract/css": "^1.21.3",
     "@vanilla-extract/dynamic": "^2.1.5",
     "@vanilla-extract/recipes": "^0.5.7",
@@ -20,6 +24,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
@@ -27,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vanilla-extract/vite-plugin": "^5.2.6",
     "@vitejs/plugin-react": "^6.3.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.0.1",
+    "storybook": "^11.0.3"
   }
 }
