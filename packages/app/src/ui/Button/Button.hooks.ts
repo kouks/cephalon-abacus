@@ -14,7 +14,7 @@ const tipOf = ({ disabledReason, label }: ButtonProps) => {
  * its tooltip, which a press opens too, since a phone has no hover.
  */
 export const useButton = (props: ButtonProps) => {
-  const { variant, size, icon, label, onPress, disabledReason, type } = props;
+  const { variant, size, icon, label, onPress, disabledReason, type, autoFocus } = props;
   const [isTipOpen, setTipOpen] = useState(false);
   const isDisabled = disabledReason !== undefined;
   const handlePress = () => {
@@ -28,7 +28,7 @@ export const useButton = (props: ButtonProps) => {
       onPress: handlePress,
       type: isDisabled ? 'button' : (type ?? 'button'),
       ...(isDisabled && { 'aria-disabled': true }),
-      ...defined({ 'aria-label': label }),
+      ...defined({ 'aria-label': label, autoFocus }),
     } as const,
     icon,
     tip: tipOf(props),

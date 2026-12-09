@@ -11,10 +11,12 @@ type Content =
   | { readonly icon: IconProps['name']; readonly label: string; readonly children?: never };
 
 export type ButtonProps = Content & {
-  readonly variant?: 'primary' | 'secondary' | 'ghost';
+  readonly variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   readonly size?: 'md' | 'lg';
   readonly type?: 'button' | 'submit';
   readonly onPress?: () => void;
+  /** Takes focus as it appears: the safe choice of an alert dialog. */
+  readonly autoFocus?: boolean;
   /** Disables the button, and says why: a control is never disabled without a reason. */
   readonly disabledReason?: string;
 };
