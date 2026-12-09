@@ -1,0 +1,67 @@
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Result, SimulationResult } from '@abacus/engine';
+
+import { formatShare, formatStat } from '@/format/numbers';
+import { isLeftOut } from '@/format/warnings';
+
+/** What a headline metric shows: its value, and how it may have come out over many runs. */
+export type Metric = {
+  readonly label: string;
+  /** Absent: not known yet. */
+  readonly value?: number;
+  readonly unit: 'damage' | 'seconds';
+  readonly spread?: { readonly p10: number; readonly p90: number };
+  readonly note?: string;
+};
+
+const ttkOf = (fight: SimulationResult | undefined): Metric => {
+  const label = 'Time to kill';
+  if (fight === undefined) return { label, unit: 'seconds', note: 'Not fought yet' };
+  const { spread, timeToKill } = fight;
+  if (spread === undefined) {
+    return timeToKill === undefined
+      ? { label, unit: 'seconds', note: `Lives ${formatStat(fight.lasted)} s` }
+      : { label, unit: 'seconds', value: timeToKill };
+  }
+  const { median, p10, p90 } = spread.timeToKill;
+  const note = `${formatShare(spread.killed)} kill`;
+  if (median === undefined) return { label, unit: 'seconds', note };
+  return {
+    label,
+    unit: 'seconds',
+    value: median,
+    note,
+    ...(p10 !== undefined && p90 !== undefined && { spread: { p10, p90 } }),
+  };
+};
+
+/** The build's headline: burst, sustained, DoT, per shot, and the fight's time to kill. */
+export const metricsOf = (result: Result, fight?: SimulationResult): readonly Metric[] => [
+  { label: 'Burst DPS', value: result.burstDps, unit: 'damage' },
+  { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
+  { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
+  { label: 'Per shot', value: result.perShot, unit: 'damage' },
+  ttkOf(fight),
+];
+
+/** How many warnings a result has, apart from what it leaves out. */
+export const noticeCounts = ({ warnings }: Result) => {
+  const leftOut = warnings.filter(isLeftOut).length;
+  return { warnings: warnings.length - leftOut, leftOut };
+};
+
+const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
+
+/** How the build fights its target, in words: "Head 60%", "20 m", "Virus 10", "Shields broken". */
+export const effortWords = (
+  { aim, distance, enemy }: Scenario,
+  statusName: (id: string) => string,
+): readonly string[] => [
+  ...(aim.head > 0 ? [`${capitalised(aim.weakPoint ?? 'head')} ${formatShare(aim.head)}`] : []),
+  `${formatStat(distance)} m`,
+  ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
+  ...Object.entries(enemy.statuses ?? {}).map(
+    ([id, stacks]) => `${statusName(id)} ${formatStat(stacks)}`,
+  ),
+  ...(enemy.broken ?? []).map((layer) => `${capitalised(layer)} broken`),
+];

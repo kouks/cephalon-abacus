@@ -1,0 +1,47 @@
+import type { Scenario } from '@abacus/data/schema/scenario';
+
+import { Button } from '@/ui/Button/Button';
+import { NumberField } from '@/ui/NumberField/NumberField';
+import { Progress } from '@/ui/Progress/Progress';
+import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
+
+import * as styles from './RunControls.css';
+import { useRunControls } from './RunControls.hooks';
+
+export type RunControlsProps = {
+  readonly scenario: Scenario;
+  readonly onChange: (scenario: Scenario) => void;
+  /** Runs the fight again as it is. */
+  readonly onRerun: () => void;
+  /** How many Monte Carlo runs are done; absent before the first. */
+  readonly done?: number;
+};
+
+/**
+ * How the fight runs: expected value, or Monte Carlo with its runs and seed, Run again, and how far
+ * it has got.
+ */
+export const RunControls = (props: RunControlsProps) => {
+  const { strategy, monteCarlo, note, progress } = useRunControls(props);
+  return (
+    <div className={styles.controls}>
+      <SegmentedControl {...strategy} />
+      {monteCarlo === undefined ? (
+        <span className={styles.note}>{note}</span>
+      ) : (
+        <>
+          <NumberField {...monteCarlo.runs} />
+          <NumberField {...monteCarlo.seed} />
+          <Button variant="secondary" onPress={props.onRerun}>
+            Run again
+          </Button>
+        </>
+      )}
+      {progress !== undefined && (
+        <div className={styles.progress}>
+          <Progress {...progress} />
+        </div>
+      )}
+    </div>
+  );
+};
