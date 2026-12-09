@@ -13,13 +13,21 @@ const project = (name: string, root: string, include: string) => ({
 const tools = project('tools', 'tools', '**/*.test.ts');
 const LINTING = { ...tools, test: { ...tools.test, testTimeout: 30_000 } };
 
+/** The app's tests run in a DOM, through the app's Vite config: React and vanilla-extract. */
+const app = project('app', 'packages/app', 'src/**/*.test.{ts,tsx}');
+const APP = {
+  ...app,
+  extends: './packages/app/vite.config.ts',
+  test: { ...app.test, environment: 'jsdom', setupFiles: ['./vitest.setup.ts'] },
+};
+
 export default defineConfig({
   test: {
     projects: [
       project('data', 'packages/data', 'src/**/*.test.ts'),
       project('engine', 'packages/engine', 'src/**/*.test.ts'),
       project('importers', 'packages/importers', 'src/**/*.test.ts'),
-      project('app', 'packages/app', 'src/**/*.test.{ts,tsx}'),
+      APP,
       LINTING,
       project('golden', 'tests/golden', '**/*.test.ts'),
     ],
