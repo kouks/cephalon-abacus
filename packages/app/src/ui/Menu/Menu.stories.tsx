@@ -1,0 +1,46 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn, userEvent } from 'storybook/test';
+
+import { Menu } from './Menu';
+
+const meta = {
+  title: 'Overlays/Menu',
+  component: Menu,
+  args: {
+    trigger: { children: 'Add a graph', icon: 'plus' },
+    onAction: fn(),
+    items: [
+      { id: 'damage', label: 'Damage', section: 'Graph' },
+      { id: 'health', label: 'Enemy health', section: 'Graph' },
+      { id: 'buffs', label: 'Buff uptime', section: 'Track' },
+      { id: 'statuses', label: 'Statuses on the enemy', section: 'Track', badge: '6' },
+      { id: 'events', label: 'Events', section: 'Track' },
+    ],
+  },
+} satisfies Meta<typeof Menu>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Closed: Story = {};
+
+export const Open: Story = {
+  play: async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+  },
+};
+
+/** A build tab's actions, behind an icon. */
+export const IconTrigger: Story = {
+  args: {
+    trigger: { icon: 'chevronDown', label: 'Build actions', variant: 'ghost' },
+    items: [
+      { id: 'rename', label: 'Rename' },
+      { id: 'duplicate', label: 'Duplicate' },
+      { id: 'share', label: 'Copy share link' },
+      { id: 'close', label: 'Close tab' },
+    ],
+  },
+};

@@ -6,7 +6,7 @@ import { button } from '../Button/Button.css';
 export type LinkButtonProps = {
   readonly href: string;
   readonly children: ReactNode;
-  readonly variant?: 'primary' | 'secondary' | 'ghost';
+  readonly variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
 };
 
 /** A link that looks like a button: it goes somewhere, where a button does something. */

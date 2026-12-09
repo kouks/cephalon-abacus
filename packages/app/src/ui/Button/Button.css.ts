@@ -56,6 +56,13 @@ export const button = recipe({
         borderColor: theme.color.line.strong,
         selectors: { '&[data-hovered]': { background: theme.color.surface.hover } },
       },
+      /** What can't be undone: "Replace build". */
+      danger: {
+        background: theme.color.feedback.danger,
+        color: theme.color.text.inverse,
+        fontWeight: theme.weight.semibold,
+        selectors: { '&[data-hovered]': { background: theme.color.text.primary } },
+      },
       ghost: {
         color: theme.color.text.secondary,
         selectors: {

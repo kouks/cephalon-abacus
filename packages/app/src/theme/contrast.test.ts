@@ -25,6 +25,12 @@ const TEXT: readonly Pair[] = [
   { what: 'accent.onWash on wash', fore: accent.onWash, back: accent.wash },
   { what: 'accent.on on base', fore: accent.on, back: accent.base },
   { what: 'text.inverse on primary', fore: text.inverse, back: text.primary },
+  {
+    what: 'text.inverse on secondary (a hovered primary button)',
+    fore: text.inverse,
+    back: text.secondary,
+  },
+  { what: 'text.inverse on danger (a danger button)', fore: text.inverse, back: feedback.danger },
   ...on(feedback, grounds, 'feedback'),
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
