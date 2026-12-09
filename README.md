@@ -29,7 +29,7 @@ pnpm dev      # the app
 | `packages/importers` | Scripts that build the library from the wiki and other sources |
 | `packages/app`       | The React app, which runs the engine in a Web Worker           |
 | `tests/golden`       | Fixtures recorded in the game                                  |
-| `CLAUDE.md`          | Architecture and conventions                                   |
+| `CLAUDE.md`          | Architecture and conventions, with one per package for its own |
 
 ## Contributing
 
