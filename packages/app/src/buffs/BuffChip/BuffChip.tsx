@@ -1,0 +1,37 @@
+import type { Module } from '@abacus/data/schema/module';
+
+import { Button } from '@/ui/Button/Button';
+import { NumberField } from '@/ui/NumberField/NumberField';
+
+import * as styles from './BuffChip.css';
+import { useBuffChip } from './BuffChip.hooks';
+
+export type BuffChipProps = {
+  readonly module: Module;
+  /** Its caster's ability strength, where not the player's: a squadmate's buff (BIBLE §13). */
+  readonly abilityStrength?: number;
+  /** The player's, which it takes without one of its own. */
+  readonly playerStrength: number;
+  /** A strength typed in, or none where the field was cleared: the player's again. */
+  readonly onStrengthChange: (strength: number | undefined) => void;
+  readonly onRemove: () => void;
+};
+
+/** A buff or debuff in the fight: what it gives, its caster's strength where it scales, and remove. */
+export const BuffChip = (props: BuffChipProps) => {
+  const chip = useBuffChip(props);
+  return (
+    <div role="group" aria-label={props.module.name} className={styles.chip}>
+      <p className={styles.text}>
+        <strong className={styles.name}>{props.module.name}</strong>
+        <span className={styles.gives}>{chip.gives}</span>
+      </p>
+      {chip.strength !== undefined && (
+        <div className={styles.strength}>
+          <NumberField {...chip.strength} />
+        </div>
+      )}
+      <Button variant="ghost" icon="close" label={chip.removeLabel} onPress={props.onRemove} />
+    </div>
+  );
+};

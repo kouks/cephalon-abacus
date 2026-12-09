@@ -1,0 +1,59 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { moduleOf } from '@/testing/library';
+
+import { BuffChip } from './BuffChip';
+
+const renderChip = (id: string, abilityStrength?: number) => {
+  const handleStrength = vi.fn();
+  const handleRemove = vi.fn();
+  render(
+    <BuffChip
+      module={moduleOf(id)}
+      playerStrength={2}
+      {...(abilityStrength !== undefined && { abilityStrength })}
+      onStrengthChange={handleStrength}
+      onRemove={handleRemove}
+    />,
+  );
+  return { handleStrength, handleRemove };
+};
+
+it('says what a buff gives at the player strength', () => {
+  renderChip('roar');
+  expect(screen.getByText('+100% faction damage')).toBeTruthy();
+  const field = screen.getByRole<HTMLInputElement>('textbox', { name: "Caster's strength" });
+  expect(field.value).toBe('200%');
+});
+
+it('takes a squadmate strength by keyboard', async () => {
+  const { handleStrength } = renderChip('roar');
+  const field = screen.getByRole('textbox', { name: "Caster's strength" });
+  await userEvent.clear(field);
+  await userEvent.type(field, '300{Enter}');
+  expect(handleStrength).toHaveBeenLastCalledWith(3);
+});
+
+it('goes back to the player strength once cleared', async () => {
+  const { handleStrength } = renderChip('roar', 3);
+  expect(screen.getByText('+150% faction damage')).toBeTruthy();
+  const field = screen.getByRole('textbox', { name: "Caster's strength" });
+  await userEvent.clear(field);
+  await userEvent.tab();
+  expect(handleStrength).toHaveBeenLastCalledWith(undefined);
+});
+
+it('has no strength where the buff does not scale', () => {
+  renderChip('damage-blessing');
+  expect(screen.queryByRole('textbox')).toBeNull();
+});
+
+it('removes it by keyboard', async () => {
+  const { handleRemove } = renderChip('damage-blessing');
+  await userEvent.tab();
+  await userEvent.keyboard('{Enter}');
+  expect(handleRemove).toHaveBeenCalledOnce();
+  expect(screen.getByRole('group', { name: 'Damage Blessing' })).toBeTruthy();
+});
