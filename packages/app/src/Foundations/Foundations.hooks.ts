@@ -28,6 +28,7 @@ const GROUPS: readonly Group[] = [
   groupOf('Text', DARK.text, color.text),
   groupOf('Accent', DARK.accent, color.accent),
   groupOf('Feedback', DARK.feedback, color.feedback),
+  groupOf('Overlay', DARK.overlay, color.overlay),
   groupOf('Crit tier', DARK.crit, color.crit),
   groupOf('Status', DARK.status, color.status),
 ];

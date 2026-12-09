@@ -38,6 +38,8 @@ export const dark = {
     warning: '#E3C35F',
     success: '#7BD3A0',
   },
+  /** What sits under popovers and dialogs. */
+  overlay: { shadow: 'rgb(0 0 0 / 0.4)' },
   /** Crit tiers, white to the deepest red the game shows, as hits and bars are coloured. */
   crit: {
     white: '#8A929C',
