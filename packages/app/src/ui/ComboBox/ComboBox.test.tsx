@@ -22,6 +22,18 @@ it('filters as it is typed in, and picks with the arrow keys and Enter', async (
   expect(screen.getByRole<HTMLInputElement>('combobox').value).toBe('Lex Prime');
 });
 
+it('finds an option by its keywords too', async () => {
+  render(
+    <ComboBox
+      label="Weapon"
+      options={[...OPTIONS, { id: 'kohm', label: 'Kohm', keywords: 'shotgun' }]}
+    />,
+  );
+  await userEvent.tab();
+  await userEvent.keyboard('shotgun');
+  expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Kohm']);
+});
+
 it('opens on Down with every option', async () => {
   render(<ComboBox label="Weapon" options={OPTIONS} />);
   await userEvent.tab();

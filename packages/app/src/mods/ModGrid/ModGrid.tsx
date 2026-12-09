@@ -15,7 +15,7 @@ export type ModGridProps = {
   /** How many slots are polarized. */
   readonly forma: number;
   readonly onPress: (slot: SlotId) => void;
-  readonly onDrop: (slot: SlotId, modId: string) => void;
+  readonly onDrop: (slot: SlotId, modId: string, rank: number | undefined) => void;
   readonly onRemove: (slot: SlotId) => void;
 };
 

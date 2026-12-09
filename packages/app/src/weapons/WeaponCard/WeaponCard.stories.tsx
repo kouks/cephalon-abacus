@@ -1,0 +1,72 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+
+import { evaluateNow } from '@/engine/evaluateNow';
+import { library, weaponOf } from '@/testing/library';
+
+import { WeaponCard, type WeaponCardProps } from './WeaponCard';
+
+/** The engine's numbers for a weapon with mods at their max rank, on the neutral dummy. */
+const cardOf = (weaponId: string, moduleIds: readonly string[] = []): WeaponCardProps => {
+  const { byAttack } = evaluateNow(
+    {
+      build: {
+        weaponId,
+        modules: moduleIds.map((moduleId) => ({
+          moduleId,
+          rank: library.modules.get(moduleId)?.rank?.max ?? 0,
+        })),
+        conditionals: { all: 'on', overrides: [] },
+        elementOrder: [],
+      },
+      enemy: { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] },
+      aim: { head: 0, body: 1, missBy: 0 },
+      distance: 10,
+      duration: 20,
+      mode: 'expected',
+    },
+    library,
+  );
+  return {
+    weapon: weaponOf(weaponId),
+    attacks: byAttack,
+    attackId: byAttack[0]?.attackId ?? '',
+    onAttackChange: fn(),
+  };
+};
+
+const meta = {
+  title: 'Weapons/WeaponCard',
+  component: WeaponCard,
+  args: cardOf('soma-prime', [
+    'serration',
+    'split-chamber',
+    'point-strike',
+    'vital-sense',
+    'hammer-shot',
+    'speed-trigger',
+  ]),
+  render: (args) => {
+    const Stateful = () => {
+      const [attackId, setAttackId] = useState(args.attackId);
+      return <WeaponCard {...args} attackId={attackId} onAttackChange={setAttackId} />;
+    };
+    return <Stateful />;
+  },
+} satisfies Meta<typeof WeaponCard>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Soma Prime with six mods: each stat they change reads base → modded. */
+export const Modded: Story = {};
+
+export const Unmodded: Story = { args: cardOf('soma-prime') };
+
+/** Felarx's Incarnon form is a firing mode of its own. */
+export const FiringModes: Story = { args: cardOf('felarx', ['serration', 'point-strike']) };
+
+/** A melee weapon has no magazine or reload. */
+export const Melee: Story = { args: cardOf('gram-prime', ['pressure-point', 'organ-shatter']) };

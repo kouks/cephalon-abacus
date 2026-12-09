@@ -2,7 +2,7 @@ import { useId, useRef } from 'react';
 import type { DropItem } from 'react-aria-components';
 import { useDrop } from 'react-aria-components/useDrop';
 
-import { droppedModId, modDropOperation } from '../drag';
+import { droppedMod, modDropOperation } from '../drag';
 import { drainIn, fitOf } from '../drain';
 import type { ModSlotProps } from './ModSlot';
 
@@ -13,8 +13,8 @@ import type { ModSlotProps } from './ModSlot';
 export const useModSlot = ({ label, polarity, equipped, problem, onDrop }: ModSlotProps) => {
   const problemId = useId();
   const handleDrop = ({ items }: { readonly items: readonly DropItem[] }) => {
-    void droppedModId(items).then((id) => {
-      if (id !== undefined) onDrop(id);
+    void droppedMod(items).then((mod) => {
+      if (mod !== undefined) onDrop(mod.id, mod.rank);
     });
   };
   const ref = useRef<HTMLDivElement>(null);

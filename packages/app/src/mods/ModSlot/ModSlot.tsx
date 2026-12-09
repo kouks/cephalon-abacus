@@ -21,8 +21,8 @@ export type ModSlotProps = {
   readonly problem?: string;
   /** Pick what goes in it. */
   readonly onPress: () => void;
-  /** A mod dropped on it, by id. */
-  readonly onDrop: (modId: string) => void;
+  /** A mod dropped on it, by id, and the rank the picker chose for it, if it did. */
+  readonly onDrop: (modId: string, rank: number | undefined) => void;
   readonly onRemove?: () => void;
 };
 

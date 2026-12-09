@@ -1,0 +1,85 @@
+import type { Attack } from '@abacus/data/schema/attack';
+import { USER_PREFIX } from '@abacus/data/schema/primitives';
+import type { Weapon } from '@abacus/data/schema/weapon';
+import { slotSchema } from '@abacus/data/schema/weaponClass';
+import type { AttackMetrics } from '@abacus/engine';
+
+import { formatDamage, formatRate, formatSeconds, formatShare, formatStat } from '@/format/numbers';
+import { formatUnit } from '@/format/units';
+import type { Option } from '@/ui/options';
+
+type Stat = { readonly base: number; readonly value: number };
+
+/** A stat as the card lists it: base → modded. */
+export type StatRow = {
+  readonly label: string;
+  readonly base: string;
+  readonly value: string;
+  readonly isChanged: boolean;
+};
+
+const STATS: readonly (readonly [
+  string,
+  (attack: AttackMetrics) => Stat | undefined,
+  (value: number) => string,
+])[] = [
+  ['Damage', ({ composition }) => composition.moddedBase, formatStat],
+  ['Critical chance', ({ stats }) => stats.critChance, formatShare],
+  [
+    'Critical multiplier',
+    ({ stats }) => stats.critMultiplier,
+    (value) => formatUnit(value, 'multiplier'),
+  ],
+  ['Status chance', ({ stats }) => stats.statusChance, formatShare],
+  ['Multishot', ({ stats }) => stats.multishot, formatStat],
+  ['Fire rate', ({ stats }) => stats.fireRate, formatRate],
+  ['Magazine', ({ stats }) => stats.magazine, formatDamage],
+  ['Reload', ({ stats }) => stats.reloadTime, formatSeconds],
+];
+
+/** Each stat the attack has, base and modded, as the arsenal shows them. */
+export const statRowsOf = (attack: AttackMetrics): readonly StatRow[] =>
+  STATS.flatMap(([label, statOf, format]) => {
+    const stat = statOf(attack);
+    if (stat === undefined) return [];
+    const [base, value] = [format(stat.base), format(stat.value)];
+    return [{ label, base, value, isChanged: base !== value }];
+  });
+
+const TRIGGERS: Readonly<Record<Attack['trigger'], string>> = {
+  semi: 'Semi-auto',
+  auto: 'Auto',
+  autoSpool: 'Auto, spools up',
+  burst: 'Burst',
+  charge: 'Charge',
+  held: 'Held',
+  duplex: 'Duplex',
+  active: 'Active',
+};
+
+/** A slug in words, sentence case: dual-pistol is "Dual pistol". */
+const wordsOf = (slug: string) => {
+  const words = slug.replaceAll('-', ' ');
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+};
+
+/** Its classes, its firing mode's trigger and its slot: "Rifle · Auto · Primary". */
+export const kindOf = (weapon: Weapon, attackId: string) => {
+  const trigger = weapon.attacks.find(({ id }) => id === attackId)?.trigger;
+  const parts = [...weapon.class.map(wordsOf), trigger && TRIGGERS[trigger], wordsOf(weapon.slot)];
+  return parts.filter((part) => part !== undefined).join(' · ');
+};
+
+const bySlotThenName = (a: Weapon, b: Weapon) =>
+  slotSchema.options.indexOf(a.slot) - slotSchema.options.indexOf(b.slot) ||
+  a.name.localeCompare(b.name);
+
+/** Each weapon as an option under its slot, found by its classes too; the user's own say so. */
+export const weaponOptionsOf = (weapons: readonly Weapon[]): readonly Option[] =>
+  [...weapons].sort(bySlotThenName).map(({ id, name, slot, class: classes }) => ({
+    id,
+    label: name,
+    section: wordsOf(slot),
+    keywords: classes.map(wordsOf).join(' '),
+    ...(id.startsWith(USER_PREFIX) && { badge: 'Yours' }),
+  }));

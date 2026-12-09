@@ -6,6 +6,8 @@ export type Option = {
   readonly badge?: string;
   /** The heading it is listed under. Options with none come first. */
   readonly section?: string;
+  /** More words a ComboBox finds it by, unseen: a weapon's classes. */
+  readonly keywords?: string;
 };
 
 export type OptionSection = { readonly name?: string; readonly options: readonly Option[] };

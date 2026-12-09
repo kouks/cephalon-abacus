@@ -2,6 +2,7 @@ const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const precise = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
 const hundredths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
 /** As the game shows it: 12,345. */
 export const formatDamage = (damage: number): string =>
@@ -23,3 +24,9 @@ export const formatSeconds = (seconds: number): string => `${hundredths.format(s
 
 /** 28.5%, for a share of something. */
 export const formatShare = (share: number): string => percent.format(share);
+
+/** 50.4, as the arsenal shows a weapon's damage and multishot. */
+export const formatStat = (value: number): string => tenths.format(value);
+
+/** 8.33/s. */
+export const formatRate = (perSecond: number): string => `${hundredths.format(perSecond)}/s`;

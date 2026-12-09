@@ -15,7 +15,8 @@ const KIND_PROBLEMS: Readonly<Record<SlotKind, (mod: Module) => string | undefin
   arcane: (mod) => (mod.kind === 'arcane' ? undefined : 'Only an arcane goes here'),
 };
 
-const clashOf = (mod: Module, others: readonly Module[]) => {
+/** Why a module can't go beside the others: it is one of them, or one of them excludes it. */
+export const clashOf = (mod: Module, others: readonly Module[]) => {
   const twice = others.find((other) => other.id === mod.id);
   if (twice !== undefined) return `${mod.name} is in another slot`;
   const group = mod.exclusiveGroup;
