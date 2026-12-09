@@ -13,7 +13,7 @@ const serration: Equipped = { mod: moduleOf('serration'), rank: 10 };
 const meta = {
   title: 'Mods/ModSlot',
   component: ModSlot,
-  args: { kind: 'mod', label: 'Slot 1', onPress: fn(), onDrop: fn(), onRemove: fn() },
+  args: { id: 0, kind: 'mod', label: 'Slot 1', onPress: fn(), onDrop: fn(), onRemove: fn() },
 } satisfies Meta<typeof ModSlot>;
 
 export default meta;
@@ -83,7 +83,7 @@ export const DropTarget: Story = {
           <ModSlot
             {...args}
             {...(equipped === undefined ? {} : { equipped })}
-            onDrop={(id) => {
+            onDrop={({ id }) => {
               setEquipped({ mod: moduleOf(id), rank: 5 });
             }}
           />

@@ -1,12 +1,10 @@
 import type { Polarity } from '@abacus/data/schema/module';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { moduleOf, weaponOf } from '@/testing/library';
 
-import { MOD_TYPE } from '../drag';
-import type { Equipped, SlotId, SlotState } from '../slots';
+import type { Equipped, SlotState } from '../slots';
 import { ModGrid } from './ModGrid';
 
 const at = (id: string, rank?: number): Equipped => {
@@ -57,6 +55,7 @@ const meta = {
     onPress: fn(),
     onDrop: fn(),
     onRemove: fn(),
+    onMove: fn(),
   },
 } satisfies Meta<typeof ModGrid>;
 
@@ -75,60 +74,5 @@ export const OverCapacity: Story = {
 export const Clash: Story = {
   args: {
     slots: slotsOf(['serration', 'amalgam-serration', 'point-strike', 'critical-delay'], []),
-  },
-};
-
-const EMPTY: readonly SlotState[] = [
-  { polarity: 'madurai' },
-  { polarity: 'madurai' },
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-];
-
-/** Drag a mod in, or remove one: the capacity follows. */
-export const Interactive: Story = {
-  args: { slots: EMPTY, exilus: { polarity: 'naramon' }, arcane: {}, forma: 0 },
-  render: (args) => {
-    const Stateful = () => {
-      const [slots, setSlots] = useState(args.slots);
-      const place = (slot: SlotId, state: SlotState) => {
-        if (typeof slot === 'number')
-          setSlots(slots.map((old, index) => (index === slot ? state : old)));
-      };
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <span style={{ display: 'flex', gap: 8 }}>
-            {['serration', 'split-chamber', 'point-strike'].map((id) => (
-              <span
-                key={id}
-                draggable
-                onDragStart={(event) => {
-                  event.dataTransfer.setData(MOD_TYPE, id);
-                }}
-                style={{ padding: 8, border: '1px dashed currentColor', cursor: 'grab' }}
-              >
-                {moduleOf(id).name}
-              </span>
-            ))}
-          </span>
-          <ModGrid
-            {...args}
-            slots={slots}
-            onDrop={(slot, id) => {
-              place(slot, { ...(typeof slot === 'number' ? slots[slot] : {}), equipped: at(id) });
-            }}
-            onRemove={(slot) => {
-              const polarity = typeof slot === 'number' ? slots[slot]?.polarity : undefined;
-              place(slot, polarity === undefined ? {} : { polarity });
-            }}
-          />
-        </div>
-      );
-    };
-    return <Stateful />;
   },
 };

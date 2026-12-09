@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { droppedMod, MOD_TYPE, RANK_TYPE } from './drag';
+import { droppedMod, MOD_TYPE, RANK_TYPE, SLOT_TYPE } from './drag';
 
 const text = (values: Readonly<Record<string, string>>) => ({
   kind: 'text' as const,
@@ -19,5 +19,13 @@ it('reads the rank the picker chose', async () => {
   expect(await droppedMod([text({ [MOD_TYPE]: 'serration', [RANK_TYPE]: '7' })])).toEqual({
     id: 'serration',
     rank: 7,
+  });
+});
+
+it('reads the slot a mod was dragged from', async () => {
+  expect(await droppedMod([text({ [MOD_TYPE]: 'serration', [SLOT_TYPE]: '3' })])).toEqual({
+    id: 'serration',
+    rank: undefined,
+    from: '3',
   });
 });

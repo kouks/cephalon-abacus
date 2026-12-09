@@ -17,16 +17,20 @@ export type PickableOptions = {
   readonly weapon: Weapon;
   readonly kind: SlotKind;
   readonly modules: readonly Module[];
-  /** What the build has on already: those, and those they exclude, say so. */
+  /** What the build has on already: those are left out, and those they exclude say so. */
   readonly equipped: readonly Module[];
   readonly search: string;
 };
 
-/** The modules that fit the weapon and the kind of slot, by name, each with what it clashes with. */
+/**
+ * The modules that fit the weapon and the kind of slot and aren't in the build yet, by name, each
+ * with what of the build excludes it.
+ */
 export const pickableOf = ({ weapon, kind, modules, equipped, search }: PickableOptions) => {
   const words = search.trim().toLowerCase();
+  const on = new Set(equipped.map(({ id }) => id));
   return modules
-    .filter((mod) => GOES_IN[kind](mod) && fits(mod, weapon))
+    .filter((mod) => GOES_IN[kind](mod) && fits(mod, weapon) && !on.has(mod.id))
     .filter((mod) => mod.name.toLowerCase().includes(words))
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((mod): Pickable => {

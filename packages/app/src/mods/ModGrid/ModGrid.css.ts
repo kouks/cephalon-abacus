@@ -29,8 +29,25 @@ export const side = style({
   },
 });
 
-export const meter = style({
+/** The capacity meter, and the problems button beside it. */
+export const foot = style({
   gridColumn: '1 / -1',
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'flex-end',
+  gap: theme.space[4],
+});
+
+export const problems = style({
+  margin: 0,
+  paddingLeft: theme.space[4],
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[1],
+});
+
+export const meter = style({
+  flex: '1 1 320px',
   display: 'flex',
   flexDirection: 'column',
   gap: theme.space[2],

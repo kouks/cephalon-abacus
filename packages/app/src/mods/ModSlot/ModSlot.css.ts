@@ -3,20 +3,16 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
-export const slot = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[1],
-  width: '152px',
-});
-
 /** Lit while a mod is dragged over it. */
 export const zone = style({
+  position: 'relative',
+  width: '152px',
   borderRadius: theme.radius.card,
   outline: `${theme.focus.width} dashed transparent`,
   outlineOffset: '3px',
   selectors: {
     '&[data-drop-target]': { outlineColor: theme.color.accent.base },
+    '&[data-dragging]': { opacity: 0.5 },
   },
 });
 
@@ -36,7 +32,7 @@ export const button = style([
   },
 ]);
 
-/** A mod that is wrong here has a danger outline, and its reason in words under it. */
+/** A mod that is wrong here has a danger outline and a badge, and its reason in words. */
 export const problemButton = style([
   button,
   { outline: `${theme.focus.width} solid ${theme.color.feedback.danger}`, outlineOffset: '2px' },
@@ -64,17 +60,17 @@ export const corner = style({
   fontSize: theme.size.lg,
 });
 
-/** The problem on the left, and the remove button always on the right. */
-export const foot = style({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'flex-end',
-  gap: theme.space[1],
-  minHeight: theme.control.md,
-});
-
-export const problem = style({
-  marginRight: 'auto',
-  color: theme.color.feedback.danger,
-  fontSize: theme.size.sm,
+/** A warning on a mod card's top left corner, over its edge: a slot's problem, a picker's clash. */
+export const badge = style({
+  position: 'absolute',
+  top: `calc(-1 * ${theme.space[2]})`,
+  left: `calc(-1 * ${theme.space[2]})`,
+  display: 'grid',
+  placeItems: 'center',
+  width: '24px',
+  height: '24px',
+  borderRadius: '50%',
+  background: theme.color.feedback.danger,
+  color: theme.color.text.inverse,
+  pointerEvents: 'none',
 });

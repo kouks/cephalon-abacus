@@ -13,3 +13,7 @@ export type SlotState = { readonly polarity?: Polarity; readonly equipped?: Equi
 
 /** A mod slot by its place, or the exilus or arcane slot. */
 export type SlotId = number | 'exilus' | 'arcane';
+
+/** A slot's id as a drag carries it, read back: "3" is slot 3. */
+export const slotIdOf = (text: string): SlotId =>
+  text === 'exilus' || text === 'arcane' ? text : Number(text);

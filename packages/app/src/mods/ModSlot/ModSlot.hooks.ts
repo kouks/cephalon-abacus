@@ -1,46 +1,120 @@
-import { useId, useRef } from 'react';
-import type { DropItem } from 'react-aria-components';
+import { type MouseEvent, useId, useRef } from 'react';
+import type { ButtonProps, DropItem } from 'react-aria-components';
+import { useDrag } from 'react-aria-components/useDrag';
 import { useDrop } from 'react-aria-components/useDrop';
 
-import { droppedMod, modDropOperation } from '../drag';
+import { droppedMod, MOD_TYPE, modDropOperation, RANK_TYPE, SLOT_TYPE } from '../drag';
 import { drainIn, fitOf } from '../drain';
 import type { ModSlotProps } from './ModSlot';
+import * as styles from './ModSlot.css';
+
+/** Alt and an arrow: how many slots it moves a mod, in a grid of 4 columns. */
+const NUDGES: Readonly<Record<string, number>> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -4,
+  ArrowDown: 4,
+};
+
+type KeyboardEvent = Parameters<NonNullable<ButtonProps['onKeyDown']>>[0];
+
+const nameOf = ({ label, equipped }: ModSlotProps) =>
+  equipped === undefined
+    ? `${label}, empty`
+    : `${label}: ${equipped.mod.name}, rank ${String(equipped.rank)}`;
+
+/** Its keys: Delete removes its mod, Alt and an arrow moves it. */
+const keysOf =
+  ({ equipped, onRemove, onNudge }: ModSlotProps) =>
+  (event: KeyboardEvent) => {
+    if (equipped === undefined) return;
+    const by = event.altKey ? NUDGES[event.key] : undefined;
+    if (by !== undefined && onNudge !== undefined) onNudge(by);
+    else if (event.key === 'Delete' || event.key === 'Backspace') onRemove();
+    else event.continuePropagation();
+  };
+
+/** What a drag of its mod carries: the mod, its rank and this slot. */
+const dragItemsOf = ({ id, equipped }: ModSlotProps) =>
+  equipped === undefined
+    ? []
+    : [
+        {
+          [MOD_TYPE]: equipped.mod.id,
+          [RANK_TYPE]: String(equipped.rank),
+          [SLOT_TYPE]: String(id),
+          'text/plain': equipped.mod.name,
+        },
+      ];
+
+const buttonOf = (props: ModSlotProps, problemId: string) => ({
+  className: props.problem === undefined ? styles.button : styles.problemButton,
+  'aria-label': nameOf(props),
+  ...(props.problem === undefined ? {} : { 'aria-describedby': problemId }),
+  ...(props.equipped !== undefined && {
+    'aria-keyshortcuts': 'Delete Alt+ArrowLeft Alt+ArrowRight',
+  }),
+  onPress: props.onPress,
+  onKeyDown: keysOf(props),
+});
+
+/** A right-click removes its mod, in place of the browser's menu. */
+const removeOnContextMenu =
+  ({ equipped, onRemove }: ModSlotProps) =>
+  (event: MouseEvent) => {
+    if (equipped === undefined) return;
+    event.preventDefault();
+    onRemove();
+  };
+
+/** What its card shows of its slot: the drain in it, and how its polarity met the mod's. */
+const cardOf = ({ equipped, polarity }: ModSlotProps) =>
+  equipped === undefined
+    ? {}
+    : {
+        drain: drainIn(equipped.mod, equipped.rank, polarity),
+        fit: fitOf(equipped.mod, polarity),
+      };
 
 /**
- * Its name says what is in it; a dropped mod's id goes to `onDrop`. The drop target is the slot
- * itself, without the extra button a DropZone adds, so a slot is one stop for Tab.
+ * A drop target for a mod, and, filled, a drag source of its mod and slot. A drag dropped nowhere
+ * removes it. The drag has no button of its own, so Enter still picks, and Tab stops once.
  */
-export const useModSlot = ({ label, polarity, equipped, problem, onDrop }: ModSlotProps) => {
+export const useModSlot = (props: ModSlotProps) => {
+  const { equipped, onDrop, onRemove } = props;
   const problemId = useId();
-  const handleDrop = ({ items }: { readonly items: readonly DropItem[] }) => {
-    void droppedMod(items).then((mod) => {
-      if (mod !== undefined) onDrop(mod.id, mod.rank);
-    });
-  };
   const ref = useRef<HTMLDivElement>(null);
   const { dropProps, isDropTarget } = useDrop({
     ref,
     hasDropButton: false,
     getDropOperation: modDropOperation,
-    onDrop: handleDrop,
+    onDrop: ({ items }: { readonly items: readonly DropItem[] }) => {
+      void droppedMod(items).then((mod) => {
+        if (mod !== undefined) onDrop(mod);
+      });
+    },
   });
-  const card =
-    equipped === undefined
-      ? {}
-      : {
-          drain: drainIn(equipped.mod, equipped.rank, polarity),
-          fit: fitOf(equipped.mod, polarity),
-        };
+  const { dragProps, isDragging } = useDrag({
+    hasDragButton: true,
+    isDisabled: equipped === undefined,
+    getItems: () => dragItemsOf(props),
+    onDragEnd: ({ dropOperation }) => {
+      if (dropOperation === 'cancel') onRemove();
+    },
+  });
   return {
-    name:
-      equipped === undefined
-        ? `${label}, empty`
-        : `${label}: ${equipped.mod.name}, rank ${String(equipped.rank)}`,
-    problemId,
-    describedBy: problem === undefined ? {} : { 'aria-describedby': problemId },
-    card,
     ref,
-    dropProps,
-    isDropTarget,
+    problemId,
+    zone: {
+      // The one takes drops, the other starts drags: their handlers don't overlap.
+      ...dropProps,
+      ...dragProps,
+      className: styles.zone,
+      onContextMenu: removeOnContextMenu(props),
+      'data-drop-target': isDropTarget || undefined,
+      'data-dragging': isDragging || undefined,
+    },
+    button: buttonOf(props, problemId),
+    card: cardOf(props),
   };
 };

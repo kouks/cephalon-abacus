@@ -10,6 +10,7 @@ const modules = [...library.modules.values()];
 
 const picker = (kind: 'mod' | 'arcane' = 'mod') => {
   const onPick = vi.fn();
+  const onEquip = vi.fn();
   render(
     <ModPicker
       weapon={weaponOf('soma-prime')}
@@ -17,9 +18,10 @@ const picker = (kind: 'mod' | 'arcane' = 'mod') => {
       modules={modules}
       equipped={[moduleOf('serration')]}
       onPick={onPick}
+      onEquip={onEquip}
     />,
   );
-  return onPick;
+  return Object.assign(onPick, { onEquip });
 };
 
 it('finds a mod and picks it at the rank chosen, by keyboard alone', async () => {
@@ -41,16 +43,26 @@ it('picks a mod at its max where the rank chosen is above it', async () => {
   expect(onPick).toHaveBeenCalledWith('split-chamber', 5);
 });
 
-it('lists only what fits the slot, and says what clashes with the build', async () => {
+it('leaves out what the build has on, and says what that excludes', async () => {
   picker();
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'serration');
   const rows = screen.getAllByRole('row').map((row) => row.textContent);
-  expect(rows).toHaveLength(3);
-  expect(rows[2]).toContain('Serration is in another slot');
+  expect(rows).toHaveLength(2);
+  expect(rows.every((row) => row.includes("Can't go with Serration"))).toBe(true);
 });
 
 it('says so when nothing matches', async () => {
   picker('arcane');
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'zzz');
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
+});
+
+it('puts a right-clicked mod in the first free slot, at the rank chosen', async () => {
+  const { onEquip } = picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
+  await userEvent.pointer({
+    keys: '[MouseRight]',
+    target: screen.getByRole('row', { name: /^Split Chamber/ }),
+  });
+  expect(onEquip).toHaveBeenCalledWith('split-chamber', 5);
 });

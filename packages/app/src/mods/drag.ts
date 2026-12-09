@@ -6,7 +6,14 @@ export const MOD_TYPE = 'application/x-abacus-mod';
 /** The rank it goes in at, where the picker chose one. */
 export const RANK_TYPE = 'application/x-abacus-rank';
 
-export type DroppedMod = { readonly id: string; readonly rank: number | undefined };
+/** The slot it was dragged from, where it came from the grid. */
+export const SLOT_TYPE = 'application/x-abacus-slot';
+
+export type DroppedMod = {
+  readonly id: string;
+  readonly rank: number | undefined;
+  readonly from?: string;
+};
 
 /** A drop target takes a mod and nothing else. */
 export const modDropOperation = (types: DragTypes) => (types.has(MOD_TYPE) ? 'copy' : 'cancel');
@@ -16,5 +23,8 @@ export const droppedMod = async (items: readonly DropItem[]): Promise<DroppedMod
   const item = items.find((dropped) => isTextDropItem(dropped) && dropped.types.has(MOD_TYPE));
   if (item === undefined || !isTextDropItem(item)) return undefined;
   const rank = item.types.has(RANK_TYPE) ? Number(await item.getText(RANK_TYPE)) : undefined;
-  return { id: await item.getText(MOD_TYPE), rank };
+  const id = await item.getText(MOD_TYPE);
+  return item.types.has(SLOT_TYPE)
+    ? { id, rank, from: await item.getText(SLOT_TYPE) }
+    : { id, rank };
 };
