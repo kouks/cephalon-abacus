@@ -1,0 +1,58 @@
+import type { Weapon } from '@abacus/data/schema/weapon';
+import type { AttackMetrics } from '@abacus/engine';
+
+import * as control from '@/ui/Control.css';
+import { Panel } from '@/ui/Panel/Panel';
+import { Select } from '@/ui/Select/Select';
+
+import type { StatRow } from '../weaponText';
+import * as styles from './WeaponCard.css';
+import { useWeaponCard } from './WeaponCard.hooks';
+
+export type WeaponCardProps = {
+  readonly weapon: Weapon;
+  /** The engine's numbers for each of its firing modes: `Result.byAttack`. */
+  readonly attacks: readonly AttackMetrics[];
+  readonly attackId: string;
+  readonly onAttackChange: (attackId: string) => void;
+};
+
+/** A stat the build changes reads base → modded; one it doesn't, its value alone. */
+const Value = ({ base, value, isChanged }: StatRow) =>
+  isChanged ? (
+    <>
+      {base}
+      <span aria-hidden="true"> → </span>
+      <span className={control.hidden}>, modded </span>
+      <strong className={styles.modded}>{value}</strong>
+    </>
+  ) : (
+    value
+  );
+
+/** A weapon, its firing mode, and each of that mode's stats, base and with the build. */
+export const WeaponCard = (props: WeaponCardProps) => {
+  const card = useWeaponCard(props);
+  return (
+    <Panel title={props.weapon.name} summary={card.kind}>
+      <div className={styles.body}>
+        <Select
+          label="Firing mode"
+          options={card.modes}
+          value={props.attackId}
+          onChange={props.onAttackChange}
+        />
+        <dl className={styles.stats}>
+          {card.rows.map((row) => (
+            <div key={row.label} className={styles.row}>
+              <dt className={styles.label}>{row.label}</dt>
+              <dd className={styles.value}>
+                <Value {...row} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Panel>
+  );
+};

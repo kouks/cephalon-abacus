@@ -5,8 +5,10 @@ import {
   formatDamage,
   formatFlat,
   formatMultiplier,
+  formatRate,
   formatSeconds,
   formatShare,
+  formatStat,
 } from './numbers';
 
 describe('numbers', () => {
@@ -56,5 +58,16 @@ describe('numbers', () => {
     [1, '100%'],
   ])('show a share of %d as %s', (share, text) => {
     expect(formatShare(share)).toBe(text);
+  });
+
+  it.each([
+    [50.4199, '50.4'],
+    [12, '12'],
+  ])('show a stat of %d as %s', (value, text) => {
+    expect(formatStat(value)).toBe(text);
+  });
+
+  it('shows a rate per second', () => {
+    expect(formatRate(8.3333)).toBe('8.33/s');
   });
 });

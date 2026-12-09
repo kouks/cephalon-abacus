@@ -27,7 +27,7 @@ export const useModGrid = (props: ModGridProps) => {
     ...entry,
     ...(problems[index] === undefined ? {} : { problem: problems[index] }),
     onPress: () => onPress(id),
-    onDrop: (modId: string) => onDrop(id, modId),
+    onDrop: (modId: string, rank: number | undefined) => onDrop(id, modId, rank),
     onRemove: () => onRemove(id),
   }));
   const { used, total } = capacityUsed(weapon, [...slots, exilus]);

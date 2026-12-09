@@ -1,0 +1,56 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { library, moduleOf, weaponOf } from '@/testing/library';
+
+import { ModPicker } from './ModPicker';
+
+const modules = [...library.modules.values()];
+
+const picker = (kind: 'mod' | 'arcane' = 'mod') => {
+  const onPick = vi.fn();
+  render(
+    <ModPicker
+      weapon={weaponOf('soma-prime')}
+      kind={kind}
+      modules={modules}
+      equipped={[moduleOf('serration')]}
+      onPick={onPick}
+    />,
+  );
+  return onPick;
+};
+
+it('finds a mod and picks it at the rank chosen, by keyboard alone', async () => {
+  const onPick = picker();
+  await userEvent.tab();
+  await userEvent.keyboard('heavy caliber');
+  await userEvent.tab();
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+  await userEvent.tab();
+  expect(document.activeElement?.textContent).toContain('Heavy Caliber');
+  await userEvent.keyboard('{Enter}');
+  expect(onPick).toHaveBeenCalledWith('heavy-caliber', 7);
+});
+
+it('picks a mod at its max where the rank chosen is above it', async () => {
+  const onPick = picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
+  await userEvent.click(screen.getByRole('row', { name: /^Split Chamber/ }));
+  expect(onPick).toHaveBeenCalledWith('split-chamber', 5);
+});
+
+it('lists only what fits the slot, and says what clashes with the build', async () => {
+  picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'serration');
+  const rows = screen.getAllByRole('row').map((row) => row.textContent);
+  expect(rows).toHaveLength(3);
+  expect(rows[2]).toContain('Serration is in another slot');
+});
+
+it('says so when nothing matches', async () => {
+  picker('arcane');
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'zzz');
+  expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
+});
