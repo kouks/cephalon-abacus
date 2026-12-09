@@ -1,0 +1,77 @@
+import { recipe } from '@vanilla-extract/recipes';
+
+import { theme } from '@/theme/Theme.css';
+
+import { focusRing, REDUCED_MOTION, TOUCH } from '../Control.css';
+
+const DISABLED = '&[aria-disabled="true"]';
+
+/** A button's look, which a link that acts as one takes too. */
+export const button = recipe({
+  base: [
+    focusRing,
+    {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.space[2],
+      boxSizing: 'border-box',
+      height: theme.control.md,
+      padding: `0 ${theme.space[4]}`,
+      border: '1px solid transparent',
+      borderRadius: theme.radius.md,
+      background: 'transparent',
+      color: theme.color.text.primary,
+      font: 'inherit',
+      fontWeight: theme.weight.medium,
+      textDecoration: 'none',
+      whiteSpace: 'nowrap',
+      cursor: 'pointer',
+      transition: `transform ${theme.motion.fast} ${theme.motion.ease}, background-color ${theme.motion.fast} ease`,
+      selectors: {
+        '&[data-pressed]': { transform: 'scale(0.97)' },
+        [DISABLED]: {
+          cursor: 'not-allowed',
+          borderColor: theme.color.line.strong,
+          background: 'transparent',
+          color: theme.color.text.muted,
+          transform: 'none',
+        },
+      },
+      '@media': {
+        [TOUCH]: { height: theme.control.lg },
+        [REDUCED_MOTION]: { transition: 'none', transform: 'none' },
+      },
+    },
+  ],
+  variants: {
+    variant: {
+      primary: {
+        background: theme.color.text.primary,
+        color: theme.color.text.inverse,
+        fontWeight: theme.weight.semibold,
+        selectors: { '&[data-hovered]': { background: theme.color.text.secondary } },
+      },
+      secondary: {
+        borderColor: theme.color.line.strong,
+        selectors: { '&[data-hovered]': { background: theme.color.surface.hover } },
+      },
+      ghost: {
+        color: theme.color.text.secondary,
+        selectors: {
+          '&[data-hovered]': {
+            background: theme.color.surface.hover,
+            color: theme.color.text.primary,
+          },
+        },
+      },
+    },
+    size: { md: {}, lg: { height: theme.control.lg } },
+    /** An icon alone is a square. */
+    isIconOnly: { true: { padding: 0, width: theme.control.md }, false: {} },
+  },
+  compoundVariants: [
+    { variants: { isIconOnly: true, size: 'lg' }, style: { width: theme.control.lg } },
+  ],
+  defaultVariants: { variant: 'secondary', size: 'md', isIconOnly: false },
+});

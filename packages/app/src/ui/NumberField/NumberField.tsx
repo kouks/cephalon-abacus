@@ -1,0 +1,49 @@
+import { Group, Input, Label, NumberField as AriaNumberField } from 'react-aria-components';
+
+import { type Unit, UNITS } from '@/format/units';
+
+import * as control from '../Control.css';
+import { type FieldProps, fieldStateOf } from '../field';
+import { FieldNotes } from '../FieldNotes/FieldNotes';
+import { defined } from '../props';
+import * as styles from './NumberField.css';
+
+export type NumberFieldProps = FieldProps & {
+  readonly value?: number;
+  readonly defaultValue?: number;
+  readonly onChange?: (value: number) => void;
+  readonly minValue?: number;
+  readonly maxValue?: number;
+  readonly step?: number;
+  /** A percentage is a fraction: 0.285 shows as 28.5%. */
+  readonly unit?: Unit;
+};
+
+/** A number in its unit: an enemy's level, a range in metres, a share in percent. */
+export const NumberField = (props: NumberFieldProps) => {
+  const { label, value, defaultValue, onChange, minValue, maxValue, step, unit = 'count' } = props;
+  const { format, suffix, spoken } = UNITS[unit];
+  return (
+    <AriaNumberField
+      className={control.field}
+      formatOptions={format}
+      {...fieldStateOf(props)}
+      {...defined({ value, defaultValue, onChange, minValue, maxValue, step })}
+    >
+      <Label className={control.label}>
+        {label}
+        {spoken !== undefined && ' '}
+        {spoken !== undefined && <span className={control.hidden}>({spoken})</span>}
+      </Label>
+      <Group className={`${control.box} ${styles.box}`}>
+        <Input className={`${control.input} ${styles.input}`} />
+        {suffix !== undefined && (
+          <span className={control.suffix} aria-hidden="true">
+            {suffix}
+          </span>
+        )}
+      </Group>
+      <FieldNotes {...props} />
+    </AriaNumberField>
+  );
+};

@@ -1,0 +1,39 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { SegmentedControl } from './SegmentedControl';
+
+const OPTIONS = [
+  { id: 'body', label: 'Body' },
+  { id: 'head', label: 'Head' },
+];
+
+it('moves between segments with the arrow keys and picks one with Space', async () => {
+  const handleChange = vi.fn();
+  render(
+    <SegmentedControl label="Hit zone" options={OPTIONS} value="body" onChange={handleChange} />,
+  );
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Body' }));
+  await userEvent.keyboard('{ArrowRight}');
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Head' }));
+  await userEvent.keyboard(' ');
+  expect(handleChange).toHaveBeenCalledWith('head');
+});
+
+it('names its reason when disabled', () => {
+  render(
+    <SegmentedControl
+      label="Hit zone"
+      options={OPTIONS}
+      value="body"
+      onChange={vi.fn()}
+      disabledReason="This enemy has no head"
+    />,
+  );
+  const group = screen.getByRole('radiogroup', { name: 'Hit zone' });
+  expect(group.getAttribute('aria-describedby')).toBe(
+    screen.getByText('This enemy has no head').id,
+  );
+});

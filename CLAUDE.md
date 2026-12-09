@@ -100,7 +100,7 @@ packages/
                     overrides/ the hand corrections
   app/              Vite + React; src/engine/ is the Worker and its bridge, src/format/ the
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
-                    src/Foundations/ the theme's stories, .storybook/ Storybook's config
+                    src/Foundations/ the theme's stories, src/ui/ the controls, .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
@@ -226,6 +226,7 @@ UI and UX design are the next phase. Until then the app is an unstyled debug pag
 - **Hooks orchestrate; they don't compute.** No React Compiler: don't add `useMemo`, `useCallback` or `memo` for performance; use them only for a stable identity, with a comment saying why.
 - **React Aria** for anything with behaviour; style its states with its data attributes (`[data-pressed]`, `[data-focus-visible]`, `[data-hovered]`, `[data-disabled]`). Never pass `isInvalid={false}`.
 - **Styling:** values only from the theme contract; raw colours (`#hex`, `rgb()`, `hsl()`) are banned outside the theme (lint).
+- **Accessibility (non-negotiable):** everything keyboard-operable with a visible focus ring; touch targets at least 44px on phones; colour never the only signal; a control can't be disabled without saying why; text contrast tested.
 
 ### The design system
 
@@ -236,8 +237,11 @@ The look is the "spin 1 - sharper" design canvas; the screens are the wireframes
 - **Fonts** are Saira and Saira Semi Condensed, self-hosted from Fontsource. `theme/fonts.ts` imports them: CSS imported inside a `.css.ts` file isn't bundled.
 - **Contrast is tested** (`theme/contrast.test.ts`): every text colour on every surface it sits on at 4.5, controls, focus, crit tiers and statuses at 3, and crit tiers next to each other apart by 1.15, so a new colour or surface is a new pair there.
 - **Stories:** every component has them, and the a11y addon fails a story with an axe violation. `Foundations` shows the theme itself.
+- **Controls** (`src/ui/`, ABA-176) wrap React Aria Components: Button (an icon alone names itself in `label`, which its tooltip shows), LinkButton, ToggleButton, SegmentedControl, TextField, SearchField, NumberField, Stepper, Select, ComboBox, Checkbox, Switch, RadioGroup, Slider, Tooltip and Kbd. A screen builds from them, never from React Aria directly.
+- **A disabled control says why:** none takes `isDisabled`, all take `disabledReason`. A button or toggle stays focusable (`aria-disabled`), ignores presses, and shows its reason as its tooltip, which a press opens too, as a phone has no hover; a field shows it as its description.
+- **Fields** take `FieldProps` (`ui/field.ts`): a label, a description, an `errorMessage` that marks them invalid, and the reason. Options of a Select or ComboBox are `Option`s (`ui/options.ts`), with a section and a badge. A number's unit is the format module's (`format/units.ts`): a percentage is a fraction, 0.285 shown as 28.5%. `defined()` (`ui/props.ts`) drops the props that have no value before they go to React Aria, as `exactOptionalPropertyTypes` wants.
+- **Touch:** under `(pointer: coarse)` (`TOUCH` in `ui/Control.css.ts`) every target is at least 44px, inside its border. Stories show each state that can be set (default, focus-visible by a play function that tabs to it, invalid, disabled); hover and press show by using them. Every control has a component test of its keyboard use.
 - The app takes the theme with its shell (ABA-187); until then the debug page stays unstyled.
-- **Accessibility (non-negotiable):** everything keyboard-operable with a visible focus ring; touch targets at least 44px on phones; colour never the only signal; a control can't be disabled without saying why; text contrast tested.
 
 ## Numbers and copy
 

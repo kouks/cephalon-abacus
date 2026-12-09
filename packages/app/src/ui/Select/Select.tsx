@@ -1,0 +1,37 @@
+import { Button, Label, Popover, Select as AriaSelect, SelectValue } from 'react-aria-components';
+
+import * as control from '../Control.css';
+import type { FieldProps } from '../field';
+import { FieldNotes } from '../FieldNotes/FieldNotes';
+import { Icon } from '../Icon/Icon';
+import { OptionList } from '../OptionList/OptionList';
+import * as list from '../OptionList/OptionList.css';
+import type { Option } from '../options';
+import * as styles from './Select.css';
+import { useSelect } from './Select.hooks';
+
+export type SelectProps = FieldProps & {
+  readonly options: readonly Option[];
+  readonly value?: string;
+  readonly defaultValue?: string;
+  readonly onChange?: (id: string) => void;
+  readonly placeholder?: string;
+};
+
+/** One of a list too long to show at once, picked from a popover: a firing mode, a faction. */
+export const Select = (props: SelectProps) => {
+  const { select } = useSelect(props);
+  return (
+    <AriaSelect className={`${control.field} ${styles.root}`} {...select}>
+      <Label className={control.label}>{props.label}</Label>
+      <Button className={`${control.focusRing} ${styles.trigger}`}>
+        <SelectValue className={styles.value} />
+        <Icon name="chevronDown" />
+      </Button>
+      <FieldNotes {...props} />
+      <Popover className={list.popover} offset={4}>
+        <OptionList options={props.options} />
+      </Popover>
+    </AriaSelect>
+  );
+};
