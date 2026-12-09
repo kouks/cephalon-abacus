@@ -1,5 +1,6 @@
 import { SwitchButton, SwitchField } from 'react-aria-components';
 
+import * as control from '../Control.css';
 import { type FieldProps, fieldStateOf } from '../field';
 import { FieldNotes } from '../FieldNotes/FieldNotes';
 import { defined } from '../props';
@@ -9,11 +10,13 @@ export type SwitchProps = Omit<FieldProps, 'errorMessage'> & {
   readonly isSelected?: boolean;
   readonly defaultSelected?: boolean;
   readonly onChange?: (isSelected: boolean) => void;
+  /** Gives the label to screen readers alone, where the text beside the switch says it. */
+  readonly isLabelHidden?: boolean;
 };
 
 /** A setting that takes effect at once: Aiming, Incarnon form. */
 export const Switch = (props: SwitchProps) => {
-  const { label, isSelected, defaultSelected, onChange } = props;
+  const { label, isSelected, defaultSelected, onChange, isLabelHidden } = props;
   return (
     <SwitchField
       className={styles.root}
@@ -24,7 +27,7 @@ export const Switch = (props: SwitchProps) => {
         <span className={styles.track}>
           <span className={styles.thumb} />
         </span>
-        {label}
+        {isLabelHidden === true ? <span className={control.hidden}>{label}</span> : label}
       </SwitchButton>
       <span className={styles.notes}>
         <FieldNotes {...props} />

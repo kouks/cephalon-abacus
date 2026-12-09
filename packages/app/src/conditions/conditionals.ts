@@ -1,0 +1,87 @@
+import type { Trigger } from '@abacus/data/schema/condition';
+import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditionals';
+import type { HitTrace } from '@abacus/engine';
+
+/** One of a build's conditionals, as the engine lists it in a hit's trace (BIBLE §13). */
+export type Switched = NonNullable<HitTrace['switches']>[number];
+
+type Named = Exclude<Trigger, `onStatus:${string}`>;
+
+const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
+  always: 'always',
+  onKill: 'on kill',
+  onHeadshot: 'on headshot',
+  onWeakPointHit: 'on weak point hit',
+  onWeakPointKill: 'on weak point kill',
+  onCrit: 'on crit',
+  onPlainHit: 'on a hit that neither crits nor procs',
+  onReload: 'on reload',
+  onShieldBreak: 'on shield break',
+  onDamaged: 'when damaged',
+  onMeleeKill: 'on melee kill',
+  onWallLatch: 'on wall latch',
+  onFinisherKill: 'on finisher kill',
+  whileAiming: 'while aiming',
+  incarnonFormActive: 'in Incarnon form',
+};
+
+const capitalized = (word: string) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
+
+/** A trigger in words: "on kill", "on Cold status". */
+export const triggerWords = (trigger: Trigger) =>
+  trigger.startsWith('onStatus:')
+    ? `on ${capitalized(trigger.slice('onStatus:'.length))} status`
+    : TRIGGER_WORDS[trigger as Named];
+
+/** Triggers a fight with one weapon at one enemy never meets: their stacks stay as set. */
+const NEVER_MET: ReadonlySet<Trigger> = new Set([
+  'onDamaged',
+  'onMeleeKill',
+  'onWallLatch',
+  'onFinisherKill',
+]);
+
+export const isNeverMet = (trigger: Trigger) => NEVER_MET.has(trigger);
+
+const stacksIn = (state: ConditionalState, most: number) => {
+  if (state === 'on') return most;
+  return state === 'off' ? 0 : Math.min(state.stacks, most);
+};
+
+/** The stacks a conditional starts with, as the engine sets them; aiming sets `whileAiming`. */
+export const startingStacks = (
+  { source, trigger, maxStacks }: Switched,
+  settings: Conditionals,
+  isAiming: boolean,
+) => {
+  if (trigger === 'whileAiming') return isAiming ? maxStacks : 0;
+  const override = settings.overrides.find(
+    (entry) => entry.sourceId === source.id && entry.trigger === trigger,
+  );
+  return stacksIn(override?.state ?? settings.all, maxStacks);
+};
+
+const stateOf = (stacks: number, most: number): ConditionalState => {
+  if (stacks >= most) return 'on';
+  return stacks <= 0 ? 'off' : { stacks };
+};
+
+/** The settings with one conditional starting at `stacks`: no override where `all` says as much. */
+export const withStacks = (
+  settings: Conditionals,
+  { source, trigger, maxStacks }: Switched,
+  stacks: number,
+): Conditionals => {
+  const others = settings.overrides.filter(
+    (entry) => entry.sourceId !== source.id || entry.trigger !== trigger,
+  );
+  const state = stateOf(stacks, maxStacks);
+  const isAsAll = state === settings.all;
+  return {
+    all: settings.all,
+    overrides: isAsAll ? others : [...others, { sourceId: source.id, trigger, state }],
+  };
+};
+
+/** Every conditional starting on or off, the ones set by hand cleared. */
+export const withAll = (all: Conditionals['all']): Conditionals => ({ all, overrides: [] });

@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+
+import type { Switched } from './conditionals';
+import { startingStacks, triggerWords, withAll, withStacks } from './conditionals';
+
+const hell: Switched = {
+  source: { id: 'galvanized-hell', name: 'Galvanized Hell' },
+  trigger: 'onKill',
+  stacks: 0,
+  maxStacks: 4,
+};
+
+describe('triggerWords', () => {
+  it('says a trigger as the wireframes do', () => {
+    expect(triggerWords('onKill')).toBe('on kill');
+    expect(triggerWords('whileAiming')).toBe('while aiming');
+  });
+
+  it('names a status by its type', () => {
+    expect(triggerWords('onStatus:cold')).toBe('on Cold status');
+  });
+});
+
+describe('startingStacks', () => {
+  it('starts at the most when all are on, and at none when off', () => {
+    expect(startingStacks(hell, withAll('on'), false)).toBe(4);
+    expect(startingStacks(hell, withAll('off'), false)).toBe(0);
+  });
+
+  it('takes an override over all, at most the most', () => {
+    const settings = withStacks(withAll('on'), hell, 2);
+    expect(startingStacks(hell, settings, false)).toBe(2);
+  });
+
+  it('lets aiming alone set whileAiming', () => {
+    const scope = { ...hell, trigger: 'whileAiming' as const, maxStacks: 1 };
+    expect(startingStacks(scope, withAll('off'), true)).toBe(1);
+    expect(startingStacks(scope, withAll('on'), false)).toBe(0);
+  });
+});
+
+describe('withStacks', () => {
+  it('writes no override where all says as much', () => {
+    expect(withStacks(withAll('on'), hell, 4)).toEqual(withAll('on'));
+    expect(withStacks(withAll('on'), hell, 0).overrides).toEqual([
+      { sourceId: 'galvanized-hell', trigger: 'onKill', state: 'off' },
+    ]);
+  });
+
+  it("replaces the conditional's own override, and drops it back to all", () => {
+    const two = withStacks(withAll('off'), hell, 2);
+    expect(two.overrides).toEqual([
+      { sourceId: 'galvanized-hell', trigger: 'onKill', state: { stacks: 2 } },
+    ]);
+    expect(withStacks(two, hell, 0)).toEqual(withAll('off'));
+  });
+});
