@@ -43,12 +43,12 @@ it('picks a mod at its max where the rank chosen is above it', async () => {
   expect(onPick).toHaveBeenCalledWith('split-chamber', 5);
 });
 
-it('lists only what fits the slot, and says what clashes with the build', async () => {
+it('leaves out what the build has on, and says what that excludes', async () => {
   picker();
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'serration');
   const rows = screen.getAllByRole('row').map((row) => row.textContent);
-  expect(rows).toHaveLength(3);
-  expect(rows[2]).toContain('Serration is in another slot');
+  expect(rows).toHaveLength(2);
+  expect(rows.every((row) => row.includes("Can't go with Serration"))).toBe(true);
 });
 
 it('says so when nothing matches', async () => {

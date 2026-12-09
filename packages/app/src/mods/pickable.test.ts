@@ -33,12 +33,11 @@ it('lists only exilus mods for the exilus slot, and only arcanes for the arcane 
   expect(pick({ kind: 'arcane' }).every(({ mod }) => mod.kind === 'arcane')).toBe(true);
 });
 
-it('says which are on already, and which those exclude', () => {
-  const clashes = pick({ search: 'serration', equipped: ['serration'] }).map(({ clash }) => clash);
-  expect(clashes).toEqual([
-    "Can't go with Serration",
-    "Can't go with Serration",
-    'Serration is in another slot',
+it('leaves out what is on already, and says what that excludes', () => {
+  const found = pick({ search: 'serration', equipped: ['serration'] });
+  expect(found.map(({ mod, clash }) => [mod.id, clash])).toEqual([
+    ['amalgam-serration', "Can't go with Serration"],
+    ['flawed-serration', "Can't go with Serration"],
   ]);
 });
 

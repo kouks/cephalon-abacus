@@ -28,7 +28,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Soma Prime's mods: Serration and Point Strike are on, so they and what they exclude say so. */
+/** Soma Prime's mods: Serration and Point Strike are on, so they are left out, and what they exclude has a badge. */
 export const Mods: Story = {};
 
 export const Exilus: Story = { args: { kind: 'exilus' } };

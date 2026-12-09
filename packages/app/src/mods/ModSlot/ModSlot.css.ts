@@ -60,7 +60,7 @@ export const corner = style({
   fontSize: theme.size.lg,
 });
 
-/** A warning on the card's top left corner, over its edge. */
+/** A warning on a mod card's top left corner, over its edge: a slot's problem, a picker's clash. */
 export const badge = style({
   position: 'absolute',
   top: `calc(-1 * ${theme.space[2]})`,
