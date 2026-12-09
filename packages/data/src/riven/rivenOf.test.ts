@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+
+import type { RivenInput } from './rivenOf';
+import type { RivenStatId } from './rivenStats';
+import { rivenOf } from './rivenOf';
+
+const input = (stats: RivenInput['stats'], change: Partial<RivenInput> = {}): RivenInput => ({
+  id: 'user:my-riven',
+  name: 'My riven',
+  gameVersion: '44.1.4.1',
+  slot: 'primary',
+  stats,
+  ...change,
+});
+
+const made = (stats: RivenInput['stats'], change: Partial<RivenInput> = {}) => {
+  const result = rivenOf(input(stats, change));
+  if (!result.ok) throw new Error(result.problems.join('\n'));
+  return result;
+};
+
+const problemsOf = (stats: RivenInput['stats'], change: Partial<RivenInput> = {}) => {
+  const result = rivenOf(input(stats, change));
+  return result.ok ? [] : result.problems;
+};
+
+describe('rivenOf', () => {
+  it("makes T-90's Felarx riven from the stats the game shows", () => {
+    const { module, leftOut } = made([
+      { stat: 'multishot', shown: 136.7 },
+      { stat: 'weakPointDamage', shown: 276 },
+      { stat: 'toxin', shown: 110.1 },
+      { stat: 'critChance', shown: -88.7 },
+    ]);
+    expect(module).toMatchObject({
+      id: 'user:my-riven',
+      kind: 'riven',
+      compat: { slots: ['primary'] },
+    });
+    expect(module.effects).toEqual([
+      { bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 1.367 },
+      { bucket: 'weakPoint.damage', op: 'ADD', value: 2.76 },
+      { bucket: 'damage.element.toxin', op: 'STACKING_MULTIPLY', value: 1.101 },
+      { bucket: 'crit.chance', op: 'STACKING_MULTIPLY', value: -0.887 },
+    ]);
+    expect(leftOut).toEqual([]);
+  });
+
+  it('reads faction damage as the multiplier it shows', () => {
+    const { module } = made([
+      { stat: 'grineer', shown: 1.46 },
+      { stat: 'corpus', shown: 0.55 },
+    ]);
+    expect(module.effects.map(({ bucket, value }) => [bucket, value])).toEqual([
+      ['damage.faction.grineer', 0.46],
+      ['damage.faction.corpus', -0.45],
+    ]);
+  });
+
+  it('adds metres, seconds and counts as they are', () => {
+    const { module } = made([
+      { stat: 'range', shown: 2.4 },
+      { stat: 'comboDuration', shown: 8.2 },
+    ]);
+    expect(module.effects).toEqual([
+      { bucket: 'range', op: 'ADD', value: 2.4 },
+      { bucket: 'combo.duration', op: 'ADD', value: 8.2 },
+    ]);
+  });
+
+  it('gives heavy attacks their crit chance twice', () => {
+    const { module } = made([{ stat: 'critChanceHeavy', shown: 150 }], { slot: 'melee' });
+    expect(module.effects).toEqual([
+      { bucket: 'crit.chance', op: 'STACKING_MULTIPLY', value: 1.5 },
+      {
+        bucket: 'crit.chance',
+        op: 'STACKING_MULTIPLY',
+        value: 1.5,
+        filter: { attackTags: ['heavy'] },
+      },
+    ]);
+  });
+
+  it('says what it leaves out, and makes no effect of it', () => {
+    const { module, leftOut } = made([
+      { stat: 'damage', shown: 100 },
+      { stat: 'slideCritChance', shown: 120 },
+    ]);
+    expect(module.effects.map(({ bucket }) => bucket)).toEqual(['damage.base']);
+    expect(leftOut).toEqual(['slideCritChance: a slide attack, which no attack tag names']);
+  });
+
+  it('takes a spliced trait besides four stats', () => {
+    const four = (['damage', 'multishot', 'critChance', 'critDamage'] as const).map((stat) => ({
+      stat,
+      shown: 100,
+    }));
+    expect(made([...four, { stat: 'viral', shown: 90 }]).module.effects).toHaveLength(5);
+  });
+
+  const all = (stats: readonly RivenStatId[]) => stats.map((stat) => ({ stat, shown: 90 }));
+
+  it.each([
+    {
+      what: 'a plain id',
+      stats: [],
+      change: { id: 'my-riven' },
+      problem: 'A riven is a user\'s item: its id starts "user:"',
+    },
+    {
+      what: 'five stats',
+      stats: all(['damage', 'multishot', 'critChance', 'critDamage', 'toxin']),
+      change: {},
+      problem: 'A riven has at most 4 stats',
+    },
+    {
+      what: 'two spliced traits',
+      stats: all(['viral', 'statusDamage']),
+      change: {},
+      problem: 'A riven has at most one spliced trait',
+    },
+    {
+      what: 'a stat twice',
+      stats: all(['damage', 'damage']),
+      change: {},
+      problem: 'A riven has each stat once',
+    },
+  ])('refuses $what', ({ stats, change, problem }) => {
+    expect(problemsOf(stats, change)).toEqual([problem]);
+  });
+});

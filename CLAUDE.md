@@ -75,6 +75,7 @@ packages/
   data/
     src/schema/     zod schemas, one file per type, and the types inferred from them
     src/load/       the loader: validates library files, collects every error
+    src/riven/      a riven from the stats the game shows (rivenOf)
     src/testing/    made-up items for tests
     src/assert.ts   the shared assert module
     library/        damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json,
@@ -159,7 +160,7 @@ data  →  importers
 
 - Every file uses the envelope `{ schemaVersion, gameVersion, source, items[] }`, and every item carries `source` (a URL) and `gameVersion`. `data:validate` fails without them.
 - `id` is a stable lower-kebab slug; store DE's `uniqueName` beside it when known. Never change an id: fixtures and saved builds point at it.
-- **A user's items** (`load/userItems.ts`, ABA-169): a user's weapons, modules and enemies are library items whose id is `user:` and a slug, so none collides with the library's. They load beside it from files under `user/`, in the library's folders (`user/mods/rivens.json`); an item there must have a `user:` id, and only it may (`load/origins.ts`). `cloneAsUser` copies a library item to change, and `userFilesOf` exports a library's user items as library files, which `loadLibrary` takes back as they were. The engine evaluates them as it does the library's. Keeping them in the browser is the app's.
+- **A user's items** (`load/userItems.ts`, ABA-169): a user's weapons, modules and enemies are library items whose id is `user:` and a slug, so none collides with the library's. They load beside it from files under `user/`, in the library's folders (`user/mods/rivens.json`); an item there must have a `user:` id, and only it may (`load/origins.ts`). `cloneAsUser` copies a library item to change, and `userFilesOf` exports a library's user items as library files, which `loadLibrary` takes back as they were. The engine evaluates them as it does the library's. Keeping them in the browser is the app's. `rivenOf` (`riven/`, ABA-170) makes a riven from its stats as the game shows them (136.7 for +136.7%, 1.46 for x1.46 faction damage, 2.7 for 2.7 m), each from the wiki's Riven Mods page by `RIVEN_STATS`: up to 4 and one spliced trait, each once, no disposition. Critical Chance (x2 for Heavy Attacks) is a second `crit.chance` on `heavy` attacks; a stat no bucket models (slide crit chance, finisher, heavy and slam damage, recoil, zoom, parry angle, reloading while holstered) is no effect, and `leftOut` says so.
 - Percentages are fractions. Per-rank values follow the linear rule or an explicit array of shares of the max-rank value.
 - **Schemas refuse unknown keys** and fill in no defaults, so a misspelt field is an error and the data says what it means. Checks inside one item live in its schema, so items players write get them too; checks across items live in the loader.
 - **The loader reads no files:** it takes their text and returns a library or every error, so it runs in the browser, in tests and in `data:validate` alike.
