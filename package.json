@@ -23,6 +23,7 @@
     "dev": "pnpm --filter @abacus/app dev",
     "build": "tsc -b && pnpm --filter @abacus/app build",
     "app:deploy": "pnpm build && wrangler deploy",
+    "app:preview": "pnpm build && wrangler versions upload --preview-alias",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
