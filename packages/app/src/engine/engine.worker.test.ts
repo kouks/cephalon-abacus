@@ -44,6 +44,12 @@ describe('the engine in a Web Worker', () => {
     expect(modsOf('braton')).not.toContain('sinister-reach');
   });
 
+  it('sends the library itself, its maps whole', async () => {
+    const library = await engine.library();
+    expect(library.weapons.get('felarx')?.name).toBe('Felarx');
+    expect(library.enemies.get('lancer')?.name).toBe('Lancer');
+  });
+
   it('lists the real library’s enemies, each of which a Braton hurts on the body but some', async () => {
     const { targets } = await engine.catalog();
     expect(targets.map(({ id }) => id)).toContain('techrot-obsolyte');

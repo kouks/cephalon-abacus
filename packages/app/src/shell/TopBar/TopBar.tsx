@@ -19,7 +19,7 @@ export const TopBar = (props: TopBarProps) => {
   const { version } = useTopBar(props);
   return (
     <header className={styles.bar}>
-      <span className={styles.name}>Cephalon Abacus</span>
+      <h1 className={styles.name}>Cephalon Abacus</h1>
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>

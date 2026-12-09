@@ -1,3 +1,4 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Result, SimulationResult } from '@abacus/engine';
 
 export type Named = { readonly id: string; readonly name: string };
@@ -26,10 +27,13 @@ export type FightReply =
 
 export type Request =
   | { readonly kind: 'catalog'; readonly id: number }
+  | { readonly kind: 'library'; readonly id: number }
   | { readonly kind: 'evaluate' | 'simulate'; readonly id: number; readonly scenario: unknown };
 
 export type Response =
   | { readonly kind: 'catalog'; readonly id: number; readonly catalog: Catalog }
+  /** The library itself, which a structured clone carries, Maps and all. */
+  | { readonly kind: 'library'; readonly id: number; readonly library: Library }
   | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply }
   | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
   /** How many of a fight's Monte Carlo runs are done, before its reply. */

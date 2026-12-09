@@ -1,0 +1,74 @@
+import type { Library } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { SimulationResult } from '@abacus/engine';
+
+import type { Problem as ReplyProblem, Reply } from '@/engine/protocol';
+import { ResultsBar } from '@/results/ResultsBar/ResultsBar';
+import { RunControls } from '@/results/RunControls/RunControls';
+import { TargetSummary } from '@/results/TargetSummary/TargetSummary';
+import { EmptyState } from '@/ui/EmptyState/EmptyState';
+import { Loading } from '@/ui/Loading/Loading';
+import { defined } from '@/ui/props';
+
+import * as styles from './RunSection.css';
+
+export type RunSectionProps = {
+  readonly library: Library;
+  readonly scenario: Scenario;
+  /** The engine's answer to the scenario; absent while it works. */
+  readonly reply?: Reply;
+  readonly fight?: SimulationResult;
+  readonly done?: number;
+  readonly onChange: (scenario: Scenario) => void;
+  readonly onRerun: () => void;
+  readonly onChangeTarget: () => void;
+  readonly onShowWarnings: () => void;
+  readonly onShowLeftOut: () => void;
+};
+
+/** Why there are no results: what the Worker refused, or what the engine threw. */
+const Problem = ({ problem }: { readonly problem: ReplyProblem }) =>
+  problem.status === 'invalid' ? (
+    <EmptyState title="The engine can’t read this build">
+      <ul className={styles.problems}>
+        {problem.problems.map((each) => (
+          <li key={each}>{each}</li>
+        ))}
+      </ul>
+    </EmptyState>
+  ) : (
+    <EmptyState title="The engine failed">{problem.message}</EmptyState>
+  );
+
+/** The target and how the fight runs side by side, and the build's results across under them. */
+export const RunSection = ({ reply, ...props }: RunSectionProps) => (
+  <section aria-label="Target and run" className={styles.section}>
+    <div className={styles.part}>
+      <TargetSummary
+        scenario={props.scenario}
+        library={props.library}
+        onChange={props.onChangeTarget}
+      />
+    </div>
+    <div className={styles.part}>
+      <RunControls
+        scenario={props.scenario}
+        onChange={props.onChange}
+        onRerun={props.onRerun}
+        {...defined({ done: props.done })}
+      />
+    </div>
+    <div className={styles.results}>
+      {reply === undefined && <Loading label="Working out the damage" lines={2} />}
+      {reply?.status === 'evaluated' && (
+        <ResultsBar
+          result={reply.result}
+          onShowWarnings={props.onShowWarnings}
+          onShowLeftOut={props.onShowLeftOut}
+          {...defined({ fight: props.fight })}
+        />
+      )}
+      {reply !== undefined && reply.status !== 'evaluated' && <Problem problem={reply} />}
+    </div>
+  </section>
+);

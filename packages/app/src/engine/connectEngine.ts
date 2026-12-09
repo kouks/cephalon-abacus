@@ -1,3 +1,4 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Progress } from '@abacus/engine';
 
 import { latestOnly } from './latestOnly';
@@ -6,6 +7,8 @@ import type { Catalog, FightReply, Port, Reply, Request, Response } from './prot
 /** The engine, as the rest of the app sees it. */
 export type Engine = {
   readonly catalog: () => Promise<Catalog>;
+  /** The library the Worker loaded, for the names and items a screen shows. */
+  readonly library: () => Promise<Library>;
   /** Undefined if a newer scenario came along first. */
   readonly evaluate: (scenario: unknown) => Promise<Reply | undefined>;
   /** A fight over time, telling `onProgress` how its runs go. Undefined if a newer one came along. */
@@ -22,6 +25,7 @@ type Pending = {
 
 type Body =
   | { readonly kind: 'catalog' }
+  | { readonly kind: 'library' }
   | { readonly kind: 'evaluate' | 'simulate'; readonly scenario: unknown };
 
 /** Sends requests and matches each response to its own. */
@@ -51,6 +55,14 @@ const makeSend = (port: Port<Response, Request>) => {
 };
 
 const unexpected = ({ kind }: Response) => new Error(`Unexpected response: ${kind}`);
+
+type Send = ReturnType<typeof makeSend>;
+
+const libraryFrom = (send: Send) => async () => {
+  const response = await send({ kind: 'library' });
+  if (response.kind !== 'library') throw unexpected(response);
+  return response.library;
+};
 
 export const connectEngine = (port: Port<Response, Request>): Engine => {
   const send = makeSend(port);
@@ -85,6 +97,7 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
 
   return {
     catalog,
+    library: libraryFrom(send),
     evaluate: latestOnly(evaluate),
     simulate: (scenario, onProgress) => latestFight({ scenario, onProgress }),
   };

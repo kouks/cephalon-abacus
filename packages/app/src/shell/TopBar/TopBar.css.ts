@@ -13,6 +13,8 @@ export const bar = style({
 });
 
 export const name = style({
+  margin: 0,
+  fontSize: theme.size.base,
   color: theme.color.text.primary,
   fontWeight: theme.weight.bold,
   letterSpacing: theme.tracking.caps,
