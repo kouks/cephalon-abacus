@@ -27,11 +27,11 @@ it('turns Monte Carlo on by keyboard', async () => {
   expect(handleChange.mock.lastCall?.[0].mode).toBe('montecarlo');
 });
 
-it('says why runs and seed are off in expected value', () => {
+it('leaves out runs and seed in expected value, and says why', () => {
   renderControls(lancerFight);
-  const runs = screen.getByRole<HTMLInputElement>('textbox', { name: 'Runs' });
-  expect(runs.disabled).toBe(true);
-  expect(screen.getAllByText(/Expected value runs the fight once/).length).toBeGreaterThan(0);
+  expect(screen.queryByRole('textbox', { name: 'Runs' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Run again' })).toBeNull();
+  expect(screen.getByText('Expected value runs the fight once, the same each time.')).toBeTruthy();
 });
 
 it('sets the runs, and shows how many are done', async () => {

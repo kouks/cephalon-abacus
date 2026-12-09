@@ -17,17 +17,26 @@ export type RunControlsProps = {
   readonly done?: number;
 };
 
-/** How the fight runs: expected value or Monte Carlo, its runs and seed, and how far it has got. */
+/**
+ * How the fight runs: expected value, or Monte Carlo with its runs and seed, Run again, and how far
+ * it has got.
+ */
 export const RunControls = (props: RunControlsProps) => {
-  const { strategy, runs, seed, rerun, progress } = useRunControls(props);
+  const { strategy, monteCarlo, note, progress } = useRunControls(props);
   return (
     <div className={styles.controls}>
       <SegmentedControl {...strategy} />
-      <NumberField {...runs} />
-      <NumberField {...seed} />
-      <Button variant="secondary" onPress={props.onRerun} {...rerun}>
-        Run again
-      </Button>
+      {monteCarlo === undefined ? (
+        <span className={styles.note}>{note}</span>
+      ) : (
+        <>
+          <NumberField {...monteCarlo.runs} />
+          <NumberField {...monteCarlo.seed} />
+          <Button variant="secondary" onPress={props.onRerun}>
+            Run again
+          </Button>
+        </>
+      )}
       {progress !== undefined && (
         <div className={styles.progress}>
           <Progress {...progress} />

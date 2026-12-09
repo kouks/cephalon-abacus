@@ -32,7 +32,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Expected value: runs, seed and Run again say why they are off. */
+/** Expected value: one run, so no runs, seed or Run again, and a line saying why. */
 export const Expected: Story = {};
 
 /** Monte Carlo, 120 of 200 runs done. */

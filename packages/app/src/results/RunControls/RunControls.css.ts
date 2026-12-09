@@ -10,3 +10,10 @@ export const controls = style({
 });
 
 export const progress = style({ flex: '1 1 12rem' });
+
+/** Expected value's line, beside the strategy rather than at the foot of the row. */
+export const note = style({
+  alignSelf: 'center',
+  color: theme.color.text.muted,
+  fontSize: theme.size.md,
+});
