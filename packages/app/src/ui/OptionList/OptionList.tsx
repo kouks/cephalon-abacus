@@ -1,4 +1,11 @@
-import { Header, type Key, ListBox, ListBoxItem, ListBoxSection } from 'react-aria-components';
+import {
+  Header,
+  type Key,
+  ListBox,
+  ListBoxItem,
+  ListBoxSection,
+  type Selection,
+} from 'react-aria-components';
 
 import { Icon } from '../Icon/Icon';
 import { type Option, sectionsOf } from '../options';
@@ -11,7 +18,23 @@ export type OptionListProps = {
   readonly label?: string;
   /** An option pressed, where it stands alone: a picker that adds what is picked. */
   readonly onAction?: (id: string) => void;
+  /** The one chosen, where it stands alone as a choice: the faction a target is of. */
+  readonly selected?: string;
+  readonly onSelect?: (id: string) => void;
 };
+
+/** Single selection where it is a choice, none where it is a picker or a popover's. */
+const selectionOf = ({ selected, onSelect }: OptionListProps) =>
+  onSelect === undefined
+    ? {}
+    : {
+        selectionMode: 'single' as const,
+        disallowEmptySelection: true,
+        selectedKeys: selected === undefined ? [] : [selected],
+        onSelectionChange: (keys: Selection) => {
+          if (keys !== 'all') for (const key of keys) onSelect(String(key));
+        },
+      };
 
 const Item = ({ option }: { readonly option: Option }) => (
   <ListBoxItem id={option.id} textValue={option.label} className={styles.item}>
@@ -25,26 +48,33 @@ const Item = ({ option }: { readonly option: Option }) => (
   </ListBoxItem>
 );
 
-/** The options of a Select or ComboBox, or a list of its own, under their sections, with badges. */
-export const OptionList = ({ options, label, onAction }: OptionListProps) => (
-  <ListBox
-    className={styles.list}
-    {...defined({
-      'aria-label': label,
-      onAction: onAction === undefined ? undefined : (key: Key) => onAction(String(key)),
-    })}
-  >
-    {sectionsOf(options).map(({ name, options: listed }) =>
-      name === undefined ? (
-        listed.map((option) => <Item key={option.id} option={option} />)
-      ) : (
-        <ListBoxSection key={name} id={name}>
-          <Header className={styles.header}>{name}</Header>
-          {listed.map((option) => (
-            <Item key={option.id} option={option} />
-          ))}
-        </ListBoxSection>
-      ),
-    )}
-  </ListBox>
-);
+/**
+ * The options of a Select or ComboBox, or a list of its own, under their sections, with badges:
+ * one that adds what is pressed, or one that keeps a choice.
+ */
+export const OptionList = (props: OptionListProps) => {
+  const { options, label, onAction } = props;
+  return (
+    <ListBox
+      className={styles.list}
+      {...defined({
+        'aria-label': label,
+        onAction: onAction === undefined ? undefined : (key: Key) => onAction(String(key)),
+      })}
+      {...selectionOf(props)}
+    >
+      {sectionsOf(options).map(({ name, options: listed }) =>
+        name === undefined ? (
+          listed.map((option) => <Item key={option.id} option={option} />)
+        ) : (
+          <ListBoxSection key={name} id={name}>
+            <Header className={styles.header}>{name}</Header>
+            {listed.map((option) => (
+              <Item key={option.id} option={option} />
+            ))}
+          </ListBoxSection>
+        ),
+      )}
+    </ListBox>
+  );
+};

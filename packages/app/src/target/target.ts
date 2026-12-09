@@ -1,0 +1,54 @@
+import type { Library } from '@abacus/data/load/library';
+import type { Enemy } from '@abacus/data/schema/enemy';
+
+import type { Option } from '@/ui/options';
+
+/** What a target can be: the dialog's first column. */
+export const TARGET_KINDS = [
+  { id: 'clem', name: 'Clem', description: 'One dummy that rarely dies. Pure DPS.' },
+  { id: 'enemy', name: 'One enemy', description: 'Any enemy from the game, at any level.' },
+  {
+    id: 'group',
+    name: 'Battle group',
+    description: 'Several enemies at once.',
+    disabledReason: 'Coming later: fights against several enemies at once',
+  },
+  { id: 'custom', name: 'Custom enemy', description: 'Your own stats, saved for reuse.' },
+] as const;
+
+export type TargetKind = (typeof TARGET_KINDS)[number]['id'];
+
+/** Every faction with an enemy, in the library's order, with how many enemies it has. */
+export const factionOptions = ({ factions, enemies }: Library): readonly Option[] => {
+  const counts = new Map<string, number>();
+  for (const { faction } of enemies.values()) counts.set(faction, (counts.get(faction) ?? 0) + 1);
+  return [...factions.values()].flatMap(({ id, name }) => {
+    const count = counts.get(id);
+    return count === undefined ? [] : [{ id, label: name, badge: String(count) }];
+  });
+};
+
+const badgeOf = ({ flags = [] }: Enemy) => {
+  if (flags.includes('boss')) return 'Boss';
+  return flags.includes('eximus') ? 'Eximus' : undefined;
+};
+
+/** A faction's enemies, by name, an Eximus or a boss with its badge. */
+export const enemyOptions = ({ enemies }: Library, factionId: string): readonly Option[] =>
+  [...enemies.values()]
+    .filter(({ faction }) => faction === factionId)
+    .map((enemy) => {
+      const badge = badgeOf(enemy);
+      return { id: enemy.id, label: enemy.name, ...(badge !== undefined && { badge }) };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+/** What the dialog's columns have picked so far. */
+export type TargetPicks = {
+  readonly kind?: TargetKind;
+  readonly faction?: string;
+  readonly enemy?: string;
+};
+
+export const isTargetKind = (id: string): id is TargetKind =>
+  TARGET_KINDS.some((kind) => kind.id === id);
