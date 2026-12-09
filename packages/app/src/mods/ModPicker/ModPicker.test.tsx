@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -65,4 +65,14 @@ it('puts a right-clicked mod in the first free slot, at the rank chosen', async 
     target: screen.getByRole('row', { name: /^Split Chamber/ }),
   });
   expect(onEquip).toHaveBeenCalledWith('split-chamber', 5);
+});
+
+it('gives every mod a drag handle, so the keyboard and screen readers can drag it too', () => {
+  const warn = vi.spyOn(console, 'warn');
+  picker();
+  const rows = screen.getAllByRole('row');
+  const handles = rows.filter((row) => within(row).queryByRole('button', { name: /drag/i }));
+  expect(handles).toHaveLength(rows.length);
+  expect(warn.mock.calls.flat().join('\n')).not.toContain('slot="drag"');
+  warn.mockRestore();
 });

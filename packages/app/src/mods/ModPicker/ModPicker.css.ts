@@ -47,6 +47,30 @@ export const item = style([
   },
 ]);
 
+/**
+ * The drag handle, at the card's foot: out of sight until it has focus, since a pointer drags the
+ * whole card and the keyboard reaches it by Tab from its card.
+ */
+export const drag = style([
+  focusRing,
+  {
+    position: 'absolute',
+    insetInlineEnd: theme.space[1],
+    bottom: theme.space[1],
+    display: 'grid',
+    placeItems: 'center',
+    minWidth: '24px',
+    minHeight: '24px',
+    padding: 0,
+    border: 0,
+    borderRadius: theme.radius.sm,
+    background: theme.color.surface.raised,
+    color: theme.color.text.primary,
+    opacity: 0,
+    selectors: { '&[data-focus-visible]': { opacity: 1 } },
+  },
+]);
+
 /** Why it clashes, over the card's foot: on hover and focus, and always for screen readers. */
 export const clash = style({
   position: 'absolute',
