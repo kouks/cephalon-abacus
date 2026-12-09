@@ -1,0 +1,53 @@
+import type { Conditionals } from '@abacus/data/schema/conditionals';
+
+import type { Switched } from '../conditionals';
+import { isNeverMet, startingStacks, triggerWords, withAll, withStacks } from '../conditionals';
+import type { ConditionalListProps } from './ConditionalList';
+
+const AIMING = 'Set by Aiming, under Combat';
+const NEVER_MET = 'kept all fight';
+
+const notesOf = ({ trigger }: Switched) => {
+  if (trigger === 'whileAiming') return { setBy: AIMING };
+  return isNeverMet(trigger) ? { note: NEVER_MET } : {};
+};
+
+/** A module's rows together, where it first comes: the engine lists what effects require last. */
+const bySource = (switches: readonly Switched[]) => {
+  const firstOf = (id: string) => switches.findIndex(({ source }) => source.id === id);
+  return [...switches].sort((a, b) => firstOf(a.source.id) - firstOf(b.source.id));
+};
+
+/** Why a button that sets them all does nothing: they already start that way. */
+const isAll = (all: Conditionals['all'], { all: now, overrides }: Conditionals) =>
+  now === all && overrides.length === 0;
+
+const allButton = (all: Conditionals['all'], props: ConditionalListProps) =>
+  isAll(all, props.conditionals)
+    ? { disabledReason: `They all start ${all} already` }
+    : {
+        onPress: () => {
+          props.onChange(withAll(all));
+        },
+      };
+
+/** A row for each conditional, at the stacks it starts with, and buttons that set them all. */
+export const useConditionalList = (props: ConditionalListProps) => {
+  const { conditionals, isAiming, onChange } = props;
+  const switches = bySource(props.switches);
+  return {
+    rows: switches.map((switched) => ({
+      key: `${switched.source.id} ${switched.trigger}`,
+      name: switched.source.name,
+      trigger: triggerWords(switched.trigger),
+      stacks: startingStacks(switched, conditionals, isAiming),
+      maxStacks: switched.maxStacks,
+      onChange: (stacks: number) => {
+        onChange(withStacks(conditionals, switched, stacks));
+      },
+      ...notesOf(switched),
+    })),
+    allOn: allButton('on', props),
+    allOff: allButton('off', props),
+  };
+};

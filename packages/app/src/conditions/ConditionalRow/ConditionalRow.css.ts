@@ -1,0 +1,31 @@
+import { style } from '@vanilla-extract/css';
+
+import { theme } from '@/theme/Theme.css';
+import { TOUCH } from '@/ui/Control.css';
+
+export const row = style({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) auto',
+  alignItems: 'center',
+  gap: `${theme.space[1]} ${theme.space[3]}`,
+  paddingBlock: theme.space[2],
+  borderTop: `1px solid ${theme.color.line.subtle}`,
+});
+
+export const title = style({ display: 'flex', flexWrap: 'wrap', gap: `0 ${theme.space[2]}` });
+
+export const name = style({ color: theme.color.text.primary, fontWeight: theme.weight.semibold });
+
+export const trigger = style({ color: theme.color.text.secondary });
+
+/** As tall as a stepper, whatever it holds, so every row is. */
+export const control = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'flex-end',
+  minHeight: theme.control.md,
+  textAlign: 'right',
+  '@media': { [TOUCH]: { minHeight: `calc(${theme.control.lg} + 2px)` } },
+});
+
+export const note = style({ color: theme.color.text.muted, fontSize: theme.size.sm });

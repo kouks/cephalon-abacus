@@ -14,11 +14,13 @@ export type StepperProps = FieldProps & {
   /** The most stacks, shown after the count: 3/4. */
   readonly maxValue: number;
   readonly minValue?: number;
+  /** Gives the label to screen readers alone, where the text beside the field says it. */
+  readonly isLabelHidden?: boolean;
 };
 
 /** A count of stacks, between − and +; the arrow keys step it too. */
 export const Stepper = (props: StepperProps) => {
-  const { label, value, defaultValue, onChange, maxValue, minValue = 0 } = props;
+  const { label, value, defaultValue, onChange, maxValue, minValue = 0, isLabelHidden } = props;
   return (
     <NumberField
       className={control.field}
@@ -28,7 +30,7 @@ export const Stepper = (props: StepperProps) => {
       {...fieldStateOf(props)}
       {...defined({ value, defaultValue, onChange })}
     >
-      <Label className={control.label}>{label}</Label>
+      <Label className={isLabelHidden === true ? control.hidden : control.label}>{label}</Label>
       <Group className={`${control.box} ${styles.box}`}>
         <Button slot="decrement" className={styles.step}>
           <Icon name="minus" />

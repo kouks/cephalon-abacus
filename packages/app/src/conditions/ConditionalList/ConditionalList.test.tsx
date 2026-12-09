@@ -1,0 +1,59 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { switchesOf } from '@/testing/switches';
+
+import { ConditionalList } from './ConditionalList';
+
+const soma = switchesOf({
+  weaponId: 'soma-prime',
+  moduleIds: ['galvanized-chamber', 'primary-merciless'],
+});
+
+const renderList = (switches = soma, isAiming = false) => {
+  const handleChange = vi.fn();
+  render(
+    <ConditionalList
+      switches={switches}
+      conditionals={{ all: 'on', overrides: [] }}
+      isAiming={isAiming}
+      onChange={handleChange}
+    />,
+  );
+  return handleChange;
+};
+
+it('lists each conditional with the stacks it starts with', () => {
+  renderList();
+  const chamber = screen.getByRole<HTMLInputElement>('textbox', {
+    name: /Galvanized Chamber, on kill/,
+  });
+  expect(chamber.value).toBe('5');
+  expect(screen.getAllByText('on kill')).toHaveLength(2);
+});
+
+it('sets a conditional starting stacks by keyboard', async () => {
+  const handleChange = renderList();
+  await userEvent.click(screen.getByRole('textbox', { name: /Galvanized Chamber, on kill/ }));
+  await userEvent.keyboard('{ArrowDown}');
+  expect(handleChange).toHaveBeenLastCalledWith({
+    all: 'on',
+    overrides: [{ sourceId: 'galvanized-chamber', trigger: 'onKill', state: { stacks: 4 } }],
+  });
+});
+
+it('turns them all off, and says why turning them on does nothing', async () => {
+  const handleChange = renderList();
+  await userEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
+  expect(handleChange).toHaveBeenCalledWith({ all: 'off', overrides: [] });
+  expect(screen.getByRole('button', { name: 'Turn all on' }).getAttribute('aria-disabled')).toBe(
+    'true',
+  );
+});
+
+it('leaves whileAiming to the Aiming setting', () => {
+  renderList(switchesOf({ weaponId: 'vectis-prime', moduleIds: ['galvanized-scope'] }), true);
+  expect(screen.getByText('Set by Aiming, under Combat')).toBeTruthy();
+  expect(screen.queryByRole('switch', { name: /while aiming/ })).toBeNull();
+});
