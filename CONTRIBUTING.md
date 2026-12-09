@@ -30,4 +30,4 @@ A confirmed reading becomes a fixture. The fixture keeps your report word for wo
 
 ## Code
 
-`CLAUDE.md` describes the architecture and the conventions. Before you open a pull request, run `pnpm lint && pnpm typecheck && pnpm test`.
+`CLAUDE.md` describes the architecture and the conventions, and each package's own `CLAUDE.md` its own. Before you open a pull request, run `pnpm lint && pnpm typecheck && pnpm test`.
