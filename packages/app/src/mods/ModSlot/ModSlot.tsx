@@ -32,17 +32,11 @@ export type ModSlotProps = {
   readonly onNudge?: (by: number) => void;
 };
 
-const EMPTY: Readonly<Record<SlotKind, string>> = {
-  mod: 'Add mod',
-  exilus: 'Add exilus mod',
-  arcane: 'Add arcane',
-};
-
 const Empty = ({
-  kind,
+  text,
   polarity,
 }: {
-  readonly kind: SlotKind;
+  readonly text: string;
   readonly polarity: Polarity | undefined;
 }) => (
   <span className={styles.empty}>
@@ -52,7 +46,7 @@ const Empty = ({
       </span>
     )}
     <Icon name="plus" />
-    {EMPTY[kind]}
+    {text}
   </span>
 );
 
@@ -67,7 +61,7 @@ export const ModSlot = (props: ModSlotProps) => {
   const button = (
     <AriaButton {...slot.button}>
       {equipped === undefined ? (
-        <Empty kind={props.kind} polarity={polarity} />
+        <Empty text={slot.emptyText} polarity={polarity} />
       ) : (
         <ModCard {...equipped} {...slot.card} />
       )}

@@ -32,6 +32,9 @@ export const list = style({
   margin: 0,
   // Room for the badges over the cards' corners.
   padding: theme.space[3],
+  // About three rows of cards, then it scrolls, the search and rank staying in view.
+  maxHeight: '40rem',
+  overflowY: 'auto',
 });
 
 export const item = style([

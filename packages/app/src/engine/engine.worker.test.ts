@@ -50,6 +50,15 @@ describe('the engine in a Web Worker', () => {
     expect(library.enemies.get('lancer')?.name).toBe('Lancer');
   });
 
+  it('gives the burst DPS without each module, as the build without it evaluates', async () => {
+    const full = await evaluated(braton);
+    const bare = await evaluated({ ...braton, build: { ...braton.build, modules: [] } });
+    const reply = await engine.gains(braton);
+    expect(reply).toEqual({ status: 'gained', bursts: [bare.burstDps] });
+    expect(bare.burstDps).toBeLessThan(full.burstDps);
+    expect(await engine.gains({})).toMatchObject({ status: 'invalid' });
+  });
+
   it('lists the real library’s enemies, each of which a Braton hurts on the body but some', async () => {
     const { targets } = await engine.catalog();
     expect(targets.map(({ id }) => id)).toContain('techrot-obsolyte');

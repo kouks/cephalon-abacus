@@ -1,0 +1,58 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+
+import { must } from '@abacus/data/assert';
+
+import { evaluateNow } from '@/engine/evaluateNow';
+import { gainsOf as burstsWithout } from '@/engine/handleRequest';
+import { library } from '@/testing/library';
+
+import { answersTo } from '../answers';
+import { type Build, DEFAULT_BUILDS, withSlots } from '../builds';
+import { WeaponSection } from './WeaponSection';
+
+const felarx = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
+  0: { moduleId: 'primed-point-blank', rank: 10 },
+  1: { moduleId: 'primed-ravage', rank: 10 },
+  2: { moduleId: 'critical-deceleration', rank: 5 },
+  3: { moduleId: 'galvanized-hell', rank: 10 },
+  arcane: { moduleId: 'primary-merciless', rank: 5 },
+});
+
+/** The section as the screen gives it: the engine's stats and gains, on the main thread. */
+const Live = ({ start }: { readonly start: Build }) => {
+  const [build, setBuild] = useState(start);
+  const scenario = { ...DEFAULT_BUILDS.shared, mode: 'expected' as const, build: build.build };
+  const result = evaluateNow(scenario, library);
+  const { gains } = answersTo(scenario, {
+    evaluated: { scenario, reply: { status: 'evaluated', result } },
+    gained: { scenario, reply: burstsWithout(scenario, library) },
+    fought: undefined,
+    progress: undefined,
+  });
+  return (
+    <WeaponSection
+      library={library}
+      build={build}
+      attacks={result.byAttack}
+      gains={gains}
+      onChange={setBuild}
+    />
+  );
+};
+
+const meta = {
+  title: 'Shell/WeaponSection',
+  component: Live,
+  args: { start: felarx },
+} satisfies Meta<typeof Live>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Felarx with four mods and an arcane, each with what it adds to burst DPS. */
+export const Modded: Story = {};
+
+/** A bare Felarx: every slot empty, the picker filling the first. */
+export const Bare: Story = { args: { start: must(DEFAULT_BUILDS.builds[0], 'A default build') } };

@@ -5,7 +5,7 @@ import type { Progress } from '@abacus/engine';
 import { evaluate, simulate } from '@abacus/engine';
 
 import { catalogOf } from './catalog';
-import type { FightReply, Problem, Reply, Request, Response } from './protocol';
+import type { FightReply, GainsReply, Problem, Reply, Request, Response } from './protocol';
 
 /** The answer to a scenario: what `run` makes of it once it is checked, or the problem. */
 const answer = <Answer>(
@@ -26,6 +26,24 @@ const answer = <Answer>(
   }
 };
 
+/** The scenario without its module at `index`. */
+const without = (scenario: Scenario, index: number): Scenario => ({
+  ...scenario,
+  build: {
+    ...scenario.build,
+    modules: scenario.build.modules.filter((_module, at) => at !== index),
+  },
+});
+
+/** Burst DPS without each of the build's modules: what each adds is the build's over this. */
+export const gainsOf = (scenario: unknown, library: Library): GainsReply =>
+  answer(scenario, (checked) => ({
+    status: 'gained',
+    bursts: checked.build.modules.map(
+      (_module, index) => evaluate(without(checked, index), library).burstDps,
+    ),
+  }));
+
 /** A request's response. A fight tells `onProgress` how its Monte Carlo runs go first. */
 export const handleRequest = (
   request: Request,
@@ -35,6 +53,7 @@ export const handleRequest = (
   const { kind, id } = request;
   if (kind === 'catalog') return { kind, id, catalog: catalogOf(library) };
   if (kind === 'library') return { kind, id, library };
+  if (kind === 'gains') return { kind, id, reply: gainsOf(request.scenario, library) };
   if (kind === 'evaluate') {
     const reply: Reply = answer(request.scenario, (checked) => ({
       status: 'evaluated',

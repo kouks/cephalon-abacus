@@ -20,7 +20,7 @@ test('the build screen shows the default build’s results, and runs again on a 
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cephalon Abacus');
-  await expect(page.getByText('Burst DPS')).toBeVisible();
+  await expect(page.getByText('Burst DPS', { exact: true })).toBeVisible();
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   const seed = page.getByRole('textbox', { name: 'Seed' });
@@ -29,6 +29,20 @@ test('the build screen shows the default build’s results, and runs again on a 
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await page.getByRole('radio', { name: 'Expected value' }).click();
   await expect(page.getByText('Expected value runs the fight once')).toBeVisible();
+});
+
+test('a mod is equipped by keyboard alone, and the build runs again with it', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox', { name: 'Search mods' });
+  await search.focus();
+  await page.keyboard.type('primed point blank');
+  // Past the rank, into the list, where Enter picks the first.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  const slot = page.getByRole('button', { name: 'Slot 1: Primed Point Blank, rank 10' });
+  await expect(slot).toBeVisible();
+  await expect(slot).toContainText(/Burst DPS\+\d/);
 });
 
 test('axe finds nothing on the build screen', async ({ page }) => {

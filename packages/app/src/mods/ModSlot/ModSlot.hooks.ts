@@ -5,6 +5,7 @@ import { useDrop } from 'react-aria-components/useDrop';
 
 import { droppedMod, MOD_TYPE, modDropOperation, RANK_TYPE, SLOT_TYPE } from '../drag';
 import { drainIn, fitOf } from '../drain';
+import type { SlotKind } from '../problems';
 import type { ModSlotProps } from './ModSlot';
 import * as styles from './ModSlot.css';
 
@@ -18,9 +19,16 @@ const NUDGES: Readonly<Record<string, number>> = {
 
 type KeyboardEvent = Parameters<NonNullable<ButtonProps['onKeyDown']>>[0];
 
-const nameOf = ({ label, equipped }: ModSlotProps) =>
+/** What an empty slot says, which its name starts with, as it must hold the text it shows. */
+const EMPTY: Readonly<Record<SlotKind, string>> = {
+  mod: 'Add mod',
+  exilus: 'Add exilus mod',
+  arcane: 'Add arcane',
+};
+
+const nameOf = ({ label, kind, equipped }: ModSlotProps) =>
   equipped === undefined
-    ? `${label}, empty`
+    ? `${EMPTY[kind]}, ${label}, empty`
     : `${label}: ${equipped.mod.name}, rank ${String(equipped.rank)}`;
 
 /** Its keys: Delete removes its mod, Alt and an arrow moves it. */
@@ -105,6 +113,7 @@ export const useModSlot = (props: ModSlotProps) => {
   return {
     ref,
     problemId,
+    emptyText: EMPTY[props.kind],
     zone: {
       // The one takes drops, the other starts drags: their handlers don't overlap.
       ...dropProps,

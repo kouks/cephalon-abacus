@@ -1,0 +1,84 @@
+import { useState } from 'react';
+
+import type { Library } from '@abacus/data/load/library';
+import { must } from '@abacus/data/assert';
+
+import { emptied, freeSlotFor, inSlot, moved, put, SLOT_IDS } from '@/mods/layout';
+import type { SlotId } from '@/mods/slots';
+
+import { withSlots, withWeapon } from '../builds';
+import { kindOf, slotLabel, slotStateOf } from '../modSlots';
+import type { WeaponSectionProps } from './WeaponSection';
+
+const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
+
+/** The slot the picker fills: the one last pressed, or the first empty mod slot. */
+const useTarget = (props: WeaponSectionProps) => {
+  const [pressed, setPressed] = useState<SlotId>();
+  const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
+  return { target: pressed ?? empty ?? 0, setPressed };
+};
+
+const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: SlotId) => {
+  const { slots } = build;
+  const change = (next: typeof slots) => {
+    onChange(withSlots(build, next));
+  };
+  const rankOf = (modId: string, rank: number | undefined) =>
+    rank ?? library.modules.get(modId)?.rank?.max ?? 0;
+  return {
+    handleDrop: (slot: SlotId, modId: string, rank: number | undefined) => {
+      change(put(slots, slot, { moduleId: modId, rank: rankOf(modId, rank) }));
+    },
+    handleRemove: (slot: SlotId) => {
+      change(emptied(slots, slot));
+    },
+    handleMove: (from: SlotId, to: SlotId) => {
+      change(moved(slots, from, to));
+    },
+    handlePick: (modId: string, rank: number) => {
+      change(put(slots, target, { moduleId: modId, rank }));
+    },
+    handleEquip: (modId: string, rank: number) => {
+      const mod = library.modules.get(modId);
+      const slot = mod === undefined ? undefined : freeSlotFor(slots, mod);
+      if (slot !== undefined) change(put(slots, slot, { moduleId: modId, rank }));
+    },
+  };
+};
+
+const modulesIn = (library: Library) => [...library.modules.values()];
+
+/** The weapon and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
+export const useWeaponSection = (props: WeaponSectionProps) => {
+  const { build, library, gains, attacks } = props;
+  const weapon = must(
+    library.weapons.get(build.build.weaponId),
+    'The build’s weapon is in the library',
+  );
+  const { target, setPressed } = useTarget(props);
+  const options = { weapon, layout: build.slots, library, gains };
+  const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
+  return {
+    weapon,
+    weapons: [...library.weapons.values()],
+    attacks,
+    attackId: build.build.attackId ?? attacks?.[0]?.attackId ?? '',
+    slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
+    exilus: slotStateOf('exilus', options),
+    arcane: slotStateOf('arcane', options),
+    modules: modulesIn(library),
+    equipped,
+    kind: kindOf(target),
+    target: `Pick for ${slotLabel(target)}`,
+    handlePress: setPressed,
+    handleWeapon: (weaponId: string) => {
+      const next = library.weapons.get(weaponId);
+      if (next !== undefined) props.onChange(withWeapon(build, next, library));
+    },
+    handleAttack: (attackId: string) => {
+      props.onChange({ ...build, build: { ...build.build, attackId } });
+    },
+    ...handlersOf(props, target),
+  };
+};

@@ -25,10 +25,18 @@ export type Reply = { readonly status: 'evaluated'; readonly result: Result } | 
 export type FightReply =
   { readonly status: 'simulated'; readonly result: SimulationResult } | Problem;
 
+/** Burst DPS of the build without each of its modules, in the order the build lists them. */
+export type GainsReply =
+  { readonly status: 'gained'; readonly bursts: readonly number[] } | Problem;
+
 export type Request =
   | { readonly kind: 'catalog'; readonly id: number }
   | { readonly kind: 'library'; readonly id: number }
-  | { readonly kind: 'evaluate' | 'simulate'; readonly id: number; readonly scenario: unknown };
+  | {
+      readonly kind: 'evaluate' | 'simulate' | 'gains';
+      readonly id: number;
+      readonly scenario: unknown;
+    };
 
 export type Response =
   | { readonly kind: 'catalog'; readonly id: number; readonly catalog: Catalog }
@@ -36,6 +44,7 @@ export type Response =
   | { readonly kind: 'library'; readonly id: number; readonly library: Library }
   | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply }
   | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
+  | { readonly kind: 'gains'; readonly id: number; readonly reply: GainsReply }
   /** How many of a fight's Monte Carlo runs are done, before its reply. */
   | {
       readonly kind: 'progress';
