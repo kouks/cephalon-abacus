@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+import { library } from '@/testing/library';
+import { lancerFight, resultsOf } from '@/testing/results';
+
+import { RunSection } from './RunSection';
+
+const drawn = { ...lancerFight, mode: 'montecarlo', runs: 50 } as const;
+const { result, fight } = resultsOf(drawn);
+
+const meta = {
+  title: 'Shell/RunSection',
+  component: RunSection,
+  args: {
+    library,
+    scenario: drawn,
+    onChange: fn(),
+    onRerun: fn(),
+    onChangeTarget: fn(),
+    onShowWarnings: fn(),
+    onShowLeftOut: fn(),
+  },
+} satisfies Meta<typeof RunSection>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Soma Prime at a level 60 Lancer over 50 Monte Carlo runs, all done. */
+export const Fought: Story = {
+  args: { reply: { status: 'evaluated', result }, fight, done: 50 },
+};
+
+/** The damage worked out, the runs on their way. */
+export const Running: Story = { args: { reply: { status: 'evaluated', result }, done: 20 } };
+
+/** Before the engine answers. */
+export const Working: Story = {};
+
+/** A scenario the Worker refused, with why. */
+export const Invalid: Story = {
+  args: { reply: { status: 'invalid', problems: ['build.weaponId: Expected an id'] } },
+};
+
+/** The engine threw. */
+export const Failed: Story = {
+  args: { reply: { status: 'failed', message: 'No weapon "brat0n"' } },
+};

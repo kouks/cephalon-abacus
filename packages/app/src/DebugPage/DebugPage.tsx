@@ -6,6 +6,7 @@ import { FightPanel } from '@/FightPanel/FightPanel';
 import { ResultView } from '@/ResultView/ResultView';
 import { TargetPicker } from '@/TargetPicker/TargetPicker';
 
+import * as styles from './DebugPage.css';
 import { useDebugPage } from './DebugPage.hooks';
 
 export type DebugPageProps = { readonly engine: Engine };
@@ -13,7 +14,7 @@ export type DebugPageProps = { readonly engine: Engine };
 export const DebugPage = ({ engine }: DebugPageProps) => {
   const page = useDebugPage(engine);
   return (
-    <>
+    <div className={styles.page}>
       <BuildPicker
         weapons={page.weapons}
         weaponId={page.weaponId}
@@ -35,6 +36,6 @@ export const DebugPage = ({ engine }: DebugPageProps) => {
       </TextField>
       <ResultView outcome={page.outcome} />
       <FightPanel engine={engine} text={page.text} />
-    </>
+    </div>
   );
 };

@@ -1,0 +1,66 @@
+import type { Scenario } from '@abacus/data/schema/scenario';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import type { Engine } from '@/engine/connectEngine';
+import { engineNow } from '@/testing/engine';
+
+import { BuildScreen } from './BuildScreen';
+
+/** The main-thread engine, with what it was sent; its fights left unanswered unless `isFought`. */
+const renderScreen = (isFought = false) => {
+  const engine: Engine = {
+    ...engineNow,
+    evaluate: vi.fn(engineNow.evaluate),
+    simulate: vi.fn(isFought ? engineNow.simulate : () => Promise.resolve(undefined)),
+  };
+  render(<BuildScreen engine={engine} />);
+  const sent = (method: 'evaluate' | 'simulate') =>
+    vi.mocked(engine[method]).mock.calls.map(([scenario]) => scenario as Scenario);
+  return { sent };
+};
+
+it('shows the default build’s results against the default target, and how far the runs got', async () => {
+  renderScreen(true);
+  expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
+  expect(await screen.findByText('Burst DPS')).toBeTruthy();
+  expect(screen.getByText('Neutral dummy · level 1')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
+  expect(screen.getByText('Update 44 · 44.1.4.1')).toBeTruthy();
+  const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
+  expect(progress.getAttribute('aria-valuenow')).toBe('200');
+});
+
+it('runs the build again when the strategy or seed changes, or Run again is pressed', async () => {
+  const { sent } = renderScreen();
+  const seed = await screen.findByRole('textbox', { name: 'Seed' });
+  await userEvent.clear(seed);
+  await userEvent.type(seed, '7{Enter}');
+  expect(sent('simulate').at(-1)?.seed).toBe(7);
+  const fights = sent('simulate').length;
+  await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
+  expect(sent('simulate')).toHaveLength(fights + 1);
+  await userEvent.click(screen.getByRole('radio', { name: 'Expected value' }));
+  expect(sent('evaluate').at(-1)?.mode).toBe('expected');
+  expect(sent('simulate').at(-1)?.mode).toBe('expected');
+});
+
+it('adds a build, which shares the target and run settings, and offers Compare', async () => {
+  const { sent } = renderScreen();
+  await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }));
+  expect(screen.getByRole('button', { name: 'B · Felarx' }).getAttribute('aria-current')).toBe(
+    'page',
+  );
+  expect(sent('evaluate').at(-1)?.mode).toBe('expected');
+  await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
+  expect(screen.getByText('Builds side by side come with the comparison.')).toBeTruthy();
+});
+
+it('lists what the numbers leave out as sentences', async () => {
+  renderScreen();
+  await userEvent.click(await screen.findByRole('button', { name: /left out$/ }));
+  const dialog = await screen.findByRole('dialog', { name: 'Left out of the numbers' });
+  expect(dialog.textContent).toContain('Left out of the numbers');
+});

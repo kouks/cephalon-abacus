@@ -34,6 +34,7 @@ export const handleRequest = (
 ): Response => {
   const { kind, id } = request;
   if (kind === 'catalog') return { kind, id, catalog: catalogOf(library) };
+  if (kind === 'library') return { kind, id, library };
   if (kind === 'evaluate') {
     const reply: Reply = answer(request.scenario, (checked) => ({
       status: 'evaluated',
