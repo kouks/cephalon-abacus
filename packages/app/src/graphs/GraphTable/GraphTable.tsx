@@ -8,12 +8,14 @@ export type GraphTableProps = {
   readonly columns: readonly string[];
   /** Each row's cells, formatted already. */
   readonly rows: readonly (readonly string[])[];
+  /** Folded under a graph, its text alternative; open where it is the content. */
+  readonly isFolded?: boolean;
 };
 
-/** A graph's numbers as a table, kept folded under it: its text alternative. */
-export const GraphTable = ({ caption, columns, rows }: GraphTableProps) => (
-  <Disclosure title={`${caption} as a table`}>
-    <div className={styles.scroll}>
+/** A graph's numbers as a table, kept folded under it: its text alternative. Or a small table, open. */
+export const GraphTable = ({ caption, columns, rows, isFolded = true }: GraphTableProps) => {
+  const table = (
+    <div className={isFolded ? styles.scroll : undefined}>
       <table className={styles.table}>
         <caption className={styles.caption}>{caption}</caption>
         <thead>
@@ -38,5 +40,6 @@ export const GraphTable = ({ caption, columns, rows }: GraphTableProps) => (
         </tbody>
       </table>
     </div>
-  </Disclosure>
-);
+  );
+  return isFolded ? <Disclosure title={`${caption} as a table`}>{table}</Disclosure> : table;
+};

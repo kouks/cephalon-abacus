@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** A long fight's table scrolls inside its own box. */
+/** A long fight's table, folded under its graph, scrolls inside its own box; an open one doesn't. */
 export const scroll = style({ maxHeight: '320px', overflow: 'auto' });
 
 export const table = style({

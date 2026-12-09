@@ -1,6 +1,7 @@
-import type { Contribution, Factor } from '@abacus/engine';
+import type { Factor } from '@abacus/engine';
 
-import { formatBonus, formatDamage, formatFlat, formatMultiplier } from '@/format/numbers';
+import { describeEffect, formatFactor } from '@/breakdown/factors';
+import { formatBonus } from '@/format/numbers';
 
 /** One factor of one hit, as text. */
 export type TraceRow = {
@@ -12,17 +13,6 @@ export type TraceRow = {
   readonly value: string;
   readonly effects: string;
 };
-
-const describeEffect = ({ source, op, value, conditional }: Contribution) => {
-  const bonus = op === 'ADD' || op === 'OVERRIDE' ? formatFlat(value) : formatBonus(value);
-  const stacks =
-    conditional === undefined ? '' : ` (${conditional.stacks} of ${conditional.maxStacks} stacks)`;
-  return `${source.name} ${bonus}${stacks}`;
-};
-
-/** The modded base is damage, and every other factor a multiplier. */
-const formatFactor = ({ name, value }: Factor) =>
-  name === 'base' ? formatDamage(value) : formatMultiplier(value);
 
 const rowsOf = (hit: string, factors: readonly Factor[]): readonly TraceRow[] =>
   factors.map((factor) => {
