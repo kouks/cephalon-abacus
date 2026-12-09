@@ -15,6 +15,12 @@ export const withBuild = (scenario: Scenario, patch: Patch<Build>): Scenario => 
   build: withoutUndefined<Build>({ ...scenario.build, ...patch }),
 });
 
+/** The scenario with its enemy's fields changed; one set to `undefined` goes. */
+export const withEnemy = (scenario: Scenario, patch: Patch<Scenario['enemy']>): Scenario => ({
+  ...scenario,
+  enemy: withoutUndefined<Scenario['enemy']>({ ...scenario.enemy, ...patch }),
+});
+
 /** The scenario with its own fields changed; one set to `undefined` goes. */
 export const withScenario = (scenario: Scenario, patch: Patch<Scenario>): Scenario =>
   withoutUndefined<Scenario>({ ...scenario, ...patch });
