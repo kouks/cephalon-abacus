@@ -30,6 +30,7 @@
     "test": "vitest run --project '!golden'",
     "test:coverage": "vitest run --project '!golden' --coverage",
     "test:golden": "vitest run --project golden",
+    "test:e2e": "playwright test",
     "data:validate": "node tools/run.ts tools/data/validateLibrary.ts",
     "data:wiki": "node tools/run.ts packages/importers/src/wiki/fetchModules.ts",
     "data:weapons": "node tools/run.ts packages/importers/src/wiki/writeWeapons.ts",
@@ -44,7 +45,9 @@
   "devDependencies": {
     "@abacus/data": "workspace:*",
     "@abacus/engine": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/web-worker": "^5.1.2",

@@ -37,7 +37,7 @@ pnpm typecheck            # tsc -b across the workspace, tools last
 pnpm test                 # Vitest: unit and property tests in every package, plus tools
 pnpm test:coverage        # …with coverage; fails if packages/engine drops below 90% (what CI runs)
 pnpm test:golden          # the in-game fixtures in tests/golden, through the public engine API
-pnpm test:e2e             # Playwright against the built app (once the app has screens)
+pnpm test:e2e             # Playwright and axe against the built app, desktop and phone (`pnpm exec playwright install chromium` once)
 pnpm data:validate        # load the whole library; fails on any error or a missing source or gameVersion
 pnpm data:wiki            # save the wiki's weapon, mod, arcane and enemy data modules as raw Lua in packages/importers/wiki, and its Enemy Body Parts page
 pnpm data:weapons --game-version <v>   # write library/weapons/ from that Lua and the overrides
@@ -66,7 +66,7 @@ Before you call any change done, run `pnpm lint && pnpm typecheck && pnpm test`.
 | Styling    | vanilla-extract                                                             | `css`, `recipes`, `dynamic`                                                   |
 | Workshop   | Storybook 10                                                                | Once the design system exists.                                                |
 | Lint       | ESLint 10 flat config, typescript-eslint, import-x, check-file, react-hooks |                                                                               |
-| Tests      | Vitest 5, fast-check, Playwright 1                                          | Unit, property, golden fixtures; e2e once the app has screens.                |
+| Tests      | Vitest 5, fast-check, Testing Library, Playwright 1, axe                    | Unit, property, golden fixtures, components in jsdom, e2e (`tests/e2e`).      |
 | Hosting    | Cloudflare Workers, static assets                                           | The app is static: no server, single-page-app fallback. DNS is on Cloudflare. |
 
 ## Directory map
@@ -98,6 +98,7 @@ packages/
   app/              Vite + React; src/engine/ is the Worker and its bridge, src/format/ the
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme
 tests/golden/       in-game fixtures, one file per test, and their runner
+tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
 eslint/             ESLint config modules, composed by eslint.config.ts
 docs/data-updates.md   refreshing the library for a new game version
@@ -269,7 +270,8 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 - **Property tests** (fast-check): the Monte Carlo mean converges to the expected value; damage is never negative; a module with only positive effects never lowers expected damage, except documented traps (Acuity locks multishot; an element can re-pair the others).
 - **Golden fixtures** run through the public API on every pull request (see In-game tests). A mismatch prints the hit's factors, and what each would have to be to explain the reported number on its own. What a fixture covers needs no test elsewhere.
 - **A test must be able to fail.** Change the constant it checks and watch it go red before trusting it.
-- **Playwright** with axe, once the app has screens.
+- **Component tests** (`Foo.test.tsx`): the app's Vitest project runs in jsdom, through the app's Vite config (React, vanilla-extract), with Testing Library and user-event (`packages/app/vitest.setup.ts` cleans up after each). Query by role and name, as a user finds things, and act through `userEvent`.
+- **Playwright** (`tests/e2e/*.spec.ts`) builds the app and runs against `vite preview`, on a desktop and a phone (Pixel 7). Every screen gets an axe scan for WCAG 2.2 AA, which must find nothing.
 
 ## Linear, branches and pull requests
 
@@ -291,8 +293,8 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 
 ## CI (GitHub Actions)
 
-- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, and `pnpm bench`, which can't fail it) and, once the app has screens, `e2e`. A failed e2e run uploads the Playwright report.
-- `deploy`, in the same workflow, after `checks` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
+- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
+- `deploy`, in the same workflow, after `checks` and `e2e` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
 - `.github/workflows/pull-request-title.yml` checks the title and its ticket ID against the branch.
 - `.github/workflows/audit.yml`: `pnpm deps:audit` on pull requests, pushes to `main` and weekly. Fails on high or critical.
 - **Dependabot** (`.github/dependabot.yml`): npm, weekly, minor and patch only, grouped into one pull request, and only for releases a week old. Majors are done by hand (TypeScript stays `~6.0`).
