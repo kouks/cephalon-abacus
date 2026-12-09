@@ -1,0 +1,35 @@
+import type { Scenario } from '@abacus/data/schema/scenario';
+
+import { evaluateNow, simulateNow } from '@/engine/evaluateNow';
+
+import { library } from './library';
+import { scenarioOf } from './scenario';
+
+/** Felarx in its Incarnon form at a level 70 Heavy Gunner: it swaps to its form, earns Galvanized stacks, and kills. */
+export const felarxFight: Scenario = {
+  ...scenarioOf({
+    weaponId: 'felarx',
+    incarnonForm: true,
+    modules: [
+      { moduleId: 'primed-point-blank' },
+      { moduleId: 'galvanized-hell' },
+      { moduleId: 'galvanized-savvy' },
+    ],
+    conditionals: { all: 'off', overrides: [] },
+  }),
+  enemy: { id: 'heavy-gunner', level: 70, steelPath: false, modifiers: [] },
+  aim: { head: 0.6, body: 0.4, missBy: 0 },
+  duration: 30,
+  killRate: 0.5,
+  mode: 'montecarlo',
+  runs: 1,
+};
+
+/** The engine's result and fight for a scenario, the fight's first run as the sample. */
+export const fightOf = (scenario: Scenario) => ({
+  result: evaluateNow(scenario, library),
+  fight: simulateNow(scenario, library),
+});
+
+/** The Felarx fight, worked out once for every story that draws it. */
+export const felarx = fightOf(felarxFight);
