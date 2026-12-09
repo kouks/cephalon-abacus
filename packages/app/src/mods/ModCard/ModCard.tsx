@@ -1,0 +1,93 @@
+import type { Module } from '@abacus/data/schema/module';
+
+import * as control from '@/ui/Control.css';
+
+import type { Fit } from '../drain';
+import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
+import * as styles from './ModCard.css';
+import { useModCard } from './ModCard.hooks';
+
+export type ModCardProps = {
+  readonly mod: Module;
+  /** Absent: its max rank. */
+  readonly rank?: number;
+  /** What it drains in its slot. Absent: at its rank, in no slot. */
+  readonly drain?: number;
+  /** How its slot's polarity met its own. */
+  readonly fit?: Fit;
+  /** Its set's pieces, and how many are equipped. */
+  readonly set?: { readonly equipped: number; readonly pieces: number };
+  /** What it adds to burst DPS, formatted: "+12.4%". */
+  readonly gain?: string;
+};
+
+type Card = ReturnType<typeof useModCard>;
+
+const Drain = ({ card, mod }: { readonly card: Card; readonly mod: Module }) => (
+  <span className={styles.drains[card.fit]}>
+    <span className={control.hidden}>Drain </span>
+    {card.drain}
+    <span className={control.hidden}>{card.drainNote}</span>
+    {mod.polarity !== undefined && <PolarityIcon polarity={mod.polarity} />}
+  </span>
+);
+
+const MARK = {
+  dot: { on: styles.dotOn, off: styles.dot },
+  pip: { on: styles.pipOn, off: styles.pip },
+};
+
+const Marks = ({
+  marks,
+  label,
+  size,
+}: {
+  readonly marks: readonly boolean[];
+  readonly label: string;
+  readonly size: 'dot' | 'pip';
+}) => (
+  <span className={size === 'dot' ? styles.marks : styles.pips} role="img" aria-label={label}>
+    {marks.map((isOn, index) => (
+      <span key={index} className={isOn ? MARK[size].on : MARK[size].off} />
+    ))}
+  </span>
+);
+
+const Gain = ({ gain }: { readonly gain: string }) => (
+  <span className={styles.gain}>
+    <span className={styles.gainLabel}>Burst DPS</span>
+    <span className={styles.gainValue}>
+      {gain}
+      <span className={control.hidden}> vs without it</span>
+    </span>
+  </span>
+);
+
+/**
+ * A mod as the game shows it: its material, name, drain and polarity in the corner, its text,
+ * its set's pieces, what it adds, and its rank as pips. All spans, so it can sit in a button.
+ */
+export const ModCard = (props: ModCardProps) => {
+  const card = useModCard(props);
+  return (
+    <span className={styles.materials[card.material]}>
+      <span className={styles.head}>
+        <span className={styles.name}>{props.mod.name}</span>
+        {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
+      </span>
+      <span className={styles.spacer} />
+      <span className={styles.body}>
+        {card.setLabel !== undefined && (
+          <Marks marks={card.setDots} label={card.setLabel} size="dot" />
+        )}
+        {card.lines.map((line, index) => (
+          <span key={index} className={styles.line}>
+            {line}
+          </span>
+        ))}
+      </span>
+      {props.gain !== undefined && <Gain gain={props.gain} />}
+      <Marks marks={card.pips} label={card.rankLabel} size="pip" />
+    </span>
+  );
+};
