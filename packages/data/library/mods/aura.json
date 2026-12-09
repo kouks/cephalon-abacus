@@ -11,6 +11,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "aura",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "naramon",
       "compat": {
         "slots": [
           "primary",

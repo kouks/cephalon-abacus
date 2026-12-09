@@ -13,6 +13,7 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
       "attacks": [
         {
@@ -43,6 +44,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN", "AOE"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 2, "maxAmmo": 4, "reloadStyle": "magazine", "reloadTime": 1.3 },
       "attacks": [
         {
@@ -87,6 +90,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 70, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -115,6 +120,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 80, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 1.2 },
       "attacks": [
         {
@@ -144,6 +151,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["AOE"],
       "maxRank": 30,
+      "polarities": ["naramon", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 10, "maxAmmo": 20, "reloadStyle": "magazine", "reloadTime": 3.4 },
       "attacks": [
         {
@@ -193,6 +202,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["AOE"],
       "maxRank": 30,
+      "polarities": ["naramon", "naramon", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 8, "maxAmmo": 24, "reloadStyle": "magazine", "reloadTime": 2.4 },
       "attacks": [
         {
@@ -242,6 +253,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 30, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.6 },
       "attacks": [
         {
@@ -271,6 +284,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 40, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.3 },
       "attacks": [
         {
@@ -300,6 +315,8 @@
       "class": ["dual-shotgun"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 4, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -330,6 +347,8 @@
       "class": ["dual-shotgun"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.25 },
       "attacks": [
         {
@@ -359,6 +378,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 36, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.25 },
       "attacks": [
         {
@@ -389,6 +410,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 40, "maxAmmo": 320, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -420,6 +443,7 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 30, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.4 },
       "attacks": [
         {
@@ -448,6 +472,7 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -476,6 +501,7 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 16, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -504,6 +530,7 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 16, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 3.2 },
       "attacks": [
         {
@@ -532,6 +559,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "vazarin"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 16, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.8 },
       "attacks": [
         {
@@ -560,6 +589,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 70, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -589,6 +620,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 80, "maxAmmo": 880, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -619,6 +652,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE", "SEMI_AUTO"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.6 },
       "attacks": [
         {
@@ -648,6 +683,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 28, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.1 },
       "attacks": [
         {
@@ -676,6 +713,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 40, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 1.1 },
       "attacks": [
         {
@@ -704,6 +743,7 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -732,6 +772,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -760,6 +802,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 100, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -788,6 +832,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 36, "maxAmmo": 288, "reloadStyle": "magazine", "reloadTime": 2.2 },
       "zoomLevels": [
         { "zoom": 2, "effects": [] },
@@ -821,6 +867,8 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 70, "maxAmmo": 350, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -850,6 +898,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.3 },
       "attacks": [
         {
@@ -879,6 +929,8 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SECONDARYSHOTGUN", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 5, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.05 },
       "attacks": [
         {
@@ -909,6 +961,7 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SINGLESHOT", "SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 2, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.05 },
       "attacks": [
         {
@@ -939,6 +992,7 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SINGLESHOT", "SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 4, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -969,6 +1023,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "DEPLOYABLE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 2, "maxAmmo": 18, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -1017,6 +1073,7 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 60, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1046,6 +1103,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
       "maxRank": 40,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -1091,6 +1150,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -1120,6 +1181,7 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["PROJECTILE", "SECONDARYSHOTGUN", "SINGLESHOT", "SEMI_AUTO"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 5, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.05 },
       "attacks": [
         {
@@ -1149,6 +1211,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 100, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1178,6 +1242,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 120, "maxAmmo": 480, "reloadStyle": "magazine", "reloadTime": 3.5 },
       "attacks": [
         {
@@ -1206,6 +1272,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 40,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 160, "maxAmmo": 480, "reloadStyle": "magazine", "reloadTime": 2.33 },
       "attacks": [
         {
@@ -1233,6 +1301,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 12, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -1262,6 +1332,8 @@
       "class": ["pistol"],
       "compatTags": ["BEAM", "AOE"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 33, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.3 },
       "attacks": [
         {
@@ -1291,6 +1363,8 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["PROJECTILE", "SECONDARYSHOTGUN", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 5, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1335,6 +1409,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 35, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -1364,6 +1440,8 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 60, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -1393,6 +1471,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 20, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -1422,6 +1502,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 26, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.5 },
       "attacks": [
         {
@@ -1450,6 +1532,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 16, "maxAmmo": 320, "reloadStyle": "magazine", "reloadTime": 1.7 },
       "attacks": [
         {
@@ -1527,6 +1611,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 16, "maxAmmo": 320, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -1605,6 +1691,7 @@
       "class": ["pistol"],
       "compatTags": ["SINGLESHOT"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 1, "maxAmmo": 10, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1634,6 +1721,8 @@
       "class": ["pistol"],
       "compatTags": ["SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 1, "maxAmmo": 20, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1663,6 +1752,8 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["PROJECTILE", "SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 40, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1712,6 +1803,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 144, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -1757,6 +1850,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
+      "polarities": ["vazarin", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 144, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -1801,6 +1896,7 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 14, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.45 },
       "attacks": [
         {
@@ -1832,6 +1928,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -1861,6 +1959,8 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 40,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 11, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.1 },
       "attacks": [
         {
@@ -1892,6 +1992,7 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 40,
+      "exilusPolarity": "madurai",
       "progenitor": { "element": "magnetic", "pct": 0.6 },
       "ammo": { "magazine": 77, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
@@ -1930,6 +2031,7 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 40,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 9, "maxAmmo": 27, "reloadStyle": "magazine", "reloadTime": 2.3 },
       "attacks": [
         {
@@ -1974,6 +2076,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 40,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 114, "maxAmmo": 684, "reloadStyle": "magazine", "reloadTime": 2.7 },
       "attacks": [
         {
@@ -2003,6 +2107,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "incarnon": {
         "attacks": [
           {
@@ -2241,6 +2347,7 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2269,6 +2376,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 20, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2297,6 +2406,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2325,6 +2436,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -2353,6 +2466,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -2381,6 +2496,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -2409,6 +2526,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 8, "maxAmmo": 160, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -2438,6 +2557,7 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["PROJECTILE", "SECONDARYSHOTGUN", "SEMI_AUTO"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.05 },
       "attacks": [
         {
@@ -2467,6 +2587,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.667 },
       "attacks": [
         {
@@ -2495,6 +2617,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 35, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -2524,6 +2648,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -2553,6 +2679,7 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 50, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -2582,6 +2709,7 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "BEAM"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 60, "maxAmmo": 300, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -2611,6 +2739,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 20, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -2640,6 +2770,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 4, "maxAmmo": 20, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2685,6 +2817,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 70, "maxAmmo": 600, "reloadStyle": "magazine", "reloadTime": 0.9 },
       "attacks": [
         {
@@ -2714,6 +2848,7 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -2744,6 +2879,8 @@
       "class": ["shotgun-sidearm"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -2773,6 +2910,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 75, "maxAmmo": 450, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
@@ -2802,6 +2941,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "DEPLOYABLE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai", "vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 2, "maxAmmo": 18, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2850,6 +2991,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 120, "maxAmmo": 480, "reloadStyle": "magazine", "reloadTime": 3.5 },
       "attacks": [
         {
@@ -2880,6 +3023,7 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.8 },
       "attacks": [
         {
@@ -2908,6 +3052,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -2938,6 +3084,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 24, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -2969,6 +3117,7 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 60, "maxAmmo": 360, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -2999,6 +3148,7 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 80, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 1.2 },
       "attacks": [
         {
@@ -3029,6 +3179,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -3058,6 +3210,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "THROWN"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -3086,6 +3240,7 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 57, "maxAmmo": 399, "reloadStyle": "magazine", "reloadTime": 1.3 },
       "attacks": [
         {
@@ -3115,6 +3270,8 @@
       "class": ["pistol"],
       "compatTags": ["BEAM"],
       "maxRank": 30,
+      "polarities": ["vazarin", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 80, "maxAmmo": 400, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -3144,6 +3301,8 @@
       "class": ["thrown"],
       "compatTags": ["PROJECTILE", "DEPLOYABLE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 4, "maxAmmo": 12, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -3194,6 +3353,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["vazarin", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 30, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3223,6 +3384,7 @@
       "class": ["pistol"],
       "compatTags": ["BEAM", "AOE"],
       "maxRank": 40,
+      "polarities": ["madurai", "madurai"],
       "ammo": { "magazine": 8, "maxAmmo": 80, "reloadStyle": "magazine", "reloadTime": 2.4 },
       "attacks": [
         {
@@ -3268,6 +3430,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 120, "maxAmmo": 1200, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -3297,6 +3461,8 @@
       "class": ["dual-pistol"],
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 30, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.1 },
       "attacks": [
         {
@@ -3326,6 +3492,8 @@
       "class": ["dual-shotgun"],
       "compatTags": ["SECONDARYSHOTGUN"],
       "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 80, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 2.2 },
       "attacks": [
         {
@@ -3375,6 +3543,8 @@
       "class": ["dual-shotgun"],
       "compatTags": ["SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 2, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.5 },
       "attacks": [
         {
@@ -3404,6 +3574,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 28, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3432,6 +3604,8 @@
       "slot": "secondary",
       "class": ["dual-pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 40, "maxAmmo": 440, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3460,6 +3634,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -3488,6 +3664,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -3516,6 +3694,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "vazarin"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.667 },
       "attacks": [
         {
@@ -3544,6 +3724,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 62, "maxAmmo": 434, "reloadStyle": "magazine", "reloadTime": 2.6 },
       "attacks": [
         {
@@ -3572,6 +3754,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 70, "maxAmmo": 520, "reloadStyle": "magazine", "reloadTime": 2.6 },
       "attacks": [
         {
@@ -3600,6 +3784,7 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -3628,6 +3813,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 14, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 0.7 },
       "attacks": [
         {
@@ -3656,6 +3843,8 @@
       "slot": "secondary",
       "class": ["pistol"],
       "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
       "ammo": { "magazine": 20, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 0.8 },
       "attacks": [
         {
@@ -3685,6 +3874,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
       "maxRank": 30,
+      "polarities": ["naramon", "naramon"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 3, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.8 },
       "attacks": [
         {
@@ -3731,6 +3922,8 @@
       "class": ["pistol"],
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 30,
+      "polarities": ["naramon", "naramon", "madurai"],
+      "exilusPolarity": "madurai",
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {

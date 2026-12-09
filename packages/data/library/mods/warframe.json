@@ -11,6 +11,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -23,6 +26,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -35,6 +41,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -47,6 +56,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["warframe"] },
       "set": "vigilante",
       "effects": []
@@ -59,6 +72,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["warframe"] },
       "set": "vigilante",
       "effects": []

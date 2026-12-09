@@ -3,7 +3,9 @@ import type { Notes } from '../read';
 import { field, listAt, lookup, numberAt, slugOf, stringAt } from '../read';
 
 import { readDescription } from './lines';
-import { MOD_TYPES } from './vocabulary';
+import { modPolarityOf } from '../polarity';
+
+import { FAMILIES, MOD_TYPES, RARITIES } from './vocabulary';
 
 export type ModContext = { readonly notes: Notes; readonly gameVersion: string };
 
@@ -31,6 +33,21 @@ const setOf = (mod: LuaTable): string | undefined => {
 const readOf = (mod: LuaTable, isFrame: boolean, notes: Notes) =>
   isFrame ? { effects: [], locks: [] } : readDescription(stringAt(mod, 'Description') ?? '', notes);
 
+/** Its rarity, if the wiki gives one, and a note where it has no rule for it. */
+export const rarityOf = (entry: LuaTable, notes: Notes) => {
+  const word = stringAt(entry, 'Rarity');
+  return word === undefined ? {} : field('rarity', lookup(RARITIES, word, { notes, at: 'Rarity' }));
+};
+
+/** What its card shows besides its name and stats: rarity, family, drain, polarity, exilus. */
+const cardOf = (mod: LuaTable, notes: Notes) => ({
+  ...rarityOf(mod, notes),
+  ...field('family', FAMILIES[stringAt(mod, 'Class') ?? '']),
+  ...field('drain', numberAt(mod, 'BaseDrain')),
+  ...modPolarityOf(mod, notes),
+  ...(mod['IsExilus'] === true ? { exilus: true } : {}),
+});
+
 /** Its page on the wiki. */
 export const sourceOf = (mod: LuaTable, name: string) =>
   `https://wiki.warframe.com/w/${(stringAt(mod, 'Link') ?? name).replaceAll(' ', '_')}`;
@@ -48,6 +65,7 @@ export const modOf = (mod: LuaTable, { notes, gameVersion }: ModContext) => {
     gameVersion,
     kind: type?.kind ?? 'mod',
     rank: { max: numberAt(mod, 'MaxRank') ?? 0, perRank: 'linear' },
+    ...cardOf(mod, notes),
     ...field('compat', type?.compat),
     ...field('exclusiveGroup', groupOf(mod)),
     ...field('set', setOf(mod)),

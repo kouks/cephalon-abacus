@@ -11,6 +11,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "amalgam",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -26,6 +30,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -40,6 +48,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -67,6 +78,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -82,6 +96,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -97,6 +114,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -112,6 +132,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -127,6 +150,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -142,6 +168,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -168,6 +197,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -182,6 +214,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -196,6 +231,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -214,6 +252,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -229,6 +270,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": -0.6 },
@@ -243,6 +287,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -257,6 +304,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -272,6 +322,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -287,6 +340,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -301,6 +358,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -316,6 +376,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -331,6 +394,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -346,6 +412,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -361,6 +430,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -376,6 +448,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -390,6 +465,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -404,6 +482,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -419,6 +500,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -434,6 +518,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -448,6 +535,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -463,6 +553,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -478,6 +571,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -492,6 +588,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -506,6 +605,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -521,6 +623,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -535,6 +640,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -550,6 +658,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -566,6 +677,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -580,6 +694,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -607,6 +725,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -634,6 +756,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -672,6 +798,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -689,6 +818,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 12 }]
     },
@@ -700,6 +832,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -714,6 +849,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -728,6 +866,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -745,6 +886,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -759,6 +903,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -774,6 +921,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -791,6 +941,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -808,6 +961,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -823,6 +979,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -837,6 +996,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -851,6 +1013,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -866,6 +1031,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -884,6 +1052,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -899,6 +1070,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -914,6 +1088,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -929,6 +1106,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -944,6 +1124,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -959,6 +1142,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -974,6 +1160,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -989,6 +1178,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1004,6 +1196,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1019,6 +1214,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 0,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "exclusiveGroup": "rifle-ammo-mutation",
       "effects": []
@@ -1031,6 +1229,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1049,6 +1250,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 0,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "exclusiveGroup": "sniper-ammo-mutation",
       "effects": []
@@ -1061,6 +1266,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1076,6 +1285,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1093,6 +1305,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "exclusiveGroup": "rifle-ammo-mutation",
       "effects": []
@@ -1105,6 +1321,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1120,6 +1339,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1137,6 +1359,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1154,6 +1379,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1168,6 +1396,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1182,6 +1413,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1197,6 +1431,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1215,6 +1452,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "exclusiveGroup": "sniper-ammo-mutation",
       "effects": []
@@ -1227,6 +1468,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1241,6 +1485,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1256,6 +1503,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "effects": [
         {
@@ -1279,6 +1529,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1294,6 +1548,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1310,6 +1567,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.66 },
@@ -1324,6 +1584,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1338,6 +1602,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1355,6 +1622,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1372,6 +1642,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1386,6 +1660,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1400,6 +1677,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]

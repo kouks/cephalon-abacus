@@ -11,6 +11,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -35,6 +38,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -59,6 +65,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -81,6 +90,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -102,6 +114,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -123,6 +138,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -147,6 +165,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -172,6 +193,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -193,6 +217,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -215,6 +242,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -237,6 +267,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -259,6 +292,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -281,6 +317,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -303,6 +342,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -325,6 +367,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -346,6 +391,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -370,6 +418,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -391,6 +442,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -413,6 +467,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -435,6 +492,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -457,6 +517,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -478,6 +541,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -500,6 +566,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -521,6 +590,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -542,6 +614,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -563,6 +638,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -585,6 +663,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -607,6 +688,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -628,6 +712,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -649,6 +736,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -671,6 +761,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -693,6 +786,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -714,6 +811,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -738,6 +838,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -760,6 +863,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -805,6 +912,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -839,6 +950,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -873,6 +988,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -894,6 +1012,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -916,6 +1037,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -940,6 +1064,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -961,6 +1088,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -995,6 +1125,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1019,6 +1152,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1043,6 +1179,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1064,6 +1204,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1088,6 +1231,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1112,6 +1258,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1133,6 +1282,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1154,6 +1306,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1178,6 +1333,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1199,6 +1357,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1220,6 +1381,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1241,6 +1405,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1266,6 +1433,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1290,6 +1460,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1312,6 +1485,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1336,6 +1512,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1369,6 +1548,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1393,6 +1575,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1415,6 +1600,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1437,6 +1625,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1459,6 +1650,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1481,6 +1675,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1503,6 +1700,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1525,6 +1725,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1547,6 +1750,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1569,6 +1775,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1591,6 +1800,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1613,6 +1825,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1635,6 +1851,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1657,6 +1876,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1678,6 +1900,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1700,6 +1925,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1721,6 +1949,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["secondary"], "tags": ["BEAM"] },
       "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
     },
@@ -1732,6 +1964,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1756,6 +1991,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1777,6 +2015,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1810,6 +2051,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1832,6 +2076,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1854,6 +2102,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1878,6 +2129,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1900,6 +2154,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1924,6 +2181,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": {
         "slots": ["secondary"],
         "classes": [
@@ -1946,6 +2206,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": {
         "slots": ["secondary"],
         "classes": [

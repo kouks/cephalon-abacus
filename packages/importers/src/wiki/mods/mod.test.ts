@@ -38,6 +38,24 @@ describe('a wiki mod, as our module (ABA-159)', () => {
     });
   });
 
+  it('reads what its card shows: rarity, family, drain, polarity and exilus (ABA-195)', () => {
+    const { mod, notes } = modFrom(`{
+      Name = "Galvanized Chamber", Type = "Sniper", Description = "", Rarity = "Rare",
+      Class = "Galvanized", BaseDrain = 6, Polarity = "Madurai", IsExilus = true,
+    }`);
+    expect(mod).toMatchObject({
+      rarity: 'rare',
+      family: 'galvanized',
+      drain: 6,
+      polarity: 'madurai',
+      exilus: true,
+    });
+    expect(notes).toEqual([]);
+    expect(
+      modFrom(`{ Name = "Hush", Type = "Rifle", Class = "Antivirus", Description = "" }`).mod,
+    ).not.toHaveProperty('family');
+  });
+
   it('has no group where it excludes only a Flawed mod', () => {
     const { mod } = modFrom(
       `{ Name = "Hellfire", Type = "Rifle", Incompatible = { "Flawed Hellfire" }, Description = "" }`,

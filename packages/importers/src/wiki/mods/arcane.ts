@@ -4,7 +4,7 @@ import { field, lookup, numberAt, slugOf, stringAt } from '../read';
 import { ARCANE_DECAY } from './conditions';
 import { readDescription } from './lines';
 import type { ModContext } from './mod';
-import { sourceOf } from './mod';
+import { rarityOf, sourceOf } from './mod';
 
 /** A weapon arcane's `Type`: the slot it is equipped on. */
 const ARCANE_SLOTS: Readonly<Record<string, readonly string[]>> = {
@@ -45,6 +45,7 @@ export const arcaneOf = (arcane: LuaTable, context: ModContext) => {
     gameVersion,
     kind: 'arcane',
     rank: { max: numberAt(arcane, 'MaxRank') ?? 0, perRank: 'linear' },
+    ...rarityOf(arcane, notes),
     ...field('compat', fits === undefined ? undefined : { slots: fits }),
     effects,
   };

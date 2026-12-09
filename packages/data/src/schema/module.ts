@@ -34,6 +34,20 @@ const compatSchema = object({
   tags: list(compatTagSchema).exactOptional(),
 });
 
+/** A mod's or a slot's polarity. A universal slot takes every mod at half its drain (Gotva Prime). */
+export const polaritySchema = z.enum([
+  'madurai',
+  'naramon',
+  'vazarin',
+  'zenurik',
+  'unairu',
+  'penjaga',
+  'umbra',
+  'universal',
+]);
+
+export type Polarity = z.infer<typeof polaritySchema>;
+
 /** A bundle of effects: a mod, an arcane, a buff, a debuff… (BIBLE §15). */
 export const moduleSchema = object({
   ...itemShape,
@@ -51,6 +65,16 @@ export const moduleSchema = object({
     'evolution',
   ]),
   rank: rankSchema.exactOptional(),
+  /** Its rarity in the game, which with its family sets its card's look. */
+  rarity: z.enum(['common', 'uncommon', 'rare', 'legendary']).exactOptional(),
+  /** The mods whose cards look their own (the wiki's `Class`). */
+  family: z.enum(['amalgam', 'archon', 'galvanized', 'peculiar', 'requiem']).exactOptional(),
+  /** Capacity it takes at rank 0, and one more a rank; an aura's is negative, the capacity it gives. */
+  drain: z.number().int().exactOptional(),
+  /** Absent: none, so it costs the same in every slot. */
+  polarity: polaritySchema.exactOptional(),
+  /** It fits the exilus slot. */
+  exilus: z.literal(true).exactOptional(),
   compat: compatSchema,
   /** Modules of one group exclude each other, e.g. Serration and Amalgam Serration. */
   exclusiveGroup: slugSchema.exactOptional(),

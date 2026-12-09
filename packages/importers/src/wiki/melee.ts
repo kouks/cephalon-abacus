@@ -7,6 +7,7 @@ import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { MeleeContext } from './meleeAttacks';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
+import { slotPolaritiesOf } from './polarity';
 import { field, listAt, numberAt, slugOf, stringAt } from './read';
 import { HEAVY_PROCS, TWO_HIT_HEAVIES } from './vocabulary';
 
@@ -118,6 +119,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     class: weaponClass === undefined ? [] : [weaponClass],
     ...(tags.length === 0 ? {} : { compatTags: tags }),
     maxRank: numberAt(gun, 'MaxRank'),
+    ...slotPolaritiesOf(gun, notes),
     ...(weaponClass === 'exalted-weapon' ? { scalesWithAbilityStrength: true } : {}),
     melee: {
       range: numberAt(gun, 'MeleeRange'),

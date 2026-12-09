@@ -42,6 +42,22 @@ export const MOD_TYPES: Readonly<
   Aura: { kind: 'aura', compat: { slots: EVERY_WEAPON } },
 };
 
+export const RARITIES: Readonly<Record<string, string>> = {
+  Common: 'common',
+  Uncommon: 'uncommon',
+  Rare: 'rare',
+  Legendary: 'legendary',
+};
+
+/** The classes whose cards look their own; any other class looks as its rarity. */
+export const FAMILIES: Readonly<Record<string, string>> = {
+  Amalgam: 'amalgam',
+  Archon: 'archon',
+  Galvanized: 'galvanized',
+  Peculiar: 'peculiar',
+  Requiem: 'requiem',
+};
+
 const TYPES = ['Heat', 'Cold', 'Electricity', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic'];
 const ELEMENTS = [...TYPES, 'Radiation', 'Viral'];
 const PHYSICAL = ['Impact', 'Puncture', 'Slash'];

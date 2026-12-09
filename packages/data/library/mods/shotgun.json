@@ -11,6 +11,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -25,6 +28,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -37,6 +43,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.radiation", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -51,6 +60,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -65,6 +77,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -77,6 +92,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -88,6 +106,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -102,6 +123,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -116,6 +140,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -128,6 +155,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -142,6 +172,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -154,6 +187,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -166,6 +202,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -178,6 +217,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -190,6 +232,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -202,6 +247,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -213,6 +261,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "counterbalance",
       "effects": []
@@ -225,6 +277,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [
@@ -240,6 +295,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -251,6 +309,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "fatal-acceleration",
       "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -263,6 +325,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -275,6 +340,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -287,6 +355,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -301,6 +372,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -313,6 +387,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -325,6 +402,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -337,6 +417,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -349,6 +432,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.4 }]
     },
@@ -360,6 +446,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -371,6 +460,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -382,6 +474,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -394,6 +489,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.4 }]
     },
@@ -405,6 +503,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -417,6 +518,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -429,6 +534,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 0.8 }]
     },
@@ -440,6 +548,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -451,6 +563,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -462,6 +577,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-barrage",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -474,6 +592,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -486,6 +607,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -498,6 +622,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -509,6 +636,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 },
@@ -523,6 +653,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -537,6 +670,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -548,6 +684,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [
@@ -572,6 +712,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [
@@ -596,6 +740,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 1.2 }]
@@ -608,6 +755,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -619,6 +769,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -642,6 +795,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -653,6 +809,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.magnetic", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -667,6 +826,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -679,6 +841,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 1.1 }]
@@ -691,6 +856,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -705,6 +873,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -717,6 +888,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -729,6 +903,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -741,6 +918,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -753,6 +933,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -765,6 +948,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -777,6 +963,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "counterbalance",
       "effects": []
@@ -789,6 +979,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -801,6 +994,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 1.1 }]
@@ -813,6 +1009,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 0,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-ammo-mutation",
       "effects": []
@@ -825,6 +1024,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 1 }]
@@ -837,6 +1039,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -849,6 +1054,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -872,6 +1080,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -886,6 +1097,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 2.1 }]
     },
@@ -897,6 +1111,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.15 },
@@ -911,6 +1128,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -922,6 +1143,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -936,6 +1160,10 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-ammo-mutation",
       "effects": []
@@ -948,6 +1176,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-barrage",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -960,6 +1191,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "status.damage", "op": "STACKING_MULTIPLY", "value": 0.9 },
@@ -974,6 +1208,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -986,6 +1223,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -1009,6 +1249,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -1020,6 +1263,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -1031,6 +1277,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -1043,6 +1292,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "vazarin",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": -0.55 }]
     },
@@ -1054,6 +1306,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1068,6 +1323,9 @@
       "gameVersion": "44.1.4.1",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     }
