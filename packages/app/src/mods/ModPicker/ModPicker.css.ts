@@ -12,6 +12,19 @@ export const head = style({
   gap: theme.space[4],
 });
 
+/** The search's label is for screen readers alone: this stands in for it, so its box lines up with the rank's. */
+export const search = style({
+  flex: '1 1 240px',
+  maxWidth: '320px',
+  '::before': {
+    content: '""',
+    display: 'block',
+    height: '1lh',
+    marginBottom: theme.space[1],
+    fontSize: theme.size.md,
+  },
+});
+
 export const list = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fill, 152px)',

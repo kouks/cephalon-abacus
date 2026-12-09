@@ -10,6 +10,7 @@ const modules = [...library.modules.values()];
 
 const picker = (kind: 'mod' | 'arcane' = 'mod') => {
   const onPick = vi.fn();
+  const onEquip = vi.fn();
   render(
     <ModPicker
       weapon={weaponOf('soma-prime')}
@@ -17,9 +18,10 @@ const picker = (kind: 'mod' | 'arcane' = 'mod') => {
       modules={modules}
       equipped={[moduleOf('serration')]}
       onPick={onPick}
+      onEquip={onEquip}
     />,
   );
-  return onPick;
+  return Object.assign(onPick, { onEquip });
 };
 
 it('finds a mod and picks it at the rank chosen, by keyboard alone', async () => {
@@ -53,4 +55,14 @@ it('says so when nothing matches', async () => {
   picker('arcane');
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'zzz');
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
+});
+
+it('puts a right-clicked mod in the first free slot, at the rank chosen', async () => {
+  const { onEquip } = picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
+  await userEvent.pointer({
+    keys: '[MouseRight]',
+    target: screen.getByRole('row', { name: /^Split Chamber/ }),
+  });
+  expect(onEquip).toHaveBeenCalledWith('split-chamber', 5);
 });

@@ -10,6 +10,7 @@ const PATHS = {
   minus: 'M5 12h14',
   plus: 'M12 5v14M5 12h14',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  warning: 'M12 4l9 16H3zM12 10v4M12 17v.01',
 } as const;
 
 export type IconProps = { readonly name: keyof typeof PATHS };

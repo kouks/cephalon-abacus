@@ -5,7 +5,8 @@ import { fn, userEvent } from 'storybook/test';
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
 import { ModGrid } from '../ModGrid/ModGrid';
-import type { SlotId, SlotState } from '../slots';
+import type { SlotKind } from '../problems';
+import type { Equipped, SlotId, SlotState } from '../slots';
 import { ModPicker } from './ModPicker';
 
 const modules = [...library.modules.values()];
@@ -19,6 +20,7 @@ const meta = {
     modules,
     equipped: [moduleOf('serration'), moduleOf('point-strike')],
     onPick: fn(),
+    onEquip: fn(),
   },
 } satisfies Meta<typeof ModPicker>;
 
@@ -50,47 +52,70 @@ export const FocusVisible: Story = {
 
 type Build = Readonly<Record<string, SlotState>>;
 
+/** A slot with its polarity, and the mod given, if any. */
+const holding = (build: Build, slot: SlotId, equipped?: Equipped): SlotState => {
+  const polarity = build[slot]?.polarity;
+  return { ...(polarity === undefined ? {} : { polarity }), ...(equipped && { equipped }) };
+};
+
 const equip = (
   build: Build,
   slot: SlotId,
-  picked: { id: string; rank: number | undefined },
+  picked: { id: string; rank?: number | undefined },
 ): Build => {
-  const { id, rank } = picked;
-  const mod = moduleOf(id);
-  const equipped = { mod, rank: rank ?? mod.rank?.max ?? 0 };
-  return { ...build, [slot]: { ...build[slot], equipped } };
+  const mod = moduleOf(picked.id);
+  const equipped = { mod, rank: picked.rank ?? mod.rank?.max ?? 0 };
+  return { ...build, [slot]: holding(build, slot, equipped) };
 };
 
-const unequip = (build: Build, slot: SlotId): Build => {
-  const polarity = build[slot]?.polarity;
-  return { ...build, [slot]: polarity === undefined ? {} : { polarity } };
-};
+/** A mod moved to another slot, swapping with what is there. */
+const swap = (build: Build, from: SlotId, to: SlotId): Build => ({
+  ...build,
+  [from]: holding(build, from, build[to]?.equipped),
+  [to]: holding(build, to, build[from]?.equipped),
+});
+
+const slotsOf = (build: Build) => ({
+  slots: Array.from({ length: 8 }, (_, at) => build[at] ?? {}),
+  exilus: build['exilus'] ?? {},
+  arcane: build['arcane'] ?? {},
+});
+
+const MOD_SLOTS: readonly SlotId[] = [0, 1, 2, 3, 4, 5, 6, 7];
+
+const firstFree = (build: Build, kind: SlotKind): SlotId | undefined =>
+  kind === 'exilus' || kind === 'arcane'
+    ? kind
+    : MOD_SLOTS.find((slot) => build[slot]?.equipped === undefined);
 
 /**
- * Press a slot, then pick a mod for it by click or Enter; or drag a mod by its grip to a slot, by
- * pointer, or by keyboard: Enter on the grip, Tab to the slot, Enter.
+ * Press a slot, then pick a mod for it by click or Enter, or right-click a mod to put it in the
+ * first free slot; or drag a mod by its grip to a slot, by pointer, or by keyboard: Enter on the
+ * grip, Tab to the slot, Enter. Drag a mod between slots to move or swap it (Alt and an arrow by
+ * keyboard); right-click it, press Delete or drag it off to remove it.
  */
 export const WithGrid: Story = {
   render: (args) => {
     const Stateful = () => {
       const [build, setBuild] = useState<Build>({ 0: { polarity: 'madurai' } });
       const [target, setTarget] = useState<SlotId>(0);
-      const put = (slot: SlotId, id: string, rank: number | undefined) => {
-        setBuild(equip(build, slot, { id, rank }));
+      const put = (slot: SlotId | undefined, id: string, rank?: number) => {
+        if (slot !== undefined) setBuild(equip(build, slot, { id, rank }));
       };
       const kind = target === 'exilus' || target === 'arcane' ? target : 'mod';
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <ModGrid
             weapon={args.weapon}
-            slots={Array.from({ length: 8 }, (_, at) => build[at] ?? {})}
-            exilus={build['exilus'] ?? {}}
-            arcane={build['arcane'] ?? {}}
+            {...slotsOf(build)}
             forma={1}
             onPress={setTarget}
             onDrop={put}
             onRemove={(slot) => {
-              setBuild(unequip(build, slot));
+              setBuild({ ...build, [slot]: holding(build, slot) });
+            }}
+            onMove={(from, to) => {
+              setBuild(swap(build, from, to));
             }}
           />
           <ModPicker
@@ -100,6 +125,9 @@ export const WithGrid: Story = {
             equipped={Object.values(build).flatMap(({ equipped }) => equipped?.mod ?? [])}
             onPick={(id, rank) => {
               put(target, id, rank);
+            }}
+            onEquip={(id, rank) => {
+              put(firstFree(build, kind), id, rank);
             }}
           />
         </div>
