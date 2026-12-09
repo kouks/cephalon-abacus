@@ -14,11 +14,13 @@ export const plot = style({ position: 'absolute', inset: 0, cursor: 'pointer' })
  */
 export const track = style({ height: '100%', pointerEvents: 'none' });
 
-/** What a bar dealt, its parts stacked from the bottom. */
+/** What a bar dealt, its parts stacked from the bottom, a gap kept to each side of it. */
 export const bar = style({
   position: 'absolute',
   bottom: 0,
+  boxSizing: 'border-box',
   minWidth: '2px',
+  paddingInline: '1px',
   display: 'flex',
   flexDirection: 'column-reverse',
 });
