@@ -81,7 +81,7 @@ export const ModCard = (props: ModCardProps) => {
           <Marks marks={card.setDots} label={card.setLabel} size="dot" />
         )}
         {card.lines.map((line, index) => (
-          <span key={index} className={styles.line}>
+          <span key={index} className={card.isLong ? styles.longLine : styles.line}>
             {line}
           </span>
         ))}

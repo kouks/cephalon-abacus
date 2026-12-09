@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The weapon beside its mods, under them on a phone. */
+/** The weapon beside its mods, under them on a narrow screen, and the picker across under both. */
 export const section = style({
   display: 'flex',
   flexWrap: 'wrap',
@@ -18,11 +18,7 @@ export const weapon = style({
   gap: theme.space[3],
 });
 
-export const mods = style({ flex: '1 1 40rem', minWidth: 0 });
+/** Wide enough for five slots of 152px; under the weapon below that. */
+export const mods = style({ flex: '1 1 56rem', minWidth: 0 });
 
-export const target = style({
-  margin: 0,
-  color: theme.color.text.secondary,
-  fontSize: theme.size.md,
-  fontWeight: theme.weight.semibold,
-});
+export const picker = style({ flex: '1 1 100%', minWidth: 0 });

@@ -9,7 +9,14 @@ export const controls = style({
   gap: theme.space[3],
 });
 
-export const progress = style({ flex: '1 1 12rem' });
+/** As tall as the fields beside it, the bar centred on them rather than on their labels. */
+export const progress = style({
+  flex: '1 1 12rem',
+  minHeight: theme.control.md,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+});
 
 /** Expected value's line, beside the strategy rather than at the foot of the row. */
 export const note = style({

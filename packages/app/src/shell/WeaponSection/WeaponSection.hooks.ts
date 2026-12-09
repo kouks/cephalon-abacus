@@ -7,7 +7,10 @@ import { emptied, freeSlotFor, inSlot, moved, put, SLOT_IDS } from '@/mods/layou
 import type { SlotId } from '@/mods/slots';
 
 import { withSlots, withWeapon } from '../builds';
-import { kindOf, slotLabel, slotStateOf } from '../modSlots';
+import { kindOf, slotStateOf } from '../modSlots';
+
+/** The picker's title: what it lists for the slot it fills. */
+const PICKER_TITLES = { mod: 'Mods', exilus: 'Exilus mods', arcane: 'Arcanes' } as const;
 import type { WeaponSectionProps } from './WeaponSection';
 
 const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
@@ -71,7 +74,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     modules: modulesIn(library),
     equipped,
     kind: kindOf(target),
-    target: `Pick for ${slotLabel(target)}`,
+    title: PICKER_TITLES[kindOf(target)],
     handlePress: setPressed,
     handleWeapon: (weaponId: string) => {
       const next = library.weapons.get(weaponId);

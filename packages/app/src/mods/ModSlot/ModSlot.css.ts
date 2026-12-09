@@ -3,10 +3,14 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
-/** Lit while a mod is dragged over it. */
+import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
+
+/** Lit while a mod is dragged over it. Its card fills it, as tall as the row. */
 export const zone = style({
   position: 'relative',
-  width: '152px',
+  width: '100%',
+  height: '100%',
+  vars: { [cardWidth]: '100%', [cardHeight]: '100%' },
   borderRadius: theme.radius.card,
   outline: `${theme.focus.width} dashed transparent`,
   outlineOffset: '3px',
@@ -20,6 +24,8 @@ export const button = style([
   focusRing,
   {
     display: 'block',
+    width: '100%',
+    height: '100%',
     padding: 0,
     border: 0,
     background: 'none',
@@ -40,8 +46,9 @@ export const problemButton = style([
 
 export const empty = style({
   position: 'relative',
-  width: '152px',
-  height: '200px',
+  width: '100%',
+  height: '100%',
+  aspectRatio: '152 / 200',
   boxSizing: 'border-box',
   display: 'flex',
   flexDirection: 'column',

@@ -11,12 +11,16 @@ export const section = style({
   background: theme.color.surface.panel,
 });
 
-export const part = style({
-  flex: '1 1 26rem',
+const part = style({
   minWidth: 0,
   padding: `${theme.space[3]} ${theme.space[4]}`,
   borderBottom: `1px solid ${theme.color.line.default}`,
 });
+
+/** The target needs less room than the run's controls, whose progress then fits on their row. */
+export const target = style([part, { flex: '1 1 20rem' }]);
+
+export const run = style([part, { flex: '2 1 36rem' }]);
 
 export const results = style({ flex: '1 1 100%', minWidth: 0, padding: theme.space[4] });
 
