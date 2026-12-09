@@ -1,0 +1,53 @@
+import { withScenario } from '@/combat/combat';
+
+import type { RunControlsProps } from './RunControls';
+
+/** The engine's own default: 200 runs from seed 1 (`metrics/simulation.ts`). */
+const RUNS = 200;
+const SEED = 1;
+const EXPECTED = 'Expected value runs the fight once, the same each time';
+
+const STRATEGIES = [
+  { id: 'expected', label: 'Expected value' },
+  { id: 'montecarlo', label: 'Monte Carlo' },
+] as const;
+
+const isMode = (id: string): id is 'expected' | 'montecarlo' =>
+  id === 'expected' || id === 'montecarlo';
+
+/** Each control writes the scenario; runs and seed say why they are off in expected value. */
+export const useRunControls = ({ scenario, onChange, done }: RunControlsProps) => {
+  const isExpected = scenario.mode === 'expected';
+  const reason = isExpected ? { disabledReason: EXPECTED } : {};
+  const runs = scenario.runs ?? RUNS;
+  return {
+    strategy: {
+      label: 'Strategy',
+      options: STRATEGIES,
+      value: scenario.mode,
+      onChange: (id: string) => {
+        if (isMode(id)) onChange(withScenario(scenario, { mode: id }));
+      },
+    },
+    runs: {
+      label: 'Runs',
+      value: runs,
+      minValue: 1,
+      maxValue: 10_000,
+      onChange: (value: number) => onChange(withScenario(scenario, { runs: value })),
+      ...reason,
+    },
+    seed: {
+      label: 'Seed',
+      value: scenario.seed ?? SEED,
+      minValue: 0,
+      onChange: (value: number) => onChange(withScenario(scenario, { seed: value })),
+      ...reason,
+    },
+    rerun: reason,
+    progress:
+      isExpected || done === undefined
+        ? undefined
+        : { label: 'Monte Carlo runs', value: done, maxValue: runs },
+  };
+};
