@@ -66,6 +66,11 @@ export const button = recipe({
       ghost: {
         color: theme.color.text.secondary,
         selectors: {
+          '&[aria-current]': {
+            background: theme.color.surface.selected,
+            boxShadow: `inset 0 0 0 1px ${theme.color.line.control}`,
+            color: theme.color.text.primary,
+          },
           '&[data-hovered]': {
             background: theme.color.surface.hover,
             color: theme.color.text.primary,

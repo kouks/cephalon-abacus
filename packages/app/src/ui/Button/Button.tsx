@@ -17,6 +17,8 @@ export type ButtonProps = Content & {
   readonly onPress?: () => void;
   /** Takes focus as it appears: the safe choice of an alert dialog. */
   readonly autoFocus?: boolean;
+  /** It shows what is open now: the build tab on screen. */
+  readonly isCurrent?: boolean;
   /** Disables the button, and says why: a control is never disabled without a reason. */
   readonly disabledReason?: string;
 };
