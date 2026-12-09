@@ -8,12 +8,18 @@ import { engineNow } from '@/testing/engine';
 
 import { BuildScreen } from './BuildScreen';
 
-/** The main-thread engine, with what it was sent; its fights left unanswered unless `isFought`. */
-const renderScreen = (isFought = false) => {
+/**
+ * The main-thread engine, with what it was sent. Its fights say every run is done and go
+ * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
+ */
+const renderScreen = () => {
   const engine: Engine = {
     ...engineNow,
     evaluate: vi.fn(engineNow.evaluate),
-    simulate: vi.fn(isFought ? engineNow.simulate : () => Promise.resolve(undefined)),
+    simulate: vi.fn<Engine['simulate']>((_scenario, onProgress) => {
+      onProgress?.(200, 200);
+      return Promise.resolve(undefined);
+    }),
   };
   render(<BuildScreen engine={engine} />);
   const sent = (method: 'evaluate' | 'simulate') =>
@@ -22,7 +28,7 @@ const renderScreen = (isFought = false) => {
 };
 
 it('shows the default build’s results against the default target, and how far the runs got', async () => {
-  renderScreen(true);
+  renderScreen();
   expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
   expect(await screen.findByText('Burst DPS')).toBeTruthy();
   expect(screen.getByText('Neutral dummy · level 1')).toBeTruthy();
