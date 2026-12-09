@@ -8,7 +8,7 @@ import { naming } from './eslint/naming.ts';
 import { purity } from './eslint/purity.ts';
 
 export default defineConfig(
-  globalIgnores(['**/dist/', '**/coverage/', '**/node_modules/']),
+  globalIgnores(['**/dist/', '**/coverage/', '**/node_modules/', '**/storybook-static/']),
   base,
   limits,
   naming,

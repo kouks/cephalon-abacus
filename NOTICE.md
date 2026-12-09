@@ -28,6 +28,7 @@ The in-game readings in `tests/golden/` are the project's own. Each one records 
 | [`warframe-public-export-plus`](https://github.com/calamity-inc/warframe-public-export-plus) | MIT                                                                             | Not used. Same rule as WFCD                                                                               |
 | DE's Public Export                                                                           | No licence given; DE's [content policy](https://www.warframe.com/contentpolicy) | Not used, and not bundled. If needed, the user's browser fetches it, so the repo holds none of DE's files |
 | warframe.com patch notes                                                                     | DE's                                                                            | Cited by link for what changed, never copied                                                              |
+| [Saira](https://fonts.google.com/specimen/Saira) and Saira Semi Condensed, via Fontsource    | SIL Open Font License 1.1                                                       | Bundled in the app; the licence ships in the `@fontsource` packages                                       |
 | Game images, icons and logos                                                                 | DE's                                                                            | None ship. A decision of their own comes before any does                                                  |
 
 ## DE's content policy

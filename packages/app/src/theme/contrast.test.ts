@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+
+import { AA, contrast, luminance } from './contrast';
+import { DARK } from './palette';
+
+const { surface, text, accent, feedback, line, crit, status, rarity } = DARK;
+
+type Pair = { readonly what: string; readonly fore: string; readonly back: string };
+
+const on = (fores: Record<string, string>, backs: Record<string, string>, prefix: string) =>
+  Object.entries(fores).flatMap(([f, fore]) =>
+    Object.entries(backs).map(([b, back]) => ({ what: `${prefix}.${f} on ${b}`, fore, back })),
+  );
+
+const grounds = { ground: surface.ground, panel: surface.panel };
+const onSurfaces = { primary: text.primary, secondary: text.secondary, muted: text.muted };
+
+const TEXT: readonly Pair[] = [
+  ...on(onSurfaces, surface, 'text'),
+  ...on(
+    { text: accent.text, hover: accent.hover },
+    { ...grounds, selected: surface.selected },
+    'accent',
+  ),
+  { what: 'accent.onWash on wash', fore: accent.onWash, back: accent.wash },
+  { what: 'accent.on on base', fore: accent.on, back: accent.base },
+  { what: 'text.inverse on primary', fore: text.inverse, back: text.primary },
+  ...on(feedback, grounds, 'feedback'),
+  ...Object.entries(rarity).flatMap(([name, r]) =>
+    on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
+  ),
+];
+
+const GRAPHIC: readonly Pair[] = [
+  ...on(
+    { control: line.control, focus: accent.base },
+    { ...grounds, raised: surface.raised },
+    'line',
+  ),
+  ...on(crit, grounds, 'crit'),
+  ...on(status, grounds, 'status'),
+  ...Object.entries(rarity).flatMap(([name, r]) =>
+    on({ accent: r.accent }, { from: r.from, to: r.to }, name),
+  ),
+];
+
+describe('contrast', () => {
+  it('is 21:1 from black to white, and 1:1 to itself', () => {
+    expect(contrast('#000000', '#FFFFFF')).toBeCloseTo(21, 5);
+    expect(contrast('#5CC8E8', '#5CC8E8')).toBe(1);
+    expect(luminance('#FFFFFF')).toBeCloseTo(1, 10);
+  });
+
+  it('refuses a colour it cannot read', () => {
+    expect(() => luminance('rgb(0,0,0)')).toThrow('Expected #RRGGBB');
+  });
+});
+
+describe('the dark theme', () => {
+  it.each(TEXT)('$what is readable text', ({ fore, back }) => {
+    expect(contrast(fore, back)).toBeGreaterThanOrEqual(AA.text);
+  });
+
+  it.each(GRAPHIC)('$what stands out as a graphic', ({ fore, back }) => {
+    expect(contrast(fore, back)).toBeGreaterThanOrEqual(AA.graphic);
+  });
+
+  it('tells each crit tier from the next by lightness, not hue alone', () => {
+    const tiers = Object.values(crit);
+    const steps = tiers.slice(1).map((tier, i) => contrast(tier, tiers[i] ?? tier));
+    for (const step of steps) expect(step).toBeGreaterThanOrEqual(1.15);
+  });
+});

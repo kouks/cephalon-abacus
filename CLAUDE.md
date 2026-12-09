@@ -30,6 +30,8 @@ Keep the list in step with `package.json`.
 pnpm install              # pnpm runs scripts on Node 24 (devEngines.runtime); `nvm use` for a bare shell
 pnpm dev                  # the app (Vite), with the engine in a Web Worker
 pnpm build                # every package, then the app into packages/app/dist
+pnpm storybook            # the design system's workshop, on port 6006
+pnpm storybook:build      # Storybook into packages/app/storybook-static (CI builds it)
 pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on main
 pnpm app:preview <alias> # build, then upload a version that isn't deployed, at <alias>-cephalon-abacus.<subdomain>.workers.dev; CI does it per pull request
 pnpm lint                 # ESLint, zero warnings allowed
@@ -55,20 +57,20 @@ Before you call any change done, run `pnpm lint && pnpm typecheck && pnpm test`.
 
 ## Toolchain and version pins
 
-| Tool       | Version                                                                     | Notes                                                                         |
-| ---------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Node       | 24 LTS                                                                      | Pinned in `package.json#devEngines.runtime`; `.nvmrc` matches.                |
-| pnpm       | 11                                                                          | `pnpm-workspace.yaml` blocks new releases for 24 h and all install scripts.   |
-| TypeScript | **`~6.0` (pinned)**                                                         | `latest` is 7.x, but typescript-eslint supports `<6.1`. Don't bump the major. |
-| Validation | zod                                                                         | Every library file and every `Scenario`.                                      |
-| Build      | Vite 8 (app), `tsc -b` (packages)                                           |                                                                               |
-| React      | 19.3                                                                        | No React Compiler; see The app.                                               |
-| UI library | React Aria Components 1.22                                                  | Accessible behaviour for every interactive part.                              |
-| Styling    | vanilla-extract                                                             | `css`, `recipes`, `dynamic`                                                   |
-| Workshop   | Storybook 10                                                                | Once the design system exists.                                                |
-| Lint       | ESLint 10 flat config, typescript-eslint, import-x, check-file, react-hooks |                                                                               |
-| Tests      | Vitest 5, fast-check, Testing Library, Playwright 1, axe                    | Unit, property, golden fixtures, components in jsdom, e2e (`tests/e2e`).      |
-| Hosting    | Cloudflare Workers, static assets                                           | The app is static: no server, single-page-app fallback. DNS is on Cloudflare. |
+| Tool       | Version                                                                     | Notes                                                                          |
+| ---------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Node       | 24 LTS                                                                      | Pinned in `package.json#devEngines.runtime`; `.nvmrc` matches.                 |
+| pnpm       | 11                                                                          | `pnpm-workspace.yaml` blocks new releases for 24 h and all install scripts.    |
+| TypeScript | **`~6.0` (pinned)**                                                         | `latest` is 7.x, but typescript-eslint supports `<6.1`. Don't bump the major.  |
+| Validation | zod                                                                         | Every library file and every `Scenario`.                                       |
+| Build      | Vite 8 (app), `tsc -b` (packages)                                           |                                                                                |
+| React      | 19.3                                                                        | No React Compiler; see The app.                                                |
+| UI library | React Aria Components 1.22                                                  | Accessible behaviour for every interactive part.                               |
+| Styling    | vanilla-extract                                                             | `css`, `recipes`, `dynamic`                                                    |
+| Workshop   | Storybook 11                                                                | `packages/app/.storybook`, with the a11y addon. 10 was a major behind already. |
+| Lint       | ESLint 10 flat config, typescript-eslint, import-x, check-file, react-hooks |                                                                                |
+| Tests      | Vitest 5, fast-check, Testing Library, Playwright 1, axe                    | Unit, property, golden fixtures, components in jsdom, e2e (`tests/e2e`).       |
+| Hosting    | Cloudflare Workers, static assets                                           | The app is static: no server, single-page-app fallback. DNS is on Cloudflare.  |
 
 ## Directory map
 
@@ -97,7 +99,8 @@ packages/
   importers/        wiki Lua, WFCD and enemy importers; wiki/ holds the wiki's data modules as raw Lua,
                     overrides/ the hand corrections
   app/              Vite + React; src/engine/ is the Worker and its bridge, src/format/ the
-                    formatting module, src/debug/ what the debug page is made of, src/theme/ the theme
+                    formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
+                    src/Foundations/ the theme's stories, .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
@@ -222,7 +225,18 @@ UI and UX design are the next phase. Until then the app is an unstyled debug pag
 
 - **Hooks orchestrate; they don't compute.** No React Compiler: don't add `useMemo`, `useCallback` or `memo` for performance; use them only for a stable identity, with a comment saying why.
 - **React Aria** for anything with behaviour; style its states with its data attributes (`[data-pressed]`, `[data-focus-visible]`, `[data-hovered]`, `[data-disabled]`). Never pass `isInvalid={false}`.
-- **Styling:** values only from the theme contract; raw colours (`#hex`, `rgb()`, `hsl()`) are banned outside the theme (lint). The design system's rules get their own section here when it exists.
+- **Styling:** values only from the theme contract; raw colours (`#hex`, `rgb()`, `hsl()`) are banned outside the theme (lint).
+
+### The design system
+
+The look is the "spin 1 - sharper" design canvas; the screens are the wireframes in ABA-107. Every component is designed in Storybook before a section uses it (ABA-176 to ABA-183).
+
+- **The theme** (`src/theme/`, ABA-175): `palette.ts` has the colours by role (surface, line, text, accent, feedback, the crit tiers, each status by its id in `statuses.json`) and `rarities.ts` each mod card's material. `Theme.css.ts` makes them a vanilla-extract contract, `theme.color`, beside the tokens of `tokens.ts` (space on a 4px grid, radius, font, size, control heights, focus, motion): style with `theme.color.text.primary`, `theme.space[4]`, never a raw value.
+- **Dark only, light later:** the contract is made from the dark palette, so a light theme is a second palette of the same type, applied with `createGlobalTheme(":root[data-theme='light']", color, LIGHT)`.
+- **Fonts** are Saira and Saira Semi Condensed, self-hosted from Fontsource. `theme/fonts.ts` imports them: CSS imported inside a `.css.ts` file isn't bundled.
+- **Contrast is tested** (`theme/contrast.test.ts`): every text colour on every surface it sits on at 4.5, controls, focus, crit tiers and statuses at 3, and crit tiers next to each other apart by 1.15, so a new colour or surface is a new pair there.
+- **Stories:** every component has them, and the a11y addon fails a story with an axe violation. `Foundations` shows the theme itself.
+- The app takes the theme with its shell (ABA-187); until then the debug page stays unstyled.
 - **Accessibility (non-negotiable):** everything keyboard-operable with a visible focus ring; touch targets at least 44px on phones; colour never the only signal; a control can't be disabled without saying why; text contrast tested.
 
 ## Numbers and copy
@@ -294,7 +308,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 
 ## CI (GitHub Actions)
 
-- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
+- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, Storybook's build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
 - `preview`, in the same workflow, on a pull request that changes the app, after `checks`, from this repository alone (forks and Dependabot get no secrets): `pnpm app:preview pr-<number>`, a version uploaded but not deployed, at a workers.dev preview address it puts in one comment on the pull request and keeps up to date (ABA-174). Not a required check: Cloudflare being down mustn't block a merge.
 - `deploy`, in the same workflow, after `checks` and `e2e` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
 - `.github/workflows/pull-request-title.yml` checks the title and its ticket ID against the branch.
