@@ -35,4 +35,8 @@ pnpm dev      # the app
 
 You can help without writing code: the engine needs numbers read in the game. [CONTRIBUTING.md](CONTRIBUTING.md) says how, and the [open in-game tests](https://github.com/kouks/cephalon-abacus/issues?q=is%3Aissue+is%3Aopen+label%3A%22in-game+test%22) say what.
 
-Cephalon Abacus is a fan project. It is not affiliated with Digital Extremes. Its game data comes from the [Warframe Wiki](https://wiki.warframe.com) under CC BY-NC-SA 3.0: see [NOTICE.md](NOTICE.md).
+## Licence
+
+The code is under the [MIT licence](LICENSE). The game data comes from the [Warframe Wiki](https://wiki.warframe.com) and is shared under CC BY-NC-SA 3.0, with a `LICENSE` in each folder that holds it: see [NOTICE.md](NOTICE.md).
+
+Cephalon Abacus is a fan project. It is not affiliated with Digital Extremes.
