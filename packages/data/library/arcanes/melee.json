@@ -12,6 +12,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "legendary",
+      "description": ["On Finisher Kill: Gain 6 Initial Combo for the rest of your mission"],
       "compat": { "slots": ["melee"] },
       "effects": [
         {
@@ -35,6 +36,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1] },
       "rarity": "legendary",
+      "description": ["On Base Critical Hits: 100% chance for your attack to strike a second time"],
       "compat": { "slots": ["melee"] },
       "effects": [],
       "spawns": [

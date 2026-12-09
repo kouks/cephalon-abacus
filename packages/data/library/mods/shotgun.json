@@ -14,6 +14,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+60% Fire Rate", "+60% Puncture"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -31,6 +32,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Magazine Capacity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -46,6 +48,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Radiation", "+40% Magazine Capacity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.radiation", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -63,6 +66,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+60% Damage", "+60% Heat"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -80,6 +84,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Critical Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -95,6 +100,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Puncture"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -109,6 +115,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+60% Magazine Capacity", "-18% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -126,6 +133,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+90% Electricity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -143,6 +151,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+90% Cold"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -158,6 +167,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+60% Cold", "+40% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -175,6 +185,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Corpus"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -190,6 +201,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Orokin"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -205,6 +217,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Grineer"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -220,6 +233,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Infested"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -235,6 +249,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Murmur"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -250,6 +265,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+90% Toxin"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -264,6 +280,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["-60% Weapon Recoil"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "counterbalance",
@@ -280,6 +297,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+200% Critical Chance", "-20% Fire Rate"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [
@@ -298,6 +316,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Impact"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -312,6 +331,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+40% Projectile Speed"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "fatal-acceleration",
@@ -328,6 +348,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+20% Magazine Capacity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -343,6 +364,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+40% Critical Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "blunderbuss",
       "effects": [{ "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -358,6 +380,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Electricity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -375,6 +398,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+40% Cold"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -390,6 +414,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.12 Damage to Corpus"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -405,6 +430,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.12 Damage to Grineer"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -420,6 +446,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.12 Damage to Infested"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -435,6 +462,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Toxin"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.4 }]
     },
@@ -449,6 +477,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Impact"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -463,6 +492,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Puncture"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -477,6 +507,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+40% Multishot"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -492,6 +523,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Heat"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.4 }]
     },
@@ -506,6 +538,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+40% Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -521,6 +554,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+30% Critical Damage"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
@@ -537,6 +571,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+0.8 Punch Through"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 0.8 }]
     },
@@ -551,6 +586,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Ammo Maximum"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -566,6 +602,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Slash"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.12 }]
     },
@@ -580,6 +617,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+40% Fire Rate"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-barrage",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }]
@@ -595,6 +633,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+12% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -610,6 +649,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.12 }]
@@ -625,6 +665,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Puncture"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -639,6 +680,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Fire Rate", "-15% Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 },
@@ -656,6 +698,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Cold", "+60% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -673,6 +716,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Impact"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -688,6 +732,7 @@
       "family": "galvanized",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+110% Multishot", "On Kill:", "+30% Multishot for 20s. Stacks up to 4x."],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [
@@ -716,6 +761,11 @@
       "family": "galvanized",
       "drain": 2,
       "polarity": "vazarin",
+      "description": [
+        "+80% Status Chance",
+        "On Kill:",
+        "+40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x."
+      ],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [
@@ -743,6 +793,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+120% Multishot"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "hells-chamber",
       "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 1.2 }]
@@ -758,6 +809,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Heat"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -772,6 +824,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Weak Point Hit:", "+120% Critical Chance when Aiming for 9s"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -798,6 +851,7 @@
       "rarity": "common",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+90% Status Duration"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -812,6 +866,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Magnetic", "+40% Fire Rate"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.magnetic", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -829,6 +884,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -844,6 +900,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+110% Magazine Capacity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ammo-stock",
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 1.1 }]
@@ -859,6 +916,7 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+165% Electricity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "charged-shell",
       "effects": [
@@ -876,6 +934,7 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "vazarin",
+      "description": ["+165% Cold"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "chilling-grasp",
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -891,6 +950,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Corpus"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -906,6 +966,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Orokin"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -921,6 +982,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Grineer"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -936,6 +998,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Infested"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -951,6 +1014,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Murmur"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "cleanse-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -966,6 +1030,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["-85% Weapon Recoil"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "counterbalance",
@@ -982,6 +1047,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+165% Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "point-blank",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -997,6 +1063,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+110% Critical Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 1.1 }]
@@ -1012,6 +1079,7 @@
       "rarity": "legendary",
       "drain": 0,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 92% of Ammo Pick Up."],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-ammo-mutation",
       "effects": []
@@ -1027,6 +1095,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+100% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 1 }]
@@ -1042,6 +1111,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+60% Critical Damage"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "ravage",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -1057,6 +1127,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Reload:", "+105% Fire Rate when Aiming for 9s"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -1083,6 +1154,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Heat", "+60% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1100,6 +1172,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+2.1 Punch Through"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 2.1 }]
     },
@@ -1114,6 +1187,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+15% Reload Speed", "+1.2 Punch Through"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.15 },
@@ -1131,6 +1205,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Ammo Maximum"],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "ammoMax", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -1146,6 +1221,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Electricity", "+60% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1163,6 +1239,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 50% of Ammo Pick Up."],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-ammo-mutation",
@@ -1179,6 +1256,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Fire Rate"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-barrage",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -1194,6 +1272,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+90% Status Damage", "+60% Magazine Capacity"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "status.damage", "op": "STACKING_MULTIPLY", "value": 0.9 },
@@ -1211,6 +1290,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+90% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "shotgun-savvy",
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -1226,6 +1306,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Kill:", "+99% Critical Damage when Aiming for 9s"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         {
@@ -1252,6 +1333,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Slash"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -1266,6 +1348,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Slash"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -1280,6 +1363,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "exclusiveGroup": "tactical-pump",
       "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -1295,6 +1379,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+77% Accuracy", "-55% Fire Rate"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": -0.55 }]
     },
@@ -1309,6 +1394,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Toxin", "+60% Status Chance"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [
         { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1326,6 +1412,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Damage", "-60% Accuracy"],
       "compat": { "slots": ["primary"], "classes": ["shotgun"] },
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     }

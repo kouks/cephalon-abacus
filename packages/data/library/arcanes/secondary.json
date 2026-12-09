@@ -12,6 +12,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Heat Status Effect:", "+12% Damage for 10s. Stacks up to 480%."],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -35,6 +36,10 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": [
+        "On Electricity Status Effect:",
+        "+1.5% Reload Speed and +3% Multishot for 12s. Stacks up to 40x."
+      ],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -73,6 +78,7 @@
         ]
       },
       "rarity": "rare",
+      "description": ["On Puncture: Apply 3 Cold stacks on targets within 15m."],
       "compat": { "slots": ["secondary"] },
       "effects": [],
       "inflicts": [{ "onProc": "weakened", "status": "freeze", "count": 3 }]
@@ -86,6 +92,12 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": [
+        "On Weak Point Kill:",
+        "+120% Damage for 24s. Stacks up to 3x.",
+        "+30% to Headshot Multiplier",
+        "-50% Weapon Recoil"
+      ],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -110,6 +122,11 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": [
+        "On Melee Kill:",
+        "+60% Damage for 20s. Stacks up to 6x.",
+        "+7.5s Combo Duration"
+      ],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -133,6 +150,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Kill:", "+30% Damage for 4s. Stacks up to 12x.", "+30% Reload Speed"],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {

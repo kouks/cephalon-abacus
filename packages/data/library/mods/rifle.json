@@ -15,6 +15,7 @@
       "family": "amalgam",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+155% Damage", "+25% Sprint Speed"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -33,6 +34,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Ammo Maximum"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -51,6 +53,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["On Weak Point Hit:", "+135% Critical Chance when Aiming for 9s"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -81,6 +84,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Corpus"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -99,6 +103,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Orokin"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -117,6 +122,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Grineer"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -135,6 +141,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Infested"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -153,6 +160,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Murmur"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -171,6 +179,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Kill:", "+120% Critical Damage when Aiming for 9s"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -200,6 +209,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+100% Status Duration"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -217,6 +227,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Impact"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -234,6 +245,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+200% Critical Chance", "-20% Fire Rate (x2 for Bows)"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -255,6 +267,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+90% Cold"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -273,6 +286,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["-60% Magazine Capacity", "+48% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": -0.6 },
@@ -290,6 +304,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Slash"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -307,6 +322,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+30% Reload Speed"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -325,6 +341,10 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": [
+        "Improves the Blast Radius of weapons with Radial Attacks.",
+        "+24% Blast Range"
+      ],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -343,6 +363,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+10% Ammo Maximum"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -361,6 +382,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.1 Damage to Corpus"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -379,6 +401,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.1 Damage to Grineer"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -397,6 +420,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["x1.1 Damage to Infested"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -415,6 +439,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+40% Cold"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -433,6 +458,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Reload Speed"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -451,6 +477,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Heat"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -468,6 +495,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Toxin"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -485,6 +513,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Magazine Capacity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -503,6 +532,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+1 Punch Through"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -521,6 +551,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Puncture"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -538,6 +569,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+60% Critical Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -556,6 +588,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+60% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -574,6 +607,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+12% Impact"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -591,6 +625,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+10% Slash"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -608,6 +643,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+40% Damage"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -626,6 +662,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+20% Fire Rate (x2 for Bows)"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -643,6 +680,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+20% Multishot"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -661,6 +699,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+40% Electricity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -680,6 +719,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+60% Critical Damage"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -698,6 +738,11 @@
       "family": "galvanized",
       "drain": 2,
       "polarity": "vazarin",
+      "description": [
+        "+80% Status Chance",
+        "On Kill:",
+        "+40% Direct Damage per Status Type affecting the target for 20s. Stacks up to 2x."
+      ],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -729,6 +774,7 @@
       "family": "galvanized",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+80% Multishot", "On Kill:", "+30% Multishot for 20s. Stacks up to 5x."],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -760,6 +806,12 @@
       "family": "galvanized",
       "drain": 2,
       "polarity": "madurai",
+      "description": [
+        "On Weak Point Hit:",
+        "+120% Critical Chance when Aiming for 12s",
+        "On Weak Point Kill:",
+        "+40% Critical Chance when Aiming for 12s. Stacks up to 5x."
+      ],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -801,6 +853,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "vazarin",
+      "description": ["+60% Critical Damage", "+80% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -821,6 +874,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+12s Combo Duration"],
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 12 }]
     },
@@ -835,6 +889,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+165% Damage", "-55% Accuracy"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -852,6 +907,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Heat"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -869,6 +925,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Electricity", "+60% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -889,6 +946,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+90% Toxin"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -906,6 +964,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+30% Magazine Capacity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -924,6 +983,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Magnetic", "+40% Magazine Capacity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -944,6 +1004,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Toxin", "+60% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -964,6 +1025,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+2.1 Punch Through"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -982,6 +1044,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Puncture"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -999,6 +1062,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Puncture"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1016,6 +1080,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+150% Critical Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1034,6 +1099,10 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": [
+        "+350% Weak Point Damage",
+        "+350% Weak Point Critical Chance. Multishot cannot be modified."
+      ],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1055,6 +1124,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Corpus"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1073,6 +1143,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Orokin"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1091,6 +1162,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Grineer"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1109,6 +1181,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Infested"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1127,6 +1200,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Murmur"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1145,6 +1219,7 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "vazarin",
+      "description": ["+165% Cold"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1163,6 +1238,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+55% Reload Speed"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1181,6 +1257,10 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "madurai",
+      "description": [
+        "Improves the Blast Radius of weapons with Radial Attacks.",
+        "+44% Blast Range"
+      ],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1199,6 +1279,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+55% Magazine Capacity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1217,6 +1298,7 @@
       "rarity": "legendary",
       "drain": 0,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 92% of Ammo Pick Up."],
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "exclusiveGroup": "rifle-ammo-mutation",
       "effects": []
@@ -1232,6 +1314,7 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+55% Fire Rate (x2 for Bows)", "+2.2 Punch Through"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1253,6 +1336,7 @@
       "rarity": "legendary",
       "drain": 0,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 92% of Ammo Pick Up."],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "exclusiveGroup": "sniper-ammo-mutation",
@@ -1269,6 +1353,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["-85% Weapon Recoil"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -1288,6 +1373,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Radiation", "+40% Reload Speed"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1308,6 +1394,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 50% of Ammo Pick Up."],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "exclusiveGroup": "rifle-ammo-mutation",
@@ -1324,6 +1411,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+90% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1342,6 +1430,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+90% Status Damage", "+0.6 Punch Through"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1362,6 +1451,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Cold", "+60% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1382,6 +1472,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Impact"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1399,6 +1490,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Slash"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1416,6 +1508,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+165% Damage"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1434,6 +1527,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+30% Fire Rate (x2 for Bows)", "+1.2 Punch Through"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1455,6 +1549,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 50% of Ammo Pick Up."],
       "exilus": true,
       "compat": { "slots": ["primary"], "classes": ["sniper"] },
       "exclusiveGroup": "sniper-ammo-mutation",
@@ -1471,6 +1566,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Fire Rate (x2 for Bows)"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1488,6 +1584,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Multishot"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1506,6 +1603,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["On Reload:", "+75% Fire Rate when Aiming for 9s"],
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "effects": [
         {
@@ -1532,6 +1630,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["-60% Weapon Recoil"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -1551,6 +1650,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Electricity"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1570,6 +1670,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+66% Magazine Capacity", "-33% Reload Speed"],
       "compat": { "slots": ["primary"], "classes": ["rifle"] },
       "effects": [
         { "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.66 },
@@ -1587,6 +1688,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Projectile Speed"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -1605,6 +1707,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Heat", "+60% Status Chance"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1625,6 +1728,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+90% Fire Rate (x2 for Bows)", "-15% Damage"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1645,6 +1749,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["-90% Weapon Recoil", "-36% Fire Rate (x2 for Bows)"],
       "exilus": true,
       "compat": {
         "slots": ["primary"],
@@ -1663,6 +1768,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "madurai",
+      "description": ["+120% Critical Damage"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
@@ -1680,6 +1786,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+20% Magazine Capacity", "+60% Heat"],
       "compat": {
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]

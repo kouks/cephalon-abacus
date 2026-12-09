@@ -14,6 +14,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+40% Armor"],
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -29,6 +30,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["Drains Energy to stop Lethal Damage with 60% Efficiency."],
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -44,6 +46,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+40% Health"],
       "compat": { "slots": ["warframe"] },
       "set": "gladiator",
       "effects": []
@@ -59,6 +62,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+30m Enemy Radar"],
       "exilus": true,
       "compat": { "slots": ["warframe"] },
       "set": "vigilante",
@@ -75,6 +79,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "vazarin",
+      "description": ["+60% Shield Recharge", "-30% Shield Recharge Delay"],
       "compat": { "slots": ["warframe"] },
       "set": "vigilante",
       "effects": []

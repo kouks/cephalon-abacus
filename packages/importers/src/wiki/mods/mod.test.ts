@@ -31,6 +31,7 @@ describe('a wiki mod, as our module (ABA-159)', () => {
       gameVersion: '44.1.4.1',
       kind: 'mod',
       rank: { max: 10, perRank: 'linear' },
+      description: ['+165% Multishot'],
       compat: { slots: ['primary'], classes: ['shotgun'] },
       exclusiveGroup: 'hells-chamber',
       set: 'hunter',
@@ -38,9 +39,10 @@ describe('a wiki mod, as our module (ABA-159)', () => {
     });
   });
 
-  it('reads what its card shows: rarity, family, drain, polarity and exilus (ABA-195)', () => {
+  it('reads what its card shows: rarity, family, drain, polarity, text and exilus (ABA-195)', () => {
     const { mod, notes } = modFrom(`{
-      Name = "Galvanized Chamber", Type = "Sniper", Description = "", Rarity = "Rare",
+      Name = "Galvanized Chamber", Type = "Sniper", Rarity = "Rare",
+      Description = "+60% <DT_FIRE_COLOR>Heat\\r\\n\\r\\n+20% Multishot",
       Class = "Galvanized", BaseDrain = 6, Polarity = "Madurai", IsExilus = true,
     }`);
     expect(mod).toMatchObject({
@@ -49,6 +51,7 @@ describe('a wiki mod, as our module (ABA-159)', () => {
       drain: 6,
       polarity: 'madurai',
       exilus: true,
+      description: ['+60% Heat', '+20% Multishot'],
     });
     expect(notes).toEqual([]);
     expect(

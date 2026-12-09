@@ -12,6 +12,10 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "uncommon",
+      "description": [
+        "On Critical Hit:",
+        "30% chance for +90% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s"
+      ],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -36,6 +40,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Wall Latch:", "+150% Damage to Primary and Secondary weapons for 30s"],
       "compat": { "slots": ["primary", "secondary"] },
       "effects": [
         {
@@ -60,6 +65,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Damaged:", "21% chance for +45% Critical Chance for 12s"],
       "compat": { "slots": ["primary", "secondary", "melee"] },
       "effects": [
         {
@@ -84,6 +90,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "uncommon",
+      "description": ["On Reload:", "60% chance for +150% Damage to Pistols for 24s"],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -108,6 +115,10 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": [
+        "On Critical Hit:",
+        "60% chance for +180% Melee Damage to Melee Weapons for 18s"
+      ],
       "compat": { "slots": ["melee"] },
       "effects": [
         {
@@ -132,6 +143,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Weak Point Hit:", "+300% Damage for 18s on Secondary Weapon"],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {
@@ -156,6 +168,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Melee Kill:", "30% chance for +300% Primary Weapon Damage for 12s"],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -180,6 +193,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Headshot:", "15% chance for +180% Damage to Primary Weapons for 24s"],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -204,6 +218,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "rare",
+      "description": ["On Reload:", "60% chance for +150% Damage to Primary Weapons for 24s"],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -228,6 +243,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "common",
+      "description": ["On Critical Hit:", "15% chance for +90% Fire Rate to Shotguns for 12s"],
       "compat": { "slots": ["primary"] },
       "effects": [
         {
@@ -252,6 +268,7 @@
       "kind": "arcane",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "uncommon",
+      "description": ["On Critical Hit:", "90% chance for +120% Fire Rate to Pistols for 9s"],
       "compat": { "slots": ["secondary"] },
       "effects": [
         {

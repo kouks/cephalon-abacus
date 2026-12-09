@@ -14,6 +14,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -28,6 +29,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Melee Kill:", "+35% Attack Speed for 10s. Stacks up to 2x."],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fury",
       "effects": [
@@ -54,6 +56,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+40% Critical Chance stacks with Combo Multiplier"],
       "compat": { "slots": ["melee"] },
       "effects": [
         {
@@ -74,6 +77,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+12s Combo Duration"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "body-count",
       "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 12 }]
@@ -89,6 +93,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Slash"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -103,6 +108,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+120% Impact"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
@@ -117,6 +123,7 @@
       "rarity": "rare",
       "drain": 10,
       "polarity": "madurai",
+      "description": ["+80% Melee Damage per Status Type affecting the target"],
       "compat": { "slots": ["melee"] },
       "effects": [
         {
@@ -137,6 +144,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+30 Initial Combo", "-50% Combo Duration"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "combo.initial", "op": "ADD", "value": 30 },
@@ -154,6 +162,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+10s Combo Duration", "+40% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "combo.duration", "op": "ADD", "value": 10 },
@@ -171,6 +180,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Toxin"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fever-strike",
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -186,6 +196,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["On Melee Kill:", "+23.3% Attack Speed for 10s. Stacks up to 2x."],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fury",
       "effects": [
@@ -212,6 +223,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+60% Toxin"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fever-strike",
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -227,6 +239,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+20% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fury",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -242,6 +255,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Impact"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "heavy-trauma",
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -257,6 +271,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Slash"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
@@ -271,6 +286,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+60% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
@@ -285,6 +301,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+60% Heat"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
@@ -299,6 +316,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "vazarin",
+      "description": ["+60% Cold"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
@@ -313,6 +331,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Critical Damage"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "organ-shatter",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -328,6 +347,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+80% Melee Damage"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "pressure-point",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.8 }]
@@ -343,6 +363,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+40% Heavy Attack Efficiency"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "reflex-coil",
       "effects": [{ "bucket": "heavy.efficiency", "op": "ADD", "value": 0.4 }]
@@ -358,6 +379,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+60% Electricity"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 }
@@ -374,6 +396,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.2 Damage to Corpus"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -389,6 +412,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.2 Damage to Grineer"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -404,6 +428,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.2 Damage to Infested"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.2 }]
@@ -419,6 +444,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
@@ -433,6 +459,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+40% Heavy Attack Efficiency", "+60% Electricity"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "heavy.efficiency", "op": "ADD", "value": 0.4 },
@@ -450,6 +477,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Radiation", "+40% Heavy Attack Efficiency"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.radiation", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -467,6 +495,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+30% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fury",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -483,6 +512,11 @@
       "family": "galvanized",
       "drain": 2,
       "polarity": "vazarin",
+      "description": [
+        "+80% Status Damage",
+        "On Melee Kill:",
+        "+30% Status Chance for 20s. Stacks up to 4x."
+      ],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "melee-elementalist",
       "effects": [
@@ -511,6 +545,11 @@
       "family": "galvanized",
       "drain": 2,
       "polarity": "madurai",
+      "description": [
+        "+50% Heavy Attack Efficiency",
+        "On Melee Kill:",
+        "+20 Initial Combo for 20s. Stacks up to 4x."
+      ],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "reflex-coil",
       "effects": [
@@ -538,6 +577,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Critical Damage"],
       "compat": { "slots": ["melee"] },
       "set": "gladiator",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
@@ -553,6 +593,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "naramon",
+      "description": ["+6s Combo Duration"],
       "compat": { "slots": ["melee"] },
       "set": "gladiator",
       "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
@@ -568,6 +609,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+30% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "set": "gladiator",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -583,6 +625,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Impact"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "heavy-trauma",
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -598,6 +641,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Slash"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -612,6 +656,7 @@
       "rarity": "common",
       "drain": 6,
       "polarity": "madurai",
+      "description": ["+110% Status Duration"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 1.1 }]
     },
@@ -626,6 +671,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Magnetic", "+20% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.magnetic", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -643,6 +689,7 @@
       "rarity": "common",
       "drain": 2,
       "polarity": "vazarin",
+      "description": ["+90% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -657,6 +704,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Heat"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -671,6 +719,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "vazarin",
+      "description": ["+90% Cold"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -685,6 +734,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+90% Critical Damage"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "organ-shatter",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.9 }]
@@ -700,6 +750,7 @@
       "rarity": "common",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+120% Melee Damage"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "pressure-point",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.2 }]
@@ -715,6 +766,7 @@
       "rarity": "legendary",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+165% Toxin"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fever-strike",
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -730,6 +782,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+55% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "fury",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -745,6 +798,7 @@
       "rarity": "legendary",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+165% Impact"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "heavy-trauma",
       "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -760,6 +814,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+165% Melee Damage"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "pressure-point",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
@@ -775,6 +830,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Corpus"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -790,6 +846,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Orokin"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -805,6 +862,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Grineer"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -820,6 +878,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Infested"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -835,6 +894,7 @@
       "rarity": "legendary",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.55 Damage to Murmur"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
@@ -850,6 +910,7 @@
       "rarity": "uncommon",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+60% Heavy Attack Efficiency"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "reflex-coil",
       "effects": [{ "bucket": "heavy.efficiency", "op": "ADD", "value": 0.6 }]
@@ -865,6 +926,7 @@
       "rarity": "rare",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+60% Slash", "+80% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -882,6 +944,7 @@
       "rarity": "uncommon",
       "drain": 6,
       "polarity": "naramon",
+      "description": ["+90% Electricity"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.9 }
@@ -898,6 +961,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Corpus"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-corpus",
       "effects": [{ "bucket": "damage.faction.corpus", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -913,6 +977,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Orokin"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-orokin",
       "effects": [{ "bucket": "damage.faction.orokin", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -928,6 +993,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Grineer"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-grineer",
       "effects": [{ "bucket": "damage.faction.grineer", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -943,6 +1009,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Infested"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-infested",
       "effects": [{ "bucket": "damage.faction.infested", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -958,6 +1025,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["x1.3 Damage to Murmur"],
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.3 }]
@@ -973,6 +1041,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+100% Melee Damage", "-20% Attack Speed"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1 },
@@ -990,6 +1059,7 @@
       "rarity": "rare",
       "drain": 2,
       "polarity": "naramon",
+      "description": ["+90% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
@@ -1004,6 +1074,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Cold", "+60% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1021,6 +1092,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Toxin", "+60% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1038,6 +1110,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Heat", "+60% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1055,6 +1128,7 @@
       "rarity": "rare",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+60% Electricity", "+60% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
@@ -1072,6 +1146,7 @@
       "rarity": "uncommon",
       "drain": 4,
       "polarity": "madurai",
+      "description": ["+40% Status Chance per Combo Multiplier"],
       "compat": { "slots": ["melee"] },
       "effects": [
         {

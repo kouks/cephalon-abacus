@@ -73,6 +73,8 @@ export const moduleSchema = object({
   drain: z.number().int().exactOptional(),
   /** Absent: none, so it costs the same in every slot. */
   polarity: polaritySchema.exactOptional(),
+  /** What its card says at max rank, a line each, as the wiki writes it. */
+  description: list(z.string().min(1)).exactOptional(),
   /** It fits the exilus slot. */
   exilus: z.literal(true).exactOptional(),
   compat: compatSchema,

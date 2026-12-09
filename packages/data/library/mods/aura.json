@@ -14,6 +14,7 @@
       "rarity": "uncommon",
       "drain": -2,
       "polarity": "naramon",
+      "description": ["Enemies lose -18% Armor"],
       "compat": {
         "slots": [
           "primary",

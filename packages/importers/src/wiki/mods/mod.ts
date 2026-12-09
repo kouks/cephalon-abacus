@@ -39,12 +39,27 @@ export const rarityOf = (entry: LuaTable, notes: Notes) => {
   return word === undefined ? {} : field('rarity', lookup(RARITIES, word, { notes, at: 'Rarity' }));
 };
 
-/** What its card shows besides its name and stats: rarity, family, drain, polarity, exilus. */
+/** Its description's lines, where it has any, without the game's icons (`<DT_FIRE_COLOR>`). */
+export const descriptionOf = (entry: LuaTable) => {
+  const lines = (stringAt(entry, 'Description') ?? '')
+    .split(/\r?\n/)
+    .map((line) =>
+      line
+        .replace(/<[A-Z_]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+    .filter((line) => line !== '');
+  return lines.length === 0 ? {} : { description: lines };
+};
+
+/** What its card shows besides its name: rarity, family, drain, polarity, its text and exilus. */
 const cardOf = (mod: LuaTable, notes: Notes) => ({
   ...rarityOf(mod, notes),
   ...field('family', FAMILIES[stringAt(mod, 'Class') ?? '']),
   ...field('drain', numberAt(mod, 'BaseDrain')),
   ...modPolarityOf(mod, notes),
+  ...descriptionOf(mod),
   ...(mod['IsExilus'] === true ? { exilus: true } : {}),
 });
 
