@@ -13,6 +13,7 @@ export const root = style({
 
 export const group = style({
   display: 'inline-flex',
+  flexWrap: 'wrap',
   gap: '2px',
   padding: '3px',
   border: `1px solid ${theme.color.line.strong}`,

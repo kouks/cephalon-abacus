@@ -6094,6 +6094,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+0.5 Range"],
                 "compat": { "slots": ["melee"] },
                 "effects": [{ "bucket": "range", "op": "ADD", "value": 0.5 }]
               },
@@ -6103,6 +6104,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+25% Attack Speed"],
                 "compat": { "slots": ["melee"] },
                 "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.25 }]
               },
@@ -6112,6 +6114,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+30% Sprint Speed"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               }
@@ -6126,6 +6129,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Gain 5 Combo for every 10m of continuous slide"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6135,6 +6139,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Increase range of aerial melee attacks by +0.5m."],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6144,6 +6149,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+60% Finisher Damage"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               }
@@ -6158,6 +6164,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Reach 3x Combo and Heavy Attack to activate Incarnon Form"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6167,6 +6174,9 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "On Airborne Melee Kill: +50% Melee Damage for 10s. Stacks up to 3x."
+                ],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6176,6 +6186,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Finisher: 20 Combo on Finisher"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               }
@@ -6190,6 +6201,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Finisher: +40% Heavy Attack Efficiency for 40s"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6199,6 +6211,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Finisher: Stun aware enemies in a 10m Radius"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               },
@@ -6208,6 +6221,7 @@
                 "source": "https://wiki.warframe.com/w/Innodem",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Collecting ammo grants 5 Melee Combo counter"],
                 "compat": { "slots": ["melee"] },
                 "effects": []
               }

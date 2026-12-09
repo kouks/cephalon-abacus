@@ -37,3 +37,19 @@ it('names its reason when disabled', () => {
     screen.getByText('This enemy has no head').id,
   );
 });
+
+it('chooses none by pressing the chosen segment again, where it clears', async () => {
+  const handleClear = vi.fn();
+  render(
+    <SegmentedControl
+      label="Hit zone"
+      options={OPTIONS}
+      value="body"
+      onChange={vi.fn()}
+      onClear={handleClear}
+    />,
+  );
+  await userEvent.tab();
+  await userEvent.keyboard(' ');
+  expect(handleClear).toHaveBeenCalledOnce();
+});

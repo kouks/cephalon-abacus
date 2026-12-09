@@ -2154,6 +2154,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["-40% Recoil"],
                 "compat": { "slots": ["secondary"] },
                 "effects": []
               },
@@ -2163,6 +2164,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+20% Fire Rate"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
               },
@@ -2172,6 +2174,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Movement Speed while Aiming"],
                 "compat": { "slots": ["secondary"] },
                 "effects": []
               }
@@ -2186,6 +2189,9 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "On Headshot: +30% Reload Speed for 12 seconds. Stacks up to 3 times."
+                ],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   {
@@ -2206,6 +2212,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["30% Magazine Reloaded per second while Holstered"],
                 "compat": { "slots": ["secondary"] },
                 "effects": []
               },
@@ -2215,6 +2222,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Gain 60% Ammo Efficiency while Aim Gliding or Sliding."],
                 "compat": { "slots": ["secondary"] },
                 "effects": []
               }
@@ -2229,6 +2237,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Headshot damage"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   { "bucket": "headshot.damage", "op": "STACKING_MULTIPLY", "value": 0.5 }
@@ -2240,6 +2249,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Headshots Build +50% more Incarnon Transmutation charge."],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   { "bucket": "incarnon.charge", "op": "STACKING_MULTIPLY", "value": 0.5 }
@@ -2251,6 +2261,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
@@ -2268,6 +2279,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["50% chance to deal +2000% damage on non-critical hits"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   { "bucket": "attrition.chance", "op": "ADD", "value": 0.5 },
@@ -2280,6 +2292,7 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Headshot: +40% Ammo Efficiency for 6 seconds."],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   {
@@ -2301,6 +2314,9 @@
                 "source": "https://wiki.warframe.com/w/Laetum",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "On Hit that is neither Critical nor applies a Status Effect: +400% damage for 10 seconds. Stacks up to 3 times."
+                ],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
                   {
