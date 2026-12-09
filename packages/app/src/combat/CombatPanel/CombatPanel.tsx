@@ -31,7 +31,11 @@ export const CombatPanel = (props: CombatPanelProps) => {
         <NumberField {...every.strength} />
         <NumberField {...every.killRate} />
         <NumberField {...every.duration} />
-        {aiming !== undefined && <Switch {...aiming.aiming} />}
+        {aiming !== undefined && (
+          <div className={styles.switchCell}>
+            <Switch {...aiming.aiming} />
+          </div>
+        )}
         {aiming?.zoom !== undefined && <Select {...aiming.zoom} />}
         {sniper !== undefined && <NumberField {...sniper} />}
         {melee !== undefined && (

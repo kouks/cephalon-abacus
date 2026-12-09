@@ -12,7 +12,7 @@ const meta = {
   component: CombatPanel,
   args: {
     weapon: weaponOf('soma-prime'),
-    scenario: scenarioOf({ weaponId: 'soma-prime', abilityStrength: 2.45 }),
+    scenario: { ...scenarioOf({ weaponId: 'soma-prime', abilityStrength: 2.45 }), killRate: 0.5 },
     stances: [...library.stances.values()],
     onChange: fn(),
   },
@@ -38,7 +38,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Soma Prime aims, but has no scope or sniper combo. */
+/** Soma Prime aims, but has no scope or sniper combo. A kill elsewhere every 2 s. */
 export const Gun: Story = {};
 
 /** Gram Prime at 47 hits, a heavy attack at 3x, in its stanceless block combo. */
@@ -59,13 +59,5 @@ export const Sniper: Story = {
   args: {
     weapon: weaponOf('vectis-prime'),
     scenario: scenarioOf({ weaponId: 'vectis-prime', aiming: 6, sniperCombo: 15 }),
-  },
-};
-
-/** Felarx, an Incarnon gun, from the hip, with a kill elsewhere every 2 s. */
-export const Incarnon: Story = {
-  args: {
-    weapon: weaponOf('felarx'),
-    scenario: { ...scenarioOf({ weaponId: 'felarx' }), killRate: 0.5 },
   },
 };
