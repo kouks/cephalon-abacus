@@ -1,9 +1,10 @@
 import type { Effect } from '@/schema/effect';
-import type { Module } from '@/schema/module';
+import type { Module, Polarity } from '@/schema/module';
 import { moduleSchema } from '@/schema/module';
 import { USER_PREFIX } from '@/schema/primitives';
 import type { Slot, WeaponClass } from '@/schema/weaponClass';
 
+import { lineOf, RIVEN_LABELS } from './rivenLines';
 import type { RivenStat, RivenStatId, Shown } from './rivenStats';
 import { RIVEN_STATS } from './rivenStats';
 
@@ -11,6 +12,9 @@ const SOURCE = 'https://wiki.warframe.com/w/Riven_Mods';
 
 /** A riven's stats besides its spliced trait (the wiki's Riven Mods page). */
 const MOST_STATS = 4;
+
+/** A riven's max rank: each stat grows by a ninth of its max a rank (the wiki's Riven Mods page). */
+const MAX_RANK = 8;
 
 export type RivenInput = {
   readonly id: string;
@@ -20,6 +24,11 @@ export type RivenInput = {
   readonly classes?: readonly WeaponClass[];
   /** Each stat as the game shows it: 136.7 for "+136.7%", 1.46 for "x1.46", 2.7 for "2.7m". */
   readonly stats: readonly { readonly stat: RivenStatId; readonly shown: number }[];
+  /** The rank it is at, 0 to 8, which its stats are shown at. Absent: 8. */
+  readonly rank?: number;
+  /** Its drain as the card shows it, at its rank. */
+  readonly drain?: number;
+  readonly polarity?: Polarity;
 };
 
 export type RivenResult =
@@ -35,6 +44,13 @@ const FROM_SHOWN: Readonly<Record<Shown, (shown: number) => number>> = {
   amount: (shown) => shown,
 };
 
+/** What a stat shown at a rank is at max rank: × 9 ÷ (rank + 1), a multiplier on its bonus. */
+const AT_MAX: Readonly<Record<Shown, (shown: number, scale: number) => number>> = {
+  percent: (shown, scale) => shown * scale,
+  multiplier: (shown, scale) => 1 + (shown - 1) * scale,
+  amount: (shown, scale) => shown * scale,
+};
+
 const effectsOf = (stat: RivenStat, shown: number): readonly Effect[] => {
   if (stat.bucket === undefined) return [];
   const value = FROM_SHOWN[stat.shown](shown);
@@ -44,7 +60,12 @@ const effectsOf = (stat: RivenStat, shown: number): readonly Effect[] => {
     : [effect];
 };
 
-const problemsOf = ({ id, stats }: RivenInput): readonly string[] => {
+const rankProblems = (rank: number) =>
+  Number.isInteger(rank) && rank >= 0 && rank <= MAX_RANK
+    ? []
+    : [`A riven's rank is a whole number from 0 to ${String(MAX_RANK)}`];
+
+const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string[] => {
   const ids = stats.map(({ stat }) => stat);
   const splicedCount = ids.filter((stat) => RIVEN_STATS[stat].spliced === true).length;
   return [
@@ -54,14 +75,20 @@ const problemsOf = ({ id, stats }: RivenInput): readonly string[] => {
     ...(ids.length - splicedCount > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
     ...(splicedCount > 1 ? ['A riven has at most one spliced trait'] : []),
     ...(new Set(ids).size < ids.length ? ['A riven has each stat once'] : []),
+    ...rankProblems(rank),
   ];
 };
 
 /** A riven from its stats as the game shows them: a user's module (BIBLE §13, ABA-170). */
 export const rivenOf = (input: RivenInput): RivenResult => {
-  const { id, name, gameVersion, slot, classes, stats } = input;
+  const { id, name, gameVersion, slot, classes, rank = MAX_RANK, drain, polarity } = input;
   const problems = problemsOf(input);
   if (problems.length > 0) return { ok: false, problems };
+  const scale = (MAX_RANK + 1) / (rank + 1);
+  const stats = input.stats.map(({ stat, shown }) => ({
+    stat,
+    shown: decimal(AT_MAX[RIVEN_STATS[stat].shown](shown, scale)),
+  }));
 
   const parsed = moduleSchema.safeParse({
     id,
@@ -71,12 +98,16 @@ export const rivenOf = (input: RivenInput): RivenResult => {
     kind: 'riven',
     compat: { slots: [slot], ...(classes === undefined ? {} : { classes }) },
     effects: stats.flatMap(({ stat, shown }) => effectsOf(RIVEN_STATS[stat], shown)),
+    rank: { max: MAX_RANK, perRank: 'linear' },
+    ...(drain === undefined ? {} : { drain: drain - rank }),
+    ...(polarity === undefined ? {} : { polarity }),
+    description: stats.map(({ stat, shown }) => lineOf(stat, shown)),
   });
   if (!parsed.success) return { ok: false, problems: parsed.error.issues.map((i) => i.message) };
 
   const leftOut = stats.flatMap(({ stat }) => {
     const reason = RIVEN_STATS[stat].leftOut;
-    return reason === undefined ? [] : [`${stat}: ${reason}`];
+    return reason === undefined ? [] : [`${RIVEN_LABELS[stat]}: the engine leaves out ${reason}`];
   });
   return { ok: true, module: parsed.data, leftOut };
 };
