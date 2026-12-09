@@ -5,6 +5,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Panel } from '@/ui/Panel/Panel';
 import { Select } from '@/ui/Select/Select';
+import * as control from '@/ui/Control.css';
 import { Switch } from '@/ui/Switch/Switch';
 
 import * as styles from './CombatPanel.css';
@@ -32,8 +33,13 @@ export const CombatPanel = (props: CombatPanelProps) => {
         <NumberField {...every.killRate} />
         <NumberField {...every.duration} />
         {aiming !== undefined && (
-          <div className={styles.switchCell}>
-            <Switch {...aiming.aiming} />
+          <div className={control.field}>
+            <span className={control.label} aria-hidden="true">
+              {aiming.aiming.label}
+            </span>
+            <div className={styles.switchBox}>
+              <Switch {...aiming.aiming} isLabelHidden states={{ on: 'On', off: 'Off' }} />
+            </div>
           </div>
         )}
         {aiming?.zoom !== undefined && <Select {...aiming.zoom} />}

@@ -11,11 +11,10 @@ export const fields = style({
   gap: `${theme.space[4]} ${theme.space[4]}`,
 });
 
-/** A switch has no label above it: it sits beside the boxes of the fields in its row, not their labels. */
-export const switchCell = style({
+/** A switch in a field's box row, as tall as the boxes beside it. */
+export const switchBox = style({
   display: 'flex',
   alignItems: 'center',
   minHeight: theme.control.md,
-  marginTop: `calc(${theme.size.md} * ${theme.leading.normal} + ${theme.space[1]})`,
   '@media': { [TOUCH]: { minHeight: `calc(${theme.control.lg} + 2px)` } },
 });
