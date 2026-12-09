@@ -1,7 +1,5 @@
 import { expect, it } from 'vitest';
 
-import { evaluateNow } from '@/engine/evaluateNow';
-import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
 
 import { answersTo, withRun } from './answers';
@@ -10,25 +8,27 @@ import { DEFAULT_BUILDS } from './builds';
 const older = scenarioOf({ weaponId: 'braton' });
 const newer = { ...older, seed: 2 };
 
-it('takes only the answers to this scenario, none to an older one', () => {
+it('keeps the latest answers, marked out of date while they are to an older scenario', () => {
   const failed = { status: 'failed', message: 'no' } as const;
   const answers = {
-    evaluated: { scenario: newer, reply: failed },
-    fought: { scenario: older, reply: failed },
+    evaluated: { scenario: older, reply: failed },
+    fought: { scenario: newer, reply: failed },
     progress: { scenario: older, reply: 120 },
-    gained: { scenario: newer, reply: { status: 'gained', bursts: [10] } as const },
+    gained: undefined,
   };
   expect(answersTo(newer, answers)).toEqual({
     reply: failed,
+    answered: older,
+    isStale: true,
     fight: undefined,
-    done: undefined,
+    isFightStale: false,
+    done: 0,
     gains: new Map(),
   });
-  expect(answersTo(older, answers)).toEqual({
-    reply: undefined,
-    fight: undefined,
+  expect(answersTo(older, answers)).toMatchObject({
+    isStale: false,
+    isFightStale: true,
     done: 120,
-    gains: new Map(),
   });
 });
 
@@ -37,18 +37,17 @@ it('keeps the run settings the controls wrote, and nothing else of the scenario'
   expect(shared).toEqual({ ...DEFAULT_BUILDS.shared, mode: 'expected', seed: 2 });
 });
 
-it('says what each module adds to burst DPS once the build and its gains are both answered', () => {
+it('says what each module adds to burst DPS, from the gains answer alone', () => {
   const build = {
     ...newer.build,
     modules: [{ moduleId: 'serration' }, { moduleId: 'split-chamber' }],
   };
   const scenario = { ...newer, build };
-  const result = evaluateNow(scenario, library);
   const answers = {
-    evaluated: { scenario, reply: { status: 'evaluated', result } as const },
+    evaluated: undefined,
     fought: undefined,
     progress: undefined,
-    gained: { scenario, reply: { status: 'gained', bursts: [result.burstDps / 3, 0] } as const },
+    gained: { scenario, reply: { status: 'gained', burst: 300, bursts: [100, 0] } as const },
   };
-  expect(answersTo(scenario, answers).gains).toEqual(new Map([['serration', '+200%']]));
+  expect(answersTo(newer, answers).gains).toEqual(new Map([['serration', '+200%']]));
 });

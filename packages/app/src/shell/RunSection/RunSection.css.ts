@@ -21,3 +21,22 @@ export const part = style({
 export const results = style({ flex: '1 1 100%', minWidth: 0, padding: theme.space[4] });
 
 export const problems = style({ margin: 0, paddingInlineStart: theme.space[5] });
+
+/**
+ * Results for an older scenario, kept until the new ones come: an "Updating" tag in the corner, the
+ * numbers left at full contrast, which dimming them would break.
+ */
+export const stale = style({
+  position: 'relative',
+  '::after': {
+    content: '"Updating"',
+    position: 'absolute',
+    top: theme.space[2],
+    insetInlineEnd: theme.space[3],
+    padding: `0 ${theme.space[2]}`,
+    borderRadius: theme.radius.sm,
+    background: theme.color.surface.raised,
+    color: theme.color.text.secondary,
+    fontSize: theme.size.sm,
+  },
+});

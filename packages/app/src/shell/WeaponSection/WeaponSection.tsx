@@ -9,6 +9,7 @@ import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
 
 import type { Build } from '../builds';
+import { stale } from '../RunSection/RunSection.css';
 import type { Gains } from '../modSlots';
 import * as styles from './WeaponSection.css';
 import { useWeaponSection } from './WeaponSection.hooks';
@@ -20,6 +21,8 @@ export type WeaponSectionProps = {
   readonly attacks?: readonly AttackMetrics[];
   /** What each mod adds to burst DPS, by its id. */
   readonly gains: Gains;
+  /** Whether the stats and gains are for an older scenario, while the engine works on this one. */
+  readonly isStale?: boolean;
   readonly onChange: (build: Build) => void;
 };
 
@@ -35,12 +38,14 @@ const WeaponColumn = (section: Section) => (
     {section.attacks === undefined ? (
       <Loading label="Working out the weapon’s stats" lines={6} />
     ) : (
-      <WeaponCard
-        weapon={section.weapon}
-        attacks={section.attacks}
-        attackId={section.attackId}
-        onAttackChange={section.handleAttack}
-      />
+      <div className={section.isStale ? stale : undefined} aria-busy={section.isStale}>
+        <WeaponCard
+          weapon={section.weapon}
+          attacks={section.attacks}
+          attackId={section.attackId}
+          onAttackChange={section.handleAttack}
+        />
+      </div>
     )}
   </div>
 );

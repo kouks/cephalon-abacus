@@ -35,6 +35,11 @@ export const Fought: Story = {
 /** The damage worked out, the runs on their way. */
 export const Running: Story = { args: { reply: { status: 'evaluated', result }, done: 20 } };
 
+/** The last results kept, tagged Updating, while the engine works on a change. */
+export const OutOfDate: Story = {
+  args: { reply: { status: 'evaluated', result }, fight, done: 0, isStale: true },
+};
+
 /** Before the engine answers. */
 export const Working: Story = {};
 

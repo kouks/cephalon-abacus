@@ -19,6 +19,8 @@ export type RunSectionProps = {
   readonly reply?: Reply;
   readonly fight?: SimulationResult;
   readonly done?: number;
+  /** Whether the results are for an older scenario, while the engine works on this one. */
+  readonly isStale?: boolean;
   readonly onChange: (scenario: Scenario) => void;
   readonly onRerun: () => void;
   readonly onChangeTarget: () => void;
@@ -58,7 +60,10 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => (
         {...defined({ done: props.done })}
       />
     </div>
-    <div className={styles.results}>
+    <div
+      className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
+      aria-busy={props.isStale}
+    >
       {reply === undefined && <Loading label="Working out the damage" lines={2} />}
       {reply?.status === 'evaluated' && (
         <ResultsBar
