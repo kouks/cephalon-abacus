@@ -87,7 +87,9 @@ describe('rivenOf', () => {
       { stat: 'slideCritChance', shown: 120 },
     ]);
     expect(module.effects.map(({ bucket }) => bucket)).toEqual(['damage.base']);
-    expect(leftOut).toEqual(['slideCritChance: a slide attack, which no attack tag names']);
+    expect(leftOut).toEqual([
+      'Critical Chance on Slide Attack: the engine leaves out a slide attack, which no attack tag names',
+    ]);
   });
 
   it('takes a spliced trait besides four stats', () => {
@@ -127,5 +129,41 @@ describe('rivenOf', () => {
     },
   ])('refuses $what', ({ stats, change, problem }) => {
     expect(problemsOf(stats, change)).toEqual([problem]);
+  });
+
+  it('scales stats shown at a lower rank to rank 8, × 9 ÷ (rank + 1)', () => {
+    const { module } = made(
+      [
+        { stat: 'multishot', shown: 45.6 },
+        { stat: 'grineer', shown: 1.15 },
+        { stat: 'range', shown: 0.9 },
+      ],
+      { rank: 2 },
+    );
+    expect(module.effects).toEqual([
+      { bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 1.368 },
+      { bucket: 'damage.faction.grineer', op: 'STACKING_MULTIPLY', value: 0.45 },
+      { bucket: 'range', op: 'ADD', value: 2.7 },
+    ]);
+    expect(module.rank).toEqual({ max: 8, perRank: 'linear' });
+    expect(module.description).toEqual([
+      '+136.8% Multishot',
+      'x1.45 Damage to Grineer',
+      '+2.7m Range',
+    ]);
+  });
+
+  it('keeps its drain at rank 0, and its polarity', () => {
+    const { module } = made([{ stat: 'damage', shown: 50 }], {
+      rank: 3,
+      drain: 13,
+      polarity: 'madurai',
+    });
+    expect(module).toMatchObject({ drain: 10, polarity: 'madurai' });
+  });
+
+  it('takes a rank from 0 to 8 alone', () => {
+    expect(problemsOf([], { rank: 9 })).toEqual(["A riven's rank is a whole number from 0 to 8"]);
+    expect(problemsOf([], { rank: 0 })).toEqual([]);
   });
 });
