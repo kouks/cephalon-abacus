@@ -2,6 +2,7 @@ import type { Switched } from '@/conditions/conditionals';
 import { evaluateNow } from '@/engine/evaluateNow';
 
 import { library } from './library';
+import { scenarioOf } from './scenario';
 
 export type Build = {
   readonly weaponId: string;
@@ -16,20 +17,11 @@ export const switchesOf = ({
   evolutions = [],
 }: Build): readonly Switched[] => {
   const { byAttack } = evaluateNow(
-    {
-      build: {
-        weaponId,
-        modules: moduleIds.map((moduleId) => ({ moduleId })),
-        evolutions: [...evolutions],
-        conditionals: { all: 'on', overrides: [] },
-        elementOrder: [],
-      },
-      enemy: { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] },
-      aim: { head: 0, body: 1, missBy: 0 },
-      distance: 10,
-      duration: 20,
-      mode: 'expected',
-    },
+    scenarioOf({
+      weaponId,
+      modules: moduleIds.map((moduleId) => ({ moduleId })),
+      evolutions: [...evolutions],
+    }),
     library,
   );
   return byAttack[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [];

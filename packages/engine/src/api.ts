@@ -3,6 +3,8 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Assumptions } from '@/assumptions';
 import type { BuildMetrics } from '@/metrics/buildMetrics';
+import { comboMultiplier } from '@/build/combo';
+import { sniperMultiplier } from '@/build/sniperCombo';
 import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
 import { simulation } from '@/metrics/simulation';
@@ -35,6 +37,14 @@ export const evaluate = (
 
 /** A fight over time, from the same Scenario. Plain data, as Result is. */
 export type SimulationResult = Simulation & { readonly apiVersion: typeof API_VERSION };
+
+/** The multiplier a melee combo of so many hits gives, up to `most` (BIBLE §12), for display. */
+export const comboMultiplierAt = (hits: number, most?: number): number =>
+  comboMultiplier(hits, most);
+
+/** The multiplier a sniper combo of so many hits gives, while aiming (BIBLE §4), for display. */
+export const sniperMultiplierAt = (hits: number, minHits: number): number =>
+  sniperMultiplier(hits, minHits);
 
 export type { Progress } from '@/metrics/simulation';
 export type { Spread } from '@/metrics/spread';
