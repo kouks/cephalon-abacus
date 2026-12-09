@@ -15,8 +15,6 @@ export type ConditionalListProps = {
   readonly conditionals: Conditionals;
   /** The build's `aiming`, which sets every `whileAiming` conditional. */
   readonly isAiming: boolean;
-  /** What a source does: its module's description. */
-  readonly linesOf: (sourceId: string) => readonly string[];
   readonly onChange: (conditionals: Conditionals) => void;
 };
 

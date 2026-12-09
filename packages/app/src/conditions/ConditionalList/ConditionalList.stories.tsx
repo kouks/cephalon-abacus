@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { linesOf, switchesOf } from '@/testing/switches';
+import { switchesOf } from '@/testing/switches';
 
 import { ConditionalList } from './ConditionalList';
 
@@ -22,7 +22,6 @@ const meta = {
     }),
     conditionals: { all: 'on', overrides: [] },
     isAiming: false,
-    linesOf,
     onChange: fn(),
   },
   render: (args) => {

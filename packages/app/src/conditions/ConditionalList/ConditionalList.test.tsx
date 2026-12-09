@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import { linesOf, switchesOf } from '@/testing/switches';
+import { switchesOf } from '@/testing/switches';
 
 import { ConditionalList } from './ConditionalList';
 
@@ -18,7 +18,6 @@ const renderList = (switches = soma, isAiming = false) => {
       switches={switches}
       conditionals={{ all: 'on', overrides: [] }}
       isAiming={isAiming}
-      linesOf={linesOf}
       onChange={handleChange}
     />,
   );
@@ -55,8 +54,6 @@ it('turns them all off, and says why turning them on does nothing', async () => 
 
 it('leaves whileAiming to the Aiming setting', () => {
   renderList(switchesOf({ weaponId: 'vectis-prime', moduleIds: ['galvanized-scope'] }), true);
-  const aiming = screen.getByRole<HTMLInputElement>('switch', { name: /while aiming/ });
-  expect(aiming.checked).toBe(true);
-  expect(aiming.disabled).toBe(true);
-  expect(aiming.getAttribute('aria-describedby')).toContain(screen.getByText(/Set by Aiming/).id);
+  expect(screen.getByText('Set by Aiming, under Combat')).toBeTruthy();
+  expect(screen.queryByRole('switch', { name: /while aiming/ })).toBeNull();
 });

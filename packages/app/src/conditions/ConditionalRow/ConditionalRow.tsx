@@ -12,16 +12,14 @@ export type ConditionalRowProps = {
   /** The stacks it starts the fight with. */
   readonly stacks: number;
   readonly maxStacks: number;
-  /** What it does: its module's description. */
-  readonly lines: readonly string[];
   readonly onChange: (stacks: number) => void;
-  /** Why the stacks can't be set here: aiming sets a `whileAiming` row. */
-  readonly disabledReason?: string;
-  /** Why the fight leaves the stacks as set, where it never meets the trigger. */
-  readonly description?: string;
+  /** What sets the stacks, where not this row, in place of its control: aiming, a `whileAiming` row's. */
+  readonly setBy?: string;
+  /** Beside the trigger: that the fight keeps the stacks as set, where it never meets it. */
+  readonly note?: string;
 };
 
-/** A conditional: its source and trigger, the stacks it starts with, and what it does. */
+/** A conditional, on one line: its source and trigger, and the stacks it starts with. */
 export const ConditionalRow = (props: ConditionalRowProps) => {
   const row = useConditionalRow(props);
   return (
@@ -29,17 +27,13 @@ export const ConditionalRow = (props: ConditionalRowProps) => {
       <span className={styles.title}>
         <strong className={styles.name}>{props.name}</strong>
         <span className={styles.trigger}>{props.trigger}</span>
+        {props.note !== undefined && <span className={styles.note}>{props.note}</span>}
       </span>
       <span className={styles.control}>
-        {row.isToggle ? <Switch {...row.toggle} /> : <Stepper {...row.stepper} />}
+        {props.setBy !== undefined && <span className={styles.note}>{props.setBy}</span>}
+        {props.setBy === undefined &&
+          (row.isToggle ? <Switch {...row.toggle} /> : <Stepper {...row.stepper} />)}
       </span>
-      {props.lines.length > 0 && (
-        <ul className={styles.lines}>
-          {props.lines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 };

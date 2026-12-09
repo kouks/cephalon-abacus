@@ -34,6 +34,3 @@ export const switchesOf = ({
   );
   return byAttack[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [];
 };
-
-/** What a source does: its module's description, from the library. */
-export const linesOf = (sourceId: string) => library.modules.get(sourceId)?.description ?? [];

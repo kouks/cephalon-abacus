@@ -1,6 +1,7 @@
-import { globalStyle, style } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { TOUCH } from '@/ui/Control.css';
 
 export const row = style({
   display: 'grid',
@@ -17,22 +18,14 @@ export const name = style({ color: theme.color.text.primary, fontWeight: theme.w
 
 export const trigger = style({ color: theme.color.text.secondary });
 
-/** Its notes wrap under it rather than squeeze the name. */
+/** As tall as a stepper, whatever it holds, so every row is. */
 export const control = style({
   display: 'flex',
+  alignItems: 'center',
   justifyContent: 'flex-end',
-  maxWidth: '12rem',
+  minHeight: theme.control.md,
   textAlign: 'right',
+  '@media': { [TOUCH]: { minHeight: `calc(${theme.control.lg} + 2px)` } },
 });
 
-export const lines = style({
-  gridColumn: '1 / -1',
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-  color: theme.color.text.muted,
-  fontSize: theme.size.sm,
-});
-
-/** A switch and its note keep to the right, as a stepper does. */
-globalStyle(`${control} > *`, { alignItems: 'flex-end' });
+export const note = style({ color: theme.color.text.muted, fontSize: theme.size.sm });
