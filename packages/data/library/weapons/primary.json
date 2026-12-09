@@ -1064,6 +1064,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+40% Accuracy when Aiming."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -1073,6 +1074,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["-50% Weapon Recoil"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -1082,6 +1084,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Projectile Speed"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   {
@@ -1103,6 +1106,9 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "Reload toggles the weapon between +100% Projectile Speed and +4m Punch Through."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -1112,6 +1118,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Magazine Reloaded/s when Holstered"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -1121,6 +1128,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Reload increases Fire Rate by +10% per shell. Resets on reload."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -1135,6 +1143,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+10% Critical Chance", "+10% Status Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
@@ -1147,6 +1156,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Headshots Build +50% more Incarnon Transmutation charge."],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "incarnon.charge", "op": "STACKING_MULTIPLY", "value": 0.5 }
@@ -1158,6 +1168,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.05 },
@@ -1175,6 +1186,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["50% chance to deal +2000% damage on non-critical hits"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "attrition.chance", "op": "ADD", "value": 0.5 },
@@ -1187,6 +1199,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Punch Through 3 enemies: +70% Ammo Efficiency for 20s"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -1196,6 +1209,7 @@
                 "source": "https://wiki.warframe.com/w/Felarx",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Gain 50% Ammo Efficiency while Aim Gliding and Sliding"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -2337,6 +2351,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Accuracy and +50% less Recoil while Aiming"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -2346,6 +2361,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+20% Fire Rate"],
                 "compat": { "slots": ["primary"] },
                 "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
               },
@@ -2355,6 +2371,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+80% Projectile Speed"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.8 }
@@ -2371,6 +2388,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Magazine Capacity"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   {
@@ -2387,6 +2405,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Reload from Empty: +100% Reload Speed for 6 seconds"],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -2396,6 +2415,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["On Headshot kill: 20% chance to instant Reload."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -2410,6 +2430,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+10% Critical Chance", "+10% Status Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
@@ -2422,6 +2443,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Headshots Build +50% more Incarnon Transmutation charge."],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "incarnon.charge", "op": "STACKING_MULTIPLY", "value": 0.5 }
@@ -2433,6 +2455,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
@@ -2450,6 +2473,7 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["50% chance to deal +2000% damage on non-critical hits"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "attrition.chance", "op": "ADD", "value": 0.5 },
@@ -2462,6 +2486,9 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "Enemies suffering from fewer than 3 Status Effects will receive: +100% Critical Damage"
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -2471,6 +2498,9 @@
                 "source": "https://wiki.warframe.com/w/Phenmor",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -3766,6 +3796,10 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +51.",
+                  "+3 Multishot on last shot in magazine."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -3775,6 +3809,10 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +31.",
+                  "Multishot consumes ammo directly from Capacity and increases Damage by +60%."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -3789,6 +3827,7 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["+50% Projectile Speed"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
@@ -3800,6 +3839,9 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "On Reload from Empty: Lingering damage field duration doubles on first shot."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -3809,6 +3851,7 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +9."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
@@ -3823,6 +3866,7 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +20%."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               },
@@ -3832,6 +3876,10 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +15%.",
+                  "Increase Base Status Chance by +15%."
+                ],
                 "compat": { "slots": ["primary"] },
                 "effects": [
                   { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.15 },
@@ -3844,6 +3892,7 @@
                 "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
+                "description": ["Increase Base Status Chance by +34%."],
                 "compat": { "slots": ["primary"] },
                 "effects": []
               }
