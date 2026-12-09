@@ -1,0 +1,38 @@
+import type { Module } from '@abacus/data/schema/module';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+import { fits } from './fits';
+
+/** The kind of slot a module is in. */
+export type SlotKind = 'mod' | 'exilus' | 'arcane';
+
+export type Placed = { readonly kind: SlotKind; readonly mod?: Module | undefined };
+
+/** What goes in a kind of slot: any mod, an exilus mod, an arcane. */
+const KIND_PROBLEMS: Readonly<Record<SlotKind, (mod: Module) => string | undefined>> = {
+  mod: (mod) => (mod.kind === 'arcane' ? 'An arcane goes in the arcane slot' : undefined),
+  exilus: (mod) => (mod.exilus === true ? undefined : 'Only an exilus mod goes here'),
+  arcane: (mod) => (mod.kind === 'arcane' ? undefined : 'Only an arcane goes here'),
+};
+
+const clashOf = (mod: Module, others: readonly Module[]) => {
+  const twice = others.find((other) => other.id === mod.id);
+  if (twice !== undefined) return `${mod.name} is in another slot`;
+  const group = mod.exclusiveGroup;
+  const excluded = others.find((other) => group !== undefined && other.exclusiveGroup === group);
+  return excluded === undefined ? undefined : `Can't go with ${excluded.name}`;
+};
+
+/**
+ * Why each placed module is wrong where it is, or nothing: it doesn't fit the weapon or its kind of
+ * slot, or another one equipped is the same or excludes it.
+ */
+export const problemsOf = (weapon: Weapon, placed: readonly Placed[]) =>
+  placed.map(({ kind, mod }, index) => {
+    if (mod === undefined) return undefined;
+    if (!fits(mod, weapon)) return `Doesn't fit ${weapon.name}`;
+    const others = placed.flatMap((other, at) =>
+      at === index || other.mod === undefined ? [] : [other.mod],
+    );
+    return KIND_PROBLEMS[kind](mod) ?? clashOf(mod, others);
+  });
