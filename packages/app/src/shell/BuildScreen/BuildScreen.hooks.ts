@@ -4,21 +4,14 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Engine } from '@/engine/connectEngine';
-import type { FightReply, Reply } from '@/engine/protocol';
+import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { namesIn } from '@/format/names';
 import { isLeftOut } from '@/format/warnings';
 import { showToast } from '@/ui/toasts';
 
 import { COMPARE } from '../buildTabs';
-import type { Builds } from '../builds';
-import {
-  addBuild,
-  copyBuild,
-  DEFAULT_BUILDS,
-  removeBuild,
-  renameBuild,
-  shownBuild,
-} from '../builds';
+import type { Build } from '../builds';
+import { DEFAULT_BUILDS, shownBuild, tabsOf, withShown } from '../builds';
 import { type Answer, answersTo, withRun } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
@@ -30,20 +23,31 @@ const useLibrary = (engine: Engine) => {
   return library;
 };
 
-/**
- * Evaluates the scenario and runs its fight each time it changes or Run again is pressed. The Worker
- * drops a scenario still waiting when a newer one comes, and progress from an older fight is ignored.
- */
-const useRun = (engine: Engine, scenario: Scenario) => {
+/** Evaluates the scenario, and without each module in turn, each time it changes. */
+const useEvaluate = (engine: Engine, scenario: Scenario) => {
   const [evaluated, setEvaluated] = useState<Answer<Reply>>();
+  const [gained, setGained] = useState<Answer<GainsReply>>();
+  useEffect(() => {
+    void engine.evaluate(scenario).then((reply) => {
+      if (reply !== undefined) setEvaluated({ scenario, reply });
+    });
+    void engine.gains(scenario).then((reply) => {
+      if (reply !== undefined) setGained({ scenario, reply });
+    });
+  }, [engine, scenario]);
+  return { evaluated, gained };
+};
+
+/**
+ * Runs the scenario's fight each time it changes or Run again is pressed, after its evaluation, as
+ * the Worker takes them in turn. Progress from an older fight is ignored.
+ */
+const useFight = (engine: Engine, scenario: Scenario) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
   const [progress, setProgress] = useState<Answer<number>>();
   const [rerun, setRerun] = useState(0);
   useEffect(() => {
     let isCurrent = true;
-    void engine.evaluate(scenario).then((reply) => {
-      if (reply !== undefined) setEvaluated({ scenario, reply });
-    });
     const onProgress = (done: number) => {
       if (isCurrent) setProgress({ scenario, reply: done });
     };
@@ -54,36 +58,18 @@ const useRun = (engine: Engine, scenario: Scenario) => {
       isCurrent = false;
     };
   }, [engine, scenario, rerun]);
-  return {
-    ...answersTo(scenario, { evaluated, fought, progress }),
-    handleRerun: () => {
-      setRerun(rerun + 1);
-    },
-  };
+  return { fought, progress, handleRerun: () => setRerun(rerun + 1) };
+};
+
+/** What the engine makes of the scenario: none of its answers to an older one. */
+const useRun = (engine: Engine, scenario: Scenario) => {
+  const answers = useEvaluate(engine, scenario);
+  const { handleRerun, ...fight } = useFight(engine, scenario);
+  return { ...answersTo(scenario, { ...answers, ...fight }), handleRerun };
 };
 
 /** What isn't built yet says so, rather than doing nothing. */
 const notYet = (title: string) => () => showToast({ title });
-
-const tabsOf = (state: Builds, setState: (state: Builds) => void) => ({
-  builds: state.builds,
-  selected: state.selected,
-  onSelect: (selected: string) => {
-    setState({ ...state, selected });
-  },
-  onAdd: () => {
-    setState(addBuild(state));
-  },
-  onCopy: (id: string) => {
-    setState(copyBuild(state, id));
-  },
-  onRename: (id: string, name: string) => {
-    setState(renameBuild(state, id, name));
-  },
-  onRemove: (id: string) => {
-    setState(removeBuild(state, id));
-  },
-});
 
 const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
   const [shown, setShown] = useState<'problems' | 'leftOut'>();
@@ -111,7 +97,8 @@ const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
 export const useBuildScreen = ({ engine }: BuildScreenProps) => {
   const [state, setState] = useState(DEFAULT_BUILDS);
   const { shared } = state;
-  const { build } = shownBuild(state);
+  const shown = shownBuild(state);
+  const { build } = shown;
   // A stable identity: the run starts again only when the scenario does change.
   const scenario = useMemo(() => ({ ...shared, build }), [shared, build]);
   const library = useLibrary(engine);
@@ -126,6 +113,11 @@ export const useBuildScreen = ({ engine }: BuildScreenProps) => {
     tabs: tabsOf(state, setState),
     handleChange: (next: Scenario) => {
       setState({ ...state, shared: withRun(shared, next) });
+    },
+    shown,
+    attacks: run.reply?.status === 'evaluated' ? run.reply.result.byAttack : undefined,
+    handleBuild: (next: Build) => {
+      setState(withShown(state, next));
     },
     handleChangeTarget: notYet('Changing the target comes with the target dialog'),
     handleShare: notYet('Sharing a build isn’t here yet'),

@@ -1,3 +1,5 @@
+import type { Library } from '@abacus/data/load/library';
+
 import type { Engine } from '@/engine/connectEngine';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
@@ -10,15 +12,41 @@ import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
 import { TopBar } from '../TopBar/TopBar';
+import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
 import { useBuildScreen } from './BuildScreen.hooks';
 
 export type BuildScreenProps = { readonly engine: Engine };
 
+type Screen = ReturnType<typeof useBuildScreen>;
+
+/** The target and run, the results, and the weapon and its mods, once the library is in. */
+const Sections = ({ screen, library }: { readonly screen: Screen; readonly library: Library }) => (
+  <>
+    <RunSection
+      library={library}
+      scenario={screen.scenario}
+      onChange={screen.handleChange}
+      onRerun={screen.run.handleRerun}
+      onChangeTarget={screen.handleChangeTarget}
+      onShowWarnings={screen.notices.handleShowWarnings}
+      onShowLeftOut={screen.notices.handleShowLeftOut}
+      {...defined({ reply: screen.run.reply, fight: screen.run.fight, done: screen.run.done })}
+    />
+    <WeaponSection
+      library={library}
+      build={screen.shown}
+      gains={screen.run.gains}
+      onChange={screen.handleBuild}
+      {...defined({ attacks: screen.attacks })}
+    />
+  </>
+);
+
 /** The app's home: the builds, the target and how the fight runs, and the build's results. */
 export const BuildScreen = (props: BuildScreenProps) => {
   const screen = useBuildScreen(props);
-  const { library, run, notices } = screen;
+  const { library, notices } = screen;
   return (
     <div className={styles.screen}>
       <TopBar
@@ -34,16 +62,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
         )}
         {!screen.isComparing && library === undefined && <Loading label="Loading the library" />}
         {!screen.isComparing && library !== undefined && (
-          <RunSection
-            library={library}
-            scenario={screen.scenario}
-            onChange={screen.handleChange}
-            onRerun={run.handleRerun}
-            onChangeTarget={screen.handleChangeTarget}
-            onShowWarnings={notices.handleShowWarnings}
-            onShowLeftOut={notices.handleShowLeftOut}
-            {...defined({ reply: run.reply, fight: run.fight, done: run.done })}
-          />
+          <Sections screen={screen} library={library} />
         )}
       </main>
       <Footer />

@@ -2,7 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Progress } from '@abacus/engine';
 
 import { latestOnly } from './latestOnly';
-import type { Catalog, FightReply, Port, Reply, Request, Response } from './protocol';
+import type { Catalog, FightReply, GainsReply, Port, Reply, Request, Response } from './protocol';
 
 /** The engine, as the rest of the app sees it. */
 export type Engine = {
@@ -11,6 +11,8 @@ export type Engine = {
   readonly library: () => Promise<Library>;
   /** Undefined if a newer scenario came along first. */
   readonly evaluate: (scenario: unknown) => Promise<Reply | undefined>;
+  /** Burst DPS without each of the build's modules. Undefined if a newer scenario came along. */
+  readonly gains: (scenario: unknown) => Promise<GainsReply | undefined>;
   /** A fight over time, telling `onProgress` how its runs go. Undefined if a newer one came along. */
   readonly simulate: (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
 };
@@ -26,7 +28,7 @@ type Pending = {
 type Body =
   | { readonly kind: 'catalog' }
   | { readonly kind: 'library' }
-  | { readonly kind: 'evaluate' | 'simulate'; readonly scenario: unknown };
+  | { readonly kind: 'evaluate' | 'simulate' | 'gains'; readonly scenario: unknown };
 
 /** Sends requests and matches each response to its own. */
 const makeSend = (port: Port<Response, Request>) => {
@@ -64,6 +66,19 @@ const libraryFrom = (send: Send) => async () => {
   return response.library;
 };
 
+const failed = (error: unknown) =>
+  ({ status: 'failed', message: error instanceof Error ? error.message : String(error) }) as const;
+
+const gainsFrom = (send: Send) => async (scenario: unknown) => {
+  try {
+    const response = await send({ kind: 'gains', scenario });
+    if (response.kind !== 'gains') throw unexpected(response);
+    return response.reply;
+  } catch (error) {
+    return failed(error);
+  }
+};
+
 export const connectEngine = (port: Port<Response, Request>): Engine => {
   const send = makeSend(port);
 
@@ -79,7 +94,7 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
       if (response.kind !== 'evaluate') throw unexpected(response);
       return response.reply;
     } catch (error) {
-      return { status: 'failed', message: error instanceof Error ? error.message : String(error) };
+      return failed(error);
     }
   };
 
@@ -90,7 +105,7 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
       if (response.kind !== 'simulate') throw unexpected(response);
       return response.reply;
     } catch (error) {
-      return { status: 'failed', message: error instanceof Error ? error.message : String(error) };
+      return failed(error);
     }
   };
   const latestFight = latestOnly(fight);
@@ -99,6 +114,7 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
     catalog,
     library: libraryFrom(send),
     evaluate: latestOnly(evaluate),
+    gains: latestOnly(gainsFrom(send)),
     simulate: (scenario, onProgress) => latestFight({ scenario, onProgress }),
   };
 };

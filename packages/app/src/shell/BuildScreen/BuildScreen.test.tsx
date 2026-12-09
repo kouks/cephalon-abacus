@@ -1,10 +1,14 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import { render, screen } from '@testing-library/react';
+import { scenarioSchema } from '@abacus/data/schema/scenario';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import type { Engine } from '@/engine/connectEngine';
+import { evaluateNow } from '@/engine/evaluateNow';
+import { formatDamage } from '@/format/numbers';
 import { engineNow } from '@/testing/engine';
+import { library } from '@/testing/library';
 
 import { BuildScreen } from './BuildScreen';
 
@@ -69,4 +73,48 @@ it('lists what the numbers leave out as sentences', async () => {
   await userEvent.click(await screen.findByRole('button', { name: /left out$/ }));
   const dialog = await screen.findByRole('dialog', { name: 'Left out of the numbers' });
   expect(dialog.textContent).toContain('Left out of the numbers');
+});
+
+it('equips mods by hand into the build its JSON would be, number for number', async () => {
+  const { sent } = renderScreen();
+  await screen.findByText('Burst DPS');
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
+  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Add arcane, Arcane, empty' }));
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'merciless');
+  await userEvent.click(screen.getByRole('row', { name: /^Primary Merciless/ }));
+  const json: unknown = JSON.parse(`{
+    "build": {
+      "weaponId": "felarx",
+      "modules": [{ "moduleId": "point-blank", "rank": 5 }, { "moduleId": "primary-merciless", "rank": 5 }],
+      "conditionals": { "all": "on", "overrides": [] },
+      "elementOrder": []
+    },
+    "enemy": { "id": "neutral-dummy", "level": 1, "steelPath": false, "modifiers": [] },
+    "aim": { "head": 0, "body": 1, "missBy": 0 },
+    "distance": 10,
+    "duration": 20,
+    "mode": "montecarlo"
+  }`);
+  const scenario = scenarioSchema.parse(json);
+  expect(sent('evaluate').at(-1)).toEqual(scenario);
+  const { burstDps } = evaluateNow(scenario, library);
+  expect((await screen.findAllByText(formatDamage(burstDps))).length).toBeGreaterThan(0);
+  const slot = await screen.findByRole('button', { name: 'Slot 1: Point Blank, rank 5' });
+  await waitFor(() => {
+    expect(slot.textContent).toMatch(/Burst DPS\+\d/);
+  });
+});
+
+it('changes the weapon, dropping the mods that don’t fit it', async () => {
+  const { sent } = renderScreen();
+  await screen.findByText('Burst DPS');
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
+  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
+  const weapon = screen.getByRole('combobox', { name: 'Weapon' });
+  await userEvent.clear(weapon);
+  await userEvent.type(weapon, 'braton');
+  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
+  expect(await screen.findByRole('heading', { name: 'Braton' })).toBeTruthy();
 });

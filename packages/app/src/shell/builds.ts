@@ -1,9 +1,14 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import type { Library } from '@abacus/data/load/library';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
+
 import type { BuildTab } from './buildTabs';
 
-/** A build on its tab. */
-export type Build = BuildTab & { readonly build: Scenario['build'] };
+/** A build on its tab, and which slot each of its mods is in, which writes its modules. */
+export type Build = BuildTab & { readonly build: Scenario['build']; readonly slots: Layout };
 
 /** The screen's state: the builds, the one on screen, and the target and run settings they share. */
 export type Builds = {
@@ -23,6 +28,7 @@ const FELARX: Build = {
     conditionals: { all: 'on', overrides: [] },
     elementOrder: [],
   },
+  slots: {},
 };
 
 /** What the screen starts with: a bare Felarx against the neutral dummy, in Monte Carlo. */
@@ -74,3 +80,50 @@ export const removeBuild = (state: Builds, id: string): Builds => {
   const selected = state.selected === id ? (builds[0]?.id ?? id) : state.selected;
   return { ...state, builds, selected };
 };
+
+/** The build with its mods in these slots, its modules in slot order. */
+export const withSlots = (build: Build, slots: Layout): Build => ({
+  ...build,
+  slots,
+  build: { ...build.build, modules: modulesOf(slots) },
+});
+
+/**
+ * The build on another weapon, with the mods that fit it. What belongs to the old one goes: its
+ * firing mode, evolutions, stance and combat settings.
+ */
+export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
+  const { conditionals, elementOrder } = build.build;
+  const moved = {
+    ...build,
+    build: { weaponId: weapon.id, modules: [], conditionals, elementOrder },
+  };
+  return withSlots(moved, fittingOn(build.slots, weapon, library));
+};
+
+/** The state with the build on screen changed. */
+export const withShown = (state: Builds, next: Build): Builds => ({
+  ...state,
+  builds: state.builds.map((build) => (build.id === next.id ? next : build)),
+});
+
+/** The build tabs' props: the builds, the one on screen, and each action on them. */
+export const tabsOf = (state: Builds, setState: (next: Builds) => void) => ({
+  builds: state.builds,
+  selected: state.selected,
+  onSelect: (selected: string) => {
+    setState({ ...state, selected });
+  },
+  onAdd: () => {
+    setState(addBuild(state));
+  },
+  onCopy: (id: string) => {
+    setState(copyBuild(state, id));
+  },
+  onRename: (id: string, name: string) => {
+    setState(renameBuild(state, id, name));
+  },
+  onRemove: (id: string) => {
+    setState(removeBuild(state, id));
+  },
+});

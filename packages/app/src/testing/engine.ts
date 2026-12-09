@@ -3,6 +3,7 @@ import { scenarioSchema } from '@abacus/data/schema/scenario';
 import { catalogOf } from '@/engine/catalog';
 import type { Engine } from '@/engine/connectEngine';
 import { evaluateNow, simulateNow } from '@/engine/evaluateNow';
+import { gainsOf } from '@/engine/handleRequest';
 
 import { library } from './library';
 
@@ -15,6 +16,7 @@ export const engineNow: Engine = {
       status: 'evaluated',
       result: evaluateNow(scenarioSchema.parse(scenario), library),
     }),
+  gains: (scenario) => Promise.resolve(gainsOf(scenario, library)),
   simulate: (scenario, onProgress) =>
     Promise.resolve({
       status: 'simulated',

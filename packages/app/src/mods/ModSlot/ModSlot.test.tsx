@@ -39,5 +39,5 @@ it('says why its mod is wrong here, as the description of its button', () => {
 
 it('is named empty when it is', () => {
   slot();
-  expect(screen.getAllByRole('button', { name: 'Slot 1, empty' })).toHaveLength(1);
+  expect(screen.getAllByRole('button', { name: 'Add mod, Slot 1, empty' })).toHaveLength(1);
 });
