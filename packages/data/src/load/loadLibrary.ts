@@ -19,6 +19,7 @@ import {
 import { checkEnemies } from './checkEnemies';
 import { checkScaling } from './checkScaling';
 import { checkStatuses } from './checkStatuses';
+import { checkOrigins } from './origins';
 import type { Library } from './library';
 import type { LibraryError } from './libraryError';
 import { errorAt } from './libraryError';
@@ -85,6 +86,7 @@ const checkFiles = (files: readonly LibraryFile[], found: Read): readonly Librar
   ),
   ...missingFrom(files).map((path) => errorAt(path, [], 'The library needs this file')),
   ...Object.values(found).flatMap(({ items, errors }) => [...errors, ...findDuplicateIds(items)]),
+  ...checkOrigins(Object.values(found)),
 ];
 
 /** What is wrong between files. Pointless while the reference files have errors of their own. */

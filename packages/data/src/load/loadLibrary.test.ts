@@ -112,7 +112,11 @@ describe('a bad item', () => {
     ],
     ['gameVersion', undefined, 'Invalid input: expected string, received undefined'],
     ['gameVersion', 'U44', 'Expected a game version, e.g. "44.1.4.1"'],
-    ['id', 'Test_Mod', 'Expected a lower-kebab id, e.g. "primed-bane"'],
+    [
+      'id',
+      'Test_Mod',
+      'Expected a lower-kebab id, e.g. "primed-bane", or a user\'s, e.g. "user:my-riven"',
+    ],
     ['kind', 'perk', expect.stringContaining('Invalid option: expected one of "mod"|') as string],
     ['rank.perRank', { max: 5, perRank: [1, 2] }, 'Expected one share for each rank from 0 to max'],
   ])('module %s: %s', (path, value, message) => {
