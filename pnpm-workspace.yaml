@@ -7,4 +7,6 @@ minimumReleaseAgeStrict: true
 
 # No dependency runs install scripts. `prepare` in package.json installs the git hooks.
 allowBuilds:
+  esbuild: false
   lefthook: false
+  workerd: false

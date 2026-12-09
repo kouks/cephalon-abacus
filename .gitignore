@@ -4,3 +4,4 @@ coverage/
 *.tsbuildinfo
 .vite/
 .cases/
+.wrangler/

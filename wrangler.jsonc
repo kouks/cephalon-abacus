@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The app, served as static files from Cloudflare Workers (ABA-167, ABA-172). `pnpm build` makes them.
+  "name": "cephalon-abacus",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // The app's address. Its DNS is on Cloudflare, which keeps the record and certificate.
+  "routes": [{ "pattern": "abacus.idalon.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./packages/app/dist",
+    // Every path the app doesn't have a file for gets index.html, so its own routes work.
+    "not_found_handling": "single-page-application",
+  },
+}
