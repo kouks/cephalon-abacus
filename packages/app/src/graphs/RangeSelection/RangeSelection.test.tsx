@@ -1,0 +1,49 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import type { Range } from '../time';
+import { RangeSelection } from './RangeSelection';
+
+const renderRange = (range?: Range) => {
+  const handleChange = vi.fn<(range: Range | undefined) => void>();
+  const { container } = render(
+    <RangeSelection label="Time range" end={10} {...(range && { range })} onChange={handleChange}>
+      <span>Graph</span>
+    </RangeSelection>,
+  );
+  return { handleChange, area: container.firstElementChild as HTMLElement };
+};
+
+it('moves each edge by the arrow keys', async () => {
+  const { handleChange } = renderRange({ from: 2, until: 5 });
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('slider', { name: /^Start/ }));
+  await userEvent.keyboard('{ArrowRight}');
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 2.1, until: 5 });
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('slider', { name: /^End/ }));
+  await userEvent.keyboard('{End}');
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 2, until: 10 });
+});
+
+it('takes the whole fight as no range', async () => {
+  const { handleChange } = renderRange({ from: 0.1, until: 10 });
+  await userEvent.tab();
+  await userEvent.keyboard('{Home}');
+  expect(handleChange).toHaveBeenLastCalledWith(undefined);
+});
+
+it('picks the stretch a drag crosses, either way, and not a click', () => {
+  const { handleChange, area } = renderRange();
+  area.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, width: 100 });
+  area.setPointerCapture = vi.fn();
+  fireEvent.pointerDown(area, { clientX: 60, button: 0, pointerId: 1 });
+  fireEvent.pointerMove(area, { clientX: 60.5 });
+  expect(handleChange).not.toHaveBeenCalled();
+  fireEvent.pointerMove(area, { clientX: 30 });
+  fireEvent.pointerUp(area);
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 3, until: 6 });
+  fireEvent.pointerMove(area, { clientX: 90 });
+  expect(handleChange).toHaveBeenCalledTimes(1);
+});

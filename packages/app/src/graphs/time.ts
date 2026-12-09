@@ -15,3 +15,18 @@ export const heightOf = (value: number, most: number) =>
 /** `count` even steps from the start to the end, both included: the axis's ticks. */
 export const ticksOf = (end: number, count = 6) =>
   Array.from({ length: count + 1 }, (_, index) => (end * index) / count);
+
+/** Where a pointer is across the element it's on, from 0 at its left edge to 1 at its right. */
+export const shareAcross = ({
+  clientX,
+  currentTarget,
+}: {
+  readonly clientX: number;
+  readonly currentTarget: Element;
+}) => {
+  const { left, width } = currentTarget.getBoundingClientRect();
+  return width > 0 ? Math.min(Math.max((clientX - left) / width, 0), 1) : 0;
+};
+
+/** A stretch of the fight a player picked, in seconds. */
+export type Range = { readonly from: number; readonly until: number };

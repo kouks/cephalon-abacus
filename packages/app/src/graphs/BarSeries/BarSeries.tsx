@@ -8,7 +8,9 @@ export type BarSeriesProps = {
   /** What the bars are: "Damage". */
   readonly label: string;
   readonly bars: readonly Bar[];
-  /** The fight's length in seconds. */
+  /** Where the plot starts, if not at 0: a histogram's fastest run. */
+  readonly start?: number;
+  /** The fight's length in seconds, or where the plot ends. */
   readonly end: number;
   readonly selected?: string;
   readonly onSelect: (id: string) => void;

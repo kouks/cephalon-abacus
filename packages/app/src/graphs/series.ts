@@ -26,3 +26,26 @@ export const nearestBar = (bars: readonly Bar[], t: number) =>
 /** The bar over a moment of the fight, or the nearest one where none is. */
 export const barAt = (bars: readonly Bar[], t: number) =>
   bars.find((bar) => bar.t <= t && t < bar.until) ?? nearestBar(bars, t);
+
+/** A slider's values land on a step, a hair off a bar's start. */
+const EPSILON = 1e-6;
+
+/**
+ * The bar a slider moved to, from the one it was on: the first to start at or past where it went,
+ * or going back the last to start at or before, so it steps over a gap where a bar is left out.
+ */
+export const barToward = (bars: readonly Bar[], from: number, t: number) =>
+  t >= from
+    ? (bars.find((bar) => bar.t >= t - EPSILON) ?? bars.at(-1))
+    : (bars.findLast((bar) => bar.t <= t + EPSILON) ?? bars[0]);
+
+/** A part of a whole: damage from a source, or of a type. */
+export type Share = {
+  readonly id: string;
+  readonly label: string;
+  readonly value: number;
+  /** A theme colour. */
+  readonly color: string;
+  /** Hatched, as DoT is in the bars. */
+  readonly isHatched?: boolean;
+};
