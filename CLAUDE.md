@@ -31,6 +31,7 @@ pnpm install              # pnpm runs scripts on Node 24 (devEngines.runtime); `
 pnpm dev                  # the app (Vite), with the engine in a Web Worker
 pnpm build                # every package, then the app into packages/app/dist
 pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on main
+pnpm app:preview <alias> # build, then upload a version that isn't deployed, at <alias>-cephalon-abacus.<subdomain>.workers.dev; CI does it per pull request
 pnpm lint                 # ESLint, zero warnings allowed
 pnpm format               # Prettier write  (format:check in CI)
 pnpm typecheck            # tsc -b across the workspace, tools last
@@ -294,6 +295,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 ## CI (GitHub Actions)
 
 - `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
+- `preview`, in the same workflow, on a pull request that changes the app, after `checks`, from this repository alone (forks and Dependabot get no secrets): `pnpm app:preview pr-<number>`, a version uploaded but not deployed, at a workers.dev preview address it puts in one comment on the pull request and keeps up to date (ABA-174). Not a required check: Cloudflare being down mustn't block a merge.
 - `deploy`, in the same workflow, after `checks` and `e2e` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
 - `.github/workflows/pull-request-title.yml` checks the title and its ticket ID against the branch.
 - `.github/workflows/audit.yml`: `pnpm deps:audit` on pull requests, pushes to `main` and weekly. Fails on high or critical.
