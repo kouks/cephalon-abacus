@@ -8,7 +8,6 @@ import { polaritySchema } from '@abacus/data/schema/module';
 import { maxRankOf, pickableOf, type PickOrder } from '../pickable';
 import { polarityOption } from '../polarityOptions';
 import { wheeledLeft } from '../wheel';
-import type { SlotKind } from '../problems';
 import type { ModPickerProps } from './ModPicker';
 
 const ANY = 'any';
@@ -23,12 +22,6 @@ const ORDER_OPTIONS = [
   { id: 'name', label: 'Name' },
   { id: 'drain', label: 'Drain' },
 ];
-
-const NOUNS: Readonly<Record<SlotKind, string>> = {
-  mod: 'mods',
-  exilus: 'exilus mods',
-  arcane: 'arcanes',
-};
 
 /** What a drag of the keys carries: each mod and its max rank. */
 const itemsOf = (byId: ReadonlyMap<string, Module>) => (keys: Set<Key>) =>
@@ -64,28 +57,28 @@ const useShown = ({ isOpen, onOpenChange }: ModPickerProps) => {
 
 /** The search, polarity and order, the modules they leave, and a pick by action or by drag, each at its max rank. */
 export const useModPicker = (props: ModPickerProps) => {
-  const { weapon, kind, onPick } = props;
+  const { weapon, onPick } = props;
   const [search, setSearch] = useState('');
   const [polarity, setPolarity] = useState<Polarity>();
   const [order, setOrder] = useState<PickOrder>('drain');
-  const pickable = pickableOf({ ...props, search, polarity, order });
+  // Exilus mods with the rest, so one search finds both: the arcane has a dialog of its own.
+  const pickable = pickableOf({ ...props, kind: 'mod', search, polarity, order });
   const byId = new Map(pickable.map(({ mod }) => [mod.id, mod]));
   const handleAction = (key: Key) => {
     const mod = byId.get(String(key));
     if (mod !== undefined) onPick(mod.id, maxRankOf(mod));
   };
   const { dragAndDropHooks } = useDragAndDrop({ getItems: itemsOf(byId) });
-  const noun = NOUNS[kind];
   return {
     ...useShown(props),
-    toggleLabel: `Hide ${noun}`,
-    showLabel: `Show ${noun}`,
+    toggleLabel: 'Hide mods',
+    showLabel: 'Show mods',
     search,
     pickable,
     dragAndDropHooks,
-    searchLabel: `Search ${noun}`,
-    listLabel: `${noun[0]?.toUpperCase() ?? ''}${noun.slice(1)} for ${weapon.name}`,
-    emptyText: `No ${noun} for ${weapon.name} match.`,
+    searchLabel: 'Search mods',
+    listLabel: `Mods for ${weapon.name}`,
+    emptyText: `No mods for ${weapon.name} match.`,
     polarity: polarity ?? ANY,
     polarityOptions: POLARITY_OPTIONS,
     order,

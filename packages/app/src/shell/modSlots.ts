@@ -4,7 +4,6 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { formatBonus } from '@/format/numbers';
 import { inSlot, type Layout } from '@/mods/layout';
-import type { SlotKind } from '@/mods/problems';
 import type { SlotId, SlotState } from '@/mods/slots';
 
 /** Each module's gain in words, by its id: the build's burst DPS over the build's without it. */
@@ -22,8 +21,6 @@ export const gainsOf = (
       return less === undefined || less <= 0 ? [] : [[id, formatBonus(burst / less - 1)]];
     }),
   );
-
-export const kindOf = (slot: SlotId): SlotKind => (typeof slot === 'number' ? 'mod' : slot);
 
 const SIDE_LABELS = { exilus: 'Exilus', arcane: 'Arcane' } as const;
 

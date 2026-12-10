@@ -12,14 +12,11 @@ import { Select } from '@/ui/Select/Select';
 import { badge } from '../ModSlot/ModSlot.css';
 import { ModCard } from '../ModCard/ModCard';
 import { type ElementParts, maxRankOf, type Pickable } from '../pickable';
-import type { SlotKind } from '../problems';
 import * as styles from './ModPicker.css';
 import { useModPicker } from './ModPicker.hooks';
 
 export type ModPickerProps = {
   readonly weapon: Weapon;
-  /** The kind of slot it fills: what it lists. */
-  readonly kind: SlotKind;
   /** Every module there is to pick from: the library's and the user's. */
   readonly modules: readonly Module[];
   /** What the build has on already: left out of the list. */
@@ -28,7 +25,7 @@ export type ModPickerProps = {
   readonly parts?: ElementParts;
   /** A mod picked by click or keyboard, at its max rank. A drag carries both to the slot. */
   readonly onPick: (modId: string, rank: number) => void;
-  /** A mod right-clicked: into the first free slot of its kind. */
+  /** A mod right-clicked: into the first free slot that takes it. */
   readonly onEquip: (modId: string, rank: number) => void;
   /** Whether it shows its list, or only a button that opens it: its section opens it too. */
   readonly isOpen: boolean;
@@ -102,8 +99,8 @@ const Head = (picker: HeadProps) => (
 );
 
 /**
- * The mods that fit the weapon and the slot and aren't on yet, found by name or what they do (a
- * combined element by its parts too), of one polarity or any, by name or by drain, highest first.
+ * The mods that fit the weapon and aren't on yet, exilus mods with the rest, found by name or what
+ * they do (a combined element by its parts too), of one polarity or any, by name or by drain, highest first.
  * Enter or a click picks one, a right-click puts it in the first free slot, and a pointer drags it
  * to a slot. One that something on excludes has a badge, and says why on hover and focus. A wheel
  * scrolls the list sideways, and a button before the search folds the picker away.
