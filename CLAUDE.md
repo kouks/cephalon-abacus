@@ -31,7 +31,7 @@ This file has what every task needs. Each package's own conventions are in a `CL
 - **Work:** Linear, team **ABA** (`linear.app/kx-abacus`). One project per phase: Abacus 1: Core engine, Abacus 2: Status and enemies, Abacus 3: Melee and buffs, Abacus 4: Breadth and hooks, Abacus 5: The app, Abacus 6: Encounters. Each project has acceptance criteria and ends in a gate ticket of in-game tests. Each ticket has Goal, Steps, Done when and Spec.
 - **Game data:** wiki.warframe.com, the official wiki since 2025. **Never the Fandom wiki:** it is a stale fork. Then WFCD's `@wfcd/items`, DE's Public Export, and warframe.com patch notes for every hotfix.
 - **Ground truth:** in-game tests, Pavel's and, once confirmed, other players' (the `in-game-test` skill). But the wiki is right most of the time, so a test that disagrees with it doesn't win by itself: push back first. Only what the tester then confirms, with every condition and result stated back, overrules the wiki, and the BIBLE records why.
-- **Licences:** the code is MIT (`LICENSE`, ABA-168). The wiki declares its content CC BY-NC-SA 3.0, so its saved data modules, the overrides and the library written from them are shared under it: credit, non-commercial, share-alike. Each of those folders has the legal code as its own `LICENSE`, kept out of the root so GitHub reads the repository as MIT, and the data and importers packages say `MIT AND CC-BY-NC-SA-3.0`. `NOTICE.md` records each source's licence and whether it ships (ABA-46). Nothing of DE's (Public Export, images, logos) ships without a decision there first, and no DE trademark goes in the product's name. The polarity marks are the one decision so far (ABA-219): DE's art, under its content policy, credited in the footer.
+- **Licences:** the code is MIT (`LICENSE`, ABA-168). The wiki declares its content CC BY-NC-SA 3.0, so its saved data modules, the overrides and the library written from them are shared under it: credit, non-commercial, share-alike. Each of those folders has the legal code as its own `LICENSE`, kept out of the root so GitHub reads the repository as MIT, and the data and importers packages say `MIT AND CC-BY-NC-SA-3.0`. `NOTICE.md` records each source's licence and whether it ships (ABA-46). Nothing of DE's (Public Export, images, logos) ships without a decision there first, and no DE trademark goes in the product's name. The polarity marks (ABA-219) and the damage type marks (ABA-236) are the decisions so far: DE's art, under its content policy, credited in the footer.
 - **Game version:** the library targets one version at a time, currently Update 44, Hotfix 44.1.4.1. Every item records the version it was checked against.
 
 ## Commands
@@ -113,8 +113,9 @@ packages/
   app/              Vite + React; src/engine/ is the Worker and its bridge, src/format/ the
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
-                    and the game's drain rules, src/weapons/ the weapon components, src/testing/ the
-                    library for stories and tests, .storybook/ Storybook's config
+                    and the game's drain rules, src/damage/ DE's damage type marks and the text
+                    that shows them, src/weapons/ the weapon components, src/testing/ the library
+                    for stories and tests, .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)

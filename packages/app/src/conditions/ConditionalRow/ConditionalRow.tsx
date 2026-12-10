@@ -1,3 +1,4 @@
+import { DamageText } from '@/damage/DamageText/DamageText';
 import { Stepper } from '@/ui/Stepper/Stepper';
 import { Switch } from '@/ui/Switch/Switch';
 
@@ -26,7 +27,9 @@ export const ConditionalRow = (props: ConditionalRowProps) => {
     <div className={styles.row}>
       <span className={styles.title}>
         <strong className={styles.name}>{props.name}</strong>
-        <span className={styles.trigger}>{props.trigger}</span>
+        <span className={styles.trigger}>
+          <DamageText>{props.trigger}</DamageText>
+        </span>
         {props.note !== undefined && <span className={styles.note}>{props.note}</span>}
       </span>
       <span className={styles.control}>

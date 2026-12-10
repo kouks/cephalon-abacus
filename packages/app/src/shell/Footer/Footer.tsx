@@ -17,7 +17,8 @@ export const Footer = () => (
       <Link className={styles.link} href="https://creativecommons.org/licenses/by-nc-sa/3.0/">
         CC BY-NC-SA 3.0
       </Link>
-      ). Polarity marks © Digital Extremes. A fan project, not affiliated with Digital Extremes.
+      ). Polarity and damage type marks © Digital Extremes. A fan project, not affiliated with
+      Digital Extremes.
     </p>
   </footer>
 );
