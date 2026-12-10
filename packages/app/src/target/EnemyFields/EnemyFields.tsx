@@ -25,12 +25,12 @@ export const EnemyFields = (props: EnemyFieldsProps) => {
       {statuses.steppers.map(({ id, ...stepper }) => (
         <Stepper key={id} {...stepper} />
       ))}
-      <Select key={statuses.steppers.length} {...statuses.add} />
+      <Select {...statuses.add} />
       {broken.map(({ id, ...checkbox }) => (
         <Checkbox key={id} {...checkbox} />
       ))}
       {modifiers.chips.items.length > 0 && <Chips {...modifiers.chips} />}
-      <Select key={modifiers.chips.items.length} {...modifiers.add} />
+      <Select {...modifiers.add} />
     </div>
   );
 };

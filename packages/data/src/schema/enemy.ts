@@ -77,6 +77,9 @@ const partsSchema = list(enemyPartSchema)
   );
 
 /** An enemy preset: its stats at its base level, and what hits on it meet (BIBLE §10). */
+/** What sets an enemy apart: a boss, an Eximus, a cap on a trigger pull's damage. */
+export const enemyFlagSchema = z.enum(['boss', 'eximus', 'hasAttenuation']);
+
 export const enemySchema = object({
   ...itemShape,
   faction: slugSchema,
@@ -90,7 +93,7 @@ export const enemySchema = object({
   bodyParts: partsSchema,
   /** The most stacks of a status it takes: 4 of Cold on bosses. Absent: the status' own cap. */
   statusCaps: z.partialRecord(damageTypeSchema, positiveInt).readonly().exactOptional(),
-  flags: list(z.enum(['boss', 'eximus', 'hasAttenuation'])).exactOptional(),
+  flags: list(enemyFlagSchema).exactOptional(),
   attenuation: attenuationSchema.exactOptional(),
   adaptation: adaptationSchema.exactOptional(),
   /** What it takes less of, besides armor: the Summulyst's innate 30% is 0.3 (BIBLE §10, T-93). */

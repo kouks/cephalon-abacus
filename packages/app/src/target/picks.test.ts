@@ -64,4 +64,13 @@ describe('another enemy', () => {
     });
     expect(aim).toEqual({ head: 0.5, body: 0.5, missBy: 2 });
   });
+
+  it('drops the modifiers the new enemy can’t carry: an Eximus’s own on a Lancer', () => {
+    const modifiers = [{ moduleId: 'entropic-eximus' }, { moduleId: 'bold-venture' }];
+    const scenario = { ...base, enemy: { ...base.enemy, id: 'amalgam-heqet-eximus', modifiers } };
+    expect(withEnemy(scenario, 'lancer', library).enemy.modifiers).toEqual([
+      { moduleId: 'bold-venture' },
+    ]);
+    expect(withEnemy(scenario, 'amalgam-moa-eximus', library).enemy.modifiers).toEqual(modifiers);
+  });
 });
