@@ -1,6 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
 import * as control from '@/ui/Control.css';
 import { Panel } from '@/ui/Panel/Panel';
 import { Select } from '@/ui/Select/Select';
@@ -45,7 +46,9 @@ export const WeaponCard = (props: WeaponCardProps) => {
         <dl className={styles.stats}>
           {card.rows.map((row) => (
             <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
-              <dt className={styles.label}>{row.label}</dt>
+              <dt className={styles.label}>
+                <DamageText>{row.label}</DamageText>
+              </dt>
               <dd className={styles.value}>
                 <Value {...row} />
               </dd>

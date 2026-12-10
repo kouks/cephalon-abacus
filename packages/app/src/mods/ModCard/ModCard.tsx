@@ -1,6 +1,7 @@
 import type { Module } from '@abacus/data/schema/module';
 import type { ReactNode } from 'react';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
 import * as control from '@/ui/Control.css';
 
 import type { Fit } from '../drain';
@@ -89,7 +90,7 @@ const Description = (card: Card) => (
         )}
         {card.lines.map((line, index) => (
           <span key={index} className={card.isLong ? styles.longLine : styles.line}>
-            {line}
+            <DamageText>{line}</DamageText>
           </span>
         ))}
       </span>
