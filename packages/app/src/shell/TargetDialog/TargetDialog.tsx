@@ -82,7 +82,9 @@ export const TargetDialog = (props: TargetDialogProps) => {
           <Button variant="secondary" onPress={target.handleCancel}>
             Cancel
           </Button>
-          <Button {...target.use}>Use this target</Button>
+          <Button variant="primary" {...target.use}>
+            Use this target
+          </Button>
         </>
       }
     >

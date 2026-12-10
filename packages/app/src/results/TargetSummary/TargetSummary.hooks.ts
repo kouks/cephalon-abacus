@@ -1,8 +1,9 @@
-import { effortWords, targetWords } from '../results';
+import { effortWords, enemyStatWords, targetWords } from '../results';
 import type { TargetSummaryProps } from './TargetSummary';
 
 /** "Lancer · level 165", Steel Path as a checkbox, and "Head 60% · 20 m · Viral 10". */
-export const useTargetSummary = ({ scenario, library, onTargetChange }: TargetSummaryProps) => {
+export const useTargetSummary = (props: TargetSummaryProps) => {
+  const { scenario, library, onTargetChange } = props;
   const { enemy } = scenario;
   const statusName = (status: string) => library.statuses.get(status)?.name ?? status;
   return {
@@ -13,5 +14,6 @@ export const useTargetSummary = ({ scenario, library, onTargetChange }: TargetSu
       onTargetChange({ ...scenario, enemy: { ...enemy, steelPath } });
     },
     effort: effortWords(scenario, statusName).join(' · '),
+    stats: enemyStatWords(props.enemy).join(' · '),
   };
 };

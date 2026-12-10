@@ -10,6 +10,14 @@ export const summary = style({
   gap: theme.space[3],
 });
 
+/** The title line, and the enemy's stats under it. */
+export const lines = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[1],
+  minWidth: 0,
+});
+
 /** The enemy and how the build fights it, on one title line. */
 export const text = style({
   display: 'flex',
@@ -26,3 +34,9 @@ export const target = style({
 });
 
 export const effort = style({ color: theme.color.text.secondary, fontSize: theme.size.md });
+
+export const stats = style({
+  margin: 0,
+  color: theme.color.text.secondary,
+  fontSize: theme.size.sm,
+});

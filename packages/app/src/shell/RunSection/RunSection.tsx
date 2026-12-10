@@ -53,6 +53,7 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
     <TargetSummary
       scenario={props.scenario}
       library={props.library}
+      {...defined({ enemy: props.run.enemy })}
       onChange={props.run.handleChangeTarget}
       onTargetChange={props.onTargetChange}
     />
@@ -70,7 +71,7 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
 
 /** The target and how the fight runs side by side, and the build's results across under them. */
 export const RunSection = ({ reply, ...props }: RunSectionProps) => {
-  const run = useRunSection();
+  const run = useRunSection(reply);
   return (
     <section aria-label="Target and run" className={styles.section}>
       <Target {...props} run={run} />
