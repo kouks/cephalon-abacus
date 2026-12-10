@@ -16,13 +16,12 @@ const Folding = (props: Omit<ModPickerProps, 'isOpen' | 'onOpenChange'>) => {
   return <ModPicker {...props} isOpen={isOpen} onOpenChange={setOpen} />;
 };
 
-const picker = (kind: 'mod' | 'arcane' = 'mod') => {
+const picker = () => {
   const onPick = vi.fn();
   const onEquip = vi.fn();
   render(
     <Folding
       weapon={weaponOf('soma-prime')}
-      kind={kind}
       modules={modules}
       parts={elementPartsOf(library.damageTypes)}
       equipped={[moduleOf('serration')]}
@@ -62,11 +61,22 @@ it('leaves out what the build has on, and says what that excludes', async () => 
 });
 
 it('says so when nothing matches', async () => {
-  picker('arcane');
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'zzz');
+  picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'zzz');
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
   // The search shows what was typed; the message doesn't quote it.
-  expect(screen.getByText(/^No arcanes for [\w ]+ match\.$/)).toBeTruthy();
+  expect(screen.getByText(/^No mods for [\w ]+ match\.$/)).toBeTruthy();
+});
+
+it('lists exilus mods with the rest, and no arcanes, which have a dialog of their own', async () => {
+  picker();
+  const search = screen.getByRole('searchbox', { name: 'Search mods' });
+  await userEvent.type(search, 'ammo drum');
+  expect(screen.getByRole('row', { name: /^Ammo Drum/ })).toBeTruthy();
+  await userEvent.clear(search);
+  await userEvent.type(search, 'merciless');
+  expect(screen.queryByRole('row', { name: /Merciless/ })).toBeNull();
+  expect(screen.getByText('Nothing fits')).toBeTruthy();
 });
 
 it('puts a right-clicked mod in the first free slot, at its max rank', async () => {

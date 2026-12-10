@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { ArcaneDialog } from '@/mods/ArcaneDialog/ArcaneDialog';
 import { ModCapacity } from '@/mods/ModCapacity/ModCapacity';
 import { ModGrid } from '@/mods/ModGrid/ModGrid';
 import { ModPicker } from '@/mods/ModPicker/ModPicker';
@@ -48,10 +49,36 @@ const WeaponColumn = (section: Section) => (
   </div>
 );
 
+/** The picker under the slots, and the arcane's dialog, which pressing its slot opens. */
+const Pickers = (section: Section) => (
+  <>
+    <div className={styles.picker}>
+      <ModPicker
+        weapon={section.weapon}
+        modules={section.modules}
+        equipped={section.equipped}
+        parts={section.parts}
+        onPick={section.handlePick}
+        onEquip={section.handleEquip}
+        isOpen={section.isPickerOpen}
+        onOpenChange={section.handlePickerOpen}
+      />
+    </div>
+    <ArcaneDialog
+      weapon={section.weapon}
+      modules={section.modules}
+      equipped={section.equipped}
+      isOpen={section.isArcaneOpen}
+      onOpenChange={section.handleArcaneOpen}
+      onPick={section.handleArcane}
+    />
+  </>
+);
+
 /**
  * The capacity the mods use, above the build's weapon and its stats, and its mods, arcane
  * and exilus in their slots; under them the picker that fills the slot last pressed, or the first
- * empty one.
+ * empty one. The arcane slot opens a dialog of arcanes instead.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
@@ -73,20 +100,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         />
         {props.children}
       </div>
-      <div className={styles.picker}>
-        <ModPicker
-          key={section.kind}
-          weapon={section.weapon}
-          kind={section.kind}
-          modules={section.modules}
-          equipped={section.equipped}
-          parts={section.parts}
-          onPick={section.handlePick}
-          onEquip={section.handleEquip}
-          isOpen={section.isPickerOpen}
-          onOpenChange={section.handlePickerOpen}
-        />
-      </div>
+      <Pickers {...section} />
     </section>
   );
 };

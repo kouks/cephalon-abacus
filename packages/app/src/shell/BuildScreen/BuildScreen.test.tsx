@@ -1,6 +1,6 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -96,8 +96,8 @@ it('equips mods by hand into the build its JSON would be, number for number', as
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Add arcane, Arcane, empty' }));
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'merciless');
-  await userEvent.click(screen.getByRole('row', { name: /^Primary Merciless/ }));
+  const arcanes = screen.getByRole('dialog', { name: 'Arcanes for Felarx' });
+  await userEvent.click(within(arcanes).getByRole('row', { name: /^Primary Merciless/ }));
   const json: unknown = JSON.parse(`{
     "build": {
       "weaponId": "felarx",

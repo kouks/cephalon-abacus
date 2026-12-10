@@ -6,7 +6,6 @@ import { library, moduleOf, weaponOf } from '@/testing/library';
 
 import { ModGrid } from '../ModGrid/ModGrid';
 import { elementPartsOf } from '../pickable';
-import type { SlotKind } from '../problems';
 import type { Equipped, SlotId, SlotState } from '../slots';
 import { ModPicker, type ModPickerProps } from './ModPicker';
 
@@ -27,7 +26,6 @@ const meta = {
   component: ModPicker,
   args: {
     weapon: weaponOf('soma-prime'),
-    kind: 'mod',
     modules,
     parts: elementPartsOf(library.damageTypes),
     equipped: [moduleOf('serration'), moduleOf('point-strike')],
@@ -45,10 +43,6 @@ type Story = StoryObj<typeof meta>;
 
 /** Soma Prime's mods: Serration and Point Strike are on, so they are left out, and what they exclude has a badge. */
 export const Mods: Story = {};
-
-export const Exilus: Story = { args: { kind: 'exilus' } };
-
-export const Arcanes: Story = { args: { kind: 'arcane' } };
 
 /** Folded away: a button opens it again, as pressing a slot does. */
 export const Folded: Story = { args: { isOpen: false } };
@@ -101,10 +95,8 @@ const slotsOf = (build: Build) => ({
 
 const MOD_SLOTS: readonly SlotId[] = [0, 1, 2, 3, 4, 5, 6, 7];
 
-const firstFree = (build: Build, kind: SlotKind): SlotId | undefined =>
-  kind === 'exilus' || kind === 'arcane'
-    ? kind
-    : MOD_SLOTS.find((slot) => build[slot]?.equipped === undefined);
+const firstFree = (build: Build): SlotId | undefined =>
+  MOD_SLOTS.find((slot) => build[slot]?.equipped === undefined);
 
 /** Removing, moving and ranking a slot's mod, as the grid asks. */
 const changesTo = (build: Build, setBuild: (build: Build) => void) => ({
@@ -136,29 +128,27 @@ export const WithGrid: Story = {
       const put = (slot: SlotId | undefined, id: string, rank?: number) => {
         if (slot !== undefined) setBuild(equip(build, slot, { id, rank }));
       };
-      const kind = target === 'exilus' || target === 'arcane' ? target : 'mod';
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <ModGrid
             weapon={args.weapon}
             {...slotsOf(build)}
             onPress={(slot) => {
-              setTarget(slot);
+              // The arcane has a dialog of its own (ArcaneDialog).
+              if (slot !== 'arcane') setTarget(slot);
               setOpen(true);
             }}
             onDrop={put}
             {...changesTo(build, setBuild)}
           />
           <ModPicker
-            key={kind}
             {...args}
-            kind={kind}
             equipped={Object.values(build).flatMap(({ equipped }) => equipped?.mod ?? [])}
             onPick={(id, rank) => {
               put(target, id, rank);
             }}
             onEquip={(id, rank) => {
-              put(firstFree(build, kind), id, rank);
+              put(firstFree(build), id, rank);
             }}
             isOpen={isOpen}
             onOpenChange={setOpen}
