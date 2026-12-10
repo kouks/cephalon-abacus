@@ -10,6 +10,16 @@ import type { Option } from '@/ui/options';
 
 type Stat = { readonly base: number; readonly value: number };
 
+/**
+ * Damage as the arsenal totals it: every type after mods, elements and Impact, Puncture and Slash
+ * mods too, the sum of the type rows under it; base, the weapon's own.
+ */
+const totalDamageOf = ({ composition }: AttackMetrics): Stat => {
+  const { base, value } = composition.moddedBase;
+  const shares = [...composition.types.values()].reduce((sum, { ratio }) => sum + ratio, 0);
+  return { base, value: shares * value };
+};
+
 /** A stat as the card lists it: base → modded. */
 export type StatRow = {
   readonly label: string;
@@ -25,7 +35,7 @@ const STATS: readonly (readonly [
   (attack: AttackMetrics) => Stat | undefined,
   (value: number) => string,
 ])[] = [
-  ['Damage', ({ composition }) => composition.moddedBase, formatStat],
+  ['Damage', totalDamageOf, formatStat],
   ['Critical chance', ({ stats }) => stats.critChance, formatShare],
   [
     'Critical multiplier',
