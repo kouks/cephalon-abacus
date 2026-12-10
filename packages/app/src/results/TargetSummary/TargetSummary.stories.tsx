@@ -9,7 +9,7 @@ import { TargetSummary } from './TargetSummary';
 const meta = {
   title: 'Results/TargetSummary',
   component: TargetSummary,
-  args: { scenario: lancerFight, library, onChange: fn() },
+  args: { scenario: lancerFight, library, onChange: fn(), onTargetChange: fn() },
 } satisfies Meta<typeof TargetSummary>;
 
 export default meta;
