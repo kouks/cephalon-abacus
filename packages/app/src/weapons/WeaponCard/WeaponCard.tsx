@@ -44,7 +44,7 @@ export const WeaponCard = (props: WeaponCardProps) => {
         />
         <dl className={styles.stats}>
           {card.rows.map((row) => (
-            <div key={row.label} className={styles.row}>
+            <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
               <dt className={styles.label}>{row.label}</dt>
               <dd className={styles.value}>
                 <Value {...row} />

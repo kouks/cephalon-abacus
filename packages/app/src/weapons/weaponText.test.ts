@@ -5,13 +5,13 @@ import { cloneAsUser } from '@abacus/data/load/userItems';
 
 import { library, weaponOf } from '@/testing/library';
 
-import { kindOf, statRowsOf, weaponOptionsOf } from './weaponText';
+import { kindOf, statRowsOf, typeRowsOf, weaponOptionsOf } from './weaponText';
 
-const somaWith = (moduleIds: readonly string[]) =>
+const armedWith = (weaponId: string, moduleIds: readonly string[]) =>
   evaluateNow(
     {
       build: {
-        weaponId: 'soma-prime',
+        weaponId,
         modules: moduleIds.map((moduleId) => ({ moduleId, rank: 10 })),
         conditionals: { all: 'on', overrides: [] },
         elementOrder: [],
@@ -25,6 +25,8 @@ const somaWith = (moduleIds: readonly string[]) =>
     library,
   ).byAttack[0];
 
+const somaWith = (moduleIds: readonly string[]) => armedWith('soma-prime', moduleIds);
+
 it('lists each stat as base and modded, and which mods changed', () => {
   const attack = somaWith(['serration']);
   if (attack === undefined) throw new Error('Soma Prime has no attack');
@@ -37,6 +39,15 @@ it('lists each stat as base and modded, and which mods changed', () => {
   });
   expect(rows.find(({ label }) => label === 'Critical chance')?.isChanged).toBe(false);
   expect(rows.map(({ label }) => label)).toContain('Reload');
+});
+
+it('lists each damage type, physical first, and a combined element as itself', () => {
+  const attack = armedWith('felarx', ['contagious-spread', 'chilling-grasp']);
+  if (attack === undefined) throw new Error('Felarx has no attack');
+  const damage = weaponOf('felarx').attacks[0]?.damage ?? {};
+  const rows = typeRowsOf(attack, damage);
+  expect(rows.map(({ label }) => label)).toEqual(['Impact', 'Puncture', 'Slash', 'Viral']);
+  expect(rows.at(-1)).toMatchObject({ base: '0', isChanged: true, isPart: true });
 });
 
 it('names the classes, the trigger and the slot', () => {
