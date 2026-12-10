@@ -1,8 +1,9 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import type { Library } from '@abacus/data/load/library';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { type Layout, modulesOf } from '@/mods/layout';
+import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
 
@@ -92,6 +93,20 @@ export const withSlots = (build: Build, slots: Layout): Build => ({
   build: { ...build.build, modules: modulesOf(slots) },
 });
 
+/**
+ * The build on another weapon, its tab named for it, with the mods that fit it. What belongs to the
+ * old one goes: its firing mode, evolutions, stance and combat settings. Its label stays.
+ */
+export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
+  const { conditionals, elementOrder } = build.build;
+  const moved = {
+    ...build,
+    name: weapon.name,
+    build: { weaponId: weapon.id, modules: [], conditionals, elementOrder },
+  };
+  return withSlots(moved, fittingOn(build.slots, weapon, library));
+};
+
 /** The state with the build on screen changed. */
 export const withShown = (state: Builds, next: Build): Builds => ({
   ...state,
@@ -102,17 +117,23 @@ export const withShown = (state: Builds, next: Build): Builds => ({
 export const tabsOf = (
   state: Builds,
   setState: (next: Builds) => void,
-  weapons: readonly Weapon[],
+  library: Library | undefined,
 ) => ({
   builds: state.builds,
   selected: state.selected,
+  weapons: library === undefined ? [] : [...library.weapons.values()],
   onSelect: (selected: string) => {
     setState({ ...state, selected });
   },
-  weapons,
   onAdd: (weaponId: string) => {
-    const weapon = weapons.find(({ id }) => id === weaponId);
+    const weapon = library?.weapons.get(weaponId);
     if (weapon !== undefined) setState(addBuild(state, weapon));
+  },
+  onChangeWeapon: (id: string, weaponId: string) => {
+    const weapon = library?.weapons.get(weaponId);
+    const build = state.builds.find((each) => each.id === id);
+    if (weapon === undefined || library === undefined || build === undefined) return;
+    setState(withShown(state, withWeapon(build, weapon, library)));
   },
   onCopy: (id: string) => {
     setState(copyBuild(state, id));

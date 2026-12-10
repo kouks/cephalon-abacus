@@ -1,6 +1,9 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Module } from '@abacus/data/schema/module';
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { fits } from './fits';
 import type { SlotId } from './slots';
 
 /** What is in each slot, by its id as text: "0" to "7", "exilus" and "arcane". */
@@ -40,3 +43,12 @@ export const freeSlotFor = (layout: Layout, mod: Module): SlotId | undefined => 
   if (slot !== undefined) return slot;
   return mod.exilus === true && free('exilus') ? 'exilus' : undefined;
 };
+
+/** The layout on another weapon: the modules that don't fit it come out. */
+export const fittingOn = (layout: Layout, weapon: Weapon, library: Library): Layout =>
+  Object.fromEntries(
+    Object.entries(layout).filter(([, instance]) => {
+      const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
+      return mod !== undefined && fits(mod, weapon);
+    }),
+  );

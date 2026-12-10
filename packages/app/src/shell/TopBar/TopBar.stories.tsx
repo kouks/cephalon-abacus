@@ -22,6 +22,7 @@ const meta = {
         onSelect={fn()}
         onAdd={fn()}
         onCopy={fn()}
+        onChangeWeapon={fn()}
         onRename={fn()}
         onRemove={fn()}
       />
