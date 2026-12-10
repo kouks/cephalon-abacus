@@ -17,7 +17,7 @@ const meta = {
     scenario: drawn,
     onChange: fn(),
     onRerun: fn(),
-    onChangeTarget: fn(),
+    onTargetChange: fn(),
     onShowWarnings: fn(),
     onShowLeftOut: fn(),
   },

@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+
+import { library } from '@/testing/library';
+import { scenarioOf } from '@/testing/scenario';
+
+import { pickedOf, picksOf, withEnemy } from './picks';
+import { factionOptions } from './target';
+
+const base = scenarioOf({ weaponId: 'braton' });
+const on = (id: string, level = 1) => ({ ...base, enemy: { ...base.enemy, id, level } });
+
+describe('the picks', () => {
+  it('are the scenario’s enemy: Clem, an enemy by its faction, or none for the dummy', () => {
+    expect(picksOf(on('clem').enemy, library)).toEqual({ kind: 'clem' });
+    expect(picksOf(on('lancer').enemy, library)).toEqual({
+      kind: 'enemy',
+      faction: 'grineer',
+      enemy: 'lancer',
+    });
+    expect(picksOf(on('neutral-dummy').enemy, library)).toEqual({});
+  });
+
+  it('name an enemy once one is picked', () => {
+    expect(pickedOf({ kind: 'clem' })).toBe('clem');
+    expect(pickedOf({ kind: 'enemy', faction: 'grineer' })).toBeUndefined();
+    expect(pickedOf({ kind: 'enemy', faction: 'grineer', enemy: 'lancer' })).toBe('lancer');
+  });
+
+  it('leave Clem out of the factions, as it is a kind of its own', () => {
+    expect(factionOptions(library).map(({ id }) => id)).not.toContain('neutral');
+  });
+});
+
+describe('another enemy', () => {
+  it('puts Clem at 9999, an enemy from Clem at its base level, and keeps the level otherwise', () => {
+    expect(withEnemy(on('lancer', 165), 'clem', library).enemy.level).toBe(9999);
+    expect(withEnemy(on('clem', 9999), 'lancer', library).enemy.level).toBe(1);
+    expect(withEnemy(on('lancer', 165), 'heavy-gunner', library).enemy.level).toBe(165);
+  });
+
+  it('keeps Steel Path, statuses and modifiers, and drops what was the old one’s', () => {
+    const modifiers = [{ moduleId: 'bold-venture' }];
+    const scenario = {
+      ...base,
+      enemy: {
+        ...base.enemy,
+        id: 'clem',
+        steelPath: true,
+        modifiers,
+        statuses: { virus: 3 },
+        faction: 'grineer',
+        layer: 'health' as const,
+        broken: ['shield' as const],
+      },
+      aim: { head: 0.5, body: 0.5, weakPoint: 'head', missBy: 2 },
+    };
+    const { enemy, aim } = withEnemy(scenario, 'lancer', library);
+    expect(enemy).toEqual({
+      id: 'lancer',
+      level: 1,
+      steelPath: true,
+      modifiers,
+      statuses: { virus: 3 },
+    });
+    expect(aim).toEqual({ head: 0.5, body: 0.5, missBy: 2 });
+  });
+});

@@ -13,7 +13,7 @@ import { COMPARE } from '../buildTabs';
 import type { Build } from '../builds';
 import { tabsOf } from '../buildActions';
 import { DEFAULT_BUILDS, shownBuild, withCombat, withShown } from '../builds';
-import { type Answer, answersTo, withRun } from '../answers';
+import { type Answer, answersTo, withRun, withTarget } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -140,7 +140,9 @@ export const useBuildScreen = ({ engine, fightWait }: BuildScreenProps) => {
     handleCombat: (next: Scenario) => {
       setState(withCombat(state, next));
     },
-    handleChangeTarget: notYet('Changing the target comes with the target dialog'),
+    handleTarget: (next: Scenario) => {
+      setState({ ...state, shared: withTarget(shared, next) });
+    },
     handleShare: notYet('Sharing a build isn’t here yet'),
     handleSave: notYet('Saving a build isn’t here yet'),
   };

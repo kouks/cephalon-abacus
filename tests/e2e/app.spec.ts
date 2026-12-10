@@ -48,6 +48,38 @@ test('a mod is equipped by keyboard alone, and the build runs again with it', as
   await expect(slot.locator('..')).toContainText(/Burst DPS\+\d/);
 });
 
+test('a target is picked by keyboard alone, and axe finds nothing on its dialog', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Change target' }).focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Change target' });
+  await expect(dialog.getByRole('radio', { name: /^Clem/ })).toBeChecked();
+  expect(await violationsOn(page)).toEqual([]);
+  // Past the close button to Clem, picked; down to One enemy; right to the factions' search.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('grineer');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  // Right to the enemies' search.
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('arid lancer');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  // Tab through the enemy's setup to Use this target.
+  const focused = dialog.locator(':focus');
+  for (let tabs = 0; tabs < 40 && (await focused.textContent()) !== 'Use this target'; tabs++) {
+    await page.keyboard.press('Tab');
+  }
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText('Arid Lancer · level 1', { exact: true })).toBeVisible();
+});
+
 test('axe finds nothing on the build screen', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('progressbar', { name: 'Monte Carlo runs' })).toHaveAttribute(

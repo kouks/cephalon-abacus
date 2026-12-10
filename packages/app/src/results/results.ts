@@ -1,6 +1,8 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Result, SimulationResult } from '@abacus/engine';
 
+import { wordsOf } from '@/format/names';
 import { formatShare, formatStat } from '@/format/numbers';
 import { isLeftOut } from '@/format/warnings';
 
@@ -51,6 +53,14 @@ export const noticeCounts = ({ warnings }: Result) => {
 };
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
+
+/** The target in words: "Lancer · level 165 · Steel Path". */
+export const targetWords = ({ enemy }: Scenario, library: Library) =>
+  [
+    library.enemies.get(enemy.id)?.name ?? wordsOf(enemy.id),
+    `level ${formatStat(enemy.level)}`,
+    ...(enemy.steelPath ? ['Steel Path'] : []),
+  ].join(' · ');
 
 /** How the build fights its target, in words: "Head 60%", "20 m", "Virus 10", "Shields broken". */
 export const effortWords = (

@@ -3,6 +3,9 @@ import type { Enemy } from '@abacus/data/schema/enemy';
 
 import type { Option } from '@/ui/options';
 
+/** The library's own target that rarely dies (ABA-186): a kind of target of its own. */
+export const CLEM = 'clem';
+
 /** What a target can be: the dialog's first column. */
 export const TARGET_KINDS = [
   { id: 'clem', name: 'Clem', description: 'One dummy that rarely dies. Pure DPS.' },
@@ -13,15 +16,22 @@ export const TARGET_KINDS = [
     description: 'Several enemies at once.',
     disabledReason: 'Coming later: fights against several enemies at once',
   },
-  { id: 'custom', name: 'Custom enemy', description: 'Your own stats, saved for reuse.' },
+  {
+    id: 'custom',
+    name: 'Custom enemy',
+    description: 'Your own stats, saved for reuse.',
+    disabledReason: 'Coming next: saving enemies of your own',
+  },
 ] as const;
 
 export type TargetKind = (typeof TARGET_KINDS)[number]['id'];
 
-/** Every faction with an enemy, in the library's order, with how many enemies it has. */
+/** Every faction with an enemy but Clem, in the library's order, with how many enemies it has. */
 export const factionOptions = ({ factions, enemies }: Library): readonly Option[] => {
   const counts = new Map<string, number>();
-  for (const { faction } of enemies.values()) counts.set(faction, (counts.get(faction) ?? 0) + 1);
+  for (const { id, faction } of enemies.values()) {
+    if (id !== CLEM) counts.set(faction, (counts.get(faction) ?? 0) + 1);
+  }
   return [...factions.values()].flatMap(({ id, name }) => {
     const count = counts.get(id);
     return count === undefined ? [] : [{ id, label: name, badge: String(count) }];
