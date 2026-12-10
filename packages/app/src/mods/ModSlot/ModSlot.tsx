@@ -9,6 +9,7 @@ import { Tooltip } from '@/ui/Tooltip/Tooltip';
 import type { DroppedMod } from '../drag';
 import { ModCard } from '../ModCard/ModCard';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
+import { Polarizer } from '../Polarizer/Polarizer';
 import type { SlotKind } from '../problems';
 import type { Equipped, SlotId } from '../slots';
 import * as styles from './ModSlot.css';
@@ -33,6 +34,8 @@ export type ModSlotProps = {
   readonly onNudge?: (by: number) => void;
   /** Its mod's rank, by the − and + on its card, or those keys. */
   readonly onRankChange?: (rank: number) => void;
+  /** A polarity Forma gives it, by the button on its corner, which shows its polarity then. */
+  readonly onPolarize?: (polarity: Polarity | 'none') => void;
 };
 
 const Empty = ({
@@ -56,15 +59,18 @@ const Empty = ({
 /**
  * A place for a mod, an exilus mod or an arcane, which its mod fills. Pressing it picks what goes
  * in; a mod dragged from the picker or another slot drops in, and one dragged off goes. Filled, its
- * button lies over its card, under the card's − and + for its rank. A problem is a badge, and said
- * in words: its tooltip and its description.
+ * button lies over its card, under the card's − and + for its rank. Its polarity is a button on its
+ * corner, where Forma can change it. A problem is a badge, and said in words: its tooltip and its
+ * description.
  */
 export const ModSlot = (props: ModSlotProps) => {
   const slot = useModSlot(props);
   const { equipped, polarity, problem } = props;
   const button = (
     <AriaButton {...slot.button}>
-      {equipped === undefined && <Empty text={slot.emptyText} polarity={polarity} />}
+      {equipped === undefined && (
+        <Empty text={slot.emptyText} polarity={props.onPolarize ? undefined : polarity} />
+      )}
     </AriaButton>
   );
   const press = problem === undefined ? button : <Tooltip content={problem}>{button}</Tooltip>;
@@ -80,6 +86,9 @@ export const ModSlot = (props: ModSlotProps) => {
           press={press}
           {...defined({ onRankChange: props.onRankChange })}
         />
+      )}
+      {props.onPolarize !== undefined && (
+        <Polarizer slotLabel={props.label} polarity={polarity} onChange={props.onPolarize} />
       )}
       {problem !== undefined && (
         <>

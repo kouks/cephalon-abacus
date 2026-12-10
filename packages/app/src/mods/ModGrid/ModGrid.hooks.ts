@@ -1,3 +1,5 @@
+import type { Polarity } from '@abacus/data/schema/module';
+
 import type { DroppedMod } from '../drag';
 import { entriesOf, problemsIn } from '../grid';
 import { type SlotId, slotIdOf } from '../slots';
@@ -12,6 +14,10 @@ const handlersOf = (id: SlotId, props: ModGridProps) => ({
   },
   onRemove: () => props.onRemove(id),
   onRankChange: (rank: number) => props.onRank(id, rank),
+  ...(id !== 'arcane' &&
+    props.onPolarize !== undefined && {
+      onPolarize: (polarity: Polarity | 'none') => props.onPolarize?.(id, polarity),
+    }),
   ...(typeof id === 'number' && {
     onNudge: (by: number) => {
       if (props.slots[id + by] !== undefined) props.onMove(id, id + by);

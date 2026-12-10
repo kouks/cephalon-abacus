@@ -1,0 +1,44 @@
+import type { Library } from '@abacus/data/load/library';
+
+import {
+  addBuild,
+  type Builds,
+  copyBuild,
+  labelBuild,
+  removeBuild,
+  withShown,
+  withWeapon,
+} from './builds';
+
+/** The build tabs' props: the builds, the one on screen, and each action on them. */
+export const tabsOf = (
+  state: Builds,
+  setState: (next: Builds) => void,
+  library: Library | undefined,
+) => ({
+  builds: state.builds,
+  selected: state.selected,
+  weapons: library === undefined ? [] : [...library.weapons.values()],
+  onSelect: (selected: string) => {
+    setState({ ...state, selected });
+  },
+  onAdd: (weaponId: string) => {
+    const weapon = library?.weapons.get(weaponId);
+    if (weapon !== undefined) setState(addBuild(state, weapon));
+  },
+  onChangeWeapon: (id: string, weaponId: string) => {
+    const weapon = library?.weapons.get(weaponId);
+    const build = state.builds.find((each) => each.id === id);
+    if (weapon === undefined || library === undefined || build === undefined) return;
+    setState(withShown(state, withWeapon(build, weapon, library)));
+  },
+  onCopy: (id: string) => {
+    setState(copyBuild(state, id));
+  },
+  onRename: (id: string, label: string) => {
+    setState(labelBuild(state, id, label));
+  },
+  onRemove: (id: string) => {
+    setState(removeBuild(state, id));
+  },
+});

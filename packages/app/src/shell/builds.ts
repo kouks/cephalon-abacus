@@ -6,9 +6,17 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
+import type { SlotPolarities } from './modSlots';
 
-/** A build on its tab, and which slot each of its mods is in, which writes its modules. */
-export type Build = BuildTab & { readonly build: Scenario['build']; readonly slots: Layout };
+/**
+ * A build on its tab, which slot each of its mods is in, which writes its modules, and the
+ * polarity Forma gave its slots.
+ */
+export type Build = BuildTab & {
+  readonly build: Scenario['build'];
+  readonly slots: Layout;
+  readonly polarities?: SlotPolarities;
+};
 
 /** The screen's state: the builds, the one on screen, and the target and run settings they share. */
 export type Builds = {
@@ -95,12 +103,14 @@ export const withSlots = (build: Build, slots: Layout): Build => ({
 
 /**
  * The build on another weapon, its tab named for it, with the mods that fit it. What belongs to the
- * old one goes: its firing mode, evolutions, stance and combat settings. Its label stays.
+ * old one goes: its firing mode, evolutions, stance and combat settings, and its Forma. Its label
+ * stays.
  */
 export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
   const { conditionals, elementOrder } = build.build;
   const moved = {
     ...build,
+    polarities: {},
     name: weapon.name,
     build: { weaponId: weapon.id, modules: [], conditionals, elementOrder },
   };
@@ -111,37 +121,4 @@ export const withWeapon = (build: Build, weapon: Weapon, library: Library): Buil
 export const withShown = (state: Builds, next: Build): Builds => ({
   ...state,
   builds: state.builds.map((build) => (build.id === next.id ? next : build)),
-});
-
-/** The build tabs' props: the builds, the one on screen, and each action on them. */
-export const tabsOf = (
-  state: Builds,
-  setState: (next: Builds) => void,
-  library: Library | undefined,
-) => ({
-  builds: state.builds,
-  selected: state.selected,
-  weapons: library === undefined ? [] : [...library.weapons.values()],
-  onSelect: (selected: string) => {
-    setState({ ...state, selected });
-  },
-  onAdd: (weaponId: string) => {
-    const weapon = library?.weapons.get(weaponId);
-    if (weapon !== undefined) setState(addBuild(state, weapon));
-  },
-  onChangeWeapon: (id: string, weaponId: string) => {
-    const weapon = library?.weapons.get(weaponId);
-    const build = state.builds.find((each) => each.id === id);
-    if (weapon === undefined || library === undefined || build === undefined) return;
-    setState(withShown(state, withWeapon(build, weapon, library)));
-  },
-  onCopy: (id: string) => {
-    setState(copyBuild(state, id));
-  },
-  onRename: (id: string, label: string) => {
-    setState(labelBuild(state, id, label));
-  },
-  onRemove: (id: string) => {
-    setState(removeBuild(state, id));
-  },
 });

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
+import type { Polarity } from '@abacus/data/schema/module';
 import { must } from '@abacus/data/assert';
 
 import { emptied, freeSlotFor, inSlot, moved, put, SLOT_IDS } from '@/mods/layout';
@@ -8,7 +9,7 @@ import type { SlotId } from '@/mods/slots';
 import { elementPartsOf } from '@/mods/pickable';
 
 import { withSlots } from '../builds';
-import { kindOf, slotStateOf } from '../modSlots';
+import { formaOf, kindOf, slotStateOf } from '../modSlots';
 import type { WeaponSectionProps } from './WeaponSection';
 
 const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
@@ -37,6 +38,9 @@ const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: Sl
     handleMove: (from: SlotId, to: SlotId) => {
       change(moved(slots, from, to));
     },
+    handlePolarize: (slot: SlotId, polarity: Polarity | 'none') => {
+      onChange({ ...build, polarities: { ...build.polarities, [String(slot)]: polarity } });
+    },
     handleRank: (slot: SlotId, rank: number) => {
       const instance = inSlot(slots, slot);
       if (instance !== undefined) change(put(slots, slot, { ...instance, rank }));
@@ -62,7 +66,8 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     'The build’s weapon is in the library',
   );
   const { target, setPressed } = useTarget(props);
-  const options = { weapon, layout: build.slots, library, gains };
+  const polarities = build.polarities ?? {};
+  const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   return {
     weapon,
@@ -75,6 +80,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
       exilus: slotStateOf('exilus', options),
       arcane: slotStateOf('arcane', options),
     },
+    forma: formaOf(SLOT_IDS, weapon, polarities),
     modules: modulesIn(library),
     parts: elementPartsOf(library.damageTypes),
     equipped,

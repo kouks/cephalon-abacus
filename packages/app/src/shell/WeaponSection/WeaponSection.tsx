@@ -54,7 +54,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
   return (
     <section aria-label="Weapon and mods" className={styles.section}>
       <div className={styles.capacity}>
-        <ModCapacity {...section.grid} forma={0} />
+        <ModCapacity {...section.grid} forma={section.forma} />
       </div>
       <WeaponColumn {...section} />
       <div className={styles.mods}>
@@ -65,6 +65,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
           onRemove={section.handleRemove}
           onMove={section.handleMove}
           onRank={section.handleRank}
+          onPolarize={section.handlePolarize}
         />
       </div>
       <div className={styles.picker}>
