@@ -4,6 +4,7 @@ import * as control from '@/ui/Control.css';
 
 import type { Fit } from '../drain';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
+import * as frame from '../CardFrame.css';
 import * as styles from './ModCard.css';
 import { useModCard } from './ModCard.hooks';
 
@@ -19,6 +20,11 @@ export type ModCardProps = {
   readonly set?: { readonly equipped: number; readonly pieces: number };
   /** What it adds to burst DPS, formatted: "+12.4%". */
   readonly gain?: string;
+  /**
+   * Collapsed to its name, drain, gain and rank, as the game lists mods, and whole on hover or focus,
+   * over its neighbours. A phone, which can't hover, shows it whole.
+   */
+  readonly isCollapsible?: boolean;
 };
 
 type Card = ReturnType<typeof useModCard>;
@@ -70,24 +76,34 @@ const Gain = ({ gain }: { readonly gain: string }) => (
 export const ModCard = (props: ModCardProps) => {
   const card = useModCard(props);
   return (
-    <span className={styles.materials[card.material]}>
-      <span className={styles.head}>
-        <span className={styles.name}>{props.mod.name}</span>
-        {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
-      </span>
-      <span className={styles.spacer} />
-      <span className={styles.body}>
-        {card.setLabel !== undefined && (
-          <Marks marks={card.setDots} label={card.setLabel} size="dot" />
-        )}
-        {card.lines.map((line, index) => (
-          <span key={index} className={card.isLong ? styles.longLine : styles.line}>
-            {line}
+    <span className={card.frame}>
+      <span
+        className={`${styles.materials[card.material]} ${frame.leaning}`}
+        onPointerMove={card.handlePointerMove}
+        onPointerLeave={card.handlePointerLeave}
+      >
+        <span className={styles.head}>
+          <span className={`${styles.name} ${frame.clamped}`}>{props.mod.name}</span>
+          {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
+        </span>
+        <span className={styles.spacer} />
+        <span className={frame.more}>
+          <span className={frame.moreInner}>
+            <span className={styles.body}>
+              {card.setLabel !== undefined && (
+                <Marks marks={card.setDots} label={card.setLabel} size="dot" />
+              )}
+              {card.lines.map((line, index) => (
+                <span key={index} className={card.isLong ? styles.longLine : styles.line}>
+                  {line}
+                </span>
+              ))}
+            </span>
           </span>
-        ))}
+        </span>
+        {props.gain !== undefined && <Gain gain={props.gain} />}
+        <Marks marks={card.pips} label={card.rankLabel} size="pip" />
       </span>
-      {props.gain !== undefined && <Gain gain={props.gain} />}
-      <Marks marks={card.pips} label={card.rankLabel} size="pip" />
     </span>
   );
 };
