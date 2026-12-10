@@ -5,20 +5,33 @@ import { fn, userEvent } from 'storybook/test';
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
 import { ModGrid } from '../ModGrid/ModGrid';
-import { elementPartsOf } from '../pickable';
+import { elementPartsOf, type ModFilter } from '../pickable';
 import type { Equipped, SlotId, SlotState } from '../slots';
 import { ModPicker, type ModPickerProps } from './ModPicker';
 
 const modules = [...library.modules.values()];
 
-/** Folds and opens by its button, as its section lets it. */
+/** Folds and opens by its button, and keeps its filter, as its section lets it. */
 const Folding = (args: ModPickerProps) => {
   const [isOpen, setOpen] = useState(args.isOpen);
+  const [filter, setFilter] = useState(args.filter);
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
     args.onOpenChange(next);
   };
-  return <ModPicker {...args} isOpen={isOpen} onOpenChange={handleOpenChange} />;
+  const handleFilterChange = (next: ModFilter | undefined) => {
+    setFilter(next);
+    args.onFilterChange(next);
+  };
+  return (
+    <ModPicker
+      {...args}
+      isOpen={isOpen}
+      onOpenChange={handleOpenChange}
+      filter={filter}
+      onFilterChange={handleFilterChange}
+    />
+  );
 };
 
 const meta = {
@@ -33,6 +46,8 @@ const meta = {
     onEquip: fn(),
     isOpen: true,
     onOpenChange: fn(),
+    filter: 'damage',
+    onFilterChange: fn(),
   },
   render: (args) => <Folding {...args} />,
 } satisfies Meta<typeof ModPicker>;
@@ -41,8 +56,14 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Soma Prime's mods: Serration and Point Strike are on, so they are left out, and what they exclude has a badge. */
+/** Soma Prime's damage mods: Serration and Point Strike are on, so they are left out, and what they exclude has a badge. */
 export const Mods: Story = {};
+
+/** Its exilus mods, as pressing the exilus slot shows them. */
+export const Exilus: Story = { args: { filter: 'exilus' } };
+
+/** Both kinds, once the filter is cleared by pressing the chosen one again. */
+export const Both: Story = { args: { filter: undefined } };
 
 /** Folded away: a button opens it again, as pressing a slot does. */
 export const Folded: Story = { args: { isOpen: false } };
@@ -112,6 +133,19 @@ const changesTo = (build: Build, setBuild: (build: Build) => void) => ({
   },
 });
 
+type Pressing = {
+  readonly setTarget: (slot: SlotId) => void;
+  readonly setFilter: (filter: ModFilter) => void;
+  readonly setOpen: (isOpen: boolean) => void;
+};
+
+/** A slot pressed opens the picker on its kind of mods; the arcane has a dialog of its own (ArcaneDialog). */
+const pressing = (set: Pressing) => (slot: SlotId) => {
+  if (slot !== 'arcane') set.setTarget(slot);
+  set.setFilter(slot === 'exilus' ? 'exilus' : 'damage');
+  set.setOpen(true);
+};
+
 /**
  * Press a slot, then pick a mod for it by click or Enter, or right-click a mod to put it in the
  * first free slot; or drag a mod by its grip to a slot, by pointer, or by keyboard: Enter on the
@@ -125,6 +159,7 @@ export const WithGrid: Story = {
       const [build, setBuild] = useState<Build>({ 0: { polarity: 'madurai' } });
       const [target, setTarget] = useState<SlotId>(0);
       const [isOpen, setOpen] = useState(true);
+      const [filter, setFilter] = useState<ModFilter | undefined>('damage');
       const put = (slot: SlotId | undefined, id: string, rank?: number) => {
         if (slot !== undefined) setBuild(equip(build, slot, { id, rank }));
       };
@@ -133,11 +168,7 @@ export const WithGrid: Story = {
           <ModGrid
             weapon={args.weapon}
             {...slotsOf(build)}
-            onPress={(slot) => {
-              // The arcane has a dialog of its own (ArcaneDialog).
-              if (slot !== 'arcane') setTarget(slot);
-              setOpen(true);
-            }}
+            onPress={pressing({ setTarget, setFilter, setOpen })}
             onDrop={put}
             {...changesTo(build, setBuild)}
           />
@@ -152,6 +183,8 @@ export const WithGrid: Story = {
             }}
             isOpen={isOpen}
             onOpenChange={setOpen}
+            filter={filter}
+            onFilterChange={setFilter}
           />
         </div>
       );

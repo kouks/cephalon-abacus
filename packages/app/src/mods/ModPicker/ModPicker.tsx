@@ -11,7 +11,7 @@ import { Select } from '@/ui/Select/Select';
 
 import { badge } from '../ModSlot/ModSlot.css';
 import { ModCard } from '../ModCard/ModCard';
-import { type ElementParts, maxRankOf, type Pickable } from '../pickable';
+import { type ElementParts, maxRankOf, type ModFilter, type Pickable } from '../pickable';
 import * as styles from './ModPicker.css';
 import { useModPicker } from './ModPicker.hooks';
 
@@ -23,6 +23,9 @@ export type ModPickerProps = {
   readonly equipped: readonly Module[];
   /** Each combined element's parts, so a search for one finds the other: toxin finds viral. */
   readonly parts?: ElementParts;
+  /** Damage mods or exilus mods alone, as the slot pressed sets it. Absent: both. */
+  readonly filter: ModFilter | undefined;
+  readonly onFilterChange: (filter: ModFilter | undefined) => void;
   /** A mod picked by click or keyboard, at its max rank. A drag carries both to the slot. */
   readonly onPick: (modId: string, rank: number) => void;
   /** A mod right-clicked: into the first free slot that takes it. */
@@ -90,6 +93,13 @@ const Head = (picker: HeadProps) => (
       />
     </div>
     <SegmentedControl
+      label="Kind of mod"
+      options={picker.filterOptions}
+      value={picker.filter}
+      onChange={picker.handleFilter}
+      onClear={picker.handleFilterClear}
+    />
+    <SegmentedControl
       label="Sort by"
       options={picker.orderOptions}
       value={picker.order}
@@ -99,8 +109,8 @@ const Head = (picker: HeadProps) => (
 );
 
 /**
- * The mods that fit the weapon and aren't on yet, exilus mods with the rest, found by name or what
- * they do (a combined element by its parts too), of one polarity or any, by name or by drain, highest first.
+ * The mods that fit the weapon and aren't on yet, damage or exilus mods or both, found by name or
+ * what they do (a combined element by its parts too), of one polarity or any, by name or by drain.
  * Enter or a click picks one, a right-click puts it in the first free slot, and a pointer drags it
  * to a slot. One that something on excludes has a badge, and says why on hover and focus. A wheel
  * scrolls the list sideways, and a button before the search folds the picker away.

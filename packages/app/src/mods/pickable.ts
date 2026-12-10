@@ -22,6 +22,9 @@ export type ElementParts = ReadonlyMap<string, readonly string[]>;
 
 export type PickOrder = 'name' | 'drain';
 
+/** Damage mods, those that aren't exilus mods, or exilus mods. */
+export type ModFilter = 'damage' | 'exilus';
+
 export type PickableOptions = {
   readonly weapon: Weapon;
   readonly kind: SlotKind;
@@ -32,6 +35,8 @@ export type PickableOptions = {
   readonly parts?: ElementParts;
   /** Only mods of this polarity. Absent: any. */
   readonly polarity?: Polarity | undefined;
+  /** Only damage mods or only exilus mods. Absent: both. */
+  readonly filter?: ModFilter | undefined;
   readonly order?: PickOrder;
 };
 
@@ -67,16 +72,17 @@ const ORDERS: Readonly<Record<PickOrder, (a: Module, b: Module) => number>> = {
 
 /**
  * The modules that fit the weapon and the kind of slot and aren't in the build yet, found by name
- * or by what they do, of the polarity asked for, in the order asked for, each with what of the
+ * or by what they do, of the polarity and filter asked for, in the order asked for, each with what of the
  * build excludes it.
  */
 export const pickableOf = (options: PickableOptions) => {
-  const { weapon, kind, modules, equipped, polarity } = options;
+  const { weapon, kind, modules, equipped, polarity, filter } = options;
   const terms = termsOf(options.search, options.parts);
   const on = new Set(equipped.map(({ id }) => id));
   return modules
     .filter((mod) => GOES_IN[kind](mod) && fits(mod, weapon) && !on.has(mod.id))
     .filter((mod) => polarity === undefined || mod.polarity === polarity)
+    .filter((mod) => filter === undefined || (mod.exilus === true) === (filter === 'exilus'))
     .filter((mod) => terms.some((term) => textOf(mod).includes(term)))
     .sort(ORDERS[options.order ?? 'name'])
     .map((mod): Pickable => {

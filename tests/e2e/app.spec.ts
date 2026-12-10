@@ -36,7 +36,8 @@ test('a mod is equipped by keyboard alone, and the build runs again with it', as
   const search = page.getByRole('searchbox', { name: 'Search mods' });
   await search.focus();
   await page.keyboard.type('primed point blank');
-  // Past the polarity and the sort, into the list, where Enter picks the first.
+  // Past the polarity, the kind of mod and the sort, into the list, where Enter picks the first.
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');

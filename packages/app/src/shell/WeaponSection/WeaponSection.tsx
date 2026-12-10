@@ -62,6 +62,8 @@ const Pickers = (section: Section) => (
         onEquip={section.handleEquip}
         isOpen={section.isPickerOpen}
         onOpenChange={section.handlePickerOpen}
+        filter={section.filter}
+        onFilterChange={section.handleFilter}
       />
     </div>
     <ArcaneDialog
