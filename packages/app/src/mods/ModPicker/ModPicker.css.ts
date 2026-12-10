@@ -31,8 +31,10 @@ export const list = style({
   gridTemplateRows: `repeat(3, ${PICKED_HEIGHT})`,
   gridAutoColumns: '13rem',
   gap: theme.space[4],
-  margin: 0,
-  // Room for the badges over the cards' corners, and the scrollbar.
+  // Room for the badges over the cards' corners, and the scrollbar, out in the page's gutter, so the
+  // cards line up with the search at either end of the scroll.
+  marginBlock: 0,
+  marginInline: `calc(-1 * ${theme.space[3]})`,
   padding: theme.space[3],
   overflowX: 'auto',
   overflowY: 'hidden',
