@@ -1,6 +1,6 @@
 import type { Module } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
-import { GridList, GridListItem } from 'react-aria-components';
+import { Button, GridList, GridListItem } from 'react-aria-components';
 
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Icon } from '@/ui/Icon/Icon';
@@ -44,6 +44,10 @@ const Item = ({ mod, clash, rank, onEquip }: ItemProps) => (
     }}
   >
     <ModCard mod={mod} rank={rankFor(mod, rank)} />
+    {/* Keyboard and screen reader users drag by this: Tab from its card reaches it. */}
+    <Button slot="drag" className={styles.drag}>
+      <Icon name="grip" />
+    </Button>
     {clash !== undefined && (
       <>
         <span className={badge} aria-hidden="true">
