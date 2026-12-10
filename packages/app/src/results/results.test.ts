@@ -1,9 +1,10 @@
 import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
+import { formatDamage } from '@/format/numbers';
 import { lancerFight, resultsOf } from '@/testing/results';
 
-import { effortWords, metricsOf } from './results';
+import { effortWords, enemyStatWords, metricsOf } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
 const ttk = (simulation?: SimulationResult) => metricsOf(result, simulation).at(-1);
@@ -14,6 +15,16 @@ it('says the effort in words', () => {
     (id) => `[${id}]`,
   );
   expect(words).toEqual(['Head 60%', '10 m', 'Misses by 2 m', '[virus] 4']);
+});
+
+it('says the enemy’s stats at its level, as the engine gives them, but those it has none of', () => {
+  // A Lancer has no shields.
+  const { health, armor } = result.enemy ?? {};
+  expect(enemyStatWords(result.enemy)).toEqual([
+    `Health ${formatDamage(health?.value ?? 0)}`,
+    `Armor ${formatDamage(armor?.value ?? 0)}`,
+  ]);
+  expect(enemyStatWords(undefined)).toEqual([]);
 });
 
 it('gives a time to kill only once fought, and the median and kills over many runs', () => {

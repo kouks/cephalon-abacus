@@ -1,19 +1,21 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { library } from '@/testing/library';
-import { lancerFight } from '@/testing/results';
+import { lancerFight, resultsOf } from '@/testing/results';
 
 import { TargetSummary } from './TargetSummary';
 
-const renderSummary = (scenario: Scenario) => {
+const renderSummary = (scenario: Scenario, isEvaluated = false) => {
   const handleTargetChange = vi.fn<(next: Scenario) => void>();
+  const { enemy } = resultsOf(scenario).result;
   render(
     <TargetSummary
       scenario={scenario}
       library={library}
+      {...(isEvaluated && enemy !== undefined && { enemy })}
       onChange={vi.fn()}
       onTargetChange={handleTargetChange}
     />,
@@ -43,4 +45,17 @@ it('shows Steel Path checked, not in the words, and turns it off', async () => {
   expect(checkbox).toHaveProperty('checked', true);
   await userEvent.click(checkbox);
   expect(handleTargetChange.mock.lastCall?.[0].enemy.steelPath).toBe(false);
+});
+
+it('shows the enemy’s health and armor at its level once evaluated, more on the Steel Path', () => {
+  renderSummary(lancerFight, true);
+  const plain = screen.getByText(/^Health [\d,.]+ · Armor [\d,.]+$/).textContent;
+  cleanup();
+  renderSummary({ ...lancerFight, enemy: { ...lancerFight.enemy, steelPath: true } }, true);
+  expect(screen.getByText(/^Health/).textContent).not.toBe(plain);
+});
+
+it('shows no stats before the engine has answered', () => {
+  renderSummary(lancerFight);
+  expect(screen.queryByText(/^Health/)).toBeNull();
 });

@@ -1,9 +1,9 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Result, SimulationResult } from '@abacus/engine';
+import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
 import { wordsOf } from '@/format/names';
-import { formatShare, formatStat } from '@/format/numbers';
+import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import { isLeftOut } from '@/format/warnings';
 
 /** What a headline metric shows: its value, and how it may have come out over many runs. */
@@ -75,3 +75,16 @@ export const effortWords = (
   ),
   ...(enemy.broken ?? []).map((layer) => `${capitalised(layer)} broken`),
 ];
+
+const STAT_NAMES = [
+  ['health', 'Health'],
+  ['shield', 'Shields'],
+  ['armor', 'Armor'],
+  ['overguard', 'Overguard'],
+] as const;
+
+/** The enemy's stats at its level, as the engine gives them, but those it has none of: "Health 1,234". */
+export const enemyStatWords = (enemy: EnemyStats | undefined): readonly string[] =>
+  STAT_NAMES.filter(([id]) => (enemy?.[id].value ?? 0) > 0).map(
+    ([id, name]) => `${name} ${formatDamage(enemy?.[id].value ?? 0)}`,
+  );

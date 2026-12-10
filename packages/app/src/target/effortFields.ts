@@ -59,6 +59,8 @@ export const effortFields = ({ scenario, library, onChange }: EnemyContext) => {
     part: partField({ scenario, library, onChange }),
     missBy: {
       label: 'Misses by',
+      description:
+        'Every shot lands this far from the enemy: only an explosion reaches it, less its falloff',
       unit: 'metre' as const,
       value: scenario.aim.missBy ?? 0,
       minValue: 0,

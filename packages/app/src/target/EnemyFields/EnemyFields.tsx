@@ -1,3 +1,4 @@
+import { Button } from '@/ui/Button/Button';
 import { Checkbox } from '@/ui/Checkbox/Checkbox';
 import { Chips } from '@/ui/Chips/Chips';
 import { NumberField } from '@/ui/NumberField/NumberField';
@@ -19,8 +20,11 @@ export const EnemyFields = (props: EnemyFieldsProps) => {
   return (
     <div className={styles.fields}>
       <NumberField {...level} />
-      {statuses.steppers.map(({ id, ...stepper }) => (
-        <Stepper key={id} {...stepper} />
+      {statuses.steppers.map(({ id, remove, ...stepper }) => (
+        <div key={id} className={styles.status}>
+          <Stepper {...stepper} />
+          <Button variant="ghost" icon="close" {...remove} />
+        </div>
       ))}
       <Select {...statuses.add} />
       {broken.map(({ id, ...checkbox }) => (

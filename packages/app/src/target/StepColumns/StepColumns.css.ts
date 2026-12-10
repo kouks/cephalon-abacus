@@ -2,8 +2,6 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-export const steps = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
-
 export const picks = style({
   display: 'flex',
   flexWrap: 'wrap',
@@ -24,7 +22,16 @@ export const pick = style({
 });
 
 /** Below this, the columns stack: a phone, or a narrow window. */
-const NARROW = 'screen and (max-width: 60rem)';
+export const NARROW = 'screen and (max-width: 60rem)';
+
+/** As tall as the dialog's body, so its lists can fill it; stacked, as tall as they are. */
+export const steps = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[3],
+  height: '100%',
+  '@media': { [NARROW]: { height: 'auto' } },
+});
 
 /**
  * The kind, two steps after it and the aside, each in a track of its own from the start, so none
@@ -32,9 +39,18 @@ const NARROW = 'screen and (max-width: 60rem)';
  */
 export const columns = style({
   display: 'grid',
+  flex: 1,
   gridTemplateColumns: '15rem repeat(2, minmax(0, 1fr)) 20rem',
+  gridTemplateRows: 'minmax(0, 1fr)',
   alignItems: 'stretch',
-  '@media': { [NARROW]: { gridTemplateColumns: 'minmax(0, 1fr)', rowGap: theme.space[5] } },
+  minHeight: 0,
+  '@media': {
+    [NARROW]: {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      gridTemplateRows: 'none',
+      rowGap: theme.space[5],
+    },
+  },
 });
 
 export const column = style({
@@ -42,6 +58,7 @@ export const column = style({
   flexDirection: 'column',
   gap: theme.space[2],
   minWidth: 0,
+  minHeight: 0,
   paddingInline: theme.space[5],
   selectors: {
     '&:first-child': { paddingInlineStart: 0 },
@@ -55,18 +72,25 @@ export const column = style({
   },
 });
 
-/** The last track, whichever steps are open, with its rule. */
+/**
+ * The last track, whichever steps are open, with its rule. It scrolls on its own where it is taller
+ * than the lists, with room inside for a focus ring.
+ */
 export const aside = style({
   gridColumn: '4',
   gridRow: '1',
   minWidth: 0,
-  paddingInlineStart: theme.space[5],
+  overflow: 'auto',
+  marginBlock: `calc(-1 * ${theme.space[1]})`,
+  padding: `${theme.space[1]} ${theme.space[1]} ${theme.space[1]} ${theme.space[5]}`,
   borderInlineStart: `1px solid ${theme.color.line.default}`,
   '@media': {
     [NARROW]: {
       gridColumn: 'auto',
       gridRow: 'auto',
-      paddingInlineStart: 0,
+      overflow: 'visible',
+      marginBlock: 0,
+      padding: 0,
       borderInlineStart: 'none',
     },
   },

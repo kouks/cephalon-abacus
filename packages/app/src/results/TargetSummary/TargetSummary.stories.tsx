@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { must } from '@abacus/data/assert';
+
 import { library } from '@/testing/library';
-import { lancerFight } from '@/testing/results';
+import { lancerFight, resultsOf } from '@/testing/results';
 
 import { TargetSummary } from './TargetSummary';
 
@@ -19,14 +21,20 @@ type Story = StoryObj<typeof meta>;
 /** A Lancer with Viral on it, shot in the head 60% of the time. */
 export const Lancer: Story = {};
 
+const steelPath = {
+  ...lancerFight,
+  enemy: { ...lancerFight.enemy, level: 165, steelPath: true, broken: ['shield'] as const },
+  aim: { head: 0, body: 1, missBy: 1.5 },
+  distance: 35,
+};
+
 /** On the Steel Path, its shields broken, and shots that miss. */
-export const SteelPath: Story = {
+export const SteelPath: Story = { args: { scenario: steelPath } };
+
+/** Its stats at its level, once the engine has evaluated it. */
+export const WithStats: Story = {
   args: {
-    scenario: {
-      ...lancerFight,
-      enemy: { ...lancerFight.enemy, level: 165, steelPath: true, broken: ['shield'] },
-      aim: { head: 0, body: 1, missBy: 1.5 },
-      distance: 35,
-    },
+    scenario: steelPath,
+    enemy: must(resultsOf(steelPath).result.enemy, 'A Lancer has stats'),
   },
 };

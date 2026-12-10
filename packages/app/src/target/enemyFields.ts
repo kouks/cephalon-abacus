@@ -38,7 +38,7 @@ const iconOf = (status: string, library: Library) => {
   return type === undefined ? {} : { icon: createElement(DamageTypeIcon, { type: type.id }) };
 };
 
-/** Each status on the enemy, a Stepper of its stacks, and a Select that adds one not on it. */
+/** Each status on the enemy, a Stepper of its stacks and a button that takes it off, and a Select that adds one. */
 export const statusFields = ({ scenario, library, onChange }: EnemyContext) => {
   const on = scenario.enemy.statuses ?? {};
   const statuses = [...library.statuses.values()];
@@ -48,13 +48,20 @@ export const statusFields = ({ scenario, library, onChange }: EnemyContext) => {
       .map((status) => ({
         id: status.id,
         label: status.name,
-        value: on[status.id] ?? 0,
-        minValue: 0,
+        value: on[status.id] ?? 1,
+        minValue: 1,
         maxValue: mostOf(status),
         onChange: (stacks: number) => onChange(withStacks(scenario, status.id, stacks)),
+        remove: {
+          label: `Remove ${status.name}`,
+          onPress: () => onChange(withStacks(scenario, status.id, 0)),
+        },
       })),
     add: {
       label: 'Add a status',
+      // The engine gives a status set here no seed, so it never ticks.
+      description:
+        'It counts for condition mods and does what it does to hits, but deals no damage',
       placeholder: 'Pick a status',
       // Empty again once it has added: a new key would remount it, and strand its closing list.
       value: null,
