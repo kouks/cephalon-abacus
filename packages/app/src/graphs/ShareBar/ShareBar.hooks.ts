@@ -32,12 +32,13 @@ export const useShareBar = ({ label, column, valueColumn, shares }: ShareBarProp
       className: isHatched ? styles.hatchedSwatch : styles.swatch,
       style: color,
     })),
-    table: {
-      caption: label,
-      columns: valueColumn === undefined ? [column, 'Share'] : [column, valueColumn, 'Share'],
-      rows: parts.map(({ label: name, damage, share }) =>
-        valueColumn === undefined ? [name, share] : [name, damage, share],
-      ),
-    },
+    table:
+      valueColumn === undefined
+        ? undefined
+        : {
+            caption: label,
+            columns: [column, valueColumn, 'Share'],
+            rows: parts.map(({ label: name, damage, share }) => [name, damage, share]),
+          },
   };
 };
