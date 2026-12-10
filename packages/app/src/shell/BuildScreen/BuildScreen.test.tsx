@@ -102,7 +102,8 @@ it('equips mods by hand into the build its JSON would be, number for number', as
   expect((await screen.findAllByText(formatDamage(burstDps))).length).toBeGreaterThan(0);
   const slot = await screen.findByRole('button', { name: 'Slot 1: Point Blank, rank 5' });
   await waitFor(() => {
-    expect(slot.textContent).toMatch(/Burst DPS\+\d/);
+    // The slot's button lies over its card, which shows the gain.
+    expect(slot.parentElement?.textContent).toMatch(/Burst DPS\+\d/);
   });
 });
 

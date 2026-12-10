@@ -5,11 +5,10 @@ import { Button, GridList, GridListItem } from 'react-aria-components';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Icon } from '@/ui/Icon/Icon';
 import { SearchField } from '@/ui/SearchField/SearchField';
-import { Stepper } from '@/ui/Stepper/Stepper';
 
 import { badge } from '../ModSlot/ModSlot.css';
 import { ModCard } from '../ModCard/ModCard';
-import { type Pickable, rankFor } from '../pickable';
+import { maxRankOf, type Pickable } from '../pickable';
 import type { SlotKind } from '../problems';
 import * as styles from './ModPicker.css';
 import { useModPicker } from './ModPicker.hooks';
@@ -22,28 +21,27 @@ export type ModPickerProps = {
   readonly modules: readonly Module[];
   /** What the build has on already: left out of the list. */
   readonly equipped: readonly Module[];
-  /** A mod picked by click or keyboard, at the rank chosen. A drag carries both to the slot. */
+  /** A mod picked by click or keyboard, at its max rank. A drag carries both to the slot. */
   readonly onPick: (modId: string, rank: number) => void;
   /** A mod right-clicked: into the first free slot of its kind. */
   readonly onEquip: (modId: string, rank: number) => void;
 };
 
 type ItemProps = Pickable & {
-  readonly rank: number;
   readonly onEquip: ModPickerProps['onEquip'];
 };
 
-const Item = ({ mod, clash, rank, onEquip }: ItemProps) => (
+const Item = ({ mod, clash, onEquip }: ItemProps) => (
   <GridListItem
     id={mod.id}
     textValue={mod.name}
     className={styles.item}
     onContextMenu={(event) => {
       event.preventDefault();
-      onEquip(mod.id, rankFor(mod, rank));
+      onEquip(mod.id, maxRankOf(mod));
     }}
   >
-    <ModCard mod={mod} rank={rankFor(mod, rank)} isCollapsible />
+    <ModCard mod={mod} isCollapsible />
     {/* Keyboard and screen reader users drag by this: Tab from its card reaches it. */}
     <Button slot="drag" className={styles.drag}>
       <Icon name="grip" />
@@ -76,13 +74,6 @@ export const ModPicker = (props: ModPickerProps) => {
             onChange={picker.handleSearch}
           />
         </div>
-        <Stepper
-          label="Rank"
-          description="Or a mod's max, where that is lower"
-          value={picker.rank}
-          maxValue={picker.most}
-          onChange={picker.handleRank}
-        />
       </div>
       <GridList
         aria-label={picker.listLabel}
@@ -93,7 +84,7 @@ export const ModPicker = (props: ModPickerProps) => {
         renderEmptyState={() => <EmptyState title="Nothing fits">{picker.emptyText}</EmptyState>}
       >
         {picker.pickable.map((pickable) => (
-          <Item key={pickable.mod.id} {...pickable} rank={picker.rank} onEquip={props.onEquip} />
+          <Item key={pickable.mod.id} {...pickable} onEquip={props.onEquip} />
         ))}
       </GridList>
     </div>

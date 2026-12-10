@@ -36,13 +36,13 @@ test('a mod is equipped by keyboard alone, and the build runs again with it', as
   const search = page.getByRole('searchbox', { name: 'Search mods' });
   await search.focus();
   await page.keyboard.type('primed point blank');
-  // Past the rank, into the list, where Enter picks the first.
-  await page.keyboard.press('Tab');
+  // Into the list, where Enter picks the first.
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   const slot = page.getByRole('button', { name: 'Slot 1: Primed Point Blank, rank 10' });
   await expect(slot).toBeVisible();
-  await expect(slot).toContainText(/Burst DPS\+\d/);
+  // The slot's button lies over its card, which shows the gain.
+  await expect(slot.locator('..')).toContainText(/Burst DPS\+\d/);
 });
 
 test('axe finds nothing on the build screen', async ({ page }) => {

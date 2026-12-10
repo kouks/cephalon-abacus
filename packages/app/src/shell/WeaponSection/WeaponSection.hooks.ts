@@ -36,6 +36,10 @@ const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: Sl
     handleMove: (from: SlotId, to: SlotId) => {
       change(moved(slots, from, to));
     },
+    handleRank: (slot: SlotId, rank: number) => {
+      const instance = inSlot(slots, slot);
+      if (instance !== undefined) change(put(slots, slot, { ...instance, rank }));
+    },
     handlePick: (modId: string, rank: number) => {
       change(put(slots, target, { moduleId: modId, rank }));
     },
@@ -65,9 +69,12 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     attacks,
     isStale: props.isStale === true,
     attackId: build.build.attackId ?? attacks?.[0]?.attackId ?? '',
-    slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
-    exilus: slotStateOf('exilus', options),
-    arcane: slotStateOf('arcane', options),
+    grid: {
+      weapon,
+      slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
+      exilus: slotStateOf('exilus', options),
+      arcane: slotStateOf('arcane', options),
+    },
     modules: modulesIn(library),
     equipped,
     kind: kindOf(target),

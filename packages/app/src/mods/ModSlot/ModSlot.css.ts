@@ -45,6 +45,25 @@ export const problemButton = style([
   { outline: `${theme.focus.width} solid ${theme.color.feedback.danger}`, outlineOffset: '2px' },
 ]);
 
+/** A filled slot's button: over its whole card, which it leaves to show through. */
+export const cover = style([
+  focusRing,
+  {
+    position: 'absolute',
+    inset: 0,
+    padding: 0,
+    border: 0,
+    background: 'none',
+    borderRadius: theme.radius.card,
+    cursor: 'pointer',
+  },
+]);
+
+export const problemCover = style([
+  cover,
+  { outline: `${theme.focus.width} solid ${theme.color.feedback.danger}`, outlineOffset: '2px' },
+]);
+
 export const empty = style({
   position: 'relative',
   width: '100%',

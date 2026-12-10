@@ -60,25 +60,17 @@ export const WeaponSection = (props: WeaponSectionProps) => {
   return (
     <section aria-label="Weapon and mods" className={styles.section}>
       <div className={styles.capacity}>
-        <ModCapacity
-          weapon={section.weapon}
-          slots={section.slots}
-          exilus={section.exilus}
-          arcane={section.arcane}
-          forma={0}
-        />
+        <ModCapacity {...section.grid} forma={0} />
       </div>
       <WeaponColumn {...section} />
       <div className={styles.mods}>
         <ModGrid
-          weapon={section.weapon}
-          slots={section.slots}
-          exilus={section.exilus}
-          arcane={section.arcane}
+          {...section.grid}
           onPress={section.handlePress}
           onDrop={section.handleDrop}
           onRemove={section.handleRemove}
           onMove={section.handleMove}
+          onRank={section.handleRank}
         />
       </div>
       <div className={styles.picker}>

@@ -24,19 +24,17 @@ const picker = (kind: 'mod' | 'arcane' = 'mod') => {
   return Object.assign(onPick, { onEquip });
 };
 
-it('finds a mod and picks it at the rank chosen, by keyboard alone', async () => {
+it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
   const onPick = picker();
   await userEvent.tab();
   await userEvent.keyboard('heavy caliber');
   await userEvent.tab();
-  await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
-  await userEvent.tab();
   expect(document.activeElement?.textContent).toContain('Heavy Caliber');
   await userEvent.keyboard('{Enter}');
-  expect(onPick).toHaveBeenCalledWith('heavy-caliber', 7);
+  expect(onPick).toHaveBeenCalledWith('heavy-caliber', 10);
 });
 
-it('picks a mod at its max where the rank chosen is above it', async () => {
+it('picks a mod at its max rank by a click', async () => {
   const onPick = picker();
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
   await userEvent.click(screen.getByRole('row', { name: /^Split Chamber/ }));
@@ -57,7 +55,7 @@ it('says so when nothing matches', async () => {
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
 });
 
-it('puts a right-clicked mod in the first free slot, at the rank chosen', async () => {
+it('puts a right-clicked mod in the first free slot, at its max rank', async () => {
   const { onEquip } = picker();
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
   await userEvent.pointer({

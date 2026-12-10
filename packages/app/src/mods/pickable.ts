@@ -39,9 +39,5 @@ export const pickableOf = ({ weapon, kind, modules, equipped, search }: Pickable
     });
 };
 
-/** The highest max rank among them, which the rank chosen goes up to. */
-export const mostRankOf = (pickable: readonly Pickable[]) =>
-  Math.max(0, ...pickable.map(({ mod }) => mod.rank?.max ?? 0));
-
-/** The rank chosen, or the mod's max where that is lower. */
-export const rankFor = (mod: Module, rank: number) => Math.min(rank, mod.rank?.max ?? 0);
+/** A mod comes in at its max rank; its card in the slot lowers it. */
+export const maxRankOf = (mod: Module) => mod.rank?.max ?? 0;

@@ -3,6 +3,7 @@ import { Button as AriaButton } from 'react-aria-components';
 
 import * as control from '@/ui/Control.css';
 import { Icon } from '@/ui/Icon/Icon';
+import { defined } from '@/ui/props';
 import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
 import type { DroppedMod } from '../drag';
@@ -30,6 +31,8 @@ export type ModSlotProps = {
   readonly onRemove: () => void;
   /** Alt and an arrow key: move its mod by that many slots. */
   readonly onNudge?: (by: number) => void;
+  /** Its mod's rank, by the − and + on its card, or those keys. */
+  readonly onRankChange?: (rank: number) => void;
 };
 
 const Empty = ({
@@ -52,24 +55,32 @@ const Empty = ({
 
 /**
  * A place for a mod, an exilus mod or an arcane, which its mod fills. Pressing it picks what goes
- * in; a mod dragged from the picker or another slot drops in, and one dragged off goes. A problem
- * is a badge, and said in words: its tooltip and its description.
+ * in; a mod dragged from the picker or another slot drops in, and one dragged off goes. Filled, its
+ * button lies over its card, under the card's − and + for its rank. A problem is a badge, and said
+ * in words: its tooltip and its description.
  */
 export const ModSlot = (props: ModSlotProps) => {
   const slot = useModSlot(props);
   const { equipped, polarity, problem } = props;
   const button = (
     <AriaButton {...slot.button}>
-      {equipped === undefined ? (
-        <Empty text={slot.emptyText} polarity={polarity} />
-      ) : (
-        <ModCard {...equipped} {...slot.card} isCollapsible />
-      )}
+      {equipped === undefined && <Empty text={slot.emptyText} polarity={polarity} />}
     </AriaButton>
   );
+  const press = problem === undefined ? button : <Tooltip content={problem}>{button}</Tooltip>;
   return (
     <div ref={slot.ref} {...slot.zone}>
-      {problem === undefined ? button : <Tooltip content={problem}>{button}</Tooltip>}
+      {equipped === undefined ? (
+        press
+      ) : (
+        <ModCard
+          {...equipped}
+          {...slot.card}
+          isCollapsible
+          press={press}
+          {...defined({ onRankChange: props.onRankChange })}
+        />
+      )}
       {problem !== undefined && (
         <>
           <span className={styles.badge} aria-hidden="true">

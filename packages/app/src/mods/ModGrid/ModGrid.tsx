@@ -16,6 +16,8 @@ export type ModGridProps = {
   readonly onRemove: (slot: SlotId) => void;
   /** A mod dragged from one slot to another, or moved by Alt and an arrow: move it, or swap the two. */
   readonly onMove: (from: SlotId, to: SlotId) => void;
+  /** A slot's mod at another rank, by its card's − and +, or those keys. */
+  readonly onRank: (slot: SlotId, rank: number) => void;
 };
 
 /**

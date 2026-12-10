@@ -9,7 +9,13 @@ import { ModGrid } from './ModGrid';
 const serration = { mod: moduleOf('serration'), rank: 10 };
 
 const grid = () => {
-  const handlers = { onPress: vi.fn(), onDrop: vi.fn(), onRemove: vi.fn(), onMove: vi.fn() };
+  const handlers = {
+    onPress: vi.fn(),
+    onDrop: vi.fn(),
+    onRemove: vi.fn(),
+    onMove: vi.fn(),
+    onRank: vi.fn(),
+  };
   render(
     <ModGrid
       weapon={weaponOf('soma-prime')}
@@ -48,4 +54,18 @@ it('moves a mod to the next slot by Alt and an arrow', async () => {
   expect(onMove).toHaveBeenCalledWith(0, 1);
   await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
   expect(onMove).toHaveBeenCalledTimes(1);
+});
+
+it("changes a slot's rank by its card's − and +, and by those keys", async () => {
+  const { onRank } = grid();
+  await userEvent.click(screen.getByRole('button', { name: "Lower Serration's rank" }));
+  expect(onRank).toHaveBeenLastCalledWith(0, 9);
+  expect(screen.queryByRole('button', { name: "Raise Serration's rank" })).toBeNull();
+  onRank.mockClear();
+  screen.getByRole('button', { name: 'Slot 1: Serration, rank 10' }).focus();
+  await userEvent.keyboard('-');
+  expect(onRank).toHaveBeenLastCalledWith(0, 9);
+  onRank.mockClear();
+  await userEvent.keyboard('+');
+  expect(onRank).not.toHaveBeenCalled();
 });

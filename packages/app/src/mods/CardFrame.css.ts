@@ -1,6 +1,7 @@
 import { createVar, fallbackVar, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { REDUCED_MOTION } from '@/ui/Control.css';
 
 import { cardHeight, cardWidth } from './ModCard/ModCard.css';
 
@@ -45,14 +46,16 @@ export const collapsible = style([
         height: fallbackVar(collapsedHeight, COLLAPSED_HEIGHT),
         containerType: 'inline-size',
         zIndex: 0,
-        selectors: { '&:hover, [data-focus-visible] &': { zIndex: 2 } },
+        selectors: {
+          '&:hover, [data-focus-visible] &, &:has([data-focus-visible])': { zIndex: 2 },
+        },
       },
     },
   },
 ]);
 
 const OPEN = (target: string) =>
-  `${collapsible}:hover ${target}, [data-focus-visible] ${collapsible} ${target}`;
+  `${collapsible}:hover ${target}, [data-focus-visible] ${collapsible} ${target}, ${collapsible}:has([data-focus-visible]) ${target}`;
 
 /** The card: it leans toward the pointer with a glare, and grows from its middle when opened. */
 export const leaning = style({
@@ -69,6 +72,8 @@ export const leaning = style({
   },
   '@media': {
     [MOTION]: { transition: `transform ${EASE}, min-height ${EASE}` },
+    // No lean or glare where motion is reduced, whatever the pointer sets.
+    [REDUCED_MOTION]: { transform: 'none', selectors: { '&::after': { opacity: 0 } } },
     [CAN_HOVER]: {
       selectors: {
         [`${collapsible} > &`]: {

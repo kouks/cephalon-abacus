@@ -21,6 +21,7 @@ const meta = {
     onDrop: fn(),
     onRemove: fn(),
     onMove: fn(),
+    onRank: fn(),
   },
 } satisfies Meta<typeof ModGrid>;
 
