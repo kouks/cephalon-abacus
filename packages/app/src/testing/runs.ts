@@ -3,12 +3,24 @@ import { simulateNow } from '@/engine/evaluateNow';
 import { felarxFight } from './fight';
 import { library } from './library';
 
-/**
- * Each of 200 Felarx runs' time to kill, one seed each, as a fight's runs would give them.
- * shortcut: one `simulate` a seed, about 2 s for all; use the engine's own per-run times once
- * ABA-185 gives them.
- */
-export const felarxTimes: readonly number[] = Array.from(
-  { length: 200 },
-  (_, seed) => simulateNow({ ...felarxFight, seed }, library).timeToKill,
-).filter((time) => time !== undefined);
+/** The Felarx fight over 200 Monte Carlo runs, worked out once for every story that draws it. */
+export const felarxRuns = simulateNow({ ...felarxFight, runs: 200 }, library);
+
+/** Each of those runs' time to kill, of the runs that killed. */
+export const felarxTimes: readonly number[] = (felarxRuns.spread?.each ?? []).flatMap(
+  ({ timeToKill }) => (timeToKill === undefined ? [] : [timeToKill]),
+);
+
+/** The same fight in expected value: one fight, its sums as likely as each. */
+export const felarxExpected = simulateNow({ ...felarxFight, mode: 'expected' }, library);
+
+/** Felarx at Clem, who outlives every one of 20 short runs. */
+export const clemRuns = simulateNow(
+  {
+    ...felarxFight,
+    enemy: { id: 'clem', level: 9999, steelPath: true, modifiers: [] },
+    duration: 5,
+    runs: 20,
+  },
+  library,
+);

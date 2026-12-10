@@ -8,6 +8,8 @@ export type ShareBarProps = {
   readonly label: string;
   /** What each part is, the table's first column: "Source". */
   readonly column: string;
+  /** What each part's value is, its column in the table: "Damage". Absent: shares alone. */
+  readonly valueColumn?: string;
   readonly shares: readonly Share[];
 };
 

@@ -12,6 +12,7 @@ import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
+import { RunsSection } from '../RunsSection/RunsSection';
 import { TopBar } from '../TopBar/TopBar';
 import { WarframeSection } from '../WarframeSection/WarframeSection';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
@@ -26,11 +27,23 @@ export type BuildScreenProps = {
 
 type Screen = ReturnType<typeof useBuildScreen>;
 
+type Of = { readonly screen: Screen; readonly library: Library };
+
+/** The fight's runs all told, under the conditions. */
+const Runs = ({ screen, library }: Of) => (
+  <RunsSection
+    library={library}
+    scenario={screen.scenario}
+    isStale={screen.run.isStale}
+    {...defined({ fight: screen.run.fight })}
+  />
+);
+
 /**
- * The target and run, the results, the weapon and its mods, the Warframe, and the fight's
- * conditions, once the library is in.
+ * The target and run, the results, the weapon and its mods, the Warframe, the fight's conditions,
+ * and its runs all told, once the library is in.
  */
-const Sections = ({ screen, library }: { readonly screen: Screen; readonly library: Library }) => (
+const Sections = ({ screen, library }: Of) => (
   <>
     <RunSection
       library={library}
@@ -66,6 +79,7 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       onScenarioChange={screen.handleCombat}
       {...defined({ attacks: screen.attacks })}
     />
+    <Runs screen={screen} library={library} />
   </>
 );
 
