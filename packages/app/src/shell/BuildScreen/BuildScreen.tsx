@@ -16,7 +16,11 @@ import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
 import { useBuildScreen } from './BuildScreen.hooks';
 
-export type BuildScreenProps = { readonly engine: Engine };
+export type BuildScreenProps = {
+  readonly engine: Engine;
+  /** How long a change waits, in ms, before its fight runs: 2 s. Tests pass less. */
+  readonly fightWait?: number;
+};
 
 type Screen = ReturnType<typeof useBuildScreen>;
 

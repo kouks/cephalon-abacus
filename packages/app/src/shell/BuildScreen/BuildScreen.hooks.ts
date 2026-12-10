@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
@@ -39,32 +39,45 @@ const useEvaluate = (engine: Engine, scenario: Scenario) => {
 };
 
 /**
- * Runs the scenario's fight each time it changes or Run again is pressed, after its evaluation, as
- * the Worker takes them in turn. Progress from an older fight is ignored.
+ * Runs the scenario's fight once it has stopped changing for `wait` ms, or at once for the first
+ * run and Run again, after its evaluation, as the Worker takes them in turn. Progress from an older
+ * fight is ignored.
  */
-const useFight = (engine: Engine, scenario: Scenario) => {
+const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
   const [progress, setProgress] = useState<Answer<number>>();
   const [rerun, setRerun] = useState(0);
+  // Run again's count at the last fight started; set as it starts, as a cancelled wait doesn't count.
+  const started = useRef(-1);
   useEffect(() => {
     let isCurrent = true;
     const onProgress = (done: number) => {
       if (isCurrent) setProgress({ scenario, reply: done });
     };
-    void engine.simulate(scenario, onProgress).then((reply) => {
-      if (reply !== undefined) setFought({ scenario, reply });
-    });
+    const timer = setTimeout(
+      () => {
+        started.current = rerun;
+        void engine.simulate(scenario, onProgress).then((reply) => {
+          if (reply !== undefined) setFought({ scenario, reply });
+        });
+      },
+      started.current === rerun ? wait : 0,
+    );
     return () => {
       isCurrent = false;
+      clearTimeout(timer);
     };
-  }, [engine, scenario, rerun]);
+  }, [engine, scenario, rerun, wait]);
   return { fought, progress, handleRerun: () => setRerun(rerun + 1) };
 };
 
+/** How long a change waits before its fight runs: a rank stepped five times runs one fight. */
+const FIGHT_WAIT = 2000;
+
 /** What the engine makes of the scenario: none of its answers to an older one. */
-const useRun = (engine: Engine, scenario: Scenario) => {
+const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) => {
   const answers = useEvaluate(engine, scenario);
-  const { handleRerun, ...fight } = useFight(engine, scenario);
+  const { handleRerun, ...fight } = useFight(engine, scenario, wait ?? FIGHT_WAIT);
   return { ...answersTo(scenario, { ...answers, ...fight }), handleRerun };
 };
 
@@ -94,7 +107,7 @@ const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
 };
 
 /** The builds, their shared target and run settings, and what the engine makes of the one shown. */
-export const useBuildScreen = ({ engine }: BuildScreenProps) => {
+export const useBuildScreen = ({ engine, fightWait }: BuildScreenProps) => {
   const [state, setState] = useState(DEFAULT_BUILDS);
   const { shared } = state;
   const shown = shownBuild(state);
@@ -102,7 +115,7 @@ export const useBuildScreen = ({ engine }: BuildScreenProps) => {
   // A stable identity: the run starts again only when the scenario does change.
   const scenario = useMemo(() => ({ ...shared, build }), [shared, build]);
   const library = useLibrary(engine);
-  const run = useRun(engine, scenario);
+  const run = useRun(engine, scenario, fightWait);
   return {
     library,
     scenario,

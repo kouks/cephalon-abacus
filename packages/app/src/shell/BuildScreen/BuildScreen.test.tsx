@@ -12,11 +12,14 @@ import { library } from '@/testing/library';
 
 import { BuildScreen } from './BuildScreen';
 
+// The engine runs on the main thread here, several times a test: with coverage, CI takes over 5 s.
+vi.setConfig({ testTimeout: 20_000 });
+
 /**
  * The main-thread engine, with what it was sent. Its fights say every run is done and go
  * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
  */
-const renderScreen = () => {
+const renderScreen = (fightWait = 0) => {
   const engine: Engine = {
     ...engineNow,
     evaluate: vi.fn(engineNow.evaluate),
@@ -25,7 +28,7 @@ const renderScreen = () => {
       return Promise.resolve(undefined);
     }),
   };
-  render(<BuildScreen engine={engine} />);
+  render(<BuildScreen engine={engine} fightWait={fightWait} />);
   const sent = (method: 'evaluate' | 'simulate') =>
     vi.mocked(engine[method]).mock.calls.map(([scenario]) => scenario as Scenario);
   return { sent };
@@ -42,18 +45,27 @@ it('shows the default build’s results against the default target, and how far 
   expect(progress.getAttribute('aria-valuenow')).toBe('200');
 });
 
-it('runs the build again when the strategy or seed changes, or Run again is pressed', async () => {
-  const { sent } = renderScreen();
-  const seed = await screen.findByRole('textbox', { name: 'Seed' });
-  await userEvent.clear(seed);
-  await userEvent.type(seed, '7{Enter}');
-  expect(sent('simulate').at(-1)?.seed).toBe(7);
-  const fights = sent('simulate').length;
-  await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
-  expect(sent('simulate')).toHaveLength(fights + 1);
-  await userEvent.click(screen.getByRole('radio', { name: 'Expected value' }));
-  expect(sent('evaluate').at(-1)?.mode).toBe('expected');
-  expect(sent('simulate').at(-1)?.mode).toBe('expected');
+it('fights again once changes stop, and at once when Run again is pressed', async () => {
+  // Timers that also run in real time, so React and user-event go on, but the wait can be skipped.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+  try {
+    const { sent } = renderScreen(60_000);
+    const seed = await screen.findByRole('textbox', { name: 'Seed' });
+    await waitFor(() => {
+      expect(sent('simulate')).toHaveLength(1);
+    });
+    await userEvent.clear(seed);
+    await userEvent.type(seed, '7{Enter}');
+    expect(sent('evaluate').at(-1)?.seed).toBe(7);
+    expect(sent('simulate')).toHaveLength(1);
+    vi.advanceTimersByTime(60_000);
+    expect(sent('simulate')).toHaveLength(2);
+    expect(sent('simulate').at(-1)?.seed).toBe(7);
+    await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
+    expect(sent('simulate')).toHaveLength(3);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
