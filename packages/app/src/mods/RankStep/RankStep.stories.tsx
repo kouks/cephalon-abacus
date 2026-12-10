@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const BelowMax: Story = {};
 
-/** At its max: no raise, a gap in its place. */
+/** At its max: the raise is there but disabled, so the pair says what it is. */
 export const AtMax: Story = { args: { rank: 10 } };
 
 export const AtZero: Story = { args: { rank: 0 } };

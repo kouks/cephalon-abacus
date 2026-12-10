@@ -60,7 +60,10 @@ it("changes a slot's rank by its card's − and +, and by those keys", async () 
   const { onRank } = grid();
   await userEvent.click(screen.getByRole('button', { name: "Lower Serration's rank" }));
   expect(onRank).toHaveBeenLastCalledWith(0, 9);
-  expect(screen.queryByRole('button', { name: "Raise Serration's rank" })).toBeNull();
+  await userEvent.click(
+    screen.getByRole('button', { name: "Raise Serration's rank: at max rank" }),
+  );
+  expect(onRank).toHaveBeenCalledTimes(1);
   onRank.mockClear();
   screen.getByRole('button', { name: 'Slot 1: Serration, rank 10' }).focus();
   await userEvent.keyboard('-');
