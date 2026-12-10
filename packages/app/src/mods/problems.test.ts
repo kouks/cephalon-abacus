@@ -30,6 +30,7 @@ it('says why a module is wrong where it is, and nothing where it is right', () =
       { kind: 'exilus', mod: exilus },
       { kind: 'arcane', mod: mod('stabilizer', { exilus: true }) },
       { kind: 'mod', mod: mod('hammer') },
+      { kind: 'arcane', mod: moduleOf('arcane-avenger') },
     ]),
   ).toEqual([
     "Can't go with The amalgam",
@@ -41,5 +42,6 @@ it('says why a module is wrong where it is, and nothing where it is right', () =
     undefined,
     'Only an arcane goes here',
     'The hammer is in another slot',
+    'A Warframe arcane goes in the Warframe section',
   ]);
 });

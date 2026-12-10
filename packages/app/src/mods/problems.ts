@@ -1,6 +1,8 @@
 import type { Module } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { isWarframeArcane } from '@/buffs/buffs';
+
 import { fits } from './fits';
 
 /** The kind of slot a module is in. */
@@ -8,11 +10,14 @@ export type SlotKind = 'mod' | 'exilus' | 'arcane';
 
 export type Placed = { readonly kind: SlotKind; readonly mod?: Module | undefined };
 
-/** What goes in a kind of slot: any mod, an exilus mod, an arcane. */
+/** What goes in a kind of slot: any mod, an exilus mod, a weapon's arcane. */
 const KIND_PROBLEMS: Readonly<Record<SlotKind, (mod: Module) => string | undefined>> = {
   mod: (mod) => (mod.kind === 'arcane' ? 'An arcane goes in the arcane slot' : undefined),
   exilus: (mod) => (mod.exilus === true ? undefined : 'Only an exilus mod goes here'),
-  arcane: (mod) => (mod.kind === 'arcane' ? undefined : 'Only an arcane goes here'),
+  arcane: (mod) => {
+    if (mod.kind !== 'arcane') return 'Only an arcane goes here';
+    return isWarframeArcane(mod) ? 'A Warframe arcane goes in the Warframe section' : undefined;
+  },
 };
 
 /** Why a module can't go beside the others: it is one of them, or one of them excludes it. */
