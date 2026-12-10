@@ -43,10 +43,15 @@ export const elementPartsOf = (damageTypes: Library['damageTypes']): ElementPart
     ),
   );
 
-/** What a search looks for: its words, or a combined element and the two it is made of. */
+/**
+ * What a search looks for: its words, and the two elements of each combined one whose name starts
+ * with them, so "vira", "corro" or "v" find what "viral" does.
+ */
 const termsOf = (search: string, parts: ElementParts | undefined) => {
   const words = search.trim().toLowerCase();
-  return [words, ...(parts?.get(words) ?? [])];
+  if (words === '') return [words];
+  const combined = [...(parts ?? [])].filter(([id]) => id.startsWith(words));
+  return [words, ...combined.flatMap(([, each]) => each)];
 };
 
 /** A mod's name and what it does, as a search reads them. */

@@ -70,6 +70,15 @@ it('finds the mods of the elements a combined one is made of: "viral" lists Toxi
   expect(said('viral').every((text) => text.includes('toxin') || text.includes('cold'))).toBe(true);
 });
 
+it('finds them by the start of a combined element’s name too: "vira", "corro"', () => {
+  expect(pick({ search: 'vira' }).map(({ mod }) => mod.id)).toEqual(
+    expect.arrayContaining(['infected-clip', 'cryo-rounds']),
+  );
+  expect(pick({ search: 'corro' }).map(({ mod }) => mod.id)).toEqual(
+    expect.arrayContaining(['infected-clip', 'stormbringer']),
+  );
+});
+
 it('keeps only the polarity asked for', () => {
   const found = pick({ polarity: 'naramon' });
   expect(found.length).toBeGreaterThan(0);

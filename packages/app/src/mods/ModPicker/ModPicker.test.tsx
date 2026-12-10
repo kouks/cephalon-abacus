@@ -105,8 +105,11 @@ it('marks each polarity in its filter, and names it in words', async () => {
   expect(shown.querySelector('svg[aria-label="Madurai polarity"]')).not.toBeNull();
 });
 
-it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
+it('opens sorted by drain, and keeps one polarity and sorts by name, by keyboard alone', async () => {
   picker();
+  const drains = names().map((name) => Number(/Drain (\d+)/.exec(name)?.[1]));
+  expect(drains).toEqual([...drains].sort((a, b) => b - a));
+  expect(drains[0]).toBeGreaterThan(drains.at(-1) ?? 0);
   await userEvent.tab();
   await userEvent.tab();
   await userEvent.tab();
@@ -114,10 +117,9 @@ it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
   expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
   expect(names().some((name) => name.includes('Critical Delay'))).toBe(false);
   await userEvent.tab();
-  await userEvent.keyboard('{ArrowRight}{Enter}');
-  const drains = names().map((name) => Number(/Drain (\d+)/.exec(name)?.[1]));
-  expect(drains).toEqual([...drains].sort((a, b) => b - a));
-  expect(drains[0]).toBeGreaterThan(drains.at(-1) ?? 0);
+  await userEvent.keyboard('{ArrowLeft}{Enter}');
+  const shown = names();
+  expect(shown).toEqual([...shown].sort((a, b) => a.localeCompare(b)));
 });
 
 it('folds away by its button, and opens again, by keyboard', async () => {

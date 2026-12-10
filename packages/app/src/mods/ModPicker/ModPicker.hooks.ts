@@ -67,7 +67,7 @@ export const useModPicker = (props: ModPickerProps) => {
   const { weapon, kind, onPick } = props;
   const [search, setSearch] = useState('');
   const [polarity, setPolarity] = useState<Polarity>();
-  const [order, setOrder] = useState<PickOrder>('name');
+  const [order, setOrder] = useState<PickOrder>('drain');
   const pickable = pickableOf({ ...props, search, polarity, order });
   const byId = new Map(pickable.map(({ mod }) => [mod.id, mod]));
   const handleAction = (key: Key) => {
