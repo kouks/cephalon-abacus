@@ -10,10 +10,12 @@ export const summary = style({
   gap: theme.space[3],
 });
 
+/** The enemy and how the build fights it, on one title line. */
 export const text = style({
   display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[1],
+  flexWrap: 'wrap',
+  alignItems: 'baseline',
+  columnGap: theme.space[3],
   minWidth: 0,
 });
 

@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The target and the run side by side, wrapping on a phone, the results across under them. */
+/** The target as the title line, the run's toolbar under it, then the results. */
 export const section = style({
   display: 'flex',
   flexWrap: 'wrap',
@@ -17,10 +17,9 @@ const part = style({
   borderBottom: `1px solid ${theme.color.line.default}`,
 });
 
-/** The target needs less room than the run's controls, whose progress then fits on their row. */
-export const target = style([part, { flex: '1 1 20rem' }]);
+export const target = style([part, { flex: '1 1 100%' }]);
 
-export const run = style([part, { flex: '2 1 36rem' }]);
+export const run = style([part, { flex: '1 1 100%' }]);
 
 export const results = style({ flex: '1 1 100%', minWidth: 0, padding: theme.space[4] });
 

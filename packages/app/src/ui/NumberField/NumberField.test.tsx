@@ -35,3 +35,10 @@ it('names its unit to screen readers', () => {
   render(<NumberField label="Range" defaultValue={12} unit="metre" />);
   expect(screen.getByRole('textbox', { name: 'Range (metres)' })).toBeDefined();
 });
+
+it('keeps a label inside the box as its name, and a click on it focuses the value', async () => {
+  render(<NumberField label="Runs" defaultValue={200} isLabelInside />);
+  const runs = screen.getByRole('textbox', { name: 'Runs' });
+  await userEvent.click(screen.getByText('Runs'));
+  expect(document.activeElement).toBe(runs);
+});
