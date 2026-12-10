@@ -91,3 +91,17 @@ describe('What the enemy takes, from Eximus units and missions (BIBLE §10, ABA-
     expect(ratio({ modifiers: both })).toBeCloseTo(0.115, 9);
   });
 });
+
+describe('effective health with mission modifiers (BIBLE §10, ABA-256)', () => {
+  const ehp = (modifiers: readonly object[] = []) =>
+    must(metricsOf({ modifiers }).effectiveHealth, 'A Lancer has its effective health');
+
+  it('is health through armor at its level: a level 1 Lancer’s 100 through 200 armor', () => {
+    expect(ehp()).toBeCloseTo(100 / (1 - 0.9 * Math.sqrt(200 / 2700)), 9);
+  });
+
+  it('is ten times as much behind a ward, and 1.15 times less with Bold Venture', () => {
+    expect(ehp(id('guardian-eximus-ward')) / ehp()).toBeCloseTo(10, 9);
+    expect(ehp() / ehp(id('bold-venture'))).toBeCloseTo(1.15, 9);
+  });
+});

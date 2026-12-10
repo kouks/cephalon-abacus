@@ -8,6 +8,7 @@ import { withEnemy } from '@/combat/combat';
 import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import { numberOrNone } from '@/combat/combatFields';
 
+import { modifierWords } from './modifiers';
 import { carries } from './picks';
 
 export type EnemyContext = {
@@ -100,23 +101,27 @@ export const brokenFields = ({ scenario, library, onChange }: EnemyContext) => {
   }));
 };
 
-/** The mission modifiers on the enemy as removable chips, and a Select of those it can carry. */
+/** The mission modifiers on the enemy, each with what it does and a button that removes it, and a Select of those it can carry. */
 export const modifierFields = ({ scenario, library, onChange }: EnemyContext) => {
   const { modifiers } = scenario.enemy;
   const missions = [...library.modules.values()].filter(({ kind }) => kind === 'mission');
   const enemy = library.enemies.get(scenario.enemy.id);
   const added = new Set(modifiers.map(({ moduleId }) => moduleId));
   return {
-    chips: {
-      label: 'Modifiers',
-      items: missions
-        .filter(({ id }) => added.has(id))
-        .map(({ id, name }) => ({ id, label: name })),
-      onRemove: (id: string) =>
-        onChange(
-          withEnemy(scenario, { modifiers: modifiers.filter(({ moduleId }) => moduleId !== id) }),
-        ),
-    },
+    rows: missions
+      .filter(({ id }) => added.has(id))
+      .map((mission) => ({
+        id: mission.id,
+        label: mission.name,
+        description: modifierWords(mission),
+        remove: {
+          label: `Remove ${mission.name}`,
+          onPress: () => {
+            const left = modifiers.filter(({ moduleId }) => moduleId !== mission.id);
+            onChange(withEnemy(scenario, { modifiers: left }));
+          },
+        },
+      })),
     add: {
       label: 'Add a modifier',
       placeholder: 'Pick a modifier',

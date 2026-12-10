@@ -6,7 +6,10 @@ import type { RunSectionProps } from './RunSection';
 export const useRunSection = (reply: RunSectionProps['reply']) => {
   const [isTargetOpen, setTargetOpen] = useState(false);
   return {
-    enemy: reply?.status === 'evaluated' ? reply.result.enemy : undefined,
+    ...(reply?.status === 'evaluated' && {
+      enemy: reply.result.enemy,
+      effectiveHealth: reply.result.effectiveHealth,
+    }),
     isTargetOpen,
     handleChangeTarget: () => {
       setTargetOpen(true);

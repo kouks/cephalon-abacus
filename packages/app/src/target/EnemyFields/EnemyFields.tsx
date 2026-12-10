@@ -1,6 +1,5 @@
 import { Button } from '@/ui/Button/Button';
 import { Checkbox } from '@/ui/Checkbox/Checkbox';
-import { Chips } from '@/ui/Chips/Chips';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Select } from '@/ui/Select/Select';
 import { Stepper } from '@/ui/Stepper/Stepper';
@@ -30,7 +29,19 @@ export const EnemyFields = (props: EnemyFieldsProps) => {
       {broken.map(({ id, ...checkbox }) => (
         <Checkbox key={id} {...checkbox} />
       ))}
-      {modifiers.chips.items.length > 0 && <Chips {...modifiers.chips} />}
+      {modifiers.rows.length > 0 && (
+        <ul aria-label="Modifiers" className={styles.list}>
+          {modifiers.rows.map(({ id, label, description, remove }) => (
+            <li key={id} className={styles.modifier}>
+              <span className={styles.text}>
+                {label}
+                <span className={styles.note}>{description}</span>
+              </span>
+              <Button variant="ghost" icon="close" {...remove} />
+            </li>
+          ))}
+        </ul>
+      )}
       <Select {...modifiers.add} />
     </div>
   );

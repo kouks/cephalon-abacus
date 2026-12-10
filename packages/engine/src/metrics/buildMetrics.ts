@@ -21,6 +21,7 @@ import {
   checkMetrics,
   checkRange,
 } from './checkMetrics';
+import { effectiveHealth } from './effectiveHealth';
 import { enemyOf } from './enemyOf';
 import { dotsOnEnemy } from './stackBuilds';
 import { enemyStatuses, statusTypesOf } from './enemyStatuses';
@@ -49,6 +50,8 @@ export type BuildMetrics = Headline & {
   readonly layer: Layer;
   /** The enemy at its level. Absent for the neutral dummy, which has no stats. */
   readonly enemy?: EnemyStats;
+  /** What kills it from full, through its armor and the reduction the hits meet. Absent with `enemy`. */
+  readonly effectiveHealth?: number;
   /** Every hit of the headline's shot, or of the stance's combo, at the time its swing starts. */
   readonly trace: readonly HitTrace[];
   readonly warnings: readonly Warning[];
@@ -100,6 +103,10 @@ const checksOf = (scenario: Scenario, { loadout, fight, byAttack, stats }: Check
   ];
 };
 
+/** The enemy at its level and what kills it, where it has stats. */
+const enemyIn = (stats: EnemyStats | undefined, trace: readonly HitTrace[]) =>
+  stats === undefined ? {} : { enemy: stats, effectiveHealth: effectiveHealth(stats, trace) };
+
 export const buildMetrics = (
   scenario: Scenario,
   library: Library,
@@ -128,7 +135,7 @@ export const buildMetrics = (
     byAttack,
     ...(rotation === undefined ? {} : { rotation }),
     layer: fight.defence.layer,
-    ...(stats === undefined ? {} : { enemy: stats }),
+    ...enemyIn(stats, tracesOf(chosen)),
     trace: tracesOf(chosen),
     ...stanceResult(stance, chosen),
     warnings: [

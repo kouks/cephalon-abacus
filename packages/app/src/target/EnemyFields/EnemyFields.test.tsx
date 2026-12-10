@@ -53,7 +53,11 @@ it('sets a broken layer and a modifier by keyboard, and leaves Steel Path to the
   screen.getByRole('button', { name: /Add a modifier/ }).focus();
   await userEvent.keyboard('{Enter}{Enter}');
   expect(enemy()?.modifiers).toEqual([{ moduleId: 'entropic-eximus' }]);
-  expect(screen.getByRole('row', { name: 'Entropic Eximus' })).toBeTruthy();
+  const modifier = screen.getByRole('listitem');
+  expect(modifier.textContent).toContain('90% damage reduction from primary and secondary weapons');
+  screen.getByRole('button', { name: 'Remove Entropic Eximus' }).focus();
+  await userEvent.keyboard('{Enter}');
+  expect(enemy()?.modifiers).toEqual([]);
 });
 
 const offered = async (label: RegExp) => {
