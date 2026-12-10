@@ -13,6 +13,7 @@ import { Panel } from '@/ui/Panel/Panel';
 import { Popover } from '@/ui/Popover/Popover';
 
 import type { Build } from '../builds';
+import { head, heading, summary } from '../WarframeSection/WarframeSection.css';
 import * as styles from './ConditionsSection.css';
 import { useConditionsSection } from './ConditionsSection.hooks';
 
@@ -60,15 +61,35 @@ const BuffsPanel = ({ chips, picker }: Pick<Section, 'chips' | 'picker'>) => (
   </Panel>
 );
 
-/** What is true in the fight: its settings, the build's conditionals, buffs, and Incarnon form. */
+/**
+ * What is true in the fight: its settings, the build's conditionals, buffs, and Incarnon form. A
+ * button folds it to a line that names what isn't at its default.
+ */
 export const ConditionsSection = (props: ConditionsSectionProps) => {
   const section = useConditionsSection(props);
   return (
-    <section aria-label="Conditions" className={styles.section}>
-      <CombatPanel {...section.combat} />
-      <ConditionalList {...section.conditionals} />
-      <BuffsPanel {...section} />
-      <EvolutionPicker {...section.incarnon} />
+    <section aria-labelledby={section.headingId} className={styles.section}>
+      <div className={head}>
+        <Button
+          variant="ghost"
+          icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
+          label={section.toggleLabel}
+          isExpanded={section.isOpen}
+          onPress={section.handleToggle}
+        />
+        <h2 id={section.headingId} className={heading}>
+          Fight conditions
+        </h2>
+        {!section.isOpen && <span className={summary}>{section.summary}</span>}
+      </div>
+      {section.isOpen && (
+        <div className={styles.cards}>
+          <CombatPanel {...section.combat} />
+          <ConditionalList {...section.conditionals} />
+          <BuffsPanel {...section} />
+          <EvolutionPicker {...section.incarnon} />
+        </div>
+      )}
     </section>
   );
 };
