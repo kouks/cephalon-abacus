@@ -16,6 +16,8 @@ export type SelectProps = FieldProps & {
   readonly defaultValue?: string;
   readonly onChange?: (id: string) => void;
   readonly placeholder?: string;
+  /** For a field whose neighbours say what it is: the picker's polarity. */
+  readonly isLabelHidden?: boolean;
 };
 
 /** One of a list too long to show at once, picked from a popover: a firing mode, a faction. */
@@ -23,7 +25,9 @@ export const Select = (props: SelectProps) => {
   const { select } = useSelect(props);
   return (
     <AriaSelect className={`${control.field} ${styles.root}`} {...select}>
-      <Label className={control.label}>{props.label}</Label>
+      <Label className={props.isLabelHidden === true ? control.hidden : control.label}>
+        {props.label}
+      </Label>
       <Button className={`${control.focusRing} ${styles.trigger}`}>
         <SelectValue className={styles.value} />
         <Icon name="chevronDown" />

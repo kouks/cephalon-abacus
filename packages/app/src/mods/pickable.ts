@@ -1,6 +1,8 @@
-import type { Module } from '@abacus/data/schema/module';
+import type { Library } from '@abacus/data/load/library';
+import type { Module, Polarity } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { drainAt } from './drain';
 import { fits } from './fits';
 import { clashOf, type SlotKind } from './problems';
 
@@ -13,6 +15,11 @@ const GOES_IN: Readonly<Record<SlotKind, (mod: Module) => boolean>> = {
 
 export type Pickable = { readonly mod: Module; readonly clash?: string };
 
+/** Each combined element and the two it is made of, by id: viral, cold and toxin. */
+export type ElementParts = ReadonlyMap<string, readonly string[]>;
+
+export type PickOrder = 'name' | 'drain';
+
 export type PickableOptions = {
   readonly weapon: Weapon;
   readonly kind: SlotKind;
@@ -20,19 +27,51 @@ export type PickableOptions = {
   /** What the build has on already: those are left out, and those they exclude say so. */
   readonly equipped: readonly Module[];
   readonly search: string;
+  readonly parts?: ElementParts;
+  /** Only mods of this polarity. Absent: any. */
+  readonly polarity?: Polarity | undefined;
+  readonly order?: PickOrder;
+};
+
+/** Combined elements by their parts, from the library's damage types. */
+export const elementPartsOf = (damageTypes: Library['damageTypes']): ElementParts =>
+  new Map(
+    [...damageTypes].flatMap(([id, { combinesFrom }]) =>
+      combinesFrom === undefined ? [] : [[id, combinesFrom]],
+    ),
+  );
+
+/** What a search looks for: its words, or a combined element and the two it is made of. */
+const termsOf = (search: string, parts: ElementParts | undefined) => {
+  const words = search.trim().toLowerCase();
+  return [words, ...(parts?.get(words) ?? [])];
+};
+
+/** A mod's name and what it does, as a search reads them. */
+const textOf = (mod: Module) => [mod.name, ...(mod.description ?? [])].join(' ').toLowerCase();
+
+const byName = (a: Module, b: Module) => a.name.localeCompare(b.name);
+
+/** The most drain first, at max rank, then by name. */
+const ORDERS: Readonly<Record<PickOrder, (a: Module, b: Module) => number>> = {
+  name: byName,
+  drain: (a, b) => drainAt(b, maxRankOf(b)) - drainAt(a, maxRankOf(a)) || byName(a, b),
 };
 
 /**
- * The modules that fit the weapon and the kind of slot and aren't in the build yet, by name, each
- * with what of the build excludes it.
+ * The modules that fit the weapon and the kind of slot and aren't in the build yet, found by name
+ * or by what they do, of the polarity asked for, in the order asked for, each with what of the
+ * build excludes it.
  */
-export const pickableOf = ({ weapon, kind, modules, equipped, search }: PickableOptions) => {
-  const words = search.trim().toLowerCase();
+export const pickableOf = (options: PickableOptions) => {
+  const { weapon, kind, modules, equipped, polarity } = options;
+  const terms = termsOf(options.search, options.parts);
   const on = new Set(equipped.map(({ id }) => id));
   return modules
     .filter((mod) => GOES_IN[kind](mod) && fits(mod, weapon) && !on.has(mod.id))
-    .filter((mod) => mod.name.toLowerCase().includes(words))
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .filter((mod) => polarity === undefined || mod.polarity === polarity)
+    .filter((mod) => terms.some((term) => textOf(mod).includes(term)))
+    .sort(ORDERS[options.order ?? 'name'])
     .map((mod): Pickable => {
       const clash = clashOf(mod, equipped);
       return clash === undefined ? { mod } : { mod, clash };

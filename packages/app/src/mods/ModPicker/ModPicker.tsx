@@ -5,10 +5,12 @@ import { Button, GridList, GridListItem } from 'react-aria-components';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Icon } from '@/ui/Icon/Icon';
 import { SearchField } from '@/ui/SearchField/SearchField';
+import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
+import { Select } from '@/ui/Select/Select';
 
 import { badge } from '../ModSlot/ModSlot.css';
 import { ModCard } from '../ModCard/ModCard';
-import { maxRankOf, type Pickable } from '../pickable';
+import { type ElementParts, maxRankOf, type Pickable } from '../pickable';
 import type { SlotKind } from '../problems';
 import * as styles from './ModPicker.css';
 import { useModPicker } from './ModPicker.hooks';
@@ -21,6 +23,8 @@ export type ModPickerProps = {
   readonly modules: readonly Module[];
   /** What the build has on already: left out of the list. */
   readonly equipped: readonly Module[];
+  /** Each combined element's parts, so a search for one finds the other: toxin finds viral. */
+  readonly parts?: ElementParts;
   /** A mod picked by click or keyboard, at its max rank. A drag carries both to the slot. */
   readonly onPick: (modId: string, rank: number) => void;
   /** A mod right-clicked: into the first free slot of its kind. */
@@ -57,8 +61,38 @@ const Item = ({ mod, clash, onEquip }: ItemProps) => (
   </GridListItem>
 );
 
+type HeadProps = ReturnType<typeof useModPicker>;
+
+const Head = (picker: HeadProps) => (
+  <div className={styles.head}>
+    <div className={styles.search}>
+      <SearchField
+        label={picker.searchLabel}
+        value={picker.search}
+        onChange={picker.handleSearch}
+      />
+    </div>
+    <div className={styles.polarity}>
+      <Select
+        label="Polarity"
+        isLabelHidden
+        options={picker.polarityOptions}
+        value={picker.polarity}
+        onChange={picker.handlePolarity}
+      />
+    </div>
+    <SegmentedControl
+      label="Sort by"
+      options={picker.orderOptions}
+      value={picker.order}
+      onChange={picker.handleOrder}
+    />
+  </div>
+);
+
 /**
- * The mods that fit the weapon and the slot and aren't on yet, found by name. Enter or a click
+ * The mods that fit the weapon and the slot and aren't on yet, found by name or what they do (a combined element by its parts too), of one polarity or
+ * any, by name or by drain, highest first. Enter or a click
  * picks one, a right-click puts it in the first free slot, and a pointer drags it to a slot. One
  * that something on excludes has a badge, and says why on hover and focus.
  */
@@ -66,15 +100,7 @@ export const ModPicker = (props: ModPickerProps) => {
   const picker = useModPicker(props);
   return (
     <div className={styles.picker}>
-      <div className={styles.head}>
-        <div className={styles.search}>
-          <SearchField
-            label={picker.searchLabel}
-            value={picker.search}
-            onChange={picker.handleSearch}
-          />
-        </div>
-      </div>
+      <Head {...picker} />
       <GridList
         aria-label={picker.listLabel}
         layout="grid"

@@ -80,6 +80,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
           kind={section.kind}
           modules={section.modules}
           equipped={section.equipped}
+          parts={section.parts}
           onPick={section.handlePick}
           onEquip={section.handleEquip}
         />
