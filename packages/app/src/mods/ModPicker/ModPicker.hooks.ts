@@ -57,7 +57,13 @@ const useShown = ({ isOpen, onOpenChange }: ModPickerProps) => {
       list.removeEventListener('wheel', handleWheel);
     };
   }, [isOpen]);
-  return { isOpen, listRef, handleToggle: () => onOpenChange(!isOpen) };
+  const toggle = {
+    icon: isOpen ? 'chevronDown' : 'chevronRight',
+    label: isOpen ? 'Hide mods' : 'Show mods',
+    isExpanded: isOpen,
+    onPress: () => onOpenChange(!isOpen),
+  } as const;
+  return { isOpen, listRef, toggle };
 };
 
 /** Damage or exilus mods, which pressing the chosen one again clears. */
@@ -91,8 +97,6 @@ export const useModPicker = (props: ModPickerProps) => {
   const { dragAndDropHooks } = useDragAndDrop({ getItems: itemsOf(byId) });
   return {
     ...useShown(props),
-    toggleLabel: 'Hide mods',
-    showLabel: 'Show mods',
     search,
     pickable,
     dragAndDropHooks,

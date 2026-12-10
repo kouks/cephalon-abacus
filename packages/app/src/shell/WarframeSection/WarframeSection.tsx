@@ -3,6 +3,7 @@ import type { Library } from '@abacus/data/load/library';
 import { ModCard } from '@/mods/ModCard/ModCard';
 import { Button } from '@/ui/Button/Button';
 import { Select } from '@/ui/Select/Select';
+import * as fold from '@/ui/Fold.css';
 
 import type { Build } from '../builds';
 import type { Gains } from '../modSlots';
@@ -43,7 +44,7 @@ export const WarframeSection = (props: WarframeSectionProps) => {
   const section = useWarframeSection(props);
   return (
     <section aria-labelledby={section.headingId} className={styles.section}>
-      <div className={styles.head}>
+      <div className={fold.head}>
         <Button
           variant="ghost"
           icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
@@ -51,10 +52,10 @@ export const WarframeSection = (props: WarframeSectionProps) => {
           isExpanded={section.isOpen}
           onPress={section.handleToggle}
         />
-        <h2 id={section.headingId} className={styles.heading}>
+        <h2 id={section.headingId} className={fold.heading}>
           Warframe
         </h2>
-        {!section.isOpen && <span className={styles.summary}>{section.summary}</span>}
+        {!section.isOpen && <span className={fold.summary}>{section.summary}</span>}
       </div>
       {section.isOpen && (
         <div className={styles.slots}>

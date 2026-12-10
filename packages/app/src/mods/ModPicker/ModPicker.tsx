@@ -4,6 +4,7 @@ import { Button, GridList, GridListItem } from 'react-aria-components';
 
 import { Button as UiButton } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
+import * as fold from '@/ui/Fold.css';
 import { Icon } from '@/ui/Icon/Icon';
 import { SearchField } from '@/ui/SearchField/SearchField';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
@@ -67,15 +68,17 @@ const Item = ({ mod, clash, onEquip }: ItemProps) => (
 
 type HeadProps = ReturnType<typeof useModPicker>;
 
+/** Its chevron and title, as a section's, the same folded or open. */
+const Title = ({ toggle }: Pick<HeadProps, 'toggle'>) => (
+  <div className={fold.head}>
+    <UiButton variant="ghost" {...toggle} />
+    <span className={fold.heading}>Mods</span>
+  </div>
+);
+
 const Head = (picker: HeadProps) => (
   <div className={styles.head}>
-    <UiButton
-      variant="ghost"
-      icon="chevronDown"
-      label={picker.toggleLabel}
-      isExpanded
-      onPress={picker.handleToggle}
-    />
+    <Title toggle={picker.toggle} />
     <div className={styles.search}>
       <SearchField
         label={picker.searchLabel}
@@ -113,22 +116,12 @@ const Head = (picker: HeadProps) => (
  * what they do (a combined element by its parts too), of one polarity or any, by name or by drain.
  * Enter or a click picks one, a right-click puts it in the first free slot, and a pointer drags it
  * to a slot. One that something on excludes has a badge, and says why on hover and focus. A wheel
- * scrolls the list sideways, and a button before the search folds the picker away.
+ * scrolls the list sideways, and a button before its title folds the picker away, to a head like a
+ * section's, whose title stays open.
  */
 export const ModPicker = (props: ModPickerProps) => {
   const picker = useModPicker(props);
-  if (!picker.isOpen) {
-    return (
-      <UiButton
-        variant="ghost"
-        icon="chevronRight"
-        isExpanded={false}
-        onPress={picker.handleToggle}
-      >
-        {picker.showLabel}
-      </UiButton>
-    );
-  }
+  if (!picker.isOpen) return <Title toggle={picker.toggle} />;
   return (
     <div className={styles.picker}>
       <Head {...picker} />

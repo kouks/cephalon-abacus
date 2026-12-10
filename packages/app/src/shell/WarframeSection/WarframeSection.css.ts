@@ -6,19 +6,6 @@ import { theme } from '@/theme/Theme.css';
 
 export const section = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
 
-export const head = style({ display: 'flex', alignItems: 'center', gap: theme.space[2] });
-
-export const heading = style({
-  margin: 0,
-  fontFamily: theme.font.display,
-  fontSize: theme.size.lg,
-  fontWeight: theme.weight.semibold,
-  letterSpacing: theme.tracking.caps,
-  textTransform: 'uppercase',
-});
-
-export const summary = style({ color: theme.color.text.secondary });
-
 /** Its slots side by side, each as wide as a mod card in the grid. */
 export const slots = style({
   display: 'flex',
