@@ -18,6 +18,7 @@ const meta = {
           { id: 'b', name: 'Laetum' },
         ]}
         selected="a"
+        weapons={[]}
         onSelect={fn()}
         onAdd={fn()}
         onCopy={fn()}

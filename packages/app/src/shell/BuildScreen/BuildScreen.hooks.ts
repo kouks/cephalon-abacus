@@ -68,6 +68,9 @@ const useRun = (engine: Engine, scenario: Scenario) => {
   return { ...answersTo(scenario, { ...answers, ...fight }), handleRerun };
 };
 
+const weaponsIn = (library: Library | undefined) =>
+  library === undefined ? [] : [...library.weapons.values()];
+
 /** What isn't built yet says so, rather than doing nothing. */
 const notYet = (title: string) => () => showToast({ title });
 
@@ -110,7 +113,7 @@ export const useBuildScreen = ({ engine }: BuildScreenProps) => {
     notices: useNotices(run.reply, library),
     isComparing: state.selected === COMPARE,
     gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
-    tabs: tabsOf(state, setState),
+    tabs: tabsOf(state, setState, weaponsIn(library)),
     handleChange: (next: Scenario) => {
       setState({ ...state, shared: withRun(shared, next) });
     },

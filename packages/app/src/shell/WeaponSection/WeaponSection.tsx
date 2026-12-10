@@ -6,7 +6,6 @@ import { ModGrid } from '@/mods/ModGrid/ModGrid';
 import { ModPicker } from '@/mods/ModPicker/ModPicker';
 import { Loading } from '@/ui/Loading/Loading';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
-import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
 
 import type { Build } from '../builds';
 import { stale } from '../RunSection/RunSection.css';
@@ -30,11 +29,6 @@ type Section = ReturnType<typeof useWeaponSection>;
 
 const WeaponColumn = (section: Section) => (
   <div className={styles.weapon}>
-    <WeaponPicker
-      weapons={section.weapons}
-      value={section.weapon.id}
-      onChange={section.handleWeapon}
-    />
     {section.attacks === undefined ? (
       <Loading label="Working out the weapon’s stats" lines={6} />
     ) : (
@@ -51,7 +45,7 @@ const WeaponColumn = (section: Section) => (
 );
 
 /**
- * The capacity the mods use, above the weapon, picked by name, and its stats, and its mods, arcane
+ * The capacity the mods use, above the build's weapon and its stats, and its mods, arcane
  * and exilus in their slots; under them the picker that fills the slot last pressed, or the first
  * empty one.
  */

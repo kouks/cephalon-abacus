@@ -7,7 +7,7 @@ import { emptied, freeSlotFor, inSlot, moved, put, SLOT_IDS } from '@/mods/layou
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf } from '@/mods/pickable';
 
-import { withSlots, withWeapon } from '../builds';
+import { withSlots } from '../builds';
 import { kindOf, slotStateOf } from '../modSlots';
 import type { WeaponSectionProps } from './WeaponSection';
 
@@ -66,7 +66,6 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   return {
     weapon,
-    weapons: [...library.weapons.values()],
     attacks,
     isStale: props.isStale === true,
     attackId: build.build.attackId ?? attacks?.[0]?.attackId ?? '',
@@ -81,10 +80,6 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     equipped,
     kind: kindOf(target),
     handlePress: setPressed,
-    handleWeapon: (weaponId: string) => {
-      const next = library.weapons.get(weaponId);
-      if (next !== undefined) props.onChange(withWeapon(build, next, library));
-    },
     handleAttack: (attackId: string) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },
