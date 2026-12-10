@@ -43,11 +43,9 @@ it('adds a status by keyboard and takes it off at no stacks', async () => {
   expect(enemy()?.statuses).toEqual({ ragdoll: 1 });
 });
 
-it('sets Steel Path, a broken layer and a modifier by keyboard', async () => {
+it('sets a broken layer and a modifier by keyboard, and leaves Steel Path to the target line', async () => {
   const enemy = renderFields('amalgam-heqet-eximus');
-  screen.getByRole('checkbox', { name: 'Steel Path' }).focus();
-  await userEvent.keyboard(' ');
-  expect(enemy()?.steelPath).toBe(true);
+  expect(screen.queryByRole('checkbox', { name: 'Steel Path' })).toBeNull();
   screen.getByRole('checkbox', { name: 'Shields just broke' }).focus();
   await userEvent.keyboard(' ');
   expect(enemy()?.broken).toEqual(['shield']);

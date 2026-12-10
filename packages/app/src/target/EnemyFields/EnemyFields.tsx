@@ -11,17 +11,14 @@ import { useEnemyFields } from './EnemyFields.hooks';
 export type EnemyFieldsProps = EnemyContext;
 
 /**
- * The enemy as the fight starts: its level and Steel Path, the statuses on it, the layers that just
- * broke, and the mission modifiers on it.
+ * The enemy as the fight starts: its level, the statuses on it, the layers that just broke, and the
+ * mission modifiers on it.
  */
 export const EnemyFields = (props: EnemyFieldsProps) => {
   const { level, statuses, broken, modifiers } = useEnemyFields(props);
   return (
     <div className={styles.fields}>
-      <div className={styles.row}>
-        <NumberField {...level.level} />
-        <Checkbox {...level.steelPath} />
-      </div>
+      <NumberField {...level} />
       {statuses.steppers.map(({ id, ...stepper }) => (
         <Stepper key={id} {...stepper} />
       ))}

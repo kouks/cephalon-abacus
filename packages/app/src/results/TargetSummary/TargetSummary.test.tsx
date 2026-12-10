@@ -25,22 +25,22 @@ it('turns Steel Path on by keyboard, and leaves the rest of the target as it was
   const handleTargetChange = renderSummary(lancerFight);
   expect(screen.getByText('Lancer · level 60')).toBeTruthy();
   await userEvent.tab();
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Steel Path' }));
-  await userEvent.keyboard('{Enter}');
+  expect(document.activeElement).toBe(screen.getByRole('checkbox', { name: 'Steel Path' }));
+  await userEvent.keyboard(' ');
   expect(handleTargetChange.mock.lastCall?.[0]).toEqual({
     ...lancerFight,
     enemy: { ...lancerFight.enemy, steelPath: true },
   });
 });
 
-it('shows Steel Path pressed, not in the words, and turns it off', async () => {
+it('shows Steel Path checked, not in the words, and turns it off', async () => {
   const handleTargetChange = renderSummary({
     ...lancerFight,
     enemy: { ...lancerFight.enemy, steelPath: true },
   });
   expect(screen.getByText('Lancer · level 60')).toBeTruthy();
-  const toggle = screen.getByRole('button', { name: 'Steel Path' });
-  expect(toggle.getAttribute('aria-pressed')).toBe('true');
-  await userEvent.click(toggle);
+  const checkbox = screen.getByRole('checkbox', { name: 'Steel Path' });
+  expect(checkbox).toHaveProperty('checked', true);
+  await userEvent.click(checkbox);
   expect(handleTargetChange.mock.lastCall?.[0].enemy.steelPath).toBe(false);
 });

@@ -66,22 +66,15 @@ export const statusFields = ({ scenario, library, onChange }: EnemyContext) => {
   };
 };
 
-/** The enemy's level and Steel Path. */
-export const levelFields = ({ scenario, onChange }: EnemyContext) => ({
-  level: {
-    label: 'Level',
-    value: scenario.enemy.level,
-    minValue: 1,
-    maxValue: 9999,
-    onChange: numberOrNone((level) => {
-      if (level !== undefined) onChange(withEnemy(scenario, { level }));
-    }),
-  },
-  steelPath: {
-    label: 'Steel Path',
-    isSelected: scenario.enemy.steelPath,
-    onChange: (steelPath: boolean) => onChange(withEnemy(scenario, { steelPath })),
-  },
+/** The enemy's level: Steel Path is the target line's (ABA-249). */
+export const levelField = ({ scenario, onChange }: EnemyContext) => ({
+  label: 'Level',
+  value: scenario.enemy.level,
+  minValue: 1,
+  maxValue: 9999,
+  onChange: numberOrNone((level) => {
+    if (level !== undefined) onChange(withEnemy(scenario, { level }));
+  }),
 });
 
 /** A checkbox for each layer the enemy has that can have just broken. */
