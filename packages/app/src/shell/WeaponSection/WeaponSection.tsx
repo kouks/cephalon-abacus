@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { Library } from '@abacus/data/load/library';
 import type { AttackMetrics } from '@abacus/engine';
 
@@ -23,6 +25,8 @@ export type WeaponSectionProps = {
   /** Whether the stats and gains are for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
   readonly onChange: (build: Build) => void;
+  /** What goes under the mods, beside the weapon's stats, which are taller: the Warframe. */
+  readonly children?: ReactNode;
 };
 
 type Section = ReturnType<typeof useWeaponSection>;
@@ -67,6 +71,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
           onRank={section.handleRank}
           onPolarize={section.handlePolarize}
         />
+        {props.children}
       </div>
       <div className={styles.picker}>
         <ModPicker

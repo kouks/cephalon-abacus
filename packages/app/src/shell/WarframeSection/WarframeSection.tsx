@@ -19,20 +19,25 @@ export type WarframeSectionProps = {
 
 type Slot = ReturnType<typeof useWarframeSection>['slots'][number];
 
-const SlotColumn = ({ label, options, value, equipped, onChange, onRankChange }: Slot) => (
-  <div className={styles.slot}>
-    <Select label={label} options={options} value={value} onChange={onChange} />
-    {equipped !== undefined && (
-      <div className={styles.card}>
-        <ModCard {...equipped} isCollapsible onRankChange={onRankChange} />
-      </div>
-    )}
-  </div>
-);
+const SlotColumn = (slot: Slot) => {
+  const { label, options, value, equipped, onChange, onRankChange } = slot;
+  return (
+    <div className={styles.slot}>
+      <Select label={label} options={options} value={value} onChange={onChange} />
+      {equipped !== undefined && (
+        // A right-click empties it, as on a mod slot; its Select's None does by keyboard.
+        <div className={styles.card} onContextMenu={slot.handleContextMenu}>
+          <ModCard {...equipped} isCollapsible onRankChange={onRankChange} />
+        </div>
+      )}
+    </div>
+  );
+};
 
 /**
  * The build's Warframe, as far as it reaches the weapon: its aura and two Warframe arcanes, picked
- * by name, each card with its rank and gain. A button folds it to a line that sums it up.
+ * by name, each card with its rank and gain, and emptied by a right-click or None. A button folds
+ * it to a line that sums it up.
  */
 export const WarframeSection = (props: WarframeSectionProps) => {
   const section = useWarframeSection(props);

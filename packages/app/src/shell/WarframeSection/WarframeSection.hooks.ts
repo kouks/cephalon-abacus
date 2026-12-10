@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { type MouseEvent, useId, useState } from 'react';
 
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
@@ -50,6 +50,10 @@ export const useWarframeSection = ({ library, build, gains, onChange }: Warframe
       onChange: (id: string) => {
         if (id === NONE) onChange(withWarframe(build, emptied(warframe, slot)));
         else put(slot, id, library.modules.get(id)?.rank?.max ?? 0);
+      },
+      handleContextMenu: (event: MouseEvent) => {
+        event.preventDefault();
+        onChange(withWarframe(build, emptied(warframe, slot)));
       },
       onRankChange: (rank: number) => {
         if (mod !== undefined) put(slot, mod.id, rank);
