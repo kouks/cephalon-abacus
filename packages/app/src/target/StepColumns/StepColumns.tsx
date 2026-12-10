@@ -11,11 +11,14 @@ export type StepColumnsProps = {
     readonly pick?: string;
     readonly content: ReactNode;
   }[];
+  /** What goes in the last column, beside the steps, once there is something: the target's setup. */
+  readonly aside?: ReactNode;
 };
 
 /**
  * Columns that open one after another as each is picked, what was picked along the top, and the
- * left and right arrows between them.
+ * left and right arrows between them. Each keeps its place from the start, so none moves as the
+ * next opens, and the aside keeps the last.
  */
 export const StepColumns = (props: StepColumnsProps) => {
   const { open, picks, idOf, handleKeyDown } = useStepColumns(props);
@@ -42,6 +45,7 @@ export const StepColumns = (props: StepColumnsProps) => {
             {column.content}
           </section>
         ))}
+        {props.aside !== undefined && <div className={styles.aside}>{props.aside}</div>}
       </div>
     </div>
   );

@@ -69,7 +69,7 @@ export const TargetDialog = (props: TargetDialogProps) => {
   return (
     <Dialog
       title="Change target"
-      size="lg"
+      size="xl"
       isOpen={props.isOpen}
       onOpenChange={props.onOpenChange}
       actions={
@@ -82,12 +82,11 @@ export const TargetDialog = (props: TargetDialogProps) => {
         </>
       }
     >
-      <div className={styles.body}>
-        <div className={styles.columns}>
-          <TargetColumns {...target.columns} more={clem === undefined ? [] : [clem]} />
-        </div>
-        {target.setup !== undefined && <Setup ids={target.ids} setup={target.setup} />}
-      </div>
+      <TargetColumns
+        {...target.columns}
+        more={clem === undefined ? [] : [clem]}
+        aside={target.setup && <Setup ids={target.ids} setup={target.setup} />}
+      />
     </Dialog>
   );
 };
