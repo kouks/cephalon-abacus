@@ -50,11 +50,13 @@ it('puts a mod picked with the exilus pressed in the exilus, or else in the firs
   // Pressing Exilus again clears the filter, so both kinds show.
   await userEvent.click(screen.getByRole('radio', { name: 'Exilus' }));
   const search = screen.getByRole('searchbox', { name: 'Search mods' });
-  await userEvent.type(search, 'point blank');
+  // Pasted, not typed: each key re-renders every mod, which took CI past its 5 s under coverage.
+  await userEvent.click(search);
+  await userEvent.paste('point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
   expect(lastSlots(onChange)).toEqual({ '0': { moduleId: 'point-blank', rank: 5 } });
   await userEvent.clear(search);
-  await userEvent.type(search, 'shell compression');
+  await userEvent.paste('shell compression');
   await userEvent.click(screen.getByRole('row', { name: /^Shell Compression/ }));
   expect(lastSlots(onChange)).toEqual({ exilus: { moduleId: 'shell-compression', rank: 5 } });
 });
