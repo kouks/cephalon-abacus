@@ -52,7 +52,7 @@ export const DEFAULT_BUILDS: Builds = {
   selected: FELARX.id,
   nextId: 2,
   shared: {
-    enemy: { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] },
+    enemy: { id: 'clem', level: 9999, steelPath: false, modifiers: [] },
     aim: { head: 0, body: 1, missBy: 0 },
     distance: 10,
     duration: 20,

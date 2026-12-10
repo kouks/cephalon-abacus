@@ -197,6 +197,13 @@
         "shield-drain": 0,
         "energy-drain": 0
       }
+    },
+    {
+      "id": "neutral",
+      "name": "Neutral",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "44.1.4.1",
+      "damageProfile": {}
     }
   ]
 }
