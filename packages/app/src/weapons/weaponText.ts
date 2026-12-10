@@ -16,6 +16,8 @@ export type StatRow = {
   readonly base: string;
   readonly value: string;
   readonly isChanged: boolean;
+  /** A damage type, a part of the damage above it. */
+  readonly isPart?: boolean;
 };
 
 const STATS: readonly (readonly [
@@ -45,6 +47,20 @@ export const statRowsOf = (attack: AttackMetrics): readonly StatRow[] =>
     const [base, value] = [format(stat.base), format(stat.value)];
     return [{ label, base, value, isChanged: base !== value }];
   });
+
+/**
+ * Each damage type, physical first, then each element as the build combines them (Viral, not Toxin
+ * and Cold): the weapon's own damage of it → the arsenal's, its unquantized share of modded damage.
+ */
+export const typeRowsOf = (attack: AttackMetrics, damage: Attack['damage']): readonly StatRow[] => {
+  const total = attack.composition.moddedBase.value;
+  return [...attack.composition.types]
+    .filter(([, { ratio }]) => ratio > 0)
+    .map(([type, { ratio }]) => {
+      const [base, value] = [formatStat(damage[type] ?? 0), formatStat(ratio * total)];
+      return { label: wordsOf(type), base, value, isChanged: base !== value, isPart: true };
+    });
+};
 
 const TRIGGERS: Readonly<Record<Attack['trigger'], string>> = {
   semi: 'Semi-auto',

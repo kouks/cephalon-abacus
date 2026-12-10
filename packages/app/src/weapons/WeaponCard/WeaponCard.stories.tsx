@@ -70,3 +70,8 @@ export const FiringModes: Story = { args: cardOf('felarx', ['serration', 'point-
 
 /** A melee weapon has no magazine or reload. */
 export const Melee: Story = { args: cardOf('gram-prime', ['pressure-point', 'organ-shatter']) };
+
+/** Toxin and cold combine: Felarx deals Impact, Puncture and Slash, and Viral. */
+export const Elements: Story = {
+  args: cardOf('felarx', ['contagious-spread', 'chilling-grasp']),
+};

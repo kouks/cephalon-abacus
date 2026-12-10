@@ -23,3 +23,6 @@ export const value = style({
 });
 
 export const modded = style({ color: theme.color.accent.text, fontWeight: theme.weight.semibold });
+
+/** A damage type, set in under the damage it is part of. */
+export const part = style([row, { paddingInlineStart: theme.space[4], fontSize: theme.size.sm }]);
