@@ -16,11 +16,14 @@ export type TargetColumnsProps = {
   readonly onChange: (picks: TargetPicks) => void;
   /** Columns after its own, for the kind picked: Clem's stats. */
   readonly more?: StepColumnsProps['columns'];
-  /** The last column, beside the steps: the target's setup, once it is picked. */
-  readonly aside?: ReactNode;
+  /** The last step, beside the others: the enemy's setup, once the target is picked. */
+  readonly setup?: ReactNode;
 };
 
-/** The target dialog's walk: the kind of target, then for one enemy its faction and the enemy. */
+/**
+ * The target dialog's walk: the kind of target, then for one enemy its faction and the enemy, and
+ * last the enemy's setup.
+ */
 export const TargetColumns = (props: TargetColumnsProps) => {
   const { kind, lists } = useTargetColumns(props);
   const kindColumn = {
@@ -45,7 +48,7 @@ export const TargetColumns = (props: TargetColumnsProps) => {
   return (
     <StepColumns
       columns={[kindColumn, ...listColumns, ...(props.more ?? [])]}
-      aside={props.aside}
+      aside={{ title: 'Enemy setup', content: props.setup }}
     />
   );
 };

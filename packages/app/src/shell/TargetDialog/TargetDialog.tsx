@@ -1,7 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import type { EnemyContext } from '@/target/enemyFields';
 import { EnemyFields } from '@/target/EnemyFields/EnemyFields';
 import { TargetColumns } from '@/target/TargetColumns/TargetColumns';
 import { Button } from '@/ui/Button/Button';
@@ -23,16 +22,19 @@ export type TargetDialogProps = {
 
 type Target = ReturnType<typeof useTargetDialog>;
 
+/** Clem's stats as a card of rows, each name beside its value, its armor's switch at its row's end. */
 const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
   <div className={styles.clem}>
     <dl className={styles.stats}>
       {rows.map(({ id, term, value }) => (
         <div key={id} className={styles.stat}>
           <dt className={styles.term}>{term}</dt>
-          <dd className={styles.value}>
-            {value}
-            {id === 'armor' && <Switch {...armor} />}
-          </dd>
+          <dd className={styles.value}>{value}</dd>
+          {id === 'armor' && (
+            <dd className={styles.toggle}>
+              <Switch {...armor} />
+            </dd>
+          )}
         </div>
       ))}
     </dl>
@@ -40,36 +42,37 @@ const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
   </div>
 );
 
-const Setup = ({ id, setup }: { readonly id: string; readonly setup: EnemyContext }) => (
-  <section aria-labelledby={id} className={styles.part}>
-    <h3 id={id} className={styles.title}>
-      Enemy setup
-    </h3>
-    <EnemyFields {...setup} />
-  </section>
+/** "Lancer · level 165": the target's name first, in bold. */
+const Summary = ({ parts: [name, ...rest] }: { readonly parts: readonly string[] }) => (
+  <p className={styles.summary}>
+    <span className={styles.name}>{name}</span>
+    {rest.map((part) => ` · ${part}`).join('')}
+  </p>
 );
 
 /**
- * What the build fights: Clem, one enemy by faction and name, a battle group or an enemy of the
- * player's own, then the enemy as the fight starts. Use this target sets them; Cancel leaves the
+ * What the build fights, as a walk of steps side by side: Clem and its stats, or one enemy by
+ * faction and name (a battle group and an enemy of the player's own to come), then the enemy as the
+ * fight starts. Use this target sets them; Cancel leaves the
  * scenario as it was. Where the shots go is the fight conditions' (ABA-254).
  */
 export const TargetDialog = (props: TargetDialogProps) => {
   const target = useTargetDialog(props);
   const clem = target.clem && {
     id: 'clem',
-    title: 'Clem',
+    title: 'Stats',
     content: <ClemColumn {...target.clem} />,
   };
   return (
     <Dialog
       title="Change target"
       size="xl"
+      isFlush
       isOpen={props.isOpen}
       onOpenChange={props.onOpenChange}
       actions={
         <>
-          <p className={styles.summary}>{target.summary}</p>
+          <Summary parts={target.summary} />
           <Button variant="secondary" onPress={target.handleCancel}>
             Cancel
           </Button>
@@ -82,7 +85,7 @@ export const TargetDialog = (props: TargetDialogProps) => {
       <TargetColumns
         {...target.columns}
         more={clem === undefined ? [] : [clem]}
-        aside={target.setup && <Setup id={target.setupId} setup={target.setup} />}
+        setup={target.setup && <EnemyFields {...target.setup} />}
       />
     </Dialog>
   );

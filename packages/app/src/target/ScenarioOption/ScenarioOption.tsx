@@ -1,5 +1,7 @@
 import { RadioButton, RadioField } from 'react-aria-components';
 
+import { Icon } from '@/ui/Icon/Icon';
+
 import * as styles from './ScenarioOption.css';
 import { useScenarioOption } from './ScenarioOption.hooks';
 
@@ -14,16 +16,21 @@ export type ScenarioOptionProps = {
 };
 
 /**
- * One kind of target, a row of a radio group that reads as one control: Clem, one enemy, a battle
- * group or a custom enemy.
+ * One kind of target, a row of a radio group, the first step of the target's walk: Clem, one
+ * enemy, a battle group or a custom enemy. The one chosen points on to the next step.
  */
 export const ScenarioOption = (props: ScenarioOptionProps) => {
   const { radio, text } = useScenarioOption(props);
   return (
     <RadioField {...radio} className={styles.field}>
       <RadioButton className={styles.option}>
-        <span className={styles.name}>{props.name}</span>
-        <span className={styles.text}>{text}</span>
+        <span className={styles.words}>
+          <span className={styles.name}>{props.name}</span>
+          <span className={styles.text}>{text}</span>
+        </span>
+        <span className={styles.next}>
+          <Icon name="chevronRight" />
+        </span>
       </RadioButton>
     </RadioField>
   );

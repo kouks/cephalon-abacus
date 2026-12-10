@@ -15,21 +15,24 @@ const Walk = () => {
 
 const focused = () => document.activeElement;
 
+/** A step's head: its number, its name and what was picked in it. */
+const stepOf = (name: string) => screen.getByRole('heading', { name }).parentElement?.textContent;
+
 it('opens each column as the one before is picked, and moves between them by arrows', async () => {
   render(<Walk />);
   expect(screen.queryByRole('listbox', { name: 'Factions' })).toBeNull();
   await userEvent.tab();
   await userEvent.keyboard('{ArrowDown}');
-  expect(screen.getByRole('listitem').textContent).toBe('One enemy');
+  expect(stepOf('Target')).toBe('1TargetOne enemy');
+  expect(screen.queryByRole('listbox', { name: 'Enemies' })).toBeNull();
 
   await userEvent.tab();
   await userEvent.tab();
   expect(focused()?.textContent).toContain('Grineer');
   await userEvent.keyboard('{Enter}');
-  expect(screen.getAllByRole('listitem').map(({ textContent }) => textContent)).toEqual([
-    'One enemy',
-    'Grineer',
-  ]);
+  expect(stepOf('Faction')).toBe('2FactionGrineer');
+  expect(stepOf('Enemy')).toBe('3Enemy');
+  expect(screen.getByRole('listbox', { name: 'Enemies' })).toBeTruthy();
 
   await userEvent.keyboard('{ArrowRight}');
   expect(focused()).toBe(screen.getByRole('searchbox', { name: 'Search enemies' }));
