@@ -1,8 +1,9 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
 import { box } from '../Control.css';
+import { label, tick } from '../OptionList/OptionList.css';
 
 export const root = style({});
 
@@ -22,9 +23,17 @@ export const trigger = style([
   },
 ]);
 
+/** The option picked, as the list shows it, a mark and all, without the list's tick. */
 export const value = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.space[2],
+  minWidth: 0,
   overflow: 'hidden',
-  textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
   selectors: { '&[data-placeholder]': { color: theme.color.text.muted } },
 });
+
+globalStyle(`${value} > ${tick}`, { display: 'none' });
+
+globalStyle(`${value} > ${label}`, { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' });

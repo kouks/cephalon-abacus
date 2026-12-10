@@ -95,6 +95,16 @@ it('finds a combined element by its parts', async () => {
   expect(names().some((name) => name.includes('Malignant Force'))).toBe(true);
 });
 
+it('marks each polarity in its filter, and names it in words', async () => {
+  picker();
+  await userEvent.click(screen.getByRole('button', { name: /Any polarity/ }));
+  const madurai = screen.getByRole('option', { name: 'Madurai' });
+  expect(madurai.querySelector('svg')).not.toBeNull();
+  await userEvent.click(madurai);
+  const shown = screen.getByRole('button', { name: /^Madurai/ });
+  expect(shown.querySelector('svg[aria-label="Madurai polarity"]')).not.toBeNull();
+});
+
 it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
   picker();
   await userEvent.tab();

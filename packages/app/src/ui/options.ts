@@ -1,7 +1,11 @@
+import type { ReactNode } from 'react';
+
 /** An option of a Select or ComboBox. */
 export type Option = {
   readonly id: string;
   readonly label: string;
+  /** A mark before its label, which the label names, so screen readers skip it: a polarity's. */
+  readonly icon?: ReactNode;
   /** A short tag after it: a rarity, a slot, "Riven". */
   readonly badge?: string;
   /** The heading it is listed under. Options with none come first. */

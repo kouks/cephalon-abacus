@@ -46,6 +46,8 @@ export const item = style({
 /** The selected item's tick, kept in place for the others so labels line up. */
 export const tick = style({ display: 'flex', width: '16px', color: theme.color.accent.text });
 
+export const icon = style({ display: 'flex' });
+
 export const label = style({ flex: 1 });
 
 export const badge = style({
