@@ -1,10 +1,10 @@
 import type { Library } from '@abacus/data/load/library';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { ModCapacity } from '@/mods/ModCapacity/ModCapacity';
 import { ModGrid } from '@/mods/ModGrid/ModGrid';
 import { ModPicker } from '@/mods/ModPicker/ModPicker';
 import { Loading } from '@/ui/Loading/Loading';
-import { Panel } from '@/ui/Panel/Panel';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
 
@@ -51,13 +51,23 @@ const WeaponColumn = (section: Section) => (
 );
 
 /**
- * The weapon, picked by name, and its stats; its mods, arcane and exilus in their slots; and under
- * them, across, the picker that fills the slot last pressed, or the first empty one.
+ * The capacity the mods use, above the weapon, picked by name, and its stats, and its mods, arcane
+ * and exilus in their slots; under them the picker that fills the slot last pressed, or the first
+ * empty one.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
   return (
     <section aria-label="Weapon and mods" className={styles.section}>
+      <div className={styles.capacity}>
+        <ModCapacity
+          weapon={section.weapon}
+          slots={section.slots}
+          exilus={section.exilus}
+          arcane={section.arcane}
+          forma={0}
+        />
+      </div>
       <WeaponColumn {...section} />
       <div className={styles.mods}>
         <ModGrid
@@ -65,7 +75,6 @@ export const WeaponSection = (props: WeaponSectionProps) => {
           slots={section.slots}
           exilus={section.exilus}
           arcane={section.arcane}
-          forma={0}
           onPress={section.handlePress}
           onDrop={section.handleDrop}
           onRemove={section.handleRemove}
@@ -73,17 +82,15 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         />
       </div>
       <div className={styles.picker}>
-        <Panel title={section.title}>
-          <ModPicker
-            key={section.kind}
-            weapon={section.weapon}
-            kind={section.kind}
-            modules={section.modules}
-            equipped={section.equipped}
-            onPick={section.handlePick}
-            onEquip={section.handleEquip}
-          />
-        </Panel>
+        <ModPicker
+          key={section.kind}
+          weapon={section.weapon}
+          kind={section.kind}
+          modules={section.modules}
+          equipped={section.equipped}
+          onPick={section.handlePick}
+          onEquip={section.handleEquip}
+        />
       </div>
     </section>
   );
