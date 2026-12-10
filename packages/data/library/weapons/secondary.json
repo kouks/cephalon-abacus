@@ -3975,6 +3975,65 @@
           "flags": ["canCrit", "isAoE"]
         }
       ]
+    },
+    {
+      "id": "zylok",
+      "name": "Zylok",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
+      "source": "https://wiki.warframe.com/w/Zylok",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 44.8, "puncture": 16.8, "slash": 78.4 },
+          "trigger": "duplex",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 1.8,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "zylok-prime",
+      "name": "Zylok Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimeZylok/ZylokPrimePistol",
+      "source": "https://wiki.warframe.com/w/Zylok_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 63, "puncture": 21, "slash": 126 },
+          "trigger": "duplex",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 2.4,
+          "statusChance": 0.36,
+          "fireRate": 1.8,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
     }
   ]
 }

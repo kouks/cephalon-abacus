@@ -42,7 +42,8 @@ Each writer also prints what it left out and why: notes with no override, entrie
 
 ## 3. Review
 
-- **New notes:** an item the importer has no rule for is left out with a note. To bring it in, write an override in `packages/importers/overrides/` with its reason, then run `data:update` again. Never edit a generated library file: the next update overwrites it, and `libraryWeapons.test.ts`, `libraryModules.test.ts` and `libraryEnemies.test.ts` fail on any difference.
+- **New notes:** an item the importer has no rule for is left out with a note. To bring it in, write an override in `packages/importers/overrides/` with its reason, then run `data:update` again. Where the wiki's own data is wrong or leaves out a field the importer has a rule for, a weapon's correction goes in `overrides/wikiCorrections.json` instead, in the wiki's words, before it is read.
+- **Wiki corrections:** `pnpm test` fails on a correction the wiki has caught up with (`corrections.test.ts`). Remove it, and the import stays the same. Never edit a generated library file: the next update overwrites it, and `libraryWeapons.test.ts`, `libraryModules.test.ts` and `libraryEnemies.test.ts` fail on any difference.
 - **Golden fixtures:** for each fixture the changelog flags, run `pnpm test:golden`. A fixture that fails, or one whose item changed in a field it reads, needs its in-game test asked for again (see In-game tests in `CLAUDE.md`). Never change an observed value to make a fixture pass.
 - **Hand-written files:** check the patch notes for changes to what isn't imported: damage types, statuses, scaling, buffs and stances. Edit those files by hand, with their `gameVersion`.
 - **Checks:** run `pnpm lint && pnpm typecheck && pnpm test && pnpm test:golden`, then commit the wiki's Lua, the library and the changelog together.

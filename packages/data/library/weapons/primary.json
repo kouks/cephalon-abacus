@@ -547,6 +547,67 @@
       ]
     },
     {
+      "id": "braton-prime",
+      "name": "Braton Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/BratonPrime",
+      "source": "https://wiki.warframe.com/w/Braton_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 75, "maxAmmo": 600, "reloadStyle": "magazine", "reloadTime": 2.15 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 1.75, "puncture": 12.25, "slash": 21 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 9.58,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "braton-vandal",
+      "name": "Braton Vandal",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/VIPRifle",
+      "source": "https://wiki.warframe.com/w/Braton_Vandal",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 50, "maxAmmo": 550, "reloadStyle": "magazine", "reloadTime": 1.75 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 12.25, "puncture": 1.75, "slash": 21 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.16,
+          "critMultiplier": 2,
+          "statusChance": 0.16,
+          "fireRate": 7.5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "burston",
       "name": "Burston",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/BurstRifle",
@@ -574,6 +635,39 @@
           "ammoCost": 1,
           "burstCount": 3,
           "burstDelay": 0.061,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "burston-prime",
+      "name": "Burston Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeBurston/PrimeBurston",
+      "source": "https://wiki.warframe.com/w/Burston_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 45, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 13.8, "puncture": 13.8, "slash": 18.4 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.18,
+          "critMultiplier": 1.8,
+          "statusChance": 0.3,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.04,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -1294,6 +1388,68 @@
           "fireRate": 12,
           "ammoCost": 0.5,
           "range": 28,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "gorgon",
+      "name": "Gorgon",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/HeavyRifle",
+      "source": "https://wiki.warframe.com/w/Gorgon",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 90, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 4.2 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 18.75, "puncture": 3.75, "slash": 2.5 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.17,
+          "critMultiplier": 1.5,
+          "statusChance": 0.09,
+          "fireRate": 12.5,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 9 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "gorgon-wraith",
+      "name": "Gorgon Wraith",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/WraithGorgon/WraithGorgon",
+      "source": "https://wiki.warframe.com/w/Gorgon_Wraith",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 90, "maxAmmo": 900, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 22.95, "puncture": 2.7, "slash": 1.35 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 1.9,
+          "statusChance": 0.21,
+          "fireRate": 13.33,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 6 },
+          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -2119,6 +2275,36 @@
       ]
     },
     {
+      "id": "mk1-braton",
+      "name": "Mk1-Braton",
+      "uniqueName": "/Lotus/Weapons/Tenno/Rifle/StartingRifle",
+      "source": "https://wiki.warframe.com/w/Mk1-Braton",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 4.5, "puncture": 4.5, "slash": 9 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 1.5,
+          "statusChance": 0.05,
+          "fireRate": 7.5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "mk1-strun",
       "name": "Mk1-Strun",
       "uniqueName": "/Lotus/Weapons/MK1Series/MK1Strun",
@@ -2523,6 +2709,37 @@
           "fireRate": 3,
           "ammoCost": 1,
           "projectileSpeed": 120,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "prisma-gorgon",
+      "name": "Prisma Gorgon",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/VoidTraderGorgon/VTGorgon",
+      "source": "https://wiki.warframe.com/w/Prisma_Gorgon",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 120, "maxAmmo": 840, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 17.25, "puncture": 3.45, "slash": 2.3 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.3,
+          "statusChance": 0.15,
+          "fireRate": 14.17,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 7 },
+          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

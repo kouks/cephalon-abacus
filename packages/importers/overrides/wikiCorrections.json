@@ -1,0 +1,68 @@
+{
+  "corrections": [
+    {
+      "entry": "Braton",
+      "attack": "Incarnon Form AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Braton Prime",
+      "attack": "Incarnon Form AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Braton Vandal",
+      "attack": "Incarnon Form AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Mk1-Braton",
+      "attack": "Incarnon Form AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Burston",
+      "attack": "Incarnon Form Radial Attack",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Burston Prime",
+      "attack": "Incarnon Form Radial Attack",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Zylok",
+      "attack": "Incarnon Form Radial Attack",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Zylok Prime",
+      "attack": "Incarnon Form Radial Attack",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    }
+  ]
+}

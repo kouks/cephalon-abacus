@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 
 import { format, resolveConfig } from 'prettier';
 
+import { correctionsFileSchema } from './corrections';
 import { WIKI_MODULES } from './modules';
 import { overridesFileSchema } from './overrides';
 import { weaponFiles } from './weaponFiles';
@@ -42,6 +43,9 @@ const modules = Object.fromEntries(
 const files = weaponFiles({
   modules,
   overrides: { guns: await overridesIn('weapons.json'), melee: await overridesIn('melee.json') },
+  corrections: correctionsFileSchema.parse(
+    JSON.parse(await read('packages/importers/overrides/wikiCorrections.json')),
+  ).corrections,
   procs,
   gameVersion,
 });
