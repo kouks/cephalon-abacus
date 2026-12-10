@@ -50,6 +50,24 @@ it('lists each damage type, physical first, and a combined element as itself', (
   expect(rows.at(-1)).toMatchObject({ base: '0', isChanged: true, isPart: true });
 });
 
+it('totals damage as the arsenal does: an element or a Puncture mod adds to it', () => {
+  const totalWith = (moduleIds: readonly string[]) => {
+    const attack = armedWith('felarx', moduleIds);
+    if (attack === undefined) throw new Error('Felarx has no attack');
+    const total = statRowsOf(attack).find(({ label }) => label === 'Damage');
+    const parts = typeRowsOf(attack, weaponOf('felarx').attacks[0]?.damage ?? {});
+    return { total: Number(total?.value), parts: parts.map(({ value }) => Number(value)) };
+  };
+  const viral = totalWith(['contagious-spread', 'chilling-grasp']);
+  expect(viral.total).toBeGreaterThan(190);
+  expect(viral.total).toBeCloseTo(
+    viral.parts.reduce((sum, part) => sum + part, 0),
+    0,
+  );
+  expect(totalWith(['breach-loader']).total).toBeGreaterThan(190);
+  expect(totalWith([]).total).toBe(190);
+});
+
 it('names the classes, the trigger and the slot', () => {
   expect(kindOf(weaponOf('soma-prime'), 'normal')).toBe('Rifle · Auto, spools up · Primary');
 });
