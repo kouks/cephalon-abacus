@@ -1,0 +1,52 @@
+import { expect, it } from 'vitest';
+
+import { evaluateNow } from '@/engine/evaluateNow';
+import { library } from '@/testing/library';
+
+import { withWarframe } from './builds';
+import { DEFAULT_BUILDS } from './builds';
+import {
+  emptied,
+  type WarframeLayout,
+  warframeModulesOf,
+  warframeOptionsOf,
+  warframeSummaryOf,
+} from './warframe';
+
+const ARACHNE = { moduleId: 'arcane-arachne', rank: 5 };
+const AVENGER = { moduleId: 'arcane-avenger', rank: 5 };
+const CORROSIVE = { moduleId: 'corrosive-projection', rank: 5 };
+
+const felarx = DEFAULT_BUILDS.builds[0];
+
+const burstWith = (warframe: WarframeLayout, enemyId = 'neutral-dummy') => {
+  if (felarx === undefined) throw new Error('No default build');
+  const { build } = withWarframe(felarx, warframe);
+  const { shared } = DEFAULT_BUILDS;
+  const enemy = { ...shared.enemy, id: enemyId };
+  return evaluateNow({ ...shared, build, enemy, mode: 'expected' }, library).burstDps;
+};
+
+it('lists auras for the aura, and Warframe arcanes for the arcanes, not the other’s', () => {
+  const aura = warframeOptionsOf('aura', {}, library).map(({ id }) => id);
+  expect(aura).toEqual(['none', 'corrosive-projection']);
+  const arcanes = warframeOptionsOf('arcane2', { arcane1: ARACHNE }, library).map(({ id }) => id);
+  expect(arcanes).toContain('arcane-avenger');
+  expect(arcanes).not.toContain('arcane-arachne');
+  expect(arcanes).not.toContain('primary-merciless');
+});
+
+it('sums itself up, and writes its modules in slot order', () => {
+  const warframe = { arcane2: AVENGER, aura: CORROSIVE, arcane1: ARACHNE };
+  expect(warframeSummaryOf(warframe, library)).toBe('Corrosive Projection, 2 arcanes');
+  expect(warframeSummaryOf({ arcane1: ARACHNE }, library)).toBe('No aura, 1 arcane');
+  expect(warframeSummaryOf({}, library)).toBe('No aura, no arcanes');
+  expect(warframeModulesOf(warframe)).toEqual([CORROSIVE, ARACHNE, AVENGER]);
+  expect(emptied(warframe, 'aura')).toEqual({ arcane2: AVENGER, arcane1: ARACHNE });
+});
+
+it('reaches the weapon: Arcane Arachne adds damage, and Corrosive Projection strips armor', () => {
+  expect(burstWith({ arcane1: ARACHNE })).toBeGreaterThan(burstWith({}));
+  const armored = 'aerial-commander';
+  expect(burstWith({ aura: CORROSIVE }, armored)).toBeGreaterThan(burstWith({}, armored));
+});

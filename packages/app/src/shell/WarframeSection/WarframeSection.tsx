@@ -1,0 +1,63 @@
+import type { Library } from '@abacus/data/load/library';
+
+import { ModCard } from '@/mods/ModCard/ModCard';
+import { Button } from '@/ui/Button/Button';
+import { Select } from '@/ui/Select/Select';
+
+import type { Build } from '../builds';
+import type { Gains } from '../modSlots';
+import * as styles from './WarframeSection.css';
+import { useWarframeSection } from './WarframeSection.hooks';
+
+export type WarframeSectionProps = {
+  readonly library: Library;
+  readonly build: Build;
+  /** What each module adds to burst DPS, by its id. */
+  readonly gains: Gains;
+  readonly onChange: (build: Build) => void;
+};
+
+type Slot = ReturnType<typeof useWarframeSection>['slots'][number];
+
+const SlotColumn = ({ label, options, value, equipped, onChange, onRankChange }: Slot) => (
+  <div className={styles.slot}>
+    <Select label={label} options={options} value={value} onChange={onChange} />
+    {equipped !== undefined && (
+      <div className={styles.card}>
+        <ModCard {...equipped} isCollapsible onRankChange={onRankChange} />
+      </div>
+    )}
+  </div>
+);
+
+/**
+ * The build's Warframe, as far as it reaches the weapon: its aura and two Warframe arcanes, picked
+ * by name, each card with its rank and gain. A button folds it to a line that sums it up.
+ */
+export const WarframeSection = (props: WarframeSectionProps) => {
+  const section = useWarframeSection(props);
+  return (
+    <section aria-labelledby={section.headingId} className={styles.section}>
+      <div className={styles.head}>
+        <Button
+          variant="ghost"
+          icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
+          label={section.toggleLabel}
+          isExpanded={section.isOpen}
+          onPress={section.handleToggle}
+        />
+        <h2 id={section.headingId} className={styles.heading}>
+          Warframe
+        </h2>
+        {!section.isOpen && <span className={styles.summary}>{section.summary}</span>}
+      </div>
+      {section.isOpen && (
+        <div className={styles.slots}>
+          {section.slots.map((slot) => (
+            <SlotColumn key={slot.slot} {...slot} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
