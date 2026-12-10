@@ -2,14 +2,8 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The columns that pick the target, and its setup beside them while they fit, under them on a phone. */
-export const body = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[6] });
-
-/** Room for three columns of 14rem and their gaps: the kind, the faction and the enemy. */
-export const columns = style({ flex: '1 1 44rem', minWidth: 0 });
-
+/** The enemy's setup and the effort, in the columns' last track. */
 export const setup = style({
-  flex: '0 0 18rem',
   display: 'flex',
   flexDirection: 'column',
   gap: theme.space[5],

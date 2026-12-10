@@ -23,12 +23,18 @@ export const pick = style({
   },
 });
 
-/** Side by side while they fit, stacked on a phone. */
+/** Below this, the columns stack: a phone, or a narrow window. */
+const NARROW = 'screen and (max-width: 60rem)';
+
+/**
+ * The kind, two steps after it and the aside, each in a track of its own from the start, so none
+ * moves as the next opens; a rule between each. Stacked where they don't fit.
+ */
 export const columns = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))',
-  alignItems: 'start',
-  gap: theme.space[4],
+  gridTemplateColumns: '15rem repeat(2, minmax(0, 1fr)) 20rem',
+  alignItems: 'stretch',
+  '@media': { [NARROW]: { gridTemplateColumns: 'minmax(0, 1fr)', rowGap: theme.space[5] } },
 });
 
 export const column = style({
@@ -36,6 +42,34 @@ export const column = style({
   flexDirection: 'column',
   gap: theme.space[2],
   minWidth: 0,
+  paddingInline: theme.space[5],
+  selectors: {
+    '&:first-child': { paddingInlineStart: 0 },
+    '& + &': { borderInlineStart: `1px solid ${theme.color.line.default}` },
+  },
+  '@media': {
+    [NARROW]: {
+      paddingInline: 0,
+      selectors: { '& + &': { borderInlineStart: 'none' } },
+    },
+  },
+});
+
+/** The last track, whichever steps are open, with its rule. */
+export const aside = style({
+  gridColumn: '4',
+  gridRow: '1',
+  minWidth: 0,
+  paddingInlineStart: theme.space[5],
+  borderInlineStart: `1px solid ${theme.color.line.default}`,
+  '@media': {
+    [NARROW]: {
+      gridColumn: 'auto',
+      gridRow: 'auto',
+      paddingInlineStart: 0,
+      borderInlineStart: 'none',
+    },
+  },
 });
 
 export const title = style({

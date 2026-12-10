@@ -11,7 +11,7 @@ export type DialogProps = {
   readonly children: ReactNode;
   /** The buttons at its foot: the one that finishes it last. */
   readonly actions?: ReactNode;
-  readonly size?: 'md' | 'lg';
+  readonly size?: 'md' | 'lg' | 'xl';
 };
 
 /**

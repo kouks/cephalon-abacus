@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
@@ -8,6 +8,9 @@ export const searchList = style({
   gap: theme.space[2],
   minHeight: 0,
 });
+
+// Its search as wide as the list under it, past a field's usual cap.
+globalStyle(`${searchList} > *`, { maxWidth: 'none' });
 
 /** The list scrolls inside its border, so a long faction doesn't push the dialog's footer away. */
 export const list = style({

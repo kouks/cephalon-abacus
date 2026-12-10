@@ -42,10 +42,11 @@ const modal = style({
   '@media': { [REDUCED_MOTION]: { animation: 'none' } },
 });
 
-/** A form fits the medium; the target dialog, a table and its filters, the large. */
+/** A form fits the medium; a table and its filters, the large; the target dialog's columns, the widest. */
 export const modals = styleVariants({
   md: [modal, { width: '560px' }],
   lg: [modal, { width: '1080px', height: '760px' }],
+  xl: [modal, { width: '1440px', height: '820px' }],
 });
 
 export const dialog = style({

@@ -13,11 +13,14 @@ export type ScenarioOptionProps = {
   readonly disabledReason?: string;
 };
 
-/** One kind of target, a card in a radio group: Clem, one enemy, a battle group or a custom enemy. */
+/**
+ * One kind of target, a row of a radio group that reads as one control: Clem, one enemy, a battle
+ * group or a custom enemy.
+ */
 export const ScenarioOption = (props: ScenarioOptionProps) => {
   const { radio, text } = useScenarioOption(props);
   return (
-    <RadioField {...radio}>
+    <RadioField {...radio} className={styles.field}>
       <RadioButton className={styles.option}>
         <span className={styles.name}>{props.name}</span>
         <span className={styles.text}>{text}</span>
