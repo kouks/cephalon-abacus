@@ -118,3 +118,25 @@ it('changes the weapon, dropping the mods that don’t fit it', async () => {
   expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
   expect(await screen.findByRole('heading', { name: 'Braton' })).toBeTruthy();
 });
+
+it('keeps the last results, marked out of date, while the engine works on a change', async () => {
+  const engine: Engine = {
+    ...engineNow,
+    evaluate: vi.fn<Engine['evaluate']>((scenario) =>
+      vi.mocked(engine.evaluate).mock.calls.length > 1
+        ? new Promise(() => undefined)
+        : engineNow.evaluate(scenario),
+    ),
+    simulate: () => new Promise(() => undefined),
+  };
+  render(<BuildScreen engine={engine} />);
+  const burst = await screen.findByText('Burst DPS');
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
+  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
+  expect(burst.isConnected).toBe(true);
+  expect(screen.queryByText('Working out the damage')).toBeNull();
+  expect(burst.closest('[aria-busy="true"]')).not.toBeNull();
+  expect(
+    screen.getByRole('heading', { name: 'Felarx' }).closest('[aria-busy="true"]'),
+  ).not.toBeNull();
+});

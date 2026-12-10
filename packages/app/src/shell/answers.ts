@@ -6,11 +6,8 @@ import { defined } from '@/ui/props';
 import type { Builds } from './builds';
 import { type Gains, gainsOf } from './modSlots';
 
-/** A reply with the scenario it answers, so one for an older scenario isn't shown as this one's. */
+/** A reply with the scenario it answers, so one for an older scenario is known as such. */
 export type Answer<T> = { readonly scenario: Scenario; readonly reply: T };
-
-const replyTo = <T>(answer: Answer<T> | undefined, scenario: Scenario): T | undefined =>
-  answer?.scenario === scenario ? answer.reply : undefined;
 
 type Answers = {
   readonly evaluated: Answer<Reply> | undefined;
@@ -21,23 +18,35 @@ type Answers = {
 
 const NO_GAINS: Gains = new Map();
 
-/** What each of the build's modules adds to its burst DPS, once both answers are in. */
-const gainsIn = (scenario: Scenario, reply?: Reply, gains?: GainsReply): Gains => {
-  if (reply?.status !== 'evaluated' || gains?.status !== 'gained') return NO_GAINS;
-  const ids = scenario.build.modules.map(({ moduleId }) => moduleId);
-  return gainsOf(ids, reply.result.burstDps, gains.bursts);
+/** What each of the build's modules adds to its burst DPS, as the scenario it answers had them. */
+const gainsIn = (gained?: Answer<GainsReply>): Gains => {
+  if (gained?.reply.status !== 'gained') return NO_GAINS;
+  const { burst, bursts } = gained.reply;
+  return gainsOf(
+    gained.scenario.build.modules.map(({ moduleId }) => moduleId),
+    burst,
+    bursts,
+  );
 };
 
-/** The answers to this scenario alone, none to an older one. */
+const isOlder = (answer: Answer<unknown> | undefined, scenario: Scenario) =>
+  answer !== undefined && answer.scenario !== scenario;
+
+/**
+ * The latest answers, each with whether it is to an older scenario: the screen keeps showing them,
+ * marked out of date, until those to this one come. Runs done count from 0 while an older fight's
+ * are all there is.
+ */
 export const answersTo = (scenario: Scenario, answers: Answers) => {
   const { evaluated, fought, progress, gained } = answers;
-  const fight = replyTo(fought, scenario);
-  const reply = replyTo(evaluated, scenario);
   return {
-    gains: gainsIn(scenario, reply, replyTo(gained, scenario)),
-    reply,
-    fight: fight?.status === 'simulated' ? fight.result : undefined,
-    done: replyTo(progress, scenario),
+    reply: evaluated?.reply,
+    answered: evaluated?.scenario,
+    isStale: isOlder(evaluated, scenario),
+    fight: fought?.reply.status === 'simulated' ? fought.reply.result : undefined,
+    isFightStale: isOlder(fought, scenario),
+    done: isOlder(progress, scenario) ? 0 : progress?.reply,
+    gains: gainsIn(gained),
   };
 };
 

@@ -39,6 +39,7 @@ const without = (scenario: Scenario, index: number): Scenario => ({
 export const gainsOf = (scenario: unknown, library: Library): GainsReply =>
   answer(scenario, (checked) => ({
     status: 'gained',
+    burst: evaluate(checked, library).burstDps,
     bursts: checked.build.modules.map(
       (_module, index) => evaluate(without(checked, index), library).burstDps,
     ),

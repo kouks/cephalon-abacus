@@ -63,6 +63,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     weapon,
     weapons: [...library.weapons.values()],
     attacks,
+    isStale: props.isStale === true,
     attackId: build.build.attackId ?? attacks?.[0]?.attackId ?? '',
     slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
     exilus: slotStateOf('exilus', options),

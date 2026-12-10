@@ -50,11 +50,11 @@ describe('the engine in a Web Worker', () => {
     expect(library.enemies.get('lancer')?.name).toBe('Lancer');
   });
 
-  it('gives the burst DPS without each module, as the build without it evaluates', async () => {
+  it('gives the burst DPS, and without each module, as the build without it evaluates', async () => {
     const full = await evaluated(braton);
     const bare = await evaluated({ ...braton, build: { ...braton.build, modules: [] } });
     const reply = await engine.gains(braton);
-    expect(reply).toEqual({ status: 'gained', bursts: [bare.burstDps] });
+    expect(reply).toEqual({ status: 'gained', burst: full.burstDps, bursts: [bare.burstDps] });
     expect(bare.burstDps).toBeLessThan(full.burstDps);
     expect(await engine.gains({})).toMatchObject({ status: 'invalid' });
   });

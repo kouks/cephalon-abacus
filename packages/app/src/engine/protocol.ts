@@ -25,9 +25,10 @@ export type Reply = { readonly status: 'evaluated'; readonly result: Result } | 
 export type FightReply =
   { readonly status: 'simulated'; readonly result: SimulationResult } | Problem;
 
-/** Burst DPS of the build without each of its modules, in the order the build lists them. */
+/** The build's burst DPS, and without each of its modules, in the order the build lists them. */
 export type GainsReply =
-  { readonly status: 'gained'; readonly bursts: readonly number[] } | Problem;
+  | { readonly status: 'gained'; readonly burst: number; readonly bursts: readonly number[] }
+  | Problem;
 
 export type Request =
   | { readonly kind: 'catalog'; readonly id: number }

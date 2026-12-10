@@ -28,6 +28,7 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       scenario={screen.scenario}
       onChange={screen.handleChange}
       onRerun={screen.run.handleRerun}
+      isStale={screen.run.isStale}
       onChangeTarget={screen.handleChangeTarget}
       onShowWarnings={screen.notices.handleShowWarnings}
       onShowLeftOut={screen.notices.handleShowLeftOut}
@@ -37,6 +38,7 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       library={library}
       build={screen.shown}
       gains={screen.run.gains}
+      isStale={screen.run.isStale}
       onChange={screen.handleBuild}
       {...defined({ attacks: screen.attacks })}
     />

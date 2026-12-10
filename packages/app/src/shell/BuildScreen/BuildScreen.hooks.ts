@@ -115,7 +115,11 @@ export const useBuildScreen = ({ engine }: BuildScreenProps) => {
       setState({ ...state, shared: withRun(shared, next) });
     },
     shown,
-    attacks: run.reply?.status === 'evaluated' ? run.reply.result.byAttack : undefined,
+    // An older answer's firing modes stand in only while it was for the same weapon.
+    attacks:
+      run.reply?.status === 'evaluated' && run.answered?.build.weaponId === build.weaponId
+        ? run.reply.result.byAttack
+        : undefined,
     handleBuild: (next: Build) => {
       setState(withShown(state, next));
     },
