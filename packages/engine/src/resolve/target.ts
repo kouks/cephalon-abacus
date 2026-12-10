@@ -63,10 +63,16 @@ const partOf = ({
   ...(health?.selfDestruct === undefined ? {} : { selfDestruct: health.selfDestruct }),
 });
 
-export const findTarget = (id: string, { enemies, factions }: Library): Target => {
+/** A target by its id, of its own faction or the one it counts as (the scenario's `enemy.faction`). */
+export const findTarget = (
+  id: string,
+  { enemies, factions }: Library,
+  countsAs?: string,
+): Target => {
   const enemy = enemies.get(id);
   if (enemy === undefined) return must(BUILT_IN.get(id), `No enemy "${id}"`);
-  const faction = must(factions.get(enemy.faction), 'The loader checks factions');
+  const factionId = countsAs ?? enemy.faction;
+  const faction = must(factions.get(factionId), `No faction "${factionId}"`);
   const parts = new Map(enemy.bodyParts.map((part) => [part.id, partOf(part)]));
   return { id, name: enemy.name, faction, parts };
 };

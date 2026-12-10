@@ -85,6 +85,7 @@ describe('factions.json', () => {
         "anarchs (-): impact 1.5, electricity 1.5, radiation 0.5",
         "stalker (-): ",
         "thrax-spectral (-): impact 0, puncture 0, slash 0, heat 0, cold 0, electricity 0, toxin 0, blast 0, corrosive 0, gas 0, magnetic 0, radiation 0, viral 0, void 10, tau 0, true 0, cinematic 0, finisher 0, shield-drain 0, energy-drain 0",
+        "neutral (-): ",
       ]
     `);
   });

@@ -62,7 +62,7 @@ describe('the engine in a Web Worker', () => {
   it('lists the real library’s enemies, each of which a Braton hurts on the body but some', async () => {
     const { targets } = await engine.catalog();
     expect(targets.map(({ id }) => id)).toContain('techrot-obsolyte');
-    expect(targets).toHaveLength(478);
+    expect(targets).toHaveLength(479);
     for (const { id } of targets) {
       const { perShot, enemy } = await evaluated({ ...braton, enemy: { ...braton.enemy, id } });
       expect(perShot > 0, id).toBe(!id.endsWith('-spectral') && !BODY_IMMUNE.has(id));

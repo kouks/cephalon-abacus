@@ -88,6 +88,8 @@ const targetSchema = object({
   level: z.int().min(1).max(9999),
   /** More health and shields. It leaves the level alone. */
   steelPath: z.boolean(),
+  /** The faction it counts as, for faction mods and weaknesses: Clem's (ABA-186). Absent: its own. */
+  faction: slugSchema.exactOptional(),
   modifiers: list(moduleInstanceSchema),
   /** The layer the hits meet. Absent: the first the enemy has left, as on a fresh one (BIBLE §10). */
   layer: layerSchema.exactOptional(),
@@ -117,7 +119,6 @@ const targetSchema = object({
 });
 
 const TOLERANCE = 1e-9;
-
 const aimSchema = object({
   head: nonNegative,
   body: nonNegative,

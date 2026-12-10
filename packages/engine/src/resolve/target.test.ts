@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { enemy, libraryFile, referenceFiles } from '@abacus/data/testing/fixtures';
+import { must } from '@abacus/data/assert';
 import { loadLibrary } from '@abacus/data/load/loadLibrary';
 
 import { aimAt, findTarget } from './target';
@@ -46,6 +47,14 @@ describe('a target', () => {
   it('can be an enemy of the library, with its faction', () => {
     const { name, faction } = findTarget('test-enemy', library);
     expect([name, faction?.factionModGroup]).toEqual(['test-enemy', 'grineer']);
+  });
+
+  it('can count as another faction, which has to exist', () => {
+    const corpus = { ...must(library.factions.get('grineer'), 'Grineer'), id: 'corpus' };
+    const factions = new Map([...library.factions, ['corpus', corpus]]);
+    const { faction } = findTarget('test-enemy', { ...library, factions }, 'corpus');
+    expect(faction).toBe(corpus);
+    expect(() => findTarget('test-enemy', library, 'corpus')).toThrow('No faction "corpus"');
   });
 
   it('has the parts of its preset, and no others', () => {
