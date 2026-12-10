@@ -1,9 +1,8 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import type { Library } from '@abacus/data/load/library';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
+import { type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
 
@@ -19,17 +18,19 @@ export type Builds = {
   readonly shared: Omit<Scenario, 'build'>;
 };
 
-const FELARX: Build = {
-  id: '1',
-  name: 'Felarx',
+/** A bare build of a weapon. */
+const bareOn = ({ id, name }: Pick<Weapon, 'id' | 'name'>): Omit<Build, 'id'> => ({
+  name,
   build: {
-    weaponId: 'felarx',
+    weaponId: id,
     modules: [],
     conditionals: { all: 'on', overrides: [] },
     elementOrder: [],
   },
   slots: {},
-};
+});
+
+const FELARX: Build = { ...bareOn({ id: 'felarx', name: 'Felarx' }), id: '1' };
 
 /** What the screen starts with: a bare Felarx against the neutral dummy, in Monte Carlo. */
 export const DEFAULT_BUILDS: Builds = {
@@ -59,8 +60,8 @@ const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   };
 };
 
-/** A new build, the default one, on screen. */
-export const addBuild = (state: Builds): Builds => withBuild(state, FELARX);
+/** A new, bare build of the weapon, on screen. */
+export const addBuild = (state: Builds, weapon: Weapon): Builds => withBuild(state, bareOn(weapon));
 
 /** A copy of a build, after the others, on screen. */
 export const copyBuild = (state: Builds, id: string): Builds => {
@@ -68,9 +69,12 @@ export const copyBuild = (state: Builds, id: string): Builds => {
   return build === undefined ? state : withBuild(state, build);
 };
 
-export const renameBuild = (state: Builds, id: string, name: string): Builds => ({
+/** A build with a label after its weapon's name; an empty one leaves the weapon's name alone. */
+export const labelBuild = (state: Builds, id: string, label: string): Builds => ({
   ...state,
-  builds: state.builds.map((build) => (build.id === id ? { ...build, name } : build)),
+  builds: state.builds.map((build) =>
+    build.id === id ? { ...build, label: label.trim() } : build,
+  ),
 });
 
 /** Without a build, the first on screen if it was. The last one stays. */
@@ -88,19 +92,6 @@ export const withSlots = (build: Build, slots: Layout): Build => ({
   build: { ...build.build, modules: modulesOf(slots) },
 });
 
-/**
- * The build on another weapon, with the mods that fit it. What belongs to the old one goes: its
- * firing mode, evolutions, stance and combat settings.
- */
-export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
-  const { conditionals, elementOrder } = build.build;
-  const moved = {
-    ...build,
-    build: { weaponId: weapon.id, modules: [], conditionals, elementOrder },
-  };
-  return withSlots(moved, fittingOn(build.slots, weapon, library));
-};
-
 /** The state with the build on screen changed. */
 export const withShown = (state: Builds, next: Build): Builds => ({
   ...state,
@@ -108,20 +99,26 @@ export const withShown = (state: Builds, next: Build): Builds => ({
 });
 
 /** The build tabs' props: the builds, the one on screen, and each action on them. */
-export const tabsOf = (state: Builds, setState: (next: Builds) => void) => ({
+export const tabsOf = (
+  state: Builds,
+  setState: (next: Builds) => void,
+  weapons: readonly Weapon[],
+) => ({
   builds: state.builds,
   selected: state.selected,
   onSelect: (selected: string) => {
     setState({ ...state, selected });
   },
-  onAdd: () => {
-    setState(addBuild(state));
+  weapons,
+  onAdd: (weaponId: string) => {
+    const weapon = weapons.find(({ id }) => id === weaponId);
+    if (weapon !== undefined) setState(addBuild(state, weapon));
   },
   onCopy: (id: string) => {
     setState(copyBuild(state, id));
   },
-  onRename: (id: string, name: string) => {
-    setState(renameBuild(state, id, name));
+  onRename: (id: string, label: string) => {
+    setState(labelBuild(state, id, label));
   },
   onRemove: (id: string) => {
     setState(removeBuild(state, id));

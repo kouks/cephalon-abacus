@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
+import { library } from '@/testing/library';
+
 import type { BuildTab } from '../buildTabs';
 import { BuildTabs } from './BuildTabs';
 
@@ -11,6 +13,7 @@ const meta = {
   args: {
     builds: [{ id: 'a', name: 'Felarx' }],
     selected: 'a',
+    weapons: [...library.weapons.values()],
     onSelect: fn(),
     onAdd: fn(),
     onCopy: fn(),
@@ -21,24 +24,26 @@ const meta = {
     const Stateful = () => {
       const [builds, setBuilds] = useState<readonly BuildTab[]>(args.builds);
       const [selected, setSelected] = useState(args.selected);
-      const add = (name: string) => {
+      const add = (build: BuildTab) => {
         const id = String(Date.now());
-        setBuilds([...builds, { id, name }]);
+        setBuilds([...builds, { ...build, id }]);
         setSelected(id);
       };
       return (
         <BuildTabs
           builds={builds}
           selected={selected}
+          weapons={args.weapons}
           onSelect={setSelected}
-          onAdd={() => {
-            add('New build');
+          onAdd={(weaponId) => {
+            add({ id: '', name: library.weapons.get(weaponId)?.name ?? weaponId });
           }}
           onCopy={(id) => {
-            add(`${builds.find((build) => build.id === id)?.name ?? ''} (copy)`);
+            const build = builds.find((each) => each.id === id);
+            if (build !== undefined) add(build);
           }}
-          onRename={(id, name) => {
-            setBuilds(builds.map((build) => (build.id === id ? { id, name } : build)));
+          onRename={(id, label) => {
+            setBuilds(builds.map((build) => (build.id === id ? { ...build, label } : build)));
           }}
           onRemove={(id) => {
             setBuilds(builds.filter((build) => build.id !== id));
@@ -58,12 +63,12 @@ type Story = StoryObj<typeof meta>;
 /** One build: it can't be removed, and there is nothing to compare. */
 export const OneBuild: Story = {};
 
-/** Three builds and Compare, open on the comparison. */
+/** Three builds and Compare, open on the comparison: the second is labelled. */
 export const Comparing: Story = {
   args: {
     builds: [
       { id: 'a', name: 'Felarx' },
-      { id: 'b', name: 'Felarx, Heat' },
+      { id: 'b', name: 'Felarx', label: 'Heat' },
       { id: 'c', name: 'Laetum' },
     ],
     selected: 'compare',

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { library, moduleOf, weaponOf } from '@/testing/library';
+import { moduleOf } from '@/testing/library';
 
-import { emptied, fittingOn, freeSlotFor, type Layout, modulesOf, moved, put } from './layout';
+import { emptied, freeSlotFor, type Layout, modulesOf, moved, put } from './layout';
 
 const serration = { moduleId: 'serration', rank: 10 };
 const ravage = { moduleId: 'primed-ravage', rank: 10 };
@@ -29,10 +29,5 @@ describe('the mod layout', () => {
     expect(freeSlotFor(full, moduleOf('vigilante-supplies'))).toBe('exilus');
     expect(freeSlotFor({}, moduleOf('primary-merciless'))).toBe('arcane');
     expect(freeSlotFor({ arcane: merciless }, moduleOf('primary-merciless'))).toBeUndefined();
-  });
-
-  it('keeps only what fits another weapon', () => {
-    const layout: Layout = { 0: serration, 1: { moduleId: 'hornet-strike', rank: 10 } };
-    expect(fittingOn(layout, weaponOf('braton'), library)).toEqual({ 0: serration });
   });
 });

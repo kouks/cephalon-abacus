@@ -56,13 +56,16 @@ it('runs the build again when the strategy or seed changes, or Run again is pres
   expect(sent('simulate').at(-1)?.mode).toBe('expected');
 });
 
-it('adds a build, which shares the target and run settings, and offers Compare', async () => {
+it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
   const { sent } = renderScreen();
   await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
   await userEvent.click(screen.getByRole('button', { name: 'Build' }));
-  expect(screen.getByRole('button', { name: 'B · Felarx' }).getAttribute('aria-current')).toBe(
+  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
+  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  expect(screen.getByRole('button', { name: 'B · Braton' }).getAttribute('aria-current')).toBe(
     'page',
   );
+  expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
   expect(sent('evaluate').at(-1)?.mode).toBe('expected');
   await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
   expect(screen.getByText('Builds side by side come with the comparison.')).toBeTruthy();
@@ -105,19 +108,6 @@ it('equips mods by hand into the build its JSON would be, number for number', as
     // The slot's button lies over its card, which shows the gain.
     expect(slot.parentElement?.textContent).toMatch(/Burst DPS\+\d/);
   });
-});
-
-it('changes the weapon, dropping the mods that don’t fit it', async () => {
-  const { sent } = renderScreen();
-  await screen.findByText('Burst DPS');
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
-  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
-  const weapon = screen.getByRole('combobox', { name: 'Weapon' });
-  await userEvent.clear(weapon);
-  await userEvent.type(weapon, 'braton');
-  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
-  expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
-  expect(await screen.findByRole('heading', { name: 'Braton' })).toBeTruthy();
 });
 
 it('keeps the last results, marked out of date, while the engine works on a change', async () => {
