@@ -1,4 +1,4 @@
-import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
@@ -8,13 +8,13 @@ const rule = createVar();
 const gainInk = createVar();
 const accent = createVar();
 
-/** A slot or a list sets these to fill its column, each card of a row as tall as the tallest. */
+/** A slot or a list sets these to fill its column, each card of a row as tall as the tallest (`CardFrame.css.ts`). */
 export const cardWidth = createVar();
 export const cardHeight = createVar();
 
 const card = style({
-  width: fallbackVar(cardWidth, '152px'),
-  height: fallbackVar(cardHeight, 'auto'),
+  width: '100%',
+  height: '100%',
   // The game's proportions at any width; a long description makes it taller still.
   aspectRatio: '152 / 200',
   boxSizing: 'border-box',

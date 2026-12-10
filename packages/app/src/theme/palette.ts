@@ -39,7 +39,12 @@ export const dark = {
     success: '#7BD3A0',
   },
   /** What sits under popovers and dialogs. */
-  overlay: { shadow: 'rgb(0 0 0 / 0.4)', scrim: 'rgb(0 0 0 / 0.6)' },
+  overlay: {
+    shadow: 'rgb(0 0 0 / 0.4)',
+    scrim: 'rgb(0 0 0 / 0.6)',
+    /** The light a mod card catches where it leans toward the pointer. */
+    glare: 'rgb(255 255 255 / 0.22)',
+  },
   /** Crit tiers, white to the deepest red the game shows, as hits and bars are coloured. */
   crit: {
     white: '#8A929C',

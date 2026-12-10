@@ -3,11 +3,19 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing, REDUCED_MOTION } from '@/ui/Control.css';
 
+import { collapsedHeight } from '../CardFrame.css';
 import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
 
 export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
+/** Stays in view as the page scrolls the cards, over them. No scroll box, which would clip an opened card. */
 export const head = style({
+  position: 'sticky',
+  top: 0,
+  // Over collapsed cards (0), under an opened one (2).
+  zIndex: 1,
+  paddingBlock: theme.space[2],
+  background: theme.color.surface.panel,
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
@@ -29,15 +37,12 @@ export const search = style({
 
 export const list = style({
   display: 'grid',
-  // Two a row on a phone, a little under 152px each where that is all there is.
-  gridTemplateColumns: `repeat(auto-fill, minmax(min(152px, calc((100% - ${theme.space[4]}) / 2)), 1fr))`,
+  // Two a row on a phone, narrower than 200px each where that is all there is.
+  gridTemplateColumns: `repeat(auto-fill, minmax(min(200px, calc((100% - ${theme.space[4]}) / 2)), 1fr))`,
   gap: theme.space[4],
   margin: 0,
   // Room for the badges over the cards' corners.
   padding: theme.space[3],
-  // About three rows of cards, then it scrolls, the search and rank staying in view.
-  maxHeight: '40rem',
-  overflowY: 'auto',
 });
 
 export const item = style([
@@ -46,7 +51,8 @@ export const item = style([
     position: 'relative',
     borderRadius: theme.radius.card,
     cursor: 'pointer',
-    vars: { [cardWidth]: '100%', [cardHeight]: '100%' },
+    // Collapsed, with no gain to show: wider than tall.
+    vars: { [cardWidth]: '100%', [cardHeight]: '100%', [collapsedHeight]: '6.25rem' },
     selectors: { '&[data-dragging]': { opacity: 0.5 } },
   },
 ]);
@@ -78,6 +84,8 @@ export const drag = style([
 /** Why it clashes, over the card's foot: on hover and focus, and always for screen readers. */
 export const clash = style({
   position: 'absolute',
+  // Over an opened card.
+  zIndex: 3,
   insetInline: 0,
   bottom: 0,
   padding: theme.space[2],

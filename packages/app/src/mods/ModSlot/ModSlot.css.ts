@@ -3,6 +3,7 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
+import { COLLAPSED_HEIGHT } from '../CardFrame.css';
 import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
 
 /** Lit while a mod is dragged over it. Its card fills it, as tall as the row. */
@@ -49,6 +50,8 @@ export const empty = style({
   width: '100%',
   height: '100%',
   aspectRatio: '152 / 200',
+  // As tall as a collapsed card, where cards collapse.
+  '@media': { '(hover: hover)': { aspectRatio: 'auto', minHeight: COLLAPSED_HEIGHT } },
   boxSizing: 'border-box',
   display: 'flex',
   flexDirection: 'column',
@@ -80,4 +83,6 @@ export const badge = style({
   background: theme.color.feedback.danger,
   color: theme.color.text.inverse,
   pointerEvents: 'none',
+  // Over an opened card.
+  zIndex: 3,
 });

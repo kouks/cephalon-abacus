@@ -61,3 +61,14 @@ export const LongText: Story = {
     </div>
   ),
 };
+
+/** Collapsed as the game lists mods, whole on hover or focus, leaning toward the mouse. */
+export const Collapsible: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 200px)', gap: 12, padding: 64 }}>
+      <ModCard mod={moduleOf('galvanized-savvy')} gain="+12.4%" isCollapsible />
+      <ModCard mod={moduleOf('serration')} gain="+165%" isCollapsible />
+      <ModCard mod={moduleOf('point-strike')} isCollapsible />
+    </div>
+  ),
+};

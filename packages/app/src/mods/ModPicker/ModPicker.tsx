@@ -43,7 +43,7 @@ const Item = ({ mod, clash, rank, onEquip }: ItemProps) => (
       onEquip(mod.id, rankFor(mod, rank));
     }}
   >
-    <ModCard mod={mod} rank={rankFor(mod, rank)} />
+    <ModCard mod={mod} rank={rankFor(mod, rank)} isCollapsible />
     {/* Keyboard and screen reader users drag by this: Tab from its card reaches it. */}
     <Button slot="drag" className={styles.drag}>
       <Icon name="grip" />

@@ -63,7 +63,7 @@ export const ModSlot = (props: ModSlotProps) => {
       {equipped === undefined ? (
         <Empty text={slot.emptyText} polarity={polarity} />
       ) : (
-        <ModCard {...equipped} {...slot.card} />
+        <ModCard {...equipped} {...slot.card} isCollapsible />
       )}
     </AriaButton>
   );
