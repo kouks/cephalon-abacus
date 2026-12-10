@@ -65,6 +65,8 @@ it('says so when nothing matches', async () => {
   picker('arcane');
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search arcanes' }), 'zzz');
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
+  // The search shows what was typed; the message doesn't quote it.
+  expect(screen.getByText(/^No arcanes for [\w ]+ match\.$/)).toBeTruthy();
 });
 
 it('puts a right-clicked mod in the first free slot, at its max rank', async () => {
