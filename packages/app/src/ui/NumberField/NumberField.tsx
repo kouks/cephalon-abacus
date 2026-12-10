@@ -17,12 +17,21 @@ export type NumberFieldProps = FieldProps & {
   readonly step?: number;
   /** A percentage is a fraction: 0.285 shows as 28.5%. */
   readonly unit?: Unit;
+  /** The label in the box, before the value ("Runs 200"), to sit on one line with buttons. */
+  readonly isLabelInside?: boolean;
 };
 
 /** A number in its unit: an enemy's level, a range in metres, a share in percent. */
 export const NumberField = (props: NumberFieldProps) => {
   const { label, value, defaultValue, onChange, minValue, maxValue, step, unit = 'count' } = props;
   const { format, suffix, spoken } = UNITS[unit];
+  const labelOf = (
+    <Label className={props.isLabelInside === true ? styles.inside : control.label}>
+      {label}
+      {spoken !== undefined && ' '}
+      {spoken !== undefined && <span className={control.hidden}>({spoken})</span>}
+    </Label>
+  );
   return (
     <AriaNumberField
       className={control.field}
@@ -30,12 +39,9 @@ export const NumberField = (props: NumberFieldProps) => {
       {...fieldStateOf(props)}
       {...defined({ value, defaultValue, onChange, minValue, maxValue, step })}
     >
-      <Label className={control.label}>
-        {label}
-        {spoken !== undefined && ' '}
-        {spoken !== undefined && <span className={control.hidden}>({spoken})</span>}
-      </Label>
+      {props.isLabelInside !== true && labelOf}
       <Group className={`${control.box} ${styles.box}`}>
+        {props.isLabelInside === true && labelOf}
         <Input className={`${control.input} ${styles.input}`} />
         {suffix !== undefined && (
           <span className={control.suffix} aria-hidden="true">

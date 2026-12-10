@@ -33,6 +33,7 @@ export const useRunControls = ({ scenario, onChange, done }: RunControlsProps) =
       : {
           runs: {
             label: 'Runs',
+            isLabelInside: true,
             value: runs,
             minValue: 1,
             maxValue: 10_000,
@@ -40,6 +41,7 @@ export const useRunControls = ({ scenario, onChange, done }: RunControlsProps) =
           },
           seed: {
             label: 'Seed',
+            isLabelInside: true,
             value: scenario.seed ?? SEED,
             minValue: 0,
             onChange: (value: number) => onChange(withScenario(scenario, { seed: value })),

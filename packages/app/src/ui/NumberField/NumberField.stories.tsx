@@ -40,3 +40,8 @@ export const FocusVisible: Story = {
 export const Invalid: Story = { args: { errorMessage: 'Levels go up to 9,999' } };
 
 export const Disabled: Story = { args: { disabledReason: 'Clem is always level 9,999' } };
+
+/** Its label in the box, to sit on one line with buttons of the same height. */
+export const LabelInside: Story = {
+  args: { label: 'Runs', defaultValue: 200, isLabelInside: true },
+};
