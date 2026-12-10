@@ -29,6 +29,7 @@ const picker = (kind: 'mod' | 'arcane' = 'mod') => {
 it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
   const onPick = picker();
   await userEvent.tab();
+  await userEvent.tab();
   await userEvent.keyboard('heavy caliber');
   await userEvent.tab();
   await userEvent.tab();
@@ -91,6 +92,7 @@ it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
   picker();
   await userEvent.tab();
   await userEvent.tab();
+  await userEvent.tab();
   await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
   expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
   expect(names().some((name) => name.includes('Critical Delay'))).toBe(false);
@@ -99,4 +101,18 @@ it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
   const drains = names().map((name) => Number(/Drain (\d+)/.exec(name)?.[1]));
   expect(drains).toEqual([...drains].sort((a, b) => b - a));
   expect(drains[0]).toBeGreaterThan(drains.at(-1) ?? 0);
+});
+
+it('folds away by its button, and opens again, by keyboard', async () => {
+  picker();
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide mods' }));
+  expect(document.activeElement?.getAttribute('aria-expanded')).toBe('true');
+  await userEvent.keyboard('{Enter}');
+  expect(screen.queryByRole('grid')).toBeNull();
+  const show = screen.getByRole('button', { name: 'Show mods' });
+  expect(show.getAttribute('aria-expanded')).toBe('false');
+  show.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(screen.getByRole('grid', { name: 'Mods for Soma Prime' })).toBeTruthy();
 });

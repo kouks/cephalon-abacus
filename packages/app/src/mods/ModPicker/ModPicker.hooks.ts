@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type Key, useDragAndDrop } from 'react-aria-components';
 
 import { MOD_TYPE, RANK_TYPE } from '../drag';
@@ -6,6 +6,7 @@ import type { Module, Polarity } from '@abacus/data/schema/module';
 import { polaritySchema } from '@abacus/data/schema/module';
 
 import { maxRankOf, pickableOf, type PickOrder } from '../pickable';
+import { wheeledLeft } from '../wheel';
 import type { SlotKind } from '../problems';
 import type { ModPickerProps } from './ModPicker';
 
@@ -39,6 +40,30 @@ const itemsOf = (byId: ReadonlyMap<string, Module>) => (keys: Set<Key>) =>
     return [{ [MOD_TYPE]: mod.id, [RANK_TYPE]: at, 'text/plain': mod.name }];
   });
 
+/**
+ * Whether the picker is open, and its list, which a vertical wheel scrolls sideways. A native
+ * listener, as React's wheel events are passive and can't keep the page from scrolling too.
+ */
+const useShown = () => {
+  const [isOpen, setOpen] = useState(true);
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (list === null) return undefined;
+    const handleWheel = (event: WheelEvent) => {
+      const left = wheeledLeft(list, event);
+      if (left === undefined) return;
+      event.preventDefault();
+      list.scrollLeft = left;
+    };
+    list.addEventListener('wheel', handleWheel, { passive: false });
+    return () => {
+      list.removeEventListener('wheel', handleWheel);
+    };
+  }, [isOpen]);
+  return { isOpen, listRef, handleToggle: () => setOpen(!isOpen) };
+};
+
 /** The search, polarity and order, the modules they leave, and a pick by action or by drag, each at its max rank. */
 export const useModPicker = (props: ModPickerProps) => {
   const { weapon, kind, onPick } = props;
@@ -54,6 +79,9 @@ export const useModPicker = (props: ModPickerProps) => {
   const { dragAndDropHooks } = useDragAndDrop({ getItems: itemsOf(byId) });
   const noun = NOUNS[kind];
   return {
+    ...useShown(),
+    toggleLabel: `Hide ${noun}`,
+    showLabel: `Show ${noun}`,
     search,
     pickable,
     dragAndDropHooks,

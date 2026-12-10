@@ -15,6 +15,7 @@ const tipOf = ({ disabledReason, label }: ButtonProps) => {
  */
 export const useButton = (props: ButtonProps) => {
   const { variant, size, icon, label, onPress, disabledReason, type, autoFocus, isCurrent } = props;
+  const { isExpanded } = props;
   const [isTipOpen, setTipOpen] = useState(false);
   const isDisabled = disabledReason !== undefined;
   const handlePress = () => {
@@ -29,7 +30,7 @@ export const useButton = (props: ButtonProps) => {
       type: isDisabled ? 'button' : (type ?? 'button'),
       ...(isDisabled && { 'aria-disabled': true }),
       ...(isCurrent === true && { 'aria-current': 'page' as const }),
-      ...defined({ 'aria-label': label, autoFocus }),
+      ...defined({ 'aria-label': label, 'aria-expanded': isExpanded, autoFocus }),
     } as const,
     icon,
     tip: tipOf(props),

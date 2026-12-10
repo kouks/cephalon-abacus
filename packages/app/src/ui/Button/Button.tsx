@@ -19,6 +19,8 @@ export type ButtonProps = Content & {
   readonly autoFocus?: boolean;
   /** It shows what is open now: the build tab on screen. */
   readonly isCurrent?: boolean;
+  /** It shows or hides something, which is shown now: a section's collapse button. */
+  readonly isExpanded?: boolean;
   /** Disables the button, and says why: a control is never disabled without a reason. */
   readonly disabledReason?: string;
 };
