@@ -6,7 +6,7 @@ import { must } from '@abacus/data/assert';
 
 import { emptied, freeSlotFor, inSlot, type Layout, moved, put, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
-import { elementPartsOf } from '@/mods/pickable';
+import { elementPartsOf, type ModFilter } from '@/mods/pickable';
 
 import { withSlots } from '../builds';
 import { formaOf, slotStateOf } from '../modSlots';
@@ -16,10 +16,11 @@ const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
 
 /**
  * The slot the picker fills: the one last pressed, or the first empty mod slot. Pressing one opens
- * the picker, and pressing the arcane opens its dialog.
+ * the picker, showing the mods of its kind, and pressing the arcane opens its dialog.
  */
 const useTarget = (props: WeaponSectionProps) => {
   const [pressed, setPressed] = useState<SlotId>();
+  const [filter, setFilter] = useState<ModFilter | undefined>('damage');
   const [isPickerOpen, setPickerOpen] = useState(true);
   const [isArcaneOpen, setArcaneOpen] = useState(false);
   const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
@@ -29,10 +30,12 @@ const useTarget = (props: WeaponSectionProps) => {
       return;
     }
     setPressed(slot);
+    setFilter(slot === 'exilus' ? 'exilus' : 'damage');
     setPickerOpen(true);
   };
   const target = pressed ?? empty ?? 0;
-  return { target, handlePress, isPickerOpen, setPickerOpen, isArcaneOpen, setArcaneOpen };
+  const picker = { isPickerOpen, setPickerOpen, filter, setFilter };
+  return { target, handlePress, ...picker, isArcaneOpen, setArcaneOpen };
 };
 
 /** Where a picked mod goes: the slot pressed, unless that is the exilus and it isn't an exilus mod. */
@@ -89,7 +92,8 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     library.weapons.get(build.build.weaponId),
     'The build’s weapon is in the library',
   );
-  const { target, handlePress, isPickerOpen, setPickerOpen, ...arcane } = useTarget(props);
+  const { target, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, ...arcane } =
+    useTarget(props);
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
@@ -111,6 +115,8 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     handlePress,
     isPickerOpen,
     handlePickerOpen: setPickerOpen,
+    filter,
+    handleFilter: setFilter,
     isArcaneOpen: arcane.isArcaneOpen,
     handleArcaneOpen: arcane.setArcaneOpen,
     handleAttack: (attackId: string) => {

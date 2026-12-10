@@ -5,7 +5,7 @@ import { MOD_TYPE, RANK_TYPE } from '../drag';
 import type { Module, Polarity } from '@abacus/data/schema/module';
 import { polaritySchema } from '@abacus/data/schema/module';
 
-import { maxRankOf, pickableOf, type PickOrder } from '../pickable';
+import { maxRankOf, type ModFilter, pickableOf, type PickOrder } from '../pickable';
 import { polarityOption } from '../polarityOptions';
 import { wheeledLeft } from '../wheel';
 import type { ModPickerProps } from './ModPicker';
@@ -16,6 +16,11 @@ const ANY = 'any';
 const POLARITY_OPTIONS = [
   { id: ANY, label: 'Any polarity' },
   ...polaritySchema.options.filter((polarity) => polarity !== 'universal').map(polarityOption),
+];
+
+const FILTER_OPTIONS: readonly { id: ModFilter; label: string }[] = [
+  { id: 'damage', label: 'Damage' },
+  { id: 'exilus', label: 'Exilus' },
 ];
 
 const ORDER_OPTIONS = [
@@ -55,14 +60,29 @@ const useShown = ({ isOpen, onOpenChange }: ModPickerProps) => {
   return { isOpen, listRef, handleToggle: () => onOpenChange(!isOpen) };
 };
 
-/** The search, polarity and order, the modules they leave, and a pick by action or by drag, each at its max rank. */
+/** Damage or exilus mods, which pressing the chosen one again clears. */
+const filterOf = ({ filter, onFilterChange }: ModPickerProps) => ({
+  filter,
+  filterOptions: FILTER_OPTIONS,
+  handleFilter: (id: string) => {
+    onFilterChange(id === 'exilus' ? 'exilus' : 'damage');
+  },
+  handleFilterClear: () => {
+    onFilterChange(undefined);
+  },
+});
+
+/**
+ * The search, polarity, filter and order, the modules they leave, and a pick by action or by drag,
+ * each at its max rank. The filter is its section's, as a slot's press sets it.
+ */
 export const useModPicker = (props: ModPickerProps) => {
-  const { weapon, onPick } = props;
+  const { weapon, filter, onPick } = props;
   const [search, setSearch] = useState('');
   const [polarity, setPolarity] = useState<Polarity>();
   const [order, setOrder] = useState<PickOrder>('drain');
-  // Exilus mods with the rest, so one search finds both: the arcane has a dialog of its own.
-  const pickable = pickableOf({ ...props, kind: 'mod', search, polarity, order });
+  // Exilus mods with the rest, so a cleared filter finds both: the arcane has a dialog of its own.
+  const pickable = pickableOf({ ...props, kind: 'mod', search, polarity, filter, order });
   const byId = new Map(pickable.map(({ mod }) => [mod.id, mod]));
   const handleAction = (key: Key) => {
     const mod = byId.get(String(key));
@@ -81,6 +101,7 @@ export const useModPicker = (props: ModPickerProps) => {
     emptyText: `No mods for ${weapon.name} match.`,
     polarity: polarity ?? ANY,
     polarityOptions: POLARITY_OPTIONS,
+    ...filterOf(props),
     order,
     orderOptions: ORDER_OPTIONS,
     handleSearch: setSearch,

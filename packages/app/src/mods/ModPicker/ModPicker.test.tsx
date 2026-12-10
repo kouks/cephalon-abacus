@@ -5,22 +5,34 @@ import { expect, it, vi } from 'vitest';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
-import { elementPartsOf } from '../pickable';
+import { elementPartsOf, type ModFilter } from '../pickable';
 import { ModPicker, type ModPickerProps } from './ModPicker';
 
 const modules = [...library.modules.values()];
 
-/** Open until its button folds it, as its section keeps it. */
-const Folding = (props: Omit<ModPickerProps, 'isOpen' | 'onOpenChange'>) => {
+type Kept = 'isOpen' | 'onOpenChange' | 'filter' | 'onFilterChange';
+
+/** Open until its button folds it, its filter cleared to start, as its section keeps them. */
+const Folding = (props: Omit<ModPickerProps, Kept> & { readonly filter?: ModFilter }) => {
   const [isOpen, setOpen] = useState(true);
-  return <ModPicker {...props} isOpen={isOpen} onOpenChange={setOpen} />;
+  const [filter, setFilter] = useState(props.filter);
+  return (
+    <ModPicker
+      {...props}
+      isOpen={isOpen}
+      onOpenChange={setOpen}
+      filter={filter}
+      onFilterChange={setFilter}
+    />
+  );
 };
 
-const picker = () => {
+const picker = (filter?: ModFilter) => {
   const onPick = vi.fn();
   const onEquip = vi.fn();
   render(
     <Folding
+      {...(filter && { filter })}
       weapon={weaponOf('soma-prime')}
       modules={modules}
       parts={elementPartsOf(library.damageTypes)}
@@ -37,6 +49,7 @@ it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
   await userEvent.tab();
   await userEvent.tab();
   await userEvent.keyboard('heavy caliber');
+  await userEvent.tab();
   await userEvent.tab();
   await userEvent.tab();
   await userEvent.tab();
@@ -77,6 +90,22 @@ it('lists exilus mods with the rest, and no arcanes, which have a dialog of thei
   await userEvent.type(search, 'merciless');
   expect(screen.queryByRole('row', { name: /Merciless/ })).toBeNull();
   expect(screen.getByText('Nothing fits')).toBeTruthy();
+});
+
+it('shows damage or exilus mods alone, and both once the chosen one is pressed again, by keyboard', async () => {
+  picker('damage');
+  const damage = screen.getByRole('radio', { name: 'Damage' });
+  expect(damage.getAttribute('aria-checked')).toBe('true');
+  expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
+  expect(names().some((name) => name.includes('Ammo Drum'))).toBe(false);
+  damage.focus();
+  await userEvent.keyboard('{ArrowRight}{Enter}');
+  expect(names().some((name) => name.includes('Ammo Drum'))).toBe(true);
+  expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(false);
+  await userEvent.keyboard('{Enter}');
+  expect(screen.getByRole('radio', { name: 'Exilus' }).getAttribute('aria-checked')).toBe('false');
+  expect(names().some((name) => name.includes('Ammo Drum'))).toBe(true);
+  expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
 });
 
 it('puts a right-clicked mod in the first free slot, at its max rank', async () => {
@@ -128,6 +157,7 @@ it('opens sorted by drain, and keeps one polarity and sorts by name, by keyboard
   await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
   expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
   expect(names().some((name) => name.includes('Critical Delay'))).toBe(false);
+  await userEvent.tab();
   await userEvent.tab();
   await userEvent.keyboard('{ArrowLeft}{Enter}');
   const shown = names();

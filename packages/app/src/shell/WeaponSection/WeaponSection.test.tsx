@@ -30,9 +30,25 @@ it('opens the folded picker when a slot is pressed, the exilus too, and lists mo
   expect(screen.getByRole('searchbox', { name: 'Search mods' })).toBeTruthy();
 });
 
+it('shows each slot’s kind of mods as it is pressed', async () => {
+  section();
+  const kind = (name: string) => screen.getByRole('radio', { name }).getAttribute('aria-checked');
+  expect(kind('Damage')).toBe('true');
+  await userEvent.click(screen.getByRole('button', { name: 'Add exilus mod, Exilus, empty' }));
+  expect(kind('Exilus')).toBe('true');
+  expect(screen.queryByRole('row', { name: /^Point Blank/ })).toBeNull();
+  expect(screen.getByRole('row', { name: /^Shell Compression/ })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Add mod, Slot 3, empty' }));
+  expect(kind('Damage')).toBe('true');
+  expect(screen.getByRole('row', { name: /^Point Blank/ })).toBeTruthy();
+  expect(screen.queryByRole('row', { name: /^Shell Compression/ })).toBeNull();
+});
+
 it('puts a mod picked with the exilus pressed in the exilus, or else in the first free slot', async () => {
   const onChange = section();
   await userEvent.click(screen.getByRole('button', { name: 'Add exilus mod, Exilus, empty' }));
+  // Pressing Exilus again clears the filter, so both kinds show.
+  await userEvent.click(screen.getByRole('radio', { name: 'Exilus' }));
   const search = screen.getByRole('searchbox', { name: 'Search mods' });
   await userEvent.type(search, 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
