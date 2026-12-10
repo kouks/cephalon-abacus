@@ -93,3 +93,17 @@ it('offers battle groups and custom enemies, and says why not yet', () => {
     expect(screen.getByRole('radio', { name })).toHaveProperty('disabled', true);
   }
 });
+
+it('takes Clem’s armor off by its switch and puts it back, at the game’s cap while on', async () => {
+  const { handleChange } = renderDialog();
+  expect(screen.getByText(/^2,700 at any level, the game's cap/)).toBeTruthy();
+  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
+  expect(screen.queryByText(/^2,700/)).toBeNull();
+  expect(screen.getAllByText('None', { selector: 'dd' })).toHaveLength(2);
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  const armorless = used(handleChange).enemy;
+  expect(armorless).toMatchObject({ id: 'clem-armorless', level: 9999, steelPath: true });
+  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  expect(used(handleChange).enemy.id).toBe('clem');
+});

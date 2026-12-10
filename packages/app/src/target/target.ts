@@ -6,6 +6,11 @@ import type { Option } from '@/ui/options';
 /** The library's own target that rarely dies (ABA-186): a kind of target of its own. */
 export const CLEM = 'clem';
 
+/** Clem without armor, which its column's switch moves to (ABA-248). */
+export const CLEM_ARMORLESS = 'clem-armorless';
+
+export const isClem = (id: string) => id === CLEM || id === CLEM_ARMORLESS;
+
 /** What a target can be: the dialog's first column. */
 export const TARGET_KINDS = [
   { id: 'clem', name: 'Clem', description: 'One dummy that rarely dies. Pure DPS.' },
@@ -30,7 +35,7 @@ export type TargetKind = (typeof TARGET_KINDS)[number]['id'];
 export const factionOptions = ({ factions, enemies }: Library): readonly Option[] => {
   const counts = new Map<string, number>();
   for (const { id, faction } of enemies.values()) {
-    if (id !== CLEM) counts.set(faction, (counts.get(faction) ?? 0) + 1);
+    if (!isClem(id)) counts.set(faction, (counts.get(faction) ?? 0) + 1);
   }
   return [...factions.values()].flatMap(({ id, name }) => {
     const count = counts.get(id);

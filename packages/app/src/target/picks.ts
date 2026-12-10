@@ -5,14 +5,14 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { defined } from '@/ui/props';
 
-import { CLEM, type TargetPicks } from './target';
+import { CLEM, isClem, type TargetPicks } from './target';
 
 /** Clem's level when picked, where it rarely dies (ABA-186). */
 const CLEM_LEVEL = 9999;
 
 /** What the dialog's columns show picked for the scenario's enemy: nothing for the neutral dummy. */
 export const picksOf = ({ id }: Scenario['enemy'], { enemies }: Library): TargetPicks => {
-  if (id === CLEM) return { kind: 'clem' };
+  if (isClem(id)) return { kind: 'clem' };
   const enemy = enemies.get(id);
   return enemy === undefined ? {} : { kind: 'enemy', faction: enemy.faction, enemy: id };
 };
@@ -25,8 +25,14 @@ export const pickedOf = ({ kind, enemy }: TargetPicks) => {
 
 /** Clem's 9999; coming from Clem, the enemy's own base level; else the level the scenario had. */
 const levelOf = (id: string, { enemy }: Scenario, { enemies }: Library) => {
-  if (id === CLEM) return CLEM_LEVEL;
-  return enemy.id === CLEM ? (enemies.get(id)?.baseLevel ?? enemy.level) : enemy.level;
+  if (isClem(id)) return CLEM_LEVEL;
+  return isClem(enemy.id) ? (enemies.get(id)?.baseLevel ?? enemy.level) : enemy.level;
+};
+
+/** As the level: Clem comes on Steel Path, and an enemy coming from Clem off it (ABA-248). */
+const steelPathOf = (id: string, { enemy }: Scenario) => {
+  if (isClem(id) === isClem(enemy.id)) return enemy.steelPath;
+  return isClem(id);
 };
 
 /** Whether an enemy can carry a mission modifier, by the flags the modifier asks for (ABA-246). */
@@ -36,12 +42,12 @@ export const carries = (enemy: Enemy | undefined, { enemies }: Module) => {
 };
 
 /**
- * The scenario against another enemy. Its Steel Path, statuses and the modifiers it can carry stay;
- * what was the old one's goes: its layers and parts as they were, its adaptations and DoTs, the
- * faction it counted as, and the part the head's share hit.
+ * The scenario against another enemy. Its statuses and the modifiers it can carry stay, and its
+ * Steel Path but to or from Clem; what was the old one's goes: its layers and parts as they were,
+ * its adaptations and DoTs, the faction it counted as, and the part the head's share hit.
  */
 export const withEnemy = (scenario: Scenario, id: string, library: Library): Scenario => {
-  const { steelPath, statuses } = scenario.enemy;
+  const { statuses } = scenario.enemy;
   const modifiers = scenario.enemy.modifiers.filter(({ moduleId }) => {
     const modifier = library.modules.get(moduleId);
     return modifier === undefined || carries(library.enemies.get(id), modifier);
@@ -52,7 +58,7 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
     enemy: {
       id,
       level: levelOf(id, scenario, library),
-      steelPath,
+      steelPath: steelPathOf(id, scenario),
       modifiers,
       ...defined({ statuses }),
     },
