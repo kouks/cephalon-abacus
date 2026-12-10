@@ -82,3 +82,16 @@ it('has no Incarnon card for a weapon without a form', () => {
   renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'soma-prime', modules: [] } });
   expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
 });
+
+it('folds to a line that names what isn’t at its default, and opens again, by keyboard', async () => {
+  renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
+  expect(screen.getByRole('region', { name: 'Fight conditions' })).toBeTruthy();
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide conditions' }));
+  await userEvent.keyboard('{Enter}');
+  expect(screen.queryByRole('region', { name: 'Conditionals' })).toBeNull();
+  expect(screen.getByText('Roar')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Show conditions' })).toBe(document.activeElement);
+  await userEvent.keyboard('{Enter}');
+  expect(screen.getByRole('region', { name: 'Conditionals' })).toBeTruthy();
+});

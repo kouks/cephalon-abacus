@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { fn } from 'storybook/test';
+import { fn, userEvent } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
@@ -73,3 +73,17 @@ export const Melee: Story = {
 
 /** A bare gun without a form: nothing to list, and no Incarnon card. */
 export const Bare: Story = { args: { build: buildOf('soma-prime', []) } };
+
+/** Folded by its button: Roar and two more, and nothing else off its default. */
+export const Folded: Story = {
+  args: {
+    build: withBuffs(felarx, [
+      ...(felarx.buffs ?? []),
+      { moduleId: 'eclipse' },
+      { moduleId: 'xatas-whisper' },
+    ]),
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Hide conditions' }));
+  },
+};
