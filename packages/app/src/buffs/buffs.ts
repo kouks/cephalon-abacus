@@ -13,10 +13,12 @@ export const isWarframeArcane = (module: Module) =>
   module.effects.length > 0 &&
   module.effects.every(({ filter }) => filter?.attackTags !== undefined);
 
-/** The sections of the buff picker, in order, and what goes in each. */
+/**
+ * The sections of the buff picker, in order, and what goes in each. A Warframe arcane goes in the
+ * Warframe's own slots.
+ */
 const SECTIONS: readonly (readonly [string, (module: Module) => boolean])[] = [
   ['Abilities and blessings', (module) => module.kind === 'buff'],
-  ['Warframe arcanes', isWarframeArcane],
   ['Debuffs', (module) => module.kind === 'enemyDebuff'],
 ];
 

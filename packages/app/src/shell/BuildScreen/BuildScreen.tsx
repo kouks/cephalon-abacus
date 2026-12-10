@@ -9,6 +9,7 @@ import { defined } from '@/ui/props';
 import { Toasts } from '@/ui/Toasts/Toasts';
 
 import { BuildTabs } from '../BuildTabs/BuildTabs';
+import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
 import { TopBar } from '../TopBar/TopBar';
@@ -25,7 +26,10 @@ export type BuildScreenProps = {
 
 type Screen = ReturnType<typeof useBuildScreen>;
 
-/** The target and run, the results, the weapon and its mods, and the Warframe, once the library is in. */
+/**
+ * The target and run, the results, the weapon and its mods, the Warframe, and the fight's
+ * conditions, once the library is in.
+ */
 const Sections = ({ screen, library }: { readonly screen: Screen; readonly library: Library }) => (
   <>
     <RunSection
@@ -54,6 +58,14 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
         onChange={screen.handleBuild}
       />
     </WeaponSection>
+    <ConditionsSection
+      library={library}
+      build={screen.shown}
+      scenario={screen.scenario}
+      onChange={screen.handleBuild}
+      onScenarioChange={screen.handleCombat}
+      {...defined({ attacks: screen.attacks })}
+    />
   </>
 );
 

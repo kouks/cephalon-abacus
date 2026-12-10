@@ -49,7 +49,5 @@ export const NoStrength: Story = { args: { module: moduleOf('damage-blessing') }
 /** Toxic Lash adds an extra hit of Toxin. */
 export const ExtraHit: Story = { args: { module: moduleOf('toxic-lash') } };
 
-export const WarframeArcane: Story = { args: { module: moduleOf('arcane-avenger') } };
-
 /** Sonar, a debuff on the enemy. */
 export const Debuff: Story = { args: { module: moduleOf('sonar'), playerStrength: 1 } };

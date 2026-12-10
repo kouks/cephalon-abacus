@@ -7,17 +7,17 @@ import { buffOptions, givesOf, isWarframeArcane, scalesWithStrength } from './bu
 const modules = [...library.modules.values()];
 
 describe('buffOptions', () => {
-  it('lists abilities, Warframe arcanes and debuffs, in sections', () => {
+  it('lists abilities and debuffs, in sections', () => {
     const options = buffOptions(modules, []);
     const sectionOf = (id: string) => options.find((option) => option.id === id)?.section;
     expect(sectionOf('roar')).toBe('Abilities and blessings');
     expect(sectionOf('damage-blessing')).toBe('Abilities and blessings');
-    expect(sectionOf('arcane-avenger')).toBe('Warframe arcanes');
     expect(sectionOf('sonar')).toBe('Debuffs');
   });
 
-  it('leaves out weapon arcanes, mods, missions and what is added', () => {
+  it('leaves out arcanes, mods, missions and what is added', () => {
     const ids = buffOptions(modules, ['roar']).map(({ id }) => id);
+    expect(ids).not.toContain('arcane-avenger');
     expect(ids).not.toContain('primary-merciless');
     expect(ids).not.toContain('serration');
     expect(ids).not.toContain('bold-venture');
