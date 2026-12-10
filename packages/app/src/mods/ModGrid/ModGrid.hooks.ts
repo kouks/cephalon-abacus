@@ -11,6 +11,7 @@ const handlersOf = (id: SlotId, props: ModGridProps) => ({
     else if (slotIdOf(from) !== id) props.onMove(slotIdOf(from), id);
   },
   onRemove: () => props.onRemove(id),
+  onRankChange: (rank: number) => props.onRank(id, rank),
   ...(typeof id === 'number' && {
     onNudge: (by: number) => {
       if (props.slots[id + by] !== undefined) props.onMove(id, id + by);

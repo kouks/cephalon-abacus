@@ -1,9 +1,11 @@
 import type { Module } from '@abacus/data/schema/module';
+import type { ReactNode } from 'react';
 
 import * as control from '@/ui/Control.css';
 
 import type { Fit } from '../drain';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
+import { RankStep } from '../RankStep/RankStep';
 import * as frame from '../CardFrame.css';
 import * as styles from './ModCard.css';
 import { useModCard } from './ModCard.hooks';
@@ -25,6 +27,10 @@ export type ModCardProps = {
    * over its neighbours. A phone, which can't hover, shows it whole.
    */
   readonly isCollapsible?: boolean;
+  /** Its rank down or up by its − and +: a slot's card has them. */
+  readonly onRankChange?: (rank: number) => void;
+  /** What pressing the card does: a slot's button, stretched over it under the − and +. */
+  readonly press?: ReactNode;
 };
 
 type Card = ReturnType<typeof useModCard>;
@@ -73,6 +79,24 @@ const Gain = ({ gain }: { readonly gain: string }) => (
  * A mod as the game shows it: its material, name, drain and polarity in the corner, its text,
  * its set's pieces, what it adds, and its rank as pips. All spans, so it can sit in a button.
  */
+/** Its set and what it does: folded away while it is collapsed. */
+const Description = (card: Card) => (
+  <span className={frame.more}>
+    <span className={frame.moreInner}>
+      <span className={styles.body}>
+        {card.setLabel !== undefined && (
+          <Marks marks={card.setDots} label={card.setLabel} size="dot" />
+        )}
+        {card.lines.map((line, index) => (
+          <span key={index} className={card.isLong ? styles.longLine : styles.line}>
+            {line}
+          </span>
+        ))}
+      </span>
+    </span>
+  </span>
+);
+
 export const ModCard = (props: ModCardProps) => {
   const card = useModCard(props);
   return (
@@ -87,22 +111,18 @@ export const ModCard = (props: ModCardProps) => {
           {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
         </span>
         <span className={styles.spacer} />
-        <span className={frame.more}>
-          <span className={frame.moreInner}>
-            <span className={styles.body}>
-              {card.setLabel !== undefined && (
-                <Marks marks={card.setDots} label={card.setLabel} size="dot" />
-              )}
-              {card.lines.map((line, index) => (
-                <span key={index} className={card.isLong ? styles.longLine : styles.line}>
-                  {line}
-                </span>
-              ))}
-            </span>
-          </span>
-        </span>
+        <Description {...card} />
         {props.gain !== undefined && <Gain gain={props.gain} />}
         <Marks marks={card.pips} label={card.rankLabel} size="pip" />
+        {props.press}
+        {props.onRankChange !== undefined && (
+          <RankStep
+            name={props.mod.name}
+            rank={card.rank}
+            max={card.most}
+            onChange={props.onRankChange}
+          />
+        )}
       </span>
     </span>
   );

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
-import { mostRankOf, pickableOf, rankFor } from './pickable';
+import { maxRankOf, pickableOf } from './pickable';
 
 const modules = [...library.modules.values()];
 const soma = weaponOf('soma-prime');
@@ -41,8 +41,7 @@ it('leaves out what is on already, and says what that excludes', () => {
   ]);
 });
 
-it("picks the rank chosen, or the mod's max where that is lower", () => {
-  expect(rankFor(moduleOf('serration'), 7)).toBe(7);
-  expect(rankFor(moduleOf('primary-merciless'), 10)).toBe(5);
-  expect(mostRankOf(pick({ kind: 'arcane' }))).toBe(5);
+it('picks a mod at its max rank', () => {
+  expect(maxRankOf(moduleOf('serration'))).toBe(10);
+  expect(maxRankOf(moduleOf('primary-merciless'))).toBe(5);
 });

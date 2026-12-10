@@ -88,11 +88,26 @@ const firstFree = (build: Build, kind: SlotKind): SlotId | undefined =>
     ? kind
     : MOD_SLOTS.find((slot) => build[slot]?.equipped === undefined);
 
+/** Removing, moving and ranking a slot's mod, as the grid asks. */
+const changesTo = (build: Build, setBuild: (build: Build) => void) => ({
+  onRemove: (slot: SlotId) => {
+    setBuild({ ...build, [slot]: holding(build, slot) });
+  },
+  onMove: (from: SlotId, to: SlotId) => {
+    setBuild(swap(build, from, to));
+  },
+  onRank: (slot: SlotId, rank: number) => {
+    const equipped = build[slot]?.equipped;
+    if (equipped !== undefined) setBuild(equip(build, slot, { id: equipped.mod.id, rank }));
+  },
+});
+
 /**
  * Press a slot, then pick a mod for it by click or Enter, or right-click a mod to put it in the
  * first free slot; or drag a mod by its grip to a slot, by pointer, or by keyboard: Enter on the
  * grip, Tab to the slot, Enter. Drag a mod between slots to move or swap it (Alt and an arrow by
- * keyboard); right-click it, press Delete or drag it off to remove it.
+ * keyboard); its − and + (or those keys) change its rank; right-click it, press Delete or drag it
+ * off to remove it.
  */
 export const WithGrid: Story = {
   render: (args) => {
@@ -110,12 +125,7 @@ export const WithGrid: Story = {
             {...slotsOf(build)}
             onPress={setTarget}
             onDrop={put}
-            onRemove={(slot) => {
-              setBuild({ ...build, [slot]: holding(build, slot) });
-            }}
-            onMove={(from, to) => {
-              setBuild(swap(build, from, to));
-            }}
+            {...changesTo(build, setBuild)}
           />
           <ModPicker
             key={kind}

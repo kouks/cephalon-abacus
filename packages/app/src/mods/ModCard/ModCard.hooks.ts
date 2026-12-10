@@ -1,8 +1,6 @@
 import { setElementVars } from '@vanilla-extract/dynamic';
 import type { PointerEvent } from 'react';
 
-import { REDUCED_MOTION } from '@/ui/Control.css';
-
 import * as frame from '../CardFrame.css';
 import { FIT_NOTES, marksOf, materialOf, setMarksOf, shownDrain } from '../cards';
 import { tiltAt } from '../tilt';
@@ -18,9 +16,9 @@ const FLAT = {
   [frame.glow]: '0',
 };
 
-/** The card leans toward a mouse, not a finger or pen, and not where motion is reduced. */
+/** The card leans toward a mouse, not a finger or pen; where motion is reduced, CSS ignores it. */
 const handleLean = (event: PointerEvent<HTMLElement>) => {
-  if (event.pointerType !== 'mouse' || window.matchMedia(REDUCED_MOTION).matches) return;
+  if (event.pointerType !== 'mouse') return;
   const card = event.currentTarget;
   const lean = tiltAt(card.getBoundingClientRect(), event.clientX, event.clientY);
   setElementVars(card, {
@@ -49,6 +47,8 @@ export const useModCard = (props: ModCardProps) => {
     drainNote: FIT_NOTES[fit],
     lines: mod.description ?? [],
     isLong: (mod.description ?? []).join(' ').length > LONG,
+    rank: at,
+    most,
     pips: marksOf(most, at),
     rankLabel: `Rank ${String(at)} of ${String(most)}`,
     ...setMarksOf(set),

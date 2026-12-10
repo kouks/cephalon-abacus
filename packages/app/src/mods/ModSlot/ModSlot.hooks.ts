@@ -31,16 +31,26 @@ const nameOf = ({ label, kind, equipped }: ModSlotProps) =>
     ? `${EMPTY[kind]}, ${label}, empty`
     : `${label}: ${equipped.mod.name}, rank ${String(equipped.rank)}`;
 
-/** Its keys: Delete removes its mod, Alt and an arrow moves it. */
-const keysOf =
-  ({ equipped, onRemove, onNudge }: ModSlotProps) =>
-  (event: KeyboardEvent) => {
-    if (equipped === undefined) return;
-    const by = event.altKey ? NUDGES[event.key] : undefined;
-    if (by !== undefined && onNudge !== undefined) onNudge(by);
-    else if (event.key === 'Delete' || event.key === 'Backspace') onRemove();
-    else event.continuePropagation();
-  };
+const STEPS: Readonly<Record<string, number>> = { '+': 1, '=': 1, '-': -1 };
+
+/** + or − its mod's rank, within 0 and its max; false where the key isn't one. */
+const stepRank = ({ equipped, onRankChange }: ModSlotProps, key: string) => {
+  const step = STEPS[key];
+  if (equipped === undefined || step === undefined || onRankChange === undefined) return false;
+  const next = equipped.rank + step;
+  if (next >= 0 && next <= (equipped.mod.rank?.max ?? 0)) onRankChange(next);
+  return true;
+};
+
+/** Its keys: Delete removes its mod, Alt and an arrow moves it, + and − change its rank. */
+const keysOf = (props: ModSlotProps) => (event: KeyboardEvent) => {
+  const { equipped, onRemove, onNudge } = props;
+  if (equipped === undefined) return;
+  const by = event.altKey ? NUDGES[event.key] : undefined;
+  if (by !== undefined && onNudge !== undefined) onNudge(by);
+  else if (event.key === 'Delete' || event.key === 'Backspace') onRemove();
+  else if (!stepRank(props, event.key)) event.continuePropagation();
+};
 
 /** What a drag of its mod carries: the mod, its rank and this slot. */
 const dragItemsOf = ({ id, equipped }: ModSlotProps) =>
@@ -55,12 +65,17 @@ const dragItemsOf = ({ id, equipped }: ModSlotProps) =>
         },
       ];
 
+const classOf = ({ equipped, problem }: ModSlotProps) => {
+  if (equipped === undefined) return problem === undefined ? styles.button : styles.problemButton;
+  return problem === undefined ? styles.cover : styles.problemCover;
+};
+
 const buttonOf = (props: ModSlotProps, problemId: string) => ({
-  className: props.problem === undefined ? styles.button : styles.problemButton,
+  className: classOf(props),
   'aria-label': nameOf(props),
   ...(props.problem === undefined ? {} : { 'aria-describedby': problemId }),
   ...(props.equipped !== undefined && {
-    'aria-keyshortcuts': 'Delete Alt+ArrowLeft Alt+ArrowRight',
+    'aria-keyshortcuts': 'Delete Alt+ArrowLeft Alt+ArrowRight + -',
   }),
   onPress: props.onPress,
   onKeyDown: keysOf(props),
