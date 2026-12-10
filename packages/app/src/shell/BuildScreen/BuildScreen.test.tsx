@@ -12,6 +12,9 @@ import { library } from '@/testing/library';
 
 import { BuildScreen } from './BuildScreen';
 
+// The engine runs on the main thread here, several times a test: with coverage, CI takes over 5 s.
+vi.setConfig({ testTimeout: 20_000 });
+
 /**
  * The main-thread engine, with what it was sent. Its fights say every run is done and go
  * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
