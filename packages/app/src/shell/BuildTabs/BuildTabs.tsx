@@ -21,6 +21,8 @@ export type BuildTabsProps = {
   /** A new build, bare, of the weapon picked. */
   readonly onAdd: (weaponId: string) => void;
   readonly onCopy: (id: string) => void;
+  /** The build of this id, moved to the weapon picked: the mods that fit stay. */
+  readonly onChangeWeapon: (id: string, weaponId: string) => void;
   /** A label after the build's weapon; an empty one clears it. */
   readonly onRename: (id: string, label: string) => void;
   readonly onRemove: (id: string) => void;
@@ -28,22 +30,22 @@ export type BuildTabsProps = {
 
 type AddProps = ReturnType<typeof useBuildTabs>['add'] & Pick<BuildTabsProps, 'weapons'>;
 
-/** The button that adds a build, and the dialog that picks its weapon. */
-const Add = ({ open, dialog, weapons, handleWeapon }: AddProps) => (
+/** The button that adds a build, and the dialog that picks its weapon, or a build's new one. */
+const Add = ({ open, title, dialog, weapons, handleWeapon }: AddProps) => (
   <>
     <Button variant="ghost" icon="plus" onPress={open}>
       Build
     </Button>
-    <Dialog title="Add build" {...dialog}>
+    <Dialog title={title} {...dialog}>
       <WeaponPicker weapons={weapons} onChange={handleWeapon} />
     </Dialog>
   </>
 );
 
 /**
- * The builds, each named by its weapon and label, with its actions (rename, copy, remove), Compare
- * once there are two, and a button that adds one for the weapon picked. Removing asks first, as a
- * build can't come back.
+ * The builds, each named by its weapon and label, with its actions (rename, change weapon, copy,
+ * remove), Compare once there are two, and a button that adds one for the weapon picked. Removing
+ * asks first, as a build can't come back.
  */
 export const BuildTabs = (props: BuildTabsProps) => {
   const tabs = useBuildTabs(props);

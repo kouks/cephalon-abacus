@@ -110,6 +110,19 @@ it('equips mods by hand into the build its JSON would be, number for number', as
   });
 });
 
+it('changes the weapon from its tab, dropping the mods that don’t fit it', async () => {
+  const { sent } = renderScreen();
+  await screen.findByText('Burst DPS');
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
+  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Change weapon' }));
+  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
+  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
+  expect(screen.getByRole('button', { name: 'A · Braton' })).toBeTruthy();
+});
+
 it('keeps the last results, marked out of date, while the engine works on a change', async () => {
   const engine: Engine = {
     ...engineNow,

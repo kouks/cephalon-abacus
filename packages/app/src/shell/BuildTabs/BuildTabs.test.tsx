@@ -16,6 +16,7 @@ const renderTabs = (builds = BUILDS) => {
     onSelect: vi.fn(),
     onAdd: vi.fn(),
     onCopy: vi.fn(),
+    onChangeWeapon: vi.fn(),
     onRename: vi.fn(),
     onRemove: vi.fn(),
   };
@@ -84,4 +85,17 @@ it('keeps the last build, and adds one for the weapon picked, by keyboard', asyn
   await userEvent.keyboard('{ArrowDown}{Enter}');
   expect(onAdd).toHaveBeenCalledWith('laetum');
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it("changes a build's weapon from its menu, by keyboard", async () => {
+  const { onChangeWeapon } = renderTabs();
+  screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }).focus();
+  await userEvent.keyboard('{Enter}');
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Change weapon' }));
+  expect(screen.getByRole('dialog', { name: 'Change weapon' })).toBeTruthy();
+  await userEvent.tab();
+  await userEvent.tab();
+  await userEvent.keyboard('braton');
+  await userEvent.keyboard('{ArrowDown}{Enter}');
+  expect(onChangeWeapon).toHaveBeenCalledWith('b', 'braton');
 });

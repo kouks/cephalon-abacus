@@ -17,6 +17,7 @@ const meta = {
     onSelect: fn(),
     onAdd: fn(),
     onCopy: fn(),
+    onChangeWeapon: fn(),
     onRename: fn(),
     onRemove: fn(),
   },
@@ -41,6 +42,10 @@ const meta = {
           onCopy={(id) => {
             const build = builds.find((each) => each.id === id);
             if (build !== undefined) add(build);
+          }}
+          onChangeWeapon={(id, weaponId) => {
+            const name = library.weapons.get(weaponId)?.name ?? weaponId;
+            setBuilds(builds.map((build) => (build.id === id ? { ...build, name } : build)));
           }}
           onRename={(id, label) => {
             setBuilds(builds.map((build) => (build.id === id ? { ...build, label } : build)));

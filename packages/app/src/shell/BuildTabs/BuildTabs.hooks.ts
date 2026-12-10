@@ -5,17 +5,28 @@ import type { BuildTabsProps } from './BuildTabs';
 
 type Renaming = { readonly id: string; readonly name: string };
 
-/** The add dialog: a weapon picked adds its build, and closes it. */
-const useAdd = ({ onAdd }: BuildTabsProps) => {
-  const [isOpen, setOpen] = useState(false);
+/** For a new build, or the build of this id. */
+type Picking = { readonly id?: string };
+
+/** The weapon dialog: a weapon picked adds a build of it, or moves a build to it, and closes it. */
+const useWeapon = ({ onAdd, onChangeWeapon }: BuildTabsProps) => {
+  const [picking, setPicking] = useState<Picking>();
   return {
+    start: setPicking,
     open: () => {
-      setOpen(true);
+      setPicking({});
     },
-    dialog: { isOpen, onOpenChange: setOpen },
+    title: picking?.id === undefined ? 'Add build' : 'Change weapon',
+    dialog: {
+      isOpen: picking !== undefined,
+      onOpenChange: (isOpen: boolean) => {
+        if (!isOpen) setPicking(undefined);
+      },
+    },
     handleWeapon: (weaponId: string) => {
-      onAdd(weaponId);
-      setOpen(false);
+      if (picking?.id === undefined) onAdd(weaponId);
+      else onChangeWeapon(picking.id, weaponId);
+      setPicking(undefined);
     },
   };
 };
@@ -64,10 +75,10 @@ const useRemove = ({ onRemove }: BuildTabsProps) => {
   };
 };
 
-/** The tabs, each build's menu of actions, and the add, label and remove dialogs they open. */
+/** The tabs, each build's menu of actions, and the weapon, label and remove dialogs they open. */
 export const useBuildTabs = (props: BuildTabsProps) => {
   const { builds, selected, onSelect, onCopy } = props;
-  const add = useAdd(props);
+  const add = useWeapon(props);
   const rename = useRename(props);
   const remove = useRemove(props);
   const actionsOf = (build: BuildTab, label: string) => ({
@@ -79,6 +90,7 @@ export const useBuildTabs = (props: BuildTabsProps) => {
     items: actionItems(builds.length),
     onAction: (action: string) => {
       if (action === 'rename') rename.start({ id: build.id, name: build.label ?? '' });
+      if (action === 'weapon') add.start({ id: build.id });
       if (action === 'copy') onCopy(build.id);
       if (action === 'remove') remove.start({ id: build.id, label });
     },
@@ -93,7 +105,7 @@ export const useBuildTabs = (props: BuildTabsProps) => {
       }),
       ...(builds.length > 1 ? [{ ...compare, actions: undefined }] : []),
     ],
-    add,
+    add: { open: add.open, title: add.title, dialog: add.dialog, handleWeapon: add.handleWeapon },
     rename: { dialog: rename.dialog, field: rename.field, confirm: rename.confirm },
     remove: remove.dialog,
   };

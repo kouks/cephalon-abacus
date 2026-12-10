@@ -15,6 +15,7 @@ export const tabLabel = ({ name, label }: BuildTab, index: number) =>
 /** A build tab's actions: remove only where another build would be left. */
 export const actionItems = (count: number) => [
   { id: 'rename', label: 'Rename' },
+  { id: 'weapon', label: 'Change weapon' },
   { id: 'copy', label: 'Copy' },
   ...(count > 1 ? [{ id: 'remove', label: 'Remove' }] : []),
 ];

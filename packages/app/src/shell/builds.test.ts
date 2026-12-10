@@ -12,8 +12,9 @@ import {
   shownBuild,
   withShown,
   withSlots,
+  withWeapon,
 } from './builds';
-import { weaponOf } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
 const named = (state: typeof DEFAULT_BUILDS) =>
   state.builds.map(({ id, name, label }) => [id, name, label].filter(Boolean).join(' '));
@@ -69,5 +70,20 @@ describe('a build’s weapon and mods', () => {
     ]);
     const state = withShown(addBuild(DEFAULT_BUILDS, braton), modded);
     expect(state.builds.map(({ build }) => build.modules.length)).toEqual([3, 0]);
+  });
+
+  it('moves to another weapon, keeping the mods that fit and its label, and dropping its firing mode', () => {
+    const modded = withSlots(
+      { ...felarx, label: 'Viral', build: { ...felarx.build, attackId: 'incarnon' } },
+      { 0: { moduleId: 'point-blank', rank: 5 }, 1: { moduleId: 'primary-merciless', rank: 5 } },
+    );
+    const moved = withWeapon(modded, braton, library);
+    expect(moved).toMatchObject({ name: 'Braton', label: 'Viral' });
+    expect(moved.build).toEqual({
+      ...felarx.build,
+      weaponId: 'braton',
+      modules: [{ moduleId: 'primary-merciless', rank: 5 }],
+    });
+    expect(moved.slots).toEqual({ 1: { moduleId: 'primary-merciless', rank: 5 } });
   });
 });
