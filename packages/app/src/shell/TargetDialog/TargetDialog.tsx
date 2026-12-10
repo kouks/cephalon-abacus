@@ -2,7 +2,6 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { EnemyContext } from '@/target/enemyFields';
-import { EffortFields } from '@/target/EffortFields/EffortFields';
 import { EnemyFields } from '@/target/EnemyFields/EnemyFields';
 import { TargetColumns } from '@/target/TargetColumns/TargetColumns';
 import { Button } from '@/ui/Button/Button';
@@ -41,27 +40,19 @@ const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
   </div>
 );
 
-const Setup = ({ ids, setup }: { readonly ids: Target['ids']; readonly setup: EnemyContext }) => (
-  <div className={styles.setup}>
-    <section aria-labelledby={ids.enemy} className={styles.part}>
-      <h3 id={ids.enemy} className={styles.title}>
-        Enemy setup
-      </h3>
-      <EnemyFields {...setup} />
-    </section>
-    <section aria-labelledby={ids.effort} className={styles.part}>
-      <h3 id={ids.effort} className={styles.title}>
-        Effort
-      </h3>
-      <EffortFields {...setup} />
-    </section>
-  </div>
+const Setup = ({ id, setup }: { readonly id: string; readonly setup: EnemyContext }) => (
+  <section aria-labelledby={id} className={styles.part}>
+    <h3 id={id} className={styles.title}>
+      Enemy setup
+    </h3>
+    <EnemyFields {...setup} />
+  </section>
 );
 
 /**
  * What the build fights: Clem, one enemy by faction and name, a battle group or an enemy of the
- * player's own, then the enemy as the fight starts and where the shots go. Use this target sets
- * them all; Cancel leaves the scenario as it was.
+ * player's own, then the enemy as the fight starts. Use this target sets them; Cancel leaves the
+ * scenario as it was. Where the shots go is the fight conditions' (ABA-254).
  */
 export const TargetDialog = (props: TargetDialogProps) => {
   const target = useTargetDialog(props);
@@ -91,7 +82,7 @@ export const TargetDialog = (props: TargetDialogProps) => {
       <TargetColumns
         {...target.columns}
         more={clem === undefined ? [] : [clem]}
-        aside={target.setup && <Setup ids={target.ids} setup={target.setup} />}
+        aside={target.setup && <Setup id={target.setupId} setup={target.setup} />}
       />
     </Dialog>
   );

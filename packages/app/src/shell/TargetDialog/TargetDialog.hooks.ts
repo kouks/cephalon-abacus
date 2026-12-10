@@ -3,18 +3,18 @@ import { useId, useState } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { effortWords, targetWords } from '@/results/results';
+import { enemyStateWords, targetWords } from '@/results/results';
 import { armorField, clemRows, countsAsField } from '@/target/clem';
 import { pickedOf, picksOf, withPicked } from '@/target/picks';
 import type { TargetPicks } from '@/target/target';
 
 import type { TargetDialogProps } from './TargetDialog';
 
-/** "Lancer · level 165 · Head 60% · 10 m", or what is still to pick. */
+/** "Lancer · level 165 · Virus 4", or what is still to pick: where the shots go is the fight's. */
 const summaryOf = (draft: Scenario, library: Library, isPicked: boolean) => {
   if (!isPicked) return 'Pick a target';
   const statusName = (id: string) => library.statuses.get(id)?.name ?? id;
-  return [targetWords(draft, library), ...effortWords(draft, statusName)].join(' · ');
+  return [targetWords(draft, library), ...enemyStateWords(draft.enemy, statusName)].join(' · ');
 };
 
 /**
@@ -28,7 +28,7 @@ export const useTargetDialog = (props: TargetDialogProps) => {
   const isPicked = pickedOf(picks) !== undefined;
   const context = { scenario: draft, library, onChange: setDraft };
   return {
-    ids: { enemy: useId(), effort: useId() },
+    setupId: useId(),
     columns: {
       library,
       picks,

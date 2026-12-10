@@ -2,15 +2,13 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The enemy's setup and the effort, in the columns' last track. */
-export const setup = style({
+/** The enemy's setup, in the columns' last track. */
+export const part = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[5],
+  gap: theme.space[2],
   minWidth: 0,
 });
-
-export const part = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });
 
 /** As a column's title is. */
 export const title = style({

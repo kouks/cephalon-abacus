@@ -80,7 +80,7 @@ const useFolding = () => {
   };
 };
 
-/** The fight's settings, conditionals, buffs and Incarnon, each writing into the build or scenario. */
+/** The fight's settings, conditionals, buffs, effort and Incarnon, each writing into the build or scenario. */
 export const useConditionsSection = (props: ConditionsSectionProps) => {
   const { library, build: shown, scenario, attacks, onChange } = props;
   const { build } = shown;
@@ -107,6 +107,8 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
       },
     },
     ...buffsOf(props),
+    // Where the shots go is the target's, which every build shares, as the combat settings are.
+    effort: { scenario, library, onChange: props.onScenarioChange },
     incarnon: incarnonOf(weapon, build, write),
   };
 };
