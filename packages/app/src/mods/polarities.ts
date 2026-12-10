@@ -12,7 +12,7 @@ export const POLARITY_NAMES: Readonly<Record<Polarity, string>> = {
   universal: 'Universal',
 };
 
-/** What Forma can give a slot, in the game's order: universal comes only with a weapon. */
+/** What Forma can give a slot, in the game's order, then Omni Forma's Universal (Update 38.5). */
 export const FORMA_POLARITIES: readonly Polarity[] = [
   'madurai',
   'vazarin',
@@ -21,4 +21,5 @@ export const FORMA_POLARITIES: readonly Polarity[] = [
   'unairu',
   'penjaga',
   'umbra',
+  'universal',
 ];
