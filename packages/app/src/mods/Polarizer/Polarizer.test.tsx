@@ -30,3 +30,11 @@ it('takes a polarity away', async () => {
   await userEvent.click(screen.getByRole('radio', { name: 'Vazarin' }));
   expect(onChange).toHaveBeenCalledWith('vazarin');
 });
+
+it('gives a slot Omni Forma’s Universal polarity', async () => {
+  const onChange = vi.fn();
+  render(<Polarizer slotLabel="Slot 1" polarity={undefined} onChange={onChange} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Polarize Slot 1, now none' }));
+  await userEvent.click(screen.getByRole('radio', { name: 'Universal' }));
+  expect(onChange).toHaveBeenCalledWith('universal');
+});
