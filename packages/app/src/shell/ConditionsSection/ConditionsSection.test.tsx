@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 import { expect, it, vi } from 'vitest';
@@ -76,6 +76,14 @@ it("writes an Incarnon weapon's evolutions and form into the build", async () =>
   expect(last(handleChange).build.evolutions).toEqual(['felarx-devastating-attrition']);
   await userEvent.click(screen.getByRole('switch', { name: 'Use form in fight' }));
   expect(last(handleChange).build.incarnonForm).toBe(true);
+});
+
+it('writes where the shots go into the scenario, which every build shares', async () => {
+  const { handleScenario } = renderSection();
+  const effort = screen.getByRole('region', { name: 'Effort' });
+  await userEvent.clear(within(effort).getByRole('textbox', { name: /^Headshots/ }));
+  await userEvent.type(within(effort).getByRole('textbox', { name: /^Headshots/ }), '60{Enter}');
+  expect(last(handleScenario).aim).toMatchObject({ head: 0.6, body: 0.4 });
 });
 
 it('has no Incarnon card for a weapon without a form', () => {

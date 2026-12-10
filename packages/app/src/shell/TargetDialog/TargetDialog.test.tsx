@@ -74,14 +74,10 @@ it('picks one enemy by its faction and name, at its own level, and sets it up', 
   });
 });
 
-it('sets where the shots go', async () => {
-  const { handleChange } = renderDialog();
-  const effort = screen.getByRole('region', { name: 'Effort' });
-  const head = within(effort).getByRole('textbox', { name: /^Headshots/ });
-  await userEvent.clear(head);
-  await userEvent.type(head, '60{Enter}');
-  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
-  expect(used(handleChange).aim).toMatchObject({ head: 0.6, body: 0.4 });
+it('leaves where the shots go to the fight conditions', () => {
+  renderDialog();
+  expect(screen.queryByRole('region', { name: 'Effort' })).toBeNull();
+  expect(screen.getByRole('region', { name: 'Enemy setup' })).toBeTruthy();
 });
 
 it('leaves the scenario as it was on Cancel', async () => {

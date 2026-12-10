@@ -7,6 +7,7 @@ import { BuffPicker } from '@/buffs/BuffPicker/BuffPicker';
 import { CombatPanel } from '@/combat/CombatPanel/CombatPanel';
 import { ConditionalList } from '@/conditions/ConditionalList/ConditionalList';
 import { EvolutionPicker } from '@/incarnon/EvolutionPicker/EvolutionPicker';
+import { EffortFields } from '@/target/EffortFields/EffortFields';
 import { Button } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Panel } from '@/ui/Panel/Panel';
@@ -62,7 +63,8 @@ const BuffsPanel = ({ chips, picker }: Pick<Section, 'chips' | 'picker'>) => (
 );
 
 /**
- * What is true in the fight: its settings, the build's conditionals, buffs, and Incarnon form. A
+ * What is true in the fight: its settings, the build's conditionals, buffs, where the shots go, and
+ * Incarnon form. A
  * button folds it to a line that names what isn't at its default.
  */
 export const ConditionsSection = (props: ConditionsSectionProps) => {
@@ -87,6 +89,9 @@ export const ConditionsSection = (props: ConditionsSectionProps) => {
           <CombatPanel {...section.combat} />
           <ConditionalList {...section.conditionals} />
           <BuffsPanel {...section} />
+          <Panel title="Effort">
+            <EffortFields {...section.effort} />
+          </Panel>
           <EvolutionPicker {...section.incarnon} />
         </div>
       )}

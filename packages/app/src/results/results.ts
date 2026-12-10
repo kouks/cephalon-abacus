@@ -62,7 +62,16 @@ export const targetWords = ({ enemy }: Scenario, library: Library) =>
     ...(enemy.steelPath ? ['Steel Path'] : []),
   ].join(' · ');
 
-/** How the build fights its target, in words: "Head 60%", "20 m", "Virus 10", "Shields broken". */
+/** What is on the enemy as the fight starts, in words: "Virus 10", "Shields broken". */
+export const enemyStateWords = (
+  { statuses = {}, broken = [] }: Scenario['enemy'],
+  statusName: (id: string) => string,
+): readonly string[] => [
+  ...Object.entries(statuses).map(([id, stacks]) => `${statusName(id)} ${formatStat(stacks)}`),
+  ...broken.map((layer) => `${capitalised(layer)} broken`),
+];
+
+/** How the build fights its target, in words: "Head 60%", "20 m", then what is on the enemy. */
 export const effortWords = (
   { aim, distance, enemy }: Scenario,
   statusName: (id: string) => string,
@@ -70,10 +79,7 @@ export const effortWords = (
   ...(aim.head > 0 ? [`${capitalised(aim.weakPoint ?? 'head')} ${formatShare(aim.head)}`] : []),
   `${formatStat(distance)} m`,
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
-  ...Object.entries(enemy.statuses ?? {}).map(
-    ([id, stacks]) => `${statusName(id)} ${formatStat(stacks)}`,
-  ),
-  ...(enemy.broken ?? []).map((layer) => `${capitalised(layer)} broken`),
+  ...enemyStateWords(enemy, statusName),
 ];
 
 const STAT_NAMES = [
