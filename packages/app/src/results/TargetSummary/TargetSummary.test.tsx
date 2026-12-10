@@ -10,12 +10,13 @@ import { TargetSummary } from './TargetSummary';
 
 const renderSummary = (scenario: Scenario, isEvaluated = false) => {
   const handleTargetChange = vi.fn<(next: Scenario) => void>();
-  const { enemy } = resultsOf(scenario).result;
+  const { enemy, effectiveHealth } = resultsOf(scenario).result;
   render(
     <TargetSummary
       scenario={scenario}
       library={library}
       {...(isEvaluated && enemy !== undefined && { enemy })}
+      {...(isEvaluated && effectiveHealth !== undefined && { effectiveHealth })}
       onChange={vi.fn()}
       onTargetChange={handleTargetChange}
     />,
@@ -49,7 +50,7 @@ it('shows Steel Path checked, not in the words, and turns it off', async () => {
 
 it('shows the enemy’s health and armor at its level once evaluated, more on the Steel Path', () => {
   renderSummary(lancerFight, true);
-  const plain = screen.getByText(/^Health [\d,.]+ · Armor [\d,.]+$/).textContent;
+  const plain = screen.getByText(/^Health [\d,.]+ · Armor [\d,.]+ · EHP [\d,.]+$/).textContent;
   cleanup();
   renderSummary({ ...lancerFight, enemy: { ...lancerFight.enemy, steelPath: true } }, true);
   expect(screen.getByText(/^Health/).textContent).not.toBe(plain);

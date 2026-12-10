@@ -15,6 +15,8 @@ export type TargetSummaryProps = {
   readonly library: Library;
   /** The enemy at its level, from the engine. Absent: not evaluated yet, or no single enemy. */
   readonly enemy?: EnemyStats;
+  /** What kills it from full, through its armor and damage reduction, from the engine. */
+  readonly effectiveHealth?: number;
   readonly onChange: () => void;
   /** The scenario with Steel Path turned on or off. */
   readonly onTargetChange: (scenario: Scenario) => void;

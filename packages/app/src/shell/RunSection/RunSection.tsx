@@ -53,7 +53,7 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
     <TargetSummary
       scenario={props.scenario}
       library={props.library}
-      {...defined({ enemy: props.run.enemy })}
+      {...defined({ enemy: props.run.enemy, effectiveHealth: props.run.effectiveHealth })}
       onChange={props.run.handleChangeTarget}
       onTargetChange={props.onTargetChange}
     />

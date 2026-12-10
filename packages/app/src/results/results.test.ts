@@ -25,6 +25,9 @@ it('says the enemy’s stats at its level, as the engine gives them, but those i
     `Armor ${formatDamage(armor?.value ?? 0)}`,
   ]);
   expect(enemyStatWords(undefined)).toEqual([]);
+  expect(enemyStatWords(result.enemy, result.effectiveHealth).at(-1)).toBe(
+    `EHP ${formatDamage(result.effectiveHealth ?? 0)}`,
+  );
 });
 
 it('gives a time to kill only once fought, and the median and kills over many runs', () => {
