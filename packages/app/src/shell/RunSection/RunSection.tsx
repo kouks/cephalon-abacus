@@ -54,6 +54,7 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
       scenario={props.scenario}
       library={props.library}
       onChange={props.run.handleChangeTarget}
+      onTargetChange={props.onTargetChange}
     />
     {props.run.isTargetOpen && (
       <TargetDialog

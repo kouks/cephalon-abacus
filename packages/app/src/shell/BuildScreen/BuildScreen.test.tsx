@@ -38,11 +38,19 @@ it('shows the default build’s results against the default target, and how far 
   renderScreen();
   expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
   expect(await screen.findByText('Burst DPS')).toBeTruthy();
-  expect(screen.getByText('Clem without armor · level 9,999 · Steel Path')).toBeTruthy();
+  expect(screen.getByText('Clem without armor · level 9,999')).toBeTruthy();
+  expect(screen.getByRole('checkbox', { name: 'Steel Path', checked: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
   expect(screen.getByText('Update 44 · 44.1.4.1')).toBeTruthy();
   const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
   expect(progress.getAttribute('aria-valuenow')).toBe('200');
+});
+
+it('turns Steel Path off from the target line, and evaluates the target without it', async () => {
+  const { sent } = renderScreen();
+  await userEvent.click(await screen.findByRole('checkbox', { name: 'Steel Path', checked: true }));
+  expect(sent('evaluate').at(-1)?.enemy).toMatchObject({ id: 'clem-armorless', steelPath: false });
+  expect(screen.getByRole('checkbox', { name: 'Steel Path', checked: false })).toBeTruthy();
 });
 
 it('fights again once changes stop, and at once when Run again is pressed', async () => {
