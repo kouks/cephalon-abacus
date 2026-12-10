@@ -14,11 +14,16 @@ import type { WeaponSectionProps } from './WeaponSection';
 
 const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
 
-/** The slot the picker fills: the one last pressed, or the first empty mod slot. */
+/** The slot the picker fills: the one last pressed, or the first empty mod slot. Pressing one opens the picker. */
 const useTarget = (props: WeaponSectionProps) => {
   const [pressed, setPressed] = useState<SlotId>();
+  const [isPickerOpen, setPickerOpen] = useState(true);
   const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
-  return { target: pressed ?? empty ?? 0, setPressed };
+  const handlePress = (slot: SlotId) => {
+    setPressed(slot);
+    setPickerOpen(true);
+  };
+  return { target: pressed ?? empty ?? 0, handlePress, isPickerOpen, setPickerOpen };
 };
 
 const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: SlotId) => {
@@ -65,7 +70,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     library.weapons.get(build.build.weaponId),
     'The build’s weapon is in the library',
   );
-  const { target, setPressed } = useTarget(props);
+  const { target, handlePress, isPickerOpen, setPickerOpen } = useTarget(props);
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
@@ -85,7 +90,9 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     parts: elementPartsOf(library.damageTypes),
     equipped,
     kind: kindOf(target),
-    handlePress: setPressed,
+    handlePress,
+    isPickerOpen,
+    handlePickerOpen: setPickerOpen,
     handleAttack: (attackId: string) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },

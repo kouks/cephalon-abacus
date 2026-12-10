@@ -8,9 +8,19 @@ import { ModGrid } from '../ModGrid/ModGrid';
 import { elementPartsOf } from '../pickable';
 import type { SlotKind } from '../problems';
 import type { Equipped, SlotId, SlotState } from '../slots';
-import { ModPicker } from './ModPicker';
+import { ModPicker, type ModPickerProps } from './ModPicker';
 
 const modules = [...library.modules.values()];
+
+/** Folds and opens by its button, as its section lets it. */
+const Folding = (args: ModPickerProps) => {
+  const [isOpen, setOpen] = useState(args.isOpen);
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    args.onOpenChange(next);
+  };
+  return <ModPicker {...args} isOpen={isOpen} onOpenChange={handleOpenChange} />;
+};
 
 const meta = {
   title: 'Mods/ModPicker',
@@ -23,7 +33,10 @@ const meta = {
     equipped: [moduleOf('serration'), moduleOf('point-strike')],
     onPick: fn(),
     onEquip: fn(),
+    isOpen: true,
+    onOpenChange: fn(),
   },
+  render: (args) => <Folding {...args} />,
 } satisfies Meta<typeof ModPicker>;
 
 export default meta;
@@ -36,6 +49,9 @@ export const Mods: Story = {};
 export const Exilus: Story = { args: { kind: 'exilus' } };
 
 export const Arcanes: Story = { args: { kind: 'arcane' } };
+
+/** Folded away: a button opens it again, as pressing a slot does. */
+export const Folded: Story = { args: { isOpen: false } };
 
 export const NothingFits: Story = {
   play: async ({ canvas }) => {
@@ -116,6 +132,7 @@ export const WithGrid: Story = {
     const Stateful = () => {
       const [build, setBuild] = useState<Build>({ 0: { polarity: 'madurai' } });
       const [target, setTarget] = useState<SlotId>(0);
+      const [isOpen, setOpen] = useState(true);
       const put = (slot: SlotId | undefined, id: string, rank?: number) => {
         if (slot !== undefined) setBuild(equip(build, slot, { id, rank }));
       };
@@ -125,7 +142,10 @@ export const WithGrid: Story = {
           <ModGrid
             weapon={args.weapon}
             {...slotsOf(build)}
-            onPress={setTarget}
+            onPress={(slot) => {
+              setTarget(slot);
+              setOpen(true);
+            }}
             onDrop={put}
             {...changesTo(build, setBuild)}
           />
@@ -140,6 +160,8 @@ export const WithGrid: Story = {
             onEquip={(id, rank) => {
               put(firstFree(build, kind), id, rank);
             }}
+            isOpen={isOpen}
+            onOpenChange={setOpen}
           />
         </div>
       );
