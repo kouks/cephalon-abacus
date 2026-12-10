@@ -27,14 +27,16 @@ type Target = ReturnType<typeof useTargetDialog>;
 const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
   <div className={styles.clem}>
     <dl className={styles.stats}>
-      {rows.map(([term, value]) => (
-        <div key={term} className={styles.stat}>
+      {rows.map(({ id, term, value }) => (
+        <div key={id} className={styles.stat}>
           <dt className={styles.term}>{term}</dt>
-          <dd className={styles.value}>{value}</dd>
+          <dd className={styles.value}>
+            {value}
+            {id === 'armor' && <Switch {...armor} />}
+          </dd>
         </div>
       ))}
     </dl>
-    <Switch {...armor} />
     <Select {...countsAs} />
   </div>
 );

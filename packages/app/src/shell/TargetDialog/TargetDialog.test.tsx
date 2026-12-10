@@ -40,11 +40,16 @@ const option = (name: RegExp) => screen.getByRole('option', { name });
 it('opens on Clem, its stats, and counts it as a faction', async () => {
   const { handleChange, handleOpenChange } = renderDialog();
   expect(screen.getByRole('radio', { name: /^Clem/ })).toHaveProperty('checked', true);
-  expect(screen.getByText('1,000,000 at level 1, growing with it')).toBeTruthy();
+  expect(screen.getByText('1,000,000')).toBeTruthy();
+  expect(screen.getByText('3x damage, and 2x crit damage on a crit')).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: /Counts as faction/ }));
   await userEvent.click(option(/^Grineer$/));
   await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
-  expect(used(handleChange).enemy).toMatchObject({ id: 'clem', level: 9999, faction: 'grineer' });
+  expect(used(handleChange).enemy).toMatchObject({
+    id: 'clem-armorless',
+    level: 9999,
+    faction: 'grineer',
+  });
   expect(handleOpenChange).toHaveBeenCalledWith(false);
 });
 
@@ -94,16 +99,22 @@ it('offers battle groups and custom enemies, and says why not yet', () => {
   }
 });
 
-it('takes Clem’s armor off by its switch and puts it back, at the game’s cap while on', async () => {
+it('starts Clem without armor, and puts it on and off again by its switch', async () => {
   const { handleChange } = renderDialog();
-  expect(screen.getByText(/^2,700 at any level, the game's cap/)).toBeTruthy();
-  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
-  expect(screen.queryByText(/^2,700/)).toBeNull();
   expect(screen.getAllByText('None', { selector: 'dd' })).toHaveLength(2);
+  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
+  expect(screen.getByText('2,700', { selector: 'dd' })).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
-  const armorless = used(handleChange).enemy;
-  expect(armorless).toMatchObject({ id: 'clem-armorless', level: 9999, steelPath: true });
+  expect(used(handleChange).enemy).toMatchObject({ id: 'clem', level: 9999, steelPath: true });
   await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
-  expect(used(handleChange).enemy.id).toBe('clem');
+  expect(used(handleChange).enemy.id).toBe('clem-armorless');
+});
+
+it('keeps Clem’s armor on through another kind and back', async () => {
+  renderDialog();
+  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
+  await userEvent.click(screen.getByRole('radio', { name: /^One enemy/ }));
+  await userEvent.click(screen.getByRole('radio', { name: /^Clem/ }));
+  expect(screen.getByRole('switch', { name: /^Armor/ })).toHaveProperty('checked', true);
 });

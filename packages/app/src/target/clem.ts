@@ -1,34 +1,39 @@
 import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
+import type { EnemyPart } from '@abacus/data/schema/enemy';
 
 import { formatMultiplier, formatStat } from '@/format/numbers';
 
 import type { EnemyContext } from './enemyFields';
 import { CLEM, CLEM_ARMORLESS } from './target';
 
-/** Its armor in words: what counts of it, which is all of it, at the game's cap (ABA-248). */
-const armorWords = (armor: number) =>
-  armor === 0 ? 'None' : `${formatStat(armor)} at any level, the game's cap: 90% less damage`;
+const statWords = (value: number) => (value === 0 ? 'None' : formatStat(value));
 
-/** Clem's stats as the library has them, in words: "1,000,000 at level 1, growing with it". */
-export const clemRows = (
-  { enemies }: Library,
-  id: string,
-): readonly (readonly [string, string])[] => {
+/** "3x damage, and 2x crit damage on a crit": its multiplier, and its headcrit's where it has one. */
+const headWords = ({ multiplier, headcrit = 1 }: EnemyPart) => {
+  const damage = `${formatMultiplier(multiplier)} damage`;
+  return headcrit === 1
+    ? damage
+    : `${damage}, and ${formatMultiplier(headcrit)} crit damage on a crit`;
+};
+
+/** Clem's stats at its base level, as the library has them; its armor's switch goes under armor. */
+export const clemRows = ({ enemies }: Library, id: string) => {
   const clem = must(enemies.get(id), 'Clem is in the library');
   const head = clem.bodyParts.find((part) => part.id === 'head');
   return [
-    ['Health', `${formatStat(clem.baseHealth)} at level ${clem.baseLevel}, growing with it`],
-    ['Shields', clem.baseShield === 0 ? 'None' : formatStat(clem.baseShield)],
-    ['Armor', armorWords(clem.baseArmor)],
-    ['Head', head === undefined ? 'None' : `${formatMultiplier(head.multiplier)}, with headcrit`],
-  ];
+    { id: 'health', term: 'Base health', value: formatStat(clem.baseHealth) },
+    { id: 'shields', term: 'Base shields', value: statWords(clem.baseShield) },
+    { id: 'armor', term: 'Base armor', value: statWords(clem.baseArmor) },
+    { id: 'head', term: 'Head', value: head === undefined ? 'None' : headWords(head) },
+  ] as const;
 };
 
 /** Clem with its armor or without: the switch moves between the two, and nothing else changes. */
 export const armorField = ({ scenario, onChange }: EnemyContext) => ({
   label: 'Armor',
-  description: 'Off: raw damage, as if it were all stripped',
+  isLabelHidden: true,
+  states: { on: 'On', off: 'Off' },
   isSelected: scenario.enemy.id !== CLEM_ARMORLESS,
   onChange: (isArmored: boolean) => {
     const id = isArmored ? CLEM : CLEM_ARMORLESS;
@@ -41,7 +46,6 @@ export const countsAsField = ({ scenario, library, onChange }: EnemyContext) => 
   const own = must(library.enemies.get(CLEM), 'Clem is in the library').faction;
   return {
     label: 'Counts as faction',
-    description: 'For faction mods and weaknesses',
     options: [
       { id: own, label: 'None' },
       ...[...library.factions.values()]

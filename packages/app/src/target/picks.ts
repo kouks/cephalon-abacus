@@ -5,7 +5,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { defined } from '@/ui/props';
 
-import { CLEM, isClem, type TargetPicks } from './target';
+import { CLEM_ARMORLESS, isClem, type TargetPicks } from './target';
 
 /** Clem's level when picked, where it rarely dies (ABA-186). */
 const CLEM_LEVEL = 9999;
@@ -17,9 +17,9 @@ export const picksOf = ({ id }: Scenario['enemy'], { enemies }: Library): Target
   return enemy === undefined ? {} : { kind: 'enemy', faction: enemy.faction, enemy: id };
 };
 
-/** The enemy the picks name, once they name one. */
+/** The enemy the picks name, once they name one: Clem comes without its armor (ABA-248). */
 export const pickedOf = ({ kind, enemy }: TargetPicks) => {
-  if (kind === 'clem') return CLEM;
+  if (kind === 'clem') return CLEM_ARMORLESS;
   return kind === 'enemy' ? enemy : undefined;
 };
 
@@ -64,4 +64,11 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
     },
     aim: { head, body, ...defined({ missBy }) },
   };
+};
+
+/** The draft against the enemy the picks name, once they name another: Clem again keeps its armor. */
+export const withPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
+  const id = pickedOf(picks);
+  if (id === undefined || id === draft.enemy.id) return draft;
+  return isClem(id) && isClem(draft.enemy.id) ? draft : withEnemy(draft, id, library);
 };

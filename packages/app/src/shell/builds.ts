@@ -46,13 +46,13 @@ const bareOn = ({ id, name }: Pick<Weapon, 'id' | 'name'>): Omit<Build, 'id'> =>
 
 const FELARX: Build = { ...bareOn({ id: 'felarx', name: 'Felarx' }), id: '1' };
 
-/** What the screen starts with: a bare Felarx against the neutral dummy, in Monte Carlo. */
+/** What the screen starts with: a bare Felarx against Clem without armor, in Monte Carlo. */
 export const DEFAULT_BUILDS: Builds = {
   builds: [FELARX],
   selected: FELARX.id,
   nextId: 2,
   shared: {
-    enemy: { id: 'clem', level: 9999, steelPath: true, modifiers: [] },
+    enemy: { id: 'clem-armorless', level: 9999, steelPath: true, modifiers: [] },
     aim: { head: 0, body: 1, missBy: 0 },
     distance: 10,
     duration: 20,

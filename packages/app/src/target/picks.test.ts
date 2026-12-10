@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
 
-import { pickedOf, picksOf, withEnemy } from './picks';
+import { pickedOf, picksOf, withEnemy, withPicked } from './picks';
 import { factionOptions } from './target';
 
 const base = scenarioOf({ weaponId: 'braton' });
@@ -22,9 +22,18 @@ describe('the picks', () => {
   });
 
   it('name an enemy once one is picked', () => {
-    expect(pickedOf({ kind: 'clem' })).toBe('clem');
+    expect(pickedOf({ kind: 'clem' })).toBe('clem-armorless');
     expect(pickedOf({ kind: 'enemy', faction: 'grineer' })).toBeUndefined();
     expect(pickedOf({ kind: 'enemy', faction: 'grineer', enemy: 'lancer' })).toBe('lancer');
+  });
+
+  it('move to the enemy they name, but keep Clem’s armor when Clem is picked again', () => {
+    const armored = on('clem', 9999);
+    expect(withPicked(armored, { kind: 'clem' }, library)).toBe(armored);
+    expect(withPicked(armored, { kind: 'enemy' }, library)).toBe(armored);
+    const lancer = withPicked(armored, { kind: 'enemy', enemy: 'lancer' }, library);
+    expect(lancer.enemy.id).toBe('lancer');
+    expect(withPicked(lancer, { kind: 'clem' }, library).enemy.id).toBe('clem-armorless');
   });
 
   it('leave Clem out of the factions, as it is a kind of its own', () => {

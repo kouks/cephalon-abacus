@@ -35,7 +35,14 @@ export const stat = style({ display: 'flex', flexDirection: 'column' });
 
 export const term = style({ color: theme.color.text.secondary, fontSize: theme.size.sm });
 
-export const value = style({ margin: 0 });
+/** A stat's value, and the armor's switch under it. */
+export const value = style({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: theme.space[1],
+  margin: 0,
+});
 
 /** What the target comes to, on the left of the buttons. */
 export const summary = style({
