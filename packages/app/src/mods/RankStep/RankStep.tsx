@@ -16,28 +16,26 @@ export type RankStepProps = {
 type Step = {
   readonly label: string;
   readonly icon: 'minus' | 'plus';
-  readonly onPress?: () => void;
+  readonly isDisabled: boolean;
+  readonly onPress: () => void;
 };
 
-/** A step past its end has no button; a gap keeps the other in place. */
-const StepButton = ({ label, icon, onPress }: Step) =>
-  onPress === undefined ? (
-    <span className={styles.gap} />
-  ) : (
-    <AriaButton
-      className={styles.button}
-      aria-label={label}
-      excludeFromTabOrder
-      preventFocusOnPress
-      onPress={onPress}
-    >
-      <Icon name={icon} />
-    </AriaButton>
-  );
+const StepButton = ({ label, icon, isDisabled, onPress }: Step) => (
+  <AriaButton
+    className={styles.button}
+    aria-label={label}
+    excludeFromTabOrder
+    preventFocusOnPress
+    isDisabled={isDisabled}
+    onPress={onPress}
+  >
+    <Icon name={icon} />
+  </AriaButton>
+);
 
 /**
- * A mod's rank down and up by one, on its card in a slot. The slot takes + and − by keyboard, so
- * these stay out of the Tab order.
+ * A mod's rank down and up by one, on its card in a slot, both always there, the one at its end
+ * disabled. The slot takes + and − by keyboard, so these stay out of the Tab order.
  */
 export const RankStep = (props: RankStepProps) => {
   const { lower, raise } = useRankStep(props);

@@ -129,13 +129,16 @@ export const gainValue = style({
   color: gainInk,
 });
 
+/** The strip under the rule: RankStep's 24px buttons, 2px clear of the rule and the edge. */
+export const FOOT_HEIGHT = '28px';
+
+/** The rank's pips, centred in the strip under the rule, which RankStep shares. */
 export const pips = style({
   display: 'flex',
   alignItems: 'center',
   gap: theme.space[1],
-  minHeight: '5px',
+  height: FOOT_HEIGHT,
   margin: `${theme.space[2]} ${theme.space[3]} 0`,
-  padding: `${theme.space[2]} 0 ${theme.space[3]}`,
   borderTop: `1px solid ${rule}`,
 });
 

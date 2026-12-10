@@ -15,7 +15,15 @@ it('lowers and raises the rank by one, out of the Tab order', async () => {
   expect(document.activeElement).toBe(document.body);
 });
 
-it('offers no raise at its max', () => {
-  render(<RankStep name="Serration" rank={10} max={10} onChange={vi.fn()} />);
-  expect(screen.queryByRole('button', { name: "Raise Serration's rank" })).toBeNull();
+it('keeps both at either end, the one at the end disabled and saying why', async () => {
+  const onChange = vi.fn();
+  const { rerender } = render(<RankStep name="Serration" rank={10} max={10} onChange={onChange} />);
+  const raise = screen.getByRole('button', { name: "Raise Serration's rank: at max rank" });
+  expect(raise.hasAttribute('disabled')).toBe(true);
+  await userEvent.click(raise);
+  expect(onChange).not.toHaveBeenCalled();
+  rerender(<RankStep name="Serration" rank={0} max={10} onChange={onChange} />);
+  const lower = screen.getByRole('button', { name: "Lower Serration's rank: at rank 0" });
+  expect(lower.hasAttribute('disabled')).toBe(true);
+  expect(screen.getByRole('button', { name: "Raise Serration's rank" })).toBeTruthy();
 });

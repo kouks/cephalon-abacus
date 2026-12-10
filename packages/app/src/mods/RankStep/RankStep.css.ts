@@ -3,11 +3,18 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { TOUCH } from '@/ui/Control.css';
 
-/** In the card's foot, right of its pips, over the slot's own button; a row of its own on a phone. */
+import { FOOT_HEIGHT } from '../ModCard/ModCard.css';
+
+const SIZE = '24px';
+
+/**
+ * In the strip under the card's rule, centred in it, right of its pips, its end at the rule's, over
+ * the slot's own button; a row of its own on a phone.
+ */
 export const step = style({
   position: 'absolute',
-  right: theme.space[2],
-  bottom: theme.space[1],
+  right: theme.space[3],
+  bottom: `calc((${FOOT_HEIGHT} - ${SIZE}) / 2)`,
   zIndex: 1,
   display: 'flex',
   gap: '2px',
@@ -19,8 +26,6 @@ export const step = style({
     },
   },
 });
-
-const SIZE = '24px';
 
 export const button = style({
   display: 'grid',
@@ -36,12 +41,8 @@ export const button = style({
   selectors: {
     '&[data-hovered]': { background: theme.color.overlay.shadow },
     '&[data-pressed]': { background: theme.color.overlay.scrim },
+    // Its rank at an end: still there, so the pair says what it is, but dim.
+    '&[data-disabled]': { opacity: 0.35, cursor: 'not-allowed' },
   },
-  '@media': { [TOUCH]: { width: theme.control.lg, height: theme.control.lg } },
-});
-
-export const gap = style({
-  width: SIZE,
-  height: SIZE,
   '@media': { [TOUCH]: { width: theme.control.lg, height: theme.control.lg } },
 });
