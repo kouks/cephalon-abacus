@@ -65,8 +65,8 @@ describe('evaluate', () => {
 
   it('has these fields, in this version', () => {
     const result = evaluate(scenarioOf(), library);
-    expect(result.apiVersion).toBe(3);
-    expect(API_VERSION).toBe(3);
+    expect(result.apiVersion).toBe(4);
+    expect(API_VERSION).toBe(4);
     expect(Object.keys(result).sort()).toEqual([
       'apiVersion',
       'attackId',
@@ -155,6 +155,7 @@ describe('simulate', () => {
       'series',
       'summary',
       'ticks',
+      'timeline',
       'trace',
       'warnings',
     ]);

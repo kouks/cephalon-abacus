@@ -21,7 +21,7 @@ export type { PulseResult } from '@/resolve/dot/pulsesOf';
 export type { DotTrace, Factor, HitTrace, TickStack, TickTrace } from '@/trace/hitTrace';
 
 /** Goes up when a Scenario or a Result changes in a way that breaks what reads or writes it. */
-export const API_VERSION = 3;
+export const API_VERSION = 4;
 
 /** Plain data: it can be cloned to and from a Worker. */
 export type Result = BuildMetrics & { readonly apiVersion: typeof API_VERSION };
