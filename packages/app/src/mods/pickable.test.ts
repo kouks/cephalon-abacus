@@ -37,9 +37,11 @@ it('lists the mods that fit the weapon, by name, and finds them by any part of i
   expect(all).not.toContain('primary-merciless');
 });
 
-it('lists only exilus mods for the exilus slot, and only arcanes for the arcane slot', () => {
+it('lists only exilus mods for the exilus slot, and only weapon arcanes for the arcane slot', () => {
   expect(pick({ kind: 'exilus' }).every(({ mod }) => mod.exilus === true)).toBe(true);
-  expect(pick({ kind: 'arcane' }).map(({ mod }) => mod.id)).toContain('primary-merciless');
+  const arcanes = pick({ kind: 'arcane' }).map(({ mod }) => mod.id);
+  expect(arcanes).toContain('primary-merciless');
+  expect(arcanes).not.toContain('arcane-avenger');
   expect(pick({ kind: 'arcane' }).every(({ mod }) => mod.kind === 'arcane')).toBe(true);
 });
 

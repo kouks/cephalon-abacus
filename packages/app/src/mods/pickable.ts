@@ -2,6 +2,8 @@ import type { Library } from '@abacus/data/load/library';
 import type { Module, Polarity } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { isWarframeArcane } from '@/buffs/buffs';
+
 import { drainAt } from './drain';
 import { fits } from './fits';
 import { clashOf, type SlotKind } from './problems';
@@ -10,7 +12,7 @@ import { clashOf, type SlotKind } from './problems';
 const GOES_IN: Readonly<Record<SlotKind, (mod: Module) => boolean>> = {
   mod: (mod) => mod.kind === 'mod' || mod.kind === 'riven',
   exilus: (mod) => mod.kind === 'mod' && mod.exilus === true,
-  arcane: (mod) => mod.kind === 'arcane',
+  arcane: (mod) => mod.kind === 'arcane' && !isWarframeArcane(mod),
 };
 
 export type Pickable = { readonly mod: Module; readonly clash?: string };
