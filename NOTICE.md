@@ -4,7 +4,7 @@ Cephalon Abacus is a fan project. It is not affiliated with or endorsed by Digit
 
 ## Licences
 
-- **Code:** the [MIT licence](LICENSE), at the root.
+- **Code:** the [MIT licence](LICENSE), at the root, except `packages/app/src/mods/polarityGlyphs.ts`, which is DE's art (below).
 - **Game data:** CC BY-NC-SA 3.0, as below. `packages/data/library/`, `packages/importers/wiki/` and `packages/importers/overrides/` each hold its legal code as `LICENSE`.
 
 ## Game data from the Warframe Wiki
@@ -21,19 +21,20 @@ The in-game readings in `tests/golden/` are the project's own. Each one records 
 
 ## What ships where
 
-| Source                                                                                       | Licence                                                                         | Decision                                                                                                  |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [Warframe Wiki](https://wiki.warframe.com) data modules and pages                            | CC BY-NC-SA 3.0 (declared by the site)                                          | Saved in the repo and bundled in the app as the library, with this notice and the app's credits line      |
-| [WFCD `warframe-items`](https://github.com/WFCD/warframe-items)                              | MIT                                                                             | Not used. If adopted, it ships in the repo with its MIT notice added here                                 |
-| [`warframe-public-export-plus`](https://github.com/calamity-inc/warframe-public-export-plus) | MIT                                                                             | Not used. Same rule as WFCD                                                                               |
-| DE's Public Export                                                                           | No licence given; DE's [content policy](https://www.warframe.com/contentpolicy) | Not used, and not bundled. If needed, the user's browser fetches it, so the repo holds none of DE's files |
-| warframe.com patch notes                                                                     | DE's                                                                            | Cited by link for what changed, never copied                                                              |
-| [Saira](https://fonts.google.com/specimen/Saira) and Saira Semi Condensed, via Fontsource    | SIL Open Font License 1.1                                                       | Bundled in the app; the licence ships in the `@fontsource` packages                                       |
-| Game images, icons and logos                                                                 | DE's                                                                            | None ship. A decision of their own comes before any does                                                  |
+| Source                                                                                       | Licence                                                                         | Decision                                                                                                      |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [Warframe Wiki](https://wiki.warframe.com) data modules and pages                            | CC BY-NC-SA 3.0 (declared by the site)                                          | Saved in the repo and bundled in the app as the library, with this notice and the app's credits line          |
+| [WFCD `warframe-items`](https://github.com/WFCD/warframe-items)                              | MIT                                                                             | Not used. If adopted, it ships in the repo with its MIT notice added here                                     |
+| [`warframe-public-export-plus`](https://github.com/calamity-inc/warframe-public-export-plus) | MIT                                                                             | Not used. Same rule as WFCD                                                                                   |
+| DE's Public Export                                                                           | No licence given; DE's [content policy](https://www.warframe.com/contentpolicy) | Not used, and not bundled. If needed, the user's browser fetches it, so the repo holds none of DE's files     |
+| warframe.com patch notes                                                                     | DE's                                                                            | Cited by link for what changed, never copied                                                                  |
+| [Saira](https://fonts.google.com/specimen/Saira) and Saira Semi Condensed, via Fontsource    | SIL Open Font License 1.1                                                       | Bundled in the app; the licence ships in the `@fontsource` packages                                           |
+| Other game images, icons and logos                                                           | DE's                                                                            | None ship. A decision of their own comes before any does                                                      |
+| Polarity marks: the wiki's `Madurai_Pol.svg` and the other `*_Pol.svg` files                 | DE's, under its [content policy](https://www.warframe.com/contentpolicy)        | Bundled in the app as path data (`packages/app/src/mods/polarityGlyphs.ts`), credited in the footer (ABA-219) |
 
 ## DE's content policy
 
-The project follows Digital Extremes' [content policy](https://www.warframe.com/contentpolicy):
+The project follows Digital Extremes' [content policy](https://www.warframe.com/contentpolicy), which lets fan projects use the game's art without charge for access. That covers the polarity marks, the only art of DE's that ships (decided 2026-12-10, ABA-219). They are DE's, not the wiki's, so CC BY-NC-SA doesn't cover them, and the MIT licence doesn't either:
 
 - **Non-commercial:** no charge for access.
 - **Ads:** passive ads at most, if ever.
@@ -44,4 +45,4 @@ The project follows Digital Extremes' [content policy](https://www.warframe.com/
 
 The app shows this credits line in its footer, on every screen (the UI phase builds it):
 
-> Game data from the [Warframe Wiki](https://wiki.warframe.com) ([CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)). A fan project, not affiliated with Digital Extremes.
+> Game data from the [Warframe Wiki](https://wiki.warframe.com) ([CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)). Polarity marks © Digital Extremes. A fan project, not affiliated with Digital Extremes.
