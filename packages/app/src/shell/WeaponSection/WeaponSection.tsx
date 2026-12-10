@@ -78,6 +78,8 @@ export const WeaponSection = (props: WeaponSectionProps) => {
           parts={section.parts}
           onPick={section.handlePick}
           onEquip={section.handleEquip}
+          isOpen={section.isPickerOpen}
+          onOpenChange={section.handlePickerOpen}
         />
       </div>
     </section>

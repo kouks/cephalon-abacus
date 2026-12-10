@@ -30,6 +30,9 @@ export type ModPickerProps = {
   readonly onPick: (modId: string, rank: number) => void;
   /** A mod right-clicked: into the first free slot of its kind. */
   readonly onEquip: (modId: string, rank: number) => void;
+  /** Whether it shows its list, or only a button that opens it: its section opens it too. */
+  readonly isOpen: boolean;
+  readonly onOpenChange: (isOpen: boolean) => void;
 };
 
 type ItemProps = Pickable & {

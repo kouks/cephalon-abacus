@@ -1,19 +1,26 @@
 import { render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
 import { elementPartsOf } from '../pickable';
-import { ModPicker } from './ModPicker';
+import { ModPicker, type ModPickerProps } from './ModPicker';
 
 const modules = [...library.modules.values()];
+
+/** Open until its button folds it, as its section keeps it. */
+const Folding = (props: Omit<ModPickerProps, 'isOpen' | 'onOpenChange'>) => {
+  const [isOpen, setOpen] = useState(true);
+  return <ModPicker {...props} isOpen={isOpen} onOpenChange={setOpen} />;
+};
 
 const picker = (kind: 'mod' | 'arcane' = 'mod') => {
   const onPick = vi.fn();
   const onEquip = vi.fn();
   render(
-    <ModPicker
+    <Folding
       weapon={weaponOf('soma-prime')}
       kind={kind}
       modules={modules}

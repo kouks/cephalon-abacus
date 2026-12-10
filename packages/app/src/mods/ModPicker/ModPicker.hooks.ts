@@ -41,11 +41,10 @@ const itemsOf = (byId: ReadonlyMap<string, Module>) => (keys: Set<Key>) =>
   });
 
 /**
- * Whether the picker is open, and its list, which a vertical wheel scrolls sideways. A native
+ * Its list, which a vertical wheel scrolls sideways, and a toggle that opens or folds it. A native
  * listener, as React's wheel events are passive and can't keep the page from scrolling too.
  */
-const useShown = () => {
-  const [isOpen, setOpen] = useState(true);
+const useShown = ({ isOpen, onOpenChange }: ModPickerProps) => {
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const list = listRef.current;
@@ -61,7 +60,7 @@ const useShown = () => {
       list.removeEventListener('wheel', handleWheel);
     };
   }, [isOpen]);
-  return { isOpen, listRef, handleToggle: () => setOpen(!isOpen) };
+  return { isOpen, listRef, handleToggle: () => onOpenChange(!isOpen) };
 };
 
 /** The search, polarity and order, the modules they leave, and a pick by action or by drag, each at its max rank. */
@@ -79,7 +78,7 @@ export const useModPicker = (props: ModPickerProps) => {
   const { dragAndDropHooks } = useDragAndDrop({ getItems: itemsOf(byId) });
   const noun = NOUNS[kind];
   return {
-    ...useShown(),
+    ...useShown(props),
     toggleLabel: `Hide ${noun}`,
     showLabel: `Show ${noun}`,
     search,
