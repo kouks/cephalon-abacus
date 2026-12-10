@@ -23,6 +23,8 @@ export const bar = style({
   paddingInline: '1px',
   display: 'flex',
   flexDirection: 'column-reverse',
+  // A phone's plot is too narrow for the gaps: bars a pixel or two wide would be all gap.
+  '@media': { 'screen and (max-width: 40rem)': { paddingInline: 0 } },
 });
 
 export const segment = style({ display: 'block', flex: 'none', background: segmentColor });

@@ -22,4 +22,9 @@ export const engineNow: Engine = {
       status: 'simulated',
       result: simulateNow(scenarioSchema.parse(scenario), library, onProgress),
     }),
+  sampleRun: (scenario) =>
+    Promise.resolve({
+      status: 'simulated',
+      result: simulateNow(scenarioSchema.parse(scenario), library),
+    }),
 };

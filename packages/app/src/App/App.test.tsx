@@ -11,6 +11,7 @@ const engine: Engine = {
   evaluate: () => Promise.resolve(undefined),
   gains: () => Promise.resolve(undefined),
   simulate: () => Promise.resolve(undefined),
+  sampleRun: () => Promise.resolve(undefined),
 };
 
 it('opens on the build screen, the app name its heading, while the library loads', () => {

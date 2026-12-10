@@ -62,3 +62,13 @@ export const band = style({
   background: theme.color.surface.selected,
   pointerEvents: 'none',
 });
+
+/** The range picked: the accent's wash, edged, apart from an event's band. */
+export const range = style([
+  band,
+  {
+    background: theme.color.accent.wash,
+    borderLeft: `1px solid ${theme.color.accent.base}`,
+    borderRight: `1px solid ${theme.color.accent.base}`,
+  },
+]);

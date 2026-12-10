@@ -15,6 +15,8 @@ export type Engine = {
   readonly gains: (scenario: unknown) => Promise<GainsReply | undefined>;
   /** A fight over time, telling `onProgress` how its runs go. Undefined if a newer one came along. */
   readonly simulate: (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
+  /** One run of a fight, in full, for the sample run: newer ones replace it, and `simulate`'s go on. */
+  readonly sampleRun: (scenario: unknown) => Promise<FightReply | undefined>;
 };
 
 type Final = Exclude<Response, { readonly kind: 'progress' }>;
@@ -79,6 +81,20 @@ const gainsFrom = (send: Send) => async (scenario: unknown) => {
   }
 };
 
+type Fight = { readonly scenario: unknown; readonly onProgress?: Progress | undefined };
+
+const fightFrom =
+  (send: Send) =>
+  async ({ scenario, onProgress }: Fight): Promise<FightReply> => {
+    try {
+      const response = await send({ kind: 'simulate', scenario }, onProgress);
+      if (response.kind !== 'simulate') throw unexpected(response);
+      return response.reply;
+    } catch (error) {
+      return failed(error);
+    }
+  };
+
 export const connectEngine = (port: Port<Response, Request>): Engine => {
   const send = makeSend(port);
 
@@ -98,17 +114,8 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
     }
   };
 
-  type Fight = { readonly scenario: unknown; readonly onProgress?: Progress | undefined };
-  const fight = async ({ scenario, onProgress }: Fight): Promise<FightReply> => {
-    try {
-      const response = await send({ kind: 'simulate', scenario }, onProgress);
-      if (response.kind !== 'simulate') throw unexpected(response);
-      return response.reply;
-    } catch (error) {
-      return failed(error);
-    }
-  };
-  const latestFight = latestOnly(fight);
+  const latestFight = latestOnly(fightFrom(send));
+  const latestRun = latestOnly(fightFrom(send));
 
   return {
     catalog,
@@ -116,5 +123,6 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
     evaluate: latestOnly(evaluate),
     gains: latestOnly(gainsFrom(send)),
     simulate: (scenario, onProgress) => latestFight({ scenario, onProgress }),
+    sampleRun: (scenario) => latestRun({ scenario }),
   };
 };

@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Spread } from '@abacus/engine';
 
@@ -9,20 +7,12 @@ import {
   critSharesOf,
   dpsOf,
   killedWords,
+  PICKS,
   sourceSharesOf,
   titleOf,
   uptimeRowsOf,
 } from '../runsSummary';
 import type { RunsSectionProps } from './RunsSection';
-
-const PICKS = [
-  { id: 'fastest', label: 'Fastest' },
-  { id: 'median', label: 'Median' },
-  { id: 'slowest', label: 'Slowest' },
-] as const;
-
-/** A run picked, for the fight it is of: a new fight goes back to its median. */
-type Picked = { readonly fight: SimulationResult; readonly run: number };
 
 const runWords = (spread: Spread, run: number) => {
   const each = spread.each[run];
@@ -83,8 +73,7 @@ const bodyOf = (
 });
 
 /** The fight's runs all told, and the run picked to analyze. */
-export const useRunsSection = ({ fight, library, scenario }: RunsSectionProps) => {
-  const [picked, setPicked] = useState<Picked>();
+export const useRunsSection = ({ fight, library, scenario, run, onPick }: RunsSectionProps) => {
   if (fight === undefined) return { title: 'Runs' };
   const { spread } = fight;
   const killed = killedWords(fight, scenario.duration);
@@ -95,14 +84,17 @@ export const useRunsSection = ({ fight, library, scenario }: RunsSectionProps) =
       body: bodyOf(fight, library, { notes: [killed] }),
     };
   }
-  const run = picked?.fight === fight ? picked.run : spread.picks.median;
-  const pick = (next: number) => setPicked({ fight, run: next });
-  const histogram = histogramOf(spread, run, pick);
-  const notes = [...(histogram === undefined ? ['No run killed it.'] : []), runWords(spread, run)];
+  const shown = run ?? spread.picks.median;
+  const pick = (next: number) => onPick?.(next);
+  const histogram = histogramOf(spread, shown, pick);
+  const notes = [
+    ...(histogram === undefined ? ['No run killed it.'] : []),
+    runWords(spread, shown),
+  ];
   return {
     title: titleOf(fight),
     summary: killed,
     body: bodyOf(fight, library, { ...(histogram === undefined ? {} : { histogram }), notes }),
-    picker: pickerOf(spread, run, pick),
+    picker: pickerOf(spread, shown, pick),
   };
 };

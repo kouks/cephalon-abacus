@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { felarx } from '@/testing/fight';
-import { barsOf } from '@/testing/fightGraphs';
+import { library } from '@/testing/library';
+import { barsOf } from '@/sample/bars';
 
 import { PlotFrame } from '../PlotFrame/PlotFrame';
 import { BarSeries } from './BarSeries';
 
 const end = felarx.fight.lasted;
-const bars = barsOf(felarx.result, felarx.fight);
+const bars = barsOf(felarx.fight, { series: ['crits', 'dot'], library });
 
 const meta = {
   title: 'Graphs/BarSeries',

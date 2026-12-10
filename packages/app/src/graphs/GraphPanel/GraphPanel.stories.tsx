@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { felarx } from '@/testing/fight';
-import { barsOf } from '@/testing/fightGraphs';
+import { library } from '@/testing/library';
+import { barsOf } from '@/sample/bars';
 
 import { BarSeries } from '../BarSeries/BarSeries';
 import { PlotFrame } from '../PlotFrame/PlotFrame';
@@ -32,7 +33,7 @@ const meta = {
         <PlotFrame label="Damage" end={end}>
           <BarSeries
             label="Damage"
-            bars={barsOf(felarx.result, felarx.fight)}
+            bars={barsOf(felarx.fight, { series: ['crits', 'dot'], library })}
             end={end}
             onSelect={fn()}
           />

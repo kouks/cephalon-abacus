@@ -12,6 +12,7 @@ const engineWith = (simulate: Engine['simulate']): Engine => ({
   evaluate: () => Promise.resolve(undefined),
   gains: () => Promise.resolve(undefined),
   simulate,
+  sampleRun: () => Promise.resolve(undefined),
 });
 
 it("says what is wrong with a scenario that isn't JSON, and doesn't fight", async () => {

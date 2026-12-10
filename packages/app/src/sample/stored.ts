@@ -1,0 +1,57 @@
+import { DEFAULT_GRAPHS, type Graph, SERIES_IDS, type SeriesId } from './layout';
+
+/** Where the browser keeps the graphs, by version: a new shape gets a new key. */
+export const STORAGE_KEY = 'abacus.sampleRun.graphs.v1';
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+const isSeries = (value: unknown): value is SeriesId =>
+  typeof value === 'string' && (SERIES_IDS as readonly string[]).includes(value);
+
+/** A graph as it was kept, or nothing where it isn't one: what was kept may be anything. */
+const graphOf = (value: unknown): Graph | undefined => {
+  if (!isRecord(value)) return undefined;
+  const { id, title, series } = value;
+  if (typeof id !== 'string' || typeof title !== 'string' || !Array.isArray(series)) {
+    return undefined;
+  }
+  return { id, title, series: series.filter(isSeries) };
+};
+
+const parsed = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+};
+
+/** The graphs the browser kept, or the default ones where it kept none it can read. */
+export const loadGraphs = (storage: Pick<Storage, 'getItem'> | undefined): readonly Graph[] => {
+  const kept = parsed(storage?.getItem(STORAGE_KEY) ?? '');
+  if (!Array.isArray(kept)) return DEFAULT_GRAPHS;
+  const graphs = kept.map(graphOf);
+  return graphs.every((graph) => graph !== undefined) ? graphs : DEFAULT_GRAPHS;
+};
+
+/** Keeps the graphs in the browser; where it can't (private mode, full), they last the visit. */
+export const saveGraphs = (
+  storage: Pick<Storage, 'setItem'> | undefined,
+  graphs: readonly Graph[],
+) => {
+  try {
+    storage?.setItem(STORAGE_KEY, JSON.stringify(graphs));
+  } catch {
+    // Nothing to do: the graphs stay as they are on screen.
+  }
+};
+
+/** The browser's storage, or none where it is blocked: reading it can throw. */
+export const browserStorage = (): Storage | undefined => {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return undefined;
+  }
+};

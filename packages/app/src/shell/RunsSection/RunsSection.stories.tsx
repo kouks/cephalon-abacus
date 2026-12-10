@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { felarxFight } from '@/testing/fight';
 import { library } from '@/testing/library';
@@ -9,7 +10,7 @@ import { RunsSection } from './RunsSection';
 const meta = {
   title: 'Shell/RunsSection',
   component: RunsSection,
-  args: { library, scenario: felarxFight },
+  args: { library, scenario: felarxFight, onPick: fn() },
 } satisfies Meta<typeof RunsSection>;
 
 export default meta;

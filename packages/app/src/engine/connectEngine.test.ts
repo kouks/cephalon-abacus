@@ -93,6 +93,20 @@ describe('the bridge', () => {
     ]);
   });
 
+  it('fights a sample run beside a fight, neither replacing the other', async () => {
+    const { engine, answer, sent } = makeWorker();
+    const fight = engine.simulate('fight');
+    const run = engine.sampleRun('run');
+    expect(sent).toEqual([
+      { kind: 'simulate', id: 1, scenario: 'fight' },
+      { kind: 'simulate', id: 2, scenario: 'run' },
+    ]);
+    answer({ kind: 'simulate', id: 2, reply: { status: 'failed', message: 'run' } });
+    answer({ kind: 'simulate', id: 1, reply: { status: 'failed', message: 'fight' } });
+    expect(await run).toEqual({ status: 'failed', message: 'run' });
+    expect(await fight).toEqual({ status: 'failed', message: 'fight' });
+  });
+
   it('refuses an answer to a fight of the wrong kind', async () => {
     const { engine, answer } = makeWorker();
     const reply = engine.simulate('fight');

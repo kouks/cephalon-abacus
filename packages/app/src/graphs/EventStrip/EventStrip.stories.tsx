@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { felarx, felarxFight } from '@/testing/fight';
-import { eventsOf } from '@/testing/fightGraphs';
+import { eventsOf } from '@/sample/events';
+import { felarx } from '@/testing/fight';
 
 import type { EventKind } from '../events';
 import { EventStrip } from './EventStrip';
@@ -12,7 +12,7 @@ const meta = {
   title: 'Graphs/EventStrip',
   component: EventStrip,
   args: {
-    events: eventsOf(felarx.fight, felarxFight.killRate),
+    events: eventsOf(felarx.fight),
     end: felarx.fight.lasted,
     shown: ['reload', 'incarnon', 'death'],
     onToggle: fn(),

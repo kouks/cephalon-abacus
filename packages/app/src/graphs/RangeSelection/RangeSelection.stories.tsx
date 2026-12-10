@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { felarx } from '@/testing/fight';
-import { barsOf, tracedOf } from '@/testing/fightGraphs';
+import { library } from '@/testing/library';
+import { barsOf } from '@/sample/bars';
+import { tracedOf } from '@/sample/lines';
 import { theme } from '@/theme/Theme.css';
 
 import { BarSeries } from '../BarSeries/BarSeries';
@@ -12,9 +14,9 @@ import type { Range } from '../time';
 import { TimeAxis } from '../TimeAxis/TimeAxis';
 import { RangeSelection } from './RangeSelection';
 
-const { result, fight } = felarx;
+const { fight } = felarx;
 const end = fight.lasted;
-const bars = barsOf(result, fight);
+const bars = barsOf(fight, { series: ['crits', 'dot'], library });
 const gauge = tracedOf(fight, ({ incarnon }) => incarnon?.charge);
 const gaugeMost = Math.max(...gauge.map(({ value }) => value));
 
@@ -22,7 +24,8 @@ const gaugeMost = Math.max(...gauge.map(({ value }) => value));
 const Picking = ({ initial }: { readonly initial?: Range }) => {
   const [range, setRange] = useState(initial);
   const [selected, setSelected] = useState<string>();
-  const marks = range === undefined ? [] : [{ id: 'range', t: range.from, until: range.until }];
+  const marks =
+    range === undefined ? [] : [{ id: 'range', t: range.from, until: range.until, isRange: true }];
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: theme.space[3] }}>
       <PlotFrame label="Damage" end={end} marks={marks}>

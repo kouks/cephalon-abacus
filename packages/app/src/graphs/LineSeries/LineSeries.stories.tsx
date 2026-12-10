@@ -1,14 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { felarx } from '@/testing/fight';
-import { healthOf, tracedOf } from '@/testing/fightGraphs';
+import { must } from '@abacus/data/assert';
+
+import { linesOf, tracedOf } from '@/sample/lines';
 import { theme } from '@/theme/Theme.css';
 
 import { PlotFrame } from '../PlotFrame/PlotFrame';
 import { LineSeries } from './LineSeries';
 
 const end = felarx.fight.lasted;
-const health = healthOf(felarx.fight);
+const health = must(linesOf(felarx.fight, ['health'])[0], 'Felarx deals damage');
 const gauge = tracedOf(felarx.fight, ({ incarnon }) => incarnon?.charge);
 
 const meta = {
