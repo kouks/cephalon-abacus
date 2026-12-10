@@ -9,10 +9,13 @@ import { lancerFight } from '@/testing/results';
 
 import { EnemyFields } from './EnemyFields';
 
-const renderFields = () => {
+const renderFields = (id = 'lancer') => {
   const handleChange = vi.fn<(next: Scenario) => void>();
   const Stateful = () => {
-    const [scenario, setScenario] = useState<Scenario>(lancerFight);
+    const [scenario, setScenario] = useState<Scenario>({
+      ...lancerFight,
+      enemy: { ...lancerFight.enemy, id },
+    });
     return (
       <EnemyFields
         scenario={scenario}
@@ -41,7 +44,7 @@ it('adds a status by keyboard and takes it off at no stacks', async () => {
 });
 
 it('sets Steel Path, a broken layer and a modifier by keyboard', async () => {
-  const enemy = renderFields();
+  const enemy = renderFields('amalgam-heqet-eximus');
   screen.getByRole('checkbox', { name: 'Steel Path' }).focus();
   await userEvent.keyboard(' ');
   expect(enemy()?.steelPath).toBe(true);
@@ -53,4 +56,24 @@ it('sets Steel Path, a broken layer and a modifier by keyboard', async () => {
   await userEvent.keyboard('{Enter}{Enter}');
   expect(enemy()?.modifiers).toEqual([{ moduleId: 'entropic-eximus' }]);
   expect(screen.getByRole('row', { name: 'Entropic Eximus' })).toBeTruthy();
+});
+
+const offered = async (label: RegExp) => {
+  await userEvent.click(screen.getByRole('button', { name: label }));
+  const options = screen.getAllByRole('option').map((option) => option.textContent);
+  await userEvent.keyboard('{Escape}');
+  return options;
+};
+
+it('offers only what fits the enemy: its layers, and the modifiers it can carry', async () => {
+  renderFields('lancer');
+  expect(screen.queryByRole('checkbox', { name: /just broke/ })).toBeNull();
+  expect(await offered(/Add a modifier/)).toEqual(["Guardian Eximus's ward", 'Bold Venture']);
+});
+
+it('offers a boss no Guardian Eximus ward, which goes on its allies', async () => {
+  renderFields('angst');
+  expect(screen.getByRole('checkbox', { name: 'Shields just broke' })).toBeTruthy();
+  expect(screen.queryByRole('checkbox', { name: 'Overguard just broke' })).toBeNull();
+  expect(await offered(/Add a modifier/)).toEqual(['Bold Venture']);
 });

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
+import { enemyFlagSchema } from './enemy';
 import { checkSharedStacks } from './sharedStacks';
 import {
   hookRefSchema,
@@ -94,6 +95,14 @@ export const moduleSchema = object({
     object({ onProc: slugSchema, status: slugSchema, count: positive }),
   ).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
+  /**
+   * A mission modifier's enemies, by their flags: Entropic Eximus's own reduction is an Eximus's,
+   * and a Guardian Eximus's ward goes on any ally but a boss (ABA-246). Absent: any.
+   */
+  enemies: object({
+    with: list(enemyFlagSchema).exactOptional(),
+    without: list(enemyFlagSchema).exactOptional(),
+  }).exactOptional(),
 }).superRefine(({ effects }, context) => {
   checkSharedStacks(effects, context);
 });

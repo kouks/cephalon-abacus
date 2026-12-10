@@ -12,7 +12,8 @@ import { useSelect } from './Select.hooks';
 
 export type SelectProps = FieldProps & {
   readonly options: readonly Option[];
-  readonly value?: string;
+  /** null: always empty, for a Select that adds, so it shows its placeholder again once it has. */
+  readonly value?: string | null;
   readonly defaultValue?: string;
   readonly onChange?: (id: string) => void;
   readonly placeholder?: string;

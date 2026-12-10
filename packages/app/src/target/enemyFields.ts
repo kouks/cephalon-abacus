@@ -8,6 +8,8 @@ import { withEnemy } from '@/combat/combat';
 import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import { numberOrNone } from '@/combat/combatFields';
 
+import { carries } from './picks';
+
 export type EnemyContext = {
   readonly scenario: Scenario;
   readonly library: Library;
@@ -18,9 +20,10 @@ export type EnemyContext = {
 const UNCAPPED = 99;
 const mostOf = ({ stacking }: Status) => (stacking.kind === 'capped' ? stacking.most : UNCAPPED);
 
+/** The layers that can have just broken, each where the enemy has it. */
 const BREAKABLE = [
-  { id: 'shield', label: 'Shields just broke' },
-  { id: 'overguard', label: 'Overguard just broke' },
+  { id: 'shield', label: 'Shields just broke', base: 'baseShield' },
+  { id: 'overguard', label: 'Overguard just broke', base: 'baseOverguard' },
 ] as const;
 
 const withStacks = (scenario: Scenario, id: string, stacks: number): Scenario => {
@@ -53,6 +56,8 @@ export const statusFields = ({ scenario, library, onChange }: EnemyContext) => {
     add: {
       label: 'Add a status',
       placeholder: 'Pick a status',
+      // Empty again once it has added: a new key would remount it, and strand its closing list.
+      value: null,
       options: statuses
         .filter(({ id }) => on[id] === undefined)
         .map(({ id, name }) => ({ id, label: name, ...iconOf(id, library) })),
@@ -79,10 +84,12 @@ export const levelFields = ({ scenario, onChange }: EnemyContext) => ({
   },
 });
 
-/** A checkbox for each layer that can have just broken. */
-export const brokenFields = ({ scenario, onChange }: EnemyContext) => {
+/** A checkbox for each layer the enemy has that can have just broken. */
+export const brokenFields = ({ scenario, library, onChange }: EnemyContext) => {
   const broken = scenario.enemy.broken ?? [];
-  return BREAKABLE.map(({ id, label }) => ({
+  const enemy = library.enemies.get(scenario.enemy.id);
+  const layers = BREAKABLE.filter(({ base }) => (enemy?.[base] ?? 0) > 0);
+  return layers.map(({ id, label }) => ({
     id,
     label,
     isSelected: broken.includes(id),
@@ -93,10 +100,11 @@ export const brokenFields = ({ scenario, onChange }: EnemyContext) => {
   }));
 };
 
-/** The mission modifiers on the enemy as removable chips, and a Select that adds one. */
+/** The mission modifiers on the enemy as removable chips, and a Select of those it can carry. */
 export const modifierFields = ({ scenario, library, onChange }: EnemyContext) => {
   const { modifiers } = scenario.enemy;
   const missions = [...library.modules.values()].filter(({ kind }) => kind === 'mission');
+  const enemy = library.enemies.get(scenario.enemy.id);
   const added = new Set(modifiers.map(({ moduleId }) => moduleId));
   return {
     chips: {
@@ -112,8 +120,9 @@ export const modifierFields = ({ scenario, library, onChange }: EnemyContext) =>
     add: {
       label: 'Add a modifier',
       placeholder: 'Pick a modifier',
+      value: null,
       options: missions
-        .filter(({ id }) => !added.has(id))
+        .filter((mission) => !added.has(mission.id) && carries(enemy, mission))
         .map(({ id, name }) => ({ id, label: name })),
       onChange: (id: string) =>
         onChange(withEnemy(scenario, { modifiers: [...modifiers, { moduleId: id }] })),

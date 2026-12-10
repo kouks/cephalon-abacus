@@ -19,7 +19,8 @@
           "value": -0.9,
           "filter": { "attackTags": ["primary", "secondary"] }
         }
-      ]
+      ],
+      "enemies": { "with": ["eximus"] }
     },
     {
       "id": "guardian-eximus-ward",
@@ -36,7 +37,8 @@
           "op": "MULTIPLY",
           "value": -0.9
         }
-      ]
+      ],
+      "enemies": { "without": ["boss"] }
     },
     {
       "id": "bold-venture",

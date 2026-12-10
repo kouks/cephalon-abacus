@@ -1,4 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Enemy } from '@abacus/data/schema/enemy';
+import type { Module } from '@abacus/data/schema/module';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { defined } from '@/ui/props';
@@ -27,13 +29,23 @@ const levelOf = (id: string, { enemy }: Scenario, { enemies }: Library) => {
   return enemy.id === CLEM ? (enemies.get(id)?.baseLevel ?? enemy.level) : enemy.level;
 };
 
+/** Whether an enemy can carry a mission modifier, by the flags the modifier asks for (ABA-246). */
+export const carries = (enemy: Enemy | undefined, { enemies }: Module) => {
+  const has = (flag: NonNullable<Enemy['flags']>[number]) => enemy?.flags?.includes(flag) === true;
+  return (enemies?.with ?? []).every(has) && !(enemies?.without ?? []).some(has);
+};
+
 /**
- * The scenario against another enemy. Its Steel Path, statuses and modifiers stay; what was the old
- * one's goes: its layers and parts as they were, its adaptations and DoTs, the faction it counted
- * as, and the part the head's share hit.
+ * The scenario against another enemy. Its Steel Path, statuses and the modifiers it can carry stay;
+ * what was the old one's goes: its layers and parts as they were, its adaptations and DoTs, the
+ * faction it counted as, and the part the head's share hit.
  */
 export const withEnemy = (scenario: Scenario, id: string, library: Library): Scenario => {
-  const { steelPath, modifiers, statuses } = scenario.enemy;
+  const { steelPath, statuses } = scenario.enemy;
+  const modifiers = scenario.enemy.modifiers.filter(({ moduleId }) => {
+    const modifier = library.modules.get(moduleId);
+    return modifier === undefined || carries(library.enemies.get(id), modifier);
+  });
   const { head, body, missBy } = scenario.aim;
   return {
     ...scenario,
