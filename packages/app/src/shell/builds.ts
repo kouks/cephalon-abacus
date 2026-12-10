@@ -1,4 +1,4 @@
-import type { Scenario } from '@abacus/data/schema/scenario';
+import type { ModuleInstance, Scenario } from '@abacus/data/schema/scenario';
 
 import type { Library } from '@abacus/data/load/library';
 import type { Weapon } from '@abacus/data/schema/weapon';
@@ -19,6 +19,8 @@ export type Build = BuildTab & {
   readonly polarities?: SlotPolarities;
   /** Its Warframe's aura and arcanes, whose modules follow the weapon's. */
   readonly warframe?: WarframeLayout;
+  /** The buffs and debuffs in its fight, whose modules follow the Warframe's. */
+  readonly buffs?: readonly ModuleInstance[];
 };
 
 /** The screen's state: the builds, the one on screen, and the target and run settings they share. */
@@ -97,19 +99,27 @@ export const removeBuild = (state: Builds, id: string): Builds => {
   return { ...state, builds, selected };
 };
 
-/** The build with its mods in these slots, its modules in slot order, then its Warframe's. */
+/** The build with its mods in these slots, its modules in slot order, its Warframe's, its buffs. */
 export const withSlots = (build: Build, slots: Layout): Build => ({
   ...build,
   slots,
   build: {
     ...build.build,
-    modules: [...modulesOf(slots), ...warframeModulesOf(build.warframe ?? {})],
+    modules: [
+      ...modulesOf(slots),
+      ...warframeModulesOf(build.warframe ?? {}),
+      ...(build.buffs ?? []),
+    ],
   },
 });
 
 /** The build with its Warframe's aura and arcanes, after the weapon's modules. */
 export const withWarframe = (build: Build, warframe: WarframeLayout): Build =>
   withSlots({ ...build, warframe }, build.slots);
+
+/** The build with these buffs and debuffs in its fight, after its other modules. */
+export const withBuffs = (build: Build, buffs: readonly ModuleInstance[]): Build =>
+  withSlots({ ...build, buffs }, build.slots);
 
 /**
  * The build on another weapon, its tab named for it, with the mods that fit it. What belongs to the
@@ -132,3 +142,7 @@ export const withShown = (state: Builds, next: Build): Builds => ({
   ...state,
   builds: state.builds.map((build) => (build.id === next.id ? next : build)),
 });
+
+/** The state with a scenario's settings: the build on screen's, and the target and run's. */
+export const withCombat = (state: Builds, { build, ...shared }: Scenario): Builds =>
+  withShown({ ...state, shared }, { ...shownBuild(state), build });

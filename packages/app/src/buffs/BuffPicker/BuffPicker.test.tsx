@@ -14,7 +14,7 @@ const renderPicker = (added: readonly string[] = []) => {
 
 it('lists buffs in sections, those added left out', () => {
   renderPicker(['roar']);
-  expect(screen.getByRole('group', { name: 'Warframe arcanes' })).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Debuffs' })).toBeTruthy();
   expect(screen.getByRole('option', { name: 'Damage Blessing' })).toBeTruthy();
   expect(screen.queryByRole('option', { name: 'Roar' })).toBeNull();
 });

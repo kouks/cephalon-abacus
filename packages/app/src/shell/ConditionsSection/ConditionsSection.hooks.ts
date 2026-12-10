@@ -1,0 +1,95 @@
+import { must } from '@abacus/data/assert';
+import type { Conditionals } from '@abacus/data/schema/conditionals';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
+
+import { defined } from '@/ui/props';
+
+import { withBuffs } from '../builds';
+import type { ConditionsSectionProps } from './ConditionsSection';
+
+/** Each buff's chip, writing a new strength or its removal into the build. */
+const chipsOf = ({ library, build, onChange }: ConditionsSectionProps) => {
+  const buffs = build.buffs ?? [];
+  return buffs.map((buff) => ({
+    key: buff.moduleId,
+    module: must(library.modules.get(buff.moduleId), 'A buff is in the library'),
+    ...defined({ abilityStrength: buff.abilityStrength }),
+    playerStrength: build.build.abilityStrength ?? 1,
+    onStrengthChange: (abilityStrength: number | undefined) => {
+      const next = { moduleId: buff.moduleId, ...defined({ abilityStrength }) };
+      onChange(
+        withBuffs(
+          build,
+          buffs.map((each) => (each === buff ? next : each)),
+        ),
+      );
+    },
+    onRemove: () => {
+      onChange(
+        withBuffs(
+          build,
+          buffs.filter((each) => each !== buff),
+        ),
+      );
+    },
+  }));
+};
+
+type Write = (next: Partial<Scenario['build']>) => void;
+
+/** The buffs in the fight, and the picker that adds the rest. */
+const buffsOf = (props: ConditionsSectionProps) => {
+  const { library, build, onChange } = props;
+  const buffs = build.buffs ?? [];
+  return {
+    chips: chipsOf(props),
+    picker: {
+      modules: [...library.modules.values()],
+      added: buffs.map(({ moduleId }) => moduleId),
+      onPick: (moduleId: string) => {
+        onChange(withBuffs(build, [...buffs, { moduleId }]));
+      },
+    },
+  };
+};
+
+const incarnonOf = (weapon: Weapon, build: Scenario['build'], write: Write) => ({
+  weapon,
+  evolutions: build.evolutions ?? [],
+  isFormUsed: build.incarnonForm === true,
+  onEvolutionsChange: (evolutions: readonly string[]) => {
+    write({ evolutions });
+  },
+  onFormChange: (incarnonForm: boolean) => {
+    write({ incarnonForm });
+  },
+});
+
+/** The fight's settings, conditionals, buffs and Incarnon, each writing into the build or scenario. */
+export const useConditionsSection = (props: ConditionsSectionProps) => {
+  const { library, build: shown, scenario, attacks, onChange } = props;
+  const { build } = shown;
+  const weapon = must(library.weapons.get(build.weaponId), 'The build’s weapon is in the library');
+  const write: Write = (next) => {
+    onChange({ ...shown, build: { ...build, ...next } });
+  };
+  return {
+    combat: {
+      scenario,
+      weapon,
+      stances: [...library.stances.values()],
+      onChange: props.onScenarioChange,
+    },
+    conditionals: {
+      switches: attacks?.[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [],
+      conditionals: build.conditionals,
+      isAiming: build.aiming !== undefined && build.aiming !== false,
+      onChange: (conditionals: Conditionals) => {
+        write({ conditionals });
+      },
+    },
+    ...buffsOf(props),
+    incarnon: incarnonOf(weapon, build, write),
+  };
+};

@@ -12,7 +12,7 @@ import { showToast } from '@/ui/toasts';
 import { COMPARE } from '../buildTabs';
 import type { Build } from '../builds';
 import { tabsOf } from '../buildActions';
-import { DEFAULT_BUILDS, shownBuild, withShown } from '../builds';
+import { DEFAULT_BUILDS, shownBuild, withCombat, withShown } from '../builds';
 import { type Answer, answersTo, withRun } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
@@ -136,6 +136,9 @@ export const useBuildScreen = ({ engine, fightWait }: BuildScreenProps) => {
         : undefined,
     handleBuild: (next: Build) => {
       setState(withShown(state, next));
+    },
+    handleCombat: (next: Scenario) => {
+      setState(withCombat(state, next));
     },
     handleChangeTarget: notYet('Changing the target comes with the target dialog'),
     handleShare: notYet('Sharing a build isn’t here yet'),

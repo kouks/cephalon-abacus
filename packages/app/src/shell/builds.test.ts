@@ -10,6 +10,8 @@ import {
   removeBuild,
   labelBuild,
   shownBuild,
+  withBuffs,
+  withCombat,
   withShown,
   withSlots,
   withWarframe,
@@ -94,5 +96,27 @@ describe('a build’s weapon and mods', () => {
     const modded = withSlots(framed, { 0: { moduleId: 'point-blank', rank: 5 } });
     expect(modded.build.modules).toEqual([{ moduleId: 'point-blank', rank: 5 }, arachne]);
     expect(withWeapon(modded, braton, library).build.modules).toEqual([arachne]);
+  });
+
+  it('writes its buffs last, and keeps them as its mods change and on another weapon', () => {
+    const roar = { moduleId: 'roar', abilityStrength: 2 };
+    const buffed = withBuffs(withWarframe(felarx, { aura: { moduleId: 'corrosive-projection' } }), [
+      roar,
+    ]);
+    const modded = withSlots(buffed, { 0: { moduleId: 'point-blank', rank: 5 } });
+    expect(modded.build.modules.map(({ moduleId }) => moduleId)).toEqual([
+      'point-blank',
+      'corrosive-projection',
+      'roar',
+    ]);
+    expect(withWeapon(modded, braton, library).build.modules.at(-1)).toEqual(roar);
+  });
+
+  it("splits a scenario's settings between the build on screen and those the builds share", () => {
+    const { shared, builds } = DEFAULT_BUILDS;
+    const build = { ...must(builds[0], 'A default build').build, abilityStrength: 2 };
+    const state = withCombat(DEFAULT_BUILDS, { ...shared, build, duration: 60 });
+    expect(state.shared).toEqual({ ...shared, duration: 60 });
+    expect(shownBuild(state).build).toEqual(build);
   });
 });

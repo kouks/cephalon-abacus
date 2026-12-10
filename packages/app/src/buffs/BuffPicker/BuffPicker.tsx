@@ -16,7 +16,7 @@ export type BuffPickerProps = {
 };
 
 /**
- * The abilities, blessings, Warframe arcanes and debuffs the player can add to a fight, found by
+ * The abilities, blessings and debuffs the player can add to a fight, found by
  * name, in sections. Enter or a click adds one.
  */
 export const BuffPicker = (props: BuffPickerProps) => {
@@ -25,7 +25,7 @@ export const BuffPicker = (props: BuffPickerProps) => {
     <div className={styles.picker}>
       <SearchField
         label="Search buffs and debuffs"
-        placeholder="Ability, arcane or debuff"
+        placeholder="Ability, blessing or debuff"
         value={picker.search}
         onChange={picker.handleSearch}
       />
