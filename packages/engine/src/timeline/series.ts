@@ -32,8 +32,11 @@ export const damageOf = ({ amount, hit }: Omit<Landed, 'at'>): number => amount 
 /** What a tick deals: as much of a proc as it is, times a whole proc's tick. */
 export const tickDamageOf = ({ share, damage }: Omit<Ticked, 't'>): number => share * damage;
 
+/** How many steps a fight that lasted this long has: at least one. */
+export const stepCountOf = (lasted: number) => Math.max(Math.ceil(lasted / STEP - SLACK), 1);
+
 /** Each step's damage of what landed when. */
-const stepsOf = (landed: readonly (readonly [number, number])[], steps: number) => {
+export const stepsOf = (landed: readonly (readonly [number, number])[], steps: number) => {
   const series = Array.from({ length: steps }, () => 0);
   for (const [at, damage] of landed) {
     const index = stepOf(at, steps);
@@ -46,7 +49,7 @@ type Dealt = { readonly hits: readonly Landed[]; readonly ticks: readonly Ticked
 
 /** The direct and DoT damage of each step of a fight that lasted this long. */
 export const seriesOf = ({ hits, ticks }: Dealt, lasted: number): Series => {
-  const steps = Math.max(Math.ceil(lasted / STEP - SLACK), 1);
+  const steps = stepCountOf(lasted);
   return {
     step: STEP,
     direct: stepsOf(

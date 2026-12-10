@@ -111,3 +111,31 @@ describe('what changed over a fight (BIBLE §9, ABA-184)', () => {
     expect(kills.map(({ t }) => t)).toEqual([1, 2, 3, 4]);
   });
 });
+
+describe('what each step of a fight dealt (BIBLE §9, ABA-184)', () => {
+  const sumOf = (parts: readonly { readonly values: readonly number[] }[], index: number) =>
+    parts.reduce((sum, { values }) => sum + (values[index] ?? 0), 0);
+
+  it.each(['expected', 'montecarlo'])('splits each step as the series has it, in %s', (mode) => {
+    const { series, timeline } = simulateBuild({
+      attacks: [{ ...RIFLE, multishot: 1.5 }],
+      scenario: { mode, runs: 1, duration: 10 },
+    });
+    const { dealt } = timeline;
+    expect(dealt.step).toBe(series.step);
+    expect(dealt.tiers.map(({ tier }) => tier)).toEqual([0, 1]);
+    expect(dealt.types.map(({ type }) => type).sort()).toEqual(['impact', 'slash']);
+    expect(dealt.ticks.map(({ status }) => status)).toEqual(['bleed']);
+    series.direct.forEach((direct, index) => {
+      expect(sumOf(dealt.tiers, index)).toBeCloseTo(direct, 6);
+      expect(sumOf(dealt.types, index)).toBeCloseTo(direct, 6);
+      expect(sumOf(dealt.ticks, index)).toBeCloseTo(series.dot[index] ?? 0, 6);
+    });
+  });
+
+  it('has crits deal twice what white hits do, half the time (a 2x crit is 2.0005x)', () => {
+    const { timeline } = fight({ duration: 10 });
+    const [white, yellow] = timeline.dealt.tiers.map(({ values }) => sumOf([{ values }], 0));
+    expect((yellow ?? 0) / (white ?? 1)).toBeCloseTo(2, 2);
+  });
+});

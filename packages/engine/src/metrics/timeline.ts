@@ -5,6 +5,9 @@ import type { Fought } from '@/timeline/fight';
 import type { Kept, LeftAt } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
+import type { DamageSteps } from './dealt';
+import { dealtOf } from './dealt';
+
 /** A value from a time on, until the next step: in expected value, an expected one. */
 export type Step = { readonly t: number; readonly value: number };
 
@@ -30,6 +33,8 @@ export type Timeline = {
   /** What each layer had left. */
   readonly layers: Readonly<Record<Layer, readonly Step[]>>;
   readonly events: readonly FightEvent[];
+  /** What each step of the fight dealt, by crit tier, damage type and status. */
+  readonly dealt: DamageSteps;
 };
 
 /** Adds a step where the value changed. Times only grow, as zero-long stretches are skipped. */
@@ -130,5 +135,6 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
       })),
     layers: layersOf(fought.layers),
     events: eventsOf(fought, lasted),
+    dealt: dealtOf(fought, lasted),
   };
 };
