@@ -85,7 +85,7 @@ export const useModPicker = (props: ModPickerProps) => {
     dragAndDropHooks,
     searchLabel: `Search ${noun}`,
     listLabel: `${noun[0]?.toUpperCase() ?? ''}${noun.slice(1)} for ${weapon.name}`,
-    emptyText: `No ${noun} for ${weapon.name} match "${search}".`,
+    emptyText: `No ${noun} for ${weapon.name} match.`,
     polarity: polarity ?? ANY,
     polarityOptions: POLARITY_OPTIONS,
     order,

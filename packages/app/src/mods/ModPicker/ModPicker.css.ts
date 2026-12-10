@@ -41,6 +41,8 @@ export const list = style({
   // Collapsed, with no gain to show: wider than tall.
   vars: { [collapsedHeight]: PICKED_HEIGHT },
   '@media': { '(hover: none)': { gridTemplateRows: 'auto', gridAutoColumns: '152px' } },
+  // Empty, its message spans the list, centred, rather than taking the first card's cell.
+  selectors: { '&[data-empty]': { display: 'block' } },
 });
 
 export const item = style([
