@@ -1,0 +1,95 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { must } from '@abacus/data/assert';
+import { type Scenario, scenarioSchema } from '@abacus/data/schema/scenario';
+
+import { evaluateNow } from '@/engine/evaluateNow';
+import { library } from '@/testing/library';
+
+import { DEFAULT_BUILDS, shownBuild } from '../builds';
+import { TargetDialog } from './TargetDialog';
+
+const clem = { ...DEFAULT_BUILDS.shared, build: shownBuild(DEFAULT_BUILDS).build };
+
+const renderDialog = (scenario: Scenario = clem) => {
+  const handleChange = vi.fn<(scenario: Scenario) => void>();
+  const handleOpenChange = vi.fn<(isOpen: boolean) => void>();
+  render(
+    <TargetDialog
+      library={library}
+      scenario={scenario}
+      isOpen
+      onOpenChange={handleOpenChange}
+      onChange={handleChange}
+    />,
+  );
+  return { handleChange, handleOpenChange };
+};
+
+/** The scenario Use this target handed on, as the Worker would check and evaluate it. */
+const used = (handle: ReturnType<typeof renderDialog>['handleChange']) => {
+  const scenario = scenarioSchema.parse(must(handle.mock.lastCall, 'Used')[0]);
+  expect(evaluateNow(scenario, library).byAttack.length).toBeGreaterThan(0);
+  return scenario;
+};
+
+const option = (name: RegExp) => screen.getByRole('option', { name });
+
+it('opens on Clem, its stats, and counts it as a faction', async () => {
+  const { handleChange, handleOpenChange } = renderDialog();
+  expect(screen.getByRole('radio', { name: /^Clem/ })).toHaveProperty('checked', true);
+  expect(screen.getByText('1,000,000 at level 1, growing with it')).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: /Counts as faction/ }));
+  await userEvent.click(option(/^Grineer$/));
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  expect(used(handleChange).enemy).toMatchObject({ id: 'clem', level: 9999, faction: 'grineer' });
+  expect(handleOpenChange).toHaveBeenCalledWith(false);
+});
+
+it('picks one enemy by its faction and name, at its own level, and sets it up', async () => {
+  const { handleChange } = renderDialog();
+  await userEvent.click(screen.getByRole('radio', { name: /^One enemy/ }));
+  const use = () => screen.getByRole('button', { name: 'Use this target' });
+  expect(use().getAttribute('aria-disabled')).toBe('true');
+  await userEvent.click(option(/^Grineer/));
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search enemies' }), 'lancer');
+  await userEvent.click(option(/^Lancer$/));
+  const setup = screen.getByRole('region', { name: 'Enemy setup' });
+  const level = within(setup).getByRole('textbox', { name: 'Level' });
+  await userEvent.clear(level);
+  await userEvent.type(level, '100{Enter}');
+  await userEvent.click(use());
+  expect(used(handleChange).enemy).toEqual({
+    id: 'lancer',
+    level: 100,
+    steelPath: false,
+    modifiers: [],
+  });
+});
+
+it('sets where the shots go', async () => {
+  const { handleChange } = renderDialog();
+  const effort = screen.getByRole('region', { name: 'Effort' });
+  const head = within(effort).getByRole('textbox', { name: /^Headshots/ });
+  await userEvent.clear(head);
+  await userEvent.type(head, '60{Enter}');
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  expect(used(handleChange).aim).toMatchObject({ head: 0.6, body: 0.4 });
+});
+
+it('leaves the scenario as it was on Cancel', async () => {
+  const { handleChange, handleOpenChange } = renderDialog();
+  await userEvent.click(screen.getByRole('radio', { name: /^One enemy/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(handleChange).not.toHaveBeenCalled();
+  expect(handleOpenChange).toHaveBeenCalledWith(false);
+});
+
+it('offers battle groups and custom enemies, and says why not yet', () => {
+  renderDialog();
+  for (const name of [/^Battle group/, /^Custom enemy/]) {
+    expect(screen.getByRole('radio', { name })).toHaveProperty('disabled', true);
+  }
+});

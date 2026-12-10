@@ -10,7 +10,9 @@ import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Loading } from '@/ui/Loading/Loading';
 import { defined } from '@/ui/props';
 
+import { TargetDialog } from '../TargetDialog/TargetDialog';
 import * as styles from './RunSection.css';
+import { useRunSection } from './RunSection.hooks';
 
 export type RunSectionProps = {
   readonly library: Library;
@@ -23,7 +25,8 @@ export type RunSectionProps = {
   readonly isStale?: boolean;
   readonly onChange: (scenario: Scenario) => void;
   readonly onRerun: () => void;
-  readonly onChangeTarget: () => void;
+  /** The scenario against the target the dialog picked. */
+  readonly onTargetChange: (scenario: Scenario) => void;
   readonly onShowWarnings: () => void;
   readonly onShowLeftOut: () => void;
 };
@@ -42,38 +45,57 @@ const Problem = ({ problem }: { readonly problem: ReplyProblem }) =>
     <EmptyState title="The engine failed">{problem.message}</EmptyState>
   );
 
-/** The target and how the fight runs side by side, and the build's results across under them. */
-export const RunSection = ({ reply, ...props }: RunSectionProps) => (
-  <section aria-label="Target and run" className={styles.section}>
-    <div className={styles.target}>
-      <TargetSummary
-        scenario={props.scenario}
+type TargetProps = Pick<RunSectionProps, 'library' | 'scenario' | 'onTargetChange'>;
+
+/** The target in words and Change target, which opens the dialog, new each time. */
+const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSection> }) => (
+  <div className={styles.target}>
+    <TargetSummary
+      scenario={props.scenario}
+      library={props.library}
+      onChange={props.run.handleChangeTarget}
+    />
+    {props.run.isTargetOpen && (
+      <TargetDialog
         library={props.library}
-        onChange={props.onChangeTarget}
-      />
-    </div>
-    <div className={styles.run}>
-      <RunControls
         scenario={props.scenario}
-        onChange={props.onChange}
-        onRerun={props.onRerun}
-        {...defined({ done: props.done })}
+        isOpen
+        onOpenChange={props.run.handleTargetOpen}
+        onChange={props.onTargetChange}
       />
-    </div>
-    <div
-      className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
-      aria-busy={props.isStale}
-    >
-      {reply === undefined && <Loading label="Working out the damage" lines={2} />}
-      {reply?.status === 'evaluated' && (
-        <ResultsBar
-          result={reply.result}
-          onShowWarnings={props.onShowWarnings}
-          onShowLeftOut={props.onShowLeftOut}
-          {...defined({ fight: props.fight })}
-        />
-      )}
-      {reply !== undefined && reply.status !== 'evaluated' && <Problem problem={reply} />}
-    </div>
-  </section>
+    )}
+  </div>
 );
+
+/** The target and how the fight runs side by side, and the build's results across under them. */
+export const RunSection = ({ reply, ...props }: RunSectionProps) => {
+  const run = useRunSection();
+  return (
+    <section aria-label="Target and run" className={styles.section}>
+      <Target {...props} run={run} />
+      <div className={styles.run}>
+        <RunControls
+          scenario={props.scenario}
+          onChange={props.onChange}
+          onRerun={props.onRerun}
+          {...defined({ done: props.done })}
+        />
+      </div>
+      <div
+        className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
+        aria-busy={props.isStale}
+      >
+        {reply === undefined && <Loading label="Working out the damage" lines={2} />}
+        {reply?.status === 'evaluated' && (
+          <ResultsBar
+            result={reply.result}
+            onShowWarnings={props.onShowWarnings}
+            onShowLeftOut={props.onShowLeftOut}
+            {...defined({ fight: props.fight })}
+          />
+        )}
+        {reply !== undefined && reply.status !== 'evaluated' && <Problem problem={reply} />}
+      </div>
+    </section>
+  );
+};

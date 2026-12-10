@@ -38,7 +38,7 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       onChange={screen.handleChange}
       onRerun={screen.run.handleRerun}
       isStale={screen.run.isStale}
-      onChangeTarget={screen.handleChangeTarget}
+      onTargetChange={screen.handleTarget}
       onShowWarnings={screen.notices.handleShowWarnings}
       onShowLeftOut={screen.notices.handleShowLeftOut}
       {...defined({ reply: screen.run.reply, fight: screen.run.fight, done: screen.run.done })}

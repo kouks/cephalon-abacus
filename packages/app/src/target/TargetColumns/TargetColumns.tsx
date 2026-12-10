@@ -3,7 +3,7 @@ import { RadioGroup } from 'react-aria-components';
 
 import { ScenarioOption } from '../ScenarioOption/ScenarioOption';
 import { SearchList } from '../SearchList/SearchList';
-import { StepColumns } from '../StepColumns/StepColumns';
+import { StepColumns, type StepColumnsProps } from '../StepColumns/StepColumns';
 import { TARGET_KINDS, type TargetPicks } from '../target';
 import { useTargetColumns } from './TargetColumns.hooks';
 
@@ -11,6 +11,8 @@ export type TargetColumnsProps = {
   readonly library: Library;
   readonly picks: TargetPicks;
   readonly onChange: (picks: TargetPicks) => void;
+  /** Columns after its own, for the kind picked: Clem's stats. */
+  readonly more?: StepColumnsProps['columns'];
 };
 
 /** The target dialog's walk: the kind of target, then for one enemy its faction and the enemy. */
@@ -30,5 +32,5 @@ export const TargetColumns = (props: TargetColumnsProps) => {
     ...column,
     content: <SearchList {...list} />,
   }));
-  return <StepColumns columns={[kindColumn, ...listColumns]} />;
+  return <StepColumns columns={[kindColumn, ...listColumns, ...(props.more ?? [])]} />;
 };
