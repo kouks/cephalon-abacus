@@ -2,14 +2,18 @@ import { expect, it } from 'vitest';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
-import { maxRankOf, pickableOf } from './pickable';
+import { drainAt } from './drain';
+import { elementPartsOf, maxRankOf, pickableOf, type PickOrder } from './pickable';
 
 const modules = [...library.modules.values()];
 const soma = weaponOf('soma-prime');
+const parts = elementPartsOf(library.damageTypes);
 const pick = (options: {
   kind?: 'mod' | 'exilus' | 'arcane';
   search?: string;
   equipped?: string[];
+  polarity?: 'madurai' | 'naramon';
+  order?: PickOrder;
 }) =>
   pickableOf({
     weapon: soma,
@@ -17,7 +21,13 @@ const pick = (options: {
     modules,
     equipped: (options.equipped ?? []).map(moduleOf),
     search: options.search ?? '',
+    parts,
+    polarity: options.polarity,
+    order: options.order ?? 'name',
   });
+
+const said = (search: string) =>
+  pick({ search }).map(({ mod }) => (mod.description ?? []).join(' ').toLowerCase());
 
 it('lists the mods that fit the weapon, by name, and finds them by any part of it', () => {
   const names = pick({ search: 'serration' }).map(({ mod }) => mod.name);
@@ -44,4 +54,28 @@ it('leaves out what is on already, and says what that excludes', () => {
 it('picks a mod at its max rank', () => {
   expect(maxRankOf(moduleOf('serration'))).toBe(10);
   expect(maxRankOf(moduleOf('primary-merciless'))).toBe(5);
+});
+
+it('finds a mod by what it does: "toxin" lists every Toxin mod', () => {
+  const ids = pick({ search: 'toxin' }).map(({ mod }) => mod.id);
+  expect(ids).toContain('infected-clip');
+  expect(said('toxin').every((text) => text.includes('toxin'))).toBe(true);
+});
+
+it('finds the mods of the elements a combined one is made of: "viral" lists Toxin and Cold', () => {
+  const ids = pick({ search: 'viral' }).map(({ mod }) => mod.id);
+  expect(ids).toEqual(expect.arrayContaining(['infected-clip', 'cryo-rounds']));
+  expect(said('viral').every((text) => text.includes('toxin') || text.includes('cold'))).toBe(true);
+});
+
+it('keeps only the polarity asked for', () => {
+  const found = pick({ polarity: 'naramon' });
+  expect(found.length).toBeGreaterThan(0);
+  expect(found.every(({ mod }) => mod.polarity === 'naramon')).toBe(true);
+});
+
+it('sorts by drain at max rank, the most first, then by name', () => {
+  const drains = pick({ order: 'drain' }).map(({ mod }) => drainAt(mod, maxRankOf(mod)));
+  expect(drains).toEqual([...drains].sort((a, b) => b - a));
+  expect(drains[0]).toBeGreaterThan(drains.at(-1) ?? 0);
 });

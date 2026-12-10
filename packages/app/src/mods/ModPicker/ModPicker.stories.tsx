@@ -5,6 +5,7 @@ import { fn, userEvent } from 'storybook/test';
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
 import { ModGrid } from '../ModGrid/ModGrid';
+import { elementPartsOf } from '../pickable';
 import type { SlotKind } from '../problems';
 import type { Equipped, SlotId, SlotState } from '../slots';
 import { ModPicker } from './ModPicker';
@@ -18,6 +19,7 @@ const meta = {
     weapon: weaponOf('soma-prime'),
     kind: 'mod',
     modules,
+    parts: elementPartsOf(library.damageTypes),
     equipped: [moduleOf('serration'), moduleOf('point-strike')],
     onPick: fn(),
     onEquip: fn(),

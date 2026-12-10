@@ -11,22 +11,13 @@ export const picker = style({ display: 'flex', flexDirection: 'column', gap: the
 export const head = style({
   display: 'flex',
   flexWrap: 'wrap',
-  alignItems: 'flex-start',
+  alignItems: 'center',
   gap: theme.space[4],
 });
 
-/** The search's label is for screen readers alone: this stands in for it, so its box lines up with the rank's. */
-export const search = style({
-  flex: '1 1 240px',
-  maxWidth: '320px',
-  '::before': {
-    content: '""',
-    display: 'block',
-    height: '1lh',
-    marginBottom: theme.space[1],
-    fontSize: theme.size.md,
-  },
-});
+export const search = style({ flex: '1 1 240px', maxWidth: '320px' });
+
+export const polarity = style({ flex: '0 1 12rem' });
 
 const PICKED_HEIGHT = '6.25rem';
 

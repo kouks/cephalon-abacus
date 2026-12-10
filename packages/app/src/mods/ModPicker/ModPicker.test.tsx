@@ -4,6 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 import { library, moduleOf, weaponOf } from '@/testing/library';
 
+import { elementPartsOf } from '../pickable';
 import { ModPicker } from './ModPicker';
 
 const modules = [...library.modules.values()];
@@ -16,6 +17,7 @@ const picker = (kind: 'mod' | 'arcane' = 'mod') => {
       weapon={weaponOf('soma-prime')}
       kind={kind}
       modules={modules}
+      parts={elementPartsOf(library.damageTypes)}
       equipped={[moduleOf('serration')]}
       onPick={onPick}
       onEquip={onEquip}
@@ -28,6 +30,8 @@ it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
   const onPick = picker();
   await userEvent.tab();
   await userEvent.keyboard('heavy caliber');
+  await userEvent.tab();
+  await userEvent.tab();
   await userEvent.tab();
   expect(document.activeElement?.textContent).toContain('Heavy Caliber');
   await userEvent.keyboard('{Enter}');
@@ -73,4 +77,26 @@ it('gives every mod a drag handle, so the keyboard and screen readers can drag i
   expect(handles).toHaveLength(rows.length);
   expect(warn.mock.calls.flat().join('\n')).not.toContain('slot="drag"');
   warn.mockRestore();
+});
+
+const names = () => screen.getAllByRole('row').map((row) => row.textContent);
+
+it('finds a combined element by its parts', async () => {
+  picker();
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'toxin');
+  expect(names().some((name) => name.includes('Malignant Force'))).toBe(true);
+});
+
+it('keeps one polarity and sorts by drain, by keyboard alone', async () => {
+  picker();
+  await userEvent.tab();
+  await userEvent.tab();
+  await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
+  expect(names().some((name) => name.includes('Heavy Caliber'))).toBe(true);
+  expect(names().some((name) => name.includes('Critical Delay'))).toBe(false);
+  await userEvent.tab();
+  await userEvent.keyboard('{ArrowRight}{Enter}');
+  const drains = names().map((name) => Number(/Drain (\d+)/.exec(name)?.[1]));
+  expect(drains).toEqual([...drains].sort((a, b) => b - a));
+  expect(drains[0]).toBeGreaterThan(drains.at(-1) ?? 0);
 });

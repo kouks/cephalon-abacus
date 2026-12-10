@@ -5,6 +5,7 @@ import { must } from '@abacus/data/assert';
 
 import { emptied, freeSlotFor, inSlot, moved, put, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
+import { elementPartsOf } from '@/mods/pickable';
 
 import { withSlots, withWeapon } from '../builds';
 import { kindOf, slotStateOf } from '../modSlots';
@@ -76,6 +77,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
       arcane: slotStateOf('arcane', options),
     },
     modules: modulesIn(library),
+    parts: elementPartsOf(library.damageTypes),
     equipped,
     kind: kindOf(target),
     handlePress: setPressed,
