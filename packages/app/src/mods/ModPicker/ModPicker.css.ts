@@ -3,19 +3,12 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing, REDUCED_MOTION } from '@/ui/Control.css';
 
-import { collapsedHeight } from '../CardFrame.css';
+import { collapsedHeight, openShift, openTop } from '../CardFrame.css';
 import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
 
 export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
-/** Stays in view as the page scrolls the cards, over them. No scroll box, which would clip an opened card. */
 export const head = style({
-  position: 'sticky',
-  top: 0,
-  // Over collapsed cards (0), under an opened one (2).
-  zIndex: 1,
-  paddingBlock: theme.space[2],
-  background: theme.color.surface.panel,
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
@@ -35,14 +28,26 @@ export const search = style({
   },
 });
 
+const PICKED_HEIGHT = '6.25rem';
+
+/**
+ * Three rows of collapsed cards, filling columns, that scroll sideways. A phone, whose cards stay
+ * whole, has one row.
+ */
 export const list = style({
   display: 'grid',
-  // Two a row on a phone, narrower than 200px each where that is all there is.
-  gridTemplateColumns: `repeat(auto-fill, minmax(min(200px, calc((100% - ${theme.space[4]}) / 2)), 1fr))`,
+  gridAutoFlow: 'column',
+  gridTemplateRows: `repeat(3, ${PICKED_HEIGHT})`,
+  gridAutoColumns: '13rem',
   gap: theme.space[4],
   margin: 0,
-  // Room for the badges over the cards' corners.
+  // Room for the badges over the cards' corners, and the scrollbar.
   padding: theme.space[3],
+  overflowX: 'auto',
+  overflowY: 'hidden',
+  // Collapsed, with no gain to show: wider than tall.
+  vars: { [collapsedHeight]: PICKED_HEIGHT },
+  '@media': { '(hover: none)': { gridTemplateRows: 'auto', gridAutoColumns: '152px' } },
 });
 
 export const item = style([
@@ -51,9 +56,13 @@ export const item = style([
     position: 'relative',
     borderRadius: theme.radius.card,
     cursor: 'pointer',
-    // Collapsed, with no gain to show: wider than tall.
-    vars: { [cardWidth]: '100%', [cardHeight]: '100%', [collapsedHeight]: '6.25rem' },
-    selectors: { '&[data-dragging]': { opacity: 0.5 } },
+    vars: { [cardWidth]: '100%', [cardHeight]: '100%' },
+    selectors: {
+      '&[data-dragging]': { opacity: 0.5 },
+      // The scroll box clips: the top row opens down, the bottom row up.
+      '&:nth-child(3n + 1)': { vars: { [openTop]: '0', [openShift]: '0' } },
+      '&:nth-child(3n)': { vars: { [openTop]: '100%', [openShift]: '-100%' } },
+    },
   },
 ]);
 

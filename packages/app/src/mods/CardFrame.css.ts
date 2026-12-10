@@ -18,6 +18,10 @@ export const COLLAPSED_HEIGHT = '8.25rem';
 /** A list of cards with no gain to show sets them shorter. */
 export const collapsedHeight = createVar();
 
+/** Where an opened card grows from: its middle, or down from its top or up from its foot in a scroll box's first or last row. */
+export const openTop = createVar();
+export const openShift = createVar();
+
 /** A phone can't hover, so its cards stay whole. */
 const CAN_HOVER = '(hover: hover)';
 const MOTION = '(prefers-reduced-motion: no-preference)';
@@ -70,8 +74,8 @@ export const leaning = style({
         [`${collapsible} > &`]: {
           position: 'absolute',
           insetInline: 0,
-          top: '50%',
-          translate: '0 -50%',
+          top: fallbackVar(openTop, '50%'),
+          translate: `0 ${fallbackVar(openShift, '-50%')}`,
           height: 'auto',
           minHeight: '100%',
           aspectRatio: 'auto',

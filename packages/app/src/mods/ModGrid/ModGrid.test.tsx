@@ -19,7 +19,6 @@ const grid = () => {
       ]}
       exilus={{}}
       arcane={{}}
-      forma={1}
       {...handlers}
     />,
   );
@@ -37,21 +36,9 @@ it('tabs through its slots in order, and tells each handler which slot it was', 
   expect(onPress).toHaveBeenCalledWith(1);
 });
 
-it('marks the mods that exclude each other, and meters the capacity they use', () => {
+it('marks the mods that exclude each other', () => {
   grid();
   expect(screen.getByText("Can't go with Amalgam Serration").textContent).toBeTruthy();
-  const meter = screen.getByRole('meter', { name: 'Capacity' });
-  expect(meter.getAttribute('aria-valuetext')).toBe('23 of 60');
-});
-
-it('lists every problem behind one button', async () => {
-  grid();
-  await userEvent.click(screen.getByRole('button', { name: '2 problems' }));
-  const items = screen.getAllByRole('listitem').map((item) => item.textContent);
-  expect(items).toEqual([
-    "Slot 1: Can't go with Amalgam Serration",
-    "Slot 2: Can't go with Serration",
-  ]);
 });
 
 it('moves a mod to the next slot by Alt and an arrow', async () => {

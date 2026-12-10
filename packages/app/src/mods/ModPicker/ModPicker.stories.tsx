@@ -108,7 +108,6 @@ export const WithGrid: Story = {
           <ModGrid
             weapon={args.weapon}
             {...slotsOf(build)}
-            forma={1}
             onPress={setTarget}
             onDrop={put}
             onRemove={(slot) => {

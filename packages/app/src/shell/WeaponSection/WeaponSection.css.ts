@@ -22,3 +22,5 @@ export const weapon = style({
 export const mods = style({ flex: '1 1 56rem', minWidth: 0 });
 
 export const picker = style({ flex: '1 1 100%', minWidth: 0 });
+
+export const capacity = style({ flex: '1 1 100%', minWidth: 0 });
