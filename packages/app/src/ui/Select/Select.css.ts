@@ -3,7 +3,7 @@ import { globalStyle, style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 
 import { box } from '../Control.css';
-import { label, tick } from '../OptionList/OptionList.css';
+import { label, mark } from '../OptionList/OptionList.css';
 
 export const root = style({});
 
@@ -34,6 +34,6 @@ export const value = style({
   selectors: { '&[data-placeholder]': { color: theme.color.text.muted } },
 });
 
-globalStyle(`${value} > ${tick}`, { display: 'none' });
+globalStyle(`${value} > ${mark}`, { display: 'none' });
 
 globalStyle(`${value} > ${label}`, { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' });

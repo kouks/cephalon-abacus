@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
@@ -43,8 +43,39 @@ export const item = style({
   '@media': { [TOUCH]: { minHeight: theme.control.lg } },
 });
 
-/** The selected item's tick, kept in place for the others so labels line up. */
-export const tick = style({ display: 'flex', width: '16px', color: theme.color.accent.text });
+const bar = `inset 3px 0 0 ${theme.color.accent.base}`;
+
+/**
+ * A row of a popover's list, or a step of a walk: flush with its column, the chosen one on a darker
+ * row with a thick accent bar along its edge, so it shows by shape as well as colour.
+ */
+export const items = styleVariants({
+  tick: [item],
+  step: [
+    item,
+    {
+      minHeight: '36px',
+      padding: `0 ${theme.space[3]} 0 ${theme.space[5]}`,
+      borderRadius: 0,
+      selectors: {
+        '&[data-selected]': {
+          background: theme.color.surface.selected,
+          boxShadow: bar,
+          fontWeight: theme.weight.medium,
+        },
+        '&[data-selected][data-focus-visible]': {
+          boxShadow: `${bar}, inset 0 0 0 1px ${theme.color.accent.base}`,
+        },
+      },
+    },
+  ],
+});
+
+/** The chosen item's tick or chevron, kept in place for the others so labels line up. */
+export const mark = style({ display: 'flex', width: '16px', color: theme.color.accent.text });
+
+// A step's chevron points on from the end of its row, after its badge.
+globalStyle(`${items.step} > ${mark}`, { order: 1 });
 
 export const icon = style({ display: 'flex' });
 

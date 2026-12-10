@@ -75,6 +75,8 @@ export const title = style({
 
 export const body = style({ flex: 1, overflow: 'auto', padding: theme.space[5] });
 
+export const flush = style([body, { padding: 0 }]);
+
 export const footer = style({
   display: 'flex',
   flexWrap: 'wrap',

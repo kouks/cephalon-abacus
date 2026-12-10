@@ -1,106 +1,113 @@
-import { style } from '@vanilla-extract/css';
+import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
-
-export const picks = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.space[2],
-  minHeight: '1lh',
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-  color: theme.color.text.secondary,
-  fontSize: theme.size.md,
-});
-
-/** "Grineer › Lancer": each pick after the first follows a chevron. */
-export const pick = style({
-  selectors: {
-    '& + &::before': { content: '"›"', marginRight: theme.space[2], color: theme.color.text.muted },
-  },
-});
 
 /** Below this, the columns stack: a phone, or a narrow window. */
 export const NARROW = 'screen and (max-width: 60rem)';
 
-/** As tall as the dialog's body, so its lists can fill it; stacked, as tall as they are. */
-export const steps = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[3],
-  height: '100%',
-  '@media': { [NARROW]: { height: 'auto' } },
-});
+/** How many columns share the width between the first and the aside. */
+export const middle = createVar();
 
 /**
- * The kind, two steps after it and the aside, each in a track of its own from the start, so none
- * moves as the next opens; a rule between each. Stacked where they don't fit.
+ * The first step, those after it and the aside, each in a track of its own from the start, so none
+ * moves as the next opens. As tall as the dialog's body, so its lists can fill it; stacked, as tall
+ * as they are.
  */
 export const columns = style({
   display: 'grid',
-  flex: 1,
-  gridTemplateColumns: '15rem repeat(2, minmax(0, 1fr)) 20rem',
+  gridTemplateColumns: `15.5rem repeat(${middle}, minmax(0, 1fr)) 22.5rem`,
   gridTemplateRows: 'minmax(0, 1fr)',
-  alignItems: 'stretch',
-  minHeight: 0,
+  height: '100%',
   '@media': {
-    [NARROW]: {
-      gridTemplateColumns: 'minmax(0, 1fr)',
-      gridTemplateRows: 'none',
-      rowGap: theme.space[5],
-    },
+    [NARROW]: { gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'none', height: 'auto' },
   },
 });
 
+/** A rule between each, flush with the dialog's edges. */
 export const column = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[2],
   minWidth: 0,
   minHeight: 0,
-  paddingInline: theme.space[5],
-  selectors: {
-    '&:first-child': { paddingInlineStart: 0 },
-    '& + &': { borderInlineStart: `1px solid ${theme.color.line.default}` },
-  },
+  selectors: { '& + &': { borderInlineStart: `1px solid ${theme.color.line.default}` } },
   '@media': {
     [NARROW]: {
-      paddingInline: 0,
-      selectors: { '& + &': { borderInlineStart: 'none' } },
+      selectors: {
+        '& + &': {
+          borderInlineStart: 'none',
+          borderBlockStart: `1px solid ${theme.color.line.default}`,
+        },
+      },
     },
   },
 });
 
-/**
- * The last track, whichever steps are open, with its rule. It scrolls on its own where it is taller
- * than the lists, with room inside for a focus ring.
- */
-export const aside = style({
-  gridColumn: '4',
-  gridRow: '1',
-  minWidth: 0,
+export const aside = style([column, { background: theme.color.surface.raised }]);
+
+/** The aside's content, which scrolls on its own where it is taller than the lists. */
+export const setup = style({
+  flex: 1,
+  minHeight: 0,
   overflow: 'auto',
-  marginBlock: `calc(-1 * ${theme.space[1]})`,
-  padding: `${theme.space[1]} ${theme.space[1]} ${theme.space[1]} ${theme.space[5]}`,
-  borderInlineStart: `1px solid ${theme.color.line.default}`,
-  '@media': {
-    [NARROW]: {
-      gridColumn: 'auto',
-      gridRow: 'auto',
-      overflow: 'visible',
-      marginBlock: 0,
-      padding: 0,
-      borderInlineStart: 'none',
-    },
-  },
+  padding: theme.space[5],
+  '@media': { [NARROW]: { overflow: 'visible' } },
+});
+
+/** A column's head, all of one height, so they line up as one band along the top. */
+export const step = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.space[2],
+  flex: 'none',
+  height: '48px',
+  boxSizing: 'border-box',
+  padding: `0 ${theme.space[3]} 0 ${theme.space[5]}`,
+  borderBlockEnd: `1px solid ${theme.color.line.default}`,
+});
+
+const number = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flex: 'none',
+  width: '20px',
+  height: '20px',
+  borderRadius: '50%',
+  fontSize: theme.size.xs,
+  fontWeight: theme.weight.semibold,
+  lineHeight: theme.leading.tight,
+});
+
+/** A step's number: lit once it is open, an outline while it is shut. */
+export const numbers = styleVariants({
+  open: [number, { background: theme.color.accent.wash, color: theme.color.accent.onWash }],
+  shut: [
+    number,
+    { boxShadow: `inset 0 0 0 1px ${theme.color.line.strong}`, color: theme.color.text.muted },
+  ],
 });
 
 export const title = style({
+  flex: 'none',
   margin: 0,
   color: theme.color.text.muted,
   fontSize: theme.size.sm,
   fontWeight: theme.weight.semibold,
   letterSpacing: theme.tracking.caps,
   textTransform: 'uppercase',
+});
+
+export const pick = style({
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  fontWeight: theme.weight.medium,
+});
+
+export const next = style({
+  display: 'flex',
+  flex: 'none',
+  marginInlineStart: 'auto',
+  color: theme.color.text.muted,
 });

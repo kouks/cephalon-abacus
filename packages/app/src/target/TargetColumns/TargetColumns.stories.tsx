@@ -24,7 +24,11 @@ const meta = {
         />
       );
     };
-    return <Stateful />;
+    return (
+      <div style={{ height: 640 }}>
+        <Stateful />
+      </div>
+    );
   },
 } satisfies Meta<typeof TargetColumns>;
 
@@ -32,13 +36,13 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Nothing picked: the first column alone. */
+/** Nothing picked: the first step open, the rest shut. */
 export const Start: Story = {};
 
-/** Clem: nothing more to pick. */
+/** Clem: nothing more to pick; its stats are the target dialog's. */
 export const Clem: Story = { args: { picks: { kind: 'clem' } } };
 
-/** One enemy: its faction opens next. */
+/** One enemy: its faction opens next, the enemy still shut. */
 export const OneEnemy: Story = { args: { picks: { kind: 'enemy' } } };
 
 /** One enemy, picked: Grineer, then a Heavy Gunner Eximus. */

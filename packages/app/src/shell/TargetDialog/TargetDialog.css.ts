@@ -2,45 +2,47 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The enemy's setup, in the columns' last track. */
-export const part = style({
+/** Clem's column: its stats' card, and the faction it counts as under it. */
+export const clem = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[2],
-  minWidth: 0,
+  gap: theme.space[4],
+  flex: 1,
+  minHeight: 0,
+  overflow: 'auto',
+  padding: theme.space[5],
 });
-
-/** As a column's title is. */
-export const title = style({
-  margin: 0,
-  color: theme.color.text.muted,
-  fontSize: theme.size.sm,
-  fontWeight: theme.weight.semibold,
-  letterSpacing: theme.tracking.caps,
-  textTransform: 'uppercase',
-});
-
-export const clem = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
 export const stats = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[2],
+  maxWidth: '560px',
   margin: 0,
+  border: `1px solid ${theme.color.line.strong}`,
+  borderRadius: theme.radius.md,
+  background: theme.color.surface.raised,
 });
 
-export const stat = style({ display: 'flex', flexDirection: 'column' });
-
-export const term = style({ color: theme.color.text.secondary, fontSize: theme.size.sm });
-
-/** A stat's value, and the armor's switch under it. */
-export const value = style({
+/** A stat's row: its name, its value, and the armor's switch at its end; a rule between each. */
+export const stat = style({
   display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
-  gap: theme.space[1],
-  margin: 0,
+  alignItems: 'center',
+  gap: theme.space[3],
+  minHeight: '36px',
+  padding: `${theme.space[1]} ${theme.space[3]}`,
+  selectors: { '& + &': { borderTop: `1px solid ${theme.color.line.strong}` } },
 });
+
+export const term = style({
+  flex: 'none',
+  width: '6.5rem',
+  color: theme.color.text.secondary,
+  fontSize: theme.size.md,
+});
+
+export const value = style({ flex: 1, minWidth: 0, margin: 0 });
+
+export const toggle = style({ flex: 'none', margin: 0 });
 
 /** What the target comes to, on the left of the buttons. */
 export const summary = style({
@@ -49,3 +51,5 @@ export const summary = style({
   alignSelf: 'center',
   color: theme.color.text.secondary,
 });
+
+export const name = style({ color: theme.color.text.primary, fontWeight: theme.weight.semibold });

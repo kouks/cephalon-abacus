@@ -11,9 +11,9 @@ const meta = {
   title: 'Target/ScenarioOption',
   component: ScenarioOption,
   args: clem,
-  // In its group's border, as TargetColumns puts it.
+  // In its column, as TargetColumns puts it.
   render: (args) => (
-    <RadioGroup aria-label="Target" defaultValue="clem" className={kinds} style={{ width: 240 }}>
+    <RadioGroup aria-label="Target" defaultValue="clem" className={kinds} style={{ width: 248 }}>
       <ScenarioOption {...args} />
     </RadioGroup>
   ),
@@ -35,10 +35,10 @@ export const BattleGroup: Story = { args: group };
 /** A custom enemy. */
 export const Custom: Story = { args: custom };
 
-/** All four as one control, as the target dialog has them: Clem chosen. */
+/** All four as the target dialog's first column has them: Clem chosen. */
 export const Group: Story = {
   render: () => (
-    <RadioGroup aria-label="Target" defaultValue="clem" className={kinds} style={{ width: 240 }}>
+    <RadioGroup aria-label="Target" defaultValue="clem" className={kinds} style={{ width: 248 }}>
       {TARGET_KINDS.map((kind) => (
         <ScenarioOption key={kind.id} {...kind} />
       ))}

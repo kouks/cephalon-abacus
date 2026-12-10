@@ -4,7 +4,7 @@ import type { TargetColumnsProps } from './TargetColumns';
 const pickOf = (pick: string | undefined) => (pick === undefined ? {} : { pick });
 const selectedOf = (selected: string | undefined) => (selected === undefined ? {} : { selected });
 
-/** For one enemy, its faction's column and, once that is picked, its enemy's. */
+/** For one enemy, its faction's column and its enemy's, which lists the faction's once it is picked. */
 const enemyLists = ({ library, picks, onChange }: TargetColumnsProps) => {
   const { faction, enemy } = picks;
   const factionName = faction === undefined ? undefined : library.factions.get(faction)?.name;
@@ -20,14 +20,13 @@ const enemyLists = ({ library, picks, onChange }: TargetColumnsProps) => {
       onSelect: (id: string) => onChange({ kind: 'enemy', faction: id }),
     },
   };
-  if (faction === undefined) return [factionList];
   const enemyList = {
     id: 'enemy',
     title: 'Enemy',
     ...pickOf(enemyName),
     list: {
       label: 'Enemies',
-      options: enemyOptions(library, faction),
+      options: faction === undefined ? [] : enemyOptions(library, faction),
       ...selectedOf(enemy),
       onSelect: (id: string) => onChange({ ...picks, enemy: id }),
     },

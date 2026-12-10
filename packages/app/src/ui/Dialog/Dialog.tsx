@@ -12,6 +12,8 @@ export type DialogProps = {
   /** The buttons at its foot: the one that finishes it last. */
   readonly actions?: ReactNode;
   readonly size?: 'md' | 'lg' | 'xl';
+  /** Its body edge to edge, with no padding, for what draws its own: the target dialog's columns. */
+  readonly isFlush?: boolean;
 };
 
 /**
@@ -25,6 +27,7 @@ export const Dialog = ({
   children,
   actions,
   size = 'md',
+  isFlush = false,
 }: DialogProps) => (
   <ModalOverlay
     className={styles.overlay}
@@ -42,7 +45,7 @@ export const Dialog = ({
               </Heading>
               <Button icon="close" label="Close" variant="ghost" onPress={close} />
             </header>
-            <div className={styles.body}>{children}</div>
+            <div className={isFlush ? styles.flush : styles.body}>{children}</div>
             {actions !== undefined && <footer className={styles.footer}>{actions}</footer>}
           </>
         )}

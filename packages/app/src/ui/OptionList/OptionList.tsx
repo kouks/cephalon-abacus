@@ -21,7 +21,14 @@ export type OptionListProps = {
   /** The one chosen, where it stands alone as a choice: the faction a target is of. */
   readonly selected?: string;
   readonly onSelect?: (id: string) => void;
+  /**
+   * How the chosen one shows: ticked on its left, or, as a step of a walk, barred, with a chevron
+   * to the next step on its right.
+   */
+  readonly variant?: 'tick' | 'step';
 };
+
+const MARKS = { tick: 'check', step: 'chevronRight' } as const;
 
 /** Single selection where it is a choice, none where it is a picker or a popover's. */
 const selectionOf = ({ selected, onSelect }: OptionListProps) =>
@@ -36,11 +43,13 @@ const selectionOf = ({ selected, onSelect }: OptionListProps) =>
         },
       };
 
-const Item = ({ option }: { readonly option: Option }) => (
-  <ListBoxItem id={option.id} textValue={option.label} className={styles.item}>
+type ItemProps = { readonly option: Option; readonly variant: keyof typeof MARKS };
+
+const Item = ({ option, variant }: ItemProps) => (
+  <ListBoxItem id={option.id} textValue={option.label} className={styles.items[variant]}>
     {({ isSelected }) => (
       <>
-        <span className={styles.tick}>{isSelected && <Icon name="check" />}</span>
+        <span className={styles.mark}>{isSelected && <Icon name={MARKS[variant]} />}</span>
         {option.icon !== undefined && (
           <span aria-hidden="true" className={styles.icon}>
             {option.icon}
@@ -58,7 +67,7 @@ const Item = ({ option }: { readonly option: Option }) => (
  * one that adds what is pressed, or one that keeps a choice.
  */
 export const OptionList = (props: OptionListProps) => {
-  const { options, label, onAction } = props;
+  const { options, label, onAction, variant = 'tick' } = props;
   return (
     <ListBox
       className={styles.list}
@@ -70,12 +79,12 @@ export const OptionList = (props: OptionListProps) => {
     >
       {sectionsOf(options).map(({ name, options: listed }) =>
         name === undefined ? (
-          listed.map((option) => <Item key={option.id} option={option} />)
+          listed.map((option) => <Item key={option.id} option={option} variant={variant} />)
         ) : (
           <ListBoxSection key={name} id={name}>
             <Header className={styles.header}>{name}</Header>
             {listed.map((option) => (
-              <Item key={option.id} option={option} />
+              <Item key={option.id} option={option} variant={variant} />
             ))}
           </ListBoxSection>
         ),
