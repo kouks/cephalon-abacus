@@ -13,6 +13,14 @@ const serration: Equipped = { mod: moduleOf('serration'), rank: 10 };
 const meta = {
   title: 'Mods/ModSlot',
   component: ModSlot,
+  // A slot fills its column of the grid; alone, it gets one a slot wide.
+  decorators: [
+    (Story) => (
+      <div style={{ width: 152 }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: { id: 0, kind: 'mod', label: 'Slot 1', onPress: fn(), onDrop: fn(), onRemove: fn() },
 } satisfies Meta<typeof ModSlot>;
 

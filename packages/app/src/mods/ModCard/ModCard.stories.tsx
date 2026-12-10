@@ -51,3 +51,13 @@ export const SetPiece: Story = {
 
 /** An arcane has no drain. */
 export const Arcane: Story = { args: { mod: moduleOf('primary-merciless') } };
+
+/** A long description, a size down, and a name of one long word, which breaks rather than push its drain off. */
+export const LongText: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16 }}>
+      <ModCard mod={moduleOf('galvanized-savvy')} />
+      <ModCard mod={moduleOf('counterbalance')} />
+    </div>
+  ),
+};

@@ -3,6 +3,8 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing, REDUCED_MOTION } from '@/ui/Control.css';
 
+import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
+
 export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
 export const head = style({
@@ -27,7 +29,8 @@ export const search = style({
 
 export const list = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, 152px)',
+  // Two a row on a phone, a little under 152px each where that is all there is.
+  gridTemplateColumns: `repeat(auto-fill, minmax(min(152px, calc((100% - ${theme.space[4]}) / 2)), 1fr))`,
   gap: theme.space[4],
   margin: 0,
   // Room for the badges over the cards' corners.
@@ -43,6 +46,7 @@ export const item = style([
     position: 'relative',
     borderRadius: theme.radius.card,
     cursor: 'pointer',
+    vars: { [cardWidth]: '100%', [cardHeight]: '100%' },
     selectors: { '&[data-dragging]': { opacity: 0.5 } },
   },
 ]);

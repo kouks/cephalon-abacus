@@ -51,8 +51,8 @@ const WeaponColumn = (section: Section) => (
 );
 
 /**
- * The weapon, picked by name, and its stats; its mods, arcane and exilus in their slots, and the
- * picker that fills the slot last pressed, or the first empty one.
+ * The weapon, picked by name, and its stats; its mods, arcane and exilus in their slots; and under
+ * them, across, the picker that fills the slot last pressed, or the first empty one.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
@@ -60,19 +60,20 @@ export const WeaponSection = (props: WeaponSectionProps) => {
     <section aria-label="Weapon and mods" className={styles.section}>
       <WeaponColumn {...section} />
       <div className={styles.mods}>
-        <Panel title="Mods" summary="Each mod shows what it adds to burst DPS">
-          <ModGrid
-            weapon={section.weapon}
-            slots={section.slots}
-            exilus={section.exilus}
-            arcane={section.arcane}
-            forma={0}
-            onPress={section.handlePress}
-            onDrop={section.handleDrop}
-            onRemove={section.handleRemove}
-            onMove={section.handleMove}
-          />
-          <h3 className={styles.target}>{section.target}</h3>
+        <ModGrid
+          weapon={section.weapon}
+          slots={section.slots}
+          exilus={section.exilus}
+          arcane={section.arcane}
+          forma={0}
+          onPress={section.handlePress}
+          onDrop={section.handleDrop}
+          onRemove={section.handleRemove}
+          onMove={section.handleMove}
+        />
+      </div>
+      <div className={styles.picker}>
+        <Panel title={section.title}>
           <ModPicker
             key={section.kind}
             weapon={section.weapon}

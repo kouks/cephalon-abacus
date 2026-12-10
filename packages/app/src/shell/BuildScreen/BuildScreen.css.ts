@@ -11,7 +11,8 @@ export const main = style({
   flexDirection: 'column',
   gap: theme.space[4],
   width: '100%',
-  maxWidth: '90rem',
+  // Used mostly on a desktop, so it takes the room a wide screen has.
+  maxWidth: '112rem',
   margin: '0 auto',
   padding: theme.space[4],
   boxSizing: 'border-box',

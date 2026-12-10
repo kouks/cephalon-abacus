@@ -1,4 +1,4 @@
-import { createVar, style, styleVariants } from '@vanilla-extract/css';
+import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
@@ -8,15 +8,20 @@ const rule = createVar();
 const gainInk = createVar();
 const accent = createVar();
 
+/** A slot or a list sets these to fill its column, each card of a row as tall as the tallest. */
+export const cardWidth = createVar();
+export const cardHeight = createVar();
+
 const card = style({
-  width: '152px',
-  minHeight: '200px',
+  width: fallbackVar(cardWidth, '152px'),
+  height: fallbackVar(cardHeight, 'auto'),
+  // The game's proportions at any width; a long description makes it taller still.
+  aspectRatio: '152 / 200',
   boxSizing: 'border-box',
   display: 'flex',
   flexDirection: 'column',
   borderRadius: theme.radius.card,
   border: '1px solid',
-  overflow: 'hidden',
   textAlign: 'left',
   fontFamily: theme.font.body,
   fontVariantNumeric: 'tabular-nums',
@@ -42,6 +47,10 @@ export const head = style({
 });
 
 export const name = style({
+  // A name of one long word (Counterbalance) breaks rather than push the drain off the card.
+  minWidth: 0,
+  overflowWrap: 'anywhere',
+  hyphens: 'auto',
   fontFamily: theme.font.display,
   fontSize: theme.size.base,
   fontWeight: theme.weight.semibold,
@@ -83,6 +92,9 @@ export const body = style({
 });
 
 export const line = style({ fontSize: theme.size.sm, lineHeight: theme.leading.snug, color: sub });
+
+/** A long description (Galvanized Savvy's) a size down, to fit the card. */
+export const longLine = style([line, { fontSize: theme.size.xs }]);
 
 export const marks = style({ display: 'flex', gap: theme.space[1], marginBottom: '2px' });
 

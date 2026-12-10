@@ -45,14 +45,14 @@ const Problem = ({ problem }: { readonly problem: ReplyProblem }) =>
 /** The target and how the fight runs side by side, and the build's results across under them. */
 export const RunSection = ({ reply, ...props }: RunSectionProps) => (
   <section aria-label="Target and run" className={styles.section}>
-    <div className={styles.part}>
+    <div className={styles.target}>
       <TargetSummary
         scenario={props.scenario}
         library={props.library}
         onChange={props.onChangeTarget}
       />
     </div>
-    <div className={styles.part}>
+    <div className={styles.run}>
       <RunControls
         scenario={props.scenario}
         onChange={props.onChange}
