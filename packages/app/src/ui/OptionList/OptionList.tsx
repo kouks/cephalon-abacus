@@ -41,6 +41,11 @@ const Item = ({ option }: { readonly option: Option }) => (
     {({ isSelected }) => (
       <>
         <span className={styles.tick}>{isSelected && <Icon name="check" />}</span>
+        {option.icon !== undefined && (
+          <span aria-hidden="true" className={styles.icon}>
+            {option.icon}
+          </span>
+        )}
         <span className={styles.label}>{option.label}</span>
         {option.badge !== undefined && <span className={styles.badge}>{option.badge}</span>}
       </>

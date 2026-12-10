@@ -15,17 +15,16 @@ import {
   type StatDraft,
   unitOf,
 } from './rivenDraft';
+import { polarityOption } from './polarityOptions';
 
 const NONE: Option = { id: 'none', label: 'None' };
 
 /** A number field's value, where a cleared one is NaN. */
 const numberOf = (value: number) => (Number.isNaN(value) ? undefined : value);
 
-const capitalised = (word: string) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
-
 export const POLARITY_OPTIONS: readonly Option[] = [
   NONE,
-  ...polaritySchema.options.map((id) => ({ id, label: capitalised(id) })),
+  ...polaritySchema.options.map(polarityOption),
 ];
 
 const polarityOf = (id: string) => polaritySchema.safeParse(id).data;

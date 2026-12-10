@@ -6,6 +6,7 @@ import type { Module, Polarity } from '@abacus/data/schema/module';
 import { polaritySchema } from '@abacus/data/schema/module';
 
 import { maxRankOf, pickableOf, type PickOrder } from '../pickable';
+import { polarityOption } from '../polarityOptions';
 import { wheeledLeft } from '../wheel';
 import type { SlotKind } from '../problems';
 import type { ModPickerProps } from './ModPicker';
@@ -15,9 +16,7 @@ const ANY = 'any';
 /** Every polarity a mod can have: a universal one is a slot's alone. */
 const POLARITY_OPTIONS = [
   { id: ANY, label: 'Any polarity' },
-  ...polaritySchema.options
-    .filter((polarity) => polarity !== 'universal')
-    .map((id) => ({ id, label: `${id[0]?.toUpperCase() ?? ''}${id.slice(1)}` })),
+  ...polaritySchema.options.filter((polarity) => polarity !== 'universal').map(polarityOption),
 ];
 
 const ORDER_OPTIONS = [
