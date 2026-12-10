@@ -4,8 +4,8 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { effortWords, targetWords } from '@/results/results';
-import { clemRows, countsAsField } from '@/target/clem';
-import { pickedOf, picksOf, withEnemy } from '@/target/picks';
+import { armorField, clemRows, countsAsField } from '@/target/clem';
+import { pickedOf, picksOf, withPicked } from '@/target/picks';
 import type { TargetPicks } from '@/target/target';
 
 import type { TargetDialogProps } from './TargetDialog';
@@ -34,13 +34,16 @@ export const useTargetDialog = (props: TargetDialogProps) => {
       picks,
       onChange: (next: TargetPicks) => {
         setPicks(next);
-        const id = pickedOf(next);
-        if (id !== undefined && id !== draft.enemy.id) setDraft(withEnemy(draft, id, library));
+        setDraft(withPicked(draft, next, library));
       },
     },
     clem:
       picks.kind === 'clem'
-        ? { rows: clemRows(library), countsAs: countsAsField(context) }
+        ? {
+            rows: clemRows(library, draft.enemy.id),
+            armor: armorField(context),
+            countsAs: countsAsField(context),
+          }
         : undefined,
     setup: isPicked ? context : undefined,
     summary: summaryOf(draft, library, isPicked),

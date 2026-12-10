@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
 
-import { pickedOf, picksOf, withEnemy } from './picks';
+import { pickedOf, picksOf, withEnemy, withPicked } from './picks';
 import { factionOptions } from './target';
 
 const base = scenarioOf({ weaponId: 'braton' });
@@ -12,6 +12,7 @@ const on = (id: string, level = 1) => ({ ...base, enemy: { ...base.enemy, id, le
 describe('the picks', () => {
   it('are the scenario’s enemy: Clem, an enemy by its faction, or none for the dummy', () => {
     expect(picksOf(on('clem').enemy, library)).toEqual({ kind: 'clem' });
+    expect(picksOf(on('clem-armorless').enemy, library)).toEqual({ kind: 'clem' });
     expect(picksOf(on('lancer').enemy, library)).toEqual({
       kind: 'enemy',
       faction: 'grineer',
@@ -21,9 +22,18 @@ describe('the picks', () => {
   });
 
   it('name an enemy once one is picked', () => {
-    expect(pickedOf({ kind: 'clem' })).toBe('clem');
+    expect(pickedOf({ kind: 'clem' })).toBe('clem-armorless');
     expect(pickedOf({ kind: 'enemy', faction: 'grineer' })).toBeUndefined();
     expect(pickedOf({ kind: 'enemy', faction: 'grineer', enemy: 'lancer' })).toBe('lancer');
+  });
+
+  it('move to the enemy they name, but keep Clem’s armor when Clem is picked again', () => {
+    const armored = on('clem', 9999);
+    expect(withPicked(armored, { kind: 'clem' }, library)).toBe(armored);
+    expect(withPicked(armored, { kind: 'enemy' }, library)).toBe(armored);
+    const lancer = withPicked(armored, { kind: 'enemy', enemy: 'lancer' }, library);
+    expect(lancer.enemy.id).toBe('lancer');
+    expect(withPicked(lancer, { kind: 'clem' }, library).enemy.id).toBe('clem-armorless');
   });
 
   it('leave Clem out of the factions, as it is a kind of its own', () => {
@@ -38,7 +48,19 @@ describe('another enemy', () => {
     expect(withEnemy(on('lancer', 165), 'heavy-gunner', library).enemy.level).toBe(165);
   });
 
-  it('keeps Steel Path, statuses and modifiers, and drops what was the old one’s', () => {
+  it('brings Steel Path with Clem and leaves it with Clem, as the level, and keeps it otherwise', () => {
+    const steelPath = (from: string, to: string, isOn: boolean) => {
+      const scenario = on(from);
+      return withEnemy({ ...scenario, enemy: { ...scenario.enemy, steelPath: isOn } }, to, library)
+        .enemy.steelPath;
+    };
+    expect(steelPath('lancer', 'clem', false)).toBe(true);
+    expect(steelPath('clem', 'lancer', true)).toBe(false);
+    expect(steelPath('lancer', 'heavy-gunner', true)).toBe(true);
+    expect(steelPath('clem', 'clem-armorless', false)).toBe(false);
+  });
+
+  it('keeps statuses and modifiers, and drops what was the old one’s', () => {
     const modifiers = [{ moduleId: 'bold-venture' }];
     const scenario = {
       ...base,
@@ -58,7 +80,7 @@ describe('another enemy', () => {
     expect(enemy).toEqual({
       id: 'lancer',
       level: 1,
-      steelPath: true,
+      steelPath: false,
       modifiers,
       statuses: { virus: 3 },
     });

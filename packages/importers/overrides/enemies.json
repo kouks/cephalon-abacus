@@ -292,7 +292,7 @@
     {
       "enemy": "clem",
       "from": "hollow-thrax-centurion-duviri",
-      "reason": "Clem, the app's default target, isn't one of the game's enemies but a target that rarely dies, for pure DPS, written by hand (ABA-186). It copies the Hollow Thrax Centurion only to sit in unaffiliated.json: every field is its own. Health and armor far past any enemy's, growing with level as an unaffiliated enemy's do; no shields or Overguard; the head at 3x with the headcrit, as most enemies'; and its faction neutral, weak or strong to nothing, until the scenario counts it as another (enemy.faction).",
+      "reason": "Clem, the app's default target, isn't one of the game's enemies but a target that rarely dies, for pure DPS, written by hand (ABA-186). It copies the Hollow Thrax Centurion only to sit in unaffiliated.json: every field is its own. Health far past any enemy's, growing with level as an unaffiliated enemy's does; armor at 2,700, the most the game counts (90% less damage, ABA-248), at any level; no shields or Overguard; the head at 3x with the headcrit, as most enemies'; and its faction neutral, weak or strong to nothing, until the scenario counts it as another (enemy.faction).",
       "fields": {
         "name": "Clem",
         "uniqueName": null,
@@ -302,7 +302,36 @@
         "baseLevel": 1,
         "baseHealth": 1000000,
         "baseShield": 0,
-        "baseArmor": 10000,
+        "baseArmor": 2700,
+        "baseOverguard": 0,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-armorless",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem without armor, for raw damage: the switch in the target dialog's Clem column moves between the two (ABA-248). Every other field is Clem's.",
+      "fields": {
+        "name": "Clem without armor",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 0,
+        "baseArmor": 0,
         "baseOverguard": 0,
         "bodyParts": [
           {

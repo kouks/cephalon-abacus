@@ -38,7 +38,7 @@ it('shows the default build’s results against the default target, and how far 
   renderScreen();
   expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
   expect(await screen.findByText('Burst DPS')).toBeTruthy();
-  expect(screen.getByText('Clem · level 9,999')).toBeTruthy();
+  expect(screen.getByText('Clem without armor · level 9,999 · Steel Path')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
   expect(screen.getByText('Update 44 · 44.1.4.1')).toBeTruthy();
   const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
@@ -105,7 +105,7 @@ it('equips mods by hand into the build its JSON would be, number for number', as
       "conditionals": { "all": "on", "overrides": [] },
       "elementOrder": []
     },
-    "enemy": { "id": "clem", "level": 9999, "steelPath": false, "modifiers": [] },
+    "enemy": { "id": "clem-armorless", "level": 9999, "steelPath": true, "modifiers": [] },
     "aim": { "head": 0, "body": 1, "missBy": 0 },
     "distance": 10,
     "duration": 20,
