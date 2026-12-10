@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Polarity } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { formatBonus } from '@/format/numbers';
@@ -30,17 +31,34 @@ const SIDE_LABELS = { exilus: 'Exilus', arcane: 'Arcane' } as const;
 export const slotLabel = (slot: SlotId) =>
   typeof slot === 'number' ? `Slot ${String(slot + 1)}` : SIDE_LABELS[slot];
 
+/** The polarity Forma gave each slot, by its id as text: `none` where it took the slot's away. */
+export type SlotPolarities = Readonly<Partial<Record<string, Polarity | 'none'>>>;
+
 type SlotOptions = {
   readonly weapon: Weapon;
   readonly layout: Layout;
+  readonly polarities: SlotPolarities;
   readonly library: Library;
   readonly gains: Gains;
 };
 
-const polarityOf = (slot: SlotId, weapon: Weapon) => {
+/** The polarity a slot comes with on the weapon. */
+const ownPolarityOf = (slot: SlotId, weapon: Weapon) => {
   if (slot === 'arcane') return undefined;
   return slot === 'exilus' ? weapon.exilusPolarity : weapon.polarities?.[slot];
 };
+
+/** A slot's polarity: the one Forma gave it, or else the weapon's own. */
+export const polarityOf = (slot: SlotId, weapon: Weapon, polarities: SlotPolarities) => {
+  const given = polarities[String(slot)];
+  if (given === undefined) return ownPolarityOf(slot, weapon);
+  return given === 'none' ? undefined : given;
+};
+
+/** The Forma the build used: one for each slot whose polarity isn't the weapon's own. */
+export const formaOf = (slots: readonly SlotId[], weapon: Weapon, polarities: SlotPolarities) =>
+  slots.filter((slot) => polarityOf(slot, weapon, polarities) !== ownPolarityOf(slot, weapon))
+    .length;
 
 /** The module in a slot at its rank, with what it adds where that is known. */
 const equippedIn = (slot: SlotId, { layout, library, gains }: SlotOptions) => {
@@ -53,7 +71,7 @@ const equippedIn = (slot: SlotId, { layout, library, gains }: SlotOptions) => {
 
 /** A slot as the grid shows it: the weapon's polarity there, and its mod at its rank and gain. */
 export const slotStateOf = (slot: SlotId, options: SlotOptions): SlotState => {
-  const polarity = polarityOf(slot, options.weapon);
+  const polarity = polarityOf(slot, options.weapon, options.polarities);
   const equipped = equippedIn(slot, options);
   return {
     ...(polarity === undefined ? {} : { polarity }),

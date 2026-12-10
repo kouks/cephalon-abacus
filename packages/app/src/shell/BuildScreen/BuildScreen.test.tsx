@@ -135,6 +135,20 @@ it('changes the weapon from its tab, dropping the mods that don’t fit it', asy
   expect(screen.getByRole('button', { name: 'A · Braton' })).toBeTruthy();
 });
 
+it('polarizes a slot, halving its mod’s drain, and counts the Forma', async () => {
+  renderScreen();
+  await screen.findByText('Burst DPS');
+  await userEvent.click(screen.getByRole('button', { name: 'Add mod, Slot 2, empty' }));
+  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
+  await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
+  const slot = screen.getByRole('button', { name: 'Slot 2: Point Blank, rank 5' });
+  expect(slot.parentElement?.textContent).toContain('Drain 9');
+  await userEvent.click(screen.getByRole('button', { name: 'Polarize Slot 2, now none' }));
+  await userEvent.click(screen.getByRole('radio', { name: 'Madurai' }));
+  expect(slot.parentElement?.textContent).toContain('Drain 5');
+  expect(screen.getByText('1 Forma')).toBeTruthy();
+});
+
 it('keeps the last results, marked out of date, while the engine works on a change', async () => {
   const engine: Engine = {
     ...engineNow,

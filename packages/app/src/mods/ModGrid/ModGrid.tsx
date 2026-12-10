@@ -1,3 +1,4 @@
+import type { Polarity } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { ModSlot } from '../ModSlot/ModSlot';
@@ -18,6 +19,8 @@ export type ModGridProps = {
   readonly onMove: (from: SlotId, to: SlotId) => void;
   /** A slot's mod at another rank, by its card's − and +, or those keys. */
   readonly onRank: (slot: SlotId, rank: number) => void;
+  /** A polarity Forma gives a slot; the arcane has none. Absent: polarities can't change. */
+  readonly onPolarize?: (slot: SlotId, polarity: Polarity | 'none') => void;
 };
 
 /**

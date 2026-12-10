@@ -11,7 +11,8 @@ import { showToast } from '@/ui/toasts';
 
 import { COMPARE } from '../buildTabs';
 import type { Build } from '../builds';
-import { DEFAULT_BUILDS, shownBuild, tabsOf, withShown } from '../builds';
+import { tabsOf } from '../buildActions';
+import { DEFAULT_BUILDS, shownBuild, withShown } from '../builds';
 import { type Answer, answersTo, withRun } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
