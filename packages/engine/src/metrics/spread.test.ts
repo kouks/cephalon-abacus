@@ -28,4 +28,19 @@ describe('the spread of a Monte Carlo fight (BIBLE §9)', () => {
     const { dps } = spreadOf(runsOf([1, 2, undefined]), { seed: 1 });
     expect(dps).toEqual({ mean: (100 + 100 + 30) / 3, p10: 30, median: 100, p90: 100 });
   });
+
+  it('keeps each run, and picks the fastest, the median and the slowest by their index', () => {
+    const runs = runsOf([3, 1, undefined, 2]);
+    const { each, picks } = spreadOf(runs, { seed: 1 });
+    expect(each).toEqual(runs);
+    expect(picks).toEqual({ fastest: 1, median: 3, slowest: 2 });
+  });
+
+  it('picks among runs the enemy lived through by the damage they dealt, the most first', () => {
+    expect(spreadOf(runsOf([undefined, undefined]), { seed: 1 }).picks).toEqual({
+      fastest: 1,
+      median: 1,
+      slowest: 0,
+    });
+  });
 });

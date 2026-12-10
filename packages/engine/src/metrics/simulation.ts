@@ -19,6 +19,9 @@ import { buildMetrics } from './buildMetrics';
 import { setupOf } from './fightSetup';
 import type { Run, Spread } from './spread';
 import { spreadOf } from './spread';
+import type { Summary } from './summary';
+import { summaryOf } from './summary';
+import { tallyOf } from './tally';
 
 /** A fight over time against one enemy (BIBLE §9). */
 export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'warnings'> & {
@@ -39,9 +42,11 @@ export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'wa
   readonly swaps?: readonly Swap[];
   /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
   readonly spread?: Spread;
+  /** What dealt the damage, the crit tiers and what was up: in Monte Carlo, every run's together. */
+  readonly summary: Summary;
 };
 
-type Body = Omit<Simulation, 'attackId' | 'layer' | 'enemy' | 'warnings' | 'spread'>;
+type Body = Omit<Simulation, 'attackId' | 'layer' | 'enemy' | 'warnings' | 'spread' | 'summary'>;
 
 /** What one fight did, until the enemy died or the duration was up. */
 const bodyOf = (fought: Fought, duration: number): Body => {
@@ -90,18 +95,27 @@ export const simulation = (
   const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
   const head = { attackId, layer, ...(enemy === undefined ? {} : { enemy }), warnings };
   const loadout = makeLoadout(scenario, library, assumptions);
-  const fightWith = (roller: Roller) =>
-    bodyOf(
-      fightUntil(setupOf(scenario, { loadout, attackId, roller }), scenario.duration),
-      scenario.duration,
-    );
-  if (scenario.mode === 'expected') return { ...head, ...fightWith(EXPECTED_ROLLER) };
+  const fightWith = (roller: Roller) => {
+    const setup = setupOf(scenario, { loadout, attackId, roller });
+    const fought = fightUntil(setup, scenario.duration);
+    const body = bodyOf(fought, scenario.duration);
+    const conditionals = setup.switching?.conditionals ?? [];
+    return { body, tally: tallyOf(fought, { lasted: body.lasted, conditionals }) };
+  };
+  if (scenario.mode === 'expected') {
+    const { body, tally } = fightWith(EXPECTED_ROLLER);
+    return { ...head, ...body, summary: summaryOf([tally]) };
+  }
   const { seed = DEFAULT_SEED, runs = DEFAULT_RUNS } = scenario;
-  const bodies = seedsFrom(seed, runs).map((each, index) => {
-    const body = fightWith(drawingRoller(seededDraws(each)));
+  const fights = seedsFrom(seed, runs).map((each, index) => {
+    const fought = fightWith(drawingRoller(seededDraws(each)));
     onProgress?.(index + 1, runs);
-    return body;
+    return fought;
   });
-  const first = must(bodies[0], 'A Monte Carlo fight runs at least once');
-  return { ...head, ...first, spread: spreadOf(bodies.map(runOf), { seed }) };
+  const first = must(fights[0], 'A Monte Carlo fight runs at least once').body;
+  const spread = spreadOf(
+    fights.map(({ body }) => runOf(body)),
+    { seed },
+  );
+  return { ...head, ...first, spread, summary: summaryOf(fights.map(({ tally }) => tally)) };
 };

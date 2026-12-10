@@ -153,6 +153,7 @@ describe('simulate', () => {
       'lasted',
       'layer',
       'series',
+      'summary',
       'ticks',
       'trace',
       'warnings',

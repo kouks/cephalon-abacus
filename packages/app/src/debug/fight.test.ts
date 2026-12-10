@@ -11,6 +11,8 @@ const SPREAD = {
   killed: 0.95,
   dps: { mean: 263.5, p10: 240, median: 262, p90: 290 },
   timeToKill: { p10: 7.07, median: 7.67 },
+  each: [],
+  picks: { fastest: 0, median: 0, slowest: 0 },
 };
 
 const valuesOf = (numbers: readonly { readonly label: string; readonly value: string }[]) =>
