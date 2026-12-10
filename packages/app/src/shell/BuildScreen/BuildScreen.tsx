@@ -12,6 +12,7 @@ import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
 import { TopBar } from '../TopBar/TopBar';
+import { WarframeSection } from '../WarframeSection/WarframeSection';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
 import { useBuildScreen } from './BuildScreen.hooks';
@@ -24,7 +25,7 @@ export type BuildScreenProps = {
 
 type Screen = ReturnType<typeof useBuildScreen>;
 
-/** The target and run, the results, and the weapon and its mods, once the library is in. */
+/** The target and run, the results, the weapon and its mods, and the Warframe, once the library is in. */
 const Sections = ({ screen, library }: { readonly screen: Screen; readonly library: Library }) => (
   <>
     <RunSection
@@ -45,6 +46,12 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       isStale={screen.run.isStale}
       onChange={screen.handleBuild}
       {...defined({ attacks: screen.attacks })}
+    />
+    <WarframeSection
+      library={library}
+      build={screen.shown}
+      gains={screen.run.gains}
+      onChange={screen.handleBuild}
     />
   </>
 );

@@ -12,6 +12,7 @@ import {
   shownBuild,
   withShown,
   withSlots,
+  withWarframe,
   withWeapon,
 } from './builds';
 import { library, weaponOf } from '@/testing/library';
@@ -85,5 +86,13 @@ describe('a build’s weapon and mods', () => {
       modules: [{ moduleId: 'primary-merciless', rank: 5 }],
     });
     expect(moved.slots).toEqual({ 1: { moduleId: 'primary-merciless', rank: 5 } });
+  });
+
+  it("writes its Warframe's modules after the weapon's, and keeps them as its mods change", () => {
+    const arachne = { moduleId: 'arcane-arachne', rank: 5 };
+    const framed = withWarframe(felarx, { arcane1: arachne });
+    const modded = withSlots(framed, { 0: { moduleId: 'point-blank', rank: 5 } });
+    expect(modded.build.modules).toEqual([{ moduleId: 'point-blank', rank: 5 }, arachne]);
+    expect(withWeapon(modded, braton, library).build.modules).toEqual([arachne]);
   });
 });

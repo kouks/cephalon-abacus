@@ -7,6 +7,7 @@ import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
 import type { SlotPolarities } from './modSlots';
+import { type WarframeLayout, warframeModulesOf } from './warframe';
 
 /**
  * A build on its tab, which slot each of its mods is in, which writes its modules, and the
@@ -16,6 +17,8 @@ export type Build = BuildTab & {
   readonly build: Scenario['build'];
   readonly slots: Layout;
   readonly polarities?: SlotPolarities;
+  /** Its Warframe's aura and arcanes, whose modules follow the weapon's. */
+  readonly warframe?: WarframeLayout;
 };
 
 /** The screen's state: the builds, the one on screen, and the target and run settings they share. */
@@ -94,12 +97,19 @@ export const removeBuild = (state: Builds, id: string): Builds => {
   return { ...state, builds, selected };
 };
 
-/** The build with its mods in these slots, its modules in slot order. */
+/** The build with its mods in these slots, its modules in slot order, then its Warframe's. */
 export const withSlots = (build: Build, slots: Layout): Build => ({
   ...build,
   slots,
-  build: { ...build.build, modules: modulesOf(slots) },
+  build: {
+    ...build.build,
+    modules: [...modulesOf(slots), ...warframeModulesOf(build.warframe ?? {})],
+  },
 });
+
+/** The build with its Warframe's aura and arcanes, after the weapon's modules. */
+export const withWarframe = (build: Build, warframe: WarframeLayout): Build =>
+  withSlots({ ...build, warframe }, build.slots);
 
 /**
  * The build on another weapon, its tab named for it, with the mods that fit it. What belongs to the
