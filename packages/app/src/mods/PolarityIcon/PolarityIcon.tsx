@@ -1,30 +1,40 @@
 import type { Polarity } from '@abacus/data/schema/module';
 
+import { GLYPHS, type GlyphPath } from '../polarityGlyphs';
 import { POLARITY_NAMES } from '../polarities';
 import * as styles from './PolarityIcon.css';
 
 export type PolarityIconProps = { readonly polarity: Polarity };
 
-/** Simple shapes of our own for each polarity, on a 24-unit grid. */
-const PATHS: Readonly<Record<Polarity, string>> = {
-  madurai: 'M12 4.5 L20 18.5 H4 Z',
-  vazarin: 'M19.5 12 A7.5 7.5 0 1 1 4.5 12 A7.5 7.5 0 1 1 19.5 12 Z',
-  naramon: 'M6 6 H18 V18 H6 Z',
-  zenurik: 'M12 3.5 L20.5 12 L12 20.5 L3.5 12 Z',
-  unairu: 'M4.5 6 L19.5 18 V6 L4.5 18 Z',
-  penjaga: 'M4 16 A8 8 0 0 1 20 16 Z',
-  umbra: 'M15.5 5.37 A7.5 7.5 0 1 0 15.5 18.63 A7 7 0 0 1 15.5 5.37 Z',
-  universal: 'M19.5 12 A7.5 7.5 0 1 1 4.5 12 A7.5 7.5 0 1 1 19.5 12 Z',
-};
+/** A universal slot takes any mod: an empty ring, dashed, as no mark of DE's stands for it. */
+const UNIVERSAL = 'M19.5 12 A7.5 7.5 0 1 1 4.5 12 A7.5 7.5 0 1 1 19.5 12 Z';
 
-/** A polarity's mark, named for screen readers; a universal one is drawn dashed. */
-export const PolarityIcon = ({ polarity }: PolarityIconProps) => (
-  <svg
-    className={styles.icon}
-    viewBox="0 0 24 24"
-    role="img"
-    aria-label={`${POLARITY_NAMES[polarity]} polarity`}
-  >
-    <path d={PATHS[polarity]} className={polarity === 'universal' ? styles.dashed : styles.solid} />
-  </svg>
+const Path = ({ d, fill, stroke, evenOdd, translate }: GlyphPath) => (
+  <path
+    d={d}
+    fill={fill ? 'currentColor' : 'none'}
+    stroke={stroke ? 'currentColor' : 'none'}
+    fillRule={evenOdd ? 'evenodd' : 'nonzero'}
+    {...(translate !== undefined && { transform: `translate(${translate.join(',')})` })}
+  />
 );
+
+/** A polarity's mark as the game draws it, named for screen readers. */
+export const PolarityIcon = ({ polarity }: PolarityIconProps) => {
+  const label = `${POLARITY_NAMES[polarity]} polarity`;
+  if (polarity === 'universal') {
+    return (
+      <svg className={styles.icon} viewBox="0 0 24 24" role="img" aria-label={label}>
+        <path d={UNIVERSAL} className={styles.dashed} />
+      </svg>
+    );
+  }
+  const { viewBox, paths } = GLYPHS[polarity];
+  return (
+    <svg className={styles.icon} viewBox={viewBox} role="img" aria-label={label}>
+      {paths.map((path) => (
+        <Path key={path.d} {...path} />
+      ))}
+    </svg>
+  );
+};
