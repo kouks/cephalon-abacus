@@ -1,6 +1,8 @@
 import { weaponSchema } from '@abacus/data/schema/weapon';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { Correction } from './corrections';
+import { corrected } from './corrections';
 import type { GunContext } from './gun';
 import { gunOf } from './gun';
 import { withWrittenForm } from './incarnon';
@@ -21,6 +23,8 @@ export type GunImport = {
   /** The status each damage type procs, by the type's id (damageTypes.json). */
   readonly procs: ReadonlyMap<string, string>;
   readonly overrides: readonly Override[];
+  /** Fixes to the wiki's own entries, set before they are mapped. Absent: none. */
+  readonly corrections?: readonly Correction[];
   /** Absent: `gunOf`. */
   readonly mapOf?: MapEntry;
 };
@@ -44,7 +48,7 @@ const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =
  * schema. One that fails it is left out, its problems among the notes.
  */
 export const importGuns = (options: GunImport): Imported => {
-  const { sources, gameVersion, procs, overrides, mapOf = gunOf } = options;
+  const { sources, gameVersion, procs, overrides, corrections = [], mapOf = gunOf } = options;
   const notes: Note[] = [];
   const weapons = sources
     .flatMap((source) => tablesIn(luaModule(source)))
@@ -52,7 +56,11 @@ export const importGuns = (options: GunImport): Imported => {
       const own = notesFor(key, notes);
       const parsed = weaponSchema.safeParse(
         withWrittenForm(
-          patched(mapOf(gun, { notes: own, gameVersion, procs }), overrides, own),
+          patched(
+            mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs }),
+            overrides,
+            own,
+          ),
           own,
         ),
       );

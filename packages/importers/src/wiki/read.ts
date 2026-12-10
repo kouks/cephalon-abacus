@@ -16,7 +16,7 @@ export const notesFor = (weapon: string, into: Note[]): Notes => ({
 
 const isList = (value: LuaValue | undefined): value is readonly LuaValue[] => Array.isArray(value);
 
-const isTable = (value: LuaValue | undefined): value is LuaTable =>
+export const isTable = (value: LuaValue | undefined): value is LuaTable =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 export const numberAt = (table: LuaTable, key: string): number | undefined => {

@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { correctionsFileSchema } from './corrections';
 import { GUN_MODULES, WIKI_MODULES } from './modules';
 import { gunOf } from './gun';
 import { importGuns } from './importGuns';
@@ -22,6 +23,10 @@ const procs = new Map(
   itemsOf('damageTypes.json').flatMap(({ id, proc }) =>
     typeof proc === 'string' ? [[String(id), proc] as const] : [],
   ),
+);
+
+const { corrections } = correctionsFileSchema.parse(
+  JSON.parse(read('packages/importers/overrides/wikiCorrections.json')),
 );
 
 const overridesIn = (file: string) =>
@@ -57,6 +62,7 @@ describe.each(SETS)('the wiki’s $title, imported', ({ modules, slots, file, ma
     gameVersion: '44.1.4.1',
     procs,
     overrides,
+    corrections,
     mapOf,
   });
 
@@ -94,6 +100,7 @@ describe('the library’s weapon files (ABA-158)', () => {
         WIKI_MODULES.map((name) => [name, read(`packages/importers/wiki/${name}.lua`)]),
       ) as Record<(typeof WIKI_MODULES)[number], string>,
       overrides: { guns: overridesIn('weapons.json'), melee: overridesIn('melee.json') },
+      corrections,
       procs,
       gameVersion: '44.1.4.1',
     });

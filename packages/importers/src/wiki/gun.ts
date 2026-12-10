@@ -62,11 +62,16 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
     siblings: all,
   };
   const form = all.filter((attack) => isFormAttack(attack, all));
-  const mapped = (attacks: readonly LuaTable[]) =>
-    attacks.map((attack) => gunAttackOf(attack, context));
+  // The form's notes apart, as a form left out takes them with it (weaponFiles, ABA-252).
+  const formNotes: Notes = { add: (key, value) => notes.add(`Incarnon.${key}`, value) };
+  const mapped = (attacks: readonly LuaTable[], into: Notes) =>
+    attacks.map((attack) => gunAttackOf(attack, { ...context, notes: into }));
   return {
-    attacks: mapped(all.filter((attack) => !form.includes(attack))),
-    ...gunFormOf(gun, { form, attacks: mapped(form) }),
+    attacks: mapped(
+      all.filter((attack) => !form.includes(attack)),
+      notes,
+    ),
+    ...gunFormOf(gun, { form, attacks: mapped(form, formNotes) }),
   };
 };
 
