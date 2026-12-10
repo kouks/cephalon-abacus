@@ -11,10 +11,10 @@ import { EffortFields } from '@/target/EffortFields/EffortFields';
 import { Button } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Panel } from '@/ui/Panel/Panel';
+import { head, heading, summary } from '@/ui/Fold.css';
 import { Popover } from '@/ui/Popover/Popover';
 
 import type { Build } from '../builds';
-import { head, heading, summary } from '../WarframeSection/WarframeSection.css';
 import * as styles from './ConditionsSection.css';
 import { useConditionsSection } from './ConditionsSection.hooks';
 

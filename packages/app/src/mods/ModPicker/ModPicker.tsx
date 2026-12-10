@@ -4,6 +4,7 @@ import { Button, GridList, GridListItem } from 'react-aria-components';
 
 import { Button as UiButton } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
+import * as fold from '@/ui/Fold.css';
 import { Icon } from '@/ui/Icon/Icon';
 import { SearchField } from '@/ui/SearchField/SearchField';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
@@ -69,13 +70,7 @@ type HeadProps = ReturnType<typeof useModPicker>;
 
 const Head = (picker: HeadProps) => (
   <div className={styles.head}>
-    <UiButton
-      variant="ghost"
-      icon="chevronDown"
-      label={picker.toggleLabel}
-      isExpanded
-      onPress={picker.handleToggle}
-    />
+    <UiButton variant="ghost" {...picker.toggle} />
     <div className={styles.search}>
       <SearchField
         label={picker.searchLabel}
@@ -113,20 +108,17 @@ const Head = (picker: HeadProps) => (
  * what they do (a combined element by its parts too), of one polarity or any, by name or by drain.
  * Enter or a click picks one, a right-click puts it in the first free slot, and a pointer drags it
  * to a slot. One that something on excludes has a badge, and says why on hover and focus. A wheel
- * scrolls the list sideways, and a button before the search folds the picker away.
+ * scrolls the list sideways, and a button before the search folds the picker away, to a head like a
+ * section's.
  */
 export const ModPicker = (props: ModPickerProps) => {
   const picker = useModPicker(props);
   if (!picker.isOpen) {
     return (
-      <UiButton
-        variant="ghost"
-        icon="chevronRight"
-        isExpanded={false}
-        onPress={picker.handleToggle}
-      >
-        {picker.showLabel}
-      </UiButton>
+      <div className={fold.head}>
+        <UiButton variant="ghost" {...picker.toggle} />
+        <span className={fold.heading}>Mods</span>
+      </div>
     );
   }
   return (
