@@ -46,13 +46,14 @@ const Sections = ({ screen, library }: { readonly screen: Screen; readonly libra
       isStale={screen.run.isStale}
       onChange={screen.handleBuild}
       {...defined({ attacks: screen.attacks })}
-    />
-    <WarframeSection
-      library={library}
-      build={screen.shown}
-      gains={screen.run.gains}
-      onChange={screen.handleBuild}
-    />
+    >
+      <WarframeSection
+        library={library}
+        build={screen.shown}
+        gains={screen.run.gains}
+        onChange={screen.handleBuild}
+      />
+    </WeaponSection>
   </>
 );
 

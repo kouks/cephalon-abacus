@@ -18,8 +18,14 @@ export const weapon = style({
   gap: theme.space[3],
 });
 
-/** Wide enough for five slots of 152px; under the weapon below that. */
-export const mods = style({ flex: '1 1 56rem', minWidth: 0 });
+/** Wide enough for five slots of 152px, with what goes under them; under the weapon below that. */
+export const mods = style({
+  flex: '1 1 56rem',
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[6],
+});
 
 export const picker = style({ flex: '1 1 100%', minWidth: 0 });
 

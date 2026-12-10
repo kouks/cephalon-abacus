@@ -40,6 +40,16 @@ it('shows its cards, and takes one off by None', async () => {
   expect(onChange.mock.lastCall?.[0].warframe).toEqual({});
 });
 
+it('takes a card off by a right-click, keeping the rest', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const arachne = { moduleId: 'arcane-arachne', rank: 5 };
+  const aura = { moduleId: 'corrosive-projection', rank: 5 };
+  const onChange = renderSection({ ...felarx, warframe: { aura, arcane1: arachne } });
+  const card = screen.getAllByText('Corrosive Projection').at(-1);
+  await userEvent.pointer({ keys: '[MouseRight]', ...(card && { target: card }) });
+  expect(onChange.mock.lastCall?.[0].warframe).toEqual({ arcane1: arachne });
+});
+
 it('folds to a line that sums it up', async () => {
   if (felarx === undefined) throw new Error('No default build');
   const warframe = { aura: { moduleId: 'corrosive-projection', rank: 5 } };
