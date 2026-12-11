@@ -5,7 +5,7 @@ import { slotPolaritiesOf } from './polarity';
 import { field, listAt, lookup, numberAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
 import { gunFormOf, isFormAttack } from './incarnon';
-import { CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
+import { AFTER_CHARGE, CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
 import { zoomLevelsOf } from './zoom';
 
 /** What a gun's mapping needs besides the wiki's entry. */
@@ -49,6 +49,17 @@ const sniperComboOf = (gun: LuaTable) => {
   return minHits === undefined || reset === undefined ? {} : { sniperCombo: { minHits, reset } };
 };
 
+/**
+ * What follows a charged shot, by the wiki's Fire Rate page: a bow reloads, its magazine one arrow,
+ * and the rest wait their fire delay, but where `AFTER_CHARGE` names the gun. A bow's Incarnon form
+ * fires from its gauge, so it waits its fire delay too (ABA-278).
+ */
+const afterChargeOf = (gun: LuaTable, isForm: boolean) => {
+  const name = stringAt(gun, 'Name') ?? '';
+  if (name in AFTER_CHARGE) return AFTER_CHARGE[name];
+  return stringAt(gun, 'Class') === 'Bow' && !isForm ? 'reload' : 'fireDelay';
+};
+
 /** Its attacks, and its Incarnon form's apart (ABA-157). */
 const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
   const all = listAt(gun, 'Attacks').filter(
@@ -64,14 +75,16 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
   const form = all.filter((attack) => isFormAttack(attack, all));
   // The form's notes apart, as a form left out takes them with it (weaponFiles, ABA-252).
   const formNotes: Notes = { add: (key, value) => notes.add(`Incarnon.${key}`, value) };
-  const mapped = (attacks: readonly LuaTable[], into: Notes) =>
-    attacks.map((attack) => gunAttackOf(attack, { ...context, notes: into }));
+  const mapped = (attacks: readonly LuaTable[], into: Notes, isForm = false) => {
+    const afterCharge = afterChargeOf(gun, isForm);
+    return attacks.map((attack) => gunAttackOf(attack, { ...context, notes: into, afterCharge }));
+  };
   return {
     attacks: mapped(
       all.filter((attack) => !form.includes(attack)),
       notes,
     ),
-    ...gunFormOf(gun, { form, attacks: mapped(form, formNotes) }),
+    ...gunFormOf(gun, { form, attacks: mapped(form, formNotes, true) }),
   };
 };
 

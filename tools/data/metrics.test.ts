@@ -110,7 +110,7 @@ describe('every seed weapon', () => {
         "torid: incarnon-form incarnonCharge",
         "vectis: incarnon-form incarnonCharge, incarnon-form-headshot-aoe incarnonCharge, incarnon-form-embed-aoe incarnonCharge",
         "vectis-prime: incarnon-form incarnonCharge, incarnon-form-headshot-aoe incarnonCharge, incarnon-form-embed-aoe incarnonCharge",
-        "paris: ",
+        "paris: incarnon-form-charged-shot incarnonCharge, incarnon-form-charged-shot mergedStacks",
         "burston: incarnon-form incarnonCharge, incarnon-form-radial-attack incarnonCharge, incarnon-form mergedStacks",
         "amprex: normal beamRamp",
         "penta: ",

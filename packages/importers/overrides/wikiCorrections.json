@@ -63,6 +63,38 @@
         "AttackParentIndex": 2
       },
       "reason": "The wiki gives this explosion no AttackParentIndex, where every other Incarnon form's names the form's shot: it goes off where each form shot lands, costing no ammo of its own (Pavel, ABA-252)."
+    },
+    {
+      "entry": "Gorgon",
+      "attack": "Incarnon Form",
+      "fields": {
+        "Trigger": "Auto"
+      },
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+    },
+    {
+      "entry": "Gorgon Wraith",
+      "attack": "Incarnon Form",
+      "fields": {
+        "Trigger": "Auto"
+      },
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+    },
+    {
+      "entry": "Prisma Gorgon",
+      "attack": "Incarnon Form",
+      "fields": {
+        "Trigger": "Auto"
+      },
+      "reason": "The wiki's data gives the form an Auto-Charge trigger with no charge time, and its Genesis page describes no charge: \"Fire embedding projectiles that explode\". With only a fire rate to go on, it fires as an automatic does. To be read in game (T-107, ABA-278)."
+    },
+    {
+      "entry": "Onos",
+      "attack": "Incarnon Form Charge Radial Attack",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki's data makes the held beam set off this explosion, where its Onos page says the fully charged shot \"explodes in a 3 meter radius\": it is the charged shot's (ABA-278)."
     }
   ]
 }

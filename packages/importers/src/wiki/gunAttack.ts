@@ -1,3 +1,5 @@
+import type { Attack } from '@abacus/data/schema/attack';
+
 import { attackIdOf, damageOf, forcedOf, leftAfter } from './attackParts';
 import type { LuaTable } from './lua';
 import type { Notes } from './read';
@@ -11,6 +13,8 @@ export type AttackContext = {
   readonly trigger: string | undefined;
   /** Shots to its full fire rate, where it spools up. */
   readonly spool: number | undefined;
+  /** What follows its charged shots, which the wiki's data doesn't say (`afterChargeOf`). */
+  readonly afterCharge: Attack['afterCharge'] | undefined;
   /** The status each damage type procs, by the type's id. */
   readonly procs: ReadonlyMap<string, string>;
   /** The weapon's attacks, to find those this one sets off. */
@@ -61,11 +65,12 @@ const ammoCostOf = (attack: LuaTable, notes: Notes) => {
   return undefined;
 };
 
-const timingOf = (attack: LuaTable, trigger: string | undefined, { spool }: AttackContext) => ({
+const timingOf = (attack: LuaTable, trigger: string | undefined, context: AttackContext) => ({
   ...field('chargeTime', numberAt(attack, 'ChargeTime')),
+  ...(trigger === 'charge' ? field('afterCharge', context.afterCharge) : {}),
   ...field('burstCount', numberAt(attack, 'BurstCount')),
   ...field('burstDelay', numberAt(attack, 'BurstDelay')),
-  ...(trigger === 'autoSpool' ? { spool: { shotsToMax: spool } } : {}),
+  ...(trigger === 'autoSpool' ? { spool: { shotsToMax: context.spool } } : {}),
 });
 
 /** One of the wiki's attacks, as ours (BIBLE §4); the schema checks it once overrides apply. */
@@ -79,6 +84,7 @@ export const gunAttackOf = (attack: LuaTable, weapon: AttackContext) => {
   });
   const shotType = lookup(SHOT_TYPES, stringAt(attack, 'ShotType'), { notes, at: 'ShotType' });
   const punchThrough = numberAt(attack, 'PunchThrough');
+  const shotSpeed = numberAt(attack, 'ShotSpeed');
   return {
     id: attackIdOf(name),
     name,
@@ -94,7 +100,8 @@ export const gunAttackOf = (attack: LuaTable, weapon: AttackContext) => {
     ...timingOf(attack, trigger, context),
     ...reachOf(attack, shotType === 'aoe', notes),
     ...(punchThrough ? { punchThrough } : {}),
-    ...field('projectileSpeed', numberAt(attack, 'ShotSpeed')),
+    // A speed of 0 is none given: Gammacor's form, whose shot does fly.
+    ...(shotSpeed ? { projectileSpeed: shotSpeed } : {}),
     ...forcedOf(attack, context),
     ...linkedOf(attack, weapon.siblings),
     flags: shotType === 'aoe' ? ['canCrit', 'isAoE'] : ['canHeadshot', 'canCrit'],

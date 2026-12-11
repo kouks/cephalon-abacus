@@ -50,6 +50,7 @@ const SETS = [
     mapOf: gunOf,
     least: 200,
     unplaced: [
+      'Cernos Prime: Charged Attack: no attack matches',
       'Glaxion Vandal: Normal Attack Hitscan AoE: no attack matches',
       'Harpak: Alt-fire: no attack matches',
     ],
