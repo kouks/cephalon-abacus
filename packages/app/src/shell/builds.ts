@@ -1,6 +1,5 @@
-import type { ModuleInstance, Scenario } from '@abacus/data/schema/scenario';
-
 import type { Library } from '@abacus/data/load/library';
+import type { ModuleInstance, Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
@@ -74,6 +73,10 @@ const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   };
 };
 
+/** What the screen starts with on a weapon picked first: a bare build of it, alone. */
+export const buildsOn = (weapon: Pick<Weapon, 'id' | 'name'>): Builds =>
+  withBuild({ ...DEFAULT_BUILDS, builds: [], nextId: 1 }, bareOn(weapon));
+
 /** A new, bare build of the weapon, on screen. */
 export const addBuild = (state: Builds, weapon: Weapon): Builds => withBuild(state, bareOn(weapon));
 
@@ -122,9 +125,8 @@ export const withBuffs = (build: Build, buffs: readonly ModuleInstance[]): Build
   withSlots({ ...build, buffs }, build.slots);
 
 /**
- * The build on another weapon, its tab named for it, with the mods that fit it. What belongs to the
- * old one goes: its firing mode, evolutions, stance and combat settings, and its Forma. Its label
- * stays.
+ * The build on another weapon, its tab named for it, with the mods that fit it. What was the old
+ * one's goes: its firing mode, evolutions, stance, combat settings and Forma. Its label stays.
  */
 export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
   const { conditionals, elementOrder } = build.build;

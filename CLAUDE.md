@@ -115,8 +115,8 @@ packages/
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
                     and the game's drain rules, src/damage/ DE's damage type marks and the text
-                    that shows them, src/weapons/ the weapon components, src/testing/ the library
-                    for stories and tests, .storybook/ Storybook's config
+                    that shows them, src/weapons/ the weapon components, src/landing/ the landing page,
+                    src/testing/ the library for stories and tests, .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)

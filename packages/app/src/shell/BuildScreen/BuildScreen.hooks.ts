@@ -12,7 +12,7 @@ import { showToast } from '@/ui/toasts';
 import { COMPARE } from '../buildTabs';
 import type { Build } from '../builds';
 import { tabsOf } from '../buildActions';
-import { DEFAULT_BUILDS, shownBuild, withCombat, withShown } from '../builds';
+import { buildsOn, DEFAULT_BUILDS, shownBuild, withCombat, withShown } from '../builds';
 import { type Answer, answersTo, withRun, withTarget } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
@@ -108,8 +108,8 @@ const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
 };
 
 /** The builds, their shared target and run settings, and what the engine makes of the one shown. */
-export const useBuildScreen = ({ engine, fightWait }: BuildScreenProps) => {
-  const [state, setState] = useState(DEFAULT_BUILDS);
+export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) => {
+  const [state, setState] = useState(() => (weapon ? buildsOn(weapon) : DEFAULT_BUILDS));
   const { shared } = state;
   const shown = shownBuild(state);
   const { build } = shown;

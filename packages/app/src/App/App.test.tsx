@@ -16,9 +16,9 @@ const engine: Engine = {
   sampleRun: () => Promise.resolve(undefined),
 };
 
-/** The app at a path, as the router finds it. */
-const at = (path: string) => (
-  <MemoryRouter initialEntries={[path]}>
+/** The app at a path, as the router finds it, with the history entry's state. */
+const at = (path: string, state?: unknown) => (
+  <MemoryRouter initialEntries={[{ pathname: path, state }]}>
     <App engine={engine} />
   </MemoryRouter>
 );
@@ -30,9 +30,20 @@ it('opens the build screen at /build, the app name its heading, while the librar
   expect(page).not.toContain('Scenario, as JSON');
 });
 
-it.each(['/', '/nowhere'])('goes from %s to the build screen', async (path) => {
+it.each(['/', '/nowhere'])('opens the landing page at %s', async (path) => {
   render(at(path));
-  expect(await screen.findByText('Loading the library')).toBeTruthy();
+  expect(await screen.findByRole('link', { name: 'Cephalon Abacus' })).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: 'Cephalon Abacus' })).toBeNull();
+});
+
+it.each([
+  [{ id: 'braton', name: 'Braton' }, 'Braton'],
+  [{ id: 'braton' }, 'Felarx'],
+  ['braton', 'Felarx'],
+  [undefined, 'Felarx'],
+])('starts the build screen, with %j in the history entry, on %s', (state, name) => {
+  render(at('/build', state));
+  expect(screen.getByRole('button', { name: `A · ${name}` })).toBeTruthy();
 });
 
 it('renders the debug page at /debug, under the app name', () => {

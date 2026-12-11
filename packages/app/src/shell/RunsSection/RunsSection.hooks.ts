@@ -6,11 +6,9 @@ import type { SimulationResult, Spread } from '@abacus/engine';
 import { formatDamage, formatSeconds } from '@/format/numbers';
 
 import { runName } from '../runPicks';
-import { foldedWords, killedWords, runValuesOf, titleOf } from '../runsSummary';
+import { foldedWords, HISTOGRAM_LABELS, killedWords, runValuesOf, titleOf } from '../runsSummary';
 import { runsTableOf, tablesOf } from '../runsTables';
 import type { RunsSectionProps } from './RunsSection';
-
-const LABELS = { seconds: 'Runs by time to kill, fastest first', dps: 'Runs by DPS, best first' };
 
 /** The runs by what they are measured by, the run shown lit, a bar or row picking its run. */
 const runsOf = (spread: Spread, run: number, pick: (run: number) => void) => {
@@ -19,7 +17,7 @@ const runsOf = (spread: Spread, run: number, pick: (run: number) => void) => {
   return {
     kind: 'runs' as const,
     histogram: {
-      label: LABELS[unit],
+      label: HISTOGRAM_LABELS[unit],
       values,
       unit,
       ...(unit === 'seconds' && { dps }),

@@ -1,0 +1,40 @@
+{
+  "count": 81,
+  "tests": [
+    {
+      "id": "T-4",
+      "question": "How do crit tiers and headcrits multiply?",
+      "reading": "Yellow hit",
+      "inGame": 262,
+      "abacus": 262
+    },
+    {
+      "id": "T-6",
+      "question": "Does the 2,700 armor cap come before or after strips?",
+      "reading": "White hit",
+      "inGame": 346,
+      "abacus": 346
+    },
+    {
+      "id": "T-20",
+      "question": "Does a full build come out right, with everything at once?",
+      "reading": "Yellow hit",
+      "inGame": 9341,
+      "abacus": 9341
+    },
+    {
+      "id": "T-23",
+      "question": "How does damage fall off with distance?",
+      "reading": "Bleed tick",
+      "inGame": 69,
+      "abacus": 69
+    },
+    {
+      "id": "T-70",
+      "question": "Does Condition Overload add 80% per status type, to the hit and its Bleed?",
+      "reading": "Bleed tick",
+      "inGame": 630,
+      "abacus": 630
+    }
+  ]
+}

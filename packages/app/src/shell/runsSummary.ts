@@ -42,6 +42,12 @@ type RunValues = {
   readonly dps: readonly number[];
 };
 
+/** What a histogram of the runs counts, by its unit. */
+export const HISTOGRAM_LABELS = {
+  seconds: 'Runs by time to kill, fastest first',
+  dps: 'Runs by DPS, best first',
+} as const;
+
 /**
  * What the runs are measured by: the times of those that killed, where any did, else every run's
  * DPS, and which run each value is.
