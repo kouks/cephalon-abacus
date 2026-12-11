@@ -13,7 +13,7 @@ import { modCritMultiplier } from './critMultiplier';
 import { formAmmo, formEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
 import type { ModdedStat } from './moddedStat';
-import { modStat, modTime, totalIn } from './moddedStat';
+import { basedOn, modStat, modTime, totalIn, whereAny } from './moddedStat';
 
 /** An attack's stats with the build applied (BIBLE §3, step 3). Status is still raw. */
 export type AttackStats = {
@@ -63,8 +63,9 @@ const reloadBase = (ammo: NonNullable<Weapon['ammo']>, magazine: number) =>
  * 58.499996: Braton with Magazine Warp has 58 rounds (BIBLE §9).
  */
 const modMagazine = (base: number, totals: BucketTotals): ModdedStat => {
-  const magazine = modStat(totals, base, ['magazine']);
-  const inGame = Math.fround(base * Math.fround(magazine.value / base));
+  const magazine = modStat(totals, base, basedOn(totals, 'magazine'));
+  const based = aggregate(totalIn(totals, 'base.magazine'), base);
+  const inGame = Math.fround(based * Math.fround(magazine.value / based));
   return { ...magazine, value: Math.max(Math.round(inGame), 1) };
 };
 
@@ -75,7 +76,9 @@ const modAmmo = ({ ammo }: Weapon, totals: BucketTotals) => {
   return {
     magazine,
     reloadTime: modTime(reload, totalIn(totals, 'reload')),
-    ...(ammo.maxAmmo === undefined ? {} : { maxAmmo: modStat(totals, ammo.maxAmmo, ['ammoMax']) }),
+    ...(ammo.maxAmmo === undefined
+      ? {}
+      : { maxAmmo: modStat(totals, ammo.maxAmmo, basedOn(totals, 'ammoMax')) }),
   };
 };
 
@@ -99,13 +102,14 @@ const modTiming = (attack: Attack, weapon: Weapon, { totals, assumptions }: Buil
   };
 };
 
-/** base × (1 + relative + per combo tier) + flat, as crit chance (the wiki's Weeping Wounds). */
+/** (base + base bonuses) × (1 + relative + per combo tier) + flat, as crit chance (Weeping Wounds). */
 const modStatusChance = (base: number, totals: BucketTotals): ModdedStat => {
+  const added = totalIn(totals, 'base.statusChance');
   const relative = totalIn(totals, 'status.chance');
   const combo = totalIn(totals, 'status.chanceCombo');
   const flat = totalIn(totals, 'status.chanceFlat');
-  const value = aggregate(flat, aggregate(joinTotals(relative, combo), base));
-  return { base, value, totals: [relative, combo, flat] };
+  const value = aggregate(flat, aggregate(joinTotals(relative, combo), aggregate(added, base)));
+  return { base, value, totals: [...whereAny(added), relative, combo, flat] };
 };
 
 /** The bucket totals of the attack, and the rules to read them by. */
@@ -123,7 +127,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     critMultiplier: modCritMultiplier(attack, build),
     statusChance: modStatusChance(attack.statusChance, totals),
     statusDuration: modStat(build.procTotals, 1, ['status.duration']),
-    multishot: modStat(totals, attack.multishot, ['multishot']),
+    multishot: modStat(totals, attack.multishot, basedOn(totals, 'multishot')),
     punchThrough: modStat(totals, attack.punchThrough ?? 0, ['punchThrough']),
     ammoEfficiency: formEfficiency(attack, modStat(totals, 0, ['ammoEfficiency'])),
     ...modTiming(attack, weapon, build),

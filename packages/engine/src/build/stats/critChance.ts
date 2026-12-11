@@ -5,7 +5,7 @@ import { aggregate, joinTotals } from '@/build/aggregate';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import type { ModdedStat } from './moddedStat';
-import { totalIn } from './moddedStat';
+import { totalIn, whereAny } from './moddedStat';
 
 export const canCrit = ({ flags }: Attack): boolean => flags?.includes('canCrit') === true;
 
@@ -15,17 +15,18 @@ const setChance = (totals: readonly BucketTotal[]) => {
   return set.length === 0 ? undefined : Math.max(...set);
 };
 
-/** base × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7). */
+/** (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7). */
 export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => {
   const base = attack.critChance;
   if (!canCrit(attack)) return { base, value: 0, totals: [] };
+  const added = totalIn(all, 'base.critChance');
   const relative = totalIn(all, 'crit.chance');
   const combo = totalIn(all, 'crit.chanceCombo');
   const weakPoint = totalIn(all, 'crit.chanceWeakPoint');
   const flat = totalIn(all, 'crit.chanceFlat');
 
-  const totals = [relative, combo, weakPoint, flat];
-  const modded = aggregate(joinTotals(relative, combo, weakPoint), base);
+  const totals = [...whereAny(added), relative, combo, weakPoint, flat];
+  const modded = aggregate(joinTotals(relative, combo, weakPoint), aggregate(added, base));
   const value = setChance(totals) ?? Math.max(aggregate(flat, modded), 0);
   return { base, value, totals };
 };

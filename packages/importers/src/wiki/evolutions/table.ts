@@ -84,5 +84,7 @@ export const evolutionTableOf = (page: string, weapon: string): EvolutionTable =
 /** A choice's lines for one variant of the table, its values in place. */
 export const linesFor = (choice: EvolutionChoice, variant: number): readonly string[] => {
   const values = choice.values[variant] ?? {};
-  return choice.lines.map((line) => line.replace(/\b([A-Z])\b/g, (key) => values[key] ?? key));
+  // A key may stand against its unit ("+Yx"), and a value may bring that unit too ("Y = 0.6x").
+  const filled = (line: string) => line.replace(/\b([A-Z])(?=x?\b)/g, (key) => values[key] ?? key);
+  return choice.lines.map((line) => filled(line).replace(/(\d)([%x])\2/g, '$1$2'));
 };

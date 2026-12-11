@@ -7,7 +7,7 @@ import type { BucketTotals } from '@/build/totalBuckets';
 
 import { canCrit } from './critChance';
 import type { ModdedStat } from './moddedStat';
-import { totalIn } from './moddedStat';
+import { totalIn, whereAny } from './moddedStat';
 
 /** A crit multiplier, and what the body part multiplied it by: 2 for most headcrits, else 1. */
 export type CritMultiplier = ModdedStat & { readonly headcrit: number };
@@ -25,9 +25,12 @@ const STEPS = 4095;
 export const quantizeCritMultiplier = (base: number): number =>
   (Math.round((Math.min(base, MAX_BASE) * STEPS) / MAX_BASE) * MAX_BASE) / STEPS;
 
-/** An attack that can't crit has 1x, which counts where a body part raises its tier anyway. */
-const baseOf = (attack: Attack) =>
-  canCrit(attack) ? quantizeCritMultiplier(attack.critMultiplier) : 1;
+/**
+ * An attack that can't crit has 1x, which counts where a body part raises its tier anyway. Base
+ * bonuses (an evolution's) join the base before it is quantized.
+ */
+const baseOf = (attack: Attack, added = 0) =>
+  canCrit(attack) ? quantizeCritMultiplier(attack.critMultiplier + added) : 1;
 
 type Terms = {
   readonly base: number;
@@ -43,20 +46,21 @@ const withHeadcrit = ({ base, modded, flat, headcrit }: Terms, assumptions: Assu
   return aggregate(flat, modded) * headcrit;
 };
 
-/** (quantized base × (1 + relative) + flat) × headcrit × final (BIBLE §7). */
+/** (quantized (base + base bonuses) × (1 + relative) + flat) × headcrit × final (BIBLE §7). */
 export const modCritMultiplier = (
   attack: Attack,
   { totals, assumptions, headcrit = 1 }: Rules,
 ): CritMultiplier => {
-  const base = baseOf(attack);
+  const added = totalIn(totals, 'base.critMultiplier');
+  const based = baseOf(attack, aggregate(added, 0));
   const relative = totalIn(totals, 'crit.damage');
   const flat = totalIn(totals, 'crit.damageFlat');
   const final = totalIn(totals, 'crit.damageFinal');
-  const terms = { base, modded: aggregate(relative, base), flat, headcrit };
+  const terms = { base: based, modded: aggregate(relative, based), flat, headcrit };
   return {
-    base,
+    base: baseOf(attack),
     value: Math.max(aggregate(final, withHeadcrit(terms, assumptions)), 0),
-    totals: [relative, flat, final],
+    totals: [...whereAny(added), relative, flat, final],
     headcrit,
   };
 };

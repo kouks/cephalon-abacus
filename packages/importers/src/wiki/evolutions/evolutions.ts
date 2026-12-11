@@ -24,30 +24,71 @@ export const evolutionPagesIn = (read: (file: string) => string): readonly Evolu
     ),
   }));
 
-const by =
-  (bucket: string, op = 'STACKING_MULTIPLY') =>
-  (value: unknown) => ({ bucket, op, value });
+type Rule = {
+  readonly op?: string;
+  /** What the line's number is over: 100 for a percentage, 1 for a flat amount. */
+  readonly per?: number;
+  readonly filter?: Fields;
+};
 
-/** The lines a bucket says exactly, unconditional; the rest are the description alone. */
+const by =
+  (bucket: string, { op = 'STACKING_MULTIPLY', per = 100, filter }: Rule = {}) =>
+  (value: number) => ({ bucket, op, value: value / per, ...(filter ? { filter } : {}) });
+
+/** "Increase Base …" adds to the base, before mods multiply it (the wiki's Incarnon page, 31.5.7). */
+const base = (bucket: string, per = 100, filter?: Fields) =>
+  by(`base.${bucket}`, { op: 'ADD', per, ...(filter ? { filter } : {}) });
+
+const FORM = { attackTags: ['incarnon'] };
+/** A line's words, its number as `#`: "+20", "-10" or "0.4". */
+const said = (words: string) =>
+  new RegExp(`^${words.replace('#', String.raw`([+-]?\d+(?:\.\d+)?)`)}\\.?$`);
+
+/**
+ * The lines a bucket says exactly, unconditional; the rest are the description alone. A base stat
+ * set "to" a value, or by a share of another, or for a while, has no rule (ABA-277).
+ */
 const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
-  [/^\+(\d+)% Reload Speed\.?$/, by('reload')],
-  [/^\+(\d+)% Projectile Speed\.?$/, by('projectileSpeed')],
-  [/^\+(\d+)% Fire Rate\.?$/, by('fireRate')],
-  [/^\+(\d+)% Multishot\.?$/, by('multishot')],
-  [/^\+(\d+)% Headshot Damage\.?$/, by('headshot.damage')],
-  [/^Headshots Build \+(\d+)% more Incarnon Transmutation charge\.?$/, by('incarnon.charge')],
-  [/^([+-]\d+)% Critical Chance\.?$/, by('crit.chanceFlat', 'ADD')],
-  [/^([+-]\d+)% Status Chance\.?$/, by('status.chanceFlat', 'ADD')],
+  [said('#% Reload Speed'), by('reload')],
+  [said('#% Projectile Speed'), by('projectileSpeed')],
+  [said('#% Fire Rate'), by('fireRate')],
+  [said('#% Multishot'), by('multishot')],
+  [said('#% Headshot Damage'), by('headshot.damage')],
+  [said('Headshots Build #% more Incarnon Transmutation charge'), by('incarnon.charge')],
+  [said('Increase Base Damage by #'), base('damage', 1)],
+  [said('Increase Base Critical Chance by #%'), base('critChance')],
+  [said('Increase Base Critical Damage Multiplier by #x'), base('critMultiplier', 1)],
+  [said('Increase Base Status(?: Chance)? by #%'), base('statusChance')],
   [
-    /^\+(\d+)% Direct Damage per Status Type affecting the target\.?$/,
-    (value) => by('damage.conditionOverload')({ value, times: ['statusType'] }),
+    said('Increase Base Status(?: Chance)? by #% for Incarnon Form'),
+    base('statusChance', 100, FORM),
+  ],
+  // Sybaris's: the form takes it twice, as the wiki's Incarnon page's patch notes say it should.
+  [said('Increase Base Status Chance by #% Effect doubles in Incarnon Form'), base('statusChance')],
+  [
+    said('Increase Base Status Chance by #% Effect doubles in Incarnon Form'),
+    base('statusChance', 100, FORM),
+  ],
+  [said('Increase Base Magazine Capacity by #'), base('magazine', 1)],
+  [said('# Base Magazine Capacity'), base('magazine', 1)],
+  [said('Increase Base Ammo Capacity by #'), base('ammoMax', 1)],
+  [said('# Base Multishot'), base('multishot', 1)],
+  [said('#% Critical Chance'), base('critChance')],
+  [said('#% Status Chance'), base('statusChance')],
+  [
+    said('#% Direct Damage per Status Type affecting the target'),
+    (value) => ({
+      bucket: 'damage.conditionOverload',
+      op: 'STACKING_MULTIPLY',
+      value: { value: value / 100, times: ['statusType'] },
+    }),
   ],
 ];
 
-const effectOf = (line: string): readonly Fields[] =>
+const effectOf = (text: string): readonly Fields[] =>
   RULES.flatMap(([rule, effect]) => {
-    const found = rule.exec(line)?.[1];
-    return found === undefined ? [] : [effect(Number(found) / 100)];
+    const found = rule.exec(text)?.[1];
+    return found === undefined ? [] : [effect(Number(found))];
   });
 
 /** Each line's effect, up to one that ends in a condition ("With Dread and Hate equipped:"). */
