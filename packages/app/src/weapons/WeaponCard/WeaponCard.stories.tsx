@@ -4,6 +4,8 @@ import { fn } from 'storybook/test';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { library, weaponOf } from '@/testing/library';
+import { theme } from '@/theme/Theme.css';
+import { band } from '@/ui/Band.css';
 
 import { WeaponCard, type WeaponCardProps } from './WeaponCard';
 
@@ -39,6 +41,21 @@ const cardOf = (weaponId: string, moduleIds: readonly string[] = []): WeaponCard
 const meta = {
   title: 'Weapons/WeaponCard',
   component: WeaponCard,
+  // The weapon's column of its band, on the raised ground.
+  decorators: [
+    (Story) => (
+      <div
+        className={band}
+        style={{
+          width: '20rem',
+          padding: '16px 20px 20px',
+          background: theme.color.surface.raised,
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
   args: cardOf('soma-prime', [
     'serration',
     'split-chamber',

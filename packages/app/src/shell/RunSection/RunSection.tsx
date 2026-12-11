@@ -87,7 +87,11 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
         className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
         aria-busy={props.isStale}
       >
-        {reply === undefined && <Loading label="Working out the damage" lines={2} />}
+        {reply === undefined && (
+          <div className={styles.pad}>
+            <Loading label="Working out the damage" lines={2} />
+          </div>
+        )}
         {reply?.status === 'evaluated' && (
           <ResultsBar
             result={reply.result}
@@ -96,7 +100,11 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
             {...defined({ fight: props.fight })}
           />
         )}
-        {reply !== undefined && reply.status !== 'evaluated' && <Problem problem={reply} />}
+        {reply !== undefined && reply.status !== 'evaluated' && (
+          <div className={styles.pad}>
+            <Problem problem={reply} />
+          </div>
+        )}
       </div>
     </section>
   );

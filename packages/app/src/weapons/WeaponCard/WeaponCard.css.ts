@@ -4,12 +4,18 @@ import { theme } from '@/theme/Theme.css';
 
 export const body = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
-export const stats = style({ display: 'grid', gap: theme.space[1], margin: 0 });
+/** A firing mode's pick, no wider than the weapon's column, however wide the card. */
+export const mode = style({ maxWidth: '20rem' });
+
+/** One column in the weapon's column; where the card spans the band, as many as fit, in order. */
+export const stats = style({ columnWidth: '16rem', columnGap: theme.space[8], margin: 0 });
 
 export const row = style({
   display: 'flex',
   justifyContent: 'space-between',
   gap: theme.space[4],
+  breakInside: 'avoid',
+  marginBlockEnd: theme.space[1],
   paddingBlock: theme.space[1],
   borderBottom: `1px solid ${theme.color.line.subtle}`,
 });

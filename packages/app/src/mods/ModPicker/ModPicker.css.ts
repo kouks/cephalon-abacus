@@ -6,7 +6,16 @@ import { focusRing, REDUCED_MOTION } from '@/ui/Control.css';
 import { collapsedHeight } from '../CardFrame.css';
 import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
 
-export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
+/** The foot of the weapon's band. */
+export const picker = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[1],
+  padding: `${theme.space[3]} ${theme.space[5]} ${theme.space[2]}`,
+});
+
+/** Its chevron as far in as the band's other fold buttons, its title lined up with the cards. */
+export const title = style({ marginInlineStart: `calc(${theme.space[3]} - ${theme.space[5]})` });
 
 export const head = style({
   display: 'flex',

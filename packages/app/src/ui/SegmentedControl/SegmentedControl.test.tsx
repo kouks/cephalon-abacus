@@ -22,6 +22,21 @@ it('moves between segments with the arrow keys and picks one with Space', async 
   expect(handleChange).toHaveBeenCalledWith('head');
 });
 
+it('moves down a vertical list with the arrow keys', async () => {
+  render(
+    <SegmentedControl
+      label="Hit zone"
+      options={OPTIONS}
+      value="body"
+      onChange={vi.fn()}
+      orientation="vertical"
+    />,
+  );
+  await userEvent.tab();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Head' }));
+});
+
 it('names its reason when disabled', () => {
   render(
     <SegmentedControl

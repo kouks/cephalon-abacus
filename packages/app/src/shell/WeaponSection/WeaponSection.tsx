@@ -7,6 +7,7 @@ import { ArcaneDialog } from '@/mods/ArcaneDialog/ArcaneDialog';
 import { ModCapacity } from '@/mods/ModCapacity/ModCapacity';
 import { ModGrid } from '@/mods/ModGrid/ModGrid';
 import { ModPicker } from '@/mods/ModPicker/ModPicker';
+import { band } from '@/ui/Band.css';
 import { Loading } from '@/ui/Loading/Loading';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 
@@ -78,28 +79,35 @@ const Pickers = (section: Section) => (
 );
 
 /**
- * The capacity the mods use, above the build's weapon and its stats, and its mods, arcane
- * and exilus in their slots; under them the picker that fills the slot last pressed, or the first
- * empty one. The arcane slot opens a dialog of arcanes instead.
+ * The build's weapon and the capacity its mods use, as a head row; under them its firing mode and
+ * stats beside its mods, arcane and exilus in their slots, and what goes under them; across the
+ * foot the picker that fills the slot last pressed, or the first empty one. The arcane slot opens a
+ * dialog of arcanes instead.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
   return (
-    <section aria-label="Weapon and mods" className={styles.section}>
+    <section aria-label="Weapon and mods" className={`${band} ${styles.section}`}>
+      <div className={styles.name}>
+        <h2 className={styles.heading}>{section.weapon.name}</h2>
+        <span className={styles.kind}>{section.kind}</span>
+      </div>
       <div className={styles.capacity}>
         <ModCapacity {...section.grid} forma={section.forma} />
       </div>
       <WeaponColumn {...section} />
       <div className={styles.mods}>
-        <ModGrid
-          {...section.grid}
-          onPress={section.handlePress}
-          onDrop={section.handleDrop}
-          onRemove={section.handleRemove}
-          onMove={section.handleMove}
-          onRank={section.handleRank}
-          onPolarize={section.handlePolarize}
-        />
+        <div className={styles.grid}>
+          <ModGrid
+            {...section.grid}
+            onPress={section.handlePress}
+            onDrop={section.handleDrop}
+            onRemove={section.handleRemove}
+            onMove={section.handleMove}
+            onRank={section.handleRank}
+            onPolarize={section.handlePolarize}
+          />
+        </div>
         {props.children}
       </div>
       <Pickers {...section} />

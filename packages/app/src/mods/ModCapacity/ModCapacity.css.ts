@@ -2,11 +2,12 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The capacity meter, and the problems button beside it. */
+/** The capacity meter in a line, and the problems button after it. */
 export const capacity = style({
+  flex: 1,
+  minWidth: 0,
   display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-end',
+  alignItems: 'center',
   gap: theme.space[4],
 });
 
@@ -18,31 +19,33 @@ export const problems = style({
   gap: theme.space[1],
 });
 
+/** Capacity, what is used of it, its track filling the line, and the Forma. */
 export const meter = style({
-  flex: '1 1 320px',
+  flex: 1,
+  minWidth: 0,
   display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[2],
-  maxWidth: '640px',
-});
-
-export const meterHead = style({
-  display: 'flex',
-  alignItems: 'baseline',
-  gap: theme.space[3],
+  alignItems: 'center',
+  gap: theme.space[4],
   color: theme.color.text.secondary,
+  whiteSpace: 'nowrap',
 });
 
-export const value = style({ color: theme.color.text.primary, fontVariantNumeric: 'tabular-nums' });
+export const value = style({
+  color: theme.color.text.primary,
+  fontWeight: theme.weight.medium,
+  fontVariantNumeric: 'tabular-nums',
+});
 
 export const over = style([value, { color: theme.color.feedback.danger }]);
 
-export const forma = style({ marginLeft: 'auto', color: theme.color.text.muted });
+export const forma = style({ color: theme.color.text.secondary });
 
 export const track = style({
+  flex: 1,
+  minWidth: '2.5rem',
   height: theme.space[1],
   borderRadius: theme.radius.sm,
-  background: theme.color.surface.raised,
+  background: theme.color.line.strong,
   overflow: 'hidden',
 });
 

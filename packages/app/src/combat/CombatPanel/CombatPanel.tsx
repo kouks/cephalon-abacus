@@ -27,7 +27,7 @@ export type CombatPanelProps = {
 export const CombatPanel = (props: CombatPanelProps) => {
   const { every, aiming, melee, sniper } = useCombatPanel(props);
   return (
-    <Panel title="Combat">
+    <Panel variant="part" title="Combat">
       <div className={styles.fields}>
         <NumberField {...every.strength} />
         <NumberField {...every.killRate} />

@@ -5,6 +5,7 @@ import { fn } from 'storybook/test';
 import { must } from '@abacus/data/assert';
 
 import { library } from '@/testing/library';
+import { band } from '@/ui/Band.css';
 
 import { DEFAULT_BUILDS } from '../builds';
 import { WarframeSection } from './WarframeSection';
@@ -14,6 +15,14 @@ const felarx = must(DEFAULT_BUILDS.builds[0], 'A default build');
 const meta = {
   title: 'Shell/WarframeSection',
   component: WarframeSection,
+  // A part of the weapon's band, under its mod slots.
+  decorators: [
+    (Story) => (
+      <div className={band}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     library,
     build: felarx,

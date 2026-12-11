@@ -29,11 +29,11 @@ it('shows the form and what the chosen evolution does', () => {
   expect(screen.getAllByText('None chosen')).toHaveLength(3);
 });
 
-it('chooses an evolution by keyboard, keeping the other tiers', async () => {
+it('chooses an evolution by keyboard, down a tier’s list, keeping the other tiers', async () => {
   const { handleEvolutions } = renderPicker('felarx', ['felarx-devastating-attrition']);
   await userEvent.click(screen.getByRole('switch'));
   await userEvent.tab();
-  await userEvent.keyboard('{ArrowRight}{ArrowRight} ');
+  await userEvent.keyboard('{ArrowDown}{ArrowDown} ');
   expect(handleEvolutions).toHaveBeenLastCalledWith([
     'felarx-devastating-attrition',
     'felarx-frictionless-flight',

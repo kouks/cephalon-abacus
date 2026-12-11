@@ -174,7 +174,5 @@ it('keeps the last results, marked out of date, while the engine works on a chan
   expect(burst.isConnected).toBe(true);
   expect(screen.queryByText('Working out the damage')).toBeNull();
   expect(burst.closest('[aria-busy="true"]')).not.toBeNull();
-  expect(
-    screen.getByRole('heading', { name: 'Felarx' }).closest('[aria-busy="true"]'),
-  ).not.toBeNull();
+  expect(screen.getByText('Critical chance').closest('[aria-busy="true"]')).not.toBeNull();
 });

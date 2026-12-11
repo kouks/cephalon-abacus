@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 import { chargeWords, chosenIn, numeral, withChoice } from '../incarnon';
 import type { EvolutionPickerProps } from './EvolutionPicker';
 
@@ -5,7 +7,9 @@ import type { EvolutionPickerProps } from './EvolutionPicker';
 export const useEvolutionPicker = (props: EvolutionPickerProps) => {
   const { evolutions, isFormUsed, onEvolutionsChange, onFormChange } = props;
   const { incarnon } = props.weapon;
+  const headingId = useId();
   return {
+    headingId,
     form: {
       label: 'Use form in fight',
       isSelected: isFormUsed,

@@ -3,7 +3,6 @@ import type { AttackMetrics } from '@abacus/engine';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
 import * as control from '@/ui/Control.css';
-import { Panel } from '@/ui/Panel/Panel';
 import { Select } from '@/ui/Select/Select';
 
 import type { StatRow } from '../weaponText';
@@ -31,31 +30,32 @@ const Value = ({ base, value, isChanged }: StatRow) =>
     value
   );
 
-/** A weapon, its firing mode, and each of that mode's stats, base and with the build. */
+/**
+ * A weapon's firing mode, and each of that mode's stats, base and with the build. Its name heads the
+ * band it sits in.
+ */
 export const WeaponCard = (props: WeaponCardProps) => {
   const card = useWeaponCard(props);
   return (
-    <Panel title={props.weapon.name} summary={card.kind}>
-      <div className={styles.body}>
-        <Select
-          label="Firing mode"
-          options={card.modes}
-          value={props.attackId}
-          onChange={props.onAttackChange}
-        />
-        <dl className={styles.stats}>
-          {card.rows.map((row) => (
-            <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
-              <dt className={styles.label}>
-                <DamageText>{row.label}</DamageText>
-              </dt>
-              <dd className={styles.value}>
-                <Value {...row} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </Panel>
+    <div className={styles.body}>
+      <Select
+        label="Firing mode"
+        options={card.modes}
+        value={props.attackId}
+        onChange={props.onAttackChange}
+      />
+      <dl className={styles.stats}>
+        {card.rows.map((row) => (
+          <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
+            <dt className={styles.label}>
+              <DamageText>{row.label}</DamageText>
+            </dt>
+            <dd className={styles.value}>
+              <Value {...row} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 };

@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 
 import { ModCard } from '@/mods/ModCard/ModCard';
+import { subhead } from '@/ui/Band.css';
 import { Button } from '@/ui/Button/Button';
 import { Select } from '@/ui/Select/Select';
 import * as fold from '@/ui/Fold.css';
@@ -25,7 +26,9 @@ const SlotColumn = (slot: Slot) => {
   return (
     <div className={styles.slot}>
       <Select label={label} options={options} value={value} onChange={onChange} />
-      {equipped !== undefined && (
+      {equipped === undefined ? (
+        <div className={styles.empty}>{slot.emptyLabel}</div>
+      ) : (
         // A right-click empties it, as on a mod slot; its Select's None does by keyboard.
         <div className={styles.card} onContextMenu={slot.handleContextMenu}>
           <ModCard {...equipped} isCollapsible onRankChange={onRankChange} />
@@ -37,14 +40,14 @@ const SlotColumn = (slot: Slot) => {
 
 /**
  * The build's Warframe, as far as it reaches the weapon: its aura and two Warframe arcanes, picked
- * by name, each card with its rank and gain, and emptied by a right-click or None. A button folds
- * it to a line that sums it up.
+ * by name, each card with its rank and gain under its slot's Select, lined up with the mod slots
+ * above, and emptied by a right-click or None. A button folds it to a line that sums it up.
  */
 export const WarframeSection = (props: WarframeSectionProps) => {
   const section = useWarframeSection(props);
   return (
     <section aria-labelledby={section.headingId} className={styles.section}>
-      <div className={fold.head}>
+      <div className={`${fold.head} ${styles.head}`}>
         <Button
           variant="ghost"
           icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
@@ -52,16 +55,18 @@ export const WarframeSection = (props: WarframeSectionProps) => {
           isExpanded={section.isOpen}
           onPress={section.handleToggle}
         />
-        <h2 id={section.headingId} className={fold.heading}>
+        <h3 id={section.headingId} className={subhead}>
           Warframe
-        </h2>
+        </h3>
         {!section.isOpen && <span className={fold.summary}>{section.summary}</span>}
       </div>
       {section.isOpen && (
-        <div className={styles.slots}>
-          {section.slots.map((slot) => (
-            <SlotColumn key={slot.slot} {...slot} />
-          ))}
+        <div className={styles.body}>
+          <div className={styles.slots}>
+            {section.slots.map((slot) => (
+              <SlotColumn key={slot.slot} {...slot} />
+            ))}
+          </div>
         </div>
       )}
     </section>

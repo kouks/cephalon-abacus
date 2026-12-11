@@ -23,26 +23,37 @@ export type TargetSummaryProps = {
 };
 
 /**
- * The target, its Steel Path checkbox and how the build fights it, in a line, its stats at its level
- * under it, and a button to change them.
+ * The target, its Steel Path checkbox and how the build fights it, in a line, then its stats at its
+ * level, each a label over its value, and a button to change them.
  */
 export const TargetSummary = (props: TargetSummaryProps) => {
   const { target, isSteelPath, handleSteelPathChange, effort, stats } = useTargetSummary(props);
   return (
     <div className={styles.summary}>
-      <div className={styles.lines}>
-        <div className={styles.text}>
-          <span className={styles.target}>{target}</span>
-          <Checkbox label="Steel Path" isSelected={isSteelPath} onChange={handleSteelPathChange} />
-          <span className={styles.effort}>
-            <DamageText>{effort}</DamageText>
-          </span>
-        </div>
-        {stats !== '' && <p className={styles.stats}>{stats}</p>}
+      <div className={styles.text}>
+        <h2 className={styles.target}>{target}</h2>
+        <Checkbox label="Steel Path" isSelected={isSteelPath} onChange={handleSteelPathChange} />
+        <span className={styles.effort}>
+          <DamageText>{effort}</DamageText>
+        </span>
       </div>
-      <Button variant="secondary" onPress={props.onChange}>
-        Change target
-      </Button>
+      {stats.length > 0 && (
+        <dl className={styles.stats} aria-label="The enemy at its level">
+          {stats.map((stat) => (
+            <div key={stat.label} className={styles.stat}>
+              <dt className={styles.label}>{stat.label}</dt>
+              <dd className={stat.isEffective === true ? styles.effective : styles.value}>
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className={styles.change}>
+        <Button variant="secondary" onPress={props.onChange}>
+          Change target
+        </Button>
+      </div>
     </div>
   );
 };

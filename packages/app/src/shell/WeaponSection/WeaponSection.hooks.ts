@@ -2,14 +2,16 @@ import { useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
 import type { Module, Polarity } from '@abacus/data/schema/module';
+import type { Weapon } from '@abacus/data/schema/weapon';
 import { must } from '@abacus/data/assert';
 
 import { emptied, freeSlotFor, inSlot, type Layout, moved, put, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
+import { kindOf } from '@/weapons/weaponText';
 
 import { withSlots } from '../builds';
-import { formaOf, slotStateOf } from '../modSlots';
+import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
 import type { WeaponSectionProps } from './WeaponSection';
 
 const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
@@ -85,7 +87,14 @@ const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: Sl
 
 const modulesIn = (library: Library) => [...library.modules.values()];
 
-/** The weapon and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
+const gridOf = (weapon: Weapon, options: SlotOptions) => ({
+  weapon,
+  slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
+  exilus: slotStateOf('exilus', options),
+  arcane: slotStateOf('arcane', options),
+});
+
+/** The weapon, its kind and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
 export const useWeaponSection = (props: WeaponSectionProps) => {
   const { build, library, gains, attacks } = props;
   const weapon = must(
@@ -97,17 +106,14 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
+  const attackId = build.build.attackId ?? attacks?.[0]?.attackId ?? '';
   return {
     weapon,
+    kind: kindOf(weapon, attackId),
     attacks,
     isStale: props.isStale === true,
-    attackId: build.build.attackId ?? attacks?.[0]?.attackId ?? '',
-    grid: {
-      weapon,
-      slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
-      exilus: slotStateOf('exilus', options),
-      arcane: slotStateOf('arcane', options),
-    },
+    attackId,
+    grid: gridOf(weapon, options),
     forma: formaOf(SLOT_IDS, weapon, polarities),
     modules: modulesIn(library),
     parts: elementPartsOf(library.damageTypes),

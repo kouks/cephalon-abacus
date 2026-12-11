@@ -4,12 +4,21 @@ import { useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { switchesOf } from '@/testing/switches';
+import { band } from '@/ui/Band.css';
 
 import { ConditionalList } from './ConditionalList';
 
 const meta = {
   title: 'Conditions/ConditionalList',
   component: ConditionalList,
+  // A part of the fight conditions' band, as wide as the screen gives it.
+  decorators: [
+    (Story) => (
+      <div className={band} style={{ maxWidth: '28rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     switches: switchesOf({
       weaponId: 'soma-prime',
