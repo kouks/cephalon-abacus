@@ -87,8 +87,8 @@ export type HitTrace = {
    * expected value. Absent: nothing in the build counts them.
    */
   readonly statusTypes?: number;
-  /** The part it landed on and what it had left before it, where it has health of its own (BIBLE §11). */
-  readonly part?: { readonly id: string; readonly health: number };
+  /** The part it landed on, and what it had left before it where it has health of its own (BIBLE §11). */
+  readonly part?: { readonly id: string; readonly health?: number };
   /** An Incarnon weapon's gauge, as the shot fired, whether in its form, and until when (BIBLE §14). */
   readonly incarnon?: {
     readonly charge: number;

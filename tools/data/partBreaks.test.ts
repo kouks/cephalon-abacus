@@ -50,7 +50,7 @@ describe('a Rogue Culverin’s canisters (BIBLE §11, ABA-144)', () => {
   it('destroy it 3 s after the hit that breaks the second', () => {
     const fight = fightAt();
     const broken = must(
-      fight.trace.find(({ part }) => part !== undefined && part.health <= 0),
+      fight.trace.find(({ part }) => part?.health !== undefined && part.health <= 0),
       'A hit after both canisters broke',
     );
     const lastShot = Math.max(...fight.trace.filter(({ t }) => t < broken.t).map(({ t }) => t));

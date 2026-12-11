@@ -57,6 +57,18 @@ describe('a Monte Carlo fight (BIBLE §9)', () => {
     expect(dots.every(({ chance, count }) => chance === 1 && Number.isInteger(count))).toBe(true);
   });
 
+  it('traces a drawn hit’s factors as its tier’s, so each type is still their product', () => {
+    const { trace } = drawn({ seed: 3, runs: 1 });
+    expect(new Set(trace.map(({ critTier }) => critTier))).toEqual(new Set([0, 1]));
+    for (const { factors, perType, critTier = 0 } of trace) {
+      expect(factors.find(({ name }) => name === 'crit')?.value).toBeCloseTo(1 + critTier, 2);
+      for (const [type, damage] of perType) {
+        const own = factors.filter((factor) => factor.type === undefined || factor.type === type);
+        expect(own.reduce((product, { value }) => product * value, 1)).toBeCloseTo(damage, 9);
+      }
+    }
+  });
+
   it('kills an enemy it can kill in every run, at shots spread around the expected one', () => {
     const target = { ...enemy, id: 'target', baseHealth: 1000 };
     const scenario = {

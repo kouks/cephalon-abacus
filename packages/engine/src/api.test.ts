@@ -99,6 +99,7 @@ describe('evaluate', () => {
       'dots',
       'factors',
       'layer',
+      'part',
       'pellet',
       'perType',
       'procs',

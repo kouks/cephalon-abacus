@@ -5,6 +5,7 @@ import {
   formatDamage,
   formatFlat,
   formatMultiplier,
+  formatPartial,
   formatRate,
   formatSeconds,
   formatShare,
@@ -19,6 +20,13 @@ describe('numbers', () => {
     [Infinity, 'Unlimited'],
   ])('show %d damage as %s', (damage, text) => {
     expect(formatDamage(damage)).toBe(text);
+  });
+
+  it.each([
+    [1047.44, '1,047.4'],
+    [190, '190.0'],
+  ])('show %d damage part of the way as %s', (damage, text) => {
+    expect(formatPartial(damage)).toBe(text);
   });
 
   it.each([

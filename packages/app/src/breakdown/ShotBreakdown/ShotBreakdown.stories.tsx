@@ -1,36 +1,42 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 
-import { sentenceOf } from '@/format/warnings';
-import { libraryNameOf, shotWith } from '@/testing/breakdowns';
-import { felarx } from '@/testing/fight';
+import { shotPanelOf } from '@/testing/breakdowns';
+import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
 import { ShotBreakdown } from './ShotBreakdown';
-
-const { fight } = felarx;
-const first = shotWith(fight, () => true);
-const withDots = shotWith(fight, ({ dots }) => dots.length > 0);
-const buffed = shotWith(fight, ({ switches = [] }) => switches.some(({ stacks }) => stacks > 0));
 
 const meta = {
   title: 'Breakdown/ShotBreakdown',
   component: ShotBreakdown,
-  args: {
-    title: first.title,
-    pellets: first.pellets ?? [],
-    nameOf: libraryNameOf,
-    warnings: fight.warnings.map((warning) => sentenceOf(warning, libraryNameOf)),
-  },
+  args: shotPanelOf(felarxMedianRun, 5).breakdown,
+  decorators: [
+    (Story) => (
+      <div style={{ height: 680 }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ShotBreakdown>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Felarx's first traced shot at a level 70 Heavy Gunner, from `simulate`. */
-export const FirstShot: Story = {};
+/** Shot 5 of the Felarx run: its pellets that landed alike, the first group's factors, and the shot in all. */
+export const Drawn: Story = {};
 
-/** A shot whose pellets proc Slash, with the Bleed each starts. */
-export const WithDots: Story = { args: { title: withDots.title, pellets: withDots.pellets ?? [] } };
+/** The last group picked: its factors and its totals in place of the first's. */
+export const LastPicked: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const cards = await canvas.findAllByRole('radio');
+    const last = cards.at(-1);
+    if (last === undefined) return;
+    await userEvent.click(last);
+    await expect(last).toBeChecked();
+  },
+};
 
-/** A shot once Galvanized stacks are up. */
-export const Buffed: Story = { args: { title: buffed.title, pellets: buffed.pellets ?? [] } };
+/** The Felarx fight in expected value: a pellet on each part it may hit, as likely as each. */
+export const Expected: Story = { args: shotPanelOf(felarxExpected, 1).breakdown };

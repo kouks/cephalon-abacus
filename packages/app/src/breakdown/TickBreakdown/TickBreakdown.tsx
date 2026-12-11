@@ -4,7 +4,7 @@ import type { NameOf } from '@/format/warnings';
 import { GraphTable } from '@/graphs/GraphTable/GraphTable';
 
 import { FactorList } from '../FactorList/FactorList';
-import * as styles from '../ShotBreakdown/ShotBreakdown.css';
+import * as styles from './TickBreakdown.css';
 import { useTickBreakdown } from './TickBreakdown.hooks';
 
 export type TickBreakdownProps = {

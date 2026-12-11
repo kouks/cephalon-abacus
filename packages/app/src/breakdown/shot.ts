@@ -1,21 +1,12 @@
 import type { HitTrace } from '@abacus/engine';
 
-import {
-  formatDamage,
-  formatMultiplier,
-  formatSeconds,
-  formatShare,
-  formatStat,
-} from '@/format/numbers';
+import { formatDamage, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 const sum = (values: Iterable<number>) => [...values].reduce((total, value) => total + value, 0);
 
 /** What a hit dealt: the sum of its types. */
 export const totalOf = ({ perType }: HitTrace) => sum(perType.values());
-
-const factorOf = ({ factors }: HitTrace, name: 'bodyPart' | 'crit') =>
-  factors.find((factor) => factor.name === name)?.value ?? 1;
 
 /** Sums by key, in the order each key first came. */
 const tally = <T>(
@@ -28,50 +19,33 @@ const tally = <T>(
   return [...totals];
 };
 
-/** The shot's pellets by the body part's and crit's multipliers, as the trace has them. */
-export const pelletRows = (pellets: readonly HitTrace[]) => {
-  const keyOf = (hit: HitTrace) =>
-    `Body part ${formatMultiplier(factorOf(hit, 'bodyPart'))}, crit ${formatMultiplier(factorOf(hit, 'crit'))}`;
-  const counts = new Map(tally(pellets, keyOf, () => 1));
-  return tally(pellets, keyOf, totalOf).map(([key, total]) => {
-    const count = counts.get(key) ?? 1;
-    return [key, String(count), formatDamage(total / count), formatDamage(total)];
-  });
-};
-
-/** What each damage type dealt across the pellets, and its share. */
-export const typeRows = (pellets: readonly HitTrace[], nameOf: NameOf) => {
-  const all = sum(pellets.map(totalOf));
-  return tally(
-    pellets.flatMap(({ perType }) => [...perType]),
-    ([type]) => type,
-    ([, value]) => value,
-  ).map(([type, value]) => [
-    nameOf(type),
-    formatDamage(value),
-    formatShare(all > 0 ? value / all : 0),
-  ]);
-};
-
-/** The statuses the pellets proc, and how many: shares in expected value. */
-export const procRows = (pellets: readonly HitTrace[], nameOf: NameOf) =>
-  tally(
-    pellets.flatMap(({ procs }) => procs),
-    ({ status }) => status,
-    ({ count }) => count,
-  ).map(([status, count]) => [nameOf(status), formatStat(count)]);
-
-/** Each DoT a pellet's proc starts, by crit tier: its tick and how many it ticks. */
-export const dotRows = (pellets: readonly HitTrace[], nameOf: NameOf) =>
-  pellets.flatMap(({ dots }) =>
-    dots.map(({ status, tier, chance, damage, times }) => [
-      nameOf(status),
-      String(tier),
-      formatShare(chance),
-      formatDamage(damage),
-      String(times.length),
-    ]),
+/** A status's DoTs from the pellets, each as likely as it is: its average tick, how many, and all they deal. */
+const ticksOf = (pellets: readonly HitTrace[], status: string) => {
+  const dots = pellets.flatMap(({ dots: own, share = 1 }) =>
+    own
+      .filter((dot) => dot.status === status)
+      .map((dot) => ({ ...dot, weight: share * dot.chance * dot.count })),
   );
+  const weight = sum(dots.map((dot) => dot.weight));
+  if (weight === 0) return undefined;
+  return {
+    tick: formatDamage(sum(dots.map((dot) => dot.weight * dot.damage)) / weight),
+    ticks: String(Math.max(...dots.map(({ times }) => times.length))),
+    all: formatDamage(sum(dots.map((dot) => dot.weight * dot.damage * dot.times.length))),
+  };
+};
+
+/** What the pellets set off: each status, its procs (shares in expected value), and the DoTs they tick. */
+export const setOffRows = (pellets: readonly HitTrace[], nameOf: NameOf) =>
+  tally(
+    pellets.flatMap(({ procs, share = 1 }) => procs.map((proc) => ({ ...proc, share }))),
+    ({ status }) => status,
+    ({ count, share }) => count * share,
+  ).map(([status, count]) => ({
+    status: nameOf(status),
+    procs: `${formatStat(count)} ${count === 1 ? 'proc' : 'procs'}`,
+    ...ticksOf(pellets, status),
+  }));
 
 /** The extra hits the shot made, by the module that made them. */
 export const extraRows = (extras: readonly HitTrace[]) =>
@@ -80,21 +54,21 @@ export const extraRows = (extras: readonly HitTrace[]) =>
     formatDamage(total),
   ]);
 
-/** The build's switches as the shot fired: "Galvanized Hell 2 of 4", those met first. */
-export const buffWords = ([first]: readonly HitTrace[]) =>
+/** The build's switches as the shot fired: "Galvanized Hell", "2 of 4", those met first. */
+export const buffsOf = ([first]: readonly HitTrace[]) =>
   (first?.switches ?? [])
     .toSorted((a, b) => Number(b.stacks > 0) - Number(a.stacks > 0))
-    .map(
-      ({ source, stacks, maxStacks }) =>
-        `${source.name} ${formatStat(stacks)} of ${String(maxStacks)}`,
-    );
+    .map(({ source, stacks, maxStacks }) => ({
+      name: source.name,
+      stacks: `${formatStat(stacks)} of ${String(maxStacks)}`,
+      isMet: stacks > 0,
+    }));
 
 /** The enemy as the shot met it: the layer, and its armor. */
-export const stateWords = ([first]: readonly HitTrace[], nameOf: NameOf) =>
+export const firedRows = ([first]: readonly HitTrace[], nameOf: NameOf) =>
   first === undefined
     ? []
     : [
-        `At ${formatSeconds(first.t)}`,
-        `On ${nameOf(first.layer)}`,
-        ...(first.armor === undefined ? [] : [`Armor ${formatDamage(first.armor)}`]),
+        { term: 'Hit', value: nameOf(first.layer) },
+        ...(first.armor === undefined ? [] : [{ term: 'Armor', value: formatDamage(first.armor) }]),
       ];

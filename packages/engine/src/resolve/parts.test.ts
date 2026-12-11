@@ -62,9 +62,9 @@ describe('a part with health of its own (BIBLE §11)', () => {
 });
 
 describe('the trace of a hit on a part', () => {
-  it('names the part and what it had left, where it has health of its own', () => {
+  it('names the part, and what it had left where it has health of its own', () => {
     const parts = new Map([['backpack', [17]]]);
     expect(partTraced({ id: 'backpack' }, parts)).toEqual({ part: { id: 'backpack', health: 17 } });
-    expect(partTraced({ id: 'body' }, parts)).toEqual({});
+    expect(partTraced({ id: 'body' }, parts)).toEqual({ part: { id: 'body' } });
   });
 });

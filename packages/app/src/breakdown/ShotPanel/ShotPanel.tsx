@@ -83,6 +83,20 @@ const Summary = ({
   </div>
 );
 
+/** The shots either side, named, for the dialog's header. */
+const Steps = ({ props, panel }: { readonly props: ShotPanelProps; readonly panel: Panel }) => (
+  <>
+    <Button variant="secondary" size="sm" {...panel.previous}>
+      <Icon name="chevronLeft" />
+      {props.previous.label}
+    </Button>
+    <Button variant="secondary" size="sm" {...panel.next}>
+      {props.next.label}
+      <Icon name="chevronRight" />
+    </Button>
+  </>
+);
+
 /**
  * A shot opened from its bar: its name, time and magazine, the shots either side and a close
  * button; its pellets as columns; what it dealt in all; and every factor of it in a dialog.
@@ -110,7 +124,14 @@ export const ShotPanel = (props: ShotPanelProps) => {
         </div>
         <Summary summary={props.summary} onOpen={panel.handleOpen} />
       </div>
-      <Dialog title={props.title} size="xl" {...panel.dialog}>
+      <Dialog
+        title={props.title}
+        detail={props.where}
+        tools={<Steps props={props} panel={panel} />}
+        size="xl"
+        isFlush
+        {...panel.dialog}
+      >
         <ShotBreakdown {...props.breakdown} />
       </Dialog>
     </section>

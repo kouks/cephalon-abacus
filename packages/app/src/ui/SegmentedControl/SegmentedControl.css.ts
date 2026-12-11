@@ -80,6 +80,9 @@ export const cards = style({
   background: theme.color.surface.raised,
 });
 
+/** Cards flush with the row they fill, which draws the frame: each as tall as the row. */
+export const flushCards = style({ display: 'flex', alignSelf: 'stretch' });
+
 /** The chosen card is washed in the accent, with a bar along its foot, so colour isn't the only sign. */
 export const card = style([
   focusRing,
@@ -106,12 +109,22 @@ export const card = style([
         background: theme.color.accent.wash,
         boxShadow: `inset 0 -2px 0 ${theme.color.accent.base}`,
       },
+      [`${flushCards} > &`]: {
+        flex: 'none',
+        justifyContent: 'center',
+        minWidth: '13rem',
+        padding: `0 ${theme.space[5]} 0 ${theme.space[4]}`,
+        marginLeft: 0,
+      },
     },
     '@media': { [TOUCH]: { minHeight: theme.control.lg } },
   },
 ]);
 
 export const cardLabel = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.space[2],
   color: theme.color.text.muted,
   fontFamily: theme.font.display,
   fontSize: theme.size.xs,
