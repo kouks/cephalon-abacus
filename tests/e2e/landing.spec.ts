@@ -34,3 +34,17 @@ test('its call picks a weapon, and the build screen starts on it', async ({ page
   await page.reload();
   await expect(page.getByRole('button', { name: 'A · Laetum', exact: true })).toBeVisible();
 });
+
+test('with builds kept, it has their tabs, each opening the build screen, and axe finds nothing', async ({
+  page,
+}) => {
+  await page.goto('/build');
+  await expect(page.getByRole('button', { name: 'A · Felarx', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Cephalon Abacus' }).click();
+  await expect(page.getByRole('button', { name: 'Create a build' }).first()).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: /pellets/i })).toBeVisible(RUNS_DONE);
+  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
+  await page.getByRole('button', { name: 'A · Felarx', exact: true }).click();
+  await expect(page).toHaveURL(/\/build$/);
+});

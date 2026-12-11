@@ -2,8 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { browserStorage } from '@/sample/stored';
+import { addBuild, DEFAULT_BUILDS } from '@/shell/builds';
+import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
 import { engineNow } from '@/testing/engine';
-import { library } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
 import inGameTests from '../inGameTests.json';
 import { LandingPage } from './LandingPage';
@@ -11,13 +14,15 @@ import { LandingPage } from './LandingPage';
 /** The page with a fight that never ends: the tests here are of its words and its call. */
 const renderPage = () => {
   const onStart = vi.fn();
+  const onOpen = vi.fn();
   render(
     <LandingPage
       engine={{ ...engineNow, simulate: () => new Promise(() => undefined) }}
       onStart={onStart}
+      onOpen={onOpen}
     />,
   );
-  return { onStart };
+  return { onStart, onOpen };
 };
 
 it('counts the library and the in-game tests in its words', async () => {
@@ -47,4 +52,23 @@ it('starts a build of the weapon picked from its call', async () => {
   await userEvent.keyboard('{ArrowDown}{Enter}');
   expect(onStart).toHaveBeenCalledWith(library.weapons.get('laetum'));
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('has its own header without builds kept, and no tabs', async () => {
+  renderPage();
+  expect(await screen.findByRole('link', { name: 'Cephalon Abacus' })).toBeTruthy();
+  expect(screen.queryByRole('navigation', { name: 'Builds' })).toBeNull();
+});
+
+it('has the builds’ tabs once kept, each opening the build screen on it', async () => {
+  saveBuilds(browserStorage(), addBuild(DEFAULT_BUILDS, weaponOf('laetum')));
+  const { onOpen, onStart } = renderPage();
+  const [call] = await screen.findAllByRole('button', { name: 'Create a build' });
+  expect(call).toBeTruthy();
+  // The bar's name isn't a second heading: the hero's is the page's.
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  await userEvent.click(screen.getByRole('button', { name: 'A · Felarx' }));
+  expect(onOpen).toHaveBeenCalledOnce();
+  expect(loadBuilds(browserStorage())?.selected).toBe('1');
+  expect(onStart).not.toHaveBeenCalled();
 });

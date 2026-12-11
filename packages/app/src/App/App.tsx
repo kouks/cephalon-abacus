@@ -25,7 +25,18 @@ export const App = ({ engine }: AppProps) => {
   return (
     <RouterProvider navigate={navigate} useHref={useHref}>
       <Routes>
-        <Route path="/" element={<LandingPage engine={engine} onStart={handleStart} />} />
+        <Route
+          path="/"
+          element={
+            <LandingPage
+              engine={engine}
+              onStart={handleStart}
+              onOpen={() => {
+                navigate('/build');
+              }}
+            />
+          }
+        />
         <Route path="/build" element={<BuildScreen engine={engine} {...defined({ weapon })} />} />
         <Route path="/share" element={<SharedLink />} />
         <Route

@@ -1,7 +1,9 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
+import { BuildTabs } from '@/shell/BuildTabs/BuildTabs';
 import { Footer } from '@/shell/Footer/Footer';
+import { TopBar } from '@/shell/TopBar/TopBar';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { Loading } from '@/ui/Loading/Loading';
@@ -17,8 +19,10 @@ import { useLandingPage } from './LandingPage.hooks';
 
 export type LandingPageProps = {
   readonly engine: Engine;
-  /** The weapon picked for the first build. */
+  /** The weapon picked for a new build. */
   readonly onStart: (weapon: Weapon) => void;
+  /** The build screen, on the builds kept, the one picked on screen. */
+  readonly onOpen: () => void;
 };
 
 type Of = { readonly page: ReturnType<typeof useLandingPage> };
@@ -35,7 +39,7 @@ const Hero = ({ page }: Of) => (
       </p>
       <div className={styles.call}>
         <Button variant="primary" size="lg" onPress={page.handleStart}>
-          Create your first build
+          {page.call}
         </Button>
         <span className={styles.note}>Free and open source. No account.</span>
       </div>
@@ -84,20 +88,27 @@ const Start = ({ page }: Of) => (
       Pick a weapon, then add mods, choose the enemy and run the fight.
     </p>
     <Button variant="primary" size="lg" onPress={page.handleStart}>
-      Create your first build
+      {page.call}
     </Button>
   </section>
 );
 
 /**
  * What the app is, shown with its own panels on a real fight, the in-game tests it is checked
- * against, and a button that picks the first build's weapon, once the library is in.
+ * against, and a button that picks a new build's weapon, once the library is in. The header is
+ * the build screen's, with their tabs, once the browser keeps builds.
  */
 export const LandingPage = (props: LandingPageProps) => {
   const page = useLandingPage(props);
   return (
     <div className={styles.page}>
-      <LandingHeader version={page.version} />
+      {page.kept === undefined ? (
+        <LandingHeader version={page.version} />
+      ) : (
+        <TopBar gameVersion={page.kept.gameVersion} isTitle={false} onShare={page.kept.handleShare}>
+          <BuildTabs {...page.kept.tabs} />
+        </TopBar>
+      )}
       {page.library === undefined ? (
         <main className={styles.loading}>
           <Loading label="Loading the library" />
