@@ -9,7 +9,10 @@ import { shownOf } from '@/sample/controls';
 import type { Graph } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
-import { DEFAULT_GROUPS, type Group, lanesOf, rowsShown } from '@/sample/timelineLanes';
+import { DEFAULT_LOG_KINDS } from '@/sample/eventLog';
+import type { LogKind } from '@/sample/eventRows';
+import { DEFAULT_GROUPS, type Group } from '@/sample/timelineLanes';
+import { eventLogOf, timelineOf } from '@/sample/views';
 import { windowOf, windowsOf, windowWordsOf } from '@/sample/windows';
 import { runSummaryOf } from '@/sample/words';
 
@@ -68,38 +71,14 @@ const useToggled = <T extends string>(initial: readonly T[]) => {
   };
 };
 
-type Toggled<T extends string> = ReturnType<typeof useToggled<T>>;
-
-type TimelineContext = SampleRunSectionProps &
-  Picks & { readonly kinds: Toggled<EventKind>; readonly groups: Toggled<Group> };
-
-/** The timeline's lanes in the window, and how many rows its groups on show. */
-const timelineOf = (fight: SimulationResult, context: TimelineContext) => {
-  const { library, weapon, window, kinds, groups } = context;
-  const lanes = lanesOf(fight, library, { weapon, window });
-  return {
-    count: rowsShown(lanes, groups.on),
-    view: {
-      fight,
-      library,
-      lanes,
-      ...(window && { window }),
-      onWindow: context.onWindow,
-      shown: kinds.on,
-      onToggleKind: kinds.toggle,
-      groups: groups.on,
-      onToggleGroup: groups.toggle,
-    },
-  };
-};
-
 /** The run's views, the window they share, the graphs as laid out, the timeline's groups, and the events shown. */
 export const useSampleRunSection = (props: SampleRunSectionProps) => {
   const { fight, library, pick, storage } = props;
   const layout = useGraphs(storage);
   const picks = usePicks(fight);
-  const kinds = useToggled<EventKind>(ALL_KINDS);
+  const marked = useToggled<EventKind>(ALL_KINDS);
   const groups = useToggled<Group>(DEFAULT_GROUPS);
+  const kinds = useToggled<LogKind>(DEFAULT_LOG_KINDS);
   const headingId = useId();
   if (fight === undefined) return { headingId, summary: undefined, body: undefined };
   const window = picks.window && { window: picks.window };
@@ -117,13 +96,14 @@ export const useSampleRunSection = (props: SampleRunSectionProps) => {
           onWindow: picks.onWindow,
           graphs: layout.graphs,
           onGraphs: layout.change,
-          shown: kinds.on,
-          onToggleKind: kinds.toggle,
+          shown: marked.on,
+          onToggleKind: marked.toggle,
           ...(picks.picked !== undefined && { picked: picks.picked }),
           onPick: picks.onPick,
         },
       },
-      timeline: timelineOf(fight, { ...props, ...picks, kinds, groups }),
+      timeline: timelineOf({ ...props, fight, ...picks, marked, groups }),
+      events: eventLogOf({ ...props, fight, ...picks, marked, kinds }),
     },
   };
 };

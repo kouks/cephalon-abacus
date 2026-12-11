@@ -9,6 +9,7 @@ import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { Select } from '@/ui/Select/Select';
 import { Tabs } from '@/ui/Tabs/Tabs';
 
+import { EventsView } from '../EventsView/EventsView';
 import { GraphsView } from '../GraphsView/GraphsView';
 import { TimelineView } from '../TimelineView/TimelineView';
 import * as styles from './SampleRunSection.css';
@@ -77,7 +78,7 @@ const Header = ({ title, picker, section }: HeaderProps) => (
   </header>
 );
 
-/** One run of the fight, in full, in views that share a window: graphs and a timeline. */
+/** One run of the fight, in full, in views that share a window: graphs, a timeline and its events. */
 export const SampleRunSection = (props: SampleRunSectionProps) => {
   const { body, ...section } = useSampleRunSection(props);
   return (
@@ -102,6 +103,12 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
                 label: 'Timeline',
                 count: body.timeline.count,
                 content: <TimelineView {...body.timeline.view} />,
+              },
+              {
+                id: 'events',
+                label: 'Events',
+                count: body.events.count,
+                content: <EventsView {...body.events.view} />,
               },
             ]}
           />

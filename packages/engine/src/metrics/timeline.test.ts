@@ -139,6 +139,7 @@ describe('what changed over a fight (BIBLE §9, ABA-184)', () => {
     const { timeline } = fight({ duration: 5, killRate: 1 }, [buff]);
     expect(timeline.switches).toHaveLength(1);
     expect(timeline.switches[0]).toMatchObject({ source: { id: 'buff' }, most: 2 });
+    expect(timeline.switches[0]?.trigger).toBe('onKill');
     expect(timeline.switches[0]?.steps.at(-1)?.value).toBe(2);
     const kills = timeline.events.filter(({ kind }) => kind === 'kill');
     expect(kills.map(({ t }) => t)).toEqual([1, 2, 3, 4]);
