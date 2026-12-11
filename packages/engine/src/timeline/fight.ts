@@ -20,6 +20,8 @@ import { afterReload } from './strikes';
 import { firstTicks } from './ticking';
 import { firstTurn, meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
+import type { Kept } from './uptime';
+import { keeping, keptAtStart } from './uptime';
 import type { CycleEvent } from './weaponCycle';
 import { advance, loaded } from './weaponCycle';
 
@@ -104,11 +106,12 @@ const handlerOf =
     }
   };
 
-/** How a fight went: every hit and every tick, and when the enemy died, if it did. */
+/** How a fight went: its hits and ticks, its statuses and switches as they changed, and its end. */
 export type Fought = {
   readonly hits: readonly TimedHit[];
   readonly ticks: readonly TickTrace[];
   readonly swaps: readonly Swap[];
+  readonly kept: readonly Kept[];
   readonly diedAt?: number;
 };
 
@@ -132,19 +135,15 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   };
   const switching = switchingStart(setup);
   const context = { ...setup, hits, ticks, swaps };
-  const end = runUntil(
-    {
-      state: {
-        enemy: setup.enemy,
-        cycle: start.state,
-        pulsing: new Set<string>(),
-        ...melee,
-        ...switching.state,
-      },
-      events: [...start.next, ...switching.next],
-    },
-    switched(context, handlerOf(context)),
-    until,
-  );
-  return { hits, ticks, swaps, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };
+  const state: Fighting = {
+    enemy: setup.enemy,
+    cycle: start.state,
+    pulsing: new Set<string>(),
+    ...melee,
+    ...switching.state,
+  };
+  const kept = keptAtStart(state);
+  const handle = keeping(kept, switched(context, handlerOf(context)));
+  const end = runUntil({ state, events: [...start.next, ...switching.next] }, handle, until);
+  return { hits, ticks, swaps, kept, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };
 };

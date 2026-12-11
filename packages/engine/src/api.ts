@@ -47,7 +47,8 @@ export const sniperMultiplierAt = (hits: number, minHits: number): number =>
   sniperMultiplier(hits, minHits);
 
 export type { Progress } from '@/metrics/simulation';
-export type { Spread } from '@/metrics/spread';
+export type { Run, Spread } from '@/metrics/spread';
+export type { DamageSource, Summary, UpThing } from '@/metrics/summary';
 
 /**
  * A fight over time against one enemy, until it dies or the scenario's duration is up (BIBLE §9).
