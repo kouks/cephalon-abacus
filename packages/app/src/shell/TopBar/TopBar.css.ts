@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { focusRing } from '@/ui/Control.css';
 
 export const bar = style({
   display: 'flex',
@@ -20,6 +21,12 @@ export const name = style({
   letterSpacing: theme.tracking.caps,
   textTransform: 'uppercase',
 });
+
+/** The name leads back to the landing page, the builds kept. */
+export const home = style([
+  focusRing,
+  { color: 'inherit', textDecoration: 'none', borderRadius: theme.radius.sm },
+]);
 
 /** The tabs take the room between the name and the actions, and wrap under them on a phone. */
 export const tabs = style({ flex: '1 1 20rem', minWidth: 0 });

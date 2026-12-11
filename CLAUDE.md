@@ -181,7 +181,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 - **Property tests** (fast-check): the Monte Carlo mean converges to the expected value; damage is never negative; a module with only positive effects never lowers expected damage, except documented traps (Acuity locks multishot; an element can re-pair the others).
 - **Golden fixtures** run through the public API on every pull request (`tests/golden/CLAUDE.md`). A mismatch prints the hit's factors, and what each would have to be to explain the reported number on its own. What a fixture covers needs no test elsewhere.
 - **A test must be able to fail.** Change the constant it checks and watch it go red before trusting it.
-- **Component tests** (`Foo.test.tsx`): the app's Vitest project runs in jsdom, through the app's Vite config (React, vanilla-extract), with Testing Library and user-event (`packages/app/vitest.setup.ts` cleans up after each). Query by role and name, as a user finds things, and act through `userEvent`.
+- **Component tests** (`Foo.test.tsx`): the app's Vitest project runs in jsdom, through the app's Vite config (React, vanilla-extract), with Testing Library and user-event (`packages/app/vitest.setup.ts` cleans up after each, and clears `localStorage`, where the build screen keeps its builds). Query by role and name, as a user finds things, and act through `userEvent`.
 - **Playwright** (`tests/e2e/*.spec.ts`) builds the app and runs against `vite preview`, on a desktop and a phone (Pixel 7). Every screen gets an axe scan for WCAG 2.2 AA, which must find nothing.
 
 ## Linear, branches and pull requests
