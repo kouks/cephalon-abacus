@@ -20,7 +20,7 @@ const isIn = (t: number, { t: from, until }: { t: number; until: number }) =>
   t >= from - EPSILON && t < until - EPSILON;
 
 /** Stacks at a moment: none before the first. */
-const stacksAt = (steps: readonly Step[], t: number) =>
+export const stacksAt = (steps: readonly Step[], t: number) =>
   steps.findLast((step) => step.t <= t + EPSILON)?.value ?? 0;
 
 const stacksWords = (value: number) => `${formatStat(value)} ${value === 1 ? 'stack' : 'stacks'}`;

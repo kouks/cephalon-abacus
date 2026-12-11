@@ -1,0 +1,60 @@
+import type { Library } from '@abacus/data/load/library';
+import type { SimulationResult } from '@abacus/engine';
+
+import type { EventKind } from '@/graphs/events';
+import type { Range } from '@/graphs/time';
+
+import { logOf } from './eventLog';
+import type { LogKind } from './eventRows';
+import { type Group, lanesOf, rowsShown } from './timelineLanes';
+
+/** What is on, and a toggle that turns one on or off. */
+export type Toggled<T> = {
+  readonly on: readonly T[];
+  readonly toggle: (each: T, isOn: boolean) => void;
+};
+
+/** What every view of the run shares: the run, the window, and the kinds of event marked. */
+type Shared = {
+  readonly fight: SimulationResult;
+  readonly library: Library;
+  readonly window: Range | undefined;
+  readonly onWindow: (window: Range | undefined) => void;
+  readonly marked: Toggled<EventKind>;
+};
+
+const sharedOf = ({ fight, library, window, onWindow, marked }: Shared) => ({
+  fight,
+  library,
+  ...(window && { window }),
+  onWindow,
+  shown: marked.on,
+});
+
+/** The timeline's lanes in the window, and how many rows its groups on show. */
+export const timelineOf = (
+  context: Shared & { readonly weapon: string; readonly groups: Toggled<Group> },
+) => {
+  const { fight, library, weapon, window, marked, groups } = context;
+  const lanes = lanesOf(fight, library, { weapon, window });
+  return {
+    count: rowsShown(lanes, groups.on),
+    view: {
+      ...sharedOf(context),
+      lanes,
+      onToggleKind: marked.toggle,
+      groups: groups.on,
+      onToggleGroup: groups.toggle,
+    },
+  };
+};
+
+/** Every event in the window, and how many of the kinds on there are. */
+export const eventLogOf = (context: Shared & { readonly kinds: Toggled<LogKind> }) => {
+  const { fight, library, window, kinds } = context;
+  const log = logOf({ fight, library }, window);
+  return {
+    count: log.rows.filter((row) => kinds.on.includes(row.kind)).length,
+    view: { ...sharedOf(context), log, kinds: kinds.on, onToggleKind: kinds.toggle },
+  };
+};

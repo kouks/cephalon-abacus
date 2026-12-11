@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { Conditional, Source } from '@/build/types';
@@ -5,10 +6,8 @@ import type { Fought } from '@/timeline/fight';
 import type { Kept, LeftAt } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
-import type { DamageSteps } from './dealt';
-import { dealtOf } from './dealt';
-import type { Earned, StackLife } from './stackLives';
-import { earnedOf, stackLivesOf } from './stackLives';
+import { type DamageSteps, dealtOf } from './dealt';
+import { type Earned, earnedOf, type StackLife, stackLivesOf } from './stackLives';
 
 /** A value from a time on, until the next step: in expected value, an expected one. */
 export type Step = { readonly t: number; readonly value: number };
@@ -25,10 +24,11 @@ export type FightEvent =
 export type Timeline = {
   /** Each status's stacks on the enemy, by its id: shares in expected value. */
   readonly statuses: readonly { readonly status: string; readonly steps: readonly Step[] }[];
-  /** Each switch that earns stacks, its most, and its stacks. */
+  /** Each switch that earns stacks, what earns them, its most, and its stacks. */
   readonly switches: readonly {
     readonly key: string;
     readonly source: Source;
+    readonly trigger: Trigger;
     readonly most: number;
     readonly steps: readonly Step[];
   }[];
@@ -134,9 +134,10 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
     })),
     switches: conditionals
       .filter(({ key }) => switchKeys.includes(key))
-      .map(({ key, source, maxStacks }) => ({
+      .map(({ key, source, trigger, maxStacks }) => ({
         key,
         source,
+        trigger,
         most: maxStacks,
         steps: stacksSteps(kept, { read: switches, key, lasted }),
       })),

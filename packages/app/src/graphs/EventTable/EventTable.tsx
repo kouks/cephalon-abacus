@@ -1,0 +1,118 @@
+import { DamageText } from '@/damage/DamageText/DamageText';
+import { Button } from '@/ui/Button/Button';
+
+import { scroll, table } from '../DealtTable/DealtTable.css';
+import * as styles from './EventTable.css';
+import { useEventTable } from './EventTable.hooks';
+
+type Row = {
+  readonly id: string;
+  /** "9.71 s"; a part leaves it empty. */
+  readonly time: string;
+  readonly label: string;
+  readonly what: string;
+  /** A square a pellet, in its crit tier's colour. */
+  readonly tiers?: readonly string[];
+  /** "Bleed 1 → 2", each on a line of its own; none is a dash. */
+  readonly stacks: readonly string[];
+  readonly damage: string;
+  readonly children?: readonly Row[];
+};
+
+export type EventTableProps = {
+  /** What the table is, for screen readers. */
+  readonly label: string;
+  readonly rows: readonly Row[];
+  /** What the window's hits dealt, under the rows. */
+  readonly total: { readonly label: string; readonly value: string };
+};
+
+type Line = ReturnType<typeof useEventTable>['lines'][number];
+
+const Name = ({ row, isExpanded, handleToggle }: Line) =>
+  handleToggle === undefined ? (
+    row.label
+  ) : (
+    <Button
+      variant="ghost"
+      icon={isExpanded ? 'chevronDown' : 'chevronRight'}
+      isExpanded={isExpanded}
+      onPress={handleToggle}
+    >
+      {row.label}
+    </Button>
+  );
+
+const Body = ({ line }: { readonly line: Line }) => (
+  <tr data-depth={line.depth}>
+    <td className={styles.time}>{line.row.time}</td>
+    <th scope="row" className={styles.name}>
+      <span className={styles.label}>
+        <Name {...line} />
+      </span>
+    </th>
+    <td className={styles.cell}>
+      <span className={styles.what}>
+        {line.row.tiers && (
+          <span className={styles.tiers} aria-hidden>
+            {line.row.tiers.map((color, index) => (
+              <span key={index} className={styles.tier} style={{ background: color }} />
+            ))}
+          </span>
+        )}
+        {line.row.what}
+      </span>
+    </td>
+    <td className={styles.cell}>
+      {line.row.stacks.length === 0
+        ? '–'
+        : line.row.stacks.map((each) => (
+            <span key={each} className={styles.stack}>
+              <DamageText>{each}</DamageText>
+            </span>
+          ))}
+    </td>
+    <td className={styles.value}>{line.row.damage}</td>
+  </tr>
+);
+
+/** A run's events in order, each with what it did, the stacks it changed and its damage, a shot opening to its pellets. */
+export const EventTable = (props: EventTableProps) => {
+  const { columns, lines } = useEventTable(props);
+  return (
+    // A phone scrolls its columns sideways in their own box, which is a stop by keyboard for it.
+    <div className={scroll} role="region" aria-label={props.label} tabIndex={0}>
+      <table className={table} aria-label={props.label}>
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col" className={styles.head}>
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lines.length === 0 && (
+            <tr>
+              <td colSpan={columns.length} className={styles.empty}>
+                Nothing of the kinds shown happened in the window.
+              </td>
+            </tr>
+          )}
+          {lines.map((line) => (
+            <Body key={line.row.id} line={line} />
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colSpan={columns.length - 1} className={styles.total}>
+              {props.total.label}
+            </th>
+            <td className={styles.totalValue}>{props.total.value}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+};
