@@ -3,6 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Assumptions } from '@/assumptions';
 import { aggregate } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
+import { overloadShare } from '@/build/composition/modBase';
 import { totalIn } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -33,7 +34,8 @@ const shareAt = (
 const sparingOverload = (share: number, built: BuiltAttack): number => {
   const { attack, composition, totals, assumptions } = built;
   const { base, value } = composition.moddedBase;
-  if (!assumptions.gunCOSkipsFalloff || attack.gunCOMode === 'multiplicative' || value === 0) {
+  const isAdded = attack.gunCOMode !== 'multiplicative' && overloadShare(attack) > 0;
+  if (!assumptions.gunCOSkipsFalloff || !isAdded || value === 0) {
     return share;
   }
   return 1 - ((1 - share) * aggregate(totalIn(totals, 'damage.base'), base)) / value;

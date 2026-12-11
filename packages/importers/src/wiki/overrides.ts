@@ -52,7 +52,7 @@ const withoutLinks = (attack: Fields, omitted: readonly string[]): Fields => {
 };
 
 /** A weapon's attacks and its Incarnon form's, which an override names alike. */
-const formAttacksOf = (weapon: Fields): readonly Fields[] => {
+export const formAttacksOf = (weapon: Fields): readonly Fields[] => {
   const incarnon = weapon['incarnon'];
   const attacks = isFields(incarnon) ? incarnon['attacks'] : undefined;
   return Array.isArray(attacks) ? attacks.filter(isFields) : [];

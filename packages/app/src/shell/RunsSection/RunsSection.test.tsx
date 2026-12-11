@@ -48,8 +48,9 @@ it('picks a run from the runs as a table', async () => {
   const onPick = renderRuns();
   await userEvent.click(screen.getByRole('button', { name: 'Runs as a table' }));
   const runs = screen.getByRole('grid', { name: 'Runs' });
-  await userEvent.click(within(runs).getByRole('rowheader', { name: 'Run 3' }));
-  expect(onPick).toHaveBeenLastCalledWith(2);
+  const other = median === 2 ? 3 : 2;
+  await userEvent.click(within(runs).getByRole('rowheader', { name: `Run ${String(other + 1)}` }));
+  expect(onPick).toHaveBeenLastCalledWith(other);
 });
 
 it('shows all runs beside the run picked, a dash until it is fought again', () => {

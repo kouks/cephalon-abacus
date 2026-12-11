@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { catalogOf } from './conditionOverload/catalog';
 import { correctionsFileSchema } from './corrections';
 import { GUN_MODULES, WIKI_MODULES } from './modules';
 import { gunOf } from './gun';
@@ -29,6 +30,8 @@ const { corrections } = correctionsFileSchema.parse(
   JSON.parse(read('packages/importers/overrides/wikiCorrections.json')),
 );
 
+const conditionOverload = catalogOf(read('packages/importers/wiki/conditionOverload.wiki'));
+
 const overridesIn = (file: string) =>
   overridesFileSchema.parse(JSON.parse(read(`packages/importers/overrides/${file}`))).overrides;
 
@@ -44,6 +47,10 @@ const SETS = [
     file: 'weapons.json',
     mapOf: gunOf,
     least: 200,
+    unplaced: [
+      'Glaxion Vandal: Normal Attack Hitscan AoE: no attack matches',
+      'Harpak: Alt-fire: no attack matches',
+    ],
   },
   {
     title: 'melee weapons (ABA-156)',
@@ -52,10 +59,15 @@ const SETS = [
     file: 'melee.json',
     mapOf: meleeOf,
     least: 200,
+    unplaced: [
+      'Destreza: Spectral Rapiers: no attack matches',
+      'Destreza Prime: Spectral Rapiers: no attack matches',
+    ],
   },
 ] as const;
 
-describe.each(SETS)('the wiki’s $title, imported', ({ modules, slots, file, mapOf, least }) => {
+describe.each(SETS)('the wiki’s $title, imported', (set) => {
+  const { modules, slots, file, mapOf, least, unplaced } = set;
   const overrides = overridesIn(file);
   const imported = importGuns({
     sources: modules.map((name) => read(`packages/importers/wiki/${name}.lua`)),
@@ -63,6 +75,7 @@ describe.each(SETS)('the wiki’s $title, imported', ({ modules, slots, file, ma
     procs,
     overrides,
     corrections,
+    conditionOverload,
     mapOf,
   });
 
@@ -86,6 +99,15 @@ describe.each(SETS)('the wiki’s $title, imported', ({ modules, slots, file, ma
     expect(imported.weapons.length).toBeGreaterThan(least);
   });
 
+  it('places every row of the Condition Overload catalog on a library weapon but those reviewed', () => {
+    const names = libraryOf(slots).map((weapon) => weapon['name']);
+    const notes = imported.notes.filter(
+      ({ weapon, field }) => field === 'conditionOverload' && names.includes(weapon),
+    );
+    const words = notes.map(({ weapon, value }) => `${weapon}: ${String(JSON.parse(value))}`);
+    expect(words).toEqual(unplaced);
+  });
+
   it('has no override for a weapon or an attack the wiki doesn’t have', () => {
     const ids = imported.weapons.map(({ id }) => id);
     expect(overrides.filter(({ weapon }) => !ids.includes(weapon))).toEqual([]);
@@ -101,6 +123,7 @@ describe('the library’s weapon files (ABA-158)', () => {
       ) as Record<(typeof WIKI_MODULES)[number], string>,
       overrides: { guns: overridesIn('weapons.json'), melee: overridesIn('melee.json') },
       corrections,
+      conditionOverload,
       procs,
       gameVersion: '44.1.4.1',
     });

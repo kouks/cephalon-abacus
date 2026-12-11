@@ -23,7 +23,8 @@ export type SavedModule =
   | 'mods'
   | 'arcanes'
   | `enemies/${EnemyPartition}`
-  | 'enemyBodyParts';
+  | 'enemyBodyParts'
+  | 'conditionOverload';
 
 /** The wiki's pages the importers read, by the name of the file each is saved as. */
 const PAGES: Readonly<Record<SavedModule, string>> = {
@@ -36,6 +37,7 @@ const PAGES: Readonly<Record<SavedModule, string>> = {
     ENEMY_PARTITIONS.map((name) => [`enemies/${name}`, `Module:Enemies/data/${name}`]),
   ) as Record<`enemies/${EnemyPartition}`, string>),
   enemyBodyParts: 'Enemy_Body_Parts',
+  conditionOverload: 'Condition_Overload_(Mechanic)',
 };
 
 /** Every page `pnpm data:wiki` saves. */

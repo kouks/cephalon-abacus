@@ -30,6 +30,7 @@
           "ammoCost": 1,
           "projectileSpeed": 65,
           "forcedProcs": [{ "status": "poison", "count": 1 }],
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -62,6 +63,7 @@
           "ammoCost": 1,
           "projectileSpeed": 30,
           "linkedAttacks": ["detonation"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -222,6 +224,7 @@
           "burstDelay": 0.12,
           "projectileSpeed": 80,
           "linkedAttacks": ["rocket-detonation"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -239,6 +242,7 @@
           "burstCount": 2,
           "burstDelay": 0.12,
           "aoe": { "radius": 7.8, "centerPct": 1, "edgePct": 0.3 },
+          "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -1059,6 +1063,7 @@
           "ammoCost": 0,
           "aoe": { "radius": 3.6, "centerPct": 1, "edgePct": 0.6 },
           "forcedProcs": [{ "status": "tesla-chain", "count": 1 }],
+          "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -1089,6 +1094,7 @@
           "fireRate": 8.33,
           "ammoCost": 1,
           "projectileSpeed": 100,
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -1883,6 +1889,7 @@
           "fireRate": 3.33,
           "ammoCost": 0,
           "aoe": { "radius": 2.8, "centerPct": 1, "edgePct": 0.8 },
+          "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -1945,6 +1952,7 @@
           "fireRate": 3.33,
           "ammoCost": 1,
           "projectileSpeed": 70,
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -2048,6 +2056,7 @@
           "ammoCost": 1,
           "projectileSpeed": 200,
           "linkedAttacks": ["explosion"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -2125,6 +2134,7 @@
             "ammoCost": 1,
             "projectileSpeed": 40,
             "linkedAttacks": ["auto-radial-attack"],
+            "gunCOMode": { "partial": 1 },
             "flags": ["canHeadshot", "canCrit"]
           },
           {
@@ -2350,6 +2360,7 @@
           "fireRate": 2.5,
           "ammoCost": 1,
           "projectileSpeed": 100,
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -2590,6 +2601,7 @@
           "ammoCost": 1,
           "falloff": { "start": 16, "end": 30, "minPct": 0.375 },
           "projectileSpeed": 150,
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -2819,6 +2831,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "aoe": { "radius": 2.5, "centerPct": 1, "edgePct": 1 },
+          "gunCOMode": { "partial": 2.5 },
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -2977,6 +2990,7 @@
           "range": 3.6,
           "projectileSpeed": 60,
           "linkedAttacks": ["embedded-detonation"],
+          "gunCOMode": "none",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -2993,6 +3007,7 @@
           "ammoCost": 0,
           "aoe": { "radius": 3.6, "centerPct": 1, "edgePct": 0.6 },
           "forcedProcs": [{ "status": "tesla-chain", "count": 1 }],
+          "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -3055,6 +3070,7 @@
           "fireRate": 2,
           "ammoCost": 1,
           "projectileSpeed": 200,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3418,6 +3434,7 @@
           "projectileSpeed": 260,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
           "linkedAttacks": ["explosion"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -3909,6 +3926,7 @@
           "projectileSpeed": 80,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
           "linkedAttacks": ["gas-cloud"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -3957,6 +3975,7 @@
           "projectileSpeed": 140,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
           "linkedAttacks": ["gas-cloud"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {

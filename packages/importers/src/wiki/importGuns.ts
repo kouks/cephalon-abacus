@@ -1,6 +1,8 @@
 import { weaponSchema } from '@abacus/data/schema/weapon';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { CatalogRow } from './conditionOverload/catalog';
+import { withGunCO } from './conditionOverload/attacks';
 import type { Correction } from './corrections';
 import { corrected } from './corrections';
 import type { GunContext } from './gun';
@@ -27,6 +29,8 @@ export type GunImport = {
   readonly corrections?: readonly Correction[];
   /** Absent: `gunOf`. */
   readonly mapOf?: MapEntry;
+  /** The Condition Overload (Mechanic) page's attack catalog, set before the overrides. Absent: none. */
+  readonly conditionOverload?: readonly CatalogRow[];
 };
 
 export type Imported = {
@@ -49,6 +53,7 @@ const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =
  */
 export const importGuns = (options: GunImport): Imported => {
   const { sources, gameVersion, procs, overrides, corrections = [], mapOf = gunOf } = options;
+  const catalog = options.conditionOverload ?? [];
   const notes: Note[] = [];
   const weapons = sources
     .flatMap((source) => tablesIn(luaModule(source)))
@@ -57,7 +62,11 @@ export const importGuns = (options: GunImport): Imported => {
       const parsed = weaponSchema.safeParse(
         withWrittenForm(
           patched(
-            mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs }),
+            withGunCO(
+              mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs }),
+              catalog,
+              own,
+            ),
             overrides,
             own,
           ),

@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
+import { must } from '@abacus/data/assert';
+
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
 import { library } from '@/testing/library';
@@ -53,19 +55,19 @@ it('shows each kind of event by its toggle, the ticks only once asked for', asyn
 
 it('opens a shot to its pellets, each with its crit tier, damage by type and what it inflicted', async () => {
   render(<Events />);
-  const shot = log.rows.find(({ label }) => label === 'Shot 7');
-  const pellets = shot?.children ?? [];
+  const inflicts = (each: (typeof log.rows)[number]) =>
+    each.kind === 'shots' &&
+    (each.children ?? []).some(({ stacks }) => stacks.some((one) => one.startsWith('Inflicts ')));
+  const shot = must(log.rows.find(inflicts), 'a shot that inflicts a status');
+  const pellets = shot.children ?? [];
   const before = bodyRows().length;
-  const button = within(table()).getByRole('button', { name: 'Shot 7' });
+  const button = within(table()).getByRole('button', { name: shot.label });
   expect(button.getAttribute('aria-expanded')).toBe('false');
   await userEvent.click(button);
   expect(button.getAttribute('aria-expanded')).toBe('true');
   expect(bodyRows()).toHaveLength(before + pellets.length);
   const first = within(table()).getByRole('rowheader', { name: 'Pellet 1' }).closest('tr');
   expect(first?.textContent).toContain(pellets[0]?.what ?? 'none');
-  expect(pellets.some(({ stacks }) => stacks.some((each) => each.startsWith('Inflicts ')))).toBe(
-    true,
-  );
   await userEvent.click(button);
   expect(bodyRows()).toHaveLength(before);
 });

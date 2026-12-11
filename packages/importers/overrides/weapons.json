@@ -178,17 +178,14 @@
     },
     {
       "weapon": "paris",
-      "reason": "The library's ids; a bow reloads after each charged shot (afterCharge, BIBLE §4); and its charged shot adds half of Condition Overload's bonus (the wiki's Condition Overload (Mechanic) page).",
+      "reason": "The library's ids, and a bow reloads after each charged shot (afterCharge, BIBLE §4).",
       "attacks": {
         "uncharged-shot": {
           "id": "uncharged"
         },
         "charged-shot": {
           "id": "charged",
-          "afterCharge": "reload",
-          "gunCOMode": {
-            "partial": 0.5
-          }
+          "afterCharge": "reload"
         }
       }
     },
@@ -1141,6 +1138,15 @@
       "attacks": {
         "detonation": {
           "critMultiplier": 1.9
+        }
+      }
+    },
+    {
+      "weapon": "harpak",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Alt-fire as Multiplying, which the wiki's data calls Harpoon.",
+      "attacks": {
+        "harpoon": {
+          "gunCOMode": "multiplicative"
         }
       }
     }

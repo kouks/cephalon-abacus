@@ -65,9 +65,27 @@ describe('the Galvanized mods (the wiki’s Galvanized Aptitude, Savvy and Shot 
     expect(onHundred({ count: 1, modules, attack })).toBeCloseTo(305, 9);
   });
 
-  it('leave out AoE', () => {
+  it('add more than all of them where the attack says, as the Pox’s cloud: 100 × (2.65 + 0.8 × 2.5)', () => {
+    const attack = { ...PLAIN, gunCOMode: { partial: 2.5 } };
+    const modules = [SERRATION, GALVANIZED_APTITUDE];
+    expect(onHundred({ count: 1, modules, attack })).toBeCloseTo(465, 9);
+  });
+
+  it('leave out an attack that takes none', () => {
+    const attack = { ...PLAIN, gunCOMode: 'none' };
+    const modules = [SERRATION, GALVANIZED_APTITUDE];
+    expect(onHundred({ count: 1, modules, attack })).toBeCloseTo(265, 9);
+  });
+
+  it('leave out AoE the page doesn’t list', () => {
     const modules = [GALVANIZED_APTITUDE];
     expect(onHundred({ count: 2, modules, attack: BLAST })).toBeCloseTo(100, 9);
+  });
+
+  it('add to AoE the page lists as adding: 100 × (1 + 0.8 × 2)', () => {
+    const modules = [GALVANIZED_APTITUDE];
+    const attack = { ...BLAST, gunCOMode: { partial: 1 } };
+    expect(onHundred({ count: 2, modules, attack })).toBeCloseTo(260, 9);
   });
 });
 
@@ -99,6 +117,10 @@ describe('the Galvanized mods at range (the wiki’s Condition Overload (Mechani
 
   it('fall off with the rest where they multiply: 100 × 2.65 × 1.8 × 0.2', () => {
     expect(farOff({ ...FALLING, gunCOMode: 'multiplicative' })).toBeCloseTo(95.4, 9);
+  });
+
+  it('leave falloff whole where the attack takes none: 100 × 2.65 × 0.2', () => {
+    expect(farOff({ ...FALLING, gunCOMode: 'none' })).toBeCloseTo(53, 9);
   });
 });
 
