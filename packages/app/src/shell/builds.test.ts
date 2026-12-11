@@ -5,6 +5,7 @@ import { must } from '@abacus/data/assert';
 import { COMPARE } from './buildTabs';
 import {
   addBuild,
+  buildsOn,
   copyBuild,
   DEFAULT_BUILDS,
   removeBuild,
@@ -32,6 +33,14 @@ describe('the builds', () => {
     expect(state.builds[1]?.build.weaponId).toBe('braton');
     expect(state.selected).toBe('3');
     expect(shownBuild(state).build).toBe(DEFAULT_BUILDS.builds[0]?.build);
+  });
+
+  it('starts on a weapon picked first, its build alone and on screen, with the shared settings', () => {
+    const state = buildsOn(braton);
+    expect(named(state)).toEqual(['1 Braton']);
+    expect(shownBuild(state).build.weaponId).toBe('braton');
+    expect(named(addBuild(state, braton))).toEqual(['1 Braton', '2 Braton']);
+    expect(state.shared).toBe(DEFAULT_BUILDS.shared);
   });
 
   it('clears a label left empty, and labels that build alone', () => {

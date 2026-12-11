@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
 import { Dialog } from '@/ui/Dialog/Dialog';
@@ -23,6 +24,8 @@ export type BuildScreenProps = {
   readonly engine: Engine;
   /** How long a change waits, in ms, before its fight runs: 2 s. Tests pass less. */
   readonly fightWait?: number;
+  /** The weapon the first build is of, picked on the landing page: a bare Felarx without one. */
+  readonly weapon?: Pick<Weapon, 'id' | 'name'>;
 };
 
 type Screen = ReturnType<typeof useBuildScreen>;
