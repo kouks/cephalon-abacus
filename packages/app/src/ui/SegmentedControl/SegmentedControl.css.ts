@@ -21,6 +21,14 @@ export const group = style({
   background: theme.color.surface.ground,
 });
 
+/** A list, as wide as its column. */
+export const list = style([
+  root,
+  { display: 'flex', flexDirection: 'column', alignItems: 'stretch' },
+]);
+
+export const column = style([group, { display: 'flex', flexDirection: 'column' }]);
+
 /** The chosen segment has a lighter fill, primary text and an edge, so colour isn't the only sign. */
 export const segment = style([
   focusRing,
@@ -43,8 +51,20 @@ export const segment = style([
         fontWeight: theme.weight.medium,
       },
       '&[data-disabled]': { cursor: 'not-allowed', color: theme.color.text.muted },
+      // A long name wraps in a narrow list, its row growing with it.
+      [`${column} > &`]: {
+        height: 'auto',
+        minHeight: theme.control.sm,
+        paddingBlock: theme.space[1],
+        textAlign: 'start',
+      },
     },
-    '@media': { [TOUCH]: { height: theme.control.lg } },
+    '@media': {
+      [TOUCH]: {
+        height: theme.control.lg,
+        selectors: { [`${column} > &`]: { minHeight: theme.control.lg } },
+      },
+    },
   },
 ]);
 

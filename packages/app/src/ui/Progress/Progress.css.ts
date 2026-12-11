@@ -10,7 +10,7 @@ export const progress = style({
   rowGap: theme.space[1],
   columnGap: theme.space[3],
   minWidth: '200px',
-  maxWidth: '320px',
+  maxWidth: '26.25rem',
 });
 
 export const value = style({ color: theme.color.text.secondary, fontSize: theme.size.md });

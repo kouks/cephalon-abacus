@@ -31,7 +31,7 @@ export const slotLabel = (slot: SlotId) =>
 /** The polarity Forma gave each slot, by its id as text: `none` where it took the slot's away. */
 export type SlotPolarities = Readonly<Partial<Record<string, Polarity | 'none'>>>;
 
-type SlotOptions = {
+export type SlotOptions = {
   readonly weapon: Weapon;
   readonly layout: Layout;
   readonly polarities: SlotPolarities;

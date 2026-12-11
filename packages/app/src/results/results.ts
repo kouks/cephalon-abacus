@@ -89,16 +89,26 @@ const STAT_NAMES = [
   ['overguard', 'Overguard'],
 ] as const;
 
+export type EnemyStat = {
+  readonly label: string;
+  readonly value: string;
+  /** Its effective health: what the rest come to. */
+  readonly isEffective?: true;
+};
+
 /**
  * The enemy's stats at its level, as the engine gives them, but those it has none of, and its
- * effective health: "Health 1,234 · Armor 200 · EHP 1,701".
+ * effective health: Health 1,234, Armor 200, EHP 1,701.
  */
-export const enemyStatWords = (
+export const enemyStatsOf = (
   enemy: EnemyStats | undefined,
   effectiveHealth?: number,
-): readonly string[] => [
-  ...STAT_NAMES.filter(([id]) => (enemy?.[id].value ?? 0) > 0).map(
-    ([id, name]) => `${name} ${formatDamage(enemy?.[id].value ?? 0)}`,
-  ),
-  ...(effectiveHealth === undefined ? [] : [`EHP ${formatDamage(effectiveHealth)}`]),
+): readonly EnemyStat[] => [
+  ...STAT_NAMES.filter(([id]) => (enemy?.[id].value ?? 0) > 0).map(([id, label]) => ({
+    label,
+    value: formatDamage(enemy?.[id].value ?? 0),
+  })),
+  ...(effectiveHealth === undefined
+    ? []
+    : [{ label: 'EHP', value: formatDamage(effectiveHealth), isEffective: true as const }]),
 ];

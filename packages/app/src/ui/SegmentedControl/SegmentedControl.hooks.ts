@@ -10,6 +10,7 @@ export const useSegmentedControl = ({
   onChange,
   onClear,
   disabledReason,
+  orientation = 'horizontal',
 }: SegmentedControlProps) => {
   const reasonId = useId();
   const handleSelectionChange = (keys: Set<Key>) => {
@@ -25,8 +26,10 @@ export const useSegmentedControl = ({
       disallowEmptySelection: onClear === undefined,
       selectedKeys: value === undefined ? [] : [value],
       onSelectionChange: handleSelectionChange,
+      orientation,
       ...(isDisabled && { isDisabled, 'aria-describedby': reasonId }),
     } as const,
+    isVertical: orientation === 'vertical',
     reason: disabledReason,
     reasonId,
   };

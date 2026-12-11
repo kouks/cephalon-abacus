@@ -53,3 +53,17 @@ export const FocusVisible: Story = {
 };
 
 export const Disabled: Story = { args: { disabledReason: 'This enemy has no head' } };
+
+/** A list, as an Incarnon tier's choices are, one a row. */
+export const Vertical: Story = {
+  args: {
+    label: 'Evolution II',
+    orientation: 'vertical',
+    options: [
+      { id: 'attuned-accuracy', label: 'Attuned Accuracy' },
+      { id: 'kinetic-baffle', label: 'Kinetic Baffle' },
+      { id: 'frictionless-flight', label: 'Frictionless Flight' },
+    ],
+    value: 'kinetic-baffle',
+  },
+};

@@ -184,7 +184,7 @@
     },
     {
       "id": "clem-armorless",
-      "name": "Clem without armor",
+      "name": "Clem",
       "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
       "gameVersion": "44.1.4.1",
       "faction": "neutral",

@@ -92,7 +92,10 @@ export const leaning = style({
     '[data-dragged] > &::after': { opacity: 0 },
   },
   '@media': {
-    [MOTION]: { transition: `transform ${EASE}, min-height ${EASE}` },
+    // Fixed until it has folded, so the scroll box doesn't cut it as it shrinks.
+    [MOTION]: {
+      transition: `transform ${EASE}, min-height ${EASE}, position 0s ${theme.motion.fast} allow-discrete`,
+    },
     // No lean or glare where motion is reduced, whatever the pointer sets.
     [REDUCED_MOTION]: { transform: 'none', selectors: { '&::after': { opacity: 0 } } },
     [CAN_HOVER]: {
@@ -108,26 +111,28 @@ export const leaning = style({
         },
         [OPEN('> &')]: {
           minHeight: OPEN_HEIGHT,
+          transitionDelay: '0s',
           boxShadow: `0 12px 24px ${theme.color.overlay.shadow}`,
         },
       },
     },
   },
-  // Placed on its frame, out of any scroll box, which would cut off the picker's top and bottom rows.
+  // Opened, placed on its frame out of any scroll box, which would cut off the picker's top and
+  // bottom rows; collapsed, in its frame, so the scroll box clips it. The fallbacks are the frame's.
   '@supports': {
     '(anchor-name: --a)': {
       '@media': {
         [CAN_HOVER]: {
           selectors: {
             [`${collapsible} > &`]: {
-              position: 'fixed',
               positionAnchor: anchor,
-              top: 'anchor(center)',
-              left: 'anchor(left)',
+              top: 'anchor(center, 50%)',
+              left: 'anchor(left, 0px)',
               right: 'auto',
-              width: 'anchor-size(width)',
-              minHeight: 'anchor-size(height)',
+              width: 'anchor-size(width, 100%)',
+              minHeight: 'anchor-size(height, 100%)',
             },
+            [OPEN('> &')]: { position: 'fixed' },
           },
         },
       },

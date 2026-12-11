@@ -22,32 +22,27 @@ export type ConditionalListProps = {
 export const ConditionalList = (props: ConditionalListProps) => {
   const list = useConditionalList(props);
   return (
-    <Panel
-      title="Conditionals"
-      summary="Start stacks · the fight earns the rest"
-      actions={
-        list.rows.length > 0 && (
-          <>
+    <Panel variant="part" title="Conditionals" summary="Start stacks · the fight earns the rest">
+      {list.rows.length === 0 ? (
+        <EmptyState title="No conditionals">
+          Mods, arcanes and buffs that act on a kill, a headshot or a status show here.
+        </EmptyState>
+      ) : (
+        <>
+          <div className={styles.all}>
             <Button variant="secondary" {...list.allOn}>
               Turn all on
             </Button>
             <Button variant="secondary" {...list.allOff}>
               Turn all off
             </Button>
-          </>
-        )
-      }
-    >
-      {list.rows.length === 0 ? (
-        <EmptyState title="No conditionals">
-          Mods, arcanes and buffs that act on a kill, a headshot or a status show here.
-        </EmptyState>
-      ) : (
-        <div className={styles.rows}>
-          {list.rows.map(({ key, ...row }) => (
-            <ConditionalRow key={key} {...row} />
-          ))}
-        </div>
+          </div>
+          <div className={styles.rows}>
+            {list.rows.map(({ key, ...row }) => (
+              <ConditionalRow key={key} {...row} />
+            ))}
+          </div>
+        </>
       )}
     </Panel>
   );

@@ -2,12 +2,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { weaponOf } from '@/testing/library';
 import { at, FORMAED, slotsOf, SOMA } from '@/testing/somaPrime';
+import { band } from '@/ui/Band.css';
 
 import { ModCapacity } from './ModCapacity';
 
 const meta = {
   title: 'Mods/ModCapacity',
   component: ModCapacity,
+  // The weapon's band's head row, over the mods.
+  decorators: [
+    (Story) => (
+      <div className={band} style={{ padding: '8px 20px' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     weapon: weaponOf('soma-prime'),
     slots: slotsOf(SOMA, FORMAED),

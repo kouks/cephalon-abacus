@@ -1,6 +1,6 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { Panel } from '@/ui/Panel/Panel';
+import { ruled, subhead } from '@/ui/Band.css';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { Switch } from '@/ui/Switch/Switch';
 
@@ -18,33 +18,35 @@ export type EvolutionPickerProps = {
 };
 
 /**
- * An Incarnon weapon's form, tier I, and a choice in each tier from II, with what it does. Pressing
- * the chosen one again leaves the tier empty. A switch says whether the fight uses the form. A
- * weapon without a form shows nothing.
+ * An Incarnon weapon's form, tier I, and a choice in each tier from II, with what it does, a column
+ * each. Pressing the chosen one again leaves the tier empty. A switch says whether the fight uses
+ * the form. A weapon without a form shows nothing.
  */
 export const EvolutionPicker = (props: EvolutionPickerProps) => {
   const picker = useEvolutionPicker(props);
   if (picker.charge === undefined) return null;
   return (
-    <Panel title="Incarnon" actions={<Switch {...picker.form} />}>
-      <ol className={styles.tiers}>
-        <li className={styles.tier}>
-          <span className={styles.numeral}>I</span>
-          <p className={styles.body}>
-            <strong className={styles.form}>Incarnon form</strong>
-            <span className={styles.does}>{picker.charge}</span>
-          </p>
+    <section aria-labelledby={picker.headingId} className={`${ruled} ${styles.picker}`}>
+      <div className={styles.cell}>
+        <h3 id={picker.headingId} className={subhead}>
+          Incarnon
+        </h3>
+        <Switch {...picker.form} />
+      </div>
+      <ol className={`${ruled} ${styles.tiers}`}>
+        <li className={styles.cell}>
+          <span className={subhead}>I</span>
+          <strong className={styles.form}>Incarnon form</strong>
+          <span className={styles.does}>{picker.charge}</span>
         </li>
         {picker.tiers.map(({ key, numeral, control, does }) => (
-          <li key={key} className={styles.tier}>
-            <span className={styles.numeral}>{numeral}</span>
-            <div className={styles.body}>
-              <SegmentedControl {...control} />
-              <p className={styles.does}>{does}</p>
-            </div>
+          <li key={key} className={styles.cell}>
+            <span className={subhead}>{numeral}</span>
+            <SegmentedControl {...control} orientation="vertical" />
+            <p className={styles.does}>{does}</p>
           </li>
         ))}
       </ol>
-    </Panel>
+    </section>
   );
 };

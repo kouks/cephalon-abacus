@@ -14,14 +14,16 @@ export type SegmentedControlProps = {
   readonly onClear?: () => void;
   /** Disables every segment, and says why beside them. */
   readonly disabledReason?: string;
+  /** `vertical`: a list, one option a row, the arrows up and down between them. */
+  readonly orientation?: 'horizontal' | 'vertical';
 };
 
-/** One of a few options, side by side: expected value or Monte Carlo, Body or Head. */
+/** One of a few options, side by side or a list: expected value or Monte Carlo, Body or Head. */
 export const SegmentedControl = (props: SegmentedControlProps) => {
-  const { group, reason, reasonId } = useSegmentedControl(props);
+  const { group, isVertical, reason, reasonId } = useSegmentedControl(props);
   return (
-    <div className={styles.root}>
-      <ToggleButtonGroup className={styles.group} {...group}>
+    <div className={isVertical ? styles.list : styles.root}>
+      <ToggleButtonGroup className={isVertical ? styles.column : styles.group} {...group}>
         {props.options.map((option) => (
           <ToggleButton key={option.id} id={option.id} className={styles.segment}>
             {option.label}

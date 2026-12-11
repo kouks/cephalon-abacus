@@ -1,19 +1,25 @@
-import { globalStyle, style } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-export const section = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
-
-/**
- * Its cards in up to four columns of at least 20rem, as the page has room, each card whole and a
- * short one under another, packed by height (ABA-254). Cards read down each column, then across.
- */
-export const cards = style({
-  columnWidth: '20rem',
-  columnCount: 4,
-  columnGap: theme.space[4],
+/** Its fold button as far in as the band's others, its title with the parts' edge. */
+export const head = style({
+  padding: `${theme.space[2]} ${theme.space[5]} ${theme.space[2]} ${theme.space[3]}`,
 });
 
-globalStyle(`${cards} > *`, { breakInside: 'avoid', marginBlockEnd: theme.space[4] });
+export const open = style([head, { borderBottom: `1px solid ${theme.color.line.default}` }]);
+
+/**
+ * Four parts side by side, each in its own column however long another's list grows (ABA-262), a
+ * rule between them; two a row where four would squeeze their fields, one on a phone.
+ */
+export const parts = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+  '@media': {
+    'screen and (max-width: 75rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+    'screen and (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' },
+  },
+});
 
 export const chips = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });

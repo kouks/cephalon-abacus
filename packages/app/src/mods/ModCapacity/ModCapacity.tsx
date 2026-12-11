@@ -23,17 +23,15 @@ const CapacityMeter = (grid: Capacity) => (
   >
     {({ percentage }) => (
       <>
-        <span className={styles.meterHead}>
-          <Label>Capacity</Label>
-          <span className={grid.isOver ? styles.over : styles.value}>{grid.valueLabel}</span>
-          <span className={styles.forma}>{grid.forma}</span>
-        </span>
+        <Label>Capacity</Label>
+        <span className={grid.isOver ? styles.over : styles.value}>{grid.valueLabel}</span>
         <span className={styles.track}>
           <span
             className={grid.isOver ? styles.fillOver : styles.fill}
             style={{ width: `${String(percentage)}%` }}
           />
         </span>
+        <span className={styles.forma}>{grid.forma}</span>
       </>
     )}
   </Meter>

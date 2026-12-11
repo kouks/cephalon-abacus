@@ -8,6 +8,7 @@ import { CombatPanel } from '@/combat/CombatPanel/CombatPanel';
 import { ConditionalList } from '@/conditions/ConditionalList/ConditionalList';
 import { EvolutionPicker } from '@/incarnon/EvolutionPicker/EvolutionPicker';
 import { EffortFields } from '@/target/EffortFields/EffortFields';
+import { band, ruled } from '@/ui/Band.css';
 import { Button } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Panel } from '@/ui/Panel/Panel';
@@ -34,6 +35,7 @@ type Section = ReturnType<typeof useConditionsSection>;
 
 const BuffsPanel = ({ chips, picker }: Pick<Section, 'chips' | 'picker'>) => (
   <Panel
+    variant="part"
     title="Buffs and debuffs"
     actions={
       <Popover
@@ -63,15 +65,15 @@ const BuffsPanel = ({ chips, picker }: Pick<Section, 'chips' | 'picker'>) => (
 );
 
 /**
- * What is true in the fight: its settings, the build's conditionals, buffs, where the shots go, and
- * Incarnon form. A
- * button folds it to a line that names what isn't at its default.
+ * What is true in the fight: its settings, where the shots go, the build's conditionals and buffs,
+ * a part each, and Incarnon form under them. A button folds it to a line that names what isn't at
+ * its default.
  */
 export const ConditionsSection = (props: ConditionsSectionProps) => {
   const section = useConditionsSection(props);
   return (
-    <section aria-labelledby={section.headingId} className={styles.section}>
-      <div className={head}>
+    <section aria-labelledby={section.headingId} className={band}>
+      <div className={`${head} ${section.isOpen ? styles.open : styles.head}`}>
         <Button
           variant="ghost"
           icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
@@ -85,15 +87,17 @@ export const ConditionsSection = (props: ConditionsSectionProps) => {
         {!section.isOpen && <span className={summary}>{section.summary}</span>}
       </div>
       {section.isOpen && (
-        <div className={styles.cards}>
-          <CombatPanel {...section.combat} />
-          <ConditionalList {...section.conditionals} />
-          <BuffsPanel {...section} />
-          <Panel title="Effort">
-            <EffortFields {...section.effort} />
-          </Panel>
+        <>
+          <div className={`${ruled} ${styles.parts}`}>
+            <CombatPanel {...section.combat} />
+            <Panel variant="part" title="Effort">
+              <EffortFields {...section.effort} />
+            </Panel>
+            <ConditionalList {...section.conditionals} />
+            <BuffsPanel {...section} />
+          </div>
           <EvolutionPicker {...section.incarnon} />
-        </div>
+        </>
       )}
     </section>
   );

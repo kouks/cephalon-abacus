@@ -3,12 +3,21 @@ import { useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { weaponOf } from '@/testing/library';
+import { band } from '@/ui/Band.css';
 
 import { EvolutionPicker } from './EvolutionPicker';
 
 const meta = {
   title: 'Incarnon/EvolutionPicker',
   component: EvolutionPicker,
+  // The foot of the fight conditions' band.
+  decorators: [
+    (Story) => (
+      <div className={band}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     weapon: weaponOf('felarx'),
     evolutions: [

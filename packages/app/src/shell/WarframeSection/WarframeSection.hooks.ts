@@ -19,6 +19,12 @@ const LABELS: Readonly<Record<WarframeSlot, string>> = {
   arcane2: 'Arcane 2',
 };
 
+const EMPTY: Readonly<Record<WarframeSlot, string>> = {
+  aura: 'No aura',
+  arcane1: 'No arcane',
+  arcane2: 'No arcane',
+};
+
 /** The module in a slot at its rank, with what it adds where that is known. */
 const equippedOf = (
   instance: ModuleInstance | undefined,
@@ -44,6 +50,7 @@ export const useWarframeSection = ({ library, build, gains, onChange }: Warframe
     return {
       slot,
       label: LABELS[slot],
+      emptyLabel: EMPTY[slot],
       options: warframeOptionsOf(slot, warframe, library),
       value: mod?.id ?? NONE,
       equipped,

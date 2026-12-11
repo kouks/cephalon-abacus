@@ -4,12 +4,21 @@ import { fn } from 'storybook/test';
 
 import { library, weaponOf } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
+import { band } from '@/ui/Band.css';
 
 import { CombatPanel } from './CombatPanel';
 
 const meta = {
   title: 'Combat/CombatPanel',
   component: CombatPanel,
+  // A part of the fight conditions' band, as wide as the screen gives it.
+  decorators: [
+    (Story) => (
+      <div className={band} style={{ maxWidth: '28rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     weapon: weaponOf('soma-prime'),
     scenario: { ...scenarioOf({ weaponId: 'soma-prime', abilityStrength: 2.45 }), killRate: 0.5 },

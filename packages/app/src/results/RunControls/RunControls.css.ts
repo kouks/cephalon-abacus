@@ -10,7 +10,8 @@ export const controls = style({
   gap: theme.space[3],
 });
 
-export const progress = style({ flex: '1 1 12rem' });
+/** How far the runs have got, at the toolbar's end. */
+export const progress = style({ flex: '1 1 12rem', maxWidth: '26.25rem', marginLeft: 'auto' });
 
 /** Expected value's line, beside the strategy rather than at the foot of the row. */
 export const note = style({

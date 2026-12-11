@@ -49,14 +49,16 @@ it('shows Steel Path checked, not in the words, and turns it off', async () => {
 });
 
 it('shows the enemy’s health and armor at its level once evaluated, more on the Steel Path', () => {
+  const statsText = () => screen.getByLabelText('The enemy at its level').textContent;
   renderSummary(lancerFight, true);
-  const plain = screen.getByText(/^Health [\d,.]+ · Armor [\d,.]+ · EHP [\d,.]+$/).textContent;
+  const plain = statsText();
+  expect(plain).toMatch(/^Health[\d,.]+Armor[\d,.]+EHP[\d,.]+$/);
   cleanup();
   renderSummary({ ...lancerFight, enemy: { ...lancerFight.enemy, steelPath: true } }, true);
-  expect(screen.getByText(/^Health/).textContent).not.toBe(plain);
+  expect(statsText()).not.toBe(plain);
 });
 
 it('shows no stats before the engine has answered', () => {
   renderSummary(lancerFight);
-  expect(screen.queryByText(/^Health/)).toBeNull();
+  expect(screen.queryByLabelText('The enemy at its level')).toBeNull();
 });

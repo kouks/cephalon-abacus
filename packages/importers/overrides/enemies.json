@@ -321,9 +321,9 @@
     {
       "enemy": "clem-armorless",
       "from": "hollow-thrax-centurion-duviri",
-      "reason": "Clem without armor, for raw damage: the switch in the target dialog's Clem column moves between the two (ABA-248). Every other field is Clem's.",
+      "reason": "Clem without armor, for raw damage: the switch in the target dialog's Clem column moves between the two (ABA-248). Every other field is Clem's, its name too, as the app leaves out the armor it has none of (ABA-262).",
       "fields": {
-        "name": "Clem without armor",
+        "name": "Clem",
         "uniqueName": null,
         "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
         "faction": "neutral",

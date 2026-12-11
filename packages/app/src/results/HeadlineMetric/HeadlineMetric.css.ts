@@ -2,11 +2,14 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+/** A cell of the results band. */
 export const metric = style({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.space[1],
+  minWidth: 0,
   margin: 0,
+  padding: `${theme.space[4]} ${theme.space[5]}`,
 });
 
 export const label = style({
@@ -23,8 +26,9 @@ export const value = style({
   gap: theme.space[2],
   margin: 0,
   color: theme.color.text.primary,
-  fontSize: theme.size.xl,
+  fontSize: theme.size.xxl,
   fontWeight: theme.weight.bold,
+  lineHeight: theme.leading.snug,
   fontVariantNumeric: 'tabular-nums',
 });
 
