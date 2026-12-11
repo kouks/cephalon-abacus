@@ -15,8 +15,19 @@ const rarity = ({ body, edge, ink, texture = 'none' }: Material) => ({
   texture,
 });
 
-const DARK_CARD = { chip: 'rgba(0,0,0,0.32)', rule: 'rgba(255,255,255,0.12)', gain: '#B8ECF8' };
-const LIGHT_CARD = { chip: 'rgba(255,255,255,0.45)', rule: 'rgba(0,0,0,0.18)', gain: '#05202A' };
+/** `gain` and `loss` ink a drain its slot halved or raised: the danger colour, as light or dark as its chip needs. */
+const DARK_CARD = {
+  chip: 'rgba(0,0,0,0.32)',
+  rule: 'rgba(255,255,255,0.12)',
+  gain: '#B8ECF8',
+  loss: '#FF9C96',
+};
+const LIGHT_CARD = {
+  chip: 'rgba(255,255,255,0.45)',
+  rule: 'rgba(0,0,0,0.18)',
+  gain: '#05202A',
+  loss: '#8B1A1A',
+};
 
 const STRIPES =
   'repeating-linear-gradient(90deg,rgba(255,255,255,0.05) 0 1px,rgba(255,255,255,0) 1px 3px)';

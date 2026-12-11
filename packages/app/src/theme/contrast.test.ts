@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { AA, contrast, luminance } from './contrast';
+import { AA, contrast, luminance, over } from './contrast';
 import { DARK } from './palette';
 
 const { surface, text, accent, feedback, line, crit, status, rarity } = DARK;
@@ -35,6 +35,10 @@ const TEXT: readonly Pair[] = [
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
   ),
+  // A raised drain sits on its chip, which darkens or lightens the card under it.
+  ...Object.entries(rarity).flatMap(([name, r]) =>
+    on({ loss: r.loss }, { from: over(r.chip, r.from), to: over(r.chip, r.to) }, `${name} chip`),
+  ),
 ];
 
 const GRAPHIC: readonly Pair[] = [
@@ -59,6 +63,12 @@ describe('contrast', () => {
 
   it('refuses a colour it cannot read', () => {
     expect(() => luminance('rgb(0,0,0)')).toThrow('Expected #RRGGBB');
+    expect(() => over('#000000', '#FFFFFF')).toThrow('Expected rgba');
+  });
+
+  it('lays a translucent colour over another', () => {
+    expect(over('rgba(0,0,0,0.5)', '#FFFFFF')).toBe('#808080');
+    expect(over('rgba(255,255,255,0.45)', '#000000')).toBe('#737373');
   });
 });
 

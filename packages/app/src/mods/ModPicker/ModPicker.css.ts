@@ -20,11 +20,6 @@ export const search = style({ flex: '1 1 240px', maxWidth: '320px' });
 export const polarity = style({ flex: '0 1 12rem' });
 
 const PICKED_HEIGHT = '6.25rem';
-const COLUMN = '13rem';
-
-/** Above and below the rows: an opened card's reach past its row, from its middle, and its badge. */
-const ROOM = `calc((${COLUMN} * 200 / 152 - ${PICKED_HEIGHT}) / 2 + ${theme.space[3]})`;
-
 /**
  * Three rows of collapsed cards, filling columns, that scroll sideways. A phone, whose cards stay
  * whole, has one row.
@@ -33,7 +28,7 @@ export const list = style({
   display: 'grid',
   gridAutoFlow: 'column',
   gridTemplateRows: `repeat(3, ${PICKED_HEIGHT})`,
-  gridAutoColumns: COLUMN,
+  gridAutoColumns: '13rem',
   gap: theme.space[4],
   // Room for the badges over the cards' corners, and the scrollbar, out in the page's gutter, so the
   // cards line up with the search at either end of the scroll.
@@ -44,11 +39,7 @@ export const list = style({
   overflowY: 'hidden',
   // Collapsed, with no gain to show: wider than tall.
   vars: { [collapsedHeight]: PICKED_HEIGHT },
-  '@media': {
-    // The scroll box clips: room enough that a card opened in the top or bottom row isn't cut off.
-    '(hover: hover)': { paddingBlock: ROOM },
-    '(hover: none)': { gridTemplateRows: 'auto', gridAutoColumns: '152px' },
-  },
+  '@media': { '(hover: none)': { gridTemplateRows: 'auto', gridAutoColumns: '152px' } },
   // Empty, its message spans the list, centred, rather than taking the first card's cell.
   selectors: { '&[data-empty]': { display: 'block' } },
 });
