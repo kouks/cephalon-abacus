@@ -49,7 +49,7 @@ it('fights the median run again in full, and the run picked once it is picked', 
   expect(picker.getByRole('radio', { checked: true }).getAttribute('aria-label')).toMatch(
     /^Fastest kill/,
   );
-});
+}, 20_000); // two runs fought in full on the main thread, slow under coverage on CI
 
 it('draws the expected-value fight in expected value', async () => {
   const expected = { ...felarxFight, mode: 'expected' } as const;
