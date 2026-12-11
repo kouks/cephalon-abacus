@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
@@ -105,7 +105,10 @@ export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRun
   const layout = useGraphs(storage);
   const picks = usePicks(fight);
   const [kinds, setKinds] = useState<readonly EventKind[]>(ALL_KINDS);
-  if (fight === undefined) return { summary: undefined, body: undefined, clear: undefined };
+  const headingId = useId();
+  if (fight === undefined) {
+    return { headingId, summary: undefined, body: undefined, clear: undefined };
+  }
   const shown = { kinds, set: setKinds };
   const body = bodyOf(fight, library, {
     layout: { ...layout, has: availableOf(fight) },
@@ -113,6 +116,7 @@ export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRun
     shown,
   });
   return {
+    headingId,
     summary: runSummaryOf(fight, pick),
     body,
     clear: picks.range === undefined ? undefined : { onPress: () => picks.onRange(undefined) },

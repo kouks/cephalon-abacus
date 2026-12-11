@@ -67,3 +67,20 @@ export const Vertical: Story = {
     value: 'kinetic-baffle',
   },
 };
+
+/** Cards, the run to analyze, each its label over its run (ABA-265). */
+export const Cards: Story = {
+  args: {
+    label: 'Run to analyze',
+    variant: 'cards',
+    options: [
+      { id: 'fastest', label: 'Most damage', detail: 'Run 112 · 3,718 DPS' },
+      { id: 'median', label: 'Median', detail: 'Run 57 · 3,363 DPS' },
+      { id: 'slowest', label: 'Least damage', detail: 'Run 9 · 3,022 DPS' },
+    ],
+    value: 'median',
+  },
+};
+
+/** No card chosen: the run was picked from the histogram. */
+export const CardsNoneChosen: Story = { args: { ...Cards.args, value: undefined } };

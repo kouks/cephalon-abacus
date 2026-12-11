@@ -23,6 +23,7 @@ const TEXT: readonly Pair[] = [
     'accent',
   ),
   { what: 'accent.onWash on wash', fore: accent.onWash, back: accent.wash },
+  { what: 'accent.text on wash (a chosen card’s label)', fore: accent.text, back: accent.wash },
   { what: 'accent.on on base', fore: accent.on, back: accent.base },
   { what: 'text.inverse on primary', fore: text.inverse, back: text.primary },
   {

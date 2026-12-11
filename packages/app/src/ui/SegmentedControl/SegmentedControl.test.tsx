@@ -68,3 +68,26 @@ it('chooses none by pressing the chosen segment again, where it clears', async (
   await userEvent.keyboard(' ');
   expect(handleClear).toHaveBeenCalledOnce();
 });
+
+it('names each card by its label and detail, and moves between cards with the arrow keys', async () => {
+  const handleChange = vi.fn();
+  const cards = [
+    { id: 'fastest', label: 'Most damage', detail: 'Run 112 · 3,718 DPS' },
+    { id: 'median', label: 'Median', detail: 'Run 57 · 3,363 DPS' },
+  ];
+  render(
+    <SegmentedControl
+      label="Run to analyze"
+      options={cards}
+      value="median"
+      onChange={handleChange}
+      variant="cards"
+    />,
+  );
+  expect(screen.getByRole('radio', { checked: true }).getAttribute('aria-label')).toBe(
+    'Median, Run 57 · 3,363 DPS',
+  );
+  await userEvent.tab();
+  await userEvent.keyboard('{ArrowLeft} ');
+  expect(handleChange).toHaveBeenCalledWith('fastest');
+});

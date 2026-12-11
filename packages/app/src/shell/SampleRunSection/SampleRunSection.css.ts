@@ -2,6 +2,31 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+/** The band's part under the runs: the run picked, flush, as wide as the band. */
+export const section = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[3],
+  padding: `${theme.space[4]} ${theme.space[5]} ${theme.space[5]}`,
+  minWidth: 0,
+});
+
+/** "Run 57", what it was, and the cards that pick it at the end. */
+export const header = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: `${theme.space[2]} ${theme.space[4]}`,
+});
+
+export const actions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: theme.space[2],
+  marginInlineStart: 'auto',
+});
+
 export const body = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
 
 export const note = style({

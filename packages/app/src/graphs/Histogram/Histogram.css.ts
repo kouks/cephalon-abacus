@@ -2,7 +2,25 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-export const histogram = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });
+const NARROW = 'screen and (max-width: 40rem)';
+
+export const histogram = style({ display: 'flex', flexDirection: 'column', minWidth: 0 });
+
+/** The run picked, named over its bar. */
+export const over = style({ position: 'relative', height: '20px' });
+
+const centred = style({
+  position: 'absolute',
+  top: 0,
+  transform: 'translateX(-50%)',
+  whiteSpace: 'nowrap',
+  fontVariantNumeric: 'tabular-nums',
+});
+
+export const picked = style([
+  centred,
+  { color: theme.color.accent.text, fontSize: theme.size.sm, lineHeight: '16px' },
+]);
 
 export const plot = style({
   position: 'relative',
@@ -10,30 +28,48 @@ export const plot = style({
   borderBottom: `1px solid ${theme.color.line.strong}`,
 });
 
-/** The median: a solid line through the bars. */
-export const median = style({
+/** A tenth's edge or the median: a dashed line through the bars, its number under it. */
+export const mark = style({
   position: 'absolute',
   top: 0,
   bottom: 0,
-  borderLeft: `2px solid ${theme.color.text.primary}`,
+  borderLeft: `1px dashed ${theme.color.text.secondary}`,
   pointerEvents: 'none',
 });
 
-/** p10 and p90: dashed, so they stand apart from the median by more than weight. */
-export const edge = style([median, { borderLeftStyle: 'dashed', borderLeftWidth: '1px' }]);
+const ROW = { display: 'flex', justifyContent: 'space-between', gap: theme.space[2] } as const;
+const IN_ROW = { position: 'static', transform: 'none', whiteSpace: 'normal' } as const;
 
+/** Each under its mark, or a row of three where the marks are too close or the plot too narrow. */
 export const quantiles = style({
-  display: 'flex',
-  justifyContent: 'space-between',
-  margin: 0,
+  position: 'relative',
+  minHeight: '3rem',
+  margin: `${theme.space[2]} 0 0`,
+  selectors: { '&[data-crowded]': ROW },
+  '@media': { [NARROW]: ROW },
+});
+
+export const quantile = style([
+  centred,
+  {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    selectors: { [`${quantiles}[data-crowded] > &`]: IN_ROW },
+    '@media': { [NARROW]: IN_ROW },
+  },
+]);
+
+export const name = style({
   color: theme.color.text.muted,
-  fontSize: theme.size.sm,
+  fontFamily: theme.font.display,
+  fontSize: theme.size.xs,
+  fontWeight: theme.weight.semibold,
+  letterSpacing: theme.tracking.caps,
+  lineHeight: '14px',
+  textTransform: 'uppercase',
 });
 
-export const quantile = style({ display: 'flex', gap: theme.space[1] });
+export const value = style({ margin: 0, fontSize: theme.size.md, lineHeight: '18px' });
 
-export const value = style({
-  margin: 0,
-  color: theme.color.text.primary,
-  fontVariantNumeric: 'tabular-nums',
-});
+export const detail = style([value, { color: theme.color.text.muted, fontSize: theme.size.sm }]);

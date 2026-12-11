@@ -1,3 +1,8 @@
+import { formatDamage, formatSeconds } from '@/format/numbers';
+
+/** What runs are measured by: time to kill, the fewest best, or DPS, the most best. */
+export type RunUnit = 'seconds' | 'dps';
+
 /** A stretch of times to kill, and the runs (by index) that killed in it. */
 export type RunBin = {
   readonly from: number;
@@ -32,3 +37,28 @@ export const runOf = (bin: RunBin, times: readonly number[]) => {
   const sorted = [...bin.runs].sort((one, other) => (times[one] ?? 0) - (times[other] ?? 0));
   return sorted[Math.floor((sorted.length - 1) / 2)];
 };
+
+/** The best tenth's edge, the median and the worst tenth's: DPS's best are its most. */
+const QUANTILES = {
+  seconds: [
+    { key: 'best', label: 'Fastest 10%', share: 0.1, more: ' or less' },
+    { key: 'median', label: 'Median', share: 0.5, more: '' },
+    { key: 'worst', label: 'Slowest 10%', share: 0.9, more: ' or more' },
+  ],
+  dps: [
+    { key: 'best', label: 'Top 10%', share: 0.9, more: ' or more' },
+    { key: 'median', label: 'Median', share: 0.5, more: '' },
+    { key: 'worst', label: 'Bottom 10%', share: 0.1, more: ' or less' },
+  ],
+} as const;
+
+/** A run's value with its unit: "14.46 s", "3,363 DPS". */
+export const runValueWords = (unit: RunUnit, value: number) =>
+  unit === 'dps' ? `${formatDamage(value)} DPS` : formatSeconds(value);
+
+/** The runs' best tenth's edge, median and worst tenth's edge, each in words with its unit. */
+export const quantileWordsOf = (values: readonly number[], unit: RunUnit) =>
+  QUANTILES[unit].map(({ key, label, share, more }) => {
+    const value = quantileOf(values, share);
+    return { key, label, value, words: runValueWords(unit, value), more };
+  });

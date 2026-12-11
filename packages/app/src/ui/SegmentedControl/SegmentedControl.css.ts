@@ -69,3 +69,66 @@ export const segment = style([
 ]);
 
 export const reason = style({ color: theme.color.text.muted, fontSize: theme.size.sm });
+
+/** Cards in one frame, a rule between each. */
+export const cards = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  border: `1px solid ${theme.color.line.strong}`,
+  borderRadius: theme.radius.md,
+  overflow: 'hidden',
+  background: theme.color.surface.raised,
+});
+
+/** The chosen card is washed in the accent, with a bar along its foot, so colour isn't the only sign. */
+export const card = style([
+  focusRing,
+  {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: '1px',
+    flex: '1 0 10.75rem',
+    padding: '7px 14px',
+    border: 0,
+    borderLeft: `1px solid ${theme.color.line.strong}`,
+    marginLeft: '-1px',
+    background: 'transparent',
+    color: theme.color.text.primary,
+    font: 'inherit',
+    textAlign: 'start',
+    cursor: 'pointer',
+    selectors: {
+      '&[data-hovered]': { background: theme.color.surface.hover },
+      '&[data-selected]': {
+        background: theme.color.accent.wash,
+        boxShadow: `inset 0 -2px 0 ${theme.color.accent.base}`,
+      },
+    },
+    '@media': { [TOUCH]: { minHeight: theme.control.lg } },
+  },
+]);
+
+export const cardLabel = style({
+  color: theme.color.text.muted,
+  fontFamily: theme.font.display,
+  fontSize: theme.size.xs,
+  fontWeight: theme.weight.semibold,
+  letterSpacing: theme.tracking.caps,
+  lineHeight: '14px',
+  textTransform: 'uppercase',
+  selectors: { [`${card}[data-selected] &`]: { color: theme.color.accent.text } },
+});
+
+export const cardDetail = style({
+  fontSize: theme.size.md,
+  lineHeight: '18px',
+  whiteSpace: 'nowrap',
+  fontVariantNumeric: 'tabular-nums',
+  selectors: {
+    [`${card}[data-selected] &`]: {
+      color: theme.color.accent.onWash,
+      fontWeight: theme.weight.semibold,
+    },
+  },
+});

@@ -12,7 +12,9 @@ import { TimeAxis } from '@/graphs/TimeAxis/TimeAxis';
 import { UptimeRow } from '@/graphs/UptimeRow/UptimeRow';
 import { Button } from '@/ui/Button/Button';
 import { Loading } from '@/ui/Loading/Loading';
-import { Panel } from '@/ui/Panel/Panel';
+import { defined } from '@/ui/props';
+import { heading, summary as summaryClass } from '@/ui/Fold.css';
+import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 
 import * as styles from './SampleRunSection.css';
 import { useSampleRunSection } from './SampleRunSection.hooks';
@@ -21,8 +23,10 @@ export type SampleRunSectionProps = {
   readonly library: Library;
   /** "Run 38", or Expected fight. */
   readonly title: string;
-  /** Which of the runs it is, where it is one of them: "Median". */
+  /** Which of the runs it is: "Median of 200 runs". */
   readonly pick?: string;
+  /** The cards that pick the run, in Monte Carlo. */
+  readonly picker?: Parameters<typeof SegmentedControl>[0];
   /** The run in full; absent while it is worked out. */
   readonly fight?: SimulationResult;
   /** Whether the run is for an older pick or scenario, while the engine works on this one. */
@@ -91,15 +95,30 @@ const Graph = ({ view }: { readonly view: View }) => (
   </GraphPanel>
 );
 
+type HeaderProps = Pick<SampleRunSectionProps, 'title' | 'picker'> & {
+  readonly section: Omit<ReturnType<typeof useSampleRunSection>, 'body'>;
+};
+
+/** "Run 57", what it was, Clear range once a range is picked, and the cards that pick the run. */
+const Header = ({ title, picker, section }: HeaderProps) => (
+  <header className={styles.header}>
+    <h2 id={section.headingId} className={heading}>
+      {title}
+    </h2>
+    {section.summary !== undefined && <span className={summaryClass}>{section.summary}</span>}
+    <div className={styles.actions}>
+      {section.clear !== undefined && <Button {...section.clear}>Clear range</Button>}
+      {picker !== undefined && <SegmentedControl {...picker} />}
+    </div>
+  </header>
+);
+
 /** One run of the fight, in full, as graphs on one time axis that the player lays out. */
 export const SampleRunSection = (props: SampleRunSectionProps) => {
-  const { summary, body, clear } = useSampleRunSection(props);
+  const { body, ...section } = useSampleRunSection(props);
   return (
-    <Panel
-      title={props.title}
-      {...(summary === undefined ? {} : { summary })}
-      {...(clear === undefined ? {} : { actions: <Button {...clear}>Clear range</Button> })}
-    >
+    <section aria-labelledby={section.headingId} className={styles.section}>
+      <Header {...defined({ picker: props.picker })} title={props.title} section={section} />
       {body === undefined ? (
         <Loading label="Running the sample run" lines={3} />
       ) : (
@@ -124,6 +143,6 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
           </div>
         </div>
       )}
-    </Panel>
+    </section>
   );
 };

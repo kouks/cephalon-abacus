@@ -3,6 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
 import type { Engine } from '@/engine/connectEngine';
+import { band } from '@/ui/Band.css';
 import { defined } from '@/ui/props';
 
 import { RunsSection } from '../RunsSection/RunsSection';
@@ -23,11 +24,11 @@ export type AnalysisProps = {
   readonly storage?: Pick<Storage, 'getItem' | 'setItem'>;
 };
 
-/** The fight's runs all told, and one of them, picked there, in full. */
+/** One band: the fight's runs all told, and one of them, picked there or by its cards, in full. */
 export const Analysis = (props: AnalysisProps) => {
   const { runs, sample } = useAnalysis(props);
   return (
-    <>
+    <div className={band}>
       <RunsSection
         library={props.library}
         scenario={props.scenario}
@@ -40,6 +41,6 @@ export const Analysis = (props: AnalysisProps) => {
         {...defined({ storage: props.storage })}
         isStale={props.isStale === true || sample.isStale}
       />
-    </>
+    </div>
   );
 };
