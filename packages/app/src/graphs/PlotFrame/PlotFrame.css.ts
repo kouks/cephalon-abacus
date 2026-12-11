@@ -2,15 +2,18 @@ import { style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The label, plot and value columns: fixed sides, so every graph's plot is as wide as the next. */
+/** The label column's width, which every row of the run's views lines up with: the design's 208px with its row's padding. */
+export const LABEL = '11.75rem';
+
+/**
+ * The label, plot and value columns: fixed sides, so every graph's plot is as wide as the next. The
+ * views keep a width that fits them, scrolling sideways on a phone rather than squeezing them.
+ */
 export const frame = style({
   display: 'grid',
-  gridTemplateColumns: '10rem minmax(0, 1fr) 4.5rem',
+  gridTemplateColumns: `${LABEL} minmax(0, 1fr) 3.25rem`,
   alignItems: 'stretch',
   fontVariantNumeric: 'tabular-nums',
-  '@media': {
-    'screen and (max-width: 40rem)': { gridTemplateColumns: '5.5rem minmax(0, 1fr) 3rem' },
-  },
 });
 
 const column = style({
@@ -66,13 +69,3 @@ export const band = style({
   background: theme.color.surface.selected,
   pointerEvents: 'none',
 });
-
-/** The range picked: the accent's wash, edged, apart from an event's band. */
-export const range = style([
-  band,
-  {
-    background: theme.color.accent.wash,
-    borderLeft: `1px solid ${theme.color.accent.base}`,
-    borderRight: `1px solid ${theme.color.accent.base}`,
-  },
-]);

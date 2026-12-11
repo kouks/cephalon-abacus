@@ -13,13 +13,11 @@ export type EventKind = keyof typeof EVENT_KINDS;
 /** Something that happened in the fight: at a moment, or over a stretch of it (a reload). */
 export type FightEvent = { readonly kind: EventKind; readonly t: number; readonly until?: number };
 
-/** A line or band every graph draws for an event that is shown, or the range picked. */
+/** A line or band every graph draws for an event that is shown. */
 export type Mark = {
   readonly id: string;
   readonly t: number;
   readonly until?: number;
-  /** The range picked, which stands apart from an event's band. */
-  readonly isRange?: boolean;
 };
 
 /** The marks of the events of the kinds shown, each with its kind. */

@@ -88,7 +88,9 @@ export const card = style([
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: '1px',
-    flex: '1 0 10.75rem',
+    // A least width, not a basis, which a browser's sizing of the row can leave out and wrap them.
+    flex: '1 0 auto',
+    minWidth: '10.75rem',
     padding: '7px 14px',
     border: 0,
     borderLeft: `1px solid ${theme.color.line.strong}`,

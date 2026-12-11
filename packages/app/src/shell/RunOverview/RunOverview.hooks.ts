@@ -1,4 +1,4 @@
-import { barsOf } from '@/sample/bars';
+import { barsOf, plainBarsOf } from '@/sample/bars';
 
 import type { RunOverviewProps } from './RunOverview';
 
@@ -7,14 +7,11 @@ export const useRunOverview = ({ fight, library, window, onWindow, marks }: RunO
   const end = fight.lasted;
   return {
     end,
-    marks: [
-      ...marks,
-      ...(window ? [{ id: 'window', t: window.from, until: window.until, isRange: true }] : []),
-    ],
+    marks,
     range: { label: 'Window', end, onChange: onWindow, ...(window && { range: window }) },
     bars: {
       label: 'The whole run',
-      bars: barsOf(fight, { series: ['crits', 'dot'], library }),
+      bars: plainBarsOf(barsOf(fight, { series: ['crits', 'dot'], library })),
       end,
     },
     reset: window && { onPress: () => onWindow(undefined) },

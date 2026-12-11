@@ -6,10 +6,10 @@ import type { Mark } from '@/graphs/events';
 import type { Bar } from '@/graphs/series';
 import type { Range } from '@/graphs/time';
 
-import { barsOf, binsOf, totalsOf } from './bars';
+import { barsOf, totalsOf } from './bars';
 import { type Graph, SERIES } from './layout';
 import { type Line, linesOf, valueAt } from './lines';
-import { lineWords, sideOf, tableOf, ticksOf } from './table';
+import { lineWords, sideOf, ticksOf } from './table';
 
 /** What every graph draws against: the run, the events and window shown, and the bar picked. */
 export type GraphContext = {
@@ -60,14 +60,13 @@ const barsPropsOf = (graph: Graph, bars: readonly Bar[], context: GraphContext &
   ...(context.selected !== undefined && { selected: context.selected }),
 });
 
-/** A graph as drawn in the window: its bars and lines, its legend and scales, and its numbers. */
+/** A graph as drawn in the window: its bars and lines, its legend and its scales. */
 export const graphViewOf = (graph: Graph, context: GraphContext) => {
   const { fight, library, window } = context;
   const shown = shownIn(window, fight.lasted);
   const hasBars = graph.series.some((id) => SERIES[id].kind === 'bars');
   const bars = hasBars ? barsOf(fight, { series: graph.series, library, window }) : [];
   const lines = linesOf(fight, graph.series);
-  const times = binsOf(fight, window).map(({ t }) => t);
   return {
     isEmpty: !hasBars && lines.length === 0,
     legend: legendOf(bars, lines, shown.end),
@@ -82,6 +81,5 @@ export const graphViewOf = (graph: Graph, context: GraphContext) => {
       color,
       isDashed,
     })),
-    table: { caption: graph.title, ...tableOf({ times, bars, lines }) },
   };
 };

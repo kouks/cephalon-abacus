@@ -38,15 +38,15 @@ globalStyle(`${table} thead th`, {
   fontSize: theme.size.sm,
 });
 
-/** A pellet's hit, its damage over its bar, at the foot of a tall cell. */
+/** A pellet's hit, its damage over its bar, at the foot of a tall cell, on the right as its number is. */
 export const hit = style({
-  selectors: { [`${table} &`]: { height: '5rem', verticalAlign: 'bottom', textAlign: 'center' } },
+  selectors: { [`${table} &`]: { height: '5rem', verticalAlign: 'bottom' } },
 });
 
 export const column = style({
   display: 'block',
   width: '1.25rem',
-  marginInline: 'auto',
+  marginInlineStart: 'auto',
   marginBlockStart: theme.space[1],
   borderRadius: `${theme.radius.sm} ${theme.radius.sm} 0 0`,
 });

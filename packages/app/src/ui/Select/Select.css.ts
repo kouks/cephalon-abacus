@@ -1,13 +1,13 @@
-import { globalStyle, style } from '@vanilla-extract/css';
+import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-import { box } from '../Control.css';
+import { box, TOUCH } from '../Control.css';
 import { label, mark } from '../OptionList/OptionList.css';
 
 export const root = style({});
 
-export const trigger = style([
+const triggerBase = style([
   box,
   {
     justifyContent: 'space-between',
@@ -22,6 +22,19 @@ export const trigger = style([
     },
   },
 ]);
+
+export const trigger = styleVariants({
+  md: [triggerBase],
+  sm: [
+    triggerBase,
+    {
+      height: theme.control.sm,
+      minWidth: '9.25rem',
+      fontSize: theme.size.md,
+      '@media': { [TOUCH]: { height: `calc(${theme.control.lg} + 2px)` } },
+    },
+  ],
+});
 
 /** The option picked, as the list shows it, a mark and all, without the list's tick. */
 export const value = style({

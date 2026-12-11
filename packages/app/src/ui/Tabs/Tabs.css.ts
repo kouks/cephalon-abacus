@@ -4,18 +4,26 @@ import { theme } from '@/theme/Theme.css';
 
 import { focusRing, TOUCH } from '../Control.css';
 
-export const tabs = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
+export const tabs = style({ display: 'flex', flexDirection: 'column' });
 
-/** The tabs, and what sits at the row's end, over one rule. */
+/** The tabs, and what sits at the row's end, on the raised ground, ruled above and below, flush with the panel. */
 export const row = style({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
-  gap: `${theme.space[2]} ${theme.space[4]}`,
-  borderBottom: `1px solid ${theme.color.line.default}`,
+  gap: `0 ${theme.space[6]}`,
+  paddingInline: theme.space[5],
+  borderBlock: `1px solid ${theme.color.line.default}`,
+  background: theme.color.surface.raised,
 });
 
-export const list = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[1] });
+/** The tabs take the row's height, so the chosen one's rule lies on the row's. */
+export const list = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignSelf: 'stretch',
+  gap: theme.space[1],
+});
 
 export const actions = style({
   display: 'flex',
@@ -23,7 +31,7 @@ export const actions = style({
   alignItems: 'center',
   gap: theme.space[3],
   marginInlineStart: 'auto',
-  paddingBlock: theme.space[1],
+  paddingBlock: theme.space[2],
 });
 
 export const count = style({
@@ -39,7 +47,7 @@ export const tab = style([
   {
     display: 'flex',
     alignItems: 'center',
-    height: theme.control.md,
+    minHeight: theme.control.md,
     padding: `0 ${theme.space[3]}`,
     marginBottom: '-1px',
     borderBottom: '2px solid transparent',
@@ -54,7 +62,7 @@ export const tab = style([
       },
       '&[data-disabled]': { cursor: 'not-allowed', color: theme.color.text.muted },
     },
-    '@media': { [TOUCH]: { height: theme.control.lg } },
+    '@media': { [TOUCH]: { minHeight: theme.control.lg } },
   },
 ]);
 
