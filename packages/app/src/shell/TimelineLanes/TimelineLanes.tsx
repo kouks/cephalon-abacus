@@ -1,6 +1,7 @@
 import type { Mark } from '@/graphs/events';
 import { LineSeries } from '@/graphs/LineSeries/LineSeries';
 import { PlotFrame } from '@/graphs/PlotFrame/PlotFrame';
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import { StackLane } from '@/graphs/StackLane/StackLane';
 import { UptimeRow } from '@/graphs/UptimeRow/UptimeRow';
 import { WeaponLane } from '@/graphs/WeaponLane/WeaponLane';
@@ -62,7 +63,13 @@ const Layers = ({ layers, frame }: Pick<Shown, 'layers'> & { readonly frame: Fra
     <>
       <Head title="Layers" words="What each layer had left" />
       {layers.map(({ id, label, side, line }) => (
-        <PlotFrame key={id} size="lane" label={label} side={side} {...frame}>
+        <PlotFrame
+          key={id}
+          size="lane"
+          label={label}
+          side={<ShortNumber>{side}</ShortNumber>}
+          {...frame}
+        >
           <LineSeries {...line} {...frame} />
         </PlotFrame>
       ))}
