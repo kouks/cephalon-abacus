@@ -10,10 +10,15 @@ import {
   textCell,
 } from '@/graphs/table';
 
-import { eventsOf, uptimesOf } from './fightGraphs';
+import { eventsOf } from '@/sample/events';
+import { rowsOf } from '@/sample/rows';
+
 import { library } from './library';
 
-/** shortcut: the buffs, debuffs and events from the 200 traced hits and ticks, until ABA-184. */
+/**
+ * shortcut: the debuffs from the traced ticks, a fight's 200 unless it names its run; the tables
+ * (ABA-193) build every list from the run's timeline.
+ */
 
 const statusName = (status: string) => library.statuses.get(status)?.name ?? status;
 
@@ -24,7 +29,7 @@ export const BUFF_COLUMNS: readonly TableColumn[] = [
 
 /** Each switch of the build, and the share of the fight it was on, as UptimeRow counts it. */
 export const buffRowsOf = (fight: SimulationResult): readonly TableRow[] =>
-  uptimesOf(fight).map(({ label, spans }) => {
+  rowsOf(fight, ['buffs'], library).map(({ label, spans }) => {
     const on = spans.filter(({ share: stacks }) => stacks > 0);
     const time = on.reduce((sum, { t, until }) => sum + Math.min(until, fight.lasted) - t, 0);
     return { id: label, cells: { buff: textCell(label), uptime: shareCell(time / fight.lasted) } };
@@ -56,8 +61,8 @@ export const EVENT_COLUMNS: readonly TableColumn[] = [
   { id: 'lasts', label: 'Lasts', isNumeric: true },
 ];
 
-export const eventRowsOf = (fight: SimulationResult, killRate: number): readonly TableRow[] =>
-  eventsOf(fight, killRate).map(({ kind, t, until }, index) => ({
+export const eventRowsOf = (fight: SimulationResult): readonly TableRow[] =>
+  eventsOf(fight).map(({ kind, t, until }, index) => ({
     id: `event-${String(index)}`,
     cells: {
       time: secondsCell(t),

@@ -47,3 +47,19 @@ it('picks the stretch a drag crosses, either way, and not a click', () => {
   fireEvent.pointerMove(area, { clientX: 90 });
   expect(handleChange).toHaveBeenCalledTimes(1);
 });
+
+it('leaves its edges to the keyboard elsewhere where it has none, and still picks by a drag', () => {
+  const handleChange = vi.fn<(range: Range | undefined) => void>();
+  const { container } = render(
+    <RangeSelection label="Time range" end={10} hasEdges={false} onChange={handleChange}>
+      <span>Graph</span>
+    </RangeSelection>,
+  );
+  expect(screen.queryByRole('slider')).toBeNull();
+  const area = container.firstElementChild as HTMLElement;
+  area.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, width: 100 });
+  area.setPointerCapture = vi.fn();
+  fireEvent.pointerDown(area, { clientX: 20, button: 0, pointerId: 1 });
+  fireEvent.pointerMove(area, { clientX: 50 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 2, until: 5 });
+});

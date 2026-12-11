@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { formatStat } from '@/format/numbers';
-import { felarx, felarxFight } from '@/testing/fight';
-import { eventsOf } from '@/testing/fightGraphs';
+import { eventsOf } from '@/sample/events';
+import { felarx } from '@/testing/fight';
 
 import { EVENT_KINDS } from '../events';
 import { GraphTable } from './GraphTable';
@@ -13,7 +13,7 @@ const meta = {
   args: {
     caption: 'Events',
     columns: ['Event', 'At', 'Until'],
-    rows: eventsOf(felarx.fight, felarxFight.killRate).map(({ kind, t, until }) => [
+    rows: eventsOf(felarx.fight).map(({ kind, t, until }) => [
       EVENT_KINDS[kind].one,
       `${formatStat(t)} s`,
       until === undefined ? '—' : `${formatStat(until)} s`,

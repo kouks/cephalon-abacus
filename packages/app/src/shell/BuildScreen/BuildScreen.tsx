@@ -8,11 +8,11 @@ import { Notices } from '@/ui/Notices/Notices';
 import { defined } from '@/ui/props';
 import { Toasts } from '@/ui/Toasts/Toasts';
 
+import { Analysis } from '../Analysis/Analysis';
 import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
-import { RunsSection } from '../RunsSection/RunsSection';
 import { TopBar } from '../TopBar/TopBar';
 import { WarframeSection } from '../WarframeSection/WarframeSection';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
@@ -27,15 +27,16 @@ export type BuildScreenProps = {
 
 type Screen = ReturnType<typeof useBuildScreen>;
 
-type Of = { readonly screen: Screen; readonly library: Library };
+type Of = { readonly screen: Screen; readonly library: Library; readonly engine: Engine };
 
-/** The fight's runs all told, under the conditions. */
-const Runs = ({ screen, library }: Of) => (
-  <RunsSection
+/** The fight's runs all told, and the run picked in full, under the conditions. */
+const Runs = ({ screen, library, engine }: Of) => (
+  <Analysis
+    engine={engine}
     library={library}
     scenario={screen.scenario}
     isStale={screen.run.isStale}
-    {...defined({ fight: screen.run.fight })}
+    {...defined({ fight: screen.run.fight, fightScenario: screen.run.fightScenario })}
   />
 );
 
@@ -43,7 +44,7 @@ const Runs = ({ screen, library }: Of) => (
  * The target and run, the results, the weapon and its mods, the Warframe, the fight's conditions,
  * and its runs all told, once the library is in.
  */
-const Sections = ({ screen, library }: Of) => (
+const Sections = ({ screen, library, engine }: Of) => (
   <>
     <RunSection
       library={library}
@@ -79,7 +80,7 @@ const Sections = ({ screen, library }: Of) => (
       onScenarioChange={screen.handleCombat}
       {...defined({ attacks: screen.attacks })}
     />
-    <Runs screen={screen} library={library} />
+    <Runs screen={screen} library={library} engine={engine} />
   </>
 );
 
@@ -102,7 +103,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
         )}
         {!screen.isComparing && library === undefined && <Loading label="Loading the library" />}
         {!screen.isComparing && library !== undefined && (
-          <Sections screen={screen} library={library} />
+          <Sections screen={screen} library={library} engine={props.engine} />
         )}
       </main>
       <Footer />

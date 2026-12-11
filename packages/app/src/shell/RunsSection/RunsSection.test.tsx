@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
@@ -18,8 +19,22 @@ const pressed = () =>
     .filter((radio) => radio.getAttribute('aria-checked') === 'true')
     .map(({ textContent }) => textContent);
 
+/** The section with the run picked kept, as the screen keeps it. */
+const Picking = () => {
+  const [run, setRun] = useState<number>();
+  return (
+    <RunsSection
+      library={library}
+      scenario={drawn}
+      fight={fight}
+      onPick={setRun}
+      {...(run === undefined ? {} : { run })}
+    />
+  );
+};
+
 it('picks the median run first, and the fastest when it is pressed', async () => {
-  render(<RunsSection library={library} scenario={drawn} fight={fight} />);
+  render(<Picking />);
   expect(pressed()).toEqual(['Median']);
   expect(screen.getByText(new RegExp(`^Run ${String((picks?.median ?? 0) + 1)}:`))).toBeTruthy();
   await userEvent.click(screen.getByRole('radio', { name: 'Fastest' }));

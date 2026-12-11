@@ -3,6 +3,7 @@ const precise = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
 const hundredths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const tenths = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 
 /** As the game shows it: 12,345. */
 export const formatDamage = (damage: number): string =>
@@ -30,3 +31,6 @@ export const formatStat = (value: number): string => tenths.format(value);
 
 /** 8.33/s. */
 export const formatRate = (perSecond: number): string => `${hundredths.format(perSecond)}/s`;
+
+/** 2.7B, 58K: a graph's scale, where a whole number won't fit. */
+export const formatCompact = (value: number): string => compact.format(value);

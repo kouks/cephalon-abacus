@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { felarx } from '@/testing/fight';
-import { uptimesOf } from '@/testing/fightGraphs';
+import { library } from '@/testing/library';
+import { rowsOf } from '@/sample/rows';
 
 import { UptimeRow } from './UptimeRow';
 
-const [hell, savvy] = uptimesOf(felarx.fight);
+const [hell, savvy] = rowsOf(felarx.fight, ['buffs'], library);
 
 const meta = {
   title: 'Graphs/UptimeRow',

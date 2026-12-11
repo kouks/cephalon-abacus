@@ -18,6 +18,9 @@ export type RunsSectionProps = {
   readonly fight?: SimulationResult;
   /** Whether the fight is for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
+  /** The run picked to analyze, by its index; absent: the median. */
+  readonly run?: number;
+  readonly onPick?: (run: number) => void;
 };
 
 type Body = NonNullable<ReturnType<typeof useRunsSection>['body']>;

@@ -21,6 +21,7 @@ it('keeps the latest answers, marked out of date while they are to an older scen
     answered: older,
     isStale: true,
     fight: undefined,
+    fightScenario: newer,
     isFightStale: false,
     done: 0,
     gains: new Map(),

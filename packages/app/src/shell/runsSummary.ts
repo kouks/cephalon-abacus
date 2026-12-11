@@ -12,6 +12,17 @@ const TIER_NAMES = ['White', 'Yellow', 'Orange', 'Red'];
 
 const STATUS_COLORS: ReadonlyMap<string, string> = new Map(Object.entries(theme.color.status));
 
+/** The runs the engine names, as the picker labels them. */
+export const PICKS = [
+  { id: 'fastest', label: 'Fastest' },
+  { id: 'median', label: 'Median' },
+  { id: 'slowest', label: 'Slowest' },
+] as const;
+
+/** Which named run a run is, if any: "Median". */
+export const pickLabelOf = ({ spread }: Pick<Fight, 'spread'>, run: number) =>
+  spread === undefined ? undefined : PICKS.find(({ id }) => spread.picks[id] === run)?.label;
+
 /** "200 runs", or the one fight in expected value. */
 export const titleOf = ({ spread }: Fight): string =>
   spread === undefined ? 'Expected fight' : `${formatDamage(spread.runs)} runs`;

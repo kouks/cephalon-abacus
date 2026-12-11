@@ -13,6 +13,11 @@ export type RangeSelectionProps = {
   /** None is the whole fight. */
   readonly range?: Range;
   readonly onChange: (range: Range | undefined) => void;
+  /**
+   * Whether its edges are a slider, as they are unless it says otherwise: where it lies over several
+   * graphs, one has them, so the keyboard meets them once.
+   */
+  readonly hasEdges?: boolean;
   /** The graph it lies over, which a drag across picks from. */
   readonly children: ReactNode;
 };
@@ -26,13 +31,15 @@ export const RangeSelection = (props: RangeSelectionProps) => {
   return (
     <div className={styles.area} {...area}>
       {props.children}
-      <Slider className={styles.overlay} {...slider}>
-        <SliderTrack className={styles.track}>
-          {thumbs.map((thumb) => (
-            <SliderThumb key={thumb.index} {...thumb} />
-          ))}
-        </SliderTrack>
-      </Slider>
+      {props.hasEdges !== false && (
+        <Slider className={styles.overlay} {...slider}>
+          <SliderTrack className={styles.track}>
+            {thumbs.map((thumb) => (
+              <SliderThumb key={thumb.index} {...thumb} />
+            ))}
+          </SliderTrack>
+        </Slider>
+      )}
     </div>
   );
 };

@@ -88,7 +88,30 @@ test('axe finds nothing on the build screen', async ({ page }) => {
     RUNS_DONE,
   );
   await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();
+  const sample = page.getByRole('region', { name: /^Run \d+$/ });
+  await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
   expect(await violationsOn(page)).toEqual([]);
+});
+
+test('the sample run’s graphs are laid out by keyboard, and stay so after a reload', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const sample = page.getByRole('region', { name: /^Run \d+$/ });
+  await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
+  const add = sample.getByRole('group', { name: 'Add a graph' });
+  await add.getByRole('button', { name: 'Damage by type' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(sample.getByRole('heading', { name: 'Damage by type' })).toBeVisible();
+  await sample.getByRole('row', { name: 'Health' }).focus();
+  await page.keyboard.press('Delete');
+  await expect(sample.getByRole('button', { name: /Remove.*Health/ })).toHaveCount(0);
+  await sample.getByRole('slider', { name: /^Start/ }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(sample.getByText(/^0\.1 to [\d.]+ s: [\d,]+ damage, [\d,]+ DPS$/)).toBeVisible();
+  await page.reload();
+  await expect(sample.getByRole('heading', { name: 'Damage by type' })).toBeVisible(RUNS_DONE);
+  await expect(sample.getByRole('button', { name: /Remove.*Health/ })).toHaveCount(0);
 });
 
 test('the debug page is at /debug, and axe finds nothing on it', async ({ page }) => {

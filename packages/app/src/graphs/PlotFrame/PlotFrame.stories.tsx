@@ -2,8 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { formatDamage, formatStat } from '@/format/numbers';
-import { felarx, felarxFight } from '@/testing/fight';
-import { barsOf, eventsOf, healthOf, tracedOf, uptimesOf } from '@/testing/fightGraphs';
+import { must } from '@abacus/data/assert';
+
+import { barsOf } from '@/sample/bars';
+import { eventsOf } from '@/sample/events';
+import { linesOf, tracedOf } from '@/sample/lines';
+import { rowsOf } from '@/sample/rows';
+import { felarx } from '@/testing/fight';
+import { library } from '@/testing/library';
 import { theme } from '@/theme/Theme.css';
 
 import { BarSeries } from '../BarSeries/BarSeries';
@@ -15,13 +21,13 @@ import { TimeAxis } from '../TimeAxis/TimeAxis';
 import { UptimeRow } from '../UptimeRow/UptimeRow';
 import { PlotFrame } from './PlotFrame';
 
-const { result, fight } = felarx;
+const { fight } = felarx;
 const end = fight.lasted;
-const bars = barsOf(result, fight);
-const health = healthOf(fight);
+const bars = barsOf(fight, { series: ['crits', 'dot'], library });
+const health = must(linesOf(fight, ['health'])[0], 'Felarx deals damage');
 const gauge = tracedOf(fight, ({ incarnon }) => incarnon?.charge);
 const armor = tracedOf(fight, (hit) => hit.armor);
-const events = eventsOf(fight, felarxFight.killRate);
+const events = eventsOf(fight);
 const most = (points: readonly { readonly value: number }[]) =>
   Math.max(...points.map(({ value }) => value));
 
@@ -99,7 +105,7 @@ const SampleRun = () => {
       <DamageGraph marks={marks} />
       <LineGraph marks={marks} name="Incarnon gauge" points={gauge} />
       <LineGraph marks={marks} name="Armor" points={armor} />
-      {uptimesOf(fight).map(({ label, spans }) => (
+      {rowsOf(fight, ['buffs'], library).map(({ label, spans }) => (
         <UptimeRow key={label} label={label} spans={spans} end={end} marks={marks} />
       ))}
       <TimeAxis end={end} />

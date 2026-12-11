@@ -44,6 +44,8 @@ export const answersTo = (scenario: Scenario, answers: Answers) => {
     answered: evaluated?.scenario,
     isStale: isOlder(evaluated, scenario),
     fight: fought?.reply.status === 'simulated' ? fought.reply.result : undefined,
+    /** The scenario the fight is of, which the sample run fights again for one run. */
+    fightScenario: fought?.scenario,
     isFightStale: isOlder(fought, scenario),
     done: isOlder(progress, scenario) ? 0 : progress?.reply,
     gains: gainsIn(gained),

@@ -1,0 +1,45 @@
+import type { Library } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { SimulationResult } from '@abacus/engine';
+
+import type { Engine } from '@/engine/connectEngine';
+import { defined } from '@/ui/props';
+
+import { RunsSection } from '../RunsSection/RunsSection';
+import { SampleRunSection } from '../SampleRunSection/SampleRunSection';
+import { useAnalysis } from './Analysis.hooks';
+
+export type AnalysisProps = {
+  readonly engine: Engine;
+  readonly library: Library;
+  readonly scenario: Scenario;
+  /** The fight's runs; absent while the first is worked out. */
+  readonly fight?: SimulationResult;
+  /** The scenario the fight is of. */
+  readonly fightScenario?: Scenario;
+  /** Whether the fight is for an older scenario, while the engine works on this one. */
+  readonly isStale?: boolean;
+  /** Where the sample run's graphs are kept: the browser's storage unless it says. */
+  readonly storage?: Pick<Storage, 'getItem' | 'setItem'>;
+};
+
+/** The fight's runs all told, and one of them, picked there, in full. */
+export const Analysis = (props: AnalysisProps) => {
+  const { runs, sample } = useAnalysis(props);
+  return (
+    <>
+      <RunsSection
+        library={props.library}
+        scenario={props.scenario}
+        {...runs}
+        {...defined({ fight: props.fight, isStale: props.isStale })}
+      />
+      <SampleRunSection
+        library={props.library}
+        {...sample}
+        {...defined({ storage: props.storage })}
+        isStale={props.isStale === true || sample.isStale}
+      />
+    </>
+  );
+};

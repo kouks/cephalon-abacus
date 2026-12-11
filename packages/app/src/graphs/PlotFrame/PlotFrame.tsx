@@ -27,13 +27,8 @@ export const PlotFrame = (props: PlotFrameProps) => {
     <div className={styles.frame}>
       <div className={styles.label}>{props.label}</div>
       <div className={styles.plot[props.size ?? 'tall']}>
-        {marks.map(({ id, isBand, style }) => (
-          <span
-            key={id}
-            className={isBand ? styles.band : styles.line}
-            style={style}
-            aria-hidden="true"
-          />
+        {marks.map(({ id, className, style }) => (
+          <span key={id} className={className} style={style} aria-hidden="true" />
         ))}
         {props.children}
       </div>

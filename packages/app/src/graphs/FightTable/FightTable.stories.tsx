@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { felarx, felarxFight } from '@/testing/fight';
+import { felarx } from '@/testing/fight';
 import {
   BUFF_COLUMNS,
   buffRowsOf,
@@ -64,7 +64,7 @@ const Tables = () => {
         table('debuffs', 'Debuffs', { columns: DEBUFF_COLUMNS, rows: debuffRowsOf(fight) }),
         table('events', 'Events', {
           columns: EVENT_COLUMNS,
-          rows: eventRowsOf(fight, felarxFight.killRate ?? 0),
+          rows: eventRowsOf(fight),
         }),
       ]}
     />
