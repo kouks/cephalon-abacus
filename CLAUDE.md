@@ -78,6 +78,7 @@ Before you call any change done, run `pnpm lint && pnpm typecheck && pnpm test`.
 | Build      | Vite 8 (app), `tsc -b` (packages)                                           |                                                                                |
 | React      | 19.3                                                                        | No React Compiler; see The app.                                                |
 | UI library | React Aria Components 1.22                                                  | Accessible behaviour for every interactive part.                               |
+| Routing    | React Router 8                                                              | `BrowserRouter` in the app's `main.ts`; React Aria's links go through it.      |
 | Styling    | vanilla-extract                                                             | `css`, `recipes`, `dynamic`                                                    |
 | Workshop   | Storybook 11                                                                | `packages/app/.storybook`, with the a11y addon. 10 was a major behind already. |
 | Lint       | ESLint 10 flat config, typescript-eslint, import-x, check-file, react-hooks |                                                                                |
