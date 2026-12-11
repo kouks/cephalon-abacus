@@ -3,7 +3,12 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
+/** The credits, and the source's link at the far end, under them where they don't fit a line. */
 export const footer = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'space-between',
+  gap: `${theme.space[1]} ${theme.space[4]}`,
   padding: `${theme.space[3]} ${theme.space[4]}`,
   borderTop: `1px solid ${theme.color.line.subtle}`,
 });
