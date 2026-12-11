@@ -4,7 +4,7 @@ import * as styles from './Footer.css';
 
 /**
  * The credits on every screen, as `NOTICE.md` words them: the wiki's data and its licence, and DE's
- * polarity marks.
+ * polarity marks. After them, where the source is.
  */
 export const Footer = () => (
   <footer className={styles.footer}>
@@ -19,6 +19,11 @@ export const Footer = () => (
       </Link>
       ). Polarity and damage type marks © Digital Extremes. A fan project, not affiliated with
       Digital Extremes.
+    </p>
+    <p className={styles.credits}>
+      <Link className={styles.link} href="https://github.com/kouks/cephalon-abacus">
+        Source on GitHub
+      </Link>
     </p>
   </footer>
 );
