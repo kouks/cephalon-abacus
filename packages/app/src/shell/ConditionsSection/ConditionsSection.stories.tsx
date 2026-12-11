@@ -71,7 +71,7 @@ export const Melee: Story = {
   args: { build: buildOf('gram-prime', ['primed-pressure-point', 'blood-rush']) },
 };
 
-/** A bare gun without a form: nothing to list, and no Incarnon card. */
+/** A bare gun without a form: nothing to list, and no Incarnon form in Combat. */
 export const Bare: Story = { args: { build: buildOf('soma-prime', []) } };
 
 /** Folded by its button: Roar and two more, and nothing else off its default. */

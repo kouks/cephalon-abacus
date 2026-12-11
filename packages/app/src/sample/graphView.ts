@@ -1,7 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage } from '@/format/numbers';
+import { formatShort } from '@/format/numbers';
 import type { Mark } from '@/graphs/events';
 import type { Bar } from '@/graphs/series';
 import type { Range } from '@/graphs/time';
@@ -31,7 +31,7 @@ const legendOf = (bars: readonly Bar[], lines: readonly Line[], end: number) => 
     label: label ?? key,
     color,
     kind: isHatched === true ? ('dot' as const) : ('bar' as const),
-    value: formatDamage(value),
+    value: formatShort(value),
   })),
   ...lines.map((line) => ({
     id: line.id,

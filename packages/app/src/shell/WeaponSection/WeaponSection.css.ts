@@ -10,16 +10,17 @@ const CORNER = `calc(${theme.radius.lg} - 1px)`;
 
 /**
  * The weapon's name over its stats, on the raised ground, beside the capacity over the mods, the
- * picker across under both; on a narrow screen the weapon first, then the capacity over the mods.
+ * picker and the Incarnon evolutions across under both; on a narrow screen the weapon first, then
+ * the capacity over the mods.
  */
 export const section = style({
   display: 'grid',
   gridTemplateColumns: '20rem minmax(0, 1fr)',
-  gridTemplateAreas: '"name capacity" "weapon mods" "picker picker"',
+  gridTemplateAreas: '"name capacity" "weapon mods" "picker picker" "incarnon incarnon"',
   '@media': {
     [NARROW]: {
       gridTemplateColumns: 'minmax(0, 1fr)',
-      gridTemplateAreas: '"name" "weapon" "capacity" "mods" "picker"',
+      gridTemplateAreas: '"name" "weapon" "capacity" "mods" "picker" "incarnon"',
     },
   },
 });
@@ -83,3 +84,5 @@ export const mods = style({
 export const grid = style({ padding: theme.space[5] });
 
 export const picker = style({ gridArea: 'picker', minWidth: 0, borderTop: RULE });
+
+export const incarnon = style({ gridArea: 'incarnon', minWidth: 0 });

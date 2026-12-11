@@ -9,6 +9,7 @@ import {
   formatRate,
   formatSeconds,
   formatShare,
+  formatShort,
   formatStat,
 } from './numbers';
 
@@ -73,6 +74,17 @@ describe('numbers', () => {
     [12, '12'],
   ])('show a stat of %d as %s', (value, text) => {
     expect(formatStat(value)).toBe(text);
+  });
+
+  it.each([
+    [471_010.4, '471,010'],
+    [999_999, '999,999'],
+    [1_000_000, '1M'],
+    [12_345_678, '12.35M'],
+    [2_685_074_576, '2.685B'],
+    [0, '0'],
+  ])('show a legend’s %d as %s', (value, text) => {
+    expect(formatShort(value)).toBe(text);
   });
 
   it('shows a rate per second', () => {

@@ -23,7 +23,7 @@ const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
 const useTarget = (props: WeaponSectionProps) => {
   const [pressed, setPressed] = useState<SlotId>();
   const [filter, setFilter] = useState<ModFilter | undefined>('damage');
-  const [isPickerOpen, setPickerOpen] = useState(true);
+  const [isPickerOpen, setPickerOpen] = useState(false);
   const [isArcaneOpen, setArcaneOpen] = useState(false);
   const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
   const handlePress = (slot: SlotId) => {
@@ -87,6 +87,15 @@ const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: Sl
 
 const modulesIn = (library: Library) => [...library.modules.values()];
 
+/** The weapon's evolutions, written into its build: a weapon without a form shows none. */
+const incarnonOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => ({
+  weapon,
+  evolutions: build.build.evolutions ?? [],
+  onEvolutionsChange: (evolutions: readonly string[]) => {
+    onChange({ ...build, build: { ...build.build, evolutions } });
+  },
+});
+
 const gridOf = (weapon: Weapon, options: SlotOptions) => ({
   weapon,
   slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
@@ -129,5 +138,6 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },
     ...handlersOf(props, target),
+    incarnon: incarnonOf(props, weapon),
   };
 };

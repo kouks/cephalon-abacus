@@ -33,6 +33,9 @@ test('the build screen shows the default build’s results, and runs again on a 
 
 test('a mod is equipped by keyboard alone, and the build runs again with it', async ({ page }) => {
   await page.goto('/');
+  // The picker starts folded; its button opens it.
+  await page.getByRole('button', { name: 'Show mods' }).focus();
+  await page.keyboard.press('Enter');
   const search = page.getByRole('searchbox', { name: 'Search mods' });
   await search.focus();
   await page.keyboard.type('primed point blank');

@@ -8,6 +8,7 @@ const oneDecimal = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 1,
 });
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const short = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 4 });
 
 /** As the game shows it: 12,345. */
 export const formatDamage = (damage: number): string =>
@@ -38,6 +39,10 @@ export const formatPartial = (damage: number): string => oneDecimal.format(damag
 
 /** 8.33/s. */
 export const formatRate = (perSecond: number): string => `${hundredths.format(perSecond)}/s`;
+
+/** 471,010 below a million, and 2.685B, 12.35M from there: a graph's legend, where room is short. */
+export const formatShort = (value: number): string =>
+  Math.abs(value) < 1e6 ? whole.format(value) : short.format(value);
 
 /** 2.7B, 58K: a graph's scale, where a whole number won't fit. */
 export const formatCompact = (value: number): string => compact.format(value);

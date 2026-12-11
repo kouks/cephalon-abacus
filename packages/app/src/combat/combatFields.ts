@@ -86,6 +86,18 @@ export const aimingFields = (context: FieldContext) => {
   };
 };
 
+/** Whether the fight swaps to an Incarnon weapon's form whenever it can: such a weapon's alone. */
+export const incarnonField = ({ scenario, weapon, onChange }: FieldContext) =>
+  weapon.incarnon === undefined
+    ? undefined
+    : {
+        label: 'Incarnon form',
+        isSelected: scenario.build.incarnonForm === true,
+        onChange: (isUsed: boolean) => {
+          onChange(withBuild(scenario, { incarnonForm: isUsed ? true : undefined }));
+        },
+      };
+
 /** A sniper rifle's shot combo, in hits, which counts only while aiming. */
 export const sniperField = ({ scenario, weapon, onChange }: FieldContext) => {
   const { sniperCombo } = weapon;

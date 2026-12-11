@@ -101,6 +101,7 @@ it('lists what the numbers leave out as sentences', async () => {
 it('equips mods by hand into the build its JSON would be, number for number', async () => {
   const { sent } = renderScreen();
   await screen.findByText('Burst DPS');
+  await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Add arcane, Arcane, empty' }));
@@ -133,6 +134,7 @@ it('equips mods by hand into the build its JSON would be, number for number', as
 it('changes the weapon from its tab, dropping the mods that don’t fit it', async () => {
   const { sent } = renderScreen();
   await screen.findByText('Burst DPS');
+  await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
@@ -169,6 +171,7 @@ it('keeps the last results, marked out of date, while the engine works on a chan
   };
   render(<BuildScreen engine={engine} />);
   const burst = await screen.findByText('Burst DPS');
+  await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
   expect(burst.isConnected).toBe(true);
