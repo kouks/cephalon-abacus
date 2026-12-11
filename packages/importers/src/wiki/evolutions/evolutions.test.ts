@@ -16,19 +16,44 @@ describe('an evolution’s effects (ABA-260)', () => {
     expect(
       effectsOf([
         '+20% Reload Speed',
-        '-10% Critical Chance',
         '+8% Direct Damage per Status Type affecting the target',
-        'Increase Base Damage by +4.',
+        'Wall Latch: +50% Damage.',
       ]),
     ).toEqual([
       { bucket: 'reload', op: 'STACKING_MULTIPLY', value: 0.2 },
-      { bucket: 'crit.chanceFlat', op: 'ADD', value: -0.1 },
       {
         bucket: 'damage.conditionOverload',
         op: 'STACKING_MULTIPLY',
         value: { value: 0.08, times: ['statusType'] },
       },
     ]);
+  });
+
+  it.each([
+    ['Increase Base Damage by +24.', 'base.damage', 24],
+    ['Increase Base Critical Chance by +12%.', 'base.critChance', 0.12],
+    ['-10% Critical Chance', 'base.critChance', -0.1],
+    ['Increase Base Critical Damage Multiplier by +0.4x.', 'base.critMultiplier', 0.4],
+    ['Increase Base Status by +6% per projectile.', undefined, 0],
+    ['Increase Base Status Chance by +10%', 'base.statusChance', 0.1],
+    ['Increase Base Magazine Capacity by +12.', 'base.magazine', 12],
+    ['+1 Base Multishot.', 'base.multishot', 1],
+    ['Increase Base Ammo Capacity to 200.', undefined, 0],
+    ['Increase Base Critical Chance by 10% of current Status Chance, up to 40%.', undefined, 0],
+  ])('adds "%s" to the base: %s (ABA-277)', (text, bucket, value) => {
+    const want = bucket === undefined ? [] : [{ bucket, op: 'ADD', value }];
+    expect(effectsOf([text])).toEqual(want);
+  });
+
+  it('gives a form its own: Sybaris’s status doubles in it', () => {
+    const form = { attackTags: ['incarnon'] };
+    const add = { bucket: 'base.statusChance', op: 'ADD', value: 0.15 };
+    expect(effectsOf(['Increase Base Status Chance by +15% for Incarnon Form.'])).toEqual([
+      { ...add, filter: form },
+    ]);
+    expect(
+      effectsOf(['Increase Base Status Chance by +15% Effect doubles in Incarnon Form.']),
+    ).toEqual([add, { ...add, filter: form }]);
   });
 
   it('stops at a line that sets a condition', () => {
@@ -97,7 +122,7 @@ describe('the saved pages', () => {
   it.each(pages.map((page) => [page.key, page] as const))(
     '%s fills every placeholder',
     (_, page) => {
-      expect(linesOf(page).filter((line) => /\b[XYZ]\b/.test(line))).toEqual([]);
+      expect(linesOf(page).filter((line) => /\b[XYZ](?=x?\b)|\d(%%|xx)/.test(line))).toEqual([]);
     },
   );
 

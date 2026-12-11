@@ -3,7 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Assumptions } from '@/assumptions';
 import { aggregate } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
-import { overloadShare } from '@/build/composition/modBase';
+import { basedDamage, overloadShare } from '@/build/composition/modBase';
 import { totalIn } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -38,7 +38,9 @@ const sparingOverload = (share: number, built: BuiltAttack): number => {
   if (!assumptions.gunCOSkipsFalloff || !isAdded || value === 0) {
     return share;
   }
-  return 1 - ((1 - share) * aggregate(totalIn(totals, 'damage.base'), base)) / value;
+  return (
+    1 - ((1 - share) * aggregate(totalIn(totals, 'damage.base'), basedDamage(base, totals))) / value
+  );
 };
 
 /** What is left of the damage at a distance. Projectile speed stretches it (BIBLE §11). */

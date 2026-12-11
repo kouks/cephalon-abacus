@@ -21,7 +21,7 @@
       "words": "I can confirm that crewman has no DR on its shields"
     }
   ],
-  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/173. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body and head of a fresh level 10 Ortholyst and Summulyst, Steel Path off, white hits. The Ortholyst's body shows 96: 113.3 through its 125 armor, less the innate 15% damage reduction the Enemy Body Parts table gives it. The Summulyst's first hits, 63 and 189, landed on its shields; once those were gone, its health showed 79 and 238, which its 200 armor and innate 30% give, and the cases replay them. Both pairs are 3 to 1, so its head is 3x, as the table says, not the 1x of the wiki's enemy data. Its health doesn't adapt over a few hits, as the wiki's gates say: it adapts once it has lost 750 of its 3,000. The Ortholyst's head read 151, where 25% of its 600 health caps a hit at 150, and the Summulyst's shields 63 and 189, where the wiki gives no reduction on shields but its innate 30%, which would show 105 and 315. rho-94 read the same parts with Lex Prime in https://github.com/kouks/cephalon-abacus/issues/173, with videos, which Pavel checked against the numbers. Its Incarnon Genesis's Hoplite Virtue adds 20 to its 180 base damage (the wiki's Lex Incarnon Genesis page), which the fixture brings as a module, since the library has no Lex Genesis; Critical Parallel changes only crits. So every reading is 4/3 of Aklex Prime's 150, and the Ortholyst's body (128) and the Summulyst's health (106 and 317) are cases. Two players now read what the wiki doesn't explain, so these wait for a rule, not for conditions: the Ortholyst's head at 151 with both weapons, where the 25% cap gives 150, and the Summulyst's shields at 84 and 252, 0.6 of the 140 and 420 the wiki gives, as Aklex Prime's 63 and 189 are. A Crewman's shields take no reduction, as the wiki says, T-38, T-45, T-46 and T-52 replay and Pavel confirmed, so the 0.6 is the Summulyst's own, not shields' in general (ABA-200).",
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/173. Aklex Prime at rank 30, no mods, in place of the Lex asked for, at the body and head of a fresh level 10 Ortholyst and Summulyst, Steel Path off, white hits. The Ortholyst's body shows 96: 113.3 through its 125 armor, less the innate 15% damage reduction the Enemy Body Parts table gives it. The Summulyst's first hits, 63 and 189, landed on its shields; once those were gone, its health showed 79 and 238, which its 200 armor and innate 30% give, and the cases replay them. Both pairs are 3 to 1, so its head is 3x, as the table says, not the 1x of the wiki's enemy data. Its health doesn't adapt over a few hits, as the wiki's gates say: it adapts once it has lost 750 of its 3,000. The Ortholyst's head read 151, where 25% of its 600 health caps a hit at 150, and the Summulyst's shields 63 and 189, where the wiki gives no reduction on shields but its innate 30%, which would show 105 and 315. rho-94 read the same parts with Lex Prime in https://github.com/kouks/cephalon-abacus/issues/173, with videos, which Pavel checked against the numbers. Its Incarnon Genesis's Hoplite Virtue adds 20 to its 180 base damage (the wiki's Lex Incarnon Genesis page), and the cases take it and Critical Parallel, which changes only crits, from the library, which adds the 20 to the base before mods (ABA-277). So every reading is 4/3 of Aklex Prime's 150, and the Ortholyst's body (128) and the Summulyst's health (106 and 317) are cases. Two players now read what the wiki doesn't explain, so these wait for a rule, not for conditions: the Ortholyst's head at 151 with both weapons, where the 25% cap gives 150, and the Summulyst's shields at 84 and 252, 0.6 of the 140 and 420 the wiki gives, as Aklex Prime's 63 and 189 are. A Crewman's shields take no reduction, as the wiki says, T-38, T-45, T-46 and T-52 replay and Pavel confirmed, so the 0.6 is the Summulyst's own, not shields' in general (ABA-200).",
   "tolerance": {
     "hits": 0.5
   },
@@ -133,16 +133,13 @@
       "scenario": {
         "build": {
           "weaponId": "lex-prime",
-          "modules": [
-            {
-              "moduleId": "lex-prime-hoplite-virtue"
-            }
-          ],
+          "modules": [],
           "conditionals": {
             "all": "off",
             "overrides": []
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"]
         },
         "enemy": {
           "id": "ortholyst",
@@ -169,16 +166,13 @@
       "scenario": {
         "build": {
           "weaponId": "lex-prime",
-          "modules": [
-            {
-              "moduleId": "lex-prime-hoplite-virtue"
-            }
-          ],
+          "modules": [],
           "conditionals": {
             "all": "off",
             "overrides": []
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"]
         },
         "enemy": {
           "id": "summulyst",
@@ -208,16 +202,13 @@
       "scenario": {
         "build": {
           "weaponId": "lex-prime",
-          "modules": [
-            {
-              "moduleId": "lex-prime-hoplite-virtue"
-            }
-          ],
+          "modules": [],
           "conditionals": {
             "all": "off",
             "overrides": []
           },
-          "elementOrder": []
+          "elementOrder": [],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"]
         },
         "enemy": {
           "id": "summulyst",
@@ -241,25 +232,6 @@
           "white": 317
         }
       }
-    }
-  ],
-  "modules": [
-    {
-      "id": "lex-prime-hoplite-virtue",
-      "name": "Hoplite Virtue",
-      "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
-      "gameVersion": "44.1.4.1",
-      "kind": "mod",
-      "compat": {
-        "slots": ["secondary"]
-      },
-      "effects": [
-        {
-          "bucket": "damage.base",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.1111111111111111
-        }
-      ]
     }
   ]
 }

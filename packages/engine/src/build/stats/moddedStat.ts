@@ -21,6 +21,16 @@ export const totalIn = (totals: BucketTotals, bucket: string): BucketTotal => {
 export const memberTotal = (totals: BucketTotals, bucket: string): BucketTotal =>
   totals.get(bucket) ?? totalOf(bucket, [], {});
 
+/** A total where anything adds to it, and none else: a base bonus shows only where it applies. */
+export const whereAny = (total: BucketTotal): readonly BucketTotal[] =>
+  total.contributions.length === 0 ? [] : [total];
+
+/** A stat's bucket, after the one that adds to its base (an evolution's), where anything does. */
+export const basedOn = (totals: BucketTotals, bucket: string): readonly string[] => [
+  ...whereAny(totalIn(totals, `base.${bucket}`)).map((total) => total.bucket),
+  bucket,
+];
+
 /** A stat run through its bucket, then through each of the others: flat bonuses come last. */
 export const modStat = (
   totals: BucketTotals,

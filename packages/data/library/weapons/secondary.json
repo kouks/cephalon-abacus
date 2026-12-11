@@ -873,7 +873,7 @@
                   "With Overshields: Increase Base Damage by +50."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               },
               {
                 "id": "angstrum-paladin-virtue",
@@ -886,7 +886,7 @@
                   "With Energy Max Over 700: Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 75 }]
               }
             ]
           },
@@ -923,7 +923,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Ammo Capacity by +9."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.ammoMax", "op": "ADD", "value": 9 }]
               }
             ]
           },
@@ -937,11 +937,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +14%%.",
+                  "Increase Base Critical Chance by +14%.",
                   "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.14 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "angstrum-survivors-edge",
@@ -950,11 +953,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +9%%.",
-                  "Increase Base Status Chance by +9%%."
+                  "Increase Base Critical Chance by +9%.",
+                  "Increase Base Status Chance by +9%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.09 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.09 }
+                ]
               },
               {
                 "id": "angstrum-fatal-affliction",
@@ -1112,7 +1118,7 @@
                   "With Energy Max over 700: Increase Base Critical Damage Multiplier by +1x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
               },
               {
                 "id": "atomos-hoplite-virtue",
@@ -1125,7 +1131,7 @@
                   "On Shield Break: Increase Base Damage by +30 for 8s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
               }
             ]
           },
@@ -1177,7 +1183,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +20%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "atomos-commodores-fortune",
@@ -1187,7 +1193,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +19%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.19 }]
               },
               {
                 "id": "atomos-survivors-edge",
@@ -1200,7 +1206,10 @@
                   "Increase Base Status Chance by +10%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               }
             ]
           }
@@ -1334,7 +1343,7 @@
                   "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 36 }]
               },
               {
                 "id": "bronco-infused-shots",
@@ -1347,7 +1356,7 @@
                   "On 50 Energy Spent: Increase Base Damage by +10 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               }
             ]
           },
@@ -1382,7 +1391,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +2."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 2 }]
               }
             ]
           },
@@ -1407,7 +1416,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +20%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "bronco-rain-of-lead",
@@ -1417,7 +1426,7 @@
                 "kind": "evolution",
                 "description": ["+2 Base Multishot."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.multishot", "op": "ADD", "value": 2 }]
               }
             ]
           }
@@ -1490,7 +1499,7 @@
                   "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
               },
               {
                 "id": "bronco-infused-shots",
@@ -1503,7 +1512,7 @@
                   "On 50 Energy Spent: Increase Base Damage by +9 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
               }
             ]
           },
@@ -1538,7 +1547,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +2."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 2 }]
               }
             ]
           },
@@ -1563,7 +1572,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +20%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "bronco-rain-of-lead",
@@ -1573,7 +1582,7 @@
                 "kind": "evolution",
                 "description": ["+2 Base Multishot."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.multishot", "op": "ADD", "value": 2 }]
               }
             ]
           }
@@ -1696,7 +1705,7 @@
                   "On Shield/Overguard break: x3 Critical Damage for 6s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "cestra-fortress-salvo",
@@ -1709,7 +1718,7 @@
                   "With Armor Over 450: +80% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               }
             ]
           },
@@ -1763,7 +1772,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +18%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.18 }]
               },
               {
                 "id": "cestra-deathtrap-trigger",
@@ -1773,7 +1782,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Damage Multiplier by +2x."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 2 }]
               },
               {
                 "id": "cestra-wisemans-regard",
@@ -2020,7 +2029,10 @@
                   "Increase Base Critical Damage Multiplier by +0.4x"
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.18 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               }
             ]
           }
@@ -2213,6 +2225,7 @@
                 ],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 60 },
                   {
                     "bucket": "damage.conditionOverload",
                     "op": "STACKING_MULTIPLY",
@@ -2231,7 +2244,7 @@
                   "On Ability Cast: +5% Multishot. Stacks up to 20x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               }
             ]
           },
@@ -2281,7 +2294,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +20%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "dual-toxocyst-neurotoxin",
@@ -2451,7 +2464,7 @@
                   "With Overshields: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
               },
               {
                 "id": "furis-stormburst",
@@ -2464,7 +2477,7 @@
                   "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
               }
             ]
           },
@@ -2489,7 +2502,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +25."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 25 }]
               },
               {
                 "id": "furis-executioners-fortune",
@@ -2534,9 +2547,9 @@
                 "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +28%%."],
+                "description": ["Increase Base Status Chance by +28%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.28 }]
               }
             ]
           }
@@ -2624,7 +2637,7 @@
                   "With Channeled Ability Active: +25% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "gammacor-infused-shots",
@@ -2637,7 +2650,7 @@
                   "On 50 Energy Spent: Increase Base Damage by +5 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               }
             ]
           },
@@ -2672,7 +2685,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +40."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 40 }]
               }
             ]
           },
@@ -2686,11 +2699,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +20%%.",
+                  "Increase Base Critical Chance by +20%.",
                   "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "gammacor-survivors-edge",
@@ -2699,11 +2715,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +12%%.",
-                  "Increase Base Status Chance by +10%%."
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +10%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "gammacor-elemental-balance",
@@ -2711,9 +2730,9 @@
                 "source": "https://wiki.warframe.com/w/Gammacor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +20%%."],
+                "description": ["Increase Base Status Chance by +20%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
               }
             ]
           }
@@ -3256,7 +3275,7 @@
                   "With Channeled Ability active: +100% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
               }
             ]
           },
@@ -3283,7 +3302,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +10."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "kunai-rapid-reinforcement",
@@ -3308,7 +3327,7 @@
                 "kind": "evolution",
                 "description": [
                   "On equip from Primary:",
-                  "Increase Base Critical Chance by +40%% for 4s.",
+                  "Increase Base Critical Chance by +40% for 4s.",
                   "Increase Base Critical Damage Multiplier by +1.4x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
@@ -3335,7 +3354,10 @@
                   "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               }
             ]
           }
@@ -3678,8 +3700,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]
@@ -3814,7 +3836,7 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
               },
               {
                 "id": "lato-reified-bane",
@@ -3827,7 +3849,7 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
               }
             ]
           },
@@ -3876,11 +3898,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +20%%.",
-                  "Increase Base Status Chance by +12%%."
+                  "Increase Base Critical Chance by +20%.",
+                  "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               },
               {
                 "id": "lato-deathtrap-trigger",
@@ -3890,7 +3915,7 @@
                 "kind": "evolution",
                 "description": [
                   "On Equip from Primary:",
-                  "Increase Base Critical Chance by +50%% for 4s.",
+                  "Increase Base Critical Chance by +50% for 4s.",
                   "Increase Base Critical Damage Multiplier by +3.2x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
@@ -3981,7 +4006,7 @@
                   "With Overshields: Increase Base Damage by +34."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
               },
               {
                 "id": "lato-reified-bane",
@@ -3994,7 +4019,7 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +24."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
               }
             ]
           },
@@ -4043,11 +4068,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +4%%.",
-                  "Increase Base Status Chance by +10%%."
+                  "Increase Base Critical Chance by +4%.",
+                  "Increase Base Status Chance by +10%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.04 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "lato-deathtrap-trigger",
@@ -4057,7 +4085,7 @@
                 "kind": "evolution",
                 "description": [
                   "On Equip from Primary:",
-                  "Increase Base Critical Chance by +30%% for 4s.",
+                  "Increase Base Critical Chance by +30% for 4s.",
                   "Increase Base Critical Damage Multiplier by +2.3x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
@@ -4149,7 +4177,7 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 22 }]
               },
               {
                 "id": "lato-reified-bane",
@@ -4162,7 +4190,7 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               }
             ]
           },
@@ -4211,11 +4239,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +6%%.",
-                  "Increase Base Status Chance by +12%%."
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               },
               {
                 "id": "lato-deathtrap-trigger",
@@ -4225,7 +4256,7 @@
                 "kind": "evolution",
                 "description": [
                   "On Equip from Primary:",
-                  "Increase Base Critical Chance by +38%% for 4s.",
+                  "Increase Base Critical Chance by +38% for 4s.",
                   "Increase Base Critical Damage Multiplier by +2.6x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
@@ -4316,7 +4347,7 @@
                   "On Shield Break: Increase Base Damage by +80 for 8 seconds."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
               },
               {
                 "id": "lex-trusty-sidearm",
@@ -4329,7 +4360,7 @@
                   "With Channeled Ability active: +60% Ammo Efficiency."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
               }
             ]
           },
@@ -4356,7 +4387,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +10."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "lex-ready-retaliation",
@@ -4389,9 +4420,9 @@
                 "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +40%%."],
+                "description": ["Increase Base Status Chance by +40%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.4 }]
               },
               {
                 "id": "lex-critical-parallel",
@@ -4400,11 +4431,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +20%%.",
+                  "Increase Base Critical Chance by +20%.",
                   "Increase Base Critical Damage Multiplier by +0.4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               }
             ]
           }
@@ -4479,7 +4513,7 @@
                   "On Shield Break: Increase Base Damage by +80 for 8 seconds."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "lex-trusty-sidearm",
@@ -4492,7 +4526,7 @@
                   "With Channeled Ability active: +60% Ammo Efficiency."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               }
             ]
           },
@@ -4519,7 +4553,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +10."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "lex-ready-retaliation",
@@ -4552,9 +4586,9 @@
                 "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +30%%."],
+                "description": ["Increase Base Status Chance by +30%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.3 }]
               },
               {
                 "id": "lex-critical-parallel",
@@ -4563,11 +4597,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +19%%.",
+                  "Increase Base Critical Chance by +19%.",
                   "Increase Base Critical Damage Multiplier by +0.4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.19 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               }
             ]
           }
@@ -4760,7 +4797,7 @@
                   "With Overshields: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 34 }]
               },
               {
                 "id": "furis-stormburst",
@@ -4773,7 +4810,7 @@
                   "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 34 }]
               }
             ]
           },
@@ -4798,7 +4835,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +25."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 25 }]
               },
               {
                 "id": "furis-executioners-fortune",
@@ -4843,9 +4880,9 @@
                 "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +39%%."],
+                "description": ["Increase Base Status Chance by +39%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.39 }]
               }
             ]
           }
@@ -4930,7 +4967,7 @@
                   "With Channeled Ability active: +100% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 70 }]
               }
             ]
           },
@@ -4957,7 +4994,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +10."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "kunai-rapid-reinforcement",
@@ -4982,7 +5019,7 @@
                 "kind": "evolution",
                 "description": [
                   "On equip from Primary:",
-                  "Increase Base Critical Chance by +42%% for 4s.",
+                  "Increase Base Critical Chance by +42% for 4s.",
                   "Increase Base Critical Damage Multiplier by +1x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
@@ -5009,7 +5046,10 @@
                   "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               }
             ]
           }
@@ -5210,7 +5250,7 @@
                 "kind": "evolution",
                 "description": ["+10 Base Magazine Capacity"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "onos-rapid-reinforcement",
@@ -5268,8 +5308,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]
@@ -5428,7 +5468,7 @@
                   "With Overshields: Increase Base Damage by +50."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               },
               {
                 "id": "angstrum-paladin-virtue",
@@ -5441,7 +5481,7 @@
                   "With Energy Max Over 700: Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 75 }]
               }
             ]
           },
@@ -5478,7 +5518,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Ammo Capacity by +9."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.ammoMax", "op": "ADD", "value": 9 }]
               }
             ]
           },
@@ -5492,11 +5532,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +10%%.",
+                  "Increase Base Critical Chance by +10%.",
                   "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "angstrum-survivors-edge",
@@ -5505,11 +5548,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +6%%.",
-                  "Increase Base Status Chance by +6%%."
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +6%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.06 }
+                ]
               },
               {
                 "id": "angstrum-fatal-affliction",
@@ -5714,7 +5760,7 @@
                   "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "ballistica-prolific-perforation",
@@ -5727,7 +5773,7 @@
                   "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               }
             ]
           },
@@ -5782,7 +5828,14 @@
                   "Increase Base Status by +20% for Incarnon Form."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.2,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "ballistica-survivors-edge",
@@ -5796,7 +5849,15 @@
                   "Increase Base Status by +8% for Incarnon Form"
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.08,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "ballistica-critical-parallel",
@@ -5809,7 +5870,10 @@
                   "Increase Base Critical Damage Multiplier by 1.0x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.14 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 1 }
+                ]
               }
             ]
           }
@@ -6046,7 +6110,7 @@
                   "+40% Damage to enemies below half Health."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               },
               {
                 "id": "sicarus-kings-gambit",
@@ -6059,7 +6123,7 @@
                   "x0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               }
             ]
           },
@@ -6094,7 +6158,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +9."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 9 }]
               }
             ]
           },
@@ -6109,7 +6173,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +18%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.18 }]
               },
               {
                 "id": "sicarus-survivors-edge",
@@ -6122,7 +6186,7 @@
                   "Increase Base Status Chance to 12%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.12 }]
               },
               {
                 "id": "sicarus-wisemans-regard",
@@ -6208,7 +6272,7 @@
                   "+40% Damage to enemies below half Health."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
               },
               {
                 "id": "sicarus-kings-gambit",
@@ -6221,7 +6285,7 @@
                   "x0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
               }
             ]
           },
@@ -6256,7 +6320,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +12."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 12 }]
               }
             ]
           },
@@ -6271,7 +6335,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +14%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.14 }]
               },
               {
                 "id": "sicarus-survivors-edge",
@@ -6284,7 +6348,7 @@
                   "Increase Base Status Chance to 9%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.09 }]
               },
               {
                 "id": "sicarus-wisemans-regard",
@@ -6539,7 +6603,7 @@
                   "With Channeled Ability Active: +25% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "gammacor-infused-shots",
@@ -6552,7 +6616,7 @@
                   "On 50 Energy Spent: Increase Base Damage by +5 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               }
             ]
           },
@@ -6587,7 +6651,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +40."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 40 }]
               }
             ]
           },
@@ -6601,11 +6665,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +10%%.",
+                  "Increase Base Critical Chance by +10%.",
                   "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "gammacor-survivors-edge",
@@ -6614,11 +6681,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +6%%.",
-                  "Increase Base Status Chance by +6%%."
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +6%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.06 }
+                ]
               },
               {
                 "id": "gammacor-elemental-balance",
@@ -6626,9 +6696,9 @@
                 "source": "https://wiki.warframe.com/w/Gammacor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +10%%."],
+                "description": ["Increase Base Status Chance by +10%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }]
               }
             ]
           }
@@ -7038,7 +7108,7 @@
                   "Increase Base Magazine Capacity by +14."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 66 }]
               },
               {
                 "id": "vasto-deathtrap-trigger",
@@ -7053,7 +7123,7 @@
                   "Increase Base Critical Damage Multiplier by +2.2x for 3s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 66 }]
               }
             ]
           },
@@ -7068,7 +7138,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +6."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 6 }]
               },
               {
                 "id": "vasto-marksmans-hand",
@@ -7101,9 +7171,9 @@
                 "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +16%%."],
+                "description": ["Increase Base Critical Chance by +16%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.16 }]
               },
               {
                 "id": "vasto-survivors-edge",
@@ -7116,7 +7186,10 @@
                   "Increase Base Status Chance by +10%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "vasto-reapers-plenty",
@@ -7202,7 +7275,7 @@
                   "Increase Base Magazine Capacity by +14."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
               },
               {
                 "id": "vasto-deathtrap-trigger",
@@ -7217,7 +7290,7 @@
                   "Increase Base Critical Damage Multiplier by +0.8x for 3s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
               }
             ]
           },
@@ -7232,7 +7305,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +6."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 6 }]
               },
               {
                 "id": "vasto-marksmans-hand",
@@ -7265,9 +7338,9 @@
                 "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +18%%."],
+                "description": ["Increase Base Critical Chance by +18%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.18 }]
               },
               {
                 "id": "vasto-survivors-edge",
@@ -7280,7 +7353,10 @@
                   "Increase Base Status Chance by +10%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "vasto-reapers-plenty",
@@ -7654,7 +7730,7 @@
                   "On Burst Headshots: Increase Base Damage by +20. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 76 }]
               },
               {
                 "id": "zylok-maulers-magazine",
@@ -7667,7 +7743,7 @@
                   "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 76 }]
               }
             ]
           },
@@ -7682,7 +7758,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +12."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "zylok-rapid-reinforcement",
@@ -7716,11 +7792,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +20%%.",
-                  "Increase Base Status Chance by +20%%."
+                  "Increase Base Critical Chance by +20%.",
+                  "Increase Base Status Chance by +20%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "zylok-commodores-fortune",
@@ -7728,9 +7807,9 @@
                 "source": "https://wiki.warframe.com/w/Zylok_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +32%%."],
+                "description": ["Increase Base Critical Chance by +32%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.32 }]
               },
               {
                 "id": "zylok-fatal-affliction",
@@ -7835,7 +7914,7 @@
                   "On Burst Headshots: Increase Base Damage by +20. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
               },
               {
                 "id": "zylok-maulers-magazine",
@@ -7848,7 +7927,7 @@
                   "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
               }
             ]
           },
@@ -7863,7 +7942,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +18."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 18 }]
               },
               {
                 "id": "zylok-rapid-reinforcement",
@@ -7897,11 +7976,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +22%%.",
-                  "Increase Base Status Chance by +16%%."
+                  "Increase Base Critical Chance by +22%.",
+                  "Increase Base Status Chance by +16%."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.22 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.16 }
+                ]
               },
               {
                 "id": "zylok-commodores-fortune",
@@ -7909,9 +7991,9 @@
                 "source": "https://wiki.warframe.com/w/Zylok_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +30%%."],
+                "description": ["Increase Base Critical Chance by +30%."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.3 }]
               },
               {
                 "id": "zylok-fatal-affliction",

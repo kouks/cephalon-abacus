@@ -40,6 +40,7 @@ export const weaponHitOf = (factors: readonly Factor[]): number => {
 
 /** What the weapon hit has counted already, and an extra hit doesn't count again. */
 const isSpent = ({ factionRule }: Spawn, bucket: string) =>
+  bucket.startsWith('base.') ||
   bucket.startsWith('damage.final.') ||
   bucket === 'weakPoint.damage' ||
   bucket === 'headshot.damage' ||

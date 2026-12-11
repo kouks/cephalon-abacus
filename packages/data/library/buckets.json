@@ -4,6 +4,20 @@
   "source": "https://wiki.warframe.com/w/Calculating_Bonuses",
   "items": [
     {
+      "id": "base.damage",
+      "name": "Base damage added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "proc": 1,
+        "aoe": 1
+      },
+      "stage": "composition",
+      "confidence": "T"
+    },
+    {
       "id": "damage.base",
       "name": "Base damage",
       "source": "https://wiki.warframe.com/w/Damage/Calculation",
@@ -143,6 +157,20 @@
       "members": "any"
     },
     {
+      "id": "base.critChance",
+      "name": "Base critical chance added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "proc": 1,
+        "aoe": 1
+      },
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "crit.chance",
       "name": "Critical chance",
       "source": "https://wiki.warframe.com/w/Critical_Hit",
@@ -193,6 +221,20 @@
       },
       "stage": "crit",
       "bodyPart": "weakPoint",
+      "confidence": "W"
+    },
+    {
+      "id": "base.critMultiplier",
+      "name": "Base critical multiplier added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "proc": 1,
+        "aoe": 1
+      },
+      "stage": "stats",
       "confidence": "W"
     },
     {
@@ -275,6 +317,19 @@
       "confidence": "W"
     },
     {
+      "id": "base.statusChance",
+      "name": "Base status chance added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "status.chance",
       "name": "Status chance",
       "source": "https://wiki.warframe.com/w/Status_Effect",
@@ -338,6 +393,19 @@
       "confidence": "W"
     },
     {
+      "id": "base.multishot",
+      "name": "Base multishot added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "multishot",
       "name": "Multishot",
       "source": "https://wiki.warframe.com/w/Multishot",
@@ -381,11 +449,31 @@
       "confidence": "W"
     },
     {
+      "id": "base.magazine",
+      "name": "Base magazine capacity added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "magazine",
       "name": "Magazine capacity",
       "source": "https://wiki.warframe.com/w/Magazine",
       "gameVersion": "44.1.4.1",
       "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
+      "id": "base.ammoMax",
+      "name": "Base ammo capacity added",
+      "source": "https://wiki.warframe.com/w/Incarnon",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
       "scope": {},
       "stage": "stats",
       "confidence": "W"

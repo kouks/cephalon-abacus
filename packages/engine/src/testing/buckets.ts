@@ -18,6 +18,14 @@ export const buckets = libraryFile(
   { ...bucket, scope: { direct: 1, proc: 1, aoe: 1 } },
   family,
   { ...bucket, id: 'damage.final', op: 'MULTIPLY', scope: { direct: 1, aoe: 1 }, members: 'any' },
+  { ...bucket, id: 'base.damage', scope: { direct: 1, proc: 1, aoe: 1 }, op: 'ADD' },
+  ...['base.critChance', 'base.critMultiplier'].map((id) =>
+    stat(id, { scope: { direct: 1, proc: 1, aoe: 1 }, op: 'ADD' }),
+  ),
+  ...['base.statusChance', 'base.multishot'].map((id) =>
+    stat(id, { scope: { direct: 1, aoe: 1 }, op: 'ADD' }),
+  ),
+  ...['base.magazine', 'base.ammoMax'].map((id) => stat(id, { scope: {}, op: 'ADD' })),
   stat('weakPoint.damage', { scope: { direct: 1 }, op: 'ADD', bodyPart: 'weakPoint' }),
   stat('headshot.damage', { scope: { direct: 1 }, bodyPart: 'head' }),
   members('damage.ips', 'impact', 'puncture', 'slash'),

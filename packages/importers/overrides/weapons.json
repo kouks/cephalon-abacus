@@ -193,7 +193,9 @@
       "reason": "The Condition Overload page's Charged Attack, at 50%, is its charged horizontal and vertical shot, which the catalog's names don't match (ABA-278).",
       "attacks": {
         "charged-horizontal-vertical-shot": {
-          "gunCOMode": { "partial": 0.5 }
+          "gunCOMode": {
+            "partial": 0.5
+          }
         }
       }
     },
@@ -230,7 +232,7 @@
     },
     {
       "weapon": "felarx",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Felarx page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Felarx page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -345,12 +347,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "crit.chanceFlat",
+                      "bucket": "base.critChance",
                       "op": "ADD",
                       "value": 0.1
                     },
                     {
-                      "bucket": "status.chanceFlat",
+                      "bucket": "base.statusChance",
                       "op": "ADD",
                       "value": 0.025
                     }
@@ -386,12 +388,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "status.chanceFlat",
+                      "bucket": "base.statusChance",
                       "op": "ADD",
                       "value": 0.05
                     },
                     {
-                      "bucket": "crit.chanceFlat",
+                      "bucket": "base.critChance",
                       "op": "ADD",
                       "value": -0.1
                     }
@@ -457,7 +459,7 @@
     },
     {
       "weapon": "phenmor",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Phenmor page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Phenmor page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -579,12 +581,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "crit.chanceFlat",
+                      "bucket": "base.critChance",
                       "op": "ADD",
                       "value": 0.1
                     },
                     {
-                      "bucket": "status.chanceFlat",
+                      "bucket": "base.statusChance",
                       "op": "ADD",
                       "value": 0.1
                     }
@@ -620,12 +622,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "status.chanceFlat",
+                      "bucket": "base.statusChance",
                       "op": "ADD",
                       "value": 0.2
                     },
                     {
-                      "bucket": "crit.chanceFlat",
+                      "bucket": "base.critChance",
                       "op": "ADD",
                       "value": -0.1
                     }
@@ -694,157 +696,8 @@
       }
     },
     {
-      "weapon": "torid",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Torid page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
-      "fields": {
-        "incarnon": {
-          "evolutions": [
-            {
-              "tier": 2,
-              "choices": [
-                {
-                  "id": "torid-final-fusillade",
-                  "name": "Final Fusillade",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": [
-                    "Increase Base Damage by +51.",
-                    "+3 Multishot on last shot in magazine."
-                  ],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                },
-                {
-                  "id": "torid-plentiful-mayhem",
-                  "name": "Plentiful Mayhem",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": [
-                    "Increase Base Damage by +31.",
-                    "Multishot consumes ammo directly from Capacity and increases Damage by +60%."
-                  ],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                }
-              ]
-            },
-            {
-              "tier": 3,
-              "choices": [
-                {
-                  "id": "torid-swift-deliverance",
-                  "name": "Swift Deliverance",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": ["+50% Projectile Speed"],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": [
-                    {
-                      "bucket": "projectileSpeed",
-                      "op": "STACKING_MULTIPLY",
-                      "value": 0.5
-                    }
-                  ]
-                },
-                {
-                  "id": "torid-renewed-horror",
-                  "name": "Renewed Horror",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": [
-                    "On Reload from Empty: Lingering damage field duration doubles on first shot."
-                  ],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                },
-                {
-                  "id": "torid-extended-volley",
-                  "name": "Extended Volley",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": ["Increase Base Magazine Capacity by +9."],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                }
-              ]
-            },
-            {
-              "tier": 4,
-              "choices": [
-                {
-                  "id": "torid-commodores-fortune",
-                  "name": "Commodore's Fortune",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": ["Increase Base Critical Chance by +20%."],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                },
-                {
-                  "id": "torid-survivors-edge",
-                  "name": "Survivor's Edge",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": [
-                    "Increase Base Critical Chance by +15%.",
-                    "Increase Base Status Chance by +15%."
-                  ],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": [
-                    {
-                      "bucket": "crit.chanceFlat",
-                      "op": "ADD",
-                      "value": 0.15
-                    },
-                    {
-                      "bucket": "status.chanceFlat",
-                      "op": "ADD",
-                      "value": 0.15
-                    }
-                  ]
-                },
-                {
-                  "id": "torid-elemental-balance",
-                  "name": "Elemental Balance",
-                  "source": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis",
-                  "gameVersion": "44.1.4.1",
-                  "kind": "evolution",
-                  "description": ["Increase Base Status Chance by +34%."],
-                  "compat": {
-                    "slots": ["primary"]
-                  },
-                  "effects": []
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
       "weapon": "laetum",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Laetum page (ABA-145 to ABA-148). The weapon data doesn't list evolutions.",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Laetum page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -1005,12 +858,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "status.chanceFlat",
+                      "bucket": "base.statusChance",
                       "op": "ADD",
                       "value": 0.2
                     },
                     {
-                      "bucket": "crit.chanceFlat",
+                      "bucket": "base.critChance",
                       "op": "ADD",
                       "value": -0.1
                     }

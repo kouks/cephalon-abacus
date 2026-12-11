@@ -440,7 +440,7 @@
                   "On Reload From Empty: Increase Base Damage by +14."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "boar-fortress-salvo",
@@ -453,7 +453,7 @@
                   "With Armor Over 450: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
               }
             ]
           },
@@ -506,7 +506,14 @@
                   "Increase Base Status Chance by +96% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.96,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "boar-critical-parallel",
@@ -519,7 +526,10 @@
                   "Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.5 }
+                ]
               },
               {
                 "id": "boar-survivors-edge",
@@ -533,7 +543,15 @@
                   "Increase Base Status Chance by +48% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.48,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               }
             ]
           }
@@ -603,7 +621,7 @@
                   "On Reload From Empty: Increase Base Damage by +14."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "boar-fortress-salvo",
@@ -616,7 +634,7 @@
                   "With Armor Over 450: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
               }
             ]
           },
@@ -669,7 +687,14 @@
                   "Increase Base Status Chance by +96% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.96,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "boar-critical-parallel",
@@ -682,7 +707,10 @@
                   "Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.5 }
+                ]
               },
               {
                 "id": "boar-survivors-edge",
@@ -696,7 +724,15 @@
                   "Increase Base Status Chance by +48% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.48,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               }
             ]
           }
@@ -769,7 +805,7 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 18 }]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -782,7 +818,7 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               }
             ]
           },
@@ -809,7 +845,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +20."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "boltor-rapid-reinforcement",
@@ -832,9 +868,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +20%%"],
+                "description": ["Increase Base Status Chance by +20%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "boltor-survivors-edge",
@@ -843,11 +879,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +8%%",
-                  "Increase Base Status Chance by +8%%"
+                  "Increase Base Critical Chance by +8%",
+                  "Increase Base Status Chance by +8%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.08 }
+                ]
               },
               {
                 "id": "boltor-commodores-fortune",
@@ -855,9 +894,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +12%%"],
+                "description": ["Increase Base Critical Chance by +12%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.12 }]
               }
             ]
           }
@@ -928,7 +967,7 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -941,7 +980,7 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 0 }]
               }
             ]
           },
@@ -968,7 +1007,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +20."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "boltor-rapid-reinforcement",
@@ -991,9 +1030,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +18%%"],
+                "description": ["Increase Base Status Chance by +18%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.18 }]
               },
               {
                 "id": "boltor-survivors-edge",
@@ -1002,11 +1041,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +10%%",
-                  "Increase Base Status Chance by +10%%"
+                  "Increase Base Critical Chance by +10%",
+                  "Increase Base Status Chance by +10%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "boltor-commodores-fortune",
@@ -1014,9 +1056,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +14%%"],
+                "description": ["Increase Base Critical Chance by +14%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.14 }]
               }
             ]
           }
@@ -1103,7 +1145,7 @@
                   "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
               },
               {
                 "id": "braton-munitions-grit",
@@ -1116,7 +1158,7 @@
                   "Multishot consumes ammo directly from Capacity and does +60% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 14 }]
               }
             ]
           },
@@ -1169,7 +1211,10 @@
                   "Increase Base Critical Damage Multiplier by +0.4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.16 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               },
               {
                 "id": "braton-prelude-of-might",
@@ -1194,7 +1239,10 @@
                   "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               }
             ]
           }
@@ -1281,7 +1329,7 @@
                   "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
               },
               {
                 "id": "braton-munitions-grit",
@@ -1294,7 +1342,7 @@
                   "Multishot consumes ammo directly from Capacity and does +54% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
               }
             ]
           },
@@ -1347,7 +1395,10 @@
                   "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.18 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               },
               {
                 "id": "braton-prelude-of-might",
@@ -1372,7 +1423,10 @@
                   "Increase Base Status Chance by +14%."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }
+                ]
               }
             ]
           }
@@ -1460,7 +1514,7 @@
                   "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "braton-munitions-grit",
@@ -1473,7 +1527,7 @@
                   "Multishot consumes ammo directly from Capacity and does +58% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 8 }]
               }
             ]
           },
@@ -1526,7 +1580,10 @@
                   "Increase Base Critical Damage Multiplier by +0.4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.16 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               },
               {
                 "id": "braton-prelude-of-might",
@@ -1551,7 +1608,10 @@
                   "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               }
             ]
           }
@@ -1639,7 +1699,7 @@
                   "+5 Base Multishot on final magazine burst."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
               },
               {
                 "id": "burston-fortress-salvo",
@@ -1652,7 +1712,7 @@
                   "With Armor Over 450: +2 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
               }
             ]
           },
@@ -1667,7 +1727,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +21."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 21 }]
               },
               {
                 "id": "burston-ready-retaliation",
@@ -1712,7 +1772,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +22%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.22 }]
               },
               {
                 "id": "burston-fatal-affliction",
@@ -1818,7 +1878,7 @@
                   "+5 Base Multishot on final magazine burst."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
               },
               {
                 "id": "burston-fortress-salvo",
@@ -1831,7 +1891,7 @@
                   "With Armor Over 450: +2 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
               }
             ]
           },
@@ -1846,7 +1906,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +21."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 21 }]
               },
               {
                 "id": "burston-ready-retaliation",
@@ -1891,7 +1951,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +22%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.22 }]
               },
               {
                 "id": "burston-fatal-affliction",
@@ -2491,7 +2551,7 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 8 }]
               },
               {
                 "id": "dera-paragon-essence",
@@ -2504,7 +2564,7 @@
                   "On Status Effect: +5% Fire Rate for 5s. Stacks up to 6x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               }
             ]
           },
@@ -2531,7 +2591,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +22"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 22 }]
               },
               {
                 "id": "dera-evolved-autoloader",
@@ -2559,7 +2619,10 @@
                   "Increase Base Critical Damage Multiplier by +0.6x"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.14 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 }
+                ]
               },
               {
                 "id": "dera-high-ground",
@@ -2579,9 +2642,9 @@
                 "source": "https://wiki.warframe.com/w/Dera_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +18%%"],
+                "description": ["Increase Base Status Chance by +18%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.18 }]
               }
             ]
           }
@@ -2652,7 +2715,7 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               },
               {
                 "id": "dera-paragon-essence",
@@ -2665,7 +2728,7 @@
                   "On Status Effect: +5% Fire Rate for 5s. Stacks up to 6x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
               }
             ]
           },
@@ -2692,7 +2755,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +30"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 30 }]
               },
               {
                 "id": "dera-evolved-autoloader",
@@ -2720,7 +2783,10 @@
                   "Increase Base Critical Damage Multiplier by +0.4x"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.14 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.4 }
+                ]
               },
               {
                 "id": "dera-high-ground",
@@ -2740,9 +2806,9 @@
                 "source": "https://wiki.warframe.com/w/Dera_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +14%%"],
+                "description": ["Increase Base Status Chance by +14%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }]
               }
             ]
           }
@@ -2815,7 +2881,7 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -2828,7 +2894,7 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
               }
             ]
           },
@@ -2843,7 +2909,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +10."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "sybaris-ready-retaliation",
@@ -2880,7 +2946,15 @@
                   "Increase Base Status Chance by +15% Effect doubles in Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.15 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.15,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "sybaris-reavers-rapture",
@@ -2980,7 +3054,7 @@
                   "+100% Damage to enemies below half Health"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 70 }]
               },
               {
                 "id": "dread-stalkers-resentment",
@@ -2993,7 +3067,7 @@
                   "With Hate and Despair Equipped: Hits increase Base Damage by +10 and Fire Rate by +10%, stacks up to 5x. Resets on missed shot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               }
             ]
           },
@@ -3048,7 +3122,10 @@
                   "Increase Base Status Chance by +10%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
               },
               {
                 "id": "dread-elemental-balance",
@@ -3058,7 +3135,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +24%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.24 }]
               },
               {
                 "id": "dread-zeroed-in",
@@ -3068,7 +3145,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Damage Multiplier by +1x"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 1 }]
               }
             ]
           }
@@ -3272,8 +3349,8 @@
                 "description": ["+10% Critical Chance", "+10% Status Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.025 }
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.025 }
                 ]
               },
               {
@@ -3297,8 +3374,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.05 },
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.05 },
+                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]
@@ -3488,7 +3565,7 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -3501,7 +3578,7 @@
                   "On Shield Break: Increase Base Damage by +13 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               }
             ]
           },
@@ -3556,7 +3633,10 @@
                   "Increase Base Status Chance by +9%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.09 }
+                ]
               },
               {
                 "id": "gorgon-elemental-balance",
@@ -3566,7 +3646,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +16%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.16 }]
               },
               {
                 "id": "gorgon-absolute-valor",
@@ -3576,7 +3656,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +14%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.14 }]
               }
             ]
           }
@@ -3665,7 +3745,7 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -3678,7 +3758,7 @@
                   "On Shield Break: Increase Base Damage by +8 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
               }
             ]
           },
@@ -3733,7 +3813,10 @@
                   "Increase Base Status Chance by +6%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.06 }
+                ]
               },
               {
                 "id": "gorgon-elemental-balance",
@@ -3743,7 +3826,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +14%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }]
               },
               {
                 "id": "gorgon-absolute-valor",
@@ -3753,7 +3836,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +14%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.14 }]
               }
             ]
           }
@@ -4570,7 +4653,7 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 48 }]
               },
               {
                 "id": "latron-swift-punishment",
@@ -4583,7 +4666,7 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 48 }]
               }
             ]
           },
@@ -4608,7 +4691,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +15."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 15 }]
               },
               {
                 "id": "latron-marksmans-focus",
@@ -4652,11 +4735,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +30%%.",
-                  "Increase Base Critical Damage Multiplier by +Yx."
+                  "Increase Base Critical Chance by +30%.",
+                  "Increase Base Critical Damage Multiplier by +0.6x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.3 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 }
+                ]
               }
             ]
           }
@@ -4745,7 +4831,7 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               },
               {
                 "id": "latron-swift-punishment",
@@ -4758,7 +4844,7 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
               }
             ]
           },
@@ -4783,7 +4869,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +15."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 15 }]
               },
               {
                 "id": "latron-marksmans-focus",
@@ -4827,11 +4913,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +24%%.",
-                  "Increase Base Critical Damage Multiplier by +Yx."
+                  "Increase Base Critical Chance by +24%.",
+                  "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.24 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               }
             ]
           }
@@ -4918,7 +5007,7 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "latron-swift-punishment",
@@ -4931,7 +5020,7 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               }
             ]
           },
@@ -4956,7 +5045,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +15."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 15 }]
               },
               {
                 "id": "latron-marksmans-focus",
@@ -5000,11 +5089,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +24%%.",
-                  "Increase Base Critical Damage Multiplier by +Yx."
+                  "Increase Base Critical Chance by +24%.",
+                  "Increase Base Critical Damage Multiplier by +0.2x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.24 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
               }
             ]
           }
@@ -5162,7 +5254,7 @@
                   "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
               },
               {
                 "id": "braton-munitions-grit",
@@ -5175,7 +5267,7 @@
                   "Multishot consumes ammo directly from Capacity and does +48% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               }
             ]
           },
@@ -5228,7 +5320,10 @@
                   "Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.18 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.5 }
+                ]
               },
               {
                 "id": "braton-prelude-of-might",
@@ -5253,7 +5348,10 @@
                   "Increase Base Status Chance by +12%."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
               }
             ]
           }
@@ -5327,7 +5425,7 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               },
               {
                 "id": "paris-guardians-might",
@@ -5340,7 +5438,7 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
               }
             ]
           },
@@ -5405,7 +5503,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +60%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.6 }]
               },
               {
                 "id": "paris-striking-succession",
@@ -5522,7 +5620,7 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 68 }]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -5535,7 +5633,7 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 68 }]
               }
             ]
           },
@@ -5588,11 +5686,19 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Status Chance by +11%%.",
-                  "Increase Base Status Chance by +110%% for Incarnon Form."
+                  "Increase Base Status Chance by +11%.",
+                  "Increase Base Status Chance by +110% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.11 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 1.1,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "strun-commodores-fortune",
@@ -5600,9 +5706,9 @@
                 "source": "https://wiki.warframe.com/w/Strun_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +10%%."],
+                "description": ["Increase Base Critical Chance by +10%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.1 }]
               },
               {
                 "id": "strun-brutal-edge",
@@ -5611,12 +5717,21 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +2%%.",
-                  "Increase Base Status Chance by +2%%.",
-                  "Increase Base Status Chance by +20%% for Incarnon Form."
+                  "Increase Base Critical Chance by +2%.",
+                  "Increase Base Status Chance by +2%.",
+                  "Increase Base Status Chance by +20% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.02 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.02 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.2,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               }
             ]
           }
@@ -5779,7 +5894,7 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
               },
               {
                 "id": "paris-guardians-might",
@@ -5792,7 +5907,7 @@
                   "With Overshields: Increase Base Damage by +52."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
               }
             ]
           },
@@ -5857,7 +5972,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +60%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.6 }]
               },
               {
                 "id": "paris-striking-succession",
@@ -5961,7 +6076,7 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "paris-guardians-might",
@@ -5974,7 +6089,7 @@
                   "With Overshields: Increase Base Damage by +74."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               }
             ]
           },
@@ -6039,7 +6154,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +60%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.6 }]
               },
               {
                 "id": "paris-striking-succession",
@@ -6293,8 +6408,8 @@
                 "description": ["+10% Critical Chance", "+10% Status Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.1 },
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.1 }
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
                 ]
               },
               {
@@ -6318,8 +6433,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["primary"] },
                 "effects": [
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 },
+                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]
@@ -6450,7 +6565,7 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -6463,7 +6578,7 @@
                   "On Shield Break: Increase Base Damage by +8 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
               }
             ]
           },
@@ -6518,7 +6633,10 @@
                   "Increase Base Status Chance by +6%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.02 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.06 }
+                ]
               },
               {
                 "id": "gorgon-elemental-balance",
@@ -6528,7 +6646,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +12%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }]
               },
               {
                 "id": "gorgon-absolute-valor",
@@ -6538,7 +6656,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +6%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.06 }]
               }
             ]
           }
@@ -7177,7 +7295,7 @@
                   "With Armor Over 450: +4 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "soma-fortifying-bloodshed",
@@ -7190,7 +7308,7 @@
                   "On Slash Status Kill: +100 Overshield."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               }
             ]
           },
@@ -7268,7 +7386,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Damage Multiplier by +0.6x."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 }]
               }
             ]
           }
@@ -7341,7 +7459,7 @@
                   "With Armor Over 450: +4 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "soma-fortifying-bloodshed",
@@ -7354,7 +7472,7 @@
                   "On Slash Status Kill: +100 Overshield."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
               }
             ]
           },
@@ -7432,7 +7550,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Damage Multiplier by +0.6x."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 }]
               }
             ]
           }
@@ -7649,7 +7767,7 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 54 }]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -7662,7 +7780,7 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 54 }]
               }
             ]
           },
@@ -7715,11 +7833,19 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Status Chance by +11%%.",
-                  "Increase Base Status Chance by +132%% for Incarnon Form."
+                  "Increase Base Status Chance by +11%.",
+                  "Increase Base Status Chance by +132% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.11 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 1.32,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "strun-commodores-fortune",
@@ -7727,9 +7853,9 @@
                 "source": "https://wiki.warframe.com/w/Strun_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +16%%."],
+                "description": ["Increase Base Critical Chance by +16%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.16 }]
               },
               {
                 "id": "strun-brutal-edge",
@@ -7738,12 +7864,21 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +4%%.",
-                  "Increase Base Status Chance by +4%%.",
-                  "Increase Base Status Chance by +48%% for Incarnon Form."
+                  "Increase Base Critical Chance by +4%.",
+                  "Increase Base Status Chance by +4%.",
+                  "Increase Base Status Chance by +48% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.04 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.04 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.48,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               }
             ]
           }
@@ -7832,7 +7967,7 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -7845,7 +7980,7 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
               }
             ]
           },
@@ -7898,11 +8033,19 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Status Chance by +11.3%%.",
-                  "Increase Base Status Chance by +136%% for Incarnon Form."
+                  "Increase Base Status Chance by +11.3%.",
+                  "Increase Base Status Chance by +136% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.113 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 1.36,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "strun-commodores-fortune",
@@ -7910,9 +8053,9 @@
                 "source": "https://wiki.warframe.com/w/Strun_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +12%%."],
+                "description": ["Increase Base Critical Chance by +12%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.12 }]
               },
               {
                 "id": "strun-brutal-edge",
@@ -7921,12 +8064,21 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +4%%.",
-                  "Increase Base Status Chance by +4%%.",
-                  "Increase Base Status Chance by +48%% for Incarnon Form."
+                  "Increase Base Critical Chance by +4%.",
+                  "Increase Base Status Chance by +4%.",
+                  "Increase Base Status Chance by +48% for Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.04 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.04 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.48,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               }
             ]
           }
@@ -8064,7 +8216,7 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -8077,7 +8229,7 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
               }
             ]
           },
@@ -8092,7 +8244,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +8."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 8 }]
               },
               {
                 "id": "sybaris-ready-retaliation",
@@ -8129,7 +8281,15 @@
                   "Increase Base Status Chance by +15% Effect doubles in Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.15 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.15,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "sybaris-reavers-rapture",
@@ -8228,7 +8388,7 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -8241,7 +8401,7 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
               }
             ]
           },
@@ -8256,7 +8416,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +12."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 12 }]
               },
               {
                 "id": "sybaris-ready-retaliation",
@@ -8293,7 +8453,15 @@
                   "Increase Base Status Chance by +8% Effect doubles in Incarnon Form."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.08 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.08,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
               },
               {
                 "id": "sybaris-reavers-rapture",
@@ -8420,7 +8588,7 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -8433,7 +8601,7 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 0 }]
               }
             ]
           },
@@ -8460,7 +8628,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +20."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 20 }]
               },
               {
                 "id": "boltor-rapid-reinforcement",
@@ -8483,9 +8651,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Status Chance by +20%%"],
+                "description": ["Increase Base Status Chance by +20%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "boltor-survivors-edge",
@@ -8494,11 +8662,14 @@
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
                 "description": [
-                  "Increase Base Critical Chance by +4%%",
-                  "Increase Base Status Chance by +4%%"
+                  "Increase Base Critical Chance by +4%",
+                  "Increase Base Status Chance by +4%"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.04 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.04 }
+                ]
               },
               {
                 "id": "boltor-commodores-fortune",
@@ -8506,9 +8677,9 @@
                 "source": "https://wiki.warframe.com/w/Boltor_Incarnon_Genesis",
                 "gameVersion": "44.1.4.1",
                 "kind": "evolution",
-                "description": ["Increase Base Critical Chance by +6%%"],
+                "description": ["Increase Base Critical Chance by +6%"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.06 }]
               }
             ]
           }
@@ -9023,7 +9194,7 @@
                   "+3 Multishot on last shot in magazine."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 51 }]
               },
               {
                 "id": "torid-plentiful-mayhem",
@@ -9036,7 +9207,7 @@
                   "Multishot consumes ammo directly from Capacity and increases Damage by +60%."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 31 }]
               }
             ]
           },
@@ -9075,7 +9246,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Magazine Capacity by +9."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.magazine", "op": "ADD", "value": 9 }]
               }
             ]
           },
@@ -9090,7 +9261,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Critical Chance by +20%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.2 }]
               },
               {
                 "id": "torid-survivors-edge",
@@ -9104,8 +9275,8 @@
                 ],
                 "compat": { "slots": ["primary"] },
                 "effects": [
-                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": 0.15 },
-                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.15 }
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.15 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.15 }
                 ]
               },
               {
@@ -9116,7 +9287,7 @@
                 "kind": "evolution",
                 "description": ["Increase Base Status Chance by +34%."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.34 }]
               }
             ]
           }
@@ -9254,7 +9425,7 @@
                   "With Channeled Ability Active: +2 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
               },
               {
                 "id": "vectis-lone-enforcer",
@@ -9267,7 +9438,7 @@
                   "+25% Multishot if no enemies are within 5m."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 75 }]
               }
             ]
           },
@@ -9332,7 +9503,10 @@
                   "Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.5 }
+                ]
               },
               {
                 "id": "vectis-survivors-edge",
@@ -9482,7 +9656,7 @@
                   "With Channeled Ability Active: +2 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 200 }]
               },
               {
                 "id": "vectis-lone-enforcer",
@@ -9495,7 +9669,7 @@
                   "+25% Multishot if no enemies are within 5m."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 150 }]
               }
             ]
           },
@@ -9560,7 +9734,10 @@
                   "Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.5 }
+                ]
               },
               {
                 "id": "vectis-survivors-edge",
