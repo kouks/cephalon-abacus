@@ -31,7 +31,7 @@ const buildSchema = object({
   buffs: array(moduleInstanceSchema).exactOptional(),
 });
 
-/** The build screen's state as the browser keeps it, and as a link will carry it. */
+/** The build screen's state as the browser keeps it, and as a link carries it. */
 export const buildsSchema = object({
   builds: array(buildSchema).min(1),
   selected: string(),
@@ -55,11 +55,15 @@ const settled = (state: Builds): Builds => {
   return { ...state, selected: selected ? state.selected : (ids[0] ?? ''), nextId };
 };
 
-/** The build screen the browser kept, or none where it kept none it can read: it may be anything. */
-export const loadBuilds = (storage: Pick<Storage, 'getItem'> | undefined): Builds | undefined => {
-  const kept = buildsSchema.safeParse(parsed(storage?.getItem(BUILDS_KEY) ?? ''));
-  return kept.success ? settled(kept.data) : undefined;
+/** Builds as the browser kept them or a link carried them, or none where they aren't any. */
+export const buildsIn = (kept: unknown): Builds | undefined => {
+  const builds = buildsSchema.safeParse(kept);
+  return builds.success ? settled(builds.data) : undefined;
 };
+
+/** The build screen the browser kept, or none where it kept none it can read. */
+export const loadBuilds = (storage: Pick<Storage, 'getItem'> | undefined): Builds | undefined =>
+  buildsIn(parsed(storage?.getItem(BUILDS_KEY) ?? ''));
 
 /** Keeps the build screen in the browser; where it can't (blocked, full), it lasts the visit. */
 export const saveBuilds = (storage: Pick<Storage, 'setItem'> | undefined, state: Builds) => {

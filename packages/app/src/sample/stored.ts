@@ -27,13 +27,16 @@ const parsed = (text: string): unknown => {
   }
 };
 
-/** The graphs the browser kept, or the default ones where it kept none it can read. */
-export const loadGraphs = (storage: Pick<Storage, 'getItem'> | undefined): readonly Graph[] => {
-  const kept = parsed(storage?.getItem(STORAGE_KEY) ?? '');
-  if (!Array.isArray(kept)) return DEFAULT_GRAPHS;
+/** Graphs as the browser kept them or a link carried them, or none where any isn't one. */
+export const graphsIn = (kept: unknown): readonly Graph[] | undefined => {
+  if (!Array.isArray(kept)) return undefined;
   const graphs = kept.map(graphOf);
-  return graphs.every((graph) => graph !== undefined) ? graphs : DEFAULT_GRAPHS;
+  return graphs.every((graph) => graph !== undefined) ? graphs : undefined;
 };
+
+/** The graphs the browser kept, or the default ones where it kept none it can read. */
+export const loadGraphs = (storage: Pick<Storage, 'getItem'> | undefined): readonly Graph[] =>
+  graphsIn(parsed(storage?.getItem(STORAGE_KEY) ?? '')) ?? DEFAULT_GRAPHS;
 
 /** Keeps the graphs in the browser; where it can't (private mode, full), they last the visit. */
 export const saveGraphs = (

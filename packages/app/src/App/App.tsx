@@ -5,6 +5,7 @@ import { DebugPage } from '@/DebugPage/DebugPage';
 import type { Engine } from '@/engine/connectEngine';
 import { LandingPage } from '@/landing/LandingPage/LandingPage';
 import { BuildScreen } from '@/shell/BuildScreen/BuildScreen';
+import { SharedLink } from '@/shell/SharedLink/SharedLink';
 import { defined } from '@/ui/props';
 
 import { useApp } from './App.hooks';
@@ -15,8 +16,9 @@ export type AppProps = {
 
 /**
  * The app's routes, inside a router `main.ts` gives it: the landing page at `/`, the build screen at
- * `/build`, on the weapon the landing page picked, the debug page at `/debug`, and every other path
- * to `/`. React Aria's links move between them without a reload.
+ * `/build`, on the weapon the landing page picked, a shared link at `/share`, which opens on the
+ * build screen, the debug page at `/debug`, and every other path to `/`. React Aria's links move
+ * between them without a reload.
  */
 export const App = ({ engine }: AppProps) => {
   const { navigate, weapon, handleStart } = useApp();
@@ -25,6 +27,7 @@ export const App = ({ engine }: AppProps) => {
       <Routes>
         <Route path="/" element={<LandingPage engine={engine} onStart={handleStart} />} />
         <Route path="/build" element={<BuildScreen engine={engine} {...defined({ weapon })} />} />
+        <Route path="/share" element={<SharedLink />} />
         <Route
           path="/debug"
           element={
