@@ -1,4 +1,4 @@
-import { aimingFields, everyWeaponFields, sniperField } from '../combatFields';
+import { aimingFields, everyWeaponFields, incarnonField, sniperField } from '../combatFields';
 import { meleeFields } from '../meleeFields';
 import { stancesFor } from '../combat';
 import type { CombatPanelProps } from './CombatPanel';
@@ -9,6 +9,7 @@ export const useCombatPanel = ({ scenario, weapon, stances, onChange }: CombatPa
   return {
     every: everyWeaponFields(context),
     aiming: aimingFields(context),
+    incarnon: incarnonField(context),
     melee: meleeFields(context, stancesFor(stances, weapon)),
     sniper: sniperField(context),
   };
