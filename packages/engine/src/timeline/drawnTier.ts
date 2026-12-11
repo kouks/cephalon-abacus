@@ -1,12 +1,13 @@
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { isSameTier } from '@/resolve/crit/critTiers';
 import type { HitResult } from '@/resolve/resolveHit';
+import { tierFactors } from '@/resolve/tierFactors';
 
 type Drawn = { readonly hit: HitResult; readonly dealt: readonly TierDealt[] };
 
 /**
  * A hit as the roller picked its crit tiers (BIBLE §9). Drawn, it is one tier, and the hit becomes
- * that tier alone, so its damage, its DoT seeds and what it leaves are the tier's. In expected value
+ * that tier alone, so its damage, its factors, its DoT seeds and what it leaves are the tier's. In expected value
  * the tiers stay a mix, as likely as each.
  */
 export const asDrawn = ({ hit, dealt }: Drawn, picked: ReadonlyMap<TierDealt, number>): Drawn => {
@@ -23,7 +24,13 @@ export const asDrawn = ({ hit, dealt }: Drawn, picked: ReadonlyMap<TierDealt, nu
       perType,
       total,
       tiers: [{ ...tier, chance: 1 }],
-      trace: { ...hit.trace, perType, dots, critTier: tier.tier },
+      trace: {
+        ...hit.trace,
+        factors: tierFactors(hit.trace.factors, { ...tier, multiplier: hit.crit.multiplier.value }),
+        perType,
+        dots,
+        critTier: tier.tier,
+      },
     },
     dealt: [{ ...only, chance: 1 }],
   };

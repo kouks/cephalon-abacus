@@ -6,12 +6,15 @@ import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { simulateNow } from '@/engine/evaluateNow';
-import { formatDamage } from '@/format/numbers';
+import { formatDamage, formatPartial } from '@/format/numbers';
 import { picksOf } from '@/sample/picks';
 import { dealtBy, shotsOf } from '@/sample/shots';
+import { libraryNameOf } from '@/testing/breakdowns';
 import { library } from '@/testing/library';
 
-import { factorWords, formatFactor } from '../factors';
+import { factorWords } from '../factors';
+import { groupsOf } from '../pellets';
+import { totalOf } from '../shot';
 import { ShotPanel } from './ShotPanel';
 
 /** T-55's scenario (tests/golden/T-55-status-damage-and-the-one.json), fought in full. */
@@ -56,23 +59,22 @@ it('shows a golden fixture’s shot pellet by pellet, adding up to what the trac
   expect(within(table).getAllByRole('columnheader')).toHaveLength(shot.hits.length + 1);
 });
 
-it('opens every factor of the shot, each one its first pellet’s trace has', async () => {
+it('opens every factor of the shot, each one its pellets’ trace has, in a row or at 1x', async () => {
   render(<ShotPanel {...panelOf()} />);
   await userEvent.click(screen.getByRole('button', { name: 'Every factor of this shot' }));
   const dialog = screen.getByRole('dialog', { name: 'Shot 1' });
-  const factors = must(shot.hits[0], 'No pellet').factors;
-  const rows = within(dialog)
-    .getAllByRole('table', { name: 'Factors of its first pellet', hidden: true })
-    .flatMap((table) => within(table).getAllByRole('row', { hidden: true }).slice(1))
-    .map((row) =>
-      within(row)
-        .getAllByRole('cell', { hidden: true })
-        .map(({ textContent }) => textContent),
-    );
-  expect(rows.length).toBeGreaterThan(0);
-  for (const [name, , value] of rows) {
-    expect(
-      factors.some((factor) => factorWords(factor.name) === name && formatFactor(factor) === value),
-    ).toBe(true);
+  expect(within(dialog).getByText(panelOf().where)).toBeTruthy();
+  expect(within(dialog).getByRole('button', { name: 'Shot 2', hidden: true })).toBeTruthy();
+  const group = must(groupsOf(shot.hits, libraryNameOf)[0], 'No pellets');
+  const hit = must(group.hits[0], 'No pellet');
+  const table = within(dialog).getByRole('table', { name: /^The pellet’s factors/, hidden: true });
+  const rows = within(table)
+    .getAllByRole('rowheader', { hidden: true })
+    .map(({ textContent }) => textContent);
+  const ones = within(dialog).queryByText(/more at 1x/)?.parentElement?.textContent ?? '';
+  for (const { name } of hit.factors) {
+    expect(rows.includes(factorWords(name)) || ones.includes(factorWords(name))).toBe(true);
   }
+  const one = within(table).getByRole('row', { name: /^One pellet/, hidden: true });
+  expect(one.textContent).toContain(formatPartial(totalOf(hit)));
 });

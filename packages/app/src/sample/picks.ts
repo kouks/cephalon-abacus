@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
 import { namesIn } from '@/format/names';
+import { sentenceOf } from '@/format/warnings';
 import type { Range } from '@/graphs/time';
 
 import { binsOf } from './bars';
@@ -45,17 +46,24 @@ const panelOf = ({ fight, library, window, onPick }: Picking, graph: string, num
   if (shot === undefined) return undefined;
   const open = (other: Shot) =>
     onPick({ graph, bar: barAt(fight, window, other.t) ?? '', shot: other.number });
-  const title = `Shot ${String(number)}`;
   const extras = fight.trace.filter(({ t, extraOf }) => extraOf && Math.abs(t - shot.t) < EPSILON);
+  const nameOf = namesIn(library);
+  const summary = shotSummaryOf(shot, library);
   return {
-    title,
+    title: `Shot ${String(number)}`,
     where: whereOf(fight, shot),
     previous: stepTo(shots[number - 2], open, 'first'),
     next: stepTo(shots[number], open, 'last'),
     onClose: () => onPick(undefined),
     pellets: pelletsOf(shot, library),
-    summary: shotSummaryOf(shot, library),
-    breakdown: { title, pellets: shot.hits, extras, nameOf: namesIn(library) },
+    summary,
+    breakdown: {
+      pellets: shot.hits,
+      extras,
+      nameOf,
+      summary,
+      warnings: fight.warnings.map((warning) => sentenceOf(warning, nameOf)),
+    },
   };
 };
 

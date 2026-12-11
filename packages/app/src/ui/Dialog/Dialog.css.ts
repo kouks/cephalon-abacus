@@ -73,6 +73,16 @@ export const title = style({
   fontWeight: theme.weight.semibold,
 });
 
+/** A title with a detail beside it, which takes the room between it and the buttons. */
+export const named = style([title, { flex: 'none' }]);
+
+export const detail = style({
+  flex: 1,
+  minWidth: 0,
+  margin: 0,
+  color: theme.color.text.secondary,
+});
+
 export const body = style({ flex: 1, overflow: 'auto', padding: theme.space[5] });
 
 export const flush = style([body, { padding: 0 }]);

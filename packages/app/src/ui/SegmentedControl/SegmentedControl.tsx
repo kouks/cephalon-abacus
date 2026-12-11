@@ -1,16 +1,18 @@
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components';
 
+import * as chips from '../Chips/Chips.css';
 import * as styles from './SegmentedControl.css';
 import { useSegmentedControl } from './SegmentedControl.hooks';
 
 export type SegmentedControlProps = {
   /** What is chosen, for screen readers: "Hit zone". */
   readonly label: string;
-  /** A card's `detail` is its second line: "Run 57 · 3,363 DPS". */
+  /** A card's `detail` is its second line: "Run 57 · 3,363 DPS"; its `color`, a swatch before its label. */
   readonly options: readonly {
     readonly id: string;
     readonly label: string;
     readonly detail?: string;
+    readonly color?: string;
   }[];
   /** None, where it can be cleared. */
   readonly value: string | undefined;
@@ -23,6 +25,8 @@ export type SegmentedControlProps = {
   readonly orientation?: 'horizontal' | 'vertical';
   /** `cards`: side by side in one frame, each its label in small capitals over its detail. */
   readonly variant?: 'segments' | 'cards';
+  /** Cards with no frame of their own, as tall as the row they sit flush in: a dialog's pellets. */
+  readonly isFlush?: boolean;
 };
 
 /**
@@ -34,7 +38,7 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
   return (
     <div className={isVertical ? styles.list : styles.root}>
       <ToggleButtonGroup className={groupClass} {...group}>
-        {props.options.map(({ id, label, detail }) =>
+        {props.options.map(({ id, label, detail, color }) =>
           isCards ? (
             <ToggleButton
               key={id}
@@ -42,7 +46,12 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
               className={styles.card}
               aria-label={detail === undefined ? label : `${label}, ${detail}`}
             >
-              <span className={styles.cardLabel}>{label}</span>
+              <span className={styles.cardLabel}>
+                {color !== undefined && (
+                  <span className={chips.swatch} style={{ background: color }} aria-hidden />
+                )}
+                {label}
+              </span>
               {detail !== undefined && <span className={styles.cardDetail}>{detail}</span>}
             </ToggleButton>
           ) : (

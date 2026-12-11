@@ -53,3 +53,21 @@ export const Large: Story = {
     actions: <Button variant="primary">Use this target</Button>,
   },
 };
+
+/** One of a series: its detail beside its title, and the ones either side before the close button. */
+export const Detailed: Story = {
+  args: {
+    title: 'Shot 6',
+    detail: 'At 1.67 s · magazine 2',
+    tools: (
+      <>
+        <Button variant="secondary" size="sm">
+          Shot 5
+        </Button>
+        <Button variant="secondary" size="sm">
+          Shot 7
+        </Button>
+      </>
+    ),
+  },
+};

@@ -3,10 +3,8 @@ import type { Proc } from '@abacus/data/schema/status';
 
 import type { BuiltAttack } from '@/build/buildAttack';
 import { inflictedBy } from '@/build/inflicts';
-import type { Factor, HitTrace } from '@/trace/hitTrace';
+import type { HitTrace } from '@/trace/hitTrace';
 
-import { hitCapped } from './adaptation';
-import { attenuated } from './attenuation';
 import type { Landing } from './chain';
 import { chainOf } from './chain';
 import type { TierChance } from './crit/critTiers';
@@ -17,14 +15,14 @@ import { reachesTarget } from './factors/rangeFactor';
 import type { Met } from './factors/layerFactors';
 import { partTraced } from './parts';
 import { reductionFactor } from './factors/reductionFactor';
-import type { TypeDamage } from './leastDamage';
-import { leastFactors, tierTypes } from './leastDamage';
+import { leastFactors } from './leastDamage';
 import type { Defence } from './defence';
 import { dotsOf } from './dot/dotsOf';
 import { rollProcs } from './procs';
 import type { Roller } from './roller';
 import { EXPECTED_ROLLER } from './roller';
 import { armorMet } from './strips';
+import { capsOf, damageOf, tierDamage, typesOf } from './tierFactors';
 
 export type HitResult = {
   readonly perType: ReadonlyMap<DamageType, number>;
@@ -45,28 +43,7 @@ type At = Landing & {
   readonly roller?: Roller | undefined;
 };
 
-const damageOf = (type: DamageType, factors: readonly Factor[]) =>
-  factors
-    .filter((entry) => entry.type === undefined || entry.type === type)
-    .reduce((product, { value }) => product * value, 1);
-
 const sum = (values: Iterable<number>) => [...values].reduce((total, value) => total + value, 0);
-
-/** Each type before crits, and whether armor reduced it. */
-const typesOf = (types: readonly DamageType[], chain: readonly Factor[]): readonly TypeDamage[] => {
-  const withoutCrit = chain.filter(({ name }) => name !== 'crit' && name !== 'attrition');
-  return types.map((type) => ({
-    type,
-    white: damageOf(type, withoutCrit),
-    isArmored: chain.some(
-      (entry) => entry.name === 'armor' && entry.type === type && entry.value < 1,
-    ),
-  }));
-};
-
-/** Each type's damage, times the factors that come after the least of 1. */
-const reduced = (byType: ReadonlyMap<DamageType, number>, after: readonly Factor[]) =>
-  new Map([...byType].map(([type, damage]) => [type, damage * damageOf(type, after)]));
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
@@ -95,17 +72,6 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   ...(built.statusTypes === undefined ? {} : { statusTypes: built.statusTypes }),
 });
 
-type Tiers = HitResult['tiers'];
-
-/** A boss's cap on the trigger, then a Sentient's on its health, each tier on its own (BIBLE §10). */
-const capsOf = (built: BuiltAttack, defence: Defence | undefined, tiers: Tiers) => {
-  const attenuation = attenuated(built, defence?.attenuation, tiers);
-  const health = defence?.left.health ?? Number.POSITIVE_INFINITY;
-  const where = { ...defence, layer: defence?.layer ?? 'health', health } as const;
-  const most = hitCapped(attenuation.tiers, where);
-  return { tiers: most.tiers, factors: [...attenuation.factors, ...most.factors] };
-};
-
 /** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */
 export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const { attack, totals, assumptions, composition } = built;
@@ -123,14 +89,8 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
     reductionFactor(totals, at.defence?.reduction),
     ...gateFactors(composition.types.keys(), met, isWeakPoint),
   ];
-  const capped = capsOf(
-    built,
-    at.defence,
-    crit.tiers.map((share) => {
-      const byType = reduced(tierTypes(types, share, multiplier), after);
-      return { ...share, total: sum(byType.values()), perType: byType };
-    }),
-  );
+  const shared = { types, multiplier, after };
+  const capped = capsOf(built, at.defence, tierDamage(shared, crit.tiers));
   const factors = [...chain, ...least, ...after, ...capped.factors];
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
   const { tiers } = capped;

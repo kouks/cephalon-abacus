@@ -6,6 +6,10 @@ import * as styles from './Dialog.css';
 
 export type DialogProps = {
   readonly title: string;
+  /** Beside the title, a line of what it is of: "At 1.67 s · magazine 2". */
+  readonly detail?: string;
+  /** Buttons at the header's end, before the close button: the shots either side. */
+  readonly tools?: ReactNode;
   readonly isOpen: boolean;
   readonly onOpenChange: (isOpen: boolean) => void;
   readonly children: ReactNode;
@@ -22,6 +26,8 @@ export type DialogProps = {
  */
 export const Dialog = ({
   title,
+  detail,
+  tools,
   isOpen,
   onOpenChange,
   children,
@@ -40,9 +46,11 @@ export const Dialog = ({
         {({ close }) => (
           <>
             <header className={styles.header}>
-              <Heading slot="title" className={styles.title}>
+              <Heading slot="title" className={detail === undefined ? styles.title : styles.named}>
                 {title}
               </Heading>
+              {detail !== undefined && <p className={styles.detail}>{detail}</p>}
+              {tools}
               <Button icon="close" label="Close" variant="ghost" onPress={close} />
             </header>
             <div className={isFlush ? styles.flush : styles.body}>{children}</div>
