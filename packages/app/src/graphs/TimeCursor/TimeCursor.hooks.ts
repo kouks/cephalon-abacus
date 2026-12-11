@@ -27,6 +27,16 @@ const tipStyle = (t: number, { start = 0, end }: TimeCursorProps) => {
   );
 };
 
+/**
+ * The line at the moment read. React Aria puts a thumb at its value, which it snaps to the step,
+ * and centres it on the track's middle; the pointer reads between steps, and the line runs from top
+ * to bottom.
+ */
+const thumbStyle = (t: number | undefined, { start = 0, end }: TimeCursorProps) => ({
+  transform: 'translateX(-50%)',
+  ...(t !== undefined && { left: placeIn(t, { start, end }) }),
+});
+
 /** The slider's range and step, in seconds, at the cursor or the start. */
 const sliderOf = (t: number | undefined, { start = 0, end }: TimeCursorProps) => ({
   'aria-label': 'Time',
@@ -62,8 +72,7 @@ export const useTimeCursor = (props: TimeCursorProps) => {
     thumb: {
       'aria-describedby': descriptionId,
       className: t === undefined ? styles.hidden : styles.thumb,
-      // React Aria centres a thumb on the track's middle; the cursor runs from top to bottom.
-      style: { transform: 'translateX(-50%)' },
+      style: thumbStyle(t, props),
       onFocus: () => {
         setFocused(true);
         setT(t ?? start);
