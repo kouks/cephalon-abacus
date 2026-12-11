@@ -32,6 +32,10 @@ export type ModCardProps = {
   readonly onRankChange?: (rank: number) => void;
   /** What pressing the card does: a slot's button, stretched over it under the − and +. */
   readonly press?: ReactNode;
+  /** Being dragged: collapsed and still, whatever the pointer does. */
+  readonly isDragged?: boolean;
+  /** What sits on its corners and foot, moving with it as it opens: a badge, a slot's polarity. */
+  readonly children?: ReactNode;
 };
 
 type Card = ReturnType<typeof useModCard>;
@@ -101,7 +105,7 @@ const Description = (card: Card) => (
 export const ModCard = (props: ModCardProps) => {
   const card = useModCard(props);
   return (
-    <span className={card.frame}>
+    <span className={card.frame} data-dragged={props.isDragged === true || undefined}>
       <span
         className={`${styles.materials[card.material]} ${frame.leaning}`}
         onPointerMove={card.handlePointerMove}
@@ -124,6 +128,7 @@ export const ModCard = (props: ModCardProps) => {
             onChange={props.onRankChange}
           />
         )}
+        {props.children}
       </span>
     </span>
   );

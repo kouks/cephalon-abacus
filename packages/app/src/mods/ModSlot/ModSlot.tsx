@@ -56,6 +56,20 @@ const Empty = ({
   </span>
 );
 
+/** On the card where there is one, so they move as it opens and stay under another opened card. */
+const Corners = ({ label, polarity, problem, onPolarize }: ModSlotProps) => (
+  <>
+    {onPolarize !== undefined && (
+      <Polarizer slotLabel={label} polarity={polarity} onChange={onPolarize} />
+    )}
+    {problem !== undefined && (
+      <span className={styles.badge} aria-hidden="true">
+        <Icon name="warning" />
+      </span>
+    )}
+  </>
+);
+
 /**
  * A place for a mod, an exilus mod or an arcane, which its mod fills. Pressing it picks what goes
  * in; a mod dragged from the picker or another slot drops in, and one dragged off goes. Filled, its
@@ -74,31 +88,30 @@ export const ModSlot = (props: ModSlotProps) => {
     </AriaButton>
   );
   const press = problem === undefined ? button : <Tooltip content={problem}>{button}</Tooltip>;
+  const corners = <Corners {...props} />;
   return (
     <div ref={slot.ref} {...slot.zone}>
       {equipped === undefined ? (
-        press
+        <>
+          {press}
+          {corners}
+        </>
       ) : (
         <ModCard
           {...equipped}
           {...slot.card}
           isCollapsible
+          isDragged={slot.isDragged}
           press={press}
           {...defined({ onRankChange: props.onRankChange })}
-        />
-      )}
-      {props.onPolarize !== undefined && (
-        <Polarizer slotLabel={props.label} polarity={polarity} onChange={props.onPolarize} />
+        >
+          {corners}
+        </ModCard>
       )}
       {problem !== undefined && (
-        <>
-          <span className={styles.badge} aria-hidden="true">
-            <Icon name="warning" />
-          </span>
-          <span id={slot.problemId} className={control.hidden}>
-            {problem}
-          </span>
-        </>
+        <span id={slot.problemId} className={control.hidden}>
+          {problem}
+        </span>
       )}
     </div>
   );

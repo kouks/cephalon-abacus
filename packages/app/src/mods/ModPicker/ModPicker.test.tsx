@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
@@ -176,4 +176,21 @@ it('folds away by its button, and opens again, by keyboard', async () => {
   show.focus();
   await userEvent.keyboard('{Enter}');
   expect(screen.getByRole('grid', { name: 'Mods for Soma Prime' })).toBeTruthy();
+});
+
+it('folds the card dragged, until the drag ends', () => {
+  picker();
+  const row = screen.getByRole('row', { name: /^Split Chamber/ });
+  const dataTransfer = {
+    items: { add: () => undefined },
+    dropEffect: 'copy',
+    effectAllowed: 'all',
+  };
+  fireEvent.dragStart(row, { dataTransfer });
+  expect(row.querySelector('[data-dragged]')).not.toBeNull();
+  expect(
+    screen.getByRole('row', { name: /^Heavy Caliber/ }).querySelector('[data-dragged]'),
+  ).toBeNull();
+  fireEvent.dragEnd(row, { dataTransfer });
+  expect(row.querySelector('[data-dragged]')).toBeNull();
 });

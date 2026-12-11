@@ -19,14 +19,16 @@ export const COLLAPSED_HEIGHT = '8.25rem';
 /** A list of cards with no gain to show sets them shorter. */
 export const collapsedHeight = createVar();
 
-/** Where an opened card grows from: its middle, or down from its top or up from its foot in a scroll box's first or last row. */
-export const openTop = createVar();
-export const openShift = createVar();
+/** Opened, it grows to the game's proportions of its width, from its middle. */
+export const OPEN_HEIGHT = 'calc(100cqw * 200 / 152)';
 
 /** A phone can't hover, so its cards stay whole. */
 const CAN_HOVER = '(hover: hover)';
 const MOTION = '(prefers-reduced-motion: no-preference)';
 const EASE = `${theme.motion.fast} ${theme.motion.ease}`;
+
+/** A card being dragged stays collapsed and still, and so does the browser's picture of it. */
+const STILL = ':not([data-dragged])';
 
 /** Holds a card: its column's width, and the depth it leans in. */
 export const frame = style({
@@ -47,15 +49,21 @@ export const collapsible = style([
         containerType: 'inline-size',
         zIndex: 0,
         selectors: {
-          '&:hover, [data-focus-visible] &, &:has([data-focus-visible])': { zIndex: 2 },
+          // Over the sticky results (RunSection's 10), which would cut off a top row's card.
+          [`&${STILL}:hover, [data-focus-visible] &${STILL}, &${STILL}:has([data-focus-visible])`]:
+            {
+              zIndex: 11,
+            },
         },
       },
     },
   },
 ]);
 
-const OPEN = (target: string) =>
-  `${collapsible}:hover ${target}, [data-focus-visible] ${collapsible} ${target}, ${collapsible}:has([data-focus-visible]) ${target}`;
+const OPEN = (target: string) => {
+  const open = `${collapsible}${STILL}`;
+  return `${open}:hover ${target}, [data-focus-visible] ${open} ${target}, ${open}:has([data-focus-visible]) ${target}`;
+};
 
 /** The card: it leans toward the pointer with a glare, and grows from its middle when opened. */
 export const leaning = style({
@@ -70,6 +78,11 @@ export const leaning = style({
     background: `radial-gradient(circle at ${fallbackVar(glareX, '50%')} ${fallbackVar(glareY, '50%')}, ${theme.color.overlay.glare}, transparent 65%)`,
     opacity: fallbackVar(glow, '0'),
   },
+  selectors: {
+    // Folded at once, flat and without glare, so the browser's picture of the drag is too.
+    '[data-dragged] > &': { transform: 'none', transition: 'none' },
+    '[data-dragged] > &::after': { opacity: 0 },
+  },
   '@media': {
     [MOTION]: { transition: `transform ${EASE}, min-height ${EASE}` },
     // No lean or glare where motion is reduced, whatever the pointer sets.
@@ -79,14 +92,14 @@ export const leaning = style({
         [`${collapsible} > &`]: {
           position: 'absolute',
           insetInline: 0,
-          top: fallbackVar(openTop, '50%'),
-          translate: `0 ${fallbackVar(openShift, '-50%')}`,
+          top: '50%',
+          translate: '0 -50%',
           height: 'auto',
           minHeight: '100%',
           aspectRatio: 'auto',
         },
         [OPEN('> &')]: {
-          minHeight: 'calc(100cqw * 200 / 152)',
+          minHeight: OPEN_HEIGHT,
           boxShadow: `0 12px 24px ${theme.color.overlay.shadow}`,
         },
       },
@@ -98,6 +111,7 @@ export const leaning = style({
 export const more = style({
   display: 'grid',
   gridTemplateRows: '1fr',
+  selectors: { '[data-dragged] &': { transition: 'none' } },
   '@media': {
     [MOTION]: { transition: `grid-template-rows ${EASE}` },
     [CAN_HOVER]: {

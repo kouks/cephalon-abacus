@@ -1,9 +1,10 @@
-import { type MouseEvent, useId, useRef } from 'react';
+import { type MouseEvent, useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { ButtonProps, DropItem } from 'react-aria-components';
 import { useDrag } from 'react-aria-components/useDrag';
 import { useDrop } from 'react-aria-components/useDrop';
 
-import { droppedMod, MOD_TYPE, modDropOperation, RANK_TYPE, SLOT_TYPE } from '../drag';
+import { droppedMod, modDropOperation, slotDragItems } from '../drag';
 import { drainIn, fitOf } from '../drain';
 import type { SlotKind } from '../problems';
 import type { ModSlotProps } from './ModSlot';
@@ -52,19 +53,6 @@ const keysOf = (props: ModSlotProps) => (event: KeyboardEvent) => {
   else if (!stepRank(props, event.key)) event.continuePropagation();
 };
 
-/** What a drag of its mod carries: the mod, its rank and this slot. */
-const dragItemsOf = ({ id, equipped }: ModSlotProps) =>
-  equipped === undefined
-    ? []
-    : [
-        {
-          [MOD_TYPE]: equipped.mod.id,
-          [RANK_TYPE]: String(equipped.rank),
-          [SLOT_TYPE]: String(id),
-          'text/plain': equipped.mod.name,
-        },
-      ];
-
 const classOf = ({ equipped, problem }: ModSlotProps) => {
   if (equipped === undefined) return problem === undefined ? styles.button : styles.problemButton;
   return problem === undefined ? styles.cover : styles.problemCover;
@@ -99,12 +87,33 @@ const cardOf = ({ equipped, polarity }: ModSlotProps) =>
         fit: fitOf(equipped.mod, polarity),
       };
 
+/** A drag of its mod, which one dropped nowhere removes. */
+const useSlotDrag = (props: ModSlotProps) => {
+  const [isDragged, setDragged] = useState(false);
+  // Never disabled: a slot a drag empties would miss the drag's end, and stay faded once refilled.
+  const { dragProps } = useDrag({
+    hasDragButton: true,
+    getItems: () => slotDragItems(props.id, props.equipped),
+    // At once, so the browser's picture of the drag is the folded card.
+    onDragStart: () => {
+      flushSync(() => {
+        setDragged(true);
+      });
+    },
+    onDragEnd: ({ dropOperation }) => {
+      setDragged(false);
+      if (dropOperation === 'cancel') props.onRemove();
+    },
+  });
+  return { dragProps: { ...dragProps, draggable: props.equipped !== undefined }, isDragged };
+};
+
 /**
  * A drop target for a mod, and, filled, a drag source of its mod and slot. A drag dropped nowhere
  * removes it. The drag has no button of its own, so Enter still picks, and Tab stops once.
  */
 export const useModSlot = (props: ModSlotProps) => {
-  const { equipped, onDrop, onRemove } = props;
+  const { onDrop } = props;
   const problemId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const { dropProps, isDropTarget } = useDrop({
@@ -117,14 +126,7 @@ export const useModSlot = (props: ModSlotProps) => {
       });
     },
   });
-  const { dragProps, isDragging } = useDrag({
-    hasDragButton: true,
-    isDisabled: equipped === undefined,
-    getItems: () => dragItemsOf(props),
-    onDragEnd: ({ dropOperation }) => {
-      if (dropOperation === 'cancel') onRemove();
-    },
-  });
+  const { dragProps, isDragged } = useSlotDrag(props);
   return {
     ref,
     problemId,
@@ -136,8 +138,9 @@ export const useModSlot = (props: ModSlotProps) => {
       className: styles.zone,
       onContextMenu: removeOnContextMenu(props),
       'data-drop-target': isDropTarget || undefined,
-      'data-dragging': isDragging || undefined,
+      'data-dragging': isDragged || undefined,
     },
+    isDragged,
     button: buttonOf(props, problemId),
     card: cardOf(props),
   };

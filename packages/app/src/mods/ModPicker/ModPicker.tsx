@@ -38,9 +38,10 @@ export type ModPickerProps = {
 
 type ItemProps = Pickable & {
   readonly onEquip: ModPickerProps['onEquip'];
+  readonly isDragged: boolean;
 };
 
-const Item = ({ mod, clash, onEquip }: ItemProps) => (
+const Item = ({ mod, clash, onEquip, isDragged }: ItemProps) => (
   <GridListItem
     id={mod.id}
     textValue={mod.name}
@@ -50,19 +51,20 @@ const Item = ({ mod, clash, onEquip }: ItemProps) => (
       onEquip(mod.id, maxRankOf(mod));
     }}
   >
-    <ModCard mod={mod} isCollapsible />
+    <ModCard mod={mod} isCollapsible isDragged={isDragged}>
+      {clash !== undefined && (
+        <>
+          <span className={badge} aria-hidden="true">
+            <Icon name="warning" />
+          </span>
+          <span className={styles.clash}>{clash}</span>
+        </>
+      )}
+    </ModCard>
     {/* Keyboard and screen reader users drag by this: Tab from its card reaches it. */}
     <Button slot="drag" className={styles.drag}>
       <Icon name="grip" />
     </Button>
-    {clash !== undefined && (
-      <>
-        <span className={badge} aria-hidden="true">
-          <Icon name="warning" />
-        </span>
-        <span className={styles.clash}>{clash}</span>
-      </>
-    )}
   </GridListItem>
 );
 
@@ -135,7 +137,12 @@ export const ModPicker = (props: ModPickerProps) => {
         renderEmptyState={() => <EmptyState title="Nothing fits">{picker.emptyText}</EmptyState>}
       >
         {picker.pickable.map((pickable) => (
-          <Item key={pickable.mod.id} {...pickable} onEquip={props.onEquip} />
+          <Item
+            key={pickable.mod.id}
+            {...pickable}
+            onEquip={props.onEquip}
+            isDragged={picker.dragged === pickable.mod.id}
+          />
         ))}
       </GridList>
     </div>
