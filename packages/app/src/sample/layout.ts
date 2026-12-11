@@ -1,4 +1,4 @@
-/** What a graph of the sample run can draw: bars stacked by part, lines, or a row each. */
+/** What a graph of the sample run can draw: bars stacked by part, or lines. */
 export const SERIES = {
   crits: { label: 'Direct by crit tier', kind: 'bars' },
   types: { label: 'Direct by damage type', kind: 'bars' },
@@ -9,8 +9,6 @@ export const SERIES = {
   armor: { label: 'Armor', kind: 'line' },
   gauge: { label: 'Incarnon gauge', kind: 'line' },
   combo: { label: 'Combo multiplier', kind: 'line' },
-  buffs: { label: 'Buffs', kind: 'rows' },
-  debuffs: { label: 'Enemy debuffs', kind: 'rows' },
 } as const;
 
 export type SeriesId = keyof typeof SERIES;
@@ -24,38 +22,33 @@ export type Graph = {
   readonly series: readonly SeriesId[];
 };
 
-/** The graphs a player can add, the first three the default; Custom starts empty. */
+/** The graphs a player turns on and off, the first two the default. */
 export const TEMPLATES: readonly Graph[] = [
-  { id: 'damage', title: 'Damage', series: ['crits', 'dot', 'health'] },
-  { id: 'buffs', title: 'Buffs', series: ['buffs'] },
-  { id: 'debuffs', title: 'Enemy debuffs', series: ['debuffs'] },
-  { id: 'types', title: 'Damage by type', series: ['types', 'dot'] },
-  { id: 'layers', title: 'Layers', series: ['overguard', 'shield', 'health'] },
-  { id: 'armor', title: 'Armor', series: ['armor'] },
+  { id: 'damage', title: 'Damage', series: ['crits', 'health'] },
+  { id: 'dot', title: 'DoT by status', series: ['dot'] },
+  { id: 'types', title: 'Damage by type', series: ['types'] },
+  { id: 'layers', title: 'Layers', series: ['overguard', 'shield', 'armor', 'health'] },
   { id: 'gauge', title: 'Incarnon gauge', series: ['gauge'] },
   { id: 'combo', title: 'Combo', series: ['combo'] },
-  { id: 'custom', title: 'Custom', series: [] },
 ];
 
-export const DEFAULT_GRAPHS = TEMPLATES.slice(0, 3);
+export const DEFAULT_GRAPHS = TEMPLATES.slice(0, 2);
+
+/** A graph the player puts together, its id `custom`, then `custom-2`. */
+export const CUSTOM: Graph = { id: 'custom', title: 'Custom', series: [] };
 
 /** Both split the same direct damage, so stacked together they would count it twice. */
 const EXCLUSIVE: Partial<Record<SeriesId, SeriesId>> = { crits: 'types', types: 'crits' };
 
-/** The series a graph can add: those the run has, not on it yet, nor split twice. */
-export const addableOf = (graph: Graph, has: readonly SeriesId[]) =>
-  has.filter((id) => {
-    const other = EXCLUSIVE[id];
-    return !graph.series.includes(id) && (other === undefined || !graph.series.includes(other));
-  });
+/** The series with one turned on, which turns off the one that splits the same damage, or off. */
+export const withSeries = (series: readonly SeriesId[], id: SeriesId, isOn: boolean) =>
+  isOn
+    ? [...series.filter((each) => each !== id && each !== EXCLUSIVE[id]), id]
+    : series.filter((each) => each !== id);
 
-/** The templates worth adding: not on screen yet, and drawing something the run has; Custom always. */
-export const templatesFor = (graphs: readonly Graph[], has: readonly SeriesId[]) =>
-  TEMPLATES.filter(
-    ({ id, series }) =>
-      series.length === 0 ||
-      (!graphs.some((graph) => graph.id === id) && series.some((each) => has.includes(each))),
-  );
+/** The templates that draw something the run has. */
+export const templatesFor = (has: readonly SeriesId[]) =>
+  TEMPLATES.filter(({ series }) => series.some((each) => has.includes(each)));
 
 /** A template's graph, its id one no graph has yet: `damage`, then `damage-2`. */
 export const withGraph = (graphs: readonly Graph[], template: Graph): readonly Graph[] => {
@@ -80,4 +73,10 @@ export const movedUp = (graphs: readonly Graph[], id: string): readonly Graph[] 
   const graph = graphs[at];
   if (above === undefined || graph === undefined) return graphs;
   return [...graphs.slice(0, at - 1), graph, above, ...graphs.slice(at + 1)];
+};
+
+/** The graphs with one swapped with the one below it. */
+export const movedDown = (graphs: readonly Graph[], id: string): readonly Graph[] => {
+  const below = graphs[graphs.findIndex((graph) => graph.id === id) + 1];
+  return below === undefined ? graphs : movedUp(graphs, below.id);
 };

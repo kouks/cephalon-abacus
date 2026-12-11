@@ -9,10 +9,19 @@ const CHECKS: Partial<Record<SeriesId, (fight: SimulationResult) => boolean>> = 
   armor: ({ trace }) => trace.some(({ armor }) => armor !== undefined),
   gauge: ({ trace }) => trace.some(({ incarnon }) => incarnon !== undefined),
   combo: ({ trace }) => trace.some(({ combo }) => combo !== undefined),
-  buffs: ({ timeline }) => timeline.switches.length > 0,
-  debuffs: ({ timeline }) => timeline.statuses.length > 0,
 };
 
 /** The series this run can draw. */
 export const availableOf = (fight: SimulationResult): readonly SeriesId[] =>
   SERIES_IDS.filter((id) => CHECKS[id]?.(fight) ?? true);
+
+/** Why a run has nothing of a series to draw. */
+const MISSING: Partial<Record<SeriesId, string>> = {
+  shield: 'The enemy has no shields',
+  overguard: 'The enemy has no Overguard',
+  armor: 'The enemy has no armor',
+  gauge: 'The weapon has no Incarnon form',
+  combo: 'The weapon has no combo',
+};
+
+export const missingOf = (id: SeriesId) => MISSING[id] ?? 'This run has none of it';

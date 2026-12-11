@@ -1,3 +1,27 @@
+/** What a bar's tooltip says: its stretch, what fired in it, each part's damage, and what it inflicted. */
+export type BarTip = {
+  /** "9.8 to 10 s". */
+  readonly title: string;
+  /** "Shot 13 · 9 pellets". */
+  readonly heading?: string;
+  readonly rows: readonly {
+    readonly key: string;
+    readonly label: string;
+    /** "5 pellets". */
+    readonly detail?: string;
+    readonly value: string;
+    readonly color?: string;
+  }[];
+  /** "Inflicts", "2 Bleed". */
+  readonly notes: readonly {
+    readonly key: string;
+    readonly label: string;
+    readonly value: string;
+  }[];
+  /** "Click the bar for its pellets". */
+  readonly hint?: string;
+};
+
 /** A bar: a stretch of the fight, and what it dealt in parts stacked from the bottom. */
 export type Bar = {
   readonly id: string;
@@ -5,8 +29,12 @@ export type Bar = {
   readonly until: number;
   /** What a screen reader hears: "Shot 4 at 1.33 s, 2,140 damage". */
   readonly label: string;
+  /** What its tooltip says, where it has one. */
+  readonly tip?: BarTip;
   readonly segments: readonly {
     readonly key: string;
+    /** What the part is, for its tooltip and legend: "Yellow". */
+    readonly label?: string;
     readonly value: number;
     /** A theme colour: `theme.color.crit.yellow`. */
     readonly color: string;

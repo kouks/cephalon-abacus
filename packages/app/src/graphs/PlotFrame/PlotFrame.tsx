@@ -10,7 +10,9 @@ export type PlotFrameProps = {
   /** The value column: what the line's scale ends at, a row's uptime. */
   readonly side?: ReactNode;
   readonly size?: styles.Size;
-  /** The fight's length in seconds: the right edge of the plot. */
+  /** Where the plot starts, in seconds, if not at the run's start: a window's. */
+  readonly start?: number;
+  /** The fight's length in seconds, or the window's end: the right edge of the plot. */
   readonly end: number;
   /** The events shown, a line or a band through the plot. */
   readonly marks?: readonly Mark[];

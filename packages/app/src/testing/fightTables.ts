@@ -4,13 +4,11 @@ import {
   countCell,
   damageCell,
   secondsCell,
-  shareCell,
   type TableColumn,
   type TableRow,
   textCell,
 } from '@/graphs/table';
 
-import { sourcesOf } from './fightSources';
 import { library } from './library';
 
 /**
@@ -87,23 +85,4 @@ export const hitRowsOf = (fight: SimulationResult): readonly TableRow[] => {
       },
     };
   });
-};
-
-export const SOURCE_COLUMNS: readonly TableColumn[] = [
-  { id: 'source', label: 'Source', isRowHeader: true },
-  { id: 'damage', label: 'Damage', isNumeric: true },
-  { id: 'share', label: 'Share', isNumeric: true },
-];
-
-export const sourceRowsOf = (fight: SimulationResult): readonly TableRow[] => {
-  const sources = sourcesOf(fight);
-  const total = sources.reduce((sum, { value }) => sum + value, 0);
-  return sources.map(({ id, label, value }) => ({
-    id,
-    cells: {
-      source: textCell(label),
-      damage: damageCell(value),
-      share: shareCell(total > 0 ? value / total : 0),
-    },
-  }));
 };

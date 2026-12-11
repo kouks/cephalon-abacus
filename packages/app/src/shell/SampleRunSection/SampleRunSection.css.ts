@@ -19,48 +19,23 @@ export const header = style({
   gap: `${theme.space[2]} ${theme.space[4]}`,
 });
 
-export const actions = style({
+export const actions = style({ marginInlineStart: 'auto' });
+
+/** The window's Select and its numbers, on one line. */
+export const window = style({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
-  gap: theme.space[2],
-  marginInlineStart: 'auto',
+  gap: `${theme.space[2]} ${theme.space[3]}`,
 });
 
-export const body = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
-
-export const note = style({
+export const figures = style({
   display: 'flex',
   flexWrap: 'wrap',
-  gap: `${theme.space[1]} ${theme.space[4]}`,
-  margin: 0,
-  color: theme.color.text.secondary,
-  fontSize: theme.size.sm,
+  gap: theme.space[3],
+  fontVariantNumeric: 'tabular-nums',
 });
 
-export const picked = style({ color: theme.color.text.primary });
+export const figure = style({ color: theme.color.text.primary, fontWeight: theme.weight.semibold });
 
-/** The events strip, in from the edges as far as a graph's plot is inside its panel. */
-export const inset = style({ paddingInline: `calc(${theme.space[5]} + 1px)` });
-
-export const templates = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[2] });
-
-export const legend = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[1],
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-});
-
-export const key = style({ display: 'flex', alignItems: 'center', gap: theme.space[1] });
-
-/** A line's sample beside its name: solid, or dashed as the line is. */
-export const swatch = style({
-  flex: 'none',
-  width: '1rem',
-  borderTop: '2px solid',
-});
-
-export const dashed = style([swatch, { borderTopStyle: 'dashed' }]);
+export const muted = style({ color: theme.color.text.muted, fontSize: theme.size.sm });

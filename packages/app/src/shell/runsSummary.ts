@@ -4,12 +4,10 @@ import type { DamageSource, SimulationResult, Spread, Summary } from '@abacus/en
 import { formatDamage, formatSeconds, formatShare } from '@/format/numbers';
 import { quantileWordsOf, type RunUnit, runValueWords } from '@/graphs/runs';
 import type { Share } from '@/graphs/series';
+import { tierOf } from '@/graphs/tiers';
 import { theme } from '@/theme/Theme.css';
 
 type Fight = Pick<SimulationResult, 'spread' | 'timeToKill' | 'lasted' | 'direct' | 'dot'>;
-
-const TIER_COLORS = ['white', 'yellow', 'orange', 'red', 'red1', 'red2', 'red3'] as const;
-const TIER_NAMES = ['White', 'Yellow', 'Orange', 'Red'];
 
 const STATUS_COLORS: ReadonlyMap<string, string> = new Map(Object.entries(theme.color.status));
 
@@ -101,14 +99,10 @@ export const sourceSharesOf = ({ sources }: Summary, library: Library): readonly
     isHatched: what.kind === 'ticks',
   }));
 
-/** White, Yellow, Orange, Red, then Red 2 and on, as the game's reds deepen. */
-const tierName = (tier: number) => TIER_NAMES[tier] ?? `Red ${String(tier - 2)}`;
-
 /** Each crit tier's share of the hits, in its own colour. */
 export const critSharesOf = ({ crits }: Summary): readonly Share[] =>
   crits.map(({ tier, share }) => ({
     id: String(tier),
-    label: tierName(tier),
+    ...tierOf(tier),
     value: share,
-    color: theme.color.crit[TIER_COLORS[Math.min(tier, TIER_COLORS.length - 1)] ?? 'white'],
   }));

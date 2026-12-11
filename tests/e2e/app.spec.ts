@@ -99,19 +99,27 @@ test('the sample run’s graphs are laid out by keyboard, and stay so after a re
   await page.goto('/');
   const sample = page.getByRole('region', { name: /^Run \d+$/ });
   await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
-  const add = sample.getByRole('group', { name: 'Add a graph' });
-  await add.getByRole('button', { name: 'Damage by type' }).focus();
+  const healthInDamage = sample
+    .getByRole('list', { name: 'Damage in the window' })
+    .getByText('Health', { exact: true });
+  await expect(healthInDamage).toBeVisible();
+  await sample.getByRole('button', { name: 'Damage by type', pressed: false }).focus();
   await page.keyboard.press('Enter');
   await expect(sample.getByRole('heading', { name: 'Damage by type' })).toBeVisible();
-  await sample.getByRole('row', { name: 'Health' }).focus();
-  await page.keyboard.press('Delete');
-  await expect(sample.getByRole('button', { name: /Remove.*Health/ })).toHaveCount(0);
+  await sample.getByRole('button', { name: 'Actions for Damage', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+  await page.getByRole('menuitem', { name: /^Health/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(healthInDamage).toHaveCount(0);
   await sample.getByRole('slider', { name: /^Start/ }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(sample.getByText(/^0\.1 to [\d.]+ s: [\d,]+ damage, [\d,]+ DPS$/)).toBeVisible();
+  await expect(sample.getByRole('button', { name: /^0\.1 to [\d.]+ s/ })).toBeVisible();
+  await expect(sample.getByRole('button', { name: 'Whole run', exact: true })).toBeVisible();
   await page.reload();
   await expect(sample.getByRole('heading', { name: 'Damage by type' })).toBeVisible(RUNS_DONE);
-  await expect(sample.getByRole('button', { name: /Remove.*Health/ })).toHaveCount(0);
+  await expect(healthInDamage).toHaveCount(0);
 });
 
 test('the debug page is at /debug, and axe finds nothing on it', async ({ page }) => {

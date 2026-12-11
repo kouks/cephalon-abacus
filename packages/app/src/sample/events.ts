@@ -15,9 +15,10 @@ const formsOf = ({ timeline, lasted }: SimulationResult): readonly FightEvent[] 
   return from === undefined ? forms : [...forms, { kind: 'incarnon', t: from, until: lasted }];
 };
 
-/** What the events strip marks: reloads, kills elsewhere, breaks and the death, and the Incarnon form. */
+/** What the events lane marks: reloads, kills elsewhere, breaks, the death or the run's end alive, and the Incarnon form. */
 export const eventsOf = (fight: SimulationResult): readonly FightEvent[] =>
   [
+    ...(fight.timeToKill === undefined ? [{ kind: 'end' as const, t: fight.lasted }] : []),
     ...fight.timeline.events.flatMap((event): readonly FightEvent[] => {
       if (event.kind === 'reload') return [{ kind: 'reload', t: event.t, until: event.until }];
       return event.kind === 'swap' ? [] : [{ kind: event.kind, t: event.t }];

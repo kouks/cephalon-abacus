@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent } from 'storybook/test';
 
+import { Button } from '../Button/Button';
+
 import { Tabs } from './Tabs';
 
 const meta = {
@@ -27,5 +29,21 @@ export const FocusVisible: Story = {
     // The tabs mount a second time once the collection is built: wait for them.
     await canvas.findAllByRole('tab');
     await userEvent.tab();
+  },
+};
+
+/** A run's views, each with how many it shows, and what they share at the row's end. */
+export const CountsAndActions: Story = {
+  args: {
+    label: 'Views of the run',
+    tabs: [
+      { id: 'graphs', label: 'Graphs', count: 2, content: 'The graphs.' },
+      { id: 'timeline', label: 'Timeline', count: 6, content: 'The timeline.' },
+    ],
+    actions: (
+      <Button icon="reset" variant="secondary">
+        Whole run
+      </Button>
+    ),
   },
 };

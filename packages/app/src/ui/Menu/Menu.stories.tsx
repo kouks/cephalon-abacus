@@ -44,3 +44,28 @@ export const IconTrigger: Story = {
     ],
   },
 };
+
+/** A graph's actions, its series in a submenu, each badged by whether it is shown. */
+export const Submenu: Story = {
+  args: {
+    trigger: { icon: 'more', label: 'Actions for Damage', variant: 'ghost' },
+    items: [
+      { id: 'rename', label: 'Rename graph' },
+      {
+        id: 'series',
+        label: 'Series',
+        items: [
+          { id: 'crits', label: 'Direct by crit tier', badge: 'Shown' },
+          { id: 'types', label: 'Direct by damage type', badge: 'Hidden' },
+          { id: 'health', label: 'Health', badge: 'Shown' },
+        ],
+      },
+      { id: 'down', label: 'Move down' },
+      { id: 'remove', label: 'Remove graph' },
+    ],
+  },
+  play: async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}{ArrowDown}{ArrowRight}');
+  },
+};

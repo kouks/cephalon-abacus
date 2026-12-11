@@ -1,4 +1,5 @@
-import { ToggleButton } from '@/ui/ToggleButton/ToggleButton';
+import { subhead } from '@/ui/Band.css';
+import { Menu } from '@/ui/Menu/Menu';
 
 import type { EventKind, FightEvent } from '../events';
 import { PlotFrame } from '../PlotFrame/PlotFrame';
@@ -7,38 +8,45 @@ import { useEventStrip } from './EventStrip.hooks';
 
 export type EventStripProps = {
   readonly events: readonly FightEvent[];
-  /** The fight's length in seconds. */
+  /** Where the lane starts, if not at the run's start: a window's. */
+  readonly start?: number;
+  /** The fight's length in seconds, or the window's end. */
   readonly end: number;
-  /** The kinds shown, here and as lines through every graph. */
+  /** The kinds shown, here and as lines and bands through every graph. */
   readonly shown: readonly EventKind[];
   readonly onToggle: (kind: EventKind, isShown: boolean) => void;
 };
 
-/** A toggle for each kind of event, and a strip of their markers above the graphs. */
+/**
+ * The run's events in a lane over the graphs: a stretch (a reload, the Incarnon form) a band with
+ * its name and length, a moment its glyph. Its menu shows or hides each kind that happened.
+ */
 export const EventStrip = (props: EventStripProps) => {
-  const { toggles, markers } = useEventStrip(props);
+  const { summary, menu, markers } = useEventStrip(props);
   return (
-    <div className={styles.strip}>
-      <div className={styles.toggles} role="group" aria-label="Events shown">
-        {toggles.map(({ kind, glyph, name, isSelected, onChange }) => (
-          <ToggleButton key={kind} isSelected={isSelected} onChange={onChange}>
-            <span aria-hidden="true">{glyph}</span> {name}
-          </ToggleButton>
-        ))}
-      </div>
-      <PlotFrame label="Events" size="strip" end={props.end}>
-        {markers.map(({ id, glyph, title, isBand, style }) => (
-          <span
-            key={id}
-            className={isBand ? styles.band : styles.marker}
-            style={style}
-            title={title}
-            aria-hidden="true"
-          >
-            {glyph}
-          </span>
-        ))}
-      </PlotFrame>
-    </div>
+    <PlotFrame
+      label={
+        <div className={styles.head}>
+          <span className={subhead}>Events</span>
+          <span className={styles.summary}>{summary}</span>
+          <Menu {...menu} />
+        </div>
+      }
+      size="strip"
+      start={props.start ?? 0}
+      end={props.end}
+    >
+      {markers.map(({ id, glyph, title, text, isBand, style }) => (
+        <span
+          key={id}
+          className={isBand ? styles.band : styles.marker}
+          style={style}
+          title={title}
+          aria-hidden="true"
+        >
+          {isBand ? text : glyph}
+        </span>
+      ))}
+    </PlotFrame>
   );
 };

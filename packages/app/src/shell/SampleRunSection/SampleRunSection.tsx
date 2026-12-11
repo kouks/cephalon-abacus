@@ -1,21 +1,16 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { BarSeries } from '@/graphs/BarSeries/BarSeries';
-import { EventStrip } from '@/graphs/EventStrip/EventStrip';
-import { GraphPanel } from '@/graphs/GraphPanel/GraphPanel';
-import { GraphTable } from '@/graphs/GraphTable/GraphTable';
-import { LineSeries } from '@/graphs/LineSeries/LineSeries';
-import { PlotFrame } from '@/graphs/PlotFrame/PlotFrame';
-import { RangeSelection } from '@/graphs/RangeSelection/RangeSelection';
-import { TimeAxis } from '@/graphs/TimeAxis/TimeAxis';
-import { UptimeRow } from '@/graphs/UptimeRow/UptimeRow';
 import { Button } from '@/ui/Button/Button';
+import { heading, summary as summaryClass } from '@/ui/Fold.css';
 import { Loading } from '@/ui/Loading/Loading';
 import { defined } from '@/ui/props';
-import { heading, summary as summaryClass } from '@/ui/Fold.css';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
+import { Select } from '@/ui/Select/Select';
+import { Tabs } from '@/ui/Tabs/Tabs';
 
+import { GraphsView } from '../GraphsView/GraphsView';
+import { TimelineView } from '../TimelineView/TimelineView';
 import * as styles from './SampleRunSection.css';
 import { useSampleRunSection } from './SampleRunSection.hooks';
 
@@ -35,85 +30,52 @@ export type SampleRunSectionProps = {
   readonly storage?: Pick<Storage, 'getItem' | 'setItem'>;
 };
 
-type Body = NonNullable<ReturnType<typeof useSampleRunSection>['body']>;
-type View = Body['graphs'][number];
+type Section = ReturnType<typeof useSampleRunSection>;
+type Body = NonNullable<Section['body']>;
 
-type PlotView = NonNullable<View['plot']>;
-
-/** The bars' scale, top to 0, with each line named between. */
-const Scale = ({ plot }: { readonly plot: PlotView }) => (
-  <>
-    <span>{plot.top}</span>
-    <ul className={styles.legend} aria-label="Lines">
-      {plot.legend.map(({ id, label, color, isDashed }) => (
-        <li key={id} className={styles.key}>
-          <span
-            className={isDashed ? styles.dashed : styles.swatch}
-            style={{ borderColor: color }}
-            aria-hidden
-          />
-          {label}
-        </li>
+/** The window the views share: a Select, its length, damage and DPS, and the way back to the whole run. */
+const WindowBar = ({ options, value, onChange, words, reset }: Body['window']) => (
+  <div className={styles.window}>
+    <span className={styles.muted} aria-hidden>
+      Window
+    </span>
+    <Select label="Window" isLabelHidden options={options} value={value} onChange={onChange} />
+    <span className={styles.figures} aria-live="polite">
+      {words.map(({ value: figure, unit }) => (
+        <span key={unit}>
+          <strong className={styles.figure}>{figure}</strong>{' '}
+          <span className={styles.muted}>{unit}</span>
+        </span>
       ))}
-    </ul>
-    <span>0</span>
-  </>
-);
-
-/** The bars and lines of a graph on one plot, its scale beside it, a drag across picking a range. */
-const Plot = ({ plot, end, marks }: Pick<View, 'end' | 'marks'> & { readonly plot: PlotView }) => (
-  <PlotFrame
-    end={end}
-    marks={marks}
-    label={<Scale plot={plot} />}
-    side={
-      <>
-        <span>{plot.side}</span>
-        <span>{plot.side === '' ? '' : '0'}</span>
-      </>
-    }
-  >
-    <RangeSelection {...plot.range}>
-      {plot.bars !== undefined && <BarSeries {...plot.bars} />}
-      {plot.lines.map(({ id, ...line }) => (
-        <LineSeries key={id} {...line} />
-      ))}
-    </RangeSelection>
-  </PlotFrame>
-);
-
-/** A graph: its plot, its rows, the time under them, and its numbers as a table. */
-const Graph = ({ view }: { readonly view: View }) => (
-  <GraphPanel {...view.panel}>
-    {view.plot !== undefined && <Plot plot={view.plot} end={view.end} marks={view.marks} />}
-    {view.rows.map(({ key, ...row }) => (
-      <UptimeRow key={key} {...row} end={view.end} marks={view.marks} />
-    ))}
-    {view.isEmpty && <p className={styles.note}>Nothing to draw in this run: add a series.</p>}
-    {!view.isEmpty && <TimeAxis end={view.end} />}
-    {view.plot !== undefined && <GraphTable {...view.plot.table} />}
-  </GraphPanel>
+    </span>
+    {reset !== undefined && (
+      <Button icon="reset" variant="secondary" {...reset}>
+        Whole run
+      </Button>
+    )}
+  </div>
 );
 
 type HeaderProps = Pick<SampleRunSectionProps, 'title' | 'picker'> & {
-  readonly section: Omit<ReturnType<typeof useSampleRunSection>, 'body'>;
+  readonly section: Omit<Section, 'body'>;
 };
 
-/** "Run 57", what it was, Clear range once a range is picked, and the cards that pick the run. */
+/** "Run 57", what it was, and the cards that pick the run. */
 const Header = ({ title, picker, section }: HeaderProps) => (
   <header className={styles.header}>
     <h2 id={section.headingId} className={heading}>
       {title}
     </h2>
     {section.summary !== undefined && <span className={summaryClass}>{section.summary}</span>}
-    <div className={styles.actions}>
-      {section.clear !== undefined && <Button {...section.clear}>Clear range</Button>}
-      {picker !== undefined && <SegmentedControl {...picker} />}
-    </div>
+    {picker !== undefined && (
+      <div className={styles.actions}>
+        <SegmentedControl {...picker} />
+      </div>
+    )}
   </header>
 );
 
-/** One run of the fight, in full, as graphs on one time axis that the player lays out. */
+/** One run of the fight, in full, in views that share a window: graphs and a timeline. */
 export const SampleRunSection = (props: SampleRunSectionProps) => {
   const { body, ...section } = useSampleRunSection(props);
   return (
@@ -122,25 +84,25 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
       {body === undefined ? (
         <Loading label="Running the sample run" lines={3} />
       ) : (
-        <div className={styles.body} aria-busy={props.isStale}>
-          <p className={styles.note} aria-live="polite">
-            {body.note}
-            {body.picked !== undefined && <span className={styles.picked}>{body.picked}</span>}
-          </p>
-          <div className={styles.inset}>
-            <EventStrip {...body.strip} />
-          </div>
-          {body.graphs.length === 0 && <p className={styles.note}>No graphs: add one.</p>}
-          {body.graphs.map((view) => (
-            <Graph key={view.key} view={view} />
-          ))}
-          <div className={styles.templates} role="group" aria-label="Add a graph">
-            {body.templates.map(({ key, label, onPress }) => (
-              <Button key={key} icon="plus" variant="secondary" onPress={onPress}>
-                {label}
-              </Button>
-            ))}
-          </div>
+        <div aria-busy={props.isStale}>
+          <Tabs
+            label="Views of the run"
+            actions={<WindowBar {...body.window} />}
+            tabs={[
+              {
+                id: 'graphs',
+                label: 'Graphs',
+                count: body.graphs.count,
+                content: <GraphsView {...body.graphs.view} />,
+              },
+              {
+                id: 'timeline',
+                label: 'Timeline',
+                count: body.timeline.rows.length,
+                content: <TimelineView {...body.timeline} />,
+              },
+            ]}
+          />
         </div>
       )}
     </section>

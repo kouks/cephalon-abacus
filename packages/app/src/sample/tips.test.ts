@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+
+import { must } from '@abacus/data/assert';
+
+import { felarx } from '@/testing/fight';
+import { library } from '@/testing/library';
+import { felarxExpected } from '@/testing/runs';
+
+import { barsOf } from './bars';
+import { shotsOf } from './tips';
+
+const { fight } = felarx;
+
+const firstTip = (result = fight) => {
+  const bars = barsOf(result, { series: ['crits', 'dot'], library });
+  const bar = bars.find(({ tip }) => tip?.heading !== undefined);
+  return { bar, tip: bar?.tip };
+};
+
+describe('what a bar’s tooltip says', () => {
+  it('numbers the shots, each the weapon’s own hits at one moment', () => {
+    const shots = shotsOf(fight.trace);
+    const hits = shots.flatMap((shot) => shot.hits);
+    expect(shots[0]?.number).toBe(1);
+    expect(hits.every(({ extraOf }) => extraOf === undefined)).toBe(true);
+    expect(hits).toHaveLength(fight.trace.filter(({ extraOf }) => extraOf === undefined).length);
+  });
+
+  it('names the shot, its pellets of each crit tier, and what they inflicted', () => {
+    const { bar, tip } = firstTip();
+    const isInBar = ({ t }: { t: number }) => bar !== undefined && t >= bar.t && t < bar.until;
+    const shot = must(shotsOf(fight.trace).find(isInBar), 'No shot in the bar');
+    expect(tip?.heading).toBe(`Shot ${String(shot.number)} · ${String(shot.hits.length)} pellets`);
+    const tiers = tip?.rows.filter(({ key }) => key.startsWith('tier-')) ?? [];
+    expect(tiers.length).toBeGreaterThan(0);
+    for (const { key, detail } of tiers) {
+      const count = shot.hits.filter(({ critTier }) => `tier-${String(critTier)}` === key).length;
+      expect(detail).toBe(`${String(count)} pellet${count === 1 ? '' : 's'}`);
+    }
+  });
+
+  it('says what a bar’s shots inflicted, every proc of them', () => {
+    const bars = barsOf(fight, { series: ['crits'], library });
+    const bar = must(
+      bars.find(({ tip }) => tip?.notes.length === 1),
+      'No bar inflicts',
+    );
+    const isInBar = ({ t }: { t: number }) => t >= bar.t && t < bar.until;
+    const hits = shotsOf(fight.trace)
+      .filter(isInBar)
+      .flatMap((shot) => shot.hits);
+    const procs = hits.flatMap(({ procs: each }) => each);
+    const [note] = bar.tip?.notes ?? [];
+    const counts = (note?.value ?? '').split(', ').map((each) => Number(each.split(' ')[0]));
+    expect(note?.label).toBe('Inflicts');
+    expect(counts.reduce((sum, count) => sum + count, 0)).toBe(
+      procs.reduce((sum, { count }) => sum + count, 0),
+    );
+  });
+
+  it('counts no pellets by tier in expected value, where each hit is a mix of them', () => {
+    const tiers = firstTip(felarxExpected).tip?.rows.filter(({ key }) => key.startsWith('tier-'));
+    expect(tiers?.length).toBeGreaterThan(0);
+    expect(tiers?.every(({ detail }) => detail === undefined)).toBe(true);
+  });
+});
