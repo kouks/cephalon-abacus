@@ -10,7 +10,7 @@ import { SampleRunSection } from './SampleRunSection';
 const meta = {
   title: 'Shell/SampleRunSection',
   component: SampleRunSection,
-  args: { library, title: 'Run 1', pick: 'Median' },
+  args: { library, weapon: 'Felarx', title: 'Run 1', pick: 'Median' },
   // A storage of its own each time, so a layout changed in one story stays out of the next.
   render: (args) => <SampleRunSection {...args} storage={memoryStorage()} />,
 } satisfies Meta<typeof SampleRunSection>;

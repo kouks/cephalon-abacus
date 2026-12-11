@@ -7,7 +7,7 @@ import { must } from '@abacus/data/assert';
 import { barsOf } from '@/sample/bars';
 import { eventsOf } from '@/sample/events';
 import { linesOf, tracedOf } from '@/sample/lines';
-import { rowsOf } from '@/sample/rows';
+import { buffLanesOf } from '@/sample/lanes';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { theme } from '@/theme/Theme.css';
@@ -105,8 +105,8 @@ const SampleRun = () => {
       <DamageGraph marks={marks} />
       <LineGraph marks={marks} name="Incarnon gauge" points={gauge} />
       <LineGraph marks={marks} name="Armor" points={armor} />
-      {rowsOf(fight, ['buffs'], library).map(({ label, spans }) => (
-        <UptimeRow key={label} label={label} spans={spans} end={end} marks={marks} />
+      {buffLanesOf(fight).map(({ key, label, spans, notches }) => (
+        <UptimeRow key={key} {...{ label, spans, notches, end, marks }} />
       ))}
       <TimeAxis end={end} />
       <GraphTable

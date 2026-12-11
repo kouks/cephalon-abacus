@@ -1,0 +1,74 @@
+import type { Step } from '@abacus/engine';
+
+import { formatDamage, formatSeconds, formatStat } from '@/format/numbers';
+
+import type { debuffLanesOf } from './debuffLanes';
+import type { buffLanesOf, weaponLaneOf } from './lanes';
+import { type Line, valueAt } from './lines';
+
+const EPSILON = 1e-9;
+
+/** The lanes shown, each group's absent where it is off. */
+export type Lanes = {
+  readonly weapon?: ReturnType<typeof weaponLaneOf>;
+  readonly buffs?: ReturnType<typeof buffLanesOf>;
+  readonly debuffs?: ReturnType<typeof debuffLanesOf>;
+  readonly layers?: readonly Line[];
+};
+
+const isIn = (t: number, { t: from, until }: { t: number; until: number }) =>
+  t >= from - EPSILON && t < until - EPSILON;
+
+/** Stacks at a moment: none before the first. */
+const stacksAt = (steps: readonly Step[], t: number) =>
+  steps.findLast((step) => step.t <= t + EPSILON)?.value ?? 0;
+
+const stacksWords = (value: number) => `${formatStat(value)} ${value === 1 ? 'stack' : 'stacks'}`;
+
+/** "reloading, 3.35 s left", or "magazine 3, 4 shots fired", in its Incarnon form where it is. */
+const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
+  const reload = weapon.reloads.find((each) => isIn(t, each));
+  if (reload !== undefined) return `reloading, ${formatSeconds(reload.until - t)} left`;
+  const index = weapon.magazines.findIndex(({ t: from, until }) =>
+    isIn(t, { t: from, until: until + EPSILON * 2 }),
+  );
+  const fired = weapon.magazines[index]?.shots.filter((shot) => shot <= t + EPSILON).length ?? 0;
+  const form = weapon.forms.some((each) => isIn(t, each)) ? ', Incarnon form' : '';
+  return `magazine ${String(index + 1)}, ${formatStat(fired)} ${fired === 1 ? 'shot' : 'shots'} fired${form}`;
+};
+
+/** Every lane at a moment: what the weapon was doing, each buff's and status's stacks, each layer's left. */
+export const readingAt = ({ weapon, buffs = [], debuffs = [], layers = [] }: Lanes, t: number) => ({
+  title: `At ${formatSeconds(t)}`,
+  sections: [
+    {
+      id: 'weapon',
+      rows: weapon ? [{ key: 'weapon', label: weapon.label, value: weaponAt(weapon, t) }] : [],
+    },
+    {
+      id: 'buffs',
+      rows: buffs.map(({ key, label, most, steps }) => {
+        const value = stacksAt(steps, t);
+        return { key, label, value: most === 1 ? (value > 0 ? 'on' : 'off') : stacksWords(value) };
+      }),
+    },
+    {
+      id: 'debuffs',
+      rows: debuffs.map(({ key, label, color, steps }) => ({
+        key,
+        label,
+        color,
+        value: stacksWords(stacksAt(steps, t)),
+      })),
+    },
+    {
+      id: 'layers',
+      rows: layers.map(({ id, label, color, points }) => ({
+        key: id,
+        label,
+        color,
+        value: formatDamage(valueAt(points, t)),
+      })),
+    },
+  ].filter(({ rows }) => rows.length > 0),
+});

@@ -13,6 +13,7 @@ const renderRun = (storage = memoryStorage()) => {
   const view = render(
     <SampleRunSection
       library={library}
+      weapon="Felarx"
       title="Run 1"
       pick="Median"
       fight={felarx.fight}
@@ -103,7 +104,9 @@ it('picks a window by the overview’s edges or the Select, and goes back to the
 });
 
 it('waits for its run', () => {
-  render(<SampleRunSection library={library} title="Run 1" storage={memoryStorage()} />);
+  render(
+    <SampleRunSection library={library} weapon="Felarx" title="Run 1" storage={memoryStorage()} />,
+  );
   expect(screen.getByRole('heading', { name: 'Run 1' })).toBeTruthy();
   expect(screen.getByText('Running the sample run')).toBeTruthy();
 });

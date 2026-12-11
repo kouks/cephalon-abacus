@@ -6,7 +6,7 @@ import { library } from '@/testing/library';
 import { barsOf, binOf, binsOf, totalsOf } from './bars';
 import { eventsOf } from './events';
 import { linesOf } from './lines';
-import { rowsOf } from './rows';
+import { buffLanesOf } from './lanes';
 import { tableOf } from './table';
 
 const { fight } = felarx;
@@ -55,8 +55,8 @@ describe('what the sample run’s graphs draw', () => {
     expect(gauge?.most).toBeGreaterThan(0);
   });
 
-  it('has a row for each Galvanized mod’s stacks, as a share of its most', () => {
-    const rows = rowsOf(fight, ['buffs'], library);
+  it('has a lane for each Galvanized mod’s stacks, as a share of its most', () => {
+    const rows = buffLanesOf(fight);
     expect(rows.map(({ label }) => label)).toEqual(
       expect.arrayContaining(['Galvanized Hell', 'Galvanized Savvy']),
     );

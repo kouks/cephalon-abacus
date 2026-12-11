@@ -2,15 +2,14 @@ import { useId, useState } from 'react';
 
 import type { SimulationResult } from '@abacus/engine';
 
-import { EVENT_KINDS, type EventKind, marksOf } from '@/graphs/events';
+import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { availableOf } from '@/sample/available';
 import { shownOf } from '@/sample/controls';
-import { eventsOf } from '@/sample/events';
 import type { Graph } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
-import { rowsOf } from '@/sample/rows';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
+import { DEFAULT_GROUPS, type Group, lanesOf, rowsShown } from '@/sample/timelineLanes';
 import { windowOf, windowsOf, windowWordsOf } from '@/sample/windows';
 import { runSummaryOf } from '@/sample/words';
 
@@ -59,11 +58,48 @@ const windowBarOf = (fight: SimulationResult, { window, onWindow }: Picks) => {
   };
 };
 
-/** The run's views, the window they share, the graphs as laid out, and the events shown. */
-export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRunSectionProps) => {
+/** A list of what is on, and a toggle that turns one on or off. */
+const useToggled = <T extends string>(initial: readonly T[]) => {
+  const [on, setOn] = useState(initial);
+  return {
+    on,
+    toggle: (each: T, isOn: boolean) =>
+      setOn(isOn ? [...on, each] : on.filter((other) => other !== each)),
+  };
+};
+
+type Toggled<T extends string> = ReturnType<typeof useToggled<T>>;
+
+type TimelineContext = SampleRunSectionProps &
+  Picks & { readonly kinds: Toggled<EventKind>; readonly groups: Toggled<Group> };
+
+/** The timeline's lanes in the window, and how many rows its groups on show. */
+const timelineOf = (fight: SimulationResult, context: TimelineContext) => {
+  const { library, weapon, window, kinds, groups } = context;
+  const lanes = lanesOf(fight, library, { weapon, window });
+  return {
+    count: rowsShown(lanes, groups.on),
+    view: {
+      fight,
+      library,
+      lanes,
+      ...(window && { window }),
+      onWindow: context.onWindow,
+      shown: kinds.on,
+      onToggleKind: kinds.toggle,
+      groups: groups.on,
+      onToggleGroup: groups.toggle,
+    },
+  };
+};
+
+/** The run's views, the window they share, the graphs as laid out, the timeline's groups, and the events shown. */
+export const useSampleRunSection = (props: SampleRunSectionProps) => {
+  const { fight, library, pick, storage } = props;
   const layout = useGraphs(storage);
   const picks = usePicks(fight);
-  const [kinds, setKinds] = useState<readonly EventKind[]>(ALL_KINDS);
+  const kinds = useToggled<EventKind>(ALL_KINDS);
+  const groups = useToggled<Group>(DEFAULT_GROUPS);
   const headingId = useId();
   if (fight === undefined) return { headingId, summary: undefined, body: undefined };
   const window = picks.window && { window: picks.window };
@@ -81,19 +117,13 @@ export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRun
           onWindow: picks.onWindow,
           graphs: layout.graphs,
           onGraphs: layout.change,
-          shown: kinds,
-          onToggleKind: (kind: EventKind, isShown: boolean) =>
-            setKinds(isShown ? [...kinds, kind] : kinds.filter((each) => each !== kind)),
+          shown: kinds.on,
+          onToggleKind: kinds.toggle,
           ...(picks.picked !== undefined && { picked: picks.picked }),
           onPick: picks.onPick,
         },
       },
-      timeline: {
-        rows: rowsOf(fight, ['buffs', 'debuffs'], library),
-        lasted: fight.lasted,
-        ...window,
-        marks: marksOf(eventsOf(fight), kinds),
-      },
+      timeline: timelineOf(fight, { ...props, ...picks, kinds, groups }),
     },
   };
 };

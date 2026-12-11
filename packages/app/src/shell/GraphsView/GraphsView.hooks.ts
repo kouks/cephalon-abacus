@@ -2,9 +2,8 @@ import { useId, useState } from 'react';
 
 import { formatStat } from '@/format/numbers';
 import { marksOf } from '@/graphs/events';
-import type { Range } from '@/graphs/time';
 import { availableOf } from '@/sample/available';
-import { barsOf, binOf } from '@/sample/bars';
+import { binOf } from '@/sample/bars';
 import { type Draft, dialogOf, graphRowOf, shownOf, togglesOf } from '@/sample/controls';
 import { eventsOf } from '@/sample/events';
 import { graphViewOf, shownIn } from '@/sample/graphView';
@@ -13,27 +12,6 @@ import type { Split } from '@/sample/dealtLines';
 import { picksOf } from '@/sample/picks';
 
 import type { GraphsViewProps } from './GraphsView';
-
-/** The whole run in small, a drag across it picking the window, which it shows as a band. */
-const overviewOf = (props: GraphsViewProps, marks: ReturnType<typeof marksOf>) => {
-  const { fight, library, window, onWindow } = props;
-  const end = fight.lasted;
-  const range: Range | undefined = window;
-  return {
-    end,
-    marks: [
-      ...marks,
-      ...(range ? [{ id: 'window', t: range.from, until: range.until, isRange: true }] : []),
-    ],
-    range: { label: 'Window', end, onChange: onWindow, ...(range && { range }) },
-    bars: {
-      label: 'The whole run',
-      bars: barsOf(fight, { series: ['crits', 'dot'], library }),
-      end,
-    },
-    reset: range && { onPress: () => onWindow(undefined) },
-  };
-};
 
 const SPLIT_OPTIONS = [
   { id: 'source', label: 'By source' },
@@ -71,7 +49,7 @@ export const useGraphsView = (props: GraphsViewProps) => {
   const pickFor = picksOf({ fight, library, window, picked, onPick });
   const dealt = useDealt(props);
   return {
-    overview: overviewOf(props, marks),
+    overview: { fight, library, onWindow: props.onWindow, marks, ...(window && { window }) },
     toggles: togglesOf(layout),
     onCustom: () => setDraft({ title: 'Custom', series: [] }),
     lane: { events, start, end, shown: props.shown, onToggle: props.onToggleKind },

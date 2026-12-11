@@ -16,6 +16,8 @@ import { useSampleRunSection } from './SampleRunSection.hooks';
 
 export type SampleRunSectionProps = {
   readonly library: Library;
+  /** The weapon's name, its timeline lane's: "Felarx". */
+  readonly weapon: string;
   /** "Run 38", or Expected fight. */
   readonly title: string;
   /** Which of the runs it is: "Median of 200 runs". */
@@ -98,8 +100,8 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
               {
                 id: 'timeline',
                 label: 'Timeline',
-                count: body.timeline.rows.length,
-                content: <TimelineView {...body.timeline} />,
+                count: body.timeline.count,
+                content: <TimelineView {...body.timeline.view} />,
               },
             ]}
           />
