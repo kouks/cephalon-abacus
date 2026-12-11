@@ -6,7 +6,7 @@ import type { ShareBarProps } from './ShareBar';
 import * as styles from './ShareBar.css';
 
 /** Each part's share of the whole, its segment as wide, and its swatch in the legend. */
-export const useShareBar = ({ label, column, shares }: ShareBarProps) => {
+export const useShareBar = ({ label, column, valueColumn, shares }: ShareBarProps) => {
   const total = shares.reduce((sum, { value }) => sum + value, 0);
   const parts = shares
     .filter(({ value }) => value > 0)
@@ -32,10 +32,13 @@ export const useShareBar = ({ label, column, shares }: ShareBarProps) => {
       className: isHatched ? styles.hatchedSwatch : styles.swatch,
       style: color,
     })),
-    table: {
-      caption: label,
-      columns: [column, 'Damage', 'Share'],
-      rows: parts.map(({ label: name, damage, share }) => [name, damage, share]),
-    },
+    table:
+      valueColumn === undefined
+        ? undefined
+        : {
+            caption: label,
+            columns: [column, valueColumn, 'Share'],
+            rows: parts.map(({ label: name, damage, share }) => [name, damage, share]),
+          },
   };
 };

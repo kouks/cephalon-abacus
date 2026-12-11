@@ -49,7 +49,7 @@ type TargetProps = Pick<RunSectionProps, 'library' | 'scenario' | 'onTargetChang
 
 /** The target in words and Change target, which opens the dialog, new each time. */
 const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSection> }) => (
-  <div className={styles.target}>
+  <div ref={props.run.targetRef} className={styles.target}>
     <TargetSummary
       scenario={props.scenario}
       library={props.library}
@@ -73,7 +73,7 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
 export const RunSection = ({ reply, ...props }: RunSectionProps) => {
   const run = useRunSection(reply);
   return (
-    <section aria-label="Target and run" className={styles.section}>
+    <section aria-label="Target and run" className={styles.section} style={run.style}>
       <Target {...props} run={run} />
       <div className={styles.run}>
         <RunControls

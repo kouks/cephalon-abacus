@@ -6,12 +6,17 @@ import { useShareBar } from './ShareBar.hooks';
 export type ShareBarProps = {
   /** What is shared: "Damage by source". */
   readonly label: string;
-  /** What each part is, the table's first column: "Source". */
+  /** What each part is, a table's first column: "Source". */
   readonly column: string;
+  /**
+   * What each part's value is, its column in a table of them: "Damage". Absent: no table, as the
+   * legend has every share.
+   */
+  readonly valueColumn?: string;
   readonly shares: readonly Share[];
 };
 
-/** Parts of a whole in one bar, a legend that names each with its share, and a table of them. */
+/** Parts of a whole in one bar, a legend that names each with its share, and a table of their values. */
 export const ShareBar = (props: ShareBarProps) => {
   const { segments, legend, table } = useShareBar(props);
   return (
@@ -30,7 +35,7 @@ export const ShareBar = (props: ShareBarProps) => {
           </li>
         ))}
       </ul>
-      <GraphTable {...table} />
+      {table !== undefined && <GraphTable {...table} />}
     </div>
   );
 };

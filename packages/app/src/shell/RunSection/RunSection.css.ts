@@ -1,14 +1,29 @@
-import { style } from '@vanilla-extract/css';
+import { createVar, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The target as the title line, the run's toolbar under it, then the results. */
+/** How tall the target's line is, with its rule, as the section measures it. */
+export const targetHeight = createVar();
+
+/**
+ * The target as the title line, the run's toolbar under it, then the results. Past the target's
+ * line, the toolbar and the results stick to the top of the page, as what is below reads them
+ * (ABA-191); not on a narrow screen, where the results wrap tall.
+ */
 export const section = style({
   display: 'flex',
   flexWrap: 'wrap',
   border: `1px solid ${theme.color.line.default}`,
   borderRadius: theme.radius.lg,
   background: theme.color.surface.panel,
+  '@media': {
+    'screen and (min-width: 60rem)': {
+      position: 'sticky',
+      top: `calc(-1px - ${targetHeight})`,
+      // Over the mod cards, which rise over their neighbours, and under dialogs.
+      zIndex: 10,
+    },
+  },
 });
 
 const part = style({

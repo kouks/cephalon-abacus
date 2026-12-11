@@ -87,6 +87,7 @@ test('axe finds nothing on the build screen', async ({ page }) => {
     '200',
     RUNS_DONE,
   );
+  await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
 });
 

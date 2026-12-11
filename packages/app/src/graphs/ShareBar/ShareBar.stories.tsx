@@ -8,7 +8,12 @@ import { ShareBar } from './ShareBar';
 const meta = {
   title: 'Graphs/ShareBar',
   component: ShareBar,
-  args: { label: 'Damage by source', column: 'Source', shares: sourcesOf(felarx.fight) },
+  args: {
+    label: 'Damage by source',
+    column: 'Source',
+    valueColumn: 'Damage',
+    shares: sourcesOf(felarx.fight),
+  },
 } satisfies Meta<typeof ShareBar>;
 
 export default meta;
