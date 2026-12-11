@@ -7,6 +7,8 @@ import type { Statuses } from '@/timeline/statuses';
 
 import type { DamageSteps } from './dealt';
 import { dealtOf } from './dealt';
+import type { Earned, StackLife } from './stackLives';
+import { earnedOf, stackLivesOf } from './stackLives';
 
 /** A value from a time on, until the next step: in expected value, an expected one. */
 export type Step = { readonly t: number; readonly value: number };
@@ -30,6 +32,10 @@ export type Timeline = {
     readonly most: number;
     readonly steps: readonly Step[];
   }[];
+  /** Each time a switch earned stacks, or renewed them at the same count (ABA-264). */
+  readonly earned: readonly Earned[];
+  /** Each stack of a status on the enemy, from when it landed until it ended (ABA-264). */
+  readonly stacks: readonly StackLife[];
   /** What each layer had left. */
   readonly layers: Readonly<Record<Layer, readonly Step[]>>;
   readonly events: readonly FightEvent[];
@@ -120,19 +126,22 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
   const { kept } = fought;
   const statuses = (each: Kept) => each.statuses;
   const switches = (each: Kept) => each.switches;
+  const switchKeys = keysOf(kept, switches);
   return {
     statuses: keysOf(kept, statuses).map((status) => ({
       status,
       steps: stacksSteps(kept, { read: statuses, key: status, lasted }),
     })),
     switches: conditionals
-      .filter(({ key }) => keysOf(kept, switches).includes(key))
+      .filter(({ key }) => switchKeys.includes(key))
       .map(({ key, source, maxStacks }) => ({
         key,
         source,
         most: maxStacks,
         steps: stacksSteps(kept, { read: switches, key, lasted }),
       })),
+    earned: earnedOf(kept, switchKeys),
+    stacks: stackLivesOf(kept, lasted),
     layers: layersOf(fought.layers),
     events: eventsOf(fought, lasted),
     dealt: dealtOf(fought, lasted),

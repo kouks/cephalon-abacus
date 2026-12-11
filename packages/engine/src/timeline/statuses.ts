@@ -14,6 +14,9 @@ export type StackDot = {
   readonly since: number;
 };
 
+/** When a stack landed, and the pellet of the hit that inflicted it, where a hit did (ABA-264). */
+export type Landed = { readonly at: number; readonly pellet?: number };
+
 /**
  * One stack of a status: how much of it there is (1, or a share in expected value), how long it lasts,
  * and when it ends, in simulated seconds. One that ticks on the pulse carries its seed.
@@ -23,6 +26,7 @@ export type Stack = {
   readonly duration: number;
   readonly endsAt: number;
   readonly dot?: StackDot;
+  readonly landed?: Landed;
 };
 
 /** An enemy's statuses: the stacks of each, by its id in statuses.json, oldest first (BIBLE §8). */
@@ -39,6 +43,8 @@ export type Added = {
   /** In seconds, with status duration bonuses: Infinity for one that lasts until the enemy dies. */
   readonly duration: number;
   readonly dot?: StackDot | undefined;
+  /** The pellet of the hit that inflicted it, where a hit did. */
+  readonly pellet?: number | undefined;
 };
 
 export const NO_STATUSES: Statuses = new Map();
@@ -82,11 +88,17 @@ const refreshed = (stacks: readonly Stack[], at: number): readonly Stack[] => {
 /** A new stack, joined to the live ones as its status's stacking says (BIBLE §8). */
 export const addStack = (
   statuses: Statuses,
-  { status, at, amount, duration, dot }: Added,
+  { status, at, amount, duration, dot, pellet }: Added,
   rule: StatusRule,
 ): Statuses => {
   const live = liveAt(statuses.get(status) ?? [], at);
-  const stack = { amount, duration, endsAt: at + duration, ...(dot === undefined ? {} : { dot }) };
+  const stack = {
+    amount,
+    duration,
+    endsAt: at + duration,
+    ...(dot === undefined ? {} : { dot }),
+    landed: pellet === undefined ? { at } : { at, pellet },
+  };
   const stacks = [...live, stack];
   const joined = rule.stacking.kind === 'merged' ? refreshed(stacks, at) : stacks;
   return new Map([...statuses, [status, keepNewest(joined, mostOf(rule))]]);

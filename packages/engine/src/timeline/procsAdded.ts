@@ -31,7 +31,7 @@ const durationOf = (status: Status, scale: number, combo = 1) => {
   return perComboTier === undefined ? duration * scale : duration + perComboTier * (combo - 1);
 };
 
-type Added = readonly [Proc, number, StackDot | undefined, BuiltAttack];
+type Added = readonly [Proc, number, StackDot | undefined, BuiltAttack, number];
 
 /**
  * The statuses after a pellet: each hit's procs and the stacks modules inflicted on them (BIBLE §13),
@@ -45,6 +45,7 @@ export const procsAdded = (state: EnemyState, { hits, scale }: Landed, where: Wh
       amount,
       stackDotOf(proc.status, { built, dots: hit.trace.dots }, state.at),
       built,
+      hit.trace.pellet,
     ]),
     // shortcut: an inflicted stack carries no DoT seed, as only Cold is inflicted; add one with a DoT's.
     ...(hit.trace.inflicted ?? []).map(({ status, count }): Added => [
@@ -52,12 +53,13 @@ export const procsAdded = (state: EnemyState, { hits, scale }: Landed, where: Wh
       amount,
       undefined,
       built,
+      hit.trace.pellet,
     ]),
   ]);
-  return procs.reduce((statuses, [{ status, count }, amount, dot, built]) => {
+  return procs.reduce((statuses, [{ status, count }, amount, dot, built, pellet]) => {
     const rule = statusRuleOf(status, where.library, enemy);
     const duration = durationOf(rule.status, scale, built.combo);
-    const added = { status, at: state.at, amount: count * amount, duration, dot };
+    const added = { status, at: state.at, amount: count * amount, duration, dot, pellet };
     return addStack(statuses, added, rule);
   }, state.statuses);
 };
