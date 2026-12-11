@@ -89,6 +89,6 @@ it('writes an Incarnon weapon’s evolutions into its build, from a fold that st
 });
 
 it('has no Incarnon for a weapon without a form', () => {
-  section({ ...BARE, build: { ...BARE.build, weaponId: 'soma-prime' } });
+  section({ ...BARE, build: { ...BARE.build, weaponId: 'hek' } });
   expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
 });

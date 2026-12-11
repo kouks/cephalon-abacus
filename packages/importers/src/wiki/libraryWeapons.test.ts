@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { catalogOf } from './conditionOverload/catalog';
 import { correctionsFileSchema } from './corrections';
+import { evolutionPagesIn } from './evolutions/evolutions';
 import { GUN_MODULES, WIKI_MODULES } from './modules';
 import { gunOf } from './gun';
 import { importGuns } from './importGuns';
@@ -31,6 +32,7 @@ const { corrections } = correctionsFileSchema.parse(
 );
 
 const conditionOverload = catalogOf(read('packages/importers/wiki/conditionOverload.wiki'));
+const evolutions = evolutionPagesIn(read);
 
 const overridesIn = (file: string) =>
   overridesFileSchema.parse(JSON.parse(read(`packages/importers/overrides/${file}`))).overrides;
@@ -76,6 +78,7 @@ describe.each(SETS)('the wiki’s $title, imported', (set) => {
     overrides,
     corrections,
     conditionOverload,
+    evolutions,
     mapOf,
   });
 
@@ -124,6 +127,7 @@ describe('the library’s weapon files (ABA-158)', () => {
       overrides: { guns: overridesIn('weapons.json'), melee: overridesIn('melee.json') },
       corrections,
       conditionOverload,
+      evolutions,
       procs,
       gameVersion: '44.1.4.1',
     });

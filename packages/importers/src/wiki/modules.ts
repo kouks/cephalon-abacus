@@ -1,3 +1,5 @@
+import { slugOf } from './read';
+
 /** The partitions of `Module:Enemies/data`, one a faction, in the module's order. */
 export const ENEMY_PARTITIONS = [
   'grineer',
@@ -16,6 +18,52 @@ export const ENEMY_PARTITIONS = [
 
 export type EnemyPartition = (typeof ENEMY_PARTITIONS)[number];
 
+/** The guns an Incarnon Genesis fits, by the family its page names. */
+const GENESIS = [
+  'Angstrum',
+  'Atomos',
+  'Ballistica',
+  'Boar',
+  'Boltor',
+  'Braton',
+  'Bronco',
+  'Burston',
+  'Cestra',
+  'Dera',
+  'Despair',
+  'Dread',
+  'Dual Toxocyst',
+  'Furis',
+  'Gammacor',
+  'Gorgon',
+  'Kunai',
+  'Lato',
+  'Latron',
+  'Lex',
+  'Miter',
+  'Paris',
+  'Sicarus',
+  'Soma',
+  'Strun',
+  'Stug',
+  'Sybaris',
+  'Torid',
+  'Vasto',
+  'Vectis',
+  'Zylok',
+];
+
+/**
+ * The pages that list a gun's Incarnon evolutions (ABA-260), by the file each is saved as: each
+ * Genesis's, and the Onos's own. A melee Genesis's form has no attacks, so it isn't read.
+ */
+export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(
+    GENESIS.map((name) => [slugOf(name), `${name.replaceAll(' ', '_')}_Incarnon_Genesis`]),
+  ),
+  onos: 'Onos',
+};
+
 export type SavedModule =
   | 'primary'
   | 'secondary'
@@ -24,7 +72,8 @@ export type SavedModule =
   | 'arcanes'
   | `enemies/${EnemyPartition}`
   | 'enemyBodyParts'
-  | 'conditionOverload';
+  | 'conditionOverload'
+  | `evolutions/${string}`;
 
 /** The wiki's pages the importers read, by the name of the file each is saved as. */
 const PAGES: Readonly<Record<SavedModule, string>> = {
@@ -38,6 +87,9 @@ const PAGES: Readonly<Record<SavedModule, string>> = {
   ) as Record<`enemies/${EnemyPartition}`, string>),
   enemyBodyParts: 'Enemy_Body_Parts',
   conditionOverload: 'Condition_Overload_(Mechanic)',
+  ...Object.fromEntries(
+    Object.entries(EVOLUTION_PAGES).map(([name, page]) => [`evolutions/${name}`, page]),
+  ),
 };
 
 /** Every page `pnpm data:wiki` saves. */
@@ -56,12 +108,12 @@ export const GUN_MODULES = ['primary', 'secondary'] as const satisfies readonly 
 export type WikiModule = (typeof WIKI_MODULES)[number];
 
 /** The page on the wiki. */
-export const wikiPage = (name: SavedModule): string => PAGES[name];
+export const wikiPage = (name: SavedModule): string => PAGES[name] ?? name;
 
 /** The page's raw source. */
 export const wikiModuleUrl = (name: SavedModule): string =>
-  `https://wiki.warframe.com/w/${PAGES[name]}?action=raw`;
+  `https://wiki.warframe.com/w/${wikiPage(name)}?action=raw`;
 
 /** The file it is saved as in `packages/importers/wiki/`: a module's Lua, or an article's wikitext. */
 export const wikiFile = (name: SavedModule): string =>
-  `${name}.${PAGES[name].startsWith('Module:') ? 'lua' : 'wiki'}`;
+  `${name}.${wikiPage(name).startsWith('Module:') ? 'lua' : 'wiki'}`;

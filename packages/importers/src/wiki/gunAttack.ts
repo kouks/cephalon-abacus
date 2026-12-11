@@ -17,6 +17,12 @@ export type AttackContext = {
   readonly siblings: readonly LuaTable[];
 };
 
+/** A shot's falloff with distance, none where it loses nothing (Soma's form: 0 to 0 m). */
+const shotFalloffOf = (start?: number, end?: number, reduction?: number) => {
+  if (end === undefined || reduction === 0) return undefined;
+  return { start, end, minPct: reduction === undefined ? undefined : leftAfter(reduction) };
+};
+
 /** A shot's falloff with distance, or an explosion's from its centre (BIBLE §4). */
 export const reachOf = (attack: LuaTable, isAoE: boolean, notes: Notes) => {
   const falloff = tableAt(attack, 'Falloff') ?? {};
@@ -24,10 +30,9 @@ export const reachOf = (attack: LuaTable, isAoE: boolean, notes: Notes) => {
     numberAt(falloff, key),
   );
   if (!isAoE) {
-    const shot = { start, end, minPct: reduction === undefined ? undefined : leftAfter(reduction) };
     return {
       ...field('range', numberAt(attack, 'Range')),
-      ...field('falloff', end === undefined ? undefined : shot),
+      ...field('falloff', shotFalloffOf(start, end, reduction)),
     };
   }
   if (end === undefined || reduction === undefined) notes.add('Falloff', falloff);

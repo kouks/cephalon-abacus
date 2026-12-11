@@ -873,6 +873,151 @@
       "maxRank": 30,
       "polarities": ["vazarin"],
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 100 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.18,
+            "critMultiplier": 3,
+            "statusChance": 0.41,
+            "fireRate": 1.5,
+            "ammoCost": 1,
+            "projectileSpeed": 50,
+            "linkedAttacks": ["incarnon-form-radial-attack"],
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-form-radial-attack",
+            "name": "Incarnon Form Radial Attack",
+            "damage": { "blast": 450 },
+            "trigger": "semi",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.18,
+            "critMultiplier": 3,
+            "statusChance": 0.41,
+            "fireRate": 1.5,
+            "ammoCost": 0,
+            "aoe": { "radius": 7.9, "centerPct": 1, "edgePct": 0.2 },
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 1, "max": 21 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "atomos-paladin-virtue",
+                "name": "Paladin Virtue",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +24.",
+                  "With Energy Max over 700: Increase Base Critical Damage Multiplier by +1x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "atomos-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +24.",
+                  "On Shield Break: Increase Base Damage by +30 for 8s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "atomos-moonrise-velocity",
+                "name": "Moonrise Velocity",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+7 Range."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "atomos-mercenary-chamber",
+                "name": "Mercenary Chamber",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Ammo Capacity to 560."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "atomos-resonant-restore",
+                "name": "Resonant Restore",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Reload From Empty: Increase Base Magazine Capacity by +5. Stacks up to 7x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "atomos-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "atomos-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +19%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "atomos-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 70, "maxAmmo": 350, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -966,6 +1111,130 @@
       "compatTags": ["SINGLESHOT", "SECONDARYSHOTGUN"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 13.2, "puncture": 2.2, "slash": 6.6 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 7,
+            "critChance": 0.2,
+            "critMultiplier": 3,
+            "statusChance": 0.1886,
+            "fireRate": 2.5,
+            "ammoCost": 1,
+            "falloff": { "start": 14, "end": 28, "minPct": 0.4545 },
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 0.5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "bronco-speeding-bullet",
+                "name": "Speeding Bullet",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +36.",
+                  "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-infused-shots",
+                "name": "Infused Shots",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "On 50 Energy Spent: Increase Base Damage by +10 for 10s. Stacks up to 4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "bronco-kinetic-battle",
+                "name": "Kinetic Battle",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-practised-grip",
+                "name": "Practised Grip",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Accuracy by +30%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +2."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "bronco-enough-for-everyone",
+                "name": "Enough for Everyone",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+75% Ammo efficiency when 6 enemies are within 6m."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +20%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-rain-of-lead",
+                "name": "Rain of Lead",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+2 Base Multishot."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 2, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.05 },
       "attacks": [
         {
@@ -997,6 +1266,131 @@
       "compatTags": ["SINGLESHOT", "SECONDARYSHOTGUN"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 27.2, "puncture": 3.4, "slash": 3.4 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 7,
+            "critChance": 0.24,
+            "critMultiplier": 3.2,
+            "statusChance": 0.2571,
+            "fireRate": 3,
+            "ammoCost": 1,
+            "falloff": { "start": 18, "end": 36, "minPct": 0.4412 },
+            "range": 300,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 0.5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "bronco-speeding-bullet",
+                "name": "Speeding Bullet",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-infused-shots",
+                "name": "Infused Shots",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +16.",
+                  "On 50 Energy Spent: Increase Base Damage by +9 for 10s. Stacks up to 4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "bronco-kinetic-battle",
+                "name": "Kinetic Battle",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-practised-grip",
+                "name": "Practised Grip",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Accuracy by +30%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +2."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "bronco-enough-for-everyone",
+                "name": "Enough for Everyone",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+75% Ammo efficiency when 6 enemies are within 6m."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +20%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "bronco-rain-of-lead",
+                "name": "Rain of Lead",
+                "source": "https://wiki.warframe.com/w/Bronco_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+2 Base Multishot."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 4, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1079,6 +1473,136 @@
       "compatTags": ["PROJECTILE"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 10, "puncture": 40 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.5,
+            "critMultiplier": 3,
+            "statusChance": 0.18,
+            "fireRate": 6.67,
+            "ammoCost": 1,
+            "projectileSpeed": 100,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 10, "max": 150 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "cestra-steadfast-grit",
+                "name": "Steadfast Grit",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "On Shield/Overguard break: x3 Critical Damage for 6s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "cestra-fortress-salvo",
+                "name": "Fortress Salvo",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "With Armor Over 450: +80% Multishot."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "cestra-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "cestra-slayers-nerve",
+                "name": "Slayer's Nerve",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Hit: +6% Accuracy and -6% Weapon Recoil for 6s. Stacks up to 10x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "cestra-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Projectile Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "cestra-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +18%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "cestra-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Damage Multiplier by +2x."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "cestra-wisemans-regard",
+                "name": "Wiseman's Regard",
+                "source": "https://wiki.warframe.com/w/Cestra_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Status Chance by 30% of current Critical Chance, up to 40%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 60, "maxAmmo": 420, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -1158,6 +1682,162 @@
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 3, "puncture": 48, "slash": 9 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 3,
+            "ammoCost": 1,
+            "projectileSpeed": 50,
+            "linkedAttacks": ["incarnon-form-radial-attack"],
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-form-radial-attack",
+            "name": "Incarnon Form Radial Attack",
+            "damage": { "heat": 160 },
+            "trigger": "auto",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 3,
+            "statusChance": 0.3,
+            "fireRate": 3,
+            "ammoCost": 0,
+            "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0.8 },
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "despair-fatal-affliction",
+                "name": "Fatal Affliction",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Damage by +50.",
+                  "+40% Direct Damage per Status Type affecting the target."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.4, "times": ["statusType"] }
+                  }
+                ]
+              },
+              {
+                "id": "despair-stalkers-vendetta",
+                "name": "Stalker's Vendetta",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Damage by +60.",
+                  "With Dread and Hate equipped:",
+                  "Multishot consumes ammo directly from Capacity and increases Damage by +100%.",
+                  "+30% Multishot."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "despair-marksmans-focus",
+                "name": "Marksman's Focus",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-30% Zoom."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "despair-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Projectile Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "despair-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 1 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "despair-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Status Chance by +24%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "despair-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Critical Chance by +12%",
+                  "Increase Status Chance by +12%"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "despair-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Despair_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +18%",
+                  "Increase Base Critical Damage Multiplier by +0.4x"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -1309,6 +1989,136 @@
       "maxRank": 30,
       "polarities": ["madurai", "naramon"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 15, "puncture": 37.5, "slash": 22.5 },
+            "trigger": "auto",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.11,
+            "critMultiplier": 3,
+            "statusChance": 0.43,
+            "fireRate": 4.5,
+            "ammoCost": 1,
+            "range": 1000,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 30, "max": 270 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "dual-toxocyst-carnage-reign",
+                "name": "Carnage Reign",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +60.",
+                  "+33% Direct Damage per Status Type affecting the target."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.33, "times": ["statusType"] }
+                  }
+                ]
+              },
+              {
+                "id": "dual-toxocyst-fevered-frenzy",
+                "name": "Fevered Frenzy",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "On Ability Cast: +5% Multishot. Stacks up to 20x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "dual-toxocyst-ready-retaliation",
+                "name": "Ready Retaliation",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Reload from Empty: +100% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "dual-toxocyst-evolved-autoloader",
+                "name": "Evolved Autoloader",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Magazine Reloaded/s when holstered."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "dual-toxocyst-marksmans-hand",
+                "name": "Marksman's Hand",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "dual-toxocyst-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +20%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "dual-toxocyst-neurotoxin",
+                "name": "Neurotoxin",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: +70% Toxin for 3s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "dual-toxocyst-ripper-rounds",
+                "name": "Ripper Rounds",
+                "source": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Kill: +3 Punch Through for 7s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 12, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -1417,6 +2227,133 @@
       "maxRank": 30,
       "polarities": ["naramon"],
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "heat": 100 },
+            "trigger": "held",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.26,
+            "critMultiplier": 3.4,
+            "statusChance": 0.24,
+            "fireRate": 12,
+            "ammoCost": 1,
+            "falloff": { "start": 10, "end": 16, "minPct": 0.52 },
+            "range": 16,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 14, "max": 280 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "furis-haven-foray",
+                "name": "Haven Foray",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +28.",
+                  "With Overshields: Increase Base Damage by +30."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-stormburst",
+                "name": "Stormburst",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +28.",
+                  "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "furis-practiced-grip",
+                "name": "Practiced Grip",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Accuracy by +50%"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +25."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-executioners-fortune",
+                "name": "Executioner's Fortune",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: 10% chance for Instant Reload"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "furis-headcracker",
+                "name": "Headcracker",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: +5% Fire Rate for 2s. Stacks up to 10x."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-prelude-of-might",
+                "name": "Prelude of Might",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +28%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 35, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -1937,6 +2874,139 @@
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 8, "puncture": 14, "slash": 18 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 2,
+            "critChance": 0.18,
+            "critMultiplier": 2,
+            "statusChance": 0.16,
+            "fireRate": 3.33,
+            "ammoCost": 1,
+            "projectileSpeed": 70,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "kunai-swift-conclusion",
+                "name": "Swift Conclusion",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Damage by +70.",
+                  "Increase Damage by +200% if enemy has less than half health."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-sages-resolve",
+                "name": "Sage's Resolve",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80",
+                  "With Channeled Ability active: +100% Multishot."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "kunai-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Projectile Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }
+                ]
+              },
+              {
+                "id": "kunai-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +10."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "kunai-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On equip from Primary:",
+                  "Increase Base Critical Chance by +40%% for 4s.",
+                  "Increase Base Critical Damage Multiplier by +1.4x for 4s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-accelerating-volley",
+                "name": "Accelerating Volley",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +12%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -2375,6 +3445,143 @@
       "class": ["pistol"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 16, "puncture": 16, "slash": 32 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 2,
+            "critChance": 0.16,
+            "critMultiplier": 2.6,
+            "statusChance": 0.06,
+            "fireRate": 3.5,
+            "ammoCost": 1,
+            "punchThrough": 0.4,
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 4, "max": 24 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "lato-haven-foray",
+                "name": "Haven Foray",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40.",
+                  "With Overshields: Increase Base Damage by +40."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-reified-bane",
+                "name": "Reified Bane",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "On Reload from Empty Magazine: Increase Base Damage by +30."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "lato-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Accuracy", "-50% Recoil"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-marksmans-gain",
+                "name": "Marksman's Gain",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-exact-penance",
+                "name": "Exact Penance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Kill: 50% chance for Instant Reload."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "lato-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +20%%.",
+                  "Increase Base Status Chance by +12%%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Equip from Primary:",
+                  "Increase Base Critical Chance by +50%% for 4s.",
+                  "Increase Base Critical Damage Multiplier by +3.2x for 4s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-carnage-reign",
+                "name": "Carnage Reign",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Direct Damage per Status Type affecting the target."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.4, "times": ["statusType"] }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2405,6 +3612,143 @@
       "maxRank": 30,
       "polarities": ["madurai", "naramon"],
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 19.5, "puncture": 19.5, "slash": 39 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 2,
+            "critChance": 0.36,
+            "critMultiplier": 3.2,
+            "statusChance": 0.15,
+            "fireRate": 4,
+            "ammoCost": 1,
+            "punchThrough": 1,
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 4, "max": 24 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "lato-haven-foray",
+                "name": "Haven Foray",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +2.",
+                  "With Overshields: Increase Base Damage by +34."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-reified-bane",
+                "name": "Reified Bane",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +2.",
+                  "On Reload from Empty Magazine: Increase Base Damage by +24."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "lato-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Accuracy", "-50% Recoil"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-marksmans-gain",
+                "name": "Marksman's Gain",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-exact-penance",
+                "name": "Exact Penance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Kill: 50% chance for Instant Reload."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "lato-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +4%%.",
+                  "Increase Base Status Chance by +10%%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Equip from Primary:",
+                  "Increase Base Critical Chance by +30%% for 4s.",
+                  "Increase Base Critical Damage Multiplier by +2.3x for 4s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-carnage-reign",
+                "name": "Carnage Reign",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Direct Damage per Status Type affecting the target."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.4, "times": ["statusType"] }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 20, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2435,6 +3779,144 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 19, "puncture": 19, "slash": 38 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 2,
+            "critChance": 0.34,
+            "critMultiplier": 3,
+            "statusChance": 0.1,
+            "fireRate": 4,
+            "ammoCost": 1,
+            "punchThrough": 0.8,
+            "range": 300,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 4, "max": 24 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "lato-haven-foray",
+                "name": "Haven Foray",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +22.",
+                  "With Overshields: Increase Base Damage by +40."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-reified-bane",
+                "name": "Reified Bane",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +12.",
+                  "On Reload from Empty Magazine: Increase Base Damage by +30."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "lato-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Accuracy", "-50% Recoil"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-marksmans-gain",
+                "name": "Marksman's Gain",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-exact-penance",
+                "name": "Exact Penance",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Kill: 50% chance for Instant Reload."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "lato-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +6%%.",
+                  "Increase Base Status Chance by +12%%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Equip from Primary:",
+                  "Increase Base Critical Chance by +38%% for 4s.",
+                  "Increase Base Critical Damage Multiplier by +2.6x for 4s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lato-carnage-reign",
+                "name": "Carnage Reign",
+                "source": "https://wiki.warframe.com/w/Lato_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Direct Damage per Status Type affecting the target."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.4, "times": ["statusType"] }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2465,6 +3947,135 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 300, "radiation": 700 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 3,
+            "statusChance": 0.22,
+            "fireRate": 0.67,
+            "ammoCost": 1,
+            "punchThrough": 1.4,
+            "projectileSpeed": 120,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 2, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "lex-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80.",
+                  "On Shield Break: Increase Base Damage by +80 for 8 seconds."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-trusty-sidearm",
+                "name": "Trusty Sidearm",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80.",
+                  "With Channeled Ability active: +60% Ammo Efficiency."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "lex-lex-talionis",
+                "name": "Lex Talionis",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Headshot: -20% Weapon Recoil and +20% Accuracy for 4s. Stacks up to 4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +10."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-ready-retaliation",
+                "name": "Ready Retaliation",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Reload From Empty: +100% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "lex-executioners-dawn",
+                "name": "Executioner's Dawn",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Equip: +100% Headshot Damage for 4s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +40%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +20%%.",
+                  "Increase Base Critical Damage Multiplier by +0.4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -2495,6 +4106,139 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 400, "radiation": 800 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.35,
+            "critMultiplier": 3,
+            "statusChance": 0.44,
+            "fireRate": 0.67,
+            "ammoCost": 1,
+            "falloff": { "start": 10, "end": 18, "minPct": 0.6667 },
+            "punchThrough": 1.4,
+            "range": 28,
+            "projectileSpeed": 110,
+            "forcedProcs": [{ "status": "knockback", "count": 1 }],
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 2, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "lex-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "On Shield Break: Increase Base Damage by +80 for 8 seconds."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-trusty-sidearm",
+                "name": "Trusty Sidearm",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Channeled Ability active: +60% Ammo Efficiency."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "lex-lex-talionis",
+                "name": "Lex Talionis",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Headshot: -20% Weapon Recoil and +20% Accuracy for 4s. Stacks up to 4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +10."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-ready-retaliation",
+                "name": "Ready Retaliation",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Reload From Empty: +100% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "lex-executioners-dawn",
+                "name": "Executioner's Dawn",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Equip: +100% Headshot Damage for 4s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +30%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "lex-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +19%%.",
+                  "Increase Base Critical Damage Multiplier by +0.4x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.35 },
       "attacks": [
         {
@@ -2647,6 +4391,132 @@
       "maxRank": 30,
       "polarities": ["naramon"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "heat": 60 },
+            "trigger": "held",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 3,
+            "statusChance": 0.08,
+            "fireRate": 12,
+            "ammoCost": 1,
+            "falloff": { "start": 10, "end": 16, "minPct": 0.7833 },
+            "range": 16,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 14, "max": 280 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "furis-haven-foray",
+                "name": "Haven Foray",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +34.",
+                  "With Overshields: Increase Base Damage by +30."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-stormburst",
+                "name": "Stormburst",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +34.",
+                  "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "furis-practiced-grip",
+                "name": "Practiced Grip",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Accuracy by +50%"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +25."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-executioners-fortune",
+                "name": "Executioner's Fortune",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: 10% chance for Instant Reload"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "furis-headcracker",
+                "name": "Headcracker",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: +5% Fire Rate for 2s. Stacks up to 10x."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-prelude-of-might",
+                "name": "Prelude of Might",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "furis-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Furis_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +39%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 35, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.4 },
       "attacks": [
         {
@@ -2678,6 +4548,139 @@
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 4.8, "puncture": 8.4, "slash": 10.8 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 2,
+            "critChance": 0.14,
+            "critMultiplier": 2,
+            "statusChance": 0.05,
+            "fireRate": 3.33,
+            "ammoCost": 1,
+            "projectileSpeed": 70,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "kunai-swift-conclusion",
+                "name": "Swift Conclusion",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Damage by +80.",
+                  "Increase Damage by +200% if enemy has less than half health."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-sages-resolve",
+                "name": "Sage's Resolve",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +70",
+                  "With Channeled Ability active: +100% Multishot."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "kunai-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Projectile Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }
+                ]
+              },
+              {
+                "id": "kunai-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +10."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "kunai-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On equip from Primary:",
+                  "Increase Base Critical Chance by +42%% for 4s.",
+                  "Increase Base Critical Damage Multiplier by +1x for 4s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-accelerating-volley",
+                "name": "Accelerating Volley",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "kunai-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Kunai_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +12%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 10, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 0.75 },
       "attacks": [
         {
@@ -3086,6 +5089,136 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 28, "puncture": 6, "slash": 6 },
+            "trigger": "burst",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 3.5,
+            "ammoCost": 1,
+            "burstCount": 3,
+            "burstDelay": 0.04,
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 10, "max": 120 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "sicarus-feigned-retreat",
+                "name": "Feigned Retreat",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "+40% Damage to enemies below half Health."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-kings-gambit",
+                "name": "King's Gambit",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "x0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "sicarus-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Accuracy."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "sicarus-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +9."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "sicarus-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +18%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by 12%.",
+                  "Increase Base Status Chance to 12%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-wisemans-regard",
+                "name": "Wiseman's Regard",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Status Chance by 30% of current Critical Chance, up to 40%"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3118,6 +5251,136 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 24, "puncture": 18, "slash": 18 },
+            "trigger": "burst",
+            "shotType": "hitscan",
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 5,
+            "ammoCost": 1,
+            "burstCount": 3,
+            "burstDelay": 0.04,
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 10, "max": 120 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "sicarus-feigned-retreat",
+                "name": "Feigned Retreat",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40.",
+                  "+40% Damage to enemies below half Health."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-kings-gambit",
+                "name": "King's Gambit",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40.",
+                  "x0 Critical Chance on Bodyshots, +150% Critical Chance on Weakpoint Hits."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "sicarus-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Accuracy."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed."],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "sicarus-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +12."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "sicarus-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +14%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by 9%.",
+                  "Increase Base Status Chance to 9%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "sicarus-wisemans-regard",
+                "name": "Wiseman's Regard",
+                "source": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Status Chance by 30% of current Critical Chance, up to 40%"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 24, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3669,6 +5932,139 @@
       "maxRank": 30,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 7.5, "puncture": 7.5, "slash": 15 },
+            "trigger": "burst",
+            "shotType": "hitscan",
+            "multishot": 6,
+            "critChance": 0.3,
+            "critMultiplier": 2.8,
+            "statusChance": 0.0267,
+            "fireRate": 2.5,
+            "ammoCost": 1,
+            "burstCount": 6,
+            "burstDelay": 0.1,
+            "falloff": { "start": 16, "end": 32, "minPct": 0.0333 },
+            "range": 300,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 3, "max": 24 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "vasto-lone-gun",
+                "name": "Lone Gun",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +66.",
+                  "With No Primary Equipped:",
+                  "Increase Base Damage by +40",
+                  "Increase Base Magazine Capacity by +14."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +66.",
+                  "On Equip From Primary:",
+                  "Increase Base Critical Chance by +30% for 3s.",
+                  "Increase Base Critical Damage Multiplier by +2.2x for 3s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "vasto-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +6."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-marksmans-hand",
+                "name": "Marksman's Hand",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-awakened-readiness",
+                "name": "Awakened Readiness",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Magazine Reloaded per second when Holstered."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "vasto-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +16%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-reapers-plenty",
+                "name": "Reaper's Plenty",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: Infinite Ammo for 2s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -3699,6 +6095,140 @@
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 10.5, "puncture": 10.5, "slash": 49 },
+            "trigger": "burst",
+            "shotType": "hitscan",
+            "multishot": 6,
+            "critChance": 0.3,
+            "critMultiplier": 3.2,
+            "statusChance": 0.0667,
+            "fireRate": 2.5,
+            "ammoCost": 1,
+            "burstCount": 6,
+            "burstDelay": 0.1,
+            "falloff": { "start": 16, "end": 32, "minPct": 0.0143 },
+            "range": 300,
+            "gunCOMode": { "partial": 1 },
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 3, "max": 24 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "vasto-lone-gun",
+                "name": "Lone Gun",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +24.",
+                  "With No Primary Equipped:",
+                  "Increase Base Damage by +40",
+                  "Increase Base Magazine Capacity by +14."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-deathtrap-trigger",
+                "name": "Deathtrap Trigger",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +24.",
+                  "On Equip From Primary:",
+                  "Increase Base Critical Chance by +30% for 3s.",
+                  "Increase Base Critical Damage Multiplier by +0.8x for 3s."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "vasto-extended-volley",
+                "name": "Extended Volley",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Magazine Capacity by +6."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-marksmans-hand",
+                "name": "Marksman's Hand",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-awakened-readiness",
+                "name": "Awakened Readiness",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Magazine Reloaded per second when Holstered."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "vasto-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +18%%."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              },
+              {
+                "id": "vasto-reapers-plenty",
+                "name": "Reaper's Plenty",
+                "source": "https://wiki.warframe.com/w/Vasto_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Headshot: Infinite Ammo for 2s."],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 6, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {

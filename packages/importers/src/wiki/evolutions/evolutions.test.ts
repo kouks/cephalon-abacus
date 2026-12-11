@@ -1,0 +1,112 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { slugOf } from '../read';
+import type { EvolutionPage } from './evolutions';
+import { effectsOf, evolutionPagesIn, withListedEvolutions } from './evolutions';
+import { linesFor } from './table';
+
+const root = path.resolve(import.meta.dirname, '../../../../..');
+const pages = evolutionPagesIn((file) => readFileSync(path.join(root, file), 'utf8'));
+
+describe('an evolution’s effects (ABA-260)', () => {
+  it('maps each line a bucket says exactly', () => {
+    expect(
+      effectsOf([
+        '+20% Reload Speed',
+        '-10% Critical Chance',
+        '+8% Direct Damage per Status Type affecting the target',
+        'Increase Base Damage by +4.',
+      ]),
+    ).toEqual([
+      { bucket: 'reload', op: 'STACKING_MULTIPLY', value: 0.2 },
+      { bucket: 'crit.chanceFlat', op: 'ADD', value: -0.1 },
+      {
+        bucket: 'damage.conditionOverload',
+        op: 'STACKING_MULTIPLY',
+        value: { value: 0.08, times: ['statusType'] },
+      },
+    ]);
+  });
+
+  it('stops at a line that sets a condition', () => {
+    expect(effectsOf(['+25% Fire Rate', 'On Reload:', '+30% Multishot'])).toEqual([
+      { bucket: 'fireRate', op: 'STACKING_MULTIPLY', value: 0.25 },
+    ]);
+  });
+});
+
+const PAGE: EvolutionPage = {
+  key: 'braton',
+  page: 'Braton_Incarnon_Genesis',
+  table: {
+    variants: ['Braton', 'Braton Prime'],
+    choices: [
+      {
+        tier: 2,
+        name: 'Rapid Wrath',
+        lines: ['+X% Fire Rate'],
+        values: [{ X: '20' }, { X: '30' }],
+      },
+    ],
+  },
+};
+
+describe('a gun’s listed evolutions', () => {
+  const gun = { name: 'Braton Prime', slot: 'primary', attacks: [], incarnon: { charges: 20 } };
+
+  it('are its variant’s, each its page’s module', () => {
+    expect(withListedEvolutions(gun, [PAGE], '44.1')['incarnon']).toEqual({
+      charges: 20,
+      evolutions: [
+        {
+          tier: 2,
+          choices: [
+            {
+              id: 'braton-rapid-wrath',
+              name: 'Rapid Wrath',
+              source: 'https://wiki.warframe.com/w/Braton_Incarnon_Genesis',
+              gameVersion: '44.1',
+              kind: 'evolution',
+              description: ['+30% Fire Rate'],
+              compat: { slots: ['primary'] },
+              effects: [{ bucket: 'fireRate', op: 'STACKING_MULTIPLY', value: 0.3 }],
+            },
+          ],
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ['takes no form', { ...gun, incarnon: undefined }],
+    ['no page lists', { ...gun, name: 'Braton Vandal' }],
+  ])('are none on a gun that %s', (_, weapon) => {
+    expect(withListedEvolutions(weapon, [PAGE], '44.1')).toBe(weapon);
+  });
+});
+
+const linesOf = (page: EvolutionPage) =>
+  page.table.variants.flatMap((_, variant) =>
+    page.table.choices.flatMap((choice) => linesFor(choice, variant)),
+  );
+
+describe('the saved pages', () => {
+  it.each(pages.map((page) => [page.key, page] as const))(
+    '%s fills every placeholder',
+    (_, page) => {
+      expect(linesOf(page).filter((line) => /\b[XYZ]\b/.test(line))).toEqual([]);
+    },
+  );
+
+  it.each(pages.map((page) => [page.key, page] as const))(
+    '%s names each choice once',
+    (_, page) => {
+      const ids = page.table.choices.map(({ name }) => slugOf(name));
+      expect(ids).toEqual([...new Set(ids)]);
+      expect(new Set(page.table.choices.map(({ tier }) => tier)).size).toBeGreaterThanOrEqual(3);
+    },
+  );
+});
