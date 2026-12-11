@@ -70,12 +70,10 @@ it("sets a buff's strength and removes it", async () => {
   expect(last(handleChange).build.modules).toEqual([{ moduleId: 'galvanized-savvy' }]);
 });
 
-it("writes an Incarnon weapon's evolutions and form into the build", async () => {
-  const { handleChange } = renderSection();
-  await userEvent.click(screen.getByRole('radio', { name: 'Devastating Attrition' }));
-  expect(last(handleChange).build.evolutions).toEqual(['felarx-devastating-attrition']);
-  await userEvent.click(screen.getByRole('switch', { name: 'Use form in fight' }));
-  expect(last(handleChange).build.incarnonForm).toBe(true);
+it("writes the Incarnon form from Combat into the scenario, whose build is the build's", async () => {
+  const { handleScenario } = renderSection();
+  await userEvent.click(screen.getByRole('switch', { name: 'Incarnon form' }));
+  expect(last(handleScenario).build.incarnonForm).toBe(true);
 });
 
 it('writes where the shots go into the scenario, which every build shares', async () => {
@@ -86,9 +84,9 @@ it('writes where the shots go into the scenario, which every build shares', asyn
   expect(last(handleScenario).aim).toMatchObject({ head: 0.6, body: 0.4 });
 });
 
-it('has no Incarnon card for a weapon without a form', () => {
+it('has no Incarnon form for a weapon without one', () => {
   renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'soma-prime', modules: [] } });
-  expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
+  expect(screen.queryByRole('switch', { name: 'Incarnon form' })).toBeNull();
 });
 
 it('folds to a line that names what isn’t at its default, and opens again, by keyboard', async () => {

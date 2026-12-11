@@ -2,18 +2,15 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/**
- * A row of the fight conditions' band: the form's switch, then a column for each tier, a rule
- * between each; the tiers go under the switch where the band's parts go two a row, and wrap as the
- * width allows.
- */
-export const picker = style({
-  display: 'grid',
-  gridTemplateColumns: '15rem minmax(0, 1fr)',
-  borderTop: `1px solid ${theme.color.line.default}`,
-  '@media': { 'screen and (max-width: 75rem)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
+/** The weapon band's foot, under the mod picker. */
+export const picker = style({ borderTop: `1px solid ${theme.color.line.default}` });
+
+/** As the mod picker's head: its chevron as far in as the band's other fold buttons. */
+export const head = style({
+  padding: `${theme.space[3]} ${theme.space[5]} ${theme.space[2]} ${theme.space[3]}`,
 });
 
+/** A column for each tier, a rule between each, wrapping as the width allows. */
 export const tiers = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(11rem, 1fr))',
@@ -28,7 +25,7 @@ export const cell = style({
   alignItems: 'stretch',
   gap: theme.space[2],
   minWidth: 0,
-  padding: `${theme.space[4]} ${theme.space[5]}`,
+  padding: `${theme.space[2]} ${theme.space[5]} ${theme.space[4]}`,
 });
 
 export const form = style({ color: theme.color.text.primary });

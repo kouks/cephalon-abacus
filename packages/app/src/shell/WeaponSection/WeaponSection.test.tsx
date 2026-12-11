@@ -19,9 +19,8 @@ const section = (build = BARE) => {
 
 const lastSlots = (onChange: ReturnType<typeof section>) => onChange.mock.lastCall?.[0].slots;
 
-it('opens the folded picker when a slot is pressed, the exilus too, and lists mods', async () => {
+it('starts with the picker folded, which a slot opens, the exilus too, and lists mods', async () => {
   section();
-  await userEvent.click(screen.getByRole('button', { name: 'Hide mods' }));
   expect(screen.queryByRole('searchbox')).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: 'Add mod, Slot 2, empty' }));
   expect(screen.getByRole('searchbox', { name: 'Search mods' })).toBeTruthy();
@@ -32,6 +31,7 @@ it('opens the folded picker when a slot is pressed, the exilus too, and lists mo
 
 it('shows each slot’s kind of mods as it is pressed', async () => {
   section();
+  await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   const kind = (name: string) => screen.getByRole('radio', { name }).getAttribute('aria-checked');
   expect(kind('Damage')).toBe('true');
   await userEvent.click(screen.getByRole('button', { name: 'Add exilus mod, Exilus, empty' }));
@@ -78,4 +78,17 @@ it('empties the arcane slot on a right-click, without opening the dialog', async
   });
   expect(lastSlots(onChange)).toEqual({});
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('writes an Incarnon weapon’s evolutions into its build, from a fold that starts folded', async () => {
+  const onChange = section();
+  expect(screen.queryByRole('radio', { name: 'Devastating Attrition' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Show Incarnon' }));
+  await userEvent.click(screen.getByRole('radio', { name: 'Devastating Attrition' }));
+  expect(onChange.mock.lastCall?.[0].build.evolutions).toEqual(['felarx-devastating-attrition']);
+});
+
+it('has no Incarnon for a weapon without a form', () => {
+  section({ ...BARE, build: { ...BARE.build, weaponId: 'soma-prime' } });
+  expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
 });

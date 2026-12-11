@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { EvolutionPicker } from '@/incarnon/EvolutionPicker/EvolutionPicker';
 import { ArcaneDialog } from '@/mods/ArcaneDialog/ArcaneDialog';
 import { ModCapacity } from '@/mods/ModCapacity/ModCapacity';
 import { ModGrid } from '@/mods/ModGrid/ModGrid';
@@ -81,8 +82,8 @@ const Pickers = (section: Section) => (
 /**
  * The build's weapon and the capacity its mods use, as a head row; under them its firing mode and
  * stats beside its mods, arcane and exilus in their slots, and what goes under them; across the
- * foot the picker that fills the slot last pressed, or the first empty one. The arcane slot opens a
- * dialog of arcanes instead.
+ * foot the picker that fills the slot last pressed, or the first empty one, and an Incarnon
+ * weapon's evolutions, both folded to start. The arcane slot opens a dialog of arcanes instead.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
@@ -111,6 +112,9 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         {props.children}
       </div>
       <Pickers {...section} />
+      <div className={styles.incarnon}>
+        <EvolutionPicker {...section.incarnon} />
+      </div>
     </section>
   );
 };

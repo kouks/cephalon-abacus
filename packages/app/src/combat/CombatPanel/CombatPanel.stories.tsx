@@ -70,3 +70,11 @@ export const Sniper: Story = {
     scenario: scenarioOf({ weaponId: 'vectis-prime', aiming: 6, sniperCombo: 15 }),
   },
 };
+
+/** Felarx, an Incarnon weapon, which swaps to its form in the fight whenever it can. */
+export const Incarnon: Story = {
+  args: {
+    weapon: weaponOf('felarx'),
+    scenario: scenarioOf({ weaponId: 'felarx', incarnonForm: true }),
+  },
+};
