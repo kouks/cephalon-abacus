@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
@@ -42,7 +44,14 @@ const WindowBar = ({ options, value, onChange, words, reset }: Body['window']) =
     <span className={styles.muted} aria-hidden>
       Window
     </span>
-    <Select label="Window" isLabelHidden options={options} value={value} onChange={onChange} />
+    <Select
+      label="Window"
+      isLabelHidden
+      size="sm"
+      options={options}
+      value={value}
+      onChange={onChange}
+    />
     <span className={styles.figures} aria-live="polite">
       {words.map(({ value: figure, unit }) => (
         <span key={unit}>
@@ -52,11 +61,16 @@ const WindowBar = ({ options, value, onChange, words, reset }: Body['window']) =
       ))}
     </span>
     {reset !== undefined && (
-      <Button icon="reset" variant="secondary" {...reset}>
+      <Button icon="reset" variant="secondary" size="sm" {...reset}>
         Whole run
       </Button>
     )}
   </div>
+);
+
+/** A view at the width its graphs need, scrolling sideways on a narrower screen. */
+const Scroll = ({ view }: { readonly view: ReactNode }) => (
+  <div className={styles.scroll}>{view}</div>
 );
 
 type HeaderProps = Pick<SampleRunSectionProps, 'title' | 'picker'> & {
@@ -96,19 +110,19 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
                 id: 'graphs',
                 label: 'Graphs',
                 count: body.graphs.count,
-                content: <GraphsView {...body.graphs.view} />,
+                content: <Scroll view={<GraphsView {...body.graphs.view} />} />,
               },
               {
                 id: 'timeline',
                 label: 'Timeline',
                 count: body.timeline.count,
-                content: <TimelineView {...body.timeline.view} />,
+                content: <Scroll view={<TimelineView {...body.timeline.view} />} />,
               },
               {
                 id: 'events',
                 label: 'Events',
                 count: body.events.count,
-                content: <EventsView {...body.events.view} />,
+                content: <Scroll view={<EventsView {...body.events.view} />} />,
               },
             ]}
           />

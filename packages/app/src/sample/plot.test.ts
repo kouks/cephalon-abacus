@@ -3,11 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 
-import { barsOf, binOf, binsOf, totalsOf } from './bars';
+import { barsOf, binOf, totalsOf } from './bars';
 import { eventsOf } from './events';
 import { linesOf } from './lines';
 import { buffLanesOf } from './lanes';
-import { tableOf } from './table';
 
 const { fight } = felarx;
 
@@ -62,16 +61,6 @@ describe('what the sample run’s graphs draw', () => {
     );
     const shares = rows.flatMap(({ spans }) => spans).map(({ share }) => share);
     expect(Math.max(...shares)).toBeLessThanOrEqual(1);
-  });
-
-  it('puts a graph’s numbers in a table, a row for each bar', () => {
-    const bars = barsOf(fight, { series: ['crits', 'dot'], library });
-    const lines = linesOf(fight, ['health']);
-    const times = binsOf(fight).map(({ t }) => t);
-    const table = tableOf({ times, bars, lines });
-    expect(table.columns).toEqual(['Time', 'Direct', 'DoT', 'Health']);
-    expect(table.rows).toHaveLength(bars.length);
-    expect(table.rows[1]?.[0]).toBe(`${String(binOf(fight.lasted))} s`);
   });
 
   it('bins a window from the step it starts in, finer as it is shorter, and adds up its legend', () => {

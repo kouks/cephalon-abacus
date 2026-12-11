@@ -78,12 +78,32 @@ export const button = recipe({
         },
       },
     },
-    size: { md: {}, lg: { height: theme.control.lg } },
+    /** A row of small controls, as the run's views have: 28px or 32px, still 44px to a finger. */
+    size: {
+      xs: {
+        height: theme.control.xs,
+        padding: `0 ${theme.space[3]} 0 ${theme.space[2]}`,
+        fontSize: theme.size.md,
+        '@media': { [TOUCH]: { height: theme.control.lg } },
+      },
+      sm: {
+        height: theme.control.sm,
+        padding: `0 ${theme.space[3]}`,
+        fontSize: theme.size.md,
+        '@media': { [TOUCH]: { height: theme.control.lg } },
+      },
+      md: {},
+      lg: { height: theme.control.lg },
+    },
     /** An icon alone is a square. */
     isIconOnly: { true: { padding: 0, width: theme.control.md }, false: {} },
   },
   compoundVariants: [
     { variants: { isIconOnly: true, size: 'lg' }, style: { width: theme.control.lg } },
+    ...(['xs', 'sm'] as const).map((size) => ({
+      variants: { isIconOnly: true, size },
+      style: { width: theme.control[size], '@media': { [TOUCH]: { width: theme.control.lg } } },
+    })),
   ],
   defaultVariants: { variant: 'secondary', size: 'md', isIconOnly: false },
 });

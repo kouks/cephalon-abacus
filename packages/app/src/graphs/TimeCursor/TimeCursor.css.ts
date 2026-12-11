@@ -47,8 +47,6 @@ export const tip = style({
   boxShadow: `0 4px 16px ${theme.color.overlay.shadow}`,
   color: theme.color.text.primary,
   fontSize: theme.size.sm,
-  // A phone's plot is too narrow for it beside the cursor: it spans the rows, label and value columns too.
-  '@media': { 'screen and (max-width: 40rem)': { left: '-5.5rem', right: '-3rem', minWidth: 0 } },
 });
 
 /** A group's rows, a rule over each but the first. */

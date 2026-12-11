@@ -32,7 +32,7 @@ export const tokens = {
   leading: { tight: '1', snug: '1.2', normal: '1.45' },
   tracking: { normal: '0', caps: '0.03em' },
   /** Control heights: 44px is the least a touch target may be on phones. */
-  control: { sm: '32px', md: '40px', lg: '44px' },
+  control: { xs: '28px', sm: '32px', md: '40px', lg: '44px' },
   focus: { width: '2px', offset: '2px' },
   motion: { fast: '160ms', slow: '300ms', ease: 'cubic-bezier(0.23, 1, 0.32, 1)' },
 };

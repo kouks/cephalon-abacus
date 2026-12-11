@@ -1,11 +1,12 @@
 import { type PointerEvent, useState } from 'react';
 
-import { shareAcross } from '../time';
+import { leftOf, shareAcross, type Range, widthOf } from '../time';
 import type { RangeSelectionProps } from './RangeSelection';
 import * as styles from './RangeSelection.css';
 
-/** Seconds the keyboard moves an edge: the series' step. */
-const STEP = 0.1;
+/** Steps a second: a drag and the arrow keys both land on the series' 0.1 s. */
+const PER_SECOND = 10;
+const STEP = 1 / PER_SECOND;
 /** A drag shorter than this share of the plot is a click. */
 const LEAST = 0.01;
 
@@ -16,10 +17,11 @@ const THUMBS = [
 
 type SetRange = (from: number, until: number) => void;
 
-/** A drag across the plot: where it started, and the stretch to where the pointer is. */
+/** A drag across the plot: where it started, and the stretch to where the pointer is, on the step. */
 const useDrag = (end: number, setRange: SetRange) => {
   const [anchor, setAnchor] = useState<number>();
-  const timeOf = (event: PointerEvent<HTMLElement>) => shareAcross(event) * end;
+  const timeOf = (event: PointerEvent<HTMLElement>) =>
+    Math.min(end, Math.round(shareAcross(event) * end * PER_SECOND) / PER_SECOND);
   const handleEnd = () => {
     setAnchor(undefined);
   };
@@ -39,13 +41,30 @@ const useDrag = (end: number, setRange: SetRange) => {
   };
 };
 
-/** The range as a drag sets it, and as the slider's two edges. */
+/** The window framed, and what lies outside it shaded, all from the one range the handles sit on. */
+const shownOf = (end: number, { from, until }: Range) => ({
+  before: { left: 0, width: leftOf(from, end) },
+  frame: { left: leftOf(from, end), width: widthOf(from, until, end) },
+  after: { left: leftOf(until, end), right: 0 },
+});
+
+/** The whole run is no range. */
+const rangeOf = (from: number, until: number, end: number) =>
+  from <= 0 && until >= end - STEP / 2 ? undefined : { from, until };
+
+const isSame = (one: Range | undefined, other: Range | undefined) =>
+  one?.from === other?.from && one?.until === other?.until;
+
+/** The range as a drag sets it, and as the slider's two edges, each a handle of its own. */
 export const useRangeSelection = ({ label, end, range, onChange }: RangeSelectionProps) => {
+  // A move that lands on the same steps changes nothing, so every view isn't drawn again for it.
   const setRange: SetRange = (from, until) => {
-    onChange(from <= 0 && until >= end - STEP / 2 ? undefined : { from, until });
+    const next = rangeOf(from, until, end);
+    if (!isSame(next, range)) onChange(next);
   };
   return {
     area: useDrag(end, setRange),
+    shown: shownOf(end, range ?? { from: 0, until: end }),
     slider: {
       'aria-label': label,
       minValue: 0,
@@ -59,7 +78,7 @@ export const useRangeSelection = ({ label, end, range, onChange }: RangeSelectio
     },
     thumbs: THUMBS.map((thumb) => ({
       ...thumb,
-      className: range === undefined ? styles.edge : styles.shownEdge,
+      className: styles.handle,
       style: { transform: 'translateX(-50%)' },
     })),
   };

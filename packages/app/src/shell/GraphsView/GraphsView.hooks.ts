@@ -56,10 +56,10 @@ export const useGraphsView = (props: GraphsViewProps) => {
     graphs: shownOf(graphs, layout.has).map((graph) => {
       const { selected, onSelect, panel } = pickFor(graph.id);
       const context = { fight, library, marks, window, selected, onSelect };
-      const { bars, lines, table, legend, scale, side } = graphViewOf(graph, context);
+      const { bars, lines, legend, scale, side } = graphViewOf(graph, context);
       const index = graphs.indexOf(graph);
       const row = { ...graphRowOf(graph, index, layout), legend, scale, side, start, end, marks };
-      return { key: graph.id, row, bars, lines, table, panel };
+      return { key: graph.id, row, bars, lines, panel };
     }),
     axis: { start, end, label: `${formatStat(binOf(end - start))} s a bar` },
     dealt,

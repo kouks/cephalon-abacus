@@ -1,12 +1,13 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 
+import { LABEL } from '@/graphs/PlotFrame/PlotFrame.css';
 import { theme } from '@/theme/Theme.css';
 
-/** The graph stack's label column, then the pellets and the summary in the rest. */
+/** The graph stack's label column, then the pellets and the summary in the rest, on the raised ground. */
 export const panel = style({
   display: 'grid',
-  gridTemplateColumns: '10rem minmax(0, 1fr)',
-  '@media': { 'screen and (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' } },
+  gridTemplateColumns: `${LABEL} minmax(0, 1fr)`,
+  background: theme.color.surface.raised,
 });
 
 export const label = style({

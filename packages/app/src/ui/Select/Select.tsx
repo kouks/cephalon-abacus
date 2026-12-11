@@ -19,6 +19,8 @@ export type SelectProps = FieldProps & {
   readonly placeholder?: string;
   /** For a field whose neighbours say what it is: the picker's polarity. */
   readonly isLabelHidden?: boolean;
+  /** Small, in a row of small controls: the run's window. */
+  readonly size?: 'sm' | 'md';
 };
 
 /** One of a list too long to show at once, picked from a popover: a firing mode, a faction. */
@@ -29,7 +31,7 @@ export const Select = (props: SelectProps) => {
       <Label className={props.isLabelHidden === true ? control.hidden : control.label}>
         {props.label}
       </Label>
-      <Button className={`${control.focusRing} ${styles.trigger}`}>
+      <Button className={`${control.focusRing} ${styles.trigger[props.size ?? 'md']}`}>
         <SelectValue className={styles.value} />
         <Icon name="chevronDown" />
       </Button>

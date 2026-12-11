@@ -8,7 +8,6 @@ import type { EventKind } from '@/graphs/events';
 import { EventStrip } from '@/graphs/EventStrip/EventStrip';
 import { GraphDialog } from '@/graphs/GraphDialog/GraphDialog';
 import { GraphRow } from '@/graphs/GraphRow/GraphRow';
-import { GraphTable } from '@/graphs/GraphTable/GraphTable';
 import { LineSeries } from '@/graphs/LineSeries/LineSeries';
 import type { Range } from '@/graphs/time';
 import { TimeAxis } from '@/graphs/TimeAxis/TimeAxis';
@@ -51,13 +50,13 @@ const Toggles = ({ toggles, onCustom }: Pick<View, 'toggles' | 'onCustom'>) => (
     </span>
     <div className={styles.list}>
       {toggles.map(({ id, label, isSelected, onChange }) => (
-        <ToggleButton key={id} isSelected={isSelected} onChange={onChange}>
+        <ToggleButton key={id} size="xs" isSelected={isSelected} onChange={onChange}>
           <Icon name={isSelected ? 'check' : 'plus'} />
           {label}
         </ToggleButton>
       ))}
       <span className={styles.end}>
-        <Button icon="plus" variant="secondary" onPress={onCustom}>
+        <Button icon="plus" variant="secondary" size="sm" onPress={onCustom}>
           Custom graph
         </Button>
       </span>
@@ -84,7 +83,7 @@ const Dealt = ({ dealt }: Pick<View, 'dealt'>) => (
 /**
  * The run as graphs on one time axis: the whole run in small to pick a window, the graphs to turn
  * on, the events lane, each graph in the window, a shot opened from a bar under its graph, and the
- * axis; what the window dealt; each graph's numbers as a table.
+ * axis; and what the window dealt.
  */
 export const GraphsView = (props: GraphsViewProps) => {
   const { overview, toggles, onCustom, lane, graphs, axis, dealt, dialog } = useGraphsView(props);
@@ -105,11 +104,6 @@ export const GraphsView = (props: GraphsViewProps) => {
       ])}
       <TimeAxis {...axis} />
       <Dealt dealt={dealt} />
-      <div className={styles.tables}>
-        {graphs.map(({ key, table }) => (
-          <GraphTable key={key} {...table} />
-        ))}
-      </div>
       <GraphDialog {...dialog} />
     </div>
   );

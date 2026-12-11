@@ -23,22 +23,27 @@ export type RangeSelectionProps = {
 };
 
 /**
- * A stretch of the fight to look at: dragged across the graph, or its start and end set by the
- * arrow keys. Each graph shows it as a band, through its `marks`.
+ * A stretch of the fight to look at: dragged across the graph, or an edge dragged by its handle or
+ * set by the arrow keys. It frames the stretch and shades the rest.
  */
 export const RangeSelection = (props: RangeSelectionProps) => {
-  const { area, slider, thumbs } = useRangeSelection(props);
+  const { area, shown, slider, thumbs } = useRangeSelection(props);
   return (
     <div className={styles.area} {...area}>
       {props.children}
       {props.hasEdges !== false && (
-        <Slider className={styles.overlay} {...slider}>
-          <SliderTrack className={styles.track}>
-            {thumbs.map((thumb) => (
-              <SliderThumb key={thumb.index} {...thumb} />
-            ))}
-          </SliderTrack>
-        </Slider>
+        <>
+          <span className={styles.shade} style={shown.before} aria-hidden />
+          <span className={styles.shade} style={shown.after} aria-hidden />
+          <span className={styles.frame} style={shown.frame} aria-hidden />
+          <Slider className={styles.overlay} {...slider}>
+            <SliderTrack className={styles.track}>
+              {thumbs.map((thumb) => (
+                <SliderThumb key={thumb.index} {...thumb} />
+              ))}
+            </SliderTrack>
+          </Slider>
+        </>
       )}
     </div>
   );

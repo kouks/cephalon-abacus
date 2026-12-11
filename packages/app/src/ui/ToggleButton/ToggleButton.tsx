@@ -11,13 +11,15 @@ export type ToggleButtonProps = {
   readonly onChange: (isSelected: boolean) => void;
   /** Disables the toggle, and says why. */
   readonly disabledReason?: string;
+  /** Small, in a row of toggles: a graph's, a timeline's group. */
+  readonly size?: 'xs' | 'md';
 };
 
 /** A button that stays on or off: Steel Path, Aiming. */
 export const ToggleButton = (props: ToggleButtonProps) => {
   const { toggle, reason, isTipOpen, handleTipChange } = useToggleButton(props);
   const element = (
-    <AriaToggleButton className={styles.toggle} {...toggle}>
+    <AriaToggleButton className={styles.toggle[props.size ?? 'md']} {...toggle}>
       {props.children}
     </AriaToggleButton>
   );

@@ -18,11 +18,11 @@ export type TimelineLanesProps = {
   readonly marks: readonly Mark[];
 };
 
-/** A group's name, and how to read its rows. */
-const Head = ({ title, words }: { readonly title: string; readonly words: string }) => (
+/** A group's name, and what its rows add up to where it says. */
+const Head = ({ title, words }: { readonly title: string; readonly words?: string }) => (
   <div className={styles.head}>
     <h3 className={subhead}>{title}</h3>
-    <p className={styles.words}>{words}</p>
+    {words !== undefined && <p className={styles.words}>{words}</p>}
   </div>
 );
 
@@ -40,10 +40,7 @@ const Weapon = ({ weapon, frame }: Pick<Shown, 'weapon'> & { readonly frame: Fra
 const Buffs = ({ buffs, frame }: Pick<Shown, 'buffs'> & { readonly frame: Frame }) =>
   buffs && (
     <>
-      <Head
-        title="Buffs"
-        words="A band while it is up, its stacks on it, a notch where it is refreshed"
-      />
+      <Head title="Buffs" />
       {buffs.map(({ key, label, spans, notches }) => (
         <UptimeRow key={key} {...{ label, spans, notches }} {...frame} />
       ))}
@@ -53,10 +50,7 @@ const Buffs = ({ buffs, frame }: Pick<Shown, 'buffs'> & { readonly frame: Frame 
 const Debuffs = ({ debuffs, frame }: Pick<Shown, 'debuffs'> & { readonly frame: Frame }) =>
   debuffs && (
     <>
-      <Head
-        title="Enemy debuffs"
-        words="A mark where a proc lands, the stacks as steps with their count"
-      />
+      <Head title="Enemy debuffs" />
       {debuffs.map(({ key, ...lane }) => (
         <StackLane key={key} {...lane} {...frame} />
       ))}

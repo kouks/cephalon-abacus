@@ -12,7 +12,7 @@ type Content =
 
 export type ButtonProps = Content & {
   readonly variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  readonly size?: 'md' | 'lg';
+  readonly size?: 'xs' | 'sm' | 'md' | 'lg';
   readonly type?: 'button' | 'submit';
   readonly onPress?: () => void;
   /** Takes focus as it appears: the safe choice of an alert dialog. */

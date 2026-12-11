@@ -1,15 +1,9 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The band's part under the runs: the run picked, flush, as wide as the band. */
-export const section = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[3],
-  padding: `${theme.space[4]} ${theme.space[5]} ${theme.space[5]}`,
-  minWidth: 0,
-});
+/** The band's part under the runs: the run picked, flush, as wide as the band, its rows padded inside. */
+export const section = style({ display: 'flex', flexDirection: 'column', minWidth: 0 });
 
 /** "Run 57", what it was, and the cards that pick it at the end. */
 export const header = style({
@@ -17,7 +11,13 @@ export const header = style({
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: `${theme.space[2]} ${theme.space[4]}`,
+  padding: `${theme.space[3]} ${theme.space[5]}`,
 });
+
+/** A view keeps the width its graphs need, and scrolls sideways where the screen is narrower. */
+export const scroll = style({ overflowX: 'auto' });
+
+globalStyle(`${scroll} > *`, { minWidth: '60rem' });
 
 export const actions = style({ marginInlineStart: 'auto' });
 

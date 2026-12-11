@@ -40,7 +40,7 @@ const Toggles = ({ toggles, words }: Pick<View, 'toggles' | 'words'>) => (
     </span>
     <div className={list}>
       {toggles.map(({ id, label, count, ...toggle }) => (
-        <ToggleButton key={id} {...toggle}>
+        <ToggleButton key={id} size="xs" {...toggle}>
           <Icon name={toggle.isSelected ? 'check' : 'plus'} />
           {/* A space before the count, so its name reads "Shots 5". */}
           {`${label} `}

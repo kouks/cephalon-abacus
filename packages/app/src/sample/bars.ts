@@ -131,3 +131,11 @@ export const totalsOf = (bars: readonly Bar[]) => {
   }
   return [...totals.values()];
 };
+
+/** The bars as one part each, in one colour: the overview's, which shows where the damage fell. */
+export const plainBarsOf = (bars: readonly Bar[]): readonly Bar[] =>
+  bars.map((bar) => {
+    const value = sum(bar.segments.map((segment) => segment.value));
+    const color = theme.color.text.muted;
+    return { ...bar, segments: value > 0 ? [{ key: 'all', value, color }] : [] };
+  });
