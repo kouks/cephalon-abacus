@@ -9,6 +9,7 @@ import { TextField } from '@/ui/TextField/TextField';
 
 import type { Mark } from '../events';
 import { PlotFrame } from '../PlotFrame/PlotFrame';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './GraphRow.css';
 import { useGraphRow } from './GraphRow.hooks';
 
@@ -55,7 +56,9 @@ export type GraphRowProps = {
 const Ticks = ({ values }: { readonly values: readonly string[] }) => (
   <div className={styles.ticks} aria-hidden>
     {values.map((value, index) => (
-      <span key={String(index)}>{value}</span>
+      <span key={String(index)}>
+        <ShortNumber>{value}</ShortNumber>
+      </span>
     ))}
   </div>
 );
@@ -81,7 +84,9 @@ const Label = ({ title, legend, scale, menu }: LabelProps) => (
             <span className={styles.name}>
               <DamageText>{label}</DamageText>
             </span>
-            <span className={styles.value}>{value}</span>
+            <span className={styles.value}>
+              <ShortNumber>{value}</ShortNumber>
+            </span>
           </li>
         ))}
       </ul>
