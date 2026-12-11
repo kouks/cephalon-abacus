@@ -1,0 +1,118 @@
+import { DamageText } from '@/damage/DamageText/DamageText';
+import type { shotSummaryOf } from '@/sample/shotSummary';
+import { Button } from '@/ui/Button/Button';
+import { Dialog } from '@/ui/Dialog/Dialog';
+import { Icon } from '@/ui/Icon/Icon';
+
+import { PelletTable, type PelletTableProps } from '../PelletTable/PelletTable';
+import { ShotBreakdown, type ShotBreakdownProps } from '../ShotBreakdown/ShotBreakdown';
+import * as styles from './ShotPanel.css';
+import { useShotPanel } from './ShotPanel.hooks';
+
+/** The shot before or after: its name, or why there is none. */
+type Step = {
+  readonly label: string;
+  readonly onPress?: () => void;
+  readonly disabledReason?: string;
+};
+
+export type ShotPanelProps = {
+  /** "Shot 12". */
+  readonly title: string;
+  /** "At 9.71 s · magazine 3". */
+  readonly where: string;
+  readonly previous: Step;
+  readonly next: Step;
+  readonly onClose: () => void;
+  readonly pellets: PelletTableProps['pellets'];
+  readonly summary: ReturnType<typeof shotSummaryOf>;
+  /** Every factor of the shot, a press further. */
+  readonly breakdown: ShotBreakdownProps;
+};
+
+type Panel = ReturnType<typeof useShotPanel>;
+
+/** Its parts as one bar, and a legend of each with what it dealt. */
+const Parts = ({ parts }: { readonly parts: ShotPanelProps['summary']['types'] }) => (
+  <div className={styles.parts}>
+    <div className={styles.bar} aria-hidden>
+      {parts.map(({ id, value, color }) => (
+        <span key={id} style={{ width: `${String(value * 100)}%`, background: color }} />
+      ))}
+    </div>
+    <ul className={styles.legend}>
+      {parts.map(({ id, label, color, amount }) => (
+        <li key={id}>
+          <span className={styles.swatch} style={{ background: color }} aria-hidden />
+          <DamageText>{label}</DamageText> <span className={styles.amount}>{amount}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+/** The shot in all: its damage, by crit tier and by type, the DoTs it set off, and its every factor. */
+const Summary = ({
+  summary,
+  onOpen,
+}: {
+  readonly summary: Panel['summary'];
+  readonly onOpen: () => void;
+}) => (
+  <div className={styles.summary}>
+    <p className={styles.total}>
+      <strong>{summary.total}</strong> {summary.words}
+    </p>
+    {summary.tiers.length > 0 && <Parts parts={summary.tiers} />}
+    <Parts parts={summary.types} />
+    {summary.dots.length > 0 && (
+      <ul className={styles.dots} aria-label="DoTs it set off">
+        {summary.dots.map(({ id, label, detail }) => (
+          <li key={id}>
+            <DamageText>{label}</DamageText> <span className={styles.detail}>· {detail}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    <span>
+      <Button variant="secondary" onPress={onOpen}>
+        Every factor of this shot
+        <Icon name="chevronRight" />
+      </Button>
+    </span>
+  </div>
+);
+
+/**
+ * A shot opened from its bar: its name, time and magazine, the shots either side and a close
+ * button; its pellets as columns; what it dealt in all; and every factor of it in a dialog.
+ */
+export const ShotPanel = (props: ShotPanelProps) => {
+  const panel = useShotPanel(props);
+  return (
+    <section className={styles.panel} aria-labelledby={panel.headingId}>
+      <div className={styles.label}>
+        <div className={styles.head}>
+          <h3 id={panel.headingId} className={styles.title}>
+            {props.title}
+          </h3>
+          <Button icon="close" label="Close the shot" variant="ghost" onPress={props.onClose} />
+        </div>
+        <p className={styles.where}>{props.where}</p>
+        <div className={styles.steps}>
+          <Button icon="chevronLeft" variant="secondary" {...props.previous} />
+          <Button icon="chevronRight" variant="secondary" {...props.next} />
+        </div>
+      </div>
+      <div className={styles.body}>
+        <div className={styles.pellets}>
+          <PelletTable pellets={props.pellets} label={panel.pelletsLabel} />
+        </div>
+        <Summary summary={props.summary} onOpen={panel.handleOpen} />
+      </div>
+      <Dialog title={props.title} size="xl" {...panel.dialog}>
+        <ShotBreakdown {...props.breakdown} />
+      </Dialog>
+    </section>
+  );
+};

@@ -25,6 +25,10 @@ export type Body = {
   readonly swaps?: readonly Swap[];
 };
 
+/** A hit's trace, with how much of a hit it is where that is less than all of one. */
+const tracedOf = ({ hit, amount }: Fought['hits'][number]) =>
+  amount === 1 ? hit.trace : { ...hit.trace, share: amount };
+
 /** Every trace, or as many as are kept. */
 type Tracing = { readonly duration: number; readonly isFull: boolean };
 
@@ -39,7 +43,7 @@ export const bodyOf = (fought: Fought, { duration, isFull }: Tracing): Body => {
     direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
     dot: ticks.reduce((sum, tick) => sum + tickDamageOf(tick), 0),
     series: seriesOf(fought, lasted),
-    trace: kept(hits.map(({ hit }) => hit.trace)),
+    trace: kept(hits.map(tracedOf)),
     ticks: kept(ticks),
     ...(swaps.length === 0 ? {} : { swaps }),
   };

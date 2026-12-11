@@ -6,6 +6,7 @@ import { enemy } from '@abacus/data/testing/fixtures';
 import { add, mod } from '@/testing/build';
 import { attackOf, simulateBuild } from '@/testing/metrics';
 import { MOST_TRACES } from '@/timeline/series';
+import type { HitTrace } from '@/trace/hitTrace';
 
 /** The test rifle, crits that double it half the time, and procs that bleed half the time. */
 const RIFLE = attackOf('normal', {
@@ -54,6 +55,22 @@ describe('one run of a fight, in full (BIBLE §9, ABA-184)', () => {
       expect(damageOf(tier)).toBeCloseTo(total(values), 6);
     }
     expect(fight({}).trace.every(({ critTier }) => critTier === undefined)).toBe(true);
+  });
+
+  it('traces how much of a hit each is, so a run’s traces add up to what it dealt (ABA-193)', () => {
+    const split = (scenario: object) =>
+      simulateBuild({
+        attacks: [{ ...RIFLE, multishot: 1.5 }],
+        scenario: { duration: 2, ...scenario },
+      });
+    const total = (values: Iterable<number>) => [...values].reduce((sum, value) => sum + value, 0);
+    const dealt = (trace: readonly HitTrace[]) =>
+      total(trace.map(({ perType, share = 1 }) => share * total(perType.values())));
+    const expected = split({});
+    const drawn = split({ mode: 'montecarlo', seed: 5, runs: 1, run: 0 });
+    expect(expected.trace.some(({ share }) => share === 0.5)).toBe(true);
+    expect(dealt(expected.trace)).toBeCloseTo(expected.direct, 6);
+    expect(dealt(drawn.trace)).toBeCloseTo(drawn.direct, 6);
   });
 
   it('says there is no such run', () => {

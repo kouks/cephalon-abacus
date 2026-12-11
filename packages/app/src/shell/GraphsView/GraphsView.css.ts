@@ -34,3 +34,15 @@ export const end = style({ marginInlineStart: 'auto' });
 export const note = style({ margin: 0, color: theme.color.text.muted, fontSize: theme.size.sm });
 
 export const tables = style({ display: 'flex', flexDirection: 'column', gap: theme.space[1] });
+
+/** What the window dealt: its title, its words and the split, over its table. */
+export const dealt = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });
+
+export const dealtHead = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: `${theme.space[2]} ${theme.space[3]}`,
+});
+
+export const words = style({ color: theme.color.text.muted, fontSize: theme.size.sm });

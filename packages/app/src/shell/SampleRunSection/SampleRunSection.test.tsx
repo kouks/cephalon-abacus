@@ -23,7 +23,10 @@ const renderRun = (storage = memoryStorage()) => {
 };
 
 const graphTitles = () =>
-  screen.getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent);
+  screen
+    .getAllByRole('heading', { level: 3 })
+    .map(({ textContent }) => textContent)
+    .filter((title) => title !== 'What it dealt');
 
 const legendOf = (title: string) =>
   within(screen.getByRole('list', { name: `${title} in the window` }))

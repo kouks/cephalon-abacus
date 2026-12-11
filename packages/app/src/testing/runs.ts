@@ -22,8 +22,8 @@ export const felarxDps: readonly number[] = (felarxRuns.spread?.each ?? []).flat
   ({ timeToKill, damage, lasted }) => (timeToKill === undefined ? [] : [damage / lasted]),
 );
 
-/** The same fight in expected value: one fight, its sums as likely as each. */
-export const felarxExpected = simulateNow({ ...felarxFight, mode: 'expected' }, library);
+/** The same fight in expected value: one fight, its sums as likely as each, every hit and tick traced, as the app's sample run is. */
+export const felarxExpected = simulateNow({ ...felarxFight, mode: 'expected', run: 0 }, library);
 
 /** Felarx at Clem, who outlives every one of 20 short runs. */
 export const clemFight = {
