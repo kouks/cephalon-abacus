@@ -38,7 +38,7 @@ it('shows the default build’s results against the default target, and how far 
   renderScreen();
   expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
   expect(await screen.findByText('Burst DPS')).toBeTruthy();
-  expect(screen.getByText('Clem without armor · level 9,999')).toBeTruthy();
+  expect(screen.getByText('Clem · level 9,999')).toBeTruthy();
   expect(screen.getByRole('checkbox', { name: 'Steel Path', checked: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
   expect(screen.getByText('Update 44 · 44.1.4.1')).toBeTruthy();
