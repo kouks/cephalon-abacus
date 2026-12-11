@@ -37,6 +37,21 @@ it.each(['/', '/nowhere'])('opens the landing page at %s', async (path) => {
 });
 
 it.each([
+  ['Warframe Wiki', 'https://wiki.warframe.com'],
+  ['CC BY-NC-SA 3.0', 'https://creativecommons.org/licenses/by-nc-sa/3.0/'],
+  ['Source on GitHub', 'https://github.com/kouks/cephalon-abacus'],
+])('leaves the %s link at its own URL, outside the app', async (name, url) => {
+  render(at('/build'));
+  expect((await screen.findByRole('link', { name })).getAttribute('href')).toBe(url);
+});
+
+it('routes a link inside the app', async () => {
+  render(at('/nowhere'));
+  const home = await screen.findByRole('link', { name: 'Cephalon Abacus' });
+  expect(home.getAttribute('href')).toBe('/');
+});
+
+it.each([
   [{ id: 'braton', name: 'Braton' }, 'Braton'],
   [{ id: 'braton' }, 'Felarx'],
   ['braton', 'Felarx'],

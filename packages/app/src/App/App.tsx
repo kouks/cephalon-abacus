@@ -1,5 +1,5 @@
 import { RouterProvider } from 'react-aria-components';
-import { Navigate, Route, Routes, useHref } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 
 import { DebugPage } from '@/DebugPage/DebugPage';
 import type { Engine } from '@/engine/connectEngine';
@@ -19,7 +19,7 @@ export type AppProps = {
  * to `/`. React Aria's links move between them without a reload.
  */
 export const App = ({ engine }: AppProps) => {
-  const { navigate, weapon, handleStart } = useApp();
+  const { navigate, useHref, weapon, handleStart } = useApp();
   return (
     <RouterProvider navigate={navigate} useHref={useHref}>
       <Routes>

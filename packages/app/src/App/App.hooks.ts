@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router';
+import { useHref, useLocation, useNavigate } from 'react-router';
 
 import type { Weapon } from '@abacus/data/schema/weapon';
 
@@ -15,13 +15,23 @@ const pickedIn = (state: unknown): Picked | undefined =>
     ? { id: state.id, name: state.name }
     : undefined;
 
-/** The router's navigate, which React Aria's links call, and the weapon the first build is of. */
+/** A scheme, as an absolute URL starts: `https:`, `mailto:`. */
+const ABSOLUTE = /^[a-z][a-z\d+.-]*:/i;
+
+/** The router's href for a path in the app; an absolute URL, as the footer's, as it is. */
+const useRoutedHref = (href: string) => {
+  const routed = useHref(href);
+  return ABSOLUTE.test(href) ? href : routed;
+};
+
+/** The router's navigate and href, which React Aria's links call, and the weapon the first build is of. */
 export const useApp = () => {
   const navigate = useNavigate();
   const state: unknown = useLocation().state;
   return {
     // React Aria wants a navigate that returns nothing; the router's may return a promise of nothing.
     navigate: (path: string) => void navigate(path),
+    useHref: useRoutedHref,
     weapon: pickedIn(state),
     handleStart: ({ id, name }: Weapon) => void navigate('/build', { state: { id, name } }),
   };
