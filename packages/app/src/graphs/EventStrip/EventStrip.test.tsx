@@ -18,10 +18,12 @@ it('sums the events up, and shows or hides a kind from its menu, by keyboard', a
   await userEvent.tab();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Events shown' }));
   await userEvent.keyboard('{Enter}');
-  expect(screen.queryByRole('menuitem', { name: /Kills elsewhere/ })).toBeNull();
-  expect(screen.getByRole('menuitem', { name: /Reloads/ }).textContent).toContain('Hidden');
-  await userEvent.keyboard('{Enter}');
+  expect(screen.queryByRole('menuitemcheckbox', { name: /Kills elsewhere/ })).toBeNull();
+  expect(screen.getByRole('menuitemcheckbox', { name: 'Reloads', checked: false })).toBeTruthy();
+  expect(screen.getByRole('menuitemcheckbox', { name: 'Death', checked: true })).toBeTruthy();
+  await userEvent.keyboard('{Home}{Enter}');
   expect(handleToggle).toHaveBeenLastCalledWith('reload', true);
+  expect(screen.getByRole('menu')).toBeTruthy();
 });
 
 it('marks the kinds shown in the window, a band with its name and length', () => {

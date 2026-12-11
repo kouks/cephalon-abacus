@@ -33,7 +33,7 @@ export const useEventStrip = (props: EventStripProps) => {
       items: kinds.map((kind) => ({
         id: kind,
         label: EVENT_KINDS[kind].name,
-        badge: shown.includes(kind) ? 'Shown' : 'Hidden',
+        isChecked: shown.includes(kind),
       })),
       onAction: (id: string) => {
         const kind = kinds.find((each) => each === id);

@@ -45,7 +45,7 @@ export const IconTrigger: Story = {
   },
 };
 
-/** A graph's actions, its series in a submenu, each badged by whether it is shown. */
+/** A graph's actions, its series in a submenu of settings, each ticked while it is shown. */
 export const Submenu: Story = {
   args: {
     trigger: { icon: 'more', label: 'Actions for Damage', variant: 'ghost' },
@@ -55,9 +55,9 @@ export const Submenu: Story = {
         id: 'series',
         label: 'Series',
         items: [
-          { id: 'crits', label: 'Direct by crit tier', badge: 'Shown' },
-          { id: 'types', label: 'Direct by damage type', badge: 'Hidden' },
-          { id: 'health', label: 'Health', badge: 'Shown' },
+          { id: 'crits', label: 'Direct by crit tier', isChecked: true },
+          { id: 'types', label: 'Direct by damage type', isChecked: false },
+          { id: 'health', label: 'Health', isChecked: true },
         ],
       },
       { id: 'down', label: 'Move down' },

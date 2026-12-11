@@ -45,12 +45,24 @@ export const item = style({
 
 const bar = `inset 3px 0 0 ${theme.color.accent.base}`;
 
+const barFocused = `${bar}, inset 0 0 0 1px ${theme.color.accent.base}`;
+
 /**
- * A row of a popover's list, or a step of a walk: flush with its column, the chosen one on a darker
- * row with a thick accent bar along its edge, so it shows by shape as well as colour.
+ * A row of a popover's list, a setting in a menu, ticked and barred while on, or a step of a walk:
+ * flush with its column, the chosen one on a darker row with a thick accent bar along its edge, so
+ * it shows by shape as well as colour.
  */
 export const items = styleVariants({
   tick: [item],
+  check: [
+    item,
+    {
+      selectors: {
+        '&[data-selected]': { boxShadow: bar, borderStartStartRadius: 0, borderEndStartRadius: 0 },
+        '&[data-selected][data-focus-visible]': { boxShadow: barFocused },
+      },
+    },
+  ],
   step: [
     item,
     {
@@ -63,9 +75,7 @@ export const items = styleVariants({
           boxShadow: bar,
           fontWeight: theme.weight.medium,
         },
-        '&[data-selected][data-focus-visible]': {
-          boxShadow: `${bar}, inset 0 0 0 1px ${theme.color.accent.base}`,
-        },
+        '&[data-selected][data-focus-visible]': { boxShadow: barFocused },
       },
     },
   ],

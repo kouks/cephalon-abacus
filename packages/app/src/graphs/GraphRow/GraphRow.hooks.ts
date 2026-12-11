@@ -52,7 +52,7 @@ export const useGraphRow = (props: GraphRowProps) => {
           items: series.map(({ id, label, isShown }) => ({
             id: `${SERIES}${id}`,
             label,
-            badge: isShown ? 'Shown' : 'Hidden',
+            isChecked: isShown,
           })),
         },
         ...(isFirst ? [] : [{ id: 'up', label: 'Move up' }]),

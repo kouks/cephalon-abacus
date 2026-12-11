@@ -47,7 +47,7 @@ it('draws damage and DoT on one time axis, the run’s events over them, and its
   expect(screen.getByRole('slider', { name: 'Damage' })).toBeTruthy();
   expect(legendOf('Damage')).toEqual(expect.arrayContaining([expect.stringMatching(/^Health/)]));
   await userEvent.click(screen.getByRole('button', { name: 'Events shown' }));
-  expect(screen.getByRole('menuitem', { name: /Kills elsewhere/ })).toBeTruthy();
+  expect(screen.getByRole('menuitemcheckbox', { name: /Kills elsewhere/ })).toBeTruthy();
   await userEvent.keyboard('{Escape}');
   await userEvent.click(screen.getByRole('tab', { name: /^Timeline/ }));
   expect(screen.getByText('Galvanized Hell')).toBeTruthy();
@@ -67,12 +67,15 @@ it('turns a graph on by its toggle, keeps the layout, and removes a graph', asyn
 
 it('shows and hides a graph’s series, one split of direct damage at a time, and moves it', async () => {
   renderRun();
-  await act('Damage', /^Series/, /^Health/);
-  expect(legendOf('Damage')).not.toEqual(
-    expect.arrayContaining([expect.stringMatching(/^Health/)]),
-  );
-  await act('Damage', /^Series/, /^Direct by damage type/);
+  await act('Damage', /^Series/);
+  const series = (name: string) => screen.getByRole('menuitemcheckbox', { name });
+  await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Health' }));
+  await userEvent.click(series('Direct by damage type'));
+  expect(series('Health').getAttribute('aria-checked')).toBe('false');
+  expect(series('Direct by crit tier').getAttribute('aria-checked')).toBe('false');
+  await userEvent.keyboard('{Escape}{Escape}');
   const legend = legendOf('Damage');
+  expect(legend).not.toEqual(expect.arrayContaining([expect.stringMatching(/^Health/)]));
   expect(legend).toEqual(expect.arrayContaining([expect.stringMatching(/^Slash/)]));
   expect(legend).not.toEqual(expect.arrayContaining([expect.stringMatching(/^White/)]));
   await act('Damage', /^Move down/);

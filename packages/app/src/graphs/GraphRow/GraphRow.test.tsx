@@ -57,8 +57,11 @@ it('shows a series from its submenu, and moves the graph', async () => {
   const { onToggleSeries, onMoveUp, onMoveDown } = renderRow();
   await userEvent.click(screen.getByRole('button', { name: 'Actions for Damage' }));
   await userEvent.click(screen.getByRole('menuitem', { name: /^Series/ }));
-  await userEvent.click(await screen.findByRole('menuitem', { name: /^Armor.*Hidden/ }));
+  await userEvent.click(
+    await screen.findByRole('menuitemcheckbox', { name: 'Armor', checked: false }),
+  );
   expect(onToggleSeries).toHaveBeenCalledWith('armor');
+  await userEvent.keyboard('{Escape}{Escape}');
   await userEvent.click(screen.getByRole('button', { name: 'Actions for Damage' }));
   await userEvent.click(screen.getByRole('menuitem', { name: 'Move up' }));
   await userEvent.click(screen.getByRole('button', { name: 'Actions for Damage' }));

@@ -62,3 +62,51 @@ it('opens a submenu by the right arrow, and acts on its item', async () => {
   await userEvent.keyboard('{Enter}');
   expect(handleAction).toHaveBeenCalledWith('health');
 });
+
+it('keeps a menu of settings open as they are toggled, each ticked while on', async () => {
+  const handleAction = vi.fn();
+  render(
+    <Menu
+      trigger={{ children: 'Events shown' }}
+      items={[
+        { id: 'reload', label: 'Reloads', isChecked: true },
+        { id: 'death', label: 'Death', isChecked: false },
+      ]}
+      onAction={handleAction}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Events shown' }));
+  expect(screen.getByRole('menuitemcheckbox', { name: 'Reloads', checked: true })).toBeTruthy();
+  await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Death', checked: false }));
+  await userEvent.keyboard('{ArrowUp}{Enter}');
+  expect(handleAction.mock.calls).toEqual([['death'], ['reload']]);
+  expect(screen.getByRole('menu')).toBeTruthy();
+});
+
+it('keeps the menu open as a submenu’s settings are toggled', async () => {
+  const handleAction = vi.fn();
+  render(
+    <Menu
+      trigger={{ children: 'Actions' }}
+      items={[
+        { id: 'rename', label: 'Rename' },
+        {
+          id: 'series',
+          label: 'Series',
+          items: [
+            { id: 'health', label: 'Health', isChecked: true },
+            { id: 'armor', label: 'Armor', isChecked: false },
+          ],
+        },
+      ]}
+      onAction={handleAction}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+  expect(screen.getByRole('menuitem', { name: 'Rename' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Series' }));
+  await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Health' }));
+  await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Armor' }));
+  expect(handleAction.mock.calls).toEqual([['health'], ['armor']]);
+  expect(screen.getAllByRole('menu')).toHaveLength(2);
+});
