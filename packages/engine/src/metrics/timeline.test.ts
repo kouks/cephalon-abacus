@@ -112,6 +112,51 @@ describe('what changed over a fight (BIBLE §9, ABA-184)', () => {
   });
 });
 
+describe('when switches earn and status stacks live (BIBLE §9, §13, ABA-264)', () => {
+  it('has a switch earn at each kill, renewed at its most once it is there', () => {
+    const condition = {
+      trigger: 'onKill',
+      target: 'self',
+      stacks: { max: 2, perTrigger: 1, decay: 'all', duration: 20 },
+    };
+    const buff = mod('buff', [add('damage.base', 1, { condition })]);
+    const { timeline } = fight({ duration: 5, killRate: 1 }, [buff]);
+    const after = timeline.earned;
+    expect(after.map(({ t, stacks }) => [t, stacks])).toEqual([
+      [1, 1],
+      [2, 2],
+      [3, 2],
+      [4, 2],
+    ]);
+    expect(after.map(({ key, until }) => [key, until])).toEqual(
+      [21, 22, 23, 24].map((until) => [timeline.switches[0]?.key, until]),
+    );
+  });
+
+  it('has the stacks live at a time add up to the status’s step, each from a traced hit', () => {
+    const run = fight({ mode: 'montecarlo', seed: 3, runs: 1, run: 0, duration: 10 });
+    const lives = run.timeline.stacks.filter(({ status }) => status === 'bleed');
+    const bleed = must(
+      run.timeline.statuses.find(({ status }) => status === 'bleed'),
+      'It bleeds',
+    );
+    expect(lives.length).toBeGreaterThan(3);
+    for (const { t, value } of bleed.steps) {
+      const live = lives.filter((life) => life.t <= t && life.until > t);
+      expect(live.reduce((sum, { amount }) => sum + amount, 0)).toBe(value);
+    }
+    for (const life of lives) {
+      const hit = run.trace.find(({ t, pellet }) => t === life.t && pellet === life.pellet);
+      expect(hit?.procs.map(({ status }) => status)).toContain('bleed');
+    }
+  });
+
+  it('ends a stack where the fight does, if it is still on', () => {
+    const { timeline, lasted } = fight({ duration: 2 });
+    expect(Math.max(...timeline.stacks.map(({ until }) => until))).toBeLessThanOrEqual(lasted);
+  });
+});
+
 describe('what each step of a fight dealt (BIBLE §9, ABA-184)', () => {
   const sumOf = (parts: readonly { readonly values: readonly number[] }[], index: number) =>
     parts.reduce((sum, { values }) => sum + (values[index] ?? 0), 0);

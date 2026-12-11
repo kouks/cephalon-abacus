@@ -52,6 +52,7 @@ const steppedDown = (switches: Statuses, key: string, at: number): Statuses => {
     amount: Math.min(total - each, 1),
     duration: step,
     endsAt: at + (each + 1) * step,
+    landed: { at },
   }));
   return new Map([...switches, [key, stacks]]);
 };
