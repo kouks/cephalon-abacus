@@ -7,8 +7,14 @@ import { frame } from '../PlotFrame/PlotFrame.css';
 
 export const area = style({ position: 'relative', display: 'flex', flexDirection: 'column' });
 
-/** The rows' columns over them, so the cursor moves across the plot column alone. */
-export const overlay = style([frame, { position: 'absolute', inset: 0, pointerEvents: 'none' }]);
+/**
+ * The rows' columns over them, so the cursor moves across the plot column alone. A view pads its
+ * rows at the sides, this area among them, so the overlay takes that padding to keep the columns.
+ */
+export const overlay = style([
+  frame,
+  { position: 'absolute', inset: 0, paddingInline: 'inherit', pointerEvents: 'none' },
+]);
 
 export const plot = style({ position: 'relative', gridColumn: 2 });
 
