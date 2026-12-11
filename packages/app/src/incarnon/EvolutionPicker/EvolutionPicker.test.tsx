@@ -64,6 +64,6 @@ it('leaves a tier empty by pressing its choice again', async () => {
 });
 
 it('shows nothing for a weapon without a form', () => {
-  renderPicker('soma-prime');
+  renderPicker('hek');
   expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
 });

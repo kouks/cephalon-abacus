@@ -6,6 +6,8 @@ import { withGunCO } from './conditionOverload/attacks';
 import type { Correction } from './corrections';
 import { corrected } from './corrections';
 import type { GunContext } from './gun';
+import type { EvolutionPage } from './evolutions/evolutions';
+import { withListedEvolutions } from './evolutions/evolutions';
 import { gunOf } from './gun';
 import { withWrittenForm } from './incarnon';
 import type { LuaTable } from './lua';
@@ -31,6 +33,8 @@ export type GunImport = {
   readonly mapOf?: MapEntry;
   /** The Condition Overload (Mechanic) page's attack catalog, set before the overrides. Absent: none. */
   readonly conditionOverload?: readonly CatalogRow[];
+  /** The pages that list Incarnon forms' evolutions, set before the overrides. Absent: none. */
+  readonly evolutions?: readonly EvolutionPage[];
 };
 
 export type Imported = {
@@ -48,31 +52,34 @@ const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =
     }, mapped);
 
 /**
+ * The weapon as the schema checks it. A form it refuses is left out with a note, and the weapon
+ * goes in without it, as it did before its evolutions were read (Gorgon's Auto-Charge, ABA-260).
+ */
+const parsedOf = (weapon: Mapped, notes: Notes) => {
+  const parsed = weaponSchema.safeParse(weapon);
+  const issues = (parsed.error?.issues ?? []).filter(({ path }) => path[0] === 'incarnon');
+  const { incarnon, ...rest } = weapon;
+  if (issues.length === 0 || incarnon === undefined) return parsed;
+  const words = issues.map(({ path, message }) => `${path.slice(1).join('.')}: ${message}`);
+  notes.add('Incarnon', `left out, as the schema refuses it: ${words.join('; ')}`);
+  return weaponSchema.safeParse(rest);
+};
+
+/**
  * The wiki's weapons as ours (ABA-155, ABA-156): each mapped, its overrides applied, and checked by the
  * schema. One that fails it is left out, its problems among the notes.
  */
 export const importGuns = (options: GunImport): Imported => {
   const { sources, gameVersion, procs, overrides, corrections = [], mapOf = gunOf } = options;
-  const catalog = options.conditionOverload ?? [];
+  const { conditionOverload: catalog = [], evolutions = [] } = options;
   const notes: Note[] = [];
   const weapons = sources
     .flatMap((source) => tablesIn(luaModule(source)))
     .flatMap(([key, gun]) => {
       const own = notesFor(key, notes);
-      const parsed = weaponSchema.safeParse(
-        withWrittenForm(
-          patched(
-            withGunCO(
-              mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs }),
-              catalog,
-              own,
-            ),
-            overrides,
-            own,
-          ),
-          own,
-        ),
-      );
+      const mapped = mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs });
+      const read = withListedEvolutions(withGunCO(mapped, catalog, own), evolutions, gameVersion);
+      const parsed = parsedOf(withWrittenForm(patched(read, overrides, own), own), own);
       for (const { path, message } of parsed.error?.issues ?? []) {
         own.add(`schema.${path.join('.')}`, message);
       }

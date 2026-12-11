@@ -2,6 +2,7 @@
  * `pnpm data:weapons --game-version <v>`: writes `library/weapons/` from the wiki's modules in
  * `packages/importers/wiki/` and the overrides (ABA-158). Only this writes those files.
  */
+import { readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -10,6 +11,7 @@ import { format, resolveConfig } from 'prettier';
 
 import { catalogOf } from './conditionOverload/catalog';
 import { correctionsFileSchema } from './corrections';
+import { evolutionPagesIn } from './evolutions/evolutions';
 import { WIKI_MODULES } from './modules';
 import { overridesFileSchema } from './overrides';
 import { weaponFiles } from './weaponFiles';
@@ -48,6 +50,7 @@ const files = weaponFiles({
     JSON.parse(await read('packages/importers/overrides/wikiCorrections.json')),
   ).corrections,
   conditionOverload: catalogOf(await read('packages/importers/wiki/conditionOverload.wiki')),
+  evolutions: evolutionPagesIn((file) => readFileSync(path.join(root, file), 'utf8')),
   procs,
   gameVersion,
 });

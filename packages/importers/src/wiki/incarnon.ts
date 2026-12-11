@@ -22,15 +22,14 @@ export const isFormAttack = (attack: LuaTable, all: readonly LuaTable[]): boolea
   return parentAttack !== undefined && isFormItself(parentAttack);
 };
 
-/** A form's evolutions are written by a person, in an override (ABA-157). */
+/** A form's evolutions are its page's (`evolutions/`, ABA-260), or an override's (ABA-157). */
 const formOf = (attacks: readonly Fields[], charge: Fields) => ({
   incarnon: { attacks, charge, evolutions: [] },
 });
 
 /**
- * The weapon once its overrides apply: a form whose evolutions no override gives is left out, with
- * a note, so a weapon that only takes an Incarnon Genesis (Braton) stays as it is until a person
- * writes them.
+ * The weapon once its overrides apply: a form whose evolutions neither its page nor an override
+ * gives is left out, with a note, and the weapon stays as it is until a person writes them.
  */
 export const withWrittenForm = (weapon: Mapped, notes: Notes): Mapped => {
   const { incarnon, ...rest } = weapon;

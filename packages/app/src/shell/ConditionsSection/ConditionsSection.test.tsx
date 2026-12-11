@@ -85,7 +85,7 @@ it('writes where the shots go into the scenario, which every build shares', asyn
 });
 
 it('has no Incarnon form for a weapon without one', () => {
-  renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'soma-prime', modules: [] } });
+  renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'hek', modules: [] } });
   expect(screen.queryByRole('switch', { name: 'Incarnon form' })).toBeNull();
 });
 

@@ -24,7 +24,7 @@ const renderPanel = (scenario: Scenario) => {
 const field = (name: string) => screen.getByRole<HTMLInputElement>('textbox', { name });
 
 it('shows a gun aiming, and no melee rows', () => {
-  renderPanel(scenarioOf({ weaponId: 'soma-prime' }));
+  renderPanel(scenarioOf({ weaponId: 'hek' }));
   expect(screen.getByRole('switch', { name: 'Aiming' })).toBeTruthy();
   expect(screen.queryByRole('textbox', { name: 'Combo' })).toBeNull();
   expect(screen.queryByRole('textbox', { name: 'Sniper combo' })).toBeNull();
