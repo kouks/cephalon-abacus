@@ -23,61 +23,80 @@ const renderRun = (storage = memoryStorage()) => {
 };
 
 const graphTitles = () =>
-  screen
-    .getAllByRole('heading', { level: 2 })
-    .map(({ textContent }) => textContent)
-    .filter((title) => title !== 'Run 1');
+  screen.getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent);
 
-it('draws damage, buffs and enemy debuffs on one time axis, and the run’s events', () => {
+const legendOf = (title: string) =>
+  within(screen.getByRole('list', { name: `${title} in the window` }))
+    .getAllByRole('listitem')
+    .map(({ textContent }) => textContent);
+
+const act = async (graph: string, ...path: RegExp[]) => {
+  await userEvent.click(screen.getByRole('button', { name: `Actions for ${graph}` }));
+  for (const name of path) await userEvent.click(await screen.findByRole('menuitem', { name }));
+};
+
+it('draws damage and DoT on one time axis, the run’s events over them, and its timeline', async () => {
   renderRun();
-  expect(graphTitles()).toEqual(['Damage', 'Buffs', 'Enemy debuffs']);
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status']);
+  expect(screen.getByRole('tab', { name: 'Graphs 2' })).toBeTruthy();
   expect(screen.getByText(/^Median · killed in .* · \d+ reloads?$/)).toBeTruthy();
-  const events = screen.getByRole('group', { name: 'Events shown' });
-  expect(within(events).getByRole('button', { name: /Kills elsewhere/ })).toBeTruthy();
-  expect(within(events).getByRole('button', { name: /Death/ })).toBeTruthy();
-  expect(within(events).getByRole('button', { name: /Incarnon/ })).toBeTruthy();
   expect(screen.getByRole('slider', { name: 'Damage' })).toBeTruthy();
+  expect(legendOf('Damage')).toEqual(expect.arrayContaining([expect.stringMatching(/^Health/)]));
+  await userEvent.click(screen.getByRole('button', { name: 'Events shown' }));
+  expect(screen.getByRole('menuitem', { name: /Kills elsewhere/ })).toBeTruthy();
+  await userEvent.keyboard('{Escape}');
+  await userEvent.click(screen.getByRole('tab', { name: /^Timeline/ }));
   expect(screen.getByText('Galvanized Hell')).toBeTruthy();
 });
 
-it('adds a graph from a template, keeps the layout, and removes a graph', async () => {
+it('turns a graph on by its toggle, keeps the layout, and removes a graph', async () => {
   const { storage, unmount } = renderRun();
-  const add = screen.getByRole('group', { name: 'Add a graph' });
-  await userEvent.click(within(add).getByRole('button', { name: 'Incarnon gauge' }));
-  expect(graphTitles()).toEqual(['Damage', 'Buffs', 'Enemy debuffs', 'Incarnon gauge']);
-  expect(within(add).queryByRole('button', { name: 'Incarnon gauge' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Incarnon gauge', pressed: false }));
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status', 'Incarnon gauge']);
   unmount();
   renderRun(storage);
-  expect(graphTitles()).toEqual(['Damage', 'Buffs', 'Enemy debuffs', 'Incarnon gauge']);
-  await userEvent.click(screen.getByRole('button', { name: 'Actions for Buffs' }));
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Remove graph' }));
-  expect(graphTitles()).toEqual(['Damage', 'Enemy debuffs', 'Incarnon gauge']);
-  expect(storage.kept.get(STORAGE_KEY)).not.toContain('"buffs"');
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status', 'Incarnon gauge']);
+  await act('DoT by status', /^Remove graph/);
+  expect(graphTitles()).toEqual(['Damage', 'Incarnon gauge']);
+  expect(storage.kept.get(STORAGE_KEY)).not.toContain('"dot"');
 });
 
-it('adds and removes a graph’s series, and moves a graph up', async () => {
+it('shows and hides a graph’s series, one split of direct damage at a time, and moves it', async () => {
   renderRun();
-  await userEvent.click(screen.getByRole('button', { name: /Remove.*Health/ }));
-  expect(screen.queryByRole('button', { name: /Remove.*Health/ })).toBeNull();
-  const [series] = screen.getAllByRole('button', { name: 'Series' });
-  await userEvent.click(series ?? document.body);
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Armor' }));
-  expect(screen.getByRole('button', { name: /Remove.*Armor/ })).toBeTruthy();
-  await userEvent.click(screen.getByRole('button', { name: 'Actions for Enemy debuffs' }));
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Move graph up' }));
-  expect(graphTitles()).toEqual(['Damage', 'Enemy debuffs', 'Buffs']);
+  await act('Damage', /^Series/, /^Health/);
+  expect(legendOf('Damage')).not.toEqual(
+    expect.arrayContaining([expect.stringMatching(/^Health/)]),
+  );
+  await act('Damage', /^Series/, /^Direct by damage type/);
+  const legend = legendOf('Damage');
+  expect(legend).toEqual(expect.arrayContaining([expect.stringMatching(/^Slash/)]));
+  expect(legend).not.toEqual(expect.arrayContaining([expect.stringMatching(/^White/)]));
+  await act('Damage', /^Move down/);
+  expect(graphTitles()).toEqual(['DoT by status', 'Damage']);
 });
 
-it('picks a range by the top graph’s edges, says what it dealt, and clears it', async () => {
+it('puts a graph of its own together', async () => {
   renderRun();
-  const add = screen.getByRole('group', { name: 'Add a graph' });
-  await userEvent.click(within(add).getByRole('button', { name: 'Incarnon gauge' }));
-  expect(screen.getAllByRole('slider', { name: /^Start/ })).toHaveLength(1);
+  await userEvent.click(screen.getByRole('button', { name: 'Custom graph' }));
+  const dialog = screen.getByRole('dialog', { name: 'Custom graph' });
+  const add = () => within(dialog).getByRole('button', { name: 'Add graph' });
+  expect(add().getAttribute('aria-disabled')).toBe('true');
+  await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Armor' }));
+  await userEvent.click(add());
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status', 'Custom']);
+});
+
+it('picks a window by the overview’s edges or the Select, and goes back to the whole run', async () => {
+  renderRun();
   screen.getByRole('slider', { name: /^Start/ }).focus();
   await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-  expect(screen.getByText(/^0\.2 to [\d.]+ s: [\d,]+ damage, [\d,]+ DPS$/)).toBeTruthy();
-  await userEvent.click(screen.getByRole('button', { name: 'Clear range' }));
-  expect(screen.getByText('Drag across a graph to pick a stretch of the run.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^0\.2 to [\d.]+ s/ })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Whole run' }));
+  expect(screen.queryByRole('button', { name: 'Whole run' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: /^Whole run/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'Incarnon form 1' }));
+  expect(screen.getByRole('button', { name: /^Incarnon form 1/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Whole run' })).toBeTruthy();
 });
 
 it('waits for its run', () => {

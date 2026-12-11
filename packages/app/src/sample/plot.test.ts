@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 
-import { barsOf, binOf } from './bars';
+import { barsOf, binOf, binsOf, totalsOf } from './bars';
 import { eventsOf } from './events';
 import { linesOf } from './lines';
 import { rowsOf } from './rows';
@@ -67,9 +67,26 @@ describe('what the sample run’s graphs draw', () => {
   it('puts a graph’s numbers in a table, a row for each bar', () => {
     const bars = barsOf(fight, { series: ['crits', 'dot'], library });
     const lines = linesOf(fight, ['health']);
-    const table = tableOf({ lasted: fight.lasted, bars, lines });
+    const times = binsOf(fight).map(({ t }) => t);
+    const table = tableOf({ times, bars, lines });
     expect(table.columns).toEqual(['Time', 'Direct', 'DoT', 'Health']);
     expect(table.rows).toHaveLength(bars.length);
     expect(table.rows[1]?.[0]).toBe(`${String(binOf(fight.lasted))} s`);
+  });
+
+  it('bins a window from the step it starts in, finer as it is shorter, and adds up its legend', () => {
+    const window = { from: 2.05, until: 4 };
+    const bars = barsOf(fight, { series: ['crits', 'dot'], library, window });
+    expect(bars[0]?.t).toBe(2.05);
+    expect(bars.at(-1)?.until).toBeCloseTo(4, 9);
+    expect(bars[1]?.t).toBeCloseTo(2.1, 9);
+    const total = totalsOf(bars).reduce((sum, { value }) => sum + value, 0);
+    const steps = fight.series.direct
+      .slice(20, 40)
+      .map((value, index) => value + (fight.series.dot[20 + index] ?? 0));
+    expect(total).toBeCloseTo(
+      steps.reduce((sum, value) => sum + value, 0),
+      3,
+    );
   });
 });

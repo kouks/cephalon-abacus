@@ -5,6 +5,7 @@ export const EVENT_KINDS = {
   incarnon: { name: 'Incarnon', one: 'Incarnon form', glyph: '◆' },
   break: { name: 'Breaks', one: 'Layer broken', glyph: '◇' },
   death: { name: 'Death', one: 'Enemy dies', glyph: '✕' },
+  end: { name: 'End of the run', one: 'End of the run, the enemy alive', glyph: '■' },
 } as const;
 
 export type EventKind = keyof typeof EVENT_KINDS;

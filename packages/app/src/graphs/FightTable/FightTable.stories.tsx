@@ -1,18 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { felarx } from '@/testing/fight';
-import {
-  BUFF_COLUMNS,
-  buffRowsOf,
-  DEBUFF_COLUMNS,
-  debuffRowsOf,
-  EVENT_COLUMNS,
-  eventRowsOf,
-} from '@/testing/fightLists';
-import { HIT_COLUMNS, hitRowsOf, SOURCE_COLUMNS, sourceRowsOf } from '@/testing/fightTables';
-import { Tabs } from '@/ui/Tabs/Tabs';
+import { HIT_COLUMNS, hitRowsOf } from '@/testing/fightTables';
 
 import { FightTable } from './FightTable';
 
@@ -34,41 +24,3 @@ export const Hits: Story = {};
 
 /** A row picked. */
 export const Picked: Story = { args: { selected: hits[4]?.id ?? '' } };
-
-/** The tables under the sample run, each a tab, all the same table. */
-const Tables = () => {
-  const [selected, setSelected] = useState<string>();
-  const table = (
-    id: string,
-    label: string,
-    props: Pick<Parameters<typeof FightTable>[0], 'columns' | 'rows'>,
-  ) => ({
-    id,
-    label,
-    content: (
-      <FightTable
-        label={label}
-        {...props}
-        {...(selected !== undefined && { selected })}
-        onSelect={setSelected}
-      />
-    ),
-  });
-  return (
-    <Tabs
-      label="Tables"
-      tabs={[
-        table('hits', 'Hits', { columns: HIT_COLUMNS, rows: hits }),
-        table('sources', 'Sources', { columns: SOURCE_COLUMNS, rows: sourceRowsOf(fight) }),
-        table('buffs', 'Buffs', { columns: BUFF_COLUMNS, rows: buffRowsOf(fight) }),
-        table('debuffs', 'Debuffs', { columns: DEBUFF_COLUMNS, rows: debuffRowsOf(fight) }),
-        table('events', 'Events', {
-          columns: EVENT_COLUMNS,
-          rows: eventRowsOf(fight),
-        }),
-      ]}
-    />
-  );
-};
-
-export const AsTabs: Story = { render: () => <Tables /> };

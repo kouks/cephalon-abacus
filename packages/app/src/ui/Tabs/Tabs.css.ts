@@ -6,11 +6,31 @@ import { focusRing, TOUCH } from '../Control.css';
 
 export const tabs = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
 
-export const list = style({
+/** The tabs, and what sits at the row's end, over one rule. */
+export const row = style({
   display: 'flex',
   flexWrap: 'wrap',
-  gap: theme.space[1],
+  alignItems: 'center',
+  gap: `${theme.space[2]} ${theme.space[4]}`,
   borderBottom: `1px solid ${theme.color.line.default}`,
+});
+
+export const list = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[1] });
+
+export const actions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: theme.space[3],
+  marginInlineStart: 'auto',
+  paddingBlock: theme.space[1],
+});
+
+export const count = style({
+  marginInlineStart: theme.space[1],
+  color: theme.color.text.muted,
+  fontSize: theme.size.sm,
+  fontWeight: theme.weight.regular,
 });
 
 /** The chosen tab has primary text and an accent rule under it. */

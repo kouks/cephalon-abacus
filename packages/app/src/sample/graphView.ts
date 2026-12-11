@@ -1,24 +1,22 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatCompact } from '@/format/numbers';
+import { formatDamage } from '@/format/numbers';
 import type { Mark } from '@/graphs/events';
 import type { Bar } from '@/graphs/series';
 import type { Range } from '@/graphs/time';
 
-import { barsOf } from './bars';
+import { barsOf, binsOf, totalsOf } from './bars';
 import { type Graph, SERIES } from './layout';
-import { linesOf } from './lines';
-import { rowsOf } from './rows';
-import { sideOf, tableOf } from './table';
+import { type Line, linesOf, valueAt } from './lines';
+import { lineWords, sideOf, tableOf, ticksOf } from './table';
 
-/** What every graph draws against: the run, the events and range shown, and the bar picked. */
+/** What every graph draws against: the run, the events and window shown, and the bar picked. */
 export type GraphContext = {
   readonly fight: SimulationResult;
   readonly library: Library;
   readonly marks: readonly Mark[];
-  readonly range: Range | undefined;
-  readonly onRange: (range: Range | undefined) => void;
+  readonly window: Range | undefined;
   readonly selected: string | undefined;
   readonly onSelect: (id: string) => void;
 };
@@ -26,52 +24,64 @@ export type GraphContext = {
 const tallest = (bars: readonly Bar[]) =>
   Math.max(0, ...bars.map(({ segments }) => segments.reduce((sum, { value }) => sum + value, 0)));
 
-/** Whether a graph draws a plot: bars or lines the run has. */
-export const hasPlot = (graph: Graph, fight: SimulationResult) =>
-  graph.series.some((id) => SERIES[id].kind === 'bars') || linesOf(fight, graph.series).length > 0;
+/** Each part of the bars and each line, with what it dealt in the window or was at its end. */
+const legendOf = (bars: readonly Bar[], lines: readonly Line[], end: number) => [
+  ...totalsOf(bars).map(({ key, label, color, isHatched, value }) => ({
+    id: key,
+    label: label ?? key,
+    color,
+    kind: isHatched === true ? ('dot' as const) : ('bar' as const),
+    value: formatDamage(value),
+  })),
+  ...lines.map((line) => ({
+    id: line.id,
+    label: line.label,
+    color: line.color,
+    kind: line.isDashed ? ('dashed' as const) : ('line' as const),
+    value: lineWords(line, valueAt(line.points, end)),
+  })),
+];
 
-/** The plot of a graph's bars and lines, a drag across it picking the range; its edges are keys where `hasEdges`. */
-const plotOf = (graph: Graph, context: GraphContext, hasEdges: boolean) => {
-  const { fight, library, range, selected } = context;
-  const end = fight.lasted;
+type Shown = { readonly start: number; readonly end: number };
+
+/** Where the plots start and end: the window's edges, or the whole run's. */
+export const shownIn = (window: Range | undefined, lasted: number): Shown => ({
+  start: window?.from ?? 0,
+  end: window?.until ?? lasted,
+});
+
+/** The bars' slider, each bar's tooltip, and the bar picked. */
+const barsPropsOf = (graph: Graph, bars: readonly Bar[], context: GraphContext & Shown) => ({
+  label: graph.title,
+  bars,
+  start: context.start,
+  end: context.end,
+  onSelect: context.onSelect,
+  ...(context.selected !== undefined && { selected: context.selected }),
+});
+
+/** A graph as drawn in the window: its bars and lines, its legend and scales, and its numbers. */
+export const graphViewOf = (graph: Graph, context: GraphContext) => {
+  const { fight, library, window } = context;
+  const shown = shownIn(window, fight.lasted);
   const hasBars = graph.series.some((id) => SERIES[id].kind === 'bars');
-  const bars = hasBars ? barsOf(fight, { series: graph.series, library }) : [];
+  const bars = hasBars ? barsOf(fight, { series: graph.series, library, window }) : [];
   const lines = linesOf(fight, graph.series);
+  const times = binsOf(fight, window).map(({ t }) => t);
   return {
-    top: hasBars ? formatCompact(tallest(bars)) : '',
-    side: sideOf(lines) ?? '',
-    legend: lines.map(({ id, label, color, isDashed }) => ({ id, label, color, isDashed })),
-    range: {
-      label: 'Time range',
-      end,
-      onChange: context.onRange,
-      hasEdges,
-      ...(range && { range }),
-    },
-    bars: hasBars
-      ? {
-          label: graph.title,
-          bars,
-          end,
-          onSelect: context.onSelect,
-          ...(selected !== undefined && { selected }),
-        }
-      : undefined,
+    isEmpty: !hasBars && lines.length === 0,
+    legend: legendOf(bars, lines, shown.end),
+    scale: hasBars ? ticksOf(tallest(bars)) : [],
+    side: sideOf(lines),
+    bars: hasBars ? barsPropsOf(graph, bars, { ...context, ...shown }) : undefined,
     lines: lines.map(({ id, points, most, color, isDashed }) => ({
       id,
       points,
-      end,
+      ...shown,
       most,
       color,
       isDashed,
     })),
-    table: { caption: graph.title, ...tableOf({ lasted: end, bars, lines }) },
+    table: { caption: graph.title, ...tableOf({ times, bars, lines }) },
   };
-};
-
-/** A graph as drawn: its plot where it has one, a row for each buff or status, and its numbers. */
-export const graphViewOf = (graph: Graph, context: GraphContext, hasEdges: boolean) => {
-  const plot = hasPlot(graph, context.fight) ? plotOf(graph, context, hasEdges) : undefined;
-  const rows = rowsOf(context.fight, graph.series, context.library);
-  return { plot, rows, isEmpty: plot === undefined && rows.length === 0 };
 };

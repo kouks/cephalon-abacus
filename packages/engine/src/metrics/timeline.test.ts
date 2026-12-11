@@ -40,6 +40,22 @@ describe('one run of a fight, in full (BIBLE §9, ABA-184)', () => {
     expect(ticks.length).toBeGreaterThan(MOST_TRACES);
   });
 
+  it('names the crit tier each drawn hit is of, and none in expected value (ABA-266)', () => {
+    const { trace, timeline } = fight({ mode: 'montecarlo', seed: 5, runs: 1, run: 0 });
+    const total = (values: Iterable<number>) => [...values].reduce((sum, value) => sum + value, 0);
+    const damageOf = (tier: number) =>
+      total(
+        trace
+          .filter(({ critTier }) => critTier === tier)
+          .map(({ perType }) => total(perType.values())),
+      );
+    expect(timeline.dealt.tiers.map(({ tier }) => tier)).toEqual([0, 1]);
+    for (const { tier, values } of timeline.dealt.tiers) {
+      expect(damageOf(tier)).toBeCloseTo(total(values), 6);
+    }
+    expect(fight({}).trace.every(({ critTier }) => critTier === undefined)).toBe(true);
+  });
+
   it('says there is no such run', () => {
     expect(() => fight({ mode: 'montecarlo', runs: 4, run: 4 })).toThrow('No run 4 of 4');
   });

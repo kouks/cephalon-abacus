@@ -1,7 +1,7 @@
 import { DEFAULT_GRAPHS, type Graph, SERIES_IDS, type SeriesId } from './layout';
 
 /** Where the browser keeps the graphs, by version: a new shape gets a new key. */
-export const STORAGE_KEY = 'abacus.sampleRun.graphs.v1';
+export const STORAGE_KEY = 'abacus.sampleRun.graphs.v2';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;

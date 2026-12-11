@@ -1,5 +1,5 @@
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { type PointerEvent, useId } from 'react';
+import { type PointerEvent, useId, useState } from 'react';
 
 import { barAt, type Bar, barToward } from '../series';
 import { heightOf, leftOf, shareAcross, widthOf } from '../time';
@@ -47,35 +47,57 @@ const sliderOf = (bars: readonly Bar[], on: Bar | undefined) => ({
   formatOptions: { style: 'unit', unit: 'second', maximumFractionDigits: 2 } as const,
 });
 
-/** Each bar's place and height against the tallest, and the slider that picks one. */
+/** The tooltip of the bar under the pointer, toward the plot's middle so it stays inside it. */
+const tooltipOf = (bar: Bar | undefined, scale: Scale) => {
+  if (bar?.tip === undefined) return undefined;
+  const middle = (bar.t + bar.until) / 2;
+  const isRight = (middle - scale.start) / (scale.end - scale.start) > 0.5;
+  const at = leftOf(middle - scale.start, scale.end - scale.start);
+  return {
+    tip: bar.tip,
+    style: isRight ? { right: `calc(100% - ${at} + 8px)` } : { left: `calc(${at} + 8px)` },
+  };
+};
+
+/** The slider's thumb over the bar it is on, outlined once that is picked. */
+const thumbOf = (on: Bar | undefined, isPicked: boolean, scale: Scale) => ({
+  className: isPicked ? styles.picked : styles.thumb,
+  style: on === undefined ? {} : { ...placeOf(on.t, on.until, scale), transform: 'none' },
+});
+
+/** Each bar's place and height against the tallest, the slider that picks one, and the tooltip. */
 export const useBarSeries = (props: BarSeriesProps) => {
   const { label, bars, start = 0, end, selected, onSelect } = props;
   const scale = { start, end };
   const descriptionId = useId();
+  const [hovered, setHovered] = useState<string>();
   const picked = bars.find(({ id }) => id === selected);
   const on = picked ?? bars[0];
+  const barUnder = (event: PointerEvent<HTMLElement>) =>
+    barAt(bars, start + shareAcross(event) * (end - start));
   const pick = (bar: Bar | undefined) => {
-    if (bar !== undefined) onSelect(bar.id);
+    if (bar !== undefined) onSelect?.(bar.id);
   };
   return {
     plot: {
-      onPointerDown: (event: PointerEvent<HTMLElement>) => {
-        pick(barAt(bars, start + shareAcross(event) * (end - start)));
-      },
+      onPointerDown: (event: PointerEvent<HTMLElement>) => pick(barUnder(event)),
+      onPointerMove: (event: PointerEvent<HTMLElement>) => setHovered(barUnder(event)?.id),
+      onPointerLeave: () => setHovered(undefined),
     },
-    slider: {
+    slider: onSelect && {
       ...sliderOf(bars, on),
       'aria-label': label,
-      onChange: (t: number) => {
-        pick(barToward(bars, on?.t ?? 0, t));
-      },
+      onChange: (t: number) => pick(barToward(bars, on?.t ?? 0, t)),
     },
-    thumb: {
-      'aria-describedby': descriptionId,
-      className: picked === undefined ? styles.thumb : styles.picked,
-      style: on === undefined ? {} : { ...placeOf(on.t, on.until, scale), transform: 'none' },
-    },
+    thumb: { 'aria-describedby': descriptionId, ...thumbOf(on, picked !== undefined, scale) },
     description: { id: descriptionId, text: picked?.label ?? 'None picked' },
     bars: barStyles(bars, scale),
+    // A picture alone, the overview, has nothing to say of a bar.
+    tooltip:
+      onSelect &&
+      tooltipOf(
+        bars.find(({ id }) => id === hovered),
+        scale,
+      ),
   };
 };

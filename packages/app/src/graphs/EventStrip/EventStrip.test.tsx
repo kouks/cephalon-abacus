@@ -7,21 +7,34 @@ import { EventStrip } from './EventStrip';
 
 const EVENTS: readonly FightEvent[] = [
   { kind: 'reload', t: 2, until: 3.4 },
+  { kind: 'reload', t: 6, until: 7.4 },
   { kind: 'death', t: 8.4 },
 ];
 
-it('offers a toggle for each kind that happened, by keyboard', async () => {
+it('sums the events up, and shows or hides a kind from its menu, by keyboard', async () => {
   const handleToggle = vi.fn();
   render(<EventStrip events={EVENTS} end={10} shown={['death']} onToggle={handleToggle} />);
-  expect(screen.queryByRole('button', { name: /Kills elsewhere/ })).toBeNull();
+  expect(screen.getByText('2 reloads · death')).toBeTruthy();
   await userEvent.tab();
-  expect(document.activeElement?.textContent).toContain('Reloads');
-  await userEvent.keyboard(' ');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Events shown' }));
+  await userEvent.keyboard('{Enter}');
+  expect(screen.queryByRole('menuitem', { name: /Kills elsewhere/ })).toBeNull();
+  expect(screen.getByRole('menuitem', { name: /Reloads/ }).textContent).toContain('Hidden');
+  await userEvent.keyboard('{Enter}');
   expect(handleToggle).toHaveBeenLastCalledWith('reload', true);
 });
 
-it('marks only the kinds shown', () => {
-  render(<EventStrip events={EVENTS} end={10} shown={['death']} onToggle={vi.fn()} />);
+it('marks the kinds shown in the window, a band with its name and length', () => {
+  const { unmount } = render(
+    <EventStrip events={EVENTS} end={10} shown={['reload', 'death']} onToggle={vi.fn()} />,
+  );
   expect(document.querySelector('[title="Enemy dies at 8.4 s"]')).not.toBeNull();
-  expect(document.querySelector('[title^="Reload"]')).toBeNull();
+  expect(document.querySelector('[title="Reload at 2 s"]')?.textContent).toBe('Reload · 1.4 s');
+  unmount();
+  render(
+    <EventStrip events={EVENTS} start={4} end={8} shown={['reload', 'death']} onToggle={vi.fn()} />,
+  );
+  expect(document.querySelector('[title="Reload at 2 s"]')).toBeNull();
+  expect(document.querySelector('[title="Enemy dies at 8.4 s"]')).toBeNull();
+  expect(document.querySelector('[title="Reload at 6 s"]')).not.toBeNull();
 });

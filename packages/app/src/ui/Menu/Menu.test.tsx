@@ -41,3 +41,24 @@ it('closes on Escape without acting', async () => {
   expect(screen.queryByRole('menu')).toBeNull();
   expect(handleAction).not.toHaveBeenCalled();
 });
+
+it('opens a submenu by the right arrow, and acts on its item', async () => {
+  const handleAction = vi.fn();
+  render(
+    <Menu
+      trigger={{ children: 'Actions' }}
+      items={[
+        { id: 'rename', label: 'Rename' },
+        { id: 'series', label: 'Series', items: [{ id: 'health', label: 'Health' }] },
+      ]}
+      onAction={handleAction}
+    />,
+  );
+  await userEvent.tab();
+  await userEvent.keyboard('{Enter}{ArrowDown}{ArrowRight}');
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Health' }));
+  });
+  await userEvent.keyboard('{Enter}');
+  expect(handleAction).toHaveBeenCalledWith('health');
+});

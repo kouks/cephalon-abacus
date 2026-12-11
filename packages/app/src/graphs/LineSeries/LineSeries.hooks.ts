@@ -5,13 +5,23 @@ import { lineColor } from './LineSeries.css';
 
 const clamp = (share: number) => Math.min(Math.max(share, 0), 1);
 
+type Point = LineSeriesProps['points'][number];
+
+/** The points in the window, the value it starts at first: a step holds until the next. */
+const inWindow = (points: readonly Point[], start: number, end: number): readonly Point[] => {
+  const before = points.findLast(({ t }) => t <= start);
+  const within = points.filter(({ t }) => t > start && t <= end);
+  return before === undefined ? within : [{ t: start, value: before.value }, ...within];
+};
+
 /**
  * The points in the SVG's 1000 by 100 box, as steps: a value holds until the next changes it, as
  * the engine's state does.
  */
-export const useLineSeries = ({ points, end, most, color }: LineSeriesProps) => {
-  const x = (t: number) => (clamp(t / end) * 1000).toFixed(2);
+export const useLineSeries = ({ points: all, start = 0, end, most, color }: LineSeriesProps) => {
+  const x = (t: number) => (clamp((t - start) / (end - start)) * 1000).toFixed(2);
   const y = (value: number) => (100 - clamp(most > 0 ? value / most : 0) * 100).toFixed(2);
+  const points = inWindow(all, start, end);
   const steps = points.flatMap(({ t, value }, index) => {
     const before = points[index - 1];
     const step = before === undefined ? [] : [`${x(t)},${y(before.value)}`];

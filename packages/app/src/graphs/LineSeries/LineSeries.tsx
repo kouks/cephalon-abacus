@@ -4,7 +4,9 @@ import { useLineSeries } from './LineSeries.hooks';
 export type LineSeriesProps = {
   /** The line's values over time, at the moments they change. */
   readonly points: readonly { readonly t: number; readonly value: number }[];
-  /** The fight's length in seconds. */
+  /** Where the plot starts, if not at the run's start: a window's. */
+  readonly start?: number;
+  /** The fight's length in seconds, or the window's end. */
   readonly end: number;
   /** The value at the top of the plot. */
   readonly most: number;

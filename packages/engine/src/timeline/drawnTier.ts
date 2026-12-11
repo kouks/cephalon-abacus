@@ -23,7 +23,7 @@ export const asDrawn = ({ hit, dealt }: Drawn, picked: ReadonlyMap<TierDealt, nu
       perType,
       total,
       tiers: [{ ...tier, chance: 1 }],
-      trace: { ...hit.trace, perType, dots },
+      trace: { ...hit.trace, perType, dots, critTier: tier.tier },
     },
     dealt: [{ ...only, chance: 1 }],
   };

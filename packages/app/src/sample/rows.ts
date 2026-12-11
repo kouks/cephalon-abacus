@@ -1,7 +1,8 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Step } from '@abacus/engine';
 
-import type { SeriesId } from './layout';
+/** What a run's rows are of: the buffs that earn stacks, and the statuses on the enemy. */
+type RowKind = 'buffs' | 'debuffs';
 
 /** A row of a graph: a buff or status, and each stretch of the run at its stacks, as a share of its most. */
 export type Row = {
@@ -25,18 +26,18 @@ const mostOf = (status: string, steps: readonly Step[], library: Library) => {
     : Math.max(1, ...steps.map(({ value }) => value));
 };
 
-/** The graph's rows: each switch that earns stacks for Buffs, each status for Enemy debuffs. */
+/** The run's rows: each switch that earns stacks for buffs, each status for debuffs. */
 export const rowsOf = (
   { timeline, lasted }: SimulationResult,
-  series: readonly SeriesId[],
+  kinds: readonly RowKind[],
   library: Library,
 ): readonly Row[] => [
-  ...(series.includes('buffs') ? timeline.switches : []).map(({ key, source, most, steps }) => ({
+  ...(kinds.includes('buffs') ? timeline.switches : []).map(({ key, source, most, steps }) => ({
     key,
     label: source.name,
     spans: spansOf(steps, lasted, most),
   })),
-  ...(series.includes('debuffs') ? timeline.statuses : []).map(({ status, steps }) => ({
+  ...(kinds.includes('debuffs') ? timeline.statuses : []).map(({ status, steps }) => ({
     key: status,
     label: library.statuses.get(status)?.name ?? status,
     spans: spansOf(steps, lasted, mostOf(status, steps, library)),

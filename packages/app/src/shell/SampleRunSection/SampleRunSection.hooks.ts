@@ -1,18 +1,17 @@
 import { useId, useState } from 'react';
 
-import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { EVENT_KINDS, type EventKind, type Mark, marksOf } from '@/graphs/events';
+import { EVENT_KINDS, type EventKind, marksOf } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { availableOf } from '@/sample/available';
-import { barsOf } from '@/sample/bars';
+import { shownOf } from '@/sample/controls';
 import { eventsOf } from '@/sample/events';
-import { graphViewOf, hasPlot } from '@/sample/graphView';
-import { type Graph, templatesFor, withGraph } from '@/sample/layout';
-import { type Layout, panelOf } from '@/sample/panel';
+import type { Graph } from '@/sample/layout';
+import { rowsOf } from '@/sample/rows';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
-import { rangeWordsOf, runSummaryOf } from '@/sample/words';
+import { windowOf, windowsOf, windowWordsOf } from '@/sample/windows';
+import { runSummaryOf } from '@/sample/words';
 
 import type { SampleRunSectionProps } from './SampleRunSection';
 
@@ -31,94 +30,69 @@ const useGraphs = (storage: SampleRunSectionProps['storage']) => {
   };
 };
 
-/** The range and bar picked, kept for the run they were picked on: another run starts without. */
+/** The window and bar picked, kept for the run they were picked on: another run starts without. */
 type ForRun<T> = { readonly fight: SimulationResult | undefined; readonly value: T | undefined };
 
 const usePicks = (fight: SimulationResult | undefined) => {
-  const [range, setRange] = useState<ForRun<Range>>({ fight, value: undefined });
+  const [window, setWindow] = useState<ForRun<Range>>({ fight, value: undefined });
   const [bar, setBar] = useState<ForRun<string>>({ fight, value: undefined });
   return {
-    range: range.fight === fight ? range.value : undefined,
+    window: window.fight === fight ? window.value : undefined,
     selected: bar.fight === fight ? bar.value : undefined,
-    onRange: (value: Range | undefined) => setRange({ fight, value }),
+    onWindow: (value: Range | undefined) => setWindow({ fight, value }),
     onSelect: (value: string) => setBar({ fight, value }),
   };
 };
 
 type Picks = ReturnType<typeof usePicks>;
-type Shown = { readonly kinds: readonly EventKind[]; readonly set: (kinds: EventKind[]) => void };
 
-/** The event kinds shown, and what shows or hides one. */
-const togglesOf = (shown: Shown) => ({
-  shown: shown.kinds,
-  onToggle: (kind: EventKind, isShown: boolean) =>
-    shown.set(isShown ? [...shown.kinds, kind] : shown.kinds.filter((each) => each !== kind)),
-});
-
-/** A button for each template not on screen that the run has a series of. */
-const templatesOf = (layout: Layout) =>
-  templatesFor(layout.graphs, layout.has).map((template) => ({
-    key: template.id,
-    label: template.title,
-    onPress: () => layout.change(withGraph(layout.graphs, template)),
-  }));
-
-const bodyOf = (
-  fight: SimulationResult,
-  library: Library,
-  of: { layout: Layout; picks: Picks; shown: Shown },
-) => {
-  const { layout, picks, shown } = of;
-  const events = eventsOf(fight);
-  const { range } = picks;
-  const marks: readonly Mark[] = [
-    ...marksOf(events, shown.kinds),
-    ...(range === undefined
-      ? []
-      : [{ id: 'range', t: range.from, until: range.until, isRange: true }]),
-  ];
-  const context = { fight, library, marks, ...picks };
-  const edgesAt = layout.graphs.findIndex((graph) => hasPlot(graph, fight));
-  const picked = barsOf(fight, { series: ['crits', 'dot'], library }).find(
-    ({ id }) => id === picks.selected,
-  );
+/** The window's Select, its numbers, and what goes back to the whole run. */
+const windowBarOf = (fight: SimulationResult, { window, onWindow }: Picks) => {
+  const windows = windowsOf(fight, window);
   return {
-    note:
-      range === undefined
-        ? 'Drag across a graph to pick a stretch of the run.'
-        : rangeWordsOf(fight, range),
-    picked: picked === undefined ? undefined : `Picked ${picked.label}`,
-    strip: { events, end: fight.lasted, ...togglesOf(shown) },
-    graphs: layout.graphs.map((graph, index) => ({
-      key: graph.id,
-      end: fight.lasted,
-      marks,
-      panel: panelOf(graph, index, layout),
-      ...graphViewOf(graph, context, index === edgesAt),
-    })),
-    templates: templatesOf(layout),
+    options: windows.map(({ id, label }) => ({ id, label })),
+    value: windowOf(windows, window).id,
+    onChange: (id: string) => onWindow(windows.find((each) => each.id === id)?.range),
+    words: windowWordsOf(fight, window),
+    reset: window && { onPress: () => onWindow(undefined) },
   };
 };
 
-/** The run's graphs as the player laid them out, the events shown, and the range and bar picked. */
+/** The run's views, the window they share, the graphs as laid out, and the events shown. */
 export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRunSectionProps) => {
   const layout = useGraphs(storage);
   const picks = usePicks(fight);
   const [kinds, setKinds] = useState<readonly EventKind[]>(ALL_KINDS);
   const headingId = useId();
-  if (fight === undefined) {
-    return { headingId, summary: undefined, body: undefined, clear: undefined };
-  }
-  const shown = { kinds, set: setKinds };
-  const body = bodyOf(fight, library, {
-    layout: { ...layout, has: availableOf(fight) },
-    picks,
-    shown,
-  });
+  if (fight === undefined) return { headingId, summary: undefined, body: undefined };
+  const window = picks.window && { window: picks.window };
   return {
     headingId,
     summary: runSummaryOf(fight, pick),
-    body,
-    clear: picks.range === undefined ? undefined : { onPress: () => picks.onRange(undefined) },
+    body: {
+      window: windowBarOf(fight, picks),
+      graphs: {
+        count: shownOf(layout.graphs, availableOf(fight)).length,
+        view: {
+          fight,
+          library,
+          ...window,
+          onWindow: picks.onWindow,
+          graphs: layout.graphs,
+          onGraphs: layout.change,
+          shown: kinds,
+          onToggleKind: (kind: EventKind, isShown: boolean) =>
+            setKinds(isShown ? [...kinds, kind] : kinds.filter((each) => each !== kind)),
+          ...(picks.selected !== undefined && { selected: picks.selected }),
+          onSelect: picks.onSelect,
+        },
+      },
+      timeline: {
+        rows: rowsOf(fight, ['buffs', 'debuffs'], library),
+        lasted: fight.lasted,
+        ...window,
+        marks: marksOf(eventsOf(fight), kinds),
+      },
+    },
   };
 };

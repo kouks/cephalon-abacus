@@ -8,7 +8,9 @@ export type UptimeRowProps = {
   readonly label: string;
   /** The stretches it was on, each with its stacks as a share of its most: 0.5 at 2 of 4. */
   readonly spans: readonly { readonly t: number; readonly until: number; readonly share: number }[];
-  /** The fight's length in seconds. */
+  /** Where the plot starts, if not at the run's start: a window's. */
+  readonly start?: number;
+  /** The fight's length in seconds, or the window's end. */
   readonly end: number;
   readonly marks?: readonly Mark[];
 };
@@ -21,6 +23,7 @@ export const UptimeRow = (props: UptimeRowProps) => {
       label={props.label}
       side={uptime}
       size="row"
+      start={props.start ?? 0}
       end={props.end}
       {...(props.marks && { marks: props.marks })}
     >

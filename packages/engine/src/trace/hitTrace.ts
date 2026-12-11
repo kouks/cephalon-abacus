@@ -58,6 +58,8 @@ export type HitTrace = {
   /** In the order of the chain. A type's damage is the product of the factors for it. */
   readonly factors: readonly Factor[];
   readonly perType: ReadonlyMap<DamageType, number>;
+  /** The crit tier a drawn hit is of, 0 for white (BIBLE §7). Absent in expected value, a mix of them. */
+  readonly critTier?: number;
   readonly layer: Layer;
   /** The armor on the enemy's health, after strips. Absent on the neutral dummy. */
   readonly armor?: number;
