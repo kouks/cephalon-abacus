@@ -1,100 +1,86 @@
+import { useId, useState } from 'react';
+
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Spread } from '@abacus/engine';
 
 import { formatDamage, formatSeconds } from '@/format/numbers';
 
-import {
-  critSharesOf,
-  dpsOf,
-  killedWords,
-  PICKS,
-  sourceSharesOf,
-  titleOf,
-  uptimeRowsOf,
-} from '../runsSummary';
+import { runName } from '../runPicks';
+import { foldedWords, killedWords, runValuesOf, titleOf } from '../runsSummary';
+import { runsTableOf, tablesOf } from '../runsTables';
 import type { RunsSectionProps } from './RunsSection';
 
-const runWords = (spread: Spread, run: number) => {
-  const each = spread.each[run];
-  if (each === undefined) return '';
-  const end =
-    each.timeToKill === undefined ? 'lived' : `killed in ${formatSeconds(each.timeToKill)}`;
-  return `Run ${String(run + 1)}: ${end} · ${formatDamage(each.damage / each.lasted)} DPS`;
-};
+const LABELS = { seconds: 'Runs by time to kill, fastest first', dps: 'Runs by DPS, best first' };
 
-/** The runs by time to kill, those that killed, and which of them is picked. */
-const histogramOf = (spread: Spread, run: number, pick: (run: number) => void) => {
-  const killers = spread.each.flatMap(({ timeToKill }, index) =>
-    timeToKill === undefined ? [] : [index],
-  );
-  if (killers.length === 0) return undefined;
-  const at = killers.indexOf(run);
+/** The runs by what they are measured by, the run shown lit, a bar or row picking its run. */
+const runsOf = (spread: Spread, run: number, pick: (run: number) => void) => {
+  const { unit, runs, values, dps } = runValuesOf(spread);
+  const at = runs.indexOf(run);
   return {
-    label: 'Runs by time to kill',
-    times: killers.map((index) => spread.each[index]?.timeToKill ?? 0),
-    ...(at === -1 ? {} : { selected: at }),
-    onSelect: (bar: number) => {
-      const picked = killers[bar];
-      if (picked !== undefined) pick(picked);
+    kind: 'runs' as const,
+    histogram: {
+      label: LABELS[unit],
+      values,
+      unit,
+      ...(unit === 'seconds' && { dps }),
+      ...(at !== -1 && { selected: at, selectedLabel: runName(run) }),
+      onSelect: (index: number) => {
+        const picked = runs[index];
+        if (picked !== undefined) pick(picked);
+      },
+    },
+    table: {
+      ...runsTableOf(spread),
+      selected: String(run),
+      onSelect: (id: string) => pick(Number(id)),
     },
   };
 };
 
-/** Fastest, median, slowest, and the run picked from the histogram where it is none of them. */
-const pickerOf = (spread: Spread, run: number, pick: (run: number) => void) => {
-  const named = PICKS.find(({ id }) => spread.picks[id] === run);
-  const options =
-    named === undefined ? [...PICKS, { id: 'run', label: `Run ${String(run + 1)}` }] : PICKS;
-  return {
-    label: 'Run to analyze',
-    options,
-    value: named?.id ?? 'run',
-    onChange: (id: string) => {
-      const found = PICKS.find((each) => each.id === id);
-      if (found !== undefined) pick(spread.picks[found.id]);
-    },
-  };
-};
-
-type Histogram = ReturnType<typeof histogramOf>;
-
-/** The columns: the runs by time to kill where some killed, the lines under it, and the sums. */
-const bodyOf = (
-  fight: SimulationResult,
-  library: Library,
-  time: { histogram?: Histogram; notes: readonly string[] },
-) => ({
-  ...(time.histogram === undefined ? {} : { histogram: time.histogram }),
-  notes: time.notes,
-  dps: dpsOf(fight),
-  sources: sourceSharesOf(fight.summary, library),
-  crits: critSharesOf(fight.summary),
-  uptime: uptimeRowsOf(fight.summary, library),
+/** The one fight in expected value, in single numbers. */
+const expectedOf = ({ direct, dot, lasted, timeToKill }: SimulationResult) => ({
+  kind: 'expected' as const,
+  numbers: [
+    { key: 'DPS', value: formatDamage((direct + dot) / lasted) },
+    { key: 'Damage', value: formatDamage(direct + dot) },
+    timeToKill === undefined
+      ? { key: 'Lived through', value: formatSeconds(lasted) }
+      : { key: 'Time to kill', value: formatSeconds(timeToKill) },
+  ],
 });
 
-/** The fight's runs all told, and the run picked to analyze. */
-export const useRunsSection = ({ fight, library, scenario, run, onPick }: RunsSectionProps) => {
-  if (fight === undefined) return { title: 'Runs' };
+const bodyOf = (props: RunsSectionProps, fight: SimulationResult, library: Library) => {
   const { spread } = fight;
-  const killed = killedWords(fight, scenario.duration);
-  if (spread === undefined) {
-    return {
-      title: titleOf(fight),
-      summary: killed,
-      body: bodyOf(fight, library, { notes: [killed] }),
-    };
-  }
-  const shown = run ?? spread.picks.median;
-  const pick = (next: number) => onPick?.(next);
-  const histogram = histogramOf(spread, shown, pick);
-  const notes = [
-    ...(histogram === undefined ? ['No run killed it.'] : []),
-    runWords(spread, shown),
-  ];
+  const run = props.run ?? spread?.picks.median ?? 0;
+  const runFight = props.runFight;
   return {
+    runs:
+      spread === undefined
+        ? expectedOf(fight)
+        : runsOf(spread, run, (next) => props.onPick?.(next)),
+    tables: tablesOf(
+      fight.summary,
+      library,
+      spread && { name: runName(run), ...(runFight && { summary: runFight.summary }) },
+    ),
+  };
+};
+
+/** Every run all told, folded to a line or open, and the run picked among them. */
+export const useRunsSection = (props: RunsSectionProps) => {
+  const { fight, library, scenario } = props;
+  const [isOpen, setOpen] = useState(true);
+  const fold = {
+    isOpen,
+    headingId: useId(),
+    toggleLabel: isOpen ? 'Hide runs' : 'Show runs',
+    handleToggle: () => setOpen(!isOpen),
+  };
+  if (fight === undefined) return { ...fold, title: 'Runs', summary: undefined, body: undefined };
+  return {
+    ...fold,
     title: titleOf(fight),
-    summary: killed,
-    body: bodyOf(fight, library, { ...(histogram === undefined ? {} : { histogram }), notes }),
-    picker: pickerOf(spread, shown, pick),
+    summary: isOpen ? killedWords(fight, scenario.duration) : foldedWords(fight, scenario.duration),
+    body: bodyOf(props, fight, library),
   };
 };

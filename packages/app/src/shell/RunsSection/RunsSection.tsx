@@ -2,11 +2,15 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
+import { FightTable } from '@/graphs/FightTable/FightTable';
 import { Histogram } from '@/graphs/Histogram/Histogram';
-import { ShareBar } from '@/graphs/ShareBar/ShareBar';
+import { ShareTable } from '@/graphs/ShareTable/ShareTable';
+import { ruled } from '@/ui/Band.css';
+import { Button } from '@/ui/Button/Button';
+import { Disclosure } from '@/ui/Disclosure/Disclosure';
+import { head, heading, summary } from '@/ui/Fold.css';
 import { Loading } from '@/ui/Loading/Loading';
 import { Panel } from '@/ui/Panel/Panel';
-import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 
 import * as styles from './RunsSection.css';
 import { useRunsSection } from './RunsSection.hooks';
@@ -20,80 +24,74 @@ export type RunsSectionProps = {
   readonly isStale?: boolean;
   /** The run picked to analyze, by its index; absent: the median. */
   readonly run?: number;
+  /** That run fought again in full, for its own column beside all runs'. */
+  readonly runFight?: SimulationResult;
   readonly onPick?: (run: number) => void;
 };
 
 type Body = NonNullable<ReturnType<typeof useRunsSection>['body']>;
 
-/** Time to kill: the runs by it, or the one fight's, and DPS. */
-const TimeColumn = ({ body }: { readonly body: Body }) => (
-  <div className={styles.column}>
-    <h3 className={styles.title}>Time to kill</h3>
-    {body.histogram !== undefined && <Histogram {...body.histogram} />}
-    {body.notes.map((note) => (
-      <p key={note} className={styles.note}>
-        {note}
-      </p>
-    ))}
-    <dl className={styles.numbers}>
-      {body.dps.map(({ key, value }) => (
-        <div key={key} className={styles.number}>
-          <dt>{key}</dt>
-          <dd className={styles.value}>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-);
+/** The runs by time to kill or DPS, each bar picking one, or the one fight's numbers. */
+const RunsPart = ({ runs }: Pick<Body, 'runs'>) =>
+  runs.kind === 'expected' ? (
+    <Panel variant="part" title="The fight">
+      <dl className={styles.numbers}>
+        {runs.numbers.map(({ key, value }) => (
+          <div key={key} className={styles.number}>
+            <dt>{key}</dt>
+            <dd className={styles.value}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Panel>
+  ) : (
+    <Panel variant="part" title={runs.histogram.label}>
+      <Histogram {...runs.histogram} />
+      <div className={styles.foot}>
+        <Disclosure title="Runs as a table">
+          <FightTable {...runs.table} />
+        </Disclosure>
+        <span className={styles.hint}>Click a bar to analyze one of its runs</span>
+      </div>
+    </Panel>
+  );
 
-/** Each status and switch, a bar as long as its share of the fight up, and its stacks while up. */
-const UptimeColumn = ({ uptime }: Pick<Body, 'uptime'>) => (
-  <div className={styles.column}>
-    <h3 className={styles.title}>Uptime</h3>
-    {uptime.length === 0 && <p className={styles.note}>Nothing was up.</p>}
-    <ul className={styles.uptime} aria-label="Uptime">
-      {uptime.map(({ id, label, width, share, stacks }) => (
-        <li key={id} className={styles.up}>
-          <span className={styles.name}>{label}</span>
-          <span className={styles.track} aria-hidden>
-            <span className={styles.fill} style={{ width }} />
-          </span>
-          <span className={styles.value}>{share}</span>
-          <span className={styles.stacks}>{stacks}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-/** Every run of the fight all told: time to kill, damage by source and crit tier, and uptime. */
+/** Every run of the fight all told: the runs, damage by source and crit tier, and uptime. Folds. */
 export const RunsSection = (props: RunsSectionProps) => {
   const section = useRunsSection(props);
   return (
-    <Panel
-      title={section.title}
-      {...(section.summary === undefined ? {} : { summary: section.summary })}
-      {...(section.picker === undefined
-        ? {}
-        : { actions: <SegmentedControl {...section.picker} /> })}
-    >
-      {section.body === undefined ? (
-        <Loading label="Running the fight" lines={3} />
-      ) : (
-        <div
-          className={props.isStale === true ? `${styles.columns} ${styles.stale}` : styles.columns}
-          aria-busy={props.isStale}
-        >
-          <TimeColumn body={section.body} />
-          <div className={styles.column}>
-            <h3 className={styles.title}>Damage by source</h3>
-            <ShareBar label="Damage by source" column="Source" shares={section.body.sources} />
-            <h3 className={styles.title}>Hits by crit tier</h3>
-            <ShareBar label="Hits by crit tier" column="Crit tier" shares={section.body.crits} />
-          </div>
-          <UptimeColumn uptime={section.body.uptime} />
+    <section aria-labelledby={section.headingId} className={styles.section}>
+      <div className={`${head} ${styles.head}`}>
+        <Button
+          variant="ghost"
+          icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
+          label={section.toggleLabel}
+          isExpanded={section.isOpen}
+          onPress={section.handleToggle}
+        />
+        <h2 id={section.headingId} className={heading}>
+          {section.title}
+        </h2>
+        {section.summary !== undefined && <span className={summary}>{section.summary}</span>}
+      </div>
+      {section.isOpen && section.body === undefined && (
+        <div className={styles.loading}>
+          <Loading label="Running the fight" lines={3} />
         </div>
       )}
-    </Panel>
+      {section.isOpen && section.body !== undefined && (
+        <div
+          className={`${ruled} ${styles.parts} ${props.isStale === true ? styles.stale : ''}`}
+          aria-busy={props.isStale}
+        >
+          <RunsPart runs={section.body.runs} />
+          {section.body.tables.map((table) => (
+            <Panel key={table.label} variant="part" title={table.label}>
+              <ShareTable {...table} />
+            </Panel>
+          ))}
+        </div>
+      )}
+    </section>
   );
 };

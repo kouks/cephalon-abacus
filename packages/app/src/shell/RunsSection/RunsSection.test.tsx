@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import { useState } from 'react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
+import { must } from '@abacus/data/assert';
 
 import { simulateNow } from '@/engine/evaluateNow';
 import { felarxFight } from '@/testing/fight';
@@ -11,46 +12,73 @@ import { RunsSection } from './RunsSection';
 
 const drawn = { ...felarxFight, runs: 20 };
 const fight = simulateNow(drawn, library);
-const picks = fight.spread?.picks;
+const spread = must(fight.spread, 'Monte Carlo has a spread');
+const median = spread.picks.median;
+const runFight = simulateNow({ ...drawn, run: median }, library);
 
-const pressed = () =>
-  screen
-    .getAllByRole('radio')
-    .filter((radio) => radio.getAttribute('aria-checked') === 'true')
-    .map(({ textContent }) => textContent);
-
-/** The section with the run picked kept, as the screen keeps it. */
-const Picking = () => {
-  const [run, setRun] = useState<number>();
-  return (
+const renderRuns = (props: { runFight?: typeof runFight } = {}) => {
+  const onPick = vi.fn<(run: number) => void>();
+  render(
     <RunsSection
       library={library}
       scenario={drawn}
       fight={fight}
-      onPick={setRun}
-      {...(run === undefined ? {} : { run })}
-    />
+      run={median}
+      onPick={onPick}
+      {...props}
+    />,
   );
+  return onPick;
 };
 
-it('picks the median run first, and the fastest when it is pressed', async () => {
-  render(<Picking />);
-  expect(pressed()).toEqual(['Median']);
-  expect(screen.getByText(new RegExp(`^Run ${String((picks?.median ?? 0) + 1)}:`))).toBeTruthy();
-  await userEvent.click(screen.getByRole('radio', { name: 'Fastest' }));
-  expect(pressed()).toEqual(['Fastest']);
-  expect(screen.getByText(new RegExp(`^Run ${String((picks?.fastest ?? 0) + 1)}:`))).toBeTruthy();
+it('picks a run of the fastest bar by keyboard', async () => {
+  const onPick = renderRuns({ runFight });
+  const times = spread.each.flatMap(({ timeToKill }) => timeToKill ?? []);
+  const fastest = Math.min(...times);
+  const width = (Math.max(...times) - fastest) / 24;
+  await userEvent.click(
+    screen.getByRole('slider', { name: 'Runs by time to kill, fastest first' }),
+  );
+  await userEvent.keyboard('{Home}');
+  const run = must(onPick.mock.lastCall?.[0], 'a bar picked a run');
+  expect(spread.each[run]?.timeToKill).toBeLessThanOrEqual(fastest + width);
 });
 
-it('names each source, crit tier and what was up', () => {
-  render(<RunsSection library={library} scenario={drawn} fight={fight} />);
-  expect(screen.getByRole('list', { name: 'Damage by source' }).textContent).toContain(
-    'Direct hits',
+it('picks a run from the runs as a table', async () => {
+  const onPick = renderRuns();
+  await userEvent.click(screen.getByRole('button', { name: 'Runs as a table' }));
+  const runs = screen.getByRole('grid', { name: 'Runs' });
+  await userEvent.click(within(runs).getByRole('rowheader', { name: 'Run 3' }));
+  expect(onPick).toHaveBeenLastCalledWith(2);
+});
+
+it('shows all runs beside the run picked, a dash until it is fought again', () => {
+  const name = `Run ${String(median + 1)}`;
+  const { unmount } = render(
+    <RunsSection library={library} scenario={drawn} fight={fight} run={median} />,
   );
-  expect(screen.getByRole('list', { name: 'Hits by crit tier' }).textContent).toMatch(
-    /White|Yellow/,
+  const waiting = screen.getByRole('table', { name: 'Damage by source' });
+  expect(within(waiting).getByRole('columnheader', { name })).toBeTruthy();
+  expect(within(waiting).getByRole('row', { name: /^Direct hits/ }).textContent).toContain('—');
+  unmount();
+  renderRuns({ runFight });
+  const sources = screen.getByRole('table', { name: 'Damage by source' });
+  expect(within(sources).getByRole('row', { name: /^Direct hits/ }).textContent).toMatch(
+    /^Direct hits[\d.]+%[\d.]+%$/,
   );
-  expect(screen.getByRole('list', { name: 'Uptime' }).textContent).toContain('Galvanized Hell');
+  expect(screen.getByRole('table', { name: 'Hits by crit tier' }).textContent).toMatch(/White/);
+  expect(screen.getByRole('table', { name: 'Uptime' }).textContent).toContain('Galvanized Hell');
+});
+
+it('folds to a line of the runs’ marks, each with its unit', async () => {
+  renderRuns({ runFight });
+  await userEvent.click(screen.getByRole('button', { name: 'Hide runs' }));
+  expect(screen.queryByRole('table')).toBeNull();
+  expect(
+    screen.getByText(/killed · fastest 10% [\d.]+ s · median [\d.]+ s · slowest 10% [\d.]+ s$/),
+  ).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Show runs' }));
+  expect(screen.getByRole('table', { name: 'Uptime' })).toBeTruthy();
 });
 
 it('has single numbers and no run to pick in expected value', () => {
@@ -59,7 +87,12 @@ it('has single numbers and no run to pick in expected value', () => {
     <RunsSection library={library} scenario={expected} fight={simulateNow(expected, library)} />,
   );
   expect(screen.getByRole('heading', { name: 'Expected fight' })).toBeTruthy();
-  expect(screen.queryByRole('radio')).toBeNull();
   expect(screen.queryByRole('slider')).toBeNull();
   expect(screen.getByText('DPS')).toBeTruthy();
+  const sources = screen.getByRole('table', { name: 'Damage by source' });
+  expect(
+    within(sources)
+      .getAllByRole('columnheader')
+      .map(({ textContent }) => textContent),
+  ).toEqual(['Source', 'Share']);
 });

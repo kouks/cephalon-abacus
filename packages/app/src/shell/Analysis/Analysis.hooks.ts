@@ -7,7 +7,7 @@ import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
 
 import type { Answer } from '../answers';
-import { pickLabelOf } from '../runsSummary';
+import { pickerOf, pickWordsOf, runName } from '../runPicks';
 import type { AnalysisProps } from './Analysis';
 
 /** The run picked, for the fight it is of: a new fight goes back to its median. */
@@ -42,17 +42,36 @@ const useSampleRun = (engine: Engine, scenario: Scenario | undefined, run: numbe
   };
 };
 
+type Sample = ReturnType<typeof useSampleRun>;
+
+/** What the sample run is called and which run it is, with the cards that pick it, in Monte Carlo. */
+const headOf = (
+  fight: SimulationResult | undefined,
+  run: number | undefined,
+  pick: (run: number) => void,
+) => {
+  const spread = fight?.spread;
+  if (spread === undefined || run === undefined) return { title: 'Expected fight over time' };
+  return {
+    title: runName(run),
+    pick: pickWordsOf(spread, run),
+    picker: pickerOf(spread, run, pick),
+  };
+};
+
+/** The run's own sums go beside all runs' once it is fought again for this pick. */
+const runFightOf = ({ fight, isStale }: Sample) =>
+  fight === undefined || isStale ? {} : { runFight: fight };
+
 /** The run picked among the fight's, and that run fought again in full to draw. */
 export const useAnalysis = ({ engine, fight, fightScenario }: AnalysisProps) => {
   const { run, handlePick } = usePicked(fight);
   const sample = useSampleRun(engine, fightScenario, run);
-  const pick = fight === undefined || run === undefined ? undefined : pickLabelOf(fight, run);
   return {
-    runs: { onPick: handlePick, ...(run === undefined ? {} : { run }) },
+    runs: { onPick: handlePick, ...(run === undefined ? {} : { run }), ...runFightOf(sample) },
     sample: {
-      title: run === undefined ? 'Expected fight over time' : `Run ${String(run + 1)}`,
+      ...headOf(fight, run, handlePick),
       isStale: sample.isStale,
-      ...(pick === undefined ? {} : { pick }),
       ...(sample.fight === undefined ? {} : { fight: sample.fight }),
     },
   };

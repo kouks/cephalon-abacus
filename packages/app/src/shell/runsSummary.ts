@@ -1,7 +1,8 @@
 import type { Library } from '@abacus/data/load/library';
-import type { DamageSource, SimulationResult, Summary } from '@abacus/engine';
+import type { DamageSource, SimulationResult, Spread, Summary } from '@abacus/engine';
 
-import { formatDamage, formatSeconds, formatShare, formatStat } from '@/format/numbers';
+import { formatDamage, formatSeconds, formatShare } from '@/format/numbers';
+import { quantileWordsOf, type RunUnit, runValueWords } from '@/graphs/runs';
 import type { Share } from '@/graphs/series';
 import { theme } from '@/theme/Theme.css';
 
@@ -12,43 +13,66 @@ const TIER_NAMES = ['White', 'Yellow', 'Orange', 'Red'];
 
 const STATUS_COLORS: ReadonlyMap<string, string> = new Map(Object.entries(theme.color.status));
 
-/** The runs the engine names, as the picker labels them. */
-export const PICKS = [
-  { id: 'fastest', label: 'Fastest' },
-  { id: 'median', label: 'Median' },
-  { id: 'slowest', label: 'Slowest' },
-] as const;
-
-/** Which named run a run is, if any: "Median". */
-export const pickLabelOf = ({ spread }: Pick<Fight, 'spread'>, run: number) =>
-  spread === undefined ? undefined : PICKS.find(({ id }) => spread.picks[id] === run)?.label;
-
 /** "200 runs", or the one fight in expected value. */
 export const titleOf = ({ spread }: Fight): string =>
   spread === undefined ? 'Expected fight' : `${formatDamage(spread.runs)} runs`;
 
-/** How many runs killed, and how many lived through the fight's length. */
-export const killedWords = ({ spread, timeToKill }: Fight, duration: number): string => {
+/** How many runs killed, short: "None killed", "All killed", "70% killed". */
+const killedOf = ({ killed }: Spread) => {
+  if (killed === 0) return 'None killed';
+  return killed === 1 ? 'All killed' : `${formatShare(killed)} killed`;
+};
+
+/** How many runs killed, and how long the rest fought, or how the one fight ended. */
+export const killedWords = (fight: Fight, duration: number): string => {
+  const { spread, timeToKill } = fight;
   const length = formatSeconds(duration);
   if (spread === undefined) {
     return timeToKill === undefined
       ? `Lived through ${length}`
       : `Killed in ${formatSeconds(timeToKill)}`;
   }
-  const lived = 1 - spread.killed;
-  if (lived === 0) return `${formatShare(spread.killed)} killed`;
-  if (spread.killed === 0) return `Every run lived through ${length}`;
-  return `${formatShare(spread.killed)} killed · ${formatShare(lived)} lived through ${length}`;
+  if (spread.killed === 0) return `None killed · every run fought ${length}`;
+  if (spread.killed === 1) return 'All killed';
+  return `${killedOf(spread)} · ${formatShare(1 - spread.killed)} lived through ${length}`;
 };
 
-/** DPS over the fight: its p10, median and p90 over the runs, or the one fight's. */
-export const dpsOf = ({ spread, direct, dot, lasted }: Fight) =>
-  spread === undefined
-    ? [{ key: 'DPS', value: formatDamage((direct + dot) / lasted) }]
-    : (['p10', 'median', 'p90'] as const).map((key) => ({
-        key: `DPS ${key}`,
-        value: formatDamage(spread.dps[key]),
-      }));
+type RunValues = {
+  readonly unit: RunUnit;
+  readonly runs: readonly number[];
+  readonly values: readonly number[];
+  readonly dps: readonly number[];
+};
+
+/**
+ * What the runs are measured by: the times of those that killed, where any did, else every run's
+ * DPS, and which run each value is.
+ */
+export const runValuesOf = ({ each }: Spread): RunValues => {
+  const killers = each.flatMap(({ timeToKill }, run) => (timeToKill === undefined ? [] : [run]));
+  const runs = killers.length > 0 ? killers : each.map((_, run) => run);
+  const dps = runs.map((run) => {
+    const { damage = 0, lasted = 1 } = each[run] ?? {};
+    return damage / lasted;
+  });
+  return killers.length > 0
+    ? { unit: 'seconds', runs, values: runs.map((run) => each[run]?.timeToKill ?? 0), dps }
+    : { unit: 'dps', runs, values: dps, dps };
+};
+
+/** The runs in a line, folded: "None killed · top 10% 3,519 DPS · median 3,363 DPS · …". */
+export const foldedWords = (fight: Fight, duration: number): string => {
+  const { spread } = fight;
+  if (spread === undefined) {
+    const dps = (fight.direct + fight.dot) / fight.lasted;
+    return `${killedWords(fight, duration)} · ${runValueWords('dps', dps)}`;
+  }
+  const { unit, values } = runValuesOf(spread);
+  const marks = quantileWordsOf(values, unit).map(
+    ({ label, words }) => `${label.toLowerCase()} ${words}`,
+  );
+  return [killedOf(spread), ...marks].join(' · ');
+};
 
 const sourceWords = (what: DamageSource, library: Library) => {
   if (what.kind === 'direct') return 'Direct hits';
@@ -87,15 +111,4 @@ export const critSharesOf = ({ crits }: Summary): readonly Share[] =>
     label: tierName(tier),
     value: share,
     color: theme.color.crit[TIER_COLORS[Math.min(tier, TIER_COLORS.length - 1)] ?? 'white'],
-  }));
-
-/** Each status and switch, its share of the fight up, and its stacks while up. */
-export const uptimeRowsOf = ({ uptime }: Summary, library: Library) =>
-  uptime.map((up) => ({
-    id: up.kind === 'status' ? `status:${up.status}` : `switch:${up.key}`,
-    label:
-      up.kind === 'status' ? (library.statuses.get(up.status)?.name ?? up.status) : up.source.name,
-    width: `${String(Math.min(up.share, 1) * 100)}%`,
-    share: formatShare(up.share),
-    stacks: `${formatStat(up.stacks)} ${up.stacks === 1 ? 'stack' : 'stacks'}`,
   }));

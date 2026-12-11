@@ -37,11 +37,17 @@ it('fights the median run again in full, and the run picked once it is picked', 
   expect(await screen.findByRole('heading', { name: median })).toBeTruthy();
   expect(await screen.findByRole('heading', { name: 'Damage' })).toBeTruthy();
   expect(runs()).toEqual([picks.median]);
-  await userEvent.click(screen.getByRole('radio', { name: 'Fastest' }));
+  expect(screen.getByText(/^Median of 200 runs · killed in .* · \d+ reloads?$/)).toBeTruthy();
   const fastest = `Run ${String(picks.fastest + 1)}`;
+  await userEvent.click(
+    screen.getByRole('radio', { name: new RegExp(`^Fastest kill, ${fastest} · [\\d.]+ s$`) }),
+  );
   expect(await screen.findByRole('heading', { name: fastest })).toBeTruthy();
   expect(runs()).toEqual([picks.median, picks.fastest]);
-  expect(screen.getByText(/^Fastest · killed in/)).toBeTruthy();
+  expect(screen.getByText(/^Fastest kill of 200 runs · killed in/)).toBeTruthy();
+  expect(screen.getByRole('radio', { checked: true }).getAttribute('aria-label')).toMatch(
+    /^Fastest kill/,
+  );
 });
 
 it('draws the expected-value fight in expected value', async () => {
@@ -50,4 +56,5 @@ it('draws the expected-value fight in expected value', async () => {
   expect(await screen.findByRole('heading', { name: 'Expected fight over time' })).toBeTruthy();
   expect(await screen.findByRole('heading', { name: 'Damage' })).toBeTruthy();
   expect(runs()).toEqual([0]);
+  expect(screen.queryByRole('radio')).toBeNull();
 });

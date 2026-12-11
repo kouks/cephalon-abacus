@@ -1,9 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { fn, userEvent, within } from 'storybook/test';
 
 import { felarxFight } from '@/testing/fight';
 import { library } from '@/testing/library';
-import { clemRuns, felarxExpected, felarxRuns } from '@/testing/runs';
+import {
+  clemFight,
+  clemMedianRun,
+  clemRuns,
+  felarxExpected,
+  felarxMedianRun,
+  felarxRuns,
+} from '@/testing/runs';
+import { band } from '@/ui/Band.css';
 
 import { RunsSection } from './RunsSection';
 
@@ -11,27 +19,47 @@ const meta = {
   title: 'Shell/RunsSection',
   component: RunsSection,
   args: { library, scenario: felarxFight, onPick: fn() },
+  decorators: [
+    (Story) => (
+      <div className={band}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof RunsSection>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Felarx at a level 70 Heavy Gunner over 200 Monte Carlo runs, the median run picked. */
-export const MonteCarlo: Story = { args: { fight: felarxRuns } };
+const allKilled = { fight: felarxRuns, runFight: felarxMedianRun };
 
-/** The same fight in expected value: single numbers, no histogram and no run to pick. */
+/** Felarx at a level 70 Heavy Gunner: all 200 runs killed, by time to kill, the median picked. */
+export const AllKilled: Story = { args: allKilled };
+
+/** Clem outlives every run, so the runs go by DPS, the best first. */
+export const NoneKilled: Story = {
+  args: { scenario: clemFight, fight: clemRuns, runFight: clemMedianRun },
+};
+
+/** The same fight in expected value: single numbers, and one column a table. */
 export const ExpectedValue: Story = {
   args: { scenario: { ...felarxFight, mode: 'expected' }, fight: felarxExpected },
 };
 
-/** Clem outlives every run, so there are no times to kill to draw. */
-export const NoKills: Story = {
-  args: { scenario: { ...felarxFight, duration: 5 }, fight: clemRuns },
+/** A run picked, waiting to be fought again: a dash in its column until it is. */
+export const RunWaiting: Story = { args: { fight: felarxRuns } };
+
+/** Folded to a line of the runs' marks. */
+export const Folded: Story = {
+  args: allKilled,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Hide runs' }));
+  },
 };
 
 /** The last runs kept, tagged Updating, while the engine works on a change. */
-export const OutOfDate: Story = { args: { fight: felarxRuns, isStale: true } };
+export const OutOfDate: Story = { args: { ...allKilled, isStale: true } };
 
 /** Before the first fight comes. */
 export const Working: Story = {};
