@@ -1,10 +1,10 @@
-import { formatCompact, formatDamage, formatStat } from '@/format/numbers';
+import { formatCompact, formatShort, formatStat } from '@/format/numbers';
 
 import type { Line } from './lines';
 
-/** Health, shields, Overguard and armor are whole numbers; the gauge and combo aren't. */
+/** Health, shields, Overguard and armor are whole numbers, shortened from a million; the gauge and combo aren't. */
 export const lineWords = ({ id }: Line, value: number) =>
-  id === 'gauge' || id === 'combo' ? formatStat(value) : formatDamage(value);
+  id === 'gauge' || id === 'combo' ? formatStat(value) : formatShort(value);
 
 /** A scale's ticks, top to 0; none where nothing is drawn. */
 export const ticksOf = (most: number) =>
