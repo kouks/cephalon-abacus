@@ -113,9 +113,11 @@ test('the sample run’s graphs are laid out by keyboard, and stay so after a re
   await page.keyboard.press('Enter');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('menuitem', { name: /^Health/ }).focus();
+  await page.getByRole('menuitemcheckbox', { name: 'Health' }).focus();
   await page.keyboard.press('Enter');
   await expect(healthInDamage).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
   await sample.getByRole('slider', { name: /^Start/ }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(sample.getByRole('button', { name: /^0\.1 to [\d.]+ s/ })).toBeVisible();
