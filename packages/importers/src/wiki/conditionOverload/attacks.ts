@@ -12,6 +12,7 @@ const SAME_AS: Readonly<Record<string, string>> = {
   'charged attack': 'charged shot',
   'uncharged attack': 'uncharged shot',
   'main-fire': 'normal attack',
+  'alternate fire': 'alt-fire',
 };
 
 const nameOf = (attack: Fields) => String(attack['name']).toLowerCase();

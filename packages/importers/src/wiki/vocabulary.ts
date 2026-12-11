@@ -33,6 +33,18 @@ export const TRIGGERS: Readonly<Record<string, Attack['trigger']>> = {
   Duplex: 'duplex',
   Active: 'active',
   'Auto-Spool': 'autoSpool',
+  // The wiki's Trigger Type page: a tap charges it in full, and it can't be released early.
+  'Auto-Charge': 'charge',
+};
+
+/**
+ * What follows a charged shot where the wiki's Fire Rate page says other than its fire delay: the
+ * Lanka goes straight to its next charge, and the page names the Epitaph an exception with no rule,
+ * so it has none and stays a note.
+ */
+export const AFTER_CHARGE: Readonly<Record<string, Attack['afterCharge'] | undefined>> = {
+  Lanka: 'none',
+  Epitaph: undefined,
 };
 
 export const SHOT_TYPES: Readonly<Record<string, Attack['shotType']>> = {

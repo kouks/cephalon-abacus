@@ -178,14 +178,36 @@
     },
     {
       "weapon": "paris",
-      "reason": "The library's ids, and a bow reloads after each charged shot (afterCharge, BIBLE §4).",
+      "reason": "The library's ids.",
       "attacks": {
         "uncharged-shot": {
           "id": "uncharged"
         },
         "charged-shot": {
-          "id": "charged",
-          "afterCharge": "reload"
+          "id": "charged"
+        }
+      }
+    },
+    {
+      "weapon": "cernos-prime",
+      "reason": "The Condition Overload page's Charged Attack, at 50%, is its charged horizontal and vertical shot, which the catalog's names don't match (ABA-278).",
+      "attacks": {
+        "charged-horizontal-vertical-shot": {
+          "gunCOMode": { "partial": 0.5 }
+        }
+      }
+    },
+    {
+      "weapon": "onos",
+      "reason": "The wiki gives its form's charged shot no charge time, only a fire rate of 0.25, and says Fire Rate mods speed its slow charge-up: so it charges in 4 s and fires as it is full, with no delay after. Its explosion goes off with it. To be read in game (T-107, ABA-278).",
+      "attacks": {
+        "incarnon-form-charge-attack": {
+          "chargeTime": 4,
+          "afterCharge": "none"
+        },
+        "incarnon-form-charge-radial-attack": {
+          "chargeTime": 4,
+          "afterCharge": "none"
         }
       }
     },

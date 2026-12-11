@@ -1981,6 +1981,108 @@
       ]
     },
     {
+      "id": "cernos",
+      "name": "Cernos",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
+      "source": "https://wiki.warframe.com/w/Cernos",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 171, "puncture": 9.5, "slash": 9.5 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.36,
+          "critMultiplier": 2,
+          "statusChance": 0.18,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 342, "puncture": 19, "slash": 19 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.36,
+          "critMultiplier": 2,
+          "statusChance": 0.18,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 90,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "cernos-prime",
+      "name": "Cernos Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/PrimeCernos/PrimeCernos",
+      "source": "https://wiki.warframe.com/w/Cernos_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.65 },
+      "attacks": [
+        {
+          "id": "uncharged-horizontal-vertical-shot",
+          "name": "Uncharged Horizontal/Vertical Shot",
+          "damage": { "impact": 82.8, "puncture": 4.6, "slash": 4.6 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 3,
+          "critChance": 0.35,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-horizontal-vertical-shot",
+          "name": "Charged Horizontal/Vertical Shot",
+          "damage": { "impact": 165.6, "puncture": 9.2, "slash": 9.2 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 3,
+          "critChance": 0.35,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 95,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "coda-sporothrix",
       "name": "Coda Sporothrix",
       "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSporothrix",
@@ -2248,6 +2350,98 @@
           "ammoCost": 4,
           "aoe": { "radius": 9.8, "centerPct": 1, "edgePct": 0.1 },
           "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "daikyu",
+      "name": "Daikyu",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow",
+      "source": "https://wiki.warframe.com/w/Daikyu",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "DAIKYU"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 210, "puncture": 280, "slash": 210 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 2,
+          "statusChance": 0.46,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "punchThrough": 3,
+          "projectileSpeed": 140,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "daikyu-prime",
+      "name": "Daikyu Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/PrimeDaikyu/PrimeDaikyuBow",
+      "source": "https://wiki.warframe.com/w/Daikyu_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "DAIKYU"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "quick-shot",
+          "name": "Quick Shot",
+          "damage": { "impact": 112.5, "puncture": 150, "slash": 112.5 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 2.4,
+          "statusChance": 0.5,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.25,
+          "afterCharge": "reload",
+          "punchThrough": 3,
+          "projectileSpeed": 140,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 225, "puncture": 300, "slash": 225 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 2.4,
+          "statusChance": 0.5,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "punchThrough": 3,
+          "projectileSpeed": 180,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -2737,6 +2931,188 @@
       ]
     },
     {
+      "id": "dread",
+      "name": "Dread",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/StalkerBow",
+      "source": "https://wiki.warframe.com/w/Dread",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form-charged-shot",
+            "name": "Incarnon Form Charged Shot",
+            "damage": { "heat": 200, "impact": 100, "slash": 100 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.5,
+            "critMultiplier": 3,
+            "statusChance": 0.3,
+            "fireRate": 1.5,
+            "ammoCost": 1,
+            "chargeTime": 0.6,
+            "afterCharge": "fireDelay",
+            "projectileSpeed": 90,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "dread-hitmans-opportunity",
+                "name": "Hitman's Opportunity",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +70.",
+                  "+100% Damage to enemies below half Health"
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "dread-stalkers-resentment",
+                "name": "Stalker's Resentment",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "With Hate and Despair Equipped: Hits increase Base Damage by +10 and Fire Rate by +10%, stacks up to 5x. Resets on missed shot."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "dread-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Projectile Speed"],
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.3 }
+                ]
+              },
+              {
+                "id": "dread-marksmans-focus",
+                "name": "Marksman's Focus",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-30% Zoom"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "dread-hitmans-hoard",
+                "name": "Hitman's Hoard",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Ammo Capacity to 144"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "dread-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%",
+                  "Increase Base Status Chance by +10%"
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "dread-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +24%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "dread-zeroed-in",
+                "name": "Zeroed In",
+                "source": "https://wiki.warframe.com/w/Dread_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Damage Multiplier by +1x"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.7 },
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 16.8, "puncture": 16.8, "slash": 134.4 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 85,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 16.8, "puncture": 16.8, "slash": 302.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 2.5,
+          "projectileSpeed": 100,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "exergis",
       "name": "Exergis",
       "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpShapeBlast/CrpShapeBlastShotgun",
@@ -3060,6 +3436,152 @@
       "compatTags": ["ASSAULT_AMMO"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 20, "puncture": 60, "slash": 20 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.21,
+            "critMultiplier": 1.9,
+            "statusChance": 0.19,
+            "fireRate": 0.833,
+            "ammoCost": 1,
+            "projectileSpeed": 120,
+            "linkedAttacks": ["incarnon-form-aoe"],
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-form-aoe",
+            "name": "Incarnon Form AoE",
+            "damage": { "heat": 750 },
+            "trigger": "autoSpool",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.21,
+            "critMultiplier": 1.9,
+            "statusChance": 0.19,
+            "fireRate": 0.833,
+            "ammoCost": 0,
+            "spool": { "shotsToMax": 9 },
+            "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
+            "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 0.66, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "gorgon-hunters-mantra",
+                "name": "Hunter's Mantra",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "On Shield Break: Increase Base Damage by +13 for 8s."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "gorgon-resonant-restore",
+                "name": "Resonant Restore",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed"],
+                "compat": { "slots": ["primary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "gorgon-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "gorgon-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +8%",
+                  "Increase Base Status Chance by +9%"
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +16%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +14%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 90, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 4.2 },
       "attacks": [
         {
@@ -3091,6 +3613,152 @@
       "compatTags": ["ASSAULT_AMMO"],
       "maxRank": 30,
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 25, "puncture": 75, "slash": 25 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.19,
+            "critMultiplier": 2.1,
+            "statusChance": 0.27,
+            "fireRate": 1,
+            "ammoCost": 1,
+            "projectileSpeed": 120,
+            "linkedAttacks": ["incarnon-form-aoe"],
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-form-aoe",
+            "name": "Incarnon Form AoE",
+            "damage": { "heat": 750 },
+            "trigger": "autoSpool",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.19,
+            "critMultiplier": 2.1,
+            "statusChance": 0.27,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "spool": { "shotsToMax": 6 },
+            "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
+            "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 0.66, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "gorgon-hunters-mantra",
+                "name": "Hunter's Mantra",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +5.",
+                  "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +5.",
+                  "On Shield Break: Increase Base Damage by +8 for 8s."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "gorgon-resonant-restore",
+                "name": "Resonant Restore",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed"],
+                "compat": { "slots": ["primary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "gorgon-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "gorgon-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +8%",
+                  "Increase Base Status Chance by +6%"
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +14%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +14%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 90, "maxAmmo": 900, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -4362,6 +5030,77 @@
       ]
     },
     {
+      "id": "lenz",
+      "name": "Lenz",
+      "uniqueName": "/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
+      "source": "https://wiki.warframe.com/w/Lenz",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "SNIPER_AMMO", "AOE", "SINGLESHOT", "CRPBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["naramon", "naramon"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 1, "maxAmmo": 6, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 50 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.05,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "projectileSpeed": 60,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["initial-blast", "bubble-collapse"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "initial-blast",
+          "name": "Initial Blast",
+          "damage": { "cold": 10 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.05,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "forcedProcs": [{ "status": "freeze", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "bubble-collapse",
+          "name": "Bubble Collapse",
+          "damage": { "blast": 660 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.05,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "mk1-braton",
       "name": "Mk1-Braton",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/StartingRifle",
@@ -4535,6 +5274,187 @@
           "fireRate": 7.5,
           "ammoCost": 1,
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "mk1-paris",
+      "name": "Mk1-Paris",
+      "uniqueName": "/Lotus/Weapons/MK1Series/MK1Paris",
+      "source": "https://wiki.warframe.com/w/Mk1-Paris",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form-charged-shot",
+            "name": "Incarnon Form Charged Shot",
+            "damage": { "heat": 250, "impact": 50 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.4,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 1,
+            "ammoCost": 1,
+            "chargeTime": 0.8,
+            "afterCharge": "fireDelay",
+            "projectileSpeed": 85,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "paris-deadly-pace",
+                "name": "Deadly Pace",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-guardians-might",
+                "name": "Guardian's Might",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "With Overshields: Increase Base Damage by +40."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "paris-ardent-trigger",
+                "name": "Ardent Trigger",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-markmans-focus",
+                "name": "Markman's Focus",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-30% Zoom."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Projectile Speed."],
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "paris-vicious-promise",
+                "name": "Vicious Promise",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +40% on undamaged enemies.",
+                  "Increase Base Critical Damage Multiplier by +2x on undamaged enemies."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +60%."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-striking-succession",
+                "name": "Striking Succession",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.55 },
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 5.75, "puncture": 86.25, "slash": 23 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 11.5, "puncture": 184, "slash": 34.5 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 2,
+          "projectileSpeed": 85,
+          "gunCOMode": { "partial": 0.5 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -4756,6 +5676,60 @@
       ]
     },
     {
+      "id": "nunchasa",
+      "name": "Nunchasa",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
+      "source": "https://wiki.warframe.com/w/Nunchasa",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "DUELISTBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 50, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "puncture": 200, "cold": 200 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2.4,
+          "statusChance": 0.32,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.6,
+          "afterCharge": "reload",
+          "punchThrough": 1.4,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "cold": 500, "puncture": 250, "slash": 250 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.36,
+          "critMultiplier": 3,
+          "statusChance": 0.36,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1.5,
+          "afterCharge": "reload",
+          "punchThrough": 2,
+          "projectileSpeed": 85,
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "paris",
       "name": "Paris",
       "uniqueName": "/Lotus/Weapons/Tenno/Bows/HuntingBow",
@@ -4768,6 +5742,137 @@
       "fireRateBonusScale": 2,
       "polarities": ["naramon"],
       "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form-charged-shot",
+            "name": "Incarnon Form Charged Shot",
+            "damage": { "heat": 365, "impact": 95 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.4,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 1,
+            "ammoCost": 1,
+            "chargeTime": 0.8,
+            "afterCharge": "fireDelay",
+            "projectileSpeed": 85,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "paris-deadly-pace",
+                "name": "Deadly Pace",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40.",
+                  "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-guardians-might",
+                "name": "Guardian's Might",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40.",
+                  "With Overshields: Increase Base Damage by +52."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "paris-ardent-trigger",
+                "name": "Ardent Trigger",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-markmans-focus",
+                "name": "Markman's Focus",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-30% Zoom."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Projectile Speed."],
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "paris-vicious-promise",
+                "name": "Vicious Promise",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +40% on undamaged enemies.",
+                  "Increase Base Critical Damage Multiplier by +2x on undamaged enemies."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +60%."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-striking-succession",
+                "name": "Striking Succession",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.65 },
       "attacks": [
         {
@@ -4801,6 +5906,188 @@
           "afterCharge": "reload",
           "punchThrough": 2,
           "projectileSpeed": 85,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "paris-prime",
+      "name": "Paris Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Bows/PrimeHuntingBow",
+      "source": "https://wiki.warframe.com/w/Paris_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form-charged-shot",
+            "name": "Incarnon Form Charged Shot",
+            "damage": { "heat": 420, "impact": 100 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.5,
+            "critMultiplier": 3.4,
+            "statusChance": 0.2,
+            "fireRate": 1,
+            "ammoCost": 1,
+            "chargeTime": 0.8,
+            "afterCharge": "fireDelay",
+            "projectileSpeed": 85,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 5, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "paris-deadly-pace",
+                "name": "Deadly Pace",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-guardians-might",
+                "name": "Guardian's Might",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Overshields: Increase Base Damage by +74."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "paris-ardent-trigger",
+                "name": "Ardent Trigger",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-markmans-focus",
+                "name": "Markman's Focus",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-30% Zoom."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Projectile Speed."],
+                "compat": { "slots": ["primary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "paris-vicious-promise",
+                "name": "Vicious Promise",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +40% on undamaged enemies.",
+                  "Increase Base Critical Damage Multiplier by +2x on undamaged enemies."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +60%."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "paris-striking-succession",
+                "name": "Striking Succession",
+                "source": "https://wiki.warframe.com/w/Paris_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.7 },
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 9, "puncture": 153, "slash": 18 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.45,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 9, "puncture": 288, "slash": 63 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.45,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 3,
+          "projectileSpeed": 95,
           "gunCOMode": { "partial": 0.5 },
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -5111,6 +6398,152 @@
       "compatTags": ["ASSAULT_AMMO"],
       "maxRank": 30,
       "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "impact": 15, "puncture": 45, "slash": 15 },
+            "trigger": "auto",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.27,
+            "critMultiplier": 2.3,
+            "statusChance": 0.21,
+            "fireRate": 1.167,
+            "ammoCost": 1,
+            "projectileSpeed": 120,
+            "linkedAttacks": ["incarnon-form-aoe"],
+            "flags": ["canHeadshot", "canCrit"]
+          },
+          {
+            "id": "incarnon-form-aoe",
+            "name": "Incarnon Form AoE",
+            "damage": { "heat": 700 },
+            "trigger": "autoSpool",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.27,
+            "critMultiplier": 2.3,
+            "statusChance": 0.21,
+            "fireRate": 1.167,
+            "ammoCost": 0,
+            "spool": { "shotsToMax": 7 },
+            "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
+            "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "flags": ["canCrit", "isAoE"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 0.66, "max": 20 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "gorgon-hunters-mantra",
+                "name": "Hunter's Mantra",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +5.",
+                  "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-hoplite-virtue",
+                "name": "Hoplite Virtue",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +5.",
+                  "On Shield Break: Increase Base Damage by +8 for 8s."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "gorgon-resonant-restore",
+                "name": "Resonant Restore",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed"],
+                "compat": { "slots": ["primary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "gorgon-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["-50% Weapon Recoil."],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "gorgon-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +2%",
+                  "Increase Base Status Chance by +6%"
+                ],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +12%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              },
+              {
+                "id": "gorgon-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Gorgon_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +6%"],
+                "compat": { "slots": ["primary"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "ammo": { "magazine": 120, "maxAmmo": 840, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -5189,6 +6622,77 @@
           "ammoCost": 1,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "prisma-lenz",
+      "name": "Prisma Lenz",
+      "uniqueName": "/Lotus/Weapons/Corpus/Bow/Longbow/PrismaLenz/PrismaLenzWeapon",
+      "source": "https://wiki.warframe.com/w/Prisma_Lenz",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "SNIPER_AMMO", "AOE", "SINGLESHOT", "CRPBOW"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["naramon", "naramon", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 1, "maxAmmo": 8, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 56 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2.8,
+          "statusChance": 0.16,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "projectileSpeed": 80,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["initial-blast", "bubble-collapse"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "initial-blast",
+          "name": "Initial Blast",
+          "damage": { "cold": 10 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2.8,
+          "statusChance": 0.16,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "forcedProcs": [{ "status": "freeze", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "bubble-collapse",
+          "name": "Bubble Collapse",
+          "damage": { "blast": 740 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2.8,
+          "statusChance": 0.16,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1.2,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -5284,6 +6788,57 @@
           "burstDelay": 0,
           "punchThrough": 0.5,
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "rakta-cernos",
+      "name": "Rakta Cernos",
+      "uniqueName": "/Lotus/Weapons/Syndicates/RedVeil/Bows/RVCernos",
+      "source": "https://wiki.warframe.com/w/Rakta_Cernos",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "impact": 211.5, "puncture": 11.75, "slash": 11.75 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.35,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 423, "puncture": 23.5, "slash": 23.5 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.35,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.25,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 100,
+          "gunCOMode": { "partial": 0.5 },
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -7115,6 +8670,105 @@
           "fireRate": 12,
           "ammoCost": 0.5,
           "range": 30,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenora",
+      "name": "Tenora",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnBardRifle/TnBardRifle",
+      "source": "https://wiki.warframe.com/w/Tenora",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 150, "maxAmmo": 900, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 7.2, "puncture": 9.6, "slash": 7.2 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2,
+          "statusChance": 0.16,
+          "fireRate": 11.67,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 9 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-attack",
+          "name": "Charged Attack",
+          "damage": { "impact": 48, "puncture": 144, "slash": 48 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 3,
+          "statusChance": 0.11,
+          "fireRate": 10,
+          "ammoCost": 10,
+          "chargeTime": 0.8,
+          "afterCharge": "fireDelay",
+          "punchThrough": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenora-prime",
+      "name": "Tenora Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeTenora/TenoraPrimeWeapon",
+      "source": "https://wiki.warframe.com/w/Tenora_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 200, "maxAmmo": 1000, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "attacks": [
+        {
+          "id": "fully-spooled",
+          "name": "Fully Spooled",
+          "damage": { "impact": 8.4, "puncture": 11.2, "slash": 8.4 },
+          "trigger": "autoSpool",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.2,
+          "statusChance": 0.24,
+          "fireRate": 12.67,
+          "ammoCost": 1,
+          "spool": { "shotsToMax": 9 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-attack",
+          "name": "Charged Attack",
+          "damage": { "impact": 56, "puncture": 168, "slash": 56 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 3,
+          "statusChance": 0.2,
+          "fireRate": 2,
+          "ammoCost": 10,
+          "chargeTime": 0.8,
+          "afterCharge": "fireDelay",
+          "punchThrough": 1,
+          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { gunOf } from './gun';
 import { luaModule } from './lua';
 import type { LuaTable } from './lua';
+import { formAttacksOf } from './overrides';
 import type { Note } from './read';
 import { notesFor } from './read';
 
@@ -101,6 +102,24 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     });
     const torid = gunFrom(LAUNCHER.replace('Name = "Big Gun"', 'Name = "Torid"')).gun;
     expect(torid).toMatchObject({ incarnon: { charge: { source: 'directHit' } } });
+  });
+
+  it('waits after a charge as the Fire Rate page says: a bow reloads, but not in its form (ABA-278)', () => {
+    const charged = LAUNCHER.replace('"Active"', '"Charge"')
+      .replace('ShotSpeed = 20,', 'ShotSpeed = 0, ChargeTime = 0.5,')
+      .replace('Trigger = "Auto",', 'Trigger = "Auto-Charge", ChargeTime = 1,');
+    const afterCharges = (lua: string) => {
+      const { gun } = gunFrom(lua);
+      return [...gun.attacks, ...formAttacksOf(gun)].map((attack) => attack['afterCharge']);
+    };
+    expect(afterCharges(charged)).toEqual(Array(4).fill('fireDelay'));
+    const bow = charged.replace('"Launcher"', '"Bow"');
+    expect(afterCharges(bow)).toEqual(['reload', 'reload', 'fireDelay', 'fireDelay']);
+    const lanka = charged.replace('Name = "Big Gun"', 'Name = "Lanka"');
+    expect(afterCharges(lanka)).toEqual(Array(4).fill('none'));
+    const epitaph = charged.replace('Name = "Big Gun"', 'Name = "Epitaph"');
+    expect(afterCharges(epitaph)).toEqual(Array(4).fill(undefined));
+    expect(gunFrom(charged).gun.attacks[0]).not.toHaveProperty('projectileSpeed');
   });
 
   it('reads a battery and a sniper combo, and doubles a bow’s fire rate bonuses', () => {
