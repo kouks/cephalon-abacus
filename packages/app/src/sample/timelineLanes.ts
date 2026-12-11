@@ -1,0 +1,57 @@
+import type { Library } from '@abacus/data/load/library';
+import type { SimulationResult } from '@abacus/engine';
+
+import type { Range } from '@/graphs/time';
+
+import { debuffLanesOf } from './debuffLanes';
+import { buffLanesOf, weaponLaneOf } from './lanes';
+import { linesOf } from './lines';
+import type { Lanes } from './reading';
+
+/** The timeline's groups of rows, in order, and what each is empty without. */
+export const GROUPS = [
+  { id: 'weapon', label: 'Weapon', empty: 'The run fired no shot' },
+  { id: 'buffs', label: 'Buffs', empty: 'No buff earned stacks in this run' },
+  { id: 'debuffs', label: 'Enemy debuffs', empty: 'No status was on the enemy' },
+  { id: 'layers', label: 'Layers', empty: 'The run kept no layers' },
+] as const;
+
+export type Group = (typeof GROUPS)[number]['id'];
+
+/** The groups on to start with: Layers is the Graphs view's too. */
+export const DEFAULT_GROUPS: readonly Group[] = ['weapon', 'buffs', 'debuffs'];
+
+/** Every group's lanes: the weapon, each buff that earns stacks, each status, each layer. */
+export const lanesOf = (
+  fight: SimulationResult,
+  library: Library,
+  { weapon, window }: { readonly weapon: string; readonly window?: Range | undefined },
+) => ({
+  weapon: weaponLaneOf(fight, weapon),
+  buffs: buffLanesOf(fight),
+  debuffs: debuffLanesOf(fight, library, window),
+  layers: linesOf(fight, ['overguard', 'shield', 'armor', 'health']).map((line) => ({
+    ...line,
+    isDashed: false,
+  })),
+});
+
+type All = ReturnType<typeof lanesOf>;
+
+/** How many rows a group has: the weapon's one once it has fired. */
+export const countOf = (lanes: All, group: Group) => {
+  if (group !== 'weapon') return lanes[group].length;
+  return lanes.weapon.magazines.some(({ shots }) => shots.length > 0) ? 1 : 0;
+};
+
+/** The lanes of the groups on, and none of those off. */
+export const shownLanes = (lanes: All, groups: readonly Group[]): Lanes => ({
+  ...(groups.includes('weapon') ? { weapon: lanes.weapon } : {}),
+  ...(groups.includes('buffs') ? { buffs: lanes.buffs } : {}),
+  ...(groups.includes('debuffs') ? { debuffs: lanes.debuffs } : {}),
+  ...(groups.includes('layers') ? { layers: lanes.layers } : {}),
+});
+
+/** How many rows the groups on show: the Timeline tab's count. */
+export const rowsShown = (lanes: All, groups: readonly Group[]) =>
+  groups.reduce((sum, group) => sum + countOf(lanes, group), 0);

@@ -12,8 +12,6 @@ globalStyle(`${view} > *`, {
 
 globalStyle(`${view} > *:last-child`, { borderBottom: 'none' });
 
-export const title = style({ display: 'flex', flexDirection: 'column', gap: theme.space[1] });
-
 /** The graphs to turn on, as wide as the plot and its value column. */
 export const toggles = style({
   display: 'grid',

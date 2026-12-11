@@ -4,6 +4,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
 import type { Engine } from '@/engine/connectEngine';
+import { wordsOf } from '@/format/names';
 import type { FightReply } from '@/engine/protocol';
 
 import type { Answer } from '../answers';
@@ -64,12 +65,14 @@ const runFightOf = ({ fight, isStale }: Sample) =>
   fight === undefined || isStale ? {} : { runFight: fight };
 
 /** The run picked among the fight's, and that run fought again in full to draw. */
-export const useAnalysis = ({ engine, fight, fightScenario }: AnalysisProps) => {
+export const useAnalysis = ({ engine, library, scenario, fight, fightScenario }: AnalysisProps) => {
   const { run, handlePick } = usePicked(fight);
   const sample = useSampleRun(engine, fightScenario, run);
   return {
     runs: { onPick: handlePick, ...(run === undefined ? {} : { run }), ...runFightOf(sample) },
     sample: {
+      weapon:
+        library.weapons.get(scenario.build.weaponId)?.name ?? wordsOf(scenario.build.weaponId),
       ...headOf(fight, run, handlePick),
       isStale: sample.isStale,
       ...(sample.fight === undefined ? {} : { fight: sample.fight }),

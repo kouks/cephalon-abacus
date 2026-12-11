@@ -33,6 +33,10 @@ const HEIGHTS = {
   short: '72px',
   row: '18px',
   strip: '22px',
+  /** A timeline's lane: the weapon's magazines, a layer's line. */
+  lane: '28px',
+  /** A status's stacks as steps, with its procs over them. */
+  steps: '56px',
   axis: '1.4em',
 } as const;
 

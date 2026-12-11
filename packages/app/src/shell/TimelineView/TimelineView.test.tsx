@@ -1,0 +1,72 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { readingAt } from '@/sample/reading';
+import { DEFAULT_GROUPS, lanesOf, shownLanes } from '@/sample/timelineLanes';
+import { library } from '@/testing/library';
+import { felarxMedianRun as fight } from '@/testing/runs';
+
+import { TimelineView } from './TimelineView';
+
+const lanes = lanesOf(fight, library, { weapon: 'Felarx' });
+
+const renderView = (onToggleGroup = vi.fn()) =>
+  render(
+    <TimelineView
+      fight={fight}
+      library={library}
+      lanes={lanes}
+      onWindow={vi.fn()}
+      shown={[]}
+      onToggleKind={vi.fn()}
+      groups={DEFAULT_GROUPS}
+      onToggleGroup={onToggleGroup}
+    />,
+  );
+
+/** What the cursor's slider says, through its description. */
+const described = (slider: HTMLElement) =>
+  document.getElementById(slider.getAttribute('aria-describedby') ?? '')?.textContent;
+
+it('reads every row at a moment the arrow keys move the cursor to', async () => {
+  renderView();
+  const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Time' });
+  expect(described(slider)).toBe('Move to read every row');
+  act(() => slider.focus());
+  await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+  const t = Number(slider.value);
+  expect(t).toBeCloseTo(0.3);
+  const { title, sections } = readingAt(shownLanes(lanes, DEFAULT_GROUPS), t);
+  const rows = sections.flatMap((section) => section.rows);
+  expect(rows.map(({ key }) => key)).toEqual([
+    'weapon',
+    ...lanes.buffs.map(({ key }) => key),
+    ...lanes.debuffs.map(({ key }) => key),
+  ]);
+  expect(described(slider)).toBe(
+    [title, ...rows.map(({ label, value }) => `${label}: ${value}`)].join('. '),
+  );
+  expect(described(slider)).toMatch(/^At 0\.3 s\. Felarx: magazine 1, 1 shot fired\./);
+  act(() => slider.blur());
+  expect(described(slider)).toBe('Move to read every row');
+});
+
+it('turns a group of rows on, with how many it has', async () => {
+  const onToggleGroup = vi.fn();
+  renderView(onToggleGroup);
+  const layers = screen.getByRole('button', { name: `Layers ${String(lanes.layers.length)}` });
+  expect(layers.getAttribute('aria-pressed')).toBe('false');
+  await userEvent.click(layers);
+  expect(onToggleGroup).toHaveBeenCalledWith('layers', true);
+  expect(screen.getByRole('button', { name: 'Weapon' }).getAttribute('aria-pressed')).toBe('true');
+});
+
+it('draws each status’s lane as a picture that says its procs, most stacks and uptime', () => {
+  renderView();
+  for (const { label } of lanes.debuffs) {
+    expect(
+      screen.getByRole('img', { name: new RegExp(`^${label}: \\d+ procs?, at most`) }),
+    ).toBeTruthy();
+  }
+});

@@ -10,8 +10,6 @@ import { GraphDialog } from '@/graphs/GraphDialog/GraphDialog';
 import { GraphRow } from '@/graphs/GraphRow/GraphRow';
 import { GraphTable } from '@/graphs/GraphTable/GraphTable';
 import { LineSeries } from '@/graphs/LineSeries/LineSeries';
-import { PlotFrame } from '@/graphs/PlotFrame/PlotFrame';
-import { RangeSelection } from '@/graphs/RangeSelection/RangeSelection';
 import type { Range } from '@/graphs/time';
 import { TimeAxis } from '@/graphs/TimeAxis/TimeAxis';
 import type { Graph } from '@/sample/layout';
@@ -22,6 +20,7 @@ import { Icon } from '@/ui/Icon/Icon';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { ToggleButton } from '@/ui/ToggleButton/ToggleButton';
 
+import { RunOverview } from '../RunOverview/RunOverview';
 import * as styles from './GraphsView.css';
 import { useGraphsView } from './GraphsView.hooks';
 
@@ -43,30 +42,6 @@ export type GraphsViewProps = {
 };
 
 type View = ReturnType<typeof useGraphsView>;
-
-/** The whole run in small, a drag across it picking the window, and the way back to the whole run. */
-const Overview = ({ overview }: Pick<View, 'overview'>) => (
-  <PlotFrame
-    size="short"
-    end={overview.end}
-    marks={overview.marks}
-    label={
-      <span className={styles.title}>
-        <span className={subhead}>Overview</span>
-        Drag to pick a window
-      </span>
-    }
-    side={
-      overview.reset && (
-        <Button icon="reset" label="Show the whole run" variant="ghost" {...overview.reset} />
-      )
-    }
-  >
-    <RangeSelection {...overview.range}>
-      <BarSeries {...overview.bars} />
-    </RangeSelection>
-  </PlotFrame>
-);
 
 /** A toggle for each graph to show, and a button that puts one together. */
 const Toggles = ({ toggles, onCustom }: Pick<View, 'toggles' | 'onCustom'>) => (
@@ -115,7 +90,7 @@ export const GraphsView = (props: GraphsViewProps) => {
   const { overview, toggles, onCustom, lane, graphs, axis, dealt, dialog } = useGraphsView(props);
   return (
     <div className={styles.view}>
-      <Overview overview={overview} />
+      <RunOverview {...overview} />
       <Toggles toggles={toggles} onCustom={onCustom} />
       <EventStrip {...lane} />
       {graphs.length === 0 && <p className={styles.note}>No graphs: turn one on.</p>}
