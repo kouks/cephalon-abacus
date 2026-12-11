@@ -20,8 +20,8 @@ import { afterReload } from './strikes';
 import { firstTicks } from './ticking';
 import { firstTurn, meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
-import type { Kept } from './uptime';
-import { keeping, keptAtStart } from './uptime';
+import type { Recorded } from './record';
+import { recorderOf } from './record';
 import type { CycleEvent } from './weaponCycle';
 import { advance, loaded } from './weaponCycle';
 
@@ -106,12 +106,11 @@ const handlerOf =
     }
   };
 
-/** How a fight went: its hits and ticks, its statuses and switches as they changed, and its end. */
-export type Fought = {
+/** How a fight went: its hits and ticks, what changed over it, and its end. */
+export type Fought = Recorded & {
   readonly hits: readonly TimedHit[];
   readonly ticks: readonly TickTrace[];
   readonly swaps: readonly Swap[];
-  readonly kept: readonly Kept[];
   readonly diedAt?: number;
 };
 
@@ -142,8 +141,9 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
     ...melee,
     ...switching.state,
   };
-  const kept = keptAtStart(state);
-  const handle = keeping(kept, switched(context, handlerOf(context)));
+  const { recorded, recording } = recorderOf(state);
+  const handle = recording(switched(context, handlerOf(context)));
   const end = runUntil({ state, events: [...start.next, ...switching.next] }, handle, until);
-  return { hits, ticks, swaps, kept, ...(end.diedAt === undefined ? {} : { diedAt: end.diedAt }) };
+  const died = end.diedAt === undefined ? {} : { diedAt: end.diedAt };
+  return { hits, ticks, swaps, ...recorded, ...died };
 };

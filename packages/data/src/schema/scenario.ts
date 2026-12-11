@@ -138,10 +138,9 @@ export const scenarioSchema = object({
   mode: z.enum(['expected', 'montecarlo']),
   seed: z.int().exactOptional(),
   runs: positiveInt.exactOptional(),
-  /**
-   * Kills a second elsewhere in the fight, which on-kill conditionals count in a simulation, as the
-   * enemy fought dies only once (BIBLE §13). Absent: none.
-   */
+  /** The one run to fight, from 0, with every hit and tick traced and no spread (BIBLE §9). */
+  run: nonNegativeInt.exactOptional(),
+  /** Kills a second elsewhere, which on-kill conditionals count, as this enemy dies once (BIBLE §13). */
   killRate: nonNegative.exactOptional(),
 });
 

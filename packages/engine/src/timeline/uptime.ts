@@ -1,14 +1,5 @@
-import type { Fighting } from './fighting';
-import type { Handler } from './run';
+import type { Kept } from './record';
 import type { Stack, Statuses } from './statuses';
-import { NO_STATUSES } from './statuses';
-
-/** The enemy's statuses and the build's switches from a time on, until the next change. */
-export type Kept = {
-  readonly at: number;
-  readonly statuses: Statuses;
-  readonly switches: Statuses;
-};
 
 /** Seconds something was up, and stack-seconds: in expected value, as likely as it was. */
 export type Up = { readonly up: number; readonly stacks: number };
@@ -18,29 +9,6 @@ export type Uptimes = {
   readonly statuses: ReadonlyMap<string, Up>;
   readonly switches: ReadonlyMap<string, Up>;
 };
-
-const keptOf = ({ enemy, switches = NO_STATUSES }: Fighting, at: number): Kept => ({
-  at,
-  statuses: enemy.statuses,
-  switches,
-});
-
-/** The fight's statuses and switches as they start. */
-export const keptAtStart = (state: Fighting): Kept[] => [keptOf(state, 0)];
-
-/**
- * Each event's handler, keeping the statuses and switches whenever they change. Both are replaced,
- * never changed, so a new one is a new map.
- */
-export const keeping =
-  (kept: Kept[], handle: Handler<Fighting>): Handler<Fighting> =>
-  (state, event) => {
-    const handled = handle(state, event);
-    const now = keptOf(handled.state, event.at);
-    const last = kept.at(-1);
-    if (last?.statuses !== now.statuses || last.switches !== now.switches) kept.push(now);
-    return handled;
-  };
 
 /**
  * From one time until another, with no stack added: each stack is live until it ends, and the status
