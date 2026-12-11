@@ -1,5 +1,5 @@
 import { assignInlineVars } from '@vanilla-extract/dynamic';
-import { type PointerEvent, useId, useState } from 'react';
+import { type KeyboardEvent, type PointerEvent, useId, useState } from 'react';
 
 import { barAt, type Bar, barToward } from '../series';
 import { heightOf, leftOf, shareAcross, widthOf } from '../time';
@@ -83,13 +83,18 @@ export const useBarSeries = (props: BarSeriesProps) => {
       onPointerDown: (event: PointerEvent<HTMLElement>) => pick(barUnder(event)),
       onPointerMove: (event: PointerEvent<HTMLElement>) => setHovered(barUnder(event)?.id),
       onPointerLeave: () => setHovered(undefined),
+      // Enter on the slider picks the bar its thumb is on, the first before any is picked.
+      onKeyDown: ({ key }: KeyboardEvent) => key === 'Enter' && pick(on),
     },
     slider: onSelect && {
       ...sliderOf(bars, on),
       'aria-label': label,
       onChange: (t: number) => pick(barToward(bars, on?.t ?? 0, t)),
     },
-    thumb: { 'aria-describedby': descriptionId, ...thumbOf(on, picked !== undefined, scale) },
+    thumb: {
+      'aria-describedby': descriptionId,
+      ...thumbOf(on, picked !== undefined, scale),
+    },
     description: { id: descriptionId, text: picked?.label ?? 'None picked' },
     bars: barStyles(bars, scale),
     // A picture alone, the overview, has nothing to say of a bar.

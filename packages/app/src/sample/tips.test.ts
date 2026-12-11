@@ -7,7 +7,7 @@ import { library } from '@/testing/library';
 import { felarxExpected } from '@/testing/runs';
 
 import { barsOf } from './bars';
-import { shotsOf } from './tips';
+import { shotsOf } from './shots';
 
 const { fight } = felarx;
 

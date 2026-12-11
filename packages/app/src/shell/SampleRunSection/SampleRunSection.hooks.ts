@@ -8,6 +8,7 @@ import { availableOf } from '@/sample/available';
 import { shownOf } from '@/sample/controls';
 import { eventsOf } from '@/sample/events';
 import type { Graph } from '@/sample/layout';
+import type { Picked } from '@/sample/picks';
 import { rowsOf } from '@/sample/rows';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
 import { windowOf, windowsOf, windowWordsOf } from '@/sample/windows';
@@ -30,17 +31,17 @@ const useGraphs = (storage: SampleRunSectionProps['storage']) => {
   };
 };
 
-/** The window and bar picked, kept for the run they were picked on: another run starts without. */
+/** The window, and the bar and shot picked, kept for the run they were picked on: another run starts without. */
 type ForRun<T> = { readonly fight: SimulationResult | undefined; readonly value: T | undefined };
 
 const usePicks = (fight: SimulationResult | undefined) => {
   const [window, setWindow] = useState<ForRun<Range>>({ fight, value: undefined });
-  const [bar, setBar] = useState<ForRun<string>>({ fight, value: undefined });
+  const [picked, setPicked] = useState<ForRun<Picked>>({ fight, value: undefined });
   return {
     window: window.fight === fight ? window.value : undefined,
-    selected: bar.fight === fight ? bar.value : undefined,
+    picked: picked.fight === fight ? picked.value : undefined,
     onWindow: (value: Range | undefined) => setWindow({ fight, value }),
-    onSelect: (value: string) => setBar({ fight, value }),
+    onPick: (value: Picked | undefined) => setPicked({ fight, value }),
   };
 };
 
@@ -83,8 +84,8 @@ export const useSampleRunSection = ({ fight, library, pick, storage }: SampleRun
           shown: kinds,
           onToggleKind: (kind: EventKind, isShown: boolean) =>
             setKinds(isShown ? [...kinds, kind] : kinds.filter((each) => each !== kind)),
-          ...(picks.selected !== undefined && { selected: picks.selected }),
-          onSelect: picks.onSelect,
+          ...(picks.picked !== undefined && { picked: picks.picked }),
+          onPick: picks.onPick,
         },
       },
       timeline: {

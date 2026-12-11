@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -45,10 +45,11 @@ it('fights the median run again in full, and the run picked once it is picked', 
   expect(await screen.findByRole('heading', { name: fastest })).toBeTruthy();
   expect(runs()).toEqual([picks.median, picks.fastest]);
   expect(screen.getByText(/^Fastest kill of 200 runs · killed in/)).toBeTruthy();
-  expect(screen.getByRole('radio', { checked: true }).getAttribute('aria-label')).toMatch(
+  const picker = within(screen.getByRole('radiogroup', { name: 'Run to analyze' }));
+  expect(picker.getByRole('radio', { checked: true }).getAttribute('aria-label')).toMatch(
     /^Fastest kill/,
   );
-});
+}, 20_000); // two runs fought in full on the main thread, slow under coverage on CI
 
 it('draws the expected-value fight in expected value', async () => {
   const expected = { ...felarxFight, mode: 'expected' } as const;
@@ -56,5 +57,5 @@ it('draws the expected-value fight in expected value', async () => {
   expect(await screen.findByRole('heading', { name: 'Expected fight over time' })).toBeTruthy();
   expect(await screen.findByRole('heading', { name: 'Damage' })).toBeTruthy();
   expect(runs()).toEqual([0]);
-  expect(screen.queryByRole('radio')).toBeNull();
+  expect(screen.queryByRole('radiogroup', { name: 'Run to analyze' })).toBeNull();
 });

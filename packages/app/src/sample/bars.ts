@@ -24,7 +24,7 @@ export const binOf = (lasted: number) => BINS.find((bin) => lasted / bin <= MOST
 export const statusColor = (status: string) => STATUS_COLORS.get(status) ?? theme.color.text.muted;
 
 /** A damage type in the colour of the status it procs. */
-const typeColor = (type: DamageType, library: Library) => {
+export const typeColor = (type: DamageType, library: Library) => {
   const proc = library.damageTypes.get(type)?.proc;
   return proc === undefined ? theme.color.text.muted : statusColor(proc);
 };

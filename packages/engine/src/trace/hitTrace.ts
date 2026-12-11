@@ -60,6 +60,11 @@ export type HitTrace = {
   readonly perType: ReadonlyMap<DamageType, number>;
   /** The crit tier a drawn hit is of, 0 for white (BIBLE §7). Absent in expected value, a mix of them. */
   readonly critTier?: number;
+  /**
+   * How much of a hit landed, where less than all of one: in expected value, the last pellet of a
+   * fractional multishot, or a branch of the shield gate (BIBLE §9). Absent: all of it.
+   */
+  readonly share?: number;
   readonly layer: Layer;
   /** The armor on the enemy's health, after strips. Absent on the neutral dummy. */
   readonly armor?: number;

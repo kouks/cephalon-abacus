@@ -1,0 +1,81 @@
+import type { Library } from '@abacus/data/load/library';
+import type { SimulationResult } from '@abacus/engine';
+
+import { formatDamage, formatShare, formatStat } from '@/format/numbers';
+import { damagePartsOf } from '@/damage/damageIcons';
+import type { DealtTableProps } from '@/graphs/DealtTable/DealtTable';
+import type { Range } from '@/graphs/time';
+import { theme } from '@/theme/Theme.css';
+
+import { type Dealt, dealtIn, type Line, sum } from './dealtIn';
+import { type Split, SPLITS } from './dealtLines';
+import { pelletsIn, shotsOf } from './shots';
+
+/** What a cell says where the line has nothing to count: an extra hit's uptime. */
+const DASH = '–';
+
+const FIRST: Readonly<Record<Split, string>> = {
+  source: 'Source',
+  tier: 'Crit tier',
+  type: 'Damage type',
+};
+
+const counted = (count: number, one: string) =>
+  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
+
+/** "In 9 to 12 s · 5 shots · 45 pellets", or "The whole run · …". */
+const wordsOf = (dealt: Dealt, window: Range | undefined) => {
+  const shots = shotsOf(dealt.hits);
+  const pellets = pelletsIn(shots.flatMap(({ hits }) => hits));
+  const { from, until } = dealt.range;
+  const when =
+    window === undefined ? 'The whole run' : `In ${formatStat(from)} to ${formatStat(until)} s`;
+  return [when, counted(shots.length, 'shot'), counted(pellets, 'pellet')].join(' · ');
+};
+
+const or = (value: number | undefined, format: (value: number) => string) =>
+  value === undefined ? DASH : format(value);
+
+/** Whether DamageText marks the name, so it needs no swatch. */
+const isMarked = (label: string) => damagePartsOf(label).some(({ type }) => type !== undefined);
+
+type Of = { readonly window?: Range | undefined; readonly split: Split };
+
+/** What the window dealt, split by source, crit tier or damage type: a row each, its parts under it, and the total. */
+export const dealtTableOf = (fight: SimulationResult, library: Library, { window, split }: Of) => {
+  const dealt = dealtIn(fight, library, window);
+  const lines = SPLITS[split](dealt).filter(({ amount }) => amount > 0);
+  const total = sum(lines.map(({ amount }) => amount));
+  const seconds = dealt.range.until - dealt.range.from;
+  const dps = (amount: number) => formatDamage(seconds > 0 ? amount / seconds : 0);
+  const rowOf = (line: Line): DealtRow => {
+    const fraction = total > 0 ? line.amount / total : 0;
+    const hits = line.hits !== undefined && line.hits > 0 ? line.hits : undefined;
+    return {
+      id: line.id,
+      label: line.label,
+      color: line.color ?? theme.color.text.muted,
+      hasSwatch: line.color !== undefined && !isMarked(line.label),
+      fraction,
+      cells: {
+        share: formatShare(fraction),
+        amount: formatDamage(line.amount),
+        hits: or(hits, formatStat),
+        average: or(hits && line.amount / hits, formatDamage),
+        most: or(line.most, formatDamage),
+        crit: or(line.crit, formatShare),
+        uptime: or(line.uptime, formatShare),
+        dps: dps(line.amount),
+      },
+      ...(line.children !== undefined && { children: line.children.map(rowOf) }),
+    };
+  };
+  return {
+    words: wordsOf(dealt, window),
+    first: FIRST[split],
+    rows: lines.map(rowOf),
+    total: { share: formatShare(total > 0 ? 1 : 0), amount: formatDamage(total), dps: dps(total) },
+  };
+};
+
+type DealtRow = DealtTableProps['rows'][number];

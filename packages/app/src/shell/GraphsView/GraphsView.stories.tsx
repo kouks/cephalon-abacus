@@ -5,6 +5,7 @@ import { fn } from 'storybook/test';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_GRAPHS, type Graph, TEMPLATES } from '@/sample/layout';
+import type { Picked } from '@/sample/picks';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { clemMedianRun, felarxExpected } from '@/testing/runs';
@@ -16,7 +17,7 @@ const Stateful = (props: GraphsViewProps) => {
   const [window, setWindow] = useState<Range | undefined>(props.window);
   const [graphs, setGraphs] = useState(props.graphs);
   const [shown, setShown] = useState(props.shown);
-  const [selected, setSelected] = useState<string>();
+  const [picked, setPicked] = useState<Picked | undefined>(props.picked);
   return (
     <GraphsView
       {...props}
@@ -28,8 +29,8 @@ const Stateful = (props: GraphsViewProps) => {
       onToggleKind={(kind, isShown) =>
         setShown(isShown ? [...shown, kind] : shown.filter((each) => each !== kind))
       }
-      {...(selected !== undefined && { selected })}
-      onSelect={setSelected}
+      {...(picked !== undefined && { picked })}
+      onPick={setPicked}
     />
   );
 };
@@ -45,7 +46,7 @@ const meta = {
     onWindow: fn(),
     onGraphs: fn(),
     onToggleKind: fn(),
-    onSelect: fn(),
+    onPick: fn(),
   },
   render: (args) => <Stateful {...args} />,
 } satisfies Meta<typeof GraphsView>;
@@ -56,6 +57,14 @@ type Story = StoryObj<typeof meta>;
 
 /** Felarx at a level 70 Heavy Gunner: damage and DoT, its Incarnon form and the kill. */
 export const Default: Story = {};
+
+/** Shot 5 opened from its bar of the damage graph: its pellets, what it dealt, and the shots either side. */
+export const ShotOpen: Story = { args: { picked: { graph: 'damage', bar: '', shot: 5 } } };
+
+/** The same shot in expected value: each pellet a mix of crit tiers, its DoTs as likely procs. */
+export const ShotInExpectedValue: Story = {
+  args: { fight: felarxExpected, picked: { graph: 'damage', bar: '', shot: 5 } },
+};
 
 /** A window of 2 s, from the overview: the graphs and the axis show it alone, in finer bars. */
 export const Windowed: Story = { args: { window: { from: 2, until: 4 } } };
