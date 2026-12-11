@@ -8,7 +8,7 @@ test('the timeline’s cursor is under the pointer, and gone beside the plot', a
   isMobile,
 }) => {
   test.skip(isMobile, 'The cursor follows a mouse.');
-  await page.goto('/');
+  await page.goto('/build');
   const sample = page.getByRole('region', { name: /^Run \d+$/ });
   await sample.getByRole('tab', { name: /^Timeline/ }).click(RUNS_DONE);
   // A lane fills its row's plot; the line is the slider's thumb, two elements over its input.

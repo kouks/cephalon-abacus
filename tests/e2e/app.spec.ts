@@ -18,7 +18,7 @@ const violationsOn = async (page: Page) => {
 test('the build screen shows the default build’s results, and runs again on a new seed', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/build');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cephalon Abacus');
   await expect(page.getByText('Burst DPS', { exact: true })).toBeVisible();
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
@@ -32,7 +32,7 @@ test('the build screen shows the default build’s results, and runs again on a 
 });
 
 test('a mod is equipped by keyboard alone, and the build runs again with it', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/build');
   // The picker starts folded; its button opens it.
   await page.getByRole('button', { name: 'Show mods' }).focus();
   await page.keyboard.press('Enter');
@@ -54,7 +54,7 @@ test('a mod is equipped by keyboard alone, and the build runs again with it', as
 test('a target is picked by keyboard alone, and axe finds nothing on its dialog', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/build');
   await page.getByRole('button', { name: 'Change target' }).focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Change target' });
@@ -84,7 +84,7 @@ test('a target is picked by keyboard alone, and axe finds nothing on its dialog'
 });
 
 test('axe finds nothing on the build screen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/build');
   await expect(page.getByRole('progressbar', { name: 'Monte Carlo runs' })).toHaveAttribute(
     'aria-valuenow',
     '200',
@@ -99,7 +99,7 @@ test('axe finds nothing on the build screen', async ({ page }) => {
 test('the sample run’s graphs are laid out by keyboard, and stay so after a reload', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/build');
   const sample = page.getByRole('region', { name: /^Run \d+$/ });
   await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
   const healthInDamage = sample
@@ -136,7 +136,7 @@ test('the debug page is at /debug, and axe finds nothing on it', async ({ page }
 test('a status added in the target dialog closes its list, and the dialog stays usable', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/build');
   await page.getByRole('button', { name: 'Change target' }).click();
   const dialog = page.getByRole('dialog', { name: 'Change target' });
   await dialog.getByRole('button', { name: /Add a status/ }).click();
