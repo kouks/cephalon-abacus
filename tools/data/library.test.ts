@@ -121,7 +121,7 @@ describe('buckets.json', () => {
     expect(table).toMatchInlineSnapshot(`
       [
         "damage.base | STACKING_MULTIPLY | composition | direct 1, proc 1, extraHit 1, aoe 1 |  | ",
-        "damage.conditionOverload | STACKING_MULTIPLY | composition | direct 1, proc 1, extraHit 1 |  | ",
+        "damage.conditionOverload | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1, extraHit 1 |  | ",
         "damage.ips | STACKING_MULTIPLY | composition | direct 1, aoe 1 | impact,puncture,slash | ",
         "damage.ipsFromBase | STACKING_MULTIPLY | composition | direct 1, aoe 1 |  | ",
         "damage.element | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral | ",

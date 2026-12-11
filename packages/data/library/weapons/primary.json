@@ -63,6 +63,7 @@
           "projectileSpeed": 70,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
           "linkedAttacks": ["rocket-explosion"],
+          "gunCOMode": { "partial": 0.743 },
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -196,6 +197,7 @@
           "range": 30,
           "projectileSpeed": 60,
           "forcedProcs": [{ "status": "knockback", "count": 1, "within": 14 }],
+          "gunCOMode": "multiplicative",
           "flags": ["canCrit"]
         }
       ]
@@ -1111,6 +1113,7 @@
           "falloff": { "start": 30, "end": 60, "minPct": 0.492 },
           "punchThrough": 0.5,
           "projectileSpeed": 100,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -1144,6 +1147,7 @@
             "range": 56,
             "projectileSpeed": 100,
             "forcedProcs": [{ "status": "knockback", "count": 1 }],
+            "gunCOMode": "multiplicative",
             "flags": ["canCrit"]
           }
         ],
@@ -1328,6 +1332,7 @@
           "falloff": { "start": 14, "end": 28, "minPct": 0.0053 },
           "range": 300,
           "projectileSpeed": 100,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -1593,6 +1598,7 @@
           "range": 40,
           "projectileSpeed": 60,
           "forcedProcs": [{ "status": "weakened", "count": 1 }],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3341,6 +3347,7 @@
           "ammoCost": 1,
           "falloff": { "start": 8, "end": 16, "minPct": 0.03125 },
           "projectileSpeed": 20,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3373,6 +3380,7 @@
           "ammoCost": 1,
           "falloff": { "start": 8, "end": 24, "minPct": 0.375 },
           "projectileSpeed": 20,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3658,6 +3666,7 @@
           "range": 44.4,
           "projectileSpeed": 120,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3689,6 +3698,7 @@
           "ammoCost": 1,
           "projectileSpeed": 40,
           "linkedAttacks": ["rocket-explosion"],
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -4132,6 +4142,7 @@
           "fireRate": 1.5,
           "ammoCost": 1,
           "projectileSpeed": 40,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -4418,6 +4429,7 @@
           "ammoCost": 1,
           "projectileSpeed": 80,
           "linkedAttacks": ["arrow-explosion"],
+          "gunCOMode": { "partial": 1 },
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -4433,6 +4445,7 @@
           "fireRate": 5.5,
           "ammoCost": 0,
           "aoe": { "radius": 2.6, "centerPct": 1, "edgePct": 0.7 },
+          "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
       ]

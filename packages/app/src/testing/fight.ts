@@ -5,7 +5,7 @@ import { evaluateNow, simulateNow } from '@/engine/evaluateNow';
 import { library } from './library';
 import { scenarioOf } from './scenario';
 
-/** Felarx in its Incarnon form at a level 70 Heavy Gunner: it swaps to its form, earns Galvanized stacks, and kills. */
+/** Felarx in its Incarnon form at a level 90 Heavy Gunner: it swaps to its form, earns Galvanized stacks, reloads, and kills. */
 export const felarxFight: Scenario = {
   ...scenarioOf({
     weaponId: 'felarx',
@@ -17,7 +17,7 @@ export const felarxFight: Scenario = {
     ],
     conditionals: { all: 'off', overrides: [] },
   }),
-  enemy: { id: 'heavy-gunner', level: 70, steelPath: false, modifiers: [] },
+  enemy: { id: 'heavy-gunner', level: 90, steelPath: false, modifiers: [] },
   aim: { head: 0.6, body: 0.4, missBy: 0 },
   duration: 30,
   killRate: 0.5,

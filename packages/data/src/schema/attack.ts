@@ -101,12 +101,12 @@ const optionalShape = {
   /** Attacks of the same weapon that this one sets off, by id. */
   linkedAttacks: list(slugSchema).exactOptional(),
   /**
-   * How Condition Overload's bonuses join the base damage mods (the wiki's Condition Overload
-   * (Mechanic) page): times them, or a share of them, as a charged bow's are of its uncharged base.
-   * Absent: added to them, in full.
+   * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
+   * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged
+   * bow's half, the Pox's 250%). Absent: added in full, or not at all on an AoE attack.
    */
   gunCOMode: z
-    .union([z.literal('multiplicative'), object({ partial: positive.max(1) })])
+    .union([z.literal('multiplicative'), z.literal('none'), object({ partial: positive })])
     .exactOptional(),
   flags: list(flagSchema).exactOptional(),
 };

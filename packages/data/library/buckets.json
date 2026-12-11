@@ -27,6 +27,7 @@
       "scope": {
         "direct": 1,
         "proc": 1,
+        "aoe": 1,
         "extraHit": 1
       },
       "stage": "composition",

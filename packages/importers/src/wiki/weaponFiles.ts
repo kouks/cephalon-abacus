@@ -1,5 +1,6 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { CatalogRow } from './conditionOverload/catalog';
 import type { Correction } from './corrections';
 import { importGuns } from './importGuns';
 import { meleeOf } from './melee';
@@ -48,6 +49,8 @@ export type WeaponSources = {
   readonly overrides: { readonly guns: readonly Override[]; readonly melee: readonly Override[] };
   /** Fixes to the wiki's own entries, before they are mapped (`wikiCorrections.json`). */
   readonly corrections: readonly Correction[];
+  /** The Condition Overload (Mechanic) page's attack catalog (`catalogOf`). */
+  readonly conditionOverload: readonly CatalogRow[];
   readonly procs: ReadonlyMap<string, string>;
   readonly gameVersion: string;
 };
@@ -60,9 +63,15 @@ export type WeaponFile = {
   readonly items: readonly Weapon[];
 };
 
-/** A note that its form is left out, or, once it is, one on the form's attacks (ABA-252). */
+/**
+ * A note that its form is left out, or, once it is, one on the form's attacks (ABA-252), or on a row
+ * of the Condition Overload catalog that matched none of its attacks, which the weapon is whole
+ * without (ABA-261).
+ */
 const isOnFormLeftOut = (weapon: Weapon, { field }: Note) =>
-  field === 'Incarnon' || (weapon.incarnon === undefined && field.startsWith('Incarnon.'));
+  field === 'Incarnon' ||
+  field === 'conditionOverload' ||
+  (weapon.incarnon === undefined && field.startsWith('Incarnon.'));
 
 /**
  * Whether a weapon goes in the library: one the importer mapped in full, but for an Incarnon form
@@ -73,7 +82,7 @@ const isWritten = (weapon: Weapon, notes: readonly Note[]) =>
   notes.every((note) => note.weapon !== weapon.name || isOnFormLeftOut(weapon, note));
 
 const fileOf = (module: WikiModule, sources: WeaponSources): WeaponFile => {
-  const { modules, overrides, corrections, procs, gameVersion } = sources;
+  const { modules, overrides, corrections, conditionOverload, procs, gameVersion } = sources;
   const melee = module === 'melee';
   const { weapons, notes } = importGuns({
     sources: [modules[module]],
@@ -81,6 +90,7 @@ const fileOf = (module: WikiModule, sources: WeaponSources): WeaponFile => {
     procs,
     overrides: melee ? overrides.melee : overrides.guns,
     corrections,
+    conditionOverload,
     ...(melee ? { mapOf: meleeOf } : {}),
   });
   return {

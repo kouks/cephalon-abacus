@@ -6080,6 +6080,7 @@
             "range": 21,
             "projectileSpeed": 60,
             "forcedProcs": [{ "status": "knockback", "count": 1 }],
+            "gunCOMode": { "partial": 2 },
             "flags": ["canHeadshot", "canCrit"]
           }
         ],

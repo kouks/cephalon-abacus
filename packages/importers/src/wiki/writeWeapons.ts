@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 
 import { format, resolveConfig } from 'prettier';
 
+import { catalogOf } from './conditionOverload/catalog';
 import { correctionsFileSchema } from './corrections';
 import { WIKI_MODULES } from './modules';
 import { overridesFileSchema } from './overrides';
@@ -46,6 +47,7 @@ const files = weaponFiles({
   corrections: correctionsFileSchema.parse(
     JSON.parse(await read('packages/importers/overrides/wikiCorrections.json')),
   ).corrections,
+  conditionOverload: catalogOf(await read('packages/importers/wiki/conditionOverload.wiki')),
   procs,
   gameVersion,
 });
