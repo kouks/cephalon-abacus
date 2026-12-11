@@ -6,6 +6,7 @@ const sub = createVar();
 const chip = createVar();
 const rule = createVar();
 const gainInk = createVar();
+const lossInk = createVar();
 const accent = createVar();
 
 /** A slot or a list sets these to fill its column, each card of a row as tall as the tallest (`CardFrame.css.ts`). */
@@ -34,7 +35,14 @@ export const materials = styleVariants(theme.color.rarity, (r) => [
     background: `${r.texture}, linear-gradient(165deg, ${r.from}, ${r.to})`,
     borderColor: r.edge,
     color: r.ink,
-    vars: { [sub]: r.sub, [chip]: r.chip, [rule]: r.rule, [gainInk]: r.gain, [accent]: r.accent },
+    vars: {
+      [sub]: r.sub,
+      [chip]: r.chip,
+      [rule]: r.rule,
+      [gainInk]: r.gain,
+      [lossInk]: r.loss,
+      [accent]: r.accent,
+    },
   },
 ]);
 
@@ -59,7 +67,7 @@ export const name = style({
   textTransform: 'uppercase',
 });
 
-/** The drain tab: an arrow besides the colour where its slot halved or raised it. */
+/** The drain tab: an arrow besides the colour, its polarity's too, where its slot halved or raised it. */
 const drain = style({
   display: 'flex',
   alignItems: 'center',
@@ -72,14 +80,10 @@ const drain = style({
   fontSize: theme.size.md,
   fontWeight: theme.weight.semibold,
 });
-
 export const drains = styleVariants({
   neutral: [drain],
   matched: [drain, { color: gainInk, selectors: { '&::before': { content: '"▾"' } } }],
-  mismatched: [
-    drain,
-    { textDecoration: 'underline', selectors: { '&::before': { content: '"▴"' } } },
-  ],
+  mismatched: [drain, { color: lossInk, selectors: { '&::before': { content: '"▴"' } } }],
 });
 
 export const spacer = style({ flex: 1, minHeight: theme.space[4] });

@@ -19,22 +19,27 @@ export const COLLAPSED_HEIGHT = '8.25rem';
 /** A list of cards with no gain to show sets them shorter. */
 export const collapsedHeight = createVar();
 
-/** Where an opened card grows from: its middle, or down from its top or up from its foot in a scroll box's first or last row. */
-export const openTop = createVar();
-export const openShift = createVar();
+/** Opened, it grows to the game's proportions of its width, from its middle. */
+export const OPEN_HEIGHT = 'calc(100cqw * 200 / 152)';
+
+/** Its frame's anchor name, unique to it, which its card is placed on once it opens. */
+export const anchor = createVar();
 
 /** A phone can't hover, so its cards stay whole. */
-const CAN_HOVER = '(hover: hover)';
-const MOTION = '(prefers-reduced-motion: no-preference)';
-const EASE = `${theme.motion.fast} ${theme.motion.ease}`;
+export const CAN_HOVER = '(hover: hover)';
+export const MOTION = '(prefers-reduced-motion: no-preference)';
+export const EASE = `${theme.motion.fast} ${theme.motion.ease}`;
 
-/** Holds a card: its column's width, and the depth it leans in. */
+/** A card being dragged stays collapsed and still, and so does the browser's picture of it. */
+const STILL = ':not([data-dragged])';
+
+/** Holds a card: its column's width. */
 export const frame = style({
   display: 'block',
   position: 'relative',
   width: fallbackVar(cardWidth, '152px'),
   height: fallbackVar(cardHeight, 'auto'),
-  perspective: '600px',
+  anchorName: anchor,
 });
 
 /** In the layout at its collapsed height; whole, over its neighbours, on hover or focus. */
@@ -47,20 +52,31 @@ export const collapsible = style([
         containerType: 'inline-size',
         zIndex: 0,
         selectors: {
-          '&:hover, [data-focus-visible] &, &:has([data-focus-visible])': { zIndex: 2 },
+          // Over the sticky results (RunSection's 10), which would cut off a top row's card.
+          [`&${STILL}:hover, [data-focus-visible] &${STILL}, &${STILL}:has([data-focus-visible])`]:
+            {
+              zIndex: 11,
+            },
         },
       },
     },
   },
 ]);
 
-const OPEN = (target: string) =>
-  `${collapsible}:hover ${target}, [data-focus-visible] ${collapsible} ${target}, ${collapsible}:has([data-focus-visible]) ${target}`;
+/** A selector for what is under an opened card: hovered or focused by keyboard, and not dragged. */
+const OPEN = (target: string) => {
+  const open = `${collapsible}${STILL}`;
+  return `${open}:hover ${target}, [data-focus-visible] ${open} ${target}, ${open}:has([data-focus-visible]) ${target}`;
+};
+
+/** Anything in an opened card, for what it folds away (`CardFold.css.ts`). */
+export const IN_OPEN = OPEN('&');
 
 /** The card: it leans toward the pointer with a glare, and grows from its middle when opened. */
 export const leaning = style({
   position: 'relative',
-  transform: `rotateX(${fallbackVar(rotateX, '0deg')}) rotateY(${fallbackVar(rotateY, '0deg')}) scale(${fallbackVar(lift, '1')})`,
+  // Its own depth, not its frame's: a perspective there would keep an opened card in a scroll box.
+  transform: `perspective(600px) rotateX(${fallbackVar(rotateX, '0deg')}) rotateY(${fallbackVar(rotateY, '0deg')}) scale(${fallbackVar(lift, '1')})`,
   '::after': {
     content: '""',
     position: 'absolute',
@@ -69,6 +85,11 @@ export const leaning = style({
     pointerEvents: 'none',
     background: `radial-gradient(circle at ${fallbackVar(glareX, '50%')} ${fallbackVar(glareY, '50%')}, ${theme.color.overlay.glare}, transparent 65%)`,
     opacity: fallbackVar(glow, '0'),
+  },
+  selectors: {
+    // Folded at once, flat and without glare, so the browser's picture of the drag is too.
+    '[data-dragged] > &': { transform: 'none', transition: 'none' },
+    '[data-dragged] > &::after': { opacity: 0 },
   },
   '@media': {
     [MOTION]: { transition: `transform ${EASE}, min-height ${EASE}` },
@@ -79,49 +100,37 @@ export const leaning = style({
         [`${collapsible} > &`]: {
           position: 'absolute',
           insetInline: 0,
-          top: fallbackVar(openTop, '50%'),
-          translate: `0 ${fallbackVar(openShift, '-50%')}`,
+          top: '50%',
+          translate: '0 -50%',
           height: 'auto',
           minHeight: '100%',
           aspectRatio: 'auto',
         },
         [OPEN('> &')]: {
-          minHeight: 'calc(100cqw * 200 / 152)',
+          minHeight: OPEN_HEIGHT,
           boxShadow: `0 12px 24px ${theme.color.overlay.shadow}`,
         },
       },
     },
   },
-});
-
-/** What only the whole card shows, its set and description: folded away while collapsed. */
-export const more = style({
-  display: 'grid',
-  gridTemplateRows: '1fr',
-  '@media': {
-    [MOTION]: { transition: `grid-template-rows ${EASE}` },
-    [CAN_HOVER]: {
-      selectors: {
-        [`${collapsible} &`]: { gridTemplateRows: '0fr' },
-        [OPEN('&')]: { gridTemplateRows: '1fr' },
+  // Placed on its frame, out of any scroll box, which would cut off the picker's top and bottom rows.
+  '@supports': {
+    '(anchor-name: --a)': {
+      '@media': {
+        [CAN_HOVER]: {
+          selectors: {
+            [`${collapsible} > &`]: {
+              position: 'fixed',
+              positionAnchor: anchor,
+              top: 'anchor(center)',
+              left: 'anchor(left)',
+              right: 'auto',
+              width: 'anchor-size(width)',
+              minHeight: 'anchor-size(height)',
+            },
+          },
+        },
       },
     },
   },
 });
-
-export const moreInner = style({ minHeight: 0, overflow: 'hidden' });
-
-/** A long name keeps to two lines while collapsed. */
-export const clamped = style({
-  '@media': {
-    [CAN_HOVER]: {
-      selectors: {
-        [`${collapsible} &`]: { maxHeight: '2lh', overflow: 'hidden' },
-        [OPEN('&')]: { maxHeight: 'none' },
-      },
-    },
-  },
-});
-
-/** Above an opened card: a slot's problem badge, a picker's clash. */
-export const overCard = style({ zIndex: 3 });

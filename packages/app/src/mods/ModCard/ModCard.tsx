@@ -7,6 +7,7 @@ import * as control from '@/ui/Control.css';
 import type { Fit } from '../drain';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
 import { RankStep } from '../RankStep/RankStep';
+import * as fold from '../CardFold.css';
 import * as frame from '../CardFrame.css';
 import * as styles from './ModCard.css';
 import { useModCard } from './ModCard.hooks';
@@ -32,6 +33,10 @@ export type ModCardProps = {
   readonly onRankChange?: (rank: number) => void;
   /** What pressing the card does: a slot's button, stretched over it under the − and +. */
   readonly press?: ReactNode;
+  /** Being dragged: collapsed and still, whatever the pointer does. */
+  readonly isDragged?: boolean;
+  /** What sits on its corners and foot, moving with it as it opens: a badge, a slot's polarity. */
+  readonly children?: ReactNode;
 };
 
 type Card = ReturnType<typeof useModCard>;
@@ -82,8 +87,8 @@ const Gain = ({ gain }: { readonly gain: string }) => (
  */
 /** Its set and what it does: folded away while it is collapsed. */
 const Description = (card: Card) => (
-  <span className={frame.more}>
-    <span className={frame.moreInner}>
+  <span className={fold.more}>
+    <span className={fold.moreInner}>
       <span className={styles.body}>
         {card.setLabel !== undefined && (
           <Marks marks={card.setDots} label={card.setLabel} size="dot" />
@@ -101,14 +106,18 @@ const Description = (card: Card) => (
 export const ModCard = (props: ModCardProps) => {
   const card = useModCard(props);
   return (
-    <span className={card.frame}>
+    <span
+      className={card.frame}
+      style={card.frameStyle}
+      data-dragged={props.isDragged === true || undefined}
+    >
       <span
         className={`${styles.materials[card.material]} ${frame.leaning}`}
         onPointerMove={card.handlePointerMove}
         onPointerLeave={card.handlePointerLeave}
       >
         <span className={styles.head}>
-          <span className={`${styles.name} ${frame.clamped}`}>{props.mod.name}</span>
+          <span className={`${styles.name} ${fold.clamped}`}>{props.mod.name}</span>
           {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
         </span>
         <span className={styles.spacer} />
@@ -124,6 +133,7 @@ export const ModCard = (props: ModCardProps) => {
             onChange={props.onRankChange}
           />
         )}
+        {props.children}
       </span>
     </span>
   );

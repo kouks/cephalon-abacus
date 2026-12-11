@@ -1,5 +1,7 @@
 import { type DragTypes, type DropItem, isTextDropItem } from 'react-aria-components';
 
+import type { Equipped, SlotId } from './slots';
+
 /** What a dragged mod carries: its id, under a type no other drag has. */
 export const MOD_TYPE = 'application/x-abacus-mod';
 
@@ -28,3 +30,16 @@ export const droppedMod = async (items: readonly DropItem[]): Promise<DroppedMod
     ? { id, rank, from: await item.getText(SLOT_TYPE) }
     : { id, rank };
 };
+
+/** What a drag of a slot's mod carries: the mod, its rank and the slot. */
+export const slotDragItems = (id: SlotId, equipped: Equipped | undefined) =>
+  equipped === undefined
+    ? []
+    : [
+        {
+          [MOD_TYPE]: equipped.mod.id,
+          [RANK_TYPE]: String(equipped.rank),
+          [SLOT_TYPE]: String(id),
+          'text/plain': equipped.mod.name,
+        },
+      ];

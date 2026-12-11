@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { must } from '@abacus/data/assert';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -40,4 +41,29 @@ it('says why its mod is wrong here, as the description of its button', () => {
 it('is named empty when it is', () => {
   slot();
   expect(screen.getAllByRole('button', { name: 'Add mod, Slot 1, empty' })).toHaveLength(1);
+});
+
+/** What a drag carries, as far as React Aria's useDrag reads and writes it. */
+const dataTransfer = {
+  items: { add: () => undefined },
+  clearData: () => undefined,
+  dropEffect: 'move',
+  effectAllowed: 'all',
+};
+
+it('folds its card and fades while dragged, and not after a drag that emptied it', () => {
+  const props = { id: 0, kind: 'mod', label: 'Slot 1', onPress: vi.fn(), onDrop: vi.fn() } as const;
+  const equipped = { mod: moduleOf('serration'), rank: 10 };
+  const { rerender } = render(<ModSlot {...props} equipped={equipped} onRemove={vi.fn()} />);
+  const zone = () =>
+    must(screen.getByRole('button', { name: /Slot 1/ }).closest('[draggable]'), 'no drag zone');
+  fireEvent.dragStart(zone(), { dataTransfer });
+  expect(zone().hasAttribute('data-dragging')).toBe(true);
+  expect(zone().querySelector('[data-dragged]')).not.toBeNull();
+  // Dropped on another slot, which took its mod before the drag ended.
+  rerender(<ModSlot {...props} onRemove={vi.fn()} />);
+  fireEvent.dragEnd(zone(), { dataTransfer });
+  rerender(<ModSlot {...props} equipped={equipped} onRemove={vi.fn()} />);
+  expect(zone().hasAttribute('data-dragging')).toBe(false);
+  expect(zone().querySelector('[data-dragged]')).toBeNull();
 });

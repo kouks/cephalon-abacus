@@ -1,5 +1,5 @@
-import { setElementVars } from '@vanilla-extract/dynamic';
-import type { PointerEvent } from 'react';
+import { assignInlineVars, setElementVars } from '@vanilla-extract/dynamic';
+import { type PointerEvent, useId } from 'react';
 
 import * as frame from '../CardFrame.css';
 import { FIT_NOTES, marksOf, materialOf, setMarksOf, shownDrain } from '../cards';
@@ -39,9 +39,12 @@ export const useModCard = (props: ModCardProps) => {
   const { mod, rank, drain, fit = 'neutral', set } = props;
   const most = mod.rank?.max ?? 0;
   const at = rank ?? most;
+  // An anchor name is a dashed ident: React's ids hold colons or guillemets.
+  const anchor = `--card-${useId().replace(/[^\w-]/g, '')}`;
   return {
     material: materialOf(mod),
     frame: props.isCollapsible === true ? frame.collapsible : frame.frame,
+    frameStyle: assignInlineVars({ [frame.anchor]: anchor }),
     drain: shownDrain(mod, at, drain),
     fit,
     drainNote: FIT_NOTES[fit],

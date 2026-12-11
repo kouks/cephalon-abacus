@@ -18,11 +18,11 @@ export const lines = style({
   minWidth: 0,
 });
 
-/** The enemy and how the build fights it, on one title line. */
+/** The enemy and how the build fights it, on one title line: centred, as the checkbox's box has no baseline. */
 export const text = style({
   display: 'flex',
   flexWrap: 'wrap',
-  alignItems: 'baseline',
+  alignItems: 'center',
   columnGap: theme.space[3],
   minWidth: 0,
 });

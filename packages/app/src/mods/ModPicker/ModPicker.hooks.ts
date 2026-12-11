@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { type Key, useDragAndDrop } from 'react-aria-components';
 
 import { MOD_TYPE, RANK_TYPE } from '../drag';
@@ -78,6 +79,23 @@ const filterOf = ({ filter, onFilterChange }: ModPickerProps) => ({
   },
 });
 
+/** A drag of a mod, and which mod it is, folded at once so the browser's picture of it is too. */
+const useDragged = (byId: ReadonlyMap<string, Module>) => {
+  const [dragged, setDragged] = useState<Key>();
+  const { dragAndDropHooks } = useDragAndDrop({
+    getItems: itemsOf(byId),
+    onDragStart: ({ keys }) => {
+      flushSync(() => {
+        setDragged([...keys][0]);
+      });
+    },
+    onDragEnd: () => {
+      setDragged(undefined);
+    },
+  });
+  return { dragAndDropHooks, dragged };
+};
+
 /**
  * The search, polarity, filter and order, the modules they leave, and a pick by action or by drag,
  * each at its max rank. The filter is its section's, as a slot's press sets it.
@@ -94,12 +112,11 @@ export const useModPicker = (props: ModPickerProps) => {
     const mod = byId.get(String(key));
     if (mod !== undefined) onPick(mod.id, maxRankOf(mod));
   };
-  const { dragAndDropHooks } = useDragAndDrop({ getItems: itemsOf(byId) });
   return {
     ...useShown(props),
+    ...useDragged(byId),
     search,
     pickable,
-    dragAndDropHooks,
     searchLabel: 'Search mods',
     listLabel: `Mods for ${weapon.name}`,
     emptyText: `No mods for ${weapon.name} match.`,

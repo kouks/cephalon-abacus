@@ -20,3 +20,17 @@ export const contrast = (a: string, b: string): number => {
 
 /** Text needs 4.5:1; large text, and the edges of controls and graphics, 3:1. */
 export const AA = { text: 4.5, graphic: 3 } as const;
+
+const RGBA = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/;
+
+/** A translucent `rgba(r,g,b,a)` laid over a `#RRGGBB` colour, as the eye sees the two. */
+export const over = (rgba: string, under: string): string => {
+  const parts = RGBA.exec(rgba);
+  if (parts === null) throw new Error(`Expected rgba(r,g,b,a), got ${rgba}`);
+  const alpha = Number(parts[4]);
+  const mixed = [1, 2, 3].map((at) => {
+    const below = Number.parseInt(under.slice(at * 2 - 1, at * 2 + 1), 16);
+    return Math.round(Number(parts[at]) * alpha + below * (1 - alpha));
+  });
+  return `#${mixed.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+};
