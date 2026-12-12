@@ -42,8 +42,8 @@ const useEvaluate = (engine: Engine, scenario: Scenario) => {
 
 /**
  * Runs the scenario's fight once it has stopped changing for `wait` ms, or at once for the first
- * run and Run again, after its evaluation, as the Worker takes them in turn. Progress from an older
- * fight is ignored.
+ * run, Run again and a fight the engine kept (ABA-299), after its evaluation, as the Worker takes
+ * them in turn. An older fight's answer and progress are ignored.
  */
 const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
@@ -60,10 +60,10 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
       () => {
         started.current = rerun;
         void engine.simulate(scenario, onProgress).then((reply) => {
-          if (reply !== undefined) setFought({ scenario, reply });
+          if (isCurrent && reply !== undefined) setFought({ scenario, reply });
         });
       },
-      started.current === rerun ? wait : 0,
+      started.current === rerun && engine.keptFight(scenario) === undefined ? wait : 0,
     );
     return () => {
       isCurrent = false;
