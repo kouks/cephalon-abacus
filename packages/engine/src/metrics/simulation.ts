@@ -9,86 +9,59 @@ import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
 import { seededDraws, seedsFrom } from '@/resolve/seeded';
 import { fightUntil } from '@/timeline/fight';
 
-import type { BuildMetrics } from './buildMetrics';
 import { buildMetrics } from './buildMetrics';
-import type { Body } from './fightBody';
-import { bodyOf, runOf } from './fightBody';
+import { bodyOf } from './fightBody';
 import { setupOf } from './fightSetup';
+import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
+import { DEFAULT_RUNS, DEFAULT_SEED, mergedRuns, runsIn } from './runs';
 import type { Spread } from './spread';
-import { spreadOf } from './spread';
 import type { Summary } from './summary';
 import { summaryOf } from './summary';
-import type { Tally } from './tally';
 import { tallyOf } from './tally';
-import type { Timeline } from './timeline';
 import { timelineOf } from './timeline';
 
-/** A fight over time against one enemy (BIBLE §9). */
-export type Simulation = Pick<BuildMetrics, 'attackId' | 'layer' | 'enemy' | 'warnings'> &
-  Body & {
-    /** What changed over the fight: stacks, layers and events (ABA-184). */
-    readonly timeline: Timeline;
-    /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
-    readonly spread?: Spread;
-    /** What dealt the damage, the crit tiers and what was up: in Monte Carlo, every run's together. */
-    readonly summary: Summary;
-  };
-
-/** Told how many of a Monte Carlo fight's runs are done, of how many, after each. */
-export type Progress = (done: number, total: number) => void;
+/** A fight over time against one enemy (BIBLE §9): what changed over it too (ABA-184). */
+export type Simulation = Shown & {
+  /** In Monte Carlo, how every run came out; the rest of the result is the first run. */
+  readonly spread?: Spread;
+  /** What dealt the damage, the crit tiers and what was up: in Monte Carlo, every run's together. */
+  readonly summary: Summary;
+};
 
 export type SimulationOptions = {
   readonly assumptions?: Partial<Assumptions> | undefined;
   readonly onProgress?: Progress | undefined;
 };
 
-/** Without a seed or a number of runs, Monte Carlo fights this many times from this seed. */
-export const DEFAULT_RUNS = 200;
-export const DEFAULT_SEED = 1;
-
-type Fighting = (
-  roller: Roller,
-  isShown: boolean,
-) => {
-  readonly body: Body;
-  readonly tally: Tally;
-  readonly timeline?: Timeline;
-};
-
-/** The fight shown, with every run's sums. */
-const shownOf = (fight: ReturnType<Fighting>, tallies: readonly Tally[]) => ({
-  ...fight.body,
-  timeline: must(fight.timeline, 'The fight shown has its timeline'),
-  summary: summaryOf(tallies),
-});
-
-/** In Monte Carlo, every run, the first shown, and their spread; or the one run named, in full. */
-const drawn = (scenario: Scenario, fightWith: Fighting, onProgress: Progress | undefined) => {
-  const { seed = DEFAULT_SEED, runs = DEFAULT_RUNS, run } = scenario;
-  const seeds = seedsFrom(seed, runs);
-  if (run !== undefined) {
-    const named = must(seeds[run], `No run ${String(run)} of ${String(runs)}`);
-    const fight = fightWith(drawingRoller(seededDraws(named)), true);
-    return shownOf(fight, [fight.tally]);
-  }
-  const fights = seeds.map((each, index) => {
-    const fight = fightWith(drawingRoller(seededDraws(each)), index === 0);
-    onProgress?.(index + 1, runs);
-    return fight;
-  });
-  const first = must(fights[0], 'A Monte Carlo fight runs at least once');
-  const spread = spreadOf(
-    fights.map(({ body }) => runOf(body)),
-    { seed },
-  );
-  return {
-    ...shownOf(
-      first,
-      fights.map(({ tally }) => tally),
-    ),
-    spread,
+/** What every run of the scenario is of, and how to fight one with a roller. */
+const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<Assumptions>) => {
+  const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
+  const head: Head = { attackId, layer, ...(enemy === undefined ? {} : { enemy }), warnings };
+  const loadout = makeLoadout(scenario, library, assumptions);
+  const tracing = { duration: scenario.duration, isFull: scenario.run !== undefined };
+  const fightWith: Fighting = (roller, isShown) => {
+    const setup = setupOf(scenario, { loadout, attackId, roller });
+    const fought = fightUntil(setup, scenario.duration);
+    const body = bodyOf(fought, tracing);
+    const of = { lasted: body.lasted, conditionals: setup.switching?.conditionals ?? [] };
+    const timeline = isShown ? { timeline: timelineOf(fought, of) } : {};
+    return { body, tally: tallyOf(fought, of), ...timeline };
   };
+  return { head, fightWith };
 };
+
+/** One fight alone, in full. */
+const alone = ({ head, fightWith }: ReturnType<typeof fighterOf>, roller: Roller): Simulation => {
+  const { body, tally, timeline } = fightWith(roller, true);
+  const shown = must(timeline, 'The fight shown has its timeline');
+  return { ...head, ...body, timeline: shown, summary: summaryOf([tally]) };
+};
+
+/** The Monte Carlo run the scenario names, from its own seed. */
+const namedRoller = ({ seed = DEFAULT_SEED, runs = DEFAULT_RUNS, run }: Scenario) =>
+  drawingRoller(
+    seededDraws(must(seedsFrom(seed, runs)[run ?? 0], `No run ${String(run)} of ${String(runs)}`)),
+  );
 
 /**
  * A build's firing mode against the scenario's enemy, from a full magazine until it dies or the
@@ -101,19 +74,16 @@ export const simulation = (
   library: Library,
   { assumptions = {}, onProgress }: SimulationOptions = {},
 ): Simulation => {
-  const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
-  const head = { attackId, layer, ...(enemy === undefined ? {} : { enemy }), warnings };
-  const loadout = makeLoadout(scenario, library, assumptions);
-  const tracing = { duration: scenario.duration, isFull: scenario.run !== undefined };
-  const fightWith: Fighting = (roller, isShown) => {
-    const setup = setupOf(scenario, { loadout, attackId, roller });
-    const fought = fightUntil(setup, scenario.duration);
-    const body = bodyOf(fought, tracing);
-    const of = { lasted: body.lasted, conditionals: setup.switching?.conditionals ?? [] };
-    const timeline = isShown ? { timeline: timelineOf(fought, of) } : {};
-    return { body, tally: tallyOf(fought, of), ...timeline };
-  };
-  if (scenario.mode === 'montecarlo') return { ...head, ...drawn(scenario, fightWith, onProgress) };
-  const fight = fightWith(EXPECTED_ROLLER, true);
-  return { ...head, ...shownOf(fight, [fight.tally]) };
+  const fighter = fighterOf(scenario, library, assumptions);
+  if (scenario.mode !== 'montecarlo') return alone(fighter, EXPECTED_ROLLER);
+  if (scenario.run !== undefined) return alone(fighter, namedRoller(scenario));
+  const range = { from: 0, to: scenario.runs ?? DEFAULT_RUNS, onProgress };
+  return mergedRuns([runsIn(scenario, fighter, range)]);
 };
+
+/** The Monte Carlo runs of a range of the scenario's, as `simulation` fights them (ABA-324). */
+export const simulationRuns = (
+  scenario: Scenario,
+  library: Library,
+  { assumptions = {}, ...range }: Omit<SimulationOptions, 'onProgress'> & Range,
+): RunsPart => runsIn(scenario, fighterOf(scenario, library, assumptions), range);
