@@ -38,13 +38,13 @@ export const weaponHitOf = (factors: readonly Factor[]): number => {
   );
 };
 
-/** What the weapon hit has counted already, and an extra hit doesn't count again. */
-const isSpent = ({ factionRule }: Spawn, bucket: string) =>
+/** What the weapon hit has counted already, and an extra hit doesn't count again: a flat one has no faction. */
+const isSpent = ({ factionRule, flat }: Spawn, bucket: string) =>
   bucket.startsWith('base.') ||
   bucket.startsWith('damage.final.') ||
   bucket === 'weakPoint.damage' ||
   bucket === 'headshot.damage' ||
-  (factionRule === 'once' && bucket.startsWith('damage.faction.'));
+  (factionRule === 'once' && flat === undefined && bucket.startsWith('damage.faction.'));
 
 const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
   new Map(
@@ -61,9 +61,9 @@ const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
  * Duplicate) is the hit's attack again, faction once and all (the wiki's Extra Hit page).
  */
 export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: number): BuiltAttack => {
-  const { damageType: type, status, procRule, pct } = spawn;
+  const { damageType: type, status, procRule, pct, flat } = spawn;
   if (type === 'weapon') return { ...built, spawns: [] };
-  const base = weaponHit * pct;
+  const base = (flat ?? weaponHit) * pct;
   const forced = procRule === 'always' && status !== undefined ? [{ status, count: 1 }] : [];
   const rolls = procRule === 'statusChance' && status !== undefined;
   return {
@@ -102,3 +102,7 @@ export const landingOf = ({ damageType }: Spawn, at: Landing): Landing =>
 /** How likely a hit is to be a yellow crit, the only kind Melee Duplicate copies (the wiki, T-67). */
 export const yellowShareOf = ({ tiers }: Pick<HitResult, 'tiers'>): number =>
   tiers.reduce((sum, { tier, chance }) => (tier === 1 ? sum + chance : sum), 0);
+
+/** How many procs of a status a hit inflicts: a share in expected value. */
+export const procsOf = ({ trace }: Pick<HitResult, 'trace'>, status: string): number =>
+  trace.procs.reduce((sum, each) => (each.status === status ? sum + each.count : sum), 0);

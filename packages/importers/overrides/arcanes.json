@@ -138,6 +138,24 @@
       }
     },
     {
+      "module": "cascadia-empowered",
+      "reason": "Each status the weapon inflicts deals 750 more of the status's own type, at the body's centre, which no damage, element or crit bonus changes but faction, once (the wiki's page): an extra hit for each proc, of flat damage (ABA-306).",
+      "fields": {
+        "effects": [],
+        "spawns": [
+          {
+            "id": "cascadia-empowered",
+            "pct": 1,
+            "flat": 750,
+            "damageType": "proc",
+            "procRule": "never",
+            "critRule": "never",
+            "factionRule": "once"
+          }
+        ]
+      }
+    },
+    {
       "module": "cascadia-flare",
       "reason": "The text gives its most as a total, 480%: 40 stacks of 12%.",
       "fields": {
@@ -180,6 +198,14 @@
             }
           }
         ]
+      }
+    },
+    {
+      "module": "melee-afflictions",
+      "reason": "A melee hit that knocks the enemy down, ragdolls or lifts it adds 6 stacks of each status on it, and 12 on Lifted, a bug its page reports (afflictionsTwiceOnLifted, T-111): the hook does it (ABA-306). Its page doesn't say what the added stacks deal; the engine seeds them as the hit's own.",
+      "fields": {
+        "effects": [],
+        "hooks": ["arcane.melee-afflictions"]
       }
     },
     {
@@ -543,6 +569,14 @@
       }
     },
     {
+      "module": "secondary-encumber",
+      "reason": "A status the weapon inflicts has a 24% chance of one more, at random among those of every damage type but Void and Tau, at most one a shot (the wiki's page): the hook does it (ABA-306).",
+      "fields": {
+        "effects": [],
+        "hooks": ["arcane.secondary-encumber"]
+      }
+    },
+    {
       "module": "secondary-kinship",
       "reason": "+20% critical chance a stack, one for each buff on each ally, additive with Pistol Gambit (the wiki's page). Its page's table has at most 24 stacks, Octavia's and Jade's (ABA-305).",
       "fields": {
@@ -683,10 +717,6 @@
       "reason": "No effect on damage: ammo efficiency while sliding or aim gliding."
     },
     {
-      "module": "cascadia-empowered",
-      "reason": "Its +750 damage of the status's own type needs a hook (ABA-306)."
-    },
-    {
       "module": "exodia-brave",
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
@@ -717,10 +747,6 @@
     {
       "module": "exodia-valor",
       "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "melee-afflictions",
-      "reason": "Its 6 more stacks on enemies knocked down or flung needs a hook (ABA-306)."
     },
     {
       "module": "melee-doughty",
@@ -785,10 +811,6 @@
     {
       "module": "residual-viremia",
       "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "secondary-encumber",
-      "reason": "Its chance of a second random status needs a hook (ABA-306)."
     },
     {
       "module": "secondary-enervate",

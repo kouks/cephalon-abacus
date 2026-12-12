@@ -1,11 +1,7 @@
-/** A rule the wiki doesn't settle: what the engine assumes, and the in-game test that decides it. */
-export type Assumption = {
-  readonly default: boolean;
-  /** The in-game test that settles it (BIBLE §16). */
-  readonly test: `T-${number}`;
-  /** The BIBLE section that states the rule. */
-  readonly bible: `§${number}`;
-};
+import type { Assumption } from './arcaneAssumptions';
+import { ARCANE_ASSUMPTIONS } from './arcaneAssumptions';
+
+export type { Assumption } from './arcaneAssumptions';
 
 /** Every such rule the engine reads. Each is added by the ticket whose code first needs it. */
 export const ASSUMPTIONS = {
@@ -138,8 +134,7 @@ export const ASSUMPTIONS = {
    * falloff on all of it would show 30.
    */
   gunCOSkipsFalloff: { default: true, test: 'T-74', bible: '§5' },
-  /** Primary Debilitate's base status is either at random. If not, always the first: Blast's Heat. */
-  debilitatePicksAtRandom: { default: true, test: 'T-110', bible: '§13' },
+  ...ARCANE_ASSUMPTIONS,
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;

@@ -116,8 +116,8 @@ export type Warning =
 
 /** An extra hit a module gives each hit (BIBLE §13), its share at the module's rank. */
 export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
-  /** A picked element is filled in: "weapon" copies the hit's own types. */
-  readonly damageType: DamageType | 'weapon';
+  /** A picked element is filled in: "weapon" copies the hit's own types, "proc" each status's. */
+  readonly damageType: DamageType | 'weapon' | 'proc';
   readonly source: Source;
 };
 

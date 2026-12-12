@@ -80,8 +80,21 @@ export const spawnInstanceSchema = object({
   id: slugSchema,
   /** Share of the hit that created it. */
   pct: z.number().positive(),
-  /** "weapon" is a copy of the hit (Melee Duplicate); "chosen" is the element the build picks (Resupply). */
-  damageType: z.union([damageTypeSchema, z.literal('weapon'), z.literal('chosen')]),
+  /**
+   * "weapon" is a copy of the hit (Melee Duplicate); "chosen" is the element the build picks
+   * (Resupply); "proc" is each status's own type, one for each the hit inflicts (Cascadia Empowered).
+   */
+  damageType: z.union([
+    damageTypeSchema,
+    z.literal('weapon'),
+    z.literal('chosen'),
+    z.literal('proc'),
+  ]),
+  /**
+   * Its damage before its share, in place of the hit's: Cascadia Empowered's 750, which none of the
+   * weapon's bonuses change but faction, which it counts once.
+   */
+  flat: positive.exactOptional(),
   /** The weapon classes or slots its share doubles on: Resupply's sniper rifles, Toxic Lash's melee. */
   doubledFor: list(z.union([weaponClassSchema, slotSchema])).exactOptional(),
   /**

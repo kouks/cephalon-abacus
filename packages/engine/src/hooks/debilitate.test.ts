@@ -26,6 +26,7 @@ const BASES = new Map([['corrosion', ['tesla-chain', 'poison']]]);
 const context = (stacks: number, assumptions = DEFAULT_ASSUMPTIONS) => ({
   stacks: new Map([['corrosion', stacks]]),
   basesOf: BASES,
+  pellets: 1,
   assumptions,
 });
 
