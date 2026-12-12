@@ -66,3 +66,6 @@ export const stale = style({
     fontSize: theme.size.sm,
   },
 });
+
+/** Runs of an older build, none coming until Run (Monte Carlo, ABA-300). */
+export const outOfDate = style([stale, { '::after': { content: '"Out of date"' } }]);

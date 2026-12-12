@@ -15,7 +15,7 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
-test('the build screen shows the default build’s results, and runs again on a new seed', async ({
+test('the build screen shows the default build’s results, and a new seed runs on Run', async ({
   page,
 }) => {
   await page.goto('/build');
@@ -26,7 +26,12 @@ test('the build screen shows the default build’s results, and runs again on a 
   const seed = page.getByRole('textbox', { name: 'Seed' });
   await seed.fill('7');
   await seed.press('Enter');
+  // Monte Carlo waits for Run once a fight is in (ABA-300).
+  await expect(page.getByText('Out of date: press Run')).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
+  await expect(page.getByRole('button', { name: 'Run again' })).toBeVisible();
   await page.getByRole('radio', { name: 'Expected value' }).click();
   await expect(page.getByText('Expected value runs the fight once')).toBeVisible();
 });
@@ -85,11 +90,8 @@ test('a target is picked by keyboard alone, and axe finds nothing on its dialog'
 
 test('axe finds nothing on the build screen', async ({ page }) => {
   await page.goto('/build');
-  await expect(page.getByRole('progressbar', { name: 'Monte Carlo runs' })).toHaveAttribute(
-    'aria-valuenow',
-    '200',
-    RUNS_DONE,
-  );
+  const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();
   const sample = page.getByRole('region', { name: /^Run \d+$/ });
   await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);

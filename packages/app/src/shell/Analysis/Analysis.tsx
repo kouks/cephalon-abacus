@@ -20,6 +20,8 @@ export type AnalysisProps = {
   readonly fightScenario?: Scenario;
   /** Whether the fight is for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
+  /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
+  readonly isOutOfDate?: boolean;
   /** Where the sample run's graphs are kept: the browser's storage unless it says. */
   readonly storage?: Pick<Storage, 'getItem' | 'setItem'>;
 };
@@ -33,7 +35,7 @@ export const Analysis = (props: AnalysisProps) => {
         library={props.library}
         scenario={props.scenario}
         {...runs}
-        {...defined({ fight: props.fight, isStale: props.isStale })}
+        {...defined({ fight: props.fight, isStale: props.isStale, isOutOfDate: props.isOutOfDate })}
       />
       <SampleRunSection
         library={props.library}
