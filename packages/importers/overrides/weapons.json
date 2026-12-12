@@ -1024,6 +1024,15 @@
           "gunCOMode": "multiplicative"
         }
       }
+    },
+    {
+      "weapon": "stahlta",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying, which the wiki's data calls Auto, beside a projectile Alt-Fire, so neither the name nor the kind places it (ABA-289).",
+      "attacks": {
+        "auto": {
+          "gunCOMode": "multiplicative"
+        }
+      }
     }
   ]
 }
