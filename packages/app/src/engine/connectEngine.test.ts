@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Library } from '@abacus/data/load/library';
+import { scenario } from '@abacus/data/testing/fixtures';
 
 import { connectEngine } from './connectEngine';
 import type { Port, Request, Response } from './protocol';
 
-/** A Worker that answers when told to. */
-const makeWorker = () => {
+/** A Worker that answers when told to, with a pool of others for Monte Carlo, or none. */
+const makeWorker = (pool?: () => readonly Port<Response, Request>[]) => {
   const sent: Request[] = [];
   const listeners = new Map<string, (event: never) => void>();
   const port: Port<Response, Request> = {
@@ -18,7 +19,8 @@ const makeWorker = () => {
   const emit = (type: string, event: object) => listeners.get(type)?.(event as never);
   return {
     sent,
-    engine: connectEngine(port),
+    port,
+    engine: connectEngine(port, pool),
     answer: (data: Response) => emit('message', { data }),
     crash: (message: string) => emit('error', { message }),
   };
@@ -127,5 +129,19 @@ describe('the bridge', () => {
     const reply = engine.simulate('fight');
     answer({ kind: 'evaluate', id: 1, reply: { status: 'failed', message: '' } });
     expect(await reply).toEqual({ status: 'failed', message: 'Unexpected response: evaluate' });
+  });
+
+  it('fights Monte Carlo of every run in batches on the pool, and any other fight on its own', () => {
+    const fighter = makeWorker();
+    const { engine, sent } = makeWorker(() => [fighter.port]);
+    const montecarlo = { ...scenario, mode: 'montecarlo', runs: 3 };
+    void engine.simulate({ ...montecarlo, mode: 'expected' });
+    void engine.sampleRun({ ...montecarlo, run: 2 });
+    void engine.simulate(montecarlo);
+    expect(sent.map(({ kind }) => kind)).toEqual(['simulate', 'simulate']);
+    expect(fighter.sent).toEqual([
+      { kind: 'runs', id: 1, scenario: montecarlo, from: 0, to: 1 },
+      { kind: 'runs', id: 2, scenario: montecarlo, from: 1, to: 2 },
+    ]);
   });
 });

@@ -13,7 +13,7 @@ import { comboMultiplier } from '@/build/combo';
 import { sniperMultiplier } from '@/build/sniperCombo';
 import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Range, RunsPart } from '@/metrics/runs';
-import { mergedRuns } from '@/metrics/runs';
+import { DEFAULT_RUNS as RUNS, mergedRuns } from '@/metrics/runs';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
 import { simulation, simulationRuns } from '@/metrics/simulation';
 
@@ -83,6 +83,9 @@ export const simulate = (
   const fought = simulation(scenario, library, { assumptions: all, onProgress });
   return { apiVersion: API_VERSION, ...fought, assumed: read() };
 };
+
+/** How many times Monte Carlo fights when the scenario doesn't say. */
+export const DEFAULT_RUNS = RUNS;
 
 /** A range of a Monte Carlo fight's runs, which `mergeRuns` puts together (ABA-324). Plain data, as Result is. */
 export type RunsResult = RunsPart & Assumed;

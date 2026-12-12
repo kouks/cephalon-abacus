@@ -1,9 +1,15 @@
 import type { Library } from '@abacus/data/load/library';
+import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
+import { DEFAULT_RUNS } from '@abacus/engine';
 
+import type { Fighter } from './fightPool';
+import { fightPool } from './fightPool';
 import { keptFights } from './keptFights';
 import { latestOnly } from './latestOnly';
 import type { Catalog, FightReply, GainsReply, Port, Reply, Request, Response } from './protocol';
+import type { Send } from './send';
+import { failed, makeSend, unexpected } from './send';
 
 /** The engine, as the rest of the app sees it. */
 export type Engine = {
@@ -22,49 +28,6 @@ export type Engine = {
   readonly keptFight: (scenario: unknown) => FightReply | undefined;
 };
 
-type Final = Exclude<Response, { readonly kind: 'progress' }>;
-
-type Pending = {
-  readonly resolve: (response: Final) => void;
-  readonly reject: (error: Error) => void;
-  readonly onProgress?: Progress | undefined;
-};
-
-type Body =
-  | { readonly kind: 'catalog' }
-  | { readonly kind: 'library' }
-  | { readonly kind: 'evaluate' | 'simulate' | 'gains'; readonly scenario: unknown };
-
-/** Sends requests and matches each response to its own. */
-const makeSend = (port: Port<Response, Request>) => {
-  const pending = new Map<number, Pending>();
-  let lastId = 0;
-
-  port.addEventListener('message', ({ data }) => {
-    if (data.kind === 'progress') {
-      pending.get(data.id)?.onProgress?.(data.done, data.total);
-      return;
-    }
-    pending.get(data.id)?.resolve(data);
-    pending.delete(data.id);
-  });
-  port.addEventListener('error', ({ message }) => {
-    for (const { reject } of pending.values()) reject(new Error(message));
-    pending.clear();
-  });
-
-  return (body: Body, onProgress?: Progress) =>
-    new Promise<Final>((resolve, reject) => {
-      lastId += 1;
-      pending.set(lastId, { resolve, reject, onProgress });
-      port.postMessage({ ...body, id: lastId });
-    });
-};
-
-const unexpected = ({ kind }: Response) => new Error(`Unexpected response: ${kind}`);
-
-type Send = ReturnType<typeof makeSend>;
-
 const askLibrary = async (send: Send) => {
   const response = await send({ kind: 'library' });
   if (response.kind !== 'library') throw unexpected(response);
@@ -82,9 +45,6 @@ const libraryFrom = (send: Send) => {
     return asked;
   };
 };
-
-const failed = (error: unknown) =>
-  ({ status: 'failed', message: error instanceof Error ? error.message : String(error) }) as const;
 
 const gainsFrom = (send: Send) => async (scenario: unknown) => {
   try {
@@ -110,7 +70,30 @@ const fightFrom =
     }
   };
 
-export const connectEngine = (port: Port<Response, Request>): Engine => {
+const fighterFrom =
+  (send: Send): Fighter =>
+  async (scenario, range) => {
+    try {
+      const response = await send({ kind: 'runs', scenario, ...range });
+      if (response.kind !== 'runs') throw unexpected(response);
+      return response.reply;
+    } catch (error) {
+      return failed(error);
+    }
+  };
+
+/** The runs of a Monte Carlo fight of them all, for the pool; none for any other fight. */
+const pooledRuns = (scenario: unknown) => {
+  const parsed = scenarioSchema.safeParse(scenario);
+  if (!parsed.success) return undefined;
+  const { mode, run, runs = DEFAULT_RUNS } = parsed.data;
+  return mode === 'montecarlo' && run === undefined ? runs : undefined;
+};
+
+type Ports = () => readonly Port<Response, Request>[];
+
+/** The engine in `port`'s Worker, with Monte Carlo fights on the pool's, or on it alone. */
+export const connectEngine = (port: Port<Response, Request>, pool?: Ports): Engine => {
   const send = makeSend(port);
 
   const catalog = async () => {
@@ -131,7 +114,12 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
 
   const latestFight = latestOnly(fightFrom(send));
   const latestRun = latestOnly(fightFrom(send));
-  const fights = keptFights((scenario, onProgress) => latestFight({ scenario, onProgress }));
+  const pooled = fightPool(() => (pool?.().map(makeSend) ?? [send]).map(fighterFrom));
+  const fights = keptFights((scenario, onProgress) => {
+    const runs = pooledRuns(scenario);
+    if (runs === undefined) return latestFight({ scenario, onProgress });
+    return pooled(scenario, runs, onProgress);
+  });
   const runs = keptFights((scenario) => latestRun({ scenario }));
 
   return {
