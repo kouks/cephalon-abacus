@@ -18,6 +18,8 @@ const namedTriggerSchema = z.enum([
   'onCrit',
   /** A hit that neither crits nor procs a status: Laetum's Overwhelming Attrition. */
   'onPlainHit',
+  /** A melee attack that isn't heavy hits, once however many hits it makes: Melee Animosity. */
+  'onNormalMeleeHit',
   'onReload',
   'onShieldBreak',
   'onDamaged',
@@ -58,9 +60,10 @@ export const conditionSchema = object({
     /**
      * How stacks run out: `one`, each on its own timer; `all`, a new one renews them all and they go
      * together; `stepped`, a new one renews them all and they go one at a time, the timer starting
-     * again after each (the Galvanized pages).
+     * again after each (the Galvanized pages); `spent`, a new one renews them all and the next attack
+     * they reach uses them all (Longbow Sharpshot's "next shot").
      */
-    decay: z.enum(['all', 'one', 'stepped']),
+    decay: z.enum(['all', 'one', 'stepped', 'spent']),
     /** Seconds. Absent: for the rest of the mission (Melee Crescendo). */
     duration: positive.exactOptional(),
   }).exactOptional(),
