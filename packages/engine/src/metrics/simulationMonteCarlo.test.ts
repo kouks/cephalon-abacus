@@ -6,7 +6,7 @@ import { enemy } from '@abacus/data/testing/fixtures';
 
 import { attackOf, simulateBuild } from '@/testing/metrics';
 
-import { DEFAULT_RUNS, DEFAULT_SEED } from './simulation';
+import { DEFAULT_RUNS, DEFAULT_SEED } from './runs';
 
 /** The test rifle with crits that double it and procs that bleed, at the neutral dummy, for 2 s. */
 const RIFLE = attackOf('normal', {
