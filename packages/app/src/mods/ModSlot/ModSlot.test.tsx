@@ -67,3 +67,17 @@ it('folds its card and fades while dragged, and not after a drag that emptied it
   expect(zone().hasAttribute('data-dragging')).toBe(false);
   expect(zone().querySelector('[data-dragged]')).toBeNull();
 });
+
+it('keeps its polarizer on the slot, out of the card that opens and leans', () => {
+  const equipped = { mod: moduleOf('serration'), rank: 10 };
+  slot({ equipped, polarity: 'madurai', onPolarize: vi.fn() });
+  const zone = must(
+    screen.getByRole('button', { name: /^Slot 1:/ }).closest('[draggable]'),
+    'zone',
+  );
+  fireEvent.dragStart(zone, { dataTransfer });
+  const card = must(zone.querySelector('[data-dragged]'), 'no card');
+  const polarizer = screen.getByRole('button', { name: /^Polarize Slot 1/ });
+  expect(zone.contains(polarizer)).toBe(true);
+  expect(card.contains(polarizer)).toBe(false);
+});
