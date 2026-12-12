@@ -62,10 +62,22 @@ const unexpected = ({ kind }: Response) => new Error(`Unexpected response: ${kin
 
 type Send = ReturnType<typeof makeSend>;
 
-const libraryFrom = (send: Send) => async () => {
+const askLibrary = async (send: Send) => {
   const response = await send({ kind: 'library' });
   if (response.kind !== 'library') throw unexpected(response);
   return response.library;
+};
+
+/** Asked once and shared: it can't change, and a Worker busy on a fight would keep a screen waiting. */
+const libraryFrom = (send: Send) => {
+  let asked: Promise<Library> | undefined;
+  return () => {
+    asked ??= askLibrary(send).catch((error: unknown) => {
+      asked = undefined;
+      throw error;
+    });
+    return asked;
+  };
 };
 
 const failed = (error: unknown) =>

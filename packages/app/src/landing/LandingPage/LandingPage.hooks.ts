@@ -4,6 +4,11 @@ import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
 import type { Engine } from '@/engine/connectEngine';
+import { browserStorage } from '@/sample/stored';
+import { tabsOf } from '@/shell/buildActions';
+import { type Builds, shownBuild } from '@/shell/builds';
+import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
+import { shareBuilds } from '@/shell/sharing';
 
 import inGameTests from '../inGameTests.json';
 import { SHOWCASE, showcaseShotOf, versionOf } from '../showcase';
@@ -52,9 +57,42 @@ const pointsOf = (version: string) => [
   },
 ];
 
-/** The page's fight and words, and the dialog that picks the first build's weapon. */
-export const useLandingPage = ({ engine, onStart }: LandingPageProps) => {
+/**
+ * The builds the browser kept, if any: their tabs, each opening the build screen on it, Add, which
+ * picks a weapon as the call does, the other actions kept as the build screen keeps them, and Share.
+ */
+const useKept = (library: Library | undefined, { onStart, onOpen }: LandingPageProps) => {
+  const [kept, setKept] = useState(() => loadBuilds(browserStorage()));
+  if (kept === undefined) return undefined;
+  const keep = (next: Builds) => {
+    saveBuilds(browserStorage(), next);
+    setKept(next);
+  };
+  const tabs = tabsOf(kept, keep, library);
+  return {
+    gameVersion: library?.weapons.get(shownBuild(kept).build.weaponId)?.gameVersion ?? '',
+    tabs: {
+      ...tabs,
+      // None is on screen here: each opens it.
+      selected: '',
+      onSelect: (selected: string) => {
+        saveBuilds(browserStorage(), { ...kept, selected });
+        onOpen();
+      },
+      onAdd: (weaponId: string) => {
+        const weapon = library?.weapons.get(weaponId);
+        if (weapon !== undefined) onStart(weapon);
+      },
+    },
+    handleShare: () => void shareBuilds(kept),
+  };
+};
+
+/** The page's fight and words, the builds kept, and the dialog that picks a new build's weapon. */
+export const useLandingPage = (props: LandingPageProps) => {
+  const { engine, onStart } = props;
   const { library, runs, shot } = useShowcase(engine);
+  const kept = useKept(library, props);
   const [isPicking, setPicking] = useState(false);
   const version = library === undefined ? undefined : versionOf(library);
   return {
@@ -64,6 +102,8 @@ export const useLandingPage = ({ engine, onStart }: LandingPageProps) => {
     version,
     points: pointsOf(version ?? ''),
     tests: inGameTests,
+    kept,
+    call: kept === undefined ? 'Create your first build' : 'Create a build',
     weapons: library === undefined ? [] : [...library.weapons.values()],
     dialog: { isOpen: isPicking, onOpenChange: setPicking },
     handleStart: () => {

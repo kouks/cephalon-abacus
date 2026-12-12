@@ -12,18 +12,20 @@ export type TopBarProps = {
   /** The build tabs. */
   readonly children: ReactNode;
   readonly onShare: () => void;
+  /** The name is the page's heading, as on the build screen; the landing page has its own. */
+  readonly isTitle?: boolean;
 };
 
 /** The app's name, a link home, its builds, the game version it is for, and Share. */
 export const TopBar = (props: TopBarProps) => {
-  const { version } = useTopBar(props);
+  const { version, Name } = useTopBar(props);
   return (
     <header className={styles.bar}>
-      <h1 className={styles.name}>
+      <Name className={styles.name}>
         <Link href="/" className={styles.home}>
           Cephalon Abacus
         </Link>
-      </h1>
+      </Name>
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>

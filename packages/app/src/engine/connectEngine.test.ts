@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Library } from '@abacus/data/load/library';
+
 import { connectEngine } from './connectEngine';
 import type { Port, Request, Response } from './protocol';
 
@@ -105,6 +107,19 @@ describe('the bridge', () => {
     answer({ kind: 'simulate', id: 1, reply: { status: 'failed', message: 'fight' } });
     expect(await run).toEqual({ status: 'failed', message: 'run' });
     expect(await fight).toEqual({ status: 'failed', message: 'fight' });
+  });
+
+  it('asks for the library once, and again only after it failed', async () => {
+    const { engine, answer, sent } = makeWorker();
+    const library: unknown = { weapons: new Map() };
+    const broken = engine.library();
+    answer({ kind: 'catalog', id: 1, catalog });
+    await expect(broken).rejects.toThrow('Unexpected response: catalog');
+    const first = engine.library();
+    expect(engine.library()).toBe(first);
+    answer({ kind: 'library', id: 2, library: library as Library });
+    expect(await first).toBe(library);
+    expect(sent.map(({ kind }) => kind)).toEqual(['library', 'library']);
   });
 
   it('refuses an answer to a fight of the wrong kind', async () => {
