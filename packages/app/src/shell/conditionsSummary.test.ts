@@ -41,6 +41,15 @@ describe('conditionsSummaryOf', () => {
     expect(summaryOf(felarx, { duration: 60 })).toBe('60 s');
   });
 
+  it('names the aim, distance and miss where they aren’t the defaults', () => {
+    const aim = { head: 0.25, body: 0.75, missBy: 2 };
+    expect(summaryOf(felarx, { aim, distance: 20 })).toBe('Head 25% · 20 m · Misses by 2 m');
+    expect(summaryOf(felarx, { aim: { ...aim, weakPoint: 'back' } })).toBe(
+      'Back 25% · Misses by 2 m',
+    );
+    expect(summaryOf(felarx, { distance: 10 })).toBe('Defaults');
+  });
+
   it('counts the conditionals that start off, but those aiming sets', () => {
     const switches = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
     const off = withSettings({ conditionals: { all: 'off', overrides: [] } });

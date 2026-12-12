@@ -23,19 +23,22 @@ export type TargetSummaryProps = {
 };
 
 /**
- * The target, its Steel Path checkbox and how the build fights it, in a line, then its stats at its
- * level, each a label over its value, and a button to change them.
+ * The target, its Steel Path checkbox and what is on it, in a line, then its stats at its level,
+ * each a label over its value, and a button to change them. The aim and distance are the fight
+ * conditions', where they are set.
  */
 export const TargetSummary = (props: TargetSummaryProps) => {
-  const { target, isSteelPath, handleSteelPathChange, effort, stats } = useTargetSummary(props);
+  const { target, isSteelPath, handleSteelPathChange, onEnemy, stats } = useTargetSummary(props);
   return (
     <div className={styles.summary}>
       <div className={styles.text}>
         <h2 className={styles.target}>{target}</h2>
         <Checkbox label="Steel Path" isSelected={isSteelPath} onChange={handleSteelPathChange} />
-        <span className={styles.effort}>
-          <DamageText>{effort}</DamageText>
-        </span>
+        {onEnemy !== '' && (
+          <span className={styles.effort}>
+            <DamageText>{onEnemy}</DamageText>
+          </span>
+        )}
       </div>
       {stats.length > 0 && (
         <dl className={styles.stats} aria-label="The enemy at its level">

@@ -71,17 +71,6 @@ export const enemyStateWords = (
   ...broken.map((layer) => `${capitalised(layer)} broken`),
 ];
 
-/** How the build fights its target, in words: "Head 60%", "20 m", then what is on the enemy. */
-export const effortWords = (
-  { aim, distance, enemy }: Scenario,
-  statusName: (id: string) => string,
-): readonly string[] => [
-  ...(aim.head > 0 ? [`${capitalised(aim.weakPoint ?? 'head')} ${formatShare(aim.head)}`] : []),
-  `${formatStat(distance)} m`,
-  ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
-  ...enemyStateWords(enemy, statusName),
-];
-
 const STAT_NAMES = [
   ['health', 'Health'],
   ['shield', 'Shields'],

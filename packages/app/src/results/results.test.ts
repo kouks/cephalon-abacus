@@ -4,17 +4,14 @@ import { expect, it } from 'vitest';
 import { formatDamage } from '@/format/numbers';
 import { lancerFight, resultsOf } from '@/testing/results';
 
-import { effortWords, enemyStatsOf, metricsOf } from './results';
+import { enemyStateWords, enemyStatsOf, metricsOf } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
 const ttk = (simulation?: SimulationResult) => metricsOf(result, simulation).at(-1);
 
-it('says the effort in words', () => {
-  const words = effortWords(
-    { ...lancerFight, aim: { head: 0.6, body: 0.4, missBy: 2 } },
-    (id) => `[${id}]`,
-  );
-  expect(words).toEqual(['Head 60%', '10 m', 'Misses by 2 m', '[virus] 4']);
+it('says what is on the enemy in words, and nothing of the aim', () => {
+  const enemy = { ...lancerFight.enemy, broken: ['shield' as const] };
+  expect(enemyStateWords(enemy, (id) => `[${id}]`)).toEqual(['[virus] 4', 'Shield broken']);
 });
 
 it('says the enemy’s stats at its level, as the engine gives them, but those it has none of', () => {
