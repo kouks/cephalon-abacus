@@ -39,6 +39,7 @@ const Runs = ({ screen, library, engine }: Of) => (
     library={library}
     scenario={screen.scenario}
     isStale={screen.run.isStale}
+    isOutOfDate={screen.run.isFightOutOfDate}
     {...defined({ fight: screen.run.fight, fightScenario: screen.run.fightScenario })}
   />
 );
@@ -55,6 +56,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       onChange={screen.handleChange}
       onRerun={screen.run.handleRerun}
       isStale={screen.run.isStale}
+      isFightOutOfDate={screen.run.isFightOutOfDate}
       onTargetChange={screen.handleTarget}
       onShowWarnings={screen.notices.handleShowWarnings}
       onShowLeftOut={screen.notices.handleShowLeftOut}

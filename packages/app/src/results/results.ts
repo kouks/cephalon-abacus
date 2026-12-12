@@ -38,12 +38,17 @@ const ttkOf = (fight: SimulationResult | undefined): Metric => {
 };
 
 /** The build's headline: burst, sustained, DoT, per shot, and the fight's time to kill. */
-export const metricsOf = (result: Result, fight?: SimulationResult): readonly Metric[] => [
+export const metricsOf = (
+  result: Result,
+  fight?: SimulationResult,
+  isFightOutOfDate = false,
+): readonly Metric[] => [
   { label: 'Burst DPS', value: result.burstDps, unit: 'damage' },
   { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
   { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
   { label: 'Per shot', value: result.perShot, unit: 'damage' },
-  ttkOf(fight),
+  // A Monte Carlo fight of an older build, until Run fights this one (ABA-300).
+  isFightOutOfDate ? { ...ttkOf(fight), note: 'Out of date: press Run' } : ttkOf(fight),
 ];
 
 /** How many warnings a result has, apart from what it leaves out. */

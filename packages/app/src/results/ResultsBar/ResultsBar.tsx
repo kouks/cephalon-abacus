@@ -10,6 +10,8 @@ export type ResultsBarProps = {
   readonly result: Result;
   /** The fight over time, for the time to kill; absent until it has run. */
   readonly fight?: SimulationResult;
+  /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
+  readonly isFightOutOfDate?: boolean;
   readonly onShowWarnings: () => void;
   readonly onShowLeftOut: () => void;
 };
