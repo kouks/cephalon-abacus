@@ -1,0 +1,445 @@
+{
+  "id": "T-110",
+  "question": "Which base status does Primary Debilitate give, and what do its DoTs deal?",
+  "bible": "§13",
+  "gameVersion": "44.1.4.1",
+  "reports": [
+    {
+      "on": "2026-12-12",
+      "words": "Used EFV-5 Jupiter. Corrupted Heavy Gunner at level 100, no SP. Also used 60/60 tox+elec mods, not the 90 ones.\nPhase 1 matches the engine, obviously, toxin and elec have nowhere to come from.\nPhase 2 - there is about equal amount of both procs. Tests: 10, 9, 7; 10, 11, 13; 10, 15, 15.\n109 damage, 1 elec proc with bane.\n109 damage, 1 toxin proc with bane.\n67 damage, 1 toxin proc without bane.\n67 damage, 1 elec proc without bane.\nNote that there were 10 corrosive stacks on the enemy so armor was reduced.\nWeapon does 89 white damage, 185 yellow damage with 10 stacks of corrosive, no bane, 15 white and 77 yellow with no stacks of corrosive, no bane.\nObservation: DoT damage lowers as the armor comes back when corrosive stacks are falling off."
+    },
+    {
+      "on": "2026-12-12",
+      "words": "1. rank 10 primed bane\n2. dot numbers are always white. They just scale base damage if the initial hit is a crit\n3. yes 10 stacks.\n4. yes that's correct\nPretty sure everything was a body shot. I've re-checked and both toxin and elec procs are 109 damage.\nAlso pretty sure that the 67 no bane damage came from a white non-crit, not a yellow crit. I think it has to do with the \"0 damage extra hit\" statement. Not sure how to interpret it either, do some testing (0 base? or 0 elemental damage? same calculation as stuff like xata?)\nI also have some reason from the alt-fire. It's easier to get the procs cleaner.\nNo bane, always 1 buckshot.\n1. 10 corrosive stacks, 2 toxin, 1 elec, Dots doing 61 and 122 damage.\n2. 10 corrosive, 2 elec, 1 toxin, 122 and 61 damage\n3. 10 corrosive, 1 elec, 1 toxin, 61 and 61 damage\nBane, always 1 buckshot.\n1. 10 corrosive, 1 elec, 3 toxin, 227 and 679 damage\n2. 10 corrosive, 1 elec, 1 toxin, 227 and 227 damage\n3. 10 corrosive, 2 elec, 2 toxin, 453 and 453 damage"
+    },
+    {
+      "on": "2026-12-12",
+      "words": "1. It is possible it was a crit, I am seeing ticks of 30 which would fit\n2. 34 yellow is correct on no stacks and 204 on 10 stacks. My readings were off."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/327. EFV-5 Jupiter at rank 30 with Malignant Force and High Voltage at rank 3 (60% Toxin or Electricity and 60% status each), which make all its elements Corrosive, and Primary Debilitate at rank 5; Primed Bane of Corrupted at rank 10 (+55%) where a case says. A level 100 Corrupted Heavy Gunner, Steel Path off, body shots, with 10 Corrosive stacks unless a case says none. Electricity and Toxin came about equally (9 and 7, 11 and 13, 15 and 15), so Debilitate picks either at random, as the engine does in expected value. Its DoTs count faction three times, as the wiki's Extra Hit page says of a 0-damage extra hit: 227 / 61 is 1.55 cubed. The ticks of 2 and 3 stacks (122, 453, 679) come in under 2 and 3 times as the Corrosive stacks fall off and armor comes back, so they have no case. The first report's yellow shots, 185 and 77, Pavel later read as 204 and 34, and the 67 tick as one off a yellow shot, with about 30 off a white one; the cases hold the later readings. He didn't say whether the 30 was Toxin or Electricity: both tick the same, so the case checks Toxin. The yellow shot's ticks, 67, are 67.51 by the engine, 0.01 past half a unit, so their case has a tolerance of 0.6: the hits fit the level 100 armor only so far, as 88.90 and 204.24 show 89 and 204 with the armor's share of the chain up to 0.36% lower, which makes the tick 67.27. The distance isn't reported: the cases take 3 m, inside the Buckshot's falloff. The Jupiter is in the fixture until the library has it (ABA-319): its Auto attack as the wiki gives it, its Buckshot as the importer writes it.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "weapons": [
+    {
+      "id": "efv-5-jupiter",
+      "name": "EFV-5 Jupiter",
+      "uniqueName": "/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon",
+      "source": "https://wiki.warframe.com/w/EFV-5_Jupiter",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": {
+        "magazine": 65,
+        "maxAmmo": 540,
+        "reloadStyle": "magazine",
+        "reloadTime": 2.5
+      },
+      "attacks": [
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": {
+            "corrosive": 7,
+            "puncture": 31,
+            "slash": 23
+          },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 2.3,
+          "statusChance": 0.25,
+          "fireRate": 7.8334,
+          "ammoCost": 1,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "buckshot",
+          "name": "Buckshot",
+          "damage": {
+            "corrosive": 35,
+            "puncture": 57,
+            "slash": 35
+          },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 11,
+          "critChance": 0.21,
+          "critMultiplier": 2.1,
+          "statusChance": 0.0573,
+          "fireRate": 7.8334,
+          "ammoCost": 15,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "falloff": {
+            "start": 5,
+            "end": 10,
+            "minPct": 0.0079
+          },
+          "forcedProcs": [
+            {
+              "status": "corrosion",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "Auto, 10 Corrosive stacks, no Bane",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "auto",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "corrosion": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 89,
+          "yellow": 204
+        },
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 30
+          }
+        ]
+      }
+    },
+    {
+      "name": "Auto, 10 Corrosive stacks, no Bane: the ticks of a yellow shot",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "auto",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "corrosion": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "yellow",
+            "shown": 67
+          },
+          {
+            "status": "tesla-chain",
+            "of": "yellow",
+            "shown": 67
+          }
+        ]
+      },
+      "tolerance": {
+        "hits": 0.6
+      }
+    },
+    {
+      "name": "Auto, no Corrosive stacks, no Bane",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "auto",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 15,
+          "yellow": 34
+        }
+      }
+    },
+    {
+      "name": "Auto, 10 Corrosive stacks, Primed Bane of Corrupted",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "auto",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-bane-of-orokin",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "corrosion": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 109
+          },
+          {
+            "status": "tesla-chain",
+            "of": "white",
+            "shown": 109
+          }
+        ]
+      }
+    },
+    {
+      "name": "Buckshot, 10 Corrosive stacks, no Bane",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "buckshot",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "corrosion": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 61
+          },
+          {
+            "status": "tesla-chain",
+            "of": "white",
+            "shown": 61
+          }
+        ]
+      }
+    },
+    {
+      "name": "Buckshot, 10 Corrosive stacks, Primed Bane of Corrupted",
+      "scenario": {
+        "build": {
+          "weaponId": "efv-5-jupiter",
+          "attackId": "buckshot",
+          "modules": [
+            {
+              "moduleId": "malignant-force",
+              "rank": 3
+            },
+            {
+              "moduleId": "high-voltage",
+              "rank": 3
+            },
+            {
+              "moduleId": "primary-debilitate",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-bane-of-orokin",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "corrupted-heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "corrosion": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "poison",
+            "of": "white",
+            "shown": 227
+          },
+          {
+            "status": "tesla-chain",
+            "of": "white",
+            "shown": 227
+          }
+        ]
+      }
+    }
+  ]
+}
