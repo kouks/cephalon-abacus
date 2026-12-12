@@ -49,10 +49,21 @@ const SETS = [
     file: 'weapons.json',
     mapOf: gunOf,
     least: 200,
+    // Overrides place Cernos Prime's, Harpak's and Stahlta's. Glaxion Vandal's beam AoE is an attack
+    // the library lacks; Proboscis Cernos's two are N/A on AoE attacks, as their absence says; the
+    // rest are on firing modes left out (ABA-289).
     unplaced: [
+      'Cedo: Alt-fire: no attack matches',
+      'Cedo Prime: Alt-fire: no attack matches',
       'Cernos Prime: Charged Attack: no attack matches',
       'Glaxion Vandal: Normal Attack Hitscan AoE: no attack matches',
       'Harpak: Alt-fire: no attack matches',
+      'Phantasma: Alt-fire Child Bomb: no attack matches',
+      'Phantasma Prime: Alt-fire Child Bomb: no attack matches',
+      'Proboscis Cernos: Radial attack: no attack matches',
+      'Proboscis Cernos: Tendrils: no attack matches',
+      'Stahlta: Main-fire: no attack matches',
+      'Azima: Alt-Fire Turret Bullets: no attack matches',
     ],
   },
   {
@@ -62,9 +73,27 @@ const SETS = [
     file: 'melee.json',
     mapOf: meleeOf,
     least: 200,
+    // Destreza's Spectral Rapiers are attacks the library lacks; the rest are on attacks left out,
+    // heavy attacks and alt attacks with no rule (ABA-289).
     unplaced: [
+      'Argo & Vel: Thrown Glaive: no attack matches',
+      'Arum Spinosa: Heavy Attack 1 Daggers: no attack matches',
+      'Arum Spinosa: Heavy Attack 2 Daggers: no attack matches',
+      'Corufell: Heavy Attack Projectile: no attack matches',
       'Destreza: Spectral Rapiers: no attack matches',
       'Destreza Prime: Spectral Rapiers: no attack matches',
+      'Edun: Heavy Attack Projectile: no attack matches',
+      'Nepheri: Neutral Combo Fireball: no attack matches',
+      'Quassus Prime: Heavy Attack 1 Daggers: no attack matches',
+      'Quassus Prime: Heavy Attack 2 Daggers: no attack matches',
+      'Stropha: Heavy Attack Projectile: no attack matches',
+      'Syam: Heavy Attack Wave 1: no attack matches',
+      'Syam: Heavy Attack Wave 2: no attack matches',
+      'Tenet Agendus: Heavy Attack Wave 1: Multiplying at 20%',
+      'Tenet Agendus: Heavy Attack Wave 2: Multiplying at 20%',
+      'Tenet Grigori: Energy Disk: no attack matches',
+      'Verdilac: Energy Wave: no attack matches',
+      'Zenistar: Heavy Disc: no attack matches',
     ],
   },
 ] as const;
