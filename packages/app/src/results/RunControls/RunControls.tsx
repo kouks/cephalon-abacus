@@ -4,6 +4,7 @@ import { Button } from '@/ui/Button/Button';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Progress } from '@/ui/Progress/Progress';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
+import { warningTag } from '@/ui/Tag.css';
 
 import * as styles from './RunControls.css';
 import { useRunControls } from './RunControls.hooks';
@@ -15,7 +16,10 @@ export type RunControlsProps = {
   readonly onRerun: () => void;
   /** How many Monte Carlo runs are done; absent before the first. */
   readonly done?: number;
-  /** The fight is of an older build: Run, the primary button, fights this one (ABA-300). */
+  /**
+   * The fight is of an older build: Run, the primary button, fights this one (ABA-300), beside the
+   * one tag that says so, where the toolbar keeps it in view (ABA-321).
+   */
   readonly isOutOfDate?: boolean;
 };
 
@@ -37,6 +41,7 @@ export const RunControls = (props: RunControlsProps) => {
           <Button variant={props.isOutOfDate ? 'primary' : 'secondary'} onPress={props.onRerun}>
             {props.isOutOfDate ? 'Run' : 'Run again'}
           </Button>
+          {props.isOutOfDate && <span className={warningTag}>Out of date</span>}
         </>
       )}
       {progress !== undefined && (

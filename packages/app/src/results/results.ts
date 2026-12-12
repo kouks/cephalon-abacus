@@ -48,8 +48,10 @@ export const metricsOf = (
   { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
   { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
   { label: 'Per shot', value: result.perShot, unit: 'damage' },
-  // A Monte Carlo fight of an older build, until Run fights this one (ABA-300).
-  isFightOutOfDate ? { ...ttkOf(fight), note: 'Out of date: press Run' } : ttkOf(fight),
+  // A Monte Carlo fight of an older build shows nothing of it until Run fights this one (ABA-321).
+  isFightOutOfDate
+    ? { label: 'Time to kill', unit: 'seconds', note: 'Waits for Run' }
+    : ttkOf(fight),
 ];
 
 /** What the build and its fight rest on that no test has settled (ABA-287). */

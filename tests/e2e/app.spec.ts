@@ -26,8 +26,11 @@ test('the build screen shows the default build’s results, and a new seed runs 
   const seed = page.getByRole('textbox', { name: 'Seed' });
   await seed.fill('7');
   await seed.press('Enter');
-  // Monte Carlo waits for Run once a fight is in (ABA-300).
-  await expect(page.getByText('Out of date: press Run')).toBeVisible();
+  // Monte Carlo waits for Run once a fight is in (ABA-300), and says so beside it (ABA-321).
+  await expect(page.getByText('Waits for Run')).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Target and run' }).getByText('Out of date'),
+  ).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
