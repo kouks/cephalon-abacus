@@ -1,7 +1,7 @@
 /**
  * `pnpm data:modules --game-version <v>`: writes `library/mods/` and `library/arcanes/` from the
  * wiki's modules in `packages/importers/wiki/` and the overrides (ABA-161), and says what it left
- * out and why. Only this writes those files.
+ * out and why: each module a person keeps out, with its reason (ABA-291). Only this writes those files.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -28,7 +28,9 @@ const FOLDERS: readonly Folder[] = ['mods', 'arcanes'];
 const overridesOf = async (folder: Folder) =>
   modOverridesFileSchema.parse(
     JSON.parse(await read(`packages/importers/overrides/${folder}.json`)),
-  ).overrides;
+  );
+
+const files = { mods: await overridesOf('mods'), arcanes: await overridesOf('arcanes') };
 
 const sets = JSON.parse(await read('packages/data/library/sets/sets.json')) as {
   readonly items: readonly { readonly id: string }[];
@@ -39,7 +41,8 @@ const sources: ModuleSources = {
     mods: await read('packages/importers/wiki/mods.lua'),
     arcanes: await read('packages/importers/wiki/arcanes.lua'),
   },
-  overrides: { mods: await overridesOf('mods'), arcanes: await overridesOf('arcanes') },
+  overrides: { mods: files.mods.overrides, arcanes: files.arcanes.overrides },
+  leftOut: { mods: files.mods.leftOut, arcanes: files.arcanes.leftOut },
   sets: new Set(sets.items.map(({ id }) => id)),
   gameVersion,
 };
@@ -47,6 +50,7 @@ const sources: ModuleSources = {
 const REASONS = {
   mapped: 'mapped in full',
   overridden: 'with overrides',
+  reviewed: 'left out: reviewed, each for its reason below',
   notes: 'left out: notes with no override',
   pvp: 'left out: Conclave (PvP) only',
   noSet: 'left out: a set the library lacks',
@@ -66,4 +70,5 @@ for (const folder of FOLDERS) {
     const count = each.filter((one) => one.outcome === outcome).length;
     console.log(`${folder}: ${reason} ${String(count)}`);
   }
+  for (const { module, reason } of files[folder].leftOut) console.log(`  ${module}: ${reason}`);
 }

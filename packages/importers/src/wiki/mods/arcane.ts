@@ -6,22 +6,26 @@ import { readDescription } from './lines';
 import type { ModContext } from './mod';
 import { descriptionOf, rarityOf, sourceOf } from './mod';
 
-/** A weapon arcane's `Type`: the slot it is equipped on. */
-const ARCANE_SLOTS: Readonly<Record<string, readonly string[]>> = {
-  Primary: ['primary'],
-  Secondary: ['secondary'],
-  Melee: ['melee'],
+type Compat = { readonly slots: readonly string[]; readonly classes?: readonly string[] };
+
+/** A weapon arcane's `Type`: the slot it is equipped on, and the class, if only one's (ABA-291). */
+const ARCANE_COMPAT: Readonly<Record<string, Compat>> = {
+  Primary: { slots: ['primary'] },
+  Secondary: { slots: ['secondary'] },
+  Melee: { slots: ['melee'] },
+  Bow: { slots: ['primary'], classes: ['bow'] },
+  Shotgun: { slots: ['primary'], classes: ['shotgun'] },
 };
 
 /**
- * The slots it fits: a weapon arcane's own, or the weapons a Warframe arcane's text names ("to
+ * What it fits: a weapon arcane's slot and class, or the weapons a Warframe arcane's text names ("to
  * Primary Weapons"). One that names none has nothing for a weapon, and says so.
  */
-const slotsOf = (arcane: LuaTable, named: readonly string[], { notes }: ModContext) => {
+const compatOf = (arcane: LuaTable, named: readonly string[], { notes }: ModContext) => {
   const type = stringAt(arcane, 'Type');
-  if (type !== 'Warframe') return lookup(ARCANE_SLOTS, type, { notes, at: 'Type' });
+  if (type !== 'Warframe') return lookup(ARCANE_COMPAT, type, { notes, at: 'Type' });
   if (named.length === 0) notes.add('Type', 'a Warframe arcane that names no weapon');
-  return named.length === 0 ? undefined : named;
+  return named.length === 0 ? undefined : { slots: named };
 };
 
 /**
@@ -36,7 +40,7 @@ export const arcaneOf = (arcane: LuaTable, context: ModContext) => {
     notes,
     ARCANE_DECAY,
   );
-  const fits = slotsOf(arcane, slots, context);
+  const fits = compatOf(arcane, slots, context);
   return {
     id: slugOf(name),
     name,
@@ -47,7 +51,7 @@ export const arcaneOf = (arcane: LuaTable, context: ModContext) => {
     rank: { max: numberAt(arcane, 'MaxRank') ?? 0, perRank: 'linear' },
     ...rarityOf(arcane, notes),
     ...descriptionOf(arcane),
-    ...field('compat', fits === undefined ? undefined : { slots: fits }),
+    ...field('compat', fits),
     effects,
   };
 };

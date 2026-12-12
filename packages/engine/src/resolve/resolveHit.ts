@@ -18,6 +18,7 @@ import { reductionFactor } from './factors/reductionFactor';
 import { leastFactors } from './leastDamage';
 import type { Defence } from './defence';
 import { dotsOf } from './dot/dotsOf';
+import { withHookProcs } from './hookProcs';
 import { rollProcs } from './procs';
 import type { Roller } from './roller';
 import { EXPECTED_ROLLER } from './roller';
@@ -95,10 +96,12 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
   const { tiers } = capped;
   const roller = at.roller ?? EXPECTED_ROLLER;
-  const procs = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
+  const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
+  const { procs, hooked } = withHookProcs(built, rolled, roller);
   const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
+  const traced = { ...built, hooks: [...built.hooks, ...hooked] };
   const trace = {
-    ...traceOf({ factors, perType, procs, dots, met, built }),
+    ...traceOf({ factors, perType, procs, dots, met, built: traced }),
     ...partTraced(at.part, at.defence?.parts),
   };
   return { perType, total: sum(perType.values()), crit, tiers, trace };

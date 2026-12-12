@@ -74,7 +74,7 @@ export type HitTrace = {
   readonly dots: readonly DotTrace[];
   /** Status stacks modules inflicted on its procs (BIBLE §13). Absent: none. */
   readonly inflicted?: readonly Inflicted[];
-  /** The hooks that changed its attack, and the fields they changed (BIBLE §14). Absent: none. */
+  /** The hooks that changed its attack or procs, and the fields they changed (BIBLE §14). Absent: none. */
   readonly hooks?: readonly Patched[];
   /** An extra hit's: the module that made it, from the hit of the same pellet before it (BIBLE §13). */
   readonly extraOf?: Source;

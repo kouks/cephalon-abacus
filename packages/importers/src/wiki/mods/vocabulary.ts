@@ -79,6 +79,7 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   'Status Damage': { bucket: 'status.damage' },
   'Heavy Attack Efficiency': { bucket: 'heavy.efficiency', op: 'ADD' },
   'Ammo Maximum': { bucket: 'ammoMax' },
+  'Ammo Efficiency': { bucket: 'ammoEfficiency' },
   'Fire Rate': { bucket: 'fireRate' },
   'Fire Rate (x2 for Bows)': { bucket: 'fireRate' },
   'Attack Speed': { bucket: 'fireRate' },

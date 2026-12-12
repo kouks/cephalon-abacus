@@ -138,6 +138,8 @@ export const ASSUMPTIONS = {
    * falloff on all of it would show 30.
    */
   gunCOSkipsFalloff: { default: true, test: 'T-74', bible: '§5' },
+  /** Primary Debilitate's base status is either at random. If not, always the first: Blast's Heat. */
+  debilitatePicksAtRandom: { default: true, test: 'T-110', bible: '§13' },
 } as const satisfies Readonly<Record<string, Assumption>>;
 
 export type Assumptions = Readonly<Record<keyof typeof ASSUMPTIONS, boolean>>;

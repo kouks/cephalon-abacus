@@ -41,6 +41,42 @@
       ]
     },
     {
+      "id": "primary-crux",
+      "name": "Primary Crux",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
+      "source": "https://wiki.warframe.com/w/Primary_Crux",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Weak Point Hit: Gain +30% Status Chance and +6% Ammo Efficiency for 10s. Stacks up to 10x."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "all", "duration": 10 }
+          }
+        },
+        {
+          "bucket": "ammoEfficiency",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.06,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "all", "duration": 10 }
+          }
+        }
+      ]
+    },
+    {
       "id": "primary-deadhead",
       "name": "Primary Deadhead",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
@@ -69,6 +105,22 @@
         },
         { "bucket": "headshot.damage", "op": "STACKING_MULTIPLY", "value": 0.3, "fromRank": 5 }
       ]
+    },
+    {
+      "id": "primary-debilitate",
+      "name": "Primary Debilitate",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+      "source": "https://wiki.warframe.com/w/Primary_Debilitate",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects it is composed of."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [],
+      "hooks": ["arcane.primary-debilitate"]
     },
     {
       "id": "primary-dexterity",
@@ -158,6 +210,43 @@
           }
         },
         { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.3, "fromRank": 5 }
+      ]
+    },
+    {
+      "id": "shotgun-vendetta",
+      "name": "Shotgun Vendetta",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
+      "source": "https://wiki.warframe.com/w/Shotgun_Vendetta",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On shotgun kill within 5m of target:",
+        "+180% Multishot and +75% Reload Speed for 15s."
+      ],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.8,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 15 }
+          }
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.75,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 15 }
+          }
+        }
       ]
     }
   ]

@@ -1,7 +1,8 @@
 import type { BuiltAttack } from '@/build/buildAttack';
 import { rebased } from '@/build/composition/composeDamage';
 
-import { withContributions } from './taken';
+import type { Taken } from './taken';
+import { withContributions, withTaken } from './taken';
 
 /**
  * The attack with what the status types its hit meets add to it, its modded base rebuilt from them
@@ -19,4 +20,19 @@ export const withStatusTypes = (built: BuiltAttack, count: number): BuiltAttack 
     composition: rebased(built.composition, totals, built.attack),
     statusTypes: count,
   };
+};
+
+type Meets = {
+  readonly taken: readonly Taken[];
+  readonly statusTypes: number;
+  readonly stacks?: ReadonlyMap<string, number> | undefined;
+};
+
+/** The attack as its hit meets the enemy: what its statuses take, their types and their stacks. */
+export const metEnemy = (
+  built: BuiltAttack,
+  { taken, statusTypes, stacks }: Meets,
+): BuiltAttack => {
+  const met = withStatusTypes(withTaken(built, taken), statusTypes);
+  return stacks === undefined || met.procHooks === undefined ? met : { ...met, stacks };
 };

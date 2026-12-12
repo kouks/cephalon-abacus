@@ -6,7 +6,7 @@ import { wikiPage } from '../modules';
 import type { Note } from '../read';
 import { stringAt, tablesIn } from '../read';
 
-import type { ModImport, ModOverride } from './importMods';
+import type { LeftOutModule, ModImport, ModOverride } from './importMods';
 import { importArcanes, importMods } from './importMods';
 
 /** The library file each `Type` goes in: `mods/<file>.json`, `arcanes/<file>.json`. */
@@ -22,7 +22,14 @@ const FILES = {
     Warframe: 'warframe',
     Aura: 'aura',
   },
-  arcanes: { Primary: 'primary', Secondary: 'secondary', Melee: 'melee', Warframe: 'warframe' },
+  arcanes: {
+    Primary: 'primary',
+    Bow: 'primary',
+    Shotgun: 'primary',
+    Secondary: 'secondary',
+    Melee: 'melee',
+    Warframe: 'warframe',
+  },
 } as const satisfies Record<string, Record<string, string>>;
 
 export type Folder = keyof typeof FILES;
@@ -34,6 +41,8 @@ export type ModuleSources = {
   /** Each data module's raw Lua. */
   readonly modules: Readonly<Record<Folder, string>>;
   readonly overrides: Readonly<Record<Folder, readonly ModOverride[]>>;
+  /** Modules a person keeps out, each with its reason. Absent: none. */
+  readonly leftOut?: Readonly<Partial<Record<Folder, readonly LeftOutModule[]>>>;
   /** The library's sets (`sets/`): a piece of another waits for it. */
   readonly sets: ReadonlySet<string>;
   readonly gameVersion: string;
@@ -48,12 +57,19 @@ export type ModuleFile = {
 };
 
 /** Why a module is in its file, or left out. */
-export type Outcome = 'mapped' | 'overridden' | 'notes' | 'pvp' | 'noSet' | 'warframe';
+export type Outcome = 'mapped' | 'overridden' | 'reviewed' | 'notes' | 'pvp' | 'noSet' | 'warframe';
 
 type Judged = {
   readonly entry: LuaTable;
   readonly notes: readonly Note[];
   readonly overridden: ReadonlySet<string>;
+  readonly reviewed: ReadonlySet<string>;
+};
+
+/** One with notes is out, kept out by a person for a reason or not (ABA-291); one without maps. */
+const fromNotes = (module: Module, { notes, reviewed }: Judged): Outcome => {
+  if (!notes.some((note) => note.weapon === module.name)) return 'mapped';
+  return reviewed.has(module.id) ? 'reviewed' : 'notes';
 };
 
 /**
@@ -62,12 +78,11 @@ type Judged = {
  * weapon, so it goes in as a piece of a set, and a piece of a set the library lacks waits for it.
  */
 const outcomeOf = (module: Module, judged: Judged, sets: ReadonlySet<string>): Outcome => {
-  const { entry, notes, overridden } = judged;
+  const { entry, overridden } = judged;
   if (entry['Conclave'] === true) return 'pvp';
   if (module.set !== undefined && !sets.has(module.set)) return 'noSet';
   if (module.set === undefined && module.compat.slots.includes('warframe')) return 'warframe';
-  if (overridden.has(module.id)) return 'overridden';
-  return notes.some((note) => note.weapon === module.name) ? 'notes' : 'mapped';
+  return overridden.has(module.id) ? 'overridden' : fromNotes(module, judged);
 };
 
 const fileOf = (folder: Folder, entry: LuaTable): string =>
@@ -85,6 +100,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === KEYS[folder]) ?? [];
   const entries = new Map(tablesIn(table).map(([, entry]) => [stringAt(entry, 'Name'), entry]));
   const overridden = new Set(options.overrides.map((override) => override.module));
+  const reviewed = new Set((sources.leftOut?.[folder] ?? []).map(({ module }) => module));
   const failed = new Set(
     notes.filter(({ field }) => field.startsWith('schema.')).map(({ weapon }) => weapon),
   );
@@ -93,7 +109,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
     return {
       module,
       file: fileOf(folder, entry),
-      outcome: outcomeOf(module, { entry, notes, overridden }, sources.sets),
+      outcome: outcomeOf(module, { entry, notes, overridden, reviewed }, sources.sets),
     };
   });
   return { each, failed: failed.size };

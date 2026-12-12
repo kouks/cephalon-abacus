@@ -15,6 +15,7 @@ import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Source, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
 import { unknownHooks } from '@/hooks/patchAttack';
+import { procHooksOf } from '@/hooks/procHooks';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 /** A module's rank, and its caster's ability strength, which doesn't change in a fight (BIBLE §13). */
@@ -73,6 +74,15 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
   ),
 ];
 
+/** Status stacks modules inflict, and the hooks that add procs, theirs or the weapon's (BIBLE §14). */
+const procsBrought = (equipped: readonly Equipped[], weapon: Weapon, library: Library) => ({
+  inflicts: collectInflicts(equipped),
+  ...procHooksOf(
+    [...(weapon.perkHooks ?? []), ...equipped.flatMap(({ module }) => module.hooks ?? [])],
+    library,
+  ),
+});
+
 type Checked = {
   readonly weapon: Weapon;
   readonly equipped: readonly Equipped[];
@@ -123,7 +133,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
-    inflicts: collectInflicts(equipped),
+    ...procsBrought(equipped, weapon, library),
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,

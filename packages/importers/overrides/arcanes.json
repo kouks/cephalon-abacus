@@ -358,6 +358,200 @@
           }
         ]
       }
+    },
+    {
+      "module": "primary-debilitate",
+      "reason": "Its one line is a mechanic no effect says: a combined status landing on an enemy with 10 stacks of it also inflicts one of its base statuses, which the hook does (ABA-291). Which one is T-110's.",
+      "fields": {
+        "effects": [],
+        "hooks": ["arcane.primary-debilitate"]
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "module": "akimbo-slip-shot",
+      "reason": "No effect on damage: ammo efficiency while sliding or aim gliding."
+    },
+    {
+      "module": "cascadia-accuracy",
+      "reason": "Its \"On Roll\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "cascadia-empowered",
+      "reason": "Its +750 damage of the status's own type needs a hook (ABA-306)."
+    },
+    {
+      "module": "cascadia-overcharge",
+      "reason": "Its \"While Overshields Active\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "exodia-brave",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-contagion",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-epidemic",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-force",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-hunt",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-might",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-triumph",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "exodia-valor",
+      "reason": "A Zaw arcane, and the library has no Zaws."
+    },
+    {
+      "module": "fractalized-reset",
+      "reason": "Its \"On Ability Cast\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "longbow-sharpshot",
+      "reason": "Its \"on your next shot\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "melee-afflictions",
+      "reason": "Its 6 more stacks on enemies knocked down or flung needs a hook (ABA-306)."
+    },
+    {
+      "module": "melee-animosity",
+      "reason": "Its critical chance on the next heavy attack needs a hook (ABA-306)."
+    },
+    {
+      "module": "melee-assimilation",
+      "reason": "Its \"On Shield Break\", the wearer's, on heavy attacks alone, needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "melee-careen",
+      "reason": "Its damage against Frozen enemies and its \"On Roll\" need a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "melee-doughty",
+      "reason": "Its critical damage from Puncture status chance needs a hook (ABA-306)."
+    },
+    {
+      "module": "melee-exposure",
+      "reason": "Its \"On Ability Cast\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "melee-fortification",
+      "reason": "No effect on damage: armor for the wearer."
+    },
+    {
+      "module": "melee-influence",
+      "reason": "Its spread of elemental statuses needs a hook (ABA-306)."
+    },
+    {
+      "module": "melee-retaliation",
+      "reason": "Its damage from the wearer's shields needs a hook (ABA-306)."
+    },
+    {
+      "module": "melee-vortex",
+      "reason": "No effect on damage: it pulls enemies in."
+    },
+    {
+      "module": "pax-bolt",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "pax-charge",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "pax-seeker",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "pax-soar",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "primary-bulwark",
+      "reason": "Its damage from the wearer's armor needs a hook (ABA-306)."
+    },
+    {
+      "module": "primary-compression",
+      "reason": "Its damage for explosion radius lost needs a hook (ABA-306)."
+    },
+    {
+      "module": "primary-exhilarate",
+      "reason": "No effect on damage: energy regeneration."
+    },
+    {
+      "module": "primary-obstruct",
+      "reason": "No effect on damage: it jams enemy weapons."
+    },
+    {
+      "module": "primary-overcharge",
+      "reason": "Its \"While at or above 90% Energy\", and multishot from max Energy, need a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "primary-plated-round",
+      "reason": "Its damage from rounds loaded needs a hook (ABA-306)."
+    },
+    {
+      "module": "residual-boils",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "residual-malodor",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "residual-shock",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "residual-viremia",
+      "reason": "A Kitgun arcane, and the library has no Kitguns."
+    },
+    {
+      "module": "secondary-encumber",
+      "reason": "Its chance of a second random status needs a hook (ABA-306)."
+    },
+    {
+      "module": "secondary-enervate",
+      "reason": "Its critical chance that resets after 6 big crits needs a hook (ABA-306)."
+    },
+    {
+      "module": "secondary-fortifier",
+      "reason": "Its x8 damage to Overguard needs a hook (ABA-306)."
+    },
+    {
+      "module": "secondary-irradiate",
+      "reason": "Its 180% of the hit to enemies near one with 10 Radiation stacks needs a hook (ABA-306)."
+    },
+    {
+      "module": "secondary-kinship",
+      "reason": "Its \"While Buffing Ally Warframes\" needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "secondary-outburst",
+      "reason": "Its spending of the melee combo needs a hook (ABA-306)."
+    },
+    {
+      "module": "secondary-shiver",
+      "reason": "Its damage per Cold stack on the enemy needs a trigger the engine lacks (ABA-305)."
+    },
+    {
+      "module": "secondary-surge",
+      "reason": "Its next-shot multiplier from Energy needs a hook (ABA-306)."
     }
   ]
 }

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
-import { tablesIn } from '../read';
+import { slugOf, tablesIn } from '../read';
 
 import { importArcanes, importMods, modOverridesFileSchema } from './importMods';
 import type { ModuleSources } from './moduleFiles';
@@ -36,9 +36,10 @@ const SETS = [
 ] as const;
 
 describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, least }) => {
-  const overrides = modOverridesFileSchema.parse(
+  const file = modOverridesFileSchema.parse(
     JSON.parse(read(`packages/importers/overrides/${folder}.json`)),
-  ).overrides;
+  );
+  const { overrides } = file;
   const source = read(`packages/importers/wiki/${folder}.lua`);
   const imported = importer({ source, gameVersion: '44.1.4.1', overrides });
 
@@ -59,6 +60,11 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
     const kept = tablesIn(entries).filter(([, entry]) => entry['_IgnoreEntry'] !== true);
     expect(imported.modules.length + failed.size).toBe(kept.length);
     expect(imported.modules.length).toBeGreaterThan(least);
+  });
+
+  it('keeps a module out for its reason only while it has notes the wiki gives it (ABA-291)', () => {
+    const noted = new Set(imported.notes.map(({ weapon }) => slugOf(weapon)));
+    expect(file.leftOut.filter(({ module }) => !noted.has(module))).toEqual([]);
   });
 
   it('has no override for an entry the wiki doesn’t have', () => {
