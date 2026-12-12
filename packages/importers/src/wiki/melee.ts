@@ -46,7 +46,7 @@ const secondHitOf = (normal: Fields, damage: Fields) => ({
 /** Its class's forced procs on its (first) heavy hit, or a note where the class has no rule. */
 const heavyProcsOf = (weaponClass: string, notes: Notes) => {
   const statuses = HEAVY_PROCS[weaponClass];
-  if (statuses === undefined) notes.add('HeavyAttack.ForcedProcs', weaponClass);
+  if (statuses === undefined) notes.add('Heavy Attack.ForcedProcs', weaponClass);
   const forced = (statuses ?? []).map((status) => ({ status, count: 1 }));
   return forced.length === 0 ? {} : { forcedProcs: forced };
 };

@@ -95,6 +95,46 @@
         "AttackParentIndex": 3
       },
       "reason": "The wiki's data makes the held beam set off this explosion, where its Onos page says the fully charged shot \"explodes in a 3 meter radius\": it is the charged shot's (ABA-278)."
+    },
+    {
+      "entry": "Quanta",
+      "attack": "Cube (shot by player)",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+    },
+    {
+      "entry": "Quanta Vandal",
+      "attack": "Cube (shot by player)",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+    },
+    {
+      "entry": "Tenet Quanta",
+      "attack": "Cube (shot by player)",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+    },
+    {
+      "entry": "Phantasma",
+      "attack": "Cluster Bombs Impact",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives the cluster bombs no AttackParentIndex. They are homing projectiles shot when the alt fire's plasma bomb explodes (Pavel, ABA-289), so they belong to the alt fire and cost no ammo of their own."
+    },
+    {
+      "entry": "Phantasma Prime",
+      "attack": "Cluster Bombs Impact",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives the cluster bombs no AttackParentIndex. They are homing projectiles shot when the alt fire's plasma bomb explodes (Pavel, ABA-289), so they belong to the alt fire and cost no ammo of their own."
     }
   ]
 }

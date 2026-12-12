@@ -81,7 +81,10 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
 
   it('notes an attack it has no rule for, and a class whose heavy procs it doesn’t know', () => {
     const { notes } = meleeFrom(weaponOf('Tonfa'));
-    expect(notes).toEqual(['Attacks: "Spectral Dagger"', 'HeavyAttack.ForcedProcs: "tonfa"']);
+    expect(notes).toEqual([
+      'leftOut.Spectral Dagger.Attacks: "no rule"',
+      'Heavy Attack.ForcedProcs: "tonfa"',
+    ]);
   });
 
   it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
