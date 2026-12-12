@@ -9,7 +9,8 @@ import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
 import { field, listAt, numberAt, slugOf, stringAt } from './read';
-import { HEAVY_PROCS, TWO_HIT_HEAVIES } from './vocabulary';
+import type { HeavyHit } from './vocabulary';
+import { HEAVY_HITS, HEAVY_PROCS } from './vocabulary';
 
 type Fields = Readonly<Record<string, unknown>>;
 
@@ -34,42 +35,52 @@ const scaledTo = (normal: Fields, total: number): Fields => {
   );
 };
 
-/** A dagger's second hit, which spends the counter with the first (ABA-90). */
-const secondHitOf = (normal: Fields, damage: Fields) => ({
-  ...normal,
-  id: 'heavy-second-hit',
-  name: 'Heavy Attack Second Hit',
-  damage,
-  flags: ['canHeadshot', 'canCrit', 'heavy'],
-});
+const procsOf = (statuses: readonly string[]) =>
+  statuses.length === 0 ? {} : { forcedProcs: statuses.map((status) => ({ status, count: 1 })) };
 
-/** Its class's forced procs on its (first) heavy hit, or a note where the class has no rule. */
+/** Its class's forced procs on its one heavy hit, or a note where the class has no rule. */
 const heavyProcsOf = (weaponClass: string, notes: Notes) => {
   const statuses = HEAVY_PROCS[weaponClass];
   if (statuses === undefined) notes.add('Heavy Attack.ForcedProcs', weaponClass);
-  const forced = (statuses ?? []).map((status) => ({ status, count: 1 }));
-  return forced.length === 0 ? {} : { forcedProcs: forced };
+  return statuses ?? [];
 };
 
-/** Its heavy attack: wound up as a charge, × the combo, with its class's forced procs (ABA-87). */
+const LATER_HITS = ['Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];
+
+/** A heavy hit after the first, which sets it off and spends the counter for it (ABA-90). */
+const laterHitOf =
+  (normal: Fields) =>
+  ([share, procs = []]: HeavyHit, index: number) => {
+    const ordinal = LATER_HITS[index] ?? String(index + 2);
+    return {
+      ...normal,
+      id: `heavy-${ordinal.toLowerCase()}-hit`,
+      name: `Heavy Attack ${ordinal} Hit`,
+      damage: scaledTo(normal, share * totalOf(normal)),
+      ...procsOf(procs),
+      flags: ['canHeadshot', 'canCrit', 'heavy'],
+    };
+  };
+
+/** Its heavy attack: wound up as a charge, × the combo, its class's hits and procs (ABA-87, ABA-290). */
 const heavyOf = (gun: LuaTable, normal: Fields, { notes, weaponClass = '' }: Classed) => {
   const total = numberAt(gun, 'HeavyAttack');
   if (!total) return [];
-  const each = TWO_HIT_HEAVIES[weaponClass];
-  const damage = scaledTo(normal, each === undefined ? total : each * totalOf(normal));
+  const [first, ...rest] = HEAVY_HITS[weaponClass] ?? [];
+  const later = rest.map(laterHitOf(normal));
   const heavy = {
     ...normal,
     id: 'heavy',
     name: 'Heavy Attack',
-    damage,
+    damage: scaledTo(normal, first === undefined ? total : first[0] * totalOf(normal)),
     trigger: 'charge',
     chargeTime: numberAt(gun, 'WindUp'),
     afterCharge: 'fireDelay',
-    ...heavyProcsOf(weaponClass, notes),
-    ...(each === undefined ? {} : { linkedAttacks: ['heavy-second-hit'] }),
+    ...procsOf(first === undefined ? heavyProcsOf(weaponClass, notes) : (first[1] ?? [])),
+    ...(later.length === 0 ? {} : { linkedAttacks: later.map(({ id }) => id) }),
     flags: ['canHeadshot', 'canCrit', 'heavy'],
   };
-  return each === undefined ? [heavy] : [heavy, secondHitOf(normal, damage)];
+  return [heavy, ...later];
 };
 
 /** Its slide attack: 2 combo points (ABA-88). */

@@ -79,6 +79,7 @@ const SETS = [
       'Argo & Vel: Thrown Glaive: no attack matches',
       'Arum Spinosa: Heavy Attack 1 Daggers: no attack matches',
       'Arum Spinosa: Heavy Attack 2 Daggers: no attack matches',
+      'Corufell: Heavy Attack Projectile: no attack matches',
       'Destreza: Spectral Rapiers: no attack matches',
       'Destreza Prime: Spectral Rapiers: no attack matches',
       'Edun: Heavy Attack Projectile: no attack matches',
