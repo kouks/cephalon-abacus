@@ -25,7 +25,14 @@ export const name = style({
 /** The name leads back to the landing page, the builds kept. */
 export const home = style([
   focusRing,
-  { color: 'inherit', textDecoration: 'none', borderRadius: theme.radius.sm },
+  {
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.space[2],
+    color: 'inherit',
+    textDecoration: 'none',
+    borderRadius: theme.radius.sm,
+  },
 ]);
 
 /** The tabs take the room between the name and the actions, and wrap under them on a phone. */
