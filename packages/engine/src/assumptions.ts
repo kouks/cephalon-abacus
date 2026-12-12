@@ -1,10 +1,11 @@
+import { ON_ARCANES } from './assumptions/onArcanes';
 import { ON_HITS } from './assumptions/onHits';
 import { ON_TICKS } from './assumptions/onTicks';
 
 export type { Assumption } from './assumptions/assumption';
 
 /** Every rule the wiki doesn't settle that the engine reads, each added by the ticket that needs it. */
-export const ASSUMPTIONS = { ...ON_HITS, ...ON_TICKS };
+export const ASSUMPTIONS = { ...ON_HITS, ...ON_TICKS, ...ON_ARCANES };
 
 export type AssumptionName = keyof typeof ASSUMPTIONS;
 

@@ -76,6 +76,7 @@ const fightOf = (scenario: Scenario, library: Library, assumptions: Partial<Assu
   const statusTypes = statusTypesOf(onEnemy.stacks, enemy, library);
   const fight = {
     ...{ target, defence, aim, distance, taken: onEnemy.taken, statusTypes, dots },
+    stacks: new Map(onEnemy.stacks),
     ...(breaking === undefined ? {} : { breaking }),
   };
   return { fight, stats, warnings: [...onEnemy.warnings, ...warnings] };

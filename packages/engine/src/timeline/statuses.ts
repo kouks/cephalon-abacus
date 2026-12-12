@@ -65,6 +65,10 @@ export const statusTypesAt = (statuses: Statuses, at: number): number =>
 export const stacksAt = (statuses: Statuses, status: string, at: number): number =>
   sum(liveAt(statuses.get(status) ?? [], at).map(({ amount }) => amount));
 
+/** Each status's live stacks at a time: shares in expected value. */
+export const stacksOn = (statuses: Statuses, at: number): ReadonlyMap<string, number> =>
+  new Map([...statuses.keys()].map((status) => [status, stacksAt(statuses, status, at)]));
+
 const mostOf = ({ stacking, cap = Number.POSITIVE_INFINITY }: StatusRule) =>
   Math.min(stacking.kind === 'capped' ? stacking.most : Number.POSITIVE_INFINITY, cap);
 

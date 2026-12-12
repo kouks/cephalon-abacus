@@ -29,7 +29,8 @@ export type Qualifiers = {
 };
 
 const CHANCE = /^([\d.]+)% chance for (.+)$/;
-const TIMED = /^(.*?)( when Aiming)?(?: for ([\d.]+)s)?$/;
+/** "Gain +30% Status Chance for 10s": a stat, the "Gain" before it read as nothing (ABA-291). */
+const TIMED = /^(?:Gain )?(.*?)( when Aiming)?(?: for ([\d.]+)s)?$/;
 
 const numberOf = (text: string | undefined, scale = 1) =>
   text === undefined ? undefined : Number(text) / scale;

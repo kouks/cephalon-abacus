@@ -3,6 +3,8 @@
 /** `On <event>:` headers: the trigger of the lines under them. A status's is `On <type> Status Effect:`. */
 export const TRIGGERS: Readonly<Record<string, string>> = {
   Kill: 'onKill',
+  /** Shotgun Vendetta's: the build says when it kills, so the 5 m is the player's to keep (ABA-291). */
+  'shotgun kill within 5m of target': 'onKill',
   Headshot: 'onHeadshot',
   'Weak Point Hit': 'onWeakPointHit',
   'Weak Point Kill': 'onWeakPointKill',

@@ -3,6 +3,7 @@ import type { Condition, Trigger } from '@abacus/data/schema/condition';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
+import type { ProcHooks } from '@/hooks/procHooks';
 
 import type { EnemyLeftOut, LeftOut } from './leftOut';
 
@@ -124,6 +125,8 @@ export type Collected = {
   readonly spawns: readonly CollectedSpawn[];
   /** Status stacks modules inflict on a weapon's procs (BIBLE §13). */
   readonly inflicts: readonly Inflict[];
+  /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */
+  readonly procHooks?: ProcHooks;
   readonly conditionals: readonly Conditional[];
   readonly warnings: readonly Warning[];
 };

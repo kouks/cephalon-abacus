@@ -4,6 +4,7 @@ import type { StanceHit } from '@abacus/data/schema/stance';
 
 import type { Assumptions } from '@/assumptions';
 import type { Patched } from '@/hooks/patchAttack';
+import type { ProcHooks } from '@/hooks/procHooks';
 import { patchAttack } from '@/hooks/patchAttack';
 
 import type { Composition } from './composition/composeDamage';
@@ -13,6 +14,7 @@ import { composeDamage } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
 import { dotRulesOf } from './dotRules';
+import { procsOf } from './inflicts';
 import type { Loadout } from './loadout';
 import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
@@ -45,6 +47,10 @@ export type BuiltAttack = {
   readonly inflicts: readonly Inflict[];
   /** The hooks that changed its attack, and what they changed (BIBLE §14). */
   readonly hooks: readonly Patched[];
+  /** The hooks that add procs to its hits, and what they read (BIBLE §14). Absent: none. */
+  readonly procHooks?: ProcHooks;
+  /** The stacks of each status on the enemy its hit meets, which those hooks read. */
+  readonly stacks?: ReadonlyMap<string, number>;
   /** The combo multiplier its hits are at (BIBLE §12). Absent: not a melee weapon. */
   readonly combo?: number;
   /** The shot combo's multiplier its hits are at (BIBLE §4). Absent: no shot combo. */
@@ -111,7 +117,7 @@ export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}):
       assumptions,
     }),
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
-    inflicts: loadout.collected.inflicts,
+    ...procsOf(loadout.collected),
     hooks: patched,
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...sniperOf(sniper, stats.multishot.value),

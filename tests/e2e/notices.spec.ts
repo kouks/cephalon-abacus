@@ -25,7 +25,7 @@ test('a status added in the target dialog closes its list, and what Tau assumes 
   const notices = page.getByRole('dialog', { name: 'Left out of the numbers' });
   await expect(notices.getByText('Open until T-9').first()).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
-  await notices.getByRole('button', { name: 'All 25 assumptions' }).click();
+  await notices.getByRole('button', { name: /^All \d+ assumptions$/ }).click();
   await expect(notices.getByRole('link', { name: 'T-81' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
 });

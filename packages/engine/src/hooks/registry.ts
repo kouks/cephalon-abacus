@@ -1,5 +1,9 @@
 import type { Attack } from '@abacus/data/schema/attack';
+import type { Proc } from '@abacus/data/schema/status';
 
+import type { Assumptions } from '@/assumptions';
+
+import { debilitate } from './debilitate';
 import { kohmSpool } from './kohmSpool';
 
 /** What a hook reads of where an attack is fired. */
@@ -8,13 +12,30 @@ export type AttackContext = {
   readonly shot?: number;
 };
 
+/** What a hook reads of the enemy a hit's procs land on. */
+export type ProcContext = {
+  /** The stacks of each status on the enemy as the hit finds it: shares in expected value. */
+  readonly stacks: ReadonlyMap<string, number>;
+  /** Each combined status's base statuses: Corrosive's corrosion is tesla-chain and poison. */
+  readonly basesOf: ReadonlyMap<string, readonly string[]>;
+  readonly assumptions: Assumptions;
+};
+
+/** Procs a hook adds: one of `among`, `count` times (a share in expected value), as the roller picks. */
+export type AddedProcs = { readonly among: readonly string[]; readonly count: number };
+
 /**
  * A mechanic effects can't express (BIBLE §14). It reads a context and returns changes, never
- * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's.
+ * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's, and
+ * `addProcs` the procs a hit adds to those it rolled.
  */
-export type Hook = { readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack };
+export type Hook = {
+  readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack;
+  readonly addProcs?: (context: ProcContext, procs: readonly Proc[]) => readonly AddedProcs[];
+};
 
 /** Every hook, by the id weapons and modules name it by. */
 export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['weapon.kohm.spool', { patchAttack: kohmSpool }],
+  ['arcane.primary-debilitate', { addProcs: debilitate }],
 ]);

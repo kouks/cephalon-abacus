@@ -1,0 +1,27 @@
+import type { Library } from '@abacus/data/load/library';
+
+import { HOOKS } from './registry';
+
+/** The hooks a build names that add procs to its hits, and what they read (BIBLE §14). */
+export type ProcHooks = {
+  readonly ids: readonly string[];
+  readonly basesOf: ReadonlyMap<string, readonly string[]>;
+};
+
+/** Each combined status's base statuses, from the damage types its type combines (BIBLE §6). */
+const basesOf = ({ damageTypes }: Library): ReadonlyMap<string, readonly string[]> =>
+  new Map(
+    [...damageTypes.values()].flatMap(({ proc, combinesFrom = [] }) => {
+      const bases = combinesFrom.flatMap((type) => damageTypes.get(type)?.proc ?? []);
+      return proc === undefined || bases.length === 0 ? [] : [[proc, bases] as const];
+    }),
+  );
+
+/** The hooks named that add procs, if any (Primary Debilitate's), with the bases they read. */
+export const procHooksOf = (
+  ids: readonly string[],
+  library: Library,
+): { readonly procHooks?: ProcHooks } => {
+  const adding = ids.filter((id) => HOOKS.get(id)?.addProcs !== undefined);
+  return adding.length === 0 ? {} : { procHooks: { ids: adding, basesOf: basesOf(library) } };
+};

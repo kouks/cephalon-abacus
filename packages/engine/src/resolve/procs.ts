@@ -42,7 +42,7 @@ const statusesOf = (
     ]),
   );
 
-const merged = (...counts: readonly ReadonlyMap<string, number>[]): readonly Proc[] => {
+export const merged = (...counts: readonly ReadonlyMap<string, number>[]): readonly Proc[] => {
   const byStatus = new Map<string, number>();
   for (const [status, count] of counts.flatMap((entry) => [...entry])) {
     byStatus.set(status, (byStatus.get(status) ?? 0) + count);
