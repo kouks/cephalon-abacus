@@ -126,21 +126,32 @@
           "op": "MULTIPLY",
           "value": -0.8,
           "condition": { "trigger": "whileAiming", "target": "self" },
-          "filter": { "exceptTags": ["continuous"] }
+          "filter": { "exceptTags": ["continuous", "held"] },
+          "perRank": [1, 1, 1, 1, 1, 1]
         },
         {
           "bucket": "damage.final.compression",
           "op": "MULTIPLY",
-          "value": { "value": 4, "times": ["aoeRadius"] },
+          "value": { "value": 0.8, "times": ["baseAoeRadius"] },
           "condition": { "trigger": "whileAiming", "target": "self" },
-          "filter": { "exceptTags": ["continuous"] }
+          "filter": { "exceptTags": ["continuous", "held", "COMPRESSION_ADDS"] },
+          "perRank": [0.5, 0.6, 0.7, 0.8, 0.9, 1]
+        },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.8, "times": ["baseAoeRadius"] },
+          "condition": { "trigger": "whileAiming", "target": "self" },
+          "filter": { "attackTags": ["COMPRESSION_ADDS"], "exceptTags": ["continuous", "held"] },
+          "perRank": [0.5, 0.6, 0.7, 0.8, 0.9, 1]
         },
         {
           "bucket": "ammoEfficiency",
           "op": "ADD",
-          "value": { "value": 0.22, "times": ["aoeRadius"] },
+          "value": { "value": 0.044, "times": ["baseAoeRadius"] },
           "condition": { "trigger": "whileAiming", "target": "self" },
-          "filter": { "exceptTags": ["continuous"] }
+          "filter": { "exceptTags": ["continuous", "held"] },
+          "perRank": [0.545455, 0.636364, 0.727273, 0.818182, 0.909091, 1]
         }
       ]
     },

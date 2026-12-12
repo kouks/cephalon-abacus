@@ -18,19 +18,20 @@ import { unknownHooks } from '@/hooks/patchAttack';
 import { procHooksOf } from '@/hooks/procHooks';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
-/** A module's rank, and its caster's ability strength, which doesn't change in a fight (BIBLE §13). */
-type Scale = { readonly share: number; readonly strength: number };
+/** A module's share at its rank, or an effect's own (`perRank`), and its caster's strength (§13). */
+type Scale = { readonly share: number; readonly strength: number; readonly rank?: number };
 
 const NONE: Scale = { share: 1, strength: 1 };
 
-const collect = ({ id, name }: Source, effects: readonly Effect[], { share, strength }: Scale) =>
-  effects.map(({ value, ...effect }): CollectedEffect => {
+const collect = ({ id, name }: Source, effects: readonly Effect[], scale: Scale) =>
+  effects.map(({ value, perRank, ...effect }): CollectedEffect => {
+    const { share, strength, rank = 0 } = scale;
     const { value: amount, times = [], ...shape } = typeof value === 'object' ? value : { value };
     const strong = times.includes('abilityStrength') ? strength : 1;
     return {
       ...effect,
       source: { id, name },
-      value: amount * share * strong,
+      value: amount * (perRank?.[rank] ?? share) * strong,
       times: times.filter((each) => each !== 'abilityStrength'),
       ...(Object.keys(shape).length === 0 ? {} : { shape }),
     };

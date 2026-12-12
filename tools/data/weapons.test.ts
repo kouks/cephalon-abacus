@@ -213,7 +213,7 @@ describe('the seed weapons', () => {
   it('carry what applies to the whole weapon', () => {
     expect(weapons.map(describeWhole)).toMatchInlineSnapshot(`
       [
-        "braton | primary | rifle | ASSAULT_AMMO | ",
+        "braton | primary | rifle | ASSAULT_AMMO,COMPRESSION_ADDS | ",
         "soma-prime | primary | rifle | ASSAULT_AMMO | ",
         "tigris-prime | primary | shotgun | SINGLESHOT | ",
         "hek | primary | shotgun |  | ",
@@ -223,7 +223,7 @@ describe('the seed weapons', () => {
         "vectis | primary | sniper | SNIPER_AMMO,SINGLESHOT | 3x [{bucket:headshot.damage,op:STACKING_MULTIPLY,value:0.3,filter:{bodyPart:head}}],4.5x [{bucket:headshot.damage,op:STACKING_MULTIPLY,value:0.5,filter:{bodyPart:head}}]",
         "vectis-prime | primary | sniper | SNIPER_AMMO,SINGLESHOT | 3.5x [{bucket:headshot.damage,op:STACKING_MULTIPLY,value:0.4,filter:{bodyPart:head}}],6x [{bucket:headshot.damage,op:STACKING_MULTIPLY,value:0.6,filter:{bodyPart:head}}]",
         "paris | primary | bow | PROJECTILE | ",
-        "burston | primary | rifle | ASSAULT_AMMO | ",
+        "burston | primary | rifle | ASSAULT_AMMO,COMPRESSION_ADDS | ",
         "amprex | primary | rifle | BEAM,ASSAULT_AMMO,AOE | ",
         "penta | primary | launcher | PROJECTILE,AOE,SINGLESHOT | ",
         "nagantaka-prime | primary | crossbow | PROJECTILE,ZHUGE,CROSSBOW | ",

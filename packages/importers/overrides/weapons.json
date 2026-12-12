@@ -1063,6 +1063,48 @@
           "holsterReload": 0.0869565
         }
       }
+    },
+    {
+      "weapon": "braton",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "braton-prime",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "braton-vandal",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "mk1-braton",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "burston",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "burston-prime",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
     }
   ]
 }
