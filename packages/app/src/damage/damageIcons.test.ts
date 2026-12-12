@@ -26,6 +26,23 @@ describe('damagePartsOf', () => {
   it('leaves whole words alone that only start with a name, and a Blast Radius', () => {
     expect(damagePartsOf('Heated Charge')).toEqual([{ text: 'Heated Charge' }]);
     expect(damagePartsOf('+24% Blast Radius')).toEqual([{ text: '+24% Blast Radius' }]);
+    expect(damagePartsOf('Blast falloff')).toEqual([{ text: 'Blast falloff' }]);
+  });
+
+  it.each(['Magnetic Strafe +60%', 'Molten Impact', 'Corrosive Projection', 'Void Angel'])(
+    'leaves %s alone: a name, not a damage type',
+    (line) => {
+      expect(damagePartsOf(line)).toEqual([{ text: line }]);
+    },
+  );
+
+  it('still marks a type after a separator or a lower-case word', () => {
+    expect(damagePartsOf('Soma Prime · Viral crit, weak to Impact')).toEqual([
+      { text: 'Soma Prime · ' },
+      { text: 'Viral', type: 'viral' },
+      { text: ' crit, weak to ' },
+      { text: 'Impact', type: 'impact' },
+    ]);
   });
 });
 

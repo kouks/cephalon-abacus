@@ -16,7 +16,7 @@ export type SwitchProps = Omit<FieldProps, 'errorMessage'> & {
   readonly states?: { readonly on: string; readonly off: string };
 };
 
-/** A setting that takes effect at once: Aiming, Incarnon form. */
+/** A setting that takes effect at once: Aiming, Swap to Incarnon form. */
 export const Switch = (props: SwitchProps) => {
   const { label, isSelected, defaultSelected, onChange, isLabelHidden, states } = props;
   return (

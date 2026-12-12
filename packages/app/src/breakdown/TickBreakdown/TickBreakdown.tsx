@@ -2,6 +2,7 @@ import type { TickTrace } from '@abacus/engine';
 
 import type { NameOf } from '@/format/warnings';
 import { GraphTable } from '@/graphs/GraphTable/GraphTable';
+import { DamageText } from '@/damage/DamageText/DamageText';
 
 import { FactorList } from '../FactorList/FactorList';
 import * as styles from './TickBreakdown.css';
@@ -21,7 +22,7 @@ export const TickBreakdown = (props: TickBreakdownProps) => {
     <section className={styles.breakdown} aria-labelledby={headingId}>
       <header className={styles.header}>
         <h3 id={headingId} className={styles.title}>
-          {props.title}
+          <DamageText>{props.title}</DamageText>
         </h3>
         <p className={styles.total}>{total}</p>
         <p className={styles.state}>{state}</p>

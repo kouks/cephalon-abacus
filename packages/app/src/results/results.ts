@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
+import { assumedRows } from '@/engine/assumptions';
 import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import { isLeftOut } from '@/format/warnings';
@@ -38,26 +39,46 @@ const ttkOf = (fight: SimulationResult | undefined): Metric => {
 };
 
 /** The build's headline: burst, sustained, DoT, per shot, and the fight's time to kill. */
-export const metricsOf = (result: Result, fight?: SimulationResult): readonly Metric[] => [
+export const metricsOf = (
+  result: Result,
+  fight?: SimulationResult,
+  isFightOutOfDate = false,
+): readonly Metric[] => [
   { label: 'Burst DPS', value: result.burstDps, unit: 'damage' },
   { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
   { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
   { label: 'Per shot', value: result.perShot, unit: 'damage' },
-  ttkOf(fight),
+  // A Monte Carlo fight of an older build shows nothing of it until Run fights this one (ABA-321).
+  isFightOutOfDate
+    ? { label: 'Time to kill', unit: 'seconds', note: 'Waits for Run' }
+    : ttkOf(fight),
 ];
 
-/** How many warnings a result has, apart from what it leaves out. */
-export const noticeCounts = ({ warnings }: Result) => {
-  const leftOut = warnings.filter(isLeftOut).length;
-  return { warnings: warnings.length - leftOut, leftOut };
+/** What the build and its fight rest on that no test has settled (ABA-287). */
+export const assumedIn = (result: Result, fight?: SimulationResult) =>
+  assumedRows([...result.assumed, ...(fight?.assumed ?? [])]);
+
+/** How many warnings a result has, apart from what it leaves out, and open assumptions it read. */
+export const noticeCounts = (result: Result, fight?: SimulationResult) => {
+  const leftOut = result.warnings.filter(isLeftOut).length;
+  const assumed = assumedIn(result, fight).filter((row) => row.isOpen).length;
+  return { warnings: result.warnings.length - leftOut, leftOut, assumed };
 };
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
 
+/** Its name, after the faction it counts as where that isn't its own: "Grineer Clem" (ABA-318). */
+const enemyName = ({ id, faction }: Scenario['enemy'], library: Library) => {
+  const data = library.enemies.get(id);
+  const name = data?.name ?? wordsOf(id);
+  if (faction === undefined || faction === data?.faction) return name;
+  return `${library.factions.get(faction)?.name ?? wordsOf(faction)} ${name}`;
+};
+
 /** The target in words: "Lancer · level 165 · Steel Path". */
 export const targetWords = ({ enemy }: Scenario, library: Library) =>
   [
-    library.enemies.get(enemy.id)?.name ?? wordsOf(enemy.id),
+    enemyName(enemy, library),
     `level ${formatStat(enemy.level)}`,
     ...(enemy.steelPath ? ['Steel Path'] : []),
   ].join(' · ');
@@ -69,17 +90,6 @@ export const enemyStateWords = (
 ): readonly string[] => [
   ...Object.entries(statuses).map(([id, stacks]) => `${statusName(id)} ${formatStat(stacks)}`),
   ...broken.map((layer) => `${capitalised(layer)} broken`),
-];
-
-/** How the build fights its target, in words: "Head 60%", "20 m", then what is on the enemy. */
-export const effortWords = (
-  { aim, distance, enemy }: Scenario,
-  statusName: (id: string) => string,
-): readonly string[] => [
-  ...(aim.head > 0 ? [`${capitalised(aim.weakPoint ?? 'head')} ${formatShare(aim.head)}`] : []),
-  `${formatStat(distance)} m`,
-  ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
-  ...enemyStateWords(enemy, statusName),
 ];
 
 const STAT_NAMES = [

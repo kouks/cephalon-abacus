@@ -93,14 +93,22 @@ describe('findIdLiterals', () => {
 });
 
 describe('checkAssumptions', () => {
-  it('accepts a flag that cites a test and a section', () => {
-    const flags = { coldIsAbsolute: { default: true, test: 'T-5', bible: '§7' } } as const;
-    expect(checkAssumptions(flags)).toEqual([]);
+  const flag = {
+    words: 'Cold’s +0.1x is added to the crit multiplier.',
+    default: true,
+    settled: true,
+    test: 'T-5',
+    bible: '§7',
+  } as const;
+
+  it('accepts a flag that says what it assumes and cites a test and a section', () => {
+    expect(checkAssumptions({ coldIsAbsolute: flag })).toEqual([]);
   });
 
-  it('refuses a malformed test and section', () => {
-    const flags = { coldIsAbsolute: { default: true, test: 'T-0.5', bible: '§-7' } } as const;
-    expect(checkAssumptions(flags)).toEqual([
+  it('refuses malformed words, test and section', () => {
+    const coldIsAbsolute = { ...flag, words: 'cold adds', test: 'T-0.5', bible: '§-7' } as const;
+    expect(checkAssumptions({ coldIsAbsolute })).toEqual([
+      'coldIsAbsolute says "cold adds", which is not a sentence.',
       'coldIsAbsolute cites "T-0.5", which is not a test like T-5.',
       'coldIsAbsolute cites "§-7", which is not a section like §7.',
     ]);

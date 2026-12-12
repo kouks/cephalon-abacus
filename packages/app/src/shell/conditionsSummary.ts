@@ -23,6 +23,18 @@ const strengthWords = ({ abilityStrength = 1 }: Scenario['build']) =>
 const lengthWords = ({ duration }: Scenario) =>
   duration === DEFAULT_BUILDS.shared.duration ? [] : [`${formatStat(duration)} s`];
 
+const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
+
+/** "Head 25% · 20 m · Misses by 2 m": the aim, distance and miss, where they aren't the defaults. */
+const aimWords = ({ aim, distance }: Scenario) => [
+  ...(aim.head > 0 ? [`${capitalised(aim.weakPoint ?? 'head')} ${formatShare(aim.head)}`] : []),
+  ...(distance === DEFAULT_BUILDS.shared.distance ? [] : [`${formatStat(distance)} m`]),
+  ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
+];
+
+const killWords = ({ killRate }: Scenario) =>
+  killRate === undefined ? [] : [`${formatStat(killRate)} kills/s`];
+
 /** Those that start with no stacks, but those aiming sets, which aren't set here. */
 const offWords = (switches: readonly Switched[], { conditionals }: Scenario['build']) => {
   const off = switches.filter(
@@ -45,7 +57,8 @@ const buffWords = ({ buffs = [] }: Build, library: Library) => {
 
 /**
  * What a folded conditions section says: only what isn't at its default, so it fits a line.
- * "Strength 245% · 60 s · 2 conditionals off · Roar, Eclipse +1 · Incarnon form", or "Defaults".
+ * "Strength 245% · 60 s · Head 25% · 2 conditionals off · Roar, Eclipse +1 · Incarnon form", or
+ * "Defaults".
  */
 export const conditionsSummaryOf = ({
   build,
@@ -56,9 +69,11 @@ export const conditionsSummaryOf = ({
   const words = [
     ...strengthWords(scenario.build),
     ...lengthWords(scenario),
+    ...aimWords(scenario),
+    ...killWords(scenario),
     ...offWords(switches, scenario.build),
     ...buffWords(build, library),
-    ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
+    ...(scenario.build.incarnonForm === true ? ['Swaps to Incarnon form'] : []),
   ];
   return words.length === 0 ? 'Defaults' : words.join(' · ');
 };

@@ -4,6 +4,7 @@ import { must } from '@abacus/data/assert';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { killRateOf } from '@/conditions/killRate';
 import { defined } from '@/ui/props';
 
 import { withBuffs } from '../builds';
@@ -92,6 +93,7 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
       onChange: (conditionals: Conditionals) => {
         write({ conditionals });
       },
+      ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
     },
     ...buffsOf(props),
     // Where the shots go is the target's, which every build shares, as the combat settings are.
