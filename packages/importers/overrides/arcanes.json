@@ -187,6 +187,24 @@
       }
     },
     {
+      "module": "melee-careen",
+      "reason": "x2.5 against Frozen enemies, which its page defines as 10 Cold stacks from any source: 1.5 times the Cold stacks past 9, at most 1.5, as a multiplier of its own. Its roll's freeze is the player's: a scenario puts the Cold stacks on the enemy (ABA-310).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.final.careen",
+            "op": "MULTIPLY",
+            "value": {
+              "value": 1.5,
+              "times": ["stacksOf:cold"],
+              "over": 9,
+              "max": 1.5
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "melee-crescendo",
       "reason": "Each finisher kill's +6 initial combo lasts the rest of the mission, up to 40 stacks (13x), which the text says in words.",
       "fields": {
@@ -498,6 +516,25 @@
           }
         ]
       }
+    },
+    {
+      "module": "secondary-shiver",
+      "reason": "+45% a Cold stack on the enemy, the weapon's own damage, additive to Hornet Strike, and not on radial damage (the wiki's page) (ABA-310).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.45,
+              "times": ["stacksOf:cold"]
+            },
+            "filter": {
+              "exceptTags": ["isAoE"]
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
@@ -552,10 +589,6 @@
     {
       "module": "melee-animosity",
       "reason": "Its critical chance on the next heavy attack needs a hook (ABA-312)."
-    },
-    {
-      "module": "melee-careen",
-      "reason": "Its damage against Frozen enemies and its \"On Roll\" need a trigger the engine lacks (ABA-310)."
     },
     {
       "module": "melee-doughty",
@@ -648,10 +681,6 @@
     {
       "module": "secondary-irradiate",
       "reason": "Its 180% of the hit goes to the other enemies within 7 m, not the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
-    },
-    {
-      "module": "secondary-shiver",
-      "reason": "Its damage per Cold stack on the enemy needs a trigger the engine lacks (ABA-310)."
     },
     {
       "module": "secondary-surge",

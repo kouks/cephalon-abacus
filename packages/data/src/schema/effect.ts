@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { conditionSchema } from './condition';
 import { damageTypeSchema } from './damageType';
-import { list, object, slugSchema } from './primitives';
+import { list, nonNegative, object, positive, slugSchema } from './primitives';
 import { slotSchema, weaponClassSchema } from './weaponClass';
 
 export const opSchema = z.enum(['STACKING_MULTIPLY', 'MULTIPLY', 'ADD', 'OVERRIDE']);
@@ -15,13 +15,26 @@ export const bucketNameSchema = z
   .string()
   .regex(/^[a-z][A-Za-z0-9-]*(?:\.[a-z][A-Za-z0-9-]*)*$/, 'Expected a bucket, e.g. "damage.base"');
 
-/** What a value can scale with. `comboTier` is the combo multiplier minus 1. */
-const variableSchema = z.enum(['stack', 'statusType', 'comboTier', 'abilityStrength']);
+/**
+ * What a value can scale with. `comboTier` is the combo multiplier minus 1; `stacksOf:<type>` the
+ * stacks of the status that type procs on the enemy the hit meets (Secondary Shiver's Cold).
+ */
+const variableSchema = z.union([
+  z.enum(['stack', 'statusType', 'comboTier', 'abilityStrength']),
+  z.templateLiteral(['stacksOf:', damageTypeSchema]),
+]);
 
-/** A value that scales: `value` times each variable. */
+/**
+ * A value that scales: `value` times each variable, those but `stack` first less `over` and never
+ * below none, in whole steps of `per`, and the whole at most `max` (BIBLE §13). Melee Careen's x2.5
+ * from 10 Cold stacks is 1.5 × the stacks over 9, at most 1.5.
+ */
 const exprSchema = object({
   value: z.number(),
   times: z.array(variableSchema).min(1).readonly(),
+  over: nonNegative.exactOptional(),
+  per: positive.exactOptional(),
+  max: z.number().exactOptional(),
 });
 
 const valueSchema = z.union([z.number(), exprSchema], {
