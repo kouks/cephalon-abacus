@@ -65,6 +65,25 @@
       ]
     },
     {
+      "id": "primary-bulwark",
+      "name": "Primary Bulwark",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
+      "source": "https://wiki.warframe.com/w/Primary_Bulwark",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["Gain +1% damage for each unit of armor past 1,000, up to a max of +500%."],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.01, "times": ["armor"], "over": 1000, "max": 5 }
+        }
+      ]
+    },
+    {
       "id": "primary-crux",
       "name": "Primary Crux",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
@@ -234,6 +253,28 @@
           }
         },
         { "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.3, "fromRank": 5 }
+      ]
+    },
+    {
+      "id": "primary-overcharge",
+      "name": "Primary Overcharge",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
+      "source": "https://wiki.warframe.com/w/Primary_Overcharge",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "While at or above 90% Energy: Gain 35% of Max Energy as Multishot, capped at 350%."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.0035, "times": ["maxEnergy"], "max": 3.5 },
+          "condition": { "trigger": "whileEnergyAt90", "target": "self" }
+        }
       ]
     },
     {

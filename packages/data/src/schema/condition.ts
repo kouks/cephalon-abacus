@@ -31,6 +31,8 @@ const namedTriggerSchema = z.enum([
   /** Swapping to the weapon: Secondary Outburst. */
   'onWeaponSwap',
   'whileOvershields',
+  /** While the player has 90% of their energy or more: Primary Overcharge. */
+  'whileEnergyAt90',
   /** While the player's abilities buff allies, a stack a buff on each: Secondary Kinship. */
   'whileBuffingAllies',
   'whileAiming',

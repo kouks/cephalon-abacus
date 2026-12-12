@@ -1,5 +1,6 @@
 import type { Trigger } from '@abacus/data/schema/condition';
 import type { Variable } from '@abacus/data/schema/effect';
+import type { Player } from '@abacus/data/schema/player';
 
 import { conditionalKey, switchOf } from './conditionals';
 import type { Collected, CollectedEffect, Conditional, Contribution } from './types';
@@ -13,6 +14,8 @@ export type Variables = {
   readonly comboTier: number;
   /** The stacks of the status each damage type procs, on the enemy the hit meets. Absent: none. */
   readonly stacksOf?: ReadonlyMap<string, number>;
+  /** The player's armor, shields and energy. Absent: none. */
+  readonly player?: Player;
 };
 
 type Scaling = Exclude<Variable, 'stack' | 'abilityStrength'>;
@@ -20,10 +23,21 @@ type Scaling = Exclude<Variable, 'stack' | 'abilityStrength'>;
 const isScaling = (name: Variable): name is Scaling =>
   name !== 'stack' && name !== 'abilityStrength';
 
-const variableOf = (name: Scaling, variables: Variables): number =>
-  name === 'statusType' || name === 'comboTier'
-    ? variables[name]
-    : (variables.stacksOf?.get(name.slice('stacksOf:'.length)) ?? 0);
+const PLAYER: ReadonlySet<string> = new Set([
+  'armor',
+  'shields',
+  'overshields',
+  'energy',
+  'maxEnergy',
+]);
+
+const isPlayers = (name: Scaling): name is keyof Player => PLAYER.has(name);
+
+const variableOf = (name: Scaling, variables: Variables): number => {
+  if (name === 'statusType' || name === 'comboTier') return variables[name];
+  if (isPlayers(name)) return variables.player?.[name] ?? 0;
+  return variables.stacksOf?.get(name.slice('stacksOf:'.length)) ?? 0;
+};
 
 /** Less `over`, never below none, in whole steps of `per` (BIBLE §13). */
 const shaped = (amount: number, { over = 0, per }: NonNullable<CollectedEffect['shape']>) => {

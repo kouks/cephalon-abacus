@@ -124,6 +124,32 @@
           }
         }
       ]
+    },
+    {
+      "id": "melee-retaliation",
+      "name": "Melee Retaliation",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+      "source": "https://wiki.warframe.com/w/Melee_Retaliation",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "description": [
+        "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.3, "times": ["shields"], "per": 200, "max": 4.2 }
+        },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.15, "times": ["overshields"], "per": 200, "max": 4.2 }
+        }
+      ]
     }
   ]
 }
