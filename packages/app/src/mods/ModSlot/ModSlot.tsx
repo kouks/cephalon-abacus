@@ -58,19 +58,21 @@ const Empty = ({
   </span>
 );
 
-/** On the card where there is one, so they move as it opens and stay under another opened card. */
-const Corners = ({ label, polarity, problem, onPolarize }: ModSlotProps) => (
-  <>
-    {onPolarize !== undefined && (
+/** On the card where there is one, so it moves as it opens and stays under another opened card. */
+const Badge = ({ problem }: { readonly problem: string | undefined }) =>
+  problem !== undefined && (
+    <span className={styles.badge} aria-hidden="true">
+      <Icon name="warning" />
+    </span>
+  );
+
+/** On the slot's corner, whatever its card does, so it stays where the pointer goes (ABA-322). */
+const Polarity = ({ label, polarity, onPolarize }: ModSlotProps) =>
+  onPolarize !== undefined && (
+    <span className={styles.polarizer}>
       <Polarizer slotLabel={label} polarity={polarity} onChange={onPolarize} />
-    )}
-    {problem !== undefined && (
-      <span className={styles.badge} aria-hidden="true">
-        <Icon name="warning" />
-      </span>
-    )}
-  </>
-);
+    </span>
+  );
 
 type SaidProps = {
   readonly id: string;
@@ -98,7 +100,7 @@ const Said = ({ id, problem, isNext }: SaidProps) => (
  * A place for a mod, an exilus mod or an arcane, which its mod fills. Pressing it picks what goes
  * in; a mod dragged from the picker or another slot drops in, and one dragged off goes. Filled, its
  * button lies over its card, under the card's − and + for its rank. Its polarity is a button on its
- * corner, where Forma can change it. A problem is a badge, and said in words: its tooltip and its
+ * corner, where Forma can change it, which stays put as the card opens. A problem is a badge, and said in words: its tooltip and its
  * description.
  */
 export const ModSlot = (props: ModSlotProps) => {
@@ -112,13 +114,13 @@ export const ModSlot = (props: ModSlotProps) => {
     </AriaButton>
   );
   const press = problem === undefined ? button : <Tooltip content={problem}>{button}</Tooltip>;
-  const corners = <Corners {...props} />;
+  const badge = <Badge problem={problem} />;
   return (
     <div ref={slot.ref} {...slot.zone}>
       {equipped === undefined ? (
         <>
           {press}
-          {corners}
+          {badge}
         </>
       ) : (
         <ModCard
@@ -129,9 +131,10 @@ export const ModSlot = (props: ModSlotProps) => {
           press={press}
           {...defined({ onRankChange: props.onRankChange })}
         >
-          {corners}
+          {badge}
         </ModCard>
       )}
+      <Polarity {...props} />
       <Said id={slot.problemId} problem={problem} isNext={props.isNext} />
     </div>
   );

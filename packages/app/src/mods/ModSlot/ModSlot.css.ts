@@ -22,6 +22,18 @@ export const zone = style({
   },
 });
 
+/**
+ * Where its polarizer sits: the slot's top right corner, whatever its card does. Over its own card,
+ * opened or not, and under a neighbour's opened card (CardFrame's 11, ABA-322).
+ */
+export const polarizer = style({
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  zIndex: 3,
+  selectors: { [`${zone}:hover > &, ${zone}:has([data-focus-visible]) > &`]: { zIndex: 12 } },
+});
+
 export const button = style([
   focusRing,
   {
