@@ -2,13 +2,28 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** Turn all on and Turn all off, over the rows. */
-export const all = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[2] });
+export const list = style({ display: 'flex', flexDirection: 'column' });
 
-export const rows = style({ display: 'flex', flexDirection: 'column' });
+const RULED = { borderBottom: `1px solid ${theme.color.line.default}` };
+
+/** What a row's control sets, and Turn all on and Turn all off, over the rows. */
+export const all = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: theme.space[2],
+  padding: `${theme.space[3]} ${theme.space[5]}`,
+  ...RULED,
+});
+
+export const lead = style({
+  flex: 1,
+  minWidth: 0,
+  color: theme.color.text.secondary,
+  fontSize: theme.size.sm,
+});
+
+export const empty = style({ padding: `${theme.space[4]} ${theme.space[5]}`, ...RULED });
 
 /** Kills elsewhere, under the rows whose stacks it earns again. */
-export const kills = style({
-  paddingTop: theme.space[3],
-  borderTop: `1px solid ${theme.color.line.default}`,
-});
+export const kills = style({ maxWidth: '40rem', padding: `${theme.space[4]} ${theme.space[5]}` });

@@ -3,13 +3,14 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { TOUCH } from '@/ui/Control.css';
 
+/** Flush, a rule under it, as wide as what holds it. */
 export const row = style({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr) auto',
   alignItems: 'center',
   gap: `${theme.space[1]} ${theme.space[3]}`,
-  paddingBlock: theme.space[2],
-  borderTop: `1px solid ${theme.color.line.subtle}`,
+  padding: `${theme.space[3]} ${theme.space[5]}`,
+  borderBottom: `1px solid ${theme.color.line.default}`,
 });
 
 export const title = style({ display: 'flex', flexWrap: 'wrap', gap: `0 ${theme.space[2]}` });

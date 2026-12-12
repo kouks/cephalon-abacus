@@ -6,8 +6,8 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 
+import { shownName, tabsOf } from '../buildActions';
 import { COMPARE } from '../buildTabs';
-import { tabsOf } from '../buildActions';
 import { type Build, shownBuild, withCombat, withShown } from '../builds';
 import { checkedIn } from '../checkedBuilds';
 import { noticesOf, type Shown } from '../notices';
@@ -125,6 +125,7 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
       setState({ ...state, shared: withRun(state.shared, next) });
     },
     shown,
+    buildName: shownName(state),
     // An older answer's firing modes stand in only while it was for the same weapon.
     attacks:
       run.reply?.status === 'evaluated' && run.answered?.build.weaponId === build.weaponId

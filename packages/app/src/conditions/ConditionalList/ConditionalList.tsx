@@ -3,7 +3,6 @@ import type { Conditionals } from '@abacus/data/schema/conditionals';
 import { Button } from '@/ui/Button/Button';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { NumberField, type NumberFieldProps } from '@/ui/NumberField/NumberField';
-import { Panel } from '@/ui/Panel/Panel';
 
 import type { Switched } from '../conditionals';
 import { ConditionalRow } from '../ConditionalRow/ConditionalRow';
@@ -23,19 +22,22 @@ export type ConditionalListProps = {
 
 /**
  * A build's conditionals and the stacks each starts with, then the kills elsewhere that earn on-kill
- * stacks again in the fight.
+ * stacks again in the fight. Flush, a rule under each row: what holds it names it.
  */
 export const ConditionalList = (props: ConditionalListProps) => {
   const list = useConditionalList(props);
   return (
-    <Panel variant="part" title="Conditionals" summary="Start stacks · the fight earns the rest">
+    <div className={styles.list}>
       {list.rows.length === 0 ? (
-        <EmptyState title="No conditionals">
-          Mods, arcanes and buffs that act on a kill, a headshot or a status show here.
-        </EmptyState>
+        <div className={styles.empty}>
+          <EmptyState title="No conditionals">
+            Mods, arcanes and buffs that act on a kill, a headshot or a status show here.
+          </EmptyState>
+        </div>
       ) : (
         <>
           <div className={styles.all}>
+            <span className={styles.lead}>Start stacks · the fight earns the rest</span>
             <Button variant="secondary" {...list.allOn}>
               Turn all on
             </Button>
@@ -43,11 +45,9 @@ export const ConditionalList = (props: ConditionalListProps) => {
               Turn all off
             </Button>
           </div>
-          <div className={styles.rows}>
-            {list.rows.map(({ key, ...row }) => (
-              <ConditionalRow key={key} {...row} />
-            ))}
-          </div>
+          {list.rows.map(({ key, ...row }) => (
+            <ConditionalRow key={key} {...row} />
+          ))}
         </>
       )}
       {list.killRate !== undefined && (
@@ -55,6 +55,6 @@ export const ConditionalList = (props: ConditionalListProps) => {
           <NumberField {...list.killRate} />
         </div>
       )}
-    </Panel>
+    </div>
   );
 };

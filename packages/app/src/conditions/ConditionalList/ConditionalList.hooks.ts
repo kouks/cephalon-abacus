@@ -4,7 +4,7 @@ import type { Switched } from '../conditionals';
 import { isNeverMet, startingStacks, triggerWords, withAll, withStacks } from '../conditionals';
 import type { ConditionalListProps } from './ConditionalList';
 
-const AIMING = 'Set by Aiming, under Combat';
+const AIMING = 'Set by Aiming, in Combat and effort';
 const NEVER_MET = 'kept all fight';
 
 const notesOf = ({ trigger }: Switched) => {

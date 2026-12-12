@@ -19,7 +19,7 @@ const buildOf = (weaponId: string, moduleIds: readonly string[]): Build =>
     Object.fromEntries(moduleIds.map((moduleId, slot) => [slot, { moduleId }])),
   );
 
-const felarx = withBuffs(buildOf('felarx', ['galvanized-savvy']), [{ moduleId: 'roar' }]);
+const felarx = buildOf('felarx', ['galvanized-hell', 'galvanized-savvy']);
 
 const meta = {
   title: 'Shell/ConditionsSection',
@@ -27,6 +27,7 @@ const meta = {
   args: {
     library,
     build: felarx,
+    buildName: 'A · Felarx',
     scenario: { ...DEFAULT_BUILDS.shared, build: felarx.build },
     onChange: fn(),
     onScenarioChange: fn(),
@@ -63,48 +64,38 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** An Incarnon shotgun with an on-kill mod and Roar: all four cards. */
+/** Opens the dialog at a tab, by the band's button for it. */
+const openAt =
+  (tab: string): NonNullable<Story['play']> =>
+  async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: new RegExp(`^${tab}`) }));
+  };
+
+/** An Incarnon shotgun with two on-kill mods: the band, a line for each tab. */
 export const Felarx: Story = {};
 
-/** A melee weapon's combat settings, and its conditional. */
+/** The first tab: the fight's settings beside where the shots go. */
+export const CombatAndEffort: Story = { play: openAt('Combat and effort') };
+
+/** The second: each conditional of the build, and the kills elsewhere that earn them again. */
+export const Conditionals: Story = { play: openAt('Conditionals') };
+
+/** The third, with Roar and Sonar ticked: every buff on the left, those in the fight on the right. */
+export const BuffsAndDebuffs: Story = {
+  args: { build: withBuffs(felarx, [{ moduleId: 'roar' }, { moduleId: 'sonar' }]) },
+  play: openAt('Buffs and debuffs'),
+};
+
+/** A melee weapon's combat settings. */
 export const Melee: Story = {
-  args: { build: buildOf('gram-prime', ['primed-pressure-point', 'blood-rush']) },
+  args: {
+    build: buildOf('gram-prime', ['primed-pressure-point', 'blood-rush']),
+    buildName: 'B · Gram Prime',
+  },
+  play: openAt('Combat and effort'),
 };
 
-/** A bare gun without a form: nothing to list, and no Incarnon form in Combat. */
-export const Bare: Story = { args: { build: buildOf('soma-prime', []) } };
-
-/** Ten buffs: the list scrolls, and the band stays as tall as its other parts. */
-export const ManyBuffs: Story = {
-  args: {
-    build: withBuffs(
-      felarx,
-      [
-        'roar',
-        'eclipse',
-        'xatas-whisper',
-        'toxic-lash',
-        'vex-armor',
-        'covenant',
-        'electric-shield',
-        'damage-blessing',
-        'phoenix-talons',
-        'excalibur-umbra-swords',
-      ].map((moduleId) => ({ moduleId })),
-    ),
-  },
-};
-
-/** Folded by its button: Roar and two more, and nothing else off its default. */
-export const Folded: Story = {
-  args: {
-    build: withBuffs(felarx, [
-      ...(felarx.buffs ?? []),
-      { moduleId: 'eclipse' },
-      { moduleId: 'xatas-whisper' },
-    ]),
-  },
-  play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Hide conditions' }));
-  },
+/** A bare gun: no conditionals, no buffs, and no Incarnon form. */
+export const Bare: Story = {
+  args: { build: buildOf('soma-prime', []), buildName: 'A · Soma Prime' },
 };

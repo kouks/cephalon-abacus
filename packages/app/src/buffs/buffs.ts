@@ -24,11 +24,11 @@ const SECTIONS: readonly (readonly [string, (module: Module) => boolean])[] = [
 
 const sectionOf = (module: Module) => SECTIONS.findIndex(([, has]) => has(module));
 
-/** What the player can add to a fight, by section and name, those already added left out. */
-export const buffOptions = (modules: readonly Module[], added: readonly string[]) =>
+/** What the player can put in a fight, by section and name. */
+export const buffOptions = (modules: readonly Module[]) =>
   modules
     .map((module) => ({ module, section: sectionOf(module) }))
-    .filter(({ module, section }) => section >= 0 && !added.includes(module.id))
+    .filter(({ section }) => section >= 0)
     .sort((a, b) => a.section - b.section || a.module.name.localeCompare(b.module.name))
     .map(({ module, section }): Option => ({
       id: module.id,

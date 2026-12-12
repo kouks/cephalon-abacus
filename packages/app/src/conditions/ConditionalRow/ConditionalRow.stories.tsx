@@ -66,6 +66,6 @@ export const SetElsewhere: Story = {
     trigger: 'while aiming',
     stacks: 1,
     maxStacks: 1,
-    setBy: 'Set by Aiming, under Combat',
+    setBy: 'Set by Aiming, in Combat and effort',
   },
 };
