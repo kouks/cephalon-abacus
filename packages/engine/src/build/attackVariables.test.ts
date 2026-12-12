@@ -125,27 +125,56 @@ describe('Primary Plated Round (the wiki’s page, ABA-313)', () => {
   });
 });
 
-/** Primary Compression at rank 5, while aiming (its wiki page). */
-const aiming = {
+/** Primary Compression, while aiming (its wiki page's rank table, ABA-336). */
+const OFF_BEAMS = ['continuous', 'held'];
+const aiming = (exceptTags: readonly string[], perRank: readonly number[]) => ({
   condition: { trigger: 'whileAiming', target: 'self' },
-  filter: { exceptTags: ['continuous'] },
-};
-const COMPRESSION = mod('primary-compression', [
-  add('aoeRadius', -0.8, { op: 'MULTIPLY', ...aiming }),
-  add(
-    'damage.final.compression',
-    { value: 4, times: ['aoeRadius'] },
-    { op: 'MULTIPLY', ...aiming },
-  ),
-  add('ammoEfficiency', { value: 0.22, times: ['aoeRadius'] }, { op: 'ADD', ...aiming }),
-]);
+  filter: { exceptTags },
+  perRank,
+});
+const GROWING = [0.5, 0.6, 0.7, 0.8, 0.9, 1];
+const LOST = { value: 0.8, times: ['baseAoeRadius'] };
+const COMPRESSION = mod(
+  'primary-compression',
+  [
+    add('aoeRadius', -0.8, { op: 'MULTIPLY', ...aiming(OFF_BEAMS, [1, 1, 1, 1, 1, 1]) }),
+    add('damage.final.compression', LOST, {
+      op: 'MULTIPLY',
+      ...aiming([...OFF_BEAMS, 'COMPRESSION_ADDS'], GROWING),
+    }),
+    add('damage.base', LOST, {
+      op: 'STACKING_MULTIPLY',
+      ...aiming(OFF_BEAMS, GROWING),
+      filter: { attackTags: ['COMPRESSION_ADDS'], exceptTags: OFF_BEAMS },
+    }),
+    add(
+      'ammoEfficiency',
+      { value: 0.044, times: ['baseAoeRadius'] },
+      {
+        op: 'ADD',
+        ...aiming(
+          OFF_BEAMS,
+          [3, 3.5, 4, 4.5, 5, 5.5].map((each) => each / 5.5),
+        ),
+      },
+    ),
+  ],
+  { rank: { max: 5, perRank: 'linear' } },
+);
 
-describe('Primary Compression (the wiki’s page, ABA-313)', () => {
-  const compressed = (setup: Setup) => {
-    const { totals, stats } = built({ modules: [COMPRESSION], build: { aiming: true }, ...setup });
+describe('Primary Compression (the wiki’s page, ABA-313, ABA-336)', () => {
+  const compressed = (setup: Setup, rank = 5) => {
+    const modules = [COMPRESSION, ...(setup.modules ?? [])];
+    const ranked = modules.map(({ id }) => ({ moduleId: id, rank }));
+    const { totals, stats } = built({
+      ...setup,
+      modules,
+      build: { aiming: true, modules: ranked },
+    });
     return {
       radius: stats.aoeRadius?.value,
       damage: totals.get('damage.final.compression')?.multiply ?? 1,
+      added: totals.get('damage.base')?.stacking ?? 0,
       ammoEfficiency: stats.ammoEfficiency.value,
     };
   };
@@ -158,10 +187,26 @@ describe('Primary Compression (the wiki’s page, ABA-313)', () => {
     expect(ammoEfficiency).toBeCloseTo(0.176, 9);
   });
 
-  it('reads the modded radius: +60% loses 5.12 m', () => {
+  it('gives 60% and 3.5% a metre lost at rank 1, and the same x0.2 radius', () => {
+    const { radius = 0, damage, ammoEfficiency } = compressed(BLASTING, 1);
+    expect(radius).toBeCloseTo(0.8, 9);
+    expect(damage).toBeCloseTo(1 + 0.6 * 3.2, 9);
+    expect(ammoEfficiency).toBeCloseTo(0.035 * 3.2, 9);
+  });
+
+  it('reads the radius before mods: Firestorm’s +60% changes nothing (T-116)', () => {
     const firestorm = mod('firestorm', [add('aoeRadius', 0.6)]);
-    const { damage } = compressed({ ...BLASTING, modules: [COMPRESSION, firestorm] });
-    expect(damage).toBeCloseTo(6.12, 9);
+    const { damage } = compressed({ ...BLASTING, modules: [firestorm] });
+    expect(damage).toBeCloseTo(4.2, 9);
+  });
+
+  it('adds to the other damage bonuses on a weapon tagged so, as on the Braton’s form', () => {
+    const { damage, added } = compressed({
+      ...BLASTING,
+      weaponChange: { compatTags: ['COMPRESSION_ADDS'] },
+    });
+    expect(damage).toBe(1);
+    expect(added).toBeCloseTo(3.2, 9);
   });
 
   it('gives the direct hit of a shot whose projectile explodes the same', () => {
@@ -170,10 +215,12 @@ describe('Primary Compression (the wiki’s page, ABA-313)', () => {
   });
 
   it('gives nothing from the hip, to an attack with no explosion, or to a beam', () => {
-    expect(compressed({ ...BLASTING, build: {} }).damage).toBe(1);
+    const hip = built({ ...BLASTING, modules: [COMPRESSION] }).totals;
+    expect(hip.get('damage.final.compression')?.multiply ?? 1).toBe(1);
     expect(compressed({ attack: attackOf('plain') }).damage).toBe(1);
     const beam = { rampStartPct: 1, rampTime: 1, decayDelay: 0, decayTime: 0 };
     const continuous = { ...BLAST, shotType: 'continuous', aoe: AOE, beam };
     expect(compressed({ attack: continuous }).damage).toBe(1);
+    expect(compressed({ attack: { ...BLAST, trigger: 'held' } }).damage).toBe(1);
   });
 });
