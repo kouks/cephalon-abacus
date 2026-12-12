@@ -12,9 +12,9 @@ import { factorTableOf, groupsOf } from '../pellets';
 import { FactorTable } from './FactorTable';
 
 const tableIn = (fight: typeof felarxMedianRun, index: number) => {
-  const { pellets, nameOf, summary } = shotPanelOf(fight, 5).breakdown;
+  const { pellets, nameOf } = shotPanelOf(fight, 5).breakdown;
   const group = must(groupsOf(pellets, nameOf).at(index), 'No group');
-  return must(factorTableOf(group, summary.types, nameOf), 'No pellet');
+  return must(factorTableOf(group, nameOf), 'No pellet');
 };
 const tableOf = (index: number) => tableIn(felarxMedianRun, index);
 

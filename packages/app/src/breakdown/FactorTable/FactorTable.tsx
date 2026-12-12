@@ -1,9 +1,11 @@
+import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
+
 import type { ChainRow } from '../chain';
 import { FactorName } from '../FactorName/FactorName';
 import * as styles from './FactorTable.css';
 
-/** A damage type's column: its name, and its colour. */
-type Column = { readonly id: string; readonly label: string; readonly color?: string };
+/** A damage type's column: its id, for its mark, and its name. */
+type Column = { readonly id: string; readonly label: string };
 
 /** A total under the chain: "One pellet", and each type's damage and all of it. */
 type Total = { readonly label: string; readonly cells: readonly string[]; readonly all: string };
@@ -22,11 +24,9 @@ const Head = ({ columns }: Pick<FactorTableProps, 'columns'>) => (
   <thead>
     <tr>
       <th scope="col">Factor</th>
-      {columns.map(({ id, label, color }) => (
+      {columns.map(({ id, label }) => (
         <th key={id} scope="col">
-          {color !== undefined && (
-            <span className={styles.swatch} style={{ background: color }} aria-hidden />
-          )}
+          <DamageTypeIcon type={id} />
           {label}
         </th>
       ))}

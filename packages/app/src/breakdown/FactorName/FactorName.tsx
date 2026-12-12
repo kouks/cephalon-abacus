@@ -1,5 +1,6 @@
 import { Button } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
 import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
 import * as styles from './FactorName.css';
@@ -21,7 +22,9 @@ export const FactorName = ({ name, from }: FactorNameProps) => {
       content={
         <ul className={styles.list}>
           {from.map((line) => (
-            <li key={line}>{line}</li>
+            <li key={line}>
+              <DamageText>{line}</DamageText>
+            </li>
           ))}
         </ul>
       }
