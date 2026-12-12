@@ -44,3 +44,8 @@ export const Running: Story = {
 export const Done: Story = {
   args: { scenario: { ...lancerFight, mode: 'montecarlo' }, done: 200 },
 };
+
+/** Monte Carlo, its runs of an older build: Run, and the tag that says so (ABA-321). */
+export const OutOfDate: Story = {
+  args: { scenario: { ...lancerFight, mode: 'montecarlo' }, done: 200, isOutOfDate: true },
+};

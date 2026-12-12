@@ -2,6 +2,8 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+import { stale } from '../RunSection/RunSection.css';
+
 const RULE = `1px solid ${theme.color.line.default}`;
 // Where five mod cards beside the weapon's column would squeeze their names.
 const NARROW = 'screen and (max-width: 80rem)';
@@ -86,3 +88,6 @@ export const grid = style({ padding: theme.space[5] });
 export const picker = style({ gridArea: 'picker', minWidth: 0, borderTop: RULE });
 
 export const incarnon = style({ gridArea: 'incarnon', minWidth: 0 });
+
+/** The card's "Updating" tag, on the Firing mode label's line, clear of the select (ABA-317). */
+export const staleCard = style([stale, { '::after': { top: 0, insetInlineEnd: 0 } }]);

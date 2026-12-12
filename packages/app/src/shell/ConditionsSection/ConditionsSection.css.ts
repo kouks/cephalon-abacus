@@ -22,4 +22,27 @@ export const parts = style({
   },
 });
 
-export const chips = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });
+const PHONE = 'screen and (max-width: 40rem)';
+
+/**
+ * The buffs' room: what the band's other parts leave it, at least 16rem, adding no height of its
+ * own, so a long list scrolls and the band stays as tall as its parts (ABA-304). Stacked on a phone,
+ * the list grows and the page scrolls: a scroll inside a scroll traps a thumb.
+ */
+export const chipsFrame = style({
+  position: 'relative',
+  flex: '1 1 auto',
+  minHeight: '16rem',
+  '@media': { [PHONE]: { position: 'static', minHeight: 0 } },
+});
+
+export const chips = style({
+  position: 'absolute',
+  inset: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[2],
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+  '@media': { [PHONE]: { position: 'static', overflowY: 'visible' } },
+});

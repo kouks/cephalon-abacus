@@ -21,7 +21,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** Focus starts on Cancel. */
-export const Destructive: Story = { args: { isDestructive: true } };
+export const Destructive: Story = {
+  args: { isDestructive: true },
+  // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
+  parameters: { damageMarks: false },
+};
 
 export const Confirm: Story = {
   args: {

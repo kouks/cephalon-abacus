@@ -9,6 +9,7 @@ import type { LogKind } from '@/sample/eventRows';
 import { subhead } from '@/ui/Band.css';
 import { Icon } from '@/ui/Icon/Icon';
 import { ToggleButton } from '@/ui/ToggleButton/ToggleButton';
+import { DamageText } from '@/damage/DamageText/DamageText';
 
 import { list, toggles as togglesClass, view } from '../GraphsView/GraphsView.css';
 import { RunOverview } from '../RunOverview/RunOverview';
@@ -43,7 +44,7 @@ const Toggles = ({ toggles, words }: Pick<View, 'toggles' | 'words'>) => (
         <ToggleButton key={id} size="xs" {...toggle}>
           <Icon name={toggle.isSelected ? 'check' : 'plus'} />
           {/* A space before the count, so its name reads "Shots 5". */}
-          {`${label} `}
+          <DamageText>{`${label} `}</DamageText>
           <span className={styles.count}>{count}</span>
         </ToggleButton>
       ))}

@@ -52,6 +52,28 @@ export const answersTo = (scenario: Scenario, answers: Answers) => {
   };
 };
 
+type Plan = {
+  readonly fought: Answer<FightReply> | undefined;
+  /** The scenario Run was last pressed on. */
+  readonly asked: { readonly scenario: Scenario } | undefined;
+  /** Whether the engine kept a fight of the scenario, which costs nothing to show. */
+  readonly isKept: boolean;
+};
+
+/**
+ * Whether a fight of the scenario is coming, whether one is in, and whether the one in is out of
+ * date with none coming: in Monte Carlo, once a Monte Carlo fight is in, a change waits for Run,
+ * unless the engine kept its fight (ABA-300). Expected value fights every change.
+ */
+const isOnDemand = (scenario: Scenario, fought: Answer<FightReply> | undefined) =>
+  scenario.mode === 'montecarlo' && fought?.scenario.mode === 'montecarlo';
+
+export const fightPlanOf = (scenario: Scenario, { fought, asked, isKept }: Plan) => {
+  const isComing = !isOnDemand(scenario, fought) || isKept || asked?.scenario === scenario;
+  const isAnswered = fought?.scenario === scenario;
+  return { isComing, isAnswered, isOutOfDate: fought !== undefined && !isAnswered && !isComing };
+};
+
 /** The shared settings with the target the dialog set: the enemy, where the shots go, and how far. */
 export const withTarget = (shared: Builds['shared'], { enemy, aim, distance }: Scenario) => ({
   ...shared,
