@@ -4,6 +4,33 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
+      "id": "melee-assimilation",
+      "name": "Melee Assimilation",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+      "source": "https://wiki.warframe.com/w/Melee_Assimilation",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onOwnShieldBreak",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 20 }
+          },
+          "filter": { "attackTags": ["heavy"] }
+        }
+      ]
+    },
+    {
       "id": "melee-crescendo",
       "name": "Melee Crescendo",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
@@ -48,6 +75,32 @@
           "procRule": "statusChance",
           "critRule": "independent",
           "factionRule": "once"
+        }
+      ]
+    },
+    {
+      "id": "melee-exposure",
+      "name": "Melee Exposure",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+      "source": "https://wiki.warframe.com/w/Melee_Exposure",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.element.corrosive",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "all", "duration": 25 }
+          }
         }
       ]
     }

@@ -1,251 +1,6 @@
 {
   "overrides": [
     {
-      "module": "primary-merciless",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% reload speed is a passive at max rank alone (the wiki's page), not a kill's.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "condition": {
-              "trigger": "onKill",
-              "target": "self",
-              "stacks": {
-                "max": 12,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 4
-              }
-            }
-          },
-          {
-            "bucket": "reload",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "fromRank": 5
-          }
-        ]
-      }
-    },
-    {
-      "module": "secondary-merciless",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% reload speed is a passive at max rank alone (the wiki's page), not a kill's.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "condition": {
-              "trigger": "onKill",
-              "target": "self",
-              "stacks": {
-                "max": 12,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 4
-              }
-            }
-          },
-          {
-            "bucket": "reload",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "fromRank": 5
-          }
-        ]
-      }
-    },
-    {
-      "module": "primary-deadhead",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% headshot damage is a passive at max rank alone, with or without stacks (T-90).",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 1.2,
-            "condition": {
-              "trigger": "onWeakPointKill",
-              "target": "self",
-              "stacks": {
-                "max": 3,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 24
-              }
-            }
-          },
-          {
-            "bucket": "headshot.damage",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "fromRank": 5
-          }
-        ]
-      }
-    },
-    {
-      "module": "secondary-deadhead",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% headshot damage is a passive at max rank alone, with or without stacks (T-90).",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 1.2,
-            "condition": {
-              "trigger": "onWeakPointKill",
-              "target": "self",
-              "stacks": {
-                "max": 3,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 24
-              }
-            }
-          },
-          {
-            "bucket": "headshot.damage",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.3,
-            "fromRank": 5
-          }
-        ]
-      }
-    },
-    {
-      "module": "primary-dexterity",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +7.5 s combo duration, a passive at max rank, is the melee combo's, which a gun's attacks don't read.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.6,
-            "condition": {
-              "trigger": "onMeleeKill",
-              "target": "self",
-              "stacks": {
-                "max": 6,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 20
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "module": "secondary-dexterity",
-      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +7.5 s combo duration, a passive at max rank, is the melee combo's, which a gun's attacks don't read.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.6,
-            "condition": {
-              "trigger": "onMeleeKill",
-              "target": "self",
-              "stacks": {
-                "max": 6,
-                "perTrigger": 1,
-                "decay": "stepped",
-                "duration": 20
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "module": "cascadia-flare",
-      "reason": "The text gives its most as a total, 480%: 40 stacks of 12%.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.base",
-            "op": "STACKING_MULTIPLY",
-            "value": 0.12,
-            "condition": {
-              "trigger": "onStatus:heat",
-              "target": "self",
-              "stacks": {
-                "max": 40,
-                "perTrigger": 1,
-                "decay": "all",
-                "duration": 10
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "module": "melee-duplicate",
-      "reason": "An extra hit, a copy of the hit, that only a yellow crit makes, as likely as its rank says: 25% to 100% (the wiki's page, T-67). The text gives max rank alone.",
-      "fields": {
-        "rank": {
-          "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1]
-        },
-        "spawns": [
-          {
-            "id": "melee-duplicate",
-            "pct": 1,
-            "damageType": "weapon",
-            "onCrit": 1,
-            "procRule": "statusChance",
-            "critRule": "independent",
-            "factionRule": "once"
-          }
-        ]
-      }
-    },
-    {
-      "module": "melee-crescendo",
-      "reason": "Each finisher kill's +6 initial combo lasts the rest of the mission, up to 40 stacks (13x), which the text says in words.",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "combo.initial",
-            "op": "ADD",
-            "value": 6,
-            "condition": {
-              "trigger": "onFinisherKill",
-              "target": "self",
-              "stacks": {
-                "max": 40,
-                "perTrigger": 1,
-                "decay": "all"
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "module": "secondary-cryogenic",
-      "reason": "It puts 3 Cold stacks on the enemy for each Puncture proc (T-88), 1, 1, 2, 2, 3 and 3 by rank (the wiki's page). The enemies within 15 m wait for crowds.",
-      "fields": {
-        "rank": {
-          "perRank": [
-            0.3333333333333333, 0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1, 1
-          ]
-        },
-        "inflicts": [
-          {
-            "onProc": "weakened",
-            "status": "freeze",
-            "count": 3
-          }
-        ]
-      }
-    },
-    {
       "module": "arcane-acceleration",
       "reason": "Bows don't double its fire rate (the wiki's Arcane Acceleration page).",
       "fields": {
@@ -268,6 +23,32 @@
             "filter": {
               "attackTags": ["primary"],
               "exceptTags": ["shotgun"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "arcane-arachne",
+      "reason": "Its damage is a final multiplier of its own, not Serration's bucket (Pavel, T-85).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.final.arachne",
+            "op": "MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onWallLatch",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 30
+              }
+            },
+            "filter": {
+              "attackTags": ["primary", "secondary"]
             }
           }
         ]
@@ -304,32 +85,6 @@
       }
     },
     {
-      "module": "arcane-arachne",
-      "reason": "Its damage is a final multiplier of its own, not Serration's bucket (Pavel, T-85).",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.final.arachne",
-            "op": "MULTIPLY",
-            "value": 1.5,
-            "condition": {
-              "trigger": "onWallLatch",
-              "target": "self",
-              "stacks": {
-                "max": 1,
-                "perTrigger": 1,
-                "decay": "all",
-                "duration": 30
-              }
-            },
-            "filter": {
-              "attackTags": ["primary", "secondary"]
-            }
-          }
-        ]
-      }
-    },
-    {
       "module": "arcane-primary-charger",
       "reason": "Its text names the weapon inside the stat (\"Primary Weapon Damage\"), which no rule reads.",
       "fields": {
@@ -360,11 +115,388 @@
       }
     },
     {
+      "module": "cascadia-accuracy",
+      "reason": "Its critical chance is on weak point hits alone, which is Pistol Acuity's bucket: the wiki's page says it is additive to Pistol Gambit and Pistol Acuity. A roll is the player's, so its switch sets it (ABA-305).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chanceWeakPoint",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onRoll",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "cascadia-flare",
+      "reason": "The text gives its most as a total, 480%: 40 stacks of 12%.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.12,
+            "condition": {
+              "trigger": "onStatus:heat",
+              "target": "self",
+              "stacks": {
+                "max": 40,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 10
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "melee-assimilation",
+      "reason": "Its trigger is the wearer's own shields breaking, not the enemy's, and its damage is on heavy attacks alone, additive to Pressure Point (the wiki's page). The shields its heavy attack kills restore don't change damage (ABA-305).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "filter": {
+              "attackTags": ["heavy"]
+            },
+            "condition": {
+              "trigger": "onOwnShieldBreak",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "melee-crescendo",
+      "reason": "Each finisher kill's +6 initial combo lasts the rest of the mission, up to 40 stacks (13x), which the text says in words.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "combo.initial",
+            "op": "ADD",
+            "value": 6,
+            "condition": {
+              "trigger": "onFinisherKill",
+              "target": "self",
+              "stacks": {
+                "max": 40,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "melee-duplicate",
+      "reason": "An extra hit, a copy of the hit, that only a yellow crit makes, as likely as its rank says: 25% to 100% (the wiki's page, T-67). The text gives max rank alone.",
+      "fields": {
+        "rank": {
+          "perRank": [0.25, 0.4, 0.55, 0.7, 0.85, 1]
+        },
+        "spawns": [
+          {
+            "id": "melee-duplicate",
+            "pct": 1,
+            "damageType": "weapon",
+            "onCrit": 1,
+            "procRule": "statusChance",
+            "critRule": "independent",
+            "factionRule": "once"
+          }
+        ]
+      }
+    },
+    {
+      "module": "melee-exposure",
+      "reason": "60% Corrosive a cast, up to 240%: 4 stacks that share one 25 s timer, renewed by each cast (the wiki's page) (ABA-305).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.element.corrosive",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onAbilityCast",
+              "target": "self",
+              "stacks": {
+                "max": 4,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 25
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-deadhead",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% headshot damage is a passive at max rank alone, with or without stacks (T-90).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 3,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 24
+              }
+            }
+          },
+          {
+            "bucket": "headshot.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "fromRank": 5
+          }
+        ]
+      }
+    },
+    {
       "module": "primary-debilitate",
       "reason": "Its one line is a mechanic no effect says: a combined status landing on an enemy with 10 stacks of it also inflicts one of its base statuses, which the hook does (ABA-291). Which one is T-110's.",
       "fields": {
         "effects": [],
         "hooks": ["arcane.primary-debilitate"]
+      }
+    },
+    {
+      "module": "primary-dexterity",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +7.5 s combo duration, a passive at max rank, is the melee combo's, which a gun's attacks don't read.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onMeleeKill",
+              "target": "self",
+              "stacks": {
+                "max": 6,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-merciless",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% reload speed is a passive at max rank alone (the wiki's page), not a kill's.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 12,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 4
+              }
+            }
+          },
+          {
+            "bucket": "reload",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "fromRank": 5
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-cryogenic",
+      "reason": "It puts 3 Cold stacks on the enemy for each Puncture proc (T-88), 1, 1, 2, 2, 3 and 3 by rank (the wiki's page). The enemies within 15 m wait for crowds.",
+      "fields": {
+        "rank": {
+          "perRank": [
+            0.3333333333333333, 0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1, 1
+          ]
+        },
+        "inflicts": [
+          {
+            "onProc": "weakened",
+            "status": "freeze",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-deadhead",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% headshot damage is a passive at max rank alone, with or without stacks (T-90).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 3,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 24
+              }
+            }
+          },
+          {
+            "bucket": "headshot.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "fromRank": 5
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-dexterity",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +7.5 s combo duration, a passive at max rank, is the melee combo's, which a gun's attacks don't read.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onMeleeKill",
+              "target": "self",
+              "stacks": {
+                "max": 6,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-kinship",
+      "reason": "+20% critical chance a stack, one for each buff on each ally, additive with Pistol Gambit (the wiki's page). Its page's table has at most 24 stacks, Octavia's and Jade's (ABA-305).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.2,
+            "condition": {
+              "trigger": "whileBuffingAllies",
+              "target": "self",
+              "stacks": {
+                "max": 24,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-merciless",
+      "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% reload speed is a passive at max rank alone (the wiki's page), not a kill's.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 12,
+                "perTrigger": 1,
+                "decay": "stepped",
+                "duration": 4
+              }
+            }
+          },
+          {
+            "bucket": "reload",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "fromRank": 5
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-outburst",
+      "reason": "Swapping to the weapon spends the melee combo: +20% critical chance and damage a stack, one for each combo multiplier spent (12x gives +240%), additive with mods, for 30 s (the wiki's page). 13x is the most any weapon's combo reaches (ABA-305).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.2,
+            "condition": {
+              "trigger": "onWeaponSwap",
+              "target": "self",
+              "stacks": {
+                "max": 13,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 30
+              }
+            }
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.2,
+            "condition": {
+              "trigger": "onWeaponSwap",
+              "target": "self",
+              "stacks": {
+                "max": 13,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 30
+              }
+            }
+          }
+        ]
       }
     }
   ],
@@ -374,16 +506,8 @@
       "reason": "No effect on damage: ammo efficiency while sliding or aim gliding."
     },
     {
-      "module": "cascadia-accuracy",
-      "reason": "Its \"On Roll\" needs a trigger the engine lacks (ABA-305)."
-    },
-    {
       "module": "cascadia-empowered",
       "reason": "Its +750 damage of the status's own type needs a hook (ABA-306)."
-    },
-    {
-      "module": "cascadia-overcharge",
-      "reason": "Its \"While Overshields Active\" needs a trigger the engine lacks (ABA-305)."
     },
     {
       "module": "exodia-brave",
@@ -418,12 +542,8 @@
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
     {
-      "module": "fractalized-reset",
-      "reason": "Its \"On Ability Cast\" needs a trigger the engine lacks (ABA-305)."
-    },
-    {
       "module": "longbow-sharpshot",
-      "reason": "Its \"on your next shot\" needs a trigger the engine lacks (ABA-305)."
+      "reason": "Its \"on your next shot\" needs a trigger the engine lacks (ABA-312)."
     },
     {
       "module": "melee-afflictions",
@@ -431,23 +551,15 @@
     },
     {
       "module": "melee-animosity",
-      "reason": "Its critical chance on the next heavy attack needs a hook (ABA-306)."
-    },
-    {
-      "module": "melee-assimilation",
-      "reason": "Its \"On Shield Break\", the wearer's, on heavy attacks alone, needs a trigger the engine lacks (ABA-305)."
+      "reason": "Its critical chance on the next heavy attack needs a hook (ABA-312)."
     },
     {
       "module": "melee-careen",
-      "reason": "Its damage against Frozen enemies and its \"On Roll\" need a trigger the engine lacks (ABA-305)."
+      "reason": "Its damage against Frozen enemies and its \"On Roll\" need a trigger the engine lacks (ABA-310)."
     },
     {
       "module": "melee-doughty",
-      "reason": "Its critical damage from Puncture status chance needs a hook (ABA-306)."
-    },
-    {
-      "module": "melee-exposure",
-      "reason": "Its \"On Ability Cast\" needs a trigger the engine lacks (ABA-305)."
+      "reason": "Its critical damage from Puncture status chance needs a hook (ABA-313)."
     },
     {
       "module": "melee-fortification",
@@ -455,11 +567,11 @@
     },
     {
       "module": "melee-influence",
-      "reason": "Its spread of elemental statuses needs a hook (ABA-306)."
+      "reason": "It spreads the hit's elemental statuses to the other enemies within 20 m, and does nothing to the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
     },
     {
       "module": "melee-retaliation",
-      "reason": "Its damage from the wearer's shields needs a hook (ABA-306)."
+      "reason": "Its damage from the wearer's shields needs a hook (ABA-311)."
     },
     {
       "module": "melee-vortex",
@@ -483,11 +595,11 @@
     },
     {
       "module": "primary-bulwark",
-      "reason": "Its damage from the wearer's armor needs a hook (ABA-306)."
+      "reason": "Its damage from the wearer's armor needs a hook (ABA-311)."
     },
     {
       "module": "primary-compression",
-      "reason": "Its damage for explosion radius lost needs a hook (ABA-306)."
+      "reason": "Its damage for explosion radius lost needs a hook (ABA-313)."
     },
     {
       "module": "primary-exhilarate",
@@ -499,11 +611,11 @@
     },
     {
       "module": "primary-overcharge",
-      "reason": "Its \"While at or above 90% Energy\", and multishot from max Energy, need a trigger the engine lacks (ABA-305)."
+      "reason": "Its \"While at or above 90% Energy\", and multishot from max Energy, need a trigger the engine lacks (ABA-311)."
     },
     {
       "module": "primary-plated-round",
-      "reason": "Its damage from rounds loaded needs a hook (ABA-306)."
+      "reason": "Its damage from rounds loaded needs a hook (ABA-313)."
     },
     {
       "module": "residual-boils",
@@ -527,31 +639,23 @@
     },
     {
       "module": "secondary-enervate",
-      "reason": "Its critical chance that resets after 6 big crits needs a hook (ABA-306)."
+      "reason": "Its critical chance that resets after 6 big crits needs a hook (ABA-314)."
     },
     {
       "module": "secondary-fortifier",
-      "reason": "Its x8 damage to Overguard needs a hook (ABA-306)."
+      "reason": "Its x8 damage to Overguard needs a hook (ABA-314)."
     },
     {
       "module": "secondary-irradiate",
-      "reason": "Its 180% of the hit to enemies near one with 10 Radiation stacks needs a hook (ABA-306)."
-    },
-    {
-      "module": "secondary-kinship",
-      "reason": "Its \"While Buffing Ally Warframes\" needs a trigger the engine lacks (ABA-305)."
-    },
-    {
-      "module": "secondary-outburst",
-      "reason": "Its spending of the melee combo needs a hook (ABA-306)."
+      "reason": "Its 180% of the hit goes to the other enemies within 7 m, not the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
     },
     {
       "module": "secondary-shiver",
-      "reason": "Its damage per Cold stack on the enemy needs a trigger the engine lacks (ABA-305)."
+      "reason": "Its damage per Cold stack on the enemy needs a trigger the engine lacks (ABA-310)."
     },
     {
       "module": "secondary-surge",
-      "reason": "Its next-shot multiplier from Energy needs a hook (ABA-306)."
+      "reason": "Its next-shot multiplier from Energy needs a hook (ABA-312)."
     }
   ]
 }

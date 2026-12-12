@@ -82,12 +82,12 @@ const triggerOf = (event: string): string | null => {
 };
 
 /**
- * `On Kill:` and the like, alone or before a sentence on its line: the trigger of the lines under
- * it, or null where it has no rule.
+ * `On Kill:`, `While Overshields Active:` and the like, alone or before a sentence on its line: the
+ * trigger of the lines under it, or null where it has no rule.
  */
 export const headerOf = (
   line: string,
 ): { readonly trigger: string | null; readonly rest: string } | undefined => {
-  const [, event, rest = ''] = /^On ([^:]+):\s*(.*)$/.exec(line) ?? [];
+  const [, event, rest = ''] = /^(?:On|While) ([^:]+):\s*(.*)$/.exec(line) ?? [];
   return event === undefined ? undefined : { trigger: triggerOf(event), rest };
 };

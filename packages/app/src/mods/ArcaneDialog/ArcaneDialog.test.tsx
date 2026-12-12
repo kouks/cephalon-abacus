@@ -7,7 +7,7 @@ import { library, moduleOf, weaponOf } from '@/testing/library';
 import { ArcaneDialog } from './ArcaneDialog';
 
 const dialog = (equipped = [moduleOf('primary-merciless')]) => {
-  const onPick = vi.fn();
+  const onPick = vi.fn<(id: string, rank: number) => void>();
   const onOpenChange = vi.fn();
   render(
     <ArcaneDialog
@@ -34,8 +34,10 @@ it('picks an arcane at its max rank by keyboard alone, and closes', async () => 
   const { onPick, onOpenChange } = dialog();
   await userEvent.tab();
   await userEvent.tab();
-  expect(document.activeElement?.textContent).toContain('Primary Blight');
+  const focused = document.activeElement?.textContent ?? '';
   await userEvent.keyboard('{Enter}');
-  expect(onPick).toHaveBeenCalledWith('primary-blight', 5);
+  const [id = '', rank] = onPick.mock.calls[0] ?? [];
+  expect(focused).toContain(library.modules.get(id)?.name);
+  expect(rank).toBe(5);
   expect(onOpenChange).toHaveBeenCalledWith(false);
 });

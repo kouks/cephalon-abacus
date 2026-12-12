@@ -98,7 +98,8 @@ describe('a trigger that gives stacks by chance (BIBLE §13, ABA-126)', () => {
 
 describe('triggers a fight never meets (ABA-126)', () => {
   it('stay as the scenario sets them', () => {
-    for (const trigger of ['onDamaged', 'onMeleeKill', 'onWallLatch'] as const) {
+    const players = ['onRoll', 'onAbilityCast', 'onOwnShieldBreak', 'onWeaponSwap'] as const;
+    for (const trigger of ['onDamaged', 'onMeleeKill', 'onWallLatch', ...players] as const) {
       expect(isEarning({ ...galvanized('all'), trigger })).toBe(false);
     }
   });

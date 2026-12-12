@@ -4,6 +4,30 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
+      "id": "fractalized-reset",
+      "name": "Fractalized Reset",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
+      "source": "https://wiki.warframe.com/w/Fractalized_Reset",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["On Ability Cast:", "+240% Reload Speed for 5s"],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.4,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 5 }
+          }
+        }
+      ]
+    },
+    {
       "id": "primary-blight",
       "name": "Primary Blight",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
