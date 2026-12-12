@@ -10,7 +10,6 @@ const meta = {
   args: {
     gameVersion: '44.1.4.1',
     onShare: fn(),
-    onSave: fn(),
     children: (
       <BuildTabs
         builds={[

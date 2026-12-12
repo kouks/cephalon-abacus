@@ -93,11 +93,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
   const { library, notices } = screen;
   return (
     <div className={styles.screen}>
-      <TopBar
-        gameVersion={screen.gameVersion}
-        onShare={screen.handleShare}
-        onSave={screen.handleSave}
-      >
+      <TopBar gameVersion={screen.gameVersion} onShare={screen.handleShare}>
         <BuildTabs {...screen.tabs} />
       </TopBar>
       <main className={styles.main}>

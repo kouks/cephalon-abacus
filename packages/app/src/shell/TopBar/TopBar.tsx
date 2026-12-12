@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-aria-components';
 
 import { Button } from '@/ui/Button/Button';
 
@@ -11,22 +12,24 @@ export type TopBarProps = {
   /** The build tabs. */
   readonly children: ReactNode;
   readonly onShare: () => void;
-  readonly onSave: () => void;
 };
 
-/** The app's name, its builds, the game version it is for, and Share and Save. */
+/** The app's name, a link home, its builds, the game version it is for, and Share. */
 export const TopBar = (props: TopBarProps) => {
   const { version } = useTopBar(props);
   return (
     <header className={styles.bar}>
-      <h1 className={styles.name}>Cephalon Abacus</h1>
+      <h1 className={styles.name}>
+        <Link href="/" className={styles.home}>
+          Cephalon Abacus
+        </Link>
+      </h1>
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>
         <Button variant="secondary" onPress={props.onShare}>
           Share
         </Button>
-        <Button onPress={props.onSave}>Save build</Button>
       </div>
     </header>
   );

@@ -25,7 +25,7 @@ const at = (path: string, state?: unknown) => (
 
 it('opens the build screen at /build, the app name its heading, while the library loads', () => {
   const page = renderToStaticMarkup(at('/build'));
-  expect(page).toMatch(/<h1[^>]*>Cephalon Abacus<\/h1>/);
+  expect(page).toMatch(/<h1[^>]*><a[^>]*href="\/"[^>]*>Cephalon Abacus<\/a><\/h1>/);
   expect(page).toContain('Loading the library');
   expect(page).not.toContain('Scenario, as JSON');
 });

@@ -73,9 +73,9 @@ const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   };
 };
 
-/** What the screen starts with on a weapon picked first: a bare build of it, alone. */
-export const buildsOn = (weapon: Pick<Weapon, 'id' | 'name'>): Builds =>
-  withBuild({ ...DEFAULT_BUILDS, builds: [], nextId: 1 }, bareOn(weapon));
+/** What the screen starts with on a weapon picked first: a bare build of it, after those kept. */
+export const buildsOn = (weapon: Pick<Weapon, 'id' | 'name'>, kept?: Builds): Builds =>
+  withBuild(kept ?? { ...DEFAULT_BUILDS, builds: [], nextId: 1 }, bareOn(weapon));
 
 /** A new, bare build of the weapon, on screen. */
 export const addBuild = (state: Builds, weapon: Weapon): Builds => withBuild(state, bareOn(weapon));
