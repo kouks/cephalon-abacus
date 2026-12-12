@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { userEvent } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
@@ -56,3 +57,10 @@ export const Modded: Story = {};
 
 /** A bare Felarx: every slot empty, the picker filling the first. */
 export const Bare: Story = { args: { start: must(DEFAULT_BUILDS.builds[0], 'A default build') } };
+
+/** Slot 7 pressed: the picker open on it, and the slot marked as the one the next pick fills. */
+export const NextSlot: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^Add mod, Slot 7, empty/ }));
+  },
+};

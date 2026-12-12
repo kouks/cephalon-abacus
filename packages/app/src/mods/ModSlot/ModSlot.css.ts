@@ -16,7 +16,8 @@ export const zone = style({
   outline: `${theme.focus.width} dashed transparent`,
   outlineOffset: '3px',
   selectors: {
-    '&[data-drop-target]': { outlineColor: theme.color.accent.base },
+    // The slot the next pick fills is marked as a drop target is: a mod goes there (ABA-301).
+    '&[data-drop-target], &[data-next]': { outlineColor: theme.color.accent.base },
     '&[data-dragging]': { opacity: 0.5 },
   },
 });

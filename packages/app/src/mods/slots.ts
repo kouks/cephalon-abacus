@@ -9,7 +9,12 @@ export type Equipped = {
   readonly set?: { readonly equipped: number; readonly pieces: number };
 };
 
-export type SlotState = { readonly polarity?: Polarity; readonly equipped?: Equipped };
+export type SlotState = {
+  readonly polarity?: Polarity;
+  readonly equipped?: Equipped;
+  /** The next mod picked goes in it: marked while the picker is open. */
+  readonly isNext?: true;
+};
 
 /** A mod slot by its place, or the exilus or arcane slot. */
 export type SlotId = number | 'exilus' | 'arcane';

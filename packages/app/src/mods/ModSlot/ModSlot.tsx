@@ -36,6 +36,8 @@ export type ModSlotProps = {
   readonly onRankChange?: (rank: number) => void;
   /** A polarity Forma gives it, by the button on its corner, which shows its polarity then. */
   readonly onPolarize?: (polarity: Polarity | 'none') => void;
+  /** The next mod picked goes in it: a dashed accent outline, and said in its description. */
+  readonly isNext?: true;
 };
 
 const Empty = ({
@@ -65,6 +67,28 @@ const Corners = ({ label, polarity, problem, onPolarize }: ModSlotProps) => (
     {problem !== undefined && (
       <span className={styles.badge} aria-hidden="true">
         <Icon name="warning" />
+      </span>
+    )}
+  </>
+);
+
+type SaidProps = {
+  readonly id: string;
+  readonly problem: string | undefined;
+  readonly isNext: true | undefined;
+};
+
+/** What its button's description says, in hidden spans: its problem, and that it is next. */
+const Said = ({ id, problem, isNext }: SaidProps) => (
+  <>
+    {problem !== undefined && (
+      <span id={id} className={control.hidden}>
+        {problem}
+      </span>
+    )}
+    {isNext && (
+      <span id={`${id}-next`} className={control.hidden}>
+        The next mod picked goes here
       </span>
     )}
   </>
@@ -108,11 +132,7 @@ export const ModSlot = (props: ModSlotProps) => {
           {corners}
         </ModCard>
       )}
-      {problem !== undefined && (
-        <span id={slot.problemId} className={control.hidden}>
-          {problem}
-        </span>
-      )}
+      <Said id={slot.problemId} problem={problem} isNext={props.isNext} />
     </div>
   );
 };
