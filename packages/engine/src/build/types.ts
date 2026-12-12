@@ -26,7 +26,7 @@ export type CollectedEffect = Omit<Effect, 'value'> & {
   readonly value: number;
   readonly times: readonly Variable[];
   /** How the variables but `stack` come to what it is times (BIBLE §13). Absent: as they are. */
-  readonly shape?: Pick<Expr, 'over' | 'per' | 'max'>;
+  readonly shape?: Pick<Expr, 'power' | 'over' | 'per' | 'max'>;
 };
 
 /** One switch: the effects of one source on one trigger. */

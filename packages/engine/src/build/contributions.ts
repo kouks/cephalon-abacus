@@ -5,6 +5,14 @@ import type { Player } from '@abacus/data/schema/player';
 import { conditionalKey, switchOf } from './conditionals';
 import type { Collected, CollectedEffect, Conditional, Contribution } from './types';
 
+/** What an attack's stats and damage come to, which some effects scale with (BIBLE §13). */
+export type AttackVariables = {
+  readonly aoeRadius: number;
+  readonly magazine: number;
+  /** Each damage type's share of the damage, times the status chance. */
+  readonly statusChanceOf: ReadonlyMap<string, number>;
+};
+
 /**
  * What effects scale with in a fight, besides stacks: the status types and the stacks of each status
  * on the enemy a hit meets, and the combo. Ability strength is taken as they're collected.
@@ -16,6 +24,8 @@ export type Variables = {
   readonly stacksOf?: ReadonlyMap<string, number>;
   /** The player's armor, shields and energy. Absent: none. */
   readonly player?: Player;
+  /** The attack's own, once a first build of it has them. Absent: none. */
+  readonly attack?: AttackVariables;
 };
 
 type Scaling = Exclude<Variable, 'stack' | 'abilityStrength'>;
@@ -31,17 +41,35 @@ const PLAYER: ReadonlySet<string> = new Set([
   'maxEnergy',
 ]);
 
-const isPlayers = (name: Scaling): name is keyof Player => PLAYER.has(name);
+const isPlayers = (name: string): name is keyof Player => PLAYER.has(name);
+
+type Typed = Extract<Scaling, `${string}:${string}`>;
+
+type Owned = Exclude<Scaling, Typed | 'statusType' | 'comboTier'>;
+
+const isTyped = (name: Scaling): name is Typed => name.includes(':');
+
+/** The stacks of a type's status on the enemy, or its share of the status chance. */
+const typedOf = (name: Typed, { stacksOf, attack }: Variables) => {
+  const [kind, type = ''] = name.split(':');
+  return (kind === 'stacksOf' ? stacksOf : attack?.statusChanceOf)?.get(type) ?? 0;
+};
+
+/** The player's armor, shields and energy, or the attack's radius and magazine. */
+const ownOf = (name: Owned, { player, attack }: Variables) =>
+  (isPlayers(name) ? player?.[name] : attack?.[name]) ?? 0;
 
 const variableOf = (name: Scaling, variables: Variables): number => {
   if (name === 'statusType' || name === 'comboTier') return variables[name];
-  if (isPlayers(name)) return variables.player?.[name] ?? 0;
-  return variables.stacksOf?.get(name.slice('stacksOf:'.length)) ?? 0;
+  return isTyped(name) ? typedOf(name, variables) : ownOf(name, variables);
 };
 
-/** Less `over`, never below none, in whole steps of `per` (BIBLE §13). */
-const shaped = (amount: number, { over = 0, per }: NonNullable<CollectedEffect['shape']>) => {
-  const past = Math.max(amount - over, 0);
+/** To the `power`, less `over`, never below none, in whole steps of `per` (BIBLE §13). */
+const shaped = (
+  amount: number,
+  { power = 1, over = 0, per }: NonNullable<CollectedEffect['shape']>,
+) => {
+  const past = Math.max(amount ** power - over, 0);
   return per === undefined ? past : Math.floor(past / per);
 };
 

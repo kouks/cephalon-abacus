@@ -300,6 +300,23 @@
       }
     },
     {
+      "module": "melee-doughty",
+      "reason": "+1.0x critical multiplier, added flat, for each 10% of Puncture status chance: Puncture's share of the modded damage times the modded status chance, at most +50x (the wiki's page and its worked example). The page rounds it to 0.1; the engine doesn't. Whether it is flat, or added to the crit damage mods, is untested (ABA-313).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.damageFlat",
+            "op": "ADD",
+            "value": {
+              "value": 10,
+              "times": ["statusChanceOf:puncture"],
+              "max": 50
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "melee-duplicate",
       "reason": "An extra hit, a copy of the hit, that only a yellow crit makes, as likely as its rank says: 25% to 100% (the wiki's page, T-67). The text gives max rank alone.",
       "fields": {
@@ -383,6 +400,56 @@
               "times": ["armor"],
               "over": 1000,
               "max": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-compression",
+      "reason": "While aiming, x0.2 explosion radius, and +100% damage and +5.5% ammo efficiency for each metre of radius lost (the wiki's page). A fifth is left, so 4 m is lost for each metre left: +400% and +22% a metre left. It reads the modded radius, as the page's bonuses with Primed Firestorm do. Its damage multiplies the other bonuses, as on most of the page's weapons (a few add instead), and reaches the direct hit of a shot whose projectile explodes. Continuous weapons take none (ABA-313).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "aoeRadius",
+            "op": "MULTIPLY",
+            "value": -0.8,
+            "condition": {
+              "trigger": "whileAiming",
+              "target": "self"
+            },
+            "filter": {
+              "exceptTags": ["continuous"]
+            }
+          },
+          {
+            "bucket": "damage.final.compression",
+            "op": "MULTIPLY",
+            "value": {
+              "value": 4,
+              "times": ["aoeRadius"]
+            },
+            "condition": {
+              "trigger": "whileAiming",
+              "target": "self"
+            },
+            "filter": {
+              "exceptTags": ["continuous"]
+            }
+          },
+          {
+            "bucket": "ammoEfficiency",
+            "op": "ADD",
+            "value": {
+              "value": 0.22,
+              "times": ["aoeRadius"]
+            },
+            "condition": {
+              "trigger": "whileAiming",
+              "target": "self"
+            },
+            "filter": {
+              "exceptTags": ["continuous"]
             }
           }
         ]
@@ -493,6 +560,36 @@
             "condition": {
               "trigger": "whileEnergyAt90",
               "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-plated-round",
+      "reason": "On reload, +15% × √(5 × magazine) damage, additive to Serration, for 10 s: +75% at 5 rounds, +300% at 80 (the wiki's page and its table). A fight reloads full magazines. The page doesn't say whether it reads the base magazine or the modded one: the modded one here. Bows don't reload (ABA-313).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.3354101966,
+              "times": ["magazine"],
+              "power": 0.5
+            },
+            "condition": {
+              "trigger": "onReload",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 10
+              }
+            },
+            "filter": {
+              "exceptTags": ["bow"]
             }
           }
         ]
@@ -749,10 +846,6 @@
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
     {
-      "module": "melee-doughty",
-      "reason": "Its critical damage from Puncture status chance needs a hook (ABA-313)."
-    },
-    {
       "module": "melee-fortification",
       "reason": "No effect on damage: armor for the wearer."
     },
@@ -781,20 +874,12 @@
       "reason": "A Kitgun arcane, and the library has no Kitguns."
     },
     {
-      "module": "primary-compression",
-      "reason": "Its damage for explosion radius lost needs a hook (ABA-313)."
-    },
-    {
       "module": "primary-exhilarate",
       "reason": "No effect on damage: energy regeneration."
     },
     {
       "module": "primary-obstruct",
       "reason": "No effect on damage: it jams enemy weapons."
-    },
-    {
-      "module": "primary-plated-round",
-      "reason": "Its damage from rounds loaded needs a hook (ABA-313)."
     },
     {
       "module": "residual-boils",

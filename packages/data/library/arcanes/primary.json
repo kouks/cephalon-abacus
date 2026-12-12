@@ -108,6 +108,43 @@
       ]
     },
     {
+      "id": "primary-compression",
+      "name": "Primary Compression",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
+      "source": "https://wiki.warframe.com/w/Primary_Compression",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On aim: x0.2 explosion radius, +100% damage and +5.5% ammo efficiency for every 1m radius lost."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "aoeRadius",
+          "op": "MULTIPLY",
+          "value": -0.8,
+          "condition": { "trigger": "whileAiming", "target": "self" },
+          "filter": { "exceptTags": ["continuous"] }
+        },
+        {
+          "bucket": "damage.final.compression",
+          "op": "MULTIPLY",
+          "value": { "value": 4, "times": ["aoeRadius"] },
+          "condition": { "trigger": "whileAiming", "target": "self" },
+          "filter": { "exceptTags": ["continuous"] }
+        },
+        {
+          "bucket": "ammoEfficiency",
+          "op": "ADD",
+          "value": { "value": 0.22, "times": ["aoeRadius"] },
+          "condition": { "trigger": "whileAiming", "target": "self" },
+          "filter": { "exceptTags": ["continuous"] }
+        }
+      ]
+    },
+    {
       "id": "primary-crux",
       "name": "Primary Crux",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
@@ -298,6 +335,33 @@
           "op": "STACKING_MULTIPLY",
           "value": { "value": 0.0035, "times": ["maxEnergy"], "max": 3.5 },
           "condition": { "trigger": "whileEnergyAt90", "target": "self" }
+        }
+      ]
+    },
+    {
+      "id": "primary-plated-round",
+      "name": "Primary Plated Round",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
+      "source": "https://wiki.warframe.com/w/Primary_Plated_Round",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Reload: Deal increased damage per round loaded based on max magazine size. Lasts for 10s."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.3354101966, "times": ["magazine"], "power": 0.5 },
+          "condition": {
+            "trigger": "onReload",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 10 }
+          },
+          "filter": { "exceptTags": ["bow"] }
         }
       ]
     },
