@@ -32,6 +32,9 @@ const aimWords = ({ aim, distance }: Scenario) => [
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
 
+const killWords = ({ killRate }: Scenario) =>
+  killRate === undefined ? [] : [`${formatStat(killRate)} kills/s`];
+
 /** Those that start with no stacks, but those aiming sets, which aren't set here. */
 const offWords = (switches: readonly Switched[], { conditionals }: Scenario['build']) => {
   const off = switches.filter(
@@ -67,6 +70,7 @@ export const conditionsSummaryOf = ({
     ...strengthWords(scenario.build),
     ...lengthWords(scenario),
     ...aimWords(scenario),
+    ...killWords(scenario),
     ...offWords(switches, scenario.build),
     ...buffWords(build, library),
     ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),

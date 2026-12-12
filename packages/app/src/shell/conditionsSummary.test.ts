@@ -50,6 +50,10 @@ describe('conditionsSummaryOf', () => {
     expect(summaryOf(felarx, { distance: 10 })).toBe('Defaults');
   });
 
+  it('names the kills elsewhere where any are set', () => {
+    expect(summaryOf(felarx, { killRate: 1.5 })).toBe('1.5 kills/s');
+  });
+
   it('counts the conditionals that start off, but those aiming sets', () => {
     const switches = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
     const off = withSettings({ conditionals: { all: 'off', overrides: [] } });
