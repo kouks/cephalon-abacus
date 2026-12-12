@@ -73,6 +73,7 @@ export type SavedModule =
   | `enemies/${EnemyPartition}`
   | 'enemyBodyParts'
   | 'conditionOverload'
+  | 'stances'
   | `evolutions/${string}`;
 
 /** The wiki's pages the importers read, by the name of the file each is saved as. */
@@ -87,6 +88,7 @@ const PAGES: Readonly<Record<SavedModule, string>> = {
   ) as Record<`enemies/${EnemyPartition}`, string>),
   enemyBodyParts: 'Enemy_Body_Parts',
   conditionOverload: 'Condition_Overload_(Mechanic)',
+  stances: 'Module:Stances/data',
   ...Object.fromEntries(
     Object.entries(EVOLUTION_PAGES).map(([name, page]) => [`evolutions/${name}`, page]),
   ),

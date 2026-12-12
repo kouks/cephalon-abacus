@@ -12,7 +12,10 @@ const attackOf = ({ field }: Note) => field.slice(LEFT_OUT.length + 1).split('.'
  * What `data:weapons` left out, a line each (ABA-289): each weapon it didn't write, with its notes,
  * and each it wrote without some firing modes, with those modes' attacks.
  */
-export const leftOutLines = (written: readonly Weapon[], notes: readonly Note[]): string[] => {
+export const leftOutLines = (
+  written: readonly Pick<Weapon, 'name'>[],
+  notes: readonly Note[],
+): string[] => {
   const names = new Set(written.map(({ name }) => name));
   const byWeapon = Map.groupBy(notes, ({ weapon }) => weapon);
   return [...byWeapon].flatMap(([weapon, own]) => {

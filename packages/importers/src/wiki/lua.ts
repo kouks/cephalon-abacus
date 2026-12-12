@@ -42,6 +42,9 @@ const isHuge = (node: Expression) =>
 /** The literals the wiki's data modules hold: tables, strings, numbers, booleans and `math.huge`. */
 const valueOf = (node: Expression): LuaValue => {
   if (node.type === 'TableConstructorExpression') return tableOf(node);
+  // A name no module defines is nil, as Lua reads it: Blind Justice's unquoted Knockdown.
+  // shortcut: a local's name reads as nil too; look locals up once a module puts one in a table.
+  if (node.type === 'Identifier') return null;
   if (node.type === 'UnaryExpression' && node.operator === '-') {
     return -Number(valueOf(node.argument));
   }
@@ -64,10 +67,19 @@ const localsOf = (body: readonly Statement[]): ReadonlyMap<string, Expression> =
     ),
   );
 
-/** What a data module returns: `return { … }`, or a local it built (`return modData`). */
+/** A call's one argument: `addSharedCombos(StanceData)`'s table, what the importers read of it. */
+const passedTo = (node: Expression | undefined) =>
+  node?.type === 'CallExpression' && node.arguments.length === 1 ? node.arguments[0] : node;
+
+/**
+ * What a data module returns: `return { … }`, a local it built (`return modData`), or a local it
+ * passes to a function (`return addSharedCombos(StanceData)`, which adds each stance its class's
+ * heavy, slide and other combos, none of which the importers read).
+ */
 export const luaModule = (source: string): LuaValue => {
   const { body } = luaparse.parse(source);
-  const returned = body.find((statement) => statement.type === 'ReturnStatement')?.arguments[0];
+  const statement = body.find((each) => each.type === 'ReturnStatement');
+  const returned = passedTo(statement?.arguments[0]);
   const value = returned?.type === 'Identifier' ? localsOf(body).get(returned.name) : returned;
   if (value === undefined) throw new Error('A data module returns one table');
   return valueOf(value);
