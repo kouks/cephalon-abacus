@@ -91,7 +91,7 @@ const stanceOf = ({ build, library }: Loadout) => {
 export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}): BuiltAttack => {
   const { build, library, weapon, collected, combo, sniper, stance, assumptions } = loadout;
   const { attack, patched } = patchAttack(given, hooksAt(weapon, where));
-  const { bodyParts = [], moment = momentOf(collected, combo) } = where;
+  const { bodyParts = [], moment = momentOf(collected, combo, build.player) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const contributions = [
     ...contributionsTo(collected, library, { selection, moment }),

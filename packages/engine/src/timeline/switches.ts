@@ -24,6 +24,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'onOwnShieldBreak',
   'onWeaponSwap',
   'whileOvershields',
+  'whileEnergyAt90',
   'whileBuffingAllies',
 ]);
 

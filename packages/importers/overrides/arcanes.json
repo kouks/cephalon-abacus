@@ -270,6 +270,52 @@
       }
     },
     {
+      "module": "melee-retaliation",
+      "reason": "30% × whole 200s of current shields + 15% × whole 200s of overshields, up to 420%, additive to Pressure Point (the wiki's page): the build's player shields. Each part has the cap, so with 2,800 shields or more, overshields add past it, which the page's cap doesn't allow (ABA-311).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.3,
+              "times": ["shields"],
+              "per": 200,
+              "max": 4.2
+            }
+          },
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.15,
+              "times": ["overshields"],
+              "per": 200,
+              "max": 4.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-bulwark",
+      "reason": "+1% damage for each unit of the Warframe's armor past 1,000, up to +500%, additive to Serration (the wiki's page): the build's player armor (ABA-311).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.01,
+              "times": ["armor"],
+              "over": 1000,
+              "max": 5
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "primary-deadhead",
       "reason": "Its stacks run out one at a time, as the wiki's Merciless page says of these arcanes (CLAUDE.md). Its +30% headshot damage is a passive at max rank alone, with or without stacks (T-90).",
       "fields": {
@@ -354,6 +400,27 @@
             "op": "STACKING_MULTIPLY",
             "value": 0.3,
             "fromRank": 5
+          }
+        ]
+      }
+    },
+    {
+      "module": "primary-overcharge",
+      "reason": "While the player has 90% of their energy or more, multishot of 35% of their max energy, up to 350% (the wiki's page): the build's player max energy, and a switch for the 90%. Its page doesn't say how the multishot joins the mods: it adds to them, as arcanes' bonuses do (ABA-311).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "multishot",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.0035,
+              "times": ["maxEnergy"],
+              "max": 3.5
+            },
+            "condition": {
+              "trigger": "whileEnergyAt90",
+              "target": "self"
+            }
           }
         ]
       }
@@ -603,10 +670,6 @@
       "reason": "It spreads the hit's elemental statuses to the other enemies within 20 m, and does nothing to the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
     },
     {
-      "module": "melee-retaliation",
-      "reason": "Its damage from the wearer's shields needs a hook (ABA-311)."
-    },
-    {
       "module": "melee-vortex",
       "reason": "No effect on damage: it pulls enemies in."
     },
@@ -627,10 +690,6 @@
       "reason": "A Kitgun arcane, and the library has no Kitguns."
     },
     {
-      "module": "primary-bulwark",
-      "reason": "Its damage from the wearer's armor needs a hook (ABA-311)."
-    },
-    {
       "module": "primary-compression",
       "reason": "Its damage for explosion radius lost needs a hook (ABA-313)."
     },
@@ -641,10 +700,6 @@
     {
       "module": "primary-obstruct",
       "reason": "No effect on damage: it jams enemy weapons."
-    },
-    {
-      "module": "primary-overcharge",
-      "reason": "Its \"While at or above 90% Energy\", and multishot from max Energy, need a trigger the engine lacks (ABA-311)."
     },
     {
       "module": "primary-plated-round",

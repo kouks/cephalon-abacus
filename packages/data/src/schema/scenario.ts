@@ -13,6 +13,7 @@ import {
   positiveInt,
   slugSchema,
 } from './primitives';
+import { aimSchema, playerSchema } from './player';
 import { progenitorSchema } from './progenitor';
 import { comboInputSchema } from './stance';
 
@@ -50,6 +51,8 @@ const buildSchema = object({
    * with it. Absent: 100%.
    */
   abilityStrength: positive.exactOptional(),
+  /** The player's armor, shields and energy, for what scales with them (BIBLE §13). Absent: none. */
+  player: playerSchema.exactOptional(),
   /**
    * A sniper rifle's shot combo, the hits on its counter before the shot (BIBLE §4): while aiming,
    * `evaluate` counts every hit at it and one more, the hit's own (T-81), and a fight starts from it.
@@ -117,16 +120,6 @@ const targetSchema = object({
   /** What its parts with health of their own have left, by the part's id (BIBLE §11). Absent: all. */
   parts: z.record(slugSchema, nonNegative).readonly().exactOptional(),
 });
-
-const TOLERANCE = 1e-9;
-const aimSchema = object({
-  head: nonNegative,
-  body: nonNegative,
-  /** The part that the head's share hits. Absent: the head, or else the part that counts as one (a Charger's mouth). */
-  weakPoint: slugSchema.exactOptional(),
-  /** Metres from the target's body that the shot lands: only an explosion gets to it. Absent: it hits. */
-  missBy: nonNegative.exactOptional(),
-}).refine(({ head, body }) => Math.abs(head + body - 1) < TOLERANCE, 'head and body add up to 1');
 
 /** Everything one evaluation needs (BIBLE §15). */
 export const scenarioSchema = object({

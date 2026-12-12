@@ -26,6 +26,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onOwnShieldBreak: 'when your shields break',
   onWeaponSwap: 'on swapping to it',
   whileOvershields: 'while you have overshields',
+  whileEnergyAt90: 'while your energy is 90% or more',
   whileBuffingAllies: 'while buffing allies',
   whileAiming: 'while aiming',
   incarnonFormActive: 'in Incarnon form',
@@ -50,6 +51,7 @@ const NEVER_MET: ReadonlySet<Trigger> = new Set([
   'onOwnShieldBreak',
   'onWeaponSwap',
   'whileOvershields',
+  'whileEnergyAt90',
   'whileBuffingAllies',
 ]);
 
