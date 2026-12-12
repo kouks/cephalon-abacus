@@ -24,7 +24,7 @@ const LAUNCHER = `{
   Attacks = {
     { AttackIndex = 1, AttackName = "Normal Attack", Damage = { Impact = 75 }, AmmoCost = 1,
       CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1, FireRate = 1, Multishot = 1,
-      ShotType = "Projectile", ShotSpeed = 20, PunchThrough = 0, ForcedProcs = { "Impact", "Stagger" } },
+      ShotType = "Projectile", ShotSpeed = 20, PunchThrough = 0, ForcedProcs = { "Impact", "Stagger", "Frenzy" } },
     { AttackIndex = 2, AttackParentIndex = 1, AttackName = "Grenade Detonation",
       Damage = { Blast = 350 }, CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1,
       FireRate = 1, Multishot = 1, ShotType = "AoE", Range = 4,
@@ -76,11 +76,13 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(gun.attacks[1]).not.toHaveProperty('range');
   });
 
-  it('notes what it has no rule for, rather than guess', () => {
-    expect(gunFrom(LAUNCHER).notes).toEqual([
+  it('notes what it has no rule for, rather than guess, and drops a stagger (ABA-289)', () => {
+    const { gun, notes } = gunFrom(LAUNCHER);
+    expect(notes).toEqual([
       'Zoom: "6x (+20% Critical Chance)"',
-      'Normal Attack.ForcedProcs: "Stagger"',
+      'Normal Attack.ForcedProcs: "Frenzy"',
     ]);
+    expect(gun.attacks[0]).toMatchObject({ forcedProcs: [{ status: 'knockback', count: 1 }] });
     const odd = LAUNCHER.replace('"Launcher"', '"Arch-Gun"').replace('"Active"', '"Mag Burst"');
     expect(gunFrom(odd).notes).toEqual(
       expect.arrayContaining(['Class: "Arch-Gun"', 'Normal Attack.Trigger: "Mag Burst"']),

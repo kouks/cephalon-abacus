@@ -80,8 +80,27 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
   });
 
   it('notes an attack it has no rule for, and a class whose heavy procs it doesn’t know', () => {
-    const { notes } = meleeFrom(weaponOf('Tonfa'));
-    expect(notes).toEqual(['Attacks: "Spectral Dagger"', 'HeavyAttack.ForcedProcs: "tonfa"']);
+    const { notes } = meleeFrom(weaponOf('Glaive'));
+    expect(notes).toEqual([
+      'leftOut.Spectral Dagger.Attacks: "no rule"',
+      'Heavy Attack.ForcedProcs: "glaive"',
+    ]);
+  });
+
+  it('gives a machete’s heavy attack its four hits of 125%, the third with Bleed (ABA-290)', () => {
+    const { attacks, notes } = meleeFrom(weaponOf('Machete'));
+    const later = ['heavy-second-hit', 'heavy-third-hit', 'heavy-fourth-hit'];
+    expect(notes).toEqual(['leftOut.Spectral Dagger.Attacks: "no rule"']);
+    expect(attacks.map(({ id }) => id)).toEqual(['normal', 'heavy', ...later, 'slide', 'slam']);
+    expect(attacks[1]).toMatchObject({ damage: { impact: 25, slash: 100 }, linkedAttacks: later });
+    expect(attacks[1]).not.toHaveProperty('forcedProcs');
+    expect(attacks[3]).toMatchObject({
+      name: 'Heavy Attack Third Hit',
+      damage: { impact: 25, slash: 100 },
+      forcedProcs: [{ status: 'bleed', count: 1 }],
+      flags: ['canHeadshot', 'canCrit', 'heavy'],
+    });
+    expect(attacks[2]).not.toHaveProperty('forcedProcs');
   });
 
   it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
