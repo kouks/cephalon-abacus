@@ -67,10 +67,10 @@ export const weaponClassSchema = z.enum([...GUN_CLASSES, ...MELEE_CLASSES], {
   error: ({ input }) => `"${String(input)}" is not a weapon class (schema/weaponClass.ts)`,
 });
 
-/** A free tag mods filter on, e.g. "AOE" or "INCARNON". */
+/** A free tag mods filter on, e.g. "AOE" or "INCARNON"; the game's "HEAVY SCYTHE_STANCE" has a space. */
 export const compatTagSchema = z
   .string()
-  .regex(/^[A-Z][A-Z0-9_]*$/, 'Expected an upper-case tag, e.g. "AOE"');
+  .regex(/^[A-Z][A-Z0-9_ ]*$/, 'Expected an upper-case tag, e.g. "AOE"');
 
 export type Slot = z.infer<typeof slotSchema>;
 export type WeaponClass = z.infer<typeof weaponClassSchema>;
