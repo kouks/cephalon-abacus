@@ -19,9 +19,10 @@ vi.setConfig({ testTimeout: 20_000 });
  * The main-thread engine, with what it was sent. Its fights say every run is done and go
  * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
  */
-const renderScreen = (fightWait = 0) => {
+const renderScreen = (fightWait = 0, keptFight: Engine['keptFight'] = () => undefined) => {
   const engine: Engine = {
     ...engineNow,
+    keptFight,
     evaluate: vi.fn(engineNow.evaluate),
     simulate: vi.fn<Engine['simulate']>((_scenario, onProgress) => {
       onProgress?.(200, 200);
@@ -71,6 +72,32 @@ it('fights again once changes stop, and at once when Run again is pressed', asyn
     expect(sent('simulate').at(-1)?.seed).toBe(7);
     await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
     expect(sent('simulate')).toHaveLength(3);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('fights a scenario the engine kept at once, without the wait', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+  try {
+    const kept = (scenario: unknown) =>
+      scenarioSchema.parse(scenario).seed === 1
+        ? ({ status: 'failed', message: 'Kept' } as const)
+        : undefined;
+    const { sent } = renderScreen(60_000, kept);
+    const seed = await screen.findByRole('textbox', { name: 'Seed' });
+    await waitFor(() => {
+      expect(sent('simulate')).toHaveLength(1);
+    });
+    await userEvent.clear(seed);
+    await userEvent.type(seed, '7{Enter}');
+    expect(sent('simulate')).toHaveLength(1);
+    await userEvent.clear(seed);
+    await userEvent.type(seed, '1{Enter}');
+    await waitFor(() => {
+      expect(sent('simulate')).toHaveLength(2);
+    });
+    expect(sent('simulate').at(-1)?.seed).toBe(1);
   } finally {
     vi.useRealTimers();
   }
