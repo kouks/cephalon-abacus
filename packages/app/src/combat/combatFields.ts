@@ -18,7 +18,7 @@ export const numberOrNone = (handle: (value: number | undefined) => void) => (va
   handle(Number.isNaN(value) ? undefined : value);
 };
 
-/** Ability strength, kills elsewhere and the fight's length: every weapon has them. */
+/** Ability strength and the fight's length: every weapon has them. Kills elsewhere is the conditionals'. */
 export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
   strength: {
     label: 'Ability strength',
@@ -28,17 +28,6 @@ export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
     step: 0.01,
     onChange: numberOrNone((abilityStrength) => {
       onChange(withBuild(scenario, { abilityStrength }));
-    }),
-  },
-  killRate: {
-    label: 'Kills elsewhere',
-    description: 'On-kill bonuses count them',
-    unit: 'perSecond' as const,
-    value: scenario.killRate ?? 0,
-    minValue: 0,
-    step: 0.1,
-    onChange: numberOrNone((killRate) => {
-      onChange(withScenario(scenario, { killRate: killRate === 0 ? undefined : killRate }));
     }),
   },
   duration: {
