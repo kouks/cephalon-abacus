@@ -157,6 +157,19 @@
       "members": "any"
     },
     {
+      "id": "damage.overguard",
+      "name": "Damage to Overguard",
+      "source": "https://wiki.warframe.com/w/Secondary_Fortifier",
+      "gameVersion": "44.1.4.1",
+      "op": "MULTIPLY",
+      "scope": {
+        "direct": 1,
+        "aoe": 1
+      },
+      "stage": "hit",
+      "confidence": "W"
+    },
+    {
       "id": "base.critChance",
       "name": "Base critical chance added",
       "source": "https://wiki.warframe.com/w/Incarnon",

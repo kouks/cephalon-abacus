@@ -26,6 +26,7 @@ const FACTOR_WORDS: Readonly<Record<Exclude<Factor['name'], Final>, string>> = {
   layer: 'Layer',
   armor: 'Armor',
   amplifier: 'Amplifier',
+  overguard: 'Overguard',
   reduction: 'Damage reduction',
   least: 'Least damage',
   gate: 'Gate',

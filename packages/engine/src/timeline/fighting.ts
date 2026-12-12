@@ -38,6 +38,8 @@ export type Fighting = {
   readonly swing?: number;
   /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
   readonly switches?: Statuses;
+  /** How many times each switch that resets has met its reset since it last did. Absent: none has. */
+  readonly resets?: ReadonlyMap<string, number>;
   /**
    * An Incarnon weapon's gauge, in rounds, whether it is in its form, and until when, for a melee
    * weapon's (BIBLE §14). Absent: none.

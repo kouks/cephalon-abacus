@@ -16,9 +16,11 @@ import type { Met } from './switches';
 
 type Counts = readonly (readonly [Trigger, number])[];
 
-/** How likely a hit is to crit: its tiers past white. */
-const critShare = ({ tiers }: HitResult) =>
-  tiers.reduce((sum, { tier, chance }) => (tier > 0 ? sum + chance : sum), 0);
+/** How likely a hit is to be of a crit tier or past it: 1 is a crit, 2 an orange one. */
+const tierShare = ({ tiers }: HitResult, least: number) =>
+  tiers.reduce((sum, { tier, chance }) => (tier >= least ? sum + chance : sum), 0);
+
+const critShare = (hit: HitResult) => tierShare(hit, 1);
 
 /**
  * How likely a hit is to proc nothing: 1 − its procs in expected value, as its procs are one sure
@@ -63,6 +65,27 @@ const isNormalMelee = ({ built }: PelletHit) => built.combo !== undefined && !is
 const normalMeleeHit = ({ event, hits }: Pick<Happened, 'event' | 'hits'>) =>
   event.kind === 'fire' && hits.filter(isOwn).some(isNormalMelee) ? event.weight : 0;
 
+const isProjectile = ({ built }: PelletHit) => built.attack.shotType === 'projectile';
+
+const amountOf = (hits: readonly PelletHit[]) => hits.reduce((sum, { amount }) => sum + amount, 0);
+
+/**
+ * A shot meets `onHit` once, a projectile's pellets once each (Secondary Enervate's page), and
+ * `onBigCrit` as likely as one of its hits is an orange crit or more, once however many.
+ * shortcut: a shot's big crits count as many as they are expected, up to one; exact with one pellet.
+ */
+const shotHits = ({ event, hits }: Pick<Happened, 'event' | 'hits'>): Counts => {
+  const own = hits.filter(isOwn);
+  if (event.kind !== 'fire' || own.length === 0) return [];
+  const projectiles = amountOf(own.filter(isProjectile));
+  const others = own.some((hit) => !isProjectile(hit)) ? event.weight : 0;
+  const big = own.reduce((sum, { hit, amount }) => sum + amount * tierShare(hit, 2), 0);
+  return [
+    ['onHit', projectiles + others],
+    ['onBigCrit', Math.min(big, event.weight)],
+  ];
+};
+
 /** How likely an event broke shields: the shield gate's window it opened, less what was open. */
 const shieldsBroken = (before: EnemyState, after: EnemyState, at: number) =>
   after.gate === undefined || after.gate === before.gate
@@ -95,13 +118,14 @@ type Reading = {
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
- * that hits; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
+ * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
  * kill elsewhere, on a weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
   tally([
     ...hits.filter(isOwn).flatMap((hit) => hitCounts(hit, reading.library)),
     ['onNormalMeleeHit', normalMeleeHit({ event, hits })],
+    ...shotHits({ event, hits }),
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...(event.kind === 'reloadEnd' ? [['onReload', 1] as const] : []),
     ...(event.kind === 'kill'

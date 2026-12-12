@@ -10,7 +10,7 @@ import type { BucketTotals } from '@/build/totalBuckets';
 import { adaptationFactors, tickHitCap } from '@/resolve/adaptation';
 import type { Defence } from '@/resolve/defence';
 import { tickAttenuation } from '@/resolve/attenuation';
-import { amplifierFactor } from '@/resolve/factors/amplifierFactor';
+import { amplifierFactor, overguardFactors } from '@/resolve/factors/amplifierFactor';
 import { factionFactor, headshotFactor } from '@/resolve/factors/bonusFactors';
 import { effectsOf, factor } from '@/resolve/factors/factor';
 import type { Met } from '@/resolve/factors/layerFactors';
@@ -92,7 +92,7 @@ export const tickLayer = (dot: DotRule, { layer, rules }: Defence): Layer =>
 
 /**
  * The enemy's side on the layer the tick meets: the faction's weakness to the type the tick deals
- * (T-8: Gas's to Gas, and none to a bleed's Cinematic, T-23), the layer, armor, Viral or Magnetic,
+ * (T-8: Gas's to Gas, and none to a bleed's Cinematic, T-23), the layer, armor, Viral or Magnetic, bonuses on Overguard,
  * and reductions.
  */
 export const targetSide = (
@@ -105,6 +105,7 @@ export const targetSide = (
     ...adaptationFactors([dot.dealsAs], met?.defence.adaptation),
     ...layerFactors([dot.dealsAs], met),
     amplifierFactor(totals, met),
+    ...overguardFactors(totals, met),
     reductionFactor(totals, met?.defence.reduction),
   ];
 };

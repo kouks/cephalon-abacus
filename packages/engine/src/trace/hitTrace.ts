@@ -27,6 +27,7 @@ export type FactorName =
   | 'layer'
   | 'armor'
   | 'amplifier'
+  | 'overguard'
   | 'reduction'
   | 'least'
   | 'gate'

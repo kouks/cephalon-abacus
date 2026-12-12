@@ -18,6 +18,7 @@ export const buckets = libraryFile(
   { ...bucket, scope: { direct: 1, proc: 1, aoe: 1 } },
   family,
   { ...bucket, id: 'damage.final', op: 'MULTIPLY', scope: { direct: 1, aoe: 1 }, members: 'any' },
+  { ...bucket, id: 'damage.overguard', op: 'MULTIPLY', scope: { direct: 1, aoe: 1 } },
   { ...bucket, id: 'base.damage', scope: { direct: 1, proc: 1, aoe: 1 }, op: 'ADD' },
   ...['base.critChance', 'base.critMultiplier'].map((id) =>
     stat(id, { scope: { direct: 1, proc: 1, aoe: 1 }, op: 'ADD' }),

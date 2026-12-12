@@ -227,6 +227,52 @@
       "hooks": ["arcane.secondary-encumber"]
     },
     {
+      "id": "secondary-enervate",
+      "name": "Secondary Enervate",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
+      "source": "https://wiki.warframe.com/w/Secondary_Enervate",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["On Hit: Increase Critical Chance by 10%. Resets after 6 Big Critical Hit."],
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.1,
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": {
+              "max": 30,
+              "perTrigger": 1,
+              "decay": "all",
+              "resetOn": "onBigCrit",
+              "resetAfter": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary-fortifier",
+      "name": "Secondary Fortifier",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+      "source": "https://wiki.warframe.com/w/Secondary_Fortifier",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard.",
+        "Deals x8 Extra Damage to Overguard."
+      ],
+      "compat": { "slots": ["secondary"] },
+      "effects": [{ "bucket": "damage.overguard", "op": "MULTIPLY", "value": 7 }]
+    },
+    {
       "id": "secondary-kinship",
       "name": "Secondary Kinship",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",

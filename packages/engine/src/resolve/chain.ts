@@ -6,7 +6,7 @@ import type { Factor } from '@/trace/hitTrace';
 
 import { adaptationFactors } from './adaptation';
 import type { HitCrit } from './crit/hitCrit';
-import { amplifierFactor } from './factors/amplifierFactor';
+import { amplifierFactor, overguardFactors } from './factors/amplifierFactor';
 import { bodyPartFactor } from './factors/bodyPartFactor';
 import { factionFactor, finalFactors } from './factors/bonusFactors';
 import { effectsOf, factor } from './factors/factor';
@@ -86,4 +86,5 @@ export const chainOf = (
   ...adaptationFactors(built.composition.types.keys(), met?.defence.adaptation),
   ...layerFactors(built.composition.types.keys(), met),
   amplifierFactor(built.totals, met),
+  ...overguardFactors(built.totals, met),
 ];
