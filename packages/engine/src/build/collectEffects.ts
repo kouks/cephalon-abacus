@@ -25,13 +25,14 @@ const NONE: Scale = { share: 1, strength: 1 };
 
 const collect = ({ id, name }: Source, effects: readonly Effect[], { share, strength }: Scale) =>
   effects.map(({ value, ...effect }): CollectedEffect => {
-    const times = typeof value === 'object' ? value.times : [];
+    const { value: amount, times = [], ...shape } = typeof value === 'object' ? value : { value };
     const strong = times.includes('abilityStrength') ? strength : 1;
     return {
       ...effect,
       source: { id, name },
-      value: (typeof value === 'object' ? value.value : value) * share * strong,
+      value: amount * share * strong,
       times: times.filter((each) => each !== 'abilityStrength'),
+      ...(Object.keys(shape).length === 0 ? {} : { shape }),
     };
   });
 

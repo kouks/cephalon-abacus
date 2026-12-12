@@ -2,7 +2,7 @@ import type { ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Condition, Trigger } from '@abacus/data/schema/condition';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
-import type { Effect, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
+import type { Effect, Expr, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 import type { ProcHooks } from '@/hooks/procHooks';
 
 import type { EnemyLeftOut, LeftOut } from './leftOut';
@@ -25,6 +25,8 @@ export type CollectedEffect = Omit<Effect, 'value'> & {
   readonly source: Source;
   readonly value: number;
   readonly times: readonly Variable[];
+  /** How the variables but `stack` come to what it is times (BIBLE §13). Absent: as they are. */
+  readonly shape?: Pick<Expr, 'over' | 'per' | 'max'>;
 };
 
 /** One switch: the effects of one source on one trigger. */

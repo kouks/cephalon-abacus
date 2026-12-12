@@ -18,7 +18,8 @@ import { procsOf } from './inflicts';
 import type { Loadout } from './loadout';
 import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
-import { perStatusTypeOf } from './statusTypes';
+import type { AtHit } from './statusTypes';
+import { atHitOf } from './statusTypes';
 import { selectionOf } from './selectEffects';
 import { stanceBonuses } from './stanceHit';
 import { sniperOf } from './sniperCombo';
@@ -28,7 +29,7 @@ import type { AttackStats } from './stats/attackStats';
 import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
 import { contributionsTo, sumBuckets } from './totalBuckets';
-import type { Contribution, Inflict, Switched } from './types';
+import type { Inflict, Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -59,8 +60,8 @@ export type BuiltAttack = {
   readonly switches?: readonly Switched[];
   /** The stance hit it is (BIBLE §12). Absent: none, as an extra hit of its own type has. */
   readonly stance?: StanceHit | undefined;
-  /** What each status type on the target adds to its buckets (BIBLE §5). Absent: nothing. */
-  readonly perStatusType?: readonly Contribution[];
+  /** What its effects that scale with what a hit meets add there (BIBLE §5, §13). Absent: none. */
+  readonly atHit?: AtHit;
   /** How many status types the hit met, once it has met them. */
   readonly statusTypes?: number;
   readonly assumptions: Assumptions;
@@ -101,7 +102,7 @@ export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}):
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
   const stats = attackStats(weapon, attack, { totals, procTotals, assumptions });
   const switches = switchesAt(collected, moment.stacks);
-  const perStatusType = perStatusTypeOf(collected, library, { selection, moment });
+  const atHit = atHitOf(collected, library, { selection, moment });
   return {
     attack,
     totals,
@@ -123,7 +124,7 @@ export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}):
     ...sniperOf(sniper, stats.multishot.value),
     ...(switches.length === 0 ? {} : { switches }),
     ...(stance === undefined ? {} : { stance }),
-    ...(perStatusType.length === 0 ? {} : { perStatusType }),
+    ...(atHit === undefined ? {} : { atHit }),
     assumptions,
   };
 };

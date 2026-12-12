@@ -269,6 +269,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "secondary-shiver",
+      "name": "Secondary Shiver",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
+      "source": "https://wiki.warframe.com/w/Secondary_Shiver",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "legendary",
+      "description": ["Enemies take +45% damage per Cold Status"],
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.45, "times": ["stacksOf:cold"] },
+          "filter": { "exceptTags": ["isAoE"] }
+        }
+      ]
     }
   ]
 }

@@ -4,8 +4,32 @@ import type { Variable } from '@abacus/data/schema/effect';
 import { conditionalKey, switchOf } from './conditionals';
 import type { Collected, CollectedEffect, Conditional, Contribution } from './types';
 
-/** What effects scale with in a fight, besides stacks. Ability strength is taken as they're collected. */
-export type Variables = Readonly<Record<Exclude<Variable, 'stack' | 'abilityStrength'>, number>>;
+/**
+ * What effects scale with in a fight, besides stacks: the status types and the stacks of each status
+ * on the enemy a hit meets, and the combo. Ability strength is taken as they're collected.
+ */
+export type Variables = {
+  readonly statusType: number;
+  readonly comboTier: number;
+  /** The stacks of the status each damage type procs, on the enemy the hit meets. Absent: none. */
+  readonly stacksOf?: ReadonlyMap<string, number>;
+};
+
+type Scaling = Exclude<Variable, 'stack' | 'abilityStrength'>;
+
+const isScaling = (name: Variable): name is Scaling =>
+  name !== 'stack' && name !== 'abilityStrength';
+
+const variableOf = (name: Scaling, variables: Variables): number =>
+  name === 'statusType' || name === 'comboTier'
+    ? variables[name]
+    : (variables.stacksOf?.get(name.slice('stacksOf:'.length)) ?? 0);
+
+/** Less `over`, never below none, in whole steps of `per` (BIBLE §13). */
+const shaped = (amount: number, { over = 0, per }: NonNullable<CollectedEffect['shape']>) => {
+  const past = Math.max(amount - over, 0);
+  return per === undefined ? past : Math.floor(past / per);
+};
 
 /** No statuses on the target, and no combo. */
 export const NO_VARIABLES: Variables = { statusType: 0, comboTier: 0 };
@@ -19,12 +43,17 @@ export const startingStacks = ({ conditionals }: Collected): Stacks =>
 
 export type Moment = { readonly stacks: Stacks; readonly variables: Variables };
 
-const valueOf = ({ value, times }: CollectedEffect, stacks: number, variables: Variables) =>
-  times.reduce(
-    (product, name) =>
-      name === 'stack' || name === 'abilityStrength' ? product : product * variables[name],
-    value * stacks,
-  );
+const valueOf = (
+  { value, times, shape }: CollectedEffect,
+  stacks: number,
+  variables: Variables,
+) => {
+  const scaling = times.filter(isScaling);
+  const amount = scaling.reduce((product, name) => product * variableOf(name, variables), 1);
+  const whole =
+    value * stacks * (shape === undefined || scaling.length === 0 ? amount : shaped(amount, shape));
+  return shape?.max === undefined ? whole : Math.min(whole, shape.max);
+};
 
 const contribute = (
   effect: CollectedEffect,
