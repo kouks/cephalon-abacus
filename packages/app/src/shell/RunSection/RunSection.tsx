@@ -23,6 +23,8 @@ export type RunSectionProps = {
   readonly done?: number;
   /** Whether the results are for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
+  /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
+  readonly isFightOutOfDate?: boolean;
   readonly onChange: (scenario: Scenario) => void;
   readonly onRerun: () => void;
   /** The scenario against the target the dialog picked. */
@@ -80,7 +82,7 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
           scenario={props.scenario}
           onChange={props.onChange}
           onRerun={props.onRerun}
-          {...defined({ done: props.done })}
+          {...defined({ done: props.done, isOutOfDate: props.isFightOutOfDate })}
         />
       </div>
       <div
@@ -97,7 +99,7 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
             result={reply.result}
             onShowWarnings={props.onShowWarnings}
             onShowLeftOut={props.onShowLeftOut}
-            {...defined({ fight: props.fight })}
+            {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
           />
         )}
         {reply !== undefined && reply.status !== 'evaluated' && (

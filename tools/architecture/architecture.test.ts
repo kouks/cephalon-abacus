@@ -91,7 +91,7 @@ describe('the engine', () => {
     expect(findIdLiterals(readText(file), ids)).toEqual([]);
   });
 
-  it('cites a test and a BIBLE section for every assumption', () => {
+  it('says what every assumption assumes, and cites its test and BIBLE section', () => {
     expect(checkAssumptions(ASSUMPTIONS)).toEqual([]);
   });
 });

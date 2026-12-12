@@ -42,7 +42,12 @@ export const key = style({
 
 export const name = style({ minWidth: 0, overflowWrap: 'anywhere' });
 
-export const value = style({ marginInlineStart: 'auto', color: theme.color.text.primary });
+/** On one line, so a magnitude never wraps away from its digits. */
+export const value = style({
+  marginInlineStart: 'auto',
+  color: theme.color.text.primary,
+  whiteSpace: 'nowrap',
+});
 
 /** A scale's values, spread from the plot's top to its foot. */
 export const ticks = style({

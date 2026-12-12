@@ -27,4 +27,5 @@ export const engineNow: Engine = {
       status: 'simulated',
       result: simulateNow(scenarioSchema.parse(scenario), library),
     }),
+  keptFight: () => undefined,
 };

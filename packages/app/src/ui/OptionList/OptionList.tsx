@@ -7,6 +7,8 @@ import {
   type Selection,
 } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
+
 import { Icon } from '../Icon/Icon';
 import { type Option, sectionsOf } from '../options';
 import { defined } from '../props';
@@ -55,7 +57,9 @@ const Item = ({ option, variant }: ItemProps) => (
             {option.icon}
           </span>
         )}
-        <span className={styles.label}>{option.label}</span>
+        <span className={styles.label}>
+          <DamageText>{option.label}</DamageText>
+        </span>
         {option.badge !== undefined && <span className={styles.badge}>{option.badge}</span>}
       </>
     )}

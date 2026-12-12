@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 
 import { scenarioOf } from '@/testing/scenario';
 
-import { answersTo, withRun } from './answers';
+import { answersTo, fightPlanOf, withRun } from './answers';
 import { DEFAULT_BUILDS } from './builds';
 
 const older = scenarioOf({ weaponId: 'braton' });
@@ -51,4 +51,21 @@ it('says what each module adds to burst DPS, from the gains answer alone', () =>
     gained: { scenario, reply: { status: 'gained', burst: 300, bursts: [100, 0] } as const },
   };
   expect(answersTo(newer, answers).gains).toEqual(new Map([['serration', '+200%']]));
+});
+
+it('fights every change in expected value, but waits for Run in Monte Carlo once a fight is in', () => {
+  const failed = { status: 'failed', message: 'no' } as const;
+  const drawn = { ...older, mode: 'montecarlo' as const };
+  const next = { ...drawn, seed: 7 };
+  const fought = { scenario: drawn, reply: failed };
+  const plan = (scenario: typeof older, others: Partial<Parameters<typeof fightPlanOf>[1]> = {}) =>
+    fightPlanOf(scenario, { fought, asked: undefined, isKept: false, ...others });
+  expect(plan(next)).toEqual({ isComing: false, isAnswered: false, isOutOfDate: true });
+  expect(plan(next, { asked: { scenario: next } }).isComing).toBe(true);
+  expect(plan(next, { isKept: true }).isComing).toBe(true);
+  expect(plan(drawn)).toEqual({ isComing: false, isAnswered: true, isOutOfDate: false });
+  // The first fight, one in expected value, and a switch to Monte Carlo come of themselves.
+  expect(plan(next, { fought: undefined })).toMatchObject({ isComing: true, isOutOfDate: false });
+  expect(plan({ ...next, mode: 'expected' }).isComing).toBe(true);
+  expect(plan(next, { fought: { scenario: older, reply: failed } }).isComing).toBe(true);
 });

@@ -8,7 +8,7 @@ import type { ShotShowcaseProps } from './ShotShowcase';
 export const useShotShowcase = ({ shot }: ShotShowcaseProps) => {
   const [chosen, setChosen] = useState<string>();
   if (shot === undefined) return undefined;
-  const { pellets, nameOf, summary } = shot.breakdown;
+  const { pellets, nameOf } = shot.breakdown;
   const groups = groupsOf(pellets, nameOf);
   const first = groups.findLast(({ hits }) => hits[0]?.part?.id === 'head') ?? groups.at(-1);
   const group = groups.find(({ id }) => id === chosen) ?? first;
@@ -25,6 +25,6 @@ export const useShotShowcase = ({ shot }: ShotShowcaseProps) => {
       value: group?.id,
       onChange: setChosen,
     },
-    factors: group && factorTableOf(group, summary.types, nameOf),
+    factors: group && factorTableOf(group, nameOf),
   };
 };

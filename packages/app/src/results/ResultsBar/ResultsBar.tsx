@@ -10,13 +10,26 @@ export type ResultsBarProps = {
   readonly result: Result;
   /** The fight over time, for the time to kill; absent until it has run. */
   readonly fight?: SimulationResult;
+  /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
+  readonly isFightOutOfDate?: boolean;
   readonly onShowWarnings: () => void;
+  /** Opens what is left out, and what is assumed (ABA-287). */
   readonly onShowLeftOut: () => void;
 };
 
-/** A build's headline: burst, sustained, DoT, per shot and time to kill, and what it warns of. */
+const NoticeButton = ({ words, onPress }: { words: string | undefined; onPress: () => void }) =>
+  words !== undefined && (
+    <Button variant="secondary" onPress={onPress}>
+      {words}
+    </Button>
+  );
+
+/**
+ * A build's headline: burst, sustained, DoT, per shot and time to kill, what it warns of, and the
+ * open assumptions it rests on.
+ */
 export const ResultsBar = (props: ResultsBarProps) => {
-  const { metrics, warnings, leftOut } = useResultsBar(props);
+  const { metrics, warnings, leftOut, assumed } = useResultsBar(props);
   return (
     <div className={styles.bar}>
       <dl className={styles.metrics}>
@@ -24,18 +37,11 @@ export const ResultsBar = (props: ResultsBarProps) => {
           <HeadlineMetric key={metric.label} {...metric} />
         ))}
       </dl>
-      {(warnings !== undefined || leftOut !== undefined) && (
+      {[warnings, leftOut, assumed].some((words) => words !== undefined) && (
         <div className={styles.notices}>
-          {warnings !== undefined && (
-            <Button variant="secondary" onPress={props.onShowWarnings}>
-              {warnings}
-            </Button>
-          )}
-          {leftOut !== undefined && (
-            <Button variant="secondary" onPress={props.onShowLeftOut}>
-              {leftOut}
-            </Button>
-          )}
+          <NoticeButton words={warnings} onPress={props.onShowWarnings} />
+          <NoticeButton words={leftOut} onPress={props.onShowLeftOut} />
+          <NoticeButton words={assumed} onPress={props.onShowLeftOut} />
         </div>
       )}
     </div>

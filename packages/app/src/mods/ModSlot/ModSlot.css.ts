@@ -16,9 +16,22 @@ export const zone = style({
   outline: `${theme.focus.width} dashed transparent`,
   outlineOffset: '3px',
   selectors: {
-    '&[data-drop-target]': { outlineColor: theme.color.accent.base },
+    // The slot the next pick fills is marked as a drop target is: a mod goes there (ABA-301).
+    '&[data-drop-target], &[data-next]': { outlineColor: theme.color.accent.base },
     '&[data-dragging]': { opacity: 0.5 },
   },
+});
+
+/**
+ * Where its polarizer sits: the slot's top right corner, whatever its card does. Over its own card,
+ * opened or not, and under a neighbour's opened card (CardFrame's 11, ABA-322).
+ */
+export const polarizer = style({
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  zIndex: 3,
+  selectors: { [`${zone}:hover > &, ${zone}:has([data-focus-visible]) > &`]: { zIndex: 12 } },
 });
 
 export const button = style([

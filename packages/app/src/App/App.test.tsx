@@ -14,6 +14,7 @@ const engine: Engine = {
   gains: () => Promise.resolve(undefined),
   simulate: () => Promise.resolve(undefined),
   sampleRun: () => Promise.resolve(undefined),
+  keptFight: () => undefined,
 };
 
 /** The app at a path, as the router finds it, with the history entry's state. */

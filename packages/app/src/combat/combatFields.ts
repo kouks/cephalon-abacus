@@ -18,7 +18,7 @@ export const numberOrNone = (handle: (value: number | undefined) => void) => (va
   handle(Number.isNaN(value) ? undefined : value);
 };
 
-/** Ability strength, kills elsewhere and the fight's length: every weapon has them. */
+/** Ability strength and the fight's length: every weapon has them. Kills elsewhere is the conditionals'. */
 export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
   strength: {
     label: 'Ability strength',
@@ -28,17 +28,6 @@ export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
     step: 0.01,
     onChange: numberOrNone((abilityStrength) => {
       onChange(withBuild(scenario, { abilityStrength }));
-    }),
-  },
-  killRate: {
-    label: 'Kills elsewhere',
-    description: 'On-kill bonuses count them',
-    unit: 'perSecond' as const,
-    value: scenario.killRate ?? 0,
-    minValue: 0,
-    step: 0.1,
-    onChange: numberOrNone((killRate) => {
-      onChange(withScenario(scenario, { killRate: killRate === 0 ? undefined : killRate }));
     }),
   },
   duration: {
@@ -86,12 +75,16 @@ export const aimingFields = (context: FieldContext) => {
   };
 };
 
-/** Whether the fight swaps to an Incarnon weapon's form whenever it can: such a weapon's alone. */
+/**
+ * Whether the fight swaps to an Incarnon weapon's form whenever its gauge fills: such a weapon's
+ * alone. The form's own numbers are a firing mode, so the words say it is a swap (ABA-316).
+ */
 export const incarnonField = ({ scenario, weapon, onChange }: FieldContext) =>
   weapon.incarnon === undefined
     ? undefined
     : {
-        label: 'Incarnon form',
+        label: 'Swap to Incarnon form',
+        states: { on: 'When charged', off: 'Never' },
         isSelected: scenario.build.incarnonForm === true,
         onChange: (isUsed: boolean) => {
           onChange(withBuild(scenario, { incarnonForm: isUsed ? true : undefined }));

@@ -78,4 +78,6 @@ export const Comparing: Story = {
     ],
     selected: 'compare',
   },
+  // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
+  parameters: { damageMarks: false },
 };

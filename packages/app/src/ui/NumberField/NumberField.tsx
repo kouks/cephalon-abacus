@@ -1,5 +1,6 @@
 import { Group, Input, Label, NumberField as AriaNumberField } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
 import { type Unit, UNITS } from '@/format/units';
 
 import * as control from '../Control.css';
@@ -27,7 +28,7 @@ export const NumberField = (props: NumberFieldProps) => {
   const { format, suffix, spoken } = UNITS[unit];
   const labelOf = (
     <Label className={props.isLabelInside === true ? styles.inside : control.label}>
-      {label}
+      <DamageText>{label}</DamageText>
       {spoken !== undefined && ' '}
       {spoken !== undefined && <span className={control.hidden}>({spoken})</span>}
     </Label>

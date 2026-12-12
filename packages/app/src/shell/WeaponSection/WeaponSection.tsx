@@ -13,7 +13,6 @@ import { Loading } from '@/ui/Loading/Loading';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 
 import type { Build } from '../builds';
-import { stale } from '../RunSection/RunSection.css';
 import type { Gains } from '../modSlots';
 import * as styles from './WeaponSection.css';
 import { useWeaponSection } from './WeaponSection.hooks';
@@ -39,7 +38,7 @@ const WeaponColumn = (section: Section) => (
     {section.attacks === undefined ? (
       <Loading label="Working out the weapon’s stats" lines={6} />
     ) : (
-      <div className={section.isStale ? stale : undefined} aria-busy={section.isStale}>
+      <div className={section.isStale ? styles.staleCard : undefined} aria-busy={section.isStale}>
         <WeaponCard
           weapon={section.weapon}
           attacks={section.attacks}

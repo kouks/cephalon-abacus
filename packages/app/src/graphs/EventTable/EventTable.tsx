@@ -31,7 +31,7 @@ type Line = ReturnType<typeof useEventTable>['lines'][number];
 
 const Name = ({ row, isExpanded, handleToggle }: Line) =>
   handleToggle === undefined ? (
-    row.label
+    <DamageText>{row.label}</DamageText>
   ) : (
     <Button
       variant="ghost"
@@ -39,7 +39,7 @@ const Name = ({ row, isExpanded, handleToggle }: Line) =>
       isExpanded={isExpanded}
       onPress={handleToggle}
     >
-      {row.label}
+      <DamageText>{row.label}</DamageText>
     </Button>
   );
 

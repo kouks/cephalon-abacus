@@ -12,6 +12,12 @@ export const lancerFight: Scenario = {
   aim: { head: 0.6, body: 0.4, missBy: 0 },
 };
 
+/** The same with Tau's three stacks on the Lancer, which read the open rule of how Tau adds chance. */
+export const tauFight: Scenario = {
+  ...lancerFight,
+  enemy: { ...lancerFight.enemy, statuses: { virus: 4, 'status-vulnerability': 3 } },
+};
+
 /** The engine's result for a scenario, and its fight. */
 export const resultsOf = (scenario: Scenario) => ({
   result: evaluateNow(scenario, library),
