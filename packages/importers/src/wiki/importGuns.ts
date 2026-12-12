@@ -9,6 +9,7 @@ import type { GunContext } from './gun';
 import type { EvolutionPage } from './evolutions/evolutions';
 import { withListedEvolutions } from './evolutions/evolutions';
 import { gunOf } from './gun';
+import { faultsOn, markedLeftOut, withModesThatMap } from './firingModes';
 import { withWrittenForm } from './incarnon';
 import type { LuaTable } from './lua';
 import { luaModule } from './lua';
@@ -66,8 +67,25 @@ const parsedOf = (weapon: Mapped, notes: Notes) => {
 };
 
 /**
+ * The weapon as the schema checks it, with only its firing modes that map (ABA-289), and its notes:
+ * the schema's problems, and those on the modes left out marked so.
+ */
+const checked = (key: string, written: Mapped, mine: Note[]) => {
+  const own = notesFor(key, mine);
+  const issues = weaponSchema.safeParse(written).error?.issues ?? [];
+  const { weapon, leftOut } = withModesThatMap(written, mine, issues);
+  for (const { field, message } of faultsOn(written, issues, leftOut)) own.add(field, message);
+  const parsed = parsedOf(weapon, own);
+  for (const { path, message } of parsed.error?.issues ?? []) {
+    own.add(`schema.${path.join('.')}`, message);
+  }
+  return { ...parsed, notes: markedLeftOut(key, mine, leftOut) };
+};
+
+/**
  * The wiki's weapons as ours (ABA-155, ABA-156): each mapped, its overrides applied, and checked by the
- * schema. One that fails it is left out, its problems among the notes.
+ * schema, with only its firing modes that map (ABA-289). One that fails it is left out, its problems
+ * among the notes.
  */
 export const importGuns = (options: GunImport): Imported => {
   const { sources, gameVersion, procs, overrides, corrections = [], mapOf = gunOf } = options;
@@ -76,13 +94,12 @@ export const importGuns = (options: GunImport): Imported => {
   const weapons = sources
     .flatMap((source) => tablesIn(luaModule(source)))
     .flatMap(([key, gun]) => {
-      const own = notesFor(key, notes);
+      const mine: Note[] = [];
+      const own = notesFor(key, mine);
       const mapped = mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs });
       const read = withListedEvolutions(withGunCO(mapped, catalog, own), evolutions, gameVersion);
-      const parsed = parsedOf(withWrittenForm(patched(read, overrides, own), own), own);
-      for (const { path, message } of parsed.error?.issues ?? []) {
-        own.add(`schema.${path.join('.')}`, message);
-      }
+      const parsed = checked(key, withWrittenForm(patched(read, overrides, own), own), mine);
+      notes.push(...parsed.notes);
       return parsed.success ? [parsed.data] : [];
     });
   return { weapons, notes };
