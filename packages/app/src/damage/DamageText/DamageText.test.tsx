@@ -40,10 +40,17 @@ const stories = Object.entries(files).flatMap(([path, file]) =>
     .map(([name, story]) => [`${path} ${name}`, story] as const),
 );
 
+/** A whole page, the landing page's, takes over 5 s to render while every test file runs at once. */
+const PAGE_TIME = 30_000;
+
 // ABA-292: every damage type and status the app names, in every story, has its mark beside it.
 describe('damage marks', () => {
-  it.each(stories)('%s marks every damage type it names', (_, Story) => {
-    render(<Story />);
-    expect(unmarked(document.body)).toEqual([]);
-  });
+  it.each(stories)(
+    '%s marks every damage type it names',
+    (_, Story) => {
+      render(<Story />);
+      expect(unmarked(document.body)).toEqual([]);
+    },
+    PAGE_TIME,
+  );
 });
