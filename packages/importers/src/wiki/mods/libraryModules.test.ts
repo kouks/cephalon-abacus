@@ -101,6 +101,7 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
 
   it.each([
     ['blind-shot', 'pvp'],
+    ['tactical-reload', 'mapped'],
     ['augur-message', 'noSet'],
     ['vitality', 'warframe'],
     ['vigilante-pursuit', 'mapped'],

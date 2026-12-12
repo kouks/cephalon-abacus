@@ -88,7 +88,7 @@ export const RIVEN_STATS = {
   weakPointCritChance: percent('crit.chanceWeakPoint', spliced),
   ammoEfficiency: percent('ammoEfficiency', { op: 'ADD', ...spliced }),
   heavyWindUp: percent('heavy.windUp', spliced),
-  reloadWhileHolstered: unmodelled('reloading while holstered', spliced),
+  reloadWhileHolstered: percent('holsterReload', { op: 'ADD', ...spliced }),
   heavyDamage: unmodelled('melee damage on heavy attacks, whose bucket no source gives', spliced),
   slamDamage: unmodelled('a slam attack, which no attack tag names', spliced),
   parryAngle: unmodelled('parry angle', spliced),

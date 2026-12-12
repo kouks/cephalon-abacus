@@ -2730,7 +2730,7 @@
                 "kind": "evolution",
                 "description": ["+50% Magazine Reloaded per second when Holstered."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "holsterReload", "op": "ADD", "value": 0.5 }]
               }
             ]
           },
@@ -2894,7 +2894,7 @@
                 "kind": "evolution",
                 "description": ["+50% Magazine Reloaded per second when Holstered."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "holsterReload", "op": "ADD", "value": 0.5 }]
               }
             ]
           },
@@ -3452,7 +3452,7 @@
                 "kind": "evolution",
                 "description": ["+50% Magazine Reloaded/s when Holstered"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [{ "bucket": "holsterReload", "op": "ADD", "value": 0.5 }]
               },
               {
                 "id": "felarx-mounting-momentum",
@@ -9447,7 +9447,13 @@
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
-      "ammo": { "magazine": 8, "maxAmmo": 16, "reloadStyle": "magazine", "reloadTime": 4 },
+      "ammo": {
+        "magazine": 8,
+        "maxAmmo": 16,
+        "holsterReload": 0.125,
+        "reloadStyle": "magazine",
+        "reloadTime": 4
+      },
       "attacks": [
         {
           "id": "grenade-impact",

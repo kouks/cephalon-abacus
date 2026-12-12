@@ -17,6 +17,8 @@ export type Setup = {
   readonly attack?: object;
   readonly weaponChange?: object;
   readonly assumptions?: Partial<Assumptions>;
+  /** The build's `holsterReload` switch. */
+  readonly holster?: boolean;
 };
 
 const [baseAttack] = weapon.attacks;
@@ -45,6 +47,7 @@ export const measure = (setup: Setup = {}) => {
   const procTotals = totalBuckets(collected, library, {
     selection: { ...selection, scope: 'proc' },
   });
-  const stats = attackStats(rifle, fired, { totals, procTotals, assumptions });
+  const holster = setup.holster === true;
+  const stats = attackStats(rifle, fired, { totals, procTotals, assumptions, holster });
   return { stats, rates: attackRates(rifle, fired, stats), attack: fired, weapon: rifle };
 };

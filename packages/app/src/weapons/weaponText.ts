@@ -4,6 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { slotSchema } from '@abacus/data/schema/weaponClass';
 import type { AttackMetrics } from '@abacus/engine';
 
+import { isHolstered } from '@/conditions/holster';
 import { formatDamage, formatRate, formatSeconds, formatShare, formatStat } from '@/format/numbers';
 import { formatUnit } from '@/format/units';
 import type { Option } from '@/ui/options';
@@ -46,7 +47,18 @@ const STATS: readonly (readonly [
   ['Multishot', ({ stats }) => stats.multishot, formatStat],
   ['Fire rate', ({ stats }) => stats.fireRate, formatRate],
   ['Magazine', ({ stats }) => stats.magazine, formatDamage],
-  ['Reload', ({ stats }) => stats.reloadTime, formatSeconds],
+  ['Reload', ({ stats }) => (isHolstered(stats) ? undefined : stats.reloadTime), formatSeconds],
+  // The reload it replaces → holstered until the magazine is full (BIBLE §9).
+  [
+    'Reload, holstered',
+    ({ stats }) => (isHolstered(stats) ? stats.reloadTime : undefined),
+    formatSeconds,
+  ],
+  [
+    'Ammo efficiency',
+    ({ stats }) => (stats.ammoEfficiency.value > 0 ? stats.ammoEfficiency : undefined),
+    formatShare,
+  ],
 ];
 
 /** Each stat the attack has, base and modded, as the arsenal shows them. */
