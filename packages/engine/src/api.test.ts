@@ -69,6 +69,7 @@ describe('evaluate', () => {
     expect(API_VERSION).toBe(5);
     expect(Object.keys(result).sort()).toEqual([
       'apiVersion',
+      'assumed',
       'attackId',
       'burstDps',
       'byAttack',
@@ -132,6 +133,15 @@ describe('evaluate', () => {
     expect(changed / evaluate(onHead, critical).perShot).toBeCloseTo(3.2 / 4.4, 9);
   });
 
+  it('names an assumption only where it changed what it read', () => {
+    const speedTrigger = mod('speed-trigger', [add('fireRate', 0.6)]);
+    const build = { ...scenarioOf().build, modules: [{ moduleId: 'speed-trigger' }] };
+    const assumedOf = (weaponChange: object) =>
+      evaluate(scenarioOf({ build }), makeLibrary([speedTrigger], weaponChange)).assumed;
+    expect(assumedOf({ fireRateBonusScale: 2 })).toContain('bowFireRateDoubled');
+    expect(assumedOf({})).not.toContain('bowFireRateDoubled');
+  });
+
   it('throws if there is nothing to evaluate', () => {
     const build = { ...scenarioOf().build, weaponId: 'nothing' };
     expect(() => evaluate(scenarioOf({ build }), library)).toThrow('No weapon "nothing"');
@@ -148,6 +158,7 @@ describe('simulate', () => {
     expect(result.apiVersion).toBe(API_VERSION);
     expect(Object.keys(result).sort()).toEqual([
       'apiVersion',
+      'assumed',
       'attackId',
       'direct',
       'dot',

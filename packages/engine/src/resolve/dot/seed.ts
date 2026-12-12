@@ -25,9 +25,12 @@ const KEPT: ReadonlySet<FactorName> = new Set([
 
 type Seeding = Pick<Assumptions, 'beamRampInSeeds' | 'sniperComboInSeeds'>;
 
-const isKept = ({ name }: Factor, { beamRampInSeeds, sniperComboInSeeds }: Seeding) =>
-  (KEPT.has(name) || name.startsWith('final.') || (sniperComboInSeeds && name === 'sniperCombo')) &&
-  (beamRampInSeeds || name !== 'ramp');
+/** A beam's ramp and a sniper's combo read their flags only where a hit has them (ABA-287). */
+const isKept = ({ name }: Factor, assumptions: Seeding) => {
+  if (name === 'ramp') return assumptions.beamRampInSeeds;
+  if (name === 'sniperCombo') return assumptions.sniperComboInSeeds;
+  return KEPT.has(name) || name.startsWith('final.');
+};
 
 /** A proc's seed before its crit tier: the product of the hit's factors it keeps (T-59: a beam's ramp). */
 export const seedOf = (factors: readonly Factor[], assumptions: Seeding): number =>

@@ -16,8 +16,11 @@ export const STATUS_TAKEN = 'enemy.status';
 export const receivedChance = (
   chance: number,
   vulnerability: number,
-  { tauChanceMultiplied }: Pick<Assumptions, 'tauChanceMultiplied'>,
-): number => (tauChanceMultiplied ? chance * (1 + vulnerability) : chance + vulnerability);
+  assumptions: Pick<Assumptions, 'tauChanceMultiplied'>,
+): number => {
+  if (vulnerability === 0) return chance;
+  return assumptions.tauChanceMultiplied ? chance * (1 + vulnerability) : chance + vulnerability;
+};
 
 /** The statuses an attack inflicts whatever its chance, on a target within their reach. */
 const forcedAt = ({ attack }: BuiltAttack, distance: number): ReadonlyMap<string, number> =>
