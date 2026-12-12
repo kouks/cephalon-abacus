@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -41,6 +41,17 @@ it('counts the library and the in-game tests in its words', async () => {
     screen.getByText(new RegExp(`All ${String(inGameTests.count)} run on every change`)),
   ).toBeTruthy();
   expect(screen.getAllByText('Update 44, Hotfix 44.1.4.1', { exact: false })).toHaveLength(2);
+});
+
+it('links each in-game test shown to its issue', async () => {
+  renderPage();
+  const table = await screen.findByRole('table', { name: 'In-game tests' });
+  for (const { id, issue } of inGameTests.tests) {
+    const link = within(table).getByRole('link', { name: id });
+    expect(link.getAttribute('href')).toBe(
+      `https://github.com/kouks/cephalon-abacus/issues/${String(issue)}`,
+    );
+  }
 });
 
 it('starts a build of the weapon picked from its call', async () => {
