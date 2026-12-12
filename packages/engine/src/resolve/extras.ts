@@ -4,7 +4,7 @@ import type { Landing } from './chain';
 import type { TierDealt } from './dealtOnLayers';
 import { dealtOnLayers } from './dealtOnLayers';
 import type { Defence } from './defence';
-import { extraAttackOf, landingOf, weaponHitOf, yellowShareOf } from './extraHit';
+import { extraAttackOf, landingOf, procsOf, weaponHitOf, yellowShareOf } from './extraHit';
 import type { HitResult } from './resolveHit';
 import { resolveHit } from './resolveHit';
 
@@ -25,19 +25,28 @@ type Made = {
 };
 
 /**
- * The extra hits a hit makes, in the closed form: each on the enemy as it is (BIBLE §13), and one
- * that only a yellow crit makes as likely as the hit is one and then its own chance.
+ * The extra hits a hit makes, in the closed form: each on the enemy as it is (BIBLE §13), one that
+ * only a yellow crit makes as likely as the hit is one and then its own chance, and one for each proc
+ * of its status as many as the hit inflicts.
  */
 export const extrasOf = (built: BuiltAttack, { hit, at, defence }: Made): readonly Extra[] => {
   const weaponHit = weaponHitOf(hit.trace.factors);
-  return built.spawns.map((spawn) => {
+  const made = built.spawns.filter(
+    ({ onProc }) => onProc === undefined || procsOf(hit, onProc) > 0,
+  );
+  return made.map((spawn) => {
     const extra = extraAttackOf(built, spawn, weaponHit);
     const landing = landingOf(spawn, at);
     const resolved = resolveHit(extra, { ...landing, defence });
     const trace = { ...resolved.trace, extraOf: spawn.source };
     const dealt = defence === undefined ? [] : dealtOnLayers(extra, landing, defence);
-    const { onCrit } = spawn;
-    const count = onCrit === undefined ? 1 : yellowShareOf(hit) * onCrit;
+    const { onCrit, onProc } = spawn;
+    const count =
+      onProc !== undefined
+        ? procsOf(hit, onProc)
+        : onCrit === undefined
+          ? 1
+          : yellowShareOf(hit) * onCrit;
     return { hit: { ...resolved, trace }, count, dealt };
   });
 };

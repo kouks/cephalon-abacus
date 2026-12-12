@@ -4,6 +4,22 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
+      "id": "melee-afflictions",
+      "name": "Melee Afflictions",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
+      "source": "https://wiki.warframe.com/w/Melee_Afflictions",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [],
+      "hooks": ["arcane.melee-afflictions"]
+    },
+    {
       "id": "melee-animosity",
       "name": "Melee Animosity",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",

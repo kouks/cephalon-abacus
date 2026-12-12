@@ -18,6 +18,7 @@ const describeBuff = ({ name, rank, compat, spawns = [] }: Module) =>
     ...spawns.map(
       ({
         pct,
+        flat,
         damageType,
         procRule,
         doubledFor = [],
@@ -28,7 +29,7 @@ const describeBuff = ({ name, rank, compat, spawns = [] }: Module) =>
         scalesWithAbilityStrength,
       }) =>
         [
-          `extra hit of ${Number((pct * 100).toFixed(4))}% as ${damageType}, procs ${procRule}`,
+          `extra hit of ${flat === undefined ? `${Number((pct * 100).toFixed(4))}%` : `${String(flat)} flat`} as ${damageType}, procs ${procRule}`,
           ...(onCrit === undefined ? [] : [`on ${Number((onCrit * 100).toFixed(4))}% of crits`]),
           ...doubledFor.map((each) => `doubled for ${each}`),
           ...(clearedByReload === true ? ['cleared by a reload'] : []),
@@ -44,6 +45,7 @@ describe('the seed modules that make extra hits (BIBLE §13)', () => {
     expect(spawning.map(describeBuff)).toMatchInlineSnapshot(`
       [
         "Melee Duplicate r5 | melee | extra hit of 100% as weapon, procs statusChance, on 100% of crits",
+        "Cascadia Empowered r5 | secondary | extra hit of 750 flat as proc, procs never",
         "Toxic Lash r3 | primary secondary melee archgun | extra hit of 30% as toxin, procs always, doubled for melee, × ability strength",
         "Xata's Whisper r3 | primary secondary melee archgun | extra hit of 26% as void, procs statusChance, off Blast detonations too, × ability strength",
         "Resupply r3 | primary secondary | extra hit of 25% as chosen, procs always, doubled for sniper, cleared by a reload, not on batteries, × ability strength",

@@ -6,7 +6,7 @@ import { isSameTier } from '@/resolve/crit/critTiers';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
-import { extraAttackOf, landingOf, weaponHitOf } from '@/resolve/extraHit';
+import { extraAttackOf, landingOf, procsOf, weaponHitOf } from '@/resolve/extraHit';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
@@ -44,8 +44,12 @@ const facing = (defence: Defence, left: LayersLeft): Defence => ({
   gated: defence.gated === true || (defence.left.shield > 0 && left.shield <= 0),
 });
 
-/** How much of the branch makes it: all, or a yellow crit's chance of it (Melee Duplicate). */
-const madeOf = ({ onCrit }: Spawn, { tier }: Branch, roller: Roller) => {
+/**
+ * How much of the branch makes it: all, a yellow crit's chance of it (Melee Duplicate), or one for
+ * each proc of its status the hit inflicts (Cascadia Empowered).
+ */
+const madeOf = ({ onCrit, onProc }: Spawn, { tier }: Branch, { roller, hit }: Making) => {
+  if (onProc !== undefined) return procsOf(hit, onProc);
   if (onCrit === undefined) return 1;
   return tier.tier === 1 ? roller.count(onCrit) : 0;
 };
@@ -67,7 +71,7 @@ type Spawning = { readonly branch: Branch; readonly making: Making; readonly wea
 /** One spawn's extra hit on the enemy as the hits before it left it, as much of it as is made. */
 const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spawning): Landed => {
   const { roller } = making;
-  const likely = madeOf(spawn, branch, roller);
+  const likely = madeOf(spawn, branch, making);
   if (sofar.left.health <= 0 || likely <= 0) return sofar;
   const times = sofar.share * likely;
   const landing = landingOf(spawn, making.landing);

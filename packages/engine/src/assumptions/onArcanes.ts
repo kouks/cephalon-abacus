@@ -11,4 +11,14 @@ export const ON_ARCANES = {
     issue: 327,
     bible: '§13',
   },
+  /** If not, 6, as on the rest. */
+  afflictionsTwiceOnLifted: {
+    words:
+      'Melee Afflictions adds 12 stacks on Lifted, the bug its page reports, and 6 on the rest.',
+    default: true,
+    settled: false,
+    test: 'T-111',
+    issue: 354,
+    bible: '§13',
+  },
 } as const satisfies Readonly<Record<string, Assumption>>;

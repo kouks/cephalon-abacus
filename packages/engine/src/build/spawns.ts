@@ -9,9 +9,12 @@ import type { CollectedSpawn, Warning } from './types';
  * An extra hit an attack's hits make, of one damage type and the status it procs, or a copy of the
  * hit (BIBLE §13).
  */
-export type Spawn = CollectedSpawn & {
+export type Spawn = Omit<CollectedSpawn, 'damageType'> & {
+  readonly damageType: DamageType | 'weapon';
   /** Absent: its type procs none, or it is a copy. */
   readonly status?: string;
+  /** A hit makes one for each proc of this status it inflicts (Cascadia Empowered). Absent: one. */
+  readonly onProc?: string;
 };
 
 const choosesElement = ({ module }: Equipped) =>
@@ -52,13 +55,30 @@ const statusOf = (
   { damageTypes }: Pick<Library, 'damageTypes'>,
 ) => (damageType === 'weapon' ? undefined : damageTypes.get(damageType)?.proc);
 
+/** A spawn of each status's own type is one of each type whose status a hit can inflict. */
+const typedOf = (
+  spawn: CollectedSpawn,
+  library: Pick<Library, 'damageTypes'>,
+): readonly Spawn[] => {
+  const { damageType } = spawn;
+  if (damageType === 'proc') {
+    return [...library.damageTypes.values()].flatMap(({ id, proc }) =>
+      proc === undefined ? [] : [{ ...spawn, damageType: id, status: proc, onProc: proc }],
+    );
+  }
+  const status = statusOf(damageType, library);
+  return [{ ...spawn, damageType, ...(status === undefined ? {} : { status }) }];
+};
+
 /**
  * A copy of the hit makes another of the first other extra hit instead, if there is one: a crit
  * with Melee Duplicate makes two of Toxic Lash's or Xata's Whisper's, and no copy (the wiki's Melee
  * Duplicate and Extra Hit pages, Bugs). The first stands for the ability in the earlier slot.
  */
 const copied = (spawns: readonly Spawn[]): readonly Spawn[] => {
-  const other = spawns.find(({ damageType }) => damageType !== 'weapon');
+  const other = spawns.find(
+    ({ damageType, onProc }) => damageType !== 'weapon' && onProc === undefined,
+  );
   if (other === undefined) return spawns;
   return spawns.map((spawn) => {
     const { damageType, source, onCrit } = spawn;
@@ -79,9 +99,7 @@ export const spawnsOf = (
   copied(
     spawns
       .filter((spawn) => fits(spawn, weapon))
-      .map((spawn) => {
-        const pct = spawn.pct * (isDoubledOn(spawn, weapon) ? 2 : 1);
-        const status = statusOf(spawn.damageType, library);
-        return { ...spawn, pct, ...(status === undefined ? {} : { status }) };
-      }),
+      .flatMap((spawn) =>
+        typedOf({ ...spawn, pct: spawn.pct * (isDoubledOn(spawn, weapon) ? 2 : 1) }, library),
+      ),
   );

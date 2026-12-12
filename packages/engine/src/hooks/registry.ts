@@ -3,7 +3,9 @@ import type { Proc } from '@abacus/data/schema/status';
 
 import type { Assumptions } from '@/assumptions';
 
+import { afflictions } from './afflictions';
 import { debilitate } from './debilitate';
+import { encumber } from './encumber';
 import { kohmSpool } from './kohmSpool';
 
 /** What a hook reads of where an attack is fired. */
@@ -18,6 +20,8 @@ export type ProcContext = {
   readonly stacks: ReadonlyMap<string, number>;
   /** Each combined status's base statuses: Corrosive's corrosion is tesla-chain and poison. */
   readonly basesOf: ReadonlyMap<string, readonly string[]>;
+  /** The pellets of the hit's shot: its multishot. */
+  readonly pellets: number;
   readonly assumptions: Assumptions;
 };
 
@@ -38,4 +42,6 @@ export type Hook = {
 export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['weapon.kohm.spool', { patchAttack: kohmSpool }],
   ['arcane.primary-debilitate', { addProcs: debilitate }],
+  ['arcane.secondary-encumber', { addProcs: encumber }],
+  ['arcane.melee-afflictions', { addProcs: afflictions }],
 ]);
