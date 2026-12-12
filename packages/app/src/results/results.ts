@@ -59,10 +59,18 @@ export const noticeCounts = ({ warnings }: Result) => {
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
 
+/** Its name, after the faction it counts as where that isn't its own: "Grineer Clem" (ABA-318). */
+const enemyName = ({ id, faction }: Scenario['enemy'], library: Library) => {
+  const data = library.enemies.get(id);
+  const name = data?.name ?? wordsOf(id);
+  if (faction === undefined || faction === data?.faction) return name;
+  return `${library.factions.get(faction)?.name ?? wordsOf(faction)} ${name}`;
+};
+
 /** The target in words: "Lancer · level 165 · Steel Path". */
 export const targetWords = ({ enemy }: Scenario, library: Library) =>
   [
-    library.enemies.get(enemy.id)?.name ?? wordsOf(enemy.id),
+    enemyName(enemy, library),
     `level ${formatStat(enemy.level)}`,
     ...(enemy.steelPath ? ['Steel Path'] : []),
   ].join(' · ');

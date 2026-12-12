@@ -2,9 +2,11 @@ import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
 import { formatDamage } from '@/format/numbers';
+import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
+import { scenarioOf } from '@/testing/scenario';
 
-import { enemyStateWords, enemyStatsOf, metricsOf } from './results';
+import { enemyStateWords, enemyStatsOf, metricsOf, targetWords } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
 const ttk = (simulation?: SimulationResult) => metricsOf(result, simulation).at(-1);
@@ -34,4 +36,25 @@ it('gives a time to kill only once fought, and the median and kills over many ru
   expect(ttk(fight)?.value).toBe(fight.timeToKill);
   const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 }).fight;
   expect(ttk(drawn)).toMatchObject({ value: drawn.spread?.timeToKill.median, note: '100% kill' });
+});
+
+it('names the target after the faction it counts as, where that is not its own', () => {
+  const clem = scenarioOf({ weaponId: 'felarx' });
+  const at = (faction?: string) =>
+    targetWords(
+      {
+        ...clem,
+        enemy: {
+          id: 'clem',
+          level: 9999,
+          steelPath: false,
+          modifiers: [],
+          ...(faction !== undefined && { faction }),
+        },
+      },
+      library,
+    );
+  expect(at('grineer')).toBe('Grineer Clem · level 9,999');
+  expect(at()).toBe('Clem · level 9,999');
+  expect(at(library.enemies.get('clem')?.faction)).toBe('Clem · level 9,999');
 });
