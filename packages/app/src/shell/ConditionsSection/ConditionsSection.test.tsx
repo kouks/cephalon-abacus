@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 import { expect, it, vi } from 'vitest';
@@ -67,7 +67,10 @@ it('opens the dialog at the tab pressed, and gives focus back on Escape', async 
   expect(tab.getAttribute('aria-selected')).toBe('true');
   await userEvent.keyboard('{Escape}');
   expect(screen.queryByRole('dialog')).toBeNull();
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Conditionals/ }));
+  // React Aria gives focus back a frame after the dialog goes.
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Conditionals/ }));
+  });
 });
 
 it('writes a combat setting into the scenario', async () => {
