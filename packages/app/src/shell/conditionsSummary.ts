@@ -73,7 +73,7 @@ export const conditionsSummaryOf = ({
     ...killWords(scenario),
     ...offWords(switches, scenario.build),
     ...buffWords(build, library),
-    ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
+    ...(scenario.build.incarnonForm === true ? ['Swaps to Incarnon form'] : []),
   ];
   return words.length === 0 ? 'Defaults' : words.join(' · ');
 };

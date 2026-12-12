@@ -81,6 +81,8 @@ describe('conditionsSummaryOf', () => {
     const build = withBuffs(withSettings({ abilityStrength: 2.45, incarnonForm: true }), [
       { moduleId: 'roar' },
     ]);
-    expect(summaryOf(build, { duration: 60 })).toBe('Strength 245% · 60 s · Roar · Incarnon form');
+    expect(summaryOf(build, { duration: 60 })).toBe(
+      'Strength 245% · 60 s · Roar · Swaps to Incarnon form',
+    );
   });
 });
