@@ -1,3 +1,5 @@
+import { Link } from 'react-aria-components';
+
 import { Icon } from '@/ui/Icon/Icon';
 import { DamageText } from '@/damage/DamageText/DamageText';
 
@@ -10,6 +12,8 @@ export type TestsTableProps = {
   readonly count: number;
   readonly tests: readonly {
     readonly id: string;
+    /** Its GitHub issue: the request, the readings and the answer (ABA-325). */
+    readonly issue: number;
     readonly question: string;
     /** "Yellow hit". */
     readonly reading: string;
@@ -39,7 +43,12 @@ const Head = ({ summary }: { readonly summary: string }) => (
   </div>
 );
 
-/** A few in-game tests: what each settles, and what the game showed beside what the engine gives. */
+const ISSUES = 'https://github.com/kouks/cephalon-abacus/issues/';
+
+/**
+ * A few in-game tests, each linked to its issue: what each settles, and what the game showed beside
+ * what the engine gives.
+ */
 export const TestsTable = (props: TestsTableProps) => {
   const { summary, rows } = useTestsTable(props);
   return (
@@ -57,10 +66,12 @@ export const TestsTable = (props: TestsTableProps) => {
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ id, question, reading, inGame, abacus }) => (
+            {rows.map(({ id, issue, question, reading, inGame, abacus }) => (
               <tr key={id}>
                 <th scope="row" className={styles.nowrap}>
-                  {id}
+                  <Link className={styles.link} href={`${ISSUES}${String(issue)}`}>
+                    {id}
+                  </Link>
                 </th>
                 <td>
                   <DamageText>{question}</DamageText>

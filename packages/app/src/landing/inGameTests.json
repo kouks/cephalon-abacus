@@ -2,39 +2,44 @@
   "count": 81,
   "tests": [
     {
-      "id": "T-4",
-      "question": "How do crit tiers and headcrits multiply?",
+      "id": "T-12",
+      "issue": 158,
+      "question": "Do two headshot bonuses add up or multiply?",
       "reading": "Yellow hit",
-      "inGame": 262,
-      "abacus": 262
-    },
-    {
-      "id": "T-6",
-      "question": "Does the 2,700 armor cap come before or after strips?",
-      "reading": "White hit",
-      "inGame": 346,
-      "abacus": 346
-    },
-    {
-      "id": "T-20",
-      "question": "Does a full build come out right, with everything at once?",
-      "reading": "Yellow hit",
-      "inGame": 9341,
-      "abacus": 9341
-    },
-    {
-      "id": "T-23",
-      "question": "How does damage fall off with distance?",
-      "reading": "Bleed tick",
-      "inGame": 69,
-      "abacus": 69
+      "inGame": 10514,
+      "abacus": 10514
     },
     {
       "id": "T-70",
+      "issue": 84,
       "question": "Does Condition Overload add 80% per status type, to the hit and its Bleed?",
       "reading": "Bleed tick",
       "inGame": 630,
       "abacus": 630
+    },
+    {
+      "id": "T-77",
+      "issue": 96,
+      "question": "Do two Bleeds of one hit tick as one?",
+      "reading": "Bleed tick",
+      "inGame": 693,
+      "abacus": 693
+    },
+    {
+      "id": "T-81",
+      "issue": 113,
+      "question": "How does the sniper shot combo build, drop and reach ticks?",
+      "reading": "Yellow hit",
+      "inGame": 2084,
+      "abacus": 2084
+    },
+    {
+      "id": "T-82",
+      "issue": 115,
+      "question": "Does Ability Strength raise an exalted weapon's damage?",
+      "reading": "White hit",
+      "inGame": 1109,
+      "abacus": 1109
     }
   ]
 }
