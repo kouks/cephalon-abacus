@@ -674,6 +674,43 @@
       }
     },
     {
+      "module": "secondary-enervate",
+      "reason": "+10% critical chance a hit, flat, added after mods, a shot of hitscan pellets one hit and each pellet of a projectile its own, all gone after 6 big crits (orange or higher), however many come in one shot (the wiki's page). Its page has no cap: 30 (+300%) is past where a weapon that can crit resets (ABA-314).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chanceFlat",
+            "op": "ADD",
+            "value": 0.1,
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 30,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onBigCrit",
+                "resetAfter": 6
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "secondary-fortifier",
+      "reason": "x8 damage to Overguard, a multiplier of its own, on hits and their ticks while the enemy has Overguard (the wiki's page, whose table gives x3 to x8 by rank). Whether x8 is the whole or +800% the page doesn't say [W?]. The Overguard it gives the player doesn't change damage (ABA-314).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.overguard",
+            "op": "MULTIPLY",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
       "module": "secondary-kinship",
       "reason": "+20% critical chance a stack, one for each buff on each ally, additive with Pistol Gambit (the wiki's page). Its page's table has at most 24 stacks, Octavia's and Jade's (ABA-305).",
       "fields": {
@@ -896,14 +933,6 @@
     {
       "module": "residual-viremia",
       "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "secondary-enervate",
-      "reason": "Its critical chance that resets after 6 big crits needs a hook (ABA-314)."
-    },
-    {
-      "module": "secondary-fortifier",
-      "reason": "Its x8 damage to Overguard needs a hook (ABA-314)."
     },
     {
       "module": "secondary-irradiate",

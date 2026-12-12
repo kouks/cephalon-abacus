@@ -20,6 +20,10 @@ const namedTriggerSchema = z.enum([
   'onPlainHit',
   /** A melee attack that isn't heavy hits, once however many hits it makes: Melee Animosity. */
   'onNormalMeleeHit',
+  /** A shot of the weapon's own gets to the enemy: once a shot, or once a pellet of a projectile (Secondary Enervate). */
+  'onHit',
+  /** A shot lands an orange crit or higher, once a shot however many: Secondary Enervate's reset. */
+  'onBigCrit',
   'onReload',
   'onShieldBreak',
   'onDamaged',
@@ -66,6 +70,12 @@ export const conditionSchema = object({
     decay: z.enum(['all', 'one', 'stepped', 'spent']),
     /** Seconds. Absent: for the rest of the mission (Melee Crescendo). */
     duration: positive.exactOptional(),
+    /**
+     * They all go once `resetOn` has been met `resetAfter` times since they last went: Secondary
+     * Enervate's after 6 big crits. Absent: only as `decay` says.
+     */
+    resetOn: namedTriggerSchema.exactOptional(),
+    resetAfter: positiveInt.exactOptional(),
   }).exactOptional(),
 });
 

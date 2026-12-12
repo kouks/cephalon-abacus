@@ -16,6 +16,8 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onCrit: 'on crit',
   onPlainHit: 'on a hit that neither crits nor procs',
   onNormalMeleeHit: 'on a normal melee hit',
+  onHit: 'on hit',
+  onBigCrit: 'on an orange crit or higher',
   onReload: 'on reload',
   onShieldBreak: 'on shield break',
   onDamaged: 'when damaged',

@@ -23,3 +23,14 @@ export const amplifierFactor = (totals: BucketTotals, met: Met | undefined): Fac
   if (total === undefined) return factor('amplifier', 1);
   return factor('amplifier', aggregate(total, 1), total.contributions);
 };
+
+/**
+ * × the build's bonuses to damage on Overguard, where the hit meets it: Secondary Fortifier's x8
+ * (BIBLE §8, §13). None where the build has none.
+ */
+export const overguardFactors = (totals: BucketTotals, met: Met | undefined): readonly Factor[] => {
+  const total = totals.get('damage.overguard');
+  if (total === undefined || total.contributions.length === 0) return [];
+  const onOverguard = met?.defence.layer === 'overguard';
+  return [factor('overguard', onOverguard ? aggregate(total, 1) : 1, total.contributions)];
+};

@@ -2,6 +2,7 @@ import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
 import type { Handler } from './run';
+import { resetBy } from './resets';
 import { spentBy } from './spent';
 import { NO_STATUSES } from './statuses';
 import { earned, stacksNow, switchesStart } from './switches';
@@ -35,6 +36,8 @@ export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
   return switching === undefined ? setup : { ...setup, ...switching.armedAt(stacks) };
 };
 
+const NO_RESETS: ReadonlyMap<string, number> = new Map();
+
 const killAt = (at: number): TimelineEvent => ({ kind: 'kill', at });
 
 /** A fight's switches as it starts, and its first kill elsewhere. */
@@ -51,8 +54,8 @@ const nextKill = (event: TimelineEvent, { killEvery }: Switching) =>
   event.kind === 'kill' && killEvery !== undefined ? [killAt(event.at + killEvery)] : [];
 
 /**
- * Each event, then the stacks its shot spent, then those the triggers it met earn (BIBLE §13): its
- * hits', a break of shields, a reload, a kill elsewhere, which brings the next.
+ * Each event, then the stacks its shot spent, then those the triggers it met earn, then those that
+ * reset (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere, which brings the next.
  */
 export const switched = (context: Context, handle: Handler<Fighting>): Handler<Fighting> => {
   const { switching, fight } = context;
@@ -68,14 +71,16 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
     };
     const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint });
     const before = spentBy(switching.conditionals, handled.state.switches ?? NO_STATUSES, happened);
-    const switches = earned(switching.conditionals, before, {
+    const earnt = earned(switching.conditionals, before, {
       met,
       at: event.at,
       roller: fight.roller,
     });
+    const counting = { switches: earnt, resets: handled.state.resets ?? NO_RESETS };
+    const { switches, resets } = resetBy(switching.conditionals, counting, met);
     return {
       ...handled,
-      state: { ...handled.state, switches },
+      state: { ...handled.state, switches, ...(resets.size === 0 ? {} : { resets }) },
       next: [...handled.next, ...nextKill(event, switching)],
     };
   };
