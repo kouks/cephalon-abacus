@@ -7,6 +7,7 @@ import { NumberField, type NumberFieldProps } from '@/ui/NumberField/NumberField
 
 import type { Switched } from '../conditionals';
 import { ConditionalRow } from '../ConditionalRow/ConditionalRow';
+import type { PlayerReader } from '../playerReaders';
 import * as styles from './ConditionalList.css';
 import { useConditionalList } from './ConditionalList.hooks';
 
@@ -23,6 +24,10 @@ export type ConditionalListProps = {
   readonly statusNotes?: readonly { readonly key: string; readonly text: string }[];
   /** Opens the target, where its statuses are set. */
   readonly onSetStatuses?: () => void;
+  /** The modules that read the player's armor, shields or energy, with their fields (`playerReadersOf`). */
+  readonly readers?: readonly PlayerReader[];
+  /** Whether the next shot spends a conditional's stacks. Absent: none does. */
+  readonly isSpent?: (switched: Switched) => boolean;
 };
 
 type List = ReturnType<typeof useConditionalList>;
@@ -48,7 +53,7 @@ export const ConditionalList = (props: ConditionalListProps) => {
   const list = useConditionalList(props);
   return (
     <div className={styles.list}>
-      {list.rows.length > 0 && <All {...list} />}
+      {list.hasSwitches && <All {...list} />}
       {list.rows.map(({ key, ...row }) => (
         <ConditionalRow key={key} {...row} />
       ))}

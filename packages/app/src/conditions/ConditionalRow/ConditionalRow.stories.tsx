@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
+import { defined } from '@/ui/props';
+
 import { ConditionalRow } from './ConditionalRow';
 
 const meta = {
@@ -16,14 +18,14 @@ const meta = {
   },
   render: (args) => {
     const Stateful = () => {
-      const [stacks, setStacks] = useState(args.stacks);
+      const [stacks, setStacks] = useState(args.stacks ?? 0);
       return (
         <ConditionalRow
           {...args}
           stacks={stacks}
           onChange={(next) => {
             setStacks(next);
-            args.onChange(next);
+            args.onChange?.(next);
           }}
         />
       );
@@ -79,5 +81,42 @@ export const SetElsewhere: Story = {
     stacks: 1,
     maxStacks: 1,
     setBy: 'Set by Aiming, in Combat and effort',
+  },
+};
+
+/** A module that reads your armor, with no switch: its field, and what it gives at the armor set. */
+export const ReadsYourArmor: Story = {
+  args: {
+    name: 'Primary Bulwark',
+    trigger: 'reads your armor',
+    fields: [
+      { key: 'armor', label: 'Armor', value: 1400, minValue: 0, description: '+400% damage' },
+    ],
+  },
+  // No switch, so no control: none of the stacks the others get.
+  render: ({ name, trigger, fields }) => (
+    <ConditionalRow name={name} trigger={trigger} {...defined({ fields })} />
+  ),
+};
+
+/** A switch that the energy set should meet, which it doesn't: a warning under its name. */
+export const UnderTheEnergy: Story = {
+  args: {
+    name: 'Primary Overcharge',
+    trigger: 'while your energy is 90% or more',
+    stacks: 1,
+    maxStacks: 1,
+    note: 'kept all fight',
+    playerNote: { text: '100 of 150 energy set: under 90%', isWarning: true },
+    fields: [
+      { key: 'energy', label: 'Energy', value: 100, minValue: 0, maxValue: 150 },
+      {
+        key: 'maxEnergy',
+        label: 'Max energy',
+        value: 150,
+        minValue: 0,
+        description: '+52.5% multishot',
+      },
+    ],
   },
 };

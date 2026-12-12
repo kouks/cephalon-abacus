@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { playerReadersOf } from '@/conditions/playerReaders';
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
@@ -56,9 +57,9 @@ describe('conditionalsSummaryOf', () => {
   it('counts those that start on, of all but those aiming sets', () => {
     expect(counted).toBeGreaterThan(0);
     const all = `${String(counted)} of ${String(counted)} on`;
-    expect(conditionalsSummaryOf(switches, scenarioOf())).toBe(all);
+    expect(conditionalsSummaryOf({ switches }, scenarioOf())).toBe(all);
     const off = scenarioOf({ conditionals: { all: 'off', overrides: [] } });
-    expect(conditionalsSummaryOf(switches, off)).toBe(`0 of ${String(counted)} on`);
+    expect(conditionalsSummaryOf({ switches }, off)).toBe(`0 of ${String(counted)} on`);
   });
 
   it('leaves out a conditional that aiming sets, whose row says so', () => {
@@ -66,14 +67,32 @@ describe('conditionalsSummaryOf', () => {
     const others = aimed.filter(({ trigger }) => trigger !== 'whileAiming').length;
     expect(others).toBeLessThan(aimed.length);
     const all = `${String(others)} of ${String(others)} on`;
-    expect(conditionalsSummaryOf(aimed, scenarioOf())).toBe(
+    expect(conditionalsSummaryOf({ switches: aimed }, scenarioOf())).toBe(
       others === 0 ? 'None in the build' : all,
     );
   });
 
   it('names the kills elsewhere where any are set', () => {
-    expect(conditionalsSummaryOf([], scenarioOf({}, { killRate: 1.5 }))).toBe(
+    expect(conditionalsSummaryOf({ switches: [] }, scenarioOf({}, { killRate: 1.5 }))).toBe(
       'None in the build · 1.5 kills/s',
+    );
+  });
+
+  it('names the energy set where a module reads it, and the max where one reads that', () => {
+    const summaryOf = (settings: Partial<Build['build']>) => {
+      const scenario = scenarioOf(settings);
+      const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
+      return conditionalsSummaryOf({ switches: [], readers }, scenario);
+    };
+    const player = { energy: 150, maxEnergy: 300 };
+    expect(summaryOf({ modules: [{ moduleId: 'secondary-surge' }], player })).toBe(
+      'None in the build · 150 energy',
+    );
+    expect(summaryOf({ modules: [{ moduleId: 'primary-overcharge' }], player })).toBe(
+      'None in the build · 150 of 300 energy',
+    );
+    expect(summaryOf({ modules: [{ moduleId: 'primary-bulwark' }], player })).toBe(
+      'None in the build',
     );
   });
 });

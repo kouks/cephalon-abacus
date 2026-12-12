@@ -1,15 +1,12 @@
 import { useId, useState } from 'react';
 
 import { must } from '@abacus/data/assert';
-import type { Conditionals } from '@abacus/data/schema/conditionals';
-import type { Scenario } from '@abacus/data/schema/scenario';
 import type { HitTrace } from '@abacus/engine';
 
-import { killRateOf } from '@/conditions/killRate';
-import { statusNotesOf } from '@/conditions/statusNotes';
 import { defined } from '@/ui/props';
 
 import { withBuffs } from '../builds';
+import { conditionalsOf, type Write } from '../conditionalsTab';
 import {
   buffsSummaryOf,
   combatSummaryOf,
@@ -47,8 +44,6 @@ const chipsOf = ({ library, build, onChange }: ConditionsSectionProps) => {
   }));
 };
 
-type Write = (next: Partial<Scenario['build']>) => void;
-
 /** Every buff to tick, those in the fight ticked: a tick adds one after the others. */
 const pickerOf = ({ library, build, onChange }: ConditionsSectionProps) => {
   const buffs = build.buffs ?? [];
@@ -70,7 +65,6 @@ const contentsOf = (
 ) => {
   const { library, build: shown, scenario, onChange } = props;
   const { build } = shown;
-  const switches = hit?.switches ?? [];
   const write: Write = (next) => {
     onChange({ ...shown, build: { ...build, ...next } });
   };
@@ -83,17 +77,7 @@ const contentsOf = (
     },
     // Where the shots go is the target's, which every build shares, as the combat settings are.
     effort: { scenario, library, onChange: props.onScenarioChange },
-    conditionals: {
-      switches,
-      conditionals: build.conditionals,
-      isAiming: build.aiming !== undefined && build.aiming !== false,
-      onChange: (conditionals: Conditionals) => {
-        write({ conditionals });
-      },
-      ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
-      statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
-      onSetStatuses,
-    },
+    conditionals: conditionalsOf(props, hit, { write, onSetStatuses }),
     chips: chipsOf(props),
     picker: pickerOf(props),
   };
@@ -110,7 +94,7 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
   });
   const summaries = {
     combat: combatSummaryOf(scenario, contents.combat.weapon),
-    conditionals: conditionalsSummaryOf(contents.conditionals.switches, scenario),
+    conditionals: conditionalsSummaryOf(contents.conditionals, scenario),
     buffs: buffsSummaryOf(build, library),
   };
   return {

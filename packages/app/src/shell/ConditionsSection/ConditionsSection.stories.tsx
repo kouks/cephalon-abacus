@@ -100,6 +100,20 @@ export const CountsAStatus: Story = {
   play: openAt('Conditionals'),
 };
 
+/** Modules that read your Warframe's stats, with the energy set under the 90% Overcharge needs. */
+const readsStats = buildOf('felarx', ['primary-overcharge', 'primary-bulwark']);
+
+export const ReadsYourStats: Story = {
+  args: {
+    build: {
+      ...readsStats,
+      build: { ...readsStats.build, player: { armor: 1400, energy: 100, maxEnergy: 150 } },
+    },
+    buildName: 'A · Felarx',
+  },
+  play: openAt('Conditionals'),
+};
+
 /** A melee weapon's combat settings. */
 export const Melee: Story = {
   args: {

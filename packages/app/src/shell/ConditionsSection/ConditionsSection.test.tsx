@@ -146,3 +146,46 @@ it('opens the target over the dialog where a module counts a status the weapon l
   await userEvent.click(within(dialog).getByRole('button', { name: "Set the target's statuses" }));
   expect(screen.getByRole('dialog', { name: 'Change target' })).toBeTruthy();
 });
+
+/** The first hit's factor of that name, from the engine, for the scenario the build makes. */
+const factorOf = (build: Build, name: string) => {
+  const scenario = { ...DEFAULT_BUILDS.shared, build: build.build };
+  const hit = evaluateNow(scenario, library).byAttack[0]?.shots[0]?.shot.hits[0]?.hit.trace;
+  return must(hit, 'A first hit').factors.find((factor) => factor.name === name);
+};
+
+const bulwarkOf = (factor: ReturnType<typeof factorOf>) =>
+  factor?.effects.find(({ source }) => source.id === 'primary-bulwark')?.value;
+
+it("writes Primary Bulwark's armor into the build, which the engine reads, up to +500%", async () => {
+  const bulwark = withSlots(felarx, { arcane: { moduleId: 'primary-bulwark' } });
+  const { handleChange } = renderSection(bulwark);
+  const dialog = await openAt('Conditionals');
+  const fields = within(dialog).getByRole('group', { name: 'Primary Bulwark Your Warframe' });
+  await userEvent.type(within(fields).getByRole('textbox', { name: 'Armor' }), '1400{Enter}');
+  expect(last(handleChange).build.player).toEqual({ armor: 1400 });
+  expect(bulwarkOf(factorOf(last(handleChange), 'base'))).toBe(4);
+  const most = { ...bulwark, build: { ...bulwark.build, player: { armor: 2000 } } };
+  expect(bulwarkOf(factorOf(most, 'base'))).toBe(5);
+  expect(bulwarkOf(factorOf(bulwark, 'base'))).toBeUndefined();
+});
+
+it("writes Secondary Surge's energy, which makes one cast's shot 1.75x at 150", async () => {
+  const lex = { ...felarx, build: { ...felarx.build, weaponId: 'lex-prime' } };
+  const surge = withSlots(lex, { arcane: { moduleId: 'secondary-surge' } });
+  const oneCast = {
+    all: 'off' as const,
+    overrides: [
+      { sourceId: 'secondary-surge', trigger: 'onAbilityCast' as const, state: { stacks: 1 } },
+    ],
+  };
+  const { handleChange } = renderSection({
+    ...surge,
+    build: { ...surge.build, conditionals: oneCast },
+  });
+  const dialog = await openAt('Conditionals');
+  expect(dialog.textContent).toContain('the next shot spends them');
+  await userEvent.type(within(dialog).getByRole('textbox', { name: 'Energy' }), '150{Enter}');
+  expect(last(handleChange).build.player).toEqual({ energy: 150 });
+  expect(factorOf(last(handleChange), 'final.surge')?.value).toBeCloseTo(1.75, 12);
+});

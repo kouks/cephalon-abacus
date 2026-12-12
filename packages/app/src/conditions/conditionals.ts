@@ -1,3 +1,4 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Trigger } from '@abacus/data/schema/condition';
 import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditionals';
 import type { HitTrace } from '@abacus/engine';
@@ -112,3 +113,11 @@ export const withStacks = (
 
 /** Every conditional starting on or off, the ones set by hand cleared. */
 export const withAll = (all: Conditionals['all']): Conditionals => ({ all, overrides: [] });
+
+/** Whether the next shot spends a conditional's stacks: Secondary Surge's casts (BIBLE §13). */
+export const isSpentIn =
+  (library: Library) =>
+  ({ source, trigger }: Switched) =>
+    (library.modules.get(source.id)?.effects ?? []).some(
+      ({ condition }) => condition?.trigger === trigger && condition.stacks?.decay === 'spent',
+    );
