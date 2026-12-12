@@ -1,4 +1,5 @@
 import { Icon } from '@/ui/Icon/Icon';
+import { DamageText } from '@/damage/DamageText/DamageText';
 
 import { numeric, ruled } from '../Table.css';
 import * as styles from './TestsTable.css';
@@ -61,8 +62,12 @@ export const TestsTable = (props: TestsTableProps) => {
                 <th scope="row" className={styles.nowrap}>
                   {id}
                 </th>
-                <td>{question}</td>
-                <td className={styles.nowrap}>{reading}</td>
+                <td>
+                  <DamageText>{question}</DamageText>
+                </td>
+                <td className={styles.nowrap}>
+                  <DamageText>{reading}</DamageText>
+                </td>
                 <td className={numeric}>{inGame}</td>
                 <td className={numeric}>{abacus}</td>
               </tr>

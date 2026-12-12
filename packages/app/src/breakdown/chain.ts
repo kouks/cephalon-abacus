@@ -11,12 +11,11 @@ type Name = Factor['name'];
 /** A type's cell: the factor's multiplier for it, and its damage so far. */
 type Cell = { readonly value: string; readonly sofar?: string };
 
-/** A factor of the chain: where it came from, each type's cell, and all the types' damage so far. */
+/** A factor of the chain: what made it, each type's cell, and all the types' damage so far. */
 export type ChainRow = {
   readonly name: string;
-  readonly from: string;
-  /** Its `from` is the chain's own words, not modules. */
-  readonly isPlain: boolean;
+  /** The modules that made it, one a line, or the chain's own words. */
+  readonly from: readonly string[];
   readonly cells: readonly Cell[];
   readonly all?: string;
 };
@@ -56,10 +55,10 @@ const weaknessWords = (types: readonly string[], values: readonly number[], name
 /** The modules that made the factor, or the chain's own words. */
 const fromOf = (hit: HitTrace, own: readonly Factor[], text: { nameOf: NameOf; weak: string }) => {
   const effects = [...new Set(own.flatMap(({ effects: made }) => made.map(describeEffect)))];
-  if (effects.length > 0) return { from: effects.join(', '), isPlain: false };
+  if (effects.length > 0) return effects;
   const [first] = own;
   const plain = first === undefined ? undefined : PLAIN[first.name];
-  return { from: plain?.(hit, text.nameOf, text.weak) ?? '', isPlain: true };
+  return [plain?.(hit, text.nameOf, text.weak) ?? ''].filter(Boolean);
 };
 
 type RowOf = {
@@ -78,7 +77,7 @@ const rowOf = ({ hit, own, types, values, sofar, nameOf }: RowOf): ChainRow => {
   const weak = name === 'vulnerability' ? weaknessWords(types, values, nameOf) : '';
   return {
     name: factorWords(name),
-    ...fromOf(hit, own, { nameOf, weak }),
+    from: fromOf(hit, own, { nameOf, weak }),
     cells: values.map((value, index) =>
       isBase
         ? { value: formatStat(value) }

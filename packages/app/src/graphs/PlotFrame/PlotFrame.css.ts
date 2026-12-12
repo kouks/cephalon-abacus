@@ -2,8 +2,8 @@ import { style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-/** The label column's width, which every row of the run's views lines up with: the design's 208px with its row's padding. */
-export const LABEL = '11.75rem';
+/** The label column's width, which every row of the run's views lines up with: wide enough for "Damage by type" and "Electricity 172.6 M" on a line each (ABA-294). */
+export const LABEL = '14rem';
 
 /**
  * The label, plot and value columns: fixed sides, so every graph's plot is as wide as the next. The

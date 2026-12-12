@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -18,6 +19,18 @@ const section = (build = BARE) => {
 };
 
 const lastSlots = (onChange: ReturnType<typeof section>) => onChange.mock.lastCall?.[0].slots;
+
+/** The section on a build it keeps, so one change follows another. */
+const Kept = ({ onChange }: { readonly onChange: (build: Build) => void }) => {
+  const [build, setBuild] = useState(BARE);
+  const handleChange = (next: Build) => {
+    setBuild(next);
+    onChange(next);
+  };
+  return (
+    <WeaponSection library={library} build={build} gains={new Map()} onChange={handleChange} />
+  );
+};
 
 it('starts with the picker folded, which a slot opens, the exilus too, and lists mods', async () => {
   section();
@@ -59,6 +72,34 @@ it('puts a mod picked with the exilus pressed in the exilus, or else in the firs
   await userEvent.paste('shell compression');
   await userEvent.click(screen.getByRole('row', { name: /^Shell Compression/ }));
   expect(lastSlots(onChange)).toEqual({ exilus: { moduleId: 'shell-compression', rank: 5 } });
+});
+
+it('moves on to the first empty slot after a pick, and marks the slot it fills next', async () => {
+  const onChange = vi.fn<(build: Build) => void>();
+  render(<Kept onChange={onChange} />);
+  const slot = (name: RegExp) => screen.getByRole('button', { name });
+  const said = (button: HTMLElement) =>
+    (button.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent)
+      .join(' ');
+  await userEvent.click(slot(/^Add mod, Slot 3, empty/));
+  expect(said(slot(/^Add mod, Slot 3, empty/))).toBe('The next mod picked goes here');
+  const search = screen.getByRole('searchbox', { name: 'Search mods' });
+  for (const [typed, row] of [
+    ['point blank', /^Point Blank/],
+    ['blaze', /^Blaze/],
+    ['charged shell', /^Charged Shell/],
+  ] as const) {
+    await userEvent.click(search);
+    await userEvent.clear(search);
+    await userEvent.paste(typed);
+    await userEvent.click(screen.getByRole('row', { name: row }));
+  }
+  const slots = Object.entries(lastSlots(onChange) ?? {}).map(([at, mod]) => [at, mod?.moduleId]);
+  expect(Object.fromEntries(slots)).toEqual({ 2: 'point-blank', 0: 'blaze', 1: 'charged-shell' });
+  expect(said(slot(/^Add mod, Slot 4, empty/))).toBe('The next mod picked goes here');
+  expect(said(slot(/^Add mod, Slot 5, empty/))).toBe('');
 });
 
 it('opens a dialog of arcanes from the arcane slot, and closes it on the one picked', async () => {

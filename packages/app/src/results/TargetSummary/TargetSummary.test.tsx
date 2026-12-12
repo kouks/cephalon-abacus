@@ -10,6 +10,7 @@ import { TargetSummary } from './TargetSummary';
 
 const renderSummary = (scenario: Scenario, isEvaluated = false) => {
   const handleTargetChange = vi.fn<(next: Scenario) => void>();
+  const handleChange = vi.fn();
   const { enemy, effectiveHealth } = resultsOf(scenario).result;
   render(
     <TargetSummary
@@ -17,16 +18,26 @@ const renderSummary = (scenario: Scenario, isEvaluated = false) => {
       library={library}
       {...(isEvaluated && enemy !== undefined && { enemy })}
       {...(isEvaluated && effectiveHealth !== undefined && { effectiveHealth })}
-      onChange={vi.fn()}
+      onChange={handleChange}
       onTargetChange={handleTargetChange}
     />,
   );
-  return handleTargetChange;
+  return { handleTargetChange, handleChange };
 };
 
+it('changes the target from its name, by keyboard', async () => {
+  const { handleChange } = renderSummary(lancerFight);
+  await userEvent.tab();
+  const name = screen.getByRole('button', { name: 'Change target, Lancer · level 60' });
+  expect(document.activeElement).toBe(name);
+  expect(name.textContent).toBe('Lancer · level 60');
+  await userEvent.keyboard('{Enter}');
+  expect(handleChange).toHaveBeenCalledOnce();
+});
+
 it('turns Steel Path on by keyboard, and leaves the rest of the target as it was', async () => {
-  const handleTargetChange = renderSummary(lancerFight);
-  expect(screen.getByText('Lancer · level 60')).toBeTruthy();
+  const { handleTargetChange } = renderSummary(lancerFight);
+  await userEvent.tab();
   await userEvent.tab();
   expect(document.activeElement).toBe(screen.getByRole('checkbox', { name: 'Steel Path' }));
   await userEvent.keyboard(' ');
@@ -37,7 +48,7 @@ it('turns Steel Path on by keyboard, and leaves the rest of the target as it was
 });
 
 it('shows Steel Path checked, not in the words, and turns it off', async () => {
-  const handleTargetChange = renderSummary({
+  const { handleTargetChange } = renderSummary({
     ...lancerFight,
     enemy: { ...lancerFight.enemy, steelPath: true },
   });

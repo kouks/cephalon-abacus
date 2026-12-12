@@ -2,19 +2,18 @@ import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
 import { formatDamage } from '@/format/numbers';
+import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
+import { scenarioOf } from '@/testing/scenario';
 
-import { effortWords, enemyStatsOf, metricsOf } from './results';
+import { enemyStateWords, enemyStatsOf, metricsOf, targetWords } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
 const ttk = (simulation?: SimulationResult) => metricsOf(result, simulation).at(-1);
 
-it('says the effort in words', () => {
-  const words = effortWords(
-    { ...lancerFight, aim: { head: 0.6, body: 0.4, missBy: 2 } },
-    (id) => `[${id}]`,
-  );
-  expect(words).toEqual(['Head 60%', '10 m', 'Misses by 2 m', '[virus] 4']);
+it('says what is on the enemy in words, and nothing of the aim', () => {
+  const enemy = { ...lancerFight.enemy, broken: ['shield' as const] };
+  expect(enemyStateWords(enemy, (id) => `[${id}]`)).toEqual(['[virus] 4', 'Shield broken']);
 });
 
 it('says the enemy’s stats at its level, as the engine gives them, but those it has none of', () => {
@@ -37,4 +36,25 @@ it('gives a time to kill only once fought, and the median and kills over many ru
   expect(ttk(fight)?.value).toBe(fight.timeToKill);
   const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 }).fight;
   expect(ttk(drawn)).toMatchObject({ value: drawn.spread?.timeToKill.median, note: '100% kill' });
+});
+
+it('names the target after the faction it counts as, where that is not its own', () => {
+  const clem = scenarioOf({ weaponId: 'felarx' });
+  const at = (faction?: string) =>
+    targetWords(
+      {
+        ...clem,
+        enemy: {
+          id: 'clem',
+          level: 9999,
+          steelPath: false,
+          modifiers: [],
+          ...(faction !== undefined && { faction }),
+        },
+      },
+      library,
+    );
+  expect(at('grineer')).toBe('Grineer Clem · level 9,999');
+  expect(at()).toBe('Clem · level 9,999');
+  expect(at(library.enemies.get('clem')?.faction)).toBe('Clem · level 9,999');
 });

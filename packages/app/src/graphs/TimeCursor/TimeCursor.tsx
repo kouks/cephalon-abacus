@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
+
 import * as styles from './TimeCursor.css';
 import { useTimeCursor } from './TimeCursor.hooks';
 
@@ -40,7 +42,7 @@ const Tip = ({ reading, style }: { readonly reading: Reading; readonly style: ob
               {color !== undefined && (
                 <span className={styles.swatch} style={{ background: color }} />
               )}
-              {label}
+              <DamageText>{label}</DamageText>
             </dt>
             <dd>{value}</dd>
           </div>

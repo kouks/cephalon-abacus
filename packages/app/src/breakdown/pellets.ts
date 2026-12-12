@@ -80,21 +80,13 @@ export const groupsOf = (pellets: readonly HitTrace[], nameOf: NameOf) => {
 };
 
 /** A group's factor table: its first pellet's chain, its total, and the group's where it is more or less than one. */
-export const factorTableOf = (
-  { title, many, hits }: PelletGroup,
-  types: readonly { readonly id: string; readonly color: string }[],
-  nameOf: NameOf,
-) => {
+export const factorTableOf = ({ title, many, hits }: PelletGroup, nameOf: NameOf) => {
   const [first] = hits;
   if (first === undefined) return undefined;
-  const colors = new Map(types.map(({ id, color }) => [id, color]));
   const chain = chainOf(first, nameOf);
   return {
     title,
-    columns: chain.types.map((id) => {
-      const color = colors.get(id);
-      return { id, label: nameOf(id), ...(color !== undefined && { color }) };
-    }),
+    columns: chain.types.map((id) => ({ id, label: nameOf(id) })),
     rows: chain.rows,
     ones: chain.ones,
     totals: [
