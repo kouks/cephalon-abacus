@@ -4,6 +4,33 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
+      "id": "melee-animosity",
+      "name": "Melee Animosity",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+      "source": "https://wiki.warframe.com/w/Melee_Animosity",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.42,
+          "condition": {
+            "trigger": "onNormalMeleeHit",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "spent" }
+          },
+          "filter": { "attackTags": ["heavy"] }
+        }
+      ]
+    },
+    {
       "id": "melee-assimilation",
       "name": "Melee Assimilation",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",

@@ -33,13 +33,17 @@ export type Met = ReadonlyMap<Trigger, number>;
 
 type Earning = Conditional & { readonly stacking: NonNullable<Conditional['stacking']> };
 
-/** A conditional that earns and loses stacks in a fight: one with stacks, on something that happens. */
+/**
+ * A conditional that earns and loses stacks in a fight: one with stacks, on something that happens,
+ * or that a shot spends (Secondary Surge's casts, set by the scenario, go with the first shot).
+ */
 export const isEarning = (conditional: Conditional): conditional is Earning =>
-  conditional.stacking !== undefined && !HELD.has(conditional.trigger);
+  conditional.stacking !== undefined &&
+  (!HELD.has(conditional.trigger) || conditional.stacking.decay === 'spent');
 
 /**
  * Its stacks join as statuses' do (BIBLE §13): with `decay: 'one'` each has its own timer and the
- * oldest goes past the most; with `'all'` or `'stepped'` a new one renews them all.
+ * oldest goes past the most; with any other, a new one renews them all.
  */
 const ruleOf = ({ stacking: { decay, max } }: Earning): StatusRule => ({
   stacking: decay === 'one' ? { kind: 'capped', most: max } : { kind: 'merged' },

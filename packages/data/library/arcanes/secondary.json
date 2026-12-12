@@ -289,6 +289,32 @@
           "filter": { "exceptTags": ["isAoE"] }
         }
       ]
+    },
+    {
+      "id": "secondary-surge",
+      "name": "Secondary Surge",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+      "source": "https://wiki.warframe.com/w/Secondary_Surge",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to x8."
+      ],
+      "compat": { "slots": ["secondary"] },
+      "effects": [
+        {
+          "bucket": "damage.final.surge",
+          "op": "MULTIPLY",
+          "value": { "value": 0.005, "times": ["energy"], "max": 7 },
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": { "max": 14, "perTrigger": 1, "decay": "spent" }
+          }
+        }
+      ]
     }
   ]
 }

@@ -2,6 +2,8 @@ import type { Library } from '@abacus/data/load/library';
 import type { Trigger } from '@abacus/data/schema/condition';
 import type { BodyPart } from '@abacus/data/schema/effect';
 
+import { isHeavy } from '@/build/combo';
+
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { HitResult } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
@@ -48,8 +50,18 @@ const hitCounts = (
 };
 
 /** A hit of the weapon's own that gets to the enemy: the extra hits a module makes meet none. */
-const isOwn = ({ hit }: PelletHit) =>
+export const isOwn = ({ hit }: PelletHit) =>
   hit.trace.extraOf === undefined && reachesTarget(hit.trace.factors);
+
+/**
+ * A melee weapon's hit of an attack that isn't heavy (Melee Animosity's page).
+ * shortcut: a slam counts too, as only its id tells it from a swing; matters only to a slam rotation.
+ */
+const isNormalMelee = ({ built }: PelletHit) => built.combo !== undefined && !isHeavy(built.attack);
+
+/** A shot that's a normal melee attack meets `onNormalMeleeHit` once, however many hits it makes. */
+const normalMeleeHit = ({ event, hits }: Pick<Happened, 'event' | 'hits'>) =>
+  event.kind === 'fire' && hits.filter(isOwn).some(isNormalMelee) ? event.weight : 0;
 
 /** How likely an event broke shields: the shield gate's window it opened, less what was open. */
 const shieldsBroken = (before: EnemyState, after: EnemyState, at: number) =>
@@ -82,12 +94,14 @@ type Reading = {
 
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
- * that it did neither (crits and procs are rolled apart), as likely as each; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
+ * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
+ * that hits; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
  * kill elsewhere, on a weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
   tally([
     ...hits.filter(isOwn).flatMap((hit) => hitCounts(hit, reading.library)),
+    ['onNormalMeleeHit', normalMeleeHit({ event, hits })],
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...(event.kind === 'reloadEnd' ? [['onReload', 1] as const] : []),
     ...(event.kind === 'kill'

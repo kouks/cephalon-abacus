@@ -2,6 +2,7 @@ import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
 import type { Handler } from './run';
+import { spentBy } from './spent';
 import { NO_STATUSES } from './statuses';
 import { earned, stacksNow, switchesStart } from './switches';
 import { metAt } from './triggers';
@@ -50,8 +51,8 @@ const nextKill = (event: TimelineEvent, { killEvery }: Switching) =>
   event.kind === 'kill' && killEvery !== undefined ? [killAt(event.at + killEvery)] : [];
 
 /**
- * Each event, and then the stacks the triggers it met earn (BIBLE §13): its hits', a break of
- * shields, a reload, a kill elsewhere, which brings the next.
+ * Each event, then the stacks its shot spent, then those the triggers it met earn (BIBLE §13): its
+ * hits', a break of shields, a reload, a kill elsewhere, which brings the next.
  */
 export const switched = (context: Context, handle: Handler<Fighting>): Handler<Fighting> => {
   const { switching, fight } = context;
@@ -66,7 +67,7 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
       hits: context.hits.slice(from),
     };
     const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint });
-    const before = handled.state.switches ?? NO_STATUSES;
+    const before = spentBy(switching.conditionals, handled.state.switches ?? NO_STATUSES, happened);
     const switches = earned(switching.conditionals, before, {
       met,
       at: event.at,

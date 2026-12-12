@@ -161,6 +161,53 @@
       }
     },
     {
+      "module": "longbow-sharpshot",
+      "reason": "+300% damage on the next shot after a weak point hit, multiplicative to Serration (the wiki's page): a multiplier of its own, which the next shot spends. The weak point hit that earns it doesn't get it, so a bow that keeps hitting weak points has it on every shot but the first (ABA-312).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.final.sharpshot",
+            "op": "MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "melee-animosity",
+      "reason": "+42% critical chance a stack on the next heavy attack, a stack for each normal melee attack that hits (not heavy attacks or slams), at most 10, additive to True Steel; a heavy attack that connects spends them all (the wiki's page). A fight earns them in a rotation's swings (ABA-312).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.42,
+            "filter": {
+              "attackTags": ["heavy"]
+            },
+            "condition": {
+              "trigger": "onNormalMeleeHit",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "melee-assimilation",
       "reason": "Its trigger is the wearer's own shields breaking, not the enemy's, and its damage is on heavy attacks alone, additive to Pressure Point (the wiki's page). The shields its heavy attack kills restore don't change damage (ABA-305).",
       "fields": {
@@ -602,6 +649,32 @@
           }
         ]
       }
+    },
+    {
+      "module": "secondary-surge",
+      "reason": "The next shot after an ability cast: +0.5% damage for each point of energy left after the cast, multiplicative to Hornet Strike; each cast adds to it, up to +700% (x8); spent on firing, on every pellet (the wiki's page). A stack is a cast, at the build's player energy; at most 14, which reach the cap from 100 energy (ABA-312).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.final.surge",
+            "op": "MULTIPLY",
+            "value": {
+              "value": 0.005,
+              "times": ["energy"],
+              "max": 7
+            },
+            "condition": {
+              "trigger": "onAbilityCast",
+              "target": "self",
+              "stacks": {
+                "max": 14,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
@@ -646,16 +719,8 @@
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
     {
-      "module": "longbow-sharpshot",
-      "reason": "Its \"on your next shot\" needs a trigger the engine lacks (ABA-312)."
-    },
-    {
       "module": "melee-afflictions",
       "reason": "Its 6 more stacks on enemies knocked down or flung needs a hook (ABA-306)."
-    },
-    {
-      "module": "melee-animosity",
-      "reason": "Its critical chance on the next heavy attack needs a hook (ABA-312)."
     },
     {
       "module": "melee-doughty",
@@ -736,10 +801,6 @@
     {
       "module": "secondary-irradiate",
       "reason": "Its 180% of the hit goes to the other enemies within 7 m, not the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
-    },
-    {
-      "module": "secondary-surge",
-      "reason": "Its next-shot multiplier from Energy needs a hook (ABA-312)."
     }
   ]
 }

@@ -28,6 +28,30 @@
       ]
     },
     {
+      "id": "longbow-sharpshot",
+      "name": "Longbow Sharpshot",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+      "source": "https://wiki.warframe.com/w/Longbow_Sharpshot",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "legendary",
+      "description": ["On Weak Point Hit: Gain +300% damage on your next shot."],
+      "compat": { "slots": ["primary"], "classes": ["bow"] },
+      "effects": [
+        {
+          "bucket": "damage.final.sharpshot",
+          "op": "MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onWeakPointHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "spent" }
+          }
+        }
+      ]
+    },
+    {
       "id": "primary-blight",
       "name": "Primary Blight",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
