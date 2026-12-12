@@ -5,16 +5,15 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
-import { namesIn } from '@/format/names';
-import { isLeftOut } from '@/format/warnings';
 
 import { COMPARE } from '../buildTabs';
 import { tabsOf } from '../buildActions';
 import { type Build, shownBuild, withCombat, withShown } from '../builds';
 import { checkedIn } from '../checkedBuilds';
+import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
 import { shareBuilds } from '../sharing';
-import { type Answer, answersTo, withRun, withTarget } from '../answers';
+import { type Answer, answersTo, fightPlanOf, withRun, withTarget } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -42,35 +41,45 @@ const useEvaluate = (engine: Engine, scenario: Scenario) => {
 
 /**
  * Runs the scenario's fight once it has stopped changing for `wait` ms, or at once for the first
- * run and Run again, after its evaluation, as the Worker takes them in turn. Progress from an older
- * fight is ignored.
+ * run, Run and a fight the engine kept (ABA-299), after its evaluation, as the Worker takes them in
+ * turn. In Monte Carlo, once a Monte Carlo fight is in, a change waits for Run instead, its results
+ * out of date until then (ABA-300). An older fight's answer and progress are ignored.
  */
 const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
   const [progress, setProgress] = useState<Answer<number>>();
-  const [rerun, setRerun] = useState(0);
-  // Run again's count at the last fight started; set as it starts, as a cancelled wait doesn't count.
+  const [asked, setAsked] = useState<{ readonly scenario: Scenario; readonly count: number }>();
+  const count = asked?.count ?? 0;
+  const isKept = engine.keptFight(scenario) !== undefined;
+  const { isComing, isAnswered, isOutOfDate } = fightPlanOf(scenario, { fought, asked, isKept });
+  // Run's count at the last fight started; set as it starts, as a cancelled wait doesn't count.
   const started = useRef(-1);
   useEffect(() => {
+    if (!isComing || (isAnswered && started.current === count)) return undefined;
     let isCurrent = true;
     const onProgress = (done: number) => {
       if (isCurrent) setProgress({ scenario, reply: done });
     };
     const timer = setTimeout(
       () => {
-        started.current = rerun;
+        started.current = count;
         void engine.simulate(scenario, onProgress).then((reply) => {
-          if (reply !== undefined) setFought({ scenario, reply });
+          if (isCurrent && reply !== undefined) setFought({ scenario, reply });
         });
       },
-      started.current === rerun ? wait : 0,
+      started.current === count && !isKept ? wait : 0,
     );
     return () => {
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [engine, scenario, rerun, wait]);
-  return { fought, progress, handleRerun: () => setRerun(rerun + 1) };
+  }, [engine, scenario, count, wait, isComing, isKept, isAnswered]);
+  return {
+    fought,
+    progress,
+    isOutOfDate,
+    handleRerun: () => setAsked({ scenario, count: count + 1 }),
+  };
 };
 
 /** How long a change waits before its fight runs: a rank stepped five times runs one fight. */
@@ -79,30 +88,18 @@ const FIGHT_WAIT = 2000;
 /** What the engine makes of the scenario: none of its answers to an older one. */
 const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) => {
   const answers = useEvaluate(engine, scenario);
-  const { handleRerun, ...fight } = useFight(engine, scenario, wait ?? FIGHT_WAIT);
-  return { ...answersTo(scenario, { ...answers, ...fight }), handleRerun };
+  const { handleRerun, isOutOfDate, ...fight } = useFight(engine, scenario, wait ?? FIGHT_WAIT);
+  return {
+    ...answersTo(scenario, { ...answers, ...fight }),
+    handleRerun,
+    isFightOutOfDate: isOutOfDate,
+  };
 };
 
-const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
-  const [shown, setShown] = useState<'problems' | 'leftOut'>();
-  const warnings = reply?.status === 'evaluated' ? reply.result.warnings : [];
-  return {
-    dialog: {
-      isOpen: shown !== undefined,
-      title: shown === 'leftOut' ? 'Left out of the numbers' : 'Check the build',
-      onOpenChange: () => {
-        setShown(undefined);
-      },
-    },
-    warnings: warnings.filter((warning) => isLeftOut(warning) === (shown === 'leftOut')),
-    nameOf: library === undefined ? undefined : namesIn(library),
-    handleShowWarnings: () => {
-      setShown('problems');
-    },
-    handleShowLeftOut: () => {
-      setShown('leftOut');
-    },
-  };
+/** Which of the build's notices the dialog shows, if it is open. */
+const useNotices = (run: ReturnType<typeof useRun>, library: Library | undefined) => {
+  const [shown, setShown] = useState<Shown>();
+  return noticesOf({ shown, setShown, reply: run.reply, fight: run.fight, library });
 };
 
 /** The builds, their shared target and run settings, and what the engine makes of the one shown. */
@@ -120,7 +117,7 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
     library,
     scenario,
     run,
-    notices: useNotices(run.reply, library),
+    notices: useNotices(run, library),
     isComparing: state.selected === COMPARE,
     gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
     tabs: tabsOf(state, setState, library),

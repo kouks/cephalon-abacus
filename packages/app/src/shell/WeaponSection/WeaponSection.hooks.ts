@@ -1,24 +1,25 @@
 import { useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
-import type { Module, Polarity } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import { must } from '@abacus/data/assert';
 
-import { emptied, freeSlotFor, inSlot, type Layout, moved, put, SLOT_IDS } from '@/mods/layout';
+import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
 import { kindOf } from '@/weapons/weaponText';
 
-import { withSlots } from '../builds';
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
+import { handlersOf } from '../slotHandlers';
 import type { WeaponSectionProps } from './WeaponSection';
 
 const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
 
 /**
  * The slot the picker fills: the one last pressed, or the first empty mod slot. Pressing one opens
- * the picker, showing the mods of its kind, and pressing the arcane opens its dialog.
+ * the picker, showing the mods of its kind, and pressing the arcane opens its dialog. A pick moves
+ * on to the first empty slot, but stays where the grid is full, so the next replaces it again
+ * (ABA-301). While the picker is open, the slot it fills next is marked.
  */
 const useTarget = (props: WeaponSectionProps) => {
   const [pressed, setPressed] = useState<SlotId>();
@@ -35,54 +36,17 @@ const useTarget = (props: WeaponSectionProps) => {
     setFilter(slot === 'exilus' ? 'exilus' : 'damage');
     setPickerOpen(true);
   };
-  const target = pressed ?? empty ?? 0;
+  const handlePicked = (slots: Layout, slot: SlotId) => {
+    // A mod the exilus can't take went elsewhere: the exilus is still to fill.
+    if (pressed !== undefined && slot !== pressed) return;
+    const isFull = MOD_SLOTS.every((each) => inSlot(slots, each) !== undefined);
+    setPressed(isFull ? slot : undefined);
+    if (!isFull && slot === 'exilus') setFilter('damage');
+  };
+  const target = { slot: pressed ?? empty ?? 0, onPicked: handlePicked };
+  const next = isPickerOpen ? (pressed ?? empty) : undefined;
   const picker = { isPickerOpen, setPickerOpen, filter, setFilter };
-  return { target, handlePress, ...picker, isArcaneOpen, setArcaneOpen };
-};
-
-/** Where a picked mod goes: the slot pressed, unless that is the exilus and it isn't an exilus mod. */
-const slotFor = (slots: Layout, target: SlotId, mod: Module | undefined) => {
-  if (target !== 'exilus' || mod?.exilus === true) return target;
-  return mod === undefined ? undefined : freeSlotFor(slots, mod);
-};
-
-const handlersOf = ({ build, library, onChange }: WeaponSectionProps, target: SlotId) => {
-  const { slots } = build;
-  const change = (next: typeof slots) => {
-    onChange(withSlots(build, next));
-  };
-  const rankOf = (modId: string, rank: number | undefined) =>
-    rank ?? library.modules.get(modId)?.rank?.max ?? 0;
-  return {
-    handleDrop: (slot: SlotId, modId: string, rank: number | undefined) => {
-      change(put(slots, slot, { moduleId: modId, rank: rankOf(modId, rank) }));
-    },
-    handleRemove: (slot: SlotId) => {
-      change(emptied(slots, slot));
-    },
-    handleMove: (from: SlotId, to: SlotId) => {
-      change(moved(slots, from, to));
-    },
-    handlePolarize: (slot: SlotId, polarity: Polarity | 'none') => {
-      onChange({ ...build, polarities: { ...build.polarities, [String(slot)]: polarity } });
-    },
-    handleRank: (slot: SlotId, rank: number) => {
-      const instance = inSlot(slots, slot);
-      if (instance !== undefined) change(put(slots, slot, { ...instance, rank }));
-    },
-    handlePick: (modId: string, rank: number) => {
-      const slot = slotFor(slots, target, library.modules.get(modId));
-      if (slot !== undefined) change(put(slots, slot, { moduleId: modId, rank }));
-    },
-    handleArcane: (modId: string, rank: number) => {
-      change(put(slots, 'arcane', { moduleId: modId, rank }));
-    },
-    handleEquip: (modId: string, rank: number) => {
-      const mod = library.modules.get(modId);
-      const slot = mod === undefined ? undefined : freeSlotFor(slots, mod);
-      if (slot !== undefined) change(put(slots, slot, { moduleId: modId, rank }));
-    },
-  };
+  return { target, next, handlePress, ...picker, isArcaneOpen, setArcaneOpen };
 };
 
 const modulesIn = (library: Library) => [...library.modules.values()];
@@ -96,12 +60,18 @@ const incarnonOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => 
   },
 });
 
-const gridOf = (weapon: Weapon, options: SlotOptions) => ({
-  weapon,
-  slots: MOD_SLOTS.map((slot) => slotStateOf(slot, options)),
-  exilus: slotStateOf('exilus', options),
-  arcane: slotStateOf('arcane', options),
-});
+const gridOf = (weapon: Weapon, options: SlotOptions, next: SlotId | undefined) => {
+  const stateOf = (slot: SlotId) => ({
+    ...slotStateOf(slot, options),
+    ...(slot === next && { isNext: true as const }),
+  });
+  return {
+    weapon,
+    slots: MOD_SLOTS.map(stateOf),
+    exilus: stateOf('exilus'),
+    arcane: stateOf('arcane'),
+  };
+};
 
 /** The weapon, its kind and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
 export const useWeaponSection = (props: WeaponSectionProps) => {
@@ -110,7 +80,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     library.weapons.get(build.build.weaponId),
     'The build’s weapon is in the library',
   );
-  const { target, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, ...arcane } =
+  const { target, next, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, ...arcane } =
     useTarget(props);
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
@@ -122,7 +92,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     attacks,
     isStale: props.isStale === true,
     attackId,
-    grid: gridOf(weapon, options),
+    grid: gridOf(weapon, options, next),
     forma: formaOf(SLOT_IDS, weapon, polarities),
     modules: modulesIn(library),
     parts: elementPartsOf(library.damageTypes),

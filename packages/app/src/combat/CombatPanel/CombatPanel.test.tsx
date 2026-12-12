@@ -28,18 +28,22 @@ it('shows a gun aiming, and no melee rows', () => {
   expect(screen.getByRole('switch', { name: 'Aiming' })).toBeTruthy();
   expect(screen.queryByRole('textbox', { name: 'Combo' })).toBeNull();
   expect(screen.queryByRole('textbox', { name: 'Sniper combo' })).toBeNull();
-  expect(screen.queryByRole('switch', { name: 'Incarnon form' })).toBeNull();
+  expect(screen.queryByRole('switch', { name: 'Swap to Incarnon form' })).toBeNull();
 });
 
 it('turns an Incarnon weapon’s form on, a field no other weapon has', async () => {
   const handleChange = renderPanel(scenarioOf({ weaponId: 'felarx' }));
-  await userEvent.click(screen.getByRole('switch', { name: 'Incarnon form', checked: false }));
+  await userEvent.click(
+    screen.getByRole('switch', { name: 'Swap to Incarnon form', checked: false }),
+  );
   expect(handleChange.mock.lastCall?.[0].build.incarnonForm).toBe(true);
 });
 
 it('turns the form off, which drops it from the build', async () => {
   const handleChange = renderPanel(scenarioOf({ weaponId: 'felarx', incarnonForm: true }));
-  await userEvent.click(screen.getByRole('switch', { name: 'Incarnon form', checked: true }));
+  await userEvent.click(
+    screen.getByRole('switch', { name: 'Swap to Incarnon form', checked: true }),
+  );
   expect(handleChange.mock.lastCall?.[0].build).not.toHaveProperty('incarnonForm');
 });
 

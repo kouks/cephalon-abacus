@@ -103,7 +103,8 @@ export type Setup = {
    */
   readonly swings?: {
     readonly each: readonly ComboSetup[];
-    readonly restart: boolean;
+    /** Whether a heavy attack starts the combo again (T-68), asked only once one comes (ABA-287). */
+    readonly restarts: () => boolean;
     /** Each swing's seconds before the next, at the weapon's attack speed. */
     readonly delays: readonly number[];
   };
