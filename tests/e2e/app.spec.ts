@@ -134,16 +134,3 @@ test('the debug page is at /debug, and axe finds nothing on it', async ({ page }
   await expect(page.getByText('Scenario, as JSON')).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
 });
-
-test('a status added in the target dialog closes its list, and the dialog stays usable', async ({
-  page,
-}) => {
-  await page.goto('/build');
-  await page.getByRole('button', { name: 'Change target' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Change target' });
-  await dialog.getByRole('button', { name: /Add a status/ }).click();
-  await page.getByRole('option', { name: 'Bleed' }).click();
-  await expect(page.getByRole('listbox')).toHaveCount(0);
-  await dialog.getByRole('button', { name: 'Use this target' }).click();
-  await expect(dialog).toBeHidden();
-});

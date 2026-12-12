@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
+import { assumedRows } from '@/engine/assumptions';
 import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import { isLeftOut } from '@/format/warnings';
@@ -51,10 +52,15 @@ export const metricsOf = (
   isFightOutOfDate ? { ...ttkOf(fight), note: 'Out of date: press Run' } : ttkOf(fight),
 ];
 
-/** How many warnings a result has, apart from what it leaves out. */
-export const noticeCounts = ({ warnings }: Result) => {
-  const leftOut = warnings.filter(isLeftOut).length;
-  return { warnings: warnings.length - leftOut, leftOut };
+/** What the build and its fight rest on that no test has settled (ABA-287). */
+export const assumedIn = (result: Result, fight?: SimulationResult) =>
+  assumedRows([...result.assumed, ...(fight?.assumed ?? [])]);
+
+/** How many warnings a result has, apart from what it leaves out, and open assumptions it read. */
+export const noticeCounts = (result: Result, fight?: SimulationResult) => {
+  const leftOut = result.warnings.filter(isLeftOut).length;
+  const assumed = assumedIn(result, fight).filter((row) => row.isOpen).length;
+  return { warnings: result.warnings.length - leftOut, leftOut, assumed };
 };
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;

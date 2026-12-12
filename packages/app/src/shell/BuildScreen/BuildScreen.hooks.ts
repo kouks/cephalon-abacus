@@ -97,9 +97,9 @@ const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) =>
 };
 
 /** Which of the build's notices the dialog shows, if it is open. */
-const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
+const useNotices = (run: ReturnType<typeof useRun>, library: Library | undefined) => {
   const [shown, setShown] = useState<Shown>();
-  return noticesOf({ shown, setShown, reply, library });
+  return noticesOf({ shown, setShown, reply: run.reply, fight: run.fight, library });
 };
 
 /** The builds, their shared target and run settings, and what the engine makes of the one shown. */
@@ -117,7 +117,7 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
     library,
     scenario,
     run,
-    notices: useNotices(run.reply, library),
+    notices: useNotices(run, library),
     isComparing: state.selected === COMPARE,
     gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
     tabs: tabsOf(state, setState, library),

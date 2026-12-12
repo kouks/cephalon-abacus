@@ -13,7 +13,8 @@ import type { Target } from '@/resolve/target';
 import type { TickStack } from '@/trace/hitTrace';
 
 import { seedOf } from './seed';
-import { attackerSide, bonusesOf, statusDamageFactor } from './tick';
+import { joinRatio } from './inherit';
+import { attackerSide } from './tick';
 import type { TickOnLayers } from './tickOnLayers';
 import { tickOnLayers } from './tickOnLayers';
 
@@ -58,24 +59,11 @@ const stackedOf = (
   return { share, built: own, seed: seedOfHit(own, resolveHit(own, { ...at, defence }), tier) };
 };
 
-/**
- * A stack's seed as it joins a pulse that ticks with its first stack's bonuses, as a fight's does:
- * with its own status damage over the first's, and its own element and faction too unless
- * `pulseTakesFirstBonuses` (the wiki's "Heat inherit", T-13).
- */
-const joined = (
-  stack: Stacked,
-  first: Stacked,
-  { dot, target }: { dot: DotRule; target: Target },
-) => {
-  const isFirsts = first.built.assumptions.pulseTakesFirstBonuses;
-  const bonuses = ({ built }: Stacked) =>
-    isFirsts
-      ? statusDamageFactor(built.procTotals).value
-      : bonusesOf(dot, { procTotals: built.procTotals, target });
-  const its = bonuses(first);
-  return { share: stack.share, seed: stack.seed * (its > 0 ? bonuses(stack) / its : 1) };
-};
+/** A stack's seed as it joins a pulse that ticks with its first stack's bonuses, as a fight's does. */
+const joined = (stack: Stacked, first: Stacked, pulse: { dot: DotRule; target: Target }) => ({
+  share: stack.share,
+  seed: stack.seed * joinRatio(stack.built, first.built, pulse),
+});
 
 const statusesOf = (dots: readonly DotStack[]) => [...new Set(dots.map(({ status }) => status))];
 

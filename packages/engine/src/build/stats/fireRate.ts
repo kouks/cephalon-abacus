@@ -22,11 +22,13 @@ const MIN_CHARGE_SPEED = 0.1;
 export const fireRateTotal = (
   totals: BucketTotals,
   weapon: Weapon,
-  { bowFireRateDoubled }: Assumptions,
+  assumptions: Assumptions,
 ): BucketTotal => {
   const total = totalIn(totals, 'fireRate');
   const undoubled = totalIn(totals, 'fireRate.undoubled');
-  const scale = bowFireRateDoubled ? (weapon.fireRateBonusScale ?? 1) : 1;
+  // Read only where a bow's bonuses are there to double (ABA-287).
+  const doubles = weapon.fireRateBonusScale !== undefined && total.stacking !== 0;
+  const scale = doubles && assumptions.bowFireRateDoubled ? (weapon.fireRateBonusScale ?? 1) : 1;
   return {
     ...total,
     stacking: total.stacking * scale + undoubled.stacking,
