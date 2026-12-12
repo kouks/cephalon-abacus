@@ -15,6 +15,8 @@ export type ConditionsSummaryOptions = {
   readonly library: Library;
   /** The build's conditionals, as the engine lists them in a hit's trace. */
   readonly switches: readonly Switched[];
+  /** The row that reloads by holstering, where something reloads the weapon so. */
+  readonly holster?: { readonly stacks: number } | undefined;
 };
 
 const strengthWords = ({ abilityStrength = 1 }: Scenario['build']) =>
@@ -31,6 +33,9 @@ const aimWords = ({ aim, distance }: Scenario) => [
   ...(distance === DEFAULT_BUILDS.shared.distance ? [] : [`${formatStat(distance)} m`]),
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
+
+const holsterWords = (holster: ConditionsSummaryOptions['holster']) =>
+  holster?.stacks === 1 ? ['Reloads while holstered'] : [];
 
 const killWords = ({ killRate }: Scenario) =>
   killRate === undefined ? [] : [`${formatStat(killRate)} kills/s`];
@@ -65,6 +70,7 @@ export const conditionsSummaryOf = ({
   scenario,
   library,
   switches,
+  holster,
 }: ConditionsSummaryOptions) => {
   const words = [
     ...strengthWords(scenario.build),
@@ -73,6 +79,7 @@ export const conditionsSummaryOf = ({
     ...killWords(scenario),
     ...offWords(switches, scenario.build),
     ...buffWords(build, library),
+    ...holsterWords(holster),
     ...(scenario.build.incarnonForm === true ? ['Swaps to Incarnon form'] : []),
   ];
   return words.length === 0 ? 'Defaults' : words.join(' · ');

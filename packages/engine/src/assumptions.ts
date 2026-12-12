@@ -11,7 +11,8 @@ export type AssumptionName = keyof typeof ASSUMPTIONS;
 
 export type Assumptions = Readonly<Record<AssumptionName, boolean>>;
 
-const NAMES = Object.keys(ASSUMPTIONS) as readonly AssumptionName[];
+/** Every assumption's name, in the list's order. */
+export const NAMES = Object.keys(ASSUMPTIONS) as readonly AssumptionName[];
 
 /** Each flag at its default. */
 export const DEFAULT_ASSUMPTIONS = Object.fromEntries(

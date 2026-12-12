@@ -4,6 +4,8 @@ import { must } from '@abacus/data/assert';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { withBuild } from '@/combat/combat';
+import { holsterRowOf } from '@/conditions/holster';
 import { killRateOf } from '@/conditions/killRate';
 import { defined } from '@/ui/props';
 
@@ -57,6 +59,22 @@ const buffsOf = (props: ConditionsSectionProps) => {
   };
 };
 
+/** The row that reloads by holstering, where something reloads the first firing mode so. */
+const holsterOf = (
+  { scenario, attacks, onScenarioChange }: ConditionsSectionProps,
+  name: string,
+) => {
+  const stats = attacks?.[0]?.stats;
+  if (stats === undefined) return undefined;
+  return holsterRowOf({
+    stats,
+    weaponName: name,
+    onChange: (isUsed) => {
+      onScenarioChange(withBuild(scenario, { holsterReload: isUsed ? true : undefined }));
+    },
+  });
+};
+
 /** Whether it is open, kept as the section's, and the line that sums it up while it isn't. */
 const useFolding = () => {
   const [isOpen, setOpen] = useState(true);
@@ -74,12 +92,13 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
   const { build } = shown;
   const switches = attacks?.[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [];
   const weapon = must(library.weapons.get(build.weaponId), 'The build’s weapon is in the library');
+  const holster = holsterOf(props, weapon.name);
   const write: Write = (next) => {
     onChange({ ...shown, build: { ...build, ...next } });
   };
   return {
     ...useFolding(),
-    summary: conditionsSummaryOf({ build: shown, scenario, library, switches }),
+    summary: conditionsSummaryOf({ build: shown, scenario, library, switches, holster }),
     combat: {
       scenario,
       weapon,
@@ -94,6 +113,7 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
         write({ conditionals });
       },
       ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
+      ...defined({ holster }),
     },
     ...buffsOf(props),
     // Where the shots go is the target's, which every build shares, as the combat settings are.
