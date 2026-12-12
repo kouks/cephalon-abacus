@@ -11,9 +11,13 @@
     {
       "on": "2026-12-12",
       "words": "I also filled in https://github.com/kouks/cephalon-abacus/issues/359 - there seems to be an ingame bug with this arcane. I tested with ogris as well and firestorm seems to have no effect on the damage there either. This wiki page https://wiki.warframe.com/w/Primary_Compression outlines how it works on different weapons. I think we should follow the wiki but assume firestorm doesn't work on it, even if the buff bar says it does. BTW ogris bonus in buff bar without firestorm is 279.2."
+    },
+    {
+      "on": "2026-12-13",
+      "words": "379.2% was the number and it's kuva ogris - my bad here"
     }
   ],
-  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/359, the second report in chat, on game version 45: he tests on the live game alone. The sheet asked for the Acceltra with Compression at rank 5; he read an Acceltra Prime (rank 30, no mods, its explosion 5.0 m) with Compression at rank 1, in the Simulacrum, on a level 30 Infested Charger's body from about 10 m, Primed Firestorm at rank 10 in the last phase. Rank 1 gives 60% a metre lost, and aiming loses 0.8 of the 5.0 m: +240%, as the buff showed, and x3.4 on both the direct hit (44 to 149.6) and the explosion (58 to 197.1). With Primed Firestorm the buff showed 345.6% (x1.44) but the hits didn't change, and the Ogris's didn't either. Pavel's call: follow the wiki's page but leave Firestorm out, so Compression reads the radius before mods (ABA-336). Left out: the Ogris's 279.2% without Firestorm, which the page's 7.1 m doesn't give at rank 1 (340.8%), asked about in the issue.",
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/359, the second report in chat, on game version 45: he tests on the live game alone. The sheet asked for the Acceltra with Compression at rank 5; he read an Acceltra Prime (rank 30, no mods, its explosion 5.0 m) with Compression at rank 1, in the Simulacrum, on a level 30 Infested Charger's body from about 10 m, Primed Firestorm at rank 10 in the last phase. Rank 1 gives 60% a metre lost, and aiming loses 0.8 of the 5.0 m: +240%, as the buff showed, and x3.4 on both the direct hit (44 to 149.6) and the explosion (58 to 197.1). With Primed Firestorm the buff showed 345.6% (x1.44) but the hits didn't change, and the Kuva Ogris's didn't either. Pavel's call: follow the wiki's page but leave Firestorm out, so Compression reads the radius before mods (ABA-336). The Ogris's buff without Firestorm, first given as 279.2%, Pavel corrected to a Kuva Ogris's 379.2%: rank 1's 60% × 0.8 × its 7.9 m, to the digit. Its hits weren't read, so it has no case.",
   "tolerance": {
     "hits": 0.5
   },
