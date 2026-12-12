@@ -1056,6 +1056,68 @@
       ]
     },
     {
+      "id": "athodai",
+      "name": "Athodai",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/TnJetTurbine/TnJetTurbinePistolWeapon",
+      "source": "https://wiki.warframe.com/w/Athodai",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["TNJETTURBINEPISTOL"],
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 24, "maxAmmo": 48, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 48, "puncture": 22 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 2,
+          "statusChance": 0.08,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "athodai-prime",
+      "name": "Athodai Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimeAthodai/PrimeAthodaiPistolWeapon",
+      "source": "https://wiki.warframe.com/w/Athodai_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["TNJETTURBINEPISTOL"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 24, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 56, "puncture": 24 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "atomos",
       "name": "Atomos",
       "uniqueName": "/Lotus/Weapons/Grineer/Pistols/HeatGun/GrnHeatGun",
@@ -1230,6 +1292,36 @@
           "fireRate": 8,
           "ammoCost": 1,
           "range": 15,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "azima",
+      "name": "Azima",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/SundialGun/SundialPistol",
+      "source": "https://wiki.warframe.com/w/Azima",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 75, "maxAmmo": 525, "reloadStyle": "magazine", "reloadTime": 1.4 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 2, "puncture": 5, "slash": 13 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.16,
+          "critMultiplier": 2,
+          "statusChance": 0.16,
+          "fireRate": 10,
+          "ammoCost": 1,
+          "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -2340,6 +2432,36 @@
       ]
     },
     {
+      "id": "efv-8-mars",
+      "name": "EFV-8 Mars",
+      "uniqueName": "/Lotus/Weapons/Lasria/LasGooPistol/LasGooPistolPlayerWeapon",
+      "source": "https://wiki.warframe.com/w/EFV-8_Mars",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "maxRank": 30,
+      "polarities": ["madurai", "vazarin"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 15, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.7 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 20, "puncture": 55 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.27,
+          "critMultiplier": 2.1,
+          "statusChance": 0.17,
+          "fireRate": 6.5,
+          "ammoCost": 1,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "embolist",
       "name": "Embolist",
       "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfestedPistol",
@@ -2366,6 +2488,44 @@
           "fireRate": 8,
           "ammoCost": 0.5,
           "range": 9,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "epitaph-prime",
+      "name": "Epitaph Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimeEpitaph/PrimeEpitaphSidearmWeapon",
+      "source": "https://wiki.warframe.com/w/Epitaph_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 1, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 0.6 },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 126, "puncture": 47.25, "slash": 141.75 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 3,
+          "statusChance": 0.14,
+          "fireRate": 1.75,
+          "ammoCost": 1,
+          "chargeTime": 0.36,
+          "afterCharge": "fireDelay",
+          "punchThrough": 2,
+          "projectileSpeed": 300,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "freeze", "count": 1 }
+          ],
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -6064,6 +6224,57 @@
       ]
     },
     {
+      "id": "sepulcrum",
+      "name": "Sepulcrum",
+      "uniqueName": "/Lotus/Weapons/Thanotech/ThanoPistol/ThanotechPistol",
+      "source": "https://wiki.warframe.com/w/Sepulcrum",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["AOE"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 90, "maxAmmo": 180, "reloadStyle": "magazine", "reloadTime": 4 },
+      "attacks": [
+        {
+          "id": "primary-fire",
+          "name": "Primary-Fire",
+          "damage": { "impact": 9.6, "puncture": 26.88, "slash": 11.52 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.2,
+          "statusChance": 0.14,
+          "fireRate": 1.83,
+          "ammoCost": 1,
+          "burstCount": 2,
+          "burstDelay": 0,
+          "projectileSpeed": 200,
+          "linkedAttacks": ["radial-attack"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "radial-attack",
+          "name": "Radial Attack",
+          "damage": { "heat": 46 },
+          "trigger": "burst",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.2,
+          "statusChance": 0.14,
+          "fireRate": 1.83,
+          "ammoCost": 0,
+          "burstCount": 2,
+          "burstDelay": 0,
+          "aoe": { "radius": 1.6, "centerPct": 1, "edgePct": 0.8 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "sicarus",
       "name": "Sicarus",
       "uniqueName": "/Lotus/Weapons/Tenno/Pistol/BurstPistol",
@@ -6802,6 +7013,37 @@
           "fireRate": 5,
           "ammoCost": 1,
           "projectileSpeed": 75,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-diplos",
+      "name": "Tenet Diplos",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
+      "source": "https://wiki.warframe.com/w/Tenet_Diplos",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["dual-pistol"],
+      "maxRank": 40,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 92, "maxAmmo": 460, "reloadStyle": "magazine", "reloadTime": 2.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 11.2, "puncture": 9, "slash": 7.8 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.36,
+          "critMultiplier": 2.2,
+          "statusChance": 0.14,
+          "fireRate": 9.67,
+          "ammoCost": 1,
+          "punchThrough": 1,
+          "projectileSpeed": 50,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

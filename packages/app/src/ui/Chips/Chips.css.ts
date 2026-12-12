@@ -27,7 +27,7 @@ export const chip = style([
   },
 ]);
 
-/** A swatch: a status's or a series' colour, beside its name. */
+/** A swatch: a series' colour, beside its name. */
 export const swatch = style({ width: '8px', height: '8px', borderRadius: '2px' });
 
 export const remove = style({

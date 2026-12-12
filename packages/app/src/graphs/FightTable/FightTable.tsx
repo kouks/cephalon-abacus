@@ -1,5 +1,7 @@
 import { Cell, Column, Row, Table, TableBody, TableHeader } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
+
 import type { TableColumn, TableRow } from '../table';
 import * as styles from './FightTable.css';
 import { useFightTable } from './FightTable.hooks';
@@ -46,7 +48,7 @@ export const FightTable = (props: FightTableProps) => {
             <Row key={row.id} id={row.id} className={styles.row}>
               {row.cells.map(({ id, text, className }) => (
                 <Cell key={id} className={className}>
-                  {text}
+                  <DamageText>{text}</DamageText>
                 </Cell>
               ))}
             </Row>

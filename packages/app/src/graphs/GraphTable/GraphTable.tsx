@@ -1,3 +1,4 @@
+import { DamageText } from '@/damage/DamageText/DamageText';
 import { Disclosure } from '@/ui/Disclosure/Disclosure';
 
 import * as styles from './GraphTable.css';
@@ -32,7 +33,7 @@ export const GraphTable = ({ caption, columns, rows, isFolded = true }: GraphTab
             <tr key={String(index)}>
               {row.map((cell, column) => (
                 <td key={columns[column] ?? String(column)} className={styles.cell}>
-                  {cell}
+                  <DamageText>{cell}</DamageText>
                 </td>
               ))}
             </tr>

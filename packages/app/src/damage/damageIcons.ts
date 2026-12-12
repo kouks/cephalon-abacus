@@ -70,11 +70,15 @@ const WORDS: Readonly<Record<string, string>> = {
 };
 
 /**
- * A whole word, the longest first ("Gas Cloud" before "Gas"), not "Blast Radius", which is a
- * mod's reach, not Blast damage.
+ * A whole word, the longest first ("Gas Cloud" before "Gas"), but not part of a name, beside another
+ * capitalised word ("Magnetic Strafe", "Molten Impact", "Blast Radius"), nor a blast's reach ("Blast
+ * radius", "Blast falloff"), which isn't Blast damage.
  */
 const ALTERNATIVES = Object.keys(WORDS).sort((a, b) => b.length - a.length);
-const PATTERN = new RegExp(`\\b(${ALTERNATIVES.join('|')})\\b(?! Radius)`, 'g');
+const PATTERN = new RegExp(
+  `(?<![A-Z][a-z]* )\\b(${ALTERNATIVES.join('|')})\\b(?! [A-Z][a-z]| radius| falloff)`,
+  'g',
+);
 
 export type DamagePart = { readonly text: string; readonly type?: string };
 

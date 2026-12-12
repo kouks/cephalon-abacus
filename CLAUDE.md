@@ -106,7 +106,7 @@ packages/
     src/timeline/   event queue, enemy state, statuses and DoTs, weapon cycle, combo
     src/hooks/      the hook registry (`registry.ts`), `patchAttack`, and every hook
     src/trace/      trace records
-    src/assumptions.ts   every open [T] rule as a named flag
+    src/assumptions.ts   every [T] rule as a named flag (the lists in src/assumptions/)
     src/testing/    libraries and scenarios for tests, with real items
     src/api.ts      evaluate() and simulate(): the only public entry
   importers/        wiki Lua, WFCD and enemy importers; wiki/ holds the wiki's data modules as raw Lua,
@@ -172,7 +172,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
   - `limits`, `naming` (check-file: no `index` files, PascalCase `.tsx`, hooks and stories only in component folders), `boundaries` (`architecture/layers`, the app's engine imports), `purity` (engine and data: framework-free imports, determinism bans), `syntax` (shared option lists), `files` (shared globs), `rules/` (our own rules).
 - **Gotcha:** if two config blocks set `no-restricted-syntax` (or `@typescript-eslint/no-restricted-imports`) on the same file, the later one replaces the earlier. Every block that sets one must spread `BASE_SYNTAX` / `BASE_RESTRICTED_IMPORTS` from `eslint/syntax.ts`.
 - **`tools/eslint/eslintConfig*.test.ts`** lint virtual files against the real config: every banned pattern must error and well-formed code must pass. When you add a rule, add a case.
-- **The architecture test** (`tools/architecture/`) enforces what lint can't: the layers in each `package.json` and `tsconfig.json`, component folder contents, `X.tsx` exporting only `X`/`XProps` and calling only `useX`, no id literals in the engine outside `hooks/` (tests and `testing/` aside), and every flag in `assumptions.ts` citing a test (`T-5`) and a BIBLE section (`§7`).
+- **The architecture test** (`tools/architecture/`) enforces what lint can't: the layers in each `package.json` and `tsconfig.json`, component folder contents, `X.tsx` exporting only `X`/`XProps` and calling only `useX`, no id literals in the engine outside `hooks/` (tests and `testing/` aside), and every flag in `assumptions.ts` saying what it assumes in a sentence and citing a test (`T-5`) and a BIBLE section (`§7`).
 
 ## Testing
 

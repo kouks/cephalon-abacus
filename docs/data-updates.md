@@ -38,7 +38,7 @@ The changelog lists:
 
 If validation fails, the command stops before it writes the changelog. The library files are written by then, so `git checkout packages/data/library` puts them back.
 
-Each writer also prints what it left out and why: notes with no override, entries the schema refused, Conclave mods and the like. A count that jumps is worth a look.
+Each writer also prints what it left out and why: notes with no override, entries the schema refused, Conclave mods, a weapon's firing modes that don't map (`data:weapons`, ABA-289) and the like. A count that jumps is worth a look.
 
 ## 3. Review
 

@@ -1,7 +1,12 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import type { Assumptions } from '@/assumptions';
+import {
+  ASSUMPTIONS as ALL_ASSUMPTIONS,
+  type AssumptionName,
+  type Assumptions,
+  watched,
+} from '@/assumptions';
 import type { BuildMetrics } from '@/metrics/buildMetrics';
 import { comboMultiplier } from '@/build/combo';
 import { sniperMultiplier } from '@/build/sniperCombo';
@@ -9,7 +14,7 @@ import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
 import { simulation } from '@/metrics/simulation';
 
-export type { Assumptions } from '@/assumptions';
+export type { Assumption, AssumptionName, Assumptions } from '@/assumptions';
 export type { Contribution, Warning } from '@/build/types';
 export type { EnemyStat, EnemyStats, ScalingTerm } from '@/enemy/scaleEnemy';
 export type { AttackMetrics } from '@/metrics/attackMetrics';
@@ -20,11 +25,17 @@ export type { Series } from '@/timeline/series';
 export type { PulseResult } from '@/resolve/dot/pulsesOf';
 export type { DotTrace, Factor, HitTrace, TickStack, TickTrace } from '@/trace/hitTrace';
 
+/** Every rule the wiki doesn't settle that the engine reads: its words, its test, and if it's settled. */
+export const ASSUMPTIONS = ALL_ASSUMPTIONS;
+
 /** Goes up when a Scenario or a Result changes in a way that breaks what reads or writes it. */
 export const API_VERSION = 5;
 
+/** The assumptions the engine read to work it out, in the list's order (ABA-287). */
+type Assumed = { readonly assumed: readonly AssumptionName[] };
+
 /** Plain data: it can be cloned to and from a Worker. */
-export type Result = BuildMetrics & { readonly apiVersion: typeof API_VERSION };
+export type Result = BuildMetrics & Assumed & { readonly apiVersion: typeof API_VERSION };
 
 type Options = { readonly assumptions?: Partial<Assumptions> };
 
@@ -33,10 +44,13 @@ export const evaluate = (
   scenario: Scenario,
   library: Library,
   { assumptions = {} }: Options = {},
-): Result => ({ apiVersion: API_VERSION, ...buildMetrics(scenario, library, assumptions) });
+): Result => {
+  const { all, read } = watched(assumptions);
+  return { apiVersion: API_VERSION, ...buildMetrics(scenario, library, all), assumed: read() };
+};
 
 /** A fight over time, from the same Scenario. Plain data, as Result is. */
-export type SimulationResult = Simulation & { readonly apiVersion: typeof API_VERSION };
+export type SimulationResult = Simulation & Assumed & { readonly apiVersion: typeof API_VERSION };
 
 /** The multiplier a melee combo of so many hits gives, up to `most` (BIBLE §12), for display. */
 export const comboMultiplierAt = (hits: number, most?: number): number =>
@@ -61,7 +75,8 @@ export const simulate = (
   scenario: Scenario,
   library: Library,
   { assumptions = {}, onProgress }: SimulationOptions = {},
-): SimulationResult => ({
-  apiVersion: API_VERSION,
-  ...simulation(scenario, library, { assumptions, onProgress }),
-});
+): SimulationResult => {
+  const { all, read } = watched(assumptions);
+  const fought = simulation(scenario, library, { assumptions: all, onProgress });
+  return { apiVersion: API_VERSION, ...fought, assumed: read() };
+};

@@ -1,6 +1,7 @@
 import type { HitTrace } from '@abacus/engine';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import type { NameOf } from '@/format/warnings';
 import type { shotSummaryOf } from '@/sample/shotSummary';
 
@@ -68,6 +69,7 @@ const Types = ({ types }: { readonly types: InAll['types'] }) => (
           <tr key={id}>
             <th scope="row">
               <span className={styles.swatch} style={{ background: color }} aria-hidden />
+              <DamageTypeIcon type={id} />
               {label}
             </th>
             <td>{amount}</td>

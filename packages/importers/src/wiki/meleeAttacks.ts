@@ -1,4 +1,5 @@
 import { attackIdOf, damageOf, forcedOf, leftAfter } from './attackParts';
+import { LEFT_OUT } from './firingModes';
 import { reachOf } from './gunAttack';
 import type { LuaTable } from './lua';
 import type { Notes } from './read';
@@ -123,11 +124,13 @@ const ruleOf = (attack: LuaTable): AttackRule | undefined => {
 export const hasRule = (attack: LuaTable): boolean => ruleOf(attack) !== undefined;
 
 /**
- * One of the wiki's melee attacks, as ours, or a note: a glaive's bounce explosions come only with
- * Volatile Rebound, which the library doesn't have, and other attacks have no rule yet.
+ * One of the wiki's melee attacks, as ours, or a note that it is left out, which keeps no weapon out
+ * (ABA-289): a glaive's bounce explosions come only with Volatile Rebound, which the library doesn't
+ * have, and other attacks have no rule yet.
  */
 export const meleeAttackOf = (attack: LuaTable, context: MeleeContext): readonly Fields[] => {
   const rule = ruleOf(attack);
-  if (rule === undefined) context.notes.add('Attacks', stringAt(attack, 'AttackName'));
+  const name = stringAt(attack, 'AttackName') ?? '';
+  if (rule === undefined) context.notes.add(`${LEFT_OUT}.${name}.Attacks`, 'no rule');
   return rule === undefined ? [] : [rule(attack, context)];
 };

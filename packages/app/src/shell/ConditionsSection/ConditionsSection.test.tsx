@@ -72,7 +72,7 @@ it("sets a buff's strength and removes it", async () => {
 
 it("writes the Incarnon form from Combat into the scenario, whose build is the build's", async () => {
   const { handleScenario } = renderSection();
-  await userEvent.click(screen.getByRole('switch', { name: 'Incarnon form' }));
+  await userEvent.click(screen.getByRole('switch', { name: 'Swap to Incarnon form' }));
   expect(last(handleScenario).build.incarnonForm).toBe(true);
 });
 
@@ -86,7 +86,7 @@ it('writes where the shots go into the scenario, which every build shares', asyn
 
 it('has no Incarnon form for a weapon without one', () => {
   renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'hek', modules: [] } });
-  expect(screen.queryByRole('switch', { name: 'Incarnon form' })).toBeNull();
+  expect(screen.queryByRole('switch', { name: 'Swap to Incarnon form' })).toBeNull();
 });
 
 it('folds to a line that names what isn’t at its default, and opens again, by keyboard', async () => {

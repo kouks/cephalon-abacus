@@ -15,7 +15,7 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
-test('the build screen shows the default build’s results, and runs again on a new seed', async ({
+test('the build screen shows the default build’s results, and a new seed runs on Run', async ({
   page,
 }) => {
   await page.goto('/build');
@@ -26,7 +26,15 @@ test('the build screen shows the default build’s results, and runs again on a 
   const seed = page.getByRole('textbox', { name: 'Seed' });
   await seed.fill('7');
   await seed.press('Enter');
+  // Monte Carlo waits for Run once a fight is in (ABA-300), and says so beside it (ABA-321).
+  await expect(page.getByText('Waits for Run')).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Target and run' }).getByText('Out of date'),
+  ).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
+  await expect(page.getByRole('button', { name: 'Run again' })).toBeVisible();
   await page.getByRole('radio', { name: 'Expected value' }).click();
   await expect(page.getByText('Expected value runs the fight once')).toBeVisible();
 });
@@ -85,11 +93,8 @@ test('a target is picked by keyboard alone, and axe finds nothing on its dialog'
 
 test('axe finds nothing on the build screen', async ({ page }) => {
   await page.goto('/build');
-  await expect(page.getByRole('progressbar', { name: 'Monte Carlo runs' })).toHaveAttribute(
-    'aria-valuenow',
-    '200',
-    RUNS_DONE,
-  );
+  const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();
   const sample = page.getByRole('region', { name: /^Run \d+$/ });
   await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
@@ -131,17 +136,4 @@ test('the debug page is at /debug, and axe finds nothing on it', async ({ page }
   await page.goto('/debug');
   await expect(page.getByText('Scenario, as JSON')).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
-});
-
-test('a status added in the target dialog closes its list, and the dialog stays usable', async ({
-  page,
-}) => {
-  await page.goto('/build');
-  await page.getByRole('button', { name: 'Change target' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Change target' });
-  await dialog.getByRole('button', { name: /Add a status/ }).click();
-  await page.getByRole('option', { name: 'Bleed' }).click();
-  await expect(page.getByRole('listbox')).toHaveCount(0);
-  await dialog.getByRole('button', { name: 'Use this target' }).click();
-  await expect(dialog).toBeHidden();
 });
