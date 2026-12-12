@@ -2,10 +2,18 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
-import { evaluate, simulate } from '@abacus/engine';
+import { evaluate, simulate, simulateRuns } from '@abacus/engine';
 
 import { catalogOf } from './catalog';
-import type { FightReply, GainsReply, Problem, Reply, Request, Response } from './protocol';
+import type {
+  FightReply,
+  GainsReply,
+  Problem,
+  Reply,
+  Request,
+  Response,
+  RunsReply,
+} from './protocol';
 
 /** The answer to a scenario: what `run` makes of it once it is checked, or the problem. */
 const answer = <Answer>(
@@ -55,6 +63,14 @@ export const handleRequest = (
   if (kind === 'catalog') return { kind, id, catalog: catalogOf(library) };
   if (kind === 'library') return { kind, id, library };
   if (kind === 'gains') return { kind, id, reply: gainsOf(request.scenario, library) };
+  if (kind === 'runs') {
+    const { from, to } = request;
+    const reply: RunsReply = answer(request.scenario, (checked) => ({
+      status: 'ran',
+      part: simulateRuns(checked, library, { from, to }),
+    }));
+    return { kind, id, reply };
+  }
   if (kind === 'evaluate') {
     const reply: Reply = answer(request.scenario, (checked) => ({
       status: 'evaluated',

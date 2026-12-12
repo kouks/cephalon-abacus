@@ -1,5 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Result, SimulationResult } from '@abacus/engine';
+import type { Result, RunsResult, SimulationResult } from '@abacus/engine';
 
 export type Named = { readonly id: string; readonly name: string };
 
@@ -25,6 +25,9 @@ export type Reply = { readonly status: 'evaluated'; readonly result: Result } | 
 export type FightReply =
   { readonly status: 'simulated'; readonly result: SimulationResult } | Problem;
 
+/** A range of a Monte Carlo fight's runs, for the pool to merge (ABA-323), or a problem. */
+export type RunsReply = { readonly status: 'ran'; readonly part: RunsResult } | Problem;
+
 /** The build's burst DPS, and without each of its modules, in the order the build lists them. */
 export type GainsReply =
   | { readonly status: 'gained'; readonly burst: number; readonly bursts: readonly number[] }
@@ -37,6 +40,13 @@ export type Request =
       readonly kind: 'evaluate' | 'simulate' | 'gains';
       readonly id: number;
       readonly scenario: unknown;
+    }
+  | {
+      readonly kind: 'runs';
+      readonly id: number;
+      readonly scenario: unknown;
+      readonly from: number;
+      readonly to: number;
     };
 
 export type Response =
@@ -46,6 +56,7 @@ export type Response =
   | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply }
   | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
   | { readonly kind: 'gains'; readonly id: number; readonly reply: GainsReply }
+  | { readonly kind: 'runs'; readonly id: number; readonly reply: RunsReply }
   /** How many of a fight's Monte Carlo runs are done, before its reply. */
   | {
       readonly kind: 'progress';

@@ -5,9 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import { scenario } from '@abacus/data/testing/fixtures';
 
-import { createEngine } from './createEngine';
+import { connectEngine } from './connectEngine';
 
-const engine = createEngine();
+/** One Worker, its fights in batches on it alone: the polyfill can't start several at once. */
+const engine = connectEngine(
+  new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' }),
+);
 
 const braton = {
   ...scenario,
@@ -98,12 +101,13 @@ describe('the engine in a Web Worker', () => {
     expect(replies.map((reply) => reply?.status)).toEqual([undefined, undefined, 'evaluated']);
   });
 
-  it('fights over time in Monte Carlo, telling its progress after each run', async () => {
+  it('fights over time in Monte Carlo, in batches, telling its progress after each', async () => {
     const heard: number[] = [];
     const fight = { ...braton, mode: 'montecarlo', runs: 3, duration: 2 };
     const reply = await engine.simulate(fight, (done) => heard.push(done));
     if (reply?.status !== 'simulated') throw new Error(JSON.stringify(reply));
-    expect(heard).toEqual([1, 2, 3]);
+    expect(heard[0]).toBe(1);
+    expect(heard.at(-1)).toBe(3);
     expect(reply.result.spread).toMatchObject({ runs: 3, seed: 1 });
     expect(reply.result.direct).toBeGreaterThan(0);
   });
