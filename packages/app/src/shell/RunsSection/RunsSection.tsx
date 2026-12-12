@@ -11,6 +11,7 @@ import { Disclosure } from '@/ui/Disclosure/Disclosure';
 import { head, heading, summary } from '@/ui/Fold.css';
 import { Loading } from '@/ui/Loading/Loading';
 import { Panel } from '@/ui/Panel/Panel';
+import { warningTag } from '@/ui/Tag.css';
 
 import * as styles from './RunsSection.css';
 import { useRunsSection } from './RunsSection.hooks';
@@ -58,30 +59,35 @@ const RunsPart = ({ runs }: Pick<Body, 'runs'>) =>
     </Panel>
   );
 
-/** Its tag: Out of date where no fight is coming, Updating while one is. */
-const tagOf = ({ isStale, isOutOfDate }: RunsSectionProps) => {
-  if (isOutOfDate === true) return styles.outOfDate;
-  return isStale === true ? styles.stale : '';
-};
+type Section = ReturnType<typeof useRunsSection>;
+
+/** Its fold button, title and what it sums up to, and Out of date where it waits for Run. */
+const Head = ({ section, isOutOfDate }: { section: Section; isOutOfDate: boolean }) => (
+  <div className={`${head} ${styles.head}`}>
+    <Button
+      variant="ghost"
+      icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
+      label={section.toggleLabel}
+      isExpanded={section.isOpen}
+      onPress={section.handleToggle}
+    />
+    <h2 id={section.headingId} className={heading}>
+      {section.title}
+    </h2>
+    {section.summary !== undefined && <span className={summary}>{section.summary}</span>}
+    {isOutOfDate && <span className={`${warningTag} ${styles.narrowOnly}`}>Out of date</span>}
+  </div>
+);
 
 /** Every run of the fight all told: the runs, damage by source and crit tier, and uptime. Folds. */
 export const RunsSection = (props: RunsSectionProps) => {
   const section = useRunsSection(props);
+  const isOutOfDate = props.isOutOfDate === true;
+  // Out of date, it waits for Run, which the tag in its head says (ABA-321).
+  const isUpdating = props.isStale === true && !isOutOfDate;
   return (
     <section aria-labelledby={section.headingId} className={styles.section}>
-      <div className={`${head} ${styles.head}`}>
-        <Button
-          variant="ghost"
-          icon={section.isOpen ? 'chevronDown' : 'chevronRight'}
-          label={section.toggleLabel}
-          isExpanded={section.isOpen}
-          onPress={section.handleToggle}
-        />
-        <h2 id={section.headingId} className={heading}>
-          {section.title}
-        </h2>
-        {section.summary !== undefined && <span className={summary}>{section.summary}</span>}
-      </div>
+      <Head section={section} isOutOfDate={isOutOfDate} />
       {section.isOpen && section.body === undefined && (
         <div className={styles.loading}>
           <Loading label="Running the fight" lines={3} />
@@ -89,8 +95,8 @@ export const RunsSection = (props: RunsSectionProps) => {
       )}
       {section.isOpen && section.body !== undefined && (
         <div
-          className={`${ruled} ${styles.parts} ${tagOf(props)}`}
-          aria-busy={props.isStale === true && props.isOutOfDate !== true}
+          className={`${ruled} ${styles.parts} ${isUpdating ? styles.stale : ''}`}
+          aria-busy={isUpdating}
         >
           <RunsPart runs={section.body.runs} />
           {section.body.tables.map((table) => (

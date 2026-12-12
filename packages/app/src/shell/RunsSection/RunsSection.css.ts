@@ -68,5 +68,10 @@ export const stale = style({
   },
 });
 
-/** Runs of an older build, none coming until Run (Monte Carlo, ABA-300). */
-export const outOfDate = style([stale, { '::after': { content: '"Out of date"' } }]);
+/**
+ * Its Out of date, for runs of an older build that wait for Run (ABA-300): only where the toolbar
+ * doesn't stick, as there its own tag beside Run is in view (ABA-321).
+ */
+export const narrowOnly = style({
+  '@media': { 'screen and (min-width: 60rem)': { display: 'none' } },
+});

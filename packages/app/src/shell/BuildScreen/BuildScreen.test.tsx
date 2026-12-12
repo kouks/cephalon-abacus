@@ -122,7 +122,9 @@ it('waits for Run in Monte Carlo once a fight is in, its results out of date til
   await waitFor(() => {
     expect(sent('evaluate').at(-1)?.seed).toBe(7);
   });
-  expect(await screen.findByText('Out of date: press Run')).toBeTruthy();
+  expect(await screen.findByText('Waits for Run')).toBeTruthy();
+  const toolbar = screen.getByRole('button', { name: 'Run' }).parentElement ?? document.body;
+  expect(within(toolbar).getByText('Out of date')).toBeTruthy();
   expect(sent('simulate')).toHaveLength(1);
   await userEvent.click(screen.getByRole('button', { name: 'Run' }));
   expect(sent('simulate').at(-1)?.seed).toBe(7);
