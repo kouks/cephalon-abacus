@@ -1,10 +1,12 @@
+import { Button } from 'react-aria-components';
+
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats } from '@abacus/engine';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
-import { Button } from '@/ui/Button/Button';
 import { Checkbox } from '@/ui/Checkbox/Checkbox';
+import { Icon } from '@/ui/Icon/Icon';
 
 import * as styles from './TargetSummary.css';
 import { useTargetSummary } from './TargetSummary.hooks';
@@ -23,16 +25,22 @@ export type TargetSummaryProps = {
 };
 
 /**
- * The target, its Steel Path checkbox and what is on it, in a line, then its stats at its level,
- * each a label over its value, and a button to change them. The aim and distance are the fight
- * conditions', where they are set.
+ * The target, which is the button that changes it, its Steel Path checkbox and what is on it, in a
+ * line, then its stats at its level, each a label over its value. The aim and distance are the
+ * fight conditions', where they are set.
  */
 export const TargetSummary = (props: TargetSummaryProps) => {
-  const { target, isSteelPath, handleSteelPathChange, onEnemy, stats } = useTargetSummary(props);
+  const { target, changeLabel, isSteelPath, handleSteelPathChange, onEnemy, stats } =
+    useTargetSummary(props);
   return (
     <div className={styles.summary}>
       <div className={styles.text}>
-        <h2 className={styles.target}>{target}</h2>
+        <h2 className={styles.target}>
+          <Button className={styles.change} aria-label={changeLabel} onPress={props.onChange}>
+            {target}
+            <Icon name="chevronDown" />
+          </Button>
+        </h2>
         <Checkbox label="Steel Path" isSelected={isSteelPath} onChange={handleSteelPathChange} />
         {onEnemy !== '' && (
           <span className={styles.effort}>
@@ -52,11 +60,6 @@ export const TargetSummary = (props: TargetSummaryProps) => {
           ))}
         </dl>
       )}
-      <div className={styles.change}>
-        <Button variant="secondary" onPress={props.onChange}>
-          Change target
-        </Button>
-      </div>
     </div>
   );
 };

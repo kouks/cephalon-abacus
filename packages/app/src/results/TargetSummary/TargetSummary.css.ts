@@ -1,8 +1,9 @@
 import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { focusRing, TOUCH } from '@/ui/Control.css';
 
-/** The title line, the enemy's stats beside it, and Change target at the end. */
+/** The title line, and the enemy's stats beside it. */
 export const summary = style({
   display: 'flex',
   flexWrap: 'wrap',
@@ -58,4 +59,22 @@ export const effective = style([
   { color: theme.color.text.primary, fontWeight: theme.weight.semibold },
 ]);
 
-export const change = style({ marginLeft: 'auto' });
+/** The enemy's name as a quiet button, its chevron saying it opens a choice, as a select's does. */
+export const change = style([
+  focusRing,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: theme.space[1],
+    margin: `0 calc(-1 * ${theme.space[2]})`,
+    padding: `${theme.space[1]} ${theme.space[2]}`,
+    border: 0,
+    borderRadius: theme.radius.md,
+    background: 'none',
+    color: 'inherit',
+    font: 'inherit',
+    cursor: 'pointer',
+    selectors: { '&[data-hovered]': { background: theme.color.surface.hover } },
+    '@media': { [TOUCH]: { minHeight: theme.control.lg } },
+  },
+]);
