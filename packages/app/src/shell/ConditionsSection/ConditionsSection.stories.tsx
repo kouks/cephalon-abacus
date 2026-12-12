@@ -74,6 +74,27 @@ export const Melee: Story = {
 /** A bare gun without a form: nothing to list, and no Incarnon form in Combat. */
 export const Bare: Story = { args: { build: buildOf('soma-prime', []) } };
 
+/** Ten buffs: the list scrolls, and the band stays as tall as its other parts. */
+export const ManyBuffs: Story = {
+  args: {
+    build: withBuffs(
+      felarx,
+      [
+        'roar',
+        'eclipse',
+        'xatas-whisper',
+        'toxic-lash',
+        'vex-armor',
+        'covenant',
+        'electric-shield',
+        'damage-blessing',
+        'phoenix-talons',
+        'excalibur-umbra-swords',
+      ].map((moduleId) => ({ moduleId })),
+    ),
+  },
+};
+
 /** Folded by its button: Roar and two more, and nothing else off its default. */
 export const Folded: Story = {
   args: {

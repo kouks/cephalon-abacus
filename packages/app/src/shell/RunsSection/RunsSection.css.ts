@@ -60,9 +60,18 @@ export const stale = style({
     top: theme.space[2],
     insetInlineEnd: theme.space[5],
     padding: `0 ${theme.space[2]}`,
+    border: `1px solid ${theme.color.line.strong}`,
     borderRadius: theme.radius.sm,
     background: theme.color.surface.raised,
     color: theme.color.text.secondary,
     fontSize: theme.size.sm,
   },
+});
+
+/**
+ * Its Out of date, for runs of an older build that wait for Run (ABA-300): only where the toolbar
+ * doesn't stick, as there its own tag beside Run is in view (ABA-321).
+ */
+export const narrowOnly = style({
+  '@media': { 'screen and (min-width: 60rem)': { display: 'none' } },
 });

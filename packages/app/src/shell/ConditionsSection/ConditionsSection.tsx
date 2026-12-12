@@ -54,10 +54,12 @@ const BuffsPanel = ({ chips, picker }: Pick<Section, 'chips' | 'picker'>) => (
         Abilities and blessings on the player, and debuffs on the enemy, show here.
       </EmptyState>
     ) : (
-      <div className={styles.chips}>
-        {chips.map(({ key, ...chip }) => (
-          <BuffChip key={key} {...chip} />
-        ))}
+      <div className={styles.chipsFrame}>
+        <div className={styles.chips}>
+          {chips.map(({ key, ...chip }) => (
+            <BuffChip key={key} {...chip} />
+          ))}
+        </div>
       </div>
     )}
   </Panel>

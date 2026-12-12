@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Progress } from '@abacus/engine';
 
+import { keptFights } from './keptFights';
 import { latestOnly } from './latestOnly';
 import type { Catalog, FightReply, GainsReply, Port, Reply, Request, Response } from './protocol';
 
@@ -17,6 +18,8 @@ export type Engine = {
   readonly simulate: (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
   /** One run of a fight, in full, for the sample run: newer ones replace it, and `simulate`'s go on. */
   readonly sampleRun: (scenario: unknown) => Promise<FightReply | undefined>;
+  /** The answer to a fight of this scenario `simulate` keeps, if it fought one: no fight, no wait. */
+  readonly keptFight: (scenario: unknown) => FightReply | undefined;
 };
 
 type Final = Exclude<Response, { readonly kind: 'progress' }>;
@@ -128,13 +131,16 @@ export const connectEngine = (port: Port<Response, Request>): Engine => {
 
   const latestFight = latestOnly(fightFrom(send));
   const latestRun = latestOnly(fightFrom(send));
+  const fights = keptFights((scenario, onProgress) => latestFight({ scenario, onProgress }));
+  const runs = keptFights((scenario) => latestRun({ scenario }));
 
   return {
     catalog,
     library: libraryFrom(send),
     evaluate: latestOnly(evaluate),
     gains: latestOnly(gainsFrom(send)),
-    simulate: (scenario, onProgress) => latestFight({ scenario, onProgress }),
-    sampleRun: (scenario) => latestRun({ scenario }),
+    simulate: fights.fight,
+    sampleRun: (scenario) => runs.fight(scenario),
+    keptFight: fights.kept,
   };
 };

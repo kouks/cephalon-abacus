@@ -4,7 +4,7 @@ import type { StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
-import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
+import { settledOf } from '@/assumptions';
 
 import { collectEffects } from './collectEffects';
 import type { Combo } from './combo';
@@ -36,8 +36,8 @@ export const makeLoadout = (
 ): Loadout => {
   const { build } = scenario;
   const weapon = findWeapon(library, build.weaponId);
-  const settled = { ...DEFAULT_ASSUMPTIONS, ...assumptions };
-  const collected = collectEffects(scenario, library, settled);
+  const all = settledOf(assumptions);
+  const collected = collectEffects(scenario, library, all);
   const combo = comboOf(build, { weapon, collected, library });
   const sniper = sniperComboOf(build, { weapon, collected, library });
   return {
@@ -47,6 +47,6 @@ export const makeLoadout = (
     collected,
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
-    assumptions: settled,
+    assumptions: all,
   };
 };

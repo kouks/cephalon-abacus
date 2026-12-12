@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import type { Engine } from '@/engine/connectEngine';
+import type { FightReply } from '@/engine/protocol';
 import { evaluateNow } from '@/engine/evaluateNow';
 import { formatDamage } from '@/format/numbers';
 import { engineNow } from '@/testing/engine';
@@ -15,17 +16,25 @@ import { BuildScreen } from './BuildScreen';
 // The engine runs on the main thread here, several times a test: with coverage, CI takes over 5 s.
 vi.setConfig({ testTimeout: 20_000 });
 
+type Options = {
+  readonly fightWait?: number;
+  readonly keptFight?: Engine['keptFight'];
+  /** What a fight answers: nothing, unless it says. */
+  readonly fought?: FightReply;
+};
+
 /**
  * The main-thread engine, with what it was sent. Its fights say every run is done and go
  * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
  */
-const renderScreen = (fightWait = 0) => {
+const renderScreen = ({ fightWait = 0, keptFight = () => undefined, fought }: Options = {}) => {
   const engine: Engine = {
     ...engineNow,
+    keptFight,
     evaluate: vi.fn(engineNow.evaluate),
     simulate: vi.fn<Engine['simulate']>((_scenario, onProgress) => {
       onProgress?.(200, 200);
-      return Promise.resolve(undefined);
+      return Promise.resolve(fought);
     }),
   };
   render(<BuildScreen engine={engine} fightWait={fightWait} />);
@@ -57,7 +66,7 @@ it('fights again once changes stop, and at once when Run again is pressed', asyn
   // Timers that also run in real time, so React and user-event go on, but the wait can be skipped.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
   try {
-    const { sent } = renderScreen(60_000);
+    const { sent } = renderScreen({ fightWait: 60_000 });
     const seed = await screen.findByRole('textbox', { name: 'Seed' });
     await waitFor(() => {
       expect(sent('simulate')).toHaveLength(1);
@@ -74,6 +83,57 @@ it('fights again once changes stop, and at once when Run again is pressed', asyn
   } finally {
     vi.useRealTimers();
   }
+});
+
+it('fights a scenario the engine kept at once, without the wait', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+  try {
+    const kept = (scenario: unknown) =>
+      scenarioSchema.parse(scenario).seed === 1
+        ? ({ status: 'failed', message: 'Kept' } as const)
+        : undefined;
+    const { sent } = renderScreen({ fightWait: 60_000, keptFight: kept });
+    const seed = await screen.findByRole('textbox', { name: 'Seed' });
+    await waitFor(() => {
+      expect(sent('simulate')).toHaveLength(1);
+    });
+    await userEvent.clear(seed);
+    await userEvent.type(seed, '7{Enter}');
+    expect(sent('simulate')).toHaveLength(1);
+    await userEvent.clear(seed);
+    await userEvent.type(seed, '1{Enter}');
+    await waitFor(() => {
+      expect(sent('simulate')).toHaveLength(2);
+    });
+    expect(sent('simulate').at(-1)?.seed).toBe(1);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('waits for Run in Monte Carlo once a fight is in, its results out of date till then', async () => {
+  const { sent } = renderScreen({ fought: { status: 'failed', message: 'Fought' } });
+  await waitFor(() => {
+    expect(sent('simulate')).toHaveLength(1);
+  });
+  const seed = screen.getByRole('textbox', { name: 'Seed' });
+  await userEvent.clear(seed);
+  await userEvent.type(seed, '7{Enter}');
+  await waitFor(() => {
+    expect(sent('evaluate').at(-1)?.seed).toBe(7);
+  });
+  expect(await screen.findByText('Waits for Run')).toBeTruthy();
+  const toolbar = screen.getByRole('button', { name: 'Run' }).parentElement ?? document.body;
+  expect(within(toolbar).getByText('Out of date')).toBeTruthy();
+  expect(sent('simulate')).toHaveLength(1);
+  await userEvent.click(screen.getByRole('button', { name: 'Run' }));
+  expect(sent('simulate').at(-1)?.seed).toBe(7);
+  expect(await screen.findByRole('button', { name: 'Run again' })).toBeTruthy();
+  // Expected value fights every change, as it did.
+  await userEvent.click(screen.getByRole('radio', { name: 'Expected value' }));
+  await waitFor(() => {
+    expect(sent('simulate').at(-1)?.mode).toBe('expected');
+  });
 });
 
 it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {

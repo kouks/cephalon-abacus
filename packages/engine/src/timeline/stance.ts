@@ -27,10 +27,13 @@ export const stanceSwingsOf = (loadout: Loadout, cycle: Cycle, swinging: Swingin
     ),
   );
   if (each.some((swing) => swing === undefined)) return undefined;
-  const restart = loadout.assumptions.heavyRestartsCombo;
   const delays = swingSeconds({ loadout, attack }, combo) ?? [];
   return {
-    swings: { each: each.flatMap((swing) => swing ?? []), restart, delays },
+    swings: {
+      each: each.flatMap((swing) => swing ?? []),
+      restarts: () => loadout.assumptions.heavyRestartsCombo,
+      delays,
+    },
     cycle: { ...cycle, delay: delays[0] ?? cycle.delay },
   };
 };
@@ -48,6 +51,6 @@ export const swingCycle = ({ swings, cycle }: Pick<Setup, 'swings' | 'cycle'>, s
 export const swingAfter = ({ swings }: Pick<Setup, 'swings'>, state: Fighting) => {
   if (swings === undefined) return {};
   const swing = state.swing ?? 0;
-  if (state.heavyNext === true) return { swing: swings.restart ? 0 : swing };
+  if (state.heavyNext === true) return { swing: swings.restarts() ? 0 : swing };
   return { swing: (swing + 1) % swings.each.length };
 };

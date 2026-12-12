@@ -8,6 +8,7 @@ import { Loading } from '@/ui/Loading/Loading';
 import { Notices } from '@/ui/Notices/Notices';
 import { defined } from '@/ui/props';
 import { Toasts } from '@/ui/Toasts/Toasts';
+import { Assumptions } from '@/results/Assumptions/Assumptions';
 
 import { Analysis } from '../Analysis/Analysis';
 import { BuildTabs } from '../BuildTabs/BuildTabs';
@@ -39,6 +40,7 @@ const Runs = ({ screen, library, engine }: Of) => (
     library={library}
     scenario={screen.scenario}
     isStale={screen.run.isStale}
+    isOutOfDate={screen.run.isFightOutOfDate}
     {...defined({ fight: screen.run.fight, fightScenario: screen.run.fightScenario })}
   />
 );
@@ -55,6 +57,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       onChange={screen.handleChange}
       onRerun={screen.run.handleRerun}
       isStale={screen.run.isStale}
+      isFightOutOfDate={screen.run.isFightOutOfDate}
       onTargetChange={screen.handleTarget}
       onShowWarnings={screen.notices.handleShowWarnings}
       onShowLeftOut={screen.notices.handleShowLeftOut}
@@ -107,7 +110,10 @@ export const BuildScreen = (props: BuildScreenProps) => {
       </main>
       <Footer />
       <Dialog {...notices.dialog}>
-        <Notices warnings={notices.warnings} {...defined({ nameOf: notices.nameOf })} />
+        {notices.hasWarnings && (
+          <Notices warnings={notices.warnings} {...defined({ nameOf: notices.nameOf })} />
+        )}
+        {notices.isLeftOut && <Assumptions assumed={notices.assumed} />}
       </Dialog>
       <Toasts />
     </div>
