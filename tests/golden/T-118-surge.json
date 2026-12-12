@@ -1,0 +1,263 @@
+{
+  "id": "T-118",
+  "question": "Does Secondary Surge give 0.5% a point of energy, or a step for each whole 200?",
+  "bible": "§13",
+  "gameVersion": "45",
+  "reports": [
+    {
+      "on": "2026-12-12",
+      "words": "100 charger, no steel path, no other modifiers.\nEpitaph with no mods, charged shot: 731 white, 1903 yellow\n380 energy before cast, 31.25 cost cast gives 2.74x multiplier (buff bar) and does: 2006 white, 5221 yellow\n223 energy before cast, 31.25 cost cast gives 1.96x multiplier (buff bar) and does: 1445 white\n182 energy, 31.25 cost cast gives 1.81x and does: 1321 white.\nThis multiplier stacks additively on multiple casts and caps at 8x\n8x damage: 5850 white"
+    },
+    {
+      "on": "2026-12-12",
+      "words": "It was base Mag, Pull, 100% efficiency, max rank Surge and game version 45 and a couple hotfixes. I will always test on the current game version, don't have access to older ones.\nAttaching charged shot Arsenal screenshot\n223 before cast, 192 after, multi shown is 1.96x, 3734 white\nI think 182 was misread for 192.\n731 white is correct for no multiplier.\nSeveral casts:\nenergy 380 -> 348 -> 317\nmulti 1x -> 2.74x -> 4.33x"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/361, the second report in chat, on game version 45 with a couple of hotfixes: he tests on the live game alone. The base Epitaph at rank 30 with no mods, its charged shot, and Secondary Surge at rank 5, on Mag, whose Pull cost 31.25 energy. A level 100 Infested Charger, Steel Path off, body shots. Surge gives +0.5% for each point of energy a cast leaves, and casts add up to x8: 380 before a cast leaves 348.75, x2.74375 (the bar's 2.74), and a second cast leaving 317.5 takes it to x4.33125 (the bar's 4.33). The step for each whole 200 that the wiki's description reads as is out. The HUD shows energy rounded down (348.75 as 348, 317.5 as 317), so the 192 before a cast that Pavel corrected from 182 is 192 to 193: the case takes 192.5, 161.25 left, with a tolerance of 1.9, the 1.83 that half a point of energy moves the hit. How many casts reached x8 isn't reported; the case takes 14 at 348.75 left, well past it. The engine takes one energy for every cast, though each cast leaves less: two casts from 380 are its x4.33 at their mean, 333.125 left. The charged shot deals twice what the wiki and the Arsenal show (120 Impact, 45 Puncture, 135 Slash, 300 in all): 731 white with no cast, where 300 gives 365.625 on the Charger, and every reading carries the x2. The Epitaph's wiki page has no x2, but its Known Bugs speak of a charge bonus (2x) on charged shots. The library leaves the base Epitaph out (its after-charge rule), so the fixture brings it, with the charged shot at twice the wiki's damage, until the library has it (ABA-331). Left out: the 1445 after 223, which Pavel read again as 3734 at the bar's 1.96, a yellow's number (1903 x 1.96 = 3730), asked about in the issue.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "weapons": [
+    {
+      "id": "epitaph",
+      "name": "Epitaph",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
+      "source": "https://wiki.warframe.com/w/Epitaph",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": {
+        "magazine": 1,
+        "maxAmmo": 40,
+        "reloadStyle": "magazine",
+        "reloadTime": 0.6
+      },
+      "attacks": [
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": {
+            "impact": 240,
+            "puncture": 90,
+            "slash": 270
+          },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.48,
+          "critMultiplier": 2.6,
+          "statusChance": 0.04,
+          "fireRate": 1.5,
+          "ammoCost": 1,
+          "chargeTime": 0.36,
+          "afterCharge": "fireDelay",
+          "punchThrough": 2,
+          "projectileSpeed": 200,
+          "forcedProcs": [
+            {
+              "status": "knockback",
+              "count": 1
+            }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "No cast",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [
+            {
+              "moduleId": "secondary-surge",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 731,
+          "yellow": 1903
+        }
+      }
+    },
+    {
+      "name": "380 energy, one cast: 348.75 left",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [
+            {
+              "moduleId": "secondary-surge",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "secondary-surge",
+                "trigger": "onAbilityCast",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "energy": 348.75
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2006,
+          "yellow": 5221
+        }
+      }
+    },
+    {
+      "name": "192 energy, one cast: 161.25 left",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [
+            {
+              "moduleId": "secondary-surge",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "secondary-surge",
+                "trigger": "onAbilityCast",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "energy": 161.25
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1321
+        }
+      },
+      "tolerance": {
+        "hits": 1.9
+      }
+    },
+    {
+      "name": "Casts past x8",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [
+            {
+              "moduleId": "secondary-surge",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "secondary-surge",
+                "trigger": "onAbilityCast",
+                "state": {
+                  "stacks": 14
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "energy": 348.75
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 5850
+        }
+      }
+    }
+  ]
+}
