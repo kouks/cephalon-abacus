@@ -16,6 +16,8 @@ const meta = {
       { id: 'c', label: 'Hek · Gas', content: 'The third build.' },
     ],
   },
+  // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
+  parameters: { damageMarks: false },
 } satisfies Meta<typeof Tabs>;
 
 export default meta;

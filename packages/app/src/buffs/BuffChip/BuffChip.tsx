@@ -2,6 +2,7 @@ import type { Module } from '@abacus/data/schema/module';
 
 import { Button } from '@/ui/Button/Button';
 import { NumberField } from '@/ui/NumberField/NumberField';
+import { DamageText } from '@/damage/DamageText/DamageText';
 
 import * as styles from './BuffChip.css';
 import { useBuffChip } from './BuffChip.hooks';
@@ -24,7 +25,9 @@ export const BuffChip = (props: BuffChipProps) => {
     <div role="group" aria-label={props.module.name} className={styles.chip}>
       <p className={styles.text}>
         <strong className={styles.name}>{props.module.name}</strong>
-        <span className={styles.gives}>{chip.gives}</span>
+        <span className={styles.gives}>
+          <DamageText>{chip.gives}</DamageText>
+        </span>
       </p>
       {chip.strength !== undefined && (
         <div className={styles.strength}>

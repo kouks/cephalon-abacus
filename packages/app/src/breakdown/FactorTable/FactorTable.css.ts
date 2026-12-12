@@ -76,14 +76,6 @@ globalStyle(`${table} tfoot tr:first-child :is(th, td)`, {
   borderTopColor: theme.color.line.strong,
 });
 
-export const swatch = style({
-  display: 'inline-block',
-  width: '8px',
-  height: '8px',
-  marginInlineEnd: '6px',
-  borderRadius: '2px',
-});
-
 export const value = style({ display: 'block' });
 
 export const sofar = style({

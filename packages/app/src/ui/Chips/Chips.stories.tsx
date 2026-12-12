@@ -2,8 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn, userEvent } from 'storybook/test';
 
-import { theme } from '@/theme/Theme.css';
-
 import { Chips, type ChipsProps } from './Chips';
 
 /** Removes the chip, as the screen that uses it would. */
@@ -41,9 +39,9 @@ export const Statuses: Story = {
   args: {
     label: 'Statuses on the enemy',
     items: [
-      { id: 'virus', label: 'Viral × 10', color: theme.color.status.virus },
-      { id: 'corrosion', label: 'Corrosive × 3', color: theme.color.status.corrosion },
-      { id: 'bleed', label: 'Slash × 4', color: theme.color.status.bleed },
+      { id: 'virus', label: 'Viral × 10' },
+      { id: 'corrosion', label: 'Corrosive × 3' },
+      { id: 'bleed', label: 'Slash × 4' },
     ],
   },
 };

@@ -1,5 +1,7 @@
 import { Button, Group, Input, Label, NumberField } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
+
 import * as control from '../Control.css';
 import { type FieldProps, fieldStateOf } from '../field';
 import { FieldNotes } from '../FieldNotes/FieldNotes';
@@ -30,7 +32,9 @@ export const Stepper = (props: StepperProps) => {
       {...fieldStateOf(props)}
       {...defined({ value, defaultValue, onChange })}
     >
-      <Label className={isLabelHidden === true ? control.hidden : control.label}>{label}</Label>
+      <Label className={isLabelHidden === true ? control.hidden : control.label}>
+        <DamageText>{label}</DamageText>
+      </Label>
       <Group className={`${control.box} ${styles.box}`}>
         <Button slot="decrement" className={styles.step}>
           <Icon name="minus" />
