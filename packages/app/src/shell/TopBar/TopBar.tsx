@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-aria-components';
 
 import { Button } from '@/ui/Button/Button';
+import { Logo } from '@/ui/Logo/Logo';
 
 import * as styles from './TopBar.css';
 import { useTopBar } from './TopBar.hooks';
@@ -23,6 +24,7 @@ export const TopBar = (props: TopBarProps) => {
     <header className={styles.bar}>
       <Name className={styles.name}>
         <Link href="/" className={styles.home}>
+          <Logo size={20} />
           Cephalon Abacus
         </Link>
       </Name>

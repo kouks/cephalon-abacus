@@ -24,16 +24,6 @@ export const brand = style([
   },
 ]);
 
-export const mark = style({ flex: 'none', display: 'block' });
-
-const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
-
-export const rod = style({ ...line, stroke: theme.color.line.control, strokeWidth: 3 });
-
-export const frame = style({ ...line, stroke: theme.color.text.primary, strokeWidth: 7 });
-
-export const bead = style({ fill: theme.color.accent.base });
-
 export const name = style({
   fontFamily: theme.font.display,
   fontWeight: theme.weight.semibold,
