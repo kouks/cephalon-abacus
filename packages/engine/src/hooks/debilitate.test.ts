@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
-import { mod } from '@/testing/build';
+import { add, mod } from '@/testing/build';
 import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 
 import { debilitate } from './debilitate';
@@ -34,7 +34,7 @@ describe('Primary Debilitate (the wiki’s Primary Debilitate page, ABA-291)', (
   it('adds one of a combined status’s base statuses when it lands on 10 stacks of it', () => {
     const procs = [{ status: 'corrosion', count: 2 }];
     expect(debilitate(context(10), procs)).toEqual([
-      { among: ['tesla-chain', 'poison'], count: 2 },
+      { among: ['tesla-chain', 'poison'], count: 2, onExtraHit: true },
     ]);
     expect(debilitate(context(9), procs)).toEqual([]);
   });
@@ -43,7 +43,9 @@ describe('Primary Debilitate (the wiki’s Primary Debilitate page, ABA-291)', (
     expect(debilitate(context(10), [{ status: 'poison', count: 1 }])).toEqual([]);
     const fixed = { ...DEFAULT_ASSUMPTIONS, debilitatePicksAtRandom: false };
     const procs = [{ status: 'corrosion', count: 1 }];
-    expect(debilitate(context(10, fixed), procs)).toEqual([{ among: ['tesla-chain'], count: 1 }]);
+    expect(debilitate(context(10, fixed), procs)).toEqual([
+      { among: ['tesla-chain'], count: 1, onExtraHit: true },
+    ]);
   });
 
   it('counts 10 stacks as there as often as expected stacks pass 9', () => {
@@ -62,6 +64,17 @@ describe('Primary Debilitate (the wiki’s Primary Debilitate page, ABA-291)', (
     expect(hit?.dots.map(({ status }) => status)).toEqual(
       expect.arrayContaining(['tesla-chain', 'poison']),
     );
+  });
+
+  it('seeds its statuses on an extra hit, which counts faction once more: T-110’s Primed Bane ticks', () => {
+    const bane = mod('primed-bane', [add('damage.faction.all', 0.55)]);
+    const setup = onCorrosion(10);
+    const [hit] = measureBuild({ ...setup, modules: [...setup.modules, bane] }).trace;
+    const white = (status: string) =>
+      hit?.dots.find((dot) => dot.status === status && dot.tier === 0);
+    expect(white('poison')?.extraFaction).toBeCloseTo(1.55, 12);
+    // The test rifle's base 100, with faction once as the hit's own procs' seeds have it, and once more.
+    expect(white('poison')?.seed).toBeCloseTo(100 * 1.55 * 1.55, 9);
   });
 
   it('gives nothing below 10 stacks, nor without the arcane', () => {

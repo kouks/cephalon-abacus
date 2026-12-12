@@ -7,9 +7,9 @@ const STACKS = 10;
 
 /**
  * Primary Debilitate at max rank (BIBLE §13, ABA-291): a combined status that lands on an enemy with
- * 10 stacks of it also inflicts one of its base statuses, either at random, or the first (T-110).
- * shortcut: the hit seeds the status as its own procs, where the wiki's Extra Hit page has a
- * 0-damage extra hit whose DoT counts faction once more; settle it with T-110's ticks.
+ * 10 stacks of it also inflicts one of its base statuses, either at random, or the first (T-110),
+ * on a 0-damage extra hit whose DoTs count faction three times (the wiki's Extra Hit page; T-110's
+ * ticks with Primed Bane of Corrupted, ABA-320).
  */
 export const debilitate = (
   { stacks, basesOf, assumptions }: ProcContext,
@@ -21,5 +21,5 @@ export const debilitate = (
     const there = Math.min(Math.max((stacks.get(status) ?? 0) - (STACKS - 1), 0), 1);
     if (bases.length === 0 || there === 0) return [];
     const among = assumptions.debilitatePicksAtRandom ? bases : bases.slice(0, 1);
-    return [{ among, count: count * there }];
+    return [{ among, count: count * there, onExtraHit: true }];
   });

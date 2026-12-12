@@ -20,7 +20,7 @@ it('reads as confirmed where every one is, and lists every one in its fold', asy
   const [assumed] = screen.getAllByRole('list');
   expect(within(assumed ?? document.body).queryByText(/^Open until/)).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: 'All 27 assumptions' }));
-  expect(screen.getAllByText(/^Open until/)).toHaveLength(3);
+  expect(screen.getAllByText(/^Open until/)).toHaveLength(2);
   const link = screen.getAllByRole('link', { name: 'T-81' })[0];
   expect(link?.getAttribute('href')).toBe('https://github.com/kouks/cephalon-abacus/issues/113');
 });

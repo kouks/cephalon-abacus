@@ -16,6 +16,8 @@ import { tickTimes } from './tickTimes';
 /** What a hit leaves its procs: the procs, its crit, its chain of factors, and what it met. */
 type Inflicted = {
   readonly procs: readonly Proc[];
+  /** Those of `procs` that come on a 0-damage extra hit (Primary Debilitate's). Absent: none. */
+  readonly extra?: readonly Proc[];
   readonly crit: HitCrit;
   readonly chain: readonly Factor[];
   readonly met: Met | undefined;
@@ -43,17 +45,37 @@ const stacksOf = (dot: DotRule, count: number, { hitProcsTickAsOne }: Assumption
   return stacks.filter(({ procs, share }) => procs > 0 && share > 0);
 };
 
+/** A hit's procs of a status, and the faction their seeds count once more: an extra hit's do. */
+type Seeded = Proc & { readonly extraFaction?: number };
+
+/**
+ * The hit's own procs, then those its 0-damage extra hits inflict, which are stacks of their own and
+ * count faction once more in their seeds (the wiki's Extra Hit page, T-110).
+ */
+const seededOf = ({ procs, extra = [], chain }: Inflicted): readonly Seeded[] => {
+  const extraFaction = chain.find(({ name }) => name === 'faction')?.value ?? 1;
+  const extraOf = new Map(extra.map(({ status, count }) => [status, count]));
+  const own = procs.map(({ status, count }) => ({
+    status,
+    count: count - (extraOf.get(status) ?? 0),
+  }));
+  return [...own, ...extra.map((proc) => ({ ...proc, extraFaction }))].filter(
+    ({ count }) => count > 0,
+  );
+};
+
 /**
  * Each DoT proc the hit inflicts, once for each crit tier it can be of (BIBLE §8): its seed carries
  * the tier's multiplier, as the game's crit DoTs do (the wiki's Damage/Calculation page), and the
  * seeds of the procs its stack is of.
  */
 export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTrace[] => {
-  const { procs, crit, chain, met, target } = inflicted;
+  const { crit, chain, met, target } = inflicted;
   const { procTotals, totals, assumptions, stats } = built;
-  const seed = seedOf(chain, assumptions);
+  const hitSeed = seedOf(chain, assumptions);
   const context = { procTotals, totals, target, met, assumptions };
-  return procs.flatMap(({ status, count }) => {
+  return seededOf(inflicted).flatMap(({ status, count, extraFaction }) => {
+    const seed = hitSeed * (extraFaction ?? 1);
     const dot = built.dots.get(status);
     if (dot === undefined) return [];
     const times = tickTimes(dot, stats.statusDuration.value, assumptions);
@@ -66,6 +88,7 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
           count: share,
           tier,
           ...(boost === undefined ? {} : { boost }),
+          ...(extraFaction === undefined ? {} : { extraFaction }),
           chance,
           seed: tierSeed,
           times,

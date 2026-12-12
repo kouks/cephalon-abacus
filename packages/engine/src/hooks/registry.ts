@@ -25,8 +25,16 @@ export type ProcContext = {
   readonly assumptions: Assumptions;
 };
 
-/** Procs a hook adds: one of `among`, `count` times (a share in expected value), as the roller picks. */
-export type AddedProcs = { readonly among: readonly string[]; readonly count: number };
+/**
+ * Procs a hook adds: one of `among`, `count` times (a share in expected value), as the roller picks.
+ * `onExtraHit`: they come on a 0-damage extra hit, whose DoTs count faction once more (the wiki's
+ * Extra Hit page, T-110).
+ */
+export type AddedProcs = {
+  readonly among: readonly string[];
+  readonly count: number;
+  readonly onExtraHit?: true;
+};
 
 /**
  * A mechanic effects can't express (BIBLE §14). It reads a context and returns changes, never

@@ -108,6 +108,8 @@ export type DotTrace = {
   readonly tier: number;
   /** What else multiplies the hit's tier: Attrition's ×21 (absent: 1). */
   readonly boost?: number;
+  /** An extra hit's proc (Primary Debilitate's): the faction its seed counts once more (T-110). */
+  readonly extraFaction?: number;
   /** How likely the hit is to be of the tier. */
   readonly chance: number;
   readonly seed: number;

@@ -97,8 +97,8 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const { tiers } = capped;
   const roller = at.roller ?? EXPECTED_ROLLER;
   const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
-  const { procs, hooked } = withHookProcs(built, rolled, roller);
-  const dots = dotsOf(built, { procs, crit, chain, met, target: at.target });
+  const { procs, extra, hooked } = withHookProcs(built, rolled, roller);
+  const dots = dotsOf(built, { procs, extra, crit, chain, met, target: at.target });
   const traced = { ...built, hooks: [...built.hooks, ...hooked] };
   const trace = {
     ...traceOf({ factors, perType, procs, dots, met, built: traced }),
