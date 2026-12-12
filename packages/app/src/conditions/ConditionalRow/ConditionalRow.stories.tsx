@@ -48,6 +48,18 @@ export const OnOrOff: Story = {
   },
 };
 
+/** Stacks that are casts, which the stepper says under it. */
+export const Casts: Story = {
+  args: {
+    name: 'Melee Exposure',
+    trigger: 'on ability cast',
+    stacks: 4,
+    maxStacks: 4,
+    noun: 'casts',
+    note: 'kept all fight',
+  },
+};
+
 /** A trigger the fight never meets keeps the stacks set. */
 export const NeverMet: Story = {
   args: {

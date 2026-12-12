@@ -57,3 +57,20 @@ it('leaves whileAiming to the Aiming setting', () => {
   expect(screen.getByText('Set by Aiming, in Combat and effort')).toBeTruthy();
   expect(screen.queryByRole('switch', { name: /while aiming/ })).toBeNull();
 });
+
+it('names what a stack counts, where it is something the player counts', () => {
+  renderList(switchesOf({ weaponId: 'lex-prime', moduleIds: ['secondary-surge'] }));
+  const casts = screen.getByRole<HTMLInputElement>('textbox', {
+    name: 'Secondary Surge, on ability cast: casts',
+  });
+  expect(casts).toBeTruthy();
+  expect(screen.getByText('casts')).toBeTruthy();
+});
+
+it('calls the stacks of any other trigger starting stacks, with no word under them', () => {
+  renderList();
+  expect(
+    screen.getByRole('textbox', { name: 'Galvanized Chamber, on kill: starting stacks' }),
+  ).toBeTruthy();
+  expect(screen.queryByText('stacks')).toBeNull();
+});

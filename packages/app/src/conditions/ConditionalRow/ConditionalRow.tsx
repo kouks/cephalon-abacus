@@ -13,6 +13,8 @@ export type ConditionalRowProps = {
   /** The stacks it starts the fight with. */
   readonly stacks: number;
   readonly maxStacks: number;
+  /** What a stack counts, under the stepper and in its name: "casts". Absent: they are stacks. */
+  readonly noun?: string;
   readonly onChange: (stacks: number) => void;
   /** What sets the stacks, where not this row, in place of its control: aiming, a `whileAiming` row's. */
   readonly setBy?: string;
@@ -36,6 +38,11 @@ export const ConditionalRow = (props: ConditionalRowProps) => {
         {props.setBy !== undefined && <span className={styles.note}>{props.setBy}</span>}
         {props.setBy === undefined &&
           (row.isToggle ? <Switch {...row.toggle} /> : <Stepper {...row.stepper} />)}
+        {row.noun !== undefined && (
+          <span className={styles.note} aria-hidden>
+            {row.noun}
+          </span>
+        )}
       </span>
     </div>
   );

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Switched } from './conditionals';
-import { startingStacks, triggerWords, withAll, withStacks } from './conditionals';
+import { stackNoun, startingStacks, triggerWords, withAll, withStacks } from './conditionals';
 
 const hell: Switched = {
   source: { id: 'galvanized-hell', name: 'Galvanized Hell' },
@@ -54,5 +54,15 @@ describe('withStacks', () => {
       { sourceId: 'galvanized-hell', trigger: 'onKill', state: { stacks: 2 } },
     ]);
     expect(withStacks(two, hell, 0)).toEqual(withAll('off'));
+  });
+});
+
+describe('stackNoun', () => {
+  it('says what a stack counts for the triggers whose stacks the player counts', () => {
+    expect(stackNoun('onAbilityCast')).toBe('casts');
+    expect(stackNoun('whileBuffingAllies')).toBe('buffs on allies');
+    expect(stackNoun('onWeaponSwap')).toBe('combo multipliers spent');
+    expect(stackNoun('onKill')).toBeUndefined();
+    expect(stackNoun('onStatus:cold')).toBeUndefined();
   });
 });

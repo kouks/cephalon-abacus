@@ -63,7 +63,8 @@ const amountOf = ({ op }: Effect, value: number) => {
 const typeName = (type: string) =>
   type === 'chosen' ? 'an element' : `${type[0]?.toUpperCase() ?? ''}${type.slice(1)}`;
 
-const effectGives = (effect: Effect, strength: number) => {
+/** What one effect gives at its caster's strength: "+45% damage", "2.5x damage". */
+export const effectGives = (effect: Effect, strength: number) => {
   const at = scales(effect) ? strength : 1;
   const value = (typeof effect.value === 'number' ? effect.value : effect.value.value) * at;
   return `${amountOf(effect, value)} ${wordFor(effect.bucket) ?? 'damage'}`;

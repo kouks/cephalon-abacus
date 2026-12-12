@@ -31,12 +31,18 @@ const meta = {
     scenario: { ...DEFAULT_BUILDS.shared, build: felarx.build },
     onChange: fn(),
     onScenarioChange: fn(),
+    onTargetChange: fn(),
   },
   render: (args) => {
     const Stateful = () => {
       const [build, setBuild] = useState(args.build);
       const [shared, setShared] = useState(DEFAULT_BUILDS.shared);
       const scenario = { ...shared, build: build.build };
+      const handleScenario = (next: typeof scenario) => {
+        const { build: settings, ...rest } = next;
+        setShared(rest);
+        setBuild({ ...build, build: settings });
+      };
       return (
         <ConditionsSection
           {...args}
@@ -48,10 +54,12 @@ const meta = {
             args.onChange(next);
           }}
           onScenarioChange={(next) => {
-            const { build: settings, ...rest } = next;
-            setShared(rest);
-            setBuild({ ...build, build: settings });
+            handleScenario(next);
             args.onScenarioChange(next);
+          }}
+          onTargetChange={(next) => {
+            handleScenario(next);
+            args.onTargetChange(next);
           }}
         />
       );
@@ -84,6 +92,12 @@ export const Conditionals: Story = { play: openAt('Conditionals') };
 export const BuffsAndDebuffs: Story = {
   args: { build: withBuffs(felarx, [{ moduleId: 'roar' }, { moduleId: 'sonar' }]) },
   play: openAt('Buffs and debuffs'),
+};
+
+/** A module that counts the target's Cold stacks, on a weapon without Cold: set them on the target. */
+export const CountsAStatus: Story = {
+  args: { build: buildOf('gram-prime', ['melee-careen']), buildName: 'A · Gram Prime' },
+  play: openAt('Conditionals'),
 };
 
 /** A melee weapon's combat settings. */

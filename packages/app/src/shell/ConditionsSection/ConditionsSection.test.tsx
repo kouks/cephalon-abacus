@@ -29,6 +29,7 @@ const renderSection = (build: Build = felarx) => {
       attacks={evaluateNow(scenario, library).byAttack}
       onChange={handleChange}
       onScenarioChange={handleScenario}
+      onTargetChange={handleScenario}
     />,
   );
   return { handleChange, handleScenario };
@@ -133,4 +134,15 @@ it('has no Incarnon form for a weapon without one', async () => {
   renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'hek', modules: [] } });
   await openAt('Combat and effort');
   expect(screen.queryByRole('switch', { name: 'Swap to Incarnon form' })).toBeNull();
+});
+
+it('opens the target over the dialog where a module counts a status the weapon lacks', async () => {
+  const gram = { ...felarx, build: { ...felarx.build, weaponId: 'gram-prime' } };
+  renderSection(withSlots(gram, { 0: { moduleId: 'melee-careen' } }));
+  const dialog = await openAt('Conditionals');
+  expect(dialog.textContent).toContain(
+    "Melee Careen counts the target's Cold stacks: it needs 10, which is Frozen. The target has none.",
+  );
+  await userEvent.click(within(dialog).getByRole('button', { name: "Set the target's statuses" }));
+  expect(screen.getByRole('dialog', { name: 'Change target' })).toBeTruthy();
 });

@@ -3,9 +3,10 @@ import { useId, useState } from 'react';
 import { must } from '@abacus/data/assert';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 import type { Scenario } from '@abacus/data/schema/scenario';
+import type { HitTrace } from '@abacus/engine';
 
-import type { Switched } from '@/conditions/conditionals';
 import { killRateOf } from '@/conditions/killRate';
+import { statusNotesOf } from '@/conditions/statusNotes';
 import { defined } from '@/ui/props';
 
 import { withBuffs } from '../builds';
@@ -62,9 +63,14 @@ const pickerOf = ({ library, build, onChange }: ConditionsSectionProps) => {
 };
 
 /** The dialog's tabs' contents, each writing into the build or the scenario. */
-const contentsOf = (props: ConditionsSectionProps, switches: readonly Switched[]) => {
+const contentsOf = (
+  props: ConditionsSectionProps,
+  hit: HitTrace | undefined,
+  onSetStatuses: () => void,
+) => {
   const { library, build: shown, scenario, onChange } = props;
   const { build } = shown;
+  const switches = hit?.switches ?? [];
   const write: Write = (next) => {
     onChange({ ...shown, build: { ...build, ...next } });
   };
@@ -85,6 +91,8 @@ const contentsOf = (props: ConditionsSectionProps, switches: readonly Switched[]
         write({ conditionals });
       },
       ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
+      statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
+      onSetStatuses,
     },
     chips: chipsOf(props),
     picker: pickerOf(props),
@@ -94,12 +102,15 @@ const contentsOf = (props: ConditionsSectionProps, switches: readonly Switched[]
 /** A line for each tab of the fight conditions, which opens the dialog at it. */
 export const useConditionsSection = (props: ConditionsSectionProps) => {
   const [tab, setTab] = useState<ConditionsTab>();
+  const [isTargetOpen, setTargetOpen] = useState(false);
   const { library, build, scenario, attacks } = props;
-  const switches = attacks?.[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [];
-  const contents = contentsOf(props, switches);
+  const hit = attacks?.[0]?.shots[0]?.shot.hits[0]?.hit.trace;
+  const contents = contentsOf(props, hit, () => {
+    setTargetOpen(true);
+  });
   const summaries = {
     combat: combatSummaryOf(scenario, contents.combat.weapon),
-    conditionals: conditionalsSummaryOf(switches, scenario),
+    conditionals: conditionalsSummaryOf(contents.conditionals.switches, scenario),
     buffs: buffsSummaryOf(build, library),
   };
   return {
@@ -113,5 +124,9 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
       },
     })),
     dialog: { buildName: props.buildName, tab, onTabChange: setTab, ...contents },
+    // The target, over the dialog, where a status a module counts is set: new each time, as Change target's.
+    target: isTargetOpen
+      ? { library, scenario, onOpenChange: setTargetOpen, onChange: props.onTargetChange }
+      : undefined,
   };
 };

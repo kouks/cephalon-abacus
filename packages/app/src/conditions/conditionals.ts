@@ -35,6 +35,16 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   incarnonFormActive: 'in Incarnon form',
 };
 
+/** What a stack counts, where a trigger's stacks are something the player counts (ABA-328). */
+const STACK_NOUNS: Partial<Readonly<Record<Named, string>>> = {
+  onAbilityCast: 'casts',
+  whileBuffingAllies: 'buffs on allies',
+  onWeaponSwap: 'combo multipliers spent',
+};
+
+/** "casts" for a trigger whose stacks are casts; none where they are only stacks. */
+export const stackNoun = (trigger: Trigger): string | undefined => STACK_NOUNS[trigger as Named];
+
 const capitalized = (word: string) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
 
 /** A trigger in words: "on kill", "on Cold status". */

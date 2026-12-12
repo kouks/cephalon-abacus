@@ -10,6 +10,7 @@ import { Icon } from '@/ui/Icon/Icon';
 
 import type { Build } from '../builds';
 import { ConditionsDialog } from '../ConditionsDialog/ConditionsDialog';
+import { TargetDialog } from '../TargetDialog/TargetDialog';
 import * as styles from './ConditionsSection.css';
 import { useConditionsSection } from './ConditionsSection.hooks';
 
@@ -25,6 +26,8 @@ export type ConditionsSectionProps = {
   readonly onChange: (build: Build) => void;
   /** A combat setting's change, which can be the build's or the fight's. */
   readonly onScenarioChange: (scenario: Scenario) => void;
+  /** A target set up in the target dialog, opened where a module counts a status on it. */
+  readonly onTargetChange: (scenario: Scenario) => void;
 };
 
 /**
@@ -51,7 +54,9 @@ export const ConditionsSection = (props: ConditionsSectionProps) => {
           </span>
         </Button>
       ))}
-      <ConditionsDialog {...section.dialog} />
+      <ConditionsDialog {...section.dialog}>
+        {section.target !== undefined && <TargetDialog isOpen {...section.target} />}
+      </ConditionsDialog>
     </section>
   );
 };
