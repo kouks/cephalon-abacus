@@ -68,21 +68,51 @@ export const PROC_STATUSES: Readonly<Record<string, string>> = {
 };
 
 /**
- * A class's first heavy attack's forced procs, from the wiki's Melee page (BIBLE §12): Lifted on a
- * heavy blade, which the weapon data lacks (Pavel saw it), and a dagger's Knockback and Bleed on its
- * first hit. A class whose heavy attack is several hits that proc apart (ABA-90) is missing, so its
- * weapons get a note for a person to split, as the dagger's are.
+ * A class whose heavy attack is several hits that proc apart: each hit's share of the normal attack
+ * and its forced procs, from the wiki's Melee page (BIBLE §12). The weapon data gives one total,
+ * which disagrees with the page on most of these (a dagger's 200%, a heavy scythe's 1800%); T-15
+ * sided with the page on the dagger (ABA-90), so the page is the rule (ABA-290) [W?].
  */
-/**
- * A class whose heavy attack is two hits, each this many times the normal attack (the wiki's Melee
- * page, T-15): a dagger's 250% and 250%, where its weapon data has one hit of 200% (ABA-90).
- */
-export const TWO_HIT_HEAVIES: Readonly<Record<string, number>> = { dagger: 2.5 };
+export const HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = {
+  'assault-saw': [[1], [1], [1], [1, ['bleed']], [1, ['bleed']], [1, ['bleed']]],
+  bayonet: [[5, ['weakened']], [5]],
+  dagger: [[2.5, ['knockback', 'bleed']], [2.5]],
+  'dual-daggers': [
+    [2.5, ['bleed']],
+    [2.5, ['bleed']],
+  ],
+  'dual-nikanas': [[2, ['bleed']], [2, ['knockback']], [2, ['knockdown']], [6]],
+  'dual-swords': [
+    [2.5, ['knockdown']],
+    [2.5, ['knockdown']],
+  ],
+  gunblade: [[4], [4], [1, ['ragdoll']], [1, ['ragdoll']]],
+  'heavy-scythe': [
+    [2, ['knockback']],
+    [2, ['bleed']],
+    [2, ['knockdown']],
+  ],
+  machete: [[1.25], [1.25], [1.25, ['bleed']], [1.25]],
+  tonfa: [
+    [2.5, ['bleed']],
+    [2.5, ['bleed']],
+  ],
+  warfan: [
+    [2.5, ['bleed']],
+    [2.5, ['bleed']],
+  ],
+};
 
+/** A heavy hit: × the normal attack, and the statuses it forces. */
+export type HeavyHit = readonly [share: number, procs?: readonly string[]];
+
+/**
+ * A class's heavy attack's forced procs, where it is one hit, from the wiki's Melee page (BIBLE
+ * §12): Lifted on a heavy blade, which the weapon data lacks (Pavel saw it).
+ */
 export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
   'blade-and-whip': ['knockdown'],
   claws: ['bleed'],
-  dagger: ['knockback', 'bleed'],
   'exalted-weapon': [],
   fist: ['knockdown'],
   hammer: ['lifted'],
