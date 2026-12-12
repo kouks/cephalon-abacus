@@ -13,5 +13,5 @@ const meta = {
 
 export default meta;
 
-/** The landing page's build: Felarx's five mods. */
+/** The landing page's build: Strun Prime's five mods. */
 export const Default: StoryObj<typeof meta> = {};

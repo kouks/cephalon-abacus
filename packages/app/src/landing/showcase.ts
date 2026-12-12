@@ -11,15 +11,18 @@ import { shotSummaryOf } from '@/sample/shotSummary';
 export const SHOWCASE_MODS = [
   'primed-point-blank',
   'primed-ravage',
+  'critical-deceleration',
   'galvanized-hell',
-  'galvanized-savvy',
   'blaze',
 ] as const;
 
-/** The build the landing page shows: Felarx and five mods at a level 150 Heavy Gunner, 200 runs. */
+/**
+ * The build the landing page shows: Strun Prime, a crit shotgun, and five mods at a level 150 Heavy
+ * Gunner, 200 runs (ABA-326).
+ */
 export const SHOWCASE: Scenario = {
   build: {
-    weaponId: 'felarx',
+    weaponId: 'strun-prime',
     modules: SHOWCASE_MODS.map((moduleId) => ({ moduleId })),
     conditionals: { all: 'off', overrides: [] },
     elementOrder: [],
@@ -33,7 +36,7 @@ export const SHOWCASE: Scenario = {
   seed: 1,
 };
 
-/** "Felarx on a level 150 Heavy Gunner". */
+/** "Strun Prime on a level 150 Heavy Gunner". */
 const fightWords = ({ build, enemy }: Scenario, library: Library) =>
   `${library.weapons.get(build.weaponId)?.name ?? build.weaponId} on a level ${String(enemy.level)} ${library.enemies.get(enemy.id)?.name ?? enemy.id}`;
 
