@@ -5,14 +5,17 @@ import {
   ASSUMPTIONS as ALL_ASSUMPTIONS,
   type AssumptionName,
   type Assumptions,
+  NAMES,
   watched,
 } from '@/assumptions';
 import type { BuildMetrics } from '@/metrics/buildMetrics';
 import { comboMultiplier } from '@/build/combo';
 import { sniperMultiplier } from '@/build/sniperCombo';
 import { buildMetrics } from '@/metrics/buildMetrics';
+import type { Range, RunsPart } from '@/metrics/runs';
+import { DEFAULT_RUNS as RUNS, mergedRuns } from '@/metrics/runs';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
-import { simulation } from '@/metrics/simulation';
+import { simulation, simulationRuns } from '@/metrics/simulation';
 
 export type { Assumption, AssumptionName, Assumptions } from '@/assumptions';
 export type { Contribution, Warning } from '@/build/types';
@@ -60,7 +63,7 @@ export const comboMultiplierAt = (hits: number, most?: number): number =>
 export const sniperMultiplierAt = (hits: number, minHits: number): number =>
   sniperMultiplier(hits, minHits);
 
-export type { Progress } from '@/metrics/simulation';
+export type { Progress } from '@/metrics/runs';
 export type { DamageSteps } from '@/metrics/dealt';
 export type { Earned, StackLife } from '@/metrics/stackLives';
 export type { FightEvent, Step, Timeline } from '@/metrics/timeline';
@@ -80,3 +83,29 @@ export const simulate = (
   const fought = simulation(scenario, library, { assumptions: all, onProgress });
   return { apiVersion: API_VERSION, ...fought, assumed: read() };
 };
+
+/** How many times Monte Carlo fights when the scenario doesn't say. */
+export const DEFAULT_RUNS = RUNS;
+
+/** A range of a Monte Carlo fight's runs, which `mergeRuns` puts together (ABA-324). Plain data, as Result is. */
+export type RunsResult = RunsPart & Assumed;
+
+/**
+ * The Monte Carlo runs from `from` up to `to` of the scenario's, each as `simulate` fights it, so a
+ * fight can be split across Workers. `onProgress` hears after each, of the range's.
+ */
+export const simulateRuns = (
+  scenario: Scenario,
+  library: Library,
+  { assumptions = {}, ...range }: Options & Range,
+): RunsResult => {
+  const { all, read } = watched(assumptions);
+  return { ...simulationRuns(scenario, library, { assumptions: all, ...range }), assumed: read() };
+};
+
+/** The whole fight from ranges that cover its runs, in any order: what `simulate` gives of it. */
+export const mergeRuns = (parts: readonly RunsResult[]): SimulationResult => ({
+  apiVersion: API_VERSION,
+  ...mergedRuns(parts),
+  assumed: NAMES.filter((name) => parts.some(({ assumed }) => assumed.includes(name))),
+});

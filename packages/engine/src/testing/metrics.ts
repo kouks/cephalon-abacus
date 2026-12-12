@@ -3,7 +3,7 @@ import { weapon } from '@abacus/data/testing/fixtures';
 
 import type { Assumptions } from '@/assumptions';
 import { buildMetrics } from '@/metrics/buildMetrics';
-import type { Progress } from '@/metrics/simulation';
+import type { Progress } from '@/metrics/runs';
 import { simulation } from '@/metrics/simulation';
 
 import { makeLibrary, makeScenario } from './build';
@@ -44,7 +44,7 @@ export const BLAST = attackOf('blast', {
 });
 
 /** The scenario and library of a setup: on the body of the neutral dummy, unless it says otherwise. */
-const fightOf = (setup: Setup) => {
+export const fightOf = (setup: Setup) => {
   const { modules = [], attacks = [attackOf('normal')], weaponChange = {}, build = {} } = setup;
   const ids = modules.map(({ id }) => ({ moduleId: id }));
   const scenario = {
