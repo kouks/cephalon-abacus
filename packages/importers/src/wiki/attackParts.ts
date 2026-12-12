@@ -4,7 +4,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import type { LuaTable } from './lua';
 import type { Notes } from './read';
 import { listAt, slugOf, tableAt } from './read';
-import { PROC_STATUSES } from './vocabulary';
+import { ANIMATION_PROCS, PROC_STATUSES } from './vocabulary';
 
 /** The library's id for an attack: `normal` for the wiki's "Normal Attack". */
 export const attackIdOf = (name: string): string =>
@@ -32,7 +32,10 @@ export const forcedOf = (
   { procs, notes }: { readonly procs: ReadonlyMap<string, string>; readonly notes: Notes },
 ) => {
   const counts = new Map<string, number>();
-  for (const name of listAt(attack, 'ForcedProcs')) {
+  const forced = listAt(attack, 'ForcedProcs').filter(
+    (name) => typeof name !== 'string' || !ANIMATION_PROCS.includes(name),
+  );
+  for (const name of forced) {
     const status =
       typeof name === 'string' ? (PROC_STATUSES[name] ?? procs.get(name.toLowerCase())) : undefined;
     if (status === undefined) notes.add('ForcedProcs', name);
