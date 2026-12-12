@@ -32,6 +32,11 @@ const TEXT: readonly Pair[] = [
     back: text.secondary,
   },
   { what: 'text.inverse on danger (a danger button)', fore: text.inverse, back: feedback.danger },
+  {
+    what: 'text.inverse on warning (an out-of-date tag)',
+    fore: text.inverse,
+    back: feedback.warning,
+  },
   ...on(feedback, grounds, 'feedback'),
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),

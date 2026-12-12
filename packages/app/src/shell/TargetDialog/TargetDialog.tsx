@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
 import { EnemyFields } from '@/target/EnemyFields/EnemyFields';
 import { TargetColumns } from '@/target/TargetColumns/TargetColumns';
 import { Button } from '@/ui/Button/Button';
@@ -46,7 +47,7 @@ const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
 const Summary = ({ parts: [name, ...rest] }: { readonly parts: readonly string[] }) => (
   <p className={styles.summary}>
     <span className={styles.name}>{name}</span>
-    {rest.map((part) => ` · ${part}`).join('')}
+    <DamageText>{rest.map((part) => ` · ${part}`).join('')}</DamageText>
   </p>
 );
 

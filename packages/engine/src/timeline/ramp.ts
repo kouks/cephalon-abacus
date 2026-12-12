@@ -101,7 +101,8 @@ export const rampsAfter = (before: Ramped, statuses: Statuses, landing: Landing)
     .map((id): readonly [string, RampStart] => {
       const status = landing.library.statuses.get(id);
       const resumed = status === undefined ? 0 : stepOf(status, before);
-      const from = landing.assumptions.rampResumesWhereItIs ? resumed : 0;
+      // Read only where armor is still coming back, where it changes anything (ABA-287).
+      const from = resumed > 0 && landing.assumptions.rampResumesWhereItIs ? resumed : 0;
       return [id, { since: at, from }];
     });
   return starts.length === 0 ? ramps : new Map([...ramps, ...starts]);

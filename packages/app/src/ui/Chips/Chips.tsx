@@ -1,5 +1,7 @@
 import { Button, Label, Tag, TagGroup, TagList } from 'react-aria-components';
 
+import { DamageText } from '@/damage/DamageText/DamageText';
+
 import * as control from '../Control.css';
 import { Icon } from '../Icon/Icon';
 import * as styles from './Chips.css';
@@ -11,7 +13,7 @@ export type ChipsProps = {
   readonly items: readonly {
     readonly id: string;
     readonly label: string;
-    /** A theme colour: `theme.color.status.virus`. */
+    /** A series' theme colour; a status's name has its mark. */
     readonly color?: string;
   }[];
   readonly onRemove: (id: string) => void;
@@ -29,7 +31,7 @@ export const Chips = (props: ChipsProps) => {
             {item.color !== undefined && (
               <span className={styles.swatch} style={{ background: item.color }} />
             )}
-            {item.label}
+            <DamageText>{item.label}</DamageText>
             <Button slot="remove" className={styles.remove}>
               <Icon name="close" />
             </Button>

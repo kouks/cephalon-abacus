@@ -1,24 +1,15 @@
 import { type MouseEvent, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import type { ButtonProps, DropItem } from 'react-aria-components';
+import type { DropItem } from 'react-aria-components';
 import { useDrag } from 'react-aria-components/useDrag';
 import { useDrop } from 'react-aria-components/useDrop';
 
 import { droppedMod, modDropOperation, slotDragItems } from '../drag';
 import { drainIn, fitOf } from '../drain';
+import { keysOf } from '../slotKeys';
 import type { SlotKind } from '../problems';
 import type { ModSlotProps } from './ModSlot';
 import * as styles from './ModSlot.css';
-
-/** Alt and an arrow: how many slots it moves a mod, in a grid of 4 columns. */
-const NUDGES: Readonly<Record<string, number>> = {
-  ArrowLeft: -1,
-  ArrowRight: 1,
-  ArrowUp: -4,
-  ArrowDown: 4,
-};
-
-type KeyboardEvent = Parameters<NonNullable<ButtonProps['onKeyDown']>>[0];
 
 /** What an empty slot says, which its name starts with, as it must hold the text it shows. */
 const EMPTY: Readonly<Record<SlotKind, string>> = {
@@ -32,36 +23,23 @@ const nameOf = ({ label, kind, equipped }: ModSlotProps) =>
     ? `${EMPTY[kind]}, ${label}, empty`
     : `${label}: ${equipped.mod.name}, rank ${String(equipped.rank)}`;
 
-const STEPS: Readonly<Record<string, number>> = { '+': 1, '=': 1, '-': -1 };
-
-/** + or − its mod's rank, within 0 and its max; false where the key isn't one. */
-const stepRank = ({ equipped, onRankChange }: ModSlotProps, key: string) => {
-  const step = STEPS[key];
-  if (equipped === undefined || step === undefined || onRankChange === undefined) return false;
-  const next = equipped.rank + step;
-  if (next >= 0 && next <= (equipped.mod.rank?.max ?? 0)) onRankChange(next);
-  return true;
-};
-
-/** Its keys: Delete removes its mod, Alt and an arrow moves it, + and − change its rank. */
-const keysOf = (props: ModSlotProps) => (event: KeyboardEvent) => {
-  const { equipped, onRemove, onNudge } = props;
-  if (equipped === undefined) return;
-  const by = event.altKey ? NUDGES[event.key] : undefined;
-  if (by !== undefined && onNudge !== undefined) onNudge(by);
-  else if (event.key === 'Delete' || event.key === 'Backspace') onRemove();
-  else if (!stepRank(props, event.key)) event.continuePropagation();
-};
-
 const classOf = ({ equipped, problem }: ModSlotProps) => {
   if (equipped === undefined) return problem === undefined ? styles.button : styles.problemButton;
   return problem === undefined ? styles.cover : styles.problemCover;
 };
 
+/** Its problem and whether it is next, by the hidden spans that say them. */
+const describedBy = ({ problem, isNext }: ModSlotProps, problemId: string) =>
+  [...(problem === undefined ? [] : [problemId]), ...(isNext ? [`${problemId}-next`] : [])].join(
+    ' ',
+  );
+
 const buttonOf = (props: ModSlotProps, problemId: string) => ({
   className: classOf(props),
   'aria-label': nameOf(props),
-  ...(props.problem === undefined ? {} : { 'aria-describedby': problemId }),
+  ...(describedBy(props, problemId) === ''
+    ? {}
+    : { 'aria-describedby': describedBy(props, problemId) }),
   ...(props.equipped !== undefined && {
     'aria-keyshortcuts': 'Delete Alt+ArrowLeft Alt+ArrowRight + -',
   }),
@@ -136,6 +114,7 @@ export const useModSlot = (props: ModSlotProps) => {
       ...dropProps,
       ...dragProps,
       className: styles.zone,
+      'data-next': props.isNext,
       onContextMenu: removeOnContextMenu(props),
       'data-drop-target': isDropTarget || undefined,
       'data-dragging': isDragged || undefined,

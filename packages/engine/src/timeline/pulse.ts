@@ -1,5 +1,6 @@
 import type { DotRule } from '@/build/dotRules';
-import { attackerSide, bonusesOf, statusDamageFactor } from '@/resolve/dot/tick';
+import { joinRatio } from '@/resolve/dot/inherit';
+import { attackerSide } from '@/resolve/dot/tick';
 import type { Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
@@ -63,20 +64,9 @@ export const pulsesStarted = (state: EnemyState, pulsing: Pulsing): Started => {
 
 type Pulsed = { readonly dot: DotRule; readonly first: OnPulse; readonly target: Target };
 
-/**
- * A stack's seed as it adds into the pulse, which ticks with its first stack's bonuses: with its own
- * status damage, which isn't inherited, over the first's, and with its own element and faction too
- * unless `pulseTakesFirstBonuses` (the wiki's "Heat inherit", T-13).
- */
-const seedIn = (stack: OnPulse, { dot, first, target }: Pulsed) => {
-  const isFirsts = first.dot.built.assumptions.pulseTakesFirstBonuses;
-  const bonuses = ({ dot: { built } }: OnPulse) =>
-    isFirsts
-      ? statusDamageFactor(built.procTotals).value
-      : bonusesOf(dot, { procTotals: built.procTotals, target });
-  const its = bonuses(first);
-  return stack.dot.seed * (its > 0 ? bonuses(stack) / its : 1);
-};
+/** A stack's seed as it adds into the pulse, which ticks with its first stack's bonuses (T-13). */
+const seedIn = (stack: OnPulse, { dot, first, target }: Pulsed) =>
+  stack.dot.seed * joinRatio(stack.dot.built, first.dot.built, { dot, target });
 
 /**
  * A status's pulse at the state's time, as one tick (BIBLE §8, T-51): its stacks' seeds added up in
