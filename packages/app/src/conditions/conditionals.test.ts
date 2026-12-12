@@ -14,6 +14,7 @@ describe('triggerWords', () => {
   it('says a trigger as the wireframes do', () => {
     expect(triggerWords('onKill')).toBe('on kill');
     expect(triggerWords('whileAiming')).toBe('while aiming');
+    expect(triggerWords('onOwnShieldBreak')).toBe('when your shields break');
   });
 
   it('names a status by its type', () => {

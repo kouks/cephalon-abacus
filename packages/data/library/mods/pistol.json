@@ -218,6 +218,43 @@
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "embedded-catalyzer",
+      "name": "Embedded Catalyzer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/StatusProcWhileAimingPistolMod",
+      "source": "https://wiki.warframe.com/w/Embedded_Catalyzer",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["On Ability Cast:", "+90% Status Chance when Aiming for 9s"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
+        }
+      ]
+    },
+    {
       "id": "expel-corpus",
       "name": "Expel Corpus",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolFactionDamageCorpus",

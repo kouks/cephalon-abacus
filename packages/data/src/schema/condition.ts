@@ -6,8 +6,8 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
- * A fight never meets `onDamaged`, `onMeleeKill`, `onWallLatch` or `onFinisherKill`: they stay as the
- * scenario sets them.
+ * A fight never meets `onDamaged`, `onMeleeKill`, `onWallLatch`, `onFinisherKill` or what the player
+ * does or has besides the weapon (`onRoll` to `onWeaponSwap`): they stay as the scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -24,6 +24,15 @@ const namedTriggerSchema = z.enum([
   'onMeleeKill',
   'onWallLatch',
   'onFinisherKill',
+  'onRoll',
+  'onAbilityCast',
+  /** The wearer's own shields, not the enemy's (`onShieldBreak`): Melee Assimilation. */
+  'onOwnShieldBreak',
+  /** Swapping to the weapon: Secondary Outburst. */
+  'onWeaponSwap',
+  'whileOvershields',
+  /** While the player's abilities buff allies, a stack a buff on each: Secondary Kinship. */
+  'whileBuffingAllies',
   'whileAiming',
   'incarnonFormActive',
 ]);

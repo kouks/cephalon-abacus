@@ -874,6 +874,33 @@
       ]
     },
     {
+      "id": "nano-applicator",
+      "name": "Nano-Applicator",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Event/StatusProcWhileAimingShotgunMod",
+      "source": "https://wiki.warframe.com/w/Nano-Applicator",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["On Ability Cast:", "+90% Status Chance when Aiming for 9s"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.9,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
+        }
+      ]
+    },
+    {
       "id": "point-blank",
       "name": "Point Blank",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponDamageAmountMod",

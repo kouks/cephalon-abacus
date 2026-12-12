@@ -21,6 +21,12 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onMeleeKill: 'on melee kill',
   onWallLatch: 'on wall latch',
   onFinisherKill: 'on finisher kill',
+  onRoll: 'on roll',
+  onAbilityCast: 'on ability cast',
+  onOwnShieldBreak: 'when your shields break',
+  onWeaponSwap: 'on swapping to it',
+  whileOvershields: 'while you have overshields',
+  whileBuffingAllies: 'while buffing allies',
   whileAiming: 'while aiming',
   incarnonFormActive: 'in Incarnon form',
 };
@@ -39,6 +45,12 @@ const NEVER_MET: ReadonlySet<Trigger> = new Set([
   'onMeleeKill',
   'onWallLatch',
   'onFinisherKill',
+  'onRoll',
+  'onAbilityCast',
+  'onOwnShieldBreak',
+  'onWeaponSwap',
+  'whileOvershields',
+  'whileBuffingAllies',
 ]);
 
 export const isNeverMet = (trigger: Trigger) => NEVER_MET.has(trigger);

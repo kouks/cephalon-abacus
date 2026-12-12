@@ -19,6 +19,12 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'onMeleeKill',
   'onWallLatch',
   'onFinisherKill',
+  'onRoll',
+  'onAbilityCast',
+  'onOwnShieldBreak',
+  'onWeaponSwap',
+  'whileOvershields',
+  'whileBuffingAllies',
 ]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */

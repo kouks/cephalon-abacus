@@ -77,6 +77,20 @@ describe('a mod’s description, as effects (ABA-159)', () => {
     });
   });
 
+  it('reads a `While` header as an `On` one, and what the player does (ABA-305)', () => {
+    expect(read('While Overshields Active: +300% Critical Chance').effects).toEqual([
+      {
+        bucket: 'crit.chance',
+        op: 'STACKING_MULTIPLY',
+        value: 3,
+        condition: { trigger: 'whileOvershields', target: 'self' },
+      },
+    ]);
+    expect(read('On Ability Cast:\r\n+240% Reload Speed for 5s').effects[0]).toMatchObject({
+      condition: { trigger: 'onAbilityCast' },
+    });
+  });
+
   it('locks a stat, and drops what the engine doesn’t model without a note', () => {
     const description =
       '+350% Weak Point Critical Chance. Multishot cannot be modified.\n-55% Accuracy\n' +
@@ -89,14 +103,14 @@ describe('a mod’s description, as effects (ABA-159)', () => {
 
   it('notes a phrase or a header with no rule, and leaves the header’s lines out', () => {
     const description =
-      '+30% Holster Speed\n+20% Reload Speed for 4s\nOn Ability Cast:\n+50% Damage for 5s\n\n' +
+      '+30% Holster Speed\n+20% Reload Speed for 4s\nOn Bullet Jump:\n+50% Damage for 5s\n\n' +
       'On Puncture: +3 Cold';
     const { effects, notes } = read(description);
     expect(effects).toEqual([]);
     expect(notes).toEqual([
       '+30% Holster Speed',
       '+20% Reload Speed for 4s',
-      'On Ability Cast:',
+      'On Bullet Jump:',
       'On Puncture: +3 Cold',
     ]);
   });

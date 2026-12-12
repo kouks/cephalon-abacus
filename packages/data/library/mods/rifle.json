@@ -199,6 +199,36 @@
       ]
     },
     {
+      "id": "catalyzer-link",
+      "name": "Catalyzer Link",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/StatusProcWhileAimingRifleMod",
+      "source": "https://wiki.warframe.com/w/Catalyzer_Link",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["On Ability Cast:", "+60% Status Chance when Aiming for 9s"],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "requires": ["whileAiming"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 9 }
+          }
+        }
+      ]
+    },
+    {
       "id": "continuous-misery",
       "name": "Continuous Misery",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponProcTimeMod",

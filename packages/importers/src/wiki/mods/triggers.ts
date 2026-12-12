@@ -1,6 +1,9 @@
 /** The words of a mod's or arcane's text about when and where its stats apply (ABA-159, ABA-160). */
 
-/** `On <event>:` headers: the trigger of the lines under them. A status's is `On <type> Status Effect:`. */
+/**
+ * `On <event>:` and `While <state>:` headers: the trigger of the lines under them. A status's is
+ * `On <type> Status Effect:`.
+ */
 export const TRIGGERS: Readonly<Record<string, string>> = {
   Kill: 'onKill',
   /** Shotgun Vendetta's: the build says when it kills, so the 5 m is the player's to keep (ABA-291). */
@@ -14,6 +17,10 @@ export const TRIGGERS: Readonly<Record<string, string>> = {
   'Finisher Kill': 'onFinisherKill',
   'Wall Latch': 'onWallLatch',
   Damaged: 'onDamaged',
+  Roll: 'onRoll',
+  'Ability Cast': 'onAbilityCast',
+  'Overshields Active': 'whileOvershields',
+  'Buffing Ally Warframes': 'whileBuffingAllies',
 };
 
 /** What a stat reaches: the slots its module fits and the attacks it applies to (ABA-160). */
