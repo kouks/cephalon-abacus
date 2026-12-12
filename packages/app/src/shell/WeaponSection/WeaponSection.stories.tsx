@@ -21,7 +21,7 @@ const felarx = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
 });
 
 /** The section as the screen gives it: the engine's stats and gains, on the main thread. */
-const Live = ({ start }: { readonly start: Build }) => {
+const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: boolean }) => {
   const [build, setBuild] = useState(start);
   const scenario = { ...DEFAULT_BUILDS.shared, mode: 'expected' as const, build: build.build };
   const result = evaluateNow(scenario, library);
@@ -38,6 +38,7 @@ const Live = ({ start }: { readonly start: Build }) => {
       attacks={result.byAttack}
       gains={gains}
       onChange={setBuild}
+      {...(isStale === true && { isStale })}
     />
   );
 };
@@ -64,3 +65,6 @@ export const NextSlot: Story = {
     await userEvent.click(canvas.getByRole('button', { name: /^Add mod, Slot 7, empty/ }));
   },
 };
+
+/** Its stats being worked out again: the card's tag on the Firing mode label's line. */
+export const Updating: Story = { args: { isStale: true } };
