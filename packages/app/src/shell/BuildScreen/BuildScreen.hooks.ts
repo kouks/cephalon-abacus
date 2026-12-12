@@ -7,13 +7,13 @@ import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { namesIn } from '@/format/names';
 import { isLeftOut } from '@/format/warnings';
-import { showToast } from '@/ui/toasts';
 
 import { COMPARE } from '../buildTabs';
 import { tabsOf } from '../buildActions';
 import { type Build, shownBuild, withCombat, withShown } from '../builds';
 import { checkedIn } from '../checkedBuilds';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
+import { shareBuilds } from '../sharing';
 import { type Answer, answersTo, withRun, withTarget } from '../answers';
 import type { BuildScreenProps } from './BuildScreen';
 
@@ -83,9 +83,6 @@ const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) =>
   return { ...answersTo(scenario, { ...answers, ...fight }), handleRerun };
 };
 
-/** What isn't built yet says so, rather than doing nothing. */
-const notYet = (title: string) => () => showToast({ title });
-
 const useNotices = (reply: Reply | undefined, library: Library | undefined) => {
   const [shown, setShown] = useState<'problems' | 'leftOut'>();
   const warnings = reply?.status === 'evaluated' ? reply.result.warnings : [];
@@ -145,6 +142,6 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
     handleTarget: (next: Scenario) => {
       setState({ ...state, shared: withTarget(state.shared, next) });
     },
-    handleShare: notYet('Sharing a build isn’t here yet'),
+    handleShare: () => void shareBuilds(state),
   };
 };
