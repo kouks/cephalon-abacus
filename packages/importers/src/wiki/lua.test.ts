@@ -21,6 +21,13 @@ describe('a wiki data module, as plain data (ABA-155)', () => {
     expect(luaModule(source)).toEqual({ Mods: { Serration: { MaxRank: 10 } } });
   });
 
+  it('reads the local a module passes to a function, and a bare name as nil (ABA-332)', () => {
+    const source = `local function addSharedCombos(data) return data end
+      local StanceData = { Rapier = { Procs = { "", Knockdown } } }
+      return addSharedCombos(StanceData)`;
+    expect(luaModule(source)).toEqual({ Rapier: { Procs: ['', null] } });
+  });
+
   it('refuses what isn’t a literal, rather than guess', () => {
     expect(() => luaModule('return { A = f() }')).toThrow(/can't read/);
     expect(() => luaModule('local a = 1')).toThrow(/returns one table/);
