@@ -1,4 +1,5 @@
 import type { ChainRow } from '../chain';
+import { FactorName } from '../FactorName/FactorName';
 import * as styles from './FactorTable.css';
 
 /** A damage type's column: its name, and its colour. */
@@ -21,7 +22,6 @@ const Head = ({ columns }: Pick<FactorTableProps, 'columns'>) => (
   <thead>
     <tr>
       <th scope="col">Factor</th>
-      <th scope="col">From</th>
       {columns.map(({ id, label, color }) => (
         <th key={id} scope="col">
           {color !== undefined && (
@@ -35,10 +35,11 @@ const Head = ({ columns }: Pick<FactorTableProps, 'columns'>) => (
   </thead>
 );
 
-const Row = ({ name, from, isPlain, cells, all }: ChainRow) => (
+const Row = ({ name, from, cells, all }: ChainRow) => (
   <tr>
-    <th scope="row">{name}</th>
-    <td className={isPlain ? styles.plain : undefined}>{from}</td>
+    <th scope="row">
+      <FactorName name={name} from={from} />
+    </th>
     {cells.map(({ value, sofar }, index) => (
       <td key={index}>
         <span className={styles.value}>{value}</span>
@@ -49,6 +50,20 @@ const Row = ({ name, from, isPlain, cells, all }: ChainRow) => (
   </tr>
 );
 
+const Totals = ({ totals }: Pick<FactorTableProps, 'totals'>) => (
+  <tfoot>
+    {totals.map(({ label, cells, all }) => (
+      <tr key={label}>
+        <th scope="row">{label}</th>
+        {cells.map((cell, index) => (
+          <td key={index}>{cell}</td>
+        ))}
+        <td>{all}</td>
+      </tr>
+    ))}
+  </tfoot>
+);
+
 /**
  * A pellet's factors in order, a column for each damage type: what each multiplies it by, and under
  * it the damage so far, then all of it; its totals; and the factors at 1x, by name.
@@ -57,7 +72,9 @@ export const FactorTable = ({ title, columns, rows, totals, ones }: FactorTableP
   <div className={styles.chain}>
     <div className={styles.heading}>
       <h3 className={styles.title}>{title}</h3>
-      <p className={styles.hint}>Each factor, and under it the damage so far</p>
+      <p className={styles.hint}>
+        Each factor, and under it the damage so far; a factor’s name says what made it
+      </p>
     </div>
     {/* Many types scroll sideways, so the box is a stop by keyboard, its arrows scrolling it. */}
     <div className={styles.scroll} role="region" aria-label="Factors" tabIndex={0}>
@@ -71,18 +88,7 @@ export const FactorTable = ({ title, columns, rows, totals, ones }: FactorTableP
             <Row key={row.name} {...row} />
           ))}
         </tbody>
-        <tfoot>
-          {totals.map(({ label, cells, all }) => (
-            <tr key={label}>
-              <th scope="row">{label}</th>
-              <td />
-              {cells.map((cell, index) => (
-                <td key={index}>{cell}</td>
-              ))}
-              <td>{all}</td>
-            </tr>
-          ))}
-        </tfoot>
+        <Totals totals={totals} />
       </table>
     </div>
     {ones.length > 0 && (
