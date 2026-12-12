@@ -49,5 +49,6 @@ export const useConditionalList = (props: ConditionalListProps) => {
     })),
     allOn: allButton('on', props),
     allOff: allButton('off', props),
+    killRate: props.killRate,
   };
 };

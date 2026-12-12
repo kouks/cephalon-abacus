@@ -71,7 +71,7 @@ it('totals one pellet, and the group where it is more than one', () => {
     groups.find(({ hits }) => hits.length > 1),
     'No pellets alike',
   );
-  const table = must(factorTableOf(many, [], libraryNameOf), 'No table');
+  const table = must(factorTableOf(many, libraryNameOf), 'No table');
   const one = totalOf(must(many.hits[0], 'No pellet'));
   expect(table.totals.map(({ label, all }) => [label, all])).toEqual([
     ['One pellet', formatPartial(one)],

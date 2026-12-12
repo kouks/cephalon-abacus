@@ -52,7 +52,6 @@ globalStyle(`${table} th, ${table} td`, {
 });
 
 globalStyle(`${table} :is(th, td):first-child`, { paddingInlineStart: 0, textAlign: 'left' });
-globalStyle(`${table} :is(th, td):nth-child(2)`, { textAlign: 'left' });
 globalStyle(`${table} :is(th, td):last-child`, { paddingInlineEnd: 0 });
 globalStyle(`${table} tbody :is(th, td)`, { borderBottom: `1px solid ${theme.color.line.subtle}` });
 
@@ -65,8 +64,7 @@ globalStyle(`${table} thead th`, {
   whiteSpace: 'nowrap',
 });
 
-globalStyle(`${table} thead th:first-child`, { width: '17%' });
-globalStyle(`${table} thead th:nth-child(2)`, { width: '31%' });
+globalStyle(`${table} thead th:first-child`, { width: '20%' });
 globalStyle(`${table} thead th:last-child`, { width: '13%' });
 
 globalStyle(`${table} tfoot :is(th, td)`, {
@@ -78,14 +76,6 @@ globalStyle(`${table} tfoot tr:first-child :is(th, td)`, {
   borderTopColor: theme.color.line.strong,
 });
 
-export const swatch = style({
-  display: 'inline-block',
-  width: '8px',
-  height: '8px',
-  marginInlineEnd: '6px',
-  borderRadius: '2px',
-});
-
 export const value = style({ display: 'block' });
 
 export const sofar = style({
@@ -95,7 +85,7 @@ export const sofar = style({
   lineHeight: '16px',
 });
 
-/** The chain's own words and the damage so far, beside a module's name and the type's numbers. */
+/** All the types' damage so far, beside each type's numbers. */
 export const plain = style({ color: theme.color.text.muted });
 
 export const ones = style({
