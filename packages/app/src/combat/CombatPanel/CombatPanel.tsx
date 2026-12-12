@@ -27,7 +27,7 @@ const SwitchField = (props: SwitchProps) => (
       {props.label}
     </span>
     <div className={styles.switchBox}>
-      <Switch {...props} isLabelHidden states={{ on: 'On', off: 'Off' }} />
+      <Switch {...props} isLabelHidden states={props.states ?? { on: 'On', off: 'Off' }} />
     </div>
   </div>
 );

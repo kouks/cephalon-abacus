@@ -75,12 +75,16 @@ export const aimingFields = (context: FieldContext) => {
   };
 };
 
-/** Whether the fight swaps to an Incarnon weapon's form whenever it can: such a weapon's alone. */
+/**
+ * Whether the fight swaps to an Incarnon weapon's form whenever its gauge fills: such a weapon's
+ * alone. The form's own numbers are a firing mode, so the words say it is a swap (ABA-316).
+ */
 export const incarnonField = ({ scenario, weapon, onChange }: FieldContext) =>
   weapon.incarnon === undefined
     ? undefined
     : {
-        label: 'Incarnon form',
+        label: 'Swap to Incarnon form',
+        states: { on: 'When charged', off: 'Never' },
         isSelected: scenario.build.incarnonForm === true,
         onChange: (isUsed: boolean) => {
           onChange(withBuild(scenario, { incarnonForm: isUsed ? true : undefined }));
