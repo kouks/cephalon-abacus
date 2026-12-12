@@ -502,6 +502,16 @@
       "confidence": "W"
     },
     {
+      "id": "holsterReload",
+      "name": "Magazine reloaded a second while holstered",
+      "source": "https://wiki.warframe.com/w/Reload#Reloading_While_Holstered",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "ammoEfficiency",
       "name": "Ammo efficiency",
       "source": "https://wiki.warframe.com/w/Ammo_Efficiency",

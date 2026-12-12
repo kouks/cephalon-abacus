@@ -67,6 +67,12 @@ type Judged = {
 };
 
 /** One with notes is out, kept out by a person for a reason or not (ABA-291); one without maps. */
+/**
+ * Conclave mods that PvE takes too: the holster reload mods, since Update 17.9 (the wiki's Tactical
+ * Reload page: "usable in both PvE and Conclave").
+ */
+const IN_PVE: ReadonlySet<string> = new Set(['Tactical Reload', 'Lock and Load', 'Eject Magazine']);
+
 const fromNotes = (module: Module, { notes, reviewed }: Judged): Outcome => {
   if (!notes.some((note) => note.weapon === module.name)) return 'mapped';
   return reviewed.has(module.id) ? 'reviewed' : 'notes';
@@ -79,7 +85,7 @@ const fromNotes = (module: Module, { notes, reviewed }: Judged): Outcome => {
  */
 const outcomeOf = (module: Module, judged: Judged, sets: ReadonlySet<string>): Outcome => {
   const { entry, overridden } = judged;
-  if (entry['Conclave'] === true) return 'pvp';
+  if (entry['Conclave'] === true && !IN_PVE.has(module.name)) return 'pvp';
   if (module.set !== undefined && !sets.has(module.set)) return 'noSet';
   if (module.set === undefined && module.compat.slots.includes('warframe')) return 'warframe';
   return overridden.has(module.id) ? 'overridden' : fromNotes(module, judged);

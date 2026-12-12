@@ -13,6 +13,7 @@ type Handled = ReturnType<Handler<Fighting>>;
 const FULL = 1e-9;
 
 const NORMAL: NonNullable<Fighting['incarnon']> = { charge: 0, isForm: false };
+const FORM: NonNullable<Fighting['incarnon']> = { charge: 0, isForm: true };
 
 /**
  * Whether a hit fills the gauge: a pellet on a weak point, or any direct hit, as the weapon says.
@@ -129,7 +130,8 @@ export const afterShot = (context: Context, before: Fighting, shot: Shot): Handl
  */
 export const onSwap = (context: Context, state: Fighting, at: number): Handled => {
   const toForm = state.incarnon?.isForm !== true;
-  const swap = armedNow(context, { ...state, incarnon: NORMAL }, at).cycle.reload;
+  // The form's reload is the gun's, which holstering doesn't replace (BIBLE §9).
+  const swap = armedNow(context, { ...state, incarnon: FORM }, at).cycle.reload;
   const incarnon = { charge: 0, isForm: toForm };
   const { cycle } = armedNow(context, { ...state, incarnon }, at);
   const start = loaded(cycle, at + swap, context.fight.roller);

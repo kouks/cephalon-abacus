@@ -92,6 +92,12 @@ describe('rivenOf', () => {
     ]);
   });
 
+  it('reloads a share of the magazine a second while holstered, flat', () => {
+    const { module, leftOut } = made([{ stat: 'reloadWhileHolstered', shown: 90 }]);
+    expect(module.effects).toEqual([{ bucket: 'holsterReload', op: 'ADD', value: 0.9 }]);
+    expect(leftOut).toEqual([]);
+  });
+
   it('takes a spliced trait besides four stats', () => {
     const four = (['damage', 'multishot', 'critChance', 'critDamage'] as const).map((stat) => ({
       stat,

@@ -170,7 +170,7 @@
         },
         {
           "bucket": "ammoEfficiency",
-          "op": "STACKING_MULTIPLY",
+          "op": "ADD",
           "value": 0.06,
           "condition": {
             "trigger": "onWeakPointHit",

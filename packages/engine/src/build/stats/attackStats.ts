@@ -12,6 +12,7 @@ import type { CritMultiplier } from './critMultiplier';
 import { modCritMultiplier } from './critMultiplier';
 import { formAmmo, formEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
+import { holsterAmmo, modHolster } from './holster';
 import type { ModdedStat } from './moddedStat';
 import { basedOn, modStat, modTime, totalIn, whereAny } from './moddedStat';
 
@@ -33,6 +34,8 @@ export type AttackStats = {
   readonly magazine?: ModdedStat;
   readonly maxAmmo?: ModdedStat;
   readonly reloadTime?: ModdedStat;
+  /** The share of the magazine reloaded a second while holstered. */
+  readonly holsterReload: ModdedStat;
 };
 
 /** A projectile with a range flies for a fixed time, so only speed takes it further (BIBLE §11). */
@@ -118,10 +121,14 @@ export type Build = {
   /** The totals for its procs, which status duration is scoped to (buckets.json). */
   readonly procTotals: BucketTotals;
   readonly assumptions: Assumptions;
+  /** Reloading by holstering (the build's `holsterReload`). */
+  readonly holster?: boolean;
 };
 
 export const attackStats = (weapon: Weapon, attack: Attack, build: Build): AttackStats => {
   const { totals } = build;
+  const holster = modHolster(weapon, totals);
+  const ammo = formAmmo(weapon, attack, modAmmo(weapon, totals));
   return {
     critChance: modCritChance(attack, totals),
     critMultiplier: modCritMultiplier(attack, build),
@@ -132,6 +139,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     ammoEfficiency: formEfficiency(attack, modStat(totals, 0, ['ammoEfficiency'])),
     ...modTiming(attack, weapon, build),
     ...modGeometry(attack, totals),
-    ...formAmmo(weapon, attack, modAmmo(weapon, totals)),
+    ...(build.holster === true ? holsterAmmo(weapon, attack, { ammo, holster }) : ammo),
+    holsterReload: holster,
   };
 };

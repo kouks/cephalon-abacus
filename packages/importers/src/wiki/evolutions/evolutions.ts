@@ -50,6 +50,10 @@ const said = (words: string) =>
  */
 const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
   [said('#% Reload Speed'), by('reload')],
+  [
+    said('#% Magazine Reloaded(?:/s| per second) when Holstered'),
+    by('holsterReload', { op: 'ADD' }),
+  ],
   [said('#% Projectile Speed'), by('projectileSpeed')],
   [said('#% Fire Rate'), by('fireRate')],
   [said('#% Multishot'), by('multishot')],
