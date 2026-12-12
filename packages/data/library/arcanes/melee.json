@@ -119,6 +119,27 @@
       ]
     },
     {
+      "id": "melee-doughty",
+      "name": "Melee Doughty",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
+      "source": "https://wiki.warframe.com/w/Melee_Doughty",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "Gain 1.0x Critical Damage for every 10% Puncture Status chance on your Melee Weapon."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "crit.damageFlat",
+          "op": "ADD",
+          "value": { "value": 10, "times": ["statusChanceOf:puncture"], "max": 50 }
+        }
+      ]
+    },
+    {
       "id": "melee-duplicate",
       "name": "Melee Duplicate",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",

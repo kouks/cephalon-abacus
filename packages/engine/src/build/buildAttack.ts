@@ -10,25 +10,22 @@ import { patchAttack } from '@/hooks/patchAttack';
 import type { Composition } from './composition/composeDamage';
 import { momentOf } from './combo';
 import { switchesAt } from './conditionals';
-import { composeDamage } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
 import { dotRulesOf } from './dotRules';
 import { procsOf } from './inflicts';
 import type { Loadout } from './loadout';
+import { moddedAttack } from './moddedAttack';
 import type { Spawn } from './spawns';
 import { spawnsOf } from './spawns';
 import type { AtHit } from './statusTypes';
 import { atHitOf } from './statusTypes';
 import { selectionOf } from './selectEffects';
-import { stanceBonuses } from './stanceHit';
 import { sniperOf } from './sniperCombo';
 import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
-import { attackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
-import { contributionsTo, sumBuckets } from './totalBuckets';
 import type { Inflict, Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
@@ -81,26 +78,14 @@ const hooksAt = ({ perkHooks = [] }: Loadout['weapon'], { shot }: Where) => ({
   context: shot === undefined ? {} : { shot },
 });
 
-/** The stance the build swings, as the source of its hits' bonuses. */
-const stanceOf = ({ build, library }: Loadout) => {
-  const id = build.stance?.id ?? '';
-  return { id, name: library.stances.get(id)?.name ?? id };
-};
-
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}): BuiltAttack => {
   const { build, library, weapon, collected, combo, sniper, stance, assumptions } = loadout;
   const { attack, patched } = patchAttack(given, hooksAt(weapon, where));
-  const { bodyParts = [], moment = momentOf(collected, combo, build.player) } = where;
+  const { bodyParts = [], moment: start = momentOf(collected, combo, build.player) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
-  const contributions = [
-    ...contributionsTo(collected, library, { selection, moment }),
-    ...stanceBonuses(stance, stanceOf(loadout)),
-  ];
-  const totals = sumBuckets(contributions, library);
-  const forProcs = { selection: { ...selection, scope: 'proc' as const }, moment };
-  const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
-  const stats = attackStats(weapon, attack, { totals, procTotals, assumptions });
+  const modded = moddedAttack(loadout, attack, { selection, moment: start });
+  const { moment, totals, procTotals, stats, composition } = modded;
   const switches = switchesAt(collected, moment.stacks);
   const atHit = atHitOf(collected, library, { selection, moment });
   return {
@@ -110,13 +95,7 @@ export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}):
     dots: dotRulesOf(library, assumptions),
     stats,
     rates: attackRates(weapon, attack, stats),
-    composition: composeDamage(weapon, attack, {
-      build,
-      library,
-      contributions,
-      totals,
-      assumptions,
-    }),
+    composition,
     spawns: spawnsOf(loadout.collected.spawns, library, weapon),
     ...procsOf(loadout.collected),
     hooks: patched,

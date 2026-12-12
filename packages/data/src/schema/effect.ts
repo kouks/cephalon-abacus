@@ -31,18 +31,26 @@ const variableSchema = z.union([
     'overshields',
     'energy',
     'maxEnergy',
+    /** The attack's explosion radius as modded, or else its linked attacks' widest: Primary Compression. */
+    'aoeRadius',
+    /** The modded magazine: Primary Plated Round. */
+    'magazine',
   ]),
   z.templateLiteral(['stacksOf:', damageTypeSchema]),
+  /** The type's share of the modded damage, times the modded status chance: Melee Doughty. */
+  z.templateLiteral(['statusChanceOf:', damageTypeSchema]),
 ]);
 
 /**
- * A value that scales: `value` times each variable, those but `stack` first less `over` and never
- * below none, in whole steps of `per`, and the whole at most `max` (BIBLE §13). Melee Careen's x2.5
- * from 10 Cold stacks is 1.5 × the stacks over 9, at most 1.5.
+ * A value that scales: `value` times each variable, those but `stack` first to the `power`, less
+ * `over` and never below none, in whole steps of `per`, and the whole at most `max` (BIBLE §13).
+ * Melee Careen's x2.5 from 10 Cold stacks is 1.5 × the stacks over 9, at most 1.5.
  */
 const exprSchema = object({
   value: z.number(),
   times: z.array(variableSchema).min(1).readonly(),
+  /** Plated Round's 15% × √(5 × magazine) is 0.335 × magazine to the 0.5. */
+  power: positive.exactOptional(),
   over: nonNegative.exactOptional(),
   per: positive.exactOptional(),
   max: z.number().exactOptional(),
