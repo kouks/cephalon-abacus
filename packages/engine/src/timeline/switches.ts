@@ -18,6 +18,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'onDamaged',
   'onMeleeKill',
   'onPrimaryKill',
+  'onCompanionHit',
   'onWallLatch',
   'onFinisherKill',
   'onRoll',
