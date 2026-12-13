@@ -2,11 +2,11 @@ import { expect, it } from 'vitest';
 
 import { library, moduleOf } from '@/testing/library';
 
-import { groupOf, isBuffFor, rowsOf } from './buffGroups';
+import { COMPANION_MODS, groupOf, isBuffFor, rowsOf } from './buffGroups';
 
 const modules = [...library.modules.values()];
 
-it('groups a companion’s mod by its group, a debuff by what it does, and the rest as abilities', () => {
+it('groups a companion’s mod, a debuff by what it does, and the rest as abilities', () => {
   expect(groupOf(moduleOf('vicious-bond'))).toBe('companion');
   expect(groupOf(moduleOf('reinforced-bond'))).toBe('companion');
   expect(groupOf(moduleOf('beguiling-lantern'))).toBe('vulnerability');
@@ -14,6 +14,10 @@ it('groups a companion’s mod by its group, a debuff by what it does, and the r
   expect(groupOf(moduleOf('seeking-shuriken'))).toBe('strips');
   expect(groupOf(moduleOf('roar'))).toBe('abilities');
   expect(groupOf(moduleOf('sonar'))).toBe('abilities');
+});
+
+it('lists companion mods the library has, so a renamed one fails here', () => {
+  for (const id of COMPANION_MODS) expect(library.modules.has(id), id).toBe(true);
 });
 
 it('lists the buffs and debuffs that reach the weapon’s slot, not arcanes, mods or missions', () => {
