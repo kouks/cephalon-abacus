@@ -18,9 +18,22 @@ const distance = (a: string, b: string) => {
 /** OCR misreads a letter in five, at most: a word further off than that is another word. */
 const MISREAD = 0.2;
 
+/** Letters enough for the start of one name alone to be it: something bright cut the rest off. */
+const START = 5;
+
+const startOf = <Named extends { readonly name: string }>(
+  letters: string,
+  names: readonly Named[],
+) => {
+  const starts = names.filter((item) => lettersOf(item.name).startsWith(letters));
+  const [only] = starts;
+  if (letters.length < START || starts.length !== 1 || only === undefined) return undefined;
+  return { item: only, isExact: false };
+};
+
 /**
  * The name closest to what was read, by its letters, if it is near enough to be a misreading of it
- * (ABA-109, ABA-110); and whether it was read exactly.
+ * (ABA-109, ABA-110), or the one it is the start of; and whether it was read exactly.
  */
 export const closest = <Named extends { readonly name: string }>(
   read: string,
@@ -32,7 +45,7 @@ export const closest = <Named extends { readonly name: string }>(
     .map((item) => ({ item, off: distance(letters, lettersOf(item.name)) }))
     .sort((a, b) => a.off - b.off);
   const [best] = ranked;
-  if (best === undefined || best.off > Math.max(1, Math.floor(letters.length * MISREAD)))
-    return undefined;
-  return { item: best.item, isExact: best.off === 0 };
+  if (best !== undefined && best.off <= Math.max(1, Math.floor(letters.length * MISREAD)))
+    return { item: best.item, isExact: best.off === 0 };
+  return startOf(letters, names);
 };

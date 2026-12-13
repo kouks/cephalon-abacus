@@ -11,3 +11,10 @@ it('finds the name read, exactly or a letter in five off, and no further', () =>
   expect(closest('Serration', names)).toBeUndefined();
   expect(closest('—', names)).toBeUndefined();
 });
+
+it('takes the start of one name alone as it, five letters or more, where the rest was cut off', () => {
+  expect(closest('Point Str', names)).toEqual({ item: names[2], isExact: false });
+  expect(closest('Point', names)).toEqual({ item: names[2], isExact: false });
+  expect(closest('Prim', names)).toBeUndefined();
+  expect(closest('Ravag', [...names, { name: 'Ravager' }])?.item).toBe(names[1]);
+});
