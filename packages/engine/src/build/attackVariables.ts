@@ -4,11 +4,9 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { Composition } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { AttackStats } from './stats/attackStats';
-import { modStat } from './stats/moddedStat';
-import type { BucketTotals } from './totalBuckets';
 import type { Collected } from './types';
 
-const READS_ATTACK = /^(aoeRadius|magazine|statusChanceOf:)/;
+const READS_ATTACK = /^(baseAoeRadius|magazine|statusChanceOf:)/;
 
 /** Whether an effect scales with what the attack comes to, so the attack is built twice. */
 export const readsAttack = ({ effects }: Collected): boolean =>
@@ -31,17 +29,15 @@ const statusChances = ({ types }: Composition, statusChance: number) => {
 type First = {
   readonly weapon: Weapon;
   readonly attack: Attack;
-  readonly totals: BucketTotals;
   readonly stats: AttackStats;
   readonly composition: Composition;
 };
 
 /** The moment with what a first build of the attack came to (BIBLE §13). */
 export const withAttack = (moment: Moment, first: First): Moment => {
-  const { weapon, attack, totals, stats, composition } = first;
-  const radius = baseRadius(weapon, attack);
+  const { weapon, attack, stats, composition } = first;
   const attackVariables = {
-    aoeRadius: radius === 0 ? 0 : modStat(totals, radius, ['aoeRadius']).value,
+    baseAoeRadius: baseRadius(weapon, attack),
     magazine: stats.magazine?.value ?? 0,
     statusChanceOf: statusChances(composition, stats.statusChance.value),
   };

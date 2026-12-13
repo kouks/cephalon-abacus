@@ -1,10 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
+import { must } from '#data/assert.ts';
 import type { Stance, StanceHit } from '#data/schema/stance.ts';
 
 import { loadRealLibrary } from './loadRealLibrary.ts';
 
 const library = loadRealLibrary();
+
+/** The library's stances before the importer wrote every class's combos without one (ABA-332). */
+const SEED_STANCES = [
+  'stanceless-heavy-blade',
+  'stanceless-nikana',
+  'stanceless-polearm',
+  'stanceless-dagger',
+  'stanceless-glaive',
+  'cleaving-whirlwind',
+  'blind-justice',
+  'bleeding-willow',
+  'exalted-blade',
+];
 
 const describeHit = (hit: StanceHit) =>
   [
@@ -31,7 +45,8 @@ const describeStance = ({ name, class: weaponClass, combos }: Stance) => [
 
 describe('the seed stances', () => {
   it('have the hits of the wiki’s Module:Stances/data, and the game’s where it differs (ABA-119 to ABA-121, ABA-151)', () => {
-    expect([...library.stances.values()].map(describeStance)).toMatchInlineSnapshot(`
+    const seed = SEED_STANCES.map((id) => must(library.stances.get(id), `No stance ${id}`));
+    expect(seed.map(describeStance)).toMatchInlineSnapshot(`
       [
         [
           "Heavy Blade (no stance): heavy-blade",

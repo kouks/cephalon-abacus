@@ -7,14 +7,20 @@ import { library, weaponOf } from '@/testing/library';
 
 import { kindOf, statRowsOf, typeRowsOf, weaponOptionsOf } from './weaponText';
 
-const armedWith = (weaponId: string, moduleIds: readonly string[]) =>
+/** Rank 10, or a module's own most where it has fewer. */
+const rankOf = (moduleId: string) => ({
+  rank: Math.min(10, library.modules.get(moduleId)?.rank?.max ?? 10),
+});
+
+const armedWith = (weaponId: string, moduleIds: readonly string[], holsterReload = false) =>
   evaluateNow(
     {
       build: {
         weaponId,
-        modules: moduleIds.map((moduleId) => ({ moduleId, rank: 10 })),
+        modules: moduleIds.map((moduleId) => ({ moduleId, ...rankOf(moduleId) })),
         conditionals: { all: 'on', overrides: [] },
         elementOrder: [],
+        ...(holsterReload ? { holsterReload } : {}),
       },
       enemy: { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] },
       aim: { head: 0, body: 1, missBy: 0 },
@@ -39,6 +45,34 @@ it('lists each stat as base and modded, and which mods changed', () => {
   });
   expect(rows.find(({ label }) => label === 'Critical chance')?.isChanged).toBe(false);
   expect(rows.map(({ label }) => label)).toContain('Reload');
+});
+
+it('reads the reload it replaces, then the holster, while the build reloads by holstering', () => {
+  const label = ({ label }: { readonly label: string }) => label;
+  const reloading = armedWith('braton', ['tactical-reload']);
+  const holstered = armedWith('braton', ['tactical-reload'], true);
+  if (reloading === undefined || holstered === undefined) throw new Error('Braton has no attack');
+  expect(statRowsOf(reloading).map(label)).not.toContain('Reload, holstered');
+  const rows = statRowsOf(holstered);
+  expect(rows.map(label)).not.toContain('Reload');
+  // Braton's 2 s reload, then 5 s at Tactical Reload's 20% of the magazine a second.
+  expect(rows.find(({ label }) => label === 'Reload, holstered')).toMatchObject({
+    base: '2 s',
+    value: '5 s',
+  });
+});
+
+it('lists ammo efficiency where the build has some', () => {
+  const crux = armedWith('braton', ['primary-crux']);
+  if (crux === undefined) throw new Error('Braton has no attack');
+  expect(crux.stats.ammoEfficiency.value).toBeCloseTo(0.6, 12);
+  expect(statRowsOf(crux).find(({ label }) => label === 'Ammo efficiency')).toMatchObject({
+    base: '0%',
+    value: '60%',
+  });
+  const plain = armedWith('braton', []);
+  if (plain === undefined) throw new Error('Braton has no attack');
+  expect(statRowsOf(plain).map(({ label }) => label)).not.toContain('Ammo efficiency');
 });
 
 it('lists each damage type, physical first, and a combined element as itself', () => {

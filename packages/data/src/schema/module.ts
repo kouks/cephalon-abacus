@@ -103,8 +103,16 @@ export const moduleSchema = object({
     with: list(enemyFlagSchema).exactOptional(),
     without: list(enemyFlagSchema).exactOptional(),
   }).exactOptional(),
-}).superRefine(({ effects }, context) => {
+}).superRefine(({ effects, rank }, context) => {
   checkSharedStacks(effects, context);
+  effects.forEach(({ perRank }, index) => {
+    if (perRank !== undefined && perRank.length !== (rank?.max ?? -1) + 1)
+      context.addIssue({
+        code: 'custom',
+        path: ['effects', index, 'perRank'],
+        message: 'Expected one share for each of its module’s ranks, from 0 to max',
+      });
+  });
 });
 
 export type Module = z.infer<typeof moduleSchema>;

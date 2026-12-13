@@ -314,7 +314,13 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "holsterReload",
+                      "op": "ADD",
+                      "value": 0.5
+                    }
+                  ]
                 },
                 {
                   "id": "felarx-mounting-momentum",
@@ -791,7 +797,13 @@
                   "compat": {
                     "slots": ["secondary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "holsterReload",
+                      "op": "ADD",
+                      "value": 0.3
+                    }
+                  ]
                 },
                 {
                   "id": "laetum-feather-of-justice",
@@ -1032,6 +1044,66 @@
         "auto": {
           "gunCOMode": "multiplicative"
         }
+      }
+    },
+    {
+      "weapon": "tenet-envoy",
+      "reason": "The wiki's Reload page: holstered, it \"transforms into an attaché case that reloads 1 round per second\", which the data module doesn't give: 1 of its 8 rounds a second. Shortcut: as a share, a bigger magazine would fill as fast, where the game's rounds wouldn't.",
+      "fields": {
+        "ammo": {
+          "holsterReload": 0.125
+        }
+      }
+    },
+    {
+      "weapon": "tenet-diplos",
+      "reason": "The wiki's Reload page: holstered, it \"transforms into an attaché case that reloads 8 rounds per second\", which the data module doesn't give: 8 of its 92 rounds a second. Shortcut: as a share, a bigger magazine would fill as fast, where the game's rounds wouldn't.",
+      "fields": {
+        "ammo": {
+          "holsterReload": 0.0869565
+        }
+      }
+    },
+    {
+      "weapon": "braton",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "braton-prime",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "braton-vandal",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "mk1-braton",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "burston",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
+      }
+    },
+    {
+      "weapon": "burston-prime",
+      "reason": "The wiki's Primary Compression page: on its Incarnon form's explosion, Compression's damage adds to the other damage bonuses, as Serration does, where on most weapons it multiplies them (ABA-336). The form is all of this gun that explodes.",
+      "fields": {
+        "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
       }
     }
   ]

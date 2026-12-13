@@ -31,8 +31,11 @@ const variableSchema = z.union([
     'overshields',
     'energy',
     'maxEnergy',
-    /** The attack's explosion radius as modded, or else its linked attacks' widest: Primary Compression. */
-    'aoeRadius',
+    /**
+     * The attack's own explosion radius, before mods, or else its linked attacks' widest: Primary
+     * Compression, which radius mods don't change (T-116).
+     */
+    'baseAoeRadius',
     /** The modded magazine: Primary Plated Round. */
     'magazine',
   ]),
@@ -81,6 +84,11 @@ export const effectSchema = object({
   filter: filterSchema.exactOptional(),
   /** The least rank its module needs for it: Deadhead's headshot bonus is its max rank's alone. */
   fromRank: z.int().min(1).exactOptional(),
+  /**
+   * Its own share of the max-rank value at each rank, from rank 0 to max, in place of its module's:
+   * Primary Compression's x0.2 radius at every rank, beside damage that grows (ABA-336).
+   */
+  perRank: list(nonNegative).exactOptional(),
 });
 
 /** A separate hit that a hit creates, e.g. Xata's Whisper (BIBLE §13). */

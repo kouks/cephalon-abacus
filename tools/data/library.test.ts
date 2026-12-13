@@ -157,6 +157,7 @@ describe('buckets.json', () => {
         "magazine | STACKING_MULTIPLY | stats |  |  | ",
         "base.ammoMax | ADD | stats |  |  | ",
         "ammoMax | STACKING_MULTIPLY | stats |  |  | ",
+        "holsterReload | ADD | stats |  |  | ",
         "ammoEfficiency | ADD | stats |  |  | 0.75",
         "weakPoint.damage | ADD | hit | direct 1 |  | ",
         "headshot.damage | STACKING_MULTIPLY | hit | direct 1, proc 2 |  | ",

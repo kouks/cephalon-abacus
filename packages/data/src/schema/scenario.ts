@@ -75,6 +75,11 @@ const buildSchema = object({
    * adds its bonuses (BIBLE §11). Absent or `false`: from the hip.
    */
   aiming: z.union([z.boolean(), positive]).exactOptional(),
+  /**
+   * Reloading by holstering the weapon (BIBLE §9): where something reloads it while holstered, it
+   * is holstered until its magazine is full, in place of the reload. Absent or `false`: it reloads.
+   */
+  holsterReload: z.boolean().exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

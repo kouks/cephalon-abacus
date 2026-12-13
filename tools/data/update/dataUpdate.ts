@@ -1,7 +1,8 @@
 /**
- * `pnpm data:update --game-version <v>` (ABA-47): writes the library's weapons, mods, arcanes and
- * enemies from the wiki's saved data and the overrides, validates the library, and writes
- * `CHANGELOG/<v>.md` with what changed and the golden fixtures it touches. See docs/data-updates.md.
+ * `pnpm data:update --game-version <v>` (ABA-47): writes the library's weapons, mods, arcanes,
+ * enemies and combos without a stance from the wiki's saved data and the overrides, validates the
+ * library, and writes `CHANGELOG/<v>.md` with what changed and the golden fixtures it touches. See
+ * docs/data-updates.md.
  */
 import { execFileSync } from 'node:child_process';
 import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ import { changelogOf } from './changelog.ts';
 import { libraryDiff } from './libraryDiff.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
-const WRITERS = ['data:weapons', 'data:modules', 'data:enemies'];
+const WRITERS = ['data:weapons', 'data:modules', 'data:enemies', 'data:stances'];
 
 const { values } = parseArgs({ options: { 'game-version': { type: 'string' } } });
 const version = values['game-version'];
