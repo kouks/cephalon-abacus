@@ -45,3 +45,26 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await page.getByRole('button', { name: 'Export' }).click();
   expect((await download).suggestedFilename()).toBe('abacus-items.json');
 });
+
+/** Three stat lines as a riven's card writes them, light on dark. */
+const CARD = `<div style="width:360px;padding:24px;background:#241a3a;color:#efe8ff;
+  font:22px/1.6 sans-serif">+110% Critical Chance<br>+150% Multishot<br>-50% Toxin</div>`;
+
+test('a screenshot of a riven fills the form, read in the browser (ABA-110)', async ({
+  page,
+  browser,
+}) => {
+  const card = await browser.newPage();
+  await card.setContent(CARD);
+  const buffer = await card.locator('div').screenshot();
+  await card.close();
+  await page.goto('/build');
+  await page.getByRole('button', { name: 'Add riven' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add riven' });
+  const image = { name: 'riven.png', mimeType: 'image/png', buffer };
+  await dialog.locator('input[accept^="image/"]').setInputFiles(image);
+  await expect(dialog.getByRole('status')).toContainText('Read 3 stats', { timeout: 60_000 });
+  await expect(dialog.getByRole('textbox', { name: 'Multishot', exact: true })).toHaveValue('150%');
+  await expect(dialog.getByText('-50% Toxin')).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+});

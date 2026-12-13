@@ -9,4 +9,5 @@ minimumReleaseAgeStrict: true
 allowBuilds:
   esbuild: false
   lefthook: false
+  tesseract.js: false
   workerd: false

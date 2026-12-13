@@ -28,10 +28,10 @@ export const Felarx: Story = {
       polarity: 'madurai',
       stats: [
         { stat: 'multishot', value: 1.367 },
-        { stat: 'weakPointDamage', value: 2.76 },
         { stat: 'toxin', value: 1.101 },
         { stat: 'critChance', value: -0.887 },
         {},
+        { stat: 'weakPointDamage', value: 2.76 },
       ],
     },
   },

@@ -20,6 +20,7 @@ const meta = {
     onDelete: fn(() => Promise.resolve([])),
     onImport: fn(() => Promise.resolve([])),
     exported: fn(() => '{}'),
+    readText: fn(() => Promise.resolve('+136.7% Multishot\n+110.1% Toxin\n-88.7% Critical Chance')),
   },
 } satisfies Meta<typeof RivenDialog>;
 
