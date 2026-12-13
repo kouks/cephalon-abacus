@@ -22,7 +22,7 @@ export const STAT_NAMES: Readonly<Record<Stat, string>> = {
 const statOf = ({ value }: Effect): Stat | undefined =>
   typeof value === 'number' ? undefined : STATS.find((stat) => value.times.includes(stat));
 
-const isAt90 = ({ condition }: Effect) => condition?.trigger === 'whileEnergyAt90';
+export const isAt90 = ({ condition }: Effect) => condition?.trigger === 'whileEnergyAt90';
 
 /** The stats a module reads: those its values scale with, and energy where 90% of it is a switch. */
 export const statsOf = ({ effects }: Module): readonly Stat[] => {

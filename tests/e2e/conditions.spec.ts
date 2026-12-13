@@ -46,8 +46,12 @@ test("the fields for your Warframe's stats pass axe, where an arcane reads them"
     .click();
   const band = page.getByRole('region', { name: 'Fight conditions' });
   await band.getByRole('button', { name: /^Conditionals/ }).click();
+  // It starts at what maxes its multishot (ABA-338).
+  await expect(page.getByText('900 of 1,000 energy set: meets 90%')).toBeVisible();
   const fields = page.getByRole('group', { name: 'Primary Overcharge Your Warframe' });
   await fields.getByRole('textbox', { name: 'Max energy' }).fill('150');
+  // Committed first: a lower max takes the energy down with it, which would reset the field as it's typed.
+  await fields.getByRole('textbox', { name: 'Max energy' }).press('Enter');
   await fields.getByRole('textbox', { name: 'Energy', exact: true }).fill('100');
   await fields.getByRole('textbox', { name: 'Energy', exact: true }).press('Enter');
   await expect(page.getByText('100 of 150 energy set: under 90%')).toBeVisible();
