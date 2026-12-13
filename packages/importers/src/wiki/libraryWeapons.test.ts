@@ -165,4 +165,9 @@ describe('the library’s weapon files (ABA-158)', () => {
       expect(files[name]).toEqual(JSON.parse(read(`packages/data/library/weapons/${name}.json`)));
     }
   });
+
+  it('give every weapon its family, so a riven fits its weapon and its variants alone (ABA-364)', () => {
+    const without = libraryOf(['primary', 'secondary', 'melee']).filter(({ family }) => !family);
+    expect(without.map(({ name }) => name)).toEqual([]);
+  });
 });

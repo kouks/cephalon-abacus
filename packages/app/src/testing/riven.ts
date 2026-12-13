@@ -7,6 +7,7 @@ const made = rivenOf({
   gameVersion: '44.1.4.1',
   slot: 'primary',
   classes: ['shotgun'],
+  family: 'felarx',
   stats: [
     { stat: 'multishot', shown: 136.7 },
     { stat: 'weakPointDamage', shown: 276 },
