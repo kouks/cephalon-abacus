@@ -25,8 +25,8 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await page.goto('/build');
   await page.getByRole('button', { name: 'Add riven' }).click();
   const dialog = page.getByRole('dialog', { name: 'Add riven' });
-  await pickStat(dialog, { place: 'Stat 1', name: 'Critical Chance', value: '150' });
-  await pickStat(dialog, { place: 'Stat 2', name: 'Multishot', value: '150' });
+  await pickStat(dialog, { place: 'Positive 1', name: 'Critical Chance', value: '150' });
+  await pickStat(dialog, { place: 'Positive 2', name: 'Multishot', value: '150' });
   await expect(dialog.getByText('Out of range. It rolls 96.2% to 117.6%')).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await dialog.getByRole('textbox', { name: 'Critical Chance', exact: true }).fill('110');

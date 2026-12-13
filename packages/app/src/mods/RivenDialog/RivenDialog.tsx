@@ -20,8 +20,8 @@ export type RivenDialogProps = {
   readonly rivens: readonly Module[];
   readonly isOpen: boolean;
   readonly onOpenChange: (isOpen: boolean) => void;
-  /** Keeps a riven and equips it; resolves to what went wrong, if anything. */
-  readonly onSave: (riven: Module, rank: number) => Promise<readonly string[]>;
+  /** Keeps a riven and equips it at max rank; resolves to what went wrong, if anything. */
+  readonly onSave: (riven: Module) => Promise<readonly string[]>;
   /** Equips one of the user's rivens at its max rank, or says why not. */
   readonly onEquip: (modId: string) => readonly string[];
   readonly onDelete: (modId: string) => Promise<readonly string[]>;
@@ -63,9 +63,27 @@ const YourRivens = ({ rivens, handleEquip, handleDelete, handleExport, handleImp
   </section>
 );
 
+const Actions = ({ handleCancel, handleSave, save }: ReturnType<typeof useRivenDialog>) => (
+  <>
+    <Button onPress={handleCancel}>Cancel</Button>
+    <Button variant="primary" onPress={handleSave} {...save}>
+      Save and equip
+    </Button>
+  </>
+);
+
+const Errors = ({ errors }: { readonly errors: readonly string[] }) =>
+  errors.length > 0 && (
+    <ul role="alert" className={styles.errors}>
+      {errors.map((error) => (
+        <li key={error}>{error}</li>
+      ))}
+    </ul>
+  );
+
 /**
  * A riven for the build's weapon, made from what its card shows, kept in this browser and equipped
- * (ABA-352); and the user's rivens for it, to equip or delete, export or import.
+ * (ABA-352); and beside it the user's rivens for it, to equip or delete, export or import.
  */
 export const RivenDialog = (props: RivenDialogProps) => {
   const dialog = useRivenDialog(props);
@@ -73,19 +91,23 @@ export const RivenDialog = (props: RivenDialogProps) => {
     <Dialog
       title="Add riven"
       detail="Kept in this browser"
-      size="xl"
+      size="lg"
       isOpen={props.isOpen}
       onOpenChange={dialog.handleOpenChange}
+      actions={<Actions {...dialog} />}
     >
-      <RivenForm weapon={props.weapon} traits={props.traits} onSave={dialog.handleSave} />
-      {dialog.errors.length > 0 && (
-        <ul role="alert" className={styles.errors}>
-          {dialog.errors.map((error) => (
-            <li key={error}>{error}</li>
-          ))}
-        </ul>
-      )}
-      <YourRivens {...dialog} rivens={props.rivens} />
+      <div className={styles.layout}>
+        <div className={styles.main}>
+          <RivenForm
+            weapon={props.weapon}
+            traits={props.traits}
+            value={dialog.draft}
+            onChange={dialog.handleDraft}
+          />
+          <Errors errors={dialog.errors} />
+        </div>
+        <YourRivens {...dialog} rivens={props.rivens} />
+      </div>
       <AlertDialog
         title={`Delete ${dialog.deleting?.name ?? 'the riven'}?`}
         confirmLabel="Delete riven"

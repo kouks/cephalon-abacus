@@ -1,32 +1,75 @@
-import { useState } from 'react';
+import { rivenKindOf } from '@abacus/data/riven/rivenReading';
 
-import { draftReadingOf, type RivenDraft, rivenOfDraft, type StatDraft } from '../rivenDraft';
+import {
+  cardOf,
+  draftReadingOf,
+  NEGATIVE_IDS,
+  POSITIVE_IDS,
+  type RivenDraft,
+  rivenOfDraft,
+  type Side,
+  signedOf,
+  type StatDraft,
+} from '../rivenDraft';
+import { outcomeOf, polarityFieldOf, statFieldOf } from '../rivenFields';
 import type { RivenFormProps } from './RivenForm';
-import { draftFieldsOf, outcomeOf, statFieldOf } from '../rivenFields';
 
 export type { StatField } from '../rivenFields';
 
-const EMPTY: RivenDraft = { name: '', rank: 8, stats: [{}, {}, {}, {}, {}] };
+/** A stat as its side shows it, once it has a value. */
+const signed = (side: Side) => (next: StatDraft) =>
+  next.stat === undefined || next.value === undefined
+    ? next
+    : { ...next, value: signedOf(next.stat, next.value, side) };
 
-/** The draft, every field's props, what its stats roll, and the riven they make, or why not yet. */
-export const useRivenForm = ({ weapon, traits, defaultValue, onSave }: RivenFormProps) => {
-  const [draft, setDraft] = useState(defaultValue ?? EMPTY);
-  const reading = draftReadingOf(draft, weapon, traits);
-  const made = rivenOfDraft(draft, weapon, reading);
-  const change = (next: Partial<RivenDraft>) => {
-    setDraft({ ...draft, ...next });
+/** The button that adds a third positive, or takes it away. */
+const thirdOf = (draft: RivenDraft, onChange: RivenFormProps['onChange']) => {
+  const hasThird = draft.positives.length > 2;
+  return {
+    label: hasThird ? 'Remove the third' : 'Add a third',
+    icon: hasThird ? ('minus' as const) : ('plus' as const),
+    onPress: () => {
+      onChange({
+        ...draft,
+        positives: hasThird ? draft.positives.slice(0, 2) : [...draft.positives, {}],
+      });
+    },
   };
-  const changeStat = (index: number) => (stat: StatDraft) => {
-    change({ stats: draft.stats.map((old, at) => (at === index ? stat : old)) });
+};
+
+/** Every field's props, what its stats roll, its card as far as it goes, and what it leaves out. */
+export const useRivenForm = ({ weapon, traits, value: draft, onChange }: RivenFormProps) => {
+  const reading = draftReadingOf(draft, weapon, traits);
+  const kind = rivenKindOf(weapon);
+  const positive = signed({ isNegative: false, kind, traits });
+  const changePositive = (index: number) => (next: StatDraft) => {
+    const positives = draft.positives.map((old, at) => (at === index ? positive(next) : old));
+    onChange({ ...draft, positives });
   };
   return {
-    ...draftFieldsOf(draft, change, made.ok ? made.module.name : undefined),
-    stats: draft.stats.map((stat, index) =>
-      statFieldOf(stat, { index, reading: reading.stats.get(index) }, changeStat(index)),
+    card: cardOf(draft, weapon, reading),
+    ...outcomeOf(rivenOfDraft(draft, weapon, reading)),
+    positives: draft.positives.map((stat, index) =>
+      statFieldOf(
+        stat,
+        {
+          label: `Positive ${String(index + 1)}`,
+          ids: POSITIVE_IDS,
+          reading: reading.stats.get(index),
+        },
+        changePositive(index),
+      ),
     ),
-    ...outcomeOf(made, draft.rank),
-    handleSave: () => {
-      if (made.ok) onSave(made.module, draft.rank);
-    },
+    negative: statFieldOf(
+      draft.negative,
+      { label: 'Negative', ids: NEGATIVE_IDS, reading: reading.stats.get(draft.positives.length) },
+      (next) => {
+        onChange({ ...draft, negative: signed({ isNegative: true, kind, traits })(next) });
+      },
+    ),
+    polarity: polarityFieldOf(draft.polarity, (polarity) => {
+      onChange({ ...draft, polarity });
+    }),
+    third: thirdOf(draft, onChange),
   };
 };

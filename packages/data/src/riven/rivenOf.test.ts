@@ -174,6 +174,10 @@ describe('rivenOf', () => {
     expect(module).toMatchObject({ drain: 10, polarity: 'madurai' });
   });
 
+  it('drains 10 at rank 0 when its card isn’t given', () => {
+    expect(made([{ stat: 'damage', shown: 50 }], { rank: 3 }).module.drain).toBe(10);
+  });
+
   it('takes a rank from 0 to 8 alone', () => {
     expect(problemsOf([], { rank: 9 })).toEqual(["A riven's rank is a whole number from 0 to 8"]);
     expect(problemsOf([], { rank: 0 })).toEqual([]);

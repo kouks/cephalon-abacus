@@ -164,8 +164,8 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
   await userEvent.click(screen.getByRole('button', { name: 'Add riven' }));
   const dialog = screen.getByRole('dialog', { name: 'Add riven' });
   for (const [place, name, value] of [
-    ['Stat 1', 'Critical Chance', '110'],
-    ['Stat 2', 'Multishot', '150'],
+    ['Positive 1', 'Critical Chance', '110'],
+    ['Positive 2', 'Multishot', '150'],
   ] as const) {
     await userEvent.click(within(dialog).getByRole('button', { name: new RegExp(place) }));
     await userEvent.click(screen.getByRole('option', { name }));

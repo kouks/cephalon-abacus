@@ -45,10 +45,10 @@ export const rivenDialogOf = (
     weapon,
     traits: library.rivens,
     rivens: [...library.modules.values()].filter(isUsersRiven(weapon)),
-    onSave: async (riven, rank) => {
+    onSave: async (riven) => {
       const errors = await keep(withModule(kept, riven));
       if (errors.length > 0) return errors;
-      return putOn(riven, rank) ? [] : [`${riven.name} is kept. ${NO_SLOT}`];
+      return putOn(riven, MAX_RANK) ? [] : [`${riven.name} is kept. ${NO_SLOT}`];
     },
     onEquip: (modId) => {
       const riven = library.modules.get(modId);

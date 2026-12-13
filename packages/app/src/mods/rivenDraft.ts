@@ -1,33 +1,36 @@
-import { type RivenResult, rivenOf } from '@abacus/data/riven/rivenOf';
+import { MAX_RANK, type RivenInput, type RivenResult, rivenOf } from '@abacus/data/riven/rivenOf';
 import { AMOUNT_UNITS, RIVEN_LABELS } from '@abacus/data/riven/rivenLines';
 import { rivenKindOf, type RivenReading, rivenReadingOf } from '@abacus/data/riven/rivenReading';
+import { isCurse } from '@abacus/data/riven/rivenRolls';
 import { RIVEN_STATS, type RivenStatId } from '@abacus/data/riven/rivenStats';
 import type { Polarity } from '@abacus/data/schema/module';
-import type { RivenTrait } from '@abacus/data/schema/rivenTrait';
+import type { RivenKind, RivenTrait } from '@abacus/data/schema/rivenTrait';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Unit } from '@/format/units';
-import type { Option } from '@/ui/options';
 
 export type StatDraft = { readonly stat?: RivenStatId; readonly value?: number };
 
-/** A riven as it is typed in: four stats, then the spliced trait. */
+/**
+ * A riven as it is typed in, at max rank: two or three positives, a spliced trait among them, and
+ * a negative or none (ABA-352). Each value is as its card shows it, sign and all.
+ */
 export type RivenDraft = {
-  readonly name: string;
-  readonly rank: number;
-  readonly drain?: number | undefined;
+  readonly positives: readonly StatDraft[];
+  readonly negative: StatDraft;
   readonly polarity?: Polarity | undefined;
-  readonly stats: readonly StatDraft[];
 };
 
-const IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];
-const optionOf = (id: RivenStatId): Option => ({ id, label: RIVEN_LABELS[id] });
+export const EMPTY_DRAFT: RivenDraft = { positives: [{}, {}], negative: {} };
 
-/** The four stats' choices, and the spliced trait's. */
-export const STAT_IDS = IDS.filter((id) => !('spliced' in RIVEN_STATS[id]));
-export const SPLICED_IDS = IDS.filter((id) => 'spliced' in RIVEN_STATS[id]);
-export const STAT_OPTIONS = STAT_IDS.map(optionOf);
-export const SPLICED_OPTIONS = SPLICED_IDS.map(optionOf);
+/** Its stats in place order: the positives, then the negative. */
+export const statsOf = ({ positives, negative }: RivenDraft) => [...positives, negative];
+
+const IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];
+
+/** A positive is any stat; a negative is never a spliced trait. */
+export const POSITIVE_IDS = IDS;
+export const NEGATIVE_IDS = IDS.filter((id) => RIVEN_STATS[id].spliced !== true);
 
 const AMOUNTS: Readonly<Record<string, Unit>> = { m: 'metre', s: 'second' };
 
@@ -49,6 +52,24 @@ export const fieldValueOf = (stat: RivenStatId, shown: number) =>
 /** The riven stats of the library, by id: what each rolls (ABA-342). */
 export type Traits = ReadonlyMap<RivenStatId, RivenTrait>;
 
+export type Side = {
+  readonly isNegative: boolean;
+  readonly kind: RivenKind | undefined;
+  readonly traits: Traits;
+};
+
+/**
+ * A value signed as its side shows it, whichever way it was typed: a negative's Toxin is -50%, its
+ * Weapon Recoil +50%, its Damage to Grineer x0.88. Where the weapon takes no riven, minus is bad.
+ */
+export const signedOf = (stat: RivenStatId, value: number, { isNegative, kind, traits }: Side) => {
+  const trait = traits.get(stat);
+  const shown = shownOf(stat, value);
+  const curse = kind === undefined || trait === undefined ? undefined : isCurse(trait, kind, shown);
+  if ((curse ?? value < 0) === isNegative) return value;
+  return unitOf(stat) === 'multiplier' ? 2 - value : -value;
+};
+
 /** What the draft's stats say of it: each stat's reading by its place, and the name they give. */
 export type DraftReading = {
   readonly stats: ReadonlyMap<number, RivenReading['stats'][number]>;
@@ -58,13 +79,13 @@ export type DraftReading = {
 /** Each typed stat read for the weapon's kind of riven: none where the weapon takes none. */
 export const draftReadingOf = (draft: RivenDraft, weapon: Weapon, traits: Traits): DraftReading => {
   const kind = rivenKindOf(weapon);
-  const typed = draft.stats.flatMap(({ stat, value }, at) => {
+  if (kind === undefined) return { stats: new Map(), name: undefined };
+  const typed = statsOf(draft).flatMap(({ stat, value }, at) => {
     const trait = stat === undefined ? undefined : traits.get(stat);
     if (trait === undefined || value === undefined) return [];
     return [{ at, trait, shown: shownOf(trait.id, value) }];
   });
-  if (kind === undefined) return { stats: new Map(), name: undefined };
-  const { stats, name } = rivenReadingOf(typed, { kind, rank: draft.rank });
+  const { stats, name } = rivenReadingOf(typed, { kind, rank: MAX_RANK });
   const byPlace = stats.flatMap((reading, index) => {
     const at = typed[index]?.at;
     return at === undefined ? [] : [[at, reading] as const];
@@ -72,13 +93,10 @@ export const draftReadingOf = (draft: RivenDraft, weapon: Weapon, traits: Traits
   return { stats: new Map(byPlace), name };
 };
 
-// shortcut: drops " Prime" alone; a Wraith or Vandal keeps its word, which the user can type over.
-/** The riven's name: the one typed, else its weapon's and its rolls', as the game names it. */
-const nameOf = (draft: RivenDraft, weapon: Weapon, rolled: string | undefined) => {
-  const typed = draft.name.trim();
-  if (typed !== '' || rolled === undefined) return typed;
-  return `${weapon.name.replace(/ Prime$/, '')} ${rolled}`;
-};
+// shortcut: drops " Prime" alone; a Wraith or Vandal keeps its word in the riven's name.
+/** The riven's name, as the game gives it: its weapon's, then its rolls'. */
+const nameOf = (weapon: Weapon, rolled: string) =>
+  `${weapon.name.replace(/ Prime$/, '')} ${rolled}`;
 
 /** A name as an id's slug: "My Lancer" is my-lancer. */
 export const slugOf = (name: string) =>
@@ -87,12 +105,22 @@ export const slugOf = (name: string) =>
     .replaceAll(/[^a-z0-9]+/g, '-')
     .replaceAll(/^-|-$/g, '');
 
-const draftProblems = ({ stats }: RivenDraft, name: string) => [
-  ...(slugOf(name) === '' ? ['Name the riven, or give it two stats'] : []),
-  ...stats.flatMap(({ stat, value }) =>
-    stat !== undefined && value === undefined ? [`${RIVEN_LABELS[stat]} needs its value`] : [],
+const inputOf = (draft: RivenDraft, weapon: Weapon, name: string): RivenInput => ({
+  id: `user:${slugOf(name)}`,
+  name,
+  gameVersion: weapon.gameVersion,
+  slot: weapon.slot,
+  classes: weapon.class,
+  ...(draft.polarity === undefined ? {} : { polarity: draft.polarity }),
+  stats: statsOf(draft).flatMap(({ stat, value }) =>
+    stat === undefined || value === undefined ? [] : [{ stat, shown: shownOf(stat, value) }],
   ),
-];
+});
+
+const valueProblems = (draft: RivenDraft) =>
+  statsOf(draft).flatMap(({ stat, value }) =>
+    stat !== undefined && value === undefined ? [`${RIVEN_LABELS[stat]} needs its value`] : [],
+  );
 
 /** The riven a draft makes for a weapon's slot and classes, or why it can't yet. */
 export const rivenOfDraft = (
@@ -100,21 +128,18 @@ export const rivenOfDraft = (
   weapon: Weapon,
   reading: DraftReading,
 ): RivenResult => {
-  const name = nameOf(draft, weapon, reading.name);
-  const problems = draftProblems(draft, name);
-  if (problems.length > 0) return { ok: false, problems };
-  const { rank, drain, polarity, stats } = draft;
-  return rivenOf({
-    id: `user:${slugOf(name)}`,
-    name,
-    gameVersion: weapon.gameVersion,
-    slot: weapon.slot,
-    classes: weapon.class,
-    rank,
-    ...(drain === undefined ? {} : { drain }),
-    ...(polarity === undefined ? {} : { polarity }),
-    stats: stats.flatMap(({ stat, value }) =>
-      stat === undefined || value === undefined ? [] : [{ stat, shown: shownOf(stat, value) }],
-    ),
-  });
+  const problems = [
+    ...(reading.name === undefined ? ['Give it two positives'] : []),
+    ...valueProblems(draft),
+  ];
+  if (problems.length > 0 || reading.name === undefined) return { ok: false, problems };
+  return rivenOf(inputOf(draft, weapon, nameOf(weapon, reading.name)));
+};
+
+/** Its card as far as it is typed: a bare riven till its stats make one. */
+export const cardOf = (draft: RivenDraft, weapon: Weapon, reading: DraftReading) => {
+  const name = nameOf(weapon, reading.name ?? 'Riven');
+  const made = rivenOf(inputOf(draft, weapon, name));
+  const card = made.ok ? made : rivenOf(inputOf(EMPTY_DRAFT, weapon, name));
+  return card.ok ? card.module : undefined;
 };
