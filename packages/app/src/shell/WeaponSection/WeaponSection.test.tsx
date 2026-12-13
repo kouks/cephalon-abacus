@@ -181,3 +181,9 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
   );
   expect(screen.queryByRole('dialog', { name: 'Add riven' })).toBeNull();
 });
+
+it('opens Import a build from its button in the head (ABA-109)', async () => {
+  section();
+  await userEvent.click(screen.getByRole('button', { name: 'Import' }));
+  expect(screen.getByRole('dialog', { name: 'Import a build' })).toBeTruthy();
+});

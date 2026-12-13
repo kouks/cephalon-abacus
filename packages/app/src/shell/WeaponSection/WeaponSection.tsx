@@ -16,6 +16,7 @@ import { Loading } from '@/ui/Loading/Loading';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 
 import type { Build } from '../builds';
+import { ImportDialog } from '../ImportDialog/ImportDialog';
 import type { Gains } from '../modSlots';
 import * as styles from './WeaponSection.css';
 import { useWeaponSection } from './WeaponSection.hooks';
@@ -55,7 +56,7 @@ const WeaponColumn = (section: Section) => (
   </div>
 );
 
-/** The picker under the slots, and the arcane's dialog, which pressing its slot opens. */
+/** The picker under the slots, the arcane's dialog, which pressing its slot opens, and the head's. */
 const Pickers = (section: Section) => (
   <>
     <div className={styles.picker}>
@@ -85,6 +86,11 @@ const Pickers = (section: Section) => (
       isOpen={section.isRivenOpen}
       onOpenChange={section.handleRivenOpen}
     />
+    <ImportDialog
+      {...section.importing}
+      isOpen={section.isImportOpen}
+      onOpenChange={section.handleImportOpen}
+    />
   </>
 );
 
@@ -106,6 +112,9 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         <ModCapacity {...section.grid} forma={section.forma}>
           <Button size="sm" icon="plus" onPress={section.handleAddRiven}>
             Add riven
+          </Button>
+          <Button size="sm" icon="upload" onPress={section.handleImport}>
+            Import
           </Button>
         </ModCapacity>
       </div>

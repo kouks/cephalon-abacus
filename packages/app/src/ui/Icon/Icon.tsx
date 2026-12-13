@@ -12,6 +12,7 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   reset: 'M5 12a7 7 0 1 0 2.05-4.95M5 4.5v3.5h3.5',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  upload: 'M12 16V4M7 9l5-5 5 5M5 20h14',
   warning: 'M12 4l9 16H3zM12 10v4M12 17v.01',
 } as const;
 
