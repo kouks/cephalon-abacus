@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 import { expect, it, vi } from 'vitest';
@@ -24,6 +24,7 @@ const renderSection = (build: Build = felarx) => {
     <ConditionsSection
       library={library}
       build={build}
+      buildName="A · Felarx"
       scenario={scenario}
       attacks={evaluateNow(scenario, library).byAttack}
       onChange={handleChange}
@@ -37,8 +38,43 @@ const last = <T,>(handle: Mock<(value: T) => void>) => must(handle.mock.lastCall
 
 const field = (name: string) => screen.getByRole<HTMLInputElement>('textbox', { name });
 
+/** Opens the dialog by the band's button that starts with the tab's name. */
+const openAt = async (tab: string) => {
+  await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${tab}`) }));
+  return screen.getByRole('dialog', { name: 'Fight conditions' });
+};
+
+it('sums up each tab in the band', () => {
+  renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
+  const band = screen.getByRole('region', { name: 'Fight conditions' });
+  expect(within(band).getByRole('button', { name: /^Combat and effort/ }).textContent).toContain(
+    'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
+  );
+  expect(within(band).getByRole('button', { name: /^Conditionals/ }).textContent).toMatch(
+    /\d+ of \d+ on/,
+  );
+  expect(within(band).getByRole('button', { name: /^Buffs and debuffs/ }).textContent).toContain(
+    'Roar',
+  );
+});
+
+it('opens the dialog at the tab pressed, and gives focus back on Escape', async () => {
+  renderSection();
+  const dialog = await openAt('Conditionals');
+  expect(within(dialog).getByText('A · Felarx')).toBeTruthy();
+  const tab = within(dialog).getByRole('tab', { name: 'Conditionals' });
+  expect(tab.getAttribute('aria-selected')).toBe('true');
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  // React Aria gives focus back a frame after the dialog goes.
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Conditionals/ }));
+  });
+});
+
 it('writes a combat setting into the scenario', async () => {
   const { handleScenario } = renderSection();
+  await openAt('Combat and effort');
   await userEvent.clear(field('Fight length (seconds)'));
   await userEvent.type(field('Fight length (seconds)'), '60{Enter}');
   expect(last(handleScenario).duration).toBe(60);
@@ -46,25 +82,35 @@ it('writes a combat setting into the scenario', async () => {
 
 it("writes the conditionals the build's mods have into the build", async () => {
   const { handleChange } = renderSection();
-  expect(screen.getByRole('region', { name: 'Conditionals' }).textContent).toContain(
-    'Galvanized Savvy',
-  );
-  await userEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
+  const dialog = await openAt('Conditionals');
+  expect(dialog.textContent).toContain('Galvanized Savvy');
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Turn all off' }));
   expect(last(handleChange).build.conditionals.all).toBe('off');
 });
 
-it('adds a buff to the fight after the mods, from the picker', async () => {
-  const { handleChange } = renderSection();
-  await userEvent.click(screen.getByRole('button', { name: 'Add buff or debuff' }));
-  await userEvent.click(screen.getByRole('option', { name: 'Roar' }));
+it('ticks a buff into the fight after the mods, and unticks it', async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'sonar' }]));
+  await openAt('Buffs and debuffs');
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Roar' }));
   const { buffs, build } = last(handleChange);
-  expect(buffs).toEqual([{ moduleId: 'roar' }]);
-  expect(build.modules.map(({ moduleId }) => moduleId)).toEqual(['galvanized-savvy', 'roar']);
+  expect(buffs).toEqual([{ moduleId: 'sonar' }, { moduleId: 'roar' }]);
+  expect(build.modules.map(({ moduleId }) => moduleId)).toEqual([
+    'galvanized-savvy',
+    'sonar',
+    'roar',
+  ]);
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Sonar' }));
+  expect(last(handleChange).buffs).toEqual([]);
 });
 
 it("sets a buff's strength and removes it", async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
-  await userEvent.type(field("Caster's strength"), '{Control>}a{/Control}300{Enter}');
+  const dialog = await openAt('Buffs and debuffs');
+  const inFight = within(dialog).getByRole('region', { name: 'In the fight' });
+  await userEvent.type(
+    within(inFight).getByRole('textbox', { name: "Caster's strength" }),
+    '{Control>}a{/Control}300{Enter}',
+  );
   expect(last(handleChange).build.modules.at(-1)).toEqual({ moduleId: 'roar', abilityStrength: 3 });
   await userEvent.click(screen.getByRole('button', { name: 'Remove Roar' }));
   expect(last(handleChange).build.modules).toEqual([{ moduleId: 'galvanized-savvy' }]);
@@ -72,32 +118,22 @@ it("sets a buff's strength and removes it", async () => {
 
 it("writes the Incarnon form from Combat into the scenario, whose build is the build's", async () => {
   const { handleScenario } = renderSection();
+  await openAt('Combat and effort');
   await userEvent.click(screen.getByRole('switch', { name: 'Swap to Incarnon form' }));
   expect(last(handleScenario).build.incarnonForm).toBe(true);
 });
 
 it('writes where the shots go into the scenario, which every build shares', async () => {
   const { handleScenario } = renderSection();
+  await openAt('Combat and effort');
   const effort = screen.getByRole('region', { name: 'Effort' });
   await userEvent.clear(within(effort).getByRole('textbox', { name: /^Headshots/ }));
   await userEvent.type(within(effort).getByRole('textbox', { name: /^Headshots/ }), '60{Enter}');
   expect(last(handleScenario).aim).toMatchObject({ head: 0.6, body: 0.4 });
 });
 
-it('has no Incarnon form for a weapon without one', () => {
+it('has no Incarnon form for a weapon without one', async () => {
   renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'hek', modules: [] } });
+  await openAt('Combat and effort');
   expect(screen.queryByRole('switch', { name: 'Swap to Incarnon form' })).toBeNull();
-});
-
-it('folds to a line that names what isn’t at its default, and opens again, by keyboard', async () => {
-  renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
-  expect(screen.getByRole('region', { name: 'Fight conditions' })).toBeTruthy();
-  await userEvent.tab();
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide conditions' }));
-  await userEvent.keyboard('{Enter}');
-  expect(screen.queryByRole('region', { name: 'Conditionals' })).toBeNull();
-  expect(screen.getByText('Roar')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Show conditions' })).toBe(document.activeElement);
-  await userEvent.keyboard('{Enter}');
-  expect(screen.getByRole('region', { name: 'Conditionals' })).toBeTruthy();
 });

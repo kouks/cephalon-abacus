@@ -1,7 +1,7 @@
 import type { Module } from '@abacus/data/schema/module';
 
+import { Checkbox } from '@/ui/Checkbox/Checkbox';
 import { EmptyState } from '@/ui/EmptyState/EmptyState';
-import { OptionList } from '@/ui/OptionList/OptionList';
 import { SearchField } from '@/ui/SearchField/SearchField';
 
 import * as styles from './BuffPicker.css';
@@ -10,14 +10,15 @@ import { useBuffPicker } from './BuffPicker.hooks';
 export type BuffPickerProps = {
   /** Every module there is: the library's and the user's. It lists the buffs and debuffs. */
   readonly modules: readonly Module[];
-  /** The ids of those in the fight already: left out. */
+  /** The ids of those in the fight: ticked. */
   readonly added: readonly string[];
-  readonly onPick: (moduleId: string) => void;
+  /** One ticked, to add it after the others, or unticked, to take it out. */
+  readonly onChange: (moduleId: string, isAdded: boolean) => void;
 };
 
 /**
- * The abilities, blessings and debuffs the player can add to a fight, found by
- * name, in sections. Enter or a click adds one.
+ * Every ability, blessing and debuff the player can put in a fight, found by name, in sections, a
+ * checkbox each, ticked while it is in the fight.
  */
 export const BuffPicker = (props: BuffPickerProps) => {
   const picker = useBuffPicker(props);
@@ -29,13 +30,21 @@ export const BuffPicker = (props: BuffPickerProps) => {
         value={picker.search}
         onChange={picker.handleSearch}
       />
-      {picker.options.length === 0 ? (
-        <EmptyState title="Nothing to add">{picker.emptyText}</EmptyState>
-      ) : (
-        <div className={styles.list}>
-          <OptionList label="Buffs and debuffs" options={picker.options} onAction={props.onPick} />
-        </div>
+      {picker.sections.length === 0 && (
+        <EmptyState title="Nothing found">{picker.emptyText}</EmptyState>
       )}
+      {picker.sections.map((section) => (
+        <div key={section.id} role="group" aria-labelledby={section.id} className={styles.section}>
+          <span id={section.id} className={styles.heading}>
+            {section.name}
+          </span>
+          <div className={styles.boxes}>
+            {section.options.map((option) => (
+              <Checkbox key={option.id} {...option} />
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 };

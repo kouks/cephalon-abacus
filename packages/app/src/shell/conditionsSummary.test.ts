@@ -1,88 +1,98 @@
 import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
+import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
 import { type Build, DEFAULT_BUILDS, withBuffs } from './builds';
-import { conditionsSummaryOf } from './conditionsSummary';
+import { buffsSummaryOf, combatSummaryOf, conditionalsSummaryOf } from './conditionsSummary';
 
 const felarx = must(DEFAULT_BUILDS.builds[0], 'A default build');
 
-const summaryOf = (
-  build: Build,
-  shared: Partial<typeof DEFAULT_BUILDS.shared> = {},
-  switches = switchesOf({ weaponId: 'felarx', moduleIds: [] }),
-) =>
-  conditionsSummaryOf({
-    build,
-    scenario: { ...DEFAULT_BUILDS.shared, ...shared, build: build.build },
-    library,
-    switches,
-  });
+const weaponOf = (id: string) => must(library.weapons.get(id), `${id} is in the library`);
 
-const withSettings = (settings: Partial<Build['build']>): Build => ({
-  ...felarx,
+const scenarioOf = (
+  settings: Partial<Build['build']> = {},
+  shared: Partial<typeof DEFAULT_BUILDS.shared> = {},
+): Scenario => ({
+  ...DEFAULT_BUILDS.shared,
+  ...shared,
   build: { ...felarx.build, ...settings },
 });
 
-describe('conditionsSummaryOf', () => {
-  it('says Defaults where nothing differs from them', () => {
-    expect(summaryOf(felarx)).toBe('Defaults');
-  });
+describe('combatSummaryOf', () => {
+  const felarxWeapon = weaponOf('felarx');
 
-  it('names the ability strength where it isn’t 100%', () => {
-    expect(summaryOf(withSettings({ abilityStrength: 2.45 }))).toBe('Strength 245%');
-    expect(summaryOf(withSettings({ abilityStrength: 1 }))).toBe('Defaults');
-  });
-
-  it('names the fight’s length where it isn’t the default', () => {
-    expect(summaryOf(felarx, { duration: 60 })).toBe('60 s');
-  });
-
-  it('names the aim, distance and miss where they aren’t the defaults', () => {
-    const aim = { head: 0.25, body: 0.75, missBy: 2 };
-    expect(summaryOf(felarx, { aim, distance: 20 })).toBe('Head 25% · 20 m · Misses by 2 m');
-    expect(summaryOf(felarx, { aim: { ...aim, weakPoint: 'back' } })).toBe(
-      'Back 25% · Misses by 2 m',
+  it('names every setting, at its default too', () => {
+    expect(combatSummaryOf(scenarioOf(), felarxWeapon)).toBe(
+      'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
     );
-    expect(summaryOf(felarx, { distance: 10 })).toBe('Defaults');
   });
 
-  it('names the kills elsewhere where any are set', () => {
-    expect(summaryOf(felarx, { killRate: 1.5 })).toBe('1.5 kills/s');
+  it('names the strength, length, aim, form and miss as set', () => {
+    const scenario = scenarioOf(
+      { abilityStrength: 2.45, aiming: true, incarnonForm: true },
+      { duration: 60, distance: 20, aim: { head: 0.25, body: 0.75, missBy: 2 } },
+    );
+    expect(combatSummaryOf(scenario, felarxWeapon)).toBe(
+      'Strength 245% · 60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
+    );
   });
 
-  it('counts the conditionals that start off, but those aiming sets', () => {
-    const switches = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
-    const off = withSettings({ conditionals: { all: 'off', overrides: [] } });
-    const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming').length;
+  it('names the part the head’s share hits, and no aiming for a melee weapon', () => {
+    const scenario = scenarioOf({}, { aim: { head: 0.5, body: 0.5, weakPoint: 'back' } });
+    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe(
+      'Strength 100% · 20 s · Back 50% at 10 m',
+    );
+  });
+});
+
+describe('conditionalsSummaryOf', () => {
+  const switches = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
+  const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming').length;
+
+  it('counts those that start on, of all but those aiming sets', () => {
     expect(counted).toBeGreaterThan(0);
-    const noun = counted === 1 ? 'conditional' : 'conditionals';
-    expect(summaryOf(off, {}, switches)).toBe(`${String(counted)} ${noun} off`);
-    expect(summaryOf(felarx, {}, switches)).toBe('Defaults');
+    const all = `${String(counted)} of ${String(counted)} on`;
+    expect(conditionalsSummaryOf({ switches }, scenarioOf())).toBe(all);
+    const off = scenarioOf({ conditionals: { all: 'off', overrides: [] } });
+    expect(conditionalsSummaryOf({ switches }, off)).toBe(`0 of ${String(counted)} on`);
   });
 
   it('leaves out a conditional that aiming sets, whose row says so', () => {
-    const switches = switchesOf({ weaponId: 'felarx', moduleIds: ['laser-sight'] });
-    expect(switches.some(({ trigger }) => trigger === 'whileAiming')).toBe(true);
-    expect(summaryOf(felarx, {}, switches)).toBe('Defaults');
-  });
-
-  it('names the first two buffs, and counts the rest', () => {
-    const two = withBuffs(felarx, [{ moduleId: 'roar' }, { moduleId: 'eclipse' }]);
-    expect(summaryOf(two)).toBe('Roar, Eclipse (Solar)');
-    const three = withBuffs(felarx, [...(two.buffs ?? []), { moduleId: 'xatas-whisper' }]);
-    expect(summaryOf(three)).toBe('Roar, Eclipse (Solar) +1');
-  });
-
-  it('says Incarnon form where it is on, and joins every part in order', () => {
-    const build = withBuffs(withSettings({ abilityStrength: 2.45, incarnonForm: true }), [
-      { moduleId: 'roar' },
-    ]);
-    expect(summaryOf(build, { duration: 60 })).toBe(
-      'Strength 245% · 60 s · Roar · Swaps to Incarnon form',
+    const aimed = switchesOf({ weaponId: 'felarx', moduleIds: ['laser-sight'] });
+    const others = aimed.filter(({ trigger }) => trigger !== 'whileAiming').length;
+    expect(others).toBeLessThan(aimed.length);
+    const all = `${String(others)} of ${String(others)} on`;
+    expect(conditionalsSummaryOf({ switches: aimed }, scenarioOf())).toBe(
+      others === 0 ? 'None in the build' : all,
     );
+  });
+
+  it('names the kills elsewhere where any are set', () => {
+    expect(conditionalsSummaryOf({ switches: [] }, scenarioOf({}, { killRate: 1.5 }))).toBe(
+      'None in the build · 1.5 kills/s',
+    );
+  });
+
+  it('says the weapon reloads while holstered, where that is on', () => {
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
+      'None in the build · Reloads while holstered',
+    );
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
+      'None in the build',
+    );
+  });
+});
+
+describe('buffsSummaryOf', () => {
+  it('names the first two buffs, and counts the rest', () => {
+    expect(buffsSummaryOf(felarx, library)).toBe('None in the fight');
+    const two = withBuffs(felarx, [{ moduleId: 'roar' }, { moduleId: 'eclipse' }]);
+    expect(buffsSummaryOf(two, library)).toBe('Roar, Eclipse (Solar)');
+    const three = withBuffs(felarx, [...(two.buffs ?? []), { moduleId: 'xatas-whisper' }]);
+    expect(buffsSummaryOf(three, library)).toBe('Roar, Eclipse (Solar) +1');
   });
 });

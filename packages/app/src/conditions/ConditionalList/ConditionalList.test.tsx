@@ -54,7 +54,7 @@ it('turns them all off, and says why turning them on does nothing', async () => 
 
 it('leaves whileAiming to the Aiming setting', () => {
   renderList(switchesOf({ weaponId: 'vectis-prime', moduleIds: ['galvanized-scope'] }), true);
-  expect(screen.getByText('Set by Aiming, under Combat')).toBeTruthy();
+  expect(screen.getByText('Set by Aiming, in Combat and effort')).toBeTruthy();
   expect(screen.queryByRole('switch', { name: /while aiming/ })).toBeNull();
 });
 

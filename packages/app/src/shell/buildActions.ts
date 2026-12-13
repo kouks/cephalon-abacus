@@ -6,9 +6,17 @@ import {
   copyBuild,
   labelBuild,
   removeBuild,
+  shownBuild,
   withShown,
   withWeapon,
 } from './builds';
+import { tabLabel } from './buildTabs';
+
+/** What the tab of the build on screen says: "A · Felarx". */
+export const shownName = (state: Builds) => {
+  const shown = shownBuild(state);
+  return tabLabel(shown, Math.max(state.builds.indexOf(shown), 0));
+};
 
 /** The build tabs' props: the builds, the one on screen, and each action on them. */
 export const tabsOf = (

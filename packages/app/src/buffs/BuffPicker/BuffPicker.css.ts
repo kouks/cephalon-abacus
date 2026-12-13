@@ -1,15 +1,18 @@
 import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { subhead } from '@/ui/Band.css';
 
-export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[2] });
+/** A section's name, as a band part's title. */
+export const heading = subhead;
 
-/** The list scrolls inside its border, as a popover's does. */
-export const list = style({
-  maxHeight: '320px',
-  overflow: 'auto',
-  padding: theme.space[1],
-  border: `1px solid ${theme.color.line.strong}`,
-  borderRadius: theme.radius.lg,
-  background: theme.color.surface.raised,
+export const picker = style({ display: 'flex', flexDirection: 'column', gap: theme.space[4] });
+
+export const section = style({ display: 'flex', flexDirection: 'column', gap: theme.space[1] });
+
+/** Two columns of checkboxes where they fit, one on a phone. */
+export const boxes = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))',
+  gap: `0 ${theme.space[5]}`,
 });

@@ -45,6 +45,19 @@ const Runs = ({ screen, library, engine }: Of) => (
   />
 );
 
+/** What is true in the fight, for the build on screen, under its tab's name. */
+const Conditions = ({ screen, library }: Omit<Of, 'engine'>) => (
+  <ConditionsSection
+    library={library}
+    build={screen.shown}
+    buildName={screen.buildName}
+    scenario={screen.scenario}
+    onChange={screen.handleBuild}
+    onScenarioChange={screen.handleCombat}
+    {...defined({ attacks: screen.attacks })}
+  />
+);
+
 /**
  * The target and run, the results, the weapon and its mods, the Warframe, the fight's conditions,
  * and its runs all told, once the library is in.
@@ -78,14 +91,7 @@ const Sections = ({ screen, library, engine }: Of) => (
         onChange={screen.handleBuild}
       />
     </WeaponSection>
-    <ConditionsSection
-      library={library}
-      build={screen.shown}
-      scenario={screen.scenario}
-      onChange={screen.handleBuild}
-      onScenarioChange={screen.handleCombat}
-      {...defined({ attacks: screen.attacks })}
-    />
+    <Conditions screen={screen} library={library} />
     <Runs screen={screen} library={library} engine={engine} />
   </>
 );
