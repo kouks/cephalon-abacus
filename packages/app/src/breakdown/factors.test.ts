@@ -6,11 +6,11 @@ import { evaluateNow } from '@/engine/evaluateNow';
 import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
 
-import { factorWords, nameOfFactor } from './factors';
+import { describeEffect, factorWords, nameOfFactor } from './factors';
 
-const factorsOf = (moduleId: string) => {
+const factorsOf = (moduleId: string, weaponId = 'lex-prime') => {
   const scenario = scenarioOf({
-    weaponId: 'lex-prime',
+    weaponId,
     modules: [{ moduleId }],
     player: { energy: 150, maxEnergy: 150 },
   });
@@ -30,4 +30,11 @@ it('names any other factor in its words, and a final one no module made by its b
   expect(nameOfFactor([{ name: 'final.surge', value: 1, effects: [] }])).toBe(
     factorWords('final.surge'),
   );
+});
+
+it('calls the reduction factor damage taken, and names the type a debuff makes the enemy take', () => {
+  const taken = factorsOf('hakchum', 'glaxion').filter(({ name }) => name === 'reduction');
+  expect(nameOfFactor(taken)).toBe('Damage taken');
+  const lines = taken.flatMap(({ effects }) => effects.map(describeEffect));
+  expect(lines).toContain('Hakchum (in its storm) +150% Cold');
 });
