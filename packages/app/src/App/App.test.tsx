@@ -10,6 +10,8 @@ import { App } from './App';
 const engine: Engine = {
   catalog: () => Promise.resolve({ weapons: [], targets: [] }),
   library: () => new Promise(() => undefined),
+  onLibrary: () => () => undefined,
+  userFiles: () => new Promise(() => undefined),
   evaluate: () => Promise.resolve(undefined),
   gains: () => Promise.resolve(undefined),
   simulate: () => Promise.resolve(undefined),

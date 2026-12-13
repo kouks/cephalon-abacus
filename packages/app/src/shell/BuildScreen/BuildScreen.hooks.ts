@@ -21,6 +21,8 @@ const useLibrary = (engine: Engine) => {
   const [library, setLibrary] = useState<Library>();
   useEffect(() => {
     void engine.library().then(setLibrary);
+    // The user's items change it (ABA-351).
+    return engine.onLibrary(setLibrary);
   }, [engine]);
   return library;
 };

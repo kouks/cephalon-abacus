@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { LibraryFile } from '@abacus/data/load/readItems';
 import type { Result, RunsResult, SimulationResult } from '@abacus/engine';
 
 export type Named = { readonly id: string; readonly name: string };
@@ -33,7 +34,13 @@ export type GainsReply =
   | { readonly status: 'gained'; readonly burst: number; readonly bursts: readonly number[] }
   | Problem;
 
-export type Request =
+/** The library with the user's items (ABA-351), or why it can't take them: `loadLibrary`'s errors. */
+export type UserReply =
+  | { readonly status: 'loaded'; readonly library: Library }
+  | { readonly status: 'invalid'; readonly errors: readonly string[] };
+
+/** What a Worker answers from its library, which a `user` request replaces. */
+export type LibraryRequest =
   | { readonly kind: 'catalog'; readonly id: number }
   | { readonly kind: 'library'; readonly id: number }
   | {
@@ -49,6 +56,11 @@ export type Request =
       readonly to: number;
     };
 
+export type Request =
+  | LibraryRequest
+  /** The user's library files, loaded with the library's in place of those before. */
+  | { readonly kind: 'user'; readonly id: number; readonly files: readonly LibraryFile[] };
+
 export type Response =
   | { readonly kind: 'catalog'; readonly id: number; readonly catalog: Catalog }
   /** The library itself, which a structured clone carries, Maps and all. */
@@ -57,6 +69,7 @@ export type Response =
   | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
   | { readonly kind: 'gains'; readonly id: number; readonly reply: GainsReply }
   | { readonly kind: 'runs'; readonly id: number; readonly reply: RunsReply }
+  | { readonly kind: 'user'; readonly id: number; readonly reply: UserReply }
   /** How many of a fight's Monte Carlo runs are done, before its reply. */
   | {
       readonly kind: 'progress';

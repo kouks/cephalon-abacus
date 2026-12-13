@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import { scenario } from '@abacus/data/testing/fixtures';
 
+import { felarxRiven, userModules } from '@/testing/userRiven';
+
 import { connectEngine } from './connectEngine';
 
 /** One Worker, its fights in batches on it alone: the polyfill can't start several at once. */
@@ -116,5 +118,26 @@ describe('the engine in a Web Worker', () => {
     expect(await engine.simulate({ ...braton, mode: 'average' })).toMatchObject({
       status: 'invalid',
     });
+  });
+
+  it('loads the user’s items with the library’s, and refuses a file loadLibrary refuses', async () => {
+    const felarx = { ...braton, build: { ...braton.build, weaponId: 'felarx', modules: [] } };
+    const withRiven = {
+      ...felarx,
+      build: { ...felarx.build, modules: [{ moduleId: felarxRiven.id }] },
+    };
+    const bare = await evaluated(felarx);
+    expect((await evaluated(withRiven)).burstDps).toBe(bare.burstDps);
+    const loaded = await engine.userFiles([userModules(felarxRiven)]);
+    expect(loaded.status === 'loaded' && loaded.library.modules.has(felarxRiven.id)).toBe(true);
+    expect((await evaluated(withRiven)).burstDps).toBeGreaterThan(bare.burstDps);
+    const refused = await engine.userFiles([userModules({ ...felarxRiven, kind: 'trinket' })]);
+    expect(refused).toEqual({
+      status: 'invalid',
+      errors: [expect.stringContaining('user/mods/mods.json: items[0].kind')],
+    });
+    expect((await engine.library()).modules.has(felarxRiven.id)).toBe(true);
+    await engine.userFiles([]);
+    expect((await engine.library()).modules.has(felarxRiven.id)).toBe(false);
   });
 });

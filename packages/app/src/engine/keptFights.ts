@@ -8,9 +8,10 @@ const MOST = 20;
 type Fight = (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
 
 /**
- * A fight whose answers are kept by scenario, as the engine is deterministic and the library can't
- * change while the app runs: the same scenario fights the same, so it isn't fought again. `kept`
- * looks one up without fighting. A kept fight's progress is told as done, at once.
+ * A fight whose answers are kept by scenario, as the engine is deterministic: the same scenario
+ * fights the same, so it isn't fought again. `kept` looks one up without fighting, and `forget`
+ * drops them all, as the user's items change the library (ABA-351). A kept fight's progress is told
+ * as done, at once.
  */
 export const keptFights = (fight: Fight) => {
   const kept = new Map<string, FightReply>();
@@ -38,5 +39,5 @@ export const keptFights = (fight: Fight) => {
     if (reply?.status === 'simulated') keep(scenario, reply);
     return reply;
   };
-  return { fight: fightKept, kept: keptOf };
+  return { fight: fightKept, kept: keptOf, forget: () => kept.clear() };
 };
