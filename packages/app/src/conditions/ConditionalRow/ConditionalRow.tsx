@@ -1,10 +1,8 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
-import { Icon } from '@/ui/Icon/Icon';
 import { NumberField, type NumberFieldProps } from '@/ui/NumberField/NumberField';
 import { Stepper } from '@/ui/Stepper/Stepper';
 import { Switch } from '@/ui/Switch/Switch';
 
-import type { PlayerNote } from '../playerStats';
 import * as styles from './ConditionalRow.css';
 import { useConditionalRow } from './ConditionalRow.hooks';
 
@@ -23,10 +21,10 @@ export type ConditionalRowProps = {
   readonly setBy?: string;
   /** Beside the trigger: that the fight keeps the stacks as set, where it never meets it. */
   readonly note?: string;
-  /** The player's stats it reads, under "Your Warframe" (ABA-315). Absent: it reads none. */
+  /** The player's stats it reads, under "Your Warframe": Secondary Surge's mean energy left. */
   readonly fields?: readonly (NumberFieldProps & { readonly key: string })[];
-  /** Under its name, what the stats set come to: "100 of 150 energy set: under 90%". */
-  readonly playerNote?: PlayerNote;
+  /** Under its name, what the stats set come to: "A cast adds 0.5% of your energy: 1.75x at 150". */
+  readonly playerNote?: string;
 };
 
 type Row = ReturnType<typeof useConditionalRow>;
@@ -50,18 +48,6 @@ const Fields = ({
     </div>
   );
 
-const Note = ({ note }: { readonly note: PlayerNote | undefined }) =>
-  note !== undefined && (
-    <span className={styles.playerNote}>
-      {note.isWarning && (
-        <span className={styles.warningIcon}>
-          <Icon name="warning" />
-        </span>
-      )}
-      {note.text}
-    </span>
-  );
-
 /** A conditional, on one line: its source and trigger, the stats it reads and the stacks it starts with. */
 export const ConditionalRow = (props: ConditionalRowProps) => {
   const row = useConditionalRow(props);
@@ -75,7 +61,9 @@ export const ConditionalRow = (props: ConditionalRowProps) => {
           <DamageText>{props.trigger}</DamageText>
         </span>
         {props.note !== undefined && <span className={styles.note}>{props.note}</span>}
-        <Note note={props.playerNote} />
+        {props.playerNote !== undefined && (
+          <span className={styles.playerNote}>{props.playerNote}</span>
+        )}
       </span>
       <Fields fields={props.fields} row={row} />
       <span className={styles.control}>

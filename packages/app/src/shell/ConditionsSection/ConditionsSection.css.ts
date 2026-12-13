@@ -3,18 +3,19 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
-/** Combat and effort's line names every setting, so it has the widest column. */
-const LINES = 'minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr)';
+/** A column for each of the four tabs. */
+const LINES = 'repeat(4, minmax(0, 1fr))';
 
 /**
  * Its title, then a button for each tab, a rule between them; the buttons a row under the title
- * where four would squeeze their lines, and one a row on a phone.
+ * where five columns would squeeze their lines, two a row on a narrow screen, and one on a phone.
  */
 export const band = style({
   display: 'grid',
   gridTemplateColumns: `15rem ${LINES}`,
   '@media': {
     'screen and (max-width: 75rem)': { gridTemplateColumns: LINES },
+    'screen and (max-width: 56rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
     'screen and (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' },
   },
 });

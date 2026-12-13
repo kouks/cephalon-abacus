@@ -23,8 +23,8 @@ const playerOf = (moduleIds: readonly string[], player?: Player) =>
 describe('withPlayerDefaults', () => {
   it('starts each reader at what maxes its bonus', () => {
     expect(playerOf(['primary-bulwark'])).toEqual({ armor: 1500 });
-    expect(playerOf(['primary-overcharge'])).toEqual({ energy: 900, maxEnergy: 1000 });
-    expect(playerOf(['secondary-surge'])).toEqual({ energy: 1400 });
+    expect(playerOf(['primary-overcharge'])).toEqual({ energy: 1000, maxEnergy: 1000 });
+    expect(playerOf(['secondary-surge'])).toEqual({ energy: 1400, maxEnergy: 1400 });
     expect(playerOf(['melee-retaliation'])).toEqual({ shields: 2800 });
   });
 
@@ -35,10 +35,14 @@ describe('withPlayerDefaults', () => {
     });
   });
 
-  it('keeps what the player set, 0 included, and fills only the rest', () => {
+  it('keeps what the player set, 0 included, and fills only the rest, the energy at the max', () => {
     expect(playerOf(['primary-bulwark'], { armor: 0 })).toEqual({ armor: 0 });
     expect(playerOf(['primary-overcharge'], { maxEnergy: 300 })).toEqual({
-      energy: 270,
+      energy: 300,
+      maxEnergy: 300,
+    });
+    expect(playerOf(['secondary-surge'], { energy: 200, maxEnergy: 300 })).toEqual({
+      energy: 200,
       maxEnergy: 300,
     });
   });

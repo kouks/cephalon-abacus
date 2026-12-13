@@ -4,7 +4,7 @@ import type { Module } from '@abacus/data/schema/module';
 import type { Player } from '@abacus/data/schema/player';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { isAt90, readerOf, type Stat, statsOf } from './playerStats';
+import { readerOf, type Stat, statsOf } from './playerStats';
 
 /** Room for floating point: 4.2 / 0.3 is 14.000000000000002 steps, which is 14. */
 const SLACK = 1e-9;
@@ -33,23 +33,23 @@ const mostOf = (modules: readonly Module[], stat: Stat) =>
     }),
   );
 
-/** What maxes every module's bonus; Overcharge's energy is 90% of the max energy. */
+/** What maxes every module's bonus; the energy is the max, as a fight has the Warframe at it. */
 const defaultsOf = (modules: readonly Module[], player: Player): Player => {
   const maxEnergy =
     player.maxEnergy ??
     Math.max(mostOf(modules, 'maxEnergy'), mostOf(modules, 'energy'), player.energy ?? 0);
-  const at90 = modules.some(({ effects }) => effects.some(isAt90)) ? whole(0.9 * maxEnergy) : 0;
   return {
     armor: mostOf(modules, 'armor'),
     shields: mostOf(modules, 'shields'),
-    energy: Math.max(mostOf(modules, 'energy'), at90),
+    energy: maxEnergy,
     maxEnergy,
   };
 };
 
 /**
  * The build with each stat its modules read and it hasn't set at what maxes their bonus (ABA-338):
- * 1,500 armor for Primary Bulwark, 900 of 1,000 energy for Primary Overcharge. Overshields stay
+ * 1,500 armor for Primary Bulwark, 1,000 energy for Primary Overcharge. The energy is the max, which
+ * the Warframe tab's Energy is, so a module that reads either gets both (ABA-356). Overshields stay
  * unset, as Melee Retaliation's shields reach its most alone. Itself where nothing is unset, or
  * the library is still loading.
  */
@@ -60,9 +60,9 @@ export const withPlayerDefaults = (
   if (library === undefined) return build;
   const modules = build.modules.flatMap(({ moduleId }) => library.modules.get(moduleId) ?? []);
   const player = build.player ?? {};
-  const unset = [...new Set(modules.flatMap(statsOf))].filter(
-    (stat) => stat !== 'overshields' && player[stat] === undefined,
-  );
+  const read = new Set(modules.flatMap(statsOf));
+  if (read.has('energy') || read.has('maxEnergy')) read.add('energy').add('maxEnergy');
+  const unset = [...read].filter((stat) => stat !== 'overshields' && player[stat] === undefined);
   if (unset.length === 0) return build;
   const defaults = defaultsOf(modules, player);
   const filled = Object.fromEntries(unset.map((stat) => [stat, defaults[stat] ?? 0]));

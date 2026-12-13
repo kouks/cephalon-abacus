@@ -22,6 +22,9 @@ test('the fight conditions open at a tab, and axe finds nothing on any of them',
     'true',
   );
   expect(await violationsOn(page)).toEqual([]);
+  await dialog.getByRole('tab', { name: 'Warframe' }).click();
+  await expect(dialog.getByRole('region', { name: 'Stats' })).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
   await dialog.getByRole('tab', { name: 'Combat and effort' }).click();
   await expect(dialog.getByRole('region', { name: 'Effort' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
@@ -35,7 +38,7 @@ test('the fight conditions open at a tab, and axe finds nothing on any of them',
   await expect(band.getByRole('button', { name: /^Buffs and debuffs/ })).toContainText('Roar');
 });
 
-test("the fields for your Warframe's stats pass axe, where an arcane reads them", async ({
+test('the Warframe tab has the stats an arcane reads, and its row in Conditionals its switch alone', async ({
   page,
 }) => {
   await page.goto('/build');
@@ -45,15 +48,16 @@ test("the fields for your Warframe's stats pass axe, where an arcane reads them"
     .getByRole('row', { name: /^Primary Overcharge/ })
     .click();
   const band = page.getByRole('region', { name: 'Fight conditions' });
-  await band.getByRole('button', { name: /^Conditionals/ }).click();
-  // It starts at what maxes its multishot (ABA-338).
-  await expect(page.getByText('900 of 1,000 energy set: meets 90%')).toBeVisible();
-  const fields = page.getByRole('group', { name: 'Primary Overcharge Your Warframe' });
-  await fields.getByRole('textbox', { name: 'Max energy' }).fill('150');
-  // Committed first: a lower max takes the energy down with it, which would reset the field as it's typed.
-  await fields.getByRole('textbox', { name: 'Max energy' }).press('Enter');
-  await fields.getByRole('textbox', { name: 'Energy', exact: true }).fill('100');
-  await fields.getByRole('textbox', { name: 'Energy', exact: true }).press('Enter');
-  await expect(page.getByText('100 of 150 energy set: under 90%')).toBeVisible();
+  await band.getByRole('button', { name: /^Warframe/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Fight conditions' });
+  // It starts at what maxes its multishot (ABA-338), the Warframe at its max energy (ABA-356).
+  const energy = dialog.getByRole('textbox', { name: 'Energy', exact: true });
+  await expect(energy).toHaveValue('1,000');
+  await energy.fill('150');
+  await energy.press('Enter');
+  await expect(energy).toHaveValue('150');
   expect(await violationsOn(page)).toEqual([]);
+  await dialog.getByRole('tab', { name: 'Conditionals' }).click();
+  await expect(dialog.getByRole('switch', { name: /^Primary Overcharge/ })).toBeVisible();
+  await expect(dialog.getByRole('textbox', { name: 'Energy', exact: true })).toHaveCount(0);
 });

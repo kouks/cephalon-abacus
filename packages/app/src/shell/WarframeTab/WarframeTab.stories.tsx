@@ -8,17 +8,17 @@ import { library } from '@/testing/library';
 import { band } from '@/ui/Band.css';
 
 import { DEFAULT_BUILDS } from '../builds';
-import { WarframeSection } from './WarframeSection';
+import { WarframeTab } from './WarframeTab';
 
 const felarx = must(DEFAULT_BUILDS.builds[0], 'A default build');
 
 const meta = {
-  title: 'Shell/WarframeSection',
-  component: WarframeSection,
-  // A part of the weapon's band, under its mod slots.
+  title: 'Shell/WarframeTab',
+  component: WarframeTab,
+  // The fight conditions dialog's first tab, edge to edge.
   decorators: [
     (Story) => (
-      <div className={band}>
+      <div className={band} style={{ display: 'flex' }}>
         <Story />
       </div>
     ),
@@ -33,7 +33,7 @@ const meta = {
     const Stateful = () => {
       const [build, setBuild] = useState(args.build);
       return (
-        <WarframeSection
+        <WarframeTab
           {...args}
           build={build}
           onChange={(next) => {
@@ -45,20 +45,25 @@ const meta = {
     };
     return <Stateful />;
   },
-} satisfies Meta<typeof WarframeSection>;
+} satisfies Meta<typeof WarframeTab>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Nothing on yet: an aura and two arcanes to pick. */
+/** Nothing on yet: an aura and two arcanes to pick, and the stats a bare build hasn't set. */
 export const Empty: Story = {};
 
-/** Corrosive Projection and Arcane Arachne, each card with its rank, and Arachne's gain. */
+/** Corrosive Projection and Arcane Arachne, each card with its rank, and Arachne's gain; stats set. */
 export const Equipped: Story = {
   args: {
     build: {
       ...felarx,
+      build: {
+        ...felarx.build,
+        abilityStrength: 1.45,
+        player: { health: 370, armor: 240, energy: 150, maxEnergy: 150 },
+      },
       warframe: {
         aura: { moduleId: 'corrosive-projection', rank: 5 },
         arcane1: { moduleId: 'arcane-arachne', rank: 5 },

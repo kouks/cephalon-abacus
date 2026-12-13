@@ -1,9 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { playerReadersOf } from '@/conditions/playerReaders';
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
@@ -78,39 +77,12 @@ describe('conditionalsSummaryOf', () => {
     );
   });
 
-  it('names the energy set where a module reads it, and the max where one reads that', () => {
-    const summaryOf = (settings: Partial<Build['build']>) => {
-      const scenario = scenarioOf(settings);
-      const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
-      return conditionalsSummaryOf({ switches: [], readers }, scenario);
-    };
-    const player = { energy: 150, maxEnergy: 300 };
-    expect(summaryOf({ modules: [{ moduleId: 'secondary-surge' }], player })).toBe(
-      'None in the build · 150 energy',
-    );
-    expect(summaryOf({ modules: [{ moduleId: 'primary-overcharge' }], player })).toBe(
-      'None in the build · 150 of 300 energy',
-    );
-    expect(summaryOf({ modules: [{ moduleId: 'primary-bulwark' }], player })).toBe(
-      'None in the build',
-    );
-  });
-
   it('says the weapon reloads while holstered, where that is on', () => {
     expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
       'None in the build · Reloads while holstered',
     );
     expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
       'None in the build',
-    );
-  });
-
-  it('says so before the energy', () => {
-    const player = { energy: 150, maxEnergy: 300 };
-    const scenario = scenarioOf({ modules: [{ moduleId: 'primary-overcharge' }], player });
-    const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
-    expect(conditionalsSummaryOf({ switches: [], readers, holster: { stacks: 1 } }, scenario)).toBe(
-      'None in the build · Reloads while holstered · 150 of 300 energy',
     );
   });
 });

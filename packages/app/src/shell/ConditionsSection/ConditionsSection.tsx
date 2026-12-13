@@ -9,6 +9,7 @@ import { heading } from '@/ui/Fold.css';
 import { Icon } from '@/ui/Icon/Icon';
 
 import type { Build } from '../builds';
+import type { Gains } from '../modSlots';
 import { ConditionsDialog } from '../ConditionsDialog/ConditionsDialog';
 import { TargetDialog } from '../TargetDialog/TargetDialog';
 import * as styles from './ConditionsSection.css';
@@ -21,6 +22,8 @@ export type ConditionsSectionProps = {
   readonly buildName: string;
   /** The scenario on screen: the build's, with the target and run settings the builds share. */
   readonly scenario: Scenario;
+  /** What each module adds to burst DPS, by its id: the Warframe's cards show theirs. */
+  readonly gains: Gains;
   /** The engine's numbers for each firing mode, whose first hit lists the conditionals. */
   readonly attacks?: readonly AttackMetrics[];
   readonly onChange: (build: Build) => void;

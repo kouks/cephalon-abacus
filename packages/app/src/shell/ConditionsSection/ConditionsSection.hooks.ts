@@ -14,6 +14,7 @@ import {
   type ConditionsTab,
   conditionalsSummaryOf,
 } from '../conditionsSummary';
+import { warframeSummaryOf } from '../warframe';
 import type { ConditionsSectionProps } from './ConditionsSection';
 
 /** Each buff's chip, writing a new strength or its removal into the build. */
@@ -70,6 +71,7 @@ const contentsOf = (
     onChange({ ...shown, build: { ...build, ...next } });
   };
   return {
+    warframe: { library, build: shown, gains: props.gains, onChange },
     combat: {
       scenario,
       weapon,
@@ -94,6 +96,7 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
     setTargetOpen(true);
   });
   const summaries = {
+    warframe: warframeSummaryOf(build.warframe ?? {}, library),
     combat: combatSummaryOf(scenario, contents.combat.weapon),
     conditionals: conditionalsSummaryOf(contents.conditionals, scenario),
     buffs: buffsSummaryOf(build, library),

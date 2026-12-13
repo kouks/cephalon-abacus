@@ -27,6 +27,7 @@ const renderSection = (build: Build = felarx) => {
       buildName="A · Felarx"
       scenario={scenario}
       attacks={evaluateNow(scenario, library).byAttack}
+      gains={new Map()}
       onChange={handleChange}
       onScenarioChange={handleScenario}
       onTargetChange={handleScenario}
@@ -160,12 +161,12 @@ const factorOf = (build: Build, name: string) => {
 const bulwarkOf = (factor: ReturnType<typeof factorOf>) =>
   factor?.effects.find(({ source }) => source.id === 'primary-bulwark')?.value;
 
-it("writes Primary Bulwark's armor into the build, which the engine reads, up to +500%", async () => {
+it("writes the Warframe's armor, which Primary Bulwark reads, up to +500%", async () => {
   const bulwark = withSlots(felarx, { arcane: { moduleId: 'primary-bulwark' } });
   const { handleChange } = renderSection(bulwark);
-  const dialog = await openAt('Conditionals');
-  const fields = within(dialog).getByRole('group', { name: 'Primary Bulwark Your Warframe' });
-  await userEvent.type(within(fields).getByRole('textbox', { name: 'Armor' }), '1400{Enter}');
+  const dialog = await openAt('Warframe');
+  expect(within(dialog).queryByText('Primary Bulwark')).toBeNull();
+  await userEvent.type(within(dialog).getByRole('textbox', { name: 'Armor' }), '1400{Enter}');
   expect(last(handleChange).build.player).toEqual({ armor: 1400 });
   expect(bulwarkOf(factorOf(last(handleChange), 'base'))).toBe(4);
   const most = { ...bulwark, build: { ...bulwark.build, player: { armor: 2000 } } };
@@ -188,7 +189,9 @@ it("writes Secondary Surge's energy, which makes one cast's shot 1.75x at 150", 
   });
   const dialog = await openAt('Conditionals');
   expect(dialog.textContent).toContain('the next shot spends them');
-  await userEvent.type(within(dialog).getByRole('textbox', { name: 'Energy' }), '150{Enter}');
+  const left = within(dialog).getByRole('textbox', { name: 'Mean energy left' });
+  await userEvent.clear(left);
+  await userEvent.type(left, '150{Enter}');
   expect(last(handleChange).build.player).toEqual({ energy: 150 });
   expect(factorOf(last(handleChange), 'final.surge')?.value).toBeCloseTo(1.75, 12);
 });

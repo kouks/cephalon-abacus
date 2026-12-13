@@ -16,7 +16,6 @@ import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
 import { RunSection } from '../RunSection/RunSection';
 import { TopBar } from '../TopBar/TopBar';
-import { WarframeSection } from '../WarframeSection/WarframeSection';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
 import { useBuildScreen } from './BuildScreen.hooks';
@@ -55,12 +54,13 @@ const Conditions = ({ screen, library }: Omit<Of, 'engine'>) => (
     onChange={screen.handleBuild}
     onScenarioChange={screen.handleCombat}
     onTargetChange={screen.handleTarget}
+    gains={screen.run.gains}
     {...defined({ attacks: screen.attacks })}
   />
 );
 
 /**
- * The target and run, the results, the weapon and its mods, the Warframe, the fight's conditions,
+ * The target and run, the results, the weapon and its mods, the fight's conditions,
  * and its runs all told, once the library is in.
  */
 const Sections = ({ screen, library, engine }: Of) => (
@@ -85,14 +85,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       isStale={screen.run.isStale}
       onChange={screen.handleBuild}
       {...defined({ attacks: screen.attacks })}
-    >
-      <WarframeSection
-        library={library}
-        build={screen.shown}
-        gains={screen.run.gains}
-        onChange={screen.handleBuild}
-      />
-    </WeaponSection>
+    />
     <Conditions screen={screen} library={library} />
     <Runs screen={screen} library={library} engine={engine} />
   </>

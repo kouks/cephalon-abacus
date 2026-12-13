@@ -54,7 +54,6 @@ export const conditionalsOf = (
     readers: playerReadersOf({
       library,
       scenario,
-      switches,
       onChange: (player) => {
         write({ player });
       },
