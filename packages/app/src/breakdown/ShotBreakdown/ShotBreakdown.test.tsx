@@ -4,11 +4,13 @@ import { expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { formatPartial } from '@/format/numbers';
 import { shotPanelOf } from '@/testing/breakdowns';
+import { debilitateExpected, kohmRun } from '@/testing/hookRuns';
 import { felarxMedianRun } from '@/testing/runs';
 
 import { groupsOf } from '../pellets';
-import { tickGroupsOf } from '../ticks';
+import { tickGroupsOf, tickTableOf } from '../ticks';
 import { ShotBreakdown } from './ShotBreakdown';
 
 const breakdown = shotPanelOf(felarxMedianRun, 5).breakdown;
@@ -63,7 +65,8 @@ it('has a card for each DoT the shot set off, which shows its tick in place of a
   );
   expect(screen.getByRole('heading', { name: must(tick, 'A tick').title })).toBeTruthy();
   const table = screen.getByRole('table', { name: 'The tick’s factors' });
-  expect(within(table).getByRole('rowheader', { name: /^Seed \+ 1/ })).toBeTruthy();
+  expect(within(table).getByRole('rowheader', { name: /^Seed/ })).toBeTruthy();
+  expect(within(table).getByRole('rowheader', { name: /^Plus 1/ })).toBeTruthy();
   expect(within(table).getByRole('rowheader', { name: 'One tick' })).toBeTruthy();
   expect(within(table).queryByRole('columnheader', { name: 'All' })).toBeNull();
 });
@@ -73,4 +76,36 @@ it('has no Ticks where the shot set off no DoT', () => {
   render(<ShotBreakdown {...shot} />);
   expect(cardsIn().queryByText('Ticks')).toBeNull();
   expect(cardsIn().getAllByRole('radio')).toHaveLength(groupsOf(shot.pellets, shot.nameOf).length);
+});
+
+it('lists the 0-damage extra hit beside the pellets, and its tick’s faction again (T-110)', async () => {
+  const shot = shotPanelOf(debilitateExpected, 1).breakdown;
+  render(<ShotBreakdown {...shot} />);
+  const fired = within(screen.getByRole('complementary', { name: 'The shot in all' }));
+  expect(fired.getByText('Primary Debilitate · procs')).toBeTruthy();
+  await userEvent.click(
+    cardsIn().getByRole('radio', { name: /^Extra hit · Primary Debilitate, 0 damage · inflicts / }),
+  );
+  expect(screen.getByRole('table', { name: /^The extra hit’s factors/ })).toBeTruthy();
+  const tick = must(
+    tickGroupsOf(shot.pellets, shot.nameOf).find(({ dot }) => dot.extraFaction !== undefined),
+    'A tick off the extra hit',
+  );
+  await userEvent.click(cardsIn().getByRole('radio', { name: new RegExp(`^${tick.label},`) }));
+  const table = within(screen.getByRole('table', { name: 'The tick’s factors' }));
+  const again = table.getByRole('rowheader', { name: /^Faction again, extra hit/ });
+  expect(again.closest('tr')?.textContent).toContain('1.55x');
+  const from = tickTableOf(tick, shot.nameOf).rows.find(({ name }) => name === again.textContent);
+  expect(from?.from).toEqual([
+    'Primary Debilitate put the proc on an extra hit',
+    'Primed Bane of Orokin +55%',
+  ]);
+  const seed = table.getByRole('rowheader', { name: /^Seed/ });
+  expect(seed.closest('tr')?.textContent).toContain(formatPartial(tick.dot.seed / 1.55));
+});
+
+it('names the hooks that changed the shot, and the fields they changed, as it fired', () => {
+  render(<ShotBreakdown {...shotPanelOf(kohmRun, 1).breakdown} />);
+  const fired = within(screen.getByRole('complementary', { name: 'The shot in all' }));
+  expect(fired.getByText('Kohm spool · multishot, status chance, ammo cost')).toBeTruthy();
 });

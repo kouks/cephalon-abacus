@@ -4,6 +4,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { must } from '@abacus/data/assert';
 
 import { shotPanelOf } from '@/testing/breakdowns';
+import { debilitateExpected, kohmRun } from '@/testing/hookRuns';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
 import { tickGroupsOf } from '../ticks';
@@ -57,3 +58,16 @@ export const TickPicked: Story = {
 
 /** The Felarx fight in expected value: a pellet on each part it may hit, as likely as each. */
 export const Expected: Story = { args: shotPanelOf(felarxExpected, 1).breakdown };
+
+/**
+ * Primary Debilitate at 10 Corrosive stacks, in expected value: the 0-damage extra hit it puts Toxin
+ * or Electricity on beside the pellets, and the last tick picked, one off that extra hit, whose seed
+ * counts faction again (T-110).
+ */
+export const DebilitateTick: Story = {
+  args: shotPanelOf(debilitateExpected, 1).breakdown,
+  play: pickLast(true),
+};
+
+/** A Kohm's first shot, which its spool fires as one pellet: the hook names itself as it fired. */
+export const KohmShot: Story = { args: shotPanelOf(kohmRun, 1).breakdown };
