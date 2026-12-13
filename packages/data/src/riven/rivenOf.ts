@@ -10,11 +10,17 @@ import { RIVEN_STATS } from './rivenStats';
 
 const SOURCE = 'https://wiki.warframe.com/w/Riven_Mods';
 
-/** A riven's stats besides its spliced trait (the wiki's Riven Mods page). */
+/**
+ * A riven's stats, a spliced trait among them: splicing takes two and adds one (the wiki's Riven
+ * Mods page).
+ */
 const MOST_STATS = 4;
 
 /** A riven's max rank: each stat grows by a ninth of its max a rank (the wiki's Riven Mods page). */
 export const MAX_RANK = 8;
+
+/** A riven's drain at rank 0: one more a rank, 18 at max (Pavel, 13 Dec 2026). */
+const DRAIN = 10;
 
 export type RivenInput = {
   readonly id: string;
@@ -26,7 +32,7 @@ export type RivenInput = {
   readonly stats: readonly { readonly stat: RivenStatId; readonly shown: number }[];
   /** The rank it is at, 0 to 8, which its stats are shown at. Absent: 8. */
   readonly rank?: number;
-  /** Its drain as the card shows it, at its rank. */
+  /** Its drain as the card shows it, at its rank. Absent: 10, and one more a rank. */
   readonly drain?: number;
   readonly polarity?: Polarity;
 };
@@ -67,13 +73,13 @@ const rankProblems = (rank: number) =>
 
 const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string[] => {
   const ids = stats.map(({ stat }) => stat);
-  const splicedCount = ids.filter((stat) => RIVEN_STATS[stat].spliced === true).length;
+  const spliced = ids.filter((stat) => RIVEN_STATS[stat].spliced === true);
   return [
     ...(id.startsWith(USER_PREFIX)
       ? []
       : [`A riven is a user's item: its id starts "${USER_PREFIX}"`]),
-    ...(ids.length - splicedCount > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
-    ...(splicedCount > 1 ? ['A riven has at most one spliced trait'] : []),
+    ...(ids.length > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
+    ...(spliced.length > 1 ? ['A riven has at most one spliced trait'] : []),
     ...(new Set(ids).size < ids.length ? ['A riven has each stat once'] : []),
     ...rankProblems(rank),
   ];
@@ -99,7 +105,7 @@ export const rivenOf = (input: RivenInput): RivenResult => {
     compat: { slots: [slot], ...(classes === undefined ? {} : { classes }) },
     effects: stats.flatMap(({ stat, shown }) => effectsOf(RIVEN_STATS[stat], shown)),
     rank: { max: MAX_RANK, perRank: 'linear' },
-    ...(drain === undefined ? {} : { drain: drain - rank }),
+    drain: drain === undefined ? DRAIN : drain - rank,
     ...(polarity === undefined ? {} : { polarity }),
     description: stats.map(({ stat, shown }) => lineOf(stat, shown)),
   });

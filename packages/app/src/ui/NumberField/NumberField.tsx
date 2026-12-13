@@ -20,6 +20,13 @@ export type NumberFieldProps = FieldProps & {
   readonly unit?: Unit;
   /** The label in the box, before the value ("Runs 200"), to sit on one line with buttons. */
   readonly isLabelInside?: boolean;
+  /** For screen readers alone, where what is around it says what it is. */
+  readonly isLabelHidden?: boolean;
+};
+
+const labelClassOf = ({ isLabelInside, isLabelHidden }: NumberFieldProps) => {
+  if (isLabelHidden === true) return control.hidden;
+  return isLabelInside === true ? styles.inside : control.label;
 };
 
 /** A number in its unit: an enemy's level, a range in metres, a share in percent. */
@@ -27,7 +34,7 @@ export const NumberField = (props: NumberFieldProps) => {
   const { label, value, defaultValue, onChange, minValue, maxValue, step, unit = 'count' } = props;
   const { format, suffix, spoken } = UNITS[unit];
   const labelOf = (
-    <Label className={props.isLabelInside === true ? styles.inside : control.label}>
+    <Label className={labelClassOf(props)}>
       <DamageText>{label}</DamageText>
       {spoken !== undefined && ' '}
       {spoken !== undefined && <span className={control.hidden}>({spoken})</span>}

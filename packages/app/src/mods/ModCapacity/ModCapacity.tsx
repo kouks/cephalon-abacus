@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Label, Meter } from 'react-aria-components';
 
 import { Button } from '@/ui/Button/Button';
@@ -10,6 +11,8 @@ import { useModCapacity } from './ModCapacity.hooks';
 export type ModCapacityProps = GridSlots & {
   /** How many slots are polarized. */
   readonly forma: number;
+  /** Buttons at the line's end, after the Forma: Add riven. */
+  readonly children?: ReactNode;
 };
 
 type Capacity = ReturnType<typeof useModCapacity>;
@@ -55,13 +58,17 @@ const Problems = (grid: Capacity) =>
     </Popover>
   );
 
-/** The capacity a weapon's mods use of what it has, its Forma, and a button listing every problem. */
+/**
+ * The capacity a weapon's mods use of what it has, its Forma, a button listing every problem, and
+ * what else goes at the line's end.
+ */
 export const ModCapacity = (props: ModCapacityProps) => {
   const capacity = useModCapacity(props);
   return (
     <div className={styles.capacity}>
       <CapacityMeter {...capacity} />
       <Problems {...capacity} />
+      {props.children}
     </div>
   );
 };

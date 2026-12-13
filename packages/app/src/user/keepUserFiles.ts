@@ -13,7 +13,7 @@ import { filesIn, mergedFiles, saveUserFiles } from './userFiles';
  * them, kept in the browser as the library has them (ABA-351); or why it doesn't take them.
  */
 export const keepUserFiles = async (
-  engine: Engine,
+  engine: Pick<Engine, 'userFiles'>,
   files: readonly LibraryFile[],
 ): Promise<UserReply> => {
   const reply = await engine.userFiles(files);
@@ -23,7 +23,7 @@ export const keepUserFiles = async (
 
 /** An export's items added to the user's, each replacing one of its id; or why not. */
 export const importUserFiles = async (
-  engine: Engine,
+  engine: Pick<Engine, 'userFiles'>,
   library: Library,
   text: string,
 ): Promise<UserReply> => {
