@@ -9,6 +9,7 @@
       "source": "https://wiki.warframe.com/w/Reinforced_Bond",
       "gameVersion": "44.1.4.1",
       "kind": "buff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary"]
       },
@@ -26,6 +27,7 @@
       "source": "https://wiki.warframe.com/w/Tenacious_Bond",
       "gameVersion": "44.1.4.1",
       "kind": "buff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
       },
@@ -43,6 +45,7 @@
       "source": "https://wiki.warframe.com/w/Cat%27s_Eye",
       "gameVersion": "44.1.4.1",
       "kind": "buff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
       },
@@ -60,6 +63,7 @@
       "source": "https://wiki.warframe.com/w/Anabolic_Pollination",
       "gameVersion": "44.1.4.1",
       "kind": "buff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun"]
       },

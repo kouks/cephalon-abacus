@@ -9,6 +9,7 @@
       "source": "https://wiki.warframe.com/w/Vicious_Bond",
       "gameVersion": "44.1.4.1",
       "kind": "enemyDebuff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
       },
@@ -38,6 +39,7 @@
       "source": "https://wiki.warframe.com/w/Sharpened_Claws",
       "gameVersion": "44.1.4.1",
       "kind": "enemyDebuff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
       },
@@ -55,6 +57,7 @@
       "source": "https://wiki.warframe.com/w/Detect_Vulnerability",
       "gameVersion": "44.1.4.1",
       "kind": "enemyDebuff",
+      "group": "companion",
       "compat": {
         "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
       },

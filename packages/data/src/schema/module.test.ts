@@ -18,3 +18,8 @@ it('refuses an effect’s own rank shares on a module without ranks', () => {
   const unranked = Object.fromEntries(Object.entries(module).filter(([key]) => key !== 'rank'));
   expect(moduleSchema.safeParse({ ...unranked, effects: [effect] }).success).toBe(false);
 });
+
+it('takes a group to list it under, a slug', () => {
+  expect(moduleSchema.safeParse({ ...module, group: 'companion' }).success).toBe(true);
+  expect(moduleSchema.safeParse({ ...module, group: 'Companion mods' }).success).toBe(false);
+});

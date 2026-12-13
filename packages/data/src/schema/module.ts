@@ -81,6 +81,8 @@ export const moduleSchema = object({
   compat: compatSchema,
   /** Modules of one group exclude each other, e.g. Serration and Amalgam Serration. */
   exclusiveGroup: slugSchema.exactOptional(),
+  /** Where the buff picker lists it besides its kind: `companion`, a companion's mod (ABA-358). */
+  group: slugSchema.exactOptional(),
   /** The mod set it is a piece of (sets/). */
   set: slugSchema.exactOptional(),
   effects: list(effectSchema),
