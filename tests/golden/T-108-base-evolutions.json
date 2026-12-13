@@ -1,0 +1,499 @@
+{
+  "id": "T-108",
+  "question": "How do an Incarnon's \"Increase Base …\" evolutions add up?",
+  "bible": "§14",
+  "gameVersion": "45",
+  "reports": [
+    {
+      "on": "2026-12-13",
+      "words": "Phase | Mode | What | Seen\n1 | Normal | Impact / Puncture / Slash | 20/160/20\n1 | Normal | Status chance | 55%\n1 | Form | Impact / Radiation | 433.3/866.7\n1 | Form | Status chance | 74%\n2 | Normal | Critical chance / multiplier | 44%/2.4x\n2 | Form | Critical chance / multiplier | 54%/3.4x\n3 | Normal | Impact / Puncture / Slash | 64 / 512 / 6\n3 | Normal | Critical chance / multiplier | 96.8% / 3.8x\n3 | Form | Impact / Radiation | 1386.7/2773.3\n3 | Form | Critical chance / multiplier | 118.8% / 5.4x"
+    },
+    {
+      "on": "2026-12-13",
+      "words": "the numbers on lex are weird all over the place. I attached a screenshot. The incarnon considers the \"on shield broken +80\" to be active all the time.\n\nthe incarnon with both II perks does 1220 whites on a charger so that should be the source of truth."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/309, the second report in chat with a screenshot of the Arsenal, on game version 45: he tests on the live game alone. A rank 30 Lex Prime, no Riven or arcane, read off the Arsenal: evolution II Hoplite Virtue (+20 base damage on Lex Prime, +80 on Lex), evolution IV Elemental Balance (+30% base status chance) or Critical Parallel (+19% base critical chance and +0.4x base critical multiplier), and in phase 3 Hornet Strike at rank 10, Pistol Gambit at rank 5 and Target Cracker at rank 5. Each base bonus adds to the attack's own stat before the mods: +20 on 18/144/18 is 20/160/20, and 64/512 with Hornet Strike's x3.2; (25% + 19%) x 2.2 = 96.8%; (2 + 0.4) x 1.6 = 3.84, shown as 3.8x. They reach the Incarnon form too: 44% + 30% = 74% status chance, (35% + 19%) x 2.2 = 118.8%, (3 + 0.4) x 1.6 = 5.44, shown as 5.4x. The Arsenal shows a critical multiplier to a tenth, so those cases allow 0.05: the engine's 12-bit 2.399 is the 2.4x shown. The form's damage in the Arsenal, 433.3/866.7 (1,300) and with Hornet Strike 1,386.7/2,773.3 (x3.2), counts Hoplite Virtue's +80 on shield break as always on (1,200 + 20 + 80), and its totals are off too: the screenshot's normal mode sums to 200 but shows 220, and its form 1,300 but shows 1,400. So the fixture leaves out the Arsenal's form damage, and takes what the form deals: with either evolution II, 1,220 white on a Charger, the 1,200 + 20 the engine gives. The report doesn't give the Charger's level or distance: the cases take a level 30 Charger's body, which has no armor, so its level changes nothing, within the 10 m before the form's falloff. Left out: phase 3's normal Slash, reported as 6 where Impact's 64 is its share.",
+  "tolerance": {
+    "arsenal": 0.0005,
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, normal: damage and status chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-hoplite-virtue", "lex-elemental-balance"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenalDamage": {
+          "impact": 20,
+          "puncture": 160,
+          "slash": 20
+        },
+        "arsenal": {
+          "statusChance": 0.55
+        }
+      }
+    },
+    {
+      "name": "Phase 1, form: status chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-hoplite-virtue", "lex-elemental-balance"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "statusChance": 0.74
+        }
+      }
+    },
+    {
+      "name": "Phase 2, normal: critical chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critChance": 0.44
+        }
+      }
+    },
+    {
+      "name": "Phase 2, normal: critical multiplier",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critMultiplier": 2.4
+        }
+      },
+      "tolerance": {
+        "arsenal": 0.05
+      }
+    },
+    {
+      "name": "Phase 2, form: critical chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critChance": 0.54
+        }
+      }
+    },
+    {
+      "name": "Phase 2, form: critical multiplier",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critMultiplier": 3.4
+        }
+      },
+      "tolerance": {
+        "arsenal": 0.05
+      }
+    },
+    {
+      "name": "Phase 3, normal: damage and critical chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike",
+              "rank": 10
+            },
+            {
+              "moduleId": "pistol-gambit",
+              "rank": 5
+            },
+            {
+              "moduleId": "target-cracker",
+              "rank": 5
+            }
+          ],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenalDamage": {
+          "impact": 64,
+          "puncture": 512
+        },
+        "arsenal": {
+          "critChance": 0.968
+        }
+      }
+    },
+    {
+      "name": "Phase 3, normal: critical multiplier",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike",
+              "rank": 10
+            },
+            {
+              "moduleId": "pistol-gambit",
+              "rank": 5
+            },
+            {
+              "moduleId": "target-cracker",
+              "rank": 5
+            }
+          ],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critMultiplier": 3.8
+        }
+      },
+      "tolerance": {
+        "arsenal": 0.05
+      }
+    },
+    {
+      "name": "Phase 3, form: critical chance",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike",
+              "rank": 10
+            },
+            {
+              "moduleId": "pistol-gambit",
+              "rank": 5
+            },
+            {
+              "moduleId": "target-cracker",
+              "rank": 5
+            }
+          ],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critChance": 1.188
+        }
+      }
+    },
+    {
+      "name": "Phase 3, form: critical multiplier",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike",
+              "rank": 10
+            },
+            {
+              "moduleId": "pistol-gambit",
+              "rank": 5
+            },
+            {
+              "moduleId": "target-cracker",
+              "rank": 5
+            }
+          ],
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "neutral-dummy",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critMultiplier": 5.4
+        }
+      },
+      "tolerance": {
+        "arsenal": 0.05
+      }
+    },
+    {
+      "name": "The form with Hoplite Virtue, on a Charger",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-hoplite-virtue"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1220
+        }
+      }
+    },
+    {
+      "name": "The form with Trusty Sidearm, on a Charger",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "modules": [],
+          "evolutions": ["lex-trusty-sidearm"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1220
+        }
+      }
+    }
+  ]
+}
