@@ -66,31 +66,13 @@ const stackedOf = ({ effects }: Module) =>
 
 export const isStackedReader = (module: Module) => stackedOf(module) !== undefined;
 
-export type PlayerNote = { readonly text: string; readonly isWarning: boolean };
-
-/** "150 of 150 energy set: meets 90%", or under it, a warning; none where no max energy is set. */
-const at90Note = ({ energy = 0, maxEnergy = 0 }: Player): PlayerNote | undefined => {
-  if (maxEnergy === 0) return undefined;
-  const meets = energy >= 0.9 * maxEnergy;
-  const set = `${formatStat(energy)} of ${formatStat(maxEnergy)} energy set`;
-  return { text: `${set}: ${meets ? 'meets' : 'under'} 90%`, isWarning: !meets };
-};
-
-/** "A cast adds 0.5% of your energy: 1.75x at 150". */
-const stackNote = (effect: Effect, player: Player): PlayerNote | undefined => {
-  const stat = statOf(effect);
-  if (stat === undefined || typeof effect.value === 'number') return undefined;
+/** Under its name, what each stack adds: "A cast adds 0.5% of your energy: 1.75x at 150". */
+export const playerNoteOf = (module: Module, player: Player) => {
+  const effect = stackedOf(module);
+  const stat = effect === undefined ? undefined : statOf(effect);
+  if (effect === undefined || stat === undefined || typeof effect.value === 'number')
+    return undefined;
   const amount = player[stat] ?? 0;
   const adds = `A ${stackOf(effect) ?? 'stack'} adds ${formatShare(effect.value.value)} of your ${STAT_NAMES[stat]}`;
-  return {
-    text: `${adds}: ${amountOf(effect, givenAt(effect, amount))} at ${formatStat(amount)}`,
-    isWarning: false,
-  };
-};
-
-/** Under its name: whether the energy set meets 90% of the max, or what each stack adds. */
-export const playerNoteOf = (module: Module, player: Player): PlayerNote | undefined => {
-  if (module.effects.some(isAt90)) return at90Note(player);
-  const stacked = stackedOf(module);
-  return stacked === undefined ? undefined : stackNote(stacked, player);
+  return `${adds}: ${amountOf(effect, givenAt(effect, amount))} at ${formatStat(amount)}`;
 };

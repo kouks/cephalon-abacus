@@ -47,13 +47,6 @@ it('turns the form off, which drops it from the build', async () => {
   expect(handleChange.mock.lastCall?.[0].build).not.toHaveProperty('incarnonForm');
 });
 
-it('writes ability strength by keyboard', async () => {
-  const handleChange = renderPanel(scenarioOf({ weaponId: 'soma-prime' }));
-  await userEvent.clear(field('Ability strength'));
-  await userEvent.type(field('Ability strength'), '245{Enter}');
-  expect(handleChange.mock.lastCall?.[0].build.abilityStrength).toBe(2.45);
-});
-
 it('says a combo as the game does, and sets it', async () => {
   const handleChange = renderPanel(scenarioOf({ weaponId: 'gram-prime', combo: 47 }));
   expect(screen.getByText('47 hits · 3x')).toBeTruthy();

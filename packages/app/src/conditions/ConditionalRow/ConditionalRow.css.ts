@@ -78,5 +78,3 @@ export const playerNote = style({
   color: theme.color.text.secondary,
   fontSize: theme.size.sm,
 });
-
-export const warningIcon = style({ display: 'flex', color: theme.color.feedback.warning });
