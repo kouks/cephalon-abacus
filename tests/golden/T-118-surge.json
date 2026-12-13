@@ -11,9 +11,13 @@
     {
       "on": "2026-12-12",
       "words": "It was base Mag, Pull, 100% efficiency, max rank Surge and game version 45 and a couple hotfixes. I will always test on the current game version, don't have access to older ones.\nAttaching charged shot Arsenal screenshot\n223 before cast, 192 after, multi shown is 1.96x, 3734 white\nI think 182 was misread for 192.\n731 white is correct for no multiplier.\nSeveral casts:\nenergy 380 -> 348 -> 317\nmulti 1x -> 2.74x -> 4.33x"
+    },
+    {
+      "on": "2026-12-13",
+      "words": "Yes, it was yellow."
     }
   ],
-  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/361, the second report in chat, on game version 45 with a couple of hotfixes: he tests on the live game alone. The base Epitaph at rank 30 with no mods, its charged shot, and Secondary Surge at rank 5, on Mag, whose Pull cost 31.25 energy. A level 100 Infested Charger, Steel Path off, body shots. Surge gives +0.5% for each point of energy a cast leaves, and casts add up to x8: 380 before a cast leaves 348.75, x2.74375 (the bar's 2.74), and a second cast leaving 317.5 takes it to x4.33125 (the bar's 4.33). The step for each whole 200 that the wiki's description reads as is out. The HUD shows energy rounded down (348.75 as 348, 317.5 as 317), so the 192 before a cast that Pavel corrected from 182 is 192 to 193: the case takes 192.5, 161.25 left, with a tolerance of 1.9, the 1.83 that half a point of energy moves the hit. How many casts reached x8 isn't reported; the case takes 14 at 348.75 left, well past it. The engine takes one energy for every cast, though each cast leaves less: two casts from 380 are its x4.33 at their mean, 333.125 left. The charged shot deals twice what the wiki and the Arsenal show (120 Impact, 45 Puncture, 135 Slash, 300 in all): 731 white with no cast, where 300 gives 365.625 on the Charger, and every reading carries the x2. The Epitaph's wiki page has no x2, but its Known Bugs speak of a charge bonus (2x) on charged shots. The library leaves the base Epitaph out (its after-charge rule), so the fixture brings it, with the charged shot at twice the wiki's damage, until the library has it (ABA-331). Left out: the 1445 after 223, which Pavel read again as 3734 at the bar's 1.96, a yellow's number (1903 x 1.96 = 3730), asked about in the issue.",
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/361, the second report in chat, on game version 45 with a couple of hotfixes: he tests on the live game alone. The base Epitaph at rank 30 with no mods, its charged shot, and Secondary Surge at rank 5, on Mag, whose Pull cost 31.25 energy. A level 100 Infested Charger, Steel Path off, body shots. Surge gives +0.5% for each point of energy a cast leaves, and casts add up to x8: 380 before a cast leaves 348.75, x2.74375 (the bar's 2.74), and a second cast leaving 317.5 takes it to x4.33125 (the bar's 4.33). The step for each whole 200 that the wiki's description reads as is out. The HUD shows energy rounded down (348.75 as 348, 317.5 as 317), so the 192 before a cast that Pavel corrected from 182 is 192 to 193: the case takes 192.5, 161.25 left, with a tolerance of 1.9, the 1.83 that half a point of energy moves the hit. How many casts reached x8 isn't reported; the case takes 14 at 348.75 left, well past it. The engine takes one energy for every cast, though each cast leaves less: two casts from 380 are its x4.33 at their mean, 333.125 left. The charged shot deals twice what the wiki and the Arsenal show (120 Impact, 45 Puncture, 135 Slash, 300 in all): 731 white with no cast, where 300 gives 365.625 on the Charger, and every reading carries the x2. The Epitaph's wiki page has no x2, but its Known Bugs speak of a charge bonus (2x) on charged shots. The library leaves the base Epitaph out (its after-charge rule), so the fixture brings it, with the charged shot at twice the wiki's damage, until the library has it (ABA-331). The 1445 after 223 Pavel read again as 3734 at the bar's 1.96, which he called white, then, asked, yellow (the third report): 1903 x 1.96 = 3730. 223 before the cast is 223 to 224, and 192 after it 192 to 193, so 192 to 192.75 left: the case takes the middle, 192.375, with a tolerance of 3.6, the 3.57 that 0.375 of a point moves the yellow.",
   "tolerance": {
     "hits": 0.5
   },
@@ -208,6 +212,58 @@
       },
       "tolerance": {
         "hits": 1.9
+      }
+    },
+    {
+      "name": "223 energy, one cast: 192 to 192.75 left, a yellow",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [
+            {
+              "moduleId": "secondary-surge",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "secondary-surge",
+                "trigger": "onAbilityCast",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "energy": 192.375
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3734
+        }
+      },
+      "tolerance": {
+        "hits": 3.6
       }
     },
     {
