@@ -4,7 +4,8 @@ import { theme } from '@/theme/Theme.css';
 
 import { focusRing, TOUCH } from '../Control.css';
 
-export const tabs = style({ display: 'flex', flexDirection: 'column' });
+/** As tall as the room its parent gives, a dialog's body, so a panel's columns can fill it. */
+export const tabs = style({ display: 'flex', flexDirection: 'column', minHeight: '100%' });
 
 /** The tabs, and what sits at the row's end, on the raised ground, ruled above and below, flush with the panel. */
 export const row = style({
@@ -66,4 +67,8 @@ export const tab = style([
   },
 ]);
 
-export const panel = style([focusRing, { borderRadius: theme.radius.sm }]);
+/** The room under the tabs, which its content can take with `flex: 1`. */
+export const panel = style([
+  focusRing,
+  { display: 'flex', flexDirection: 'column', flex: 1, borderRadius: theme.radius.sm },
+]);

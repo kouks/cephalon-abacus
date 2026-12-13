@@ -11,15 +11,24 @@ import {
   withAll,
   withStacks,
 } from '../conditionals';
+import type { PlayerReader } from '../playerReaders';
 import type { ConditionalListProps } from './ConditionalList';
 
 const AIMING = 'Set by Aiming, in Combat and effort';
 const NEVER_MET = 'kept all fight';
+const SPENT = 'the next shot spends them';
 
-const notesOf = ({ trigger }: Switched) => {
-  if (trigger === 'whileAiming') return { setBy: AIMING };
-  return isNeverMet(trigger) ? { note: NEVER_MET } : {};
+type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
+
+const notesOf = (switched: Switched, isSpent: IsSpent) => {
+  if (switched.trigger === 'whileAiming') return { setBy: AIMING };
+  if (!isNeverMet(switched.trigger)) return {};
+  return { note: isSpent(switched) ? SPENT : NEVER_MET };
 };
+
+/** The stats a module reads, on its row. */
+const readerParts = (reader: PlayerReader | undefined) =>
+  reader === undefined ? {} : { fields: reader.fields, ...defined({ playerNote: reader.note }) };
 
 /** A module's rows together, where it first comes: the engine lists what effects require last. */
 const bySource = (switches: readonly Switched[]) => {
@@ -40,29 +49,50 @@ const allButton = (all: Conditionals['all'], props: ConditionalListProps) =>
         },
       };
 
+/**
+ * A row for each conditional, at the stacks it starts with, the stats its module reads on its
+ * first; then a row for each module that reads them with no conditional.
+ */
+const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
+  const { conditionals, isAiming, onChange, readers = [], isSpent = () => false } = props;
+  const readerOf = (id: string) => readers.find(({ moduleId }) => moduleId === id);
+  const isFirst = (id: string, index: number) =>
+    switches.findIndex(({ source }) => source.id === id) === index;
+  const switchRows = switches.map((switched, index) => ({
+    key: `${switched.source.id} ${switched.trigger}`,
+    name: switched.source.name,
+    trigger: triggerWords(switched.trigger),
+    stacks: startingStacks(switched, conditionals, isAiming),
+    maxStacks: switched.maxStacks,
+    ...defined({ noun: stackNoun(switched.trigger) }),
+    onChange: (stacks: number) => {
+      onChange(withStacks(conditionals, switched, stacks));
+    },
+    ...notesOf(switched, isSpent),
+    ...(isFirst(switched.source.id, index) ? readerParts(readerOf(switched.source.id)) : {}),
+  }));
+  const readerRows = readers
+    .filter(({ moduleId }) => switches.every(({ source }) => source.id !== moduleId))
+    .map((reader) => ({
+      key: reader.moduleId,
+      name: reader.name,
+      trigger: reader.reads,
+      ...readerParts(reader),
+    }));
+  return [...switchRows, ...readerRows];
+};
+
 /** A row for each conditional, at the stacks it starts with, and buttons that set them all. */
 export const useConditionalList = (props: ConditionalListProps) => {
-  const { conditionals, isAiming, onChange } = props;
   const switches = bySource(props.switches);
+  const rows = rowsOf(props, switches);
   return {
-    rows: switches.map((switched) => ({
-      key: `${switched.source.id} ${switched.trigger}`,
-      name: switched.source.name,
-      trigger: triggerWords(switched.trigger),
-      stacks: startingStacks(switched, conditionals, isAiming),
-      maxStacks: switched.maxStacks,
-      ...defined({ noun: stackNoun(switched.trigger) }),
-      onChange: (stacks: number) => {
-        onChange(withStacks(conditionals, switched, stacks));
-      },
-      ...notesOf(switched),
-    })),
+    rows,
+    hasSwitches: switches.length > 0,
     statusNotes: props.statusNotes ?? [],
     setStatuses: defined({ onPress: props.onSetStatuses }),
     isEmpty:
-      switches.length === 0 &&
-      props.holster === undefined &&
-      (props.statusNotes ?? []).length === 0,
+      rows.length === 0 && props.holster === undefined && (props.statusNotes ?? []).length === 0,
     allOn: allButton('on', props),
     allOff: allButton('off', props),
     killRate: props.killRate,

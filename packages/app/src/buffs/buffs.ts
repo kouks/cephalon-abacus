@@ -49,12 +49,14 @@ const WORDS: readonly (readonly [string, string])[] = [
   ['crit.chance', 'crit chance'],
   ['crit.damage', 'crit damage'],
   ['fireRate', 'fire rate'],
+  ['multishot', 'multishot'],
   ['damage.faction', 'faction damage'],
 ];
 
-const wordFor = (bucket: string) => WORDS.find(([start]) => bucket.startsWith(start))?.[1];
+export const wordFor = (bucket: string) => WORDS.find(([start]) => bucket.startsWith(start))?.[1];
 
-const amountOf = ({ op }: Effect, value: number) => {
+/** A value as its op gives it: "+45%", or "2.5x" where it multiplies. */
+export const amountOf = ({ op }: Effect, value: number) => {
   if (op === 'MULTIPLY') return formatMultiplier(1 + value);
   if (op === 'OVERRIDE') return formatMultiplier(value);
   return formatBonus(value);

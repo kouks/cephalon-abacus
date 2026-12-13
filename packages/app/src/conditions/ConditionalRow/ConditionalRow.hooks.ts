@@ -1,19 +1,28 @@
+import { useId } from 'react';
+
 import type { ConditionalRowProps } from './ConditionalRow';
 
 /** A row of one stack is a switch; of more, a stepper. Both name the row for screen readers. */
 export const useConditionalRow = (props: ConditionalRowProps) => {
-  const { name, trigger, stacks, maxStacks, onChange } = props;
+  const { name, trigger, stacks = 0, maxStacks = 0, onChange } = props;
   const isToggle = maxStacks === 1;
+  const nameId = useId();
+  const fieldsId = useId();
   return {
     isToggle,
+    /** A switch or a stepper, where it has a switch the row sets. */
+    hasControl: onChange !== undefined && props.setBy === undefined,
     /** Under a stepper: what its stacks count. Its name says it too, so screen readers skip it. */
     noun: isToggle || props.setBy !== undefined ? undefined : props.noun,
+    nameId,
+    fieldsId,
+    fieldsLabel: `${nameId} ${fieldsId}`,
     toggle: {
       isLabelHidden: true,
       label: `${name}, ${trigger}: on at the start`,
       isSelected: stacks > 0,
       onChange: (isOn: boolean) => {
-        onChange(isOn ? 1 : 0);
+        onChange?.(isOn ? 1 : 0);
       },
     },
     stepper: {
@@ -21,7 +30,9 @@ export const useConditionalRow = (props: ConditionalRowProps) => {
       isLabelHidden: true,
       value: stacks,
       maxValue: maxStacks,
-      onChange,
+      onChange: (value: number) => {
+        onChange?.(value);
+      },
     },
   };
 };
