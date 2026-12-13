@@ -58,9 +58,9 @@ type ConditionalsTab = {
 };
 
 /**
- * "2 of 3 on · 150 of 150 energy · 1.5 kills/s": the conditionals that start with stacks, but those
- * aiming sets, which aren't set there, the energy where a module reads it, reloading by holstering
- * where it is on, and the kills elsewhere where any are set.
+ * "2 of 3 on · Reloads while holstered · 150 of 150 energy · 1.5 kills/s": the conditionals that
+ * start with stacks, but those aiming sets, which aren't set there, reloading by holstering where it
+ * is on, the energy where a module reads it, and the kills elsewhere where any are set.
  */
 export const conditionalsSummaryOf = (
   { switches, readers = [], holster }: ConditionalsTab,
@@ -74,8 +74,8 @@ export const conditionalsSummaryOf = (
   const energy = energyOf(readers, scenario.build.player);
   return [
     counted.length === 0 ? 'None in the build' : count,
-    ...energy,
     ...holstered,
+    ...energy,
     ...kills,
   ].join(' · ');
 };
