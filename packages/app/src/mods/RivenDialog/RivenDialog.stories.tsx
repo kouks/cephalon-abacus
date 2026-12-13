@@ -28,7 +28,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A riven of the user's for the Felarx kept already, under the form. */
+/** A riven of the user's for the Felarx kept already, beside the form. */
 export const WithARiven: Story = {};
 
 /** None kept for this weapon yet. */

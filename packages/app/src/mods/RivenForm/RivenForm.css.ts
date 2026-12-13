@@ -14,10 +14,8 @@ export const fields = style({
   flexDirection: 'column',
   gap: theme.space[4],
   flex: '1 1 320px',
-  maxWidth: '560px',
+  maxWidth: '480px',
 });
-
-export const row = style({ display: 'flex', flexWrap: 'wrap', gap: theme.space[4] });
 
 export const stats = style({
   display: 'flex',
@@ -35,10 +33,11 @@ export const legend = style({
   fontWeight: theme.weight.semibold,
 });
 
+/** A stat's picker and its value, in columns that line up from row to row. */
 export const stat = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+  alignItems: 'start',
   gap: theme.space[3],
 });
 
@@ -47,7 +46,7 @@ export const preview = style({
   flexDirection: 'column',
   alignItems: 'flex-start',
   gap: theme.space[4],
-  width: '240px',
+  width: '200px',
 });
 
 export const notes = style({ display: 'flex', flexDirection: 'column', gap: theme.space[1] });

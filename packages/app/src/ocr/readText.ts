@@ -2,6 +2,10 @@ import langUrl from '@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz?ur
 import coreUrl from 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js?url';
 import workerUrl from 'tesseract.js/dist/worker.min.js?url';
 
+import { must } from '@abacus/data/assert';
+
+import { inkOf, scaleOf } from './ink';
+
 /** The app's own copies, absolute, as Tesseract's worker (a blob) fetches them. */
 const absolute = (url: string) => new URL(url, location.href).href;
 
@@ -10,15 +14,31 @@ const absolute = (url: string) => new URL(url, location.href).href;
 // query the server ignores. Pass `{ code, data }` once that is fixed.
 const LANG_PATH = `${absolute(langUrl)}?`;
 
+/** The image larger where it is small, its text black on white, as Tesseract reads best. */
+const prepared = async (image: Blob): Promise<Blob> => {
+  const bitmap = await createImageBitmap(image);
+  const scale = scaleOf(bitmap.width);
+  const [width, height] = [bitmap.width, bitmap.height].map((side) => Math.round(side * scale));
+  const canvas = new OffscreenCanvas(width ?? 1, height ?? 1);
+  const context = must(canvas.getContext('2d'), 'A canvas draws in 2D');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  inkOf(pixels.data);
+  context.putImageData(pixels, 0, 0);
+  return canvas.convertToBlob();
+};
+
 // shortcut: the SIMD build alone, which every browser since Safari 16.4 runs; serve the other
 // cores if an older one must read.
 /**
  * The text in an image, read in the browser by Tesseract (ABA-110, decided 6 Dec 2026): the image
  * never leaves the machine, and Tesseract's engine and English data are the app's own files,
- * fetched the first time a screenshot is read.
+ * fetched the first time a screenshot is read. It looks for text scattered over the image, as a
+ * card's or the arsenal's is, line by line, each line in the text it gives.
  */
 export const readText = async (image: Blob): Promise<string> => {
-  const { createWorker, OEM } = await import('tesseract.js');
+  const { createWorker, OEM, PSM } = await import('tesseract.js');
   // Tesseract tells its errorHandler where the engine fails, and never settles its promise.
   const failed = Promise.withResolvers<never>();
   const options = {
@@ -32,7 +52,9 @@ export const readText = async (image: Blob): Promise<string> => {
   };
   const worker = await Promise.race([createWorker('eng', OEM.LSTM_ONLY, options), failed.promise]);
   try {
-    return (await Promise.race([worker.recognize(image), failed.promise])).data.text;
+    await worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT });
+    const read = worker.recognize(await prepared(image));
+    return (await Promise.race([read, failed.promise])).data.text;
   } finally {
     await worker.terminate();
   }

@@ -1,75 +1,102 @@
 import { useState } from 'react';
 
+import { rivenKindOf } from '@abacus/data/riven/rivenReading';
 import type { Module } from '@abacus/data/schema/module';
 
 import { download } from '@/user/download';
 
-import type { RivenDraft } from '../rivenDraft';
-import { rivenStatsIn } from '../rivenText';
+import { draftReadingOf, EMPTY_DRAFT, type RivenDraft, rivenOfDraft } from '../rivenDraft';
+import { outcomeOf } from '../rivenFields';
+import { draftOfRead, rivenStatsIn } from '../rivenText';
 import type { RivenDialogProps } from './RivenDialog';
 
 /** What the file of the user's items is called. */
 const EXPORT_NAME = 'abacus-items.json';
 
-type Screenshot = {
-  /** What the form starts from: its stats read, at rank 8. */
-  readonly draft?: RivenDraft;
-  /** Each reading remakes the form, from what was read. */
-  readonly key: number;
-  readonly note?: string;
-  readonly error?: string;
-};
+/** What was read off the last screenshot, or why it couldn't be. */
+type Shot = { readonly note?: string; readonly error?: string };
 
 const noteOf = (count: number, unread: readonly string[]) =>
   [
-    `Read ${String(count)} ${count === 1 ? 'stat' : 'stats'}: check each, and the rank, against the card.`,
+    `Read ${String(count)} ${count === 1 ? 'stat' : 'stats'}: check each against the card.`,
     'The card rounds what it shows, so +136% may be +135.96%: type the exact value if you know it.',
     ...(unread.length > 0 ? [`Not read: ${unread.join('; ')}.`] : []),
   ].join(' ');
 
+/** The riven as typed, saving it, and what went wrong last: it opens on an empty form. */
+const useDraft = (props: RivenDialogProps) => {
+  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [errors, setErrors] = useState<readonly string[]>([]);
+  const [shot, setShot] = useState<Shot>({});
+  const handleOpenChange = (isOpen: boolean) => {
+    setErrors([]);
+    setDraft(EMPTY_DRAFT);
+    setShot({});
+    props.onOpenChange(isOpen);
+  };
+  const done = (found: readonly string[]) => {
+    if (found.length === 0) handleOpenChange(false);
+    else setErrors(found);
+  };
+  const { weapon, traits } = props;
+  const made = rivenOfDraft(draft, weapon, draftReadingOf(draft, weapon, traits));
+  return {
+    draft,
+    errors,
+    shot,
+    setShot,
+    setErrors,
+    done,
+    handleOpenChange,
+    handleDraft: setDraft,
+    save: outcomeOf(made).save,
+    handleSave: () => {
+      if (made.ok) void props.onSave(made.module).then(done);
+    },
+  };
+};
+
+type Into = {
+  readonly handleDraft: (draft: RivenDraft) => void;
+  readonly setShot: (shot: Shot) => void;
+};
+
 /** A screenshot of a riven read into the form (ABA-110), or why it can't be. */
-const useScreenshot = (readText: RivenDialogProps['readText']) => {
-  const [shot, setShot] = useState<Screenshot>({ key: 0 });
+const useScreenshot = ({ readText, weapon, traits }: RivenDialogProps, into: Into) => {
   const [isReading, setReading] = useState(false);
-  const read = async (image: Blob): Promise<Screenshot> => {
-    const { stats, count, unread } = rivenStatsIn(await readText(image));
-    if (count === 0) return { key: shot.key, error: 'No riven stats in it: is it a riven’s card?' };
-    return { key: shot.key + 1, draft: { name: '', rank: 8, stats }, note: noteOf(count, unread) };
+  const read = async (image: Blob): Promise<Shot> => {
+    const { stats, unread } = rivenStatsIn(await readText(image));
+    if (stats.length === 0) return { error: 'No riven stats in it: is it a riven’s card?' };
+    into.handleDraft(draftOfRead(stats, { kind: rivenKindOf(weapon), traits }));
+    return { note: noteOf(stats.length, unread) };
   };
   const handleImage = (image: Blob) => {
     setReading(true);
     void read(image)
-      .catch((error: unknown) => ({ key: shot.key, error: `Couldn’t read it: ${String(error)}` }))
-      .then(setShot)
+      .catch((error: unknown) => ({ error: `Couldn’t read it: ${String(error)}` }))
+      .then(into.setShot)
       .finally(() => {
         setReading(false);
       });
   };
-  return { shot, isReading, handleImage };
+  return { isReading, handleImage };
 };
 
 /**
- * What went wrong last, the riven to confirm deleting, and what each button does: saving or
- * equipping closes the dialog, unless it went wrong. A screenshot fills the form.
+ * The riven as typed, what went wrong last, the riven to confirm deleting, and what each button
+ * does: saving or equipping closes the dialog, unless it went wrong. A screenshot fills the form.
  */
 export const useRivenDialog = (props: RivenDialogProps) => {
-  const [errors, setErrors] = useState<readonly string[]>([]);
+  const { done, setErrors, setShot, ...draft } = useDraft(props);
+  const screenshot = useScreenshot(props, { handleDraft: draft.handleDraft, setShot });
   const [deleting, setDeleting] = useState<Module>();
-  const screenshot = useScreenshot(props.readText);
-  const handleOpenChange = (isOpen: boolean) => {
-    setErrors([]);
-    props.onOpenChange(isOpen);
-  };
-  const done = (found: readonly string[]) => {
-    setErrors(found);
-    if (found.length === 0) props.onOpenChange(false);
-  };
   return {
+    ...draft,
     ...screenshot,
-    errors,
     deleting,
-    handleOpenChange,
-    handleSave: (riven: Module, rank: number) => void props.onSave(riven, rank).then(done),
+    handleCancel: () => {
+      draft.handleOpenChange(false);
+    },
     handleEquip: (modId: string) => {
       done(props.onEquip(modId));
     },
