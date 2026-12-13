@@ -38,9 +38,11 @@ it('lists auras for the aura, and Warframe arcanes for the arcanes, not the othe
 
 it('sums itself up, and writes its modules in slot order', () => {
   const warframe = { arcane2: AVENGER, aura: CORROSIVE, arcane1: ARACHNE };
-  expect(warframeSummaryOf(warframe, library)).toBe('Corrosive Projection, 2 arcanes');
-  expect(warframeSummaryOf({ arcane1: ARACHNE }, library)).toBe('No aura, 1 arcane');
-  expect(warframeSummaryOf({}, library)).toBe('No aura, no arcanes');
+  expect(warframeSummaryOf(warframe, library)).toBe(
+    'Corrosive Projection · Arcane Arachne · Arcane Avenger',
+  );
+  expect(warframeSummaryOf({ arcane1: ARACHNE }, library)).toBe('Arcane Arachne');
+  expect(warframeSummaryOf({}, library)).toBe('No aura or arcanes');
   expect(warframeModulesOf(warframe)).toEqual([CORROSIVE, ARACHNE, AVENGER]);
   expect(emptied(warframe, 'aura')).toEqual({ arcane2: AVENGER, arcane1: ARACHNE });
 });

@@ -25,27 +25,25 @@ const scenarioOf = (
 describe('combatSummaryOf', () => {
   const felarxWeapon = weaponOf('felarx');
 
-  it('names every setting, at its default too', () => {
-    expect(combatSummaryOf(scenarioOf(), felarxWeapon)).toBe(
-      'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
+  it('names every setting, at its default too, but the strength, which the Warframe tab has', () => {
+    expect(combatSummaryOf(scenarioOf({ abilityStrength: 2.45 }), felarxWeapon)).toBe(
+      '20 s · Not aiming · Body shots at 10 m',
     );
   });
 
-  it('names the strength, length, aim, form and miss as set', () => {
+  it('names the length, aim, form and miss as set', () => {
     const scenario = scenarioOf(
-      { abilityStrength: 2.45, aiming: true, incarnonForm: true },
+      { aiming: true, incarnonForm: true },
       { duration: 60, distance: 20, aim: { head: 0.25, body: 0.75, missBy: 2 } },
     );
     expect(combatSummaryOf(scenario, felarxWeapon)).toBe(
-      'Strength 245% · 60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
+      '60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
     );
   });
 
   it('names the part the head’s share hits, and no aiming for a melee weapon', () => {
     const scenario = scenarioOf({}, { aim: { head: 0.5, body: 0.5, weakPoint: 'back' } });
-    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe(
-      'Strength 100% · 20 s · Back 50% at 10 m',
-    );
+    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('20 s · Back 50% at 10 m');
   });
 });
 
@@ -78,12 +76,13 @@ describe('conditionalsSummaryOf', () => {
   });
 
   it('says the weapon reloads while holstered, where that is on', () => {
-    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
+    const holster = { name: 'Felarx', trigger: 'use holster to reload' };
+    const on = { switches: [], holster: { ...holster, stacks: 1 } };
+    expect(conditionalsSummaryOf(on, scenarioOf())).toBe(
       'None in the build · Reloads while holstered',
     );
-    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
-      'None in the build',
-    );
+    const off = { switches: [], holster: { ...holster, stacks: 0 } };
+    expect(conditionalsSummaryOf(off, scenarioOf())).toBe('None in the build');
   });
 });
 

@@ -38,6 +38,33 @@ test('the fight conditions open at a tab, and axe finds nothing on any of them',
   await expect(band.getByRole('button', { name: /^Buffs and debuffs/ })).toContainText('Roar');
 });
 
+test('a line of the band lists its tab in full on hover, and a click still opens the dialog there', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'A phone has no hover: a tap opens the dialog.');
+  await page.goto('/build');
+  // React Aria shows a tooltip on hover once the mouse has moved over the page, as a hand's does.
+  await page.mouse.move(0, 0);
+  const line = page
+    .getByRole('region', { name: 'Fight conditions' })
+    .getByRole('button', { name: /^Combat and effort/ });
+  await line.hover();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip.getByRole('listitem')).toHaveText([
+    '20 s',
+    'Not aiming',
+    'Body shots at 10 m',
+  ]);
+  expect(await violationsOn(page)).toEqual([]);
+  await line.click();
+  const dialog = page.getByRole('dialog', { name: 'Fight conditions' });
+  await expect(dialog.getByRole('tab', { name: 'Combat and effort' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+});
+
 test('the Warframe tab has the stats an arcane reads, and its row in Conditionals its switch alone', async ({
   page,
 }) => {
