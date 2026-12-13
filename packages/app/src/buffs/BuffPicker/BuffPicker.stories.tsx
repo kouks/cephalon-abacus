@@ -11,7 +11,7 @@ const modules = [...library.modules.values()];
 const meta = {
   title: 'Buffs/BuffPicker',
   component: BuffPicker,
-  args: { modules, added: [], onChange: fn() },
+  args: { modules, slot: 'primary', added: [], onChange: fn() },
   render: (args) => {
     const Stateful = () => {
       const [added, setAdded] = useState(args.added);
@@ -37,5 +37,7 @@ type Story = StoryObj<typeof meta>;
 /** Nothing in the fight yet. Ticking one adds it; unticking takes it out. */
 export const Nothing: Story = {};
 
-/** Roar and Sonar are in the fight, as the design's example has them. */
-export const SomeAdded: Story = { args: { added: ['roar', 'sonar'] } };
+/** Roar, Death's Harvest, Hakchum and Vicious Bond in the fight, as the design's example has them. */
+export const SomeAdded: Story = {
+  args: { added: ['roar', 'deaths-harvest', 'hakchum', 'vicious-bond'] },
+};

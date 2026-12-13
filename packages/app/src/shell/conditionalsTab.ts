@@ -59,6 +59,7 @@ export const conditionalsOf = (
       },
     }),
     isSpent: isSpentIn(library),
+    buffIds: (props.build.buffs ?? []).map(({ moduleId }) => moduleId),
     ...defined({ holster: holsterOf(props, weaponName) }),
   };
 };

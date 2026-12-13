@@ -29,9 +29,9 @@ test('the fight conditions open at a tab, and axe finds nothing on any of them',
   await expect(dialog.getByRole('region', { name: 'Effort' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await dialog.getByRole('tab', { name: 'Buffs and debuffs' }).click();
-  await dialog.getByRole('checkbox', { name: 'Roar', exact: true }).focus();
+  await dialog.getByRole('checkbox', { name: /^Roar \+/ }).focus();
   await page.keyboard.press('Space');
-  await expect(dialog.getByRole('group', { name: 'Roar' })).toBeVisible();
+  await expect(dialog.getByRole('group', { name: 'Roar', exact: true })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

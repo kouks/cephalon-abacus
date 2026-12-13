@@ -3,9 +3,7 @@ import { useId, useState } from 'react';
 import { must } from '@abacus/data/assert';
 import type { HitTrace } from '@abacus/engine';
 
-import { defined } from '@/ui/props';
-
-import { withBuffs } from '../builds';
+import { chipsOf, pickerOf } from '../buffsTab';
 import { conditionalsOf, type Write } from '../conditionalsTab';
 import { buffsRowsOf, conditionalsRowsOf, type TipRow, warframeRowsOf } from '../conditionsRows';
 import {
@@ -17,47 +15,6 @@ import {
 } from '../conditionsSummary';
 import { warframeSummaryOf } from '../warframe';
 import type { ConditionsSectionProps } from './ConditionsSection';
-
-/** Each buff's chip, writing a new strength or its removal into the build. */
-const chipsOf = ({ library, build, onChange }: ConditionsSectionProps) => {
-  const buffs = build.buffs ?? [];
-  return buffs.map((buff) => ({
-    key: buff.moduleId,
-    module: must(library.modules.get(buff.moduleId), 'A buff is in the library'),
-    ...defined({ abilityStrength: buff.abilityStrength }),
-    playerStrength: build.build.abilityStrength ?? 1,
-    onStrengthChange: (abilityStrength: number | undefined) => {
-      const next = { moduleId: buff.moduleId, ...defined({ abilityStrength }) };
-      onChange(
-        withBuffs(
-          build,
-          buffs.map((each) => (each === buff ? next : each)),
-        ),
-      );
-    },
-    onRemove: () => {
-      onChange(
-        withBuffs(
-          build,
-          buffs.filter((each) => each !== buff),
-        ),
-      );
-    },
-  }));
-};
-
-/** Every buff to tick, those in the fight ticked: a tick adds one after the others. */
-const pickerOf = ({ library, build, onChange }: ConditionsSectionProps) => {
-  const buffs = build.buffs ?? [];
-  return {
-    modules: [...library.modules.values()],
-    added: buffs.map(({ moduleId }) => moduleId),
-    onChange: (moduleId: string, isAdded: boolean) => {
-      const others = buffs.filter((each) => each.moduleId !== moduleId);
-      onChange(withBuffs(build, isAdded ? [...others, { moduleId }] : others));
-    },
-  };
-};
 
 /** The dialog's tabs' contents, each writing into the build or the scenario. */
 const contentsOf = (
@@ -82,7 +39,7 @@ const contentsOf = (
     // Where the shots go is the target's, which every build shares, as the combat settings are.
     effort: { scenario, library, onChange: props.onScenarioChange },
     conditionals: conditionalsOf(props, hit, { write, onSetStatuses, weaponName: weapon.name }),
-    chips: chipsOf(props),
+    chips: chipsOf(props, hit),
     picker: pickerOf(props),
   };
 };

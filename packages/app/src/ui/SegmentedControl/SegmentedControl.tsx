@@ -5,6 +5,7 @@ import { DamageText } from '@/damage/DamageText/DamageText';
 
 import { groupHead } from '../Band.css';
 import * as chips from '../Chips/Chips.css';
+import * as tabs from '../Tabs/Tabs.css';
 import * as styles from './SegmentedControl.css';
 import { useSegmentedControl } from './SegmentedControl.hooks';
 
@@ -37,6 +38,8 @@ type Option = {
   readonly detail?: string;
   readonly color?: string;
   readonly section?: string;
+  /** How many it holds, muted after a segment's label, as a tab's: "Vulnerability 2". */
+  readonly count?: number;
 };
 
 /** A card: its label in small capitals over its detail, each marked where it names a damage type. */
@@ -82,7 +85,8 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
             <Card key={option.id} {...option} />
           ) : (
             <ToggleButton key={option.id} id={option.id} className={styles.segment}>
-              {option.label}
+              {option.count === undefined ? option.label : `${option.label} `}
+              {option.count !== undefined && <span className={tabs.count}>{option.count}</span>}
             </ToggleButton>
           ),
         )}

@@ -30,6 +30,8 @@ export type ConditionalListProps = {
   readonly isSpent?: (switched: Switched) => boolean;
   /** Reloading by holstering, where something reloads the weapon while holstered (`holsterRowOf`). */
   readonly holster?: ConditionalRowProps;
+  /** The buffs and debuffs in the fight: their chips set their conditionals, as Vicious Bond's hits. */
+  readonly buffIds?: readonly string[];
 };
 
 type List = ReturnType<typeof useConditionalList>;
