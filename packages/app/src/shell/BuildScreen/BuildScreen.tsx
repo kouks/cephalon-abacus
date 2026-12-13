@@ -54,6 +54,7 @@ const Conditions = ({ screen, library }: Omit<Of, 'engine'>) => (
     scenario={screen.scenario}
     onChange={screen.handleBuild}
     onScenarioChange={screen.handleCombat}
+    onTargetChange={screen.handleTarget}
     {...defined({ attacks: screen.attacks })}
   />
 );

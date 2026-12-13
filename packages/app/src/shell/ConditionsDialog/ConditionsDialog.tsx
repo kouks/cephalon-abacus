@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { BuffChip, type BuffChipProps } from '@/buffs/BuffChip/BuffChip';
 import { BuffPicker, type BuffPickerProps } from '@/buffs/BuffPicker/BuffPicker';
 import { CombatPanel, type CombatPanelProps } from '@/combat/CombatPanel/CombatPanel';
@@ -27,6 +29,8 @@ export type ConditionsDialogProps = {
   /** A chip of each buff in the fight. */
   readonly chips: readonly (BuffChipProps & { readonly key: string })[];
   readonly picker: BuffPickerProps;
+  /** A dialog over it: the target's, where a status a module counts is set. */
+  readonly children?: ReactNode;
 };
 
 const InTheFight = ({ chips }: Pick<ConditionsDialogProps, 'chips'>) => (
@@ -89,6 +93,7 @@ export const ConditionsDialog = (props: ConditionsDialogProps) => {
         }}
         tabs={CONDITIONS_TABS.map(({ id, label }) => ({ id, label, content: content[id] }))}
       />
+      {props.children}
     </Dialog>
   );
 };

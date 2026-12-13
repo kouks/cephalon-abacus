@@ -1,7 +1,16 @@
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 
+import { defined } from '@/ui/props';
+
 import type { Switched } from '../conditionals';
-import { isNeverMet, startingStacks, triggerWords, withAll, withStacks } from '../conditionals';
+import {
+  isNeverMet,
+  stackNoun,
+  startingStacks,
+  triggerWords,
+  withAll,
+  withStacks,
+} from '../conditionals';
 import type { ConditionalListProps } from './ConditionalList';
 
 const AIMING = 'Set by Aiming, in Combat and effort';
@@ -42,11 +51,18 @@ export const useConditionalList = (props: ConditionalListProps) => {
       trigger: triggerWords(switched.trigger),
       stacks: startingStacks(switched, conditionals, isAiming),
       maxStacks: switched.maxStacks,
+      ...defined({ noun: stackNoun(switched.trigger) }),
       onChange: (stacks: number) => {
         onChange(withStacks(conditionals, switched, stacks));
       },
       ...notesOf(switched),
     })),
+    statusNotes: props.statusNotes ?? [],
+    setStatuses: defined({ onPress: props.onSetStatuses }),
+    isEmpty:
+      switches.length === 0 &&
+      props.holster === undefined &&
+      (props.statusNotes ?? []).length === 0,
     allOn: allButton('on', props),
     allOff: allButton('off', props),
     killRate: props.killRate,

@@ -22,8 +22,10 @@ export const trigger = style({ color: theme.color.text.secondary });
 /** As tall as a stepper, whatever it holds, so every row is. */
 export const control = style({
   display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'flex-end',
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  justifyContent: 'center',
+  gap: '2px',
   minHeight: theme.control.md,
   textAlign: 'right',
   '@media': { [TOUCH]: { minHeight: `calc(${theme.control.lg} + 2px)` } },
