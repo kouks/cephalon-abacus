@@ -7,6 +7,7 @@ import { must } from '@abacus/data/assert';
 import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
+import { readWords } from '@/ocr/readText';
 import { kindOf } from '@/weapons/weaponText';
 
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
@@ -22,12 +23,10 @@ const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
  * on to the first empty slot, but stays where the grid is full, so the next replaces it again
  * (ABA-301). While the picker is open, the slot it fills next is marked.
  */
-const useTarget = (props: WeaponSectionProps) => {
+const useTarget = (props: WeaponSectionProps, setArcaneOpen: (isOpen: boolean) => void) => {
   const [pressed, setPressed] = useState<SlotId>();
   const [filter, setFilter] = useState<ModFilter | undefined>('damage');
   const [isPickerOpen, setPickerOpen] = useState(false);
-  const [isArcaneOpen, setArcaneOpen] = useState(false);
-  const [isRivenOpen, setRivenOpen] = useState(false);
   const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
   const handlePress = (slot: SlotId) => {
     if (slot === 'arcane') {
@@ -47,8 +46,16 @@ const useTarget = (props: WeaponSectionProps) => {
   };
   const target = { slot: pressed ?? empty ?? 0, onPicked: handlePicked };
   const next = isPickerOpen ? (pressed ?? empty) : undefined;
-  const picker = { isPickerOpen, setPickerOpen, filter, setFilter };
-  const dialogs = {
+  const picker = { isPickerOpen, handlePickerOpen: setPickerOpen, filter, handleFilter: setFilter };
+  return { target, next, handlePress, ...picker };
+};
+
+/** The section's dialogs: the arcanes', Add riven's and Import's (ABA-109). */
+const useDialogs = () => {
+  const [isArcaneOpen, setArcaneOpen] = useState(false);
+  const [isRivenOpen, setRivenOpen] = useState(false);
+  const [isImportOpen, setImportOpen] = useState(false);
+  return {
     isArcaneOpen,
     handleArcaneOpen: setArcaneOpen,
     isRivenOpen,
@@ -56,8 +63,12 @@ const useTarget = (props: WeaponSectionProps) => {
     handleAddRiven: () => {
       setRivenOpen(true);
     },
+    isImportOpen,
+    handleImportOpen: setImportOpen,
+    handleImport: () => {
+      setImportOpen(true);
+    },
   };
-  return { target, next, handlePress, ...picker, dialogs };
 };
 
 const modulesIn = (library: Library) => [...library.modules.values()];
@@ -91,14 +102,13 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     library.weapons.get(build.build.weaponId),
     'The build’s weapon is in the library',
   );
-  const { target, next, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, dialogs } =
-    useTarget(props);
+  const dialogs = useDialogs();
+  const { target, next, ...picker } = useTarget(props, dialogs.handleArcaneOpen);
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   const attackId = build.build.attackId ?? attacks?.[0]?.attackId ?? '';
   const handlers = handlersOf(props, target);
-  const { engine } = props;
   return {
     weapon,
     kind: kindOf(weapon, attackId),
@@ -110,17 +120,14 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     modules: modulesIn(library),
     parts: elementPartsOf(library.damageTypes),
     equipped,
-    handlePress,
-    isPickerOpen,
-    handlePickerOpen: setPickerOpen,
-    filter,
-    handleFilter: setFilter,
+    ...picker,
     ...dialogs,
     handleAttack: (attackId: string) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },
     ...handlers,
-    riven: rivenDialogOf({ library, engine, weapon, ...handlers }),
+    riven: rivenDialogOf({ library, engine: props.engine, weapon, ...handlers }),
+    importing: { library, build, onReplace: props.onChange, readWords },
     incarnon: incarnonOf(props, weapon),
   };
 };

@@ -18,6 +18,7 @@ const meta = {
         'minus',
         'plus',
         'search',
+        'upload',
       ],
     },
   },
