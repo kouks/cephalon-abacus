@@ -1038,6 +1038,24 @@
       }
     },
     {
+      "weapon": "cedo",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Alt-fire as Multiplying, which the wiki's data calls Alt-Fire Glaive, beside a hitscan Normal Attack, so neither the name nor the kind places it (ABA-319).",
+      "attacks": {
+        "alt-fire-glaive": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "cedo-prime",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Alt-fire as Multiplying, which the wiki's data calls Alt-Fire Glaive, beside a hitscan Normal Attack, so neither the name nor the kind places it (ABA-319).",
+      "attacks": {
+        "alt-fire-glaive": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
       "weapon": "stahlta",
       "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying, which the wiki's data calls Auto, beside a projectile Alt-Fire, so neither the name nor the kind places it (ABA-289).",
       "attacks": {

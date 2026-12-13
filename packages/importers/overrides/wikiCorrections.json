@@ -135,6 +135,14 @@
         "AttackParentIndex": 3
       },
       "reason": "The wiki gives the cluster bombs no AttackParentIndex. They are homing projectiles shot when the alt fire's plasma bomb explodes (Pavel, ABA-289), so they belong to the alt fire and cost no ammo of their own."
+    },
+    {
+      "entry": "Argonak",
+      "attack": "Full Auto Mode",
+      "fields": {
+        "Trigger": "Auto"
+      },
+      "reason": "The wiki's Trigger, \"Auto / Semi\", runs the other way to its attacks, whose first is the Semi-Auto Mode, so the part at this attack's index is Semi (ABA-319). Its name says full auto."
     }
   ]
 }

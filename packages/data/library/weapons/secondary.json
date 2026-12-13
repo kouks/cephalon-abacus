@@ -1327,6 +1327,214 @@
       ]
     },
     {
+      "id": "ballistica",
+      "name": "Ballistica",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
+      "source": "https://wiki.warframe.com/w/Ballistica",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["crossbow"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "madurai",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "slash": 640 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.2,
+            "critMultiplier": 2,
+            "statusChance": 0.2,
+            "fireRate": 3.33,
+            "ammoCost": 1,
+            "chargeTime": 0.4,
+            "afterCharge": "fireDelay",
+            "range": 80,
+            "projectileSpeed": 80,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 1.5, "max": 18 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "ballistica-headcracker",
+                "name": "Headcracker",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+              },
+              {
+                "id": "ballistica-prolific-perforation",
+                "name": "Prolific Perforation",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "ballistica-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed"],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "ballistica-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Projectile Speed"],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "ballistica-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Accuracy", "-40% Weapon Recoil"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "ballistica-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Status by +20% per projectile.",
+                  "Increase Base Status by +20% for Incarnon Form."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.2,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
+              },
+              {
+                "id": "ballistica-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%.",
+                  "Increase Base Status by +10% per projectile.",
+                  "Increase Base Status by +10% for Incarnon Form"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.1,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
+              },
+              {
+                "id": "ballistica-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +15%.",
+                  "Increase Base Critical Damage Multiplier by 1.0x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.15 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 16, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "burst-shot",
+          "name": "Burst Shot",
+          "damage": { "impact": 6.25, "puncture": 12.5, "slash": 6.25 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.025,
+          "critMultiplier": 1.5,
+          "statusChance": 0.025,
+          "fireRate": 6.67,
+          "ammoCost": 1,
+          "burstCount": 4,
+          "burstDelay": 0.05,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 10, "puncture": 80, "slash": 10 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 100,
+          "gunCOMode": { "partial": 0.25 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "bolto",
       "name": "Bolto",
       "uniqueName": "/Lotus/Weapons/Tenno/Pistol/CrossBow",
@@ -1961,6 +2169,53 @@
       ]
     },
     {
+      "id": "cyanex",
+      "name": "Cyanex",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
+      "source": "https://wiki.warframe.com/w/Cyanex",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 11, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2.2 },
+      "attacks": [
+        {
+          "id": "projectile-impact",
+          "name": "Projectile Impact",
+          "damage": { "impact": 50 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 1.4,
+          "statusChance": 0.32,
+          "fireRate": 4.67,
+          "ammoCost": 1,
+          "projectileSpeed": 24,
+          "linkedAttacks": ["projectile-explosion"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "projectile-explosion",
+          "name": "Projectile Explosion",
+          "damage": { "gas": 41 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.08,
+          "critMultiplier": 1.4,
+          "statusChance": 0.32,
+          "fireRate": 4.67,
+          "ammoCost": 0,
+          "aoe": { "radius": 0.7, "centerPct": 1, "edgePct": 0.8 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "despair",
       "name": "Despair",
       "uniqueName": "/Lotus/Weapons/Tenno/ThrowingWeapons/StalkerKunai",
@@ -2551,6 +2806,39 @@
             { "status": "freeze", "count": 1 }
           ],
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "uncharged-direct-hit",
+          "name": "Uncharged Direct Hit",
+          "damage": { "impact": 40, "puncture": 30, "slash": 30 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.8,
+          "statusChance": 0.5,
+          "fireRate": 1.75,
+          "ammoCost": 1,
+          "projectileSpeed": 80,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["uncharged-aoe"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "uncharged-aoe",
+          "name": "Uncharged AoE",
+          "damage": { "blast": 30 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.04,
+          "critMultiplier": 1.8,
+          "statusChance": 0.5,
+          "fireRate": 1.75,
+          "ammoCost": 0,
+          "aoe": { "radius": 10, "centerPct": 1, "edgePct": 0.2 },
+          "forcedProcs": [{ "status": "freeze", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -2754,6 +3042,52 @@
           "fireRate": 10,
           "ammoCost": 1,
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "fusilai",
+      "name": "Fusilai",
+      "uniqueName": "/Lotus/Weapons/Tenno/ThrowingWeapons/GlassKunai/GlassKunaiWeapon",
+      "source": "https://wiki.warframe.com/w/Fusilai",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["thrown"],
+      "compatTags": ["PROJECTILE", "THROWN"],
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 6, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 0.8 },
+      "attacks": [
+        {
+          "id": "full-auto-mode",
+          "name": "Full Auto Mode",
+          "damage": { "puncture": 30.8, "slash": 46.2 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.23,
+          "critMultiplier": 1.7,
+          "statusChance": 0.29,
+          "fireRate": 2.83,
+          "ammoCost": 1,
+          "projectileSpeed": 50,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "semi-auto-mode",
+          "name": "Semi-Auto Mode",
+          "damage": { "puncture": 30.8, "slash": 46.2 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 3,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.123,
+          "fireRate": 1.5,
+          "ammoCost": 3,
+          "projectileSpeed": 50,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3596,6 +3930,38 @@
           "ammoCost": 1,
           "falloff": { "start": 10, "end": 20, "minPct": 0.04 },
           "punchThrough": 0.5,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "kuva-kraken",
+      "name": "Kuva Kraken",
+      "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
+      "source": "https://wiki.warframe.com/w/Kuva_Kraken",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 40,
+      "exilusPolarity": "madurai",
+      "valence": true,
+      "ammo": { "magazine": 21, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 32.25, "puncture": 5.375, "slash": 5.375 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 2.3,
+          "statusChance": 0.29,
+          "fireRate": 2.83,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.03,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -5563,6 +5929,65 @@
       ]
     },
     {
+      "id": "pandero",
+      "name": "Pandero",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/TnBardPistol/TnBardPistolGun",
+      "source": "https://wiki.warframe.com/w/Pandero",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 18, "puncture": 18, "slash": 36 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.8,
+          "statusChance": 0.1,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "pandero-prime",
+      "name": "Pandero Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimePandero/PanderoPrimeWeapon",
+      "source": "https://wiki.warframe.com/w/Pandero_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 8, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 26, "puncture": 26, "slash": 52 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.8,
+          "statusChance": 0.24,
+          "fireRate": 3,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "pox",
       "name": "Pox",
       "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
@@ -5905,6 +6330,53 @@
           "fireRate": 4,
           "ammoCost": 1,
           "falloff": { "start": 18, "end": 36, "minPct": 0.25 },
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "quatz",
+      "name": "Quatz",
+      "uniqueName": "/Lotus/Weapons/Grineer/Pistols/GrnAmphisPistol/GrnAmphisPistol",
+      "source": "https://wiki.warframe.com/w/Quatz",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "SECONDARYSHOTGUN"],
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 72, "maxAmmo": 504, "reloadStyle": "magazine", "reloadTime": 2.7 },
+      "attacks": [
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": { "electricity": 11, "impact": 9, "puncture": 2, "slash": 7 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.13,
+          "critMultiplier": 1.5,
+          "statusChance": 0.27,
+          "fireRate": 15,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "burst",
+          "name": "Burst",
+          "damage": { "electricity": 11, "impact": 9, "puncture": 2, "slash": 7 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.27,
+          "critMultiplier": 2.5,
+          "statusChance": 0.19,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "burstCount": 4,
+          "burstDelay": 0,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }

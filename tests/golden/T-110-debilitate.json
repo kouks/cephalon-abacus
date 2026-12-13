@@ -17,82 +17,10 @@
       "words": "1. It is possible it was a crit, I am seeing ticks of 30 which would fit\n2. 34 yellow is correct on no stacks and 204 on 10 stacks. My readings were off."
     }
   ],
-  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/327. EFV-5 Jupiter at rank 30 with Malignant Force and High Voltage at rank 3 (60% Toxin or Electricity and 60% status each), which make all its elements Corrosive, and Primary Debilitate at rank 5; Primed Bane of Corrupted at rank 10 (+55%) where a case says. A level 100 Corrupted Heavy Gunner, Steel Path off, body shots, with 10 Corrosive stacks unless a case says none. Electricity and Toxin came about equally (9 and 7, 11 and 13, 15 and 15), so Debilitate picks either at random, as the engine does in expected value. Its DoTs count faction three times, as the wiki's Extra Hit page says of a 0-damage extra hit: 227 / 61 is 1.55 cubed. The ticks of 2 and 3 stacks (122, 453, 679) come in under 2 and 3 times as the Corrosive stacks fall off and armor comes back, so they have no case. The first report's yellow shots, 185 and 77, Pavel later read as 204 and 34, and the 67 tick as one off a yellow shot, with about 30 off a white one; the cases hold the later readings. He didn't say whether the 30 was Toxin or Electricity: both tick the same, so the case checks Toxin. The yellow shot's ticks, 67, are 67.51 by the engine, 0.01 past half a unit, so their case has a tolerance of 0.6: the hits fit the level 100 armor only so far, as 88.90 and 204.24 show 89 and 204 with the armor's share of the chain up to 0.36% lower, which makes the tick 67.27. The distance isn't reported: the cases take 3 m, inside the Buckshot's falloff. The Jupiter is in the fixture until the library has it (ABA-319): its Auto attack as the wiki gives it, its Buckshot as the importer writes it.",
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/327. EFV-5 Jupiter at rank 30 with Malignant Force and High Voltage at rank 3 (60% Toxin or Electricity and 60% status each), which make all its elements Corrosive, and Primary Debilitate at rank 5; Primed Bane of Corrupted at rank 10 (+55%) where a case says. A level 100 Corrupted Heavy Gunner, Steel Path off, body shots, with 10 Corrosive stacks unless a case says none. Electricity and Toxin came about equally (9 and 7, 11 and 13, 15 and 15), so Debilitate picks either at random, as the engine does in expected value. Its DoTs count faction three times, as the wiki's Extra Hit page says of a 0-damage extra hit: 227 / 61 is 1.55 cubed. The ticks of 2 and 3 stacks (122, 453, 679) come in under 2 and 3 times as the Corrosive stacks fall off and armor comes back, so they have no case. The first report's yellow shots, 185 and 77, Pavel later read as 204 and 34, and the 67 tick as one off a yellow shot, with about 30 off a white one; the cases hold the later readings. He didn't say whether the 30 was Toxin or Electricity: both tick the same, so the case checks Toxin. The yellow shot's ticks, 67, are 67.51 by the engine, 0.01 past half a unit, so their case has a tolerance of 0.6: the hits fit the level 100 armor only so far, as 88.90 and 204.24 show 89 and 204 with the armor's share of the chain up to 0.36% lower, which makes the tick 67.27. The distance isn't reported: the cases take 3 m, inside the Buckshot's falloff.",
   "tolerance": {
     "hits": 0.5
   },
-  "weapons": [
-    {
-      "id": "efv-5-jupiter",
-      "name": "EFV-5 Jupiter",
-      "uniqueName": "/Lotus/Weapons/Lasria/LasGooAK/LasGooAKPlayerWeapon",
-      "source": "https://wiki.warframe.com/w/EFV-5_Jupiter",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["rifle"],
-      "compatTags": ["ASSAULT_AMMO"],
-      "maxRank": 30,
-      "polarities": ["madurai", "madurai"],
-      "exilusPolarity": "madurai",
-      "ammo": {
-        "magazine": 65,
-        "maxAmmo": 540,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.5
-      },
-      "attacks": [
-        {
-          "id": "auto",
-          "name": "Auto",
-          "damage": {
-            "corrosive": 7,
-            "puncture": 31,
-            "slash": 23
-          },
-          "trigger": "auto",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.21,
-          "critMultiplier": 2.3,
-          "statusChance": 0.25,
-          "fireRate": 7.8334,
-          "ammoCost": 1,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "buckshot",
-          "name": "Buckshot",
-          "damage": {
-            "corrosive": 35,
-            "puncture": 57,
-            "slash": 35
-          },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 11,
-          "critChance": 0.21,
-          "critMultiplier": 2.1,
-          "statusChance": 0.0573,
-          "fireRate": 7.8334,
-          "ammoCost": 15,
-          "chargeTime": 1,
-          "afterCharge": "fireDelay",
-          "falloff": {
-            "start": 5,
-            "end": 10,
-            "minPct": 0.0079
-          },
-          "forcedProcs": [
-            {
-              "status": "corrosion",
-              "count": 1
-            }
-          ],
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
   "cases": [
     {
       "name": "Auto, 10 Corrosive stacks, no Bane",

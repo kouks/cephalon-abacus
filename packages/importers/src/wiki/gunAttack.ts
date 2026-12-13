@@ -9,7 +9,7 @@ import { SHOT_TYPES, TRIGGERS } from './vocabulary';
 /** What an attack's mapping needs from its weapon. */
 export type AttackContext = {
   readonly notes: Notes;
-  /** The weapon's trigger, which an attack without its own has. */
+  /** The weapon's trigger, which an attack without its own has, or a part of (`triggerOf`). */
   readonly trigger: string | undefined;
   /** Shots to its full fire rate, where it spools up. */
   readonly spool: number | undefined;
@@ -73,15 +73,33 @@ const timingOf = (attack: LuaTable, trigger: string | undefined, context: Attack
   ...(trigger === 'autoSpool' ? { spool: { shotsToMax: context.spool } } : {}),
 });
 
+/** The attack that sets this one off, if any. */
+const parentOf = (attack: LuaTable, siblings: readonly LuaTable[]) => {
+  const index = numberAt(attack, 'AttackParentIndex');
+  if (index === undefined) return undefined;
+  return siblings.find((each) => numberAt(each, 'AttackIndex') === index);
+};
+
+/**
+ * An attack's trigger in the wiki's words: its own, else its weapon's. Where the weapon's has a part
+ * per firing mode ("Auto / Charge"), an attack another sets off has its parent's, and the rest the
+ * part at their `AttackIndex`; one past the last parts keeps the whole, a note (ABA-319).
+ */
+const triggerOf = (attack: LuaTable, weapon: AttackContext): string | undefined => {
+  const own = stringAt(attack, 'Trigger');
+  const parts = (weapon.trigger ?? '').split(' / ');
+  if (own !== undefined || parts.length < 2) return own ?? weapon.trigger;
+  const parent = parentOf(attack, weapon.siblings);
+  if (parent !== undefined) return triggerOf(parent, weapon);
+  return parts[(numberAt(attack, 'AttackIndex') ?? 0) - 1] ?? weapon.trigger;
+};
+
 /** One of the wiki's attacks, as ours (BIBLE §4); the schema checks it once overrides apply. */
 export const gunAttackOf = (attack: LuaTable, weapon: AttackContext) => {
   const name = stringAt(attack, 'AttackName') ?? '';
   const notes: Notes = { add: (key, value) => weapon.notes.add(`${name}.${key}`, value) };
   const context = { ...weapon, notes };
-  const trigger = lookup(TRIGGERS, stringAt(attack, 'Trigger') ?? weapon.trigger, {
-    notes,
-    at: 'Trigger',
-  });
+  const trigger = lookup(TRIGGERS, triggerOf(attack, weapon), { notes, at: 'Trigger' });
   const shotType = lookup(SHOT_TYPES, stringAt(attack, 'ShotType'), { notes, at: 'ShotType' });
   const punchThrough = numberAt(attack, 'PunchThrough');
   const shotSpeed = numberAt(attack, 'ShotSpeed');
