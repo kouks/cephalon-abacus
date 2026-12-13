@@ -2283,6 +2283,28 @@
       "maxRank": 30,
       "polarities": ["madurai", "naramon"],
       "exilusPolarity": "naramon",
+      "innatePassives": [
+        {
+          "bucket": "fireRate",
+          "op": "MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onHeadshot",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 3 }
+          }
+        },
+        {
+          "bucket": "damage.element.toxin",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": {
+            "trigger": "onHeadshot",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 3 }
+          }
+        }
+      ],
       "incarnon": {
         "attacks": [
           {
@@ -5856,6 +5878,18 @@
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "innatePassives": [
+        {
+          "bucket": "fireRate",
+          "op": "MULTIPLY",
+          "value": 0.4,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 6 }
+          }
+        }
+      ],
       "ammo": { "magazine": 12, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.6 },
       "attacks": [
         {
