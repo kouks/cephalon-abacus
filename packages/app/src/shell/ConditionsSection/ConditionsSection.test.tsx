@@ -49,8 +49,11 @@ const openAt = async (tab: string) => {
 it('sums up each tab in the band', () => {
   renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const band = screen.getByRole('region', { name: 'Fight conditions' });
+  expect(within(band).getByRole('button', { name: /^Warframe/ }).textContent).toContain(
+    'No aura or arcanes',
+  );
   expect(within(band).getByRole('button', { name: /^Combat and effort/ }).textContent).toContain(
-    'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
+    '20 s · Not aiming · Body shots at 10 m',
   );
   expect(within(band).getByRole('button', { name: /^Conditionals/ }).textContent).toMatch(
     /\d+ of \d+ on/,
@@ -58,6 +61,20 @@ it('sums up each tab in the band', () => {
   expect(within(band).getByRole('button', { name: /^Buffs and debuffs/ }).textContent).toContain(
     'Roar',
   );
+});
+
+it('lists every item of a tab with its state, on keyboard focus of its line', async () => {
+  renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
+  const lines = async (count: number) => {
+    for (let tab = 0; tab < count; tab += 1) await userEvent.tab();
+    const tooltip = screen.getByRole('tooltip');
+    return within(tooltip)
+      .getAllByRole('listitem')
+      .map((line) => line.textContent);
+  };
+  expect(await lines(1)).toEqual(['No aura or arcanes']);
+  expect(await lines(2)).toContain('Galvanized Savvy on kill2 of 2');
+  expect(await lines(1)).toEqual(['Roar100% strength']);
 });
 
 it('opens the dialog at the tab pressed, and gives focus back on Escape', async () => {

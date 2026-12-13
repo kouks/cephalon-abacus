@@ -38,22 +38,28 @@ const effortWords = ({ aim, distance }: Scenario) => [
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
 
-/** "Strength 100% · 20 s · Not aiming · Body shots at 10 m": the first tab's settings, every one. */
+/** "20 s", "Not aiming", "Body shots at 10 m": the Combat and effort tab's settings, every one. */
+export const combatPartsOf = (scenario: Scenario, weapon: Weapon) => [
+  `${formatStat(scenario.duration)} s`,
+  ...aimingWords(scenario, weapon),
+  ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
+  ...effortWords(scenario),
+];
+
+/** "20 s · Not aiming · Body shots at 10 m". */
 export const combatSummaryOf = (scenario: Scenario, weapon: Weapon) =>
-  [
-    `Strength ${formatShare(scenario.build.abilityStrength ?? 1)}`,
-    `${formatStat(scenario.duration)} s`,
-    ...aimingWords(scenario, weapon),
-    ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
-    ...effortWords(scenario),
-  ].join(' · ');
+  combatPartsOf(scenario, weapon).join(' · ');
 
 /** What the Conditionals tab holds that its line sums up. */
-type ConditionalsTab = {
+export type ConditionalsTab = {
   readonly switches: readonly Switched[];
   /** The row that reloads by holstering, where something reloads the weapon so (`holsterRowOf`). */
-  readonly holster?: { readonly stacks?: number };
+  readonly holster?: { readonly name: string; readonly trigger: string; readonly stacks?: number };
 };
+
+/** The conditionals the tab sets: not those aiming sets, which the Combat tab does. */
+export const countedOf = (switches: readonly Switched[]) =>
+  switches.filter(({ trigger }) => trigger !== 'whileAiming');
 
 /**
  * "2 of 3 on · Reloads while holstered · 1.5 kills/s": the conditionals that start with stacks, but
@@ -64,7 +70,7 @@ export const conditionalsSummaryOf = (
   { switches, holster }: ConditionalsTab,
   scenario: Scenario,
 ) => {
-  const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming');
+  const counted = countedOf(switches);
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
   const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
   const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
