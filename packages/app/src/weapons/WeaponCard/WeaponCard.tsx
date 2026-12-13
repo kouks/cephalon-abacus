@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react';
+
+import type { Progenitor } from '@abacus/data/schema/progenitor';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import type { AttackMetrics } from '@abacus/engine';
 
@@ -15,6 +18,10 @@ export type WeaponCardProps = {
   readonly attacks: readonly AttackMetrics[];
   readonly attackId: string;
   readonly onAttackChange: (attackId: string) => void;
+  /** A Kuva, Tenet or Coda weapon's bonus element, the build's or its own: base damage of it. */
+  readonly progenitor?: Progenitor;
+  /** What goes under the firing mode: a Kuva, Tenet or Coda weapon's Valence bonus. */
+  readonly children?: ReactNode;
 };
 
 /** A stat the build changes reads base → modded; one it doesn't, its value alone. */
@@ -44,6 +51,7 @@ export const WeaponCard = (props: WeaponCardProps) => {
         value={props.attackId}
         onChange={props.onAttackChange}
       />
+      {props.children}
       <dl className={styles.stats}>
         {card.rows.map((row) => (
           <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>

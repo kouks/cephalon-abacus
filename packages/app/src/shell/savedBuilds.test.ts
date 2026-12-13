@@ -33,6 +33,15 @@ describe('the builds the browser keeps', () => {
     expect(library.weapons.has(two.builds[1]?.build.weaponId ?? '')).toBe(true);
   });
 
+  it('keeps a Kuva weapon’s Valence bonus', () => {
+    const storage = memoryStorage();
+    const added = addBuild(DEFAULT_BUILDS, weaponOf('kuva-hek'));
+    const shown = shownBuild(added);
+    const progenitor = { element: 'cold', pct: 0.42 } as const;
+    saveBuilds(storage, withShown(added, { ...shown, build: { ...shown.build, progenitor } }));
+    expect(loadBuilds(storage)?.builds[1]?.build.progenitor).toEqual(progenitor);
+  });
+
   it.each([
     ['nothing', undefined],
     ['what isn’t JSON', kept('{')],

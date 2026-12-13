@@ -1,13 +1,16 @@
 import { useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
+import type { Progenitor } from '@abacus/data/schema/progenitor';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import { must } from '@abacus/data/assert';
 
+import { patchedBuild } from '@/combat/combat';
 import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
 import { readWords } from '@/ocr/readText';
+import { carriesValence, valenceOptionsOf } from '@/weapons/valence';
 import { kindOf } from '@/weapons/weaponText';
 
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
@@ -82,6 +85,19 @@ const incarnonOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => 
   },
 });
 
+/** A Kuva, Tenet or Coda weapon's bonus element, the build's or else its own, written into the build. */
+const valenceOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => {
+  if (!carriesValence(weapon)) return undefined;
+  const value = build.build.progenitor ?? weapon.progenitor;
+  return {
+    options: valenceOptionsOf(weapon),
+    ...(value !== undefined && { value }),
+    onChange: (progenitor: Progenitor | undefined) => {
+      onChange({ ...build, build: patchedBuild(build.build, { progenitor }) });
+    },
+  };
+};
+
 const gridOf = (weapon: Weapon, options: SlotOptions, next: SlotId | undefined) => {
   const stateOf = (slot: SlotId) => ({
     ...slotStateOf(slot, options),
@@ -129,5 +145,6 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     riven: rivenDialogOf({ library, engine: props.engine, weapon, ...handlers }),
     importing: { library, build, onReplace: props.onChange, readWords },
     incarnon: incarnonOf(props, weapon),
+    valence: valenceOf(props, weapon),
   };
 };

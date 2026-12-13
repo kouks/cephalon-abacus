@@ -11,6 +11,7 @@ import { RivenDialog } from '@/mods/RivenDialog/RivenDialog';
 import { Button } from '@/ui/Button/Button';
 import { band } from '@/ui/Band.css';
 import { Loading } from '@/ui/Loading/Loading';
+import { ValenceBonus } from '@/weapons/ValenceBonus/ValenceBonus';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
 
 import type { Build } from '../builds';
@@ -46,7 +47,10 @@ const WeaponColumn = (section: Section) => (
           attacks={section.attacks}
           attackId={section.attackId}
           onAttackChange={section.handleAttack}
-        />
+          {...(section.valence?.value !== undefined && { progenitor: section.valence.value })}
+        >
+          {section.valence !== undefined && <ValenceBonus {...section.valence} />}
+        </WeaponCard>
       </div>
     )}
   </div>
