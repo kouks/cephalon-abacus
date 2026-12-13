@@ -1,10 +1,10 @@
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import { armorShare } from '@/resolve/defence';
+import { takenByAll } from '@/resolve/factors/reductionFactor';
 import type { HitTrace } from '@/trace/hitTrace';
 
 /** What the enemy takes less or more of as the headline's first hit meets it: modifiers, wards, its own. */
-const reductionOf = (trace: readonly HitTrace[]) =>
-  trace[0]?.factors.find(({ name }) => name === 'reduction')?.value ?? 1;
+const reductionOf = (trace: readonly HitTrace[]) => takenByAll(trace[0]?.factors ?? []);
 
 /**
  * Effective health (BIBLE §10): the damage of a type its armor reduces that kills the enemy from

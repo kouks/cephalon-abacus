@@ -663,6 +663,38 @@
       "stage": "target",
       "confidence": "W",
       "members": ["armor", "damage", "health", "shield", "status"]
+    },
+    {
+      "id": "enemy.damageByType",
+      "name": "Damage taken of one type: vulnerability to Heat, Cold, Void",
+      "source": "https://wiki.warframe.com/w/Damage_Vulnerability",
+      "gameVersion": "44.1.4.1",
+      "op": "MULTIPLY",
+      "scope": {},
+      "stage": "target",
+      "confidence": "W",
+      "members": [
+        "impact",
+        "puncture",
+        "slash",
+        "heat",
+        "cold",
+        "electricity",
+        "toxin",
+        "blast",
+        "corrosive",
+        "gas",
+        "magnetic",
+        "radiation",
+        "viral",
+        "void",
+        "tau",
+        "true",
+        "cinematic",
+        "finisher",
+        "shield-drain",
+        "energy-drain"
+      ]
     }
   ]
 }
