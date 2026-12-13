@@ -3,6 +3,7 @@ import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
 
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './TimeCursor.css';
 import { useTimeCursor } from './TimeCursor.hooks';
 
@@ -44,7 +45,9 @@ const Tip = ({ reading, style }: { readonly reading: Reading; readonly style: ob
               )}
               <DamageText>{label}</DamageText>
             </dt>
-            <dd>{value}</dd>
+            <dd>
+              <ShortNumber>{value}</ShortNumber>
+            </dd>
           </div>
         ))}
       </dl>

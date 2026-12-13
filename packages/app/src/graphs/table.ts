@@ -1,4 +1,4 @@
-import { formatDamage, formatSeconds, formatShare } from '@/format/numbers';
+import { formatShort, formatSeconds, formatShare } from '@/format/numbers';
 
 /** A column of a table of the fight: numbers sit right, and one column names each row. */
 export type TableColumn = {
@@ -30,7 +30,7 @@ export const sortRows = (rows: readonly TableRow[], { column, direction }: Sort)
 
 export const secondsCell = (t: number): TableCell => ({ text: formatSeconds(t), sortBy: t });
 export const damageCell = (value: number): TableCell => ({
-  text: formatDamage(value),
+  text: formatShort(value),
   sortBy: value,
 });
 export const shareCell = (value: number): TableCell => ({

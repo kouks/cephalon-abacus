@@ -1,4 +1,5 @@
 import { BarSeries } from '../BarSeries/BarSeries';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './Histogram.css';
 import { useHistogram } from './Histogram.hooks';
 
@@ -45,8 +46,14 @@ export const Histogram = (props: HistogramProps) => {
         {quantiles.map(({ key, label, value, detail, style }) => (
           <div key={key} className={styles.quantile} style={style}>
             <dt className={styles.name}>{label}</dt>
-            <dd className={styles.value}>{value}</dd>
-            {detail !== undefined && <dd className={styles.detail}>{detail}</dd>}
+            <dd className={styles.value}>
+              <ShortNumber>{value}</ShortNumber>
+            </dd>
+            {detail !== undefined && (
+              <dd className={styles.detail}>
+                <ShortNumber>{detail}</ShortNumber>
+              </dd>
+            )}
           </div>
         ))}
       </dl>

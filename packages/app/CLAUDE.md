@@ -72,7 +72,8 @@ The look is the "spin 1 - sharper" design canvas; the screens are the wireframes
 ## Numbers and copy
 
 - Show damage as the game does: whole numbers with comma thousands (`12,345`), percentages to one decimal (`28.5%`), multipliers with an x (`2.2x`). Every displayed number goes through one formatting module.
-- A short number's magnitude (K, M, B) is muted and a hair apart from its digits (`src/graphs/ShortNumber/`, ABA-282): in the app's font a B looks like an 8, so 2.686B read as 2.6868.
+- Where a fight is looked at (the sample run's views, the shot panel, the runs section and the graphs), damage and DPS are whole below a million and short from there (`formatShort`: 12.35M, ABA-362). The factor dialogs keep the exact numbers, as they show the working.
+- A short number's magnitude (K, M, B) is muted and a hair apart from its digits (`src/graphs/ShortNumber/`, ABA-282): in the app's font a B looks like an 8, so 2.686B read as 2.6868. ShortNumber mutes every magnitude in its text, so a value in words ("12.35M a tick, 6 ticks") is shown through it too.
 - Every relative number names its baseline ("+18% vs no Roar").
 - Sentence case, no exclamation marks. Buttons start with a verb and say exactly what happens.
 - Write invisible characters as escapes (`\u00a0`); `no-irregular-whitespace` is strict.

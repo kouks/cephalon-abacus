@@ -1,4 +1,4 @@
-import { formatDamage, formatSeconds } from '@/format/numbers';
+import { formatShort, formatSeconds } from '@/format/numbers';
 import { theme } from '@/theme/Theme.css';
 
 import { binsOf, quantileWordsOf, type RunBin, runOf, runValueWords } from '../runs';
@@ -13,7 +13,7 @@ const placeOf = (unit: Unit, value: number) => (unit === 'dps' ? -value : value)
 
 const stretchOf = (unit: Unit, { from, until }: RunBin) =>
   unit === 'dps'
-    ? `${formatDamage(-until)} to ${formatDamage(-from)} DPS`
+    ? `${formatShort(-until)} to ${formatShort(-from)} DPS`
     : `${formatSeconds(from)} to ${formatSeconds(until)}`;
 
 const barOf =

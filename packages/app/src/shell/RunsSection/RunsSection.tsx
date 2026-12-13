@@ -13,6 +13,7 @@ import { Loading } from '@/ui/Loading/Loading';
 import { Panel } from '@/ui/Panel/Panel';
 import { warningTag } from '@/ui/Tag.css';
 
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import * as styles from './RunsSection.css';
 import { useRunsSection } from './RunsSection.hooks';
 
@@ -42,7 +43,9 @@ const RunsPart = ({ runs }: Pick<Body, 'runs'>) =>
         {runs.numbers.map(({ key, value }) => (
           <div key={key} className={styles.number}>
             <dt>{key}</dt>
-            <dd className={styles.value}>{value}</dd>
+            <dd className={styles.value}>
+              <ShortNumber>{value}</ShortNumber>
+            </dd>
           </div>
         ))}
       </dl>
