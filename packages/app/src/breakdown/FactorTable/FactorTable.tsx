@@ -8,7 +8,7 @@ import * as styles from './FactorTable.css';
 type Column = { readonly id: string; readonly label: string };
 
 /** A total under the chain: "One pellet", and each type's damage and all of it. */
-type Total = { readonly label: string; readonly cells: readonly string[]; readonly all: string };
+type Total = { readonly label: string; readonly cells: readonly string[]; readonly all?: string };
 
 export type FactorTableProps = {
   /** "One of the 3 white pellets on the body". */
@@ -18,9 +18,24 @@ export type FactorTableProps = {
   readonly totals: readonly Total[];
   /** The factors at 1x, by name. */
   readonly ones: readonly string[];
+  /** A tick's are of its one type, so it has no All column. Absent: a pellet's. */
+  readonly kind?: 'pellet' | 'tick';
 };
 
-const Head = ({ columns }: Pick<FactorTableProps, 'columns'>) => (
+const WORDS = {
+  pellet: {
+    caption: 'The pellet’s factors, a column for each damage type',
+    hint: 'Each factor, and under it the damage so far; a factor’s name says what made it',
+  },
+  tick: {
+    caption: 'The tick’s factors',
+    hint: 'Each factor, and under it the tick so far; a factor’s name says what made it',
+  },
+} as const;
+
+type HasAll = { readonly hasAll: boolean };
+
+const Head = ({ columns, hasAll }: Pick<FactorTableProps, 'columns'> & HasAll) => (
   <thead>
     <tr>
       <th scope="col">Factor</th>
@@ -30,12 +45,12 @@ const Head = ({ columns }: Pick<FactorTableProps, 'columns'>) => (
           {label}
         </th>
       ))}
-      <th scope="col">All</th>
+      {hasAll && <th scope="col">All</th>}
     </tr>
   </thead>
 );
 
-const Row = ({ name, from, cells, all }: ChainRow) => (
+const Row = ({ name, from, cells, all, hasAll }: ChainRow & HasAll) => (
   <tr>
     <th scope="row">
       <FactorName name={name} from={from} />
@@ -46,11 +61,11 @@ const Row = ({ name, from, cells, all }: ChainRow) => (
         {sofar !== undefined && <span className={styles.sofar}>{sofar}</span>}
       </td>
     ))}
-    <td className={styles.plain}>{all}</td>
+    {hasAll && <td className={styles.plain}>{all}</td>}
   </tr>
 );
 
-const Totals = ({ totals }: Pick<FactorTableProps, 'totals'>) => (
+const Totals = ({ totals, hasAll }: Pick<FactorTableProps, 'totals'> & HasAll) => (
   <tfoot>
     {totals.map(({ label, cells, all }) => (
       <tr key={label}>
@@ -58,7 +73,7 @@ const Totals = ({ totals }: Pick<FactorTableProps, 'totals'>) => (
         {cells.map((cell, index) => (
           <td key={index}>{cell}</td>
         ))}
-        <td>{all}</td>
+        {hasAll && <td>{all}</td>}
       </tr>
     ))}
   </tfoot>
@@ -66,36 +81,42 @@ const Totals = ({ totals }: Pick<FactorTableProps, 'totals'>) => (
 
 /**
  * A pellet's factors in order, a column for each damage type: what each multiplies it by, and under
- * it the damage so far, then all of it; its totals; and the factors at 1x, by name.
+ * it the damage so far, then all of it; its totals; and the factors at 1x, by name. A tick's the
+ * same, in its one column.
  */
-export const FactorTable = ({ title, columns, rows, totals, ones }: FactorTableProps) => (
-  <div className={styles.chain}>
-    <div className={styles.heading}>
-      <h3 className={styles.title}>{title}</h3>
-      <p className={styles.hint}>
-        Each factor, and under it the damage so far; a factor’s name says what made it
-      </p>
+export const FactorTable = ({
+  title,
+  columns,
+  rows,
+  totals,
+  ones,
+  kind = 'pellet',
+}: FactorTableProps) => {
+  const hasAll = kind === 'pellet';
+  return (
+    <div className={styles.chain}>
+      <div className={styles.heading}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.hint}>{WORDS[kind].hint}</p>
+      </div>
+      {/* Many types scroll sideways, so the box is a stop by keyboard, its arrows scrolling it. */}
+      <div className={styles.scroll} role="region" aria-label="Factors" tabIndex={0}>
+        <table className={styles.table} aria-label={WORDS[kind].caption}>
+          <Head columns={columns} hasAll={hasAll} />
+          <tbody>
+            {rows.map((row) => (
+              <Row key={row.name} {...row} hasAll={hasAll} />
+            ))}
+          </tbody>
+          <Totals totals={totals} hasAll={hasAll} />
+        </table>
+      </div>
+      {ones.length > 0 && (
+        <p className={styles.ones}>
+          <span className={styles.onesLead}>{ones.length} more at 1x, changing nothing:</span>{' '}
+          {ones.join(' · ')}
+        </p>
+      )}
     </div>
-    {/* Many types scroll sideways, so the box is a stop by keyboard, its arrows scrolling it. */}
-    <div className={styles.scroll} role="region" aria-label="Factors" tabIndex={0}>
-      <table
-        className={styles.table}
-        aria-label="The pellet’s factors, a column for each damage type"
-      >
-        <Head columns={columns} />
-        <tbody>
-          {rows.map((row) => (
-            <Row key={row.name} {...row} />
-          ))}
-        </tbody>
-        <Totals totals={totals} />
-      </table>
-    </div>
-    {ones.length > 0 && (
-      <p className={styles.ones}>
-        <span className={styles.onesLead}>{ones.length} more at 1x, changing nothing:</span>{' '}
-        {ones.join(' · ')}
-      </p>
-    )}
-  </div>
-);
+  );
+};

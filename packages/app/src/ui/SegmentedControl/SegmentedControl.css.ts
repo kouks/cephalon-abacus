@@ -2,6 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+import { subhead } from '../Band.css';
 import { focusRing, TOUCH } from '../Control.css';
 
 export const root = style({
@@ -121,19 +122,18 @@ export const card = style([
   },
 ]);
 
-export const cardLabel = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.space[2],
-  color: theme.color.text.muted,
-  fontFamily: theme.font.display,
-  fontSize: theme.size.xs,
-  fontWeight: theme.weight.semibold,
-  letterSpacing: theme.tracking.caps,
-  lineHeight: '14px',
-  textTransform: 'uppercase',
-  selectors: { [`${card}[data-selected] &`]: { color: theme.color.accent.text } },
-});
+export const cardLabel = style([
+  subhead,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.space[2],
+    fontFamily: theme.font.display,
+    fontSize: theme.size.xs,
+    lineHeight: '14px',
+    selectors: { [`${card}[data-selected] &`]: { color: theme.color.accent.text } },
+  },
+]);
 
 export const cardDetail = style({
   fontSize: theme.size.md,

@@ -58,6 +58,9 @@ const STATUS_TYPES: Readonly<Record<string, string>> = {
   'Status Chance Vulnerability': 'tau',
 };
 
+/** The damage type whose mark a status takes, by its name: Bleed's Slash. */
+export const statusTypeOf = (name: string): string | undefined => STATUS_TYPES[name];
+
 /** The words that take a mark: each damage type's name, as the game writes it, and each status's. */
 const WORDS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(

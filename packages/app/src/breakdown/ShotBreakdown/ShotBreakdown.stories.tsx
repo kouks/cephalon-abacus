@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { must } from '@abacus/data/assert';
+
 import { shotPanelOf } from '@/testing/breakdowns';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
+import { tickGroupsOf } from '../ticks';
 import { ShotBreakdown } from './ShotBreakdown';
 
 const meta = {
@@ -26,16 +29,30 @@ type Story = StoryObj<typeof meta>;
 /** Shot 5 of the Felarx run: its pellets that landed alike, the first group's factors, and the shot in all. */
 export const Drawn: Story = {};
 
-/** The last group picked: its factors and its totals in place of the first's. */
-export const LastPicked: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const cards = await canvas.findAllByRole('radio');
-    const last = cards.at(-1);
+/** Picks the last card whose name is as asked: a tick's says "a tick". */
+const pickLast =
+  (isTick: boolean): NonNullable<Story['play']> =>
+  async ({ canvasElement }) => {
+    const cards = await within(canvasElement).findAllByRole('radio');
+    const last = cards.findLast((card) => card.ariaLabel?.includes(' a tick') === isTick);
     if (last === undefined) return;
     await userEvent.click(last);
     await expect(last).toBeChecked();
-  },
+  };
+
+/** The last group of pellets picked: its factors and its totals in place of the first's. */
+export const LastPicked: Story = { play: pickLast(false) };
+
+/** The first of the run's shots that set off a DoT, its last tick picked: the tick's factors. */
+export const TickPicked: Story = {
+  args: must(
+    Array.from(
+      { length: 12 },
+      (_, index) => shotPanelOf(felarxMedianRun, index + 1).breakdown,
+    ).find(({ pellets, nameOf }) => tickGroupsOf(pellets, nameOf).length > 0),
+    'No shot set off a DoT',
+  ),
+  play: pickLast(true),
 };
 
 /** The Felarx fight in expected value: a pellet on each part it may hit, as likely as each. */

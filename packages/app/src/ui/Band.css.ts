@@ -29,3 +29,18 @@ export const subhead = style({
   letterSpacing: theme.tracking.caps,
   textTransform: 'uppercase',
 });
+
+/** A subhead in a row of flush cards, as tall as the row: a shot's Pellets, and its Ticks. */
+export const rowHead = style([
+  subhead,
+  {
+    display: 'flex',
+    flex: 'none',
+    alignItems: 'center',
+    padding: `0 ${theme.space[4]} 0 ${theme.space[5]}`,
+    fontFamily: theme.font.display,
+  },
+]);
+
+/** One that starts a group of flush cards after others, a rule before it: a shot's Ticks. */
+export const groupHead = style([rowHead, { borderLeft: `1px solid ${theme.color.line.strong}` }]);
