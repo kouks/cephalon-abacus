@@ -113,7 +113,7 @@ packages/
     src/api.ts      evaluate() and simulate(): the only public entry
   importers/        wiki Lua, WFCD and enemy importers; wiki/ holds the wiki's data modules as raw Lua,
                     overrides/ the hand corrections
-  app/              Vite + React; src/engine/ is the Worker and its bridge, src/user/ the user's items, src/format/ the
+  app/              Vite + React; src/engine/ is the Worker and its bridge, src/user/ the user's items, src/ocr/ the screenshot reader, src/format/ the
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
                     and the game's drain rules, src/damage/ DE's damage type marks and the text

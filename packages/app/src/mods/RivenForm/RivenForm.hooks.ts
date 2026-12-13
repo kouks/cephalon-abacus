@@ -17,7 +17,7 @@ import type { RivenFormProps } from './RivenForm';
 export type { StatField } from '../rivenFields';
 
 /** A stat as its side shows it, once it has a value. */
-const signed = (side: Side) => (next: StatDraft) =>
+const signed = (side: Side & { readonly isNegative: boolean }) => (next: StatDraft) =>
   next.stat === undefined || next.value === undefined
     ? next
     : { ...next, value: signedOf(next.stat, next.value, side) };

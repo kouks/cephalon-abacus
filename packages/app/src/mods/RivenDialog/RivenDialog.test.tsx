@@ -19,6 +19,7 @@ const dialog = (props: Partial<RivenDialogProps> = {}) => {
     onDelete: vi.fn(() => Promise.resolve([])),
     onImport: vi.fn(() => Promise.resolve([])),
     exported: vi.fn(() => '{}'),
+    readText: vi.fn(() => Promise.resolve('')),
     ...props,
   };
   render(<RivenDialog {...all} />);
@@ -80,9 +81,34 @@ it('imports a file of items, and says why it can’t', async () => {
   const onImport = vi.fn(() => Promise.resolve(['Not JSON: Unexpected token']));
   dialog({ rivens: [], onImport });
   expect(screen.getByText('None for this weapon yet.')).toBeTruthy();
-  const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+  const input = document.querySelector<HTMLInputElement>('input[accept="application/json"]');
   if (input === null) throw new Error('No file input');
   await userEvent.upload(input, new File(['not json'], 'items.json', { type: 'application/json' }));
   expect(onImport).toHaveBeenCalledWith('not json');
   expect((await screen.findByRole('alert')).textContent).toBe('Not JSON: Unexpected token');
+});
+
+it('fills the form from a screenshot, and says to check it and that the card rounds (ABA-110)', async () => {
+  const text = '+136.7% Multishot\n+110.1% Toxin\n-88.7% Critlcal Chance\n+50% Banana Peel';
+  const readText = vi.fn(() => Promise.resolve(text));
+  dialog({ readText });
+  const input = document.querySelector<HTMLInputElement>('input[accept^="image/"]');
+  if (input === null) throw new Error('No image input');
+  const image = new File(['png'], 'riven.png', { type: 'image/png' });
+  await userEvent.upload(input, image);
+  expect(readText).toHaveBeenCalledWith(image);
+  const note = await screen.findByRole('status');
+  expect(note.textContent).toContain('Read 3 stats');
+  expect(note.textContent).toContain('+136% may be +135.96%');
+  expect(note.textContent).toContain('Not read: +50% Banana Peel.');
+  expect(screen.getByRole('textbox', { name: 'Multishot' })).toHaveProperty('value', '136.7%');
+  expect(screen.getAllByText('-88.7% Critical Chance')).toHaveLength(1);
+});
+
+it('says when a screenshot holds no riven stats', async () => {
+  dialog({ readText: () => Promise.resolve('Arsenal\nPrimary') });
+  const input = document.querySelector<HTMLInputElement>('input[accept^="image/"]');
+  if (input === null) throw new Error('No image input');
+  await userEvent.upload(input, new File(['png'], 'arsenal.png', { type: 'image/png' }));
+  expect(await screen.findByText('No riven stats in it: is it a riven’s card?')).toBeTruthy();
 });

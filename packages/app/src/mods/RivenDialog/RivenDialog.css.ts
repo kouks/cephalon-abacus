@@ -53,3 +53,12 @@ export const riven = style({
   gap: theme.space[2],
   width: '240px',
 });
+
+/** The drop target, and under it what was read off the screenshot, above the stats. */
+export const screenshot = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
+
+export const note = style({
+  margin: 0,
+  color: theme.color.text.secondary,
+  fontSize: theme.size.sm,
+});

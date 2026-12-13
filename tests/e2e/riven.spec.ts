@@ -45,3 +45,40 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await page.getByRole('button', { name: 'Export' }).click();
   expect((await download).suggestedFilename()).toBe('abacus-items.json');
 });
+
+/** A riven's card as the game draws it: light text over textured purple, bright crystals and all. */
+const CARD = `<div id="card" style="position:relative;width:300px;height:440px;border-radius:14px;
+  overflow:hidden;border:3px solid #c9a6ff;font-family:sans-serif;color:#fff;text-align:center;
+  background:radial-gradient(circle at 30% 20%, rgba(220,170,255,.85) 0 8%, transparent 9%),
+    radial-gradient(circle at 75% 60%, rgba(200,140,255,.7) 0 6%, transparent 7%),
+    repeating-linear-gradient(60deg, rgba(255,255,255,.08) 0 6px, transparent 6px 14px),
+    linear-gradient(160deg, #6b3fa8, #3a1d66 55%, #8a5bd0)">
+  <div style="position:absolute;top:14px;right:16px;font-size:20px">18</div>
+  <div style="margin-top:150px;font-size:21px;color:#e2c8ff;text-shadow:0 0 4px #000">
+    Felarx Cori-acriata</div>
+  <div style="margin-top:22px;font-size:17px;line-height:1.55;text-shadow:0 1px 3px #000">
+    +111.3% Toxin<br>+87.2% Critical Chance<br>+64.1% Multishot<br>-45.6% Zoom</div>
+  <div style="position:absolute;bottom:18px;width:100%;font-size:14px;color:#d8c2ff">MR 12</div>
+</div>`;
+
+test('a screenshot of a riven fills the form, read in the browser (ABA-110)', async ({
+  page,
+  browser,
+}) => {
+  const card = await browser.newPage();
+  await card.setContent(CARD);
+  const buffer = await card.locator('#card').screenshot();
+  await card.close();
+  await page.goto('/build');
+  await page.getByRole('button', { name: 'Add riven' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add riven' });
+  const image = { name: 'riven.png', mimeType: 'image/png', buffer };
+  await dialog.locator('input[accept^="image/"]').setInputFiles(image);
+  await expect(dialog.getByRole('status')).toContainText('Read 4 stats', { timeout: 60_000 });
+  const field = (name: string) => dialog.getByRole('textbox', { name, exact: true });
+  await expect(field('Toxin')).toHaveValue('111.3%');
+  await expect(field('Multishot')).toHaveValue('64.1%');
+  await expect(field('Zoom')).toHaveValue('-45.6%');
+  await expect(dialog.getByRole('button', { name: /Negative$/ })).toContainText('Zoom');
+  expect(await violationsOn(page)).toEqual([]);
+});

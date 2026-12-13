@@ -26,11 +26,9 @@ export const EMPTY_DRAFT: RivenDraft = { positives: [{}, {}], negative: {} };
 /** Its stats in place order: the positives, then the negative. */
 export const statsOf = ({ positives, negative }: RivenDraft) => [...positives, negative];
 
-const IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];
-
 /** A positive is any stat; a negative is never a spliced trait. */
-export const POSITIVE_IDS = IDS;
-export const NEGATIVE_IDS = IDS.filter((id) => RIVEN_STATS[id].spliced !== true);
+export const POSITIVE_IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];
+export const NEGATIVE_IDS = POSITIVE_IDS.filter((id) => RIVEN_STATS[id].spliced !== true);
 
 const AMOUNTS: Readonly<Record<string, Unit>> = { m: 'metre', s: 'second' };
 
@@ -52,21 +50,27 @@ export const fieldValueOf = (stat: RivenStatId, shown: number) =>
 /** The riven stats of the library, by id: what each rolls (ABA-342). */
 export type Traits = ReadonlyMap<RivenStatId, RivenTrait>;
 
-export type Side = {
-  readonly isNegative: boolean;
-  readonly kind: RivenKind | undefined;
-  readonly traits: Traits;
+/** What decides a value's sign: the weapon's kind of riven, and what each stat rolls. */
+export type Side = { readonly kind: RivenKind | undefined; readonly traits: Traits };
+
+/** Whether a value as the card shows it is a negative's. Where the weapon takes no riven, minus is. */
+export const isNegativeOf = (stat: RivenStatId, value: number, { kind, traits }: Side) => {
+  const trait = traits.get(stat);
+  const shown = shownOf(stat, value);
+  const curse = kind === undefined || trait === undefined ? undefined : isCurse(trait, kind, shown);
+  return curse ?? value < 0;
 };
 
 /**
  * A value signed as its side shows it, whichever way it was typed: a negative's Toxin is -50%, its
- * Weapon Recoil +50%, its Damage to Grineer x0.88. Where the weapon takes no riven, minus is bad.
+ * Weapon Recoil +50%, its Damage to Grineer x0.88.
  */
-export const signedOf = (stat: RivenStatId, value: number, { isNegative, kind, traits }: Side) => {
-  const trait = traits.get(stat);
-  const shown = shownOf(stat, value);
-  const curse = kind === undefined || trait === undefined ? undefined : isCurse(trait, kind, shown);
-  if ((curse ?? value < 0) === isNegative) return value;
+export const signedOf = (
+  stat: RivenStatId,
+  value: number,
+  side: Side & { isNegative: boolean },
+) => {
+  if (isNegativeOf(stat, value, side) === side.isNegative) return value;
   return unitOf(stat) === 'multiplier' ? 2 - value : -value;
 };
 

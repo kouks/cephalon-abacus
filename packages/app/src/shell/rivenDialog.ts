@@ -10,6 +10,7 @@ import type { Engine } from '@/engine/connectEngine';
 import type { UserReply } from '@/engine/protocol';
 import { fits } from '@/mods/fits';
 import type { RivenDialogProps } from '@/mods/RivenDialog/RivenDialog';
+import { readText } from '@/ocr/readText';
 import { importUserFiles, keepUserFiles } from '@/user/keepUserFiles';
 import { exportOf, withModule, withoutItem } from '@/user/userFiles';
 
@@ -60,5 +61,6 @@ export const rivenDialogOf = (
     },
     onImport: async (text) => errorsOf(await importUserFiles(engine, library, text)),
     exported: () => exportOf(kept),
+    readText,
   };
 };
