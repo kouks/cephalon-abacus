@@ -14,7 +14,7 @@ import { gateFactors } from './factors/gateFactors';
 import { reachesTarget } from './factors/rangeFactor';
 import type { Met } from './factors/layerFactors';
 import { partTraced } from './parts';
-import { reductionFactor } from './factors/reductionFactor';
+import { reductionFactors } from './factors/reductionFactor';
 import { leastFactors } from './leastDamage';
 import type { Defence } from './defence';
 import { dotsOf } from './dot/dotsOf';
@@ -87,7 +87,7 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const least = leastFactors(types, { tiers: crit.tiers, multiplier });
   const isWeakPoint = at.part.bodyParts.includes('weakPoint');
   const after = [
-    reductionFactor(totals, at.defence?.reduction),
+    ...reductionFactors(totals, [...composition.types.keys()], at.defence?.reduction),
     ...gateFactors(composition.types.keys(), met, isWeakPoint),
   ];
   const shared = { types, multiplier, after };

@@ -106,7 +106,7 @@ export const targetSide = (
     ...layerFactors([dot.dealsAs], met),
     amplifierFactor(totals, met),
     ...overguardFactors(totals, met),
-    reductionFactor(totals, met?.defence.reduction),
+    reductionFactor(totals, met?.defence.reduction, dot.dealsAs),
   ];
 };
 
