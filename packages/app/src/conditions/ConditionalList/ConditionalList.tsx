@@ -6,7 +6,7 @@ import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { NumberField, type NumberFieldProps } from '@/ui/NumberField/NumberField';
 
 import type { Switched } from '../conditionals';
-import { ConditionalRow } from '../ConditionalRow/ConditionalRow';
+import { ConditionalRow, type ConditionalRowProps } from '../ConditionalRow/ConditionalRow';
 import type { PlayerReader } from '../playerReaders';
 import * as styles from './ConditionalList.css';
 import { useConditionalList } from './ConditionalList.hooks';
@@ -28,6 +28,8 @@ export type ConditionalListProps = {
   readonly readers?: readonly PlayerReader[];
   /** Whether the next shot spends a conditional's stacks. Absent: none does. */
   readonly isSpent?: (switched: Switched) => boolean;
+  /** Reloading by holstering, where something reloads the weapon while holstered (`holsterRowOf`). */
+  readonly holster?: ConditionalRowProps;
 };
 
 type List = ReturnType<typeof useConditionalList>;
@@ -46,8 +48,9 @@ const All = ({ allOn, allOff }: Pick<List, 'allOn' | 'allOff'>) => (
 );
 
 /**
- * A build's conditionals and the stacks each starts with, then the kills elsewhere that earn on-kill
- * stacks again in the fight. Flush, a rule under each row: what holds it names it.
+ * A build's conditionals and the stacks each starts with, reloading by holstering, then the kills
+ * elsewhere that earn on-kill stacks again in the fight. Flush, a rule under each row: what holds
+ * it names it.
  */
 export const ConditionalList = (props: ConditionalListProps) => {
   const list = useConditionalList(props);
@@ -57,6 +60,7 @@ export const ConditionalList = (props: ConditionalListProps) => {
       {list.rows.map(({ key, ...row }) => (
         <ConditionalRow key={key} {...row} />
       ))}
+      {props.holster !== undefined && <ConditionalRow {...props.holster} />}
       {list.statusNotes.map(({ key, text }) => (
         <div key={key} className={styles.status}>
           <p className={styles.statusText}>

@@ -45,6 +45,13 @@ describe('an evolution’s effects (ABA-260)', () => {
     expect(effectsOf([text])).toEqual(want);
   });
 
+  it.each([
+    ['+50% Magazine Reloaded/s when Holstered', 0.5],
+    ['+20% Magazine Reloaded per second when Holstered.', 0.2],
+  ])('reloads "%s" of the magazine a second while holstered', (text, value) => {
+    expect(effectsOf([text])).toEqual([{ bucket: 'holsterReload', op: 'ADD', value }]);
+  });
+
   it('gives a form its own: Sybaris’s status doubles in it', () => {
     const form = { attackTags: ['incarnon'] };
     const add = { bucket: 'base.statusChance', op: 'ADD', value: 0.15 };

@@ -24,6 +24,8 @@ const reloadShape = {
   maxAmmo: positive.exactOptional(),
   /** The reload replaces the last shot's delay (Vectis). */
   reloadHidesDelay: z.boolean().exactOptional(),
+  /** Its own share of the magazine reloaded a second while holstered (the wiki's Reload page). */
+  holsterReload: positive.exactOptional(),
 };
 
 const ammoSchema = z.discriminatedUnion('reloadStyle', [

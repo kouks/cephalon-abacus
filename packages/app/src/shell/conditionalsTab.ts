@@ -2,7 +2,9 @@ import type { Conditionals } from '@abacus/data/schema/conditionals';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { HitTrace } from '@abacus/engine';
 
+import { withBuild } from '@/combat/combat';
 import { isSpentIn } from '@/conditions/conditionals';
+import { holsterRowOf } from '@/conditions/holster';
 import { killRateOf } from '@/conditions/killRate';
 import { playerReadersOf } from '@/conditions/playerReaders';
 import { statusNotesOf } from '@/conditions/statusNotes';
@@ -13,14 +15,31 @@ import type { ConditionsSectionProps } from './ConditionsSection/ConditionsSecti
 /** Writes settings into the build shown. */
 export type Write = (next: Partial<Scenario['build']>) => void;
 
-/** The Conditionals tab's: the switches, the player's stats and the statuses modules read. */
+/** The row that reloads by holstering, where something reloads the first firing mode so. */
+const holsterOf = (props: ConditionsSectionProps, weaponName: string) => {
+  const stats = props.attacks?.[0]?.stats;
+  const onChange = (isUsed: boolean) => {
+    props.onScenarioChange(withBuild(props.scenario, { holsterReload: isUsed ? true : undefined }));
+  };
+  return stats === undefined ? undefined : holsterRowOf({ stats, weaponName, onChange });
+};
+
+/**
+ * The Conditionals tab's: the switches, the player's stats, the statuses modules read, and reloading
+ * by holstering.
+ */
 export const conditionalsOf = (
   props: ConditionsSectionProps,
   hit: HitTrace | undefined,
-  { write, onSetStatuses }: { readonly write: Write; readonly onSetStatuses: () => void },
+  options: {
+    readonly write: Write;
+    readonly onSetStatuses: () => void;
+    readonly weaponName: string;
+  },
 ) => {
   const { library, scenario } = props;
   const { build } = props.build;
+  const { write, onSetStatuses, weaponName } = options;
   const switches = hit?.switches ?? [];
   return {
     switches,
@@ -41,5 +60,6 @@ export const conditionalsOf = (
       },
     }),
     isSpent: isSpentIn(library),
+    ...defined({ holster: holsterOf(props, weaponName) }),
   };
 };

@@ -74,3 +74,27 @@ it('calls the stacks of any other trigger starting stacks, with no word under th
   ).toBeTruthy();
   expect(screen.queryByText('stacks')).toBeNull();
 });
+
+it('has a row that reloads by holstering, which the buttons for all leave alone', async () => {
+  const handleHolster = vi.fn<(stacks: number) => void>();
+  render(
+    <ConditionalList
+      switches={[]}
+      conditionals={{ all: 'on', overrides: [] }}
+      isAiming={false}
+      onChange={vi.fn()}
+      holster={{
+        name: 'Tactical Reload',
+        trigger: 'use holster to reload',
+        stacks: 0,
+        maxStacks: 1,
+        note: 'Holstered 5 s to fill the magazine, in place of the 2 s reload',
+        onChange: handleHolster,
+      }}
+    />,
+  );
+  expect(screen.queryByText('No conditionals')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Turn all on' })).toBeNull();
+  await userEvent.click(screen.getByRole('switch', { name: /Tactical Reload/ }));
+  expect(handleHolster).toHaveBeenLastCalledWith(1);
+});

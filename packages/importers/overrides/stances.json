@@ -1,0 +1,77 @@
+{
+  "overrides": [
+    {
+      "stance": "stanceless-heavy-blade",
+      "reason": "The first two swings deal Slash x1.25 before quantization, which the wiki's data doesn't have: T-65's 3,879 and 5,172 yellow on Gram Prime, and T-72's 1,490.625 (ABA-119).",
+      "combos": ["neutral", "forward", "block", "forward-block"],
+      "swings": [
+        { "hits": [{ "multiplier": 3, "count": 1, "physical": { "slash": 1.25 } }] },
+        { "hits": [{ "multiplier": 4, "count": 1, "physical": { "slash": 1.25 } }] }
+      ]
+    },
+    {
+      "stance": "stanceless-heavy-blade",
+      "reason": "The third swing is a 500% hit and a 100% slam, as Cleaving Whirlwind's (T-16), where the wiki's data has one 500% slam: T-65 read the slams' small numbers apart from the swings (ABA-120).",
+      "combos": ["neutral", "forward", "block", "forward-block"],
+      "swings": [
+        {},
+        {},
+        {
+          "hits": [
+            {
+              "multiplier": 5,
+              "count": 1,
+              "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+            },
+            { "multiplier": 1, "count": 1, "kind": "slam" }
+          ]
+        }
+      ]
+    },
+    {
+      "stance": "stanceless-polearm",
+      "reason": "The combo is slash, stab, double slash and stab: T-80 read a fourth swing of 100% on Orthos Prime, which the wiki's data and Polearm page lack, and Pavel found it in the forward and forward block combos too (ABA-151).",
+      "combos": ["neutral", "forward", "forward-block"],
+      "swings": [{}, {}, {}, { "hits": [{ "multiplier": 1, "count": 1 }] }]
+    },
+    {
+      "stance": "stanceless-nikana",
+      "reason": "Each swing's seconds at attack speed 1, as T-80 timed Nikana Prime's (ABA-151).",
+      "combos": ["neutral"],
+      "swings": [{ "seconds": 0.482 }, { "seconds": 0.434 }]
+    },
+    {
+      "stance": "stanceless-polearm",
+      "reason": "Each swing's seconds at attack speed 1, as T-80 timed Orthos Prime's (ABA-151).",
+      "combos": ["neutral"],
+      "swings": [
+        { "seconds": 0.588 },
+        { "seconds": 0.638 },
+        { "seconds": 0.438 },
+        { "seconds": 0.545 }
+      ]
+    },
+    {
+      "stance": "stanceless-dagger",
+      "reason": "Each swing's seconds at attack speed 1, as T-80 timed the Heat Dagger's (ABA-151).",
+      "combos": ["neutral"],
+      "swings": [
+        { "seconds": 0.276 },
+        { "seconds": 0.206 },
+        { "seconds": 0.404 },
+        { "seconds": 0.517 }
+      ]
+    },
+    {
+      "stance": "stanceless-glaive",
+      "reason": "Each swing's seconds at attack speed 1, as T-80 timed Glaive Prime's (ABA-151).",
+      "combos": ["neutral"],
+      "swings": [
+        { "seconds": 0.68 },
+        { "seconds": 0.68 },
+        { "seconds": 0.806 },
+        { "seconds": 0.872 }
+      ]
+    }
+  ]
+}

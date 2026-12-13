@@ -27,7 +27,8 @@ const modOnce = (loadout: Loadout, attack: Attack, { selection, moment }: At) =>
   const totals = sumBuckets(contributions, library);
   const forProcs = { selection: { ...selection, scope: 'proc' as const }, moment };
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
-  const stats = attackStats(weapon, attack, { totals, procTotals, assumptions });
+  const holster = build.holsterReload === true;
+  const stats = attackStats(weapon, attack, { totals, procTotals, assumptions, holster });
   const context = { build, library, contributions, totals, assumptions };
   return { moment, totals, procTotals, stats, composition: composeDamage(weapon, attack, context) };
 };
