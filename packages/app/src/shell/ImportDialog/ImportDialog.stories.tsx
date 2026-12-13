@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
+import { SICARUS_ARSENAL } from '@/testing/arsenal';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS } from '../builds';
@@ -17,9 +18,7 @@ const meta = {
     isOpen: true,
     onOpenChange: fn(),
     onReplace: fn(),
-    readText: fn(() =>
-      Promise.resolve('FELARX\nPrimed Point\nBlank\nCritical Deceleratlon\nPrimary Merciless'),
-    ),
+    readWords: fn(() => Promise.resolve(SICARUS_ARSENAL)),
   },
 } satisfies Meta<typeof ImportDialog>;
 
@@ -30,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 /** The first step: a screenshot to drop, choose or paste. */
 export const Screenshot: Story = {};
 
-/** The second: what the screenshot changes, a misread name marked. */
+/** The second: what the screenshot changes, its riven's weapon and a misread name marked. */
 export const Review: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);

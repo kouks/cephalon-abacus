@@ -7,7 +7,7 @@ import { must } from '@abacus/data/assert';
 import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
-import { readText } from '@/ocr/readText';
+import { readWords } from '@/ocr/readText';
 import { kindOf } from '@/weapons/weaponText';
 
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
@@ -127,7 +127,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     },
     ...handlers,
     riven: rivenDialogOf({ library, engine: props.engine, weapon, ...handlers }),
-    importing: { library, build, onReplace: props.onChange, readText },
+    importing: { library, build, onReplace: props.onChange, readWords },
     incarnon: incarnonOf(props, weapon),
   };
 };

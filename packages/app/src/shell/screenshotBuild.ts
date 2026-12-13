@@ -1,8 +1,8 @@
 /**
- * A build read off a screenshot of the arsenal (ABA-109): the weapon's name and each mod's,
- * matched to the library's a letter in five off at most, a name that wraps read over two lines.
- * In reading order, the first 8 mods fill the slots, a ninth the exilus if it can go there, and an
- * arcane the arcane slot. Ranks aren't read: each goes in at its max.
+ * A build read off a screenshot of the arsenal (ABA-109): the weapon's name, if it is there, and
+ * each mod's and the arcane's, matched to the library's word by word (`namesIn`), a letter in five
+ * off at most, wherever OCR put them; then put in their slots by where they are (`slotted`). Ranks
+ * aren't read: each goes in at its max.
  */
 import type { Library } from '@abacus/data/load/library';
 import type { Module } from '@abacus/data/schema/module';
@@ -11,9 +11,11 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { fits } from '@/mods/fits';
 import type { Layout } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
-import { closest } from '@/ocr/closest';
+import { namesIn } from '@/ocr/namesIn';
+import type { ReadWord } from '@/ocr/words';
 
 import { type Build, withSlots, withWeapon } from './builds';
+import { MOD_SLOTS, type Slotted, slotted } from './screenshotSlots';
 
 export type Reading<Item> = {
   readonly item: Item;
@@ -22,55 +24,54 @@ export type Reading<Item> = {
 };
 
 export type ReadBuild = {
+  /** Another weapon than the build's, where its name was read. */
   readonly weapon?: Reading<Weapon>;
-  readonly slots: readonly (Reading<Module> & { readonly slot: SlotId })[];
+  readonly slots: readonly Slotted[];
+  /** Mods and arcanes read that don't fit the weapon: another's, most likely. */
+  readonly unfit: readonly Module[];
 };
 
-const MOD_SLOTS = 8;
+const KINDS: ReadonlySet<string> = new Set(['mod', 'arcane', 'riven']);
 
-/** Each line's match, or the line and the next together's, where a name wraps. */
-const matchesIn = <Item extends { readonly name: string }>(
-  lines: readonly string[],
-  items: readonly Item[],
-) =>
-  lines.flatMap((line, at) => {
-    const alone = closest(line, items);
-    if (alone?.isExact === true) return [alone];
-    const next = lines[at + 1];
-    const wrapped = next === undefined ? undefined : closest(`${line} ${next}`, items);
-    return [wrapped ?? alone ?? []].flat();
-  });
+type Named = { readonly name: string; readonly module?: Module; readonly weapon?: Weapon };
 
-const uniqueById = <Item extends { readonly id: string }>(readings: readonly Reading<Item>[]) =>
-  readings.filter(
-    ({ item }, at) => readings.findIndex((other) => other.item.id === item.id) === at,
-  );
+/**
+ * The weapon read, unless it is the build's: a riven's name starts with its weapon's base name, so
+ * "Sicarus" on a Sicarus Prime's riven keeps the Sicarus Prime.
+ */
+const weaponOf = (found: readonly Reading<Weapon>[], current: Weapon) => {
+  const [read] = found;
+  return read === undefined || current.name.startsWith(read.item.name) ? undefined : read;
+};
 
-/** The mods in their slots: 8 in order, a ninth in the exilus, the first arcane in its slot. */
-const slotted = (mods: readonly Reading<Module>[]): ReadBuild['slots'] => {
-  const arcane = mods.find(({ item }) => item.kind === 'arcane');
-  const rest = mods.filter(({ item }) => item.kind !== 'arcane');
-  const exilus = rest.slice(MOD_SLOTS).find(({ item }) => item.exilus === true);
-  return [
-    ...rest.slice(0, MOD_SLOTS).map((read, slot) => ({ ...read, slot })),
-    ...(exilus === undefined ? [] : [{ ...exilus, slot: 'exilus' as const }]),
-    ...(arcane === undefined ? [] : [{ ...arcane, slot: 'arcane' as const }]),
+/** The weapon and mods a screenshot's words name, for the weapon read or else the build's. */
+export const buildIn = (
+  words: readonly ReadWord[],
+  library: Library,
+  current: Weapon,
+): ReadBuild => {
+  const items: readonly Named[] = [
+    ...[...library.modules.values()]
+      .filter(({ kind }) => KINDS.has(kind))
+      .map((module) => ({ name: module.name, module })),
+    ...[...library.weapons.values()].map((weapon) => ({ name: weapon.name, weapon })),
   ];
-};
-
-/** The weapon and mods a screenshot's text names, for the weapon read or else the build's. */
-export const buildIn = (text: string, library: Library, current: Weapon): ReadBuild => {
-  const lines = text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 2);
-  const [weapon] = matchesIn(lines, [...library.weapons.values()]);
-  const on = weapon?.item ?? current;
-  const modules = [...library.modules.values()].filter(
-    (mod) => (mod.kind === 'mod' || mod.kind === 'arcane') && fits(mod, on),
+  const found = namesIn(words, items);
+  const weapon = weaponOf(
+    found.flatMap(({ item, isExact }) =>
+      item.weapon === undefined ? [] : [{ item: item.weapon, isExact }],
+    ),
+    current,
   );
-  const slots = slotted(uniqueById(matchesIn(lines, modules)));
-  return { ...(weapon === undefined ? {} : { weapon }), slots };
+  const on = weapon?.item ?? current;
+  const modules = found.flatMap((each) =>
+    each.item.module === undefined ? [] : [{ ...each, item: each.item.module }],
+  );
+  return {
+    ...(weapon === undefined ? {} : { weapon }),
+    slots: slotted(modules.filter(({ item }) => fits(item, on))),
+    unfit: modules.flatMap(({ item }) => (fits(item, on) ? [] : [item])),
+  };
 };
 
 /** The build replaced by what was read: its weapon, if another, and every slot at max rank. */

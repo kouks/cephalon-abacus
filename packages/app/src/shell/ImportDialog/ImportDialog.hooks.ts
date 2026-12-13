@@ -4,6 +4,8 @@ import { must } from '@abacus/data/assert';
 
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { ReadWord } from '@/ocr/words';
+
 import { buildIn, importedBuild, type ReadBuild, reviewOf } from '../screenshotBuild';
 import type { ImportDialogProps } from './ImportDialog';
 
@@ -11,16 +13,27 @@ const NOTHING = 'No weapon or mods in it: is it a screenshot of the weapon’s m
 
 type Outcome = { readonly read?: ReadBuild; readonly error?: string };
 
-/** What a screenshot's text reads to, or that it names nothing. */
-const outcomeOf = (text: string, { library }: ImportDialogProps, weapon: Weapon): Outcome => {
-  const read = buildIn(text, library, weapon);
-  const isEmpty = read.weapon === undefined && read.slots.length === 0;
-  return isEmpty ? { error: NOTHING } : { read };
+const namesOf = (read: ReadBuild) => read.unfit.map(({ name }) => name).join(', ');
+
+/** What a screenshot's words read to; or that they name nothing, or only another weapon's mods. */
+const outcomeOf = (words: readonly ReadWord[], { library }: ImportDialogProps, weapon: Weapon) => {
+  const read = buildIn(words, library, weapon);
+  if (read.weapon !== undefined || read.slots.length > 0) return { read };
+  if (read.unfit.length === 0) return { error: NOTHING };
+  return {
+    error: `Read ${namesOf(read)}: none fits the ${weapon.name}. Choose the weapon they’re on, then import again.`,
+  };
+};
+
+/** The mods read that the weapon can't take, which the review says it leaves out. */
+const leftOutOf = (read: ReadBuild | undefined, weapon: Weapon) => {
+  if (read === undefined || read.unfit.length === 0) return undefined;
+  return `Left out, as they don’t fit the ${(read.weapon?.item ?? weapon).name}: ${namesOf(read)}.`;
 };
 
 /** The screenshot read, or why not; then the changes it makes, until the player replaces the build. */
 export const useImportDialog = (props: ImportDialogProps) => {
-  const { library, build, readText } = props;
+  const { library, build, readWords } = props;
   const [{ read, error }, setOutcome] = useState<Outcome>({});
   const [isReading, setReading] = useState(false);
   const weapon = must(library.weapons.get(build.build.weaponId), 'The build’s weapon is known');
@@ -30,9 +43,9 @@ export const useImportDialog = (props: ImportDialogProps) => {
   };
   const handleImage = (image: Blob) => {
     setReading(true);
-    void readText(image)
-      .then((text) => {
-        setOutcome(outcomeOf(text, props, weapon));
+    void readWords(image)
+      .then((words) => {
+        setOutcome(outcomeOf(words, props, weapon));
       })
       .catch((reason: unknown) => {
         setOutcome({ error: `Couldn’t read it: ${String(reason)}` });
@@ -43,6 +56,7 @@ export const useImportDialog = (props: ImportDialogProps) => {
   };
   return {
     rows: read === undefined ? undefined : reviewOf(build, read, library),
+    leftOut: leftOutOf(read, weapon),
     error,
     isReading,
     handleImage,

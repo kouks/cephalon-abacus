@@ -4,6 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { cardWords } from '@/testing/arsenal';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, withSlots } from '../builds';
@@ -13,6 +14,11 @@ const build = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
   0: { moduleId: 'primed-ravage', rank: 3 },
 });
 
+const FELARX_MODS = [
+  ...cardWords('Galvanized Hell', 150, 150),
+  ...cardWords('Critical Deceleratlon', 400, 150),
+];
+
 const dialog = (props: Partial<ImportDialogProps> = {}) => {
   const all: ImportDialogProps = {
     library,
@@ -20,7 +26,7 @@ const dialog = (props: Partial<ImportDialogProps> = {}) => {
     isOpen: true,
     onOpenChange: vi.fn(),
     onReplace: vi.fn(),
-    readText: vi.fn(() => Promise.resolve('FELARX\nGalvanized Hell\nCritical Deceleratlon')),
+    readWords: vi.fn(() => Promise.resolve(FELARX_MODS)),
     ...props,
   };
   render(<ImportDialog {...all} />);
@@ -64,9 +70,25 @@ it('replaces the build with the one read, each mod at its max rank', async () =>
 });
 
 it('says when a screenshot names no weapon or mod, and changes nothing', async () => {
-  const { onReplace } = dialog({ readText: () => Promise.resolve('Arsenal\nAppearance') });
+  const { onReplace } = dialog({
+    readWords: () => Promise.resolve(cardWords('Arsenal Appearance', 150, 40)),
+  });
   await upload();
   expect(await screen.findByText(/No weapon or mods in it/)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Replace build' })).toBeNull();
   expect(onReplace).not.toHaveBeenCalled();
+});
+
+it('says when every mod read is another weapon’s', async () => {
+  const pistol = [
+    ...cardWords('Galvanized Diffusion', 150, 150),
+    ...cardWords('Lethal Torrent', 400, 150),
+  ];
+  dialog({ readWords: () => Promise.resolve(pistol) });
+  await upload();
+  expect(
+    await screen.findByText(
+      'Read Galvanized Diffusion, Lethal Torrent: none fits the Felarx. Choose the weapon they’re on, then import again.',
+    ),
+  ).toBeTruthy();
 });

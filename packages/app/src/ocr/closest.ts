@@ -2,7 +2,7 @@
 export const lettersOf = (text: string) => text.toLowerCase().replaceAll(/[^a-z]/g, '');
 
 /** How many letters to add, drop or change to make one word the other (Levenshtein): a–z alone. */
-const distance = (a: string, b: string) => {
+export const distance = (a: string, b: string) => {
   let row = Array.from({ length: b.length + 1 }, (_, at) => at);
   for (let i = 0; i < a.length; i++) {
     const next = [i + 1];
@@ -17,6 +17,10 @@ const distance = (a: string, b: string) => {
 
 /** OCR misreads a letter in five, at most: a word further off than that is another word. */
 const MISREAD = 0.2;
+
+/** Whether a word read is a name's word, misread or not: a letter in five off, none in a short one. */
+export const isWordOf = (read: string, word: string) =>
+  distance(read, word) <= (word.length < 4 ? 0 : Math.max(1, Math.floor(word.length * MISREAD)));
 
 /** Letters enough for the start of one name alone to be it: something bright cut the rest off. */
 const START = 5;

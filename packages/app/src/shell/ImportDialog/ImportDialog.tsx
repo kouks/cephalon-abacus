@@ -1,5 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 
+import type { ReadWord } from '@/ocr/words';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import * as control from '@/ui/Control.css';
@@ -17,11 +18,13 @@ export type ImportDialogProps = {
   readonly onOpenChange: (isOpen: boolean) => void;
   /** The build as read, once the player has checked it. */
   readonly onReplace: (build: Build) => void;
-  /** The text in a screenshot (`ocr/readText`). */
-  readonly readText: (image: Blob) => Promise<string>;
+  /** The words in a screenshot, and where (`ocr/readText`). */
+  readonly readWords: (image: Blob) => Promise<readonly ReadWord[]>;
 };
 
-const Review = ({ rows }: { readonly rows: readonly ReviewRow[] }) => (
+type ReviewProps = { readonly rows: readonly ReviewRow[]; readonly leftOut: string | undefined };
+
+const Review = ({ rows, leftOut }: ReviewProps) => (
   <>
     <table className={styles.table}>
       <thead>
@@ -47,6 +50,7 @@ const Review = ({ rows }: { readonly rows: readonly ReviewRow[] }) => (
       ? marks a name not read letter for letter: the closest the library has. Ranks aren’t read, so
       each mod goes in at its max rank. Check both after.
     </p>
+    {leftOut !== undefined && <p className={styles.note}>{leftOut}</p>}
   </>
 );
 
@@ -80,7 +84,7 @@ export const ImportDialog = (props: ImportDialogProps) => {
           {...(dialog.error === undefined ? {} : { error: dialog.error })}
         />
       ) : (
-        <Review rows={dialog.rows} />
+        <Review rows={dialog.rows} leftOut={dialog.leftOut} />
       )}
     </Dialog>
   );
