@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import type { LibraryFile } from '@abacus/data/load/readItems';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
 import { DEFAULT_RUNS } from '@abacus/engine';
@@ -7,7 +8,17 @@ import type { Fighter } from './fightPool';
 import { fightPool } from './fightPool';
 import { keptFights } from './keptFights';
 import { latestOnly } from './latestOnly';
-import type { Catalog, FightReply, GainsReply, Port, Reply, Request, Response } from './protocol';
+import { libraryOf, poolOf } from './libraryOf';
+import type {
+  Catalog,
+  FightReply,
+  GainsReply,
+  Port,
+  Reply,
+  Request,
+  Response,
+  UserReply,
+} from './protocol';
 import type { Send } from './send';
 import { failed, makeSend, unexpected } from './send';
 
@@ -16,6 +27,10 @@ export type Engine = {
   readonly catalog: () => Promise<Catalog>;
   /** The library the Worker loaded, for the names and items a screen shows. */
   readonly library: () => Promise<Library>;
+  /** Tells `listener` each library the user's files make, until the returned function is called. */
+  readonly onLibrary: (listener: (library: Library) => void) => () => void;
+  /** Loads the user's files with the library's (ABA-351), in place of those before, or says why not. */
+  readonly userFiles: (files: readonly LibraryFile[]) => Promise<UserReply>;
   /** Undefined if a newer scenario came along first. */
   readonly evaluate: (scenario: unknown) => Promise<Reply | undefined>;
   /** Burst DPS without each of the build's modules. Undefined if a newer scenario came along. */
@@ -28,23 +43,17 @@ export type Engine = {
   readonly keptFight: (scenario: unknown) => FightReply | undefined;
 };
 
-const askLibrary = async (send: Send) => {
-  const response = await send({ kind: 'library' });
-  if (response.kind !== 'library') throw unexpected(response);
-  return response.library;
-};
-
-/** Asked once and shared: it can't change, and a Worker busy on a fight would keep a screen waiting. */
-const libraryFrom = (send: Send) => {
-  let asked: Promise<Library> | undefined;
-  return () => {
-    asked ??= askLibrary(send).catch((error: unknown) => {
-      asked = undefined;
-      throw error;
-    });
-    return asked;
+const evaluateFrom =
+  (send: Send) =>
+  async (scenario: unknown): Promise<Reply> => {
+    try {
+      const response = await send({ kind: 'evaluate', scenario });
+      if (response.kind !== 'evaluate') throw unexpected(response);
+      return response.reply;
+    } catch (error) {
+      return failed(error);
+    }
   };
-};
 
 const gainsFrom = (send: Send) => async (scenario: unknown) => {
   try {
@@ -102,30 +111,26 @@ export const connectEngine = (port: Port<Response, Request>, pool?: Ports): Engi
     return response.catalog;
   };
 
-  const evaluate = async (scenario: unknown): Promise<Reply> => {
-    try {
-      const response = await send({ kind: 'evaluate', scenario });
-      if (response.kind !== 'evaluate') throw unexpected(response);
-      return response.reply;
-    } catch (error) {
-      return failed(error);
-    }
-  };
-
   const latestFight = latestOnly(fightFrom(send));
   const latestRun = latestOnly(fightFrom(send));
-  const pooled = fightPool(() => (pool?.().map(makeSend) ?? [send]).map(fighterFrom));
+  const workers = poolOf(send, pool);
+  const pooled = fightPool(() => workers.sends().map(fighterFrom));
   const fights = keptFights((scenario, onProgress) => {
     const runs = pooledRuns(scenario);
     if (runs === undefined) return latestFight({ scenario, onProgress });
     return pooled(scenario, runs, onProgress);
   });
   const runs = keptFights((scenario) => latestRun({ scenario }));
+  const library = libraryOf(send, (files) => {
+    workers.keep(files);
+    fights.forget();
+    runs.forget();
+  });
 
   return {
     catalog,
-    library: libraryFrom(send),
-    evaluate: latestOnly(evaluate),
+    ...library,
+    evaluate: latestOnly(evaluateFrom(send)),
     gains: latestOnly(gainsFrom(send)),
     simulate: fights.fight,
     sampleRun: (scenario) => runs.fight(scenario),

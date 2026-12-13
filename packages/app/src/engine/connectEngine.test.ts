@@ -145,3 +145,69 @@ describe('the bridge', () => {
     ]);
   });
 });
+
+describe('the user’s items (ABA-351)', () => {
+  const files = [{ path: 'user/mods/mods.json', text: '{}' }];
+  const library: unknown = { weapons: new Map() };
+  const loaded = { status: 'loaded', library: library as Library } as const;
+
+  it('replace the library once the Worker takes them, and each listener is told', async () => {
+    const { engine, answer, sent } = makeWorker();
+    const heard: unknown[] = [];
+    const stop = engine.onLibrary((next) => heard.push(next));
+    const reply = engine.userFiles(files);
+    expect(sent).toEqual([{ kind: 'user', id: 1, files }]);
+    answer({ kind: 'user', id: 1, reply: loaded });
+    expect(await reply).toEqual(loaded);
+    expect(await engine.library()).toBe(library);
+    expect(heard).toEqual([library]);
+    stop();
+    const again = engine.userFiles([]);
+    answer({ kind: 'user', id: 2, reply: loaded });
+    await again;
+    expect(heard).toHaveLength(1);
+    expect(sent.map(({ kind }) => kind)).toEqual(['user', 'user']);
+  });
+
+  it('change nothing where the Worker refuses them', async () => {
+    const { engine, answer } = makeWorker();
+    const heard: unknown[] = [];
+    engine.onLibrary((next) => heard.push(next));
+    const reply = engine.userFiles(files);
+    answer({ kind: 'user', id: 1, reply: { status: 'invalid', errors: ['bad'] } });
+    expect(await reply).toEqual({ status: 'invalid', errors: ['bad'] });
+    expect(heard).toEqual([]);
+  });
+
+  it('forget the fights the engine kept, as they may change one', async () => {
+    const { engine, answer } = makeWorker();
+    const fight = engine.simulate('fight');
+    const result: unknown = { runs: [] };
+    answer({ kind: 'simulate', id: 1, reply: { status: 'simulated', result: result as never } });
+    await fight;
+    expect(engine.keptFight('fight')).toBeDefined();
+    const reply = engine.userFiles(files);
+    answer({ kind: 'user', id: 2, reply: loaded });
+    await reply;
+    expect(engine.keptFight('fight')).toBeUndefined();
+  });
+
+  it('go to each of the pool’s Workers before its first fight, and again when they change', async () => {
+    const fighter = makeWorker();
+    const { engine, answer } = makeWorker(() => [fighter.port]);
+    const reply = engine.userFiles(files);
+    answer({ kind: 'user', id: 1, reply: loaded });
+    await reply;
+    void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 1 });
+    const fewer = engine.userFiles([]);
+    answer({ kind: 'user', id: 2, reply: loaded });
+    await fewer;
+    expect(
+      fighter.sent.map((request) => [request.kind, 'files' in request && request.files]),
+    ).toEqual([
+      ['user', files],
+      ['runs', false],
+      ['user', []],
+    ]);
+  });
+});

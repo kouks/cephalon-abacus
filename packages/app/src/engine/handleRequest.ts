@@ -8,9 +8,9 @@ import { catalogOf } from './catalog';
 import type {
   FightReply,
   GainsReply,
+  LibraryRequest,
   Problem,
   Reply,
-  Request,
   Response,
   RunsReply,
 } from './protocol';
@@ -55,7 +55,7 @@ export const gainsOf = (scenario: unknown, library: Library): GainsReply =>
 
 /** A request's response. A fight tells `onProgress` how its Monte Carlo runs go first. */
 export const handleRequest = (
-  request: Request,
+  request: LibraryRequest,
   library: Library,
   onProgress?: Progress,
 ): Response => {

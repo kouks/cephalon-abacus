@@ -9,6 +9,8 @@ import { FightPanel } from './FightPanel';
 const engineWith = (simulate: Engine['simulate']): Engine => ({
   catalog: () => Promise.resolve({ weapons: [], targets: [] }),
   library: () => new Promise(() => undefined),
+  onLibrary: () => () => undefined,
+  userFiles: () => new Promise(() => undefined),
   evaluate: () => Promise.resolve(undefined),
   gains: () => Promise.resolve(undefined),
   simulate,

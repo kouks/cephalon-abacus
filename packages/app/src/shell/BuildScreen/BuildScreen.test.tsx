@@ -1,6 +1,6 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -8,8 +8,9 @@ import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
 import { evaluateNow } from '@/engine/evaluateNow';
 import { formatDamage } from '@/format/numbers';
-import { engineNow } from '@/testing/engine';
+import { engineNow, makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
+import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { BuildScreen } from './BuildScreen';
 
@@ -238,4 +239,15 @@ it('keeps the last results, marked out of date, while the engine works on a chan
   expect(screen.queryByText('Working out the damage')).toBeNull();
   expect(burst.closest('[aria-busy="true"]')).not.toBeNull();
   expect(screen.getByText('Critical chance').closest('[aria-busy="true"]')).not.toBeNull();
+});
+
+it('takes the library the user’s items make, while it runs (ABA-351)', async () => {
+  const engine = makeEngineNow();
+  render(<BuildScreen engine={engine} fightWait={0} />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Show mods' }));
+  const search = screen.getByRole('searchbox', { name: 'Search mods' });
+  await userEvent.type(search, 'felarx critatis');
+  expect(screen.queryByRole('row', { name: /Felarx Critatis/ })).toBeNull();
+  await act(() => engine.userFiles([userModules(felarxRiven)]));
+  expect(await screen.findByRole('row', { name: /Felarx Critatis/ })).toBeTruthy();
 });
