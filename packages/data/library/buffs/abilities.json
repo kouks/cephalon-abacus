@@ -257,6 +257,494 @@
           "scope": ["direct", "aoe"]
         }
       ]
+    },
+    {
+      "id": "redline",
+      "name": "Redline (at full battery)",
+      "source": "https://wiki.warframe.com/w/Redline",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.75,
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.4,
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "penance",
+      "name": "Penance",
+      "source": "https://wiki.warframe.com/w/Penance",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.35,
+            "times": ["abilityStrength"]
+          }
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.7,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "demonium-rune",
+      "name": "Demonium (Vythelas rune)",
+      "source": "https://wiki.warframe.com/w/Demonium",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reservoirs-haste-mote",
+      "name": "Reservoirs (Haste Mote)",
+      "source": "https://wiki.warframe.com/w/Reservoirs",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.2,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "warcry",
+      "name": "Warcry",
+      "source": "https://wiki.warframe.com/w/Warcry",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "exclusiveGroup": "warcry",
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "warcry-subsumed",
+      "name": "Warcry (subsumed)",
+      "source": "https://wiki.warframe.com/w/Warcry",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "exclusiveGroup": "warcry",
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "source": "https://wiki.warframe.com/w/Speed_(Ability)",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.25,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cathode-grace",
+      "name": "Cathode Grace",
+      "source": "https://wiki.warframe.com/w/Cathode_Grace",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shroud-of-dynar",
+      "name": "Shroud of Dynar (melee buff)",
+      "source": "https://wiki.warframe.com/w/Shroud_of_Dynar",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damageFlat",
+          "op": "ADD",
+          "value": {
+            "value": 2.0,
+            "times": ["abilityStrength"]
+          }
+        },
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 1.0
+        },
+        {
+          "bucket": "status.chanceFlat",
+          "op": "ADD",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "wrathful-advance",
+      "name": "Wrathful Advance",
+      "source": "https://wiki.warframe.com/w/Wrathful_Advance",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "exclusiveGroup": "wrathful-advance",
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": {
+            "value": 2.0,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrathful-advance-subsumed",
+      "name": "Wrathful Advance (subsumed)",
+      "source": "https://wiki.warframe.com/w/Wrathful_Advance",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "exclusiveGroup": "wrathful-advance",
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grave-spirit",
+      "name": "Grave Spirit",
+      "source": "https://wiki.warframe.com/w/Grave_Spirit",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "metronome",
+      "name": "Metronome (Opera and Forte)",
+      "source": "https://wiki.warframe.com/w/Metronome",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "biting-frost",
+      "name": "Biting Frost (on frozen enemies)",
+      "source": "https://wiki.warframe.com/w/Biting_Frost",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "champions-blessing",
+      "name": "Champion's Blessing (at its most)",
+      "source": "https://wiki.warframe.com/w/Champion%27s_Blessing",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.5
+        }
+      ]
+    },
+    {
+      "id": "critical-surge",
+      "name": "Critical Surge (at its most)",
+      "source": "https://wiki.warframe.com/w/Critical_Surge",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.5
+        }
+      ]
+    },
+    {
+      "id": "enraged",
+      "name": "Enraged (Hysteria)",
+      "source": "https://wiki.warframe.com/w/Enraged",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "classes": ["exalted-weapon"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.5
+        },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.5
+        }
+      ]
+    },
+    {
+      "id": "primal-rage",
+      "name": "Primal Rage (at its most)",
+      "source": "https://wiki.warframe.com/w/Primal_Rage",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "classes": ["exalted-weapon"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "smoke-shadow",
+      "name": "Smoke Shadow (while invisible)",
+      "source": "https://wiki.warframe.com/w/Smoke_Shadow",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "teeming-virulence",
+      "name": "Teeming Virulence",
+      "source": "https://wiki.warframe.com/w/Teeming_Virulence",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 2.0,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "empowered-quiver",
+      "name": "Empowered Quiver (on its wire)",
+      "source": "https://wiki.warframe.com/w/Empowered_Quiver",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
     }
   ]
 }

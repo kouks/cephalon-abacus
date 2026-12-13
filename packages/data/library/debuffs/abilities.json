@@ -23,6 +23,37 @@
           "value": { "value": 5, "times": ["abilityStrength"] }
         }
       ]
+    },
+    {
+      "id": "tharros-lethality",
+      "name": "Tharros Lethality",
+      "source": "https://wiki.warframe.com/w/Tharros_Lethality",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "attackTags": ["speargun"]
+          }
+        }
+      ]
     }
   ]
 }
