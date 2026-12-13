@@ -85,6 +85,88 @@
       }
     },
     {
+      "module": "arcane-blade-charger",
+      "reason": "Its text names the weapon inside the stat (\"Melee Damage\"), which no rule reads. Its page says the bonus adds to damage mods such as Pressure Point.",
+      "fields": {
+        "compat": {
+          "slots": ["melee"]
+        },
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onPrimaryKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 12,
+                "chance": 0.3
+              }
+            },
+            "filter": {
+              "attackTags": ["melee"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "arcane-crepuscular",
+      "reason": "Its text isn't an `On …:` header. Its page: while invisible, +3x final critical damage, added flat to the modded critical multiplier, on every weapon. Its +30% ability strength is the build's own strength to set.",
+      "fields": {
+        "compat": {
+          "slots": ["primary", "secondary", "melee"]
+        },
+        "effects": [
+          {
+            "bucket": "crit.damageFlat",
+            "op": "ADD",
+            "value": 3,
+            "condition": {
+              "trigger": "whileInvisible",
+              "target": "self"
+            },
+            "filter": {
+              "attackTags": ["primary", "secondary", "melee"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "arcane-hot-shot",
+      "reason": "Its text isn't an `On …:` header. Its page: +6% critical chance a stack, at most 50, for 10 s, added to mods such as Point Strike, on every weapon; a stack for each ability that inflicts Heat, which a fight never casts, so the stacks are the casts the scenario sets.",
+      "fields": {
+        "compat": {
+          "slots": ["primary", "secondary", "melee"]
+        },
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.06,
+            "condition": {
+              "trigger": "onAbilityCast",
+              "target": "self",
+              "stacks": {
+                "max": 50,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 10
+              }
+            },
+            "filter": {
+              "attackTags": ["primary", "secondary", "melee"]
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "arcane-primary-charger",
       "reason": "Its text names the weapon inside the stat (\"Primary Weapon Damage\"), which no rule reads.",
       "fields": {
@@ -871,6 +953,30 @@
       "reason": "No effect on damage: ammo efficiency while sliding or aim gliding."
     },
     {
+      "module": "arcane-bellicose",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
+      "module": "arcane-camisado",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
+      "module": "arcane-ice-storm",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
+      "module": "arcane-impetus",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
+      "module": "arcane-pistoleer",
+      "reason": "Infinite ammo for 12 s on a pistol weak point kill, which the engine can't give: ammo efficiency stops at 75%."
+    },
+    {
+      "module": "arcane-power-ramp",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
       "module": "exodia-brave",
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
@@ -913,6 +1019,14 @@
     {
       "module": "melee-vortex",
       "reason": "No effect on damage: it pulls enemies in."
+    },
+    {
+      "module": "molt-augmented",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+    },
+    {
+      "module": "molt-vigor",
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
     },
     {
       "module": "pax-bolt",

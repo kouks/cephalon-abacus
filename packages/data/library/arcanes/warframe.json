@@ -107,6 +107,52 @@
       ]
     },
     {
+      "id": "arcane-blade-charger",
+      "name": "Arcane Blade Charger",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDmgOnRifleKill",
+      "source": "https://wiki.warframe.com/w/Arcane_Blade_Charger",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["On Primary Weapon Kill:", "30% chance for +300% Melee Damage for 12s"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onPrimaryKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.3, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["melee"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-crepuscular",
+      "name": "Arcane Crepuscular",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStrengthAndCritDamageWhenInvisible",
+      "source": "https://wiki.warframe.com/w/Arcane_Crepuscular",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["While invisible, gain +30% Ability Strength and +3x Final Critical Damage."],
+      "compat": { "slots": ["primary", "secondary", "melee"] },
+      "effects": [
+        {
+          "bucket": "crit.damageFlat",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "whileInvisible", "target": "self" },
+          "filter": { "attackTags": ["primary", "secondary", "melee"] }
+        }
+      ]
+    },
+    {
       "id": "arcane-fury",
       "name": "Arcane Fury",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
@@ -131,6 +177,61 @@
             "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 18 }
           },
           "filter": { "attackTags": ["melee"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-hot-shot",
+      "name": "Arcane Hot Shot",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityHeatProcsGiveCritChance",
+      "source": "https://wiki.warframe.com/w/Arcane_Hot_Shot",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "legendary",
+      "description": [
+        "Gain 6% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks."
+      ],
+      "compat": { "slots": ["primary", "secondary", "melee"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.06,
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": { "max": 50, "perTrigger": 1, "decay": "all", "duration": 10 }
+          },
+          "filter": { "attackTags": ["primary", "secondary", "melee"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-momentum",
+      "name": "Arcane Momentum",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit",
+      "source": "https://wiki.warframe.com/w/Arcane_Momentum",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "description": [
+        "On Critical Hit:",
+        "60% chance for +150% Reload Speed to Sniper Rifles for 12s"
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onCrit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["sniper"] }
         }
       ]
     },
@@ -231,6 +332,31 @@
             "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 24 }
           },
           "filter": { "attackTags": ["primary"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-strike",
+      "name": "Arcane Strike",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+      "source": "https://wiki.warframe.com/w/Arcane_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "description": ["On Hit:", "15% chance for +60% Attack Speed to Melee Weapons for 18s"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.15, "decay": "all", "duration": 18 }
+          },
+          "filter": { "attackTags": ["melee"] }
         }
       ]
     },

@@ -17,6 +17,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'incarnonFormActive',
   'onDamaged',
   'onMeleeKill',
+  'onPrimaryKill',
   'onWallLatch',
   'onFinisherKill',
   'onRoll',
@@ -26,6 +27,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'whileOvershields',
   'whileEnergyAt90',
   'whileBuffingAllies',
+  'whileInvisible',
 ]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */
