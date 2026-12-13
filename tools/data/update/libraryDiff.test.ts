@@ -99,4 +99,12 @@ describe('the library diff (ABA-47)', () => {
       { name: 'T-2-other', ids: ['heat'] },
     ]);
   });
+
+  it('says a change to the riven stats touches no fixture, though one names its id', () => {
+    const rivens = (b: number) => file('rivens.json', '44.1', [{ id: 'heat', b }]);
+    const fixtures = [{ name: 'T-2-heat', text: '{"type":"heat"}' }];
+    const diff = libraryDiff([rifles, rivens(0.01)], [rifles, rivens(0.0133)]);
+    expect(diff.changed).toHaveLength(1);
+    expect(fixturesTouched(diff, fixtures)).toEqual([]);
+  });
 });

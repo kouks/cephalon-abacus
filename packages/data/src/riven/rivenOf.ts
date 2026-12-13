@@ -14,7 +14,7 @@ const SOURCE = 'https://wiki.warframe.com/w/Riven_Mods';
 const MOST_STATS = 4;
 
 /** A riven's max rank: each stat grows by a ninth of its max a rank (the wiki's Riven Mods page). */
-const MAX_RANK = 8;
+export const MAX_RANK = 8;
 
 export type RivenInput = {
   readonly id: string;

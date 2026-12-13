@@ -1,6 +1,6 @@
 # Refreshing the library for a new game version
 
-The library's weapons, mods, arcanes, enemies and combos without a stance come from the official wiki's data modules, with hand corrections (overrides) applied on top. The rest of the library is written by hand: the reference files, buffs, debuffs, the named stances and sets. An update has three steps: fetch the wiki's data, write the library from it, and review what changed.
+The library's weapons, mods, arcanes, enemies, combos without a stance and riven stats come from the official wiki's data modules and pages, with hand corrections (overrides) applied on top. The rest of the library is written by hand: the reference files, buffs, debuffs, the named stances and sets. An update has three steps: fetch the wiki's data, write the library from it, and review what changed.
 
 ## 1. Fetch the wiki's data
 
@@ -16,8 +16,11 @@ This saves these wiki pages, raw, to `packages/importers/wiki/`:
 - `Module:Enemies/data`
 - `Module:Stances/data`
 - the Enemy Body Parts page
+- the Riven Mods page, at the revision `RIVEN_REVISION` pins (`packages/importers/src/wiki/modules.ts`)
 
 `git diff packages/importers/wiki` then shows the wiki's own changes. Read that diff before going on: it is what the update brings in.
+
+The Riven Mods page is read at a pinned revision, not its latest. To move to a newer one, read the page's history, set `RIVEN_REVISION`, then run `data:wiki` and `data:update` as usual: the changelog lists each riven stat that changed (ABA-342).
 
 ## 2. Write the library
 
@@ -27,7 +30,7 @@ pnpm data:update --game-version 44.2
 
 The command:
 
-1. runs `data:weapons`, `data:modules`, `data:enemies` and `data:stances`, which write `library/weapons/`, `library/mods/`, `library/arcanes/`, `library/enemies/` and `library/stances/stanceless.json`, stamping every item with the version;
+1. runs `data:weapons`, `data:modules`, `data:enemies`, `data:stances` and `data:rivens`, which write `library/weapons/`, `library/mods/`, `library/arcanes/`, `library/enemies/`, `library/stances/stanceless.json` and `library/rivens.json`, stamping every item with the version;
 2. validates the whole library (`data:validate`);
 3. writes `packages/data/CHANGELOG/<version>.md`.
 

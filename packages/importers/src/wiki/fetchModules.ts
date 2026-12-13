@@ -1,7 +1,7 @@
 /**
  * `pnpm data:wiki`: saves the wiki's data modules (weapons, mods, arcanes, enemies) as raw Lua in
- * `packages/importers/wiki/`, and the Enemy Body Parts page as raw wikitext, which the importers
- * read, so a refresh is a reviewable diff of the wiki's own source.
+ * `packages/importers/wiki/`, and the Enemy Body Parts and Riven Mods pages as raw wikitext, which
+ * the importers read, so a refresh is a reviewable diff of the wiki's own source.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';

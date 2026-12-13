@@ -17,7 +17,7 @@ import { changelogOf } from './changelog.ts';
 import { libraryDiff } from './libraryDiff.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
-const WRITERS = ['data:weapons', 'data:modules', 'data:enemies', 'data:stances'];
+const WRITERS = ['data:weapons', 'data:modules', 'data:enemies', 'data:stances', 'data:rivens'];
 
 const { values } = parseArgs({ options: { 'game-version': { type: 'string' } } });
 const version = values['game-version'];
