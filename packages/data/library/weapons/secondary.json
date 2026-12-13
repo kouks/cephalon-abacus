@@ -1924,6 +1924,7 @@
       "maxRank": 40,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 8, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 1 },
       "attacks": [
         {
@@ -2252,6 +2253,7 @@
       "maxRank": 40,
       "polarities": ["naramon"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 160, "maxAmmo": 480, "reloadStyle": "magazine", "reloadTime": 2.33 },
       "attacks": [
         {
@@ -3555,6 +3557,7 @@
       "maxRank": 40,
       "polarities": ["naramon", "madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 11, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.1 },
       "attacks": [
         {
@@ -3588,6 +3591,7 @@
       "maxRank": 40,
       "exilusPolarity": "madurai",
       "progenitor": { "element": "magnetic", "pct": 0.6 },
+      "valence": true,
       "ammo": { "magazine": 77, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -3626,6 +3630,7 @@
       "compatTags": ["PROJECTILE"],
       "maxRank": 40,
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 9, "maxAmmo": 27, "reloadStyle": "magazine", "reloadTime": 2.3 },
       "attacks": [
         {
@@ -3673,6 +3678,7 @@
       "maxRank": 40,
       "polarities": ["madurai"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 114, "maxAmmo": 684, "reloadStyle": "magazine", "reloadTime": 2.7 },
       "attacks": [
         {
@@ -7028,6 +7034,7 @@
       "maxRank": 40,
       "polarities": ["madurai"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": {
         "magazine": 92,
         "maxAmmo": 460,
@@ -7065,6 +7072,7 @@
       "compatTags": ["BEAM", "AOE"],
       "maxRank": 40,
       "polarities": ["madurai", "madurai"],
+      "valence": true,
       "ammo": { "magazine": 8, "maxAmmo": 80, "reloadStyle": "magazine", "reloadTime": 2.4 },
       "attacks": [
         {

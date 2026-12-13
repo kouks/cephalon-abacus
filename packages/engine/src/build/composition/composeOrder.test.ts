@@ -126,6 +126,20 @@ describe('a progenitor', () => {
     expect(perType(hit)).toEqual({ radiation: 20 });
     expect(hit.warnings).toEqual([{ code: 'noProgenitor', weaponId: 'test-rifle' }]);
   });
+
+  it("is the build's on a Kuva, Tenet or Coda weapon that has none of its own (ABA-343)", () => {
+    const build = { progenitor: { element: 'toxin', pct: 0.6 } };
+    const hit = compose({ damage, build, weaponChange: { valence: true } });
+    expect(perType(hit)).toEqual({ toxin: 12, radiation: 20 });
+    const origins = sourcesOf(hit).map(({ element, origin }) => `${element}: ${origin}`);
+    expect(origins).toContain('toxin: progenitor');
+    expect(hit.warnings).toEqual([]);
+  });
+
+  it('is none on such a weapon until the build sets one', () => {
+    const hit = compose({ damage, weaponChange: { valence: true } });
+    expect(perType(hit)).toEqual({ radiation: 20 });
+  });
 });
 
 it('warns of an element order that names something else', () => {

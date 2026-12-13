@@ -2513,6 +2513,7 @@
       "compatTags": ["SCYTHES_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai"],
+      "valence": true,
       "melee": {
         "range": 2.9,
         "comboDuration": 5,
@@ -2623,6 +2624,7 @@
       "compatTags": ["SPARRING_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai"],
+      "valence": true,
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -2722,6 +2724,7 @@
       "compatTags": ["SWORDS_STANCE"],
       "maxRank": 40,
       "polarities": ["vazarin"],
+      "valence": true,
       "melee": {
         "range": 2.7,
         "comboDuration": 5,
@@ -2828,6 +2831,7 @@
       "compatTags": ["HAMMERS_STANCE"],
       "maxRank": 40,
       "polarities": ["naramon"],
+      "valence": true,
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -2928,6 +2932,7 @@
       "compatTags": ["GLAIVES_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai", "vazarin"],
+      "valence": true,
       "melee": {
         "range": 1.3,
         "comboDuration": 5,
@@ -13658,6 +13663,7 @@
       "compatTags": ["BLADESAW_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai", "naramon"],
+      "valence": true,
       "melee": {
         "range": 2.15,
         "comboDuration": 5,
@@ -13837,6 +13843,7 @@
       "compatTags": ["HAMMERS_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai"],
+      "valence": true,
       "melee": {
         "range": 3,
         "comboDuration": 5,
@@ -23711,6 +23718,7 @@
       "class": ["sword-and-shield"],
       "compatTags": ["SWORDS_AND_SHIELD_STANCE"],
       "maxRank": 40,
+      "valence": true,
       "melee": {
         "range": 2.6,
         "comboDuration": 5,
@@ -23810,6 +23818,7 @@
       "class": ["heavy-blade"],
       "compatTags": ["HEAVY_BLADE_STANCE"],
       "maxRank": 40,
+      "valence": true,
       "melee": {
         "range": 2.8,
         "comboDuration": 5,
@@ -23910,6 +23919,7 @@
       "compatTags": ["SCYTHES_STANCE"],
       "maxRank": 40,
       "polarities": ["madurai"],
+      "valence": true,
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -24009,6 +24019,7 @@
       "class": ["two-handed-nikana"],
       "compatTags": ["LONG_KATANA_STANCE"],
       "maxRank": 40,
+      "valence": true,
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
