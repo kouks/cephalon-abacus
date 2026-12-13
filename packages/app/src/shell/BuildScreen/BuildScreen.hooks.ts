@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { withPlayerDefaults } from '@/conditions/playerDefaults';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 
@@ -132,7 +133,7 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
         ? run.reply.result.byAttack
         : undefined,
     handleBuild: (next: Build) => {
-      setState(withShown(state, next));
+      setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
     },
     handleCombat: (next: Scenario) => {
       setState(withCombat(state, next));
