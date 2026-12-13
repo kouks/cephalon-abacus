@@ -6,8 +6,9 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
- * A fight never meets `onDamaged`, `onMeleeKill`, `onWallLatch`, `onFinisherKill` or what the player
- * does or has besides the weapon (`onRoll` to `onWeaponSwap`): they stay as the scenario sets them.
+ * A fight never meets `onDamaged`, `onMeleeKill`, `onPrimaryKill`, `onWallLatch`, `onFinisherKill` or
+ * what the player does or has besides the weapon (`onRoll` to `whileInvisible`): they stay as the
+ * scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -28,6 +29,8 @@ const namedTriggerSchema = z.enum([
   'onShieldBreak',
   'onDamaged',
   'onMeleeKill',
+  /** A kill with the primary weapon, while another is out: Arcane Blade Charger. */
+  'onPrimaryKill',
   'onWallLatch',
   'onFinisherKill',
   'onRoll',
@@ -41,6 +44,8 @@ const namedTriggerSchema = z.enum([
   'whileEnergyAt90',
   /** While the player's abilities buff allies, a stack a buff on each: Secondary Kinship. */
   'whileBuffingAllies',
+  /** While the player is invisible: Arcane Crepuscular. */
+  'whileInvisible',
   'whileAiming',
   'incarnonFormActive',
 ]);

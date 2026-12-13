@@ -14,6 +14,9 @@ export const TRIGGERS: Readonly<Record<string, string>> = {
   'Critical Hit': 'onCrit',
   Reload: 'onReload',
   'Melee Kill': 'onMeleeKill',
+  'Primary Weapon Kill': 'onPrimaryKill',
+  /** Arcane Strike's, which any hit meets: the weapon's own are what a fight has (ABA-344). */
+  Hit: 'onHit',
   'Finisher Kill': 'onFinisherKill',
   'Wall Latch': 'onWallLatch',
   Damaged: 'onDamaged',
@@ -47,4 +50,5 @@ export const TARGETS: readonly (readonly [string, Target])[] = [
   [' to Pistols', ONLY('secondary')],
   [' to Melee Weapons', ONLY('melee')],
   [' to Shotguns', { slots: ['primary'], attackTags: ['shotgun'] }],
+  [' to Sniper Rifles', { slots: ['primary'], attackTags: ['sniper'] }],
 ];
