@@ -6,6 +6,9 @@ export type Fixture = { readonly name: string; readonly text: string };
 /** The reference files every scenario reads: a change to them touches every fixture. */
 const REFERENCE = new Set(['damageTypes', 'buckets', 'factions', 'scaling', 'statuses']);
 
+/** What no scenario reads: the riven stats, whose ids ("heat") a fixture names as damage types. */
+const UNREAD = new Set(['rivens']);
+
 const stringsOf = (value: unknown, found: Set<string>): Set<string> => {
   if (typeof value === 'string') found.add(value);
   else if (typeof value === 'object' && value !== null) {
@@ -19,7 +22,7 @@ const stringsOf = (value: unknown, found: Set<string>): Set<string> => {
  * for a reference file, and otherwise those that name the item's id (ABA-47).
  */
 export const fixturesTouched = (diff: LibraryDiff, fixtures: readonly Fixture[]) => {
-  const items = [...diff.changed, ...diff.removed];
+  const items = [...diff.changed, ...diff.removed].filter(({ kind }) => !UNREAD.has(kind));
   return fixtures.flatMap(({ name, text }) => {
     const named = stringsOf(JSON.parse(text), new Set());
     const touching = items.filter(({ kind, id }) => REFERENCE.has(kind) || named.has(id));

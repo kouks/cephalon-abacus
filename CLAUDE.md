@@ -54,12 +54,13 @@ pnpm test:coverage        # …with coverage; fails if packages/engine drops bel
 pnpm test:golden          # the in-game fixtures in tests/golden, through the public engine API
 pnpm test:e2e             # Playwright and axe against the built app, desktop and phone (`pnpm exec playwright install chromium` once)
 pnpm data:validate        # load the whole library; fails on any error or a missing source or gameVersion
-pnpm data:wiki            # save the wiki's weapon, mod, arcane, enemy and stance data modules as raw Lua in packages/importers/wiki, and its Enemy Body Parts page
+pnpm data:wiki            # save the wiki's weapon, mod, arcane, enemy and stance data modules as raw Lua in packages/importers/wiki, and its Enemy Body Parts page and Riven Mods page (at a pinned revision)
 pnpm data:weapons --game-version <v>   # write library/weapons/ from that Lua and the overrides
 pnpm data:modules --game-version <v>   # write library/mods/ and library/arcanes/ the same way, and say what it left out
 pnpm data:enemies --game-version <v>   # write library/enemies/ the same way
 pnpm data:stances --game-version <v>   # write library/stances/stanceless.json the same way
-pnpm data:update --game-version <v>   # the four writers above, then data:validate, then CHANGELOG/<v>.md (docs/data-updates.md)
+pnpm data:rivens --game-version <v>    # write library/rivens.json, the riven stats' name parts and roll coefficients
+pnpm data:update --game-version <v>   # the five writers above, then data:validate, then CHANGELOG/<v>.md (docs/data-updates.md)
 pnpm bench                # how long phase A takes for a full build (the limit is 1 ms)
 pnpm deps:audit           # known vulnerabilities in the dependencies (fails on high or critical)
 pnpm commit:check <file>  # Conventional Commits and Linear ID check (`--text "…"` for a string)
@@ -96,7 +97,7 @@ packages/
     src/riven/      a riven from the stats the game shows (rivenOf)
     src/testing/    made-up items for tests
     src/assert.ts   the shared assert module
-    library/        damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json,
+    library/        damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json, rivens.json,
                     weapons/, mods/, arcanes/, buffs/, debuffs/, enemies/, stances/, sets/
     CHANGELOG/      one file per game version, written by data:update
   engine/

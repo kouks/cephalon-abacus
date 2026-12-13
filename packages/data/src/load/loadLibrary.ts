@@ -4,6 +4,7 @@ import { enemySchema } from '@/schema/enemy';
 import { factionSchema } from '@/schema/faction';
 import { modSetSchema } from '@/schema/modSet';
 import { moduleSchema } from '@/schema/module';
+import { rivenTraitSchema } from '@/schema/rivenTrait';
 import { scalingRuleSchema } from '@/schema/scaling';
 import { stanceSchema } from '@/schema/stance';
 import { statusSchema } from '@/schema/status';
@@ -20,6 +21,7 @@ import { checkEnemies } from './checkEnemies';
 import { checkScaling } from './checkScaling';
 import { checkStatuses } from './checkStatuses';
 import { checkOrigins } from './origins';
+import { checkRivens } from './checkRivens';
 import type { Library } from './library';
 import type { LibraryError } from './libraryError';
 import { errorAt } from './libraryError';
@@ -33,6 +35,7 @@ import {
   missingFrom,
   MODULE_FOLDERS,
   REFERENCE_FILES,
+  RIVENS_FILE,
   SCALING_FILE,
   SET_FOLDERS,
   STANCE_FOLDERS,
@@ -59,6 +62,7 @@ const read = (files: readonly LibraryFile[]) => ({
   enemies: readItems(enemySchema, filesAt(files, ENEMY_FOLDERS)),
   stances: readItems(stanceSchema, filesAt(files, STANCE_FOLDERS)),
   sets: readItems(modSetSchema, filesAt(files, SET_FOLDERS)),
+  rivens: readItems(rivenTraitSchema, filesAt(files, [RIVENS_FILE])),
 });
 
 type Read = ReturnType<typeof read>;
@@ -77,6 +81,7 @@ const toLibrary = (found: Read): Library => ({
   enemies: byId(found.enemies.items),
   stances: byId(found.stances.items),
   sets: byId(found.sets.items),
+  rivens: byId(found.rivens.items),
 });
 
 /** What is wrong with the files one by one. */
@@ -87,6 +92,7 @@ const checkFiles = (files: readonly LibraryFile[], found: Read): readonly Librar
   ...missingFrom(files).map((path) => errorAt(path, [], 'The library needs this file')),
   ...Object.values(found).flatMap(({ items, errors }) => [...errors, ...findDuplicateIds(items)]),
   ...checkOrigins(Object.values(found)),
+  ...checkRivens(found.rivens.items),
 ];
 
 /** What is wrong between files. Pointless while the reference files have errors of their own. */

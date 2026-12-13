@@ -16,6 +16,8 @@ export type RivenStat = {
   readonly spliced?: true;
   /** Why a stat changes nothing here. */
   readonly leftOut?: string;
+  /** Shown as −100v% where the rest show 100v% (the wiki's Riven Mods page): a riven's rolls. */
+  readonly negated?: true;
 };
 
 const percent = (bucket: string, extra: Partial<RivenStat> = {}): RivenStat => ({
@@ -69,7 +71,7 @@ export const RIVEN_STATS = {
   initialCombo: amount('combo.initial'),
   heavyEfficiency: percent('heavy.efficiency', { op: 'ADD' }),
   comboChance: percent('combo.chance', { op: 'ADD' }),
-  comboGainChance: unmodelled('the chance to gain combo count'),
+  comboGainChance: unmodelled('the chance to gain combo count', { negated: true }),
   slideCritChance: unmodelled('a slide attack, which no attack tag names'),
   finisherDamage: unmodelled('finishers'),
   recoil: unmodelled('recoil'),
@@ -86,7 +88,7 @@ export const RIVEN_STATS = {
   statusDamage: percent('status.damage', spliced),
   weakPointDamage: percent('weakPoint.damage', { op: 'ADD', ...spliced }),
   weakPointCritChance: percent('crit.chanceWeakPoint', spliced),
-  ammoEfficiency: percent('ammoEfficiency', { op: 'ADD', ...spliced }),
+  ammoEfficiency: percent('ammoEfficiency', { op: 'ADD', negated: true, ...spliced }),
   heavyWindUp: percent('heavy.windUp', spliced),
   reloadWhileHolstered: percent('holsterReload', { op: 'ADD', ...spliced }),
   heavyDamage: unmodelled('melee damage on heavy attacks, whose bucket no source gives', spliced),
@@ -95,3 +97,5 @@ export const RIVEN_STATS = {
 } as const satisfies Record<string, RivenStat>;
 
 export type RivenStatId = keyof typeof RIVEN_STATS;
+
+export const RIVEN_STAT_IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];

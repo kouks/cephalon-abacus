@@ -5,6 +5,7 @@ import type { Enemy } from '@/schema/enemy';
 import type { Faction } from '@/schema/faction';
 import type { ModSet } from '@/schema/modSet';
 import type { Module } from '@/schema/module';
+import type { RivenTrait } from '@/schema/rivenTrait';
 import type { ScalingRule } from '@/schema/scaling';
 import type { Stance } from '@/schema/stance';
 import type { Status } from '@/schema/status';
@@ -27,4 +28,6 @@ export type Library = Reference & {
   readonly enemies: ReadonlyMap<string, Enemy>;
   readonly stances: ReadonlyMap<string, Stance>;
   readonly sets: ReadonlyMap<string, ModSet>;
+  /** The riven stats by `RIVEN_STATS`' ids, where the library has `rivens.json`. */
+  readonly rivens: ReadonlyMap<RivenTrait['id'], RivenTrait>;
 };

@@ -5,6 +5,8 @@ export const BUCKETS_FILE = 'buckets.json';
 export const FACTIONS_FILE = 'factions.json';
 export const SCALING_FILE = 'scaling.json';
 export const STATUSES_FILE = 'statuses.json';
+/** The riven stats' name parts and coefficients (ABA-342), which only the app reads: not required. */
+export const RIVENS_FILE = 'rivens.json';
 
 export const REFERENCE_FILES = [
   DAMAGE_TYPES_FILE,
@@ -28,7 +30,7 @@ const ITEM_FOLDERS = [
   ...SET_FOLDERS,
 ];
 
-const PLACES = [...REFERENCE_FILES, ...ITEM_FOLDERS];
+const PLACES = [...REFERENCE_FILES, RIVENS_FILE, ...ITEM_FOLDERS];
 
 /** A user's items sit in the library's item folders under it: "user/mods/rivens.json". */
 export const USER_FOLDER = 'user';

@@ -64,6 +64,13 @@ export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
   onos: 'Onos',
 };
 
+/**
+ * The revision of the wiki's Riven Mods page the riven stats are read from (ABA-342). Its numbers
+ * moved four times on 10 Dec 2026, so a newer one comes in as a change of its own: set it, then
+ * `pnpm data:wiki` and `pnpm data:update`.
+ */
+export const RIVEN_REVISION = 2828752;
+
 export type SavedModule =
   | 'primary'
   | 'secondary'
@@ -74,6 +81,7 @@ export type SavedModule =
   | 'enemyBodyParts'
   | 'conditionOverload'
   | 'stances'
+  | 'rivenMods'
   | `evolutions/${string}`;
 
 /** The wiki's pages the importers read, by the name of the file each is saved as. */
@@ -89,6 +97,7 @@ const PAGES: Readonly<Record<SavedModule, string>> = {
   enemyBodyParts: 'Enemy_Body_Parts',
   conditionOverload: 'Condition_Overload_(Mechanic)',
   stances: 'Module:Stances/data',
+  rivenMods: 'Riven_Mods',
   ...Object.fromEntries(
     Object.entries(EVOLUTION_PAGES).map(([name, page]) => [`evolutions/${name}`, page]),
   ),
@@ -112,9 +121,9 @@ export type WikiModule = (typeof WIKI_MODULES)[number];
 /** The page on the wiki. */
 export const wikiPage = (name: SavedModule): string => PAGES[name] ?? name;
 
-/** The page's raw source. */
+/** The page's raw source: Riven Mods' at its pinned revision, the rest's latest. */
 export const wikiModuleUrl = (name: SavedModule): string =>
-  `https://wiki.warframe.com/w/${wikiPage(name)}?action=raw`;
+  `https://wiki.warframe.com/w/${wikiPage(name)}?action=raw${name === 'rivenMods' ? `&oldid=${String(RIVEN_REVISION)}` : ''}`;
 
 /** The file it is saved as in `packages/importers/wiki/`: a module's Lua, or an article's wikitext. */
 export const wikiFile = (name: SavedModule): string =>
