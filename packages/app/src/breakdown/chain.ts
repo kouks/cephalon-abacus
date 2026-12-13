@@ -20,11 +20,12 @@ export type ChainRow = {
   readonly all?: string;
 };
 
-const product = (values: readonly number[]) => values.reduce((total, value) => total * value, 1);
+export const product = (values: readonly number[]) =>
+  values.reduce((total, value) => total * value, 1);
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
-const isOne = (value: number) => Math.abs(value - 1) < 1e-9;
+export const isOne = (value: number) => Math.abs(value - 1) < 1e-9;
 
 /** What a factor is in the chain's own words, where no module made it. */
 const PLAIN: Partial<Record<Name, (hit: HitTrace, nameOf: NameOf, weak: string) => string>> = {
@@ -36,6 +37,8 @@ const PLAIN: Partial<Record<Name, (hit: HitTrace, nameOf: NameOf, weak: string) 
   layer: ({ layer }, nameOf) => nameOf(layer),
   armor: ({ armor }) => (armor === undefined ? '' : `${formatDamage(armor)} armor`),
   gate: () => 'The shield gate',
+  seed: () => 'The hit’s seed, and the 1 every tick adds',
+  coefficient: () => 'Its status’s share of the seed',
 };
 
 /** "weak to Impact", "resists Slash": the faction's weakness to each type. */
@@ -53,7 +56,11 @@ const weaknessWords = (types: readonly string[], values: readonly number[], name
 };
 
 /** The modules that made the factor, or the chain's own words. */
-const fromOf = (hit: HitTrace, own: readonly Factor[], text: { nameOf: NameOf; weak: string }) => {
+export const fromOf = (
+  hit: HitTrace,
+  own: readonly Factor[],
+  text: { nameOf: NameOf; weak: string },
+) => {
   const effects = [...new Set(own.flatMap(({ effects: made }) => made.map(describeEffect)))];
   if (effects.length > 0) return effects;
   const [first] = own;

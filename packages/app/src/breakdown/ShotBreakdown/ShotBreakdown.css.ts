@@ -1,7 +1,7 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
-import { subhead } from '@/ui/Band.css';
+import { rowHead } from '@/ui/Band.css';
 
 const NARROW = 'screen and (max-width: 60rem)';
 
@@ -22,15 +22,7 @@ export const pellets = style({
   overflowX: 'auto',
 });
 
-export const pelletsLabel = style([
-  subhead,
-  {
-    flex: 'none',
-    alignSelf: 'center',
-    padding: `0 ${theme.space[4]} 0 ${theme.space[5]}`,
-    fontFamily: theme.font.display,
-  },
-]);
+export const pelletsLabel = rowHead;
 
 export const chain = style({ padding: `${theme.space[3]} ${theme.space[5]} ${theme.space[4]}` });
 
