@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Armor",
+  "items": [
+    {
+      "id": "seeking-shuriken",
+      "name": "Seeking Shuriken",
+      "source": "https://wiki.warframe.com/w/Seeking_Shuriken",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.7,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonic-boom",
+      "name": "Sonic Boom",
+      "source": "https://wiki.warframe.com/w/Sonic_Boom",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.7,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fusion-strike",
+      "name": "Fusion Strike",
+      "source": "https://wiki.warframe.com/w/Fusion_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rakhalis-cavalry",
+      "name": "Rakhali's Cavalry (at its most, on Doomed foes)",
+      "source": "https://wiki.warframe.com/w/Rakhali%27s_Cavalry",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "fire-blast",
+      "name": "Fire Blast (at full Immolation)",
+      "source": "https://wiki.warframe.com/w/Fire_Blast",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "plein-air",
+      "name": "Plein Air",
+      "source": "https://wiki.warframe.com/w/Plein_Air",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "avalanche",
+      "name": "Avalanche",
+      "source": "https://wiki.warframe.com/w/Avalanche",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.6,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermal-sunder",
+      "name": "Thermal Sunder (at a full battery, in Redline)",
+      "source": "https://wiki.warframe.com/w/Thermal_Sunder",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "pulverize",
+      "name": "Pulverize",
+      "source": "https://wiki.warframe.com/w/Pulverize",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "regurgitate",
+      "name": "Regurgitate",
+      "source": "https://wiki.warframe.com/w/Regurgitate",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.75,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pillage",
+      "name": "Pillage (on an enemy without shields)",
+      "source": "https://wiki.warframe.com/w/Pillage",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.25,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ophanim-eyes",
+      "name": "Ophanim Eyes (at its most)",
+      "source": "https://wiki.warframe.com/w/Ophanim_Eyes",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "fracturing-crush",
+      "name": "Fracturing Crush",
+      "source": "https://wiki.warframe.com/w/Fracturing_Crush",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.75,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "polarize",
+      "name": "Polarize (on an enemy without shields)",
+      "source": "https://wiki.warframe.com/w/Polarize",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "ADD",
+          "value": {
+            "value": -400,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "terrify",
+      "name": "Terrify",
+      "source": "https://wiki.warframe.com/w/Terrify",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.6,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "psychic-bolts",
+      "name": "Psychic Bolts",
+      "source": "https://wiki.warframe.com/w/Psychic_Bolts",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.8,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "smite",
+      "name": "Smite (its main target)",
+      "source": "https://wiki.warframe.com/w/Smite",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "reckoning",
+      "name": "Reckoning",
+      "source": "https://wiki.warframe.com/w/Reckoning",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.6,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "temporal-erosion",
+      "name": "Temporal Erosion (at its most)",
+      "source": "https://wiki.warframe.com/w/Temporal_Erosion",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "tharros-strike",
+      "name": "Tharros Strike",
+      "source": "https://wiki.warframe.com/w/Tharros_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abating-link",
+      "name": "Abating Link",
+      "source": "https://wiki.warframe.com/w/Abating_Link",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.6,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bastille",
+      "name": "Bastille (at its most)",
+      "source": "https://wiki.warframe.com/w/Bastille",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    },
+    {
+      "id": "the-lost-gaze",
+      "name": "The Lost: Gaze",
+      "source": "https://wiki.warframe.com/w/The_Lost",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caustic-strike",
+      "name": "Caustic Strike (Unairu, at max rank)",
+      "source": "https://wiki.warframe.com/w/Focus/Unairu#Caustic_Strike",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.0
+        }
+      ]
+    }
+  ]
+}
