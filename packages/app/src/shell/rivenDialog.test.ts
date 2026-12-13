@@ -49,11 +49,11 @@ describe('the riven dialog’s rivens (ABA-352)', () => {
   it('keeps a riven saved beside the others, then puts it on, or says no slot is free', async () => {
     const other = { ...felarxRiven, id: 'user:felarx-other', name: 'Felarx Other' };
     const saved = dialogOf();
-    expect(await saved.dialog.onSave(other, 8)).toEqual([]);
+    expect(await saved.dialog.onSave(other)).toEqual([]);
     expect(keptIds(saved.engine)).toEqual(['user:felarx-critatis', 'user:felarx-other']);
     expect(saved.putOn).toHaveBeenCalledWith(other, 8);
     const full = dialogOf({ putOn: () => false });
-    expect(await full.dialog.onSave(other, 8)).toEqual([
+    expect(await full.dialog.onSave(other)).toEqual([
       'Felarx Other is kept. No slot is free: empty one, then equip it from Your rivens',
     ]);
   });

@@ -19,6 +19,9 @@ const MOST_STATS = 4;
 /** A riven's max rank: each stat grows by a ninth of its max a rank (the wiki's Riven Mods page). */
 export const MAX_RANK = 8;
 
+/** A riven's drain at rank 0: one more a rank, 18 at max (Pavel, 13 Dec 2026). */
+const DRAIN = 10;
+
 export type RivenInput = {
   readonly id: string;
   readonly name: string;
@@ -29,7 +32,7 @@ export type RivenInput = {
   readonly stats: readonly { readonly stat: RivenStatId; readonly shown: number }[];
   /** The rank it is at, 0 to 8, which its stats are shown at. Absent: 8. */
   readonly rank?: number;
-  /** Its drain as the card shows it, at its rank. */
+  /** Its drain as the card shows it, at its rank. Absent: 10, and one more a rank. */
   readonly drain?: number;
   readonly polarity?: Polarity;
 };
@@ -102,7 +105,7 @@ export const rivenOf = (input: RivenInput): RivenResult => {
     compat: { slots: [slot], ...(classes === undefined ? {} : { classes }) },
     effects: stats.flatMap(({ stat, shown }) => effectsOf(RIVEN_STATS[stat], shown)),
     rank: { max: MAX_RANK, perRank: 'linear' },
-    ...(drain === undefined ? {} : { drain: drain - rank }),
+    drain: drain === undefined ? DRAIN : drain - rank,
     ...(polarity === undefined ? {} : { polarity }),
     description: stats.map(({ stat, shown }) => lineOf(stat, shown)),
   });

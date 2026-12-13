@@ -8,11 +8,18 @@ export const errors = style({
   color: theme.color.feedback.danger,
 });
 
-/** Under the form, ruled off from it. */
+/** The form, and Your rivens beside it: under it, where there is no room. */
+export const layout = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+  gap: theme.space[8],
+});
+
+export const main = style({ flex: '1 1 600px', minWidth: 0 });
+
 export const yours = style({
-  marginTop: theme.space[8],
-  paddingTop: theme.space[6],
-  borderTop: `1px solid ${theme.color.line.default}`,
+  flex: '0 1 260px',
   display: 'flex',
   flexDirection: 'column',
   gap: theme.space[4],
@@ -34,7 +41,7 @@ export const list = style({
   padding: 0,
   listStyle: 'none',
   display: 'flex',
-  flexWrap: 'wrap',
+  flexDirection: 'column',
   gap: theme.space[6],
 });
 
@@ -47,13 +54,8 @@ export const riven = style({
   width: '240px',
 });
 
-/** The drop target, and under it what was read off the screenshot, above the form. */
-export const screenshot = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.space[3],
-  marginBottom: theme.space[6],
-});
+/** The drop target, and under it what was read off the screenshot, above the stats. */
+export const screenshot = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
 
 export const note = style({
   margin: 0,

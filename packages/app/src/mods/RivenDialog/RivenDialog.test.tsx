@@ -28,8 +28,8 @@ const dialog = (props: Partial<RivenDialogProps> = {}) => {
 
 const typeRiven = async () => {
   for (const [place, name, value] of [
-    ['Stat 1', 'Critical Chance', '110'],
-    ['Stat 2', 'Multishot', '150'],
+    ['Positive 1', 'Critical Chance', '110'],
+    ['Positive 2', 'Multishot', '150'],
   ] as const) {
     await userEvent.click(screen.getByRole('button', { name: new RegExp(place) }));
     await userEvent.click(screen.getByRole('option', { name }));
@@ -43,7 +43,17 @@ it('saves and equips a riven typed in, then closes', async () => {
   await typeRiven();
   await userEvent.click(screen.getByRole('button', { name: 'Save and equip' }));
   expect(onSave).toHaveBeenCalledOnce();
+  expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ id: 'user:felarx-saticron' }));
   expect(onOpenChange).toHaveBeenCalledWith(false);
+});
+
+it('can’t save till its stats make a riven, and cancels without saving', async () => {
+  const { onSave, onOpenChange } = dialog();
+  const save = screen.getByRole('button', { name: 'Save and equip' });
+  expect(save.getAttribute('aria-disabled')).toBe('true');
+  await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(onOpenChange).toHaveBeenCalledWith(false);
+  expect(onSave).not.toHaveBeenCalled();
 });
 
 it('stays open and says what went wrong where saving does', async () => {
