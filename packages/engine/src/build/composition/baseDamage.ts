@@ -14,12 +14,13 @@ export type BasePart = {
 
 export type BaseDamage = { readonly total: number; readonly parts: readonly BasePart[] };
 
-/** The weapon's progenitor bonus, as the build sets it. */
-export const progenitorOf = (
-  { progenitor }: Weapon,
-  build: Scenario['build'],
-): Progenitor | undefined =>
-  progenitor === undefined ? undefined : (build.progenitor ?? progenitor);
+/** It can carry a bonus element: a Kuva, Tenet or Coda weapon, or one with its own. */
+export const canCarryProgenitor = ({ progenitor, valence }: Weapon) =>
+  valence === true || progenitor !== undefined;
+
+/** The weapon's progenitor bonus, as the build sets it, or else its own. */
+export const progenitorOf = (weapon: Weapon, build: Scenario['build']): Progenitor | undefined =>
+  canCarryProgenitor(weapon) ? (build.progenitor ?? weapon.progenitor) : undefined;
 
 const sum = (parts: readonly BasePart[]) => parts.reduce((total, { amount }) => total + amount, 0);
 

@@ -8,6 +8,7 @@ import type { MeleeContext } from './meleeAttacks';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
+import { valenceOf } from './valence';
 import { field, listAt, numberAt, slugOf, stringAt } from './read';
 import type { HeavyHit } from './vocabulary';
 import { HEAVY_HITS, HEAVY_PROCS } from './vocabulary';
@@ -130,6 +131,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     class: weaponClass === undefined ? [] : [weaponClass],
     ...(tags.length === 0 ? {} : { compatTags: tags }),
     maxRank: numberAt(gun, 'MaxRank'),
+    ...valenceOf(gun),
     ...slotPolaritiesOf(gun, notes),
     ...(weaponClass === 'exalted-weapon' ? { scalesWithAbilityStrength: true } : {}),
     melee: {

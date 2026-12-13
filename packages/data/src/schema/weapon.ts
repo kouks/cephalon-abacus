@@ -100,6 +100,11 @@ export const weaponSchema = object({
   polarities: list(polaritySchema).exactOptional(),
   exilusPolarity: polaritySchema.exactOptional(),
   progenitor: progenitorSchema.exactOptional(),
+  /**
+   * A Kuva, Tenet or Coda weapon: it can carry a bonus element, which the build sets
+   * (`build.progenitor`, BIBLE §14). Its own `progenitor`, where it has one, is the default.
+   */
+  valence: z.literal(true).exactOptional(),
   innatePassives: list(effectSchema).exactOptional(),
   perkHooks: list(hookRefSchema).exactOptional(),
   incarnon: incarnonSchema.exactOptional(),

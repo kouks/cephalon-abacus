@@ -2283,6 +2283,7 @@
       "maxRank": 40,
       "polarities": ["vazarin"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 11, "maxAmmo": 45, "reloadStyle": "magazine", "reloadTime": 2.5 },
       "zoomLevels": [
         {
@@ -2345,6 +2346,7 @@
       "maxRank": 40,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 76, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.5 },
       "attacks": [
         {
@@ -4333,6 +4335,7 @@
       "maxRank": 40,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 11, "maxAmmo": 55, "reloadStyle": "magazine", "reloadTime": 3.3 },
       "attacks": [
         {
@@ -4381,6 +4384,7 @@
       "compatTags": ["SINGLESHOT"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 4, "maxAmmo": 120, "reloadStyle": "magazine", "reloadTime": 1.9 },
       "attacks": [
         {
@@ -4430,6 +4434,7 @@
       "maxRank": 40,
       "polarities": ["madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 90, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2.3 },
       "attacks": [
         {
@@ -4493,6 +4498,7 @@
       "maxRank": 40,
       "polarities": ["madurai"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 70, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 1.7 },
       "attacks": [
         {
@@ -4524,6 +4530,7 @@
       "maxRank": 40,
       "polarities": ["vazarin"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "perkHooks": ["weapon.kohm.spool"],
       "ammo": { "magazine": 209, "maxAmmo": 836, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
@@ -4558,6 +4565,7 @@
       "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 3, "maxAmmo": 7, "reloadStyle": "magazine", "reloadTime": 2.1 },
       "attacks": [
         {
@@ -4606,6 +4614,7 @@
       "maxRank": 40,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 88, "maxAmmo": 880, "reloadStyle": "magazine", "reloadTime": 1.7 },
       "attacks": [
         {
@@ -4653,6 +4662,7 @@
       "class": ["shotgun"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 20, "maxAmmo": 240, "reloadStyle": "magazine", "reloadTime": 2.1 },
       "attacks": [
         {
@@ -4684,6 +4694,7 @@
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 1, "maxAmmo": 30, "reloadStyle": "magazine", "reloadTime": 1.5 },
       "attacks": [
         {
@@ -9413,6 +9424,7 @@
       "maxRank": 40,
       "polarities": ["madurai", "madurai"],
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 10, "maxAmmo": 40, "reloadStyle": "magazine", "reloadTime": 3 },
       "attacks": [
         {
@@ -9447,6 +9459,7 @@
       "compatTags": ["PROJECTILE", "AOE"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": {
         "magazine": 8,
         "maxAmmo": 16,
@@ -9500,6 +9513,7 @@
       "compatTags": ["BEAM", "ASSAULT_AMMO"],
       "maxRank": 40,
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 120, "maxAmmo": 1200, "reloadStyle": "magazine", "reloadTime": 1.8 },
       "attacks": [
         {
@@ -9530,6 +9544,7 @@
       "compatTags": ["BEAM", "ASSAULT_AMMO"],
       "maxRank": 40,
       "exilusPolarity": "madurai",
+      "valence": true,
       "ammo": { "magazine": 90, "maxAmmo": 810, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {
@@ -9561,6 +9576,7 @@
       "maxRank": 40,
       "polarities": ["vazarin", "madurai", "naramon"],
       "exilusPolarity": "naramon",
+      "valence": true,
       "ammo": { "magazine": 100, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
       "attacks": [
         {

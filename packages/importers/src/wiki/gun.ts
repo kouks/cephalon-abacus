@@ -6,6 +6,7 @@ import { field, listAt, lookup, numberAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
 import { gunFormOf, isFormAttack } from './incarnon';
 import { AFTER_CHARGE, CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
+import { valenceOf } from './valence';
 import { zoomLevelsOf } from './zoom';
 
 /** What a gun's mapping needs besides the wiki's entry. */
@@ -105,6 +106,7 @@ export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
     class: weaponClass === undefined ? [] : [weaponClass],
     ...(tags.length === 0 ? {} : { compatTags: tags }),
     maxRank: numberAt(gun, 'MaxRank'),
+    ...valenceOf(gun),
     ...(doubled ? { fireRateBonusScale: 2 } : {}),
     ...slotPolaritiesOf(gun, notes),
     ammo: ammoOf(gun, notes),
