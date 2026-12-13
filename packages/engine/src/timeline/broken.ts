@@ -29,13 +29,17 @@ export const bothBroken = (first: Broken, second: Broken): Broken => ({
 });
 
 /**
- * What is left after a pellet or a tick: its outcomes mixed by share, and the rest of it as none. All
- * of it lands on the neutral dummy's endless health, which a share of none would make 0 × ∞.
+ * What is left after a pellet or a tick: its outcomes mixed by share, and the rest of it unhit. A
+ * share past 1 is several at once, as the tick of a stack of two procs, so less than none is unhit
+ * (ABA-355); nothing goes below none. The neutral dummy's endless health stays endless.
  */
 export const leftAfter = (left: LayersLeft, outcomes: Outcomes): LayersLeft => {
-  const missed = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
-  const unhit = (layer: keyof LayersLeft) => (missed > 0 ? missed * left[layer] : 0);
-  const mix = (layer: keyof LayersLeft) =>
-    outcomes.reduce((sum, [share, after]) => sum + share * after[layer], unhit(layer));
+  const unhit = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
+  const mix = (layer: keyof LayersLeft) => {
+    const before = left[layer];
+    if (!Number.isFinite(before)) return before;
+    const hit = outcomes.reduce((sum, [share, after]) => sum + share * after[layer], 0);
+    return Math.max(unhit * before + hit, 0);
+  };
   return { overguard: mix('overguard'), shield: mix('shield'), health: mix('health') };
 };
