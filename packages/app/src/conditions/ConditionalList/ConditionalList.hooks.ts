@@ -91,7 +91,8 @@ export const useConditionalList = (props: ConditionalListProps) => {
     hasSwitches: switches.length > 0,
     statusNotes: props.statusNotes ?? [],
     setStatuses: defined({ onPress: props.onSetStatuses }),
-    isEmpty: rows.length === 0 && (props.statusNotes ?? []).length === 0,
+    isEmpty:
+      rows.length === 0 && props.holster === undefined && (props.statusNotes ?? []).length === 0,
     allOn: allButton('on', props),
     allOff: allButton('off', props),
     killRate: props.killRate,

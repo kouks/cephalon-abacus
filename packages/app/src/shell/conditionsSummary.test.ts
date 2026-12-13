@@ -95,6 +95,15 @@ describe('conditionalsSummaryOf', () => {
       'None in the build',
     );
   });
+
+  it('says the weapon reloads while holstered, where that is on', () => {
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
+      'None in the build · Reloads while holstered',
+    );
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
+      'None in the build',
+    );
+  });
 });
 
 describe('buffsSummaryOf', () => {

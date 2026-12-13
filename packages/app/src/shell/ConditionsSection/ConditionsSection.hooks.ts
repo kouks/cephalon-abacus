@@ -65,19 +65,20 @@ const contentsOf = (
 ) => {
   const { library, build: shown, scenario, onChange } = props;
   const { build } = shown;
+  const weapon = must(library.weapons.get(build.weaponId), 'The build’s weapon is in the library');
   const write: Write = (next) => {
     onChange({ ...shown, build: { ...build, ...next } });
   };
   return {
     combat: {
       scenario,
-      weapon: must(library.weapons.get(build.weaponId), 'The build’s weapon is in the library'),
+      weapon,
       stances: [...library.stances.values()],
       onChange: props.onScenarioChange,
     },
     // Where the shots go is the target's, which every build shares, as the combat settings are.
     effort: { scenario, library, onChange: props.onScenarioChange },
-    conditionals: conditionalsOf(props, hit, { write, onSetStatuses }),
+    conditionals: conditionalsOf(props, hit, { write, onSetStatuses, weaponName: weapon.name }),
     chips: chipsOf(props),
     picker: pickerOf(props),
   };

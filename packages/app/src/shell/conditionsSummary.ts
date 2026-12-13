@@ -49,24 +49,35 @@ export const combatSummaryOf = (scenario: Scenario, weapon: Weapon) =>
     ...effortWords(scenario),
   ].join(' · ');
 
+/** What the Conditionals tab holds that its line sums up. */
+type ConditionalsTab = {
+  readonly switches: readonly Switched[];
+  readonly readers?: readonly PlayerReader[];
+  /** The row that reloads by holstering, where something reloads the weapon so (`holsterRowOf`). */
+  readonly holster?: { readonly stacks?: number };
+};
+
 /**
  * "2 of 3 on · 150 of 150 energy · 1.5 kills/s": the conditionals that start with stacks, but those
- * aiming sets, which aren't set there, the energy where a module reads it, and the kills elsewhere
- * where any are set.
+ * aiming sets, which aren't set there, the energy where a module reads it, reloading by holstering
+ * where it is on, and the kills elsewhere where any are set.
  */
 export const conditionalsSummaryOf = (
-  {
-    switches,
-    readers = [],
-  }: { readonly switches: readonly Switched[]; readonly readers?: readonly PlayerReader[] },
+  { switches, readers = [], holster }: ConditionalsTab,
   scenario: Scenario,
 ) => {
   const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming');
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
   const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
+  const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
   const count = `${String(on.length)} of ${String(counted.length)} on`;
   const energy = energyOf(readers, scenario.build.player);
-  return [counted.length === 0 ? 'None in the build' : count, ...energy, ...kills].join(' · ');
+  return [
+    counted.length === 0 ? 'None in the build' : count,
+    ...energy,
+    ...holstered,
+    ...kills,
+  ].join(' · ');
 };
 
 /** The energy set, where a module reads it: "150 of 150 energy", or "150 energy" with no max read. */

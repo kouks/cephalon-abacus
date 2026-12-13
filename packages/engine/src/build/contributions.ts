@@ -7,7 +7,8 @@ import type { Collected, CollectedEffect, Conditional, Contribution } from './ty
 
 /** What an attack's stats and damage come to, which some effects scale with (BIBLE §13). */
 export type AttackVariables = {
-  readonly aoeRadius: number;
+  /** Its own explosion's radius before mods, or else the widest it sets off (BIBLE §13). */
+  readonly baseAoeRadius: number;
   readonly magazine: number;
   /** Each damage type's share of the damage, times the status chance. */
   readonly statusChanceOf: ReadonlyMap<string, number>;

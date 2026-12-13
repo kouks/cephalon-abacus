@@ -1,0 +1,120 @@
+{
+  "id": "T-117",
+  "question": "Is Melee Careen's x2.5 on Frozen enemies a multiplier of its own, or added to Pressure Point?",
+  "bible": "§13",
+  "gameVersion": "45",
+  "reports": [
+    {
+      "on": "2026-12-12",
+      "words": "game version is current 45 and a couple hotfixes.\n\nno stance, only primed pressure point destreza does 2 hits of 246 white (739 yellow) on the first part of its combo - not frozen\nfrozen: 2464+2462\n\n```\nNeutral = {\n  Attacks = {\n    { Dmg = { 50 }, Hits = { 2 } },\n    { Dmg = { 100 }, Hits = { 1 } },\n    { Dmg = { 100 }, Hits = { 1 } }\n  },\n  Image = \"RapierComboNeutral.gif\",\n  Name = \"\"\n},\n```\n\nThe rapier neutral combo does have 2 hits of 50% on the first part of the combo."
+    },
+    {
+      "on": "2026-12-12",
+      "words": "1. yellow\n2. now getting consistent 2464\n3. yes"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/360, on game version 45 with a couple of hotfixes: he tests on the live game alone. Simulacrum, AI paused, Destreza Prime at rank 30 with no stance, so its first swing is the rapier's combo without a stance, two hits of 50% (the wiki's Module:Stances/data, which Pavel quoted), with Primed Pressure Point at rank 10 (+165%; the issue asked for Pressure Point's +120%) and Melee Careen at rank 5, on the body of an Infested Charger, which has no armor or shields. The issue asked for level 30 and Pavel didn't say otherwise, so the cases take 30. Not frozen, each 50% hit is 246.37 white and 739.28 yellow, as read. Frozen, after a roll beside it, Careen's x2.5 is a multiplier of its own: 615.9 white, and the 10 Cold stacks of a full freeze raise the crit multiplier from 3 to about 4, so a yellow is 2,464.1. If it added to Primed Pressure Point instead, x(1 + 1.65 + 1.5) / (1 + 1.65), a frozen yellow would be 1,543.5. Pavel first read 2464 and 2462, then a steady 2464 on a re-test, so the 2462 is left out; the second report answers the issue's three questions in order: both were yellow, the 2462 was once, and Careen was at rank 5.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Not frozen, the first swing's hit",
+      "scenario": {
+        "build": {
+          "weaponId": "destreza-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point",
+              "rank": 10
+            },
+            {
+              "moduleId": "melee-careen",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-rapier",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 246,
+          "yellow": 739
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Frozen, the first swing's hit",
+      "scenario": {
+        "build": {
+          "weaponId": "destreza-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "primed-pressure-point",
+              "rank": 10
+            },
+            {
+              "moduleId": "melee-careen",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-rapier",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "freeze": 10
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 2464
+        },
+        "swing": 1
+      }
+    }
+  ]
+}
