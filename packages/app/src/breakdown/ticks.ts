@@ -5,7 +5,8 @@ import { formatDamage, formatMultiplier, formatPartial } from '@/format/numbers'
 import type { NameOf } from '@/format/warnings';
 
 import { type ChainRow, fromOf, isOne, product } from './chain';
-import { factorWords } from './factors';
+import { nameOfFactor } from './factors';
+import { seedRows } from './seed';
 
 /** A DoT the shot set off, by its status, and apart where an extra hit inflicted it (T-110). */
 export type TickGroup = {
@@ -80,15 +81,18 @@ const rowsOf = ({ dot, hit }: TickGroup, nameOf: NameOf) => {
   for (const name of new Set(dot.factors.map((factor) => factor.name))) {
     const own = dot.factors.filter((factor) => factor.name === name);
     const value = product(own.map((factor) => factor.value));
-    const from = fromOf(hit, own, { nameOf, weak: '' });
     if (name === 'seed') {
       sofar = value;
-      rows.push({ name: factorWords(name), from, cells: [{ value: formatPartial(value) }] });
-    } else if (isOne(value)) ones.push(factorWords(name));
+      rows.push(...seedRows({ dot, hit }, value, nameOf));
+    } else if (isOne(value)) ones.push(nameOfFactor(own));
     else {
       sofar *= value;
       const cell = { value: formatMultiplier(value), sofar: formatPartial(sofar) };
-      rows.push({ name: factorWords(name), from, cells: [cell] });
+      rows.push({
+        name: nameOfFactor(own),
+        from: fromOf(hit, own, { nameOf, weak: '' }),
+        cells: [cell],
+      });
     }
   }
   return { rows, ones };

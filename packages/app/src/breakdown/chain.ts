@@ -4,7 +4,7 @@ import type { Factor, HitTrace } from '@abacus/engine';
 import { formatDamage, formatMultiplier, formatPartial, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
-import { describeEffect, factorWords } from './factors';
+import { describeEffect, nameOfFactor } from './factors';
 
 type Name = Factor['name'];
 
@@ -37,7 +37,6 @@ const PLAIN: Partial<Record<Name, (hit: HitTrace, nameOf: NameOf, weak: string) 
   layer: ({ layer }, nameOf) => nameOf(layer),
   armor: ({ armor }) => (armor === undefined ? '' : `${formatDamage(armor)} armor`),
   gate: () => 'The shield gate',
-  seed: () => 'The hit’s seed, and the 1 every tick adds',
   coefficient: () => 'Its status’s share of the seed',
 };
 
@@ -83,7 +82,7 @@ const rowOf = ({ hit, own, types, values, sofar, nameOf }: RowOf): ChainRow => {
   const isBase = name === 'base';
   const weak = name === 'vulnerability' ? weaknessWords(types, values, nameOf) : '';
   return {
-    name: factorWords(name),
+    name: nameOfFactor(own),
     from: fromOf(hit, own, { nameOf, weak }),
     cells: values.map((value, index) =>
       isBase
@@ -109,7 +108,7 @@ export const chainOf = (hit: HitTrace, nameOf: NameOf) => {
   for (const name of new Set(hit.factors.map((factor) => factor.name))) {
     const own = hit.factors.filter((factor) => factor.name === name);
     const values = valuesOf(own, types);
-    if (name !== 'base' && values.every(isOne)) ones.push(factorWords(name));
+    if (name !== 'base' && values.every(isOne)) ones.push(nameOfFactor(own));
     else {
       sofar = sofar.map((value, index) => value * (values[index] ?? 1));
       rows.push(rowOf({ hit, own, types, values, sofar, nameOf }));

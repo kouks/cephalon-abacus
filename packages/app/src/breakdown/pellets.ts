@@ -21,6 +21,8 @@ export type PelletGroup = {
   readonly title: string;
   /** "The 3 alike", where it is more or less than one. */
   readonly many?: string;
+  /** Extra hits a module spawned, not pellets (`extraGroupsOf`). */
+  readonly isExtra?: true;
   readonly hits: readonly HitTrace[];
 };
 
@@ -80,17 +82,21 @@ export const groupsOf = (pellets: readonly HitTrace[], nameOf: NameOf) => {
 };
 
 /** A group's factor table: its first pellet's chain, its total, and the group's where it is more or less than one. */
-export const factorTableOf = ({ title, many, hits }: PelletGroup, nameOf: NameOf) => {
+export const factorTableOf = ({ title, many, hits, isExtra }: PelletGroup, nameOf: NameOf) => {
   const [first] = hits;
   if (first === undefined) return undefined;
   const chain = chainOf(first, nameOf);
   return {
+    ...(isExtra && { kind: 'hit' as const }),
     title,
     columns: chain.types.map((id) => ({ id, label: nameOf(id) })),
     rows: chain.rows,
     ones: chain.ones,
     totals: [
-      { label: 'One pellet', ...totalsOf([{ perType: first.perType }], chain.types) },
+      {
+        label: isExtra ? 'One hit' : 'One pellet',
+        ...totalsOf([{ perType: first.perType }], chain.types),
+      },
       ...(many === undefined ? [] : [{ label: many, ...totalsOf(hits, chain.types) }]),
     ],
   };

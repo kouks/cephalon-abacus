@@ -47,6 +47,15 @@ const isFinal = (name: Factor['name']): name is Final => name.startsWith('final.
 export const factorWords = (name: Factor['name']) =>
   isFinal(name) ? `Final, ${name.slice('final.'.length)}` : FACTOR_WORDS[name];
 
+/** A factor's name: a final multiplier's the modules' that made it ("Melee Careen"), else its words. */
+export const nameOfFactor = (own: readonly Factor[]) => {
+  const name = own[0]?.name ?? 'base';
+  const sources = isFinal(name)
+    ? [...new Set(own.flatMap(({ effects }) => effects.map(({ source }) => source.name)))]
+    : [];
+  return sources.length > 0 ? sources.join(', ') : factorWords(name);
+};
+
 /** A module's part in a factor: "Primed Point Blank +165% (2 of 4 stacks)". */
 export const describeEffect = ({ source, op, value, conditional }: Contribution) => {
   const bonus = op === 'ADD' || op === 'OVERRIDE' ? formatFlat(value) : formatBonus(value);
@@ -65,7 +74,7 @@ const isOne = ({ name, value }: Factor) => name !== 'base' && name !== 'seed' &&
 export const factorRows = (factors: readonly Factor[], nameOf: NameOf) =>
   factors.map((factor, index) => ({
     key: `${String(index)} ${factor.name} ${factor.type ?? ''}`,
-    name: factorWords(factor.name),
+    name: nameOfFactor([factor]),
     type: factor.type === undefined ? 'All' : nameOf(factor.type),
     value: formatFactor(factor),
     from: factor.effects.map(describeEffect).join(', '),

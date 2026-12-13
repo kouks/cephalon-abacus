@@ -6,8 +6,20 @@ import type { NameOf } from './warnings';
 export const wordsOf = (id: string) =>
   `${id[0]?.toUpperCase() ?? ''}${id.slice(1).replaceAll('-', ' ')}`;
 
-/** A status's or module's name from the library, or the id in words: "slash" is "Slash". */
-export const namesIn =
-  (library: Library): NameOf =>
-  (id) =>
-    library.statuses.get(id)?.name ?? library.modules.get(id)?.name ?? wordsOf(id);
+/** Each hook by what names it: a module's by the module, a weapon's own in words ("Kohm spool"). */
+const hooksIn = (library: Library) =>
+  new Map([
+    ...[...library.weapons.values()].flatMap(({ perkHooks = [] }) =>
+      perkHooks.map((id) => [id, wordsOf(id.split('.').slice(1).join(' '))] as const),
+    ),
+    ...[...library.modules.values()].flatMap(({ name, hooks = [] }) =>
+      hooks.map((id) => [id, name] as const),
+    ),
+  ]);
+
+/** A status's, module's or hook's name from the library, or the id in words: "slash" is "Slash". */
+export const namesIn = (library: Library): NameOf => {
+  const hooks = hooksIn(library);
+  return (id) =>
+    library.statuses.get(id)?.name ?? library.modules.get(id)?.name ?? hooks.get(id) ?? wordsOf(id);
+};

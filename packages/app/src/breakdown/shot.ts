@@ -64,11 +64,28 @@ export const buffsOf = ([first]: readonly HitTrace[]) =>
       isMet: stacks > 0,
     }));
 
-/** The enemy as the shot met it: the layer, and its armor. */
-export const firedRows = ([first]: readonly HitTrace[], nameOf: NameOf) =>
-  first === undefined
-    ? []
-    : [
-        { term: 'Hit', value: nameOf(first.layer) },
-        ...(first.armor === undefined ? [] : [{ term: 'Armor', value: formatDamage(first.armor) }]),
-      ];
+/** A field of an attack in words: "statusChance" is "status chance". */
+const fieldWords = (field: string) =>
+  field.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
+
+/** The hooks that changed the pellets, each by what names it, and the fields it changed (BIBLE §14). */
+const changedBy = (pellets: readonly HitTrace[], nameOf: NameOf) => {
+  const changed = new Map<string, ReadonlySet<string>>();
+  for (const { id, fields } of pellets.flatMap(({ hooks = [] }) => hooks))
+    changed.set(id, new Set([...(changed.get(id) ?? []), ...fields]));
+  return [...changed].map(
+    ([id, fields]) => `${nameOf(id)} · ${[...fields].map(fieldWords).join(', ')}`,
+  );
+};
+
+/** The enemy as the shot met it: the layer, and its armor; and the hooks that changed the shot. */
+export const firedRows = (pellets: readonly HitTrace[], nameOf: NameOf) => {
+  const [first] = pellets;
+  if (first === undefined) return [];
+  const changed = changedBy(pellets, nameOf);
+  return [
+    { term: 'Hit', value: nameOf(first.layer) },
+    ...(first.armor === undefined ? [] : [{ term: 'Armor', value: formatDamage(first.armor) }]),
+    ...(changed.length === 0 ? [] : [{ term: 'Changed by', value: changed.join('; ') }]),
+  ];
+};

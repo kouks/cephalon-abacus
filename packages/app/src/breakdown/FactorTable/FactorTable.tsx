@@ -19,12 +19,16 @@ export type FactorTableProps = {
   /** The factors at 1x, by name. */
   readonly ones: readonly string[];
   /** A tick's are of its one type, so it has no All column. Absent: a pellet's. */
-  readonly kind?: 'pellet' | 'tick';
+  readonly kind?: 'pellet' | 'hit' | 'tick';
 };
 
 const WORDS = {
   pellet: {
     caption: 'The pellet’s factors, a column for each damage type',
+    hint: 'Each factor, and under it the damage so far; a factor’s name says what made it',
+  },
+  hit: {
+    caption: 'The extra hit’s factors, a column for each damage type',
     hint: 'Each factor, and under it the damage so far; a factor’s name says what made it',
   },
   tick: {

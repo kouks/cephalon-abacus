@@ -39,7 +39,7 @@ type Option = {
   readonly section?: string;
 };
 
-/** A card: its label in small capitals, marked where it names a damage type, over its detail. */
+/** A card: its label in small capitals over its detail, each marked where it names a damage type. */
 const Card = ({ id, label, detail, color, section }: Option) => (
   <Fragment>
     {/* Screen readers skip it: the cards after it say as much. */}
@@ -59,7 +59,11 @@ const Card = ({ id, label, detail, color, section }: Option) => (
         )}
         <DamageText>{label}</DamageText>
       </span>
-      {detail !== undefined && <span className={styles.cardDetail}>{detail}</span>}
+      {detail !== undefined && (
+        <span className={styles.cardDetail}>
+          <DamageText>{detail}</DamageText>
+        </span>
+      )}
     </ToggleButton>
   </Fragment>
 );
