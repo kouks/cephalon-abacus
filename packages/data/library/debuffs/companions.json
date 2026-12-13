@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Companion",
+  "items": [
+    {
+      "id": "vicious-bond",
+      "name": "Vicious Bond",
+      "source": "https://wiki.warframe.com/w/Vicious_Bond",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.15,
+            "times": ["stack"]
+          },
+          "condition": {
+            "trigger": "onCompanionHit",
+            "target": "self",
+            "stacks": {
+              "max": 7,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharpened-claws",
+      "name": "Sharpened Claws",
+      "source": "https://wiki.warframe.com/w/Sharpened_Claws",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": -1.2
+        }
+      ]
+    },
+    {
+      "id": "detect-vulnerability",
+      "name": "Detect Vulnerability (on its spot)",
+      "source": "https://wiki.warframe.com/w/Detect_Vulnerability",
+      "gameVersion": "44.1.4.1",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.final.detectVulnerability",
+          "op": "MULTIPLY",
+          "value": 1.75
+        }
+      ]
+    }
+  ]
+}
