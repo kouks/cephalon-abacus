@@ -91,6 +91,28 @@ describe('a mod’s description, as effects (ABA-159)', () => {
     });
   });
 
+  it('reads what an aura gives the squad, for the weapons its words name (ABA-239)', () => {
+    const description = [
+      'Squad receives +27% Rifle Damage',
+      'Squad receives +75% Weak Point Critical Chance',
+      'Squad begins the mission with +24 Initial Combo',
+    ].join('\r\n');
+    const { effects, notes } = read(description);
+    expect(effects).toEqual([
+      {
+        bucket: 'damage.base',
+        op: 'STACKING_MULTIPLY',
+        value: 0.27,
+        filter: { attackTags: ['primary'], exceptTags: ['shotgun'] },
+      },
+      { bucket: 'crit.chanceWeakPoint', op: 'STACKING_MULTIPLY', value: 0.75 },
+      { bucket: 'combo.initial', op: 'ADD', value: 24 },
+    ]);
+    expect(notes).toEqual([]);
+    const ammo = 'Squad receives +150% Rifle Ammo Recovery';
+    expect(read(ammo).notes).toEqual([ammo]);
+  });
+
   it('locks a stat, and drops what the engine doesn’t model without a note', () => {
     const description =
       '+350% Weak Point Critical Chance. Multishot cannot be modified.\n-55% Accuracy\n' +

@@ -141,6 +141,32 @@
           "tags": ["BEAM"]
         }
       }
+    },
+    {
+      "module": "empowered-blades",
+      "reason": "Its text gives two stats one number (\"+60% Status Chance and Status Damage on Heavy Attacks\") and a cost to the player's shields, which no rule reads. Its page: standard heavy attacks alone, not heavy slams or a heavy attack's projectiles (AoE here), and both add to the other mods of their stat (Melee Prowess, Melee Elementalist) (ABA-239).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "filter": {
+              "attackTags": ["heavy"],
+              "exceptTags": ["isAoE"]
+            }
+          },
+          {
+            "bucket": "status.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "filter": {
+              "attackTags": ["heavy"],
+              "exceptTags": ["isAoE"]
+            }
+          }
+        ]
+      }
     }
   ]
 }

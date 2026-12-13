@@ -6,12 +6,14 @@ import {
   IGNORED_STATS,
   PERCENT_STATS,
 } from './vocabulary';
+import { SQUAD_STATS } from './squad';
 
 /** An effect without its condition: what a stat sentence says. */
 export type Bare = {
   readonly bucket: string;
   readonly op: 'STACKING_MULTIPLY' | 'ADD';
   readonly value: number | { readonly value: number; readonly times: readonly string[] };
+  readonly filter?: NonNullable<Stat['filter']>;
 };
 
 /** No float noise from the text's decimals: 1.55 − 1 is 0.55. */
@@ -19,11 +21,12 @@ const tidy = (value: number) => Number(value.toPrecision(12));
 
 const bare = (stat: Stat | undefined, value: number): Bare | undefined => {
   if (stat === undefined) return undefined;
-  const { bucket, op = 'STACKING_MULTIPLY', times } = stat;
+  const { bucket, op = 'STACKING_MULTIPLY', times, filter } = stat;
   return {
     bucket,
     op,
     value: times === undefined ? tidy(value) : { value: tidy(value), times: [times] },
+    ...(filter === undefined ? {} : { filter }),
   };
 };
 
@@ -34,6 +37,10 @@ type Shape = readonly [RegExp, (n: number, words: readonly string[]) => Bare | u
 /** Each shape a stat sentence takes, and the effect it is if its words have a rule. */
 const SHAPES: readonly Shape[] = [
   [new RegExp(`^${NUMBER}% (.+)$`), (n, [name = '']) => bare(PERCENT_STATS[name], n / 100)],
+  [
+    new RegExp(`^Squad receives ${NUMBER}% (.+)$`),
+    (n, [name = '']) => bare(SQUAD_STATS[name] ?? PERCENT_STATS[name], n / 100),
+  ],
   [
     new RegExp(`^x${NUMBER} Damage to (.+)$`),
     (n, [name = '']) => {
