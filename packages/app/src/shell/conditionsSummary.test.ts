@@ -104,6 +104,15 @@ describe('conditionalsSummaryOf', () => {
       'None in the build',
     );
   });
+
+  it('says so before the energy', () => {
+    const player = { energy: 150, maxEnergy: 300 };
+    const scenario = scenarioOf({ modules: [{ moduleId: 'primary-overcharge' }], player });
+    const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
+    expect(conditionalsSummaryOf({ switches: [], readers, holster: { stacks: 1 } }, scenario)).toBe(
+      'None in the build · Reloads while holstered · 150 of 300 energy',
+    );
+  });
 });
 
 describe('buffsSummaryOf', () => {
