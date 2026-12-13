@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { formatPartial } from '@/format/numbers';
+import { formatDamage, formatPartial } from '@/format/numbers';
 import { shotPanelOf } from '@/testing/breakdowns';
 import { debilitateExpected, kohmRun } from '@/testing/hookRuns';
 import { felarxMedianRun } from '@/testing/runs';
@@ -46,7 +46,7 @@ it('has a card for each kind of pellet, and shows the factors of the one picked'
 it('sums the shot up beside them, and lists the warnings', () => {
   render(<ShotBreakdown {...breakdown} warnings={['Incarnon charge is left out.']} />);
   const aside = screen.getByRole('complementary', { name: 'The shot in all' });
-  expect(aside.textContent).toContain(breakdown.summary.total);
+  expect(aside.textContent).toContain(formatDamage(breakdown.summary.total));
   expect(within(aside).getByRole('list', { name: 'Buffs as it fired' }).textContent).toContain(
     'Galvanized Hell',
   );

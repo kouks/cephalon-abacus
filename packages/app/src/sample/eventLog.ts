@@ -1,4 +1,4 @@
-import { formatDamage, formatSeconds, formatStat } from '@/format/numbers';
+import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
 import { dealtIn, inSteps } from './dealtIn';
@@ -64,7 +64,7 @@ const tickRows = ({ fight, library }: Context, range: Range) =>
           ? 'On a break'
           : stacksWords(tick.stacks.reduce((sum, { share }) => sum + share, 0)),
       stacks: [],
-      damage: formatDamage(tick.damage * tick.share),
+      damage: formatShort(tick.damage * tick.share),
     }),
   );
 
@@ -82,7 +82,7 @@ export const logOf = (context: Context, window?: Range) => {
     ...tickRows(context, range),
   ].sort((one, other) => one.t - other.t || one.order - other.order);
   const direct = dealtIn(fight, library, range).hits.reduce((sum, hit) => sum + dealtBy(hit), 0);
-  return { rows, direct: formatDamage(direct) };
+  return { rows, direct: formatShort(direct) };
 };
 
 const FIXED = [

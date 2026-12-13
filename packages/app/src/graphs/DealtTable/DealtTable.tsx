@@ -2,6 +2,7 @@ import { DamageText } from '@/damage/DamageText/DamageText';
 import { Button } from '@/ui/Button/Button';
 
 import { useDealtTable } from './DealtTable.hooks';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './DealtTable.css';
 
 type Cells = Readonly<
@@ -42,7 +43,9 @@ const Amount = ({
     <span className={styles.track} aria-hidden>
       <span style={{ width: `${String(fraction * 100)}%`, background: color }} />
     </span>
-    <span className={styles.figure}>{amount}</span>
+    <span className={styles.figure}>
+      <ShortNumber>{amount}</ShortNumber>
+    </span>
   </div>
 );
 
@@ -89,7 +92,7 @@ const Body = ({ line, keys }: { readonly line: Line; readonly keys: Table['keys'
     </td>
     {keys.map((key) => (
       <td key={key} className={styles.value}>
-        {line.row.cells[key]}
+        <ShortNumber>{line.row.cells[key]}</ShortNumber>
       </td>
     ))}
   </tr>
@@ -126,7 +129,7 @@ export const DealtTable = (props: DealtTableProps) => {
             </td>
             {table.keys.map((key) => (
               <td key={key} className={`${styles.value} ${styles.total}`}>
-                {key === 'dps' ? props.total.dps : ''}
+                <ShortNumber>{key === 'dps' ? props.total.dps : ''}</ShortNumber>
               </td>
             ))}
           </tr>

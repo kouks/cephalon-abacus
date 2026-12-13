@@ -18,3 +18,6 @@ export const Thousands: Story = { args: { children: '58K' } };
 
 /** Below a million a legend's number is whole, with nothing to mute. */
 export const Whole: Story = { args: { children: '471,010' } };
+
+/** In words, each magnitude muted where it stands. */
+export const InWords: Story = { args: { children: '12.35M direct, 58K DoT' } };

@@ -2,6 +2,7 @@ import { DamageText } from '@/damage/DamageText/DamageText';
 import { Button } from '@/ui/Button/Button';
 
 import { scroll, table } from '../DealtTable/DealtTable.css';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './EventTable.css';
 import { useEventTable } from './EventTable.hooks';
 
@@ -72,8 +73,30 @@ const Body = ({ line }: { readonly line: Line }) => (
             </span>
           ))}
     </td>
-    <td className={styles.value}>{line.row.damage}</td>
+    <td className={styles.value}>
+      <ShortNumber>{line.row.damage}</ShortNumber>
+    </td>
   </tr>
+);
+
+/** What the window's hits dealt, under the rows. */
+const Foot = ({
+  total,
+  span,
+}: {
+  readonly total: EventTableProps['total'];
+  readonly span: number;
+}) => (
+  <tfoot>
+    <tr>
+      <th scope="row" colSpan={span} className={styles.total}>
+        {total.label}
+      </th>
+      <td className={styles.totalValue}>
+        <ShortNumber>{total.value}</ShortNumber>
+      </td>
+    </tr>
+  </tfoot>
 );
 
 /** A run's events in order, each with what it did, the stacks it changed and its damage, a shot opening to its pellets. */
@@ -104,14 +127,7 @@ export const EventTable = (props: EventTableProps) => {
             <Body key={line.row.id} line={line} />
           ))}
         </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row" colSpan={columns.length - 1} className={styles.total}>
-              {props.total.label}
-            </th>
-            <td className={styles.totalValue}>{props.total.value}</td>
-          </tr>
-        </tfoot>
+        <Foot total={props.total} span={columns.length - 1} />
       </table>
     </div>
   );

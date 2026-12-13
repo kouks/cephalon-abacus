@@ -2,7 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatSeconds, formatShare, formatStat } from '@/format/numbers';
+import { formatShort, formatSeconds, formatShare, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 import { theme } from '@/theme/Theme.css';
 
@@ -53,7 +53,7 @@ const typeRowsOf = (pellets: readonly (readonly Hit[])[], library: Library) =>
     .map(({ id, name }) => ({
       id,
       label: name,
-      values: pellets.map((hits) => formatDamage(sumOf(hits, typeRead(id)))),
+      values: pellets.map((hits) => formatShort(sumOf(hits, typeRead(id)))),
     }));
 
 /** The shot's pellets as columns: each one's hit as a bar, its crit tier, its types, what it inflicted. */
@@ -67,7 +67,7 @@ export const pelletsOf = ({ hits }: Shot, library: Library) => {
   return {
     numbers: pellets.map(([first]) => String((first?.pellet ?? 0) + 1)),
     hits: dealt.map((value, index) => ({
-      value: formatDamage(value),
+      value: formatShort(value),
       fraction: most > 0 ? value / most : 0,
       color: tiers?.[index]?.color ?? theme.color.text.muted,
     })),

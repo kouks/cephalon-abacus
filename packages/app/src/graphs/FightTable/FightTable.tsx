@@ -3,6 +3,7 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from 'react-aria-com
 import { DamageText } from '@/damage/DamageText/DamageText';
 
 import type { TableColumn, TableRow } from '../table';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './FightTable.css';
 import { useFightTable } from './FightTable.hooks';
 
@@ -46,9 +47,9 @@ export const FightTable = (props: FightTableProps) => {
         <TableBody>
           {rows.map((row) => (
             <Row key={row.id} id={row.id} className={styles.row}>
-              {row.cells.map(({ id, text, className }) => (
+              {row.cells.map(({ id, text, className, isNumeric }) => (
                 <Cell key={id} className={className}>
-                  <DamageText>{text}</DamageText>
+                  {isNumeric ? <ShortNumber>{text}</ShortNumber> : <DamageText>{text}</DamageText>}
                 </Cell>
               ))}
             </Row>

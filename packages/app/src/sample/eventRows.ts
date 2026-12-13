@@ -1,7 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Step } from '@abacus/engine';
 
-import { formatDamage, formatSeconds, formatStat } from '@/format/numbers';
+import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
 import { stacksAt } from './reading';
@@ -116,7 +116,7 @@ export const shotRows = (shots: readonly Shot[], { fight, library }: Context): r
       what: tiersWords(pellets, shot.hits),
       ...(isDrawn && { tiers: pellets.map(([first]) => tierOf(first?.critTier ?? 0).color) }),
       stacks: changes.length > 0 ? changes : ['No status'],
-      damage: formatDamage(shot.hits.reduce((sum, hit) => sum + dealtBy(hit), 0)),
+      damage: formatShort(shot.hits.reduce((sum, hit) => sum + dealtBy(hit), 0)),
       children: pelletRows(shot, library, id),
     };
   });

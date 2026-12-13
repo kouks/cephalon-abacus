@@ -14,6 +14,7 @@ import { Tabs } from '@/ui/Tabs/Tabs';
 import { EventsView } from '../EventsView/EventsView';
 import { GraphsView } from '../GraphsView/GraphsView';
 import { TimelineView } from '../TimelineView/TimelineView';
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import * as styles from './SampleRunSection.css';
 import { useSampleRunSection } from './SampleRunSection.hooks';
 
@@ -55,7 +56,9 @@ const WindowBar = ({ options, value, onChange, words, reset }: Body['window']) =
     <span className={styles.figures} aria-live="polite">
       {words.map(({ value: figure, unit }) => (
         <span key={unit}>
-          <strong className={styles.figure}>{figure}</strong>{' '}
+          <strong className={styles.figure}>
+            <ShortNumber>{figure}</ShortNumber>
+          </strong>{' '}
           <span className={styles.muted}>{unit}</span>
         </span>
       ))}
