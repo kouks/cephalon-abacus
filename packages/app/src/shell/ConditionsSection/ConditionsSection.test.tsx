@@ -110,7 +110,7 @@ it("writes the conditionals the build's mods have into the build", async () => {
 it('ticks a buff into the fight after the mods, and unticks it', async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'sonar' }]));
   await openAt('Buffs and debuffs');
-  await userEvent.click(screen.getByRole('checkbox', { name: 'Roar' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Roar \+/ }));
   const { buffs, build } = last(handleChange);
   expect(buffs).toEqual([{ moduleId: 'sonar' }, { moduleId: 'roar' }]);
   expect(build.modules.map(({ moduleId }) => moduleId)).toEqual([
@@ -118,8 +118,30 @@ it('ticks a buff into the fight after the mods, and unticks it', async () => {
     'sonar',
     'roar',
   ]);
-  await userEvent.click(screen.getByRole('checkbox', { name: 'Sonar' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Sonar / }));
   expect(last(handleChange).buffs).toEqual([]);
+});
+
+it('takes out the other of a choice of one when one is ticked', async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'deaths-harvest' }]));
+  await openAt('Buffs and debuffs');
+  await userEvent.click(screen.getByRole('checkbox', { name: /^or Reap/ }));
+  expect(last(handleChange).buffs).toEqual([{ moduleId: 'reap' }]);
+});
+
+it('sets Vicious Bond’s companion hits on its chip, and its conditional row says so', async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'vicious-bond' }]));
+  const dialog = await openAt('Buffs and debuffs');
+  const chip = within(dialog).getByRole('group', { name: 'Vicious Bond' });
+  const hits = within(chip).getByRole<HTMLInputElement>('textbox', { name: 'Companion hits' });
+  expect(hits.value).toBe('7');
+  await userEvent.click(within(chip).getByRole('button', { name: /Decrease/ }));
+  const { overrides } = last(handleChange).build.conditionals;
+  expect(overrides).toEqual([
+    { sourceId: 'vicious-bond', trigger: 'onCompanionHit', state: { stacks: 6 } },
+  ]);
+  await userEvent.click(within(dialog).getByRole('tab', { name: 'Conditionals' }));
+  expect(dialog.textContent).toContain('Set on its chip, in Buffs and debuffs');
 });
 
 it("sets a buff's strength and removes it", async () => {

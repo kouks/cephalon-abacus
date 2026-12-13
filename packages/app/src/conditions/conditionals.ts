@@ -44,6 +44,7 @@ const STACK_NOUNS: Partial<Readonly<Record<Named, string>>> = {
   onAbilityCast: 'casts',
   whileBuffingAllies: 'buffs on allies',
   onWeaponSwap: 'combo multipliers spent',
+  onCompanionHit: 'companion hits',
 };
 
 /** "casts" for a trigger whose stacks are casts; none where they are only stacks. */

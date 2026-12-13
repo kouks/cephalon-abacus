@@ -49,5 +49,17 @@ export const box = style({
   },
 });
 
+export const lead = style({ color: theme.color.text.muted, fontSize: theme.size.sm });
+
+/** At the row's end; a block, not a flex box, which would drop the spaces around a type's mark. */
+export const detail = style({
+  display: 'block',
+  marginInlineStart: 'auto',
+  paddingInlineStart: theme.space[3],
+  color: theme.color.text.secondary,
+  fontSize: theme.size.md,
+  whiteSpace: 'nowrap',
+});
+
 /** Notes sit under the label, past the box. */
 export const notes = style({ paddingLeft: '26px' });
