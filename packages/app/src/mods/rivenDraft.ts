@@ -115,6 +115,7 @@ const inputOf = (draft: RivenDraft, weapon: Weapon, name: string): RivenInput =>
   gameVersion: weapon.gameVersion,
   slot: weapon.slot,
   classes: weapon.class,
+  ...(weapon.family === undefined ? {} : { family: weapon.family }),
   ...(draft.polarity === undefined ? {} : { polarity: draft.polarity }),
   stats: statsOf(draft).flatMap(({ stat, value }) =>
     stat === undefined || value === undefined ? [] : [{ stat, shown: shownOf(stat, value) }],

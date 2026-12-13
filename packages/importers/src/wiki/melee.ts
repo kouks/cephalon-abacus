@@ -9,7 +9,7 @@ import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
 import { valenceOf } from './valence';
-import { field, listAt, numberAt, slugOf, stringAt } from './read';
+import { field, listAt, numberAt, slugAt, slugOf, stringAt } from './read';
 import type { HeavyHit } from './vocabulary';
 import { HEAVY_HITS, HEAVY_PROCS } from './vocabulary';
 
@@ -130,6 +130,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     slot: 'melee',
     class: weaponClass === undefined ? [] : [weaponClass],
     ...(tags.length === 0 ? {} : { compatTags: tags }),
+    ...field('family', slugAt(gun, 'Family')),
     maxRank: numberAt(gun, 'MaxRank'),
     ...valenceOf(gun),
     ...slotPolaritiesOf(gun, notes),

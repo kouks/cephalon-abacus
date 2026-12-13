@@ -28,6 +28,8 @@ export type RivenInput = {
   readonly gameVersion: string;
   readonly slot: Slot;
   readonly classes?: readonly WeaponClass[];
+  /** Its weapon's family, which it fits alone: the weapon and its variants. */
+  readonly family?: string;
   /** Each stat as the game shows it: 136.7 for "+136.7%", 1.46 for "x1.46", 2.7 for "2.7m". */
   readonly stats: readonly { readonly stat: RivenStatId; readonly shown: number }[];
   /** The rank it is at, 0 to 8, which its stats are shown at. Absent: 8. */
@@ -87,7 +89,7 @@ const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string
 
 /** A riven from its stats as the game shows them: a user's module (BIBLE §13, ABA-170). */
 export const rivenOf = (input: RivenInput): RivenResult => {
-  const { id, name, gameVersion, slot, classes, rank = MAX_RANK, drain, polarity } = input;
+  const { id, name, gameVersion, slot, classes, family, rank = MAX_RANK, drain, polarity } = input;
   const problems = problemsOf(input);
   if (problems.length > 0) return { ok: false, problems };
   const scale = (MAX_RANK + 1) / (rank + 1);
@@ -102,7 +104,11 @@ export const rivenOf = (input: RivenInput): RivenResult => {
     source: SOURCE,
     gameVersion,
     kind: 'riven',
-    compat: { slots: [slot], ...(classes === undefined ? {} : { classes }) },
+    compat: {
+      slots: [slot],
+      ...(classes === undefined ? {} : { classes }),
+      ...(family === undefined ? {} : { families: [family] }),
+    },
     effects: stats.flatMap(({ stat, shown }) => effectsOf(RIVEN_STATS[stat], shown)),
     rank: { max: MAX_RANK, perRank: 'linear' },
     drain: drain === undefined ? DRAIN : drain - rank,
