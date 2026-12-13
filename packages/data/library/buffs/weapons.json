@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Afentis",
+  "items": [
+    {
+      "id": "ballistarii-might",
+      "name": "Ballistarii Might (Afentis's field)",
+      "source": "https://wiki.warframe.com/w/Afentis",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.2
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5
+        }
+      ]
+    }
+  ]
+}

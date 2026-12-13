@@ -1105,6 +1105,67 @@
       "fields": {
         "compatTags": ["ASSAULT_AMMO", "COMPRESSION_ADDS"]
       }
+    },
+    {
+      "weapon": "dual-toxocyst",
+      "reason": "Its Frenzy on a headshot, for 3 s: x2.5 fire rate after the mods, and +100% Toxin, added to the elemental mods (the wiki's Dual Toxocyst page). The weapon data doesn't list it. Its infinite ammo is left out, as the engine's ammo efficiency stops at 75%.",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "fireRate",
+            "op": "MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onHeadshot",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 3
+              }
+            }
+          },
+          {
+            "bucket": "damage.element.toxin",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.0,
+            "condition": {
+              "trigger": "onHeadshot",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "weapon": "pyrana-prime",
+      "reason": "Its second Pyrana, for 6 s: x1.4 fire rate after the mods (the wiki's Pyrana Prime page). The weapon data doesn't list it. The game wants three kills, each within 2 s of the last, and the library switches it on with one (shortcut). Its doubled magazine is left out, as a fight's magazine doesn't change.",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "fireRate",
+            "op": "MULTIPLY",
+            "value": 0.4,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 6
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }
