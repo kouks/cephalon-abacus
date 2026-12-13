@@ -72,6 +72,30 @@ describe('Xata’s Whisper off Blast detonations (the wiki’s Blast page)', () 
     expect(extra && totalOf(extra)).toBeCloseTo(0.26 * 72.075 * 1.55 * 3.1, 3);
   });
 
+  /** A Strun Prime build at 156% made each of them double the enemy's health (ABA-355). */
+  it.each([
+    ['expected value', {}],
+    ['Monte Carlo', { mode: 'montecarlo', seed: 1, run: 0 }],
+  ])('lands white, and only takes health off, at 156% crit chance, in %s', (_, mode) => {
+    const flags = ['canHeadshot', 'canCrit'];
+    const blast = attackOf('normal', { damage: { blast: 100 }, statusChance: 1, critChance: 1.56 });
+    const { trace, timeline } = simulateBuild({
+      attacks: [{ ...blast, fireRate: 0.01, flags }],
+      modules: [whisperOf()],
+      enemies: [TARGET],
+      scenario: {
+        duration: 2,
+        enemy: { id: 'target', level: 1, steelPath: false, modifiers: [] },
+        ...mode,
+      },
+    });
+    const extras = extrasAt(trace, 1);
+    expect(extras.length).toBeGreaterThan(0);
+    expect(extras.map(({ critTier }) => critTier)).toEqual(extras.map(() => 0));
+    const health = timeline.layers.health.map(({ value }) => value);
+    expect(health.slice(1).every((value, index) => value <= (health[index] ?? 0))).toBe(true);
+  });
+
   it('makes none off detonations for a spawn they don’t set off', () => {
     const lash = whisperOf(false);
     expect(extrasAt(fightWith(lash).trace, 1)).toEqual([]);

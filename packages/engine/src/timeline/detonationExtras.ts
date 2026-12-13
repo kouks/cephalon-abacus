@@ -35,22 +35,29 @@ type Making = {
 
 type Way = Making & { readonly defence: Defence; readonly weight: number };
 
-/** One spawn's extra hit off the detonation on the enemy one way, white: the detonation has its crit. */
+/** The extra hit can't crit at any crit chance: the detonation has its crit already. */
+const whiteOf = (built: BuiltAttack): BuiltAttack => {
+  const flags = (built.attack.flags ?? []).filter((flag) => flag !== 'canCrit');
+  return { ...built, attack: { ...built.attack, flags } };
+};
+
+/** One spawn's extra hit off the detonation on the enemy one way, white. */
 const landedOn = (state: EnemyState, spawn: Spawn, way: Way) => {
   const { ticking, fight, weaponHit, defence } = way;
   const built = withTaken(ticking.built, takenFrom(state, fight.library));
   const part = bodyOf(fight.target);
   const landing = extraLanding({ target: fight.target, part });
-  const extra = extraAttackOf(built, spawn, weaponHit);
+  const extra = whiteOf(extraAttackOf(built, spawn, weaponHit));
   const resolved = resolveHit(extra, { ...landing, defence, roller: fight.roller });
   const all = dealtOnLayers(extra, landing, defence);
   const share = ticking.share * way.weight;
-  const picked = new Map(all.filter(({ tier }) => tier === 0).map((tier) => [tier, share]));
+  // shortcut: Attrition's split of a white hit stays a mix in Monte Carlo too, until it matters.
+  const picked = new Map(all.map((tier) => [tier, share * tier.chance]));
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
   const trace = { ...hit.trace, t: state.at, pellet: 0, extraOf: spawn.source };
   const forPart = extraAttackOf(ticking.built, spawn, weaponHit);
   const made = { pellet: 0, amount: share, hit: { ...hit, trace }, dealt, built: forPart, part };
-  return { made, outcomes: dealt.map((each) => [share, each.left] as const) };
+  return { made, outcomes: [...picked].map(([tier, amount]) => [amount, tier.left] as const) };
 };
 
 /**
