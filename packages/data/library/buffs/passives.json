@@ -19,6 +19,77 @@
           "value": 0.1
         }
       ]
+    },
+    {
+      "id": "cyte-09-practiced-aim",
+      "name": "Cyte-09's Practiced Aim (at its most)",
+      "source": "https://wiki.warframe.com/w/Cyte-09/Abilities/Passive",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 3.0,
+          "filter": {
+            "bodyPart": "weakPoint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyx-thrive-in-chaos",
+      "name": "Nyx's Thrive in Chaos (at its most)",
+      "source": "https://wiki.warframe.com/w/Nyx/Abilities/Passive",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "yareli-critical-flow",
+      "name": "Yareli's Critical Flow (while moving)",
+      "source": "https://wiki.warframe.com/w/Yareli/Abilities/Passive",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "zephyr-airborne",
+      "name": "Zephyr's passive (airborne)",
+      "source": "https://wiki.warframe.com/w/Zephyr/Abilities/Passive",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5
+        }
+      ]
     }
   ]
 }
