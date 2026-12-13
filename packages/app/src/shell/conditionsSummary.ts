@@ -47,16 +47,27 @@ export const combatSummaryOf = (scenario: Scenario, weapon: Weapon) =>
     ...effortWords(scenario),
   ].join(' · ');
 
+/** What the Conditionals tab holds that its line sums up. */
+type ConditionalsTab = {
+  readonly switches: readonly Switched[];
+  /** The row that reloads by holstering, where something reloads the weapon so (`holsterRowOf`). */
+  readonly holster?: { readonly stacks?: number };
+};
+
 /**
  * "2 of 3 on · 1.5 kills/s": the conditionals that start with stacks, but those aiming sets, which
- * aren't set there, and the kills elsewhere where any are set.
+ * aren't set there, reloading by holstering where it is on, and the kills elsewhere where any are set.
  */
-export const conditionalsSummaryOf = (switches: readonly Switched[], scenario: Scenario) => {
+export const conditionalsSummaryOf = (
+  { switches, holster }: ConditionalsTab,
+  scenario: Scenario,
+) => {
   const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming');
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
   const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
+  const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
   const count = `${String(on.length)} of ${String(counted.length)} on`;
-  return [counted.length === 0 ? 'None in the build' : count, ...kills].join(' · ');
+  return [counted.length === 0 ? 'None in the build' : count, ...holstered, ...kills].join(' · ');
 };
 
 /** "Roar, Eclipse (Solar) +1": the first two by name and how many more, or "None in the fight". */

@@ -56,9 +56,9 @@ describe('conditionalsSummaryOf', () => {
   it('counts those that start on, of all but those aiming sets', () => {
     expect(counted).toBeGreaterThan(0);
     const all = `${String(counted)} of ${String(counted)} on`;
-    expect(conditionalsSummaryOf(switches, scenarioOf())).toBe(all);
+    expect(conditionalsSummaryOf({ switches }, scenarioOf())).toBe(all);
     const off = scenarioOf({ conditionals: { all: 'off', overrides: [] } });
-    expect(conditionalsSummaryOf(switches, off)).toBe(`0 of ${String(counted)} on`);
+    expect(conditionalsSummaryOf({ switches }, off)).toBe(`0 of ${String(counted)} on`);
   });
 
   it('leaves out a conditional that aiming sets, whose row says so', () => {
@@ -66,14 +66,23 @@ describe('conditionalsSummaryOf', () => {
     const others = aimed.filter(({ trigger }) => trigger !== 'whileAiming').length;
     expect(others).toBeLessThan(aimed.length);
     const all = `${String(others)} of ${String(others)} on`;
-    expect(conditionalsSummaryOf(aimed, scenarioOf())).toBe(
+    expect(conditionalsSummaryOf({ switches: aimed }, scenarioOf())).toBe(
       others === 0 ? 'None in the build' : all,
     );
   });
 
   it('names the kills elsewhere where any are set', () => {
-    expect(conditionalsSummaryOf([], scenarioOf({}, { killRate: 1.5 }))).toBe(
+    expect(conditionalsSummaryOf({ switches: [] }, scenarioOf({}, { killRate: 1.5 }))).toBe(
       'None in the build · 1.5 kills/s',
+    );
+  });
+
+  it('says the weapon reloads while holstered, where that is on', () => {
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
+      'None in the build · Reloads while holstered',
+    );
+    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
+      'None in the build',
     );
   });
 });

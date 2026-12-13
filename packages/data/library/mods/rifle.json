@@ -1690,6 +1690,22 @@
       ]
     },
     {
+      "id": "tactical-reload",
+      "name": "Tactical Reload",
+      "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Rifle/PassiveReloadMod",
+      "source": "https://wiki.warframe.com/w/Tactical_Reload",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+20% Magazine Reloaded/s when Holstered"],
+      "exilus": true,
+      "compat": { "slots": ["primary"], "classes": ["rifle"] },
+      "effects": [{ "bucket": "holsterReload", "op": "ADD", "value": 0.2 }]
+    },
+    {
       "id": "tainted-mag",
       "name": "Tainted Mag",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorruptedMaxClipReloadSpeedRifle",
