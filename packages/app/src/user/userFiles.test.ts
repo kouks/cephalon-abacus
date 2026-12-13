@@ -9,6 +9,8 @@ import {
   mergedFiles,
   saveUserFiles,
   USER_KEY,
+  withModule,
+  withoutItem,
 } from './userFiles';
 
 const file = userModules(felarxRiven);
@@ -72,5 +74,21 @@ describe('an import', () => {
   it('adds a file of another folder as it is', () => {
     const weapons = { path: 'user/weapons/weapons.json', text: '{"items":[]}' };
     expect(mergedFiles([file], [weapons])).toEqual([file, weapons]);
+  });
+});
+
+describe('a riven saved or deleted (ABA-352)', () => {
+  const other = { ...felarxRiven, id: 'user:other', name: 'Other' };
+
+  it('is added to the user’s mods, or replaces the one of its id', () => {
+    expect(itemsOf(withModule([], felarxRiven)).map(({ id }) => id)).toEqual([felarxRiven.id]);
+    const renamed = withModule([userModules(felarxRiven, other)], { ...other, name: 'Renamed' });
+    expect(itemsOf(renamed).map(({ name }) => name)).toEqual(['Felarx Critatis', 'Renamed']);
+  });
+
+  it('goes from its file, and a file left with nothing goes too', () => {
+    const files = [userModules(felarxRiven, other)];
+    expect(itemsOf(withoutItem(files, other.id)).map(({ id }) => id)).toEqual([felarxRiven.id]);
+    expect(withoutItem(withoutItem(files, other.id), felarxRiven.id)).toEqual([]);
   });
 });

@@ -10,7 +10,10 @@ import { RIVEN_STATS } from './rivenStats';
 
 const SOURCE = 'https://wiki.warframe.com/w/Riven_Mods';
 
-/** A riven's stats besides its spliced trait (the wiki's Riven Mods page). */
+/**
+ * A riven's stats, a spliced trait among them: splicing takes two and adds one (the wiki's Riven
+ * Mods page).
+ */
 const MOST_STATS = 4;
 
 /** A riven's max rank: each stat grows by a ninth of its max a rank (the wiki's Riven Mods page). */
@@ -67,13 +70,13 @@ const rankProblems = (rank: number) =>
 
 const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string[] => {
   const ids = stats.map(({ stat }) => stat);
-  const splicedCount = ids.filter((stat) => RIVEN_STATS[stat].spliced === true).length;
+  const spliced = ids.filter((stat) => RIVEN_STATS[stat].spliced === true);
   return [
     ...(id.startsWith(USER_PREFIX)
       ? []
       : [`A riven is a user's item: its id starts "${USER_PREFIX}"`]),
-    ...(ids.length - splicedCount > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
-    ...(splicedCount > 1 ? ['A riven has at most one spliced trait'] : []),
+    ...(ids.length > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
+    ...(spliced.length > 1 ? ['A riven has at most one spliced trait'] : []),
     ...(new Set(ids).size < ids.length ? ['A riven has each stat once'] : []),
     ...rankProblems(rank),
   ];

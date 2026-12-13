@@ -1,7 +1,6 @@
 import type { Module } from '@abacus/data/schema/module';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
 import { Button } from '@/ui/Button/Button';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Select } from '@/ui/Select/Select';
@@ -9,14 +8,17 @@ import { Stepper } from '@/ui/Stepper/Stepper';
 import { TextField } from '@/ui/TextField/TextField';
 
 import { ModCard } from '../ModCard/ModCard';
-import type { RivenDraft } from '../rivenDraft';
+import type { RivenDraft, Traits } from '../rivenDraft';
 import * as styles from './RivenForm.css';
 import { type StatField, useRivenForm } from './RivenForm.hooks';
 
 export type RivenFormProps = {
-  readonly weapons: readonly Weapon[];
+  /** The build's: the riven is for its slot and class, and rolls as its kind does. */
+  readonly weapon: Weapon;
+  /** The library's riven stats, for what each rolls and the name the rolls give. */
+  readonly traits: Traits;
   /** What it starts with: a riven to change. */
-  readonly defaultValue?: { readonly weaponId: string; readonly draft: RivenDraft };
+  readonly defaultValue?: RivenDraft;
   /** The riven made, and the rank it is at. */
   readonly onSave: (riven: Module, rank: number) => void;
 };
@@ -41,15 +43,23 @@ const List = ({ title, items }: { readonly title: string; readonly items: readon
   );
 
 /**
- * A riven from what the game shows: its weapon, name, rank, drain and polarity, and up to four
- * stats and a spliced trait, each in the unit its card shows. Its card shows beside it as it is.
+ * A riven from what the game shows: its name, rank, drain and polarity, and up to four stats, a
+ * spliced trait among them, each in the unit its card shows and under it what it rolls. Its card,
+ * named by its rolls, builds on the left as it is typed (ABA-352).
  */
 export const RivenForm = (props: RivenFormProps) => {
   const form = useRivenForm(props);
   return (
     <div className={styles.form}>
+      <div className={styles.preview}>
+        {form.card !== undefined && <ModCard {...form.card} />}
+        <List title="Can't make it yet" items={form.problems} />
+        <List title="Left out" items={form.leftOut} />
+        <Button variant="primary" onPress={form.handleSave} {...form.save}>
+          Save and equip
+        </Button>
+      </div>
       <div className={styles.fields}>
-        <WeaponPicker {...form.weapon} />
         <TextField {...form.name} />
         <div className={styles.row}>
           <Stepper {...form.rank} />
@@ -62,14 +72,6 @@ export const RivenForm = (props: RivenFormProps) => {
             <Stat key={stat.select.label} {...stat} />
           ))}
         </fieldset>
-      </div>
-      <div className={styles.preview}>
-        {form.card !== undefined && <ModCard {...form.card} />}
-        <List title="Can't make it yet" items={form.problems} />
-        <List title="Left out" items={form.leftOut} />
-        <Button variant="primary" onPress={form.handleSave} {...form.save}>
-          Save riven
-        </Button>
       </div>
     </div>
   );

@@ -25,6 +25,14 @@ const pickersOf = (
   target: Target,
 ) => {
   const { slots } = build;
+  const isOn = (modId: string) => Object.values(slots).some((on) => on?.moduleId === modId);
+  /** Puts a module in a free slot, as the game's Equip does: false where none is free. */
+  const putOn = (mod: Module, rank: number) => {
+    if (isOn(mod.id)) return true;
+    const slot = freeSlotFor(slots, mod);
+    if (slot !== undefined) change(put(slots, slot, { moduleId: mod.id, rank }));
+    return slot !== undefined;
+  };
   return {
     handlePick: (modId: string, rank: number) => {
       const slot = slotFor(slots, target.slot, library.modules.get(modId));
@@ -38,8 +46,15 @@ const pickersOf = (
     },
     handleEquip: (modId: string, rank: number) => {
       const mod = library.modules.get(modId);
-      const slot = mod === undefined ? undefined : freeSlotFor(slots, mod);
-      if (slot !== undefined) change(put(slots, slot, { moduleId: modId, rank }));
+      if (mod !== undefined) putOn(mod, rank);
+    },
+    putOn,
+    /** Takes a module out of every slot that has it: a riven deleted (ABA-352). */
+    unequip: (modId: string) => {
+      if (isOn(modId))
+        change(
+          Object.fromEntries(Object.entries(slots).filter(([, on]) => on?.moduleId !== modId)),
+        );
     },
   };
 };

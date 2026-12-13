@@ -1,10 +1,11 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { engineNow, makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 
 import { type Build, DEFAULT_BUILDS, withSlots } from '../builds';
@@ -14,7 +15,15 @@ const BARE = must(DEFAULT_BUILDS.builds[0], 'A default build');
 
 const section = (build = BARE) => {
   const onChange = vi.fn<(build: Build) => void>();
-  render(<WeaponSection library={library} build={build} gains={new Map()} onChange={onChange} />);
+  render(
+    <WeaponSection
+      library={library}
+      engine={engineNow}
+      build={build}
+      gains={new Map()}
+      onChange={onChange}
+    />,
+  );
   return onChange;
 };
 
@@ -28,7 +37,13 @@ const Kept = ({ onChange }: { readonly onChange: (build: Build) => void }) => {
     onChange(next);
   };
   return (
-    <WeaponSection library={library} build={build} gains={new Map()} onChange={handleChange} />
+    <WeaponSection
+      library={library}
+      engine={engineNow}
+      build={build}
+      gains={new Map()}
+      onChange={handleChange}
+    />
   );
 };
 
@@ -132,4 +147,37 @@ it('writes an Incarnon weapon’s evolutions into its build, from a fold that st
 it('has no Incarnon for a weapon without a form', () => {
   section({ ...BARE, build: { ...BARE.build, weaponId: 'hek' } });
   expect(screen.queryByRole('region', { name: 'Incarnon' })).toBeNull();
+});
+
+it('adds a riven from its dialog: the engine keeps it, and it goes in the first free slot (ABA-352)', async () => {
+  const engine = makeEngineNow();
+  const onChange = vi.fn<(build: Build) => void>();
+  render(
+    <WeaponSection
+      library={library}
+      engine={engine}
+      build={BARE}
+      gains={new Map()}
+      onChange={onChange}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Add riven' }));
+  const dialog = screen.getByRole('dialog', { name: 'Add riven' });
+  for (const [place, name, value] of [
+    ['Stat 1', 'Critical Chance', '110'],
+    ['Stat 2', 'Multishot', '150'],
+  ] as const) {
+    await userEvent.click(within(dialog).getByRole('button', { name: new RegExp(place) }));
+    await userEvent.click(screen.getByRole('option', { name }));
+    await userEvent.type(within(dialog).getByRole('textbox', { name }), value);
+    await userEvent.tab();
+  }
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save and equip' }));
+  await waitFor(() => {
+    expect(lastSlots(onChange)?.['0']).toEqual({ moduleId: 'user:felarx-saticron', rank: 8 });
+  });
+  expect((await engine.library()).modules.get('user:felarx-saticron')?.name).toBe(
+    'Felarx Saticron',
+  );
+  expect(screen.queryByRole('dialog', { name: 'Add riven' })).toBeNull();
 });

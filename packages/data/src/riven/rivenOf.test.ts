@@ -98,12 +98,12 @@ describe('rivenOf', () => {
     expect(leftOut).toEqual([]);
   });
 
-  it('takes a spliced trait besides four stats', () => {
-    const four = (['damage', 'multishot', 'critChance', 'critDamage'] as const).map((stat) => ({
+  it('takes a spliced trait as one of its four stats', () => {
+    const three = (['damage', 'multishot', 'critChance'] as const).map((stat) => ({
       stat,
       shown: 100,
     }));
-    expect(made([...four, { stat: 'viral', shown: 90 }]).module.effects).toHaveLength(5);
+    expect(made([...three, { stat: 'viral', shown: 90 }]).module.effects).toHaveLength(4);
   });
 
   const all = (stats: readonly RivenStatId[]) => stats.map((stat) => ({ stat, shown: 90 }));
@@ -118,6 +118,12 @@ describe('rivenOf', () => {
     {
       what: 'five stats',
       stats: all(['damage', 'multishot', 'critChance', 'critDamage', 'toxin']),
+      change: {},
+      problem: 'A riven has at most 4 stats',
+    },
+    {
+      what: 'four stats and a spliced trait',
+      stats: all(['damage', 'multishot', 'critChance', 'critDamage', 'viral']),
       change: {},
       problem: 'A riven has at most 4 stats',
     },

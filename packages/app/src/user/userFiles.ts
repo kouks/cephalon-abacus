@@ -4,6 +4,8 @@
  * so an export reads and edits as the library's files do.
  */
 import type { LibraryFile } from '@abacus/data/load/readItems';
+import { SCHEMA_VERSION } from '@abacus/data/schema/envelope';
+import type { Module } from '@abacus/data/schema/module';
 
 /** Where the browser keeps them, by version: a new shape gets a new key. */
 export const USER_KEY = 'abacus.user.v1';
@@ -93,3 +95,23 @@ export const mergedFiles = (
   }
   return [...byPath.values()];
 };
+
+/** The files with a module of the user's, in place of one of its id: a riven saved (ABA-352). */
+export const withModule = (files: readonly LibraryFile[], mod: Module) => {
+  const { gameVersion, source } = mod;
+  const envelope = { schemaVersion: SCHEMA_VERSION, gameVersion, source, items: [mod] };
+  return mergedFiles(files, [
+    { path: `${USER_FOLDER}mods/mods.json`, text: JSON.stringify(envelope) },
+  ]);
+};
+
+/** The files without the item of an id; a file left with none goes too. */
+export const withoutItem = (files: readonly LibraryFile[], id: string): readonly LibraryFile[] =>
+  files.flatMap((file) => {
+    const envelope = envelopeOf(file.text);
+    if (envelope === undefined) return [file];
+    const items = envelope.items.filter((item) => idOf(item) !== id);
+    return items.length === 0
+      ? []
+      : [{ path: file.path, text: JSON.stringify({ ...envelope, items }) }];
+  });

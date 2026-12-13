@@ -1,7 +1,8 @@
 import type { LibraryFile } from '@abacus/data/load/readItems';
+import type { Module } from '@abacus/data/schema/module';
 
 /** A user's riven for the Felarx, as `rivenOf` makes it from +136.7% crit chance and +64% multishot. */
-export const felarxRiven = {
+export const felarxRiven: Module = {
   id: 'user:felarx-critatis',
   name: 'Felarx Critatis',
   source: 'https://wiki.warframe.com/w/Riven_Mods',

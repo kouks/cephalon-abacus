@@ -1,8 +1,19 @@
 import { expect, it } from 'vitest';
 
-import { weaponOf } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
-import { type RivenDraft, rivenOfDraft, SPLICED_OPTIONS, STAT_OPTIONS, unitOf } from './rivenDraft';
+import {
+  draftReadingOf,
+  type RivenDraft,
+  rivenOfDraft,
+  SPLICED_OPTIONS,
+  STAT_OPTIONS,
+  unitOf,
+} from './rivenDraft';
+
+const somaPrime = weaponOf('soma-prime');
+const made = (draft: RivenDraft) =>
+  rivenOfDraft(draft, somaPrime, draftReadingOf(draft, somaPrime, library.rivens));
 
 const draft: RivenDraft = {
   name: 'Soma Critatis',
@@ -13,9 +24,9 @@ const draft: RivenDraft = {
 };
 
 it('makes a riven for the weapon from what its fields hold', () => {
-  const made = rivenOfDraft(draft, weaponOf('soma-prime'));
-  if (!made.ok) throw new Error(made.problems.join('\n'));
-  expect(made.module).toMatchObject({
+  const riven = made(draft);
+  if (!riven.ok) throw new Error(riven.problems.join('\n'));
+  expect(riven.module).toMatchObject({
     id: 'user:soma-critatis',
     compat: { slots: ['primary'], classes: ['rifle'] },
     drain: 10,
@@ -24,11 +35,30 @@ it('makes a riven for the weapon from what its fields hold', () => {
 });
 
 it('says what it still needs', () => {
-  const made = rivenOfDraft(
-    { ...draft, name: ' ', stats: [{ stat: 'multishot' }] },
-    weaponOf('soma-prime'),
-  );
-  expect(made.ok ? [] : made.problems).toEqual(['Name the riven', 'Multishot needs its value']);
+  const riven = made({ ...draft, name: ' ', stats: [{ stat: 'multishot' }] });
+  expect(riven.ok ? [] : riven.problems).toEqual([
+    'Name the riven, or give it two stats',
+    'Multishot needs its value',
+  ]);
+});
+
+it('names a riven its stats’ rolls give, after its weapon without “Prime”, unless typed', () => {
+  const riven = made({ ...draft, name: '' });
+  expect(riven.ok && riven.module.name).toBe('Soma Critacon');
+});
+
+it('reads each typed stat by its place: what it rolls, and whether it is a negative', () => {
+  const stats = [
+    { stat: 'critChance', value: 1.8 },
+    {},
+    { stat: 'zoom', value: -0.3 },
+    { stat: 'multishot', value: 1.1 },
+    {},
+  ] as const;
+  const reading = draftReadingOf({ ...draft, stats }, somaPrime, library.rivens);
+  expect([...reading.stats.keys()]).toEqual([0, 2, 3]);
+  expect(reading.stats.get(2)?.isCurse).toBe(true);
+  expect(reading.stats.get(0)?.range).toEqual({ least: 200.5, most: 245 });
 });
 
 it('keeps spliced traits apart, and shows each stat in its own unit', () => {

@@ -3,11 +3,14 @@ import type { ReactNode } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { AttackMetrics } from '@abacus/engine';
 
+import type { Engine } from '@/engine/connectEngine';
 import { EvolutionPicker } from '@/incarnon/EvolutionPicker/EvolutionPicker';
 import { ArcaneDialog } from '@/mods/ArcaneDialog/ArcaneDialog';
 import { ModCapacity } from '@/mods/ModCapacity/ModCapacity';
 import { ModGrid } from '@/mods/ModGrid/ModGrid';
 import { ModPicker } from '@/mods/ModPicker/ModPicker';
+import { RivenDialog } from '@/mods/RivenDialog/RivenDialog';
+import { Button } from '@/ui/Button/Button';
 import { band } from '@/ui/Band.css';
 import { Loading } from '@/ui/Loading/Loading';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
@@ -19,6 +22,8 @@ import { useWeaponSection } from './WeaponSection.hooks';
 
 export type WeaponSectionProps = {
   readonly library: Library;
+  /** Keeps the user's rivens: it loads them, and the library comes back with them. */
+  readonly engine: Pick<Engine, 'userFiles'>;
   readonly build: Build;
   /** The engine's numbers for each firing mode; absent while it works. */
   readonly attacks?: readonly AttackMetrics[];
@@ -75,6 +80,11 @@ const Pickers = (section: Section) => (
       onOpenChange={section.handleArcaneOpen}
       onPick={section.handleArcane}
     />
+    <RivenDialog
+      {...section.riven}
+      isOpen={section.isRivenOpen}
+      onOpenChange={section.handleRivenOpen}
+    />
   </>
 );
 
@@ -93,7 +103,11 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         <span className={styles.kind}>{section.kind}</span>
       </div>
       <div className={styles.capacity}>
-        <ModCapacity {...section.grid} forma={section.forma} />
+        <ModCapacity {...section.grid} forma={section.forma}>
+          <Button size="sm" icon="plus" onPress={section.handleAddRiven}>
+            Add riven
+          </Button>
+        </ModCapacity>
       </div>
       <WeaponColumn {...section} />
       <div className={styles.mods}>

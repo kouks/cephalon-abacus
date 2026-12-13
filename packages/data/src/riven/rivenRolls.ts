@@ -71,6 +71,16 @@ const shownOf = (trait: RivenTrait, value: number) => {
   return Number(of(signOf(trait) * value).toFixed(decimals));
 };
 
+/**
+ * Whether a stat shown as `shown` is a negative one: of the sign its stat doesn't roll as a
+ * positive (−5% Recoil is a positive). Undefined where the kind can't roll it.
+ */
+export const isCurse = (trait: RivenTrait, kind: RivenKind, shown: number) => {
+  const b = trait.coefficients[kind];
+  if (b === undefined) return undefined;
+  return signOf(trait) * Math.sign(b) * UNSHOWN[RIVEN_STATS[trait.id].shown](shown) < 0;
+};
+
 export type RivenRange = { readonly least: number; readonly most: number };
 
 /**

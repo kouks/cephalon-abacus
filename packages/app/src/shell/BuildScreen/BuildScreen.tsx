@@ -79,6 +79,7 @@ const Sections = ({ screen, library, engine }: Of) => (
     />
     <WeaponSection
       library={library}
+      engine={engine}
       build={screen.shown}
       gains={screen.run.gains}
       isStale={screen.run.isStale}

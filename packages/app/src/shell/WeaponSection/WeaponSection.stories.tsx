@@ -6,6 +6,7 @@ import { must } from '@abacus/data/assert';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { gainsOf as burstsWithout } from '@/engine/handleRequest';
+import { engineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 
 import { answersTo } from '../answers';
@@ -34,6 +35,7 @@ const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: bo
   return (
     <WeaponSection
       library={library}
+      engine={engineNow}
       build={build}
       attacks={result.byAttack}
       gains={gains}

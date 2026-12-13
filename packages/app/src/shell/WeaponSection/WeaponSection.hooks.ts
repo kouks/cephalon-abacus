@@ -10,6 +10,7 @@ import { elementPartsOf, type ModFilter } from '@/mods/pickable';
 import { kindOf } from '@/weapons/weaponText';
 
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
+import { rivenDialogOf } from '../rivenDialog';
 import { handlersOf } from '../slotHandlers';
 import type { WeaponSectionProps } from './WeaponSection';
 
@@ -26,6 +27,7 @@ const useTarget = (props: WeaponSectionProps) => {
   const [filter, setFilter] = useState<ModFilter | undefined>('damage');
   const [isPickerOpen, setPickerOpen] = useState(false);
   const [isArcaneOpen, setArcaneOpen] = useState(false);
+  const [isRivenOpen, setRivenOpen] = useState(false);
   const empty = MOD_SLOTS.find((slot) => inSlot(props.build.slots, slot) === undefined);
   const handlePress = (slot: SlotId) => {
     if (slot === 'arcane') {
@@ -46,7 +48,16 @@ const useTarget = (props: WeaponSectionProps) => {
   const target = { slot: pressed ?? empty ?? 0, onPicked: handlePicked };
   const next = isPickerOpen ? (pressed ?? empty) : undefined;
   const picker = { isPickerOpen, setPickerOpen, filter, setFilter };
-  return { target, next, handlePress, ...picker, isArcaneOpen, setArcaneOpen };
+  const dialogs = {
+    isArcaneOpen,
+    handleArcaneOpen: setArcaneOpen,
+    isRivenOpen,
+    handleRivenOpen: setRivenOpen,
+    handleAddRiven: () => {
+      setRivenOpen(true);
+    },
+  };
+  return { target, next, handlePress, ...picker, dialogs };
 };
 
 const modulesIn = (library: Library) => [...library.modules.values()];
@@ -80,12 +91,14 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     library.weapons.get(build.build.weaponId),
     'The build’s weapon is in the library',
   );
-  const { target, next, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, ...arcane } =
+  const { target, next, handlePress, isPickerOpen, setPickerOpen, filter, setFilter, dialogs } =
     useTarget(props);
   const polarities = build.polarities ?? {};
   const options = { weapon, layout: build.slots, polarities, library, gains };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   const attackId = build.build.attackId ?? attacks?.[0]?.attackId ?? '';
+  const handlers = handlersOf(props, target);
+  const { engine } = props;
   return {
     weapon,
     kind: kindOf(weapon, attackId),
@@ -102,12 +115,12 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     handlePickerOpen: setPickerOpen,
     filter,
     handleFilter: setFilter,
-    isArcaneOpen: arcane.isArcaneOpen,
-    handleArcaneOpen: arcane.setArcaneOpen,
+    ...dialogs,
     handleAttack: (attackId: string) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },
-    ...handlersOf(props, target),
+    ...handlers,
+    riven: rivenDialogOf({ library, engine, weapon, ...handlers }),
     incarnon: incarnonOf(props, weapon),
   };
 };
