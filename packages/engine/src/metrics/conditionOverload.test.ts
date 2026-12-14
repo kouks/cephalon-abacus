@@ -56,6 +56,12 @@ describe('Condition Overload (the wiki’s Condition Overload page, BIBLE §5)',
     expect(trace[0]?.statusTypes).toBe(2);
   });
 
+  it('counts the weapon’s own base, not what an Incarnon evolution adds to it (T-95)', () => {
+    const evolution = mod('evolution', [add('base.damage', 100, { op: 'ADD' })]);
+    const modules = [CONDITION_OVERLOAD, evolution];
+    expect(gainOf({ count: 3, modules }, [evolution])).toBeCloseTo(1 + (0.8 * 3) / 2, 12);
+  });
+
   it('leaves out AoE: slams, heavy slams and explosions', () => {
     expect(gainOf({ count: 3, attacks: [BLAST] })).toBe(1);
   });

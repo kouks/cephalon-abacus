@@ -22,7 +22,8 @@ export const basedDamage = (base: number, totals: BucketTotals): number =>
 /**
  * (Total base damage + base bonuses) × (1 + damage.base), with Condition Overload's bonuses as the
  * attack takes them (its `gunCOMode`, the wiki's Condition Overload (Mechanic) page, BIBLE §5):
- * beside the others, as a share of them, times them, or not at all.
+ * beside the others, as a share of them, times them, or not at all. Beside them, they count the
+ * weapon's own base alone, not what an Incarnon evolution adds to it (the page, T-95).
  */
 export const modBase = (base: number, totals: BucketTotals, attack: Attack): ModdedStat => {
   const based = totalIn(totals, 'base.damage');
@@ -33,7 +34,7 @@ export const modBase = (base: number, totals: BucketTotals, attack: Attack): Mod
     const value = aggregate(bonus, start) * aggregate(overload, 1);
     return { base, value: Math.max(value, 0), totals: [...whereAny(based), bonus, overload] };
   }
-  const share = overloadShare(attack);
+  const share = overloadShare(attack) * (start === 0 ? 0 : base / start);
   const taken = share === 0 ? [] : overload.contributions;
   const added = taken.map((each) => ({ ...each, value: each.value * share }));
   const joined = totalOf(bonus.bucket, [...bonus.contributions, ...added], bonus);
