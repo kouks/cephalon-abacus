@@ -94,12 +94,12 @@ const fighterFrom =
 /** Runs a fight on the one Worker gets through before the pool would have started (ABA-337). */
 const FEW_RUNS = 50;
 
-/** The runs of a Monte Carlo fight of more than a few, for the pool; none for any other fight. */
-const pooledRuns = (scenario: unknown) => {
+/** The runs of a Monte Carlo fight of them all, fought in batches; none for any other fight. */
+const batchedRuns = (scenario: unknown) => {
   const parsed = scenarioSchema.safeParse(scenario);
   if (!parsed.success) return undefined;
   const { mode, run, runs = DEFAULT_RUNS } = parsed.data;
-  return mode === 'montecarlo' && run === undefined && runs > FEW_RUNS ? runs : undefined;
+  return mode === 'montecarlo' && run === undefined ? runs : undefined;
 };
 
 type Ports = () => readonly Port<Response, Request>[];
@@ -118,10 +118,12 @@ export const connectEngine = (port: Port<Response, Request>, pool?: Ports): Engi
   const latestRun = latestOnly(fightFrom(send));
   const workers = poolOf(send, pool);
   const pooled = fightPool(() => workers.sends().map(fighterFrom));
+  // A few runs in batches on the one Worker, so what is asked of it meanwhile waits a batch at most.
+  const alone = fightPool(() => [fighterFrom(send)]);
   const fights = keptFights((scenario, onProgress) => {
-    const runs = pooledRuns(scenario);
+    const runs = batchedRuns(scenario);
     if (runs === undefined) return latestFight({ scenario, onProgress });
-    return pooled(scenario, runs, onProgress);
+    return (runs > FEW_RUNS ? pooled : alone)(scenario, runs, onProgress);
   });
   const runs = keptFights((scenario) => latestRun({ scenario }));
   const library = libraryOf(send, (files) => {
