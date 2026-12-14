@@ -71,6 +71,18 @@ export const fightPlanOf = (scenario: Scenario, { fought, asked, isKept }: Plan)
   return { isComing, isAnswered, isOutOfDate: fought !== undefined && !isAnswered && !isComing };
 };
 
+/** How long a change waits before its fight runs: a rank stepped five times runs one fight. */
+export const FIGHT_WAIT = 2000;
+
+/** The firing modes of the last answer, which stands in only while it was for the same weapon. */
+export const attacksOf = (
+  { reply, answered }: Pick<ReturnType<typeof answersTo>, 'reply' | 'answered'>,
+  { weaponId }: Scenario['build'],
+) =>
+  reply?.status === 'evaluated' && answered?.build.weaponId === weaponId
+    ? reply.result.byAttack
+    : undefined;
+
 /** The shared settings with the target the dialog set: the enemy, where the shots go, and how far. */
 export const withTarget = (shared: Builds['shared'], { enemy, aim, distance }: Scenario) => ({
   ...shared,

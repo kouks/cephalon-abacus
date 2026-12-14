@@ -68,7 +68,7 @@ const Row = ({ row, view }: RowProps) => (
 export const SheetGroup = ({ group, view }: SheetGroupProps) => (
   <tbody>
     <tr>
-      <th scope="rowgroup" colSpan={view.heads.length + 1} className={styles.groupHead}>
+      <td colSpan={view.heads.length + 1} className={styles.groupHead}>
         <div className={styles.groupParts}>
           <h3 className={styles.groupTitle}>
             <Button
@@ -83,7 +83,7 @@ export const SheetGroup = ({ group, view }: SheetGroupProps) => (
           </h3>
           {group.note !== '' && <span className={styles.groupNote}>{group.note}</span>}
         </div>
-      </th>
+      </td>
     </tr>
     {group.isOpen && group.rows.map((row) => <Row key={row.id} row={row} view={view} />)}
   </tbody>

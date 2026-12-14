@@ -3,20 +3,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { withPlayerDefaults } from '@/conditions/playerDefaults';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { fightProgress } from '@/results/fightProgress';
 
-import { shownName, tabsOf } from '../buildActions';
+import { screenActionsOf, shownName, tabsOf } from '../buildActions';
 import { COMPARE } from '../buildTabs';
-import { type Build, shownBuild, withShown } from '../builds';
+import { type Build, type Builds, shownBuild } from '../builds';
 import { checkedIn } from '../checkedBuilds';
 import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
-import { shareBuilds } from '../sharing';
-import { type Answer, answersTo, fightPlanOf } from '../answers';
-import { scenarioOf, sharedWritesOf } from '../sharedWrites';
+import { type Answer, answersTo, attacksOf, FIGHT_WAIT, fightPlanOf } from '../answers';
+import { scenarioOf } from '../sharedWrites';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -46,11 +44,12 @@ const useEvaluate = (engine: Engine, scenario: Scenario) => {
 
 /**
  * Runs the scenario's fight once it has stopped changing for `wait` ms, or at once for the first
- * run, Run and a fight the engine kept (ABA-299), after its evaluation, as the Worker takes them in
- * turn. In Monte Carlo, once a Monte Carlo fight is in, a change waits for Run instead, its results
- * out of date until then (ABA-300). An older fight's answer and progress are ignored. Progress
- * goes to a store the run controls alone read, not to the screen's state (ABA-333). */
-const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
+ * run, Run and a kept fight (ABA-299), after its evaluation. In Monte Carlo, once a Monte Carlo fight
+ * is in, a change waits for Run, out of date until then (ABA-300). An older fight's answer and
+ * progress are ignored; progress goes to a store the run controls alone read (ABA-333). */
+type Fighting = { readonly wait: number; readonly isPaused: boolean };
+
+const useFight = (engine: Engine, scenario: Scenario, { wait, isPaused }: Fighting) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
   const [progress] = useState(fightProgress);
   const [asked, setAsked] = useState<{ readonly scenario: Scenario; readonly count: number }>();
@@ -60,7 +59,7 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   // Run's count at the last fight started; set as it starts, as a cancelled wait doesn't count.
   const started = useRef(-1);
   useEffect(() => {
-    if (!isComing || (isAnswered && started.current === count)) return undefined;
+    if (isPaused || !isComing || (isAnswered && started.current === count)) return undefined;
     let isCurrent = true;
     const onProgress = (done: number) => {
       if (isCurrent) progress.set({ scenario, done });
@@ -78,7 +77,7 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [engine, scenario, count, wait, isComing, isKept, isAnswered, progress]);
+  }, [engine, scenario, count, wait, isPaused, isComing, isKept, isAnswered, progress]);
   return {
     fought,
     progress,
@@ -87,13 +86,12 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   };
 };
 
-/** How long a change waits before its fight runs: a rank stepped five times runs one fight. */
-const FIGHT_WAIT = 2000;
-
 /** What the engine makes of the scenario: none of its answers to an older one. */
-const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) => {
+type Running = Omit<Fighting, 'wait'> & { readonly wait: number | undefined };
+
+const useRun = (engine: Engine, scenario: Scenario, { wait, isPaused }: Running) => {
   const answers = useEvaluate(engine, scenario);
-  const fight = useFight(engine, scenario, wait ?? FIGHT_WAIT);
+  const fight = useFight(engine, scenario, { wait: wait ?? FIGHT_WAIT, isPaused });
   return {
     ...answersTo(scenario, { ...answers, fought: fight.fought }),
     progress: fight.progress,
@@ -108,6 +106,20 @@ const useNotices = (run: ReturnType<typeof useRun>, library: Library | undefined
   return noticesOf({ shown, setShown, reply: run.reply, fight: run.fight, library });
 };
 
+/**
+ * The scenario of the build shown, the same object until it changes: held on Compare, and its
+ * fights paused there, as the screen's asks of the engine would replace the comparison's (ABA-408).
+ */
+const useScenario = (state: Builds, build: Build['build'], library: Library | undefined) => {
+  const live = useMemo(
+    () => scenarioOf(state.shared, build, library),
+    [state.shared, build, library],
+  );
+  const [held, setHeld] = useState(live);
+  if (state.selected !== COMPARE && held !== live) setHeld(live);
+  return state.selected === COMPARE ? held : live;
+};
+
 /** The builds, their shared target and run settings, and what the engine makes of the one shown. */
 export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) => {
   const [kept, setState] = useState(() => startingBuilds(weapon));
@@ -116,32 +128,22 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
   useEffect(() => keepBuilds(state, dropped), [state, dropped]);
   const shown = shownBuild(state);
   const { build } = shown;
-  const shownWeapon = library?.weapons.get(build.weaponId);
-  // A stable identity: the run starts again only when the scenario does change.
-  const scenario = useMemo(
-    () => scenarioOf(state.shared, build, library),
-    [state.shared, build, library],
-  );
-  const run = useRun(engine, scenario, fightWait);
+  const scenario = useScenario(state, build, library);
+  const isComparing = state.selected === COMPARE;
+  const run = useRun(engine, scenario, { wait: fightWait, isPaused: isComparing });
   return {
     library,
+    state,
+    setState,
     scenario,
     run,
     notices: useNotices(run, library),
-    isComparing: state.selected === COMPARE,
-    gameVersion: shownWeapon?.gameVersion ?? '',
+    isComparing,
+    gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
     tabs: tabsOf(state, setState, library),
-    ...sharedWritesOf(state, setState, shownWeapon),
     shown,
     buildName: shownName(state),
-    // An older answer's firing modes stand in only while it was for the same weapon.
-    attacks:
-      run.reply?.status === 'evaluated' && run.answered?.build.weaponId === build.weaponId
-        ? run.reply.result.byAttack
-        : undefined,
-    handleBuild: (next: Build) => {
-      setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
-    },
-    handleShare: () => void shareBuilds(state),
+    attacks: attacksOf(run, build),
+    ...screenActionsOf(state, setState, library),
   };
 };

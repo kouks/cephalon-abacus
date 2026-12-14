@@ -1,9 +1,9 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { ComparePage } from '@/compare/ComparePage/ComparePage';
 import type { Engine } from '@/engine/connectEngine';
 import { Dialog } from '@/ui/Dialog/Dialog';
-import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Loading } from '@/ui/Loading/Loading';
 import { Notices } from '@/ui/Notices/Notices';
 import { defined } from '@/ui/props';
@@ -94,25 +94,38 @@ const Sections = ({ screen, library, engine }: Of) => (
   </>
 );
 
+type MainProps = { readonly screen: Screen; readonly engine: Engine; readonly fightWait?: number };
+
+/** The compared builds on Compare, or the build shown, once the library is in. */
+const Main = ({ screen, engine, fightWait }: MainProps) => {
+  const { library } = screen;
+  if (library === undefined) return <Loading label="Loading the library" />;
+  return screen.isComparing ? (
+    <ComparePage
+      engine={engine}
+      library={library}
+      state={screen.state}
+      onChange={screen.setState}
+      {...defined({ fightWait })}
+    />
+  ) : (
+    <Sections screen={screen} library={library} engine={engine} />
+  );
+};
+
 /** The app's home: the builds, the target and how the fight runs, and the build's results. */
 export const BuildScreen = (props: BuildScreenProps) => {
   const screen = useBuildScreen(props);
-  const { library, notices } = screen;
+  const { notices } = screen;
   return (
     <div className={styles.screen}>
       {/* React puts it in the head, before index.html's, and takes it out as the screen goes. */}
-      <title>{pageTitleOf(screen.shown)}</title>
+      {!screen.isComparing && <title>{pageTitleOf(screen.shown)}</title>}
       <TopBar gameVersion={screen.gameVersion} onShare={screen.handleShare}>
         <BuildTabs {...screen.tabs} />
       </TopBar>
       <main className={styles.main}>
-        {screen.isComparing && (
-          <EmptyState title="Compare">Builds side by side come with the comparison.</EmptyState>
-        )}
-        {!screen.isComparing && library === undefined && <Loading label="Loading the library" />}
-        {!screen.isComparing && library !== undefined && (
-          <Sections screen={screen} library={library} engine={props.engine} />
-        )}
+        <Main screen={screen} engine={props.engine} {...defined({ fightWait: props.fightWait })} />
       </main>
       <Footer />
       <Dialog {...notices.dialog}>

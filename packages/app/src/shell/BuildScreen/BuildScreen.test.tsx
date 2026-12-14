@@ -83,9 +83,7 @@ it('fights again once changes stop, and at once when Run again is pressed', asyn
   try {
     const { sent } = renderScreen({ fightWait: 60_000 });
     const seed = await screen.findByRole('textbox', { name: 'Seed' });
-    await waitFor(() => {
-      expect(sent('simulate')).toHaveLength(1);
-    });
+    await waitFor(() => expect(sent('simulate')).toHaveLength(1));
     await userEvent.clear(seed);
     await userEvent.type(seed, '7{Enter}');
     expect(sent('evaluate').at(-1)?.seed).toBe(7);
@@ -109,17 +107,13 @@ it('fights a scenario the engine kept at once, without the wait', async () => {
         : undefined;
     const { sent } = renderScreen({ fightWait: 60_000, keptFight: kept });
     const seed = await screen.findByRole('textbox', { name: 'Seed' });
-    await waitFor(() => {
-      expect(sent('simulate')).toHaveLength(1);
-    });
+    await waitFor(() => expect(sent('simulate')).toHaveLength(1));
     await userEvent.clear(seed);
     await userEvent.type(seed, '7{Enter}');
     expect(sent('simulate')).toHaveLength(1);
     await userEvent.clear(seed);
     await userEvent.type(seed, '1{Enter}');
-    await waitFor(() => {
-      expect(sent('simulate')).toHaveLength(2);
-    });
+    await waitFor(() => expect(sent('simulate')).toHaveLength(2));
     expect(sent('simulate').at(-1)?.seed).toBe(1);
   } finally {
     vi.useRealTimers();
@@ -128,15 +122,11 @@ it('fights a scenario the engine kept at once, without the wait', async () => {
 
 it('waits for Run in Monte Carlo once a fight is in, its results out of date till then', async () => {
   const { sent } = renderScreen({ fought: { status: 'failed', message: 'Fought' } });
-  await waitFor(() => {
-    expect(sent('simulate')).toHaveLength(1);
-  });
+  await waitFor(() => expect(sent('simulate')).toHaveLength(1));
   const seed = screen.getByRole('textbox', { name: 'Seed' });
   await userEvent.clear(seed);
   await userEvent.type(seed, '7{Enter}');
-  await waitFor(() => {
-    expect(sent('evaluate').at(-1)?.seed).toBe(7);
-  });
+  await waitFor(() => expect(sent('evaluate').at(-1)?.seed).toBe(7));
   expect(await screen.findByText('Waits for Run')).toBeTruthy();
   const toolbar = screen.getByRole('button', { name: 'Run' }).parentElement ?? document.body;
   expect(within(toolbar).getByText('Out of date')).toBeTruthy();
@@ -146,26 +136,38 @@ it('waits for Run in Monte Carlo once a fight is in, its results out of date til
   expect(await screen.findByRole('button', { name: 'Run again' })).toBeTruthy();
   // Expected value fights every change, as it did.
   await userEvent.click(screen.getByRole('radio', { name: 'Expected value' }));
-  await waitFor(() => {
-    expect(sent('simulate').at(-1)?.mode).toBe('expected');
-  });
+  await waitFor(() => expect(sent('simulate').at(-1)?.mode).toBe('expected'));
 });
 
 it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
-  const { sent } = renderScreen();
-  await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
-  expect(document.title).toBe('Felarx – Cephalon Abacus');
-  await userEvent.click(screen.getByRole('button', { name: 'Build' }));
-  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
-  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
-  expect(screen.getByRole('button', { name: 'B · Braton' }).getAttribute('aria-current')).toBe(
-    'page',
-  );
-  expect(document.title).toBe('Braton – Cephalon Abacus');
-  expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
-  expect(sent('evaluate').at(-1)?.mode).toBe('expected');
-  await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
-  expect(screen.getByText('Builds side by side come with the comparison.')).toBeTruthy();
+  // The screen's fight waits, as for any change in expected value, till after Compare opens.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+  try {
+    const { sent } = renderScreen({ fightWait: 60_000 });
+    await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
+    expect(document.title).toBe('Felarx – Cephalon Abacus');
+    await userEvent.click(screen.getByRole('button', { name: 'Build' }));
+    await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
+    await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+    const tab = screen.getByRole('button', { name: 'B · Braton' });
+    expect(tab.getAttribute('aria-current')).toBe('page');
+    expect(document.title).toBe('Braton – Cephalon Abacus');
+    expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
+    expect(sent('evaluate').at(-1)?.mode).toBe('expected');
+    await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
+    expect(document.title).toBe('Compare – Cephalon Abacus');
+    // On Compare, the screen asks the engine nothing of its own, which would replace the
+    // comparison's: not the fight it had waiting, which the comparison's fakes never reach.
+    vi.advanceTimersByTime(60_000);
+    expect(sent('simulate').map(({ build }) => build.weaponId)).not.toContain('braton');
+    const asked = sent('evaluate').length;
+    await userEvent.click(screen.getByRole('radio', { name: 'Monte Carlo' }));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    const after = sent('evaluate').slice(asked);
+    expect(after.map(({ build }) => build.weaponId)).toEqual(['felarx', 'braton']);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it('lists what the numbers leave out as sentences', async () => {
@@ -188,14 +190,11 @@ it('equips mods by hand into the build its JSON would be, number for number', as
     "build": {
       "weaponId": "felarx",
       "modules": [{ "moduleId": "point-blank", "rank": 5 }, { "moduleId": "primary-merciless", "rank": 5 }],
-      "conditionals": { "all": "on", "overrides": [] },
-      "elementOrder": []
+      "conditionals": { "all": "on", "overrides": [] }, "elementOrder": []
     },
     "enemy": { "id": "clem-armorless", "level": 9999, "steelPath": true, "modifiers": [] },
     "aim": { "head": 0, "body": 1, "missBy": 0 },
-    "distance": 10,
-    "duration": 20,
-    "mode": "montecarlo"
+    "distance": 10, "duration": 20, "mode": "montecarlo"
   }`);
   const scenario = scenarioSchema.parse(json);
   expect(sent('evaluate').at(-1)).toEqual(scenario);
@@ -281,9 +280,7 @@ it('renders the run controls alone as runs come in, not the whole screen (ABA-33
   };
   render(<BuildScreen engine={engine} fightWait={0} />);
   await screen.findByText('Burst DPS');
-  await waitFor(() => {
-    expect(report).toBeDefined();
-  });
+  await waitFor(() => expect(report).toBeDefined());
   await act(() => new Promise((settle) => setTimeout(settle, 50)));
   const before = topBar.renders;
   act(() => {

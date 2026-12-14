@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
+import type { Scenario } from '@abacus/data/schema/scenario';
+
 import { withScenario } from '@/combat/combat';
 import { numberOrNone } from '@/combat/combatFields';
 
-import { doneOf, fightProgress } from '../fightProgress';
+import { doneOf, fightProgress, type FightProgress } from '../fightProgress';
 import type { RunControlsProps } from './RunControls';
 
 /** The engine's own default: 200 runs from seed 1 (`metrics/simulation.ts`). */
@@ -34,12 +36,23 @@ const lengthField = ({ scenario, onChange }: Pick<RunControlsProps, 'scenario' |
 /** Without a fight, nothing is ever done. */
 const NO_FIGHT = fightProgress();
 
+/** How many runs are done, of all those it counts: none in expected value, or before the first. */
+const progressOf = (
+  current: ReturnType<FightProgress['get']>,
+  scenario: Scenario,
+  runs: number,
+) => {
+  const done = doneOf(current, scenario);
+  if (scenario.mode === 'expected' || done === undefined) return undefined;
+  return { label: 'Monte Carlo runs', value: done, maxValue: current?.of ?? runs };
+};
+
 /**
  * Each control writes the scenario: the fight's length in either strategy, and runs and seed only in
  * Monte Carlo, where they mean something.
  */
 export const useRunControls = ({ scenario, onChange, progress = NO_FIGHT }: RunControlsProps) => {
-  const done = doneOf(useSyncExternalStore(progress.subscribe, progress.get), scenario);
+  const current = useSyncExternalStore(progress.subscribe, progress.get);
   const isExpected = scenario.mode === 'expected';
   const runs = scenario.runs ?? RUNS;
   return {
@@ -72,9 +85,6 @@ export const useRunControls = ({ scenario, onChange, progress = NO_FIGHT }: RunC
           },
         },
     note: EXPECTED,
-    progress:
-      isExpected || done === undefined
-        ? undefined
-        : { label: 'Monte Carlo runs', value: done, maxValue: runs },
+    progress: progressOf(current, scenario, runs),
   };
 };
