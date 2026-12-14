@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { felarx } from '@/testing/fight';
+import { felarx, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 
 import { barsOf, binOf, totalsOf } from './bars';
 import { eventsOf } from './events';
 import { linesOf } from './lines';
 import { buffLanesOf } from './lanes';
+import { runSummaryOf } from './words';
 
 const { fight } = felarx;
 
@@ -81,5 +82,17 @@ describe('what the sample run’s graphs draw', () => {
       steps.reduce((sum, value) => sum + value, 0),
       3,
     );
+  });
+
+  it('marks each cast, named by the module cast in place of a reload, and no reload (ABA-390)', () => {
+    const { fight: casting } = fightOf(resupplyFight);
+    const events = eventsOf(casting);
+    expect(events.filter(({ kind }) => kind === 'cast').map(({ label }) => label)).toEqual([
+      'Resupply cast',
+      undefined,
+    ]);
+    expect(events.some(({ kind }) => kind === 'reload')).toBe(false);
+    // Its cast reloads the magazine all the same.
+    expect(runSummaryOf(casting)).toMatch(/ · 1 reload$/);
   });
 });

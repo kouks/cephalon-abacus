@@ -33,3 +33,14 @@ export const fightOf = (scenario: Scenario) => ({
 
 /** The Felarx fight, worked out once for every story that draws it. */
 export const felarx = fightOf(felarxFight);
+
+/** The Felarx fight reloading by casting Resupply, and casting an ability every 4 s besides (ABA-390). */
+export const resupplyFight: Scenario = {
+  ...felarxFight,
+  build: {
+    ...felarxFight.build,
+    modules: [...felarxFight.build.modules, { moduleId: 'resupply', element: 'viral' }],
+    reloadByCast: true,
+  },
+  castRate: 0.25,
+};

@@ -33,6 +33,19 @@ describe('the windows a run offers', () => {
     ]);
   });
 
+  it('starts a magazine at a cast in place of a reload, and none at the cast rate (ABA-390)', () => {
+    const casts = [
+      { kind: 'cast' as const, t: 2, source: { id: 'resupply', name: 'Resupply' } },
+      { kind: 'cast' as const, t: 4 },
+    ];
+    const casting = { ...fight, timeline: { ...fight.timeline, events: casts }, lasted: 10 };
+    const magazines = windowsOf(casting).filter(({ id }) => id.startsWith('magazine'));
+    expect(magazines.map(({ range }) => [range?.from, range?.until])).toEqual([
+      [0, 2],
+      [2, 10],
+    ]);
+  });
+
   it('adds a dragged window that is none of them, and finds the one a range is', () => {
     const dragged = { from: 1, until: 2.5 };
     const windows = windowsOf(fight, dragged);

@@ -5,7 +5,7 @@ import type { Range } from '@/graphs/time';
 
 import { eventsOf } from './events';
 import { shotsOf } from './shots';
-import { windowsOf } from './windows';
+import { reloadsOf, windowsOf } from './windows';
 
 const EPSILON = 1e-9;
 
@@ -17,9 +17,14 @@ const stretchesOf = (fight: SimulationResult, kind: 'reload' | 'incarnon') =>
     .filter((event) => event.kind === kind && event.until !== undefined)
     .map(({ t, until = fight.lasted }) => ({ id: `${kind}-${String(t)}`, t, until }));
 
-/** The weapon over the run: each magazine and a tick for each shot in it, its reloads, and its Incarnon form. */
+/**
+ * The weapon over the run: each magazine, the module cast to load it where one was (ABA-390), and a
+ * tick for each shot in it, its reloads, and its Incarnon form.
+ */
 export const weaponLaneOf = (fight: SimulationResult, label: string) => {
   const shots = shotsOf(fight.trace).map(({ t }) => t);
+  const casts = reloadsOf(fight).filter(({ castBy }) => castBy !== undefined);
+  const castAt = (t: number) => casts.find((cast) => Math.abs(cast.t - t) < 1e-6)?.castBy;
   const kept = windowsOf(fight).filter(({ id }) => id.startsWith('magazine-'));
   const ranges =
     kept.length > 0 ? kept.map(({ range }) => range) : [{ from: 0, until: fight.lasted }];
@@ -33,6 +38,7 @@ export const weaponLaneOf = (fight: SimulationResult, label: string) => {
             t: range.from,
             until: range.until,
             shots: shots.filter((t) => t >= range.from - EPSILON && t <= range.until + EPSILON),
+            castBy: castAt(range.from),
           },
         ],
   );

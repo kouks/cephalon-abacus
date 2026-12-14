@@ -114,3 +114,24 @@ test('an on-cast arcane brings Casts to Conditionals, and the band names the rat
   await page.keyboard.press('Escape');
   await expect(band.getByRole('button', { name: /^Conditionals/ })).toContainText('0.2 casts/s');
 });
+
+test('reloading by casting Resupply marks its casts over the sample run, and axe finds nothing', async ({
+  page,
+}) => {
+  await page.goto('/build');
+  const band = page.getByRole('region', { name: 'Fight conditions' });
+  await band.getByRole('button', { name: /^Buffs and debuffs/ }).focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Fight conditions' });
+  await dialog.getByRole('checkbox', { name: /^Resupply / }).focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  const sample = page.getByRole('region', { name: /^Run \d+$/ });
+  // 200 Monte Carlo runs take several seconds in the Worker on a slow CI runner.
+  await expect(sample.locator('[title^="Resupply cast at"]').first()).toBeAttached({
+    timeout: 30_000,
+  });
+  await expect(sample.locator('[title^="Reload at"]')).toHaveCount(0);
+  expect(await violationsOn(page)).toEqual([]);
+});
