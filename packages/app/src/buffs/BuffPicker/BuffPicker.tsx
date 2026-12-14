@@ -51,30 +51,34 @@ export const BuffPicker = (props: BuffPickerProps) => {
         <SegmentedControl label="Groups" orientation="vertical" {...picker.rail} />
       </div>
       <div className={styles.list}>
-        <SearchField
-          label="Search buffs and debuffs"
-          placeholder="Ability, blessing or debuff"
-          value={picker.search}
-          onChange={picker.handleSearch}
-        />
-        {picker.sections.length === 0 && (
-          <EmptyState title="Nothing found">{picker.emptyText}</EmptyState>
-        )}
-        {picker.sections.map((section) => (
-          <div
-            key={section.id}
-            role="group"
-            aria-labelledby={section.headingId}
-            className={styles.section}
-          >
-            <span id={section.headingId} className={styles.heading}>
-              {section.name}
-            </span>
-            {section.rows.map(({ key, ...row }) => (
-              <BuffRow key={key} {...row} />
-            ))}
-          </div>
-        ))}
+        <div className={styles.search}>
+          <SearchField
+            label="Search buffs and debuffs"
+            placeholder="Ability, blessing or debuff"
+            value={picker.search}
+            onChange={picker.handleSearch}
+          />
+        </div>
+        <div className={styles.buffs}>
+          {picker.sections.length === 0 && (
+            <EmptyState title="Nothing found">{picker.emptyText}</EmptyState>
+          )}
+          {picker.sections.map((section) => (
+            <div
+              key={section.id}
+              role="group"
+              aria-labelledby={section.headingId}
+              className={styles.section}
+            >
+              <span id={section.headingId} className={styles.heading}>
+                {section.name}
+              </span>
+              {section.rows.map(({ key, ...row }) => (
+                <BuffRow key={key} {...row} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
