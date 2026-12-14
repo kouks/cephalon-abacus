@@ -11,6 +11,7 @@ import { library } from '@/testing/library';
 
 import { answersTo } from '../answers';
 import { type Build, DEFAULT_BUILDS, withSlots } from '../builds';
+import { scenarioOf } from '../sharedWrites';
 import { WeaponSection } from './WeaponSection';
 
 const felarx = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
@@ -24,7 +25,10 @@ const felarx = withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
 /** The section as the screen gives it: the engine's stats and gains, on the main thread. */
 const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: boolean }) => {
   const [build, setBuild] = useState(start);
-  const scenario = { ...DEFAULT_BUILDS.shared, mode: 'expected' as const, build: build.build };
+  const scenario = {
+    ...scenarioOf(DEFAULT_BUILDS.shared, build.build, library),
+    mode: 'expected' as const,
+  };
   const result = evaluateNow(scenario, library);
   const { gains } = answersTo(scenario, {
     evaluated: { scenario, reply: { status: 'evaluated', result } },
@@ -36,6 +40,7 @@ const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: bo
       library={library}
       engine={engineNow}
       build={build}
+      buildName="A · Felarx"
       attacks={result.byAttack}
       gains={gains}
       onChange={setBuild}
@@ -64,6 +69,24 @@ export const Bare: Story = { args: { start: must(DEFAULT_BUILDS.builds[0], 'A de
 export const NextSlot: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^Add mod, Slot 7, empty/ }));
+  },
+};
+
+const bare = must(DEFAULT_BUILDS.builds[0], 'A default build');
+
+/** Gram Prime with Cleaving Whirlwind in its slot: the Melee button, and 10 more capacity. */
+export const Melee: Story = {
+  args: {
+    start: {
+      ...bare,
+      name: 'Gram Prime',
+      build: {
+        ...bare.build,
+        weaponId: 'gram-prime',
+        stance: { id: 'cleaving-whirlwind', combo: 'forward' },
+        heavyAt: 12,
+      },
+    },
   },
 };
 

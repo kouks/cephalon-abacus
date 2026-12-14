@@ -21,6 +21,7 @@ const section = (build = BARE) => {
       library={library}
       engine={engineNow}
       build={build}
+      buildName="A · Felarx"
       gains={new Map()}
       onChange={onChange}
     />,
@@ -42,6 +43,7 @@ const Kept = ({ onChange }: { readonly onChange: (build: Build) => void }) => {
       library={library}
       engine={engineNow}
       build={build}
+      buildName="A · Felarx"
       gains={new Map()}
       onChange={handleChange}
     />
@@ -158,6 +160,7 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
       library={library}
       engine={engine}
       build={BARE}
+      buildName="A · Felarx"
       gains={new Map()}
       onChange={onChange}
     />,
@@ -190,15 +193,16 @@ it('opens Import a build from its button in the head (ABA-109)', async () => {
 });
 
 /** The section with the engine's numbers, so its weapon card shows. */
-const withStats = (weaponId: string) => {
+const withStats = (weaponId: string, patch: Partial<Build['build']> = {}) => {
   const onChange = vi.fn<(build: Build) => void>();
-  const build = { ...BARE, build: { ...BARE.build, weaponId } };
+  const build = { ...BARE, build: { ...BARE.build, weaponId, ...patch } };
   const scenario = { ...DEFAULT_BUILDS.shared, build: build.build };
   render(
     <WeaponSection
       library={library}
       engine={engineNow}
       build={build}
+      buildName="A · Felarx"
       attacks={evaluateNow(scenario, library).byAttack}
       gains={new Map()}
       onChange={onChange}
@@ -218,4 +222,19 @@ it('has no Valence bonus for a weapon that can’t carry one', () => {
   withStats('felarx');
   expect(screen.getByRole('button', { name: /Firing mode$/ })).toBeTruthy();
   expect(screen.queryByRole('group', { name: 'Valence bonus' })).toBeNull();
+});
+
+it('has the Melee button in place of a firing mode for a melee weapon, which writes its build', async () => {
+  const onChange = withStats('gram-prime');
+  expect(screen.queryByRole('button', { name: /Firing mode$/ })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Normal attack, No stance' }));
+  await userEvent.click(screen.getByRole('button', { name: /Stance/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'Cleaving Whirlwind' }));
+  expect(onChange.mock.lastCall?.[0].build.stance?.id).toBe('cleaving-whirlwind');
+});
+
+it('has 10 more capacity with a named stance in its slot, and none more without', () => {
+  withStats('gram-prime', { stance: { id: 'cleaving-whirlwind' } });
+  const meter = screen.getByRole('meter', { name: 'Capacity' });
+  expect(meter.getAttribute('aria-valuetext')).toBe('0 of 70');
 });

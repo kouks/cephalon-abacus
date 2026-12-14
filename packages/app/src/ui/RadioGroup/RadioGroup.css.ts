@@ -47,3 +47,6 @@ export const dot = style({
     },
   },
 });
+
+/** What follows an option's label: a combo's name after its input. */
+export const detail = style({ color: theme.color.text.muted });

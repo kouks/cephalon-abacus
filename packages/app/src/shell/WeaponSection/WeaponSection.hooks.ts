@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import type { Library } from '@abacus/data/load/library';
 import type { Progenitor } from '@abacus/data/schema/progenitor';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import { must } from '@abacus/data/assert';
@@ -13,6 +12,7 @@ import { readWords } from '@/ocr/readText';
 import { carriesValence, valenceOptionsOf } from '@/weapons/valence';
 import { kindOf } from '@/weapons/weaponText';
 
+import { meleePartsOf } from '../meleeButton';
 import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
 import { rivenDialogOf } from '../rivenDialog';
 import { handlersOf } from '../slotHandlers';
@@ -74,8 +74,6 @@ const useDialogs = () => {
   };
 };
 
-const modulesIn = (library: Library) => [...library.modules.values()];
-
 /** The weapon's evolutions, written into its build: a weapon without a form shows none. */
 const incarnonOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => ({
   weapon,
@@ -133,7 +131,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     attackId,
     grid: gridOf(weapon, options, next),
     forma: formaOf(SLOT_IDS, weapon, polarities),
-    modules: modulesIn(library),
+    modules: [...library.modules.values()],
     parts: elementPartsOf(library.damageTypes),
     equipped,
     ...picker,
@@ -146,5 +144,6 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     importing: { library, build, onReplace: props.onChange, readWords },
     incarnon: incarnonOf(props, weapon),
     valence: valenceOf(props, weapon),
+    ...meleePartsOf(props, weapon),
   };
 };

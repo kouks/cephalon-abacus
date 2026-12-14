@@ -12,7 +12,12 @@ import { defined } from '../props';
 import * as styles from './RadioGroup.css';
 
 export type RadioGroupProps = FieldProps & {
-  readonly options: readonly { readonly id: string; readonly label: string }[];
+  /** Each option's `detail` follows its label, muted: a combo's name after its input. */
+  readonly options: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly detail?: string;
+  }[];
   readonly value?: string;
   readonly defaultValue?: string;
   readonly onChange?: (id: string) => void;
@@ -36,6 +41,13 @@ export const RadioGroup = (props: RadioGroupProps) => {
             <RadioButton className={styles.radio}>
               <span className={styles.dot} />
               {option.label}
+              {/* The space keeps the name "Forward Broken Bull"; the flex gap lays them out. */}
+              {option.detail !== undefined && (
+                <>
+                  {' '}
+                  <span className={styles.detail}>{option.detail}</span>
+                </>
+              )}
             </RadioButton>
           </RadioField>
         ))}

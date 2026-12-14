@@ -14,13 +14,15 @@ import { EmptyState } from '@/ui/EmptyState/EmptyState';
 import { Panel } from '@/ui/Panel/Panel';
 import { Tabs } from '@/ui/Tabs/Tabs';
 
-import { CONDITIONS_TABS, type ConditionsTab } from '../conditionsSummary';
+import type { CONDITIONS_TABS, ConditionsTab } from '../conditionsSummary';
 import { WarframeTab, type WarframeTabProps } from '../WarframeTab/WarframeTab';
 import * as styles from './ConditionsDialog.css';
 
 export type ConditionsDialogProps = {
   /** What the build's tab says, beside the title: "A · Felarx". */
   readonly buildName: string;
+  /** The tabs the weapon has: `tabsFor`. */
+  readonly tabs: readonly (typeof CONDITIONS_TABS)[number][];
   /** The tab it is open at, or none while it is closed. */
   readonly tab: ConditionsTab | undefined;
   readonly onTabChange: (tab: ConditionsTab | undefined) => void;
@@ -93,9 +95,9 @@ export const ConditionsDialog = (props: ConditionsDialogProps) => {
         label="Fight conditions"
         selected={props.tab ?? 'warframe'}
         onChange={(id) => {
-          props.onTabChange(CONDITIONS_TABS.find((tab) => tab.id === id)?.id);
+          props.onTabChange(props.tabs.find((tab) => tab.id === id)?.id);
         }}
-        tabs={CONDITIONS_TABS.map(({ id, label }) => ({ id, label, content: content[id] }))}
+        tabs={props.tabs.map(({ id, label }) => ({ id, label, content: content[id] }))}
       />
       {props.children}
     </Dialog>

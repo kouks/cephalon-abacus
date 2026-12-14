@@ -18,6 +18,12 @@ export const CONDITIONS_TABS = [
 
 export type ConditionsTab = (typeof CONDITIONS_TABS)[number]['id'];
 
+/** The tabs the weapon has: a melee weapon has no Combat and effort, as the Melee dialog sets it up. */
+export const tabsFor = (weapon: Weapon) =>
+  weapon.melee === undefined
+    ? CONDITIONS_TABS
+    : CONDITIONS_TABS.filter(({ id }) => id !== 'combat');
+
 /** The buffs named before the rest are counted. */
 const NAMED_BUFFS = 2;
 

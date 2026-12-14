@@ -10,12 +10,13 @@ import { fightProgress } from '@/results/fightProgress';
 
 import { shownName, tabsOf } from '../buildActions';
 import { COMPARE } from '../buildTabs';
-import { type Build, shownBuild, withCombat, withShown } from '../builds';
+import { type Build, shownBuild, withShown } from '../builds';
 import { checkedIn } from '../checkedBuilds';
 import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
 import { shareBuilds } from '../sharing';
-import { type Answer, answersTo, fightPlanOf, withRun, withTarget } from '../answers';
+import { type Answer, answersTo, fightPlanOf } from '../answers';
+import { scenarioOf, sharedWritesOf } from '../sharedWrites';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -115,8 +116,12 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
   useEffect(() => keepBuilds(state, dropped), [state, dropped]);
   const shown = shownBuild(state);
   const { build } = shown;
+  const shownWeapon = library?.weapons.get(build.weaponId);
   // A stable identity: the run starts again only when the scenario does change.
-  const scenario = useMemo(() => ({ ...state.shared, build }), [state.shared, build]);
+  const scenario = useMemo(
+    () => scenarioOf(state.shared, build, library),
+    [state.shared, build, library],
+  );
   const run = useRun(engine, scenario, fightWait);
   return {
     library,
@@ -124,11 +129,9 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
     run,
     notices: useNotices(run, library),
     isComparing: state.selected === COMPARE,
-    gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
+    gameVersion: shownWeapon?.gameVersion ?? '',
     tabs: tabsOf(state, setState, library),
-    handleChange: (next: Scenario) => {
-      setState({ ...state, shared: withRun(state.shared, next) });
-    },
+    ...sharedWritesOf(state, setState, shownWeapon),
     shown,
     buildName: shownName(state),
     // An older answer's firing modes stand in only while it was for the same weapon.
@@ -138,12 +141,6 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
         : undefined,
     handleBuild: (next: Build) => {
       setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
-    },
-    handleCombat: (next: Scenario) => {
-      setState(withCombat(state, next));
-    },
-    handleTarget: (next: Scenario) => {
-      setState({ ...state, shared: withTarget(state.shared, next) });
     },
     handleShare: () => void shareBuilds(state),
   };
