@@ -4,10 +4,14 @@ import { nonNegative, object, slugSchema } from './primitives';
 
 /** The player's Warframe as the fight finds it, which some bonuses scale with (BIBLE §13). */
 export const playerSchema = object({
+  /** Kept for the modules that will read it: none in the library does yet (ABA-356). */
+  health: nonNegative.exactOptional(),
   armor: nonNegative.exactOptional(),
   shields: nonNegative.exactOptional(),
   overshields: nonNegative.exactOptional(),
+  /** What a cast leaves, which Secondary Surge reads: the max energy unless set apart (ABA-356). */
   energy: nonNegative.exactOptional(),
+  /** The Warframe's energy: a fight has it always at its max. */
   maxEnergy: nonNegative.exactOptional(),
 });
 

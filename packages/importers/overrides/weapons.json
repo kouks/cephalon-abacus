@@ -1147,7 +1147,7 @@
           {
             "bucket": "damage.element.toxin",
             "op": "STACKING_MULTIPLY",
-            "value": 1.0,
+            "value": 1,
             "condition": {
               "trigger": "onHeadshot",
               "target": "self",
@@ -1183,6 +1183,27 @@
             }
           }
         ]
+      }
+    },
+    {
+      "weapon": "aksondol",
+      "reason": "The data module gives it no Family, which says the weapons a riven fits; it has no variants, so it is a family of its own.",
+      "fields": {
+        "family": "aksondol"
+      }
+    },
+    {
+      "weapon": "nunchasa",
+      "reason": "The data module gives it no Family, which says the weapons a riven fits; it has no variants, so it is a family of its own.",
+      "fields": {
+        "family": "nunchasa"
+      }
+    },
+    {
+      "weapon": "sagek-prime",
+      "reason": "The data module gives it no Family, which says the weapons a riven fits; a Prime shares its weapon's, named without Prime, as its rivens are.",
+      "fields": {
+        "family": "sagek"
       }
     }
   ]

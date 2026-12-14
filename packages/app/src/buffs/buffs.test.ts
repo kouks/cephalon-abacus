@@ -1,28 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { library, moduleOf } from '@/testing/library';
+import { moduleOf } from '@/testing/library';
 
-import { buffOptions, givesOf, isWarframeArcane, scalesWithStrength } from './buffs';
-
-const modules = [...library.modules.values()];
-
-describe('buffOptions', () => {
-  it('lists abilities and debuffs, in sections', () => {
-    const options = buffOptions(modules);
-    const sectionOf = (id: string) => options.find((option) => option.id === id)?.section;
-    expect(sectionOf('roar')).toBe('Abilities and blessings');
-    expect(sectionOf('damage-blessing')).toBe('Abilities and blessings');
-    expect(sectionOf('sonar')).toBe('Debuffs');
-  });
-
-  it('leaves out arcanes, mods and missions', () => {
-    const ids = buffOptions(modules).map(({ id }) => id);
-    expect(ids).not.toContain('arcane-avenger');
-    expect(ids).not.toContain('primary-merciless');
-    expect(ids).not.toContain('serration');
-    expect(ids).not.toContain('bold-venture');
-  });
-});
+import { givesOf, isWarframeArcane, scalesWithStrength } from './buffs';
 
 describe('isWarframeArcane', () => {
   it('tells a Warframe arcane from a weapon arcane', () => {
@@ -50,5 +30,17 @@ describe('givesOf', () => {
   it('says an extra hit by its type', () => {
     expect(givesOf(moduleOf('toxic-lash'), 1)).toBe('+30% as Toxin');
     expect(givesOf(moduleOf('resupply'), 2)).toBe('+50% as an element');
+  });
+});
+
+describe('givesOf, on the enemy', () => {
+  it('says what a debuff does to the damage it takes, and to its armor', () => {
+    expect(givesOf(moduleOf('beguiling-lantern'), 1)).toBe('2x damage taken');
+    expect(givesOf(moduleOf('containment-wall'), 1)).toBe('+25% damage taken');
+    expect(givesOf(moduleOf('hakchum'), 1)).toBe('2.5x Cold taken');
+    expect(givesOf(moduleOf('magus-destruct'), 1)).toBe('+65% Puncture taken');
+    expect(givesOf(moduleOf('seeking-shuriken'), 1)).toBe('-70% armor');
+    expect(givesOf(moduleOf('polarize'), 1)).toBe('-400 armor');
+    expect(givesOf(moduleOf('vicious-bond'), 1)).toBe('-15% armor a hit');
   });
 });

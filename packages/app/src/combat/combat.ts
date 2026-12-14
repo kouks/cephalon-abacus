@@ -9,10 +9,14 @@ type Patch<T> = { readonly [K in keyof T]?: T[K] | undefined };
 const withoutUndefined = <T extends object>(object: Patch<T>) =>
   Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as T;
 
+/** The build with fields changed; one set to `undefined` goes. */
+export const patchedBuild = (build: Build, patch: Patch<Build>): Build =>
+  withoutUndefined<Build>({ ...build, ...patch });
+
 /** The scenario with build fields changed; one set to `undefined` goes. */
 export const withBuild = (scenario: Scenario, patch: Patch<Build>): Scenario => ({
   ...scenario,
-  build: withoutUndefined<Build>({ ...scenario.build, ...patch }),
+  build: patchedBuild(scenario.build, patch),
 });
 
 /** The scenario with its enemy's fields changed; one set to `undefined` goes. */

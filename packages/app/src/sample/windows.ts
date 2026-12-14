@@ -1,6 +1,6 @@
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
 import { eventsOf } from './events';
@@ -74,7 +74,7 @@ export const windowWordsOf = (fight: SimulationResult, range: Range | undefined)
   const seconds = until - from;
   return [
     ...(range === undefined ? [] : [{ value: formatStat(seconds), unit: 's' }]),
-    { value: formatDamage(damage), unit: 'damage' },
-    { value: formatDamage(seconds > 0 ? damage / seconds : 0), unit: 'DPS' },
+    { value: formatShort(damage), unit: 'damage' },
+    { value: formatShort(seconds > 0 ? damage / seconds : 0), unit: 'DPS' },
   ];
 };

@@ -2,6 +2,7 @@ import type { Module } from '@abacus/data/schema/module';
 
 import { Button } from '@/ui/Button/Button';
 import { NumberField } from '@/ui/NumberField/NumberField';
+import { Stepper, type StepperProps } from '@/ui/Stepper/Stepper';
 import { DamageText } from '@/damage/DamageText/DamageText';
 
 import * as styles from './BuffChip.css';
@@ -16,9 +17,14 @@ export type BuffChipProps = {
   /** A strength typed in, or none where the field was cleared: the player's again. */
   readonly onStrengthChange: (strength: number | undefined) => void;
   readonly onRemove: () => void;
+  /** The stacks it starts the fight with, where it has them: Vicious Bond's companion hits. */
+  readonly stacks?: StepperProps;
 };
 
-/** A buff or debuff in the fight: what it gives, its caster's strength where it scales, and remove. */
+/**
+ * A buff or debuff in the fight: what it gives, its caster's strength where it scales, the stacks it
+ * starts with where it has them, and remove.
+ */
 export const BuffChip = (props: BuffChipProps) => {
   const chip = useBuffChip(props);
   return (
@@ -34,6 +40,7 @@ export const BuffChip = (props: BuffChipProps) => {
           <NumberField {...chip.strength} />
         </div>
       )}
+      {props.stacks !== undefined && <Stepper {...props.stacks} />}
       <Button variant="ghost" icon="close" label={chip.removeLabel} onPress={props.onRemove} />
     </div>
   );

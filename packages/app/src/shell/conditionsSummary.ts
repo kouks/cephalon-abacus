@@ -1,17 +1,16 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Player } from '@abacus/data/schema/player';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { zoomOf } from '@/combat/combat';
 import { type Switched, startingStacks } from '@/conditions/conditionals';
-import type { PlayerReader } from '@/conditions/playerReaders';
 import { formatShare, formatStat } from '@/format/numbers';
 
 import type { Build } from './builds';
 
 /** The fight conditions dialog's tabs, in order, each summed up by a line on the build screen. */
 export const CONDITIONS_TABS = [
+  { id: 'warframe', label: 'Warframe' },
   { id: 'combat', label: 'Combat and effort' },
   { id: 'conditionals', label: 'Conditionals' },
   { id: 'buffs', label: 'Buffs and debuffs' },
@@ -39,52 +38,44 @@ const effortWords = ({ aim, distance }: Scenario) => [
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
 
-/** "Strength 100% · 20 s · Not aiming · Body shots at 10 m": the first tab's settings, every one. */
+/** "20 s", "Not aiming", "Body shots at 10 m": the Combat and effort tab's settings, every one. */
+export const combatPartsOf = (scenario: Scenario, weapon: Weapon) => [
+  `${formatStat(scenario.duration)} s`,
+  ...aimingWords(scenario, weapon),
+  ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
+  ...effortWords(scenario),
+];
+
+/** "20 s · Not aiming · Body shots at 10 m". */
 export const combatSummaryOf = (scenario: Scenario, weapon: Weapon) =>
-  [
-    `Strength ${formatShare(scenario.build.abilityStrength ?? 1)}`,
-    `${formatStat(scenario.duration)} s`,
-    ...aimingWords(scenario, weapon),
-    ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
-    ...effortWords(scenario),
-  ].join(' · ');
+  combatPartsOf(scenario, weapon).join(' · ');
 
 /** What the Conditionals tab holds that its line sums up. */
-type ConditionalsTab = {
+export type ConditionalsTab = {
   readonly switches: readonly Switched[];
-  readonly readers?: readonly PlayerReader[];
   /** The row that reloads by holstering, where something reloads the weapon so (`holsterRowOf`). */
-  readonly holster?: { readonly stacks?: number };
+  readonly holster?: { readonly name: string; readonly trigger: string; readonly stacks?: number };
 };
 
+/** The conditionals the tab sets: not those aiming sets, which the Combat tab does. */
+export const countedOf = (switches: readonly Switched[]) =>
+  switches.filter(({ trigger }) => trigger !== 'whileAiming');
+
 /**
- * "2 of 3 on · Reloads while holstered · 150 of 150 energy · 1.5 kills/s": the conditionals that
- * start with stacks, but those aiming sets, which aren't set there, reloading by holstering where it
- * is on, the energy where a module reads it, and the kills elsewhere where any are set.
+ * "2 of 3 on · Reloads while holstered · 1.5 kills/s": the conditionals that start with stacks, but
+ * those aiming sets, which aren't set there, reloading by holstering where it is on, and the kills
+ * elsewhere where any are set.
  */
 export const conditionalsSummaryOf = (
-  { switches, readers = [], holster }: ConditionalsTab,
+  { switches, holster }: ConditionalsTab,
   scenario: Scenario,
 ) => {
-  const counted = switches.filter(({ trigger }) => trigger !== 'whileAiming');
+  const counted = countedOf(switches);
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
   const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
   const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
   const count = `${String(on.length)} of ${String(counted.length)} on`;
-  const energy = energyOf(readers, scenario.build.player);
-  return [
-    counted.length === 0 ? 'None in the build' : count,
-    ...holstered,
-    ...energy,
-    ...kills,
-  ].join(' · ');
-};
-
-/** The energy set, where a module reads it: "150 of 150 energy", or "150 energy" with no max read. */
-const energyOf = (readers: readonly PlayerReader[], { energy = 0, maxEnergy = 0 }: Player = {}) => {
-  const read = new Set(readers.flatMap(({ fields }) => fields.map(({ key }) => key)));
-  if (read.has('maxEnergy')) return [`${formatStat(energy)} of ${formatStat(maxEnergy)} energy`];
-  return read.has('energy') ? [`${formatStat(energy)} energy`] : [];
+  return [counted.length === 0 ? 'None in the build' : count, ...holstered, ...kills].join(' · ');
 };
 
 /** "Roar, Eclipse (Solar) +1": the first two by name and how many more, or "None in the fight". */

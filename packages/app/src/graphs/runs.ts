@@ -1,4 +1,4 @@
-import { formatDamage, formatSeconds } from '@/format/numbers';
+import { formatShort, formatSeconds } from '@/format/numbers';
 
 /** What runs are measured by: time to kill, the fewest best, or DPS, the most best. */
 export type RunUnit = 'seconds' | 'dps';
@@ -54,7 +54,7 @@ const QUANTILES = {
 
 /** A run's value with its unit: "14.46 s", "3,363 DPS". */
 export const runValueWords = (unit: RunUnit, value: number) =>
-  unit === 'dps' ? `${formatDamage(value)} DPS` : formatSeconds(value);
+  unit === 'dps' ? `${formatShort(value)} DPS` : formatSeconds(value);
 
 /** The runs' best tenth's edge, median and worst tenth's edge, each in words with its unit. */
 export const quantileWordsOf = (values: readonly number[], unit: RunUnit) =>

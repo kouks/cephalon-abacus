@@ -3,6 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
 import { namesIn } from '@/format/names';
+import { formatDamage } from '@/format/numbers';
 import { whereOf } from '@/sample/shot';
 import { shotsOf } from '@/sample/shots';
 import { shotSummaryOf } from '@/sample/shotSummary';
@@ -52,7 +53,7 @@ export const showcaseShotOf = (fight: SimulationResult, library: Library) => {
   return {
     title: `Shot ${String(shot.number)}`,
     where: `${whereOf(fight, shot)} · ${fightWords(SHOWCASE, library)}`,
-    damage: summary.total,
+    damage: formatDamage(summary.total),
     breakdown: { pellets: shot.hits, nameOf: namesIn(library), summary },
   };
 };

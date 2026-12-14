@@ -44,13 +44,10 @@ export const warframeOptionsOf = (
   return [{ id: NONE, label: 'None' }, ...modules.map(({ id, name }) => ({ id, label: name }))];
 };
 
-const countOf = (count: number, noun: string) =>
-  count === 0 ? `no ${noun}s` : `${String(count)} ${noun}${count === 1 ? '' : 's'}`;
-
-/** What a folded section says: "Corrosive Projection, 2 arcanes", or "No aura, no arcanes". */
+/** What the band says: "Corrosive Projection · Arcane Tempo", or "No aura or arcanes". */
 export const warframeSummaryOf = (warframe: WarframeLayout, library: Library) => {
-  const aura =
-    warframe.aura === undefined ? undefined : library.modules.get(warframe.aura.moduleId);
-  const arcanes = [warframe.arcane1, warframe.arcane2].filter((each) => each !== undefined).length;
-  return `${aura?.name ?? 'No aura'}, ${countOf(arcanes, 'arcane')}`;
+  const names = warframeModulesOf(warframe).map(
+    ({ moduleId }) => library.modules.get(moduleId)?.name ?? moduleId,
+  );
+  return names.length === 0 ? 'No aura or arcanes' : names.join(' · ');
 };

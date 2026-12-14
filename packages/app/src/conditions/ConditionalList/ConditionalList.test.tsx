@@ -98,3 +98,29 @@ it('has a row that reloads by holstering, which the buttons for all leave alone'
   await userEvent.click(screen.getByRole('switch', { name: /Tactical Reload/ }));
   expect(handleHolster).toHaveBeenLastCalledWith(1);
 });
+
+it('keeps all fight what one weapon at one enemy never meets, in the words of each trigger', () => {
+  const melee = switchesOf({ weaponId: 'gram-prime', moduleIds: ['arcane-blade-charger'] });
+  const gun = switchesOf({ weaponId: 'braton', moduleIds: ['arcane-crepuscular'] });
+  renderList([...melee, ...gun]);
+  expect(screen.getByText('on primary kill')).toBeTruthy();
+  expect(screen.getByText('while invisible')).toBeTruthy();
+  expect(screen.getAllByText('kept all fight')).toHaveLength(2);
+  expect(screen.getByRole('switch', { name: /Arcane Crepuscular/ })).toBeTruthy();
+});
+
+it('leaves a buff’s conditional to its chip, in Buffs and debuffs', () => {
+  const bond = switchesOf({ weaponId: 'braton', moduleIds: ['vicious-bond'] });
+  render(
+    <ConditionalList
+      switches={bond}
+      conditionals={{ all: 'on', overrides: [] }}
+      isAiming={false}
+      onChange={vi.fn()}
+      buffIds={['vicious-bond']}
+    />,
+  );
+  expect(screen.getByText('on companion hit')).toBeTruthy();
+  expect(screen.getByText('Set on its chip, in Buffs and debuffs')).toBeTruthy();
+  expect(screen.queryByRole('textbox', { name: /Vicious Bond/ })).toBeNull();
+});

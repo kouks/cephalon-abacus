@@ -20,3 +20,5 @@ export const tooltip = style({
   },
   '@media': { [REDUCED_MOTION]: { animation: 'none' } },
 });
+
+export const wide = style([tooltip, { maxWidth: '420px' }]);

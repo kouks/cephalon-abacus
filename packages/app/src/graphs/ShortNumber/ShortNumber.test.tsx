@@ -25,4 +25,11 @@ describe('ShortNumber', () => {
   it('keeps the whole number in the text', () => {
     expect(render(<ShortNumber>2.686B</ShortNumber>).container.textContent).toBe('2.686B');
   });
+
+  it('mutes each magnitude in words, and no letter that only follows a space', () => {
+    const { container } = render(<ShortNumber>12.35M direct, 58K DoT, 7 Bleed</ShortNumber>);
+    const muted = [...container.querySelectorAll(`.${styles.magnitude}`)];
+    expect(muted.map(({ textContent }) => textContent)).toEqual(['M', 'K']);
+    expect(container.textContent).toBe('12.35M direct, 58K DoT, 7 Bleed');
+  });
 });

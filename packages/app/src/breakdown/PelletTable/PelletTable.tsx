@@ -1,6 +1,7 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
 import type { pelletsOf } from '@/sample/shot';
 
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import * as styles from './PelletTable.css';
 
 export type PelletTableProps = {
@@ -17,7 +18,7 @@ const Hits = ({ hits }: Pick<Pellets, 'hits'>) => (
     <th scope="row">Hit</th>
     {hits.map(({ value, fraction, color }, index) => (
       <td key={index} className={styles.hit}>
-        {value}
+        <ShortNumber>{value}</ShortNumber>
         <span
           className={styles.column}
           style={{ height: `${String(fraction * 3)}rem`, background: color }}
@@ -35,7 +36,9 @@ const Row = ({ name, cells }: { readonly name: string; readonly cells: readonly 
       <DamageText>{name}</DamageText>
     </th>
     {cells.map((cell, index) => (
-      <td key={index}>{cell}</td>
+      <td key={index}>
+        <ShortNumber>{cell}</ShortNumber>
+      </td>
     ))}
   </tr>
 );

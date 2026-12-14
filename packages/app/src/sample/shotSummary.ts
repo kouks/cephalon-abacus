@@ -1,7 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
 import { typeColor } from './bars';
@@ -14,7 +14,7 @@ type Dot = Hit['dots'][number];
 const counted = (count: number, one: string) =>
   `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
 
-/** A part of the shot's damage, as a share of its bar, and its legend's words. */
+/** A part of the shot's damage, as a share of its bar, and what it dealt. */
 const partOf = (
   base: { id: string; label: string; color: string },
   amount: number,
@@ -22,7 +22,7 @@ const partOf = (
 ) => ({
   ...base,
   value: total > 0 ? amount / total : 0,
-  amount: formatDamage(amount),
+  amount,
 });
 
 /** Each crit tier the run drew for the pellets, how many, and what they dealt. */
@@ -48,7 +48,7 @@ const statusName = (status: string, library: Library) =>
   library.statuses.get(status)?.name ?? status;
 
 const ticksWords = (damage: number, times: number) =>
-  `${formatDamage(damage)} a tick, ${counted(times, 'tick')}`;
+  `${formatShort(damage)} a tick, ${counted(times, 'tick')}`;
 
 /** Drawn, each DoT a pellet set off: "Bleed from pellet 9 · 62 a tick, 6 ticks". */
 const drawnDots = (hits: readonly Hit[], library: Library) =>
@@ -85,7 +85,7 @@ export const shotSummaryOf = ({ hits }: Shot, library: Library) => {
   const total = sum(hits.map(dealtBy));
   const isDrawn = hits.some(({ critTier }) => critTier !== undefined);
   return {
-    total: formatDamage(total),
+    total,
     words: `damage in ${counted(pelletsIn(hits), 'pellet')}`,
     tiers: tierPartsOf(hits, total),
     types: typePartsOf(hits, library, total),

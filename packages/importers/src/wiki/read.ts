@@ -30,6 +30,12 @@ export const stringAt = (table: LuaTable, key: string): string | undefined => {
   return typeof value === 'string' ? value : undefined;
 };
 
+/** A field's words as a slug, absent where it is missing or blank. */
+export const slugAt = (table: LuaTable, key: string): string | undefined => {
+  const slug = slugOf(stringAt(table, key) ?? '');
+  return slug === '' ? undefined : slug;
+};
+
 export const tableAt = (table: LuaTable, key: string): LuaTable | undefined => {
   const value = table[key];
   return isTable(value) ? value : undefined;

@@ -16,11 +16,11 @@ export const halves = style({
 export const buffs = style({
   flex: 1,
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 3fr) minmax(0, 2fr)',
+  gridTemplateColumns: 'minmax(0, 1fr) 21.25rem',
   '@media': { [PHONE]: { flex: 'none', gridTemplateColumns: 'minmax(0, 1fr)' } },
 });
 
-export const all = style({ padding: `${theme.space[4]} ${theme.space[5]}`, minWidth: 0 });
+export const all = style({ minWidth: 0 });
 
 export const chosen = style({
   minWidth: 0,

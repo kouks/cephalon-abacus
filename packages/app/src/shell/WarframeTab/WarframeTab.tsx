@@ -1,0 +1,68 @@
+import type { Library } from '@abacus/data/load/library';
+
+import { ModCard } from '@/mods/ModCard/ModCard';
+import { ruled } from '@/ui/Band.css';
+import { NumberField } from '@/ui/NumberField/NumberField';
+import { Panel } from '@/ui/Panel/Panel';
+import { Select } from '@/ui/Select/Select';
+
+import type { Build } from '../builds';
+import type { Gains } from '../modSlots';
+import * as styles from './WarframeTab.css';
+import { useWarframeTab } from './WarframeTab.hooks';
+
+export type WarframeTabProps = {
+  readonly library: Library;
+  readonly build: Build;
+  /** What each module adds to burst DPS, by its id. */
+  readonly gains: Gains;
+  readonly onChange: (build: Build) => void;
+};
+
+type Slot = ReturnType<typeof useWarframeTab>['slots'][number];
+
+const SlotColumn = (slot: Slot) => {
+  const { label, options, value, equipped, onChange, onRankChange } = slot;
+  return (
+    <div className={styles.slot}>
+      <Select label={label} options={options} value={value} onChange={onChange} />
+      {equipped === undefined ? (
+        <div className={styles.empty}>{slot.emptyLabel}</div>
+      ) : (
+        // A right-click empties it, as on a mod slot; its Select's None does by keyboard.
+        <div className={styles.card} onContextMenu={slot.handleContextMenu}>
+          <ModCard {...equipped} isCollapsible onRankChange={onRankChange} />
+        </div>
+      )}
+    </div>
+  );
+};
+
+/**
+ * The fight conditions' Warframe tab (ABA-356): its aura and two Warframe arcanes, picked by name,
+ * each card with its rank and gain under its slot's Select, emptied by a right-click or None; and
+ * beside them its stats, plain fields, which the modules that read them scale with.
+ */
+export const WarframeTab = (props: WarframeTabProps) => {
+  const tab = useWarframeTab(props);
+  return (
+    <div className={`${ruled} ${styles.columns}`}>
+      <Panel variant="part" title="Aura and arcanes">
+        <div className={styles.slots}>
+          {tab.slots.map((slot) => (
+            <SlotColumn key={slot.slot} {...slot} />
+          ))}
+        </div>
+      </Panel>
+      <div className={styles.stats}>
+        <Panel variant="part" title="Stats">
+          <div className={styles.fields}>
+            {tab.stats.map(({ key, ...field }) => (
+              <NumberField key={key} {...field} />
+            ))}
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+};

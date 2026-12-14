@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Spread } from '@abacus/engine';
 
-import { formatDamage, formatSeconds } from '@/format/numbers';
+import { formatShort, formatSeconds } from '@/format/numbers';
 
 import { runName } from '../runPicks';
 import { foldedWords, HISTOGRAM_LABELS, killedWords, runValuesOf, titleOf } from '../runsSummary';
@@ -39,8 +39,8 @@ const runsOf = (spread: Spread, run: number, pick: (run: number) => void) => {
 const expectedOf = ({ direct, dot, lasted, timeToKill }: SimulationResult) => ({
   kind: 'expected' as const,
   numbers: [
-    { key: 'DPS', value: formatDamage((direct + dot) / lasted) },
-    { key: 'Damage', value: formatDamage(direct + dot) },
+    { key: 'DPS', value: formatShort((direct + dot) / lasted) },
+    { key: 'Damage', value: formatShort(direct + dot) },
     timeToKill === undefined
       ? { key: 'Lived through', value: formatSeconds(lasted) }
       : { key: 'Time to kill', value: formatSeconds(timeToKill) },

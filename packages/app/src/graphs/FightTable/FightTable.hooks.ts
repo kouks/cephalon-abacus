@@ -36,6 +36,7 @@ export const useFightTable = ({ label, columns, rows, selected, onSelect }: Figh
         id: column.id,
         text: cells[column.id]?.text ?? '',
         className: classOf(column.isNumeric),
+        isNumeric: column.isNumeric === true,
       })),
     })),
   };
