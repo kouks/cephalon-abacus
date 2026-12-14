@@ -78,3 +78,12 @@ export const Glaive: Story = {
     buildName: 'A · Glaive Prime',
   },
 };
+
+/** Innodem heavy attacks only to turn its Incarnon form on (ABA-386). */
+export const Incarnon: Story = {
+  args: {
+    build: buildOf('innodem', { heavyAt: 'form' }),
+    context: meleeContextOf('innodem'),
+    buildName: 'A · Innodem',
+  },
+};

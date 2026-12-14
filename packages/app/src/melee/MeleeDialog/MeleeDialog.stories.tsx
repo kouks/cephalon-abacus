@@ -89,3 +89,12 @@ export const Glaive: Story = {
     buildName: 'A · Glaive Prime',
   },
 };
+
+/** Innodem, a melee Incarnon weapon: a heavy attack only to turn its form on, after Never (ABA-386). */
+export const Incarnon: Story = {
+  args: {
+    build: buildOf('innodem', { heavyAt: 'form' }),
+    context: meleeContextOf('innodem'),
+    buildName: 'A · Innodem',
+  },
+};
