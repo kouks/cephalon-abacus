@@ -64,7 +64,7 @@ const breakOf = ({ level, mods, stacks }: Run, assumptions: Partial<Assumptions>
   });
   const loadout = makeLoadout(parsed, library, assumptions);
   const built = buildAttack(loadout, must(loadout.weapon.attacks[0], 'The Hek fires'));
-  const { target, defence, stats } = enemyOf(parsed.enemy, library);
+  const { target, defence, stats } = enemyOf(parsed.enemy, library, loadout.collected);
   const fight = {
     target,
     defence,

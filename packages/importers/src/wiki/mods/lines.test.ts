@@ -113,6 +113,15 @@ describe('a mod’s description, as effects (ABA-159)', () => {
     expect(read(ammo).notes).toEqual([ammo]);
   });
 
+  it('reads what an aura takes off the enemy: armor, and shield capacity (ABA-363)', () => {
+    const { effects, notes } = read('Enemies lose -18% Armor\r\nEnemies lose -18% Shield Capacity');
+    expect(effects).toEqual([
+      { bucket: 'enemy.armor', op: 'STACKING_MULTIPLY', value: -0.18 },
+      { bucket: 'enemy.shield-capacity', op: 'STACKING_MULTIPLY', value: -0.18 },
+    ]);
+    expect(notes).toEqual([]);
+  });
+
   it('locks a stat, and drops what the engine doesn’t model without a note', () => {
     const description =
       '+350% Weak Point Critical Chance. Multishot cannot be modified.\n-55% Accuracy\n' +

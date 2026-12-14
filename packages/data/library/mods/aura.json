@@ -202,6 +202,33 @@
       ]
     },
     {
+      "id": "shield-disruption",
+      "name": "Shield Disruption",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/EnemyShieldReductionAuraMod",
+      "source": "https://wiki.warframe.com/w/Shield_Disruption",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "naramon",
+      "description": ["Enemies lose -18% Shield Capacity"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [{ "bucket": "enemy.shield-capacity", "op": "STACKING_MULTIPLY", "value": -0.18 }]
+    },
+    {
       "id": "shotgun-amp",
       "name": "Shotgun Amp",
       "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerShellDamageAuraMod",

@@ -67,9 +67,10 @@ const headlineOf = ({ perShot, burstDps, sustainedDps, lifetimeDamage, dot }: At
 });
 
 /** The enemy the hits meet, as the scenario has it: its stats, statuses, DoT stacks and breaks. */
-const fightOf = (scenario: Scenario, library: Library, assumptions: Partial<Assumptions>) => {
+const fightOf = (scenario: Scenario, loadout: Loadout, assumptions: Partial<Assumptions>) => {
   const { enemy, aim, distance } = scenario;
-  const { target, stats, defence } = enemyOf(enemy, library);
+  const { library, collected } = loadout;
+  const { target, stats, defence } = enemyOf(enemy, library, collected);
   const onEnemy = enemyStatuses(enemy, library, defence);
   const { dots, warnings } = dotsOnEnemy(scenario, { library, assumptions, defence });
   const breaking = breakingOf(scenario, library, { target, defence, stats });
@@ -115,7 +116,7 @@ export const buildMetrics = (
 ): BuildMetrics => {
   const { build } = scenario;
   const loadout = makeLoadout(scenario, library, assumptions);
-  const { fight, stats, warnings } = fightOf(scenario, library, assumptions);
+  const { fight, stats, warnings } = fightOf(scenario, loadout, assumptions);
   const modes = firingModes(loadout.weapon);
   const byAttack = modes.map((attack) => attackMetrics(loadout, attack, fight));
   const asked = byAttack.find(({ attackId }) => attackId === build.attackId);

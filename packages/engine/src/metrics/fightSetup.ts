@@ -65,7 +65,7 @@ export const setupOf = (
     weapon.attacks.find(({ id }) => id === attackId),
     'The metrics name one of its attacks',
   );
-  const { target, defence, stats } = enemyOf(scenario.enemy, library);
+  const { target, defence, stats } = enemyOf(scenario.enemy, library, given.collected);
   const fight = {
     target,
     defence: { ...defence, gated: false },
