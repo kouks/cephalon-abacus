@@ -1,0 +1,192 @@
+{
+  "id": "T-113",
+  "question": "Does Primary Plated Round read the base magazine or the modded one?",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Phase | White shot | Engine (modded magazine) | If it reads the base magazine\n-- | -- | -- | --\n1, no arcane | 40 | 40 | 40\n2, Plated Round, 40 rounds | 125 | 124.9 (×3.12) | 124.9\n3, with Primed Magazine Warp, 62 rounds | 146 | 145.6 (×3.64) | 124.9\n4, with Serration, 40 rounds | 191 | testing if additive or multiplicative | |"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/356, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, AI paused, an AX-52 at rank 30 (magazine 40, all Puncture), the first white body shot on a level 30 Infested Charger, which has no armor or shields, within 10 s of reloading a whole magazine. Primary Plated Round at rank 5 reads the modded magazine: +15% x sqrt(5 x 40) = +212.1%, so 40 x 3.121 = 124.85, and with Primed Magazine Warp at rank 10 (+55%, 62 rounds) +264.1%, so 145.65, where the base magazine would give 124.85 again. Pavel added a fourth phase: with Serration (+165%) beside it, 40 x (1 + 1.65 + 2.121) = 190.85, as read, so the bonus adds to Serration as its page says, where multiplying would give 330.8.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "No arcane",
+      "scenario": {
+        "build": {
+          "weaponId": "ax-52",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40
+        }
+      }
+    },
+    {
+      "name": "Plated Round, 40 rounds",
+      "scenario": {
+        "build": {
+          "weaponId": "ax-52",
+          "modules": [
+            {
+              "moduleId": "primary-plated-round",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-plated-round",
+                "trigger": "onReload",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 125
+        }
+      }
+    },
+    {
+      "name": "Plated Round and Primed Magazine Warp, 62 rounds",
+      "scenario": {
+        "build": {
+          "weaponId": "ax-52",
+          "modules": [
+            {
+              "moduleId": "primary-plated-round",
+              "rank": 5
+            },
+            {
+              "moduleId": "primed-magazine-warp",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-plated-round",
+                "trigger": "onReload",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 146
+        }
+      }
+    },
+    {
+      "name": "Plated Round and Serration, 40 rounds",
+      "scenario": {
+        "build": {
+          "weaponId": "ax-52",
+          "modules": [
+            {
+              "moduleId": "primary-plated-round",
+              "rank": 5
+            },
+            {
+              "moduleId": "serration"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-plated-round",
+                "trigger": "onReload",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 191
+        }
+      }
+    }
+  ]
+}
