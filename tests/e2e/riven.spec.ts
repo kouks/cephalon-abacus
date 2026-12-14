@@ -27,10 +27,15 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   const dialog = page.getByRole('dialog', { name: 'Add riven' });
   await pickStat(dialog, { place: 'Positive 1', name: 'Critical Chance', value: '150' });
   await pickStat(dialog, { place: 'Positive 2', name: 'Multishot', value: '150' });
-  await expect(dialog.getByText('Out of range. It rolls 96.2% to 117.6%')).toBeVisible();
+  const critChance = dialog.getByRole('textbox', { name: 'Critical Chance', exact: true });
+  await expect(critChance).toHaveAttribute('aria-invalid', 'true');
+  await expect(dialog.getByRole('meter', { name: 'Critical Chance, where it rolls' })).toHaveCount(
+    0,
+  );
+  await expect(dialog.getByRole('meter', { name: 'Multishot, where it rolls' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
-  await dialog.getByRole('textbox', { name: 'Critical Chance', exact: true }).fill('110');
-  await dialog.getByRole('textbox', { name: 'Critical Chance', exact: true }).press('Tab');
+  await critChance.fill('110');
+  await critChance.press('Tab');
   await expect(dialog.getByText('Felarx Saticron')).toBeVisible();
   await dialog.getByRole('button', { name: 'Save and equip' }).click();
   await expect(dialog).toBeHidden();
@@ -39,8 +44,9 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await page.reload();
   await expect(slot).toBeVisible();
   await page.getByRole('button', { name: 'Add riven' }).click();
-  const yours = page.getByRole('listitem', { name: 'Felarx Saticron' });
+  const yours = page.getByRole('row', { name: 'Felarx Saticron' });
   await expect(yours).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export' }).click();
   expect((await download).suggestedFilename()).toBe('abacus-items.json');
@@ -74,9 +80,8 @@ test('a screenshot of a riven fills the form, read in the browser (ABA-110)', as
   const dialog = page.getByRole('dialog', { name: 'Add riven' });
   const image = { name: 'riven.png', mimeType: 'image/png', buffer };
   await dialog.locator('input[accept^="image/"]').setInputFiles(image);
-  await expect(dialog.getByRole('status')).toContainText('Read 4 stats', { timeout: 60_000 });
   const field = (name: string) => dialog.getByRole('textbox', { name, exact: true });
-  await expect(field('Toxin')).toHaveValue('111.3%');
+  await expect(field('Toxin')).toHaveValue('111.3%', { timeout: 60_000 });
   await expect(field('Multishot')).toHaveValue('64.1%');
   await expect(field('Zoom')).toHaveValue('-45.6%');
   await expect(dialog.getByRole('button', { name: /Negative$/ })).toContainText('Zoom');

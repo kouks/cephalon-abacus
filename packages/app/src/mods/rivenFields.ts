@@ -1,7 +1,6 @@
 import { RIVEN_LABELS } from '@abacus/data/riven/rivenLines';
 import type { RivenResult } from '@abacus/data/riven/rivenOf';
 import type { StatReading } from '@abacus/data/riven/rivenReading';
-import type { RivenRange } from '@abacus/data/riven/rivenRolls';
 import type { RivenStatId } from '@abacus/data/riven/rivenStats';
 import { type Polarity, polaritySchema } from '@abacus/data/schema/module';
 
@@ -13,19 +12,18 @@ import type { SelectProps } from '@/ui/Select/Select';
 import { polarityOption } from './polarityOptions';
 import { fieldValueOf, shownOf, type StatDraft, unitOf } from './rivenDraft';
 
-const NONE: Option = { id: 'none', label: 'None' };
-
 export const POLARITY_OPTIONS: readonly Option[] = [
-  NONE,
+  { id: 'none', label: 'No polarity' },
   ...polaritySchema.options.map(polarityOption),
 ];
 
-/** The riven's polarity, as its card shows it. */
+/** The riven's polarity, as its card shows it, under the card (ABA-370). */
 export const polarityFieldOf = (
   polarity: Polarity | undefined,
   onChange: (polarity: Polarity | undefined) => void,
 ): SelectProps => ({
   label: 'Polarity',
+  isLabelHidden: true,
   options: POLARITY_OPTIONS,
   value: polarity ?? 'none',
   onChange: (id) => {
@@ -33,38 +31,54 @@ export const polarityFieldOf = (
   },
 });
 
-/** What the riven leaves out, and why it can't be saved yet, if it can't. */
-export const outcomeOf = (made: RivenResult) => {
-  const problems = made.ok ? [] : made.problems;
-  const [problem] = problems;
-  return {
-    problems,
-    leftOut: made.ok ? made.leftOut : [],
-    save: problem === undefined ? {} : { disabledReason: problem },
-  };
+/** Why the riven can't be saved yet, as its save button's reason, if it can't. */
+export const saveOf = (made: RivenResult) => {
+  const problem = made.ok ? undefined : made.problems[0];
+  return problem === undefined ? {} : { disabledReason: problem };
 };
 
 /** The game rounds what it shows: a value typed as shown is never further out than this. */
 const ROUNDING = 1e-6;
 
-/** What a stat rolls, as its card shows values: "It rolls -58.8% to -48.1%". */
-const rollsText = (stat: RivenStatId, { least, most }: RivenRange) => {
-  const [low, high] = [least, most].map((end) => formatUnit(fieldValueOf(stat, end), unitOf(stat)));
-  return `It rolls ${low ?? ''} to ${high ?? ''}`;
+/** What a stat rolls, beside its value, in its field's units (ABA-370). */
+export type StatRolls = {
+  /** "Multishot, where it rolls". */
+  readonly name: string;
+  readonly least: number;
+  readonly most: number;
+  readonly leastText: string;
+  readonly mostText: string;
+  /** "121.2% to 148.1%". */
+  readonly range: string;
+  readonly value?: number;
+  readonly valueText?: string;
+  readonly isOut: boolean;
 };
 
-/** What a stat rolls, under its field, or that its value is outside it (ABA-352). */
-const rangeNotesOf = (stat: RivenStatId, value: number | undefined, reading?: StatReading) => {
+const rollsOf = (stat: RivenStatId, value: number | undefined, reading?: StatReading) => {
   const range = reading?.range;
-  if (reading === undefined || range === undefined) return {};
-  const rolls = rollsText(stat, range);
+  if (range === undefined) return undefined;
+  const text = (at: number) => formatUnit(at, unitOf(stat));
+  const ends = [range.least, range.most].map((end) => fieldValueOf(stat, end));
+  const [least, most] = [Math.min(...ends), Math.max(...ends)];
   const shown = value === undefined ? undefined : shownOf(stat, value);
   const isOut =
     shown !== undefined && (shown < range.least - ROUNDING || shown > range.most + ROUNDING);
-  return isOut ? { errorMessage: `Out of range. ${rolls}` } : { description: rolls };
+  const rolls: StatRolls = {
+    name: `${RIVEN_LABELS[stat]}, where it rolls`,
+    ...{ least, most, leastText: text(least), mostText: text(most), isOut },
+    range: `${text(least)} to ${text(most)}`,
+  };
+  return value === undefined ? rolls : { ...rolls, value, valueText: text(value) };
 };
 
-export type StatField = { readonly select: SelectProps; readonly value: NumberFieldProps };
+export type StatField = {
+  readonly select: SelectProps;
+  /** Its value, once a stat is picked. */
+  readonly value?: NumberFieldProps;
+  /** What the stat rolls, once the riven's kind and counts say. */
+  readonly rolls?: StatRolls;
+};
 
 type Place = {
   /** Its name to screen readers: "Positive 2". The fieldset around it says the rest. */
@@ -74,39 +88,47 @@ type Place = {
   readonly reading?: StatReading | undefined;
 };
 
-/** A stat's two fields, labelled for screen readers alone: which stat, and its value. */
+/** A picked stat's value, its range as its description, and whether it is out of it. */
+const valueFieldOf = (
+  { stat, value }: StatDraft & { readonly stat: RivenStatId },
+  rolls: StatRolls | undefined,
+  onChange: (change: StatDraft) => void,
+): NumberFieldProps => ({
+  label: RIVEN_LABELS[stat],
+  isLabelHidden: true,
+  areNotesHidden: true,
+  unit: unitOf(stat),
+  ...(value === undefined ? {} : { value }),
+  ...(rolls === undefined ? {} : { description: rolls.range }),
+  ...(rolls?.isOut === true ? { errorMessage: 'Out of range' } : {}),
+  onChange: (next) => {
+    onChange({ stat, ...(Number.isNaN(next) ? {} : { value: next }) });
+  },
+});
+
+/** A stat's select, its value once picked, and what it rolls, labelled for screen readers alone. */
 export const statFieldOf = (
   { stat, value }: StatDraft,
   { label, ids, reading }: Place,
   onChange: (change: StatDraft) => void,
-): StatField => ({
-  select: {
+): StatField => {
+  const select: SelectProps = {
     label,
     isLabelHidden: true,
-    options: [NONE, ...ids.map((id) => ({ id, label: RIVEN_LABELS[id] }))],
-    value: stat ?? 'none',
+    placeholder: 'Pick a stat',
+    options: ids.map((id) => ({ id, label: RIVEN_LABELS[id] })),
+    value: stat ?? null,
     onChange: (id) => {
       const picked = ids.find((known) => known === id);
-      onChange(
-        picked === undefined ? {} : { stat: picked, ...(value === undefined ? {} : { value }) },
-      );
+      if (picked !== undefined)
+        onChange({ stat: picked, ...(value === undefined ? {} : { value }) });
     },
-  },
-  value: {
-    label: stat === undefined ? `${label} value` : RIVEN_LABELS[stat],
-    isLabelHidden: true,
-    ...(stat === undefined
-      ? { disabledReason: 'Pick a stat first' }
-      : {
-          unit: unitOf(stat),
-          ...(value === undefined ? {} : { value }),
-          ...rangeNotesOf(stat, value, reading),
-        }),
-    onChange: (next) => {
-      onChange({
-        ...(stat === undefined ? {} : { stat }),
-        ...(Number.isNaN(next) ? {} : { value: next }),
-      });
-    },
-  },
-});
+  };
+  if (stat === undefined) return { select };
+  const rolls = rollsOf(stat, value, reading);
+  return {
+    select,
+    value: valueFieldOf({ stat, ...(value === undefined ? {} : { value }) }, rolls, onChange),
+    ...(rolls === undefined ? {} : { rolls }),
+  };
+};

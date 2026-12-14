@@ -15,10 +15,20 @@ export type DialogProps = {
   readonly children: ReactNode;
   /** The buttons at its foot: the one that finishes it last. */
   readonly actions?: ReactNode;
+  /** At its foot's start, before the buttons: what went wrong, said once it has. */
+  readonly footNote?: ReactNode;
   readonly size?: 'md' | 'lg' | 'xl';
   /** Its body edge to edge, with no padding, for what draws its own: the target dialog's columns. */
   readonly isFlush?: boolean;
 };
+
+/** Its buttons, the one that finishes it last, and before them what went wrong. */
+const Foot = ({ actions, footNote }: Pick<DialogProps, 'actions' | 'footNote'>) => (
+  <footer className={styles.footer}>
+    {footNote !== undefined && <div className={styles.footNote}>{footNote}</div>}
+    {actions}
+  </footer>
+);
 
 /**
  * A task on top of the screen. Focus moves into it and stays there; Escape, the close button or a
@@ -32,6 +42,7 @@ export const Dialog = ({
   onOpenChange,
   children,
   actions,
+  footNote,
   size = 'md',
   isFlush = false,
 }: DialogProps) => (
@@ -54,7 +65,7 @@ export const Dialog = ({
               <Button icon="close" label="Close" variant="ghost" onPress={close} />
             </header>
             <div className={isFlush ? styles.flush : styles.body}>{children}</div>
-            {actions !== undefined && <footer className={styles.footer}>{actions}</footer>}
+            {actions !== undefined && <Foot actions={actions} footNote={footNote} />}
           </>
         )}
       </AriaDialog>

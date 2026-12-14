@@ -12,19 +12,19 @@ import type { Unit } from '@/format/units';
 export type StatDraft = { readonly stat?: RivenStatId; readonly value?: number };
 
 /**
- * A riven as it is typed in, at max rank: two or three positives, a spliced trait among them, and
- * a negative or none (ABA-352). Each value is as its card shows it, sign and all.
+ * A riven as typed, at max rank: two or three positives, a spliced trait among them, and a negative
+ * or none, `{}` once added with no stat yet (ABA-352, ABA-370). Values are as its card shows them.
  */
 export type RivenDraft = {
   readonly positives: readonly StatDraft[];
-  readonly negative: StatDraft;
+  readonly negative?: StatDraft | undefined;
   readonly polarity?: Polarity | undefined;
 };
 
-export const EMPTY_DRAFT: RivenDraft = { positives: [{}, {}], negative: {} };
+export const EMPTY_DRAFT: RivenDraft = { positives: [{}, {}] };
 
-/** Its stats in place order: the positives, then the negative. */
-export const statsOf = ({ positives, negative }: RivenDraft) => [...positives, negative];
+/** Its stats in place order: the positives, then the negative, where it has one. */
+export const statsOf = ({ positives, negative }: RivenDraft) => positives.concat(negative ?? []);
 
 /** A positive is any stat; a negative is never a spliced trait. */
 export const POSITIVE_IDS = Object.keys(RIVEN_STATS) as readonly RivenStatId[];

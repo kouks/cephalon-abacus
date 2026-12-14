@@ -54,28 +54,14 @@ const statIn = (line: string, next: string | undefined): Read | undefined => {
   return { stat, value: fieldValueOf(stat, shownIn(groups)) };
 };
 
-export type ReadRiven = {
-  /** Each stat read, in the card's order, signed as it shows it. */
-  readonly stats: readonly Read[];
-  /** Lines with a number that name no stat. */
-  readonly unread: readonly string[];
-};
-
-/** The stats a card's text names, and the lines it couldn't match. */
-export const rivenStatsIn = (text: string): ReadRiven => {
+/** The stats a card's text names, each once, in the card's order, signed as it shows them. */
+export const rivenStatsIn = (text: string): readonly Read[] => {
   const lines = text
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line !== '');
-  const reads = lines.map((line, at) => ({ line, read: statIn(line, lines[at + 1]) }));
-  const found = reads.flatMap(({ read }) => (read === undefined ? [] : [read]));
-  const stats = found.filter(
-    ({ stat }, at) => found.findIndex((read) => read.stat === stat) === at,
-  );
-  const unread = reads.flatMap(({ line, read }) =>
-    read === undefined && STAT.test(line) ? [line] : [],
-  );
-  return { stats, unread };
+  const found = lines.flatMap((line, at) => statIn(line, lines[at + 1]) ?? []);
+  return found.filter(({ stat }, at) => found.findIndex((read) => read.stat === stat) === at);
 };
 
 /** The stats read, as the form takes them: up to three positives, then the first negative. */
@@ -84,5 +70,6 @@ export const draftOfRead = (stats: readonly Read[], side: Side): RivenDraft => {
     NEGATIVE_IDS.includes(stat) && isNegativeOf(stat, value, side);
   const positives: StatDraft[] = stats.filter((read) => !isNegative(read)).slice(0, 3);
   while (positives.length < 2) positives.push({});
-  return { positives, negative: stats.find(isNegative) ?? {} };
+  const negative = stats.find(isNegative);
+  return negative === undefined ? { positives } : { positives, negative };
 };

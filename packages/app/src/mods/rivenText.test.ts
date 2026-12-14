@@ -17,19 +17,16 @@ MR 12 · Rerolls 3`;
 
 describe('rivenStatsIn (ABA-110)', () => {
   it('reads each stat line to its stat and value, a letter misread or not, in the card’s order', () => {
-    expect(rivenStatsIn(FELARX)).toEqual({
-      stats: [
-        { stat: 'multishot', value: 1.367 },
-        { stat: 'weakPointDamage', value: 2.76 },
-        { stat: 'toxin', value: 1.101 },
-        { stat: 'critChance', value: -0.887 },
-      ],
-      unread: [],
-    });
+    expect(rivenStatsIn(FELARX)).toEqual([
+      { stat: 'multishot', value: 1.367 },
+      { stat: 'weakPointDamage', value: 2.76 },
+      { stat: 'toxin', value: 1.101 },
+      { stat: 'critChance', value: -0.887 },
+    ]);
   });
 
   it('reads a faction multiplier, an amount and a label that wraps', () => {
-    const { stats } = rivenStatsIn(
+    const stats = rivenStatsIn(
       'x1.46 Damage to Grineer\n+60.4% Viral\n−2.7m Range\n+90% Critical Chance (x2 for\nHeavy Attacks)',
     );
     expect(stats).toEqual([
@@ -41,17 +38,16 @@ describe('rivenStatsIn (ABA-110)', () => {
   });
 
   it('drops what OCR found either side of a stat: the card’s art, the rest of the screen', () => {
-    expect(rivenStatsIn('=| +111.3% Toxin eo\nEquip +87.2% Critical Chance').stats).toEqual([
+    expect(rivenStatsIn('=| +111.3% Toxin eo\nEquip +87.2% Critical Chance')).toEqual([
       { stat: 'toxin', value: 1.113 },
       { stat: 'critChance', value: 0.872 },
     ]);
   });
 
-  it('says which lines with a number name no stat', () => {
-    expect(rivenStatsIn('+50% Banana Peel\n+12,5% Status Chance')).toEqual({
-      stats: [{ stat: 'statusChance', value: 0.125 }],
-      unread: ['+50% Banana Peel'],
-    });
+  it('passes over lines with a number that name no stat', () => {
+    expect(rivenStatsIn('+50% Banana Peel\n+12,5% Status Chance')).toEqual([
+      { stat: 'statusChance', value: 0.125 },
+    ]);
   });
 });
 
@@ -59,7 +55,7 @@ describe('draftOfRead', () => {
   const felarx = { kind: rivenKindOf(weaponOf('felarx')), traits: library.rivens };
 
   it('puts the stats a riven rolls as bonuses in the positives, and the first other the negative', () => {
-    expect(draftOfRead(rivenStatsIn(FELARX).stats, felarx)).toEqual({
+    expect(draftOfRead(rivenStatsIn(FELARX), felarx)).toEqual({
       positives: [
         { stat: 'multishot', value: 1.367 },
         { stat: 'weakPointDamage', value: 2.76 },
@@ -69,11 +65,9 @@ describe('draftOfRead', () => {
     });
   });
 
-  it('takes less recoil as a positive, and leaves two places for positives read or not', () => {
-    const { stats } = rivenStatsIn('-50% Weapon Recoil');
-    expect(draftOfRead(stats, felarx)).toEqual({
+  it('takes less recoil as a positive, leaves two places for positives, and adds no negative', () => {
+    expect(draftOfRead(rivenStatsIn('-50% Weapon Recoil'), felarx)).toEqual({
       positives: [{ stat: 'recoil', value: -0.5 }, {}],
-      negative: {},
     });
   });
 });

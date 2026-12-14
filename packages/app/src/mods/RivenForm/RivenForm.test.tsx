@@ -30,33 +30,69 @@ const pickStat = async (place: string, name: string, value: string) => {
 it('shows its card from the start, and names it by its rolls as they are typed', async () => {
   render(<Form />);
   expect(screen.getByText('Soma Riven')).toBeTruthy();
-  expect(screen.getByText('Give it two positives')).toBeTruthy();
   await pickStat('Positive 1', 'Critical Chance', '180');
   await pickStat('Positive 2', 'Multishot', '110');
   expect(screen.getAllByText('+180% Critical Chance')).toHaveLength(1);
   expect(screen.getByText('Soma Saticron')).toBeTruthy();
-  expect(screen.queryByText("Can't make it yet")).toBeNull();
 });
 
-it('says what each stat rolls for the weapon, and when a value is out of it', async () => {
+it('asks to pick a stat, offers no None, and shows a value field only once one is picked', async () => {
+  render(<Form />);
+  expect(screen.getAllByText('Pick a stat')).toHaveLength(2);
+  expect(screen.queryAllByRole('textbox')).toHaveLength(0);
+  await userEvent.click(screen.getByRole('button', { name: /Positive 1/ }));
+  expect(screen.queryByRole('option', { name: 'None' })).toBeNull();
+  await userEvent.click(screen.getByRole('option', { name: 'Critical Chance' }));
+  expect(screen.getByRole('textbox', { name: 'Critical Chance' })).toBeTruthy();
+});
+
+it('shows what a stat rolls before its value is typed, with no mark till it is', async () => {
+  render(<Form />);
+  for (const [place, name] of [
+    ['Positive 1', 'Critical Chance'],
+    ['Positive 2', 'Multishot'],
+  ] as const) {
+    await userEvent.click(screen.getByRole('button', { name: new RegExp(place) }));
+    await userEvent.click(screen.getByRole('option', { name }));
+  }
+  expect(screen.getAllByText('160.4%')).toHaveLength(1);
+  expect(screen.getAllByText('117.6%')).toHaveLength(1);
+  expect(screen.queryByRole('meter')).toBeNull();
+});
+
+it('says where each value sits in what it rolls, and when it is out of it', async () => {
   render(<Form />);
   await pickStat('Positive 1', 'Critical Chance', '150');
   await pickStat('Positive 2', 'Multishot', '110');
   const critChance = screen.getByRole('textbox', { name: 'Critical Chance' });
   expect(critChance.getAttribute('aria-invalid')).toBe('true');
-  expect(screen.getByText('Out of range. It rolls 160.4% to 196%')).toBeTruthy();
-  expect(screen.getByText('It rolls 96.2% to 117.6%')).toBeTruthy();
+  expect(screen.getAllByText('Out of range')).toHaveLength(2);
+  const meter = screen.getByRole('meter', { name: 'Multishot, where it rolls' });
+  expect(meter.getAttribute('aria-valuetext')).toBe('110%');
+  expect(screen.getByText('96.2% to 117.6%')).toBeTruthy();
   const multishot = screen.getByRole('textbox', { name: 'Multishot' });
   await userEvent.clear(multishot);
   await userEvent.type(multishot, '120');
   await userEvent.tab();
-  expect(screen.getByText('Out of range. It rolls 96.2% to 117.6%')).toBeTruthy();
+  expect(screen.queryByRole('meter')).toBeNull();
+  expect(multishot.getAttribute('aria-invalid')).toBe('true');
+});
+
+it('adds a negative under the positives, and takes it away again', async () => {
+  render(<Form />);
+  expect(screen.queryByRole('group', { name: 'Negative' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Add a negative' }));
+  expect(screen.getByRole('group', { name: 'Negative' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Remove the negative' }));
+  expect(screen.queryByRole('group', { name: 'Negative' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Add a negative' })).toBeTruthy();
 });
 
 it('takes a negative as its card shows it, whichever sign it is typed with', async () => {
   render(<Form />);
   await pickStat('Positive 1', 'Critical Chance', '180');
   await pickStat('Positive 2', 'Multishot', '110');
+  await userEvent.click(screen.getByRole('button', { name: 'Add a negative' }));
   await pickStat('Negative', 'Toxin', '50');
   expect(screen.getByRole('textbox', { name: 'Toxin' })).toHaveProperty('value', '-50%');
   expect(screen.getByText((_, line) => line?.textContent === '-50% Toxin')).toBeTruthy();
@@ -71,14 +107,13 @@ it('adds a third positive, and takes it away again', async () => {
   expect(screen.queryByRole('button', { name: /Positive 3/ })).toBeNull();
 });
 
-it('says what a riven leaves out', () => {
+it('gives a stat the engine leaves out no line', () => {
   const start = {
     positives: [
       { stat: 'damage', value: 1 },
       { stat: 'recoil', value: -0.5 },
     ],
-    negative: {},
   } as const;
   render(<Form start={start} />);
-  expect(screen.getAllByText('Weapon Recoil: the engine leaves out recoil')).toHaveLength(1);
+  expect(screen.queryByText(/leaves out/)).toBeNull();
 });
