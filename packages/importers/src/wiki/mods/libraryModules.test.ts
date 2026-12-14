@@ -8,7 +8,7 @@ import type { LuaTable } from '../lua';
 import { slugOf, tablesIn } from '../read';
 
 import { importArcanes, importMods, modOverridesFileSchema } from './importMods';
-import type { ModuleSources } from './moduleFiles';
+import type { ModuleFile, ModuleSources } from './moduleFiles';
 import { judged, moduleFiles } from './moduleFiles';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
@@ -48,7 +48,9 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
     (id, module) => {
       const found = imported.modules.find((each) => each.id === id);
       const notes = imported.notes.filter((note) => note.weapon === module['name']);
-      expect(found, JSON.stringify(notes)).toEqual(module);
+      // Each at the version it was checked against: Update 45's came in early (ABA-411).
+      const atOwn = found && { ...found, gameVersion: module['gameVersion'] };
+      expect(atOwn, JSON.stringify(notes)).toEqual(module);
     },
   );
 
@@ -73,6 +75,16 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
   });
 });
 
+/** Each module at the version the library checked it against: Update 45's came in early (ABA-411). */
+const atOwnVersions = (written: ModuleFile, kept: ModuleFile): ModuleFile => {
+  const own = new Map(kept.items.map(({ id, gameVersion }) => [id, gameVersion]));
+  const items = written.items.map((item) => ({
+    ...item,
+    gameVersion: own.get(item.id) ?? item.gameVersion,
+  }));
+  return { ...written, items };
+};
+
 describe('the library’s mod and arcane files (ABA-161)', () => {
   const sets = JSON.parse(read('packages/data/library/sets/sets.json')) as {
     items: { id: string }[];
@@ -95,7 +107,8 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
 
   it.each(['mods', 'arcanes'] as const)('writes %s as the library has them', (folder) => {
     for (const [file, content] of Object.entries(moduleFiles(folder, sources))) {
-      expect(content).toEqual(JSON.parse(read(`packages/data/library/${folder}/${file}.json`)));
+      const kept = JSON.parse(read(`packages/data/library/${folder}/${file}.json`)) as ModuleFile;
+      expect(atOwnVersions(content, kept)).toEqual(kept);
     }
   });
 

@@ -38,7 +38,8 @@ type Shape = readonly [RegExp, (n: number, words: readonly string[]) => Bare | u
 const SHAPES: readonly Shape[] = [
   [new RegExp(`^${NUMBER}% (.+)$`), (n, [name = '']) => bare(PERCENT_STATS[name], n / 100)],
   [
-    new RegExp(`^Squad receives ${NUMBER}% (.+)$`),
+    // Update 45's auras write it with a capital: "Squad Receives +12% Status Chance".
+    new RegExp(`^Squad [Rr]eceives ${NUMBER}% (.+)$`),
     (n, [name = '']) => bare(SQUAD_STATS[name] ?? PERCENT_STATS[name], n / 100),
   ],
   [

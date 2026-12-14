@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "caustic-ruinate",
+      "name": "Caustic Ruinate",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
+      "source": "https://wiki.warframe.com/w/Caustic_Ruinate",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Corrosive", "+40% Critical Damage"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        { "bucket": "damage.element.corrosive", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
       "id": "charged-shell",
       "name": "Charged Shell",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponElectricityDamageMod",

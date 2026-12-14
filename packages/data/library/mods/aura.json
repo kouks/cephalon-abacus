@@ -65,6 +65,33 @@
       ]
     },
     {
+      "id": "elemental-focus",
+      "name": "Elemental Focus",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod",
+      "source": "https://wiki.warframe.com/w/Elemental_Focus",
+      "gameVersion": "45.0.3",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad Receives +12% Status Chance"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.12 }]
+    },
+    {
       "id": "empowered-blades",
       "name": "Empowered Blades",
       "uniqueName": "/Lotus/Upgrades/Mods/Aura/FairyQuest/FairyQuestShieldsToCritAuraMod",

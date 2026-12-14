@@ -111,6 +111,34 @@
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
     {
+      "id": "caustic-fortuity",
+      "name": "Caustic Fortuity",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+      "source": "https://wiki.warframe.com/w/Caustic_Fortuity",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Corrosive", "+40% Critical Chance"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "effects": [
+        { "bucket": "damage.element.corrosive", "op": "STACKING_MULTIPLY", "value": 0.6 },
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
       "id": "concussion-rounds",
       "name": "Concussion Rounds",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod",
@@ -597,7 +625,7 @@
       "name": "Flawed Gunslinger",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponFireRateModBeginner",
       "source": "https://wiki.warframe.com/w/Gunslinger",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
       "rarity": "uncommon",
@@ -615,6 +643,7 @@
           "crossbow"
         ]
       },
+      "exclusiveGroup": "gunslinger",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.3 }]
     },
     {
@@ -648,7 +677,7 @@
       "name": "Flawed Hornet Strike",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponDamageAmountModBeginner",
       "source": "https://wiki.warframe.com/w/Hornet_Strike",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "kind": "mod",
       "rank": { "max": 3, "perRank": "linear" },
       "rarity": "uncommon",
@@ -666,6 +695,7 @@
           "crossbow"
         ]
       },
+      "exclusiveGroup": "hornet-strike",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.4 }]
     },
     {
@@ -1097,7 +1127,7 @@
       "name": "Gunslinger",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireRateMod",
       "source": "https://wiki.warframe.com/w/Gunslinger",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "kind": "mod",
       "rank": { "max": 5, "perRank": "linear" },
       "rarity": "uncommon",
@@ -1115,6 +1145,7 @@
           "crossbow"
         ]
       },
+      "exclusiveGroup": "gunslinger",
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.72 }]
     },
     {
@@ -1176,7 +1207,7 @@
       "name": "Hornet Strike",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
       "source": "https://wiki.warframe.com/w/Hornet_Strike",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "kind": "mod",
       "rank": { "max": 10, "perRank": "linear" },
       "rarity": "uncommon",
@@ -1194,6 +1225,7 @@
           "crossbow"
         ]
       },
+      "exclusiveGroup": "hornet-strike",
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.2 }]
     },
     {
@@ -1288,6 +1320,64 @@
       "effects": [
         { "bucket": "damage.element.electricity", "op": "STACKING_MULTIPLY", "value": 0.6 },
         { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "kinbound-gunslinger",
+      "name": "Kinbound Gunslinger",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
+      "source": "https://wiki.warframe.com/w/Kinbound_Gunslinger",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "umbra",
+      "description": ["+132% Fire Rate", "x1.33 Damage to Sentients"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "gunslinger",
+      "effects": [
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 1.32 },
+        { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }
+      ]
+    },
+    {
+      "id": "kinbound-hornet-strike",
+      "name": "Kinbound Hornet Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
+      "source": "https://wiki.warframe.com/w/Kinbound_Hornet_Strike",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "umbra",
+      "description": ["+220% Damage", "x1.33 Damage to Sentients"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow"
+        ]
+      },
+      "exclusiveGroup": "hornet-strike",
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.2 },
+        { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }
       ]
     },
     {
