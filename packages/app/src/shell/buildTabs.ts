@@ -8,9 +8,15 @@ export const COMPARE = 'compare';
 export const letterOf = (index: number) =>
   index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
 
+const namesOf = ({ name, label }: BuildTab) =>
+  [name, label].filter((part) => part !== undefined && part !== '');
+
 /** What its tab says: "A · Felarx", or "A · Felarx · Viral crit" once labelled. */
-export const tabLabel = ({ name, label }: BuildTab, index: number) =>
-  [letterOf(index), name, label].filter((part) => part !== undefined && part !== '').join(' · ');
+export const tabLabel = (tab: BuildTab, index: number) =>
+  [letterOf(index), ...namesOf(tab)].join(' · ');
+
+/** The page's title on the build screen: "Felarx · Viral crit – Cephalon Abacus" (ABA-397). */
+export const pageTitleOf = (tab: BuildTab) => `${namesOf(tab).join(' · ')} – Cephalon Abacus`;
 
 /** A build tab's actions: remove only where another build would be left. */
 export const actionItems = (count: number) => [

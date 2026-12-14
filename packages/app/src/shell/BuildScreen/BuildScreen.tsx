@@ -11,6 +11,7 @@ import { Toasts } from '@/ui/Toasts/Toasts';
 import { Assumptions } from '@/results/Assumptions/Assumptions';
 
 import { Analysis } from '../Analysis/Analysis';
+import { pageTitleOf } from '../buildTabs';
 import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
@@ -98,6 +99,8 @@ export const BuildScreen = (props: BuildScreenProps) => {
   const { library, notices } = screen;
   return (
     <div className={styles.screen}>
+      {/* React puts it in the head, before index.html's, and takes it out as the screen goes. */}
+      <title>{pageTitleOf(screen.shown)}</title>
       <TopBar gameVersion={screen.gameVersion} onShare={screen.handleShare}>
         <BuildTabs {...screen.tabs} />
       </TopBar>

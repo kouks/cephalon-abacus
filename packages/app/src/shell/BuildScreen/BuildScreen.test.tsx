@@ -154,12 +154,14 @@ it('waits for Run in Monte Carlo once a fight is in, its results out of date til
 it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
   const { sent } = renderScreen();
   await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
+  expect(document.title).toBe('Felarx – Cephalon Abacus');
   await userEvent.click(screen.getByRole('button', { name: 'Build' }));
   await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
   await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
   expect(screen.getByRole('button', { name: 'B · Braton' }).getAttribute('aria-current')).toBe(
     'page',
   );
+  expect(document.title).toBe('Braton – Cephalon Abacus');
   expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
   expect(sent('evaluate').at(-1)?.mode).toBe('expected');
   await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
