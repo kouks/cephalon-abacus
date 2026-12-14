@@ -55,6 +55,8 @@ const SENTENCES: Sentences = {
   otherClassStance: (w, n) =>
     `${n(w.stanceId)} is a stance for ${n(w.stanceClass)}, not this weapon.`,
   noStanceCombo: (w, n) => `${n(w.stanceId)} has no ${w.combo} combo.`,
+  comboNeedsNormalAttack: (w, n) =>
+    `${n(w.stanceId)}'s combo swings with the normal attack, so ${n(w.attackId)} swings alone.`,
   untimedCombo: (w, n) => `No one has timed ${n(w.stanceId)}'s ${w.combo} combo, so it has no DPS.`,
   approximateComboTime: (w, n) =>
     `${n(w.stanceId)}'s ${w.combo} combo hasn't been timed in the game; its swings take a typical swing's time.`,

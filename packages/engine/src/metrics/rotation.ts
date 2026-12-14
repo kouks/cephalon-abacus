@@ -10,7 +10,7 @@ import { steadyCounts } from './rotationCount';
 import type { RotationStep, Setting } from './rotationSwings';
 import { pointsOf, stepOf, swingPoints, swingsOf } from './rotationSwings';
 import type { TimedCombo } from './comboOf';
-import { timedCombo } from './comboOf';
+import { swungOf, timedCombo } from './comboOf';
 
 export type { RotationStep } from './rotationSwings';
 
@@ -99,7 +99,7 @@ export const rotationOf = (
       ? undefined
       : steadyOf(heavyAt, {
           ...{ loadout, combo, fight, swing, heavy },
-          stance: timedCombo(stance, loadout),
+          stance: timedCombo(swungOf(stance, { weapon, attackId }).swung, loadout),
         });
   return rotation === undefined
     ? { warnings: [{ code: 'noRotation', attackId }] }

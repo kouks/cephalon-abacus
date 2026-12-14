@@ -6,6 +6,7 @@ import type { Effect, Expr, Op, SpawnInstance, Variable } from '@abacus/data/sch
 import type { ProcHooks } from '@/hooks/procHooks';
 
 import type { EnemyLeftOut, LeftOut } from './leftOut';
+import type { StanceWarning } from './stanceWarning';
 
 /** Where an effect comes from: a module, or the weapon itself. */
 export type Source = { readonly id: string; readonly name: string };
@@ -79,15 +80,11 @@ export type Warning =
   | { readonly code: 'unknownAttack'; readonly attackId: string }
   /** A rotation asked of a firing mode that can't swing into a heavy attack (BIBLE §12). */
   | { readonly code: 'noRotation'; readonly attackId: string }
-  | { readonly code: 'unknownStance'; readonly stanceId: string }
   /** A zoom level the weapon doesn't have: the hits are as from the hip (ABA-55). */
   | { readonly code: 'unknownZoom'; readonly zoom: number }
   /** A hook the weapon or a module names that the registry lacks (BIBLE §14). */
   | { readonly code: 'unknownHook'; readonly hookId: string }
-  | { readonly code: 'otherClassStance'; readonly stanceId: string; readonly stanceClass: string }
-  | { readonly code: 'noStanceCombo'; readonly stanceId: string; readonly combo: string }
-  | { readonly code: 'untimedCombo'; readonly stanceId: string; readonly combo: string }
-  | { readonly code: 'approximateComboTime'; readonly stanceId: string; readonly combo: string }
+  | StanceWarning
   | { readonly code: 'unknownPart'; readonly part: string }
   | { readonly code: 'unknownStatus'; readonly status: string }
   /** DoT stacks the scenario put on the enemy of a status whose stacks tick on their own: no pulse. */

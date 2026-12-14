@@ -129,3 +129,51 @@ describe('a melee rotation with a stance (BIBLE §12)', () => {
     expect([afterHeavy(true), afterHeavy(false)]).toEqual([3, 2]);
   });
 });
+
+describe('a stance in its slot, its combo only with the normal attack (BIBLE §12, ABA-374)', () => {
+  const run = (setup: Parameters<typeof measureBuild>[0]) => ({
+    measured: measureBuild(setup),
+    fought: simulateBuild(setup),
+  });
+  const both = (build: object) => run(setupOf({ build, duration: 6 }));
+  /** With no stance at all. */
+  const bare = (build: object) => run({ ...setupOf({ duration: 6 }), build });
+
+  it('with no combo swings the firing mode, as with no stance, in evaluate and in a fight', () => {
+    const named = both({ stance: { id: 'test-stance' } });
+    const none = bare({});
+    expect(named.measured.stance).toBeUndefined();
+    expect(named.measured.perShot).toBe(none.measured.perShot);
+    expect(named.measured.burstDps).toBe(none.measured.burstDps);
+    expect(named.fought.direct).toBe(none.fought.direct);
+    expect(named.fought.trace.map(stanceOf)).toEqual(none.fought.trace.map(stanceOf));
+    expect(named.measured.warnings).toEqual(none.measured.warnings);
+  });
+
+  it('with no combo and a heavy rule swings the plain rotation', () => {
+    const named = both({ stance: { id: 'test-stance' }, heavyAt: 2 });
+    const none = bare({ heavyAt: 2 });
+    expect(named.measured.rotation).toEqual(none.measured.rotation);
+    expect(named.fought.direct).toBe(none.fought.direct);
+  });
+
+  it('with a combo and the heavy attack swings the heavy attack alone, and warns', () => {
+    const asked = both({ attackId: 'heavy' });
+    const heavy = bare({ attackId: 'heavy' });
+    expect(asked.measured.stance).toBeUndefined();
+    expect(asked.measured.perShot).toBe(heavy.measured.perShot);
+    expect(asked.fought.direct).toBe(heavy.fought.direct);
+    expect(asked.fought.trace.map(stanceOf)).toEqual(heavy.fought.trace.map(stanceOf));
+    expect(asked.measured.warnings).toContainEqual({
+      code: 'comboNeedsNormalAttack',
+      stanceId: 'test-stance',
+      attackId: 'heavy',
+    });
+  });
+
+  it('with a combo and the normal attack swings the combo, and says nothing of it', () => {
+    const { measured } = both({ attackId: 'normal' });
+    expect(measured.stance?.combo).toBe('neutral');
+    expect(measured.warnings.map(({ code }) => code)).not.toContain('comboNeedsNormalAttack');
+  });
+});

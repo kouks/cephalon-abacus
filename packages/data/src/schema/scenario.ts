@@ -65,10 +65,12 @@ const buildSchema = object({
    */
   heavyAt: positiveInt.exactOptional(),
   /**
-   * A stance's combo (BIBLE §12): each of its hits is the firing mode's attack at the hit's
-   * multipliers, and the headline is the combo's. Absent: the firing mode alone.
+   * A stance in its slot, and the combo of it the build swings (BIBLE §12): with the normal attack,
+   * each of the combo's hits is that attack at the hit's multipliers, and the headline is the
+   * combo's. With no combo, or another attack, the firing mode swings alone, as with no stance; a
+   * combo with another attack warns (ABA-374). Absent: no stance, the firing mode alone.
    */
-  stance: object({ id: itemIdSchema, combo: comboInputSchema }).exactOptional(),
+  stance: object({ id: itemIdSchema, combo: comboInputSchema.exactOptional() }).exactOptional(),
   /**
    * Aiming down sights, which alone switches `whileAiming` on (BIBLE §13): `true` at the weapon's
    * default zoom level, or a zoom level by its magnification (6 for 6x). A scoped weapon's level

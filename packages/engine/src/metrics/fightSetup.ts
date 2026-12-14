@@ -17,7 +17,7 @@ import { armedAtStacks, armedOf } from './arming';
 import { enemyOf } from './enemyOf';
 import { incarnonSetupOf, outOfForm } from './incarnonSetup';
 import { enemyCaps, startingOf } from './enemyStatuses';
-import { timedCombo } from './comboOf';
+import { swungOf, timedCombo } from './comboOf';
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
 const windowOf = ({ gated }: Defence) =>
@@ -65,7 +65,8 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
 /** What the firing mode fires: its attack, and a melee weapon's rotation or stance combo. */
 const armingOf = (build: Scenario['build'], loadout: Loadout, base: Arming): Arming => {
   const { heavyAt } = build;
-  const stance = timedCombo(build.stance, loadout);
+  const { swung } = swungOf(build.stance, { ...loadout, attackId: base.attack.id });
+  const stance = timedCombo(swung, loadout);
   return {
     ...base,
     ...(heavyAt === undefined ? {} : { heavyAt }),
