@@ -35,6 +35,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileEnergyAt90: 'while your energy is 90% or more',
   whileBuffingAllies: 'while buffing allies',
   whileInvisible: 'while invisible',
+  whileThroughShields: 'through shields',
   whileAiming: 'while aiming',
   incarnonFormActive: 'in Incarnon form',
 };
@@ -45,6 +46,7 @@ const STACK_NOUNS: Partial<Readonly<Record<Named, string>>> = {
   whileBuffingAllies: 'buffs on allies',
   onWeaponSwap: 'combo multipliers spent',
   onCompanionHit: 'companion hits',
+  whileThroughShields: 'shields',
 };
 
 /** "casts" for a trigger whose stacks are casts; none where they are only stacks. */
@@ -74,6 +76,7 @@ const NEVER_MET: ReadonlySet<Trigger> = new Set([
   'whileEnergyAt90',
   'whileBuffingAllies',
   'whileInvisible',
+  'whileThroughShields',
 ]);
 
 export const isNeverMet = (trigger: Trigger) => NEVER_MET.has(trigger);

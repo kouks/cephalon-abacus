@@ -27,6 +27,11 @@ describe('givesOf', () => {
     expect(givesOf(moduleOf('arcane-avenger'), 2)).toBe('+45% crit chance');
   });
 
+  it("names an element added to the weapon, and Electric Shield's a shield", () => {
+    expect(givesOf(moduleOf('electric-shield'), 1)).toBe('+50% Electricity a shield');
+    expect(givesOf(moduleOf('electric-shield-crit'), 1)).toBe('2x crit damage');
+  });
+
   it('says an extra hit by its type', () => {
     expect(givesOf(moduleOf('toxic-lash'), 1)).toBe('+30% as Toxin');
     expect(givesOf(moduleOf('resupply'), 2)).toBe('+50% as an element');

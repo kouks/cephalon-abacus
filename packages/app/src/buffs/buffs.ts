@@ -58,10 +58,15 @@ export const ELEMENT_OPTIONS = CHOSEN_ELEMENTS.map((id) => ({ id, label: typeNam
 export const choosesElement = (module: Module) =>
   (module.spawns ?? []).some(({ damageType }) => damageType === 'chosen');
 
-/** "crit chance", "damage taken", or "Cold taken" for what one type of damage does to the enemy. */
+/**
+ * "crit chance", "damage taken", "Cold taken" for what one type of damage does to the enemy, or
+ * "Electricity" for an element added to the weapon.
+ */
 export const wordFor = (bucket: string) => {
   const type = /^enemy\.damageByType\.(.+)$/.exec(bucket)?.[1];
   if (type !== undefined) return `${typeName(type)} taken`;
+  const element = /^damage\.element\.(.+)$/.exec(bucket)?.[1];
+  if (element !== undefined) return typeName(element);
   return WORDS.find(([start]) => bucket.startsWith(start))?.[1];
 };
 
@@ -73,7 +78,10 @@ export const amountOf = ({ op, bucket }: Effect, value: number) => {
 };
 
 /** What a stack is, where an effect counts them: Vicious Bond's is a companion's hit. */
-const STACK_WORDS: Partial<Readonly<Record<Trigger, string>>> = { onCompanionHit: 'a hit' };
+const STACK_WORDS: Partial<Readonly<Record<Trigger, string>>> = {
+  onCompanionHit: 'a hit',
+  whileThroughShields: 'a shield',
+};
 
 const perStack = ({ value, condition }: Effect) => {
   if (typeof value === 'number' || !value.times.includes('stack')) return '';
