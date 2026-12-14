@@ -1,0 +1,384 @@
+{
+  "id": "T-100",
+  "question": "A Lex build with Arcane Precision, its aimed crit mods and Sonar",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Lex Prime\nLex Incarnon Evos: II Hoplite Virtue (+20 base), IV: Critical Parallel (+19% base cc, +0.4x base cd)\n\nBanshee Prime:\n115% strength from an archon shard.\n\nPhase | White | Yellow | Orange | Icons showing\n-- | -- | -- | -- | --\n1 hip | none  | 3375  | 6081   |  none\n2 hip, Precision | none  | 6540   | 11782   |  precision +300%\n3 aimed, Precision, Hydraulic | none   | 6540   | 11782   |  precision +300%, hydraulic +135%, orange crits come more often.\n4 aimed, + Sharpened | none   | 8776  |16453   |  precision +300%, hydraulic +135%, sharpened 75%\n5 hip, Precision, Sonar spot | |  37604  |  67744 |   precision +300%, shooting sonar spot.\n\nNote that sonar spots can overlap and multiply with each other. I saw 216225 yellow with precision which is the 37k hit * 5.75 ish."
+    },
+    {
+      "on": "2026-12-14",
+      "words": "Yes, 8876, typo."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/270, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, AI paused, Steel Path off, a rank 30 Lex Prime with the Incarnon evolutions Hoplite Virtue (+20 base damage) and Critical Parallel (+19% base critical chance, +0.4x base critical multiplier), and Hornet Strike, Barrel Diffusion, Primed Pistol Gambit, Primed Target Cracker, Hydraulic Crosshairs, Sharpened Bullets and Lethal Torrent at max rank, on Banshee Prime with Arcane Precision at rank 5 and 115% ability strength from an Archon Shard, at the body of a level 200 Infested Runner about 10 m away. Its critical chance is 44% x 2.87 = 126.3%, so no white, and its multiplier 2.4 x 2.1 = 5.04. Arcane Precision's +300% adds to Hornet Strike: 3,375.43 x 6.2 / 3.2 = 6,539.89, where multiplying would give x4. Hydraulic Crosshairs raises only the critical chance, to 185.7%, so oranges came more often and the numbers stayed. Sharpened Bullets' +75% adds to Primed Target Cracker, a multiplier of 2.4 x 2.85 = 6.84. Phase 4's yellow was read as 8,776, a typo for 8,876 (the second report): the engine gives 8,875.56, and the same phase's orange, 16,453, is 16,452.997. Sonar's spot is x5 x 1.15 = x5.75: 37,604.35 and 67,744.48. Pavel also saw 216,225 yellow where two spots overlapped, 37,604.35 x 5.75 = 216,225.0, so overlapping spots multiply; the library has one spot, so no case has two.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, from the hip, nothing on",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "hydraulic-crosshairs"
+            },
+            {
+              "moduleId": "sharpened-bullets"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            },
+            {
+              "moduleId": "arcane-precision"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3375,
+          "orange": 6081
+        }
+      }
+    },
+    {
+      "name": "Phase 2, from the hip, after a headshot: Arcane Precision",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "hydraulic-crosshairs"
+            },
+            {
+              "moduleId": "sharpened-bullets"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            },
+            {
+              "moduleId": "arcane-precision"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-precision",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 6540,
+          "orange": 11782
+        }
+      }
+    },
+    {
+      "name": "Phase 3, aimed after an aimed head hit: Precision and Hydraulic Crosshairs",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "hydraulic-crosshairs"
+            },
+            {
+              "moduleId": "sharpened-bullets"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            },
+            {
+              "moduleId": "arcane-precision"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-precision",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              },
+              {
+                "sourceId": "hydraulic-crosshairs",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 6540,
+          "orange": 11782
+        }
+      }
+    },
+    {
+      "name": "Phase 4, aimed after a kill too: Sharpened Bullets",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "hydraulic-crosshairs"
+            },
+            {
+              "moduleId": "sharpened-bullets"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            },
+            {
+              "moduleId": "arcane-precision"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-precision",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              },
+              {
+                "sourceId": "hydraulic-crosshairs",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              },
+              {
+                "sourceId": "sharpened-bullets",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 8876,
+          "orange": 16453
+        }
+      }
+    },
+    {
+      "name": "Phase 5, from the hip, after a headshot, on a Sonar spot",
+      "scenario": {
+        "build": {
+          "weaponId": "lex-prime",
+          "evolutions": ["lex-hoplite-virtue", "lex-critical-parallel"],
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "hydraulic-crosshairs"
+            },
+            {
+              "moduleId": "sharpened-bullets"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            },
+            {
+              "moduleId": "arcane-precision"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "arcane-precision",
+                "trigger": "onWeakPointHit",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [
+            {
+              "moduleId": "sonar"
+            }
+          ]
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 37604,
+          "orange": 67744
+        }
+      }
+    }
+  ]
+}
