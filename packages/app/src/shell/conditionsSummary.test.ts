@@ -75,6 +75,13 @@ describe('conditionalsSummaryOf', () => {
     );
   });
 
+  it('names the casts where any are set (ABA-341)', () => {
+    const both = scenarioOf({}, { killRate: 1.5, castRate: 0.2 });
+    expect(conditionalsSummaryOf({ switches: [] }, both)).toBe(
+      'None in the build · 1.5 kills/s · 0.2 casts/s',
+    );
+  });
+
   it('says the weapon reloads while holstered, where that is on', () => {
     const holster = { name: 'Felarx', trigger: 'use holster to reload' };
     const on = { switches: [], holster: { ...holster, stacks: 1 } };

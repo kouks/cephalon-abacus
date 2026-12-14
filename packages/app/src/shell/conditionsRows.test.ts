@@ -48,13 +48,13 @@ describe('conditionalsRowsOf', () => {
     expect(rows.find(({ name }) => name === 'Primary Overcharge')?.state).toBe('Off');
   });
 
-  it('adds reloading by holstering and the kills elsewhere', () => {
+  it('adds reloading by holstering, the kills elsewhere and the casts', () => {
     const holster = { name: 'Felarx', trigger: 'use holster to reload', stacks: 1 };
-    expect(
-      conditionalsRowsOf({ switches: [], holster }, scenarioOf({}, { killRate: 0.5 })),
-    ).toEqual([
+    const rates = scenarioOf({}, { killRate: 0.5, castRate: 0.2 });
+    expect(conditionalsRowsOf({ switches: [], holster }, rates)).toEqual([
       { name: 'Felarx', detail: 'use holster to reload', state: 'On' },
       { name: 'Kills elsewhere', state: '0.5 /s' },
+      { name: 'Casts', state: '0.2 /s' },
     ]);
   });
 });

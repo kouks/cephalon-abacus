@@ -20,6 +20,8 @@ export type ConditionalListProps = {
   readonly onChange: (conditionals: Conditionals) => void;
   /** Kills elsewhere, which earn on-kill stacks in a fight (`killRateOf`). Absent: none earn any. */
   readonly killRate?: NumberFieldProps;
+  /** Ability casts, which earn on-cast stacks in a fight (`castRateOf`). Absent: none earn any. */
+  readonly castRate?: NumberFieldProps;
   /** A note for each module that counts a status on the target, which is set there (`statusNotesOf`). */
   readonly statusNotes?: readonly { readonly key: string; readonly text: string }[];
   /** Opens the target, where its statuses are set. */
@@ -51,7 +53,7 @@ const All = ({ allOn, allOff }: Pick<List, 'allOn' | 'allOff'>) => (
 
 /**
  * A build's conditionals and the stacks each starts with, reloading by holstering, then the kills
- * elsewhere that earn on-kill stacks again in the fight. Flush, a rule under each row: what holds
+ * elsewhere and ability casts that earn on-kill and on-cast stacks again in the fight. Flush, a rule under each row: what holds
  * it names it.
  */
 export const ConditionalList = (props: ConditionalListProps) => {
@@ -80,9 +82,11 @@ export const ConditionalList = (props: ConditionalListProps) => {
           </EmptyState>
         </div>
       )}
-      {list.killRate !== undefined && (
-        <div className={styles.kills}>
-          <NumberField {...list.killRate} />
+      {list.rates.length > 0 && (
+        <div className={styles.rates}>
+          {list.rates.map((rate) => (
+            <NumberField key={rate.label} {...rate} />
+          ))}
         </div>
       )}
     </div>

@@ -40,22 +40,32 @@ const NO_RESETS: ReadonlyMap<string, number> = new Map();
 
 const killAt = (at: number): TimelineEvent => ({ kind: 'kill', at });
 
-/** A fight's switches as it starts, and its first kill elsewhere. */
+const castAt = (at: number): TimelineEvent => ({ kind: 'cast', at });
+
+/** A fight's switches as it starts, and its first kill elsewhere and cast, at their rates. */
 export const switchingStart = ({ switching }: Pick<Setup, 'switching'>) => {
   if (switching === undefined) return { state: {}, next: [] };
-  const { conditionals, killEvery } = switching;
+  const { conditionals, killEvery, castEvery } = switching;
   return {
     state: { switches: switchesStart(conditionals) },
-    next: killEvery === undefined ? [] : [killAt(killEvery)],
+    next: [
+      ...(killEvery === undefined ? [] : [killAt(killEvery)]),
+      ...(castEvery === undefined ? [] : [castAt(castEvery)]),
+    ],
   };
 };
 
-const nextKill = (event: TimelineEvent, { killEvery }: Switching) =>
-  event.kind === 'kill' && killEvery !== undefined ? [killAt(event.at + killEvery)] : [];
+/** The next kill elsewhere, or cast, at its rate: a module's cast, in place of a reload, brings none. */
+const nextOf = (event: TimelineEvent, { killEvery, castEvery }: Switching) => {
+  if (event.kind === 'kill' && killEvery !== undefined) return [killAt(event.at + killEvery)];
+  const isRated = event.kind === 'cast' && event.source === undefined;
+  return isRated && castEvery !== undefined ? [castAt(event.at + castEvery)] : [];
+};
 
 /**
  * Each event, then the stacks its shot spent, then those the triggers it met earn, then those that
- * reset (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere, which brings the next.
+ * reset (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere or a cast, which brings
+ * the next at its rate.
  */
 export const switched = (context: Context, handle: Handler<Fighting>): Handler<Fighting> => {
   const { switching, fight } = context;
@@ -81,7 +91,7 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
     return {
       ...handled,
       state: { ...handled.state, switches, ...(resets.size === 0 ? {} : { resets }) },
-      next: [...handled.next, ...nextKill(event, switching)],
+      next: [...handled.next, ...nextOf(event, switching)],
     };
   };
 };

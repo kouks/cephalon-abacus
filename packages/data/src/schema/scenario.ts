@@ -119,10 +119,7 @@ const targetSchema = object({
    * deal (T-51); `simulate` leaves them out, as its own shots make the stacks. Absent: none.
    */
   dots: list(dotStackSchema).exactOptional(),
-  /**
-   * The types a Sentient has adapted to, in the order it did (BIBLE §10): `evaluate` counts every hit
-   * against them, and a fight starts from them. Absent: none.
-   */
+  /** The types a Sentient adapted to, in order (BIBLE §10): evaluate and a fight start from them. */
   adapted: list(damageTypeSchema).exactOptional(),
   /** What its parts with health of their own have left, by the part's id (BIBLE §11). Absent: all. */
   parts: z.record(slugSchema, nonNegative).readonly().exactOptional(),
@@ -142,6 +139,8 @@ export const scenarioSchema = object({
   run: nonNegativeInt.exactOptional(),
   /** Kills a second elsewhere, which on-kill conditionals count, as this enemy dies once (BIBLE §13). */
   killRate: nonNegative.exactOptional(),
+  /** Ability casts a second, which on-cast conditionals count (BIBLE §13). Absent: none. */
+  castRate: nonNegative.exactOptional(),
 });
 
 export type ModuleInstance = z.infer<typeof moduleInstanceSchema>;

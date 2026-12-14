@@ -118,8 +118,8 @@ type Reading = {
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
- * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload; and a
- * kill elsewhere, on a weak point as often as the shots aim at one.
+ * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload; a
+ * cast; and a kill elsewhere, on a weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
   tally([
@@ -128,6 +128,7 @@ export const metAt = ({ event, before, after, hits }: Happened, reading: Reading
     ...shotHits({ event, hits }),
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...(event.kind === 'reloadEnd' ? [['onReload', 1] as const] : []),
+    ...(event.kind === 'cast' ? [['onAbilityCast', 1] as const] : []),
     ...(event.kind === 'kill'
       ? [
           ['onKill', 1] as const,

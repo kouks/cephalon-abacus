@@ -5,7 +5,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioOf } from '@/testing/scenario';
 import { switchesOf } from '@/testing/switches';
 
-import { killRateOf } from './killRate';
+import { castRateOf, killRateOf } from './rates';
 
 const scenario = scenarioOf({ weaponId: 'felarx' });
 const onKill = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
@@ -32,4 +32,24 @@ it('writes the scenario’s kill rate, and none for 0', () => {
   expect(onChange.mock.lastCall?.[0].killRate).toBe(2);
   killRate?.onChange(0);
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('killRate');
+});
+
+const onCast = switchesOf({ weaponId: 'felarx', moduleIds: ['fractalized-reset'] });
+
+it('has Casts where a conditional earns stacks on a cast, and writes the scenario’s cast rate', () => {
+  expect(onCast.some(({ trigger }) => trigger === 'onAbilityCast')).toBe(true);
+  const onChange = vi.fn<(next: Scenario) => void>();
+  const { castRate } = castRateOf({ switches: onCast, scenario, onChange });
+  expect(castRate?.label).toBe('Casts');
+  expect(castRate?.description).toMatch(/these casts earn them again/);
+  castRate?.onChange(0.2);
+  expect(onChange.mock.lastCall?.[0].castRate).toBe(0.2);
+  castRate?.onChange(0);
+  expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('castRate');
+});
+
+it('has no Casts where nothing counts casts, but for a rate already set', () => {
+  expect(castRateOf({ switches: onKill, scenario, onChange: vi.fn() })).toEqual({});
+  const set = { ...scenario, castRate: 0.2 };
+  expect(castRateOf({ switches: [], scenario: set, onChange: vi.fn() }).castRate?.value).toBe(0.2);
 });

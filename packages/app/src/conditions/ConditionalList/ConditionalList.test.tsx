@@ -124,3 +124,35 @@ it('leaves a buff’s conditional to its chip, in Buffs and debuffs', () => {
   expect(screen.getByText('Set on its chip, in Buffs and debuffs')).toBeTruthy();
   expect(screen.queryByRole('textbox', { name: /Vicious Bond/ })).toBeNull();
 });
+
+it('earns on-cast stacks at the Casts rate, under the rows, no longer kept all fight (ABA-341)', async () => {
+  const reset = switchesOf({ weaponId: 'felarx', moduleIds: ['fractalized-reset'] });
+  const handleCasts = vi.fn();
+  const casts = (value: number) => ({
+    label: 'Casts',
+    description: 'Abilities cast a second in the fight.',
+    unit: 'perSecond' as const,
+    value,
+    minValue: 0,
+    step: 0.1,
+    onChange: handleCasts,
+  });
+  const listed = (value: number) => (
+    <ConditionalList
+      switches={reset}
+      conditionals={{ all: 'on', overrides: [] }}
+      isAiming={false}
+      onChange={vi.fn()}
+      castRate={casts(value)}
+    />
+  );
+  const { rerender } = render(listed(0));
+  expect(screen.getByText('kept all fight')).toBeTruthy();
+  rerender(listed(0.2));
+  expect(screen.queryByText('kept all fight')).toBeNull();
+  const field = screen.getByRole<HTMLInputElement>('textbox', { name: 'Casts (a second)' });
+  expect(field.value).toBe('0.2');
+  await userEvent.click(field);
+  await userEvent.keyboard('{ArrowUp}');
+  expect(handleCasts).toHaveBeenLastCalledWith(0.3);
+});

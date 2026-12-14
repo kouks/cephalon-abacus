@@ -30,10 +30,10 @@ const stateOf = (stacks: number, most: number) => {
   return stacks > 0 ? 'On' : 'Off';
 };
 
-/** Each conditional the line counts, reloading by holstering, and the kills elsewhere. */
+/** Each conditional the line counts, reloading by holstering, the kills elsewhere and the casts. */
 export const conditionalsRowsOf = (
   { switches, holster }: ConditionalsTab,
-  { build, killRate }: Scenario,
+  { build, killRate, castRate }: Scenario,
 ): readonly TipRow[] => [
   ...countedOf(switches).map((each) => ({
     name: each.source.name,
@@ -46,6 +46,7 @@ export const conditionalsRowsOf = (
   ...(killRate === undefined
     ? []
     : [{ name: 'Kills elsewhere', state: `${formatStat(killRate)} /s` }]),
+  ...(castRate === undefined ? [] : [{ name: 'Casts', state: `${formatStat(castRate)} /s` }]),
 ];
 
 /** Each buff, and the strength it is cast at where it scales with one. */

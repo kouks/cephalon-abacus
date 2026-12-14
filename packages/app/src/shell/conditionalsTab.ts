@@ -5,7 +5,7 @@ import type { HitTrace } from '@abacus/engine';
 import { withBuild } from '@/combat/combat';
 import { isSpentIn } from '@/conditions/conditionals';
 import { holsterRowOf } from '@/conditions/holster';
-import { killRateOf } from '@/conditions/killRate';
+import { castRateOf, killRateOf } from '@/conditions/rates';
 import { playerReadersOf } from '@/conditions/playerReaders';
 import { statusNotesOf } from '@/conditions/statusNotes';
 import { defined } from '@/ui/props';
@@ -49,6 +49,7 @@ export const conditionalsOf = (
       write({ conditionals });
     },
     ...killRateOf({ switches, scenario, onChange: props.onScenarioChange }),
+    ...castRateOf({ switches, scenario, onChange: props.onScenarioChange }),
     statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
     onSetStatuses,
     readers: playerReadersOf({
