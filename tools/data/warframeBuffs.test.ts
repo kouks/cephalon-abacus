@@ -11,10 +11,11 @@ type Setup = {
   readonly modules?: readonly object[];
   readonly abilityStrength?: number;
   readonly head?: boolean;
+  readonly conditionals?: object;
 };
 
 /** A rank 30 Braton at a level 1 Lancer, on the body or the head. */
-const metricsOf = ({ modules = [], abilityStrength, head = false }: Setup) => {
+const metricsOf = ({ modules = [], abilityStrength, head = false, conditionals }: Setup) => {
   const parsed = scenarioSchema.parse({
     ...scenario,
     build: {
@@ -22,6 +23,7 @@ const metricsOf = ({ modules = [], abilityStrength, head = false }: Setup) => {
       weaponId: 'braton',
       modules,
       ...(abilityStrength === undefined ? {} : { abilityStrength }),
+      ...(conditionals === undefined ? {} : { conditionals }),
     },
     enemy: { ...scenario.enemy, id: 'lancer', level: 1 },
     aim: head ? { head: 1, body: 0 } : { head: 0, body: 1 },
@@ -76,11 +78,23 @@ describe('Warframe buffs on a Braton (BIBLE §13, ABA-124)', () => {
     expect(chanceOf({ modules: id('covenant'), head: true })).toBeCloseTo(braton + 2, 12);
   });
 
-  it('Electric Shield: crit multiplier × 2, and +50% Electricity that its ticks don’t take', () => {
-    const setup = { modules: id('electric-shield') };
-    const { crit, trace } = hitOf(setup);
+  it('Electric Shield: crit multiplier × 2 once, and +50% Electricity a shield that its ticks don’t take', () => {
+    const shields = (stacks: number) => ({
+      modules: [...id('electric-shield'), ...id('electric-shield-crit')],
+      conditionals: {
+        all: 'off',
+        overrides: [
+          { sourceId: 'electric-shield', trigger: 'whileThroughShields', state: { stacks } },
+        ],
+      },
+    });
+    const { crit, trace } = hitOf(shields(1));
     expect(crit.multiplier.value).toBeCloseTo(2 * hitOf({}).crit.multiplier.value, 12);
-    expect(trace.perType.get('electricity')).toBeGreaterThan(0);
+    const electricity = must(trace.perType.get('electricity'), 'Electricity');
+    expect(electricity).toBeGreaterThan(0);
+    const six = hitOf(shields(6));
+    expect(six.trace.perType.get('electricity')).toBeCloseTo(6 * electricity, 9);
+    expect(six.crit.multiplier.value).toBeCloseTo(crit.multiplier.value, 12);
     const shock = trace.dots.find(({ status }) => status === 'tesla-chain');
     expect(shock?.factors.find(({ name }) => name === 'element')?.value).toBe(1);
   });

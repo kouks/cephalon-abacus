@@ -1,16 +1,17 @@
-import type { ReactNode } from 'react';
+import { Meter } from 'react-aria-components';
 
 import { MAX_RANK } from '@abacus/data/riven/rivenOf';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { Button } from '@/ui/Button/Button';
+import { Icon } from '@/ui/Icon/Icon';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Select } from '@/ui/Select/Select';
 
 import { ModCard } from '../ModCard/ModCard';
 import type { RivenDraft, Traits } from '../rivenDraft';
 import * as styles from './RivenForm.css';
-import { type StatField, useRivenForm } from './RivenForm.hooks';
+import { type StatField, type StatRolls, useRivenForm } from './RivenForm.hooks';
 
 export type RivenFormProps = {
   /** The build's: the riven is for its slot and class, and rolls as its kind does. */
@@ -19,33 +20,86 @@ export type RivenFormProps = {
   readonly traits: Traits;
   readonly value: RivenDraft;
   readonly onChange: (draft: RivenDraft) => void;
-  /** Above the stats: the drop target for a screenshot of the riven. */
-  readonly children?: ReactNode;
 };
 
-const Stat = ({ select, value }: StatField) => (
+/** Out of what it rolls: said beside it, as the field says to a screen reader. */
+const OutOfRange = ({ range }: StatRolls) => (
+  <span className={styles.out} aria-hidden="true">
+    <span className={styles.outTitle}>
+      <Icon name="warning" />
+      Out of range
+    </span>
+    <span>{range}</span>
+  </span>
+);
+
+/** The least it rolls, a track with a mark where the value sits, and the most. */
+const Rolls = (rolls: StatRolls) => {
+  if (rolls.isOut) return <OutOfRange {...rolls} />;
+  const ends = (mark: number | undefined) => (
+    <>
+      <span>{rolls.leastText}</span>
+      <span className={styles.track}>
+        {mark !== undefined && (
+          <span className={styles.mark} style={{ left: `${String(mark)}%` }} />
+        )}
+      </span>
+      <span>{rolls.mostText}</span>
+    </>
+  );
+  if (rolls.value === undefined) {
+    return (
+      <span className={styles.rolls} aria-hidden="true">
+        {ends(undefined)}
+      </span>
+    );
+  }
+  return (
+    <Meter
+      className={styles.rolls}
+      aria-label={rolls.name}
+      minValue={rolls.least}
+      maxValue={rolls.most}
+      value={rolls.value}
+      {...(rolls.valueText === undefined ? {} : { valueLabel: rolls.valueText })}
+    >
+      {({ percentage }) => ends(percentage)}
+    </Meter>
+  );
+};
+
+const Stat = ({ select, value, rolls }: StatField) => (
   <div className={styles.stat}>
     <Select {...select} />
-    <NumberField {...value} />
+    {value !== undefined && <NumberField {...value} />}
+    {rolls !== undefined && <Rolls {...rolls} />}
   </div>
 );
 
-const List = ({ title, items }: { readonly title: string; readonly items: readonly string[] }) =>
-  items.length > 0 && (
-    <div className={styles.notes}>
-      <h3 className={styles.notesTitle}>{title}</h3>
-      <ul className={styles.list}>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
+type Form = ReturnType<typeof useRivenForm>;
+
+const Toggle = ({ label, icon, onPress }: Form['third']) => (
+  <Button size="sm" variant="ghost" icon={icon} onPress={onPress}>
+    {label}
+  </Button>
+);
+
+/** Its group once added, "Remove the negative" under its row; till then "Add a negative". */
+const Negative = ({ negative, negativeButton }: Form) =>
+  negative === undefined ? (
+    <Toggle {...negativeButton} />
+  ) : (
+    <fieldset className={styles.negative}>
+      <legend className={styles.legend}>Negative</legend>
+      <Stat {...negative} />
+      <Toggle {...negativeButton} />
+    </fieldset>
   );
 
 /**
  * A riven at max rank from what its card shows: two or three positives and a negative or none,
- * each with what it rolls under it, and its polarity. Its card, named by its rolls, builds on the
- * left as it is typed (ABA-352).
+ * each with what it rolls beside it (ABA-370). Its card, named by its rolls, builds as it is typed
+ * (ABA-352), its polarity under it.
  */
 export const RivenForm = (props: RivenFormProps) => {
   const form = useRivenForm(props);
@@ -53,29 +107,17 @@ export const RivenForm = (props: RivenFormProps) => {
     <div className={styles.form}>
       <div className={styles.preview}>
         {form.card !== undefined && <ModCard mod={form.card} rank={MAX_RANK} />}
-        <List title="Can't make it yet" items={form.problems} />
-        <List title="Left out" items={form.leftOut} />
+        <Select {...form.polarity} />
       </div>
       <div className={styles.fields}>
-        {props.children}
         <fieldset className={styles.stats}>
           <legend className={styles.legend}>Positives</legend>
           {form.positives.map((stat) => (
             <Stat key={stat.select.label} {...stat} />
           ))}
-          <div>
-            <Button size="sm" variant="ghost" icon={form.third.icon} onPress={form.third.onPress}>
-              {form.third.label}
-            </Button>
-          </div>
+          <Toggle {...form.third} />
         </fieldset>
-        <fieldset className={styles.stats}>
-          <legend className={styles.legend}>Negative</legend>
-          <Stat {...form.negative} />
-        </fieldset>
-        <div className={styles.stat}>
-          <Select {...form.polarity} />
-        </div>
+        <Negative {...form} />
       </div>
     </div>
   );

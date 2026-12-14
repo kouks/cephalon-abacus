@@ -32,6 +32,10 @@ test('the fight conditions open at a tab, and axe finds nothing on any of them',
   await dialog.getByRole('checkbox', { name: /^Roar \+/ }).focus();
   await page.keyboard.press('Space');
   await expect(dialog.getByRole('group', { name: 'Roar', exact: true })).toBeVisible();
+  await dialog.getByRole('checkbox', { name: /^Resupply / }).focus();
+  await page.keyboard.press('Space');
+  const resupply = dialog.getByRole('group', { name: 'Resupply', exact: true });
+  await expect(resupply.getByRole('button', { name: /Element$/ })).toContainText('Viral');
   expect(await violationsOn(page)).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

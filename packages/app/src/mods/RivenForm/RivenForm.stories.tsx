@@ -38,7 +38,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Nothing typed yet: a bare card, and why it can't be saved. */
+/** Nothing typed yet: a bare card, two stats to pick, and the buttons that add more. */
 export const Empty: Story = {};
 
 /** T-90's Felarx riven, as its card showed it, named by its rolls. */
@@ -57,9 +57,9 @@ export const Felarx: Story = {
   },
 };
 
-/** A stat picked with no value yet: the form says so, and can't be saved. */
+/** Stats picked with no values yet: what each rolls, with no mark, and a negative added empty. */
 export const Incomplete: Story = {
-  args: { value: { positives: [{ stat: 'multishot' }, {}], negative: {} } },
+  args: { value: { positives: [{ stat: 'multishot' }, { stat: 'toxin' }], negative: {} } },
 };
 
 /** Critical Chance below what a rifle rolls with two positives: its field says so. */
@@ -70,7 +70,6 @@ export const OutOfRange: Story = {
         { stat: 'critChance', value: 1.5 },
         { stat: 'multishot', value: 1.1 },
       ],
-      negative: {},
     },
   },
 };

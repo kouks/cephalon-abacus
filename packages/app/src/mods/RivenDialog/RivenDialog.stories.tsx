@@ -16,8 +16,6 @@ const meta = {
     isOpen: true,
     onOpenChange: fn(),
     onSave: fn(() => Promise.resolve([])),
-    onEquip: fn(() => []),
-    onDelete: fn(() => Promise.resolve([])),
     onImport: fn(() => Promise.resolve([])),
     exported: fn(() => '{}'),
     readText: fn(() => Promise.resolve('+136.7% Multishot\n+110.1% Toxin\n-88.7% Critical Chance')),
@@ -33,3 +31,14 @@ export const WithARiven: Story = {};
 
 /** None kept for this weapon yet. */
 export const NoneYet: Story = { args: { rivens: [] } };
+
+/** Three kept: hover one, or reach it by the keyboard, and it opens over the others. */
+export const ThreeKept: Story = {
+  args: {
+    rivens: ['Felarx Critatis', 'Felarx Eni-toxican', 'Felarx Sati-toxilis'].map((name, at) => ({
+      ...felarxRiven,
+      id: `user:felarx-${String(at)}`,
+      name,
+    })),
+  },
+};

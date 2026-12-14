@@ -2,22 +2,41 @@ import { expect, it } from 'vitest';
 
 import { inkOf, scaleOf } from './ink';
 
-it('draws what is bright in any colour black, and the rest white, opaque', () => {
-  const pixels = new Uint8ClampedArray([
-    ...[250, 248, 240, 255], // white text
-    ...[255, 140, 40, 128], // orange text
-    ...[120, 60, 180, 255], // purple card
-    ...[200, 200, 200, 255], // grey, not quite bright
-  ]);
-  inkOf(pixels);
-  expect([...pixels]).toEqual([
-    ...[0, 0, 0, 255],
-    ...[0, 0, 0, 255],
-    ...[255, 255, 255, 255],
-    ...[255, 255, 255, 255],
-  ]);
+const [SIDE, DARK, PURPLE, WHITE] = [64, [24, 24, 33], [174, 134, 219], [255, 255, 255]];
+
+/** A dark square with a riven's purple stroke, 3 wide, down column 10, and a white block 40 wide. */
+const card = (dim: number) => {
+  const pixels = new Uint8ClampedArray(SIDE * SIDE * 4);
+  for (let at = 0; at < SIDE * SIDE; at++) {
+    const x = at % SIDE;
+    const colour = x >= 9 && x <= 11 ? PURPLE : x >= 20 && x < 60 ? WHITE : DARK;
+    pixels.set([...colour.map((channel) => channel * dim), 255], at * 4);
+  }
+  return pixels;
+};
+
+/** The square inked, and a pixel of its middle row: 0 where it is ink, 255 where it isn't. */
+const inked = (pixels: Uint8ClampedArray) => {
+  inkOf(pixels, SIDE);
+  return (x: number) => pixels[(32 * SIDE + x) * 4];
+};
+
+it('draws a thin stroke black, whatever its colour, and wide bright areas and the dark white', () => {
+  const at = inked(card(1));
+  expect([at(10), at(2), at(40)]).toEqual([0, 255, 255]);
 });
 
-it('scales a small screenshot up twice, a 4K one not at all', () => {
-  expect([scaleOf(1246), scaleOf(2560), scaleOf(3840)]).toEqual([2, 1.5625, 1.0416666666666667]);
+it('reads the same however bright the screen', () => {
+  const at = inked(card(0.6));
+  expect([at(10), at(2), at(40)]).toEqual([0, 255, 255]);
+});
+
+it('leaves every pixel opaque', () => {
+  const pixels = card(1);
+  inkOf(pixels, SIDE);
+  expect(pixels.filter((_, at) => at % 4 === 3).every((alpha) => alpha === 255)).toBe(true);
+});
+
+it('scales a riven card three times, a 1440p screenshot by half again, a 4K one not at all', () => {
+  expect([scaleOf(321), scaleOf(2560), scaleOf(3840)]).toEqual([3, 1.5625, 1.0416666666666667]);
 });

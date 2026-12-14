@@ -18,8 +18,24 @@ export type Blocks = readonly {
   readonly paragraphs: readonly { readonly lines: readonly Line[] }[];
 }[];
 
+type Word = Line['words'][number];
+
+/**
+ * A word's parts either side of a "/", each over its letters' share of the word's box: the
+ * arsenal's title runs its tab and the weapon's name together, "UPGRADES/AKARIUS" (ABA-372).
+ */
+const partsOf = ({ text, bbox }: Word): readonly Word[] => {
+  const letter = (bbox.x1 - bbox.x0) / text.length;
+  let x0 = bbox.x0;
+  return text.split('/').flatMap((part) => {
+    const box = { ...bbox, x0, x1: x0 + part.length * letter };
+    x0 = box.x1 + letter;
+    return part === '' ? [] : [{ text: part, bbox: box }];
+  });
+};
+
 const lineWords = ({ bbox: line, words }: Line): readonly ReadWord[] =>
-  words.map(({ text, bbox }) => ({
+  words.flatMap(partsOf).map(({ text, bbox }) => ({
     text,
     x: (bbox.x0 + bbox.x1) / 2,
     y: (bbox.y0 + bbox.y1) / 2,

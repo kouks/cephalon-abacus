@@ -22,6 +22,8 @@ export type NumberFieldProps = FieldProps & {
   readonly isLabelInside?: boolean;
   /** For screen readers alone, where what is around it says what it is. */
   readonly isLabelHidden?: boolean;
+  /** Its description and error for screen readers alone, where what is beside it shows them. */
+  readonly areNotesHidden?: boolean;
 };
 
 const labelClassOf = ({ isLabelInside, isLabelHidden }: NumberFieldProps) => {
@@ -57,7 +59,7 @@ export const NumberField = (props: NumberFieldProps) => {
           </span>
         )}
       </Group>
-      <FieldNotes {...props} />
+      <FieldNotes {...props} isHidden={props.areNotesHidden === true} />
     </AriaNumberField>
   );
 };

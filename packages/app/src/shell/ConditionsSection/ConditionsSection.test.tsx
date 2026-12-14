@@ -144,6 +144,18 @@ it('sets Vicious Bond’s companion hits on its chip, and its conditional row sa
   expect(dialog.textContent).toContain('Set on its chip, in Buffs and debuffs');
 });
 
+it("sets Electric Shield's shields on its chip, 6 to start", async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'electric-shield' }]));
+  const dialog = await openAt('Buffs and debuffs');
+  const chip = within(dialog).getByRole('group', { name: 'Electric Shield' });
+  const shields = within(chip).getByRole<HTMLInputElement>('textbox', { name: 'Shields' });
+  expect(shields.value).toBe('6');
+  await userEvent.click(within(chip).getByRole('button', { name: /Decrease/ }));
+  expect(last(handleChange).build.conditionals.overrides).toEqual([
+    { sourceId: 'electric-shield', trigger: 'whileThroughShields', state: { stacks: 5 } },
+  ]);
+});
+
 it("sets a buff's strength and removes it", async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const dialog = await openAt('Buffs and debuffs');
@@ -155,6 +167,27 @@ it("sets a buff's strength and removes it", async () => {
   expect(last(handleChange).build.modules.at(-1)).toEqual({ moduleId: 'roar', abilityStrength: 3 });
   await userEvent.click(screen.getByRole('button', { name: 'Remove Roar' }));
   expect(last(handleChange).build.modules).toEqual([{ moduleId: 'galvanized-savvy' }]);
+});
+
+it('adds Resupply with Viral', async () => {
+  const { handleChange } = renderSection();
+  await openAt('Buffs and debuffs');
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Resupply / }));
+  expect(last(handleChange).buffs).toEqual([{ moduleId: 'resupply', element: 'viral' }]);
+});
+
+it("keeps Resupply's element through a strength", async () => {
+  const { handleChange } = renderSection(
+    withBuffs(felarx, [{ moduleId: 'resupply', element: 'viral' }]),
+  );
+  const dialog = await openAt('Buffs and debuffs');
+  await userEvent.type(
+    within(dialog).getByRole('textbox', { name: "Caster's strength" }),
+    '{Control>}a{/Control}300{Enter}',
+  );
+  expect(last(handleChange).buffs).toEqual([
+    { moduleId: 'resupply', element: 'viral', abilityStrength: 3 },
+  ]);
 });
 
 it("writes the Incarnon form from Combat into the scenario, whose build is the build's", async () => {

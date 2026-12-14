@@ -6,7 +6,7 @@ import { must } from '@abacus/data/assert';
 import { SICARUS_ARSENAL } from '@/testing/arsenal';
 import { library } from '@/testing/library';
 
-import { DEFAULT_BUILDS } from '../builds';
+import { DEFAULT_BUILDS, withSlots } from '../builds';
 import { ImportDialog } from './ImportDialog';
 
 const meta = {
@@ -26,17 +26,28 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/** Uploads a screenshot, then waits for its slots. */
+const read = async (canvasElement: HTMLElement) => {
+  const body = within(canvasElement.ownerDocument.body);
+  const input =
+    canvasElement.ownerDocument.querySelector<HTMLInputElement>('input[accept^="image/"]');
+  if (input === null) throw new Error('No image input');
+  await userEvent.upload(input, new File(['png'], 'arsenal.png', { type: 'image/png' }));
+  await expect(await body.findByRole('list', { name: 'Mods' })).toBeVisible();
+};
+
 /** The first step: a screenshot to drop, choose or paste. */
 export const Screenshot: Story = {};
 
-/** The second: what the screenshot changes, its riven's weapon and a misread name marked. */
-export const Review: Story = {
-  play: async ({ canvasElement }) => {
-    const body = within(canvasElement.ownerDocument.body);
-    const input =
-      canvasElement.ownerDocument.querySelector<HTMLInputElement>('input[accept^="image/"]');
-    if (input === null) throw new Error('No image input');
-    await userEvent.upload(input, new File(['png'], 'arsenal.png', { type: 'image/png' }));
-    await expect(await body.findByRole('table')).toBeVisible();
+/** The second: its slots as read, its riven's weapon, and a misread name marked. */
+export const Review: Story = { play: async ({ canvasElement }) => read(canvasElement) };
+
+/** Over a build with mods, which replacing it loses: Replace build is a danger button. */
+export const OverMods: Story = {
+  args: {
+    build: withSlots(must(DEFAULT_BUILDS.builds[0], 'A default build'), {
+      0: { moduleId: 'primed-ravage', rank: 3 },
+    }),
   },
+  play: async ({ canvasElement }) => read(canvasElement),
 };

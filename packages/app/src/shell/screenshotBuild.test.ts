@@ -5,6 +5,7 @@ import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Module } from '@abacus/data/schema/module';
 
+import { wordsOf } from '@/ocr/words';
 import { cardWords, SICARUS_ARSENAL } from '@/testing/arsenal';
 import { library, weaponOf } from '@/testing/library';
 import { felarxRiven } from '@/testing/userRiven';
@@ -61,6 +62,24 @@ describe('buildIn (ABA-109)', () => {
       isExact: true,
     });
     expect(buildIn(SICARUS_ARSENAL, library, weaponOf('sicarus-prime')).weapon).toBeUndefined();
+  });
+
+  it('reads the weapon in the arsenal’s title, its tab run into it, not one PRIME is near (ABA-372)', () => {
+    const box = (x0: number, x1: number) => ({ x0, y0: 10, x1, y1: 30 });
+    const title = {
+      bbox: box(0, 230),
+      words: [
+        { text: 'UPGRADES/AKARIUS', bbox: box(0, 160) },
+        { text: 'PRIME', bbox: box(180, 230) },
+      ],
+    };
+    const words = [
+      ...wordsOf([{ paragraphs: [{ lines: [title] }] }]),
+      ...cardWords('Hornet Strike', 150, 150),
+    ];
+    const read = buildIn(words, library, felarx);
+    expect(read.weapon?.item.id).toBe('akarius-prime');
+    expect(summary(read)).toEqual(['0 hornet-strike']);
   });
 
   it('leaves out the mods that don’t fit the weapon', () => {
