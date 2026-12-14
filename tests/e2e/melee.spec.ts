@@ -1,10 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 /** What the app must meet on every screen (CLAUDE.md, Accessibility). */
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-test('a melee weapon is set up in its Melee dialog, which axe finds nothing on (ABA-383)', async ({
+const violationsOn = async (page: Page) =>
+  (await new AxeBuilder({ page }).withTags(WCAG).analyze()).violations.map(
+    ({ id, help }) => `${id}: ${help}`,
+  );
+
+test('a melee weapon is set up in its Melee dialog, and axe finds nothing on it or its button (ABA-383)', async ({
   page,
 }) => {
   await page.goto('/');
@@ -25,13 +30,15 @@ test('a melee weapon is set up in its Melee dialog, which axe finds nothing on (
   await dialog.getByRole('button', { name: /Heavy attack/ }).click();
   await page.getByRole('option', { name: 'At 12x combo' }).click();
   await expect(dialog.getByText('+10 capacity')).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
-  expect(violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
+  expect(await violationsOn(page)).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(
     weapon.getByRole('button', { name: 'Forward combo, Cleaving Whirlwind · Heavy at 12x' }),
   ).toBeVisible();
   await expect(capacity).toHaveAttribute('aria-valuetext', '0 of 70');
+  // The button's two lines are in its name too.
+  await expect(dialog).toBeHidden();
+  expect(await violationsOn(page)).toEqual([]);
   const band = page.getByRole('region', { name: 'Fight conditions' });
   await expect(band.getByRole('button', { name: /^Combat and effort/ })).toHaveCount(0);
 });

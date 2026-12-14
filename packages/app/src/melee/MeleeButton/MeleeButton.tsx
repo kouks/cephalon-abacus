@@ -24,8 +24,12 @@ export const MeleeButton = (props: MeleeButtonProps) => {
       >
         <span className={styles.lines}>
           <span className={styles.title}>{button.lines.title}</span>
+          {/* A space between the lines, so the text read off the button is in its name. */}
           {button.lines.detail !== '' && (
-            <span className={styles.detail}>{button.lines.detail}</span>
+            <>
+              {' '}
+              <span className={styles.detail}>{button.lines.detail}</span>
+            </>
           )}
         </span>
         <span className={styles.chevron}>
