@@ -169,11 +169,26 @@ it("sets a buff's strength and removes it", async () => {
   expect(last(handleChange).build.modules).toEqual([{ moduleId: 'galvanized-savvy' }]);
 });
 
-it('adds Resupply with Viral', async () => {
+it('adds Resupply with Viral, reloading by its cast', async () => {
   const { handleChange } = renderSection();
   await openAt('Buffs and debuffs');
   await userEvent.click(screen.getByRole('checkbox', { name: /^Resupply / }));
   expect(last(handleChange).buffs).toEqual([{ moduleId: 'resupply', element: 'viral' }]);
+  expect(last(handleChange).build.reloadByCast).toBe(true);
+});
+
+it('reloads again once the switch is off, and drops the flag with Resupply (ABA-389)', async () => {
+  const resupply = withBuffs(felarx, [{ moduleId: 'resupply', element: 'viral' }]);
+  const { handleChange } = renderSection({
+    ...resupply,
+    build: { ...resupply.build, reloadByCast: true },
+  });
+  await openAt('Buffs and debuffs');
+  await userEvent.click(screen.getByRole('switch', { name: 'Reload using Resupply' }));
+  expect(last(handleChange).build).not.toHaveProperty('reloadByCast');
+  expect(last(handleChange).buffs).toEqual([{ moduleId: 'resupply', element: 'viral' }]);
+  await userEvent.click(screen.getByRole('button', { name: 'Remove Resupply' }));
+  expect(last(handleChange).build).not.toHaveProperty('reloadByCast');
 });
 
 it("keeps Resupply's element through a strength", async () => {
