@@ -31,6 +31,7 @@ const GROUPS: readonly Group[] = [
   groupOf('Overlay', DARK.overlay, color.overlay),
   groupOf('Crit tier', DARK.crit, color.crit),
   groupOf('Status', DARK.status, color.status),
+  groupOf('Build', DARK.build, color.build),
 ];
 
 const RARITIES = Object.entries(color.rarity).map(([name, r]) => ({

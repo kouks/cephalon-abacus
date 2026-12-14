@@ -55,6 +55,18 @@ export const dark = {
     red2: '#B9409A',
     red3: '#8A44B4',
   },
+  /**
+   * Each compared build's, in the order builds take them (ABA-404): marks only, never text. Checked
+   * for telling neighbours apart with colour-blind vision.
+   */
+  build: {
+    blue: '#338CED',
+    orange: '#E76624',
+    teal: '#00A888',
+    amber: '#D28E05',
+    pink: '#E24D8B',
+    green: '#0AAC23',
+  },
   /** Each status by its id in `statuses.json`. */
   status: {
     knockback: '#8FA6C4',
