@@ -29,6 +29,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'whileEnergyAt90',
   'whileBuffingAllies',
   'whileInvisible',
+  'whileThroughShields',
 ]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */

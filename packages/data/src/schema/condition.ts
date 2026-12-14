@@ -7,7 +7,7 @@ import { list, object, positive, positiveInt } from './primitives';
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
  * A fight never meets `onDamaged`, `onMeleeKill`, `onPrimaryKill`, `onCompanionHit`, `onWallLatch`,
- * `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to `whileInvisible`):
+ * `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to `whileThroughShields`):
  * they stay as the scenario sets them.
  */
 const namedTriggerSchema = z.enum([
@@ -48,6 +48,8 @@ const namedTriggerSchema = z.enum([
   'whileBuffingAllies',
   /** While the player is invisible: Arcane Crepuscular. */
   'whileInvisible',
+  /** While shots go through the caster's shields, a stack a shield: Electric Shield's Electricity. */
+  'whileThroughShields',
   'whileAiming',
   'incarnonFormActive',
 ]);

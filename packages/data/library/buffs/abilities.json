@@ -246,15 +246,32 @@
       },
       "effects": [
         {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.5, "times": ["stack"] },
+          "scope": ["direct", "aoe"],
+          "condition": {
+            "trigger": "whileThroughShields",
+            "target": "self",
+            "stacks": { "max": 6, "perTrigger": 1, "decay": "all" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-shield-crit",
+      "name": "Electric Shield (crit damage)",
+      "source": "https://wiki.warframe.com/w/Electric_Shield",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [
+        {
           "bucket": "crit.damageFinal",
           "op": "MULTIPLY",
           "value": 1.0
-        },
-        {
-          "bucket": "damage.element.electricity",
-          "op": "STACKING_MULTIPLY",
-          "value": 0.5,
-          "scope": ["direct", "aoe"]
         }
       ]
     },

@@ -144,6 +144,18 @@ it('sets Vicious Bond’s companion hits on its chip, and its conditional row sa
   expect(dialog.textContent).toContain('Set on its chip, in Buffs and debuffs');
 });
 
+it("sets Electric Shield's shields on its chip, 6 to start", async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'electric-shield' }]));
+  const dialog = await openAt('Buffs and debuffs');
+  const chip = within(dialog).getByRole('group', { name: 'Electric Shield' });
+  const shields = within(chip).getByRole<HTMLInputElement>('textbox', { name: 'Shields' });
+  expect(shields.value).toBe('6');
+  await userEvent.click(within(chip).getByRole('button', { name: /Decrease/ }));
+  expect(last(handleChange).build.conditionals.overrides).toEqual([
+    { sourceId: 'electric-shield', trigger: 'whileThroughShields', state: { stacks: 5 } },
+  ]);
+});
+
 it("sets a buff's strength and removes it", async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const dialog = await openAt('Buffs and debuffs');
