@@ -70,6 +70,7 @@ const timingOf = (attack: LuaTable, trigger: string | undefined, context: Attack
   ...(trigger === 'charge' ? field('afterCharge', context.afterCharge) : {}),
   ...field('burstCount', numberAt(attack, 'BurstCount')),
   ...field('burstDelay', numberAt(attack, 'BurstDelay')),
+  ...field('explosionDelay', numberAt(attack, 'ExplosionDelay')),
   ...(trigger === 'autoSpool' ? { spool: { shotsToMax: context.spool } } : {}),
 });
 

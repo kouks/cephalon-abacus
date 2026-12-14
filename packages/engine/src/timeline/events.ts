@@ -1,5 +1,6 @@
 import type { Source } from '@/build/types';
 
+import type { Explosion } from './explosion';
 import type { FuseEnd } from './fuse';
 import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
@@ -11,6 +12,8 @@ import type { ProcTick } from './ticking';
 export type TimelineEvent =
   /** The trigger fires a shot: 1, or in expected value a share of the last of a magazine. */
   | { readonly kind: 'fire'; readonly at: number; readonly weight: number }
+  /** An explosion a shot set off goes off, a while after it (ABA-412). */
+  | Explosion
   /** A DoT proc ticks, and its next tick, if it has one, comes after. */
   | ProcTick
   /** The stacks of a status that tick together tick on the enemy's pulse, a second on from the last. */
@@ -39,13 +42,20 @@ export const isMark = (
 ): event is Extract<TimelineEvent, { kind: 'kill' | 'cast' }> =>
   event.kind === 'kill' || event.kind === 'cast';
 
+/** A shot that fires, or an explosion one set off going off. */
+export type Shot = Extract<TimelineEvent, { kind: 'fire' | 'explosion' }>;
+
+export const isShot = (event: TimelineEvent): event is Shot =>
+  event.kind === 'fire' || event.kind === 'explosion';
+
 /**
  * Events at the same moment go in this order: the enemy dies before anything else can happen to it,
  * a reload ends before the shot it lets fire, and the ticks of a moment come after its shots, so
  * they meet the procs the shots inflict: an Electricity proc's first tick meets the Viral of the
  * same hit (the wiki's Viral page). A fuse that runs out goes off before the shots of its moment,
  * whose stacks of its status would clear one that has just ended. A kill elsewhere, or a cast, counts
- * for the shots of its moment. A swap to or from an Incarnon form starts, as a reload does, after them all.
+ * for the shots of its moment, an explosion going off among them. A swap to or from an Incarnon form
+ * starts, as a reload does, after them all.
  */
 export const RANK: Readonly<Record<EventKind, number>> = {
   enemyDeath: 0,
@@ -54,6 +64,7 @@ export const RANK: Readonly<Record<EventKind, number>> = {
   cast: 2,
   fuseEnd: 3,
   fire: 4,
+  explosion: 4,
   procTick: 5,
   pulseTick: 6,
   reloadStart: 7,

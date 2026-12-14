@@ -19,11 +19,11 @@ const ENERVATE = mod('secondary-enervate', [
 const CRITLESS = { critChance: 0, critMultiplier: 2, fireRate: 10, flags: ['canCrit'] };
 
 /** Enervate's stacks at each shot of a fight, in the order they hit. */
-const stacksAt = (attack: object) => {
+const stacksAt = (attack: object, all = 'off') => {
   const { trace } = simulateBuild({
     modules: [ENERVATE],
     attacks: [attackOf('normal', { ...CRITLESS, ...attack })],
-    build: { conditionals: { all: 'off', overrides: [] } },
+    build: { conditionals: { all, overrides: [] } },
     scenario: { duration: 3 },
   });
   const byTime = new Map<number, number>();
@@ -43,6 +43,10 @@ describe('Secondary Enervate in a fight (the wiki’s page, ABA-314)', () => {
     expect(stacks[21]).toBe(21);
     expect(stacks[22]).toBe(0);
     expect(stacks[23]).toBe(1);
+  });
+
+  it('starts at none with every switch on, as only a fight builds its stacks (Pavel, ABA-412)', () => {
+    expect(stacksAt({}, 'on').slice(0, 4)).toEqual([0, 1, 2, 3]);
   });
 
   it('gains a stack for each pellet of a projectile', () => {

@@ -57,6 +57,26 @@ describe('withStacks', () => {
   });
 });
 
+describe('a conditional whose stacks only a fight builds (Secondary Enervate, ABA-412)', () => {
+  const enervate: Switched = {
+    source: { id: 'secondary-enervate', name: 'Secondary Enervate' },
+    trigger: 'onHit',
+    stacks: 0,
+    maxStacks: 200,
+    startsEmpty: true,
+  };
+
+  it('starts at none when all are on', () => {
+    expect(startingStacks(enervate, withAll('on'), false)).toBe(0);
+  });
+
+  it('starts as set by hand, at its most too', () => {
+    expect(startingStacks(enervate, withStacks(withAll('on'), enervate, 200), false)).toBe(200);
+    expect(startingStacks(enervate, withStacks(withAll('on'), enervate, 12), false)).toBe(12);
+    expect(withStacks(withAll('on'), enervate, 0)).toEqual(withAll('on'));
+  });
+});
+
 describe('stackNoun', () => {
   it('says what a stack counts for the triggers whose stacks the player counts', () => {
     expect(stackNoun('onAbilityCast')).toBe('casts');

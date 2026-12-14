@@ -30,16 +30,20 @@ export type Shot = {
   readonly weight: number;
   /** How far a beam has ramped up. Absent: all the way, or no beam. */
   readonly ramp?: number;
+  /** Its first pellet's number: a delayed explosion's come after its shot's. Absent: 0. */
+  readonly firstPellet?: number;
 };
 
-type Pulled = {
+export type Pulled = {
   readonly state: EnemyState;
   readonly hits: readonly PelletHit[];
   /** The hits the breaks it made gave, Magnetic's (T-49), traced as ticks are. */
   readonly ticks: readonly TickTrace[];
+  /** The number the next pellet would have. */
+  readonly pellets: number;
 };
 
-type Pulling = Pulled & { readonly pellets: number; readonly broken: Broken };
+type Pulling = Pulled & { readonly broken: Broken };
 
 /** The statuses every pellet meets, unless each meets the procs of those before it (T-50). */
 const seenOf = (state: EnemyState, { strikes }: Shot) =>
@@ -69,12 +73,13 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
           broken: bothBroken(before.broken, next.broken),
         };
       }, sofar),
-    { state, hits: [], ticks: [], pellets: 0, broken: NOTHING_BROKEN },
+    { state, hits: [], ticks: [], pellets: shot.firstPellet ?? 0, broken: NOTHING_BROKEN },
   );
   const [first] = strikes;
   const after =
     first === undefined
       ? { state: pulled.state, ticks: [] }
       : afterBreaks(pulled.state, pulled.broken, { built: first.built, fight });
-  return { state: after.state, hits: pulled.hits, ticks: [...pulled.ticks, ...after.ticks] };
+  const { hits, pellets } = pulled;
+  return { state: after.state, hits, ticks: [...pulled.ticks, ...after.ticks], pellets };
 };

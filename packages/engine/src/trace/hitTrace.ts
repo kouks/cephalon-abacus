@@ -55,6 +55,8 @@ export type Factor = {
 export type HitTrace = {
   /** Simulated seconds. */
   readonly t: number;
+  /** A delayed explosion's: when the shot that set it off fired (ABA-412). Absent: at `t`. */
+  readonly firedAt?: number;
   readonly pellet: number;
   /** In the order of the chain. A type's damage is the product of the factors for it. */
   readonly factors: readonly Factor[];
@@ -91,11 +93,7 @@ export type HitTrace = {
   /** The part it landed on, and what it had left before it where it has health of its own (BIBLE §11). */
   readonly part?: { readonly id: string; readonly health?: number };
   /** An Incarnon weapon's gauge, as the shot fired, whether in its form, and until when (BIBLE §14). */
-  readonly incarnon?: {
-    readonly charge: number;
-    readonly isForm: boolean;
-    readonly until?: number;
-  };
+  readonly incarnon?: Readonly<{ charge: number; isForm: boolean; until?: number }>;
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */

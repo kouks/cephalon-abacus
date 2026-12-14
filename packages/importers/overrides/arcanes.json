@@ -777,7 +777,7 @@
     },
     {
       "module": "secondary-enervate",
-      "reason": "+10% critical chance a hit, flat, added after mods, a shot of hitscan pellets one hit and each pellet of a projectile its own, all gone after 6 big crits (orange or higher), however many come in one shot (the wiki's page). Its page has no cap: 30 (+300%) is past where a weapon that can crit resets (ABA-314).",
+      "reason": "+10% critical chance a hit, flat, added after mods, a shot of hitscan pellets one hit and each pellet of a projectile its own, all gone after 6 big crits (orange or higher), however many come in one shot (the wiki's page). It has no cap (Pavel, ABA-412): 200 (+2000%) is past what a fight builds. Its stacks start at none, as only a fight builds them.",
       "fields": {
         "effects": [
           {
@@ -788,7 +788,7 @@
               "trigger": "onHit",
               "target": "self",
               "stacks": {
-                "max": 30,
+                "max": 200,
                 "perTrigger": 1,
                 "decay": "all",
                 "resetOn": "onBigCrit",

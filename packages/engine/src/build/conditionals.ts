@@ -16,22 +16,37 @@ const startingStacks = (state: ConditionalState, max: number) => {
 
 type Found = { readonly source: Source; readonly condition: Condition };
 
-const switchOne = (
+/** Stacks a trigger resets: only a fight builds them, as Secondary Enervate's (Pavel, ABA-412). */
+const isEmptyAtStart = ({ stacks }: Condition) => stacks?.resetOn !== undefined;
+
+type Setting = { readonly settings: Conditionals; readonly isAiming: boolean };
+
+/**
+ * How a switch is set: aiming sets `whileAiming`, and the rest are as set by hand, else as `all`,
+ * but those whose stacks only a fight builds start at none.
+ */
+const stateOf = (
   { source, condition }: Found,
-  settings: Conditionals,
-  isAiming: boolean,
-): Conditional => {
+  { settings, isAiming }: Setting,
+): ConditionalState => {
   const { trigger } = condition;
+  if (trigger === 'whileAiming') return isAiming ? 'on' : 'off';
   const override = settings.overrides.find(
     (entry) => entry.sourceId === source.id && entry.trigger === trigger,
   );
-  const aimed = isAiming ? 'on' : 'off';
-  const state = trigger === 'whileAiming' ? aimed : (override?.state ?? settings.all);
+  return override?.state ?? (isEmptyAtStart(condition) ? 'off' : settings.all);
+};
+
+const switchOne = (found: Found, settings: Conditionals, isAiming: boolean): Conditional => {
+  const { source, condition } = found;
+  const { trigger } = condition;
+  const state = stateOf(found, { settings, isAiming });
   const maxStacks = condition.stacks?.max ?? 1;
   const key = conditionalKey(source.id, trigger);
   const stacks = startingStacks(state, maxStacks);
   const stacking = condition.stacks === undefined ? {} : { stacking: condition.stacks };
-  return { key, source, trigger, state, maxStacks, stacks, ...stacking };
+  const empty = isEmptyAtStart(condition) ? { startsEmpty: true } : {};
+  return { key, source, trigger, state, maxStacks, stacks, ...stacking, ...empty };
 };
 
 const warnStacks = (conditionals: readonly Conditional[]): readonly Warning[] =>
@@ -89,9 +104,10 @@ export const switchesAt = (
   { conditionals }: Pick<Collected, 'conditionals'>,
   stacks: ReadonlyMap<string, number>,
 ): readonly Switched[] =>
-  conditionals.map(({ key, source, trigger, maxStacks }) => ({
+  conditionals.map(({ key, source, trigger, maxStacks, startsEmpty: empty }) => ({
     source,
     trigger,
     stacks: stacks.get(key) ?? 0,
     maxStacks,
+    ...(empty === undefined ? {} : { startsEmpty: empty }),
   }));

@@ -43,10 +43,12 @@ export type Conditional = {
   readonly stacks: number;
   /** How it earns and loses stacks in a fight. Absent: it stays as set. */
   readonly stacking?: NonNullable<Condition['stacks']>;
+  /** Its stacks start at none whatever `all` says: a fight builds them (ABA-412). */
+  readonly startsEmpty?: boolean;
 };
 
 /** A switch as a hit met it: the stacks it was at (BIBLE §13). */
-export type Switched = Pick<Conditional, 'source' | 'trigger' | 'stacks' | 'maxStacks'>;
+export type Switched = Omit<Conditional, 'key' | 'state' | 'stacking'>;
 
 /** Something about the build that doesn't work as written. The result is still usable. */
 export type Warning =

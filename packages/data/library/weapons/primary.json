@@ -2502,6 +2502,7 @@
           "fireRate": 1.83,
           "ammoCost": 0,
           "aoe": { "radius": 2, "centerPct": 1, "edgePct": 0.9 },
+          "explosionDelay": 0.9,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -3913,6 +3914,7 @@
             "spool": { "shotsToMax": 9 },
             "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
             "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "explosionDelay": 1.1,
             "flags": ["canCrit", "isAoE"]
           }
         ],
@@ -4094,6 +4096,7 @@
             "spool": { "shotsToMax": 6 },
             "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
             "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "explosionDelay": 0.9,
             "flags": ["canCrit", "isAoE"]
           }
         ],
@@ -5622,6 +5625,7 @@
           "chargeTime": 1.2,
           "afterCharge": "reload",
           "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "explosionDelay": 1.3,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -7297,6 +7301,7 @@
             "spool": { "shotsToMax": 7 },
             "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.9 },
             "forcedProcs": [{ "status": "ignite", "count": 1 }],
+            "explosionDelay": 0.8,
             "flags": ["canCrit", "isAoE"]
           }
         ],
@@ -7564,6 +7569,7 @@
           "chargeTime": 1.2,
           "afterCharge": "reload",
           "aoe": { "radius": 7.2, "centerPct": 1, "edgePct": 0.3 },
+          "explosionDelay": 1.3,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -7665,6 +7671,7 @@
           "chargeTime": 0.7,
           "afterCharge": "reload",
           "aoe": { "radius": 7, "centerPct": 1, "edgePct": 0.5 },
+          "explosionDelay": 1.7,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -8589,6 +8596,7 @@
           "fireRate": 1.83,
           "ammoCost": 0,
           "aoe": { "radius": 1.7, "centerPct": 1, "edgePct": 0.9 },
+          "explosionDelay": 0.9,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -11618,6 +11626,7 @@
           "fireRate": 5.5,
           "ammoCost": 0,
           "aoe": { "radius": 2.6, "centerPct": 1, "edgePct": 0.7 },
+          "explosionDelay": 0.6,
           "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }

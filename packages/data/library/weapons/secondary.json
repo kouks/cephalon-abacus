@@ -3189,6 +3189,7 @@
             "ammoCost": 0,
             "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.7 },
             "forcedProcs": [{ "status": "freeze", "count": 1 }],
+            "explosionDelay": 1.2,
             "flags": ["canCrit", "isAoE"]
           }
         ],
@@ -3711,6 +3712,7 @@
           "fireRate": 3.33,
           "ammoCost": 0,
           "aoe": { "radius": 2.4, "centerPct": 1, "edgePct": 0.8 },
+          "explosionDelay": 0.7,
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -3759,6 +3761,7 @@
           "fireRate": 3.33,
           "ammoCost": 0,
           "aoe": { "radius": 2.8, "centerPct": 1, "edgePct": 0.8 },
+          "explosionDelay": 0.7,
           "gunCOMode": "none",
           "flags": ["canCrit", "isAoE"]
         }
@@ -7413,6 +7416,7 @@
             "ammoCost": 0,
             "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.7 },
             "forcedProcs": [{ "status": "freeze", "count": 1 }],
+            "explosionDelay": 1.2,
             "flags": ["canCrit", "isAoE"]
           }
         ],

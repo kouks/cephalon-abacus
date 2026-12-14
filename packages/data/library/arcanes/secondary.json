@@ -246,7 +246,7 @@
             "trigger": "onHit",
             "target": "self",
             "stacks": {
-              "max": 30,
+              "max": 200,
               "perTrigger": 1,
               "decay": "all",
               "resetOn": "onBigCrit",
