@@ -78,7 +78,7 @@ export const ImportDialog = (props: ImportDialogProps) => {
     >
       {dialog.rows === undefined ? (
         <ImageDrop
-          title="Drop a screenshot of the weapon’s mods"
+          title="Paste the screenshot"
           onImage={dialog.handleImage}
           isReading={dialog.isReading}
           {...(dialog.error === undefined ? {} : { error: dialog.error })}
