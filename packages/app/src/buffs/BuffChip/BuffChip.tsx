@@ -22,26 +22,34 @@ export type BuffChipProps = {
 };
 
 /**
- * A buff or debuff in the fight: what it gives, its caster's strength where it scales, the stacks it
- * starts with where it has them, and remove.
+ * A buff or debuff in the fight: its name and remove on one row, what it gives under them, then its
+ * caster's strength where it scales and the stacks it starts with where it has them (ABA-368).
  */
 export const BuffChip = (props: BuffChipProps) => {
   const chip = useBuffChip(props);
   return (
     <div role="group" aria-label={props.module.name} className={styles.chip}>
-      <p className={styles.text}>
-        <strong className={styles.name}>{props.module.name}</strong>
-        <span className={styles.gives}>
-          <DamageText>{chip.gives}</DamageText>
-        </span>
+      <strong className={styles.name}>{props.module.name}</strong>
+      <Button
+        variant="ghost"
+        size="xs"
+        icon="close"
+        label={chip.removeLabel}
+        onPress={props.onRemove}
+      />
+      <p className={styles.gives}>
+        <DamageText>{chip.gives}</DamageText>
       </p>
-      {chip.strength !== undefined && (
-        <div className={styles.strength}>
-          <NumberField {...chip.strength} />
+      {(chip.strength !== undefined || props.stacks !== undefined) && (
+        <div className={styles.controls}>
+          {chip.strength !== undefined && (
+            <div className={styles.strength}>
+              <NumberField {...chip.strength} />
+            </div>
+          )}
+          {props.stacks !== undefined && <Stepper {...props.stacks} />}
         </div>
       )}
-      {props.stacks !== undefined && <Stepper {...props.stacks} />}
-      <Button variant="ghost" icon="close" label={chip.removeLabel} onPress={props.onRemove} />
     </div>
   );
 };
