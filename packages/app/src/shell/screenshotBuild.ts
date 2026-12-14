@@ -90,44 +90,27 @@ export const importedBuild = (build: Build, read: ReadBuild, library: Library): 
   return withSlots(start, slots);
 };
 
+/** Each slot's label, in ModGrid's order: the eight mods, then the arcane over the exilus. */
 const SLOTS: readonly (readonly [SlotId, string])[] = [
   ...Array.from({ length: MOD_SLOTS }, (_, at) => [at, `Slot ${String(at + 1)}`] as const),
-  ['exilus', 'Exilus'],
   ['arcane', 'Arcane'],
+  ['exilus', 'Exilus'],
 ];
 
-export type ReviewRow = {
+/** A slot as read, for the player to check: its mod, or none (ABA-371). */
+export type ReviewTile = {
+  /** "Slot 1", as ModGrid names it. */
   readonly label: string;
-  readonly now: string;
-  readonly read: string;
-  /** Read as the closest name, not letter for letter. */
-  readonly isUnsure: boolean;
+  readonly item?: Module;
+  /** Read letter for letter; else the closest name, which the review marks. */
+  readonly isExact: boolean;
 };
 
-const NONE = '—';
-
-/** What the build has and what was read, the weapon then slot by slot, for the player to check. */
-export const reviewOf = (build: Build, read: ReadBuild, library: Library): readonly ReviewRow[] => {
-  const nameOf = (moduleId: string) => library.modules.get(moduleId)?.name ?? moduleId;
-  const weapon = library.weapons.get(build.build.weaponId)?.name ?? build.build.weaponId;
-  const slotRow = ([slot, label]: readonly [SlotId, string]) => {
-    const now = build.slots[String(slot)];
+/** What was read, slot by slot, in ModGrid's order. */
+export const tilesOf = (read: ReadBuild): readonly ReviewTile[] =>
+  SLOTS.map(([slot, label]) => {
     const found = read.slots.find((each) => each.slot === slot);
-    return {
-      label,
-      now: now === undefined ? NONE : `${nameOf(now.moduleId)}, rank ${String(now.rank)}`,
-      read:
-        found === undefined
-          ? NONE
-          : `${found.item.name}, rank ${String(found.item.rank?.max ?? 0)}`,
-      isUnsure: found?.isExact === false,
-    };
-  };
-  const weaponRow = {
-    label: 'Weapon',
-    now: weapon,
-    read: read.weapon?.item.name ?? weapon,
-    isUnsure: read.weapon?.isExact === false,
-  };
-  return [weaponRow, ...SLOTS.map(slotRow)];
-};
+    return found === undefined
+      ? { label, isExact: true }
+      : { label, item: found.item, isExact: found.isExact };
+  });

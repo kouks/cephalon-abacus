@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { cardWords } from '@/testing/arsenal';
+import { cardWords, SICARUS_ARSENAL } from '@/testing/arsenal';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, withSlots } from '../builds';
@@ -39,19 +39,34 @@ const upload = async () => {
   await userEvent.upload(input, new File(['png'], 'arsenal.png', { type: 'image/png' }));
 };
 
-const rowText = (name: string) =>
-  within(screen.getByRole('row', { name: new RegExp(`^${name} `) }))
-    .getAllByRole('cell')
-    .map((cell) => cell.textContent);
+const tilesIn = (list: string) =>
+  within(screen.getByRole('list', { name: list }))
+    .getAllByRole('listitem')
+    .map((tile) => tile.textContent);
 
-it('reads a screenshot, then shows what it changes, slot by slot, before anything changes', async () => {
+it('reads a screenshot, then tiles its slots as read, before anything changes', async () => {
   const { onReplace } = dialog();
   await upload();
-  await screen.findByRole('table');
-  expect(rowText('Weapon')).toEqual(['Felarx', 'Felarx']);
-  expect(rowText('Slot 1')).toEqual(['Primed Ravage, rank 3', 'Galvanized Hell, rank 10']);
-  expect(rowText('Slot 2')).toEqual(['—', 'Critical Deceleration, rank 5 ?']);
+  await screen.findByRole('list', { name: 'Mods' });
+  expect(screen.getByRole('heading', { name: 'Felarx' })).toBeTruthy();
+  expect(tilesIn('Mods').slice(0, 3)).toEqual([
+    'Slot 1: Galvanized Hell',
+    'Slot 2: Critical Deceleration, the closest name',
+    'Slot 3: empty',
+  ]);
+  expect(tilesIn('Arcane and exilus')).toEqual(['Arcane: empty', 'Exilus: empty']);
+  expect(screen.getByText('Closest match to what was read: check it')).toBeTruthy();
+  expect(screen.getByText('Ranks aren’t read: each mod goes in at max rank')).toBeTruthy();
   expect(onReplace).not.toHaveBeenCalled();
+});
+
+it('names the weapon it changes to, and what it leaves out', async () => {
+  const words = [...SICARUS_ARSENAL, ...cardWords('Serration', 1125, 290)];
+  dialog({ readWords: () => Promise.resolve(words) });
+  await upload();
+  const heading = await screen.findByRole('heading', { level: 3 });
+  expect(heading.textContent).toBe('Felarx replaced by Sicarus');
+  expect(screen.getByText('Left out, as it doesn’t fit the Sicarus: Serration')).toBeTruthy();
 });
 
 it('replaces the build with the one read, each mod at its max rank', async () => {
