@@ -36,15 +36,19 @@ describe('what the sample run’s graphs draw', () => {
     expect(types).toBeCloseTo(fight.direct, 3);
   });
 
-  it('draws the Incarnon form from each swap to it until the swap back', () => {
+  it('draws the Incarnon form from each swap to it until the swap back, and marks each swap', () => {
     const swaps = fight.timeline.events.filter((event) => event.kind === 'swap');
-    const forms = eventsOf(fight).filter(({ kind }) => kind === 'incarnon');
+    const incarnon = eventsOf(fight).filter(({ kind }) => kind === 'incarnon');
     expect(swaps.length).toBeGreaterThan(0);
-    expect(forms[0]).toEqual({
+    expect(incarnon.find(({ until }) => until !== undefined)).toEqual({
       kind: 'incarnon',
       t: swaps[0]?.t,
       until: swaps[1]?.t ?? fight.lasted,
     });
+    // A band as long as the run reads as the plot's ground: each swap is a line of its own (ABA-339).
+    expect(incarnon.filter(({ until }) => until === undefined)).toEqual(
+      swaps.map(({ t }) => ({ kind: 'incarnon', t })),
+    );
   });
 
   it('draws health from full down, and the gauge from the hits', () => {

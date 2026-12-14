@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
+import { formatStat } from '@/format/numbers';
 import { STORAGE_KEY } from '@/sample/stored';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
@@ -51,6 +52,18 @@ it('draws damage and DoT on one time axis, the run’s events over them, and its
   await userEvent.keyboard('{Escape}');
   await userEvent.click(screen.getByRole('tab', { name: /^Timeline/ }));
   expect(screen.getByText('Galvanized Hell')).toBeTruthy();
+});
+
+it('marks where the Felarx swaps to its Incarnon form, until Incarnon is turned off (ABA-339)', async () => {
+  renderRun();
+  const swaps = felarx.fight.timeline.events.filter(({ kind }) => kind === 'swap');
+  const swap = `[title="Incarnon swap at ${formatStat(swaps[0]?.t ?? 0)} s"]`;
+  const marks = () => [...document.querySelectorAll(swap)].map(({ textContent }) => textContent);
+  expect(swaps.length).toBeGreaterThan(0);
+  expect(marks()).toContain('◆');
+  await userEvent.click(screen.getByRole('button', { name: 'Events shown' }));
+  await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Incarnon' }));
+  expect(marks()).toEqual([]);
 });
 
 it('turns a graph on by its toggle, keeps the layout, and removes a graph', async () => {

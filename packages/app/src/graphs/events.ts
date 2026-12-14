@@ -2,7 +2,7 @@
 export const EVENT_KINDS = {
   reload: { name: 'Reloads', one: 'Reload', glyph: 'R' },
   kill: { name: 'Kills elsewhere', one: 'Kill elsewhere', glyph: '▲' },
-  incarnon: { name: 'Incarnon', one: 'Incarnon form', glyph: '◆' },
+  incarnon: { name: 'Incarnon', one: 'Incarnon swap', glyph: '◆' },
   break: { name: 'Breaks', one: 'Layer broken', glyph: '◇' },
   death: { name: 'Death', one: 'Enemy dies', glyph: '✕' },
   end: { name: 'End of the run', one: 'End of the run, the enemy alive', glyph: '■' },
@@ -10,7 +10,7 @@ export const EVENT_KINDS = {
 
 export type EventKind = keyof typeof EVENT_KINDS;
 
-/** Something that happened in the fight: at a moment, or over a stretch of it (a reload). */
+/** Something that happened in the fight: at a moment, or over a stretch of it (a reload, the Incarnon form). */
 export type FightEvent = { readonly kind: EventKind; readonly t: number; readonly until?: number };
 
 /** A line or band every graph draws for an event that is shown. */

@@ -36,7 +36,7 @@ const magazinesOf = (fight: SimulationResult): readonly Window[] => {
 /** Each stretch in the Incarnon form. */
 const formsOf = (fight: SimulationResult): readonly Window[] =>
   eventsOf(fight)
-    .filter(({ kind }) => kind === 'incarnon')
+    .filter(({ kind, until }) => kind === 'incarnon' && until !== undefined)
     .map(({ t, until }, index) => ({
       id: `form-${String(index + 1)}`,
       label: `Incarnon form ${String(index + 1)}`,
