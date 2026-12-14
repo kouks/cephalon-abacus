@@ -33,6 +33,17 @@ it('opens the build screen at /build, the app name its heading, while the librar
   expect(page).not.toContain('Scenario, as JSON');
 });
 
+it('titles the page with the build on screen, and with the app alone off it (ABA-397)', () => {
+  // index.html's title, which React's goes in front of.
+  document.head.innerHTML = '<title>Cephalon Abacus</title>';
+  const { unmount } = render(at('/build'));
+  expect(document.title).toBe('Felarx – Cephalon Abacus');
+  unmount();
+  expect(document.title).toBe('Cephalon Abacus');
+  render(at('/'));
+  expect(document.title).toBe('Cephalon Abacus');
+});
+
 it.each(['/', '/nowhere'])('opens the landing page at %s', async (path) => {
   render(at(path));
   expect(await screen.findByRole('link', { name: 'Cephalon Abacus' })).toBeTruthy();
