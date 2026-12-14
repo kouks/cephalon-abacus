@@ -3,12 +3,8 @@ import type { AttackMetrics } from '@abacus/engine';
 import type { Option } from '@/ui/options';
 
 import { withBonusDamage } from '../valence';
-import { type StatRow, statRowsOf, typeRowsOf } from '../weaponText';
+import { attackRowsOf } from '../weaponText';
 import type { WeaponCardProps } from './WeaponCard';
-
-/** The damage, then what it is made of, then the rest. */
-const withTypes = ([damage, ...rest]: readonly StatRow[], types: readonly StatRow[]) =>
-  damage === undefined ? rest : [damage, ...types, ...rest];
 
 /** A firing mode's stats, its damage by type under its damage. */
 const sectionOf = ({ weapon, progenitor }: WeaponCardProps, attack: AttackMetrics) => {
@@ -17,7 +13,7 @@ const sectionOf = ({ weapon, progenitor }: WeaponCardProps, attack: AttackMetric
   return {
     id: attack.attackId,
     name: attack.name,
-    rows: withTypes(statRowsOf(attack, weapon.melee !== undefined), typeRowsOf(attack, damage)),
+    rows: attackRowsOf(attack, damage, weapon.melee !== undefined),
   };
 };
 

@@ -93,6 +93,12 @@ export const typeRowsOf = (attack: AttackMetrics, damage: Attack['damage']): rea
     });
 };
 
+/** The damage, then what it is made of, then the rest: a firing mode's rows on the weapon card. */
+export const attackRowsOf = (attack: AttackMetrics, damage: Attack['damage'], isMelee = false) => {
+  const [total, ...rest] = statRowsOf(attack, isMelee);
+  return total === undefined ? rest : [total, ...typeRowsOf(attack, damage), ...rest];
+};
+
 const TRIGGERS: Readonly<Record<Attack['trigger'], string>> = {
   semi: 'Semi-auto',
   auto: 'Auto',
