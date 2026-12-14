@@ -1,10 +1,11 @@
-import { Button } from '@/ui/Button/Button';
+import { Button } from 'react-aria-components';
+
 import { hidden } from '@/ui/Control.css';
 import { Switch } from '@/ui/Switch/Switch';
 
 import { BuildsMenu, type BuildsMenuProps } from '../BuildsMenu/BuildsMenu';
-import * as styles from '../CompareSheet/CompareSheet.css';
 import type { useCompareSheet } from '../CompareSheet/CompareSheet.hooks';
+import * as styles from './SheetHead.css';
 
 type View = ReturnType<typeof useCompareSheet>;
 
@@ -17,15 +18,15 @@ export type SheetHeadProps = {
 const Head = ({ head }: { readonly head: View['heads'][number] }) => (
   <th scope="col" className={styles.head} style={head.style}>
     <div className={styles.headParts}>
-      <Button variant="ghost" size="xs" onPress={head.onOpen}>
+      <Button className={styles.name} onPress={head.onOpen}>
         <span className={hidden}>{`Open ${head.name}`}</span>
         <span aria-hidden>{`${head.letter} · ${head.weapon}`}</span>
       </Button>
-      {head.label !== undefined && <span className={styles.secondary}>{head.label}</span>}
+      {head.label !== undefined && <span className={styles.label}>{head.label}</span>}
       {head.problem !== undefined && (
         <span className={styles.problem}>
           {head.problem.title}
-          <span className={styles.note}>{head.problem.detail}</span>
+          <span className={styles.detail}>{head.problem.detail}</span>
         </span>
       )}
       <label className={styles.radio}>

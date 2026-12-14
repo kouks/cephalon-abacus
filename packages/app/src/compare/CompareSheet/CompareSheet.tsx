@@ -30,7 +30,7 @@ type ResultProps = {
 };
 
 const Result = ({ cell, base }: ResultProps) => (
-  <td className={styles.value}>
+  <td className={styles.resultValue}>
     <span className={styles.big}>{cell.value}</span>
     {cell.change !== undefined && (
       <span className={styles.change[cell.change.direction]}>
@@ -62,7 +62,7 @@ export const CompareSheet = (props: CompareSheetProps) => {
           <tbody>
             {view.results.map(({ label, cells }) => (
               <tr key={label}>
-                <th scope="row" className={styles.name}>
+                <th scope="row" className={styles.resultName}>
                   {label}
                 </th>
                 {cells.map((cell, index) => (

@@ -9,6 +9,7 @@ export const leastWidth = createVar();
 export const paint = createVar();
 
 export const panel = style({
+  overflow: 'hidden',
   border: `1px solid ${theme.color.line.default}`,
   borderRadius: theme.radius.lg,
   background: theme.color.surface.panel,
@@ -28,112 +29,53 @@ export const table = style({
 
 export const rail = style({ width: '14%' });
 
-const cell = {
-  padding: `${theme.space[3]} ${theme.space[4]}`,
-  borderTop: `1px solid ${theme.color.line.subtle}`,
+const rule = `1px solid ${theme.color.line.default}`;
+
+/** A cell of the rail down the left, on the raised ground. */
+const railCell = {
   textAlign: 'left',
-  verticalAlign: 'top',
+  fontWeight: theme.weight.regular,
+  background: theme.color.surface.raised,
 } as const;
 
-export const corner = style({ ...cell, borderTop: 'none' });
-
-export const cornerParts = style({ display: 'grid', gap: theme.space[3], justifyItems: 'start' });
-
-/** A build's head: a bar of its colour along the top, then its name, label and the radio. */
-export const head = style({
-  ...cell,
-  borderTop: 'none',
-  boxShadow: `inset 0 3px 0 ${paint}`,
-  fontWeight: theme.weight.regular,
-});
-
-export const headParts = style({ display: 'grid', gap: theme.space[1], justifyItems: 'start' });
-
-export const secondary = style({ color: theme.color.text.secondary, fontSize: theme.size.sm });
-
-export const problem = style({ color: theme.color.feedback.danger, fontSize: theme.size.sm });
-
-export const radio = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: theme.space[2],
-  minHeight: theme.control.xs,
-  color: theme.color.text.secondary,
+/** A result's name: small muted capitals, in the middle of its row. */
+export const resultName = style({
+  ...railCell,
+  padding: `0 ${theme.space[5]}`,
+  borderTop: rule,
+  verticalAlign: 'middle',
+  color: theme.color.text.muted,
   fontSize: theme.size.sm,
-  cursor: 'pointer',
+  fontWeight: theme.weight.semibold,
+  letterSpacing: theme.tracking.caps,
+  textTransform: 'uppercase',
 });
 
-export const radioInput = style({ margin: 0, accentColor: theme.color.accent.base });
-
-export const name = style({
-  ...cell,
-  fontWeight: theme.weight.regular,
-  color: theme.color.text.secondary,
+export const resultValue = style({
+  padding: `${theme.space[3]} ${theme.space[5]}`,
+  borderTop: rule,
+  borderLeft: rule,
+  textAlign: 'left',
+  verticalAlign: 'top',
+  color: theme.color.text.primary,
 });
-
-export const part = style({ paddingInlineStart: theme.space[6], fontSize: theme.size.sm });
-
-export const value = style({ ...cell, color: theme.color.text.primary });
 
 export const big = style({
-  display: 'block',
   fontSize: theme.size.xl,
   fontWeight: theme.weight.bold,
   lineHeight: theme.leading.snug,
 });
 
-const block = style({ display: 'block' });
+const beside = style({ marginInlineStart: theme.space[2], fontSize: theme.size.md });
 
 export const change = styleVariants({
-  better: [block, { color: theme.color.feedback.success }],
-  worse: [block, { color: theme.color.feedback.danger }],
-  same: [block, { color: theme.color.text.secondary }],
+  better: [beside, { color: theme.color.feedback.success }],
+  worse: [beside, { color: theme.color.feedback.danger }],
+  same: [beside, { color: theme.color.text.secondary }],
 });
 
 export const note = style({
   display: 'block',
-  color: theme.color.text.secondary,
+  color: theme.color.text.muted,
   fontSize: theme.size.sm,
-});
-
-/** A group's heading row: on the raised ground, its fold button, its title in capitals, its note. */
-export const groupHead = style({
-  height: theme.control.md,
-  padding: `0 ${theme.space[2]}`,
-  borderTop: `1px solid ${theme.color.line.default}`,
-  background: theme.color.surface.raised,
-  textAlign: 'left',
-});
-
-export const groupParts = style({ display: 'flex', alignItems: 'center', gap: theme.space[3] });
-
-export const groupTitle = style({ margin: 0, fontSize: 'inherit' });
-
-export const caps = style({
-  textTransform: 'uppercase',
-  letterSpacing: theme.tracking.caps,
-  fontSize: theme.size.sm,
-  fontWeight: theme.weight.semibold,
-});
-
-export const swatch = style({
-  display: 'inline-block',
-  width: theme.space[2],
-  height: theme.space[2],
-  marginInlineEnd: theme.space[2],
-  borderRadius: theme.radius.sm,
-  background: paint,
-});
-
-const stripes = `repeating-linear-gradient(135deg, ${paint} 0 2px, transparent 2px 5px)`;
-
-export const hatched = style({ background: stripes });
-
-export const track = style({ display: 'block', height: '6px', marginTop: theme.space[1] });
-
-export const bar = style({
-  display: 'block',
-  height: '100%',
-  borderRadius: theme.radius.sm,
-  background: paint,
 });
