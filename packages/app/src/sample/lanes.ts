@@ -5,27 +5,51 @@ import type { Range } from '@/graphs/time';
 
 import { eventsOf } from './events';
 import { shotsOf } from './shots';
-import { reloadsOf, windowsOf } from './windows';
+import { magazinesOf, reloadsOf } from './windows';
 
 const EPSILON = 1e-9;
 
 const counted = (count: number, one: string) =>
   `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
 
-const stretchesOf = (fight: SimulationResult, kind: 'reload' | 'incarnon') =>
+const stretchesOf = (fight: SimulationResult, kind: 'reload' | 'swap' | 'incarnon') =>
   eventsOf(fight)
     .filter((event) => event.kind === kind && event.until !== undefined)
     .map(({ t, until = fight.lasted }) => ({ id: `${kind}-${String(t)}`, t, until }));
 
+/** "Reload · 3.7 s", and what the cursor says through it: "reloading". */
+const pausesOf = (fight: SimulationResult) => {
+  const forms = stretchesOf(fight, 'incarnon');
+  const isToForm = (until: number) => forms.some(({ t }) => Math.abs(t - until) < EPSILON);
+  return [
+    ...stretchesOf(fight, 'reload').map((reload) => ({
+      ...reload,
+      name: 'Reload',
+      doing: 'reloading',
+    })),
+    ...stretchesOf(fight, 'swap').map((swap) => ({
+      ...swap,
+      name: 'Swap',
+      doing: isToForm(swap.until) ? 'swapping to the Incarnon form' : 'swapping back',
+    })),
+  ]
+    .toSorted((one, other) => one.t - other.t)
+    .map(({ name, ...pause }) => ({
+      ...pause,
+      label: `${name} · ${formatStat(pause.until - pause.t)} s`,
+    }));
+};
+
 /**
  * The weapon over the run: each magazine, the module cast to load it where one was (ABA-390), and a
- * tick for each shot in it, its reloads, and its Incarnon form.
+ * tick for each shot in it, its reloads and Incarnon swaps, which it can't fire through (ABA-401),
+ * and its Incarnon form.
  */
 export const weaponLaneOf = (fight: SimulationResult, label: string) => {
   const shots = shotsOf(fight.trace).map(({ t }) => t);
   const casts = reloadsOf(fight).filter(({ castBy }) => castBy !== undefined);
   const castAt = (t: number) => casts.find((cast) => Math.abs(cast.t - t) < 1e-6)?.castBy;
-  const kept = windowsOf(fight).filter(({ id }) => id.startsWith('magazine-'));
+  const kept = magazinesOf(fight);
   const ranges =
     kept.length > 0 ? kept.map(({ range }) => range) : [{ from: 0, until: fight.lasted }];
   const magazines = ranges.flatMap((range, index) =>
@@ -42,16 +66,12 @@ export const weaponLaneOf = (fight: SimulationResult, label: string) => {
           },
         ],
   );
-  const reloads = stretchesOf(fight, 'reload').map((reload) => ({
-    ...reload,
-    label: `Reload · ${formatStat(reload.until - reload.t)} s`,
-  }));
   const where = kept.length > 0 ? ` in ${counted(magazines.length, 'magazine')}` : '';
   return {
     label,
     words: `${counted(shots.length, 'shot')}${where}, a tick each`,
     magazines,
-    reloads,
+    reloads: pausesOf(fight),
     forms: stretchesOf(fight, 'incarnon'),
   };
 };

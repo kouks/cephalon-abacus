@@ -43,8 +43,8 @@ describe('an Incarnon melee weapon in a fight (BIBLE §14, ABA-147)', () => {
   it('turns its form on with a heavy attack at 5x or more, for 90 s, not renewed', () => {
     const { swaps = [] } = fight(100, 5);
     expect(swaps.slice(0, 2)).toEqual([
-      { at: 0.4, toForm: true },
-      { at: 90.4, toForm: false },
+      { at: 0.4, until: 0.4, toForm: true },
+      { at: 90.4, until: 90.4, toForm: false },
     ]);
     expect(swaps[2]?.toForm).toBe(true);
     expect(swaps[2]?.at).toBeGreaterThan(90.4);

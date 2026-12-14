@@ -45,7 +45,8 @@ it('opens the shot of a bar clicked under its graph, and moves to the next and c
   const plot = must(slider.closest(`.${bars.plot}`)?.parentElement, 'No plot');
   fireEvent.pointerDown(plot, { clientX: 1 });
   const shot = screen.getByRole('region', { name: 'Shot 1' });
-  expect(within(shot).getByText('At 0 s')).toBeTruthy();
+  // The Felarx swaps to its form, which starts a magazine of its own (ABA-401).
+  expect(within(shot).getByText('At 0 s · magazine 1')).toBeTruthy();
   expect(
     within(shot).getByRole('button', { name: 'Previous shot' }).getAttribute('aria-disabled'),
   ).toBe('true');

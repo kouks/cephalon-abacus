@@ -54,15 +54,16 @@ it('draws damage and DoT on one time axis, the run’s events over them, and its
   expect(screen.getByText('Galvanized Hell')).toBeTruthy();
 });
 
-it('marks where the Felarx swaps to its Incarnon form, until Incarnon is turned off (ABA-339)', async () => {
+it('marks how long the Felarx swaps to its Incarnon form, until the swaps are turned off (ABA-401)', async () => {
   renderRun();
-  const swaps = felarx.fight.timeline.events.filter(({ kind }) => kind === 'swap');
-  const swap = `[title="Incarnon swap at ${formatStat(swaps[0]?.t ?? 0)} s"]`;
+  const [first] = felarx.fight.timeline.events.filter((event) => event.kind === 'swap');
+  const swap = `[title="Incarnon swap at ${formatStat(first?.t ?? 0)} s"]`;
   const marks = () => [...document.querySelectorAll(swap)].map(({ textContent }) => textContent);
-  expect(swaps.length).toBeGreaterThan(0);
-  expect(marks()).toContain('◆');
+  expect(marks()).toEqual([
+    `Incarnon swap · ${formatStat((first?.until ?? 0) - (first?.t ?? 0))} s`,
+  ]);
   await userEvent.click(screen.getByRole('button', { name: 'Events shown' }));
-  await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Incarnon' }));
+  await userEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Incarnon swaps' }));
   expect(marks()).toEqual([]);
 });
 

@@ -92,13 +92,16 @@ describe('an Incarnon gun in a fight (BIBLE §14, ABA-146)', () => {
   /**
    * 12 headshots fill the gauge: the 12th shot at 4.4 s empties the magazine too, and the swap takes
    * the 2 s reload from 4.8 s. The form fires its 216 rounds at 6.67 a second from 6.8 s, and swaps
-   * back after its last.
+   * back after its last, which takes 2 s too (ABA-401).
    */
   it('swaps to its form once 12 weak point hits fill the gauge, and back once its rounds are spent', () => {
-    const { swaps = [] } = fight(true);
+    const { swaps = [], timeline } = fight(true);
     expect(swaps.map(({ toForm }) => toForm)).toEqual([true, false]);
     expect(swaps[0]?.at).toBeCloseTo(4.8, 9);
     expect(swaps[1]?.at).toBeCloseTo(6.8 + 216 / 6.67, 6);
+    const recorded = timeline.events.filter((event) => event.kind === 'swap');
+    expect(recorded.map(({ until }) => until)).toEqual(swaps.map(({ at }) => at + 2));
+    expect(recorded[0]?.until).toBeCloseTo(6.8, 9);
   });
 
   it('traces the gauge each shot fired at, 18 a headshot before it, and the form’s hits', () => {

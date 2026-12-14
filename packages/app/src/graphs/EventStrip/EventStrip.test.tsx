@@ -41,17 +41,17 @@ it('marks the kinds shown in the window, a band with its name and length', () =>
   expect(document.querySelector('[title="Reload at 6 s"]')).not.toBeNull();
 });
 
-it('marks each Incarnon swap with its glyph, and the form as a band with its length (ABA-339)', () => {
+it('draws an Incarnon swap as a band with its length, the form after it, and a melee swap as a glyph (ABA-401)', () => {
   const swaps: readonly FightEvent[] = [
-    { kind: 'incarnon', t: 1.5, until: 9 },
-    { kind: 'incarnon', t: 1.5 },
-    { kind: 'incarnon', t: 9 },
+    { kind: 'swap', t: 1.5, until: 3 },
+    { kind: 'incarnon', t: 3, until: 9 },
+    { kind: 'swap', t: 9 },
   ];
-  render(<EventStrip events={swaps} end={10} shown={['incarnon']} onToggle={vi.fn()} />);
-  expect(document.querySelector('[title="Incarnon swap at 9 s"]')?.textContent).toBe('◆');
-  const marks = [...document.querySelectorAll('[title="Incarnon swap at 1.5 s"]')];
-  // The band first, so the glyph is drawn over it.
-  expect(marks.map(({ textContent }) => textContent)).toEqual(['Incarnon form · 7.5 s', '◆']);
+  render(<EventStrip events={swaps} end={10} shown={['incarnon', 'swap']} onToggle={vi.fn()} />);
+  const textOf = (title: string) => document.querySelector(`[title="${title}"]`)?.textContent;
+  expect(textOf('Incarnon swap at 1.5 s')).toBe('Incarnon swap · 1.5 s');
+  expect(textOf('Incarnon form at 3 s')).toBe('Incarnon form · 6 s');
+  expect(textOf('Incarnon swap at 9 s')).toBe('◆');
 });
 
 it('marks each cast with its glyph, named by its module where it has one (ABA-390)', () => {

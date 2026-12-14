@@ -130,8 +130,11 @@ export type Context = Setup & {
   readonly swaps: Swap[];
 };
 
-/** An Incarnon gun's swap: when it started, and whether to its form or back (BIBLE §14). */
-export type Swap = { readonly at: number; readonly toForm: boolean };
+/**
+ * A swap to the Incarnon form or back (BIBLE §14): when it started and ended, a gun's as long as the
+ * form's reload, a melee form's at once.
+ */
+export type Swap = { readonly at: number; readonly until: number; readonly toForm: boolean };
 
 /** The enemy dies at the moment its health is gone. */
 export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>

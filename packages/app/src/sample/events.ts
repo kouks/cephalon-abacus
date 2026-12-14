@@ -2,13 +2,13 @@ import type { SimulationResult } from '@abacus/engine';
 
 import type { FightEvent } from '@/graphs/events';
 
-/** The run's Incarnon form as stretches: from each swap to it until the swap back, or the end. */
+/** The run's Incarnon form as stretches: from the end of each swap to it until the swap back, or the end. */
 const formsOf = ({ timeline, lasted }: SimulationResult): readonly FightEvent[] => {
   const forms: FightEvent[] = [];
   let from: number | undefined;
   for (const event of timeline.events) {
     if (event.kind !== 'swap') continue;
-    if (event.toForm) from = event.t;
+    if (event.toForm) from = event.until;
     else forms.push({ kind: 'incarnon', t: from ?? 0, until: event.t });
     if (!event.toForm) from = undefined;
   }
@@ -17,9 +17,9 @@ const formsOf = ({ timeline, lasted }: SimulationResult): readonly FightEvent[] 
 
 /**
  * What the events lane marks: reloads, ability casts, each named by its module where it has one
- * (ABA-390), kills elsewhere, breaks, the death or the run's end alive,
- * and the Incarnon form, each swap to it or back a moment of its own, as a band as long as the run
- * reads as the plot's ground (ABA-339). The form comes first, so its swap is drawn over it.
+ * (ABA-390), kills elsewhere, breaks, the death or the run's end alive, and the Incarnon form, each
+ * swap to it or back a stretch of its own, which the gun can't fire through, or a moment where it
+ * takes none, a melee form's (ABA-339, ABA-401).
  */
 export const eventsOf = (fight: SimulationResult): readonly FightEvent[] =>
   [
@@ -31,6 +31,9 @@ export const eventsOf = (fight: SimulationResult): readonly FightEvent[] =>
         const label = event.source && `${event.source.name} cast`;
         return [{ kind: 'cast', t: event.t, ...(label !== undefined && { label }) }];
       }
-      return [{ kind: event.kind === 'swap' ? 'incarnon' : event.kind, t: event.t }];
+      if (event.kind === 'swap') {
+        return [{ kind: 'swap', t: event.t, ...(event.until > event.t && { until: event.until }) }];
+      }
+      return [{ kind: event.kind, t: event.t }];
     }),
   ].toSorted((one, other) => one.t - other.t);
