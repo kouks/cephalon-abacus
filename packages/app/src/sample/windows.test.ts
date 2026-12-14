@@ -10,7 +10,7 @@ const { fight } = felarx;
 describe('the windows a run offers', () => {
   it('starts with the whole run, then each Incarnon form', () => {
     const windows = windowsOf(fight);
-    const [form] = eventsOf(fight).filter(({ kind }) => kind === 'incarnon');
+    const form = eventsOf(fight).find(({ kind, until }) => kind === 'incarnon' && until);
     expect(windows[0]).toBe(WHOLE_RUN);
     expect(windows.find(({ id }) => id === 'form-1')).toEqual({
       id: 'form-1',

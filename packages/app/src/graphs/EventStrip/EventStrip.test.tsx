@@ -40,3 +40,16 @@ it('marks the kinds shown in the window, a band with its name and length', () =>
   expect(document.querySelector('[title="Enemy dies at 8.4 s"]')).toBeNull();
   expect(document.querySelector('[title="Reload at 6 s"]')).not.toBeNull();
 });
+
+it('marks each Incarnon swap with its glyph, and the form as a band with its length (ABA-339)', () => {
+  const swaps: readonly FightEvent[] = [
+    { kind: 'incarnon', t: 1.5, until: 9 },
+    { kind: 'incarnon', t: 1.5 },
+    { kind: 'incarnon', t: 9 },
+  ];
+  render(<EventStrip events={swaps} end={10} shown={['incarnon']} onToggle={vi.fn()} />);
+  expect(document.querySelector('[title="Incarnon swap at 9 s"]')?.textContent).toBe('◆');
+  const marks = [...document.querySelectorAll('[title="Incarnon swap at 1.5 s"]')];
+  // The band first, so the glyph is drawn over it.
+  expect(marks.map(({ textContent }) => textContent)).toEqual(['Incarnon form · 7.5 s', '◆']);
+});

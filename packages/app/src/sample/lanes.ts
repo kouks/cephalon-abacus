@@ -14,7 +14,7 @@ const counted = (count: number, one: string) =>
 
 const stretchesOf = (fight: SimulationResult, kind: 'reload' | 'incarnon') =>
   eventsOf(fight)
-    .filter((event) => event.kind === kind)
+    .filter((event) => event.kind === kind && event.until !== undefined)
     .map(({ t, until = fight.lasted }) => ({ id: `${kind}-${String(t)}`, t, until }));
 
 /** The weapon over the run: each magazine and a tick for each shot in it, its reloads, and its Incarnon form. */
