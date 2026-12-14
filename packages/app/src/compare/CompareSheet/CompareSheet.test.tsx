@@ -1,0 +1,74 @@
+import { render, screen, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+
+import { comparedTabs, sixCompared } from '@/testing/comparison';
+
+import { CompareSheet, type CompareSheetProps } from './CompareSheet';
+
+const three = sixCompared.slice(0, 3);
+
+const props = (overrides: Partial<CompareSheetProps> = {}): CompareSheetProps => ({
+  builds: three,
+  menu: { builds: comparedTabs, compared: ['1', '2', '3'], onToggle: vi.fn() },
+  baseline: '1',
+  onBaseline: vi.fn(),
+  onOpen: vi.fn(),
+  ...overrides,
+});
+
+const cellsOf = (row: string) =>
+  within(screen.getByRole('row', { name: new RegExp(`^${row}`) })).getAllByRole('cell');
+
+describe('CompareSheet', () => {
+  it('heads a column for each build, whose name opens it', async () => {
+    const onOpen = vi.fn();
+    render(<CompareSheet {...props({ onOpen })} />);
+    expect(screen.getAllByRole('columnheader')).toHaveLength(3);
+    await userEvent.click(screen.getByRole('button', { name: 'Open B · Felarx · Crit' }));
+    expect(onOpen).toHaveBeenCalledWith('2');
+  });
+
+  it('sets each change against the baseline, which a head’s radio picks', async () => {
+    const onBaseline = vi.fn();
+    const { rerender } = render(<CompareSheet {...props({ onBaseline })} />);
+    const [a, b] = cellsOf('Burst DPS');
+    expect(a?.textContent).not.toContain('%');
+    expect(b?.textContent).toMatch(/\+\d.*% vs A · Felarx$/);
+    await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
+    expect(onBaseline).toHaveBeenCalledWith('2');
+    rerender(<CompareSheet {...props({ baseline: '2' })} />);
+    expect(cellsOf('Burst DPS')[0]?.textContent).toMatch(/-\d.*% vs B · Felarx · Crit$/);
+    expect(
+      screen.getByRole<HTMLInputElement>('radio', { name: 'Baseline: B · Felarx · Crit' }).checked,
+    ).toBe(true);
+  });
+
+  it('shows only the rows that differ, and counts the rest, until the switch is off', async () => {
+    render(<CompareSheet {...props()} />);
+    screen.getByText('The same on every build');
+    expect(screen.queryByRole('rowheader', { name: 'Warframe' })).toBeNull();
+    screen.getByText('What each adds to burst DPS · 3 on every build');
+    screen.getByRole('rowheader', { name: 'Primed Ravage' });
+    await userEvent.click(screen.getByRole('switch', { name: 'Only what differs' }));
+    screen.getByRole('rowheader', { name: 'Warframe' });
+    screen.getByRole('rowheader', { name: 'Galvanized Hell' });
+    expect(screen.queryByText('The same on every build')).toBeNull();
+  });
+
+  it('folds a group to its heading', async () => {
+    render(<CompareSheet {...props()} />);
+    const mods = screen.getByRole('button', { name: 'Mods' });
+    await userEvent.click(mods);
+    expect(mods.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('rowheader', { name: 'Primed Ravage' })).toBeNull();
+  });
+
+  it('shows a dash for a build that never kills, and for one the engine failed on, its problem', () => {
+    render(<CompareSheet {...props({ builds: sixCompared })} />);
+    const kills = cellsOf('Time to kill');
+    expect(kills[3]?.textContent).toMatch(/^—.*0% kill$/);
+    expect(kills[5]?.textContent).toBe('—');
+    screen.getByText('The engine failed');
+  });
+});
