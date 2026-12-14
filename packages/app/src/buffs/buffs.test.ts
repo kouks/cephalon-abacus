@@ -30,6 +30,7 @@ describe('givesOf', () => {
   it('says an extra hit by its type', () => {
     expect(givesOf(moduleOf('toxic-lash'), 1)).toBe('+30% as Toxin');
     expect(givesOf(moduleOf('resupply'), 2)).toBe('+50% as an element');
+    expect(givesOf(moduleOf('resupply'), 2, 'viral')).toBe('+50% as Viral');
   });
 });
 

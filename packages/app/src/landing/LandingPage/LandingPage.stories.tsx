@@ -33,9 +33,9 @@ type Story = StoryObj<typeof meta>;
 /** The page on the showcase's real fight, the library's counts and the in-game tests. */
 export const Default: Story = {};
 
-/** While the library loads. */
+/** While the library loads. It keeps the meta's showcase fight, which is slow to fight again. */
 export const Loading: Story = {
-  args: { engine: { ...engineNow, library: () => new Promise(() => undefined) } },
+  args: { engine: { ...meta.args.engine, library: () => new Promise(() => undefined) } },
 };
 
 /** With builds kept: the build screen's bar and their tabs, each opening the build screen on it. */

@@ -23,7 +23,7 @@ export const gives = style({
   fontSize: theme.size.sm,
 });
 
-/** The strength field and the stacks, side by side, wrapping where the chip is narrow. */
+/** The strength field, the element and the stacks, side by side, wrapping where the chip is narrow. */
 export const controls = style({
   gridColumn: '1 / -1',
   display: 'flex',
@@ -33,4 +33,4 @@ export const controls = style({
   marginTop: theme.space[2],
 });
 
-export const strength = style({ width: '9rem' });
+export const field = style({ width: '9rem' });
