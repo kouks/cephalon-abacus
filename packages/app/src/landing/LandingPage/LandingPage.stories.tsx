@@ -6,7 +6,6 @@ import { addBuild, DEFAULT_BUILDS } from '@/shell/builds';
 import { BUILDS_KEY, saveBuilds } from '@/shell/savedBuilds';
 import { engineNow } from '@/testing/engine';
 import { weaponOf } from '@/testing/library';
-import { showcaseRun, showcaseRuns } from '@/testing/showcase';
 
 import { LandingPage } from './LandingPage';
 
@@ -15,12 +14,8 @@ const meta = {
   component: LandingPage,
   parameters: { layout: 'fullscreen' },
   args: {
-    // The showcase's fight, fought once for every story, rather than again on each render.
-    engine: {
-      ...engineNow,
-      simulate: () => Promise.resolve({ status: 'simulated', result: showcaseRuns }),
-      sampleRun: () => Promise.resolve({ status: 'simulated', result: showcaseRun }),
-    },
+    // The page fights nothing: its showcase is kept ahead of time (ABA-398).
+    engine: engineNow,
     onStart: fn(),
     onOpen: fn(),
   },
@@ -33,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 /** The page on the showcase's real fight, the library's counts and the in-game tests. */
 export const Default: Story = {};
 
-/** While the library loads. It keeps the meta's showcase fight, which is slow to fight again. */
+/** While the library loads: the runs are there, the shot waits for its names. */
 export const Loading: Story = {
   args: { engine: { ...meta.args.engine, library: () => new Promise(() => undefined) } },
 };

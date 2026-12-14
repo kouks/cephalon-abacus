@@ -43,6 +43,7 @@
     "data:rivens": "node tools/run.ts packages/importers/src/wiki/rivens/writeRivens.ts",
     "data:update": "node tools/data/update/dataUpdate.ts",
     "bench": "node tools/run.ts tools/bench/buildPhase.ts",
+    "showcase:write": "vitest run --project app packages/app/src/landing/showcaseRun.test.ts --update",
     "deps:audit": "pnpm audit --audit-level high",
     "commit:check": "node tools/git/commitCheck.ts",
     "branch:check": "node tools/git/branchCheck.ts"

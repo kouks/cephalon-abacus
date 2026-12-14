@@ -8,8 +8,8 @@ import * as styles from './ShotShowcase.css';
 import { useShotShowcase } from './ShotShowcase.hooks';
 
 export type ShotShowcaseProps = {
-  /** The shot, once the engine has fought its run. */
-  readonly shot: ReturnType<typeof showcaseShotOf>;
+  /** The shot, once the library that names its parts is in. */
+  readonly shot: ReturnType<typeof showcaseShotOf> | undefined;
 };
 
 /** One shot of a real run: its pellets that landed alike as cards, and the factors of the one picked. */
@@ -18,7 +18,7 @@ export const ShotShowcase = (props: ShotShowcaseProps) => {
   if (showcase === undefined) {
     return (
       <div className={`${frame} ${styles.waiting}`}>
-        <Loading label="Fighting the run its shot is from" lines={6} />
+        <Loading label="Loading the library" lines={6} />
       </div>
     );
   }

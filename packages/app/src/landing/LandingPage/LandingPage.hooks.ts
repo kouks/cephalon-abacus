@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import type { Library } from '@abacus/data/load/library';
-import type { SimulationResult } from '@abacus/engine';
 
 import type { Engine } from '@/engine/connectEngine';
 import { browserStorage } from '@/sample/stored';
@@ -11,32 +10,23 @@ import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
 import { shareBuilds } from '@/shell/sharing';
 
 import inGameTests from '../inGameTests.json';
-import { SHOWCASE, showcaseShotOf, versionOf } from '../showcase';
+import { SHOWCASE_RUN, showcaseShotOf, versionOf } from '../showcase';
 import type { LandingPageProps } from './LandingPage';
 
-/** The library, the showcase's runs, and their median run fought again in full, for its shot. */
+/**
+ * The library, and the showcase's runs and shot, worked out ahead of time: a visit fights nothing
+ * (ABA-398). The shot waits for the library, which names its parts.
+ */
 const useShowcase = (engine: Engine) => {
   const [library, setLibrary] = useState<Library>();
-  const [runs, setRuns] = useState<SimulationResult>();
-  const [median, setMedian] = useState<SimulationResult>();
   useEffect(() => {
     void engine.library().then(setLibrary);
-    void engine.simulate(SHOWCASE).then(async (reply) => {
-      if (reply?.status !== 'simulated') return;
-      setRuns(reply.result);
-      const again = await engine.sampleRun({
-        ...SHOWCASE,
-        run: reply.result.spread?.picks.median ?? 0,
-      });
-      if (again?.status === 'simulated') setMedian(again.result);
-    });
   }, [engine]);
   const shot = useMemo(
-    () =>
-      median === undefined || library === undefined ? undefined : showcaseShotOf(median, library),
-    [median, library],
+    () => (library === undefined ? undefined : showcaseShotOf(SHOWCASE_RUN, library)),
+    [library],
   );
-  return { library, runs, shot };
+  return { library, spread: SHOWCASE_RUN.spread, shot };
 };
 
 /** The three points the tests section makes, the library's version in the second. */
@@ -91,13 +81,13 @@ const useKept = (library: Library | undefined, { onStart, onOpen }: LandingPageP
 /** The page's fight and words, the builds kept, and the dialog that picks a new build's weapon. */
 export const useLandingPage = (props: LandingPageProps) => {
   const { engine, onStart } = props;
-  const { library, runs, shot } = useShowcase(engine);
+  const { library, spread, shot } = useShowcase(engine);
   const kept = useKept(library, props);
   const [isPicking, setPicking] = useState(false);
   const version = library === undefined ? undefined : versionOf(library);
   return {
     library,
-    runs,
+    spread,
     shot,
     version,
     points: pointsOf(version ?? ''),
