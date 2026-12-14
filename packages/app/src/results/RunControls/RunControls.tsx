@@ -6,6 +6,8 @@ import { Progress } from '@/ui/Progress/Progress';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { warningTag } from '@/ui/Tag.css';
 
+import type { FightProgress } from '../fightProgress';
+
 import * as styles from './RunControls.css';
 import { useRunControls } from './RunControls.hooks';
 
@@ -14,8 +16,11 @@ export type RunControlsProps = {
   readonly onChange: (scenario: Scenario) => void;
   /** Runs the fight again as it is. */
   readonly onRerun: () => void;
-  /** How many Monte Carlo runs are done; absent before the first. */
-  readonly done?: number;
+  /**
+   * How many Monte Carlo runs are done, absent before the first: read here alone, so a run coming
+   * in renders the controls again, not the screen (ABA-333).
+   */
+  readonly progress?: FightProgress;
   /**
    * The fight is of an older build: Run, the primary button, fights this one (ABA-300), beside the
    * one tag that says so, where the toolbar keeps it in view (ABA-321).

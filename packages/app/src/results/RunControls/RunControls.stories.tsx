@@ -4,7 +4,11 @@ import { fn } from 'storybook/test';
 
 import { lancerFight } from '@/testing/results';
 
+import { fightProgress } from '../fightProgress';
 import { RunControls } from './RunControls';
+
+const drawn = { ...lancerFight, mode: 'montecarlo' } as const;
+const doneOf = (done: number) => fightProgress({ scenario: drawn, done });
 
 const meta = {
   title: 'Results/RunControls',
@@ -37,15 +41,15 @@ export const Expected: Story = {};
 
 /** Monte Carlo, 120 of 200 runs done. */
 export const Running: Story = {
-  args: { scenario: { ...lancerFight, mode: 'montecarlo' }, done: 120 },
+  args: { scenario: drawn, progress: doneOf(120) },
 };
 
 /** Monte Carlo, every run done. */
 export const Done: Story = {
-  args: { scenario: { ...lancerFight, mode: 'montecarlo' }, done: 200 },
+  args: { scenario: drawn, progress: doneOf(200) },
 };
 
 /** Monte Carlo, its runs of an older build: Run, and the tag that says so (ABA-321). */
 export const OutOfDate: Story = {
-  args: { scenario: { ...lancerFight, mode: 'montecarlo' }, done: 200, isOutOfDate: true },
+  args: { scenario: drawn, progress: doneOf(200), isOutOfDate: true },
 };

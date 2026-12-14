@@ -13,7 +13,6 @@ it('keeps the latest answers, marked out of date while they are to an older scen
   const answers = {
     evaluated: { scenario: older, reply: failed },
     fought: { scenario: newer, reply: failed },
-    progress: { scenario: older, reply: 120 },
     gained: undefined,
   };
   expect(answersTo(newer, answers)).toEqual({
@@ -23,13 +22,11 @@ it('keeps the latest answers, marked out of date while they are to an older scen
     fight: undefined,
     fightScenario: newer,
     isFightStale: false,
-    done: 0,
     gains: new Map(),
   });
   expect(answersTo(older, answers)).toMatchObject({
     isStale: false,
     isFightStale: true,
-    done: 120,
   });
 });
 
@@ -47,7 +44,6 @@ it('says what each module adds to burst DPS, from the gains answer alone', () =>
   const answers = {
     evaluated: undefined,
     fought: undefined,
-    progress: undefined,
     gained: { scenario, reply: { status: 'gained', burst: 300, bursts: [100, 0] } as const },
   };
   expect(answersTo(newer, answers).gains).toEqual(new Map([['serration', '+200%']]));
