@@ -40,10 +40,10 @@ test('a screenshot of the arsenal is read, reviewed, then replaces the build (AB
   const dialog = page.getByRole('dialog', { name: 'Import a build' });
   const image = { name: 'arsenal.png', mimeType: 'image/png', buffer };
   await dialog.locator('input[accept^="image/"]').setInputFiles(image);
-  const slot1 = dialog.getByRole('row', { name: /^Slot 1 / });
-  await expect(slot1).toContainText('Primed Point Blank, rank 10', { timeout: 60_000 });
-  await expect(dialog.getByRole('row', { name: /^Exilus / })).toContainText('Vigilante Supplies');
-  await expect(dialog.getByRole('row', { name: /^Arcane / })).toContainText('Primary Merciless');
+  const tile = (text: string) => dialog.getByRole('listitem').filter({ hasText: text });
+  await expect(tile('Slot 1: Primed Point Blank')).toBeVisible({ timeout: 60_000 });
+  await expect(tile('Exilus: Vigilante Supplies')).toBeVisible();
+  await expect(tile('Arcane: Primary Merciless')).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await dialog.getByRole('button', { name: 'Replace build' }).click();
   await expect(dialog).toBeHidden();

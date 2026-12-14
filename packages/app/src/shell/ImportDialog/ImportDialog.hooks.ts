@@ -6,7 +6,8 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { ReadWord } from '@/ocr/words';
 
-import { buildIn, importedBuild, type ReadBuild, reviewOf } from '../screenshotBuild';
+import type { Build } from '../builds';
+import { buildIn, importedBuild, type ReadBuild, tilesOf } from '../screenshotBuild';
 import type { ImportDialogProps } from './ImportDialog';
 
 const NOTHING = 'No weapon or mods in it: is it a screenshot of the weapon’s mods in the arsenal?';
@@ -28,8 +29,17 @@ const outcomeOf = (words: readonly ReadWord[], { library }: ImportDialogProps, w
 /** The mods read that the weapon can't take, which the review says it leaves out. */
 const leftOutOf = (read: ReadBuild | undefined, weapon: Weapon) => {
   if (read === undefined || read.unfit.length === 0) return undefined;
-  return `Left out, as they don’t fit the ${(read.weapon?.item ?? weapon).name}: ${namesOf(read)}.`;
+  const fit = read.unfit.length === 1 ? 'it doesn’t fit' : 'they don’t fit';
+  return `Left out, as ${fit} the ${(read.weapon?.item ?? weapon).name}: ${namesOf(read)}`;
 };
+
+/** The slots read, the weapon if another, what it leaves out, and whether the build loses mods. */
+const reviewOf = (read: ReadBuild | undefined, build: Build, weapon: Weapon) => ({
+  tiles: read && tilesOf(read),
+  weapons: { from: weapon.name, to: read?.weapon?.item.name },
+  leftOut: leftOutOf(read, weapon),
+  isLosing: Object.keys(build.slots).length > 0,
+});
 
 /** The screenshot read, or why not; then the changes it makes, until the player replaces the build. */
 export const useImportDialog = (props: ImportDialogProps) => {
@@ -55,8 +65,7 @@ export const useImportDialog = (props: ImportDialogProps) => {
       });
   };
   return {
-    rows: read === undefined ? undefined : reviewOf(build, read, library),
-    leftOut: leftOutOf(read, weapon),
+    ...reviewOf(read, build, weapon),
     error,
     isReading,
     handleImage,

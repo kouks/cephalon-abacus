@@ -1,6 +1,7 @@
 import * as styles from './Icon.css';
 
 const PATHS = {
+  arrowRight: 'M5 12h14M13 6l6 6-6 6',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   chevronDown: 'M6 9l6 6 6-6',
   chevronLeft: 'M15 6l-6 6 6 6',
