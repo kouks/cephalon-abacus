@@ -1,3 +1,5 @@
+import type { AttackMetrics } from '@abacus/engine';
+
 import type { Option } from '@/ui/options';
 
 import { withBonusDamage } from '../valence';
@@ -8,13 +10,24 @@ import type { WeaponCardProps } from './WeaponCard';
 const withTypes = ([damage, ...rest]: readonly StatRow[], types: readonly StatRow[]) =>
   damage === undefined ? rest : [damage, ...types, ...rest];
 
-/** Its firing modes as options, and the chosen mode's stats, its damage by type under its damage. */
-export const useWeaponCard = ({ weapon, attacks, attackId, progenitor }: WeaponCardProps) => {
-  const attack = attacks.find((entry) => entry.attackId === attackId) ?? attacks[0];
-  const own = weapon.attacks.find(({ id }) => id === attack?.attackId)?.damage ?? {};
+/** A firing mode's stats, its damage by type under its damage. */
+const sectionOf = ({ weapon, progenitor }: WeaponCardProps, attack: AttackMetrics) => {
+  const own = weapon.attacks.find(({ id }) => id === attack.attackId)?.damage ?? {};
   const damage = withBonusDamage(own, progenitor);
   return {
+    id: attack.attackId,
+    name: attack.name,
+    rows: withTypes(statRowsOf(attack), typeRowsOf(attack, damage)),
+  };
+};
+
+/** Its firing modes as options, and each mode's stats, the chosen mode's first (ABA-399). */
+export const useWeaponCard = (props: WeaponCardProps) => {
+  const { attacks, attackId } = props;
+  const chosen = attacks.find((entry) => entry.attackId === attackId) ?? attacks[0];
+  const ordered = chosen === undefined ? [] : [chosen, ...attacks.filter((one) => one !== chosen)];
+  return {
     modes: attacks.map(({ attackId: id, name }): Option => ({ id, label: name })),
-    rows: attack === undefined ? [] : withTypes(statRowsOf(attack), typeRowsOf(attack, damage)),
+    sections: ordered.map((attack) => sectionOf(props, attack)),
   };
 };
