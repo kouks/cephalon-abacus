@@ -1,0 +1,149 @@
+{
+  "id": "T-114",
+  "question": "Is Melee Doughty's critical multiplier added flat, or to the critical damage mods?",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Phase | White | Yellow | Engine: yellow ÷ white\n-- | -- | -- | --\n1, no arcane | 93 | 279 | 3.0\n2, Doughty | 93 | 409 (4.4x shown in arsenal) | 4.4\n3, Doughty and Organ Shatter | 93 | 660 (7.1x shown in arsenal) | 7.1"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/357, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, AI paused, Destreza Prime at rank 30, on the body of a level 30 Infested Charger, which has no armor or shields, the first hit of a combo. The issue let him pick any stance; his white, 93, is the rapier's first swing without a stance, two hits of 50% (T-117's 246 white with Primed Pressure Point is 2.65 x 92.97), so the cases take that swing. Melee Doughty at rank 5 and Organ Shatter at rank 5 (+90%). The arcane adds +1.4x, 10 x 14% Puncture status chance (119 Puncture of 170 damage at 20% status chance), flat, after the mods: 92.97 x 3.0005 = 278.97 alone, x 4.4005 = 409.13 with Doughty and x (3.0005 x 1.9 + 1.4) = 660.21 with Organ Shatter beside it, as read, and the arsenal showed 4.4x and 7.1x. Added to the base multiplier before the mods, phase 3 would show 777 (x 4.4 x 1.9); added to the critical damage mods, phase 2 would show 669 (x 3 x 2.4) and phase 3 920 (x 3 x 3.3).",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "No arcane",
+      "scenario": {
+        "build": {
+          "weaponId": "destreza-prime",
+          "attackId": "normal",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-rapier",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 93,
+          "yellow": 279
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Melee Doughty",
+      "scenario": {
+        "build": {
+          "weaponId": "destreza-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "melee-doughty",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-rapier",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 93,
+          "yellow": 409
+        },
+        "swing": 1
+      }
+    },
+    {
+      "name": "Melee Doughty and Organ Shatter",
+      "scenario": {
+        "build": {
+          "weaponId": "destreza-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "melee-doughty",
+              "rank": 5
+            },
+            {
+              "moduleId": "organ-shatter",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "stance": {
+            "id": "stanceless-rapier",
+            "combo": "neutral"
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 30,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 93,
+          "yellow": 660
+        },
+        "swing": 1
+      }
+    }
+  ]
+}
