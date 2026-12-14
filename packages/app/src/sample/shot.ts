@@ -7,15 +7,15 @@ import { tierOf } from '@/graphs/tiers';
 import { theme } from '@/theme/Theme.css';
 
 import { byPellet, dealtBy, type Shot } from './shots';
-import { windowsOf } from './windows';
+import { magazinesOf } from './windows';
 
 type Hit = SimulationResult['trace'][number];
 
 const EPSILON = 1e-6;
 
-/** "At 9.71 s · magazine 3", where the run reloads at all. */
+/** "At 9.71 s · magazine 3", where the run reloads, or swaps to an Incarnon form, at all. */
 export const whereOf = (fight: SimulationResult, { t }: Shot) => {
-  const magazines = windowsOf(fight).filter(({ id }) => id.startsWith('magazine-'));
+  const magazines = magazinesOf(fight);
   const index = magazines.findIndex(
     ({ range }) => range && t >= range.from - EPSILON && t <= range.until + EPSILON,
   );

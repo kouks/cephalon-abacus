@@ -88,7 +88,7 @@ const afterGunShot = (
 const expired = (context: Context, before: Fighting, at: number) => {
   const now = before.incarnon ?? NORMAL;
   if (now.until === undefined || at < now.until) return now;
-  context.swaps.push({ at: now.until, toForm: false });
+  context.swaps.push({ at: now.until, until: now.until, toForm: false });
   return NORMAL;
 };
 
@@ -110,7 +110,7 @@ const afterSwing = (
   const now = expired(context, before, at);
   traced(context, from, now);
   const isOn = !now.isForm && context.hits.slice(from).some(turnsOn(combo));
-  if (isOn) context.swaps.push({ at, toForm: true });
+  if (isOn) context.swaps.push({ at, until: at, toForm: true });
   const incarnon = isOn ? { charge: 0, isForm: true, until: at + duration } : now;
   return { ...handled, state: { ...handled.state, incarnon } };
 };
@@ -135,6 +135,6 @@ export const onSwap = (context: Context, state: Fighting, at: number): Handled =
   const incarnon = { charge: 0, isForm: toForm };
   const { cycle } = armedNow(context, { ...state, incarnon }, at);
   const start = loaded(cycle, at + swap, context.fight.roller);
-  context.swaps.push({ at, toForm });
+  context.swaps.push({ at, until: at + swap, toForm });
   return { state: { ...state, incarnon, cycle: start.state }, next: start.next };
 };

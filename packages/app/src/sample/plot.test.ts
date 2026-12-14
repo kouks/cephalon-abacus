@@ -37,18 +37,18 @@ describe('what the sample run’s graphs draw', () => {
     expect(types).toBeCloseTo(fight.direct, 3);
   });
 
-  it('draws the Incarnon form from each swap to it until the swap back, and marks each swap', () => {
+  it('draws the Incarnon form from the end of the swap to it, each swap a stretch of its own (ABA-401)', () => {
     const swaps = fight.timeline.events.filter((event) => event.kind === 'swap');
-    const incarnon = eventsOf(fight).filter(({ kind }) => kind === 'incarnon');
+    const events = eventsOf(fight);
     expect(swaps.length).toBeGreaterThan(0);
-    expect(incarnon.find(({ until }) => until !== undefined)).toEqual({
+    expect(events.find(({ kind }) => kind === 'incarnon')).toEqual({
       kind: 'incarnon',
-      t: swaps[0]?.t,
+      t: swaps[0]?.until,
       until: swaps[1]?.t ?? fight.lasted,
     });
-    // A band as long as the run reads as the plot's ground: each swap is a line of its own (ABA-339).
-    expect(incarnon.filter(({ until }) => until === undefined)).toEqual(
-      swaps.map(({ t }) => ({ kind: 'incarnon', t })),
+    // The gun can't fire while it swaps, so the swap isn't the form's (ABA-339 drew it as a moment).
+    expect(events.filter(({ kind }) => kind === 'swap')).toEqual(
+      swaps.map(({ t, until }) => ({ kind: 'swap', t, until })),
     );
   });
 

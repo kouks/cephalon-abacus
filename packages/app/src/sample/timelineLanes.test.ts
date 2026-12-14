@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { formatSeconds } from '@/format/numbers';
-import { felarx, fightOf, resupplyFight } from '@/testing/fight';
+import { formatSeconds, formatStat } from '@/format/numbers';
+import { felarxFight, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -106,12 +106,36 @@ describe('the reading at a moment', () => {
     const magazine = must(casting.weapon.magazines[1], 'A second magazine');
     const [weapon] = readingAt(shownLanes(casting, DEFAULT_GROUPS), magazine.t + 0.01).sections;
     expect(weapon?.rows[0]?.value).toMatch(/^magazine 2 from a Resupply cast, \d+ shots? fired/);
-    expect(casting.weapon.reloads).toEqual([]);
+    expect(casting.weapon.reloads.map(({ doing }) => doing)).not.toContain('reloading');
+  });
+
+  it('says how long a swap has left, to the Incarnon form or back, and starts the form after it (ABA-401)', () => {
+    const swap = must(
+      lanes.weapon.reloads.find(({ doing }) => doing.startsWith('swapping')),
+      'A swap to the form',
+    );
+    const t = swap.t + 0.5;
+    expect(rowOf(t, 'weapon')?.value).toBe(
+      `swapping to the Incarnon form, ${formatSeconds(swap.until - t)} left`,
+    );
+    expect(swap.label).toBe(`Swap · ${formatStat(swap.until - swap.t)} s`);
+    expect(lanes.weapon.forms[0]?.t).toBe(swap.until);
+    // Felarx's form outlasts its runs: a swap back at 20 s, as a form's last round would have it.
+    const back = { kind: 'swap', t: 20, until: 21, toForm: false } as const;
+    const timeline = { ...fight.timeline, events: [...fight.timeline.events, back] };
+    const swapped = lanesOf({ ...fight, timeline }, library, { weapon: 'Felarx' });
+    expect(swapped.weapon.reloads.at(-1)?.doing).toBe('swapping back');
+    expect(swapped.weapon.forms.at(-1)?.until).toBe(20);
   });
 
   it('says a lane of one magazine has no reloads', () => {
-    expect(lanesOf(felarx.fight, library, { weapon: 'Felarx' }).weapon.words).toBe(
-      `${String(shotsOf(felarx.fight.trace).length)} shots, a tick each`,
+    const { fight: bare } = fightOf({
+      ...felarxFight,
+      duration: 1,
+      build: { ...felarxFight.build, incarnonForm: false },
+    });
+    expect(lanesOf(bare, library, { weapon: 'Felarx' }).weapon.words).toBe(
+      `${String(shotsOf(bare.trace).length)} shots, a tick each`,
     );
   });
 });

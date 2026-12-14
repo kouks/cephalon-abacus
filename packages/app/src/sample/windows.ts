@@ -29,9 +29,18 @@ export const reloadsOf = ({
       : [];
   });
 
-/** Each magazine, from the run's start or a reload's end until the next reload, or the run's end. */
-const magazinesOf = (fight: SimulationResult): readonly Window[] => {
-  const reloads = reloadsOf(fight);
+/** The reloads, and an Incarnon gun's swaps, which it can't fire through either (ABA-401). */
+const pausesOf = (fight: SimulationResult) =>
+  [
+    ...reloadsOf(fight),
+    ...fight.timeline.events.flatMap((event) =>
+      event.kind === 'swap' && event.until > event.t ? [{ t: event.t, until: event.until }] : [],
+    ),
+  ].toSorted((one, other) => one.t - other.t);
+
+/** Each magazine, from the run's start or a pause's end until the next pause, or the run's end. */
+export const magazinesOf = (fight: SimulationResult): readonly Window[] => {
+  const reloads = pausesOf(fight);
   if (reloads.length === 0) return [];
   const starts = [0, ...reloads.map(({ until }) => until)];
   return starts.flatMap((from, index) => {
@@ -59,7 +68,11 @@ const formsOf = (fight: SimulationResult): readonly Window[] =>
 
 /** The windows to pick from, and the one dragged where it is none of them: "9 to 12 s". */
 export const windowsOf = (fight: SimulationResult, dragged?: Range): readonly Window[] => {
-  const windows = [WHOLE_RUN, ...magazinesOf(fight), ...formsOf(fight)];
+  const forms = formsOf(fight);
+  // A form fires from a swap to the next, as a magazine does: the stretch is offered once, by its name.
+  const isForm = ({ range }: Window) =>
+    forms.some((form) => range && form.range && isSame(range, form.range));
+  const windows = [WHOLE_RUN, ...magazinesOf(fight).filter((each) => !isForm(each)), ...forms];
   if (dragged === undefined || windows.some(({ range }) => range && isSame(range, dragged))) {
     return windows;
   }

@@ -18,9 +18,9 @@ const summaryOf = (events: readonly FightEvent[]) => {
   ].join(' · ');
 };
 
-/** A band's words, its name and how long it lasted: "Reload · 3.7 s". */
+/** A band's words, its name and how long it lasted: "Reload · 3.7 s", "Incarnon swap · 1.4 s". */
 const bandText = (kind: EventKind, t: number, until: number) =>
-  `${kind === 'incarnon' ? 'Incarnon form' : EVENT_KINDS[kind].one} · ${formatStat(until - t)} s`;
+  `${EVENT_KINDS[kind].one} · ${formatStat(until - t)} s`;
 
 /** What the run's events add up to, a menu of the kinds that happened, and a marker for each shown. */
 export const useEventStrip = (props: EventStripProps) => {

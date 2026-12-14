@@ -29,10 +29,13 @@ const stacksWords = (value: number) => `${formatStat(value)} ${value === 1 ? 'st
 const magazineWords = (index: number, castBy: string | undefined) =>
   `magazine ${String(index + 1)}${castBy === undefined ? '' : ` from a ${castBy} cast`}`;
 
-/** "reloading, 3.35 s left", or "magazine 3, 4 shots fired", in its Incarnon form where it is. */
+/**
+ * "reloading, 3.35 s left", "swapping back, 0.8 s left", or "magazine 3, 4 shots fired", in its
+ * Incarnon form where it is.
+ */
 const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   const reload = weapon.reloads.find((each) => isIn(t, each));
-  if (reload !== undefined) return `reloading, ${formatSeconds(reload.until - t)} left`;
+  if (reload !== undefined) return `${reload.doing}, ${formatSeconds(reload.until - t)} left`;
   const index = weapon.magazines.findIndex(({ t: from, until }) =>
     isIn(t, { t: from, until: until + EPSILON * 2 }),
   );

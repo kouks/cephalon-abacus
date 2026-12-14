@@ -3,7 +3,8 @@ export const EVENT_KINDS = {
   reload: { name: 'Reloads', one: 'Reload', glyph: 'R' },
   cast: { name: 'Casts', one: 'Ability cast', glyph: '✦' },
   kill: { name: 'Kills elsewhere', one: 'Kill elsewhere', glyph: '▲' },
-  incarnon: { name: 'Incarnon', one: 'Incarnon swap', glyph: '◆' },
+  incarnon: { name: 'Incarnon form', one: 'Incarnon form', glyph: '◈' },
+  swap: { name: 'Incarnon swaps', one: 'Incarnon swap', glyph: '◆' },
   break: { name: 'Breaks', one: 'Layer broken', glyph: '◇' },
   death: { name: 'Death', one: 'Enemy dies', glyph: '✕' },
   end: { name: 'End of the run', one: 'End of the run, the enemy alive', glyph: '■' },
@@ -11,7 +12,7 @@ export const EVENT_KINDS = {
 
 export type EventKind = keyof typeof EVENT_KINDS;
 
-/** Something that happened in the fight: at a moment, or over a stretch of it (a reload, the Incarnon form). */
+/** Something that happened in the fight: at a moment, or over a stretch of it (a reload, an Incarnon swap, the form). */
 export type FightEvent = {
   readonly kind: EventKind;
   readonly t: number;
