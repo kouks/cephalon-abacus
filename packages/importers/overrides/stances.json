@@ -72,6 +72,39 @@
         { "seconds": 0.806 },
         { "seconds": 0.872 }
       ]
+    },
+    {
+      "stance": "cleaving-whirlwind",
+      "reason": "Each swing's seconds at attack speed 1, as T-16 timed Gram Prime's (ABA-121).",
+      "combos": ["neutral"],
+      "swings": [{ "seconds": 0.587 }, { "seconds": 0.947 }, { "seconds": 0.587 }]
+    },
+    {
+      "stance": "cleaving-whirlwind",
+      "reason": "Each swing's seconds at attack speed 1, as T-16 timed Gram Prime's (ABA-121).",
+      "combos": ["block"],
+      "swings": [{ "seconds": 0.883 }, { "seconds": 0.964 }]
+    },
+    {
+      "stance": "blind-justice",
+      "reason": "The 400% hit forces a knockdown: the wiki's data writes Knockdown without its quotes, a name Lua reads as nothing (ABA-376).",
+      "combos": ["forward-block"],
+      "swings": [
+        {},
+        {},
+        {
+          "hits": [
+            { "multiplier": 2, "count": 1 },
+            { "multiplier": 4, "count": 1, "forcedProcs": [{ "status": "knockdown", "count": 1 }] },
+            { "multiplier": 1, "count": 1, "kind": "slam" }
+          ]
+        }
+      ]
+    },
+    {
+      "stance": "exalted-blade",
+      "reason": "It is Exalted Blade's, which the library's weapons class as an exalted weapon, where the wiki's data says Sword: a sword can't take it (ABA-376).",
+      "class": "exalted-weapon"
     }
   ]
 }
