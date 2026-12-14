@@ -34,6 +34,24 @@ const unmarked = (root: Node) => {
   return found;
 };
 
+const MARKS: ReadonlySet<string | undefined> = new Set(Object.values(DAMAGE_ICONS));
+
+const isMark = (node: Node) =>
+  node instanceof HTMLImageElement && MARKS.has(node.getAttribute('src') ?? undefined);
+
+/** Marks two in a row with no word between: a name marked twice, as its own and by DamageText. */
+const doubled = (root: Node) => {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let found = 0;
+  let wasMark = false;
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (isMark(node)) found += wasMark ? 1 : 0;
+    if (isMark(node)) wasMark = true;
+    else if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) wasMark = false;
+  }
+  return found;
+};
+
 const stories = Object.entries(files).flatMap(([path, file]) =>
   Object.entries<Story>(composeStories(file))
     .filter(([, story]) => story.parameters?.damageMarks !== false)
@@ -43,14 +61,28 @@ const stories = Object.entries(files).flatMap(([path, file]) =>
 /** A whole page, the landing page's, takes over 5 s to render while every test file runs at once. */
 const PAGE_TIME = 30_000;
 
-// ABA-292: every damage type and status the app names, in every story, has its mark beside it.
+// ABA-292: every damage type and status the app names, in every story, has its mark beside it,
+// once (ABA-394).
 describe('damage marks', () => {
   it.each(stories)(
-    '%s marks every damage type it names',
+    '%s marks every damage type it names, once',
     (_, Story) => {
       render(<Story />);
       expect(unmarked(document.body)).toEqual([]);
+      expect(doubled(document.body)).toBe(0);
     },
     PAGE_TIME,
   );
+});
+
+it('finds a name marked twice (ABA-394)', () => {
+  const mark = DAMAGE_ICONS['impact'] ?? '';
+  render(
+    <p>
+      <img src={mark} alt="" /> <img src={mark} alt="" />
+      Impact, <img src={mark} alt="" />
+      Impact
+    </p>,
+  );
+  expect(doubled(document.body)).toBe(1);
 });

@@ -43,6 +43,17 @@ it('adds a status by keyboard and takes it off by its button', async () => {
   expect(enemy()?.statuses).toEqual({ ragdoll: 1 });
 });
 
+it('marks each status it can add once, as every damage word is (ABA-394)', async () => {
+  renderFields();
+  screen.getByRole('button', { name: /Add a status/ }).focus();
+  await userEvent.keyboard('{Enter}');
+  const marks = screen
+    .getAllByRole('option')
+    .map((option) => option.querySelectorAll('img').length);
+  expect(Math.max(...marks)).toBe(1);
+  expect(screen.getByRole('option', { name: 'Knockback' }).querySelectorAll('img')).toHaveLength(1);
+});
+
 it('sets a broken layer and a modifier by keyboard, and leaves Steel Path to the target line', async () => {
   const enemy = renderFields('amalgam-heqet-eximus');
   expect(screen.queryByRole('checkbox', { name: 'Steel Path' })).toBeNull();
