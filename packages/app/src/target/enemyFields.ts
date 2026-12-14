@@ -1,11 +1,8 @@
-import { createElement } from 'react';
-
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Status } from '@abacus/data/schema/status';
 
 import { withEnemy } from '@/combat/combat';
-import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import { numberOrNone } from '@/combat/combatFields';
 
 import { modifierWords } from './modifiers';
@@ -31,12 +28,6 @@ const withStacks = (scenario: Scenario, id: string, stacks: number): Scenario =>
   const others = Object.entries(scenario.enemy.statuses ?? {}).filter(([status]) => status !== id);
   const statuses = Object.fromEntries(stacks > 0 ? [...others, [id, stacks]] : others);
   return withEnemy(scenario, { statuses: Object.keys(statuses).length > 0 ? statuses : undefined });
-};
-
-/** A status's mark: the mark of the damage type that procs it, where one does. */
-const iconOf = (status: string, library: Library) => {
-  const type = [...library.damageTypes.values()].find(({ proc }) => proc === status);
-  return type === undefined ? {} : { icon: createElement(DamageTypeIcon, { type: type.id }) };
 };
 
 /** Each status on the enemy, a Stepper of its stacks and a button that takes it off, and a Select that adds one. */
@@ -68,7 +59,8 @@ export const statusFields = ({ scenario, library, onChange }: EnemyContext) => {
       value: null,
       options: statuses
         .filter(({ id }) => on[id] === undefined)
-        .map(({ id, name }) => ({ id, label: name, ...iconOf(id, library) })),
+        // The list marks each name, as it does every damage word (ABA-394).
+        .map(({ id, name }) => ({ id, label: name })),
       onChange: (id: string) => onChange(withStacks(scenario, id, 1)),
     },
   };
