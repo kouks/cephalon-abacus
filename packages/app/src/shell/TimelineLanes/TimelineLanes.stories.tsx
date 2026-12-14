@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { lanesOf, shownLanes } from '@/sample/timelineLanes';
 import { library } from '@/testing/library';
 import { felarxMedianRun as fight } from '@/testing/runs';
 
 import { TimelineLanes } from './TimelineLanes';
 
-const lanes = lanesOf(fight, library, { weapon: 'Felarx' });
+const lanes = lanesOf(fight, library, { weapon: 'Felarx', words: GUN_WORDS });
 
 const meta = {
   title: 'Shell/TimelineLanes',

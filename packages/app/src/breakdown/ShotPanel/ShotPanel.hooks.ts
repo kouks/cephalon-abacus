@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 
+import { capitalised } from '@/format/attackWords';
 import { formatShort } from '@/format/numbers';
 import { defined } from '@/ui/props';
 
@@ -27,7 +28,9 @@ export const useShotPanel = (props: ShotPanelProps) => {
       tiers: shortOf(props.summary.tiers),
       types: shortOf(props.summary.types),
     },
-    pelletsLabel: `Pellets of ${props.title.toLowerCase()}`,
+    pelletsLabel: `${capitalised(props.words.pellet)}s of ${props.title.toLowerCase()}`,
+    closeLabel: `Close the ${props.words.shot}`,
+    factorsLabel: `Every factor of this ${props.words.shot}`,
     handleOpen: () => setOpen(true),
     previous: pressOf(props.previous),
     next: pressOf(props.next),

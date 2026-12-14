@@ -1,3 +1,4 @@
+import { type AttackWords, capitalised } from '@/format/attackWords';
 import { DamageText } from '@/damage/DamageText/DamageText';
 import type { pelletsOf } from '@/sample/shot';
 
@@ -7,6 +8,8 @@ import * as styles from './PelletTable.css';
 export type PelletTableProps = {
   /** What the table is, for screen readers: "Pellets of shot 12". */
   readonly label: string;
+  /** The weapon's words: a melee weapon's columns are its hits (ABA-384). */
+  readonly words: AttackWords;
   readonly pellets: ReturnType<typeof pelletsOf>;
 };
 
@@ -60,13 +63,13 @@ const Inflicts = ({ inflicts }: Pick<Pellets, 'inflicts'>) => (
 );
 
 /** A shot's pellets as columns: each one's hit as a bar, its crit tier, its damage types, what it inflicted. */
-export const PelletTable = ({ label, pellets }: PelletTableProps) => (
+export const PelletTable = ({ label, pellets, words }: PelletTableProps) => (
   // Many pellets scroll sideways, so the box is a stop by keyboard, its arrows scrolling it.
   <div className={styles.scroll} role="region" aria-label={label} tabIndex={0}>
     <table className={styles.table} aria-label={label}>
       <thead>
         <tr>
-          <th scope="col">Pellet</th>
+          <th scope="col">{capitalised(words.pellet)}</th>
           {pellets.numbers.map((number) => (
             <th key={number} scope="col">
               {number}

@@ -1,6 +1,7 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { felarxFight } from '@/testing/fight';
 import { resultsOf } from '@/testing/results';
 
@@ -15,7 +16,12 @@ const withMod = (moduleId: string): Scenario => ({
 const buildOf = (id: string, label: string, scenario: Scenario) => {
   const short = id.toUpperCase();
   const { result, fight } = resultsOf(scenario);
-  return { id, label: `${short} · ${label}`, short, metrics: metricsOf(result, fight) };
+  return {
+    id,
+    label: `${short} · ${label}`,
+    short,
+    metrics: metricsOf(result, { fight, words: GUN_WORDS }),
+  };
 };
 
 const builds = [

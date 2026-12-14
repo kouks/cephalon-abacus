@@ -1,5 +1,6 @@
 import type { Result, SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { Button } from '@/ui/Button/Button';
 
 import { HeadlineMetric } from '../HeadlineMetric/HeadlineMetric';
@@ -12,6 +13,8 @@ export type ResultsBarProps = {
   readonly fight?: SimulationResult;
   /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
   readonly isFightOutOfDate?: boolean;
+  /** The weapon's words for its shots: a melee weapon's swings (ABA-384). */
+  readonly words: AttackWords;
   readonly onShowWarnings: () => void;
   /** Opens what is left out, and what is assumed (ABA-287). */
   readonly onShowLeftOut: () => void;

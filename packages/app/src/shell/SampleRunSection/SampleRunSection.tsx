@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { Button } from '@/ui/Button/Button';
 import { heading, summary as summaryClass } from '@/ui/Fold.css';
 import { Loading } from '@/ui/Loading/Loading';
@@ -22,6 +23,8 @@ export type SampleRunSectionProps = {
   readonly library: Library;
   /** The weapon's name, its timeline lane's: "Felarx". */
   readonly weapon: string;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   /** "Run 38", or Expected fight. */
   readonly title: string;
   /** Which of the runs it is: "Median of 200 runs". */

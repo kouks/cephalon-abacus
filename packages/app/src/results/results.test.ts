@@ -1,6 +1,7 @@
 import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage } from '@/format/numbers';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
@@ -9,7 +10,8 @@ import { scenarioOf } from '@/testing/scenario';
 import { enemyStateWords, enemyStatsOf, metricsOf, targetWords } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
-const ttk = (simulation?: SimulationResult) => metricsOf(result, simulation).at(-1);
+const ttk = (simulation?: SimulationResult) =>
+  metricsOf(result, { fight: simulation, words: GUN_WORDS }).at(-1);
 
 it('says what is on the enemy in words, and nothing of the aim', () => {
   const enemy = { ...lancerFight.enemy, broken: ['shield' as const] };

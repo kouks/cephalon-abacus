@@ -6,9 +6,14 @@ import { countOf, GROUPS, rowsShown, shownLanes } from '@/sample/timelineLanes';
 
 import type { TimelineViewProps } from './TimelineView';
 
+/** Why a group is off where it has no rows: the weapon's in its words, "fired no swing". */
+const emptyOf = (lanes: TimelineViewProps['lanes'], { id, empty }: (typeof GROUPS)[number]) =>
+  id === 'weapon' ? `The run fired no ${lanes.weapon.shot}` : empty;
+
 /** A toggle for each group, its count but the weapon's, and why it is off where it has no rows. */
 const togglesOf = ({ lanes, groups, onToggleGroup }: TimelineViewProps) =>
-  GROUPS.map(({ id, label, empty }) => {
+  GROUPS.map((group) => {
+    const { id, label } = group;
     const count = countOf(lanes, id);
     return {
       id,
@@ -16,7 +21,7 @@ const togglesOf = ({ lanes, groups, onToggleGroup }: TimelineViewProps) =>
       count: id === 'weapon' ? undefined : count,
       isSelected: count > 0 && groups.includes(id),
       onChange: (isOn: boolean) => onToggleGroup(id, isOn),
-      ...(count === 0 && { disabledReason: empty }),
+      ...(count === 0 && { disabledReason: emptyOf(lanes, group) }),
     };
   });
 

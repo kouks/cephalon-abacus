@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatSeconds, formatStat } from '@/format/numbers';
 import { felarxFight, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
@@ -12,7 +13,7 @@ import { shotsOf } from './shots';
 import { DEFAULT_GROUPS, lanesOf, rowsShown, shownLanes } from './timelineLanes';
 
 const fight = felarxMedianRun;
-const lanes = lanesOf(fight, library, { weapon: 'Felarx' });
+const lanes = lanesOf(fight, library, { weapon: 'Felarx', words: GUN_WORDS });
 const reading = (t: number) => readingAt(shownLanes(lanes, DEFAULT_GROUPS), t);
 const rowOf = (t: number, key: string) =>
   reading(t)
@@ -41,7 +42,7 @@ describe('the timeline’s lanes', () => {
     const [first] = lanes.debuffs;
     const lives = fight.timeline.stacks.filter(({ status }) => status === first?.key);
     const window = { from: 0, until: fight.lasted / 2 };
-    const half = lanesOf(fight, library, { weapon: 'Felarx', window }).debuffs[0];
+    const half = lanesOf(fight, library, { weapon: 'Felarx', window, words: GUN_WORDS }).debuffs[0];
     const procs = lives.filter(({ t }) => t < window.until).length;
     expect(half?.detail).toMatch(new RegExp(`^${String(procs)} procs? · average`));
   });
@@ -92,7 +93,7 @@ describe('the reading at a moment', () => {
   });
 
   it('reads shares of stacks in expected value, and leaves out the groups off', () => {
-    const expected = lanesOf(felarxExpected, library, { weapon: 'Felarx' });
+    const expected = lanesOf(felarxExpected, library, { weapon: 'Felarx', words: GUN_WORDS });
     const sections = readingAt(
       shownLanes(expected, ['debuffs']),
       felarxExpected.lasted / 2,
@@ -102,7 +103,10 @@ describe('the reading at a moment', () => {
   });
 
   it('names the cast that loaded a magazine, in place of a reload (ABA-390)', () => {
-    const casting = lanesOf(fightOf(resupplyFight).fight, library, { weapon: 'Felarx' });
+    const casting = lanesOf(fightOf(resupplyFight).fight, library, {
+      weapon: 'Felarx',
+      words: GUN_WORDS,
+    });
     const magazine = must(casting.weapon.magazines[1], 'A second magazine');
     const [weapon] = readingAt(shownLanes(casting, DEFAULT_GROUPS), magazine.t + 0.01).sections;
     expect(weapon?.rows[0]?.value).toMatch(/^magazine 2 from a Resupply cast, \d+ shots? fired/);
@@ -123,7 +127,10 @@ describe('the reading at a moment', () => {
     // Felarx's form outlasts its runs: a swap back at 20 s, as a form's last round would have it.
     const back = { kind: 'swap', t: 20, until: 21, toForm: false } as const;
     const timeline = { ...fight.timeline, events: [...fight.timeline.events, back] };
-    const swapped = lanesOf({ ...fight, timeline }, library, { weapon: 'Felarx' });
+    const swapped = lanesOf({ ...fight, timeline }, library, {
+      weapon: 'Felarx',
+      words: GUN_WORDS,
+    });
     expect(swapped.weapon.reloads.at(-1)?.doing).toBe('swapping back');
     expect(swapped.weapon.forms.at(-1)?.until).toBe(20);
   });
@@ -134,7 +141,7 @@ describe('the reading at a moment', () => {
       duration: 1,
       build: { ...felarxFight.build, incarnonForm: false },
     });
-    expect(lanesOf(bare, library, { weapon: 'Felarx' }).weapon.words).toBe(
+    expect(lanesOf(bare, library, { weapon: 'Felarx', words: GUN_WORDS }).weapon.words).toBe(
       `${String(shotsOf(bare.trace).length)} shots, a tick each`,
     );
   });

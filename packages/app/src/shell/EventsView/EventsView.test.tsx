@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
 import { library } from '@/testing/library';
@@ -12,13 +13,14 @@ import { felarxMedianRun as fight } from '@/testing/runs';
 
 import { EventsView } from './EventsView';
 
-const log = logOf({ fight, library });
+const log = logOf({ fight, library, words: GUN_WORDS });
 
 /** The view with its kinds kept, as the sample run keeps them. */
 const Events = () => {
   const [kinds, setKinds] = useState<readonly LogKind[]>(DEFAULT_LOG_KINDS);
   return (
     <EventsView
+      words={GUN_WORDS}
       fight={fight}
       library={library}
       log={log}

@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { assumedRows } from '@/engine/assumptions';
 import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
@@ -41,13 +42,21 @@ const ttkOf = (fight: SimulationResult | undefined): Metric => {
 /** The build's headline: burst, sustained, DoT, per shot, and the fight's time to kill. */
 export const metricsOf = (
   result: Result,
-  fight?: SimulationResult,
-  isFightOutOfDate = false,
+  {
+    fight,
+    isFightOutOfDate = false,
+    words,
+  }: {
+    readonly fight?: SimulationResult | undefined;
+    readonly isFightOutOfDate?: boolean | undefined;
+    /** "Per shot", or a melee weapon's "Per swing" (ABA-384). */
+    readonly words: AttackWords;
+  },
 ): readonly Metric[] => [
   { label: 'Burst DPS', value: result.burstDps, unit: 'damage' },
   { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
   { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
-  { label: 'Per shot', value: result.perShot, unit: 'damage' },
+  { label: `Per ${words.shot}`, value: result.perShot, unit: 'damage' },
   // A Monte Carlo fight of an older build shows nothing of it until Run fights this one (ABA-321).
   isFightOutOfDate
     ? { label: 'Time to kill', unit: 'seconds', note: 'Waits for Run' }

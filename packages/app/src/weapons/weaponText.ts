@@ -61,11 +61,20 @@ const STATS: readonly (readonly [
   ],
 ];
 
-/** Each stat the attack has, base and modded, as the arsenal shows them. */
-export const statRowsOf = (attack: AttackMetrics): readonly StatRow[] =>
-  STATS.flatMap(([label, statOf, format]) => {
-    const stat = statOf(attack);
-    if (stat === undefined) return [];
+/** A melee weapon's word for a gun's stat, or none where it has no such stat (ABA-384). */
+const MELEE_LABELS = new Map([
+  ['Fire rate', 'Attack speed'],
+  ['Multishot', undefined],
+]);
+
+const labelOf = (label: string, isMelee: boolean) =>
+  isMelee && MELEE_LABELS.has(label) ? MELEE_LABELS.get(label) : label;
+
+/** Each stat the attack has, base and modded, as the arsenal shows them; a melee weapon's in its words. */
+export const statRowsOf = (attack: AttackMetrics, isMelee = false): readonly StatRow[] =>
+  STATS.flatMap(([gunLabel, statOf, format]) => {
+    const [label, stat] = [labelOf(gunLabel, isMelee), statOf(attack)];
+    if (label === undefined || stat === undefined) return [];
     const [base, value] = [format(stat.base), format(stat.value)];
     return [{ label, base, value, isChanged: base !== value }];
   });

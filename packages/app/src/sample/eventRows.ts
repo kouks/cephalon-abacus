@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult, Step } from '@abacus/engine';
 
+import { type AttackWords, capitalised, counted } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
@@ -31,7 +32,12 @@ export type LogRow = {
   readonly children?: readonly LogRow[];
 };
 
-export type Context = { readonly fight: SimulationResult; readonly library: Library };
+/** The run, the library, and the weapon's words for its shots and pellets: a melee weapon's swings and hits. */
+export type Context = {
+  readonly fight: SimulationResult;
+  readonly library: Library;
+  readonly words: AttackWords;
+};
 
 export const nameOf = (library: Library, status: string) =>
   library.statuses.get(status)?.name ?? status;
@@ -62,10 +68,12 @@ export const changesAt = ({ fight, library }: Context, t: number, only?: string)
   });
 
 /** "8 white · 1 yellow", or in expected value its pellets: "9 pellets". */
-const tiersWords = (pellets: readonly (readonly Shot['hits'][number][])[], hits: Shot['hits']) => {
-  if (hits.some(({ critTier }) => critTier === undefined)) {
-    return `${formatStat(pelletsIn(hits))} pellets`;
-  }
+const tiersWords = (
+  pellets: readonly (readonly Shot['hits'][number][])[],
+  { hits }: Shot,
+  { pellet }: AttackWords,
+) => {
+  if (hits.some(({ critTier }) => critTier === undefined)) return counted(pelletsIn(hits), pellet);
   const counts = new Map<number, number>();
   for (const [first] of pellets) {
     const tier = first?.critTier ?? 0;
@@ -78,7 +86,7 @@ const tiersWords = (pellets: readonly (readonly Shot['hits'][number][])[], hits:
 };
 
 /** Each pellet of a shot: its crit tier where it has one, its damage by type, what it inflicted. */
-const pelletRows = (shot: Shot, library: Library, parent: string): readonly LogRow[] => {
+const pelletRows = (shot: Shot, { library, words }: Context, parent: string): readonly LogRow[] => {
   const { numbers, hits, tiers, types, inflicts } = pelletsOf(shot, library);
   return numbers.map((number, index) => ({
     id: `${parent}-pellet-${number}`,
@@ -86,7 +94,7 @@ const pelletRows = (shot: Shot, library: Library, parent: string): readonly LogR
     t: shot.t,
     order: 1,
     time: '',
-    label: `Pellet ${number}`,
+    label: `${capitalised(words.pellet)} ${number}`,
     what: [
       ...(tiers?.[index] ? [tiers[index].label] : []),
       ...types.flatMap(({ label, values }) =>
@@ -100,23 +108,23 @@ const pelletRows = (shot: Shot, library: Library, parent: string): readonly LogR
 };
 
 /** Each shot: its pellets by crit tier, the stacks it changed, its damage, and its pellets to open. */
-export const shotRows = (shots: readonly Shot[], { fight, library }: Context): readonly LogRow[] =>
+export const shotRows = (shots: readonly Shot[], context: Context): readonly LogRow[] =>
   shots.map((shot) => {
     const id = `shot-${String(shot.number)}`;
     const pellets = byPellet(shot.hits);
     const isDrawn = shot.hits.every(({ critTier }) => critTier !== undefined);
-    const changes = changesAt({ fight, library }, shot.t);
+    const changes = changesAt(context, shot.t);
     return {
       id,
       kind: 'shots',
       t: shot.t,
       order: 1,
       time: formatSeconds(shot.t),
-      label: `Shot ${String(shot.number)}`,
-      what: tiersWords(pellets, shot.hits),
+      label: `${capitalised(context.words.shot)} ${String(shot.number)}`,
+      what: tiersWords(pellets, shot, context.words),
       ...(isDrawn && { tiers: pellets.map(([first]) => tierOf(first?.critTier ?? 0).color) }),
       stacks: changes.length > 0 ? changes : ['No status'],
       damage: formatShort(shot.hits.reduce((sum, hit) => sum + dealtBy(hit), 0)),
-      children: pelletRows(shot, library, id),
+      children: pelletRows(shot, context, id),
     };
   });

@@ -17,7 +17,7 @@ const sectionOf = ({ weapon, progenitor }: WeaponCardProps, attack: AttackMetric
   return {
     id: attack.attackId,
     name: attack.name,
-    rows: withTypes(statRowsOf(attack), typeRowsOf(attack, damage)),
+    rows: withTypes(statRowsOf(attack, weapon.melee !== undefined), typeRowsOf(attack, damage)),
   };
 };
 

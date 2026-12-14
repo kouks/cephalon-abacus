@@ -28,6 +28,8 @@ export type ConditionalListProps = {
   readonly onSetStatuses?: () => void;
   /** The modules that read the player's armor, shields or energy, with their fields (`playerReadersOf`). */
   readonly readers?: readonly PlayerReader[];
+  /** What spends them: "shot", or a melee weapon's "swing" (ABA-384). Absent: a shot. */
+  readonly shot?: string;
   /** Whether the next shot spends a conditional's stacks. Absent: none does. */
   readonly isSpent?: (switched: Switched) => boolean;
   /** Reloading by holstering, where something reloads the weapon while holstered (`holsterRowOf`). */

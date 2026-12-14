@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -49,13 +50,14 @@ describe('what the run dealt', () => {
   });
 
   it('sums up the window and names its first column by the split', () => {
-    const table = dealtTableOf(felarxMedianRun, library, { split: 'tier' });
+    const table = dealtTableOf(felarxMedianRun, library, { split: 'tier', words: GUN_WORDS });
     expect(table.first).toBe('Crit tier');
     expect(table.words).toMatch(/^The whole run · \d+ shots · \d+ pellets$/);
     expect(table.total.share).toBe('100%');
     const windowed = dealtTableOf(felarxMedianRun, library, {
       split: 'source',
       window: { from: 1, until: 2 },
+      words: GUN_WORDS,
     });
     expect(windowed.words).toMatch(/^In 1 to 2 s · /);
   });

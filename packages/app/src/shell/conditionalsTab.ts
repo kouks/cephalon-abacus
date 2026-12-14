@@ -35,11 +35,13 @@ export const conditionalsOf = (
     readonly write: Write;
     readonly onSetStatuses: () => void;
     readonly weaponName: string;
+    /** What spends a conditional's stacks: a shot, or a melee weapon's swing. */
+    readonly shot: string;
   },
 ) => {
   const { library, scenario } = props;
   const { build } = props.build;
-  const { write, onSetStatuses, weaponName } = options;
+  const { write, onSetStatuses, weaponName, shot } = options;
   const switches = hit?.switches ?? [];
   return {
     switches,
@@ -60,6 +62,7 @@ export const conditionalsOf = (
       },
     }),
     isSpent: isSpentIn(library),
+    shot,
     buffIds: (props.build.buffs ?? []).map(({ moduleId }) => moduleId),
     ...defined({ holster: holsterOf(props, weaponName) }),
   };

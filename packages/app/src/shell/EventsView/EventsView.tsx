@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import type { EventKind } from '@/graphs/events';
 import { EventTable } from '@/graphs/EventTable/EventTable';
 import type { Range } from '@/graphs/time';
@@ -19,6 +20,8 @@ import { useEventsView } from './EventsView.hooks';
 export type EventsViewProps = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   /** Every event in the window, and what its hits dealt. */
   readonly log: ReturnType<typeof logOf>;
   /** The stretch shown: the whole run where absent. */

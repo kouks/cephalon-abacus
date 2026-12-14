@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected } from '@/testing/runs';
@@ -12,7 +13,7 @@ import { shotsOf } from './shots';
 const { fight } = felarx;
 
 const firstTip = (result = fight) => {
-  const bars = barsOf(result, { series: ['crits', 'dot'], library });
+  const bars = barsOf(result, { series: ['crits', 'dot'], library, words: GUN_WORDS });
   const bar = bars.find(({ tip }) => tip?.heading !== undefined);
   return { bar, tip: bar?.tip };
 };
@@ -40,7 +41,7 @@ describe('what a bar’s tooltip says', () => {
   });
 
   it('says what a bar’s shots inflicted, every proc of them', () => {
-    const bars = barsOf(fight, { series: ['crits'], library });
+    const bars = barsOf(fight, { series: ['crits'], library, words: GUN_WORDS });
     const bar = must(
       bars.find(({ tip }) => tip?.notes.length === 1),
       'No bar inflicts',

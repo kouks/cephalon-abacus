@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import type { Range } from '@/graphs/time';
 
 import { debuffLanesOf } from './debuffLanes';
@@ -8,7 +9,7 @@ import { buffLanesOf, weaponLaneOf } from './lanes';
 import { linesOf } from './lines';
 import type { Lanes } from './reading';
 
-/** The timeline's groups of rows, in order, and what each is empty without. */
+/** The timeline's groups of rows, in order, and what each is empty without: a gun's weapon. */
 export const GROUPS = [
   { id: 'weapon', label: 'Weapon', empty: 'The run fired no shot' },
   { id: 'buffs', label: 'Buffs', empty: 'No buff earned stacks in this run' },
@@ -25,9 +26,13 @@ export const DEFAULT_GROUPS: readonly Group[] = ['weapon', 'buffs', 'debuffs'];
 export const lanesOf = (
   fight: SimulationResult,
   library: Library,
-  { weapon, window }: { readonly weapon: string; readonly window?: Range | undefined },
+  {
+    weapon,
+    window,
+    words,
+  }: { readonly weapon: string; readonly window?: Range | undefined; readonly words: AttackWords },
 ) => ({
-  weapon: weaponLaneOf(fight, weapon),
+  weapon: weaponLaneOf(fight, weapon, words),
   buffs: buffLanesOf(fight),
   debuffs: debuffLanesOf(fight, library, window),
   layers: linesOf(fight, ['overguard', 'shield', 'armor', 'health']).map((line) => ({

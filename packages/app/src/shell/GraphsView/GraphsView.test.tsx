@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import * as bars from '@/graphs/BarSeries/BarSeries.css';
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
@@ -18,6 +19,7 @@ const Picking = () => {
   const [picked, setPicked] = useState<Picked>();
   return (
     <GraphsView
+      words={GUN_WORDS}
       fight={felarx.fight}
       library={library}
       onWindow={vi.fn()}

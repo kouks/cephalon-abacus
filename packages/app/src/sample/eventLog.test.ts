@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage, formatSeconds } from '@/format/numbers';
 import { fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
@@ -8,7 +9,7 @@ import { felarxExpected, felarxMedianRun as fight } from '@/testing/runs';
 import { logKindsOf, logOf } from './eventLog';
 import { dealtBy, shotsOf } from './shots';
 
-const context = { fight, library };
+const context = { fight, library, words: GUN_WORDS };
 const { rows } = logOf(context);
 const ofKind = (kind: string) => rows.filter((row) => row.kind === kind);
 
@@ -71,7 +72,7 @@ describe('the run’s events', () => {
   });
 
   it('lists each cast, the one in place of a reload with the magazine it loaded (ABA-390)', () => {
-    const casting = { fight: fightOf(resupplyFight).fight, library };
+    const casting = { fight: fightOf(resupplyFight).fight, library, words: GUN_WORDS };
     const log = logOf(casting);
     expect(
       log.rows.filter(({ kind }) => kind === 'casts').map(({ label, what }) => [label, what]),
@@ -87,7 +88,7 @@ describe('the run’s events', () => {
   });
 
   it('puts the stack lives of one moment in one row in expected value', () => {
-    const expected = logOf({ fight: felarxExpected, library }).rows.filter(
+    const expected = logOf({ fight: felarxExpected, library, words: GUN_WORDS }).rows.filter(
       ({ kind }) => kind === 'statuses',
     );
     expect(expected.length).toBeLessThan(felarxExpected.timeline.stacks.length);

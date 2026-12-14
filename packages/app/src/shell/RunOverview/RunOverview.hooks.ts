@@ -1,3 +1,4 @@
+import { GUN_WORDS } from '@/format/attackWords';
 import { barsOf, plainBarsOf } from '@/sample/bars';
 
 import type { RunOverviewProps } from './RunOverview';
@@ -11,7 +12,8 @@ export const useRunOverview = ({ fight, library, window, onWindow, marks }: RunO
     range: { label: 'Window', end, onChange: onWindow, ...(window && { range: window }) },
     bars: {
       label: 'The whole run',
-      bars: plainBarsOf(barsOf(fight, { series: ['crits', 'dot'], library })),
+      // Plain bars have no tooltip, so no word of a shot's.
+      bars: plainBarsOf(barsOf(fight, { series: ['crits', 'dot'], library, words: GUN_WORDS })),
       end,
     },
     reset: window && { onPress: () => onWindow(undefined) },

@@ -1,5 +1,6 @@
 import type { HitTrace } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { DamageText } from '@/damage/DamageText/DamageText';
 import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import type { NameOf } from '@/format/warnings';
@@ -16,6 +17,8 @@ export type ShotInAllProps = {
   readonly nameOf: NameOf;
   /** The shot in all, as its panel has it: its damage, and each type's, in its colour. */
   readonly summary: ReturnType<typeof shotSummaryOf>;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
 };
 
 type InAll = ReturnType<typeof useShotInAll>;
@@ -49,14 +52,14 @@ const SetOff = ({ rows }: { readonly rows: InAll['setOff'] }) => (
 );
 
 /** The shot's damage by type, as a bar and a table. */
-const Types = ({ types }: { readonly types: InAll['types'] }) => (
+const Types = ({ types, label }: Pick<InAll, 'types'> & { readonly label: string }) => (
   <>
     <div className={styles.bar} aria-hidden>
       {types.map(({ id, value, color }) => (
         <span key={id} style={{ width: `${String(value * 100)}%`, background: color }} />
       ))}
     </div>
-    <table className={styles.small} aria-label="The shot by damage type">
+    <table className={styles.small} aria-label={label}>
       <thead>
         <tr>
           <th scope="col">Type</th>
@@ -117,7 +120,7 @@ export const ShotInAll = (props: ShotInAllProps) => {
       </p>
       <section className={styles.part} aria-label="By damage type">
         <h4 className={styles.subhead}>By damage type</h4>
-        <Types types={inAll.types} />
+        <Types types={inAll.types} label={inAll.typesLabel} />
       </section>
       {inAll.setOff.length > 0 && (
         <section className={styles.part} aria-label="What it set off">

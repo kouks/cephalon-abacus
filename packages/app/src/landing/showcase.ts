@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { namesIn } from '@/format/names';
 import { formatDamage } from '@/format/numbers';
 import { shotSummaryOf } from '@/sample/shotSummary';
@@ -63,12 +64,13 @@ export const SHOWCASE_RUN: ShowcaseRun = {
 
 /** The shot the page opens: its title, where, its damage and its pellets, named from the library. */
 export const showcaseShotOf = ({ shot, where }: ShowcaseRun, library: Library) => {
-  const summary = shotSummaryOf(shot, library);
+  // The showcase is a gun's shot.
+  const summary = shotSummaryOf(shot, { library, words: GUN_WORDS });
   return {
     title: `Shot ${String(shot.number)}`,
     where: `${where} · ${fightWords(SHOWCASE, library)}`,
     damage: formatDamage(summary.total),
-    breakdown: { pellets: shot.hits, nameOf: namesIn(library), summary },
+    breakdown: { pellets: shot.hits, nameOf: namesIn(library), summary, words: GUN_WORDS },
   };
 };
 

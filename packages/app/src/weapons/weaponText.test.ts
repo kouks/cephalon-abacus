@@ -75,6 +75,22 @@ it('lists ammo efficiency where the build has some', () => {
   expect(statRowsOf(plain).map(({ label }) => label)).not.toContain('Ammo efficiency');
 });
 
+it("reads a melee weapon's fire rate as its attack speed, and lists no multishot", () => {
+  const labelsOf = (weaponId: string, isMelee: boolean) => {
+    const attack = armedWith(weaponId, []);
+    if (attack === undefined) throw new Error(`${weaponId} has no attack`);
+    return statRowsOf(attack, isMelee).map(({ label }) => label);
+  };
+  expect(labelsOf('gram-prime', true)).toEqual([
+    'Damage',
+    'Critical chance',
+    'Critical multiplier',
+    'Status chance',
+    'Attack speed',
+  ]);
+  expect(labelsOf('soma-prime', false)).toEqual(expect.arrayContaining(['Multishot', 'Fire rate']));
+});
+
 it('lists each damage type, physical first, and a combined element as itself', () => {
   const attack = armedWith('felarx', ['contagious-spread', 'chilling-grasp']);
   if (attack === undefined) throw new Error('Felarx has no attack');

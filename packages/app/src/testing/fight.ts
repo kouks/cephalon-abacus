@@ -44,3 +44,11 @@ export const resupplyFight: Scenario = {
   },
   castRate: 0.25,
 };
+
+/** Gram Prime, drawn for 5 s at the neutral dummy: its swings, and the hits of each (ABA-384). */
+export const gram = fightOf({
+  ...scenarioOf({ weaponId: 'gram-prime' }),
+  duration: 5,
+  mode: 'montecarlo',
+  runs: 1,
+});

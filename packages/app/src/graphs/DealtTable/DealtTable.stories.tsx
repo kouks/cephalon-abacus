@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { dealtTableOf } from '@/sample/dealt';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
@@ -7,7 +8,7 @@ import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 import { DealtTable } from './DealtTable';
 
 const tableOf = (split: 'source' | 'tier' | 'type', fight = felarxMedianRun) => {
-  const { first, rows, total } = dealtTableOf(fight, library, { split });
+  const { first, rows, total } = dealtTableOf(fight, library, { split, words: GUN_WORDS });
   return { label: 'What it dealt', first, rows, total };
 };
 

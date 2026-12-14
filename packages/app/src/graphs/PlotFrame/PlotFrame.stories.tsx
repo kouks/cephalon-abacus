@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage, formatStat } from '@/format/numbers';
 import { must } from '@abacus/data/assert';
 
@@ -23,7 +24,11 @@ import { PlotFrame } from './PlotFrame';
 
 const { fight } = felarx;
 const end = fight.lasted;
-const bars = barsOf(fight, { series: ['crits', 'dot'], library });
+const bars = barsOf(fight, {
+  series: ['crits', 'dot'],
+  library,
+  words: GUN_WORDS,
+});
 const health = must(linesOf(fight, ['health'])[0], 'Felarx deals damage');
 const gauge = tracedOf(fight, ({ incarnon }) => incarnon?.charge);
 const armor = tracedOf(fight, (hit) => hit.armor);

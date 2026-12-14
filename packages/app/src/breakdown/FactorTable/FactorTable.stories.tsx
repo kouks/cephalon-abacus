@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { simulateNow } from '@/engine/evaluateNow';
 import { shotPanelOf } from '@/testing/breakdowns';
 import { felarxFight } from '@/testing/fight';
@@ -13,8 +14,8 @@ import { FactorTable } from './FactorTable';
 
 const tableIn = (fight: typeof felarxMedianRun, index: number) => {
   const { pellets, nameOf } = shotPanelOf(fight, 5).breakdown;
-  const group = must(groupsOf(pellets, nameOf).at(index), 'No group');
-  return must(factorTableOf(group, nameOf), 'No pellet');
+  const group = must(groupsOf(pellets, { nameOf: nameOf, words: GUN_WORDS }).at(index), 'No group');
+  return must(factorTableOf(group, { nameOf: nameOf, words: GUN_WORDS }), 'No pellet');
 };
 const tableOf = (index: number) => tableIn(felarxMedianRun, index);
 

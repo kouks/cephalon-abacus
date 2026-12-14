@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { Factor, HitTrace } from '@abacus/engine';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatMultiplier, formatPartial } from '@/format/numbers';
 import { shotsOf } from '@/sample/shots';
 import { libraryNameOf } from '@/testing/breakdowns';
@@ -27,7 +28,7 @@ describe.each([
 ])('in %s', (_, fight) => {
   it('puts every pellet in one group, and the groups add up to the shot', () => {
     for (const { hits } of shots(fight)) {
-      const groups = groupsOf(hits, libraryNameOf);
+      const groups = groupsOf(hits, { nameOf: libraryNameOf, words: GUN_WORDS });
       const grouped = groups.flatMap((group) => group.hits);
       expect(grouped).toHaveLength(hits.length);
       expect(new Set(grouped)).toEqual(new Set(hits));
@@ -57,7 +58,10 @@ describe.each([
 
 it('names a drawn group by its crit tier and part, and its pellets', () => {
   const [shot] = shotsOf(felarxMedianRun.trace);
-  for (const group of groupsOf(must(shot, 'No shot').hits, libraryNameOf)) {
+  for (const group of groupsOf(must(shot, 'No shot').hits, {
+    nameOf: libraryNameOf,
+    words: GUN_WORDS,
+  })) {
     expect(group.label).toMatch(/^(White|Yellow|Orange|Red( \d+)?) · (head|body)$/);
     expect(group.detail).toMatch(/^1 pellet · [\d,]+$|^\d+ pellets · [\d,]+ each$/);
   }
@@ -65,13 +69,13 @@ it('names a drawn group by its crit tier and part, and its pellets', () => {
 
 it('totals one pellet, and the group where it is more than one', () => {
   const groups = shotsOf(felarxMedianRun.trace).flatMap(({ hits }) =>
-    groupsOf(hits, libraryNameOf),
+    groupsOf(hits, { nameOf: libraryNameOf, words: GUN_WORDS }),
   );
   const many = must(
     groups.find(({ hits }) => hits.length > 1),
     'No pellets alike',
   );
-  const table = must(factorTableOf(many, libraryNameOf), 'No table');
+  const table = must(factorTableOf(many, { nameOf: libraryNameOf, words: GUN_WORDS }), 'No table');
   const one = totalOf(must(many.hits[0], 'No pellet'));
   expect(table.totals.map(({ label, all }) => [label, all])).toEqual([
     ['One pellet', formatPartial(one)],

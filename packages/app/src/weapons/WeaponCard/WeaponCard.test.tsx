@@ -61,3 +61,18 @@ it('keeps a weapon of one firing mode as it was: its stats alone, no box', () =>
   expect(screen.queryByRole('heading')).toBeNull();
   expect(screen.getAllByRole('term').length).toBeGreaterThan(0);
 });
+
+it('lists a melee weapon’s attack speed, and no multishot, magazine or reload', () => {
+  renderCard('gram-prime');
+  expect(screen.getAllByText('Attack speed').length).toBeGreaterThan(0);
+  for (const gunStat of ['Fire rate', 'Multishot', 'Magazine', 'Reload']) {
+    expect(screen.queryByText(gunStat)).toBeNull();
+  }
+});
+
+it('lists a gun’s fire rate and multishot', () => {
+  renderCard('soma-prime');
+  expect(screen.getAllByText('Fire rate').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Multishot').length).toBeGreaterThan(0);
+  expect(screen.queryByText('Attack speed')).toBeNull();
+});

@@ -1,5 +1,6 @@
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
@@ -20,17 +21,21 @@ const unique = (values: readonly (number | undefined)[]) =>
   );
 
 /** "From shot 9, pellet 5", "From shots 1 and 2", or a stack the scenario set on the enemy. */
-const fromWords = (lives: readonly Life[], shots: readonly Shot[]) => {
+const fromWords = (
+  lives: readonly Life[],
+  shots: readonly Shot[],
+  { shot, pellet }: AttackWords,
+) => {
   const shotOf = (life: Life) => shots.find(({ t }) => Math.abs(t - life.t) < EPSILON)?.number;
   const numbers = unique(lives.map(shotOf)).map(String);
   if (numbers.length !== 1)
-    return numbers.length === 0 ? 'Set on the enemy' : `From shots ${listed(numbers)}`;
+    return numbers.length === 0 ? 'Set on the enemy' : `From ${shot}s ${listed(numbers)}`;
   const pellets = unique(lives.map(({ pellet }) => pellet)).map((pellet) => String(pellet + 1));
   const which =
     pellets.length === 0
       ? ''
-      : `, ${pellets.length === 1 ? 'pellet' : 'pellets'} ${listed(pellets)}`;
-  return `From shot ${numbers[0] ?? ''}${which}`;
+      : `, ${pellets.length === 1 ? pellet : `${pellet}s`} ${listed(pellets)}`;
+  return `From ${shot} ${numbers[0] ?? ''}${which}`;
 };
 
 /** The stack lives that ran out in the range, those of a status at one moment together. */
@@ -57,11 +62,11 @@ const endWords = (name: string, lives: readonly Life[]) => {
 };
 
 /** Each status's stacks that ran out in the range, with the shots and pellets they came from. */
-export const statusRows = ({ fight, library }: Context, range: Range, shots: readonly Shot[]) =>
-  endingsIn(fight, range).flatMap((lives) => {
+export const statusRows = (context: Context, range: Range, shots: readonly Shot[]) =>
+  endingsIn(context.fight, range).flatMap((lives) => {
     const [first] = lives;
     if (first === undefined) return [];
-    const { label, amount } = endWords(nameOf(library, first.status), lives);
+    const { label, amount } = endWords(nameOf(context.library, first.status), lives);
     return [
       row({
         id: `stacks-${first.status}-${String(first.until)}`,
@@ -69,8 +74,8 @@ export const statusRows = ({ fight, library }: Context, range: Range, shots: rea
         t: first.until,
         order: 3,
         label,
-        what: `${fromWords(lives, shots)}${amount}`,
-        stacks: changesAt({ fight, library }, first.until, first.status),
+        what: `${fromWords(lives, shots, context.words)}${amount}`,
+        stacks: changesAt(context, first.until, first.status),
       }),
     ];
   });

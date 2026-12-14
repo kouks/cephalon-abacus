@@ -8,6 +8,8 @@ type Stretch = { readonly id: string; readonly t: number; readonly until: number
 export type WeaponLaneProps = {
   /** The weapon's name: "Felarx". */
   readonly label: string;
+  /** What a shot is called: "shot", or a melee weapon's "swing" (ABA-384). */
+  readonly shot: string;
   /** Each magazine, and when each of its shots fired. */
   readonly magazines: readonly (Stretch & {
     readonly label: string;

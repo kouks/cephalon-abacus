@@ -88,7 +88,7 @@ export const FiringModes: Story = { args: cardOf('felarx', ['serration', 'point-
 /** Tiberon Prime's three firing modes, more than the card's height: they scroll inside it (ABA-399). */
 export const ManyFiringModes: Story = { args: cardOf('tiberon-prime', ['serration']) };
 
-/** A melee weapon has no magazine or reload, and an attack for each move, all of them listed. */
+/** A melee weapon has no magazine, reload or multishot, its fire rate is its attack speed, and each move is an attack. */
 export const Melee: Story = { args: cardOf('gram-prime', ['pressure-point', 'organ-shatter']) };
 
 /** Toxin and cold combine: Felarx deals Impact, Puncture and Slash, and Viral. */

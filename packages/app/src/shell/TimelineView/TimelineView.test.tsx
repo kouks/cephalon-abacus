@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { readingAt } from '@/sample/reading';
 import { DEFAULT_GROUPS, lanesOf, shownLanes } from '@/sample/timelineLanes';
 import { library } from '@/testing/library';
@@ -9,11 +10,12 @@ import { felarxMedianRun as fight } from '@/testing/runs';
 
 import { TimelineView } from './TimelineView';
 
-const lanes = lanesOf(fight, library, { weapon: 'Felarx' });
+const lanes = lanesOf(fight, library, { weapon: 'Felarx', words: GUN_WORDS });
 
 const renderView = (onToggleGroup = vi.fn()) =>
   render(
     <TimelineView
+      words={GUN_WORDS}
       fight={fight}
       library={library}
       lanes={lanes}

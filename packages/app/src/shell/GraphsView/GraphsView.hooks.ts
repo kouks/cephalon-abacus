@@ -20,10 +20,14 @@ const SPLIT_OPTIONS = [
 ] as const;
 
 /** What the window dealt, split by source, crit tier or damage type, direct hits open to start. */
-const useDealt = ({ fight, library, window }: GraphsViewProps) => {
+const useDealt = ({ fight, library, words: attack, window }: GraphsViewProps) => {
   const [split, setSplit] = useState<Split>('source');
   const headingId = useId();
-  const { words, first, rows, total } = dealtTableOf(fight, library, { window, split });
+  const { words, first, rows, total } = dealtTableOf(fight, library, {
+    window,
+    split,
+    words: attack,
+  });
   return {
     headingId,
     words,
@@ -40,13 +44,13 @@ const useDealt = ({ fight, library, window }: GraphsViewProps) => {
 
 /** The overview, the graphs to turn on, the events lane, each graph in the window, and the axis. */
 export const useGraphsView = (props: GraphsViewProps) => {
-  const { fight, library, window, graphs, picked, onPick } = props;
+  const { fight, library, words, window, graphs, picked, onPick } = props;
   const [draft, setDraft] = useState<Draft>();
   const layout = { graphs, change: props.onGraphs, has: availableOf(fight) };
   const events = eventsOf(fight);
   const marks = marksOf(events, props.shown);
   const { start, end } = shownIn(window, fight.lasted);
-  const pickFor = picksOf({ fight, library, window, picked, onPick });
+  const pickFor = picksOf({ fight, library, words, window, picked, onPick });
   const dealt = useDealt(props);
   return {
     overview: { fight, library, onWindow: props.onWindow, marks, ...(window && { window }) },
@@ -55,7 +59,7 @@ export const useGraphsView = (props: GraphsViewProps) => {
     lane: { events, start, end, shown: props.shown, onToggle: props.onToggleKind },
     graphs: shownOf(graphs, layout.has).map((graph) => {
       const { selected, onSelect, panel } = pickFor(graph.id);
-      const context = { fight, library, marks, window, selected, onSelect };
+      const context = { fight, library, words, marks, window, selected, onSelect };
       const { bars, lines, legend, scale, side } = graphViewOf(graph, context);
       const index = graphs.indexOf(graph);
       const row = { ...graphRowOf(graph, index, layout), legend, scale, side, start, end, marks };

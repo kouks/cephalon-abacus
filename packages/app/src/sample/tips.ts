@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import { type AttackWords, capitalised, counted } from '@/format/attackWords';
 import { formatShort, formatStat } from '@/format/numbers';
 import type { Bar, BarTip } from '@/graphs/series';
 
@@ -15,32 +16,32 @@ const EPSILON = 1e-9;
 
 const isIn = (t: number, { t: from, until }: Stretch) => t >= from - EPSILON && t < until - EPSILON;
 
-/** "1 pellet", "9 pellets", "0.4 ticks" in expected value. */
-const counted = (count: number, one: string) =>
-  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
-
 /** "Shot 13 · 9 pellets", or "2 shots · 18 pellets"; nothing where no shot fired. */
-const headingOf = (shots: readonly Shot[]) => {
+const headingOf = (shots: readonly Shot[], words: AttackWords) => {
   const [shot] = shots;
   if (shot === undefined) return undefined;
-  const pellets = counted(pelletsIn(shots.flatMap(({ hits }) => hits)), 'pellet');
-  const what = shots.length === 1 ? `Shot ${String(shot.number)}` : counted(shots.length, 'shot');
+  const pellets = counted(pelletsIn(shots.flatMap(({ hits }) => hits)), words.pellet);
+  const what =
+    shots.length === 1
+      ? `${capitalised(words.shot)} ${String(shot.number)}`
+      : counted(shots.length, words.shot);
   return `${what} · ${pellets}`;
 };
 
 type Segment = Bar['segments'][number];
 
 /** A crit tier's pellets, where the run drew them, or a status's ticks. */
-const detailOf = ({ key, isHatched }: Segment, hits: readonly Hit[], ticks: readonly Tick[]) => {
+const detailOf = (
+  { key, isHatched }: Segment,
+  { hits, ticks }: { readonly hits: readonly Hit[]; readonly ticks: readonly Tick[] },
+  { pellet }: AttackWords,
+) => {
   if (isHatched === true)
     return counted(ticks.filter(({ status }) => status === key).length, 'tick');
   if (!key.startsWith('tier-') || hits.every(({ critTier }) => critTier === undefined)) {
     return undefined;
   }
-  return counted(
-    hits.filter(({ critTier }) => `tier-${String(critTier)}` === key).length,
-    'pellet',
-  );
+  return counted(hits.filter(({ critTier }) => `tier-${String(critTier)}` === key).length, pellet);
 };
 
 /** "2 Bleed, 1 Impact": the statuses the hits inflicted, shares of one in expected value. */
@@ -58,7 +59,10 @@ const inflictedOf = (hits: readonly Hit[], library: Library) => {
 };
 
 /** What each bar's tooltip says: its stretch, its shots, each part's damage, and what it inflicted. */
-export const tipsOf = ({ trace, ticks }: SimulationResult, library: Library) => {
+export const tipsOf = (
+  { trace, ticks }: SimulationResult,
+  { library, words }: { readonly library: Library; readonly words: AttackWords },
+) => {
   const shots = shotsOf(trace);
   return (stretch: Stretch, segments: readonly Segment[]): BarTip | undefined => {
     if (segments.length === 0) return undefined;
@@ -68,12 +72,12 @@ export const tipsOf = ({ trace, ticks }: SimulationResult, library: Library) => 
     const inflicted = segments.some(({ isHatched }) => isHatched !== true)
       ? inflictedOf(hits, library)
       : '';
-    const heading = headingOf(fired);
+    const heading = headingOf(fired, words);
     return {
       title: `${formatStat(stretch.t)} to ${formatStat(stretch.until)} s`,
       ...(heading !== undefined && { heading }),
       rows: segments.map((segment) => {
-        const detail = detailOf(segment, hits, ticked);
+        const detail = detailOf(segment, { hits, ticks: ticked }, words);
         return {
           key: segment.key,
           label: segment.label ?? segment.key,
@@ -83,7 +87,7 @@ export const tipsOf = ({ trace, ticks }: SimulationResult, library: Library) => 
         };
       }),
       notes: inflicted === '' ? [] : [{ key: 'inflicts', label: 'Inflicts', value: inflicted }],
-      ...(heading !== undefined && { hint: 'Click the bar for its pellets' }),
+      ...(heading !== undefined && { hint: `Click the bar for its ${words.pellet}s` }),
     };
   };
 };

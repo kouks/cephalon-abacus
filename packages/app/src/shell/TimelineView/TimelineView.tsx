@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import type { EventKind } from '@/graphs/events';
 import { EventStrip } from '@/graphs/EventStrip/EventStrip';
 import type { Range } from '@/graphs/time';
@@ -20,6 +21,8 @@ import { useTimelineView } from './TimelineView.hooks';
 export type TimelineViewProps = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   /** Every group's lanes, in the window. */
   readonly lanes: ReturnType<typeof lanesOf>;
   /** The stretch shown: the whole run where absent. */

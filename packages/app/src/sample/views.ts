@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import type { EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 
@@ -18,14 +19,17 @@ export type Toggled<T> = {
 type Shared = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   readonly window: Range | undefined;
   readonly onWindow: (window: Range | undefined) => void;
   readonly marked: Toggled<EventKind>;
 };
 
-const sharedOf = ({ fight, library, window, onWindow, marked }: Shared) => ({
+const sharedOf = ({ fight, library, words, window, onWindow, marked }: Shared) => ({
   fight,
   library,
+  words,
   ...(window && { window }),
   onWindow,
   shown: marked.on,
@@ -35,8 +39,8 @@ const sharedOf = ({ fight, library, window, onWindow, marked }: Shared) => ({
 export const timelineOf = (
   context: Shared & { readonly weapon: string; readonly groups: Toggled<Group> },
 ) => {
-  const { fight, library, weapon, window, marked, groups } = context;
-  const lanes = lanesOf(fight, library, { weapon, window });
+  const { fight, library, words, weapon, window, marked, groups } = context;
+  const lanes = lanesOf(fight, library, { weapon, window, words });
   return {
     count: rowsShown(lanes, groups.on),
     view: {
@@ -51,8 +55,8 @@ export const timelineOf = (
 
 /** Every event in the window, and how many of the kinds on there are. */
 export const eventLogOf = (context: Shared & { readonly kinds: Toggled<LogKind> }) => {
-  const { fight, library, window, kinds } = context;
-  const log = logOf({ fight, library }, window);
+  const { fight, library, words, window, kinds } = context;
+  const log = logOf({ fight, library, words }, window);
   return {
     count: log.rows.filter((row) => kinds.on.includes(row.kind)).length,
     view: { ...sharedOf(context), log, kinds: kinds.on, onToggleKind: kinds.toggle },
