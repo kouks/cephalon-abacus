@@ -182,16 +182,20 @@ describe('scaled values', () => {
     expect(all?.contributions.map(({ value: added }) => added)).toEqual([0.4, 0.4]);
   });
 
-  it('follow ability strength and the combo', () => {
+  it('follow ability strength, which a shape takes as a variable (T-123), and the combo', () => {
     const roar = mod('roar', [add('damage.base', { value: 0.5, times: ['abilityStrength'] })]);
     const rush = mod('rush', [add('crit.chance', { value: 0.4, times: ['comboTier'] })]);
+    const magnet = mod('magnet', [
+      add('fireRate', { value: 2, times: ['abilityStrength'], over: 0.5 }),
+    ]);
     const variables = { statusType: 0, comboTier: 6 };
-    const all = totals([roar, rush], {
+    const all = totals([roar, rush, magnet], {
       moment: { stacks: new Map(), variables },
       build: { abilityStrength: 1.4 },
     });
     expect(value(all, 'damage.base')).toBeCloseTo(1.7, 12);
     expect(value(all, 'crit.chance')).toBeCloseTo(3.4, 12);
+    expect(value(all, 'fireRate')).toBeCloseTo(1 + 2 * (1.4 - 0.5), 12);
   });
 
   it('take a module’s own caster’s strength over the build’s: a squadmate’s Roar (BIBLE §13)', () => {
