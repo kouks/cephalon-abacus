@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { ShotPanel } from '@/breakdown/ShotPanel/ShotPanel';
 import { BarSeries } from '@/graphs/BarSeries/BarSeries';
 import { DealtTable } from '@/graphs/DealtTable/DealtTable';
@@ -26,6 +27,8 @@ import { useGraphsView } from './GraphsView.hooks';
 export type GraphsViewProps = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   /** The stretch the graphs show: the whole run where absent. */
   readonly window?: Range;
   readonly onWindow: (window: Range | undefined) => void;

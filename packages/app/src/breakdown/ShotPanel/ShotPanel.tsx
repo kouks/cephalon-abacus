@@ -1,4 +1,5 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
+import type { AttackWords } from '@/format/attackWords';
 import type { shotSummaryOf } from '@/sample/shotSummary';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
@@ -18,8 +19,10 @@ type Step = {
 };
 
 export type ShotPanelProps = {
-  /** "Shot 12". */
+  /** "Shot 12", or a melee weapon's "Swing 12". */
   readonly title: string;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits (ABA-384). */
+  readonly words: AttackWords;
   /** "At 9.71 s · magazine 3". */
   readonly where: string;
   readonly previous: Step;
@@ -56,13 +59,7 @@ const Parts = ({ parts }: { readonly parts: Panel['summary']['types'] }) => (
 );
 
 /** The shot in all: its damage, by crit tier and by type, the DoTs it set off, and its every factor. */
-const Summary = ({
-  summary,
-  onOpen,
-}: {
-  readonly summary: Panel['summary'];
-  readonly onOpen: () => void;
-}) => (
+const Summary = ({ panel: { summary, ...panel } }: { readonly panel: Panel }) => (
   <div className={styles.summary}>
     <p className={styles.total}>
       <strong>
@@ -85,8 +82,8 @@ const Summary = ({
       </ul>
     )}
     <span>
-      <Button variant="secondary" onPress={onOpen}>
-        Every factor of this shot
+      <Button variant="secondary" onPress={panel.handleOpen}>
+        {panel.factorsLabel}
         <Icon name="chevronRight" />
       </Button>
     </span>
@@ -120,7 +117,7 @@ export const ShotPanel = (props: ShotPanelProps) => {
           <h3 id={panel.headingId} className={styles.title}>
             {props.title}
           </h3>
-          <Button icon="close" label="Close the shot" variant="ghost" onPress={props.onClose} />
+          <Button icon="close" label={panel.closeLabel} variant="ghost" onPress={props.onClose} />
         </div>
         <p className={styles.where}>{props.where}</p>
         <div className={styles.steps}>
@@ -130,9 +127,9 @@ export const ShotPanel = (props: ShotPanelProps) => {
       </div>
       <div className={styles.body}>
         <div className={styles.pellets}>
-          <PelletTable pellets={props.pellets} label={panel.pelletsLabel} />
+          <PelletTable pellets={props.pellets} label={panel.pelletsLabel} words={props.words} />
         </div>
-        <Summary summary={panel.summary} onOpen={panel.handleOpen} />
+        <Summary panel={panel} />
       </div>
       <Dialog
         title={props.title}

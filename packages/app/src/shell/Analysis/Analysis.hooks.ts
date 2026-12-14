@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
+import { attackWordsOf } from '@/format/attackWords';
 import type { Engine } from '@/engine/connectEngine';
 import { wordsOf } from '@/format/names';
 import type { FightReply } from '@/engine/protocol';
@@ -68,11 +69,12 @@ const runFightOf = ({ fight, isStale }: Sample) =>
 export const useAnalysis = ({ engine, library, scenario, fight, fightScenario }: AnalysisProps) => {
   const { run, handlePick } = usePicked(fight);
   const sample = useSampleRun(engine, fightScenario, run);
+  const weapon = library.weapons.get(scenario.build.weaponId);
   return {
     runs: { onPick: handlePick, ...(run === undefined ? {} : { run }), ...runFightOf(sample) },
     sample: {
-      weapon:
-        library.weapons.get(scenario.build.weaponId)?.name ?? wordsOf(scenario.build.weaponId),
+      weapon: weapon?.name ?? wordsOf(scenario.build.weaponId),
+      words: attackWordsOf(weapon),
       ...headOf(fight, run, handlePick),
       isStale: sample.isStale,
       ...(sample.fight === undefined ? {} : { fight: sample.fight }),

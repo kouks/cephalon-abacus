@@ -4,6 +4,7 @@ import { fn } from 'storybook/test';
 import { must } from '@abacus/data/assert';
 import type { SimulationResult } from '@abacus/engine';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { picksOf } from '@/sample/picks';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
@@ -14,6 +15,7 @@ const panelOf = (fight: SimulationResult, shot: number) =>
   must(
     picksOf({
       fight,
+      words: GUN_WORDS,
       library,
       window: undefined,
       picked: { graph: 'g', bar: '', shot },

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { felarx } from '@/testing/fight';
+import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
+import { felarx, gram } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected } from '@/testing/runs';
 import { memoryStorage } from '@/testing/storage';
@@ -10,7 +11,7 @@ import { SampleRunSection } from './SampleRunSection';
 const meta = {
   title: 'Shell/SampleRunSection',
   component: SampleRunSection,
-  args: { library, weapon: 'Felarx', title: 'Run 1', pick: 'Median' },
+  args: { words: GUN_WORDS, library, weapon: 'Felarx', title: 'Run 1', pick: 'Median' },
   // A storage of its own each time, so a layout changed in one story stays out of the next.
   render: (args) => <SampleRunSection {...args} storage={memoryStorage()} />,
 } satisfies Meta<typeof SampleRunSection>;
@@ -29,6 +30,11 @@ export const ExpectedValue: Story = {
 
 /** The run shown is for an older pick, while the new one is fought. */
 export const OutOfDate: Story = { args: { fight: felarx.fight, isStale: true } };
+
+/** A melee weapon's run, in its words: swings and hits, not shots and pellets (ABA-384). */
+export const Melee: Story = {
+  args: { fight: gram.fight, weapon: 'Gram Prime', words: MELEE_WORDS },
+};
 
 /** The run is still being fought. */
 export const Working: Story = {};

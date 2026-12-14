@@ -1,5 +1,6 @@
 import type { HitTrace } from '@abacus/engine';
 
+import { type AttackWords, capitalised, counted } from '@/format/attackWords';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 import { tierOf } from '@/graphs/tiers';
@@ -33,16 +34,18 @@ const keyOf = ({ critTier, part, factors }: HitTrace) =>
     ...factors.map(({ name, type, value }) => `${name}${type ?? ''}=${String(value)}`),
   ].join(' ');
 
-const pelletWords = (count: number) => `${formatStat(count)} ${count === 1 ? 'pellet' : 'pellets'}`;
+/** What names the groups: each part, and the weapon's word for a pellet, a melee weapon's hit. */
+type Naming = { readonly nameOf: NameOf; readonly words: AttackWords };
 
 /** What sets them apart from the shot's others: their crit tier, or in expected value the pellet. */
-const whichOf = (hits: readonly HitTrace[]) => {
+const whichOf = (hits: readonly HitTrace[], word: string) => {
   const tier = hits[0]?.critTier;
   if (tier !== undefined)
-    return { ...tierOf(tier), kind: `${tierOf(tier).label.toLowerCase()} pellet` };
+    return { ...tierOf(tier), kind: `${tierOf(tier).label.toLowerCase()} ${word}` };
   const pellets = new Set(hits.map(({ pellet }) => pellet));
   const [pellet = 0] = pellets;
-  return { label: pellets.size === 1 ? `Pellet ${String(pellet + 1)}` : '', kind: 'pellet' };
+  const label = pellets.size === 1 ? `${capitalised(word)} ${String(pellet + 1)}` : '';
+  return { label, kind: word };
 };
 
 /** "The 3 alike", or how likely the one is in expected value. */
@@ -52,16 +55,20 @@ const manyOf = (count: number) => {
 };
 
 /** The words of pellets that landed alike, by the first of them. */
-const groupOf = (hits: readonly HitTrace[], index: number, nameOf: NameOf): PelletGroup => {
+const groupOf = (
+  hits: readonly HitTrace[],
+  index: number,
+  { nameOf, words }: Naming,
+): PelletGroup => {
   const [first] = hits;
   const count = pelletsIn(hits);
   const part = nameOf(first?.part?.id ?? 'body').toLowerCase();
-  const { label, kind, ...tier } = whichOf(hits);
+  const { label, kind, ...tier } = whichOf(hits, words.pellet);
   const each = formatDamage(first === undefined ? 0 : totalOf(first));
   return {
     id: `group-${String(index)}`,
     label: label === '' ? part : `${label} · ${part}`,
-    detail: `${pelletWords(count)} · ${count > 1 ? `${each} each` : each}`,
+    detail: `${counted(count, words.pellet)} · ${count > 1 ? `${each} each` : each}`,
     ...tier,
     title:
       count > 1
@@ -73,28 +80,31 @@ const groupOf = (hits: readonly HitTrace[], index: number, nameOf: NameOf): Pell
 };
 
 /** A shot's pellets that landed alike, by crit tier, then as they came. */
-export const groupsOf = (pellets: readonly HitTrace[], nameOf: NameOf) => {
+export const groupsOf = (pellets: readonly HitTrace[], naming: Naming) => {
   const groups = new Map<string, HitTrace[]>();
   for (const hit of pellets) groups.set(keyOf(hit), [...(groups.get(keyOf(hit)) ?? []), hit]);
   return [...groups.values()]
     .toSorted((a, b) => (a[0]?.critTier ?? 0) - (b[0]?.critTier ?? 0))
-    .map((hits, index) => groupOf(hits, index, nameOf));
+    .map((hits, index) => groupOf(hits, index, naming));
 };
 
 /** A group's factor table: its first pellet's chain, its total, and the group's where it is more or less than one. */
-export const factorTableOf = ({ title, many, hits, isExtra }: PelletGroup, nameOf: NameOf) => {
+export const factorTableOf = (
+  { title, many, hits, isExtra }: PelletGroup,
+  { nameOf, words }: Naming,
+) => {
   const [first] = hits;
   if (first === undefined) return undefined;
   const chain = chainOf(first, nameOf);
   return {
-    ...(isExtra && { kind: 'hit' as const }),
+    ...(isExtra ? { kind: 'hit' as const } : { pellet: words.pellet }),
     title,
     columns: chain.types.map((id) => ({ id, label: nameOf(id) })),
     rows: chain.rows,
     ones: chain.ones,
     totals: [
       {
-        label: isExtra ? 'One hit' : 'One pellet',
+        label: isExtra ? 'One hit' : `One ${words.pellet}`,
         ...totalsOf([{ perType: first.perType }], chain.types),
       },
       ...(many === undefined ? [] : [{ label: many, ...totalsOf(hits, chain.types) }]),

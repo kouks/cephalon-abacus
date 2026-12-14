@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { felarx, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 
@@ -12,7 +13,7 @@ import { runSummaryOf } from './words';
 const { fight } = felarx;
 
 const sumOf = (isHatched: boolean) =>
-  barsOf(fight, { series: ['crits', 'dot'], library })
+  barsOf(fight, { series: ['crits', 'dot'], library, words: GUN_WORDS })
     .flatMap(({ segments }) => segments)
     .filter((segment) => (segment.isHatched === true) === isHatched)
     .reduce((sum, { value }) => sum + value, 0);
@@ -31,7 +32,7 @@ describe('what the sample run’s graphs draw', () => {
   });
 
   it('splits direct damage by type as it does by crit tier', () => {
-    const types = barsOf(fight, { series: ['types'], library })
+    const types = barsOf(fight, { series: ['types'], library, words: GUN_WORDS })
       .flatMap(({ segments }) => segments)
       .reduce((sum, { value }) => sum + value, 0);
     expect(types).toBeCloseTo(fight.direct, 3);
@@ -70,7 +71,7 @@ describe('what the sample run’s graphs draw', () => {
 
   it('bins a window from the step it starts in, finer as it is shorter, and adds up its legend', () => {
     const window = { from: 2.05, until: 4 };
-    const bars = barsOf(fight, { series: ['crits', 'dot'], library, window });
+    const bars = barsOf(fight, { series: ['crits', 'dot'], library, words: GUN_WORDS, window });
     expect(bars[0]?.t).toBe(2.05);
     expect(bars.at(-1)?.until).toBeCloseTo(4, 9);
     expect(bars[1]?.t).toBeCloseTo(2.1, 9);

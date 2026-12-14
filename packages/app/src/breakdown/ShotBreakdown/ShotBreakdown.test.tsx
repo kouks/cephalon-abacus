@@ -4,6 +4,7 @@ import { expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage, formatPartial } from '@/format/numbers';
 import { shotPanelOf } from '@/testing/breakdowns';
 import { debilitateExpected, kohmRun } from '@/testing/hookRuns';
@@ -14,7 +15,7 @@ import { tickGroupsOf, tickTableOf } from '../ticks';
 import { ShotBreakdown } from './ShotBreakdown';
 
 const breakdown = shotPanelOf(felarxMedianRun, 5).breakdown;
-const groups = groupsOf(breakdown.pellets, breakdown.nameOf);
+const groups = groupsOf(breakdown.pellets, { nameOf: breakdown.nameOf, words: GUN_WORDS });
 const titleOf = (index: number) => must(groups.at(index), 'No pellets').title;
 
 /** The first of the run's shots, numbered from 1, whose ticks are as asked. */
@@ -80,7 +81,9 @@ it('has no Ticks where the shot set off no DoT', () => {
   const shot = shotWhere(false);
   render(<ShotBreakdown {...shot} />);
   expect(cardsIn().queryByText('Ticks')).toBeNull();
-  expect(cardsIn().getAllByRole('radio')).toHaveLength(groupsOf(shot.pellets, shot.nameOf).length);
+  expect(cardsIn().getAllByRole('radio')).toHaveLength(
+    groupsOf(shot.pellets, { nameOf: shot.nameOf, words: GUN_WORDS }).length,
+  );
 });
 
 it('lists the 0-damage extra hit beside the pellets, and its tick’s faction again (T-110)', async () => {

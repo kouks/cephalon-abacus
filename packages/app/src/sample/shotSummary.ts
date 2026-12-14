@@ -1,7 +1,8 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatShort, formatStat } from '@/format/numbers';
+import { type AttackWords, counted } from '@/format/attackWords';
+import { formatShort } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
 import { typeColor } from './bars';
@@ -10,9 +11,6 @@ import { dealtBy, pelletsIn, type Shot } from './shots';
 
 type Hit = SimulationResult['trace'][number];
 type Dot = Hit['dots'][number];
-
-const counted = (count: number, one: string) =>
-  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
 
 /** A part of the shot's damage, as a share of its bar, and what it dealt. */
 const partOf = (
@@ -50,12 +48,14 @@ const statusName = (status: string, library: Library) =>
 const ticksWords = (damage: number, times: number) =>
   `${formatShort(damage)} a tick, ${counted(times, 'tick')}`;
 
-/** Drawn, each DoT a pellet set off: "Bleed from pellet 9 · 62 a tick, 6 ticks". */
-const drawnDots = (hits: readonly Hit[], library: Library) =>
+type Naming = { readonly library: Library; readonly words: AttackWords };
+
+/** Drawn, each DoT a pellet set off: "Bleed from pellet 9 · 62 a tick, 6 ticks", or hit 9 of a swing. */
+const drawnDots = (hits: readonly Hit[], { library, words }: Naming) =>
   hits.flatMap(({ dots, pellet }) =>
     dots.map(({ status, count, tier, damage, times }) => ({
       id: `${String(pellet)}-${status}-${String(tier)}`,
-      label: `${count === 1 ? '' : `${String(count)} `}${statusName(status, library)} from pellet ${String(pellet + 1)}`,
+      label: `${count === 1 ? '' : `${String(count)} `}${statusName(status, library)} from ${words.pellet} ${String(pellet + 1)}`,
       detail: ticksWords(damage, times.length),
     })),
   );
@@ -81,14 +81,15 @@ const expectedDots = (hits: readonly Hit[], library: Library) => {
 };
 
 /** The shot in all: its damage in its pellets, by crit tier and by type, and the DoTs it set off. */
-export const shotSummaryOf = ({ hits }: Shot, library: Library) => {
+export const shotSummaryOf = ({ hits }: Shot, naming: Naming) => {
+  const { library, words } = naming;
   const total = sum(hits.map(dealtBy));
   const isDrawn = hits.some(({ critTier }) => critTier !== undefined);
   return {
     total,
-    words: `damage in ${counted(pelletsIn(hits), 'pellet')}`,
+    words: `damage in ${counted(pelletsIn(hits), words.pellet)}`,
     tiers: tierPartsOf(hits, total),
     types: typePartsOf(hits, library, total),
-    dots: isDrawn ? drawnDots(hits, library) : expectedDots(hits, library),
+    dots: isDrawn ? drawnDots(hits, naming) : expectedDots(hits, library),
   };
 };

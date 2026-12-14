@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { simulateNow } from '@/engine/evaluateNow';
 import { formatDamage, formatPartial } from '@/format/numbers';
 import { picksOf } from '@/sample/picks';
@@ -42,6 +43,7 @@ const panelOf = () =>
   must(
     picksOf({
       fight,
+      words: GUN_WORDS,
       library,
       window: undefined,
       picked: { graph: 'g', bar: '', shot: 1 },
@@ -65,7 +67,10 @@ it('opens every factor of the shot, each one its pellets’ trace has, in a row 
   const dialog = screen.getByRole('dialog', { name: 'Shot 1' });
   expect(within(dialog).getByText(panelOf().where)).toBeTruthy();
   expect(within(dialog).getByRole('button', { name: 'Shot 2', hidden: true })).toBeTruthy();
-  const group = must(groupsOf(shot.hits, libraryNameOf)[0], 'No pellets');
+  const group = must(
+    groupsOf(shot.hits, { nameOf: libraryNameOf, words: GUN_WORDS })[0],
+    'No pellets',
+  );
   const hit = must(group.hits[0], 'No pellet');
   const table = within(dialog).getByRole('table', { name: /^The pellet’s factors/, hidden: true });
   const rows = within(table)

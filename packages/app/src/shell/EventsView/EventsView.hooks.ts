@@ -26,14 +26,16 @@ export const useEventsView = (props: EventsViewProps) => {
       marks: marksOf(eventsOf(fight), props.shown),
       ...(window && { window }),
     },
-    toggles: logKindsOf({ fight, library }, log.rows).map(({ id, label, count }) => ({
-      id,
-      label,
-      count,
-      isSelected: count > 0 && kinds.includes(id),
-      onChange: (isShown: boolean) => onToggleKind(id, isShown),
-      ...(count === 0 && { disabledReason: 'None in the window' }),
-    })),
+    toggles: logKindsOf({ fight, library, words: props.words }, log.rows).map(
+      ({ id, label, count }) => ({
+        id,
+        label,
+        count,
+        isSelected: count > 0 && kinds.includes(id),
+        onChange: (isShown: boolean) => onToggleKind(id, isShown),
+        ...(count === 0 && { disabledReason: 'None in the window' }),
+      }),
+    ),
     words: wordsOf(props),
     table: {
       label: 'Events in the window',

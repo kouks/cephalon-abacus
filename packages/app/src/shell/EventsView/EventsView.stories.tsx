@@ -4,6 +4,7 @@ import { fn } from 'storybook/test';
 
 import type { SimulationResult } from '@abacus/engine';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
@@ -24,9 +25,10 @@ const Events = ({ fight, window: initial, kinds: first = DEFAULT_LOG_KINDS }: Ar
   const [kinds, setKinds] = useState(first);
   return (
     <EventsView
+      words={GUN_WORDS}
       fight={fight}
       library={library}
-      log={logOf({ fight, library }, window)}
+      log={logOf({ fight, library, words: GUN_WORDS }, window)}
       {...(window && { window })}
       onWindow={setWindow}
       shown={['reload', 'kill', 'incarnon', 'death']}
@@ -44,7 +46,8 @@ const meta = {
   args: {
     fight: felarxMedianRun,
     library,
-    log: logOf({ fight: felarxMedianRun, library }),
+    log: logOf({ fight: felarxMedianRun, library, words: GUN_WORDS }),
+    words: GUN_WORDS,
     onWindow: fn(),
     shown: [],
     kinds: DEFAULT_LOG_KINDS,

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { barsOf } from '@/sample/bars';
@@ -14,7 +15,11 @@ import { RangeSelection } from './RangeSelection';
 
 const { fight } = felarx;
 const end = fight.lasted;
-const bars = barsOf(fight, { series: ['crits', 'dot'], library });
+const bars = barsOf(fight, {
+  series: ['crits', 'dot'],
+  library,
+  words: GUN_WORDS,
+});
 
 /** A range dragged on the damage, framed with a handle at each edge. */
 const Picking = ({ initial }: { readonly initial?: Range }) => {

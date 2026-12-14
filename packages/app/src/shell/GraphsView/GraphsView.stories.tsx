@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_GRAPHS, type Graph, TEMPLATES } from '@/sample/layout';
@@ -39,6 +40,7 @@ const meta = {
   title: 'Shell/GraphsView',
   component: GraphsView,
   args: {
+    words: GUN_WORDS,
     fight: felarx.fight,
     library,
     graphs: DEFAULT_GRAPHS,

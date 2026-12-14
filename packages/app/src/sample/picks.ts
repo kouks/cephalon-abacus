@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import { type AttackWords, capitalised } from '@/format/attackWords';
 import { namesIn } from '@/format/names';
 import { sentenceOf } from '@/format/warnings';
 import type { Range } from '@/graphs/time';
@@ -25,22 +26,30 @@ const barAt = (fight: SimulationResult, window: Range | undefined, t: number) =>
 type Picking = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  /** The weapon's words for its shots and pellets: a melee weapon's swings and hits. */
+  readonly words: AttackWords;
   readonly window: Range | undefined;
   readonly picked: Picked | undefined;
   readonly onPick: (picked: Picked | undefined) => void;
 };
 
+type Stepping = { readonly open: (shot: Shot) => void; readonly words: AttackWords };
+
 /** A step to the shot before or after: its name, or why there is none. */
-const stepTo = (shot: Shot | undefined, open: (shot: Shot) => void, edge: 'first' | 'last') =>
+const stepTo = (shot: Shot | undefined, edge: 'first' | 'last', { open, words }: Stepping) =>
   shot === undefined
     ? {
-        label: edge === 'first' ? 'Previous shot' : 'Next shot',
-        disabledReason: `This is the run’s ${edge} shot`,
+        label: `${edge === 'first' ? 'Previous' : 'Next'} ${words.shot}`,
+        disabledReason: `This is the run’s ${edge} ${words.shot}`,
       }
-    : { label: `Shot ${String(shot.number)}`, onPress: () => open(shot) };
+    : { label: `${capitalised(words.shot)} ${String(shot.number)}`, onPress: () => open(shot) };
 
 /** The shot opened, as its panel shows it, with the way to the shots either side and to close it. */
-const panelOf = ({ fight, library, window, onPick }: Picking, graph: string, number: number) => {
+const panelOf = (
+  { fight, library, words, window, onPick }: Picking,
+  graph: string,
+  number: number,
+) => {
   const shots = shotsOf(fight.trace);
   const shot = shots[number - 1];
   if (shot === undefined) return undefined;
@@ -48,12 +57,13 @@ const panelOf = ({ fight, library, window, onPick }: Picking, graph: string, num
     onPick({ graph, bar: barAt(fight, window, other.t) ?? '', shot: other.number });
   const extras = fight.trace.filter(({ t, extraOf }) => extraOf && Math.abs(t - shot.t) < EPSILON);
   const nameOf = namesIn(library);
-  const summary = shotSummaryOf(shot, library);
+  const summary = shotSummaryOf(shot, { library, words });
   return {
-    title: `Shot ${String(number)}`,
+    title: `${capitalised(words.shot)} ${String(number)}`,
+    words,
     where: whereOf(fight, shot),
-    previous: stepTo(shots[number - 2], open, 'first'),
-    next: stepTo(shots[number], open, 'last'),
+    previous: stepTo(shots[number - 2], 'first', { open, words }),
+    next: stepTo(shots[number], 'last', { open, words }),
     onClose: () => onPick(undefined),
     pellets: pelletsOf(shot, library),
     summary,
@@ -62,6 +72,7 @@ const panelOf = ({ fight, library, window, onPick }: Picking, graph: string, num
       extras,
       nameOf,
       summary,
+      words,
       warnings: fight.warnings.map((warning) => sentenceOf(warning, nameOf)),
     },
   };

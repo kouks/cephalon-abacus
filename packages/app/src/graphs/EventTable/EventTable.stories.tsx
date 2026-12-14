@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, within } from 'storybook/test';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { logOf } from '@/sample/eventLog';
 import { library } from '@/testing/library';
 import { felarxMedianRun as fight } from '@/testing/runs';
 
 import { EventTable } from './EventTable';
 
-const log = logOf({ fight, library }, { from: 5.5, until: 7.5 });
+const log = logOf({ fight, library, words: GUN_WORDS }, { from: 5.5, until: 7.5 });
 
 const meta = {
   title: 'Graphs/EventTable',

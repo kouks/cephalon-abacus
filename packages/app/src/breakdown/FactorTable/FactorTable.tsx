@@ -20,6 +20,8 @@ export type FactorTableProps = {
   readonly ones: readonly string[];
   /** A tick's are of its one type, so it has no All column. Absent: a pellet's. */
   readonly kind?: 'pellet' | 'hit' | 'tick';
+  /** What a pellet is called: a melee weapon's "hit" (ABA-384). */
+  readonly pellet?: string;
 };
 
 const WORDS = {
@@ -95,6 +97,7 @@ export const FactorTable = ({
   totals,
   ones,
   kind = 'pellet',
+  pellet = 'pellet',
 }: FactorTableProps) => {
   const hasAll = kind === 'pellet';
   return (
@@ -105,7 +108,7 @@ export const FactorTable = ({
       </div>
       {/* Many types scroll sideways, so the box is a stop by keyboard, its arrows scrolling it. */}
       <div className={styles.scroll} role="region" aria-label="Factors" tabIndex={0}>
-        <table className={styles.table} aria-label={WORDS[kind].caption}>
+        <table className={styles.table} aria-label={WORDS[kind].caption.replace('pellet', pellet)}>
           <Head columns={columns} hasAll={hasAll} />
           <tbody>
             {rows.map((row) => (

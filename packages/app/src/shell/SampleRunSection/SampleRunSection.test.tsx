@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { formatStat } from '@/format/numbers';
 import { STORAGE_KEY } from '@/sample/stored';
 import { felarx } from '@/testing/fight';
@@ -13,6 +14,7 @@ import { SampleRunSection } from './SampleRunSection';
 const renderRun = (storage = memoryStorage()) => {
   const view = render(
     <SampleRunSection
+      words={GUN_WORDS}
       library={library}
       weapon="Felarx"
       title="Run 1"
@@ -122,7 +124,13 @@ it('picks a window by the overview’s edges or the Select, and goes back to the
 
 it('waits for its run', () => {
   render(
-    <SampleRunSection library={library} weapon="Felarx" title="Run 1" storage={memoryStorage()} />,
+    <SampleRunSection
+      words={GUN_WORDS}
+      library={library}
+      weapon="Felarx"
+      title="Run 1"
+      storage={memoryStorage()}
+    />,
   );
   expect(screen.getByRole('heading', { name: 'Run 1' })).toBeTruthy();
   expect(screen.getByText('Running the sample run')).toBeTruthy();

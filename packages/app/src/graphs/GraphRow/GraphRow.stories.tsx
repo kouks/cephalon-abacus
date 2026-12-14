@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { graphViewOf, shownIn } from '@/sample/graphView';
 import { TEMPLATES } from '@/sample/layout';
 import { felarx, fightOf } from '@/testing/fight';
@@ -25,7 +26,15 @@ const gram = fightOf({
 /** A template's graph of a fight, as the Graphs view draws it, in a window or whole. */
 const rowOf = (index: number, window?: { from: number; until: number }, fight = felarx.fight) => {
   const graph = must(TEMPLATES[index], `No template ${String(index)}`);
-  const context = { fight, library, marks: [], window, selected: undefined, onSelect: fn() };
+  const context = {
+    fight,
+    library,
+    words: GUN_WORDS,
+    marks: [],
+    window,
+    selected: undefined,
+    onSelect: fn(),
+  };
   const { bars, lines, legend, scale, side } = graphViewOf(graph, context);
   return {
     title: graph.title,

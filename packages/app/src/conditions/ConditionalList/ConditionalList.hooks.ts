@@ -17,7 +17,6 @@ import type { ConditionalListProps } from './ConditionalList';
 const AIMING = 'Set by Aiming, in Combat and effort';
 const CHIP = 'Set on its chip, in Buffs and debuffs';
 const NEVER_MET = 'kept all fight';
-const SPENT = 'the next shot spends them';
 
 type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
 
@@ -26,14 +25,16 @@ type Noting = {
   readonly buffIds: readonly string[];
   /** Whether the fight casts abilities at a rate, which meets on-cast triggers (ABA-341). */
   readonly isCasting: boolean;
+  /** What spends the stacks: a shot, or a melee weapon's swing (ABA-384). */
+  readonly shot: string;
 };
 
-const notesOf = (switched: Switched, { isSpent, buffIds, isCasting }: Noting) => {
+const notesOf = (switched: Switched, { isSpent, buffIds, isCasting, shot }: Noting) => {
   if (switched.trigger === 'whileAiming') return { setBy: AIMING };
   if (buffIds.includes(switched.source.id)) return { setBy: CHIP };
   const isMet = isCasting && switched.trigger === 'onAbilityCast';
   if (isMet || !isNeverMet(switched.trigger)) return {};
-  return { note: isSpent(switched) ? SPENT : NEVER_MET };
+  return { note: isSpent(switched) ? `the next ${shot} spends them` : NEVER_MET };
 };
 
 /** The stats a module reads, on its row. */
@@ -69,6 +70,7 @@ const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
     isSpent,
     buffIds: props.buffIds ?? [],
     isCasting: (props.castRate?.value ?? 0) > 0,
+    shot: props.shot ?? 'shot',
   };
   const readerOf = (id: string) => readers.find(({ moduleId }) => moduleId === id);
   const isFirst = (id: string, index: number) =>

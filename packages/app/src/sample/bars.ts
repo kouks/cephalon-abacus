@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { formatShort, formatStat } from '@/format/numbers';
 import type { Bar } from '@/graphs/series';
 import { tierOf } from '@/graphs/tiers';
@@ -41,6 +42,8 @@ type Part = {
 export type Of = {
   readonly series: readonly SeriesId[];
   readonly library: Library;
+  /** The weapon's words for its shots and pellets, which the tooltips say. */
+  readonly words: AttackWords;
   /** The stretch shown: the whole run where absent. */
   readonly window?: Range | undefined;
 };
@@ -104,7 +107,7 @@ const totalOf = (segments: Bar['segments'], isHatched: boolean) =>
 /** Each bar: a stretch of the window, and what each part dealt in it, DoT hatched on top. */
 export const barsOf = (fight: SimulationResult, of: Of): readonly Bar[] => {
   const parts = partsOf(fight, of);
-  const tips = tipsOf(fight, of.library);
+  const tips = tipsOf(fight, of);
   return binsOf(fight, of.window).map(({ index, per, t, until }) => {
     const segments = parts
       .map(({ values, ...part }) => ({ ...part, value: sum(values.slice(index, index + per)) }))

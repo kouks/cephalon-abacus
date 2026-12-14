@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { must } from '@abacus/data/assert';
 import type { SimulationResult } from '@abacus/engine';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { pelletsOf } from '@/sample/shot';
 import { shotsOf } from '@/sample/shots';
 import { library } from '@/testing/library';
@@ -16,7 +17,7 @@ const pellets = (fight: SimulationResult, number: number) =>
 const meta = {
   title: 'Breakdown/PelletTable',
   component: PelletTable,
-  args: { label: 'Pellets of shot 5', pellets: pellets(felarxMedianRun, 5) },
+  args: { label: 'Pellets of shot 5', words: GUN_WORDS, pellets: pellets(felarxMedianRun, 5) },
 } satisfies Meta<typeof PelletTable>;
 
 export default meta;

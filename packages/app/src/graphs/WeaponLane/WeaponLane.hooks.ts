@@ -1,13 +1,11 @@
-import { formatStat } from '@/format/numbers';
+import { counted } from '@/format/attackWords';
 
 import { placeIn, widthIn } from '../time';
 import type { WeaponLaneProps } from './WeaponLane';
 
-const counted = (count: number, one: string) =>
-  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
-
 /** Each stretch's place in the window, each magazine's ticks across its box, and the lane in words. */
-export const useWeaponLane = ({ magazines, reloads, forms, start = 0, end }: WeaponLaneProps) => {
+export const useWeaponLane = (props: WeaponLaneProps) => {
+  const { magazines, reloads, forms, start = 0, end } = props;
   const scale = { start, end };
   const place = ({ t, until }: { t: number; until: number }) => ({
     left: placeIn(t, scale),
@@ -18,7 +16,7 @@ export const useWeaponLane = ({ magazines, reloads, forms, start = 0, end }: Wea
     start,
     summary: [
       counted(magazines.length, 'magazine'),
-      counted(shots, 'shot'),
+      counted(shots, props.shot),
       ...(reloads.length > 0 ? [counted(reloads.length, 'reload')] : []),
       ...(forms.length > 0 ? [`${counted(forms.length, 'stretch')} in the Incarnon form`] : []),
     ].join(', '),

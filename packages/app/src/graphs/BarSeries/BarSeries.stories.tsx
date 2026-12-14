@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { felarx } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { barsOf } from '@/sample/bars';
@@ -9,7 +10,11 @@ import { PlotFrame } from '../PlotFrame/PlotFrame';
 import { BarSeries } from './BarSeries';
 
 const end = felarx.fight.lasted;
-const bars = barsOf(felarx.fight, { series: ['crits', 'dot'], library });
+const bars = barsOf(felarx.fight, {
+  series: ['crits', 'dot'],
+  library,
+  words: GUN_WORDS,
+});
 
 const meta = {
   title: 'Graphs/BarSeries',

@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import { type AttackWords, counted } from '@/format/attackWords';
 import { formatShort, formatShare, formatStat } from '@/format/numbers';
 import { damagePartsOf } from '@/damage/damageIcons';
 import type { DealtTableProps } from '@/graphs/DealtTable/DealtTable';
@@ -20,17 +21,14 @@ const FIRST: Readonly<Record<Split, string>> = {
   type: 'Damage type',
 };
 
-const counted = (count: number, one: string) =>
-  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
-
-/** "In 9 to 12 s · 5 shots · 45 pellets", or "The whole run · …". */
-const wordsOf = (dealt: Dealt, window: Range | undefined) => {
+/** "In 9 to 12 s · 5 shots · 45 pellets", or "The whole run · …"; a melee weapon's swings and hits. */
+const wordsOf = (dealt: Dealt, { window, words }: Of) => {
   const shots = shotsOf(dealt.hits);
   const pellets = pelletsIn(shots.flatMap(({ hits }) => hits));
   const { from, until } = dealt.range;
   const when =
     window === undefined ? 'The whole run' : `In ${formatStat(from)} to ${formatStat(until)} s`;
-  return [when, counted(shots.length, 'shot'), counted(pellets, 'pellet')].join(' · ');
+  return [when, counted(shots.length, words.shot), counted(pellets, words.pellet)].join(' · ');
 };
 
 const or = (value: number | undefined, format: (value: number) => string) =>
@@ -39,12 +37,16 @@ const or = (value: number | undefined, format: (value: number) => string) =>
 /** Whether DamageText marks the name, so it needs no swatch. */
 const isMarked = (label: string) => damagePartsOf(label).some(({ type }) => type !== undefined);
 
-type Of = { readonly window?: Range | undefined; readonly split: Split };
+type Of = {
+  readonly window?: Range | undefined;
+  readonly split: Split;
+  readonly words: AttackWords;
+};
 
 /** What the window dealt, split by source, crit tier or damage type: a row each, its parts under it, and the total. */
-export const dealtTableOf = (fight: SimulationResult, library: Library, { window, split }: Of) => {
-  const dealt = dealtIn(fight, library, window);
-  const lines = SPLITS[split](dealt).filter(({ amount }) => amount > 0);
+export const dealtTableOf = (fight: SimulationResult, library: Library, of: Of) => {
+  const dealt = dealtIn(fight, library, of.window);
+  const lines = SPLITS[of.split](dealt).filter(({ amount }) => amount > 0);
   const total = sum(lines.map(({ amount }) => amount));
   const seconds = dealt.range.until - dealt.range.from;
   const dps = (amount: number) => formatShort(seconds > 0 ? amount / seconds : 0);
@@ -71,8 +73,8 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, { window
     };
   };
   return {
-    words: wordsOf(dealt, window),
-    first: FIRST[split],
+    words: wordsOf(dealt, of),
+    first: FIRST[of.split],
     rows: lines.map(rowOf),
     total: { share: formatShare(total > 0 ? 1 : 0), amount: formatShort(total), dps: dps(total) },
   };

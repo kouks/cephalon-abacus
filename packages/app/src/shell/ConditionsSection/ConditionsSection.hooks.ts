@@ -3,6 +3,8 @@ import { useId, useState } from 'react';
 import { must } from '@abacus/data/assert';
 import type { HitTrace } from '@abacus/engine';
 
+import { attackWordsOf } from '@/format/attackWords';
+
 import { chipsOf, pickerOf } from '../buffsTab';
 import { conditionalsOf, type Write } from '../conditionalsTab';
 import { buffsRowsOf, conditionalsRowsOf, type TipRow, warframeRowsOf } from '../conditionsRows';
@@ -33,7 +35,12 @@ const contentsOf = (
     combat: { scenario, weapon, onChange: props.onScenarioChange },
     // Where the shots go is the target's, which every build shares, as the combat settings are.
     effort: { scenario, library, onChange: props.onScenarioChange },
-    conditionals: conditionalsOf(props, hit, { write, onSetStatuses, weaponName: weapon.name }),
+    conditionals: conditionalsOf(props, hit, {
+      write,
+      onSetStatuses,
+      weaponName: weapon.name,
+      shot: attackWordsOf(weapon).shot,
+    }),
     chips: chipsOf(props, hit),
     picker: pickerOf(props),
   };

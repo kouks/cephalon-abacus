@@ -4,6 +4,7 @@ import { fn } from 'storybook/test';
 
 import type { SimulationResult } from '@abacus/engine';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { simulateNow } from '@/engine/evaluateNow';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
@@ -29,9 +30,10 @@ const Timeline = ({ fight, groups: initial = DEFAULT_GROUPS }: Args) => {
   const [shown, setShown] = useState(Object.keys(EVENT_KINDS) as EventKind[]);
   return (
     <TimelineView
+      words={GUN_WORDS}
       fight={fight}
       library={library}
-      lanes={lanesOf(fight, library, { weapon: 'Felarx', window })}
+      lanes={lanesOf(fight, library, { weapon: 'Felarx', window, words: GUN_WORDS })}
       {...(window && { window })}
       onWindow={setWindow}
       shown={shown}
@@ -50,9 +52,10 @@ const meta = {
   title: 'Shell/TimelineView',
   component: TimelineView,
   args: {
+    words: GUN_WORDS,
     fight: felarxMedianRun,
     library,
-    lanes: lanesOf(felarxMedianRun, library, { weapon: 'Felarx' }),
+    lanes: lanesOf(felarxMedianRun, library, { weapon: 'Felarx', words: GUN_WORDS }),
     onWindow: fn(),
     shown: [],
     onToggleKind: fn(),

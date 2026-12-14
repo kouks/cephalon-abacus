@@ -21,7 +21,7 @@ export const ShotBreakdown = (props: ShotBreakdownProps) => {
     <div className={styles.breakdown}>
       <div className={styles.pellets}>
         <span className={styles.pelletsLabel} aria-hidden>
-          Pellets
+          {breakdown.pelletsLabel}
         </span>
         <SegmentedControl {...breakdown.groups} variant="cards" isFlush />
       </div>

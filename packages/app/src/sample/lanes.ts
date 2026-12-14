@@ -1,5 +1,6 @@
 import type { SimulationResult, Step } from '@abacus/engine';
 
+import { type AttackWords, counted } from '@/format/attackWords';
 import { formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
@@ -8,9 +9,6 @@ import { shotsOf } from './shots';
 import { magazinesOf, reloadsOf } from './windows';
 
 const EPSILON = 1e-9;
-
-const counted = (count: number, one: string) =>
-  `${formatStat(count)} ${count === 1 ? one : `${one}s`}`;
 
 const stretchesOf = (fight: SimulationResult, kind: 'reload' | 'swap' | 'incarnon') =>
   eventsOf(fight)
@@ -43,9 +41,9 @@ const pausesOf = (fight: SimulationResult) => {
 /**
  * The weapon over the run: each magazine, the module cast to load it where one was (ABA-390), and a
  * tick for each shot in it, its reloads and Incarnon swaps, which it can't fire through (ABA-401),
- * and its Incarnon form.
+ * and its Incarnon form; a shot in the weapon's words.
  */
-export const weaponLaneOf = (fight: SimulationResult, label: string) => {
+export const weaponLaneOf = (fight: SimulationResult, label: string, { shot }: AttackWords) => {
   const shots = shotsOf(fight.trace).map(({ t }) => t);
   const casts = reloadsOf(fight).filter(({ castBy }) => castBy !== undefined);
   const castAt = (t: number) => casts.find((cast) => Math.abs(cast.t - t) < 1e-6)?.castBy;
@@ -69,7 +67,8 @@ export const weaponLaneOf = (fight: SimulationResult, label: string) => {
   const where = kept.length > 0 ? ` in ${counted(magazines.length, 'magazine')}` : '';
   return {
     label,
-    words: `${counted(shots.length, 'shot')}${where}, a tick each`,
+    shot,
+    words: `${counted(shots.length, shot)}${where}, a tick each`,
     magazines,
     reloads: pausesOf(fight),
     forms: stretchesOf(fight, 'incarnon'),

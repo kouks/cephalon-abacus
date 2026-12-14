@@ -1,5 +1,6 @@
 import type { Step } from '@abacus/engine';
 
+import { counted } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 
 import type { debuffLanesOf } from './debuffLanes';
@@ -42,7 +43,7 @@ const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   const magazine = weapon.magazines[index];
   const fired = magazine?.shots.filter((shot) => shot <= t + EPSILON).length ?? 0;
   const form = weapon.forms.some((each) => isIn(t, each)) ? ', Incarnon form' : '';
-  return `${magazineWords(index, magazine?.castBy)}, ${formatStat(fired)} ${fired === 1 ? 'shot' : 'shots'} fired${form}`;
+  return `${magazineWords(index, magazine?.castBy)}, ${counted(fired, weapon.shot)} fired${form}`;
 };
 
 /** Every lane at a moment: what the weapon was doing, each buff's and status's stacks, each layer's left. */

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { lancerFight, resultsOf, tauFight } from '@/testing/results';
 
 import { ResultsBar } from './ResultsBar';
@@ -12,6 +13,7 @@ it('shows each metric and opens what is left out by keyboard', async () => {
   const handleShowLeftOut = vi.fn();
   render(
     <ResultsBar
+      words={GUN_WORDS}
       result={result}
       fight={fight}
       onShowWarnings={vi.fn()}
@@ -31,6 +33,7 @@ it('opens what is left out on the open assumptions the build and its fight read'
   const tau = resultsOf(tauFight);
   render(
     <ResultsBar
+      words={GUN_WORDS}
       result={tau.result}
       fight={tau.fight}
       onShowWarnings={vi.fn()}
@@ -43,7 +46,13 @@ it('opens what is left out on the open assumptions the build and its fight read'
 
 it('shows no assumed button where every rule read is confirmed', () => {
   render(
-    <ResultsBar result={result} fight={fight} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />,
+    <ResultsBar
+      words={GUN_WORDS}
+      result={result}
+      fight={fight}
+      onShowWarnings={vi.fn()}
+      onShowLeftOut={vi.fn()}
+    />,
   );
   expect(screen.queryByRole('button', { name: /assumed/ })).toBeNull();
 });

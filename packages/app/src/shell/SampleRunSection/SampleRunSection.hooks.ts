@@ -92,6 +92,7 @@ export const useSampleRunSection = (props: SampleRunSectionProps) => {
         view: {
           fight,
           library,
+          words: props.words,
           ...window,
           onWindow: picks.onWindow,
           graphs: layout.graphs,

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { GUN_WORDS } from '@/format/attackWords';
 import { dealtTableOf } from '@/sample/dealt';
 import { library } from '@/testing/library';
 import { felarxMedianRun } from '@/testing/runs';
@@ -11,7 +12,10 @@ import { felarxMedianRun } from '@/testing/runs';
 import { DealtTable } from './DealtTable';
 
 const tableOf = (split: 'source' | 'tier') => {
-  const { first, rows, total } = dealtTableOf(felarxMedianRun, library, { split });
+  const { first, rows, total } = dealtTableOf(felarxMedianRun, library, {
+    split,
+    words: GUN_WORDS,
+  });
   return (
     <DealtTable
       label="What it dealt"

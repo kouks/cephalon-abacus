@@ -1,3 +1,4 @@
+import { capitalised } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
@@ -18,8 +19,8 @@ const loadedWords = ({ label, shots }: Magazine) =>
   `${label.replace('Mag', 'Magazine')} loaded, ${String(shots.length)} shots`;
 
 /** Each reload's start and end in the range, and the magazine it loaded. */
-const weaponRows = ({ fight }: Context, range: Range) => {
-  const { magazines } = weaponLaneOf(fight, '');
+const weaponRows = ({ fight, words }: Context, range: Range) => {
+  const { magazines } = weaponLaneOf(fight, '', words);
   const isIn = (t: number) => t >= range.from && t < range.until && t < fight.lasted - EPSILON;
   return fight.timeline.events.flatMap((event, index) => {
     if (event.kind !== 'reload') return [];
@@ -67,8 +68,8 @@ const castWords = (source: { readonly name: string } | undefined, loaded: Magazi
  * Each ability cast in the range (ABA-390): a module's, in place of a reload, and the magazine it
  * loaded, or one at the cast rate.
  */
-const castRows = ({ fight }: Context, range: Range) => {
-  const { magazines } = weaponLaneOf(fight, '');
+const castRows = ({ fight, words }: Context, range: Range) => {
+  const { magazines } = weaponLaneOf(fight, '', words);
   const loadedAt = (t: number) => magazines.find((each) => Math.abs(each.t - t) < 1e-6);
   return fight.timeline.events.flatMap((event, index) => {
     if (event.kind !== 'cast' || event.t < range.from || event.t >= range.until) return [];
@@ -135,9 +136,12 @@ const CASTS = { id: 'casts', label: 'Casts' } as const;
 export const DEFAULT_LOG_KINDS: readonly LogKind[] = [...FIXED, CASTS].map(({ id }) => id);
 
 /** Each kind of row, the casts and each DoT's ticks where the run has them, with how many the window has. */
-export const logKindsOf = ({ fight, library }: Context, rows: readonly LogRow[]) =>
+export const logKindsOf = ({ fight, library, words }: Context, rows: readonly LogRow[]) =>
   [
-    ...FIXED,
+    // "Shots", or a melee weapon's "Swings" (ABA-384).
+    ...FIXED.map((kind) =>
+      kind.id === 'shots' ? { ...kind, label: `${capitalised(words.shot)}s` } : kind,
+    ),
     ...(fight.timeline.events.some(({ kind }) => kind === 'cast') ? [CASTS] : []),
     ...[...new Set(fight.ticks.map(({ status }) => status))].map((status) => ({
       id: `ticks:${status}` as const,

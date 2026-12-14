@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
+import type { AttackWords } from '@/format/attackWords';
 import { formatShort } from '@/format/numbers';
 import type { Mark } from '@/graphs/events';
 import type { Bar } from '@/graphs/series';
@@ -15,6 +16,7 @@ import { lineWords, sideOf, ticksOf } from './table';
 export type GraphContext = {
   readonly fight: SimulationResult;
   readonly library: Library;
+  readonly words: AttackWords;
   readonly marks: readonly Mark[];
   readonly window: Range | undefined;
   readonly selected: string | undefined;
@@ -62,10 +64,10 @@ const barsPropsOf = (graph: Graph, bars: readonly Bar[], context: GraphContext &
 
 /** A graph as drawn in the window: its bars and lines, its legend and its scales. */
 export const graphViewOf = (graph: Graph, context: GraphContext) => {
-  const { fight, library, window } = context;
+  const { fight, library, words, window } = context;
   const shown = shownIn(window, fight.lasted);
   const hasBars = graph.series.some((id) => SERIES[id].kind === 'bars');
-  const bars = hasBars ? barsOf(fight, { series: graph.series, library, window }) : [];
+  const bars = hasBars ? barsOf(fight, { series: graph.series, library, words, window }) : [];
   const lines = linesOf(fight, graph.series);
   return {
     isEmpty: !hasBars && lines.length === 0,
