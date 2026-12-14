@@ -6,6 +6,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { withPlayerDefaults } from '@/conditions/playerDefaults';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
+import { fightProgress } from '@/results/fightProgress';
 
 import { shownName, tabsOf } from '../buildActions';
 import { COMPARE } from '../buildTabs';
@@ -46,11 +47,11 @@ const useEvaluate = (engine: Engine, scenario: Scenario) => {
  * Runs the scenario's fight once it has stopped changing for `wait` ms, or at once for the first
  * run, Run and a fight the engine kept (ABA-299), after its evaluation, as the Worker takes them in
  * turn. In Monte Carlo, once a Monte Carlo fight is in, a change waits for Run instead, its results
- * out of date until then (ABA-300). An older fight's answer and progress are ignored.
- */
+ * out of date until then (ABA-300). An older fight's answer and progress are ignored. Progress
+ * goes to a store the run controls alone read, not to the screen's state (ABA-333). */
 const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
   const [fought, setFought] = useState<Answer<FightReply>>();
-  const [progress, setProgress] = useState<Answer<number>>();
+  const [progress] = useState(fightProgress);
   const [asked, setAsked] = useState<{ readonly scenario: Scenario; readonly count: number }>();
   const count = asked?.count ?? 0;
   const isKept = engine.keptFight(scenario) !== undefined;
@@ -61,7 +62,7 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
     if (!isComing || (isAnswered && started.current === count)) return undefined;
     let isCurrent = true;
     const onProgress = (done: number) => {
-      if (isCurrent) setProgress({ scenario, reply: done });
+      if (isCurrent) progress.set({ scenario, done });
     };
     const timer = setTimeout(
       () => {
@@ -76,7 +77,7 @@ const useFight = (engine: Engine, scenario: Scenario, wait: number) => {
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [engine, scenario, count, wait, isComing, isKept, isAnswered]);
+  }, [engine, scenario, count, wait, isComing, isKept, isAnswered, progress]);
   return {
     fought,
     progress,
@@ -91,11 +92,12 @@ const FIGHT_WAIT = 2000;
 /** What the engine makes of the scenario: none of its answers to an older one. */
 const useRun = (engine: Engine, scenario: Scenario, wait: number | undefined) => {
   const answers = useEvaluate(engine, scenario);
-  const { handleRerun, isOutOfDate, ...fight } = useFight(engine, scenario, wait ?? FIGHT_WAIT);
+  const fight = useFight(engine, scenario, wait ?? FIGHT_WAIT);
   return {
-    ...answersTo(scenario, { ...answers, ...fight }),
-    handleRerun,
-    isFightOutOfDate: isOutOfDate,
+    ...answersTo(scenario, { ...answers, fought: fight.fought }),
+    progress: fight.progress,
+    handleRerun: fight.handleRerun,
+    isFightOutOfDate: fight.isOutOfDate,
   };
 };
 

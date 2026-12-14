@@ -2,6 +2,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import type { Engine } from '@/engine/connectEngine';
@@ -12,7 +13,20 @@ import { engineNow, makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
+import type { TopBarProps } from '../TopBar/TopBar';
 import { BuildScreen } from './BuildScreen';
+
+/** How often the screen renders: it renders its top bar each time. */
+const topBar = vi.hoisted(() => ({ renders: 0 }));
+vi.mock('../TopBar/TopBar', async (importOriginal) => {
+  const { TopBar } = await importOriginal<{ TopBar: (props: TopBarProps) => ReactNode }>();
+  return {
+    TopBar: (props: TopBarProps) => {
+      topBar.renders += 1;
+      return <TopBar {...props} />;
+    },
+  };
+});
 
 // The engine runs on the main thread here, several times a test: with coverage, CI takes over 5 s.
 vi.setConfig({ testTimeout: 20_000 });
@@ -250,4 +264,30 @@ it('takes the library the user’s items make, while it runs (ABA-351)', async (
   expect(screen.queryByRole('row', { name: /Felarx Critatis/ })).toBeNull();
   await act(() => engine.userFiles([userModules(felarxRiven)]));
   expect(await screen.findByRole('row', { name: /Felarx Critatis/ })).toBeTruthy();
+});
+
+it('renders the run controls alone as runs come in, not the whole screen (ABA-333)', async () => {
+  let report: ((done: number, total: number) => void) | undefined;
+  const engine: Engine = {
+    ...engineNow,
+    keptFight: () => undefined,
+    simulate: (_scenario, onProgress) => {
+      report = onProgress;
+      return new Promise(() => undefined);
+    },
+  };
+  render(<BuildScreen engine={engine} fightWait={0} />);
+  await screen.findByText('Burst DPS');
+  await waitFor(() => {
+    expect(report).toBeDefined();
+  });
+  await act(() => new Promise((settle) => setTimeout(settle, 50)));
+  const before = topBar.renders;
+  act(() => {
+    report?.(50, 200);
+    report?.(120, 200);
+  });
+  const bar = screen.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  expect(bar.getAttribute('aria-valuenow')).toBe('120');
+  expect(topBar.renders).toBe(before);
 });

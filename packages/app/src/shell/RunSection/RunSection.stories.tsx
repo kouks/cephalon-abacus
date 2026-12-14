@@ -2,12 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { library } from '@/testing/library';
+import { fightProgress } from '@/results/fightProgress';
 import { lancerFight, resultsOf } from '@/testing/results';
 
 import { RunSection } from './RunSection';
 
 const drawn = { ...lancerFight, mode: 'montecarlo', runs: 50 } as const;
 const { result, fight } = resultsOf(drawn);
+const doneOf = (done: number) => fightProgress({ scenario: drawn, done });
 
 const meta = {
   title: 'Shell/RunSection',
@@ -29,15 +31,17 @@ type Story = StoryObj<typeof meta>;
 
 /** Soma Prime at a level 60 Lancer over 50 Monte Carlo runs, all done. */
 export const Fought: Story = {
-  args: { reply: { status: 'evaluated', result }, fight, done: 50 },
+  args: { reply: { status: 'evaluated', result }, fight, progress: doneOf(50) },
 };
 
 /** The damage worked out, the runs on their way. */
-export const Running: Story = { args: { reply: { status: 'evaluated', result }, done: 20 } };
+export const Running: Story = {
+  args: { reply: { status: 'evaluated', result }, progress: doneOf(20) },
+};
 
 /** The last results kept, tagged Updating, while the engine works on a change. */
 export const OutOfDate: Story = {
-  args: { reply: { status: 'evaluated', result }, fight, done: 0, isStale: true },
+  args: { reply: { status: 'evaluated', result }, fight, progress: doneOf(0), isStale: true },
 };
 
 /** Before the engine answers. */

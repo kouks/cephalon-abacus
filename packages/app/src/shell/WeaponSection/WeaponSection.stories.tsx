@@ -30,7 +30,6 @@ const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: bo
     evaluated: { scenario, reply: { status: 'evaluated', result } },
     gained: { scenario, reply: burstsWithout(scenario, library) },
     fought: undefined,
-    progress: undefined,
   });
   return (
     <WeaponSection

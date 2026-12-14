@@ -12,7 +12,6 @@ export type Answer<T> = { readonly scenario: Scenario; readonly reply: T };
 type Answers = {
   readonly evaluated: Answer<Reply> | undefined;
   readonly fought: Answer<FightReply> | undefined;
-  readonly progress: Answer<number> | undefined;
   readonly gained: Answer<GainsReply> | undefined;
 };
 
@@ -34,11 +33,10 @@ const isOlder = (answer: Answer<unknown> | undefined, scenario: Scenario) =>
 
 /**
  * The latest answers, each with whether it is to an older scenario: the screen keeps showing them,
- * marked out of date, until those to this one come. Runs done count from 0 while an older fight's
- * are all there is.
+ * marked out of date, until those to this one come.
  */
 export const answersTo = (scenario: Scenario, answers: Answers) => {
-  const { evaluated, fought, progress, gained } = answers;
+  const { evaluated, fought, gained } = answers;
   return {
     reply: evaluated?.reply,
     answered: evaluated?.scenario,
@@ -47,7 +45,6 @@ export const answersTo = (scenario: Scenario, answers: Answers) => {
     /** The scenario the fight is of, which the sample run fights again for one run. */
     fightScenario: fought?.scenario,
     isFightStale: isOlder(fought, scenario),
-    done: isOlder(progress, scenario) ? 0 : progress?.reply,
     gains: gainsIn(gained),
   };
 };

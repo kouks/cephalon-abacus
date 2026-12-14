@@ -1,5 +1,8 @@
+import { useSyncExternalStore } from 'react';
+
 import { withScenario } from '@/combat/combat';
 
+import { doneOf, fightProgress } from '../fightProgress';
 import type { RunControlsProps } from './RunControls';
 
 /** The engine's own default: 200 runs from seed 1 (`metrics/simulation.ts`). */
@@ -15,8 +18,12 @@ const STRATEGIES = [
 const isMode = (id: string): id is 'expected' | 'montecarlo' =>
   id === 'expected' || id === 'montecarlo';
 
+/** Without a fight, nothing is ever done. */
+const NO_FIGHT = fightProgress();
+
 /** Each control writes the scenario; runs and seed only in Monte Carlo, where they mean something. */
-export const useRunControls = ({ scenario, onChange, done }: RunControlsProps) => {
+export const useRunControls = ({ scenario, onChange, progress = NO_FIGHT }: RunControlsProps) => {
+  const done = doneOf(useSyncExternalStore(progress.subscribe, progress.get), scenario);
   const isExpected = scenario.mode === 'expected';
   const runs = scenario.runs ?? RUNS;
   return {

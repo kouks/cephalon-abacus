@@ -3,6 +3,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
 import type { Problem as ReplyProblem, Reply } from '@/engine/protocol';
+import type { FightProgress } from '@/results/fightProgress';
 import { ResultsBar } from '@/results/ResultsBar/ResultsBar';
 import { RunControls } from '@/results/RunControls/RunControls';
 import { TargetSummary } from '@/results/TargetSummary/TargetSummary';
@@ -20,7 +21,7 @@ export type RunSectionProps = {
   /** The engine's answer to the scenario; absent while it works. */
   readonly reply?: Reply;
   readonly fight?: SimulationResult;
-  readonly done?: number;
+  readonly progress?: FightProgress;
   /** Whether the results are for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
   /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
@@ -82,7 +83,7 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
           scenario={props.scenario}
           onChange={props.onChange}
           onRerun={props.onRerun}
-          {...defined({ done: props.done, isOutOfDate: props.isFightOutOfDate })}
+          {...defined({ progress: props.progress, isOutOfDate: props.isFightOutOfDate })}
         />
       </div>
       <div

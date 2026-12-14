@@ -75,7 +75,8 @@ const Sections = ({ screen, library, engine }: Of) => (
       onTargetChange={screen.handleTarget}
       onShowWarnings={screen.notices.handleShowWarnings}
       onShowLeftOut={screen.notices.handleShowLeftOut}
-      {...defined({ reply: screen.run.reply, fight: screen.run.fight, done: screen.run.done })}
+      progress={screen.run.progress}
+      {...defined({ reply: screen.run.reply, fight: screen.run.fight })}
     />
     <WeaponSection
       library={library}
