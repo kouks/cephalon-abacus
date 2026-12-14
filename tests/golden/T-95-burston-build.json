@@ -7,9 +7,13 @@
     {
       "on": "2026-12-14",
       "words": "Prime, Incarnon evolutions: Hoplite Virtue (+42 base damage), Critical parallel (base crit chance +19%, base crit damage +0.4x)\n\nPhase | Numbers in order, colour and icons before each | Notes\n-- | -- | --\n1 no stacks | 6x 3643 yellow, 3 slash procs, 1 puncture proc. |\n2 Aptitude 2 | 3643 yellow puncture, 3998 yellow impact, 2x 4352 yellow puncture, 4352 yellow slash, 4706 yellow slash |\n3 Dexterity 2 | 6x4660 yellow, 3 slash procs, 1 puncture, 1 impact |\n\nArsenal:\ncrit: 100%\ncd: 5x\nstatus: 78%\nslash: 151.4\nimpact: 113.5\npuncture: 113.5\ntotal: 559 (total calculations with base damage incarnon evolutions can be weird as established with lex.)\nmulti: 1.9"
+    },
+    {
+      "on": "2026-12-14",
+      "words": "Sorry, it was:\nevo II: Fortress Salvo +42 base damage\nevo IV: Absolute Valor, +22% crit chance\n\nI was probably looking at another weapon at the time."
     }
   ],
-  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/265, on the live game, 45.0.2.1 that day: he tests on the live game alone. A rank 30 Burston Prime with Serration, Split Chamber, Hammer Shot, Point Strike, Vital Sense, Galvanized Aptitude, Primed Bane of Infested and Heavy Caliber at max rank and Primary Dexterity at rank 5, at the body of a level 200 Infested Runner about 10 m away, Steel Path off. Its Incarnon Genesis had two evolutions. Pavel named them Hoplite Virtue (+42 base damage) and Critical Parallel (+19% base critical chance, +0.4x base critical multiplier), but the wiki's Burston Incarnon Genesis page has neither, and the arsenal fits the ones it has: +42 base damage (Forceful Finality or Fortress Salvo, the same here) and Absolute Valor's +22% base critical chance, 40% x 2.5 = 100%, and a multiplier of 1.8 x 2.8 = 5.04, where Critical Parallel would give 92.5% and 6.16. So the cases take Forceful Finality and Absolute Valor. Every hit is a yellow: 3,643.44 with no stacks. Each hit lists the status it inflicted, and counts those before it: with Aptitude's 2 stacks, 3,643 before any, 3,998 after Puncture, 4,352 after Puncture and Impact, 4,706 after Slash too. That is +80% x 46 / 88 for each status type, as Condition Overload's bonuses count the weapon's own base and not the +42 the evolution adds (the wiki's Condition Overload (Mechanic) page, ABA-391); counting the whole base would give 4,321, 4,999 and 5,677. Dexterity's 2 stacks add +120% to Serration and Heavy Caliber: 3,643.44 x 5.5 / 4.3 = 4,660.22.",
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/265, on the live game, 45.0.2.1 that day: he tests on the live game alone. A rank 30 Burston Prime with Serration, Split Chamber, Hammer Shot, Point Strike, Vital Sense, Galvanized Aptitude, Primed Bane of Infested and Heavy Caliber at max rank and Primary Dexterity at rank 5, at the body of a level 200 Infested Runner about 10 m away, Steel Path off. Its Incarnon Genesis had two evolutions, Fortress Salvo (+42 base damage) and Absolute Valor (+22% base critical chance), as Pavel wrote in a second report: the first named Hoplite Virtue and Critical Parallel, which he had read off another weapon. The arsenal fits: 40% x 2.5 = 100% critical chance, and a multiplier of 1.8 x 2.8 = 5.04. Every hit is a yellow: 3,643.44 with no stacks. Each hit lists the status it inflicted, and counts those before it: with Aptitude's 2 stacks, 3,643 before any, 3,998 after Puncture, 4,352 after Puncture and Impact, 4,706 after Slash too. That is +80% x 46 / 88 for each status type, as Condition Overload's bonuses count the weapon's own base and not the +42 the evolution adds (the wiki's Condition Overload (Mechanic) page, ABA-391); counting the whole base would give 4,321, 4,999 and 5,677. Dexterity's 2 stacks add +120% to Serration and Heavy Caliber: 3,643.44 x 5.5 / 4.3 = 4,660.22.",
   "tolerance": {
     "hits": 0.5,
     "arsenal": 0.0005
@@ -49,7 +53,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": []
@@ -115,7 +119,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": []
@@ -181,7 +185,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": []
@@ -242,7 +246,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": [
@@ -311,7 +315,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": [
@@ -383,7 +387,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": [
@@ -456,7 +460,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": [
@@ -530,7 +534,7 @@
               "moduleId": "primary-dexterity"
             }
           ],
-          "evolutions": ["burston-forceful-finality", "burston-absolute-valor"],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
           "conditionals": {
             "all": "off",
             "overrides": [
