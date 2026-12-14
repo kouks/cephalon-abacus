@@ -1,14 +1,42 @@
-import { givesOf, scalesWithStrength } from '../buffs';
+import {
+  CHOSEN_ELEMENTS,
+  choosesElement,
+  ELEMENT_OPTIONS,
+  givesOf,
+  scalesWithStrength,
+} from '../buffs';
 import type { BuffChipProps } from './BuffChip';
 
-/** What it gives at the strength it is at, and that strength's field where it scales. */
+/** The element's Select, where its caster picks one: Resupply's. */
+const elementOf = ({ module, element, onElementChange }: BuffChipProps) =>
+  choosesElement(module)
+    ? {
+        label: 'Element',
+        options: ELEMENT_OPTIONS,
+        value: element ?? null,
+        placeholder: 'Pick one',
+        onChange: (id: string) => {
+          const picked = CHOSEN_ELEMENTS.find((each) => each === id);
+          if (picked !== undefined) onElementChange(picked);
+        },
+      }
+    : undefined;
+
+/**
+ * What it gives at the strength it is at, of the element picked, and that strength's field where it
+ * scales, and the element's where its caster picks one.
+ */
 export const useBuffChip = (props: BuffChipProps) => {
   const { module, abilityStrength, playerStrength, onStrengthChange } = props;
   const strength = abilityStrength ?? playerStrength;
+  const element = elementOf(props);
+  const scales = scalesWithStrength(module);
   return {
-    gives: givesOf(module, strength),
+    gives: givesOf(module, strength, props.element),
+    element,
+    hasControls: scales || element !== undefined || props.stacks !== undefined,
     removeLabel: `Remove ${module.name}`,
-    strength: scalesWithStrength(module)
+    strength: scales
       ? {
           label: "Caster's strength",
           unit: 'percent' as const,

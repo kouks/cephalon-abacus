@@ -1,4 +1,5 @@
 import type { Trigger } from '@abacus/data/schema/condition';
+import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Module } from '@abacus/data/schema/module';
 
@@ -35,6 +36,28 @@ const WORDS: readonly (readonly [string, string])[] = [
 const typeName = (type: string) =>
   type === 'chosen' ? 'an element' : `${type[0]?.toUpperCase() ?? ''}${type.slice(1)}`;
 
+/** What Resupply's ammo can be, in the wiki's order; the fight starts with Viral (ABA-366). */
+export const CHOSEN_ELEMENTS = [
+  'heat',
+  'cold',
+  'electricity',
+  'toxin',
+  'blast',
+  'radiation',
+  'gas',
+  'magnetic',
+  'viral',
+  'corrosive',
+] as const satisfies readonly DamageType[];
+
+export const DEFAULT_ELEMENT: DamageType = 'viral';
+
+export const ELEMENT_OPTIONS = CHOSEN_ELEMENTS.map((id) => ({ id, label: typeName(id) }));
+
+/** Its extra hit is of an element its caster picks: Resupply's. */
+export const choosesElement = (module: Module) =>
+  (module.spawns ?? []).some(({ damageType }) => damageType === 'chosen');
+
 /** "crit chance", "damage taken", or "Cold taken" for what one type of damage does to the enemy. */
 export const wordFor = (bucket: string) => {
   const type = /^enemy\.damageByType\.(.+)$/.exec(bucket)?.[1];
@@ -67,13 +90,14 @@ export const effectGives = (effect: Effect, strength: number) => {
 
 /**
  * What it gives at max rank and its caster's strength, said by its first effect, or its first
- * extra hit: "+122.5% faction damage", "12.25x damage", "+30% as Toxin".
+ * extra hit, of the element picked where its caster picks one: "+122.5% faction damage", "12.25x
+ * damage", "+30% as Toxin".
  */
-export const givesOf = (module: Module, strength: number): string => {
+export const givesOf = (module: Module, strength: number, element?: DamageType): string => {
   const [effect] = module.effects;
   if (effect !== undefined) return effectGives(effect, strength);
   const [spawn] = module.spawns ?? [];
   if (spawn === undefined) return '';
   const pct = spawn.pct * (spawn.scalesWithAbilityStrength === true ? strength : 1);
-  return `${formatBonus(pct)} as ${typeName(spawn.damageType)}`;
+  return `${formatBonus(pct)} as ${typeName(element ?? spawn.damageType)}`;
 };

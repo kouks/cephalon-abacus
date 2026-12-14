@@ -9,16 +9,19 @@ import { BuffChip } from './BuffChip';
 const renderChip = (id: string, abilityStrength?: number) => {
   const handleStrength = vi.fn();
   const handleRemove = vi.fn();
+  const handleElement = vi.fn();
   render(
     <BuffChip
       module={moduleOf(id)}
       playerStrength={2}
       {...(abilityStrength !== undefined && { abilityStrength })}
+      element="viral"
       onStrengthChange={handleStrength}
+      onElementChange={handleElement}
       onRemove={handleRemove}
     />,
   );
-  return { handleStrength, handleRemove };
+  return { handleStrength, handleRemove, handleElement };
 };
 
 it('says what a buff gives at the player strength', () => {
@@ -56,4 +59,17 @@ it('removes it by keyboard', async () => {
   await userEvent.keyboard('{Enter}');
   expect(handleRemove).toHaveBeenCalledOnce();
   expect(screen.getByRole('group', { name: 'Damage Blessing' })).toBeTruthy();
+});
+
+it('says the element picked, and takes another, where its caster picks one', async () => {
+  const { handleElement } = renderChip('resupply');
+  expect(screen.getByRole('group', { name: 'Resupply' }).textContent).toContain('+50% as Viral');
+  await userEvent.click(screen.getByRole('button', { name: /Element$/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'Corrosive' }));
+  expect(handleElement).toHaveBeenLastCalledWith('corrosive');
+});
+
+it('has no element where its caster picks none', () => {
+  renderChip('roar');
+  expect(screen.queryByRole('button', { name: /Element$/ })).toBeNull();
 });

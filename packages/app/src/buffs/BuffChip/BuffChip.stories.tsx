@@ -13,18 +13,25 @@ const meta = {
     module: moduleOf('roar'),
     playerStrength: 2.45,
     onStrengthChange: fn(),
+    onElementChange: fn(),
     onRemove: fn(),
   },
   render: (args) => {
     const Stateful = () => {
       const [strength, setStrength] = useState(args.abilityStrength);
+      const [element, setElement] = useState(args.element);
       return (
         <BuffChip
           {...args}
           {...(strength !== undefined && { abilityStrength: strength })}
+          {...(element !== undefined && { element })}
           onStrengthChange={(next) => {
             setStrength(next);
             args.onStrengthChange(next);
+          }}
+          onElementChange={(next) => {
+            setElement(next);
+            args.onElementChange(next);
           }}
         />
       );
@@ -48,6 +55,11 @@ export const NoStrength: Story = { args: { module: moduleOf('damage-blessing') }
 
 /** Toxic Lash adds an extra hit of Toxin. */
 export const ExtraHit: Story = { args: { module: moduleOf('toxic-lash') } };
+
+/** Resupply's ammo, of the element its caster picks: Viral, as the fight starts. */
+export const ElementPicked: Story = {
+  args: { module: moduleOf('resupply'), element: 'viral' },
+};
 
 /** Sonar, a debuff on the enemy. */
 export const Debuff: Story = { args: { module: moduleOf('sonar'), playerStrength: 1 } };
