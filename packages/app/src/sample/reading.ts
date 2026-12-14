@@ -1,5 +1,6 @@
 import type { Step } from '@abacus/engine';
 
+import { counterWords } from '@/engine/multipliers';
 import { counted } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 
@@ -15,6 +16,8 @@ export type Lanes = {
   readonly buffs?: ReturnType<typeof buffLanesOf>;
   readonly debuffs?: ReturnType<typeof debuffLanesOf>;
   readonly layers?: readonly Line[];
+  /** A melee weapon's combo counter, with the weapon (ABA-385). */
+  readonly combo?: Line & { readonly comboMost: number | undefined };
 };
 
 const isIn = (t: number, { t: from, until }: { t: number; until: number }) =>
@@ -46,38 +49,56 @@ const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   return `${magazineWords(index, magazine?.castBy)}, ${counted(fired, weapon.shot)} fired${form}`;
 };
 
+/** What the weapon was doing, and its combo counter in hits and its multiplier. */
+const weaponRows = ({ weapon, combo }: Lanes, t: number) => [
+  ...(weapon ? [{ key: 'weapon', label: weapon.label, value: weaponAt(weapon, t) }] : []),
+  ...(combo
+    ? [
+        {
+          key: 'combo',
+          label: combo.label,
+          value: counterWords(valueAt(combo.points, t), combo.comboMost),
+        },
+      ]
+    : []),
+];
+
 /** Every lane at a moment: what the weapon was doing, each buff's and status's stacks, each layer's left. */
-export const readingAt = ({ weapon, buffs = [], debuffs = [], layers = [] }: Lanes, t: number) => ({
-  title: `At ${formatSeconds(t)}`,
-  sections: [
-    {
-      id: 'weapon',
-      rows: weapon ? [{ key: 'weapon', label: weapon.label, value: weaponAt(weapon, t) }] : [],
-    },
-    {
-      id: 'buffs',
-      rows: buffs.map(({ key, label, most, steps }) => {
-        const value = stacksAt(steps, t);
-        return { key, label, value: most === 1 ? (value > 0 ? 'on' : 'off') : stacksWords(value) };
-      }),
-    },
-    {
-      id: 'debuffs',
-      rows: debuffs.map(({ key, label, color, steps }) => ({
-        key,
-        label,
-        color,
-        value: stacksWords(stacksAt(steps, t)),
-      })),
-    },
-    {
-      id: 'layers',
-      rows: layers.map(({ id, label, color, points }) => ({
-        key: id,
-        label,
-        color,
-        value: formatShort(valueAt(points, t)),
-      })),
-    },
-  ].filter(({ rows }) => rows.length > 0),
-});
+export const readingAt = (lanes: Lanes, t: number) => {
+  const { buffs = [], debuffs = [], layers = [] } = lanes;
+  return {
+    title: `At ${formatSeconds(t)}`,
+    sections: [
+      { id: 'weapon', rows: weaponRows(lanes, t) },
+      {
+        id: 'buffs',
+        rows: buffs.map(({ key, label, most, steps }) => {
+          const value = stacksAt(steps, t);
+          return {
+            key,
+            label,
+            value: most === 1 ? (value > 0 ? 'on' : 'off') : stacksWords(value),
+          };
+        }),
+      },
+      {
+        id: 'debuffs',
+        rows: debuffs.map(({ key, label, color, steps }) => ({
+          key,
+          label,
+          color,
+          value: stacksWords(stacksAt(steps, t)),
+        })),
+      },
+      {
+        id: 'layers',
+        rows: layers.map(({ id, label, color, points }) => ({
+          key: id,
+          label,
+          color,
+          value: formatShort(valueAt(points, t)),
+        })),
+      },
+    ].filter(({ rows }) => rows.length > 0),
+  };
+};

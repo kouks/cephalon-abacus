@@ -4,12 +4,12 @@ import { fn } from 'storybook/test';
 
 import type { SimulationResult } from '@abacus/engine';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { type AttackWords, GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import { simulateNow } from '@/engine/evaluateNow';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_GROUPS, type Group, lanesOf } from '@/sample/timelineLanes';
-import { felarxFight } from '@/testing/fight';
+import { felarxFight, gram } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -21,19 +21,24 @@ const plainGun = simulateNow(
   library,
 );
 
-type Args = { readonly fight: SimulationResult; readonly groups?: readonly Group[] };
+type Args = {
+  readonly fight: SimulationResult;
+  readonly groups?: readonly Group[];
+  readonly words: AttackWords;
+  readonly weapon: string;
+};
 
 /** The view with its window, events and groups kept, as the sample run keeps them. */
-const Timeline = ({ fight, groups: initial = DEFAULT_GROUPS }: Args) => {
+const Timeline = ({ fight, groups: initial = DEFAULT_GROUPS, words, weapon }: Args) => {
   const [window, setWindow] = useState<Range>();
   const [groups, setGroups] = useState(initial);
   const [shown, setShown] = useState(Object.keys(EVENT_KINDS) as EventKind[]);
   return (
     <TimelineView
-      words={GUN_WORDS}
+      words={words}
       fight={fight}
       library={library}
-      lanes={lanesOf(fight, library, { weapon: 'Felarx', window, words: GUN_WORDS })}
+      lanes={lanesOf(fight, library, { weapon, window, words })}
       {...(window && { window })}
       onWindow={setWindow}
       shown={shown}
@@ -62,7 +67,9 @@ const meta = {
     groups: DEFAULT_GROUPS,
     onToggleGroup: fn(),
   },
-  render: ({ fight, groups }) => <Timeline fight={fight} groups={groups} />,
+  render: ({ fight, groups, words, lanes }) => (
+    <Timeline fight={fight} groups={groups} words={words} weapon={lanes.weapon.label} />
+  ),
 } satisfies Meta<typeof TimelineView>;
 
 export default meta;
@@ -80,6 +87,15 @@ export const ExpectedValue: Story = { args: { fight: felarxExpected } };
 
 /** Every group on, the layers too. */
 export const Layers: Story = { args: { groups: ['weapon', 'buffs', 'debuffs', 'layers'] } };
+
+/** A melee weapon: Gram Prime's swings, and its combo counter under them (ABA-385). */
+export const Melee: Story = {
+  args: {
+    fight: gram.fight,
+    words: MELEE_WORDS,
+    lanes: lanesOf(gram.fight, library, { weapon: 'Gram Prime', words: MELEE_WORDS }),
+  },
+};
 
 /** Every group off. */
 export const NoRows: Story = { args: { groups: [] } };

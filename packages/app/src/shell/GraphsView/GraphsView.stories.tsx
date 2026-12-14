@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_GRAPHS, type Graph, TEMPLATES } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
-import { felarx } from '@/testing/fight';
+import { felarx, gram } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { clemMedianRun, felarxExpected } from '@/testing/runs';
 
@@ -92,3 +92,12 @@ export const CustomGraph: Story = {
 
 /** No graph on: the toggles turn one on. */
 export const NoGraphs: Story = { args: { graphs: [] as readonly Graph[] } };
+
+/** A melee run's Combo graph: Gram Prime's counter in hits, its multiplier in the legend (ABA-385). */
+export const Combo: Story = {
+  args: {
+    fight: gram.fight,
+    words: MELEE_WORDS,
+    graphs: TEMPLATES.filter(({ id }) => id === 'combo' || id === 'damage'),
+  },
+};

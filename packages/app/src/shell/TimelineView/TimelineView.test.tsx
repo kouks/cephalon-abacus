@@ -2,9 +2,10 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import { readingAt } from '@/sample/reading';
 import { DEFAULT_GROUPS, lanesOf, shownLanes } from '@/sample/timelineLanes';
+import { gram } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxMedianRun as fight } from '@/testing/runs';
 
@@ -71,4 +72,25 @@ it('draws each status’s lane as a picture that says its procs, most stacks and
       screen.getByRole('img', { name: new RegExp(`^${label}: \\d+ procs?, at most`) }),
     ).toBeTruthy();
   }
+});
+
+it('draws a melee weapon’s combo counter under its lane, read in hits and its multiplier', () => {
+  const melee = lanesOf(gram.fight, library, { weapon: 'Gram Prime', words: MELEE_WORDS });
+  render(
+    <TimelineView
+      words={MELEE_WORDS}
+      fight={gram.fight}
+      library={library}
+      lanes={melee}
+      onWindow={vi.fn()}
+      shown={[]}
+      onToggleKind={vi.fn()}
+      groups={['weapon']}
+      onToggleGroup={vi.fn()}
+    />,
+  );
+  expect(screen.getByText('Combo counter')).toBeTruthy();
+  const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Time' });
+  act(() => slider.focus());
+  expect(described(slider)).toMatch(/Combo counter: 1 hit · 1x$/);
 });

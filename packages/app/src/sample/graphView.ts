@@ -26,8 +26,10 @@ export type GraphContext = {
 const tallest = (bars: readonly Bar[]) =>
   Math.max(0, ...bars.map(({ segments }) => segments.reduce((sum, { value }) => sum + value, 0)));
 
+type Legend = { readonly end: number; readonly words: AttackWords };
+
 /** Each part of the bars and each line, with what it dealt in the window or was at its end. */
-const legendOf = (bars: readonly Bar[], lines: readonly Line[], end: number) => [
+const legendOf = (bars: readonly Bar[], lines: readonly Line[], { end, words }: Legend) => [
   ...totalsOf(bars).map(({ key, label, color, isHatched, value }) => ({
     id: key,
     label: label ?? key,
@@ -40,7 +42,7 @@ const legendOf = (bars: readonly Bar[], lines: readonly Line[], end: number) => 
     label: line.label,
     color: line.color,
     kind: line.isDashed ? ('dashed' as const) : ('line' as const),
-    value: lineWords(line, valueAt(line.points, end)),
+    value: lineWords(line, valueAt(line.points, end), words),
   })),
 ];
 
@@ -71,7 +73,7 @@ export const graphViewOf = (graph: Graph, context: GraphContext) => {
   const lines = linesOf(fight, graph.series);
   return {
     isEmpty: !hasBars && lines.length === 0,
-    legend: legendOf(bars, lines, shown.end),
+    legend: legendOf(bars, lines, { end: shown.end, words }),
     scale: hasBars ? ticksOf(tallest(bars)) : [],
     side: sideOf(lines),
     bars: hasBars ? barsPropsOf(graph, bars, { ...context, ...shown }) : undefined,

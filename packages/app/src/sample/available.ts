@@ -8,7 +8,7 @@ const CHECKS: Partial<Record<SeriesId, (fight: SimulationResult) => boolean>> = 
   overguard: ({ timeline }) => timeline.layers.overguard.some(({ value }) => value > 0),
   armor: ({ trace }) => trace.some(({ armor }) => armor !== undefined),
   gauge: ({ trace }) => trace.some(({ incarnon }) => incarnon !== undefined),
-  combo: ({ trace }) => trace.some(({ combo }) => combo !== undefined),
+  combo: ({ timeline }) => timeline.combo !== undefined,
 };
 
 /** The series this run can draw. */
@@ -21,7 +21,7 @@ const MISSING: Partial<Record<SeriesId, string>> = {
   overguard: 'The enemy has no Overguard',
   armor: 'The enemy has no armor',
   gauge: 'The weapon has no Incarnon form',
-  combo: 'The weapon has no combo',
+  combo: 'The weapon has no combo counter',
 };
 
 export const missingOf = (id: SeriesId) => MISSING[id] ?? 'This run has none of it';

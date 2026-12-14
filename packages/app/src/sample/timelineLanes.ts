@@ -22,7 +22,13 @@ export type Group = (typeof GROUPS)[number]['id'];
 /** The groups on to start with: Layers is the Graphs view's too. */
 export const DEFAULT_GROUPS: readonly Group[] = ['weapon', 'buffs', 'debuffs'];
 
-/** Every group's lanes: the weapon, each buff that earns stacks, each status, each layer. */
+/** A melee weapon's combo counter, a lane under the weapon's (ABA-385); none where it has no counter. */
+const comboLaneOf = (fight: SimulationResult, { comboMost }: AttackWords) => {
+  const [line] = linesOf(fight, ['combo']);
+  return line && { ...line, isDashed: false, comboMost };
+};
+
+/** Every group's lanes: the weapon and its combo counter, each buff that earns stacks, each status, each layer. */
 export const lanesOf = (
   fight: SimulationResult,
   library: Library,
@@ -33,6 +39,7 @@ export const lanesOf = (
   }: { readonly weapon: string; readonly window?: Range | undefined; readonly words: AttackWords },
 ) => ({
   weapon: weaponLaneOf(fight, weapon, words),
+  combo: comboLaneOf(fight, words),
   buffs: buffLanesOf(fight),
   debuffs: debuffLanesOf(fight, library, window),
   layers: linesOf(fight, ['overguard', 'shield', 'armor', 'health']).map((line) => ({
@@ -43,15 +50,18 @@ export const lanesOf = (
 
 type All = ReturnType<typeof lanesOf>;
 
-/** How many rows a group has: the weapon's one once it has fired. */
+/** How many rows a group has: the weapon's one once it has fired, and its combo counter's. */
 export const countOf = (lanes: All, group: Group) => {
   if (group !== 'weapon') return lanes[group].length;
-  return lanes.weapon.magazines.some(({ shots }) => shots.length > 0) ? 1 : 0;
+  const fired = lanes.weapon.magazines.some(({ shots }) => shots.length > 0) ? 1 : 0;
+  return fired + (lanes.combo === undefined ? 0 : 1);
 };
 
 /** The lanes of the groups on, and none of those off. */
 export const shownLanes = (lanes: All, groups: readonly Group[]): Lanes => ({
-  ...(groups.includes('weapon') ? { weapon: lanes.weapon } : {}),
+  ...(groups.includes('weapon')
+    ? { weapon: lanes.weapon, ...(lanes.combo && { combo: lanes.combo }) }
+    : {}),
   ...(groups.includes('buffs') ? { buffs: lanes.buffs } : {}),
   ...(groups.includes('debuffs') ? { debuffs: lanes.debuffs } : {}),
   ...(groups.includes('layers') ? { layers: lanes.layers } : {}),
