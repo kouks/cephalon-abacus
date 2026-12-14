@@ -21,7 +21,7 @@ const readDropped = async (items: readonly DropItem[], onImage: (image: File) =>
  * An image comes in three ways: dropped, chosen, or pasted anywhere on the page. A paste the drop
  * zone has taken itself, while focused, is not taken twice.
  */
-export const useImageDrop = ({ onImage }: ImageDropProps) => {
+export const useImageDrop = ({ onImage, isReading }: ImageDropProps) => {
   useEffect(() => {
     const handlePaste = (event: ClipboardEvent) => {
       const image = firstImage(event.clipboardData?.files);
@@ -45,5 +45,6 @@ export const useImageDrop = ({ onImage }: ImageDropProps) => {
     getDropOperation: (types: DragTypes) =>
       IMAGE_TYPES.some((type) => types.has(type)) ? 'copy' : 'cancel',
     pasteKeys: pasteKeys(navigator.userAgent),
+    isReading: isReading === true,
   } as const;
 };

@@ -6,7 +6,7 @@ import { ImageDrop } from './ImageDrop';
 const meta = {
   title: 'Feedback/ImageDrop',
   component: ImageDrop,
-  args: { title: 'Drop a screenshot of the arsenal', onImage: fn() },
+  args: { title: 'Paste a screenshot of the riven', onImage: fn() },
 } satisfies Meta<typeof ImageDrop>;
 
 export default meta;
@@ -19,5 +19,17 @@ export const Default: Story = {};
 export const Reading: Story = { args: { isReading: true } };
 
 export const CouldNotRead: Story = {
-  args: { error: "Couldn't find any mods in it. Take one of the whole arsenal, mods showing." },
+  args: { error: 'No riven stats in it: is it a riven’s card?' },
+};
+
+/** At the import dialog's width, where the way to give one wraps under the title. */
+export const InTheImport: Story = {
+  args: { title: 'Paste the screenshot' },
+  decorators: [
+    (Story) => (
+      <div style={{ width: '20rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };

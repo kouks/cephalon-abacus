@@ -70,7 +70,7 @@ const YourRivens = ({ rivens, handleEquip, handleDelete, handleExport, handleImp
 const Screenshot = (dialog: ReturnType<typeof useRivenDialog>) => (
   <div className={styles.screenshot}>
     <ImageDrop
-      title="Drop a screenshot of the riven"
+      title="Paste a screenshot of the riven"
       onImage={dialog.handleImage}
       isReading={dialog.isReading}
       {...(dialog.shot.error === undefined ? {} : { error: dialog.shot.error })}
