@@ -18,6 +18,8 @@ import { useMenu } from './Menu.hooks';
 /** An action, or with `isChecked` a setting it turns on or off, or with `items` a submenu. */
 type MenuItemOption = Option & {
   readonly isChecked?: boolean;
+  /** It can't be pressed: the menu's `foot` says why. */
+  readonly isDisabled?: boolean;
   readonly items?: readonly MenuItemOption[];
 };
 
@@ -31,6 +33,8 @@ export type MenuProps = {
    */
   readonly items: readonly MenuItemOption[];
   readonly onAction: (id: string) => void;
+  /** A line under the items, which describes the menu: why some can't be pressed. */
+  readonly foot?: string;
 };
 
 /** A list of settings is checkboxes, which a press toggles (`onAction`) without closing it. */
@@ -53,6 +57,7 @@ const Item = ({ item, onAction }: ItemProps) => {
     <MenuItem
       id={item.id}
       textValue={item.label}
+      isDisabled={item.isDisabled === true}
       className={item.isChecked === undefined ? list.item : list.items.check}
     >
       {item.isChecked !== undefined && (
@@ -80,12 +85,17 @@ const Item = ({ item, onAction }: ItemProps) => {
 
 /** Actions behind a button, some in a submenu: a graph's, an events lane's, a build tab's. */
 export const Menu = (props: MenuProps) => {
-  const { handleAction } = useMenu(props);
+  const { handleAction, foot } = useMenu(props);
   return (
     <MenuTrigger>
       <Button {...props.trigger} />
       <Popover className={list.popover} offset={4}>
-        <AriaMenu className={list.list} onAction={handleAction} {...checksOf(props.items)}>
+        <AriaMenu
+          className={list.list}
+          onAction={handleAction}
+          {...checksOf(props.items)}
+          {...foot.menu}
+        >
           {sectionsOf(props.items).map(({ name, options }) =>
             name === undefined ? (
               options.map((item) => <Item key={item.id} item={item} onAction={handleAction} />)
@@ -99,6 +109,11 @@ export const Menu = (props: MenuProps) => {
             ),
           )}
         </AriaMenu>
+        {foot.line !== undefined && (
+          <p id={foot.line.id} className={list.foot}>
+            {foot.line.text}
+          </p>
+        )}
       </Popover>
     </MenuTrigger>
   );

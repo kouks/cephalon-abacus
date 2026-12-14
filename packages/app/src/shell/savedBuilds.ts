@@ -9,6 +9,7 @@ import { showToast } from '@/ui/toasts';
 
 import { COMPARE } from './buildTabs';
 import { type Builds, buildsOn, DEFAULT_BUILDS } from './builds';
+import { keptCompared, MOST_COMPARED } from './compared';
 
 /** Where the browser keeps the build screen, by version: a new shape gets a new key. */
 export const BUILDS_KEY = 'abacus.builds.v1';
@@ -37,6 +38,15 @@ export const buildsSchema = object({
   selected: string(),
   nextId: int().positive(),
   shared: scenario.omit({ build: true }),
+  compared: object({
+    colours: record(
+      string(),
+      int()
+        .min(0)
+        .max(MOST_COMPARED - 1),
+    ),
+    baseline: string().exactOptional(),
+  }).exactOptional(),
 });
 
 const parsed = (text: string): unknown => {
@@ -47,12 +57,22 @@ const parsed = (text: string): unknown => {
   }
 };
 
-/** What was kept, its build on screen one it has and its next id one no build has yet. */
-const settled = (state: Builds): Builds => {
-  const ids = state.builds.map(({ id }) => id);
+/**
+ * What was kept, its build on screen one it has, its next id one no build has yet, and its
+ * compared builds ones it has.
+ */
+const settled = ({ builds, shared, ...state }: Builds): Builds => {
+  const ids = builds.map(({ id }) => id);
   const selected = state.selected === COMPARE || ids.includes(state.selected);
   const nextId = Math.max(state.nextId, ...ids.map((id) => Number(id) + 1).filter(Number.isFinite));
-  return { ...state, selected: selected ? state.selected : (ids[0] ?? ''), nextId };
+  const compared = keptCompared({ builds, ...state });
+  return {
+    builds,
+    shared,
+    selected: selected ? state.selected : (ids[0] ?? ''),
+    nextId,
+    ...(compared !== undefined && { compared }),
+  };
 };
 
 /** Builds as the browser kept them or a link carried them, or none where they aren't any. */

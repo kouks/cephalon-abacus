@@ -110,3 +110,24 @@ it('keeps the menu open as a submenu’s settings are toggled', async () => {
   expect(handleAction.mock.calls).toEqual([['health'], ['armor']]);
   expect(screen.getAllByRole('menu')).toHaveLength(2);
 });
+
+it('says at its foot why a setting can’t be toggled, and doesn’t toggle it', async () => {
+  const handleAction = vi.fn();
+  render(
+    <Menu
+      trigger={{ children: 'Builds' }}
+      items={[
+        { id: 'a', label: 'A · Felarx', isChecked: true },
+        { id: 'b', label: 'B · Laetum', isChecked: false, isDisabled: true },
+      ]}
+      onAction={handleAction}
+      foot="Six builds at most"
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Builds' }));
+  const disabled = screen.getByRole('menuitemcheckbox', { name: 'B · Laetum' });
+  expect(disabled.getAttribute('aria-disabled')).toBe('true');
+  await userEvent.click(disabled);
+  expect(handleAction).not.toHaveBeenCalled();
+  expect(screen.getByRole('menu', { description: 'Six builds at most' })).toBeTruthy();
+});

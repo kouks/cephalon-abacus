@@ -24,6 +24,7 @@ const renderTabs = (builds = BUILDS) => {
     <BuildTabs
       builds={builds}
       selected="a"
+      compared={2}
       weapons={[...library.weapons.values()]}
       {...handlers}
     />,

@@ -69,3 +69,20 @@ export const Submenu: Story = {
     await userEvent.keyboard('{Enter}{ArrowDown}{ArrowRight}');
   },
 };
+
+/** Settings, some that can't be turned on, and the line at the foot that says why. */
+export const Disabled: Story = {
+  args: {
+    trigger: { children: 'Builds' },
+    items: [
+      { id: 'a', label: 'A · Felarx · Viral crit', isChecked: true },
+      { id: 'b', label: 'B · Felarx · Viral heat', isChecked: true },
+      { id: 'c', label: 'C · Torid', isChecked: false, isDisabled: true },
+    ],
+    foot: 'Six builds at most',
+  },
+  play: async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+  },
+};

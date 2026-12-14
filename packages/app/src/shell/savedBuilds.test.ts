@@ -5,6 +5,7 @@ import { library, weaponOf } from '@/testing/library';
 
 import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
+import { comparedOf, withBaseline } from './compared';
 import { BUILDS_KEY, loadBuilds, saveBuilds, startingBuilds } from './savedBuilds';
 
 const braton = weaponOf('braton');
@@ -75,5 +76,19 @@ describe('the builds the browser keeps', () => {
       },
     };
     expect(() => saveBuilds(full, two)).not.toThrow();
+  });
+
+  it('keeps the builds compared and the baseline, and compares the first six of older state', () => {
+    const storage = memoryStorage();
+    const picked = withBaseline(two, '2');
+    saveBuilds(storage, picked);
+    expect(loadBuilds(storage)?.compared).toEqual({ colours: { 1: 0, 2: 1 }, baseline: '2' });
+    const { compared, ...before } = picked;
+    expect(compared).toBeDefined();
+    const older = loadBuilds(kept(JSON.stringify(before)));
+    expect(older?.compared).toBeUndefined();
+    expect(older === undefined ? [] : comparedOf(older).map(({ colour }) => colour)).toEqual([
+      0, 1,
+    ]);
   });
 });

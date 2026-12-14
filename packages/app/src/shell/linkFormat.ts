@@ -69,10 +69,10 @@ const BASE = {
 
 /** The build on screen alone, as a link carries it: Pavel's call (ABA-400). */
 export const shownOnly = (builds: Builds): Builds => ({
-  ...builds,
   builds: [{ ...shownBuild(builds), id: '1' }],
   selected: '1',
   nextId: 2,
+  shared: builds.shared,
 });
 
 /** A build's modules left out where its slots, Warframe and buffs give them again. */

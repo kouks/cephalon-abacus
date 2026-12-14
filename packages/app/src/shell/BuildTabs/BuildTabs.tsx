@@ -15,6 +15,8 @@ export type BuildTabsProps = {
   readonly builds: readonly BuildTab[];
   /** A build's id, or `COMPARE`. */
   readonly selected: string;
+  /** How many builds the Compare tab compares, which it says: "Compare 3". */
+  readonly compared: number;
   readonly onSelect: (id: string) => void;
   /** What a new build can be for: the library's weapons and the user's own. */
   readonly weapons: readonly Weapon[];
