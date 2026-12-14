@@ -5,6 +5,9 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 const hasAny = <T>(asked: readonly T[] | undefined, has: readonly T[]) =>
   asked === undefined || asked.some((entry) => has.includes(entry));
 
-/** A module fits a weapon of one of its slots, and of a class and tag it asks for, if it asks. */
-export const fits = ({ compat }: Module, { slot, class: classes, compatTags = [] }: Weapon) =>
-  compat.slots.includes(slot) && hasAny(compat.classes, classes) && hasAny(compat.tags, compatTags);
+/** A module fits a weapon of one of its slots, and of a class, tag and family it asks for, if it asks. */
+export const fits = ({ compat }: Module, weapon: Weapon) =>
+  compat.slots.includes(weapon.slot) &&
+  hasAny(compat.classes, weapon.class) &&
+  hasAny(compat.tags, weapon.compatTags ?? []) &&
+  hasAny(compat.families, weapon.family === undefined ? [] : [weapon.family]);

@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-import { formatShare, formatStat } from '@/format/numbers';
+import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import { pelletsIn } from '@/sample/shots';
 
 import { buffsOf, extraRows, firedRows, setOffRows } from '../shot';
@@ -11,9 +11,13 @@ export const useShotInAll = ({ pellets, extras = [], nameOf, summary }: ShotInAl
   const count = pelletsIn(pellets);
   return {
     asideId: useId(),
-    total: summary.total,
+    total: formatDamage(summary.total),
     words: `damage · ${formatStat(count)} ${count === 1 ? 'pellet' : 'pellets'}`,
-    types: summary.types.map((type) => ({ ...type, share: formatShare(type.value) })),
+    types: summary.types.map((type) => ({
+      ...type,
+      amount: formatDamage(type.amount),
+      share: formatShare(type.value),
+    })),
     setOff: setOffRows(pellets, nameOf),
     fired: firedRows(pellets, nameOf),
     buffs: buffsOf(pellets),

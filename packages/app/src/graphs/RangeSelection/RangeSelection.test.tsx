@@ -7,10 +7,10 @@ import { must } from '@abacus/data/assert';
 import type { Range } from '../time';
 import { RangeSelection } from './RangeSelection';
 
-const renderRange = (range?: Range) => {
+const renderRange = (range?: Range, end = 10) => {
   const handleChange = vi.fn<(range: Range | undefined) => void>();
   const { container } = render(
-    <RangeSelection label="Time range" end={10} {...(range && { range })} onChange={handleChange}>
+    <RangeSelection label="Time range" end={end} {...(range && { range })} onChange={handleChange}>
       <span>Graph</span>
     </RangeSelection>,
   );
@@ -34,6 +34,23 @@ it('takes the whole fight as no range', async () => {
   await userEvent.tab();
   await userEvent.keyboard('{Home}');
   expect(handleChange).toHaveBeenLastCalledWith(undefined);
+});
+
+it('keeps the end on a fight that ends between two steps, where the slider stops short', async () => {
+  const { handleChange } = renderRange(undefined, 4.67);
+  const end = screen.getByRole('slider', { name: /^End/ });
+  expect(end.parentElement?.parentElement?.style.left).toBe('100%');
+  await userEvent.tab();
+  await userEvent.keyboard('{ArrowRight}');
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 0.1, until: 4.67 });
+});
+
+it('takes the end back on a fight that ends between two steps', async () => {
+  const { handleChange } = renderRange({ from: 1, until: 3 }, 4.67);
+  await userEvent.tab();
+  await userEvent.tab();
+  await userEvent.keyboard('{End}');
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 1, until: 4.67 });
 });
 
 it('picks the stretch a drag crosses, either way, and not a click', () => {

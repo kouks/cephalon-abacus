@@ -1,0 +1,21 @@
+import { expect, it } from 'vitest';
+
+import { weaponOf } from '@/testing/library';
+import { felarxRiven } from '@/testing/riven';
+
+import { EMPTY_DRAFT, rivenOfDraft } from './rivenDraft';
+import { fits } from './fits';
+
+it('fits a riven to its own weapon, and no other of its class', () => {
+  expect(fits(felarxRiven, weaponOf('felarx'))).toBe(true);
+  expect(fits(felarxRiven, weaponOf('hek'))).toBe(false);
+});
+
+it('fits a riven made for a weapon to its variants, which share its family', () => {
+  const draft = { ...EMPTY_DRAFT, positives: [{ stat: 'critChance' as const, value: 1 }] };
+  const made = rivenOfDraft(draft, weaponOf('kohm'), { stats: new Map(), name: 'Critatis' });
+  if (!made.ok) throw new Error(made.problems.join('\n'));
+  expect(made.module.compat.families).toEqual(['kohm']);
+  expect(fits(made.module, weaponOf('kuva-kohm'))).toBe(true);
+  expect(fits(made.module, weaponOf('felarx'))).toBe(false);
+});

@@ -2,7 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import type { Bar } from '@/graphs/series';
 import { tierOf } from '@/graphs/tiers';
 import type { Range } from '@/graphs/time';
@@ -110,7 +110,7 @@ export const barsOf = (fight: SimulationResult, of: Of): readonly Bar[] => {
       .map(({ values, ...part }) => ({ ...part, value: sum(values.slice(index, index + per)) }))
       .filter(({ value }) => value > 0);
     const tip = tips({ t, until }, segments);
-    const words = `${formatDamage(totalOf(segments, false))} direct, ${formatDamage(totalOf(segments, true))} DoT`;
+    const words = `${formatShort(totalOf(segments, false))} direct, ${formatShort(totalOf(segments, true))} DoT`;
     return {
       id: `bar-${String(index)}`,
       t,

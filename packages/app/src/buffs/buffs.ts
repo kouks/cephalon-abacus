@@ -1,8 +1,8 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Module } from '@abacus/data/schema/module';
 
-import { formatBonus, formatMultiplier } from '@/format/numbers';
-import type { Option } from '@/ui/options';
+import { formatBonus, formatFlat, formatMultiplier } from '@/format/numbers';
 
 /**
  * A Warframe arcane: one whose effects name the weapons they reach (`filter.attackTags`), as the
@@ -12,29 +12,6 @@ export const isWarframeArcane = (module: Module) =>
   module.kind === 'arcane' &&
   module.effects.length > 0 &&
   module.effects.every(({ filter }) => filter?.attackTags !== undefined);
-
-/**
- * The sections of the buff picker, in order, and what goes in each. A Warframe arcane goes in the
- * Warframe's own slots.
- */
-const SECTIONS: readonly (readonly [string, (module: Module) => boolean])[] = [
-  ['Abilities and blessings', (module) => module.kind === 'buff'],
-  ['Debuffs', (module) => module.kind === 'enemyDebuff'],
-];
-
-const sectionOf = (module: Module) => SECTIONS.findIndex(([, has]) => has(module));
-
-/** What the player can put in a fight, by section and name. */
-export const buffOptions = (modules: readonly Module[]) =>
-  modules
-    .map((module) => ({ module, section: sectionOf(module) }))
-    .filter(({ section }) => section >= 0)
-    .sort((a, b) => a.section - b.section || a.module.name.localeCompare(b.module.name))
-    .map(({ module, section }): Option => ({
-      id: module.id,
-      label: module.name,
-      section: SECTIONS[section]?.[0] ?? '',
-    }));
 
 const scales = ({ value }: Effect) =>
   typeof value !== 'number' && value.times.includes('abilityStrength');
@@ -51,25 +28,41 @@ const WORDS: readonly (readonly [string, string])[] = [
   ['fireRate', 'fire rate'],
   ['multishot', 'multishot'],
   ['damage.faction', 'faction damage'],
+  ['enemy.damage', 'damage taken'],
+  ['enemy.armor', 'armor'],
 ];
-
-export const wordFor = (bucket: string) => WORDS.find(([start]) => bucket.startsWith(start))?.[1];
-
-/** A value as its op gives it: "+45%", or "2.5x" where it multiplies. */
-export const amountOf = ({ op }: Effect, value: number) => {
-  if (op === 'MULTIPLY') return formatMultiplier(1 + value);
-  if (op === 'OVERRIDE') return formatMultiplier(value);
-  return formatBonus(value);
-};
 
 const typeName = (type: string) =>
   type === 'chosen' ? 'an element' : `${type[0]?.toUpperCase() ?? ''}${type.slice(1)}`;
 
-/** What one effect gives at its caster's strength: "+45% damage", "2.5x damage". */
+/** "crit chance", "damage taken", or "Cold taken" for what one type of damage does to the enemy. */
+export const wordFor = (bucket: string) => {
+  const type = /^enemy\.damageByType\.(.+)$/.exec(bucket)?.[1];
+  if (type !== undefined) return `${typeName(type)} taken`;
+  return WORDS.find(([start]) => bucket.startsWith(start))?.[1];
+};
+
+/** A value as its op gives it: "+45%", "2.5x" where it multiplies, "-400" off the armor. */
+export const amountOf = ({ op, bucket }: Effect, value: number) => {
+  if (op === 'MULTIPLY') return formatMultiplier(1 + value);
+  if (op === 'OVERRIDE') return formatMultiplier(value);
+  return op === 'ADD' && bucket === 'enemy.armor' ? formatFlat(value) : formatBonus(value);
+};
+
+/** What a stack is, where an effect counts them: Vicious Bond's is a companion's hit. */
+const STACK_WORDS: Partial<Readonly<Record<Trigger, string>>> = { onCompanionHit: 'a hit' };
+
+const perStack = ({ value, condition }: Effect) => {
+  if (typeof value === 'number' || !value.times.includes('stack')) return '';
+  const word = condition === undefined ? undefined : STACK_WORDS[condition.trigger];
+  return ` ${word ?? 'a stack'}`;
+};
+
+/** What one effect gives at its caster's strength: "+45% damage", "2.5x damage", "-15% armor a hit". */
 export const effectGives = (effect: Effect, strength: number) => {
   const at = scales(effect) ? strength : 1;
   const value = (typeof effect.value === 'number' ? effect.value : effect.value.value) * at;
-  return `${amountOf(effect, value)} ${wordFor(effect.bucket) ?? 'damage'}`;
+  return `${amountOf(effect, value)} ${wordFor(effect.bucket) ?? 'damage'}${perStack(effect)}`;
 };
 
 /**

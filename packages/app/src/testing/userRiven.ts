@@ -10,7 +10,7 @@ export const felarxRiven: Module = {
   kind: 'riven',
   rank: { max: 8, perRank: 'linear' },
   description: ['+136.7% Critical Chance', '+64% Multishot'],
-  compat: { slots: ['primary'], classes: ['shotgun'] },
+  compat: { slots: ['primary'], classes: ['shotgun'], families: ['felarx'] },
   effects: [
     { bucket: 'crit.chance', op: 'STACKING_MULTIPLY', value: 1.367 },
     { bucket: 'multishot', op: 'STACKING_MULTIPLY', value: 0.64 },

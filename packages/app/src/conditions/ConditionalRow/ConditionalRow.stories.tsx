@@ -2,8 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 
-import { defined } from '@/ui/props';
-
 import { ConditionalRow } from './ConditionalRow';
 
 const meta = {
@@ -84,38 +82,24 @@ export const SetElsewhere: Story = {
   },
 };
 
-/** A module that reads your armor, with no switch: its field, and what it gives at the armor set. */
-export const ReadsYourArmor: Story = {
+/** Secondary Surge: its casts, and the energy they leave, the one stat a row keeps (ABA-356). */
+export const MeanEnergyLeft: Story = {
   args: {
-    name: 'Primary Bulwark',
-    trigger: 'reads your armor',
+    name: 'Secondary Surge',
+    trigger: 'on ability cast',
+    stacks: 2,
+    maxStacks: 14,
+    noun: 'casts',
+    note: 'the next shot spends them',
+    playerNote: 'A cast adds 0.5% of your energy: 1.75x at 150',
     fields: [
-      { key: 'armor', label: 'Armor', value: 1400, minValue: 0, description: '+400% damage' },
-    ],
-  },
-  // No switch, so no control: none of the stacks the others get.
-  render: ({ name, trigger, fields }) => (
-    <ConditionalRow name={name} trigger={trigger} {...defined({ fields })} />
-  ),
-};
-
-/** A switch that the energy set should meet, which it doesn't: a warning under its name. */
-export const UnderTheEnergy: Story = {
-  args: {
-    name: 'Primary Overcharge',
-    trigger: 'while your energy is 90% or more',
-    stacks: 1,
-    maxStacks: 1,
-    note: 'kept all fight',
-    playerNote: { text: '100 of 150 energy set: under 90%', isWarning: true },
-    fields: [
-      { key: 'energy', label: 'Energy', value: 100, minValue: 0, maxValue: 150 },
       {
-        key: 'maxEnergy',
-        label: 'Max energy',
+        key: 'energy',
+        label: 'Mean energy left',
         value: 150,
         minValue: 0,
-        description: '+52.5% multishot',
+        maxValue: 150,
+        description: '+75% a cast',
       },
     ],
   },

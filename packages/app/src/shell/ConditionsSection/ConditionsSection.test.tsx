@@ -27,6 +27,7 @@ const renderSection = (build: Build = felarx) => {
       buildName="A · Felarx"
       scenario={scenario}
       attacks={evaluateNow(scenario, library).byAttack}
+      gains={new Map()}
       onChange={handleChange}
       onScenarioChange={handleScenario}
       onTargetChange={handleScenario}
@@ -48,8 +49,11 @@ const openAt = async (tab: string) => {
 it('sums up each tab in the band', () => {
   renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const band = screen.getByRole('region', { name: 'Fight conditions' });
+  expect(within(band).getByRole('button', { name: /^Warframe/ }).textContent).toContain(
+    'No aura or arcanes',
+  );
   expect(within(band).getByRole('button', { name: /^Combat and effort/ }).textContent).toContain(
-    'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
+    '20 s · Not aiming · Body shots at 10 m',
   );
   expect(within(band).getByRole('button', { name: /^Conditionals/ }).textContent).toMatch(
     /\d+ of \d+ on/,
@@ -57,6 +61,20 @@ it('sums up each tab in the band', () => {
   expect(within(band).getByRole('button', { name: /^Buffs and debuffs/ }).textContent).toContain(
     'Roar',
   );
+});
+
+it('lists every item of a tab with its state, on keyboard focus of its line', async () => {
+  renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
+  const lines = async (count: number) => {
+    for (let tab = 0; tab < count; tab += 1) await userEvent.tab();
+    const tooltip = screen.getByRole('tooltip');
+    return within(tooltip)
+      .getAllByRole('listitem')
+      .map((line) => line.textContent);
+  };
+  expect(await lines(1)).toEqual(['No aura or arcanes']);
+  expect(await lines(2)).toContain('Galvanized Savvy on kill2 of 2');
+  expect(await lines(1)).toEqual(['Roar100% strength']);
 });
 
 it('opens the dialog at the tab pressed, and gives focus back on Escape', async () => {
@@ -92,7 +110,7 @@ it("writes the conditionals the build's mods have into the build", async () => {
 it('ticks a buff into the fight after the mods, and unticks it', async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'sonar' }]));
   await openAt('Buffs and debuffs');
-  await userEvent.click(screen.getByRole('checkbox', { name: 'Roar' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Roar \+/ }));
   const { buffs, build } = last(handleChange);
   expect(buffs).toEqual([{ moduleId: 'sonar' }, { moduleId: 'roar' }]);
   expect(build.modules.map(({ moduleId }) => moduleId)).toEqual([
@@ -100,8 +118,30 @@ it('ticks a buff into the fight after the mods, and unticks it', async () => {
     'sonar',
     'roar',
   ]);
-  await userEvent.click(screen.getByRole('checkbox', { name: 'Sonar' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Sonar / }));
   expect(last(handleChange).buffs).toEqual([]);
+});
+
+it('takes out the other of a choice of one when one is ticked', async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'deaths-harvest' }]));
+  await openAt('Buffs and debuffs');
+  await userEvent.click(screen.getByRole('checkbox', { name: /^or Reap/ }));
+  expect(last(handleChange).buffs).toEqual([{ moduleId: 'reap' }]);
+});
+
+it('sets Vicious Bond’s companion hits on its chip, and its conditional row says so', async () => {
+  const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'vicious-bond' }]));
+  const dialog = await openAt('Buffs and debuffs');
+  const chip = within(dialog).getByRole('group', { name: 'Vicious Bond' });
+  const hits = within(chip).getByRole<HTMLInputElement>('textbox', { name: 'Companion hits' });
+  expect(hits.value).toBe('7');
+  await userEvent.click(within(chip).getByRole('button', { name: /Decrease/ }));
+  const { overrides } = last(handleChange).build.conditionals;
+  expect(overrides).toEqual([
+    { sourceId: 'vicious-bond', trigger: 'onCompanionHit', state: { stacks: 6 } },
+  ]);
+  await userEvent.click(within(dialog).getByRole('tab', { name: 'Conditionals' }));
+  expect(dialog.textContent).toContain('Set on its chip, in Buffs and debuffs');
 });
 
 it("sets a buff's strength and removes it", async () => {
@@ -160,12 +200,12 @@ const factorOf = (build: Build, name: string) => {
 const bulwarkOf = (factor: ReturnType<typeof factorOf>) =>
   factor?.effects.find(({ source }) => source.id === 'primary-bulwark')?.value;
 
-it("writes Primary Bulwark's armor into the build, which the engine reads, up to +500%", async () => {
+it("writes the Warframe's armor, which Primary Bulwark reads, up to +500%", async () => {
   const bulwark = withSlots(felarx, { arcane: { moduleId: 'primary-bulwark' } });
   const { handleChange } = renderSection(bulwark);
-  const dialog = await openAt('Conditionals');
-  const fields = within(dialog).getByRole('group', { name: 'Primary Bulwark Your Warframe' });
-  await userEvent.type(within(fields).getByRole('textbox', { name: 'Armor' }), '1400{Enter}');
+  const dialog = await openAt('Warframe');
+  expect(within(dialog).queryByText('Primary Bulwark')).toBeNull();
+  await userEvent.type(within(dialog).getByRole('textbox', { name: 'Armor' }), '1400{Enter}');
   expect(last(handleChange).build.player).toEqual({ armor: 1400 });
   expect(bulwarkOf(factorOf(last(handleChange), 'base'))).toBe(4);
   const most = { ...bulwark, build: { ...bulwark.build, player: { armor: 2000 } } };
@@ -188,7 +228,9 @@ it("writes Secondary Surge's energy, which makes one cast's shot 1.75x at 150", 
   });
   const dialog = await openAt('Conditionals');
   expect(dialog.textContent).toContain('the next shot spends them');
-  await userEvent.type(within(dialog).getByRole('textbox', { name: 'Energy' }), '150{Enter}');
+  const left = within(dialog).getByRole('textbox', { name: 'Mean energy left' });
+  await userEvent.clear(left);
+  await userEvent.type(left, '150{Enter}');
   expect(last(handleChange).build.player).toEqual({ energy: 150 });
   expect(factorOf(last(handleChange), 'final.surge')?.value).toBeCloseTo(1.75, 12);
 });

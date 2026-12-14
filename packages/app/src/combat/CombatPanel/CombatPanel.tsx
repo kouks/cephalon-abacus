@@ -42,7 +42,6 @@ export const CombatPanel = (props: CombatPanelProps) => {
   return (
     <Panel variant="part" title="Combat">
       <div className={styles.fields}>
-        <NumberField {...every.strength} />
         <NumberField {...every.duration} />
         {aiming !== undefined && <SwitchField {...aiming.aiming} />}
         {aiming?.zoom !== undefined && <Select {...aiming.zoom} />}

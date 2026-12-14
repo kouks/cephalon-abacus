@@ -1,7 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import type { Bar, BarTip } from '@/graphs/series';
 
 import { pelletsIn, type Shot, shotsOf } from './shots';
@@ -77,7 +77,7 @@ export const tipsOf = ({ trace, ticks }: SimulationResult, library: Library) => 
         return {
           key: segment.key,
           label: segment.label ?? segment.key,
-          value: formatDamage(segment.value),
+          value: formatShort(segment.value),
           color: segment.color,
           ...(detail !== undefined && { detail }),
         };

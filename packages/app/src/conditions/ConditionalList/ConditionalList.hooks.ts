@@ -15,13 +15,15 @@ import type { PlayerReader } from '../playerReaders';
 import type { ConditionalListProps } from './ConditionalList';
 
 const AIMING = 'Set by Aiming, in Combat and effort';
+const CHIP = 'Set on its chip, in Buffs and debuffs';
 const NEVER_MET = 'kept all fight';
 const SPENT = 'the next shot spends them';
 
 type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
 
-const notesOf = (switched: Switched, isSpent: IsSpent) => {
+const notesOf = (switched: Switched, isSpent: IsSpent, buffIds: readonly string[]) => {
   if (switched.trigger === 'whileAiming') return { setBy: AIMING };
+  if (buffIds.includes(switched.source.id)) return { setBy: CHIP };
   if (!isNeverMet(switched.trigger)) return {};
   return { note: isSpent(switched) ? SPENT : NEVER_MET };
 };
@@ -55,6 +57,7 @@ const allButton = (all: Conditionals['all'], props: ConditionalListProps) =>
  */
 const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
   const { conditionals, isAiming, onChange, readers = [], isSpent = () => false } = props;
+  const buffIds = props.buffIds ?? [];
   const readerOf = (id: string) => readers.find(({ moduleId }) => moduleId === id);
   const isFirst = (id: string, index: number) =>
     switches.findIndex(({ source }) => source.id === id) === index;
@@ -68,7 +71,7 @@ const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
     onChange: (stacks: number) => {
       onChange(withStacks(conditionals, switched, stacks));
     },
-    ...notesOf(switched, isSpent),
+    ...notesOf(switched, isSpent, buffIds),
     ...(isFirst(switched.source.id, index) ? readerParts(readerOf(switched.source.id)) : {}),
   }));
   const readerRows = readers

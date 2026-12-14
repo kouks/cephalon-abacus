@@ -1,9 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { playerReadersOf } from '@/conditions/playerReaders';
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
@@ -26,27 +25,25 @@ const scenarioOf = (
 describe('combatSummaryOf', () => {
   const felarxWeapon = weaponOf('felarx');
 
-  it('names every setting, at its default too', () => {
-    expect(combatSummaryOf(scenarioOf(), felarxWeapon)).toBe(
-      'Strength 100% · 20 s · Not aiming · Body shots at 10 m',
+  it('names every setting, at its default too, but the strength, which the Warframe tab has', () => {
+    expect(combatSummaryOf(scenarioOf({ abilityStrength: 2.45 }), felarxWeapon)).toBe(
+      '20 s · Not aiming · Body shots at 10 m',
     );
   });
 
-  it('names the strength, length, aim, form and miss as set', () => {
+  it('names the length, aim, form and miss as set', () => {
     const scenario = scenarioOf(
-      { abilityStrength: 2.45, aiming: true, incarnonForm: true },
+      { aiming: true, incarnonForm: true },
       { duration: 60, distance: 20, aim: { head: 0.25, body: 0.75, missBy: 2 } },
     );
     expect(combatSummaryOf(scenario, felarxWeapon)).toBe(
-      'Strength 245% · 60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
+      '60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
     );
   });
 
   it('names the part the head’s share hits, and no aiming for a melee weapon', () => {
     const scenario = scenarioOf({}, { aim: { head: 0.5, body: 0.5, weakPoint: 'back' } });
-    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe(
-      'Strength 100% · 20 s · Back 50% at 10 m',
-    );
+    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('20 s · Back 50% at 10 m');
   });
 });
 
@@ -78,40 +75,14 @@ describe('conditionalsSummaryOf', () => {
     );
   });
 
-  it('names the energy set where a module reads it, and the max where one reads that', () => {
-    const summaryOf = (settings: Partial<Build['build']>) => {
-      const scenario = scenarioOf(settings);
-      const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
-      return conditionalsSummaryOf({ switches: [], readers }, scenario);
-    };
-    const player = { energy: 150, maxEnergy: 300 };
-    expect(summaryOf({ modules: [{ moduleId: 'secondary-surge' }], player })).toBe(
-      'None in the build · 150 energy',
-    );
-    expect(summaryOf({ modules: [{ moduleId: 'primary-overcharge' }], player })).toBe(
-      'None in the build · 150 of 300 energy',
-    );
-    expect(summaryOf({ modules: [{ moduleId: 'primary-bulwark' }], player })).toBe(
-      'None in the build',
-    );
-  });
-
   it('says the weapon reloads while holstered, where that is on', () => {
-    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 1 } }, scenarioOf())).toBe(
+    const holster = { name: 'Felarx', trigger: 'use holster to reload' };
+    const on = { switches: [], holster: { ...holster, stacks: 1 } };
+    expect(conditionalsSummaryOf(on, scenarioOf())).toBe(
       'None in the build · Reloads while holstered',
     );
-    expect(conditionalsSummaryOf({ switches: [], holster: { stacks: 0 } }, scenarioOf())).toBe(
-      'None in the build',
-    );
-  });
-
-  it('says so before the energy', () => {
-    const player = { energy: 150, maxEnergy: 300 };
-    const scenario = scenarioOf({ modules: [{ moduleId: 'primary-overcharge' }], player });
-    const readers = playerReadersOf({ library, scenario, switches: [], onChange: vi.fn() });
-    expect(conditionalsSummaryOf({ switches: [], readers, holster: { stacks: 1 } }, scenario)).toBe(
-      'None in the build · Reloads while holstered · 150 of 300 energy',
-    );
+    const off = { switches: [], holster: { ...holster, stacks: 0 } };
+    expect(conditionalsSummaryOf(off, scenarioOf())).toBe('None in the build');
   });
 });
 

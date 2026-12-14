@@ -6,6 +6,7 @@ import { Icon } from '@/ui/Icon/Icon';
 
 import { PelletTable, type PelletTableProps } from '../PelletTable/PelletTable';
 import { ShotBreakdown, type ShotBreakdownProps } from '../ShotBreakdown/ShotBreakdown';
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import * as styles from './ShotPanel.css';
 import { useShotPanel } from './ShotPanel.hooks';
 
@@ -33,7 +34,7 @@ export type ShotPanelProps = {
 type Panel = ReturnType<typeof useShotPanel>;
 
 /** Its parts as one bar, and a legend of each with what it dealt. */
-const Parts = ({ parts }: { readonly parts: ShotPanelProps['summary']['types'] }) => (
+const Parts = ({ parts }: { readonly parts: Panel['summary']['types'] }) => (
   <div className={styles.parts}>
     <div className={styles.bar} aria-hidden>
       {parts.map(({ id, value, color }) => (
@@ -44,7 +45,10 @@ const Parts = ({ parts }: { readonly parts: ShotPanelProps['summary']['types'] }
       {parts.map(({ id, label, color, amount }) => (
         <li key={id}>
           <span className={styles.swatch} style={{ background: color }} aria-hidden />
-          <DamageText>{label}</DamageText> <span className={styles.amount}>{amount}</span>
+          <DamageText>{label}</DamageText>{' '}
+          <span className={styles.amount}>
+            <ShortNumber>{amount}</ShortNumber>
+          </span>
         </li>
       ))}
     </ul>
@@ -61,7 +65,10 @@ const Summary = ({
 }) => (
   <div className={styles.summary}>
     <p className={styles.total}>
-      <strong>{summary.total}</strong> {summary.words}
+      <strong>
+        <ShortNumber>{summary.total}</ShortNumber>
+      </strong>{' '}
+      {summary.words}
     </p>
     {summary.tiers.length > 0 && <Parts parts={summary.tiers} />}
     <Parts parts={summary.types} />
@@ -69,7 +76,10 @@ const Summary = ({
       <ul className={styles.dots} aria-label="DoTs it set off">
         {summary.dots.map(({ id, label, detail }) => (
           <li key={id}>
-            <DamageText>{label}</DamageText> <span className={styles.detail}>· {detail}</span>
+            <DamageText>{label}</DamageText>{' '}
+            <span className={styles.detail}>
+              · <ShortNumber>{detail}</ShortNumber>
+            </span>
           </li>
         ))}
       </ul>
@@ -122,7 +132,7 @@ export const ShotPanel = (props: ShotPanelProps) => {
         <div className={styles.pellets}>
           <PelletTable pellets={props.pellets} label={panel.pelletsLabel} />
         </div>
-        <Summary summary={props.summary} onOpen={panel.handleOpen} />
+        <Summary summary={panel.summary} onOpen={panel.handleOpen} />
       </div>
       <Dialog
         title={props.title}

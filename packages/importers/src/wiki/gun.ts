@@ -2,7 +2,7 @@ import type { LuaTable } from './lua';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
-import { field, listAt, lookup, numberAt, slugOf, stringAt } from './read';
+import { field, listAt, lookup, numberAt, slugAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
 import { gunFormOf, isFormAttack } from './incarnon';
 import { AFTER_CHARGE, CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
@@ -105,6 +105,7 @@ export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
     slot: lookup(SLOTS, stringAt(gun, 'Slot'), { notes, at: 'Slot' }),
     class: weaponClass === undefined ? [] : [weaponClass],
     ...(tags.length === 0 ? {} : { compatTags: tags }),
+    ...field('family', slugAt(gun, 'Family')),
     maxRank: numberAt(gun, 'MaxRank'),
     ...valenceOf(gun),
     ...(doubled ? { fireRateBonusScale: 2 } : {}),

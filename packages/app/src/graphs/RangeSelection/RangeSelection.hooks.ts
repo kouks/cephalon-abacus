@@ -48,6 +48,12 @@ const shownOf = (end: number, { from, until }: Range) => ({
   after: { left: leftOf(until, end), right: 0 },
 });
 
+/**
+ * React Aria keeps a handle on the steps, so an end that falls between two is out of its reach: the
+ * last step it reaches stands for the end. A hair over a whole step, so 0.3 s isn't 2.9999… steps.
+ */
+const reachOf = (end: number) => Math.floor(end * PER_SECOND + 1e-9) / PER_SECOND;
+
 /** The whole run is no range. */
 const rangeOf = (from: number, until: number, end: number) =>
   from <= 0 && until >= end - STEP / 2 ? undefined : { from, until };
@@ -62,24 +68,27 @@ export const useRangeSelection = ({ label, end, range, onChange }: RangeSelectio
     const next = rangeOf(from, until, end);
     if (!isSame(next, range)) onChange(next);
   };
+  const { from, until } = range ?? { from: 0, until: end };
+  const edges = [from, until] as const;
   return {
     area: useDrag(end, setRange),
-    shown: shownOf(end, range ?? { from: 0, until: end }),
+    shown: shownOf(end, { from, until }),
     slider: {
       'aria-label': label,
       minValue: 0,
       maxValue: end,
       step: STEP,
-      value: [range?.from ?? 0, range?.until ?? end],
+      value: [from, until],
       formatOptions: { style: 'unit', unit: 'second', maximumFractionDigits: 1 } as const,
-      onChange: ([from = 0, until = end]: number[]) => {
-        setRange(from, until);
+      onChange: ([start = 0, stop = end]: number[]) => {
+        setRange(start, stop >= reachOf(end) ? end : stop);
       },
     },
     thumbs: THUMBS.map((thumb) => ({
       ...thumb,
       className: styles.handle,
-      style: { transform: 'translateX(-50%)' },
+      // On the frame's edge, where React Aria would put it on the step before an end between two.
+      style: { left: leftOf(edges[thumb.index], end), transform: 'translateX(-50%)' },
     })),
   };
 };

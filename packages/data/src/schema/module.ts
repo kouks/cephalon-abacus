@@ -33,6 +33,8 @@ const compatSchema = object({
   slots: z.array(slotSchema).min(1).readonly(),
   classes: list(weaponClassSchema).exactOptional(),
   tags: list(compatTagSchema).exactOptional(),
+  /** The weapon families it fits, by a weapon's `family`: a riven fits its weapon and its variants. */
+  families: list(slugSchema).exactOptional(),
 });
 
 /** A mod's or a slot's polarity. A universal slot takes every mod at half its drain (Gotva Prime). */

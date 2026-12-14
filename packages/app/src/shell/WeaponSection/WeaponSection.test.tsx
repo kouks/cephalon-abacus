@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
+import { evaluateNow } from '@/engine/evaluateNow';
 import { engineNow, makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 
@@ -186,4 +187,35 @@ it('opens Import a build from its button in the head (ABA-109)', async () => {
   section();
   await userEvent.click(screen.getByRole('button', { name: 'Import' }));
   expect(screen.getByRole('dialog', { name: 'Import a build' })).toBeTruthy();
+});
+
+/** The section with the engine's numbers, so its weapon card shows. */
+const withStats = (weaponId: string) => {
+  const onChange = vi.fn<(build: Build) => void>();
+  const build = { ...BARE, build: { ...BARE.build, weaponId } };
+  const scenario = { ...DEFAULT_BUILDS.shared, build: build.build };
+  render(
+    <WeaponSection
+      library={library}
+      engine={engineNow}
+      build={build}
+      attacks={evaluateNow(scenario, library).byAttack}
+      gains={new Map()}
+      onChange={onChange}
+    />,
+  );
+  return onChange;
+};
+
+it('has a Valence bonus for a Kuva weapon alone, which writes the build’s', async () => {
+  const onChange = withStats('kuva-hek');
+  await userEvent.click(screen.getByRole('button', { name: /Valence bonus, element$/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'Radiation' }));
+  expect(onChange.mock.lastCall?.[0].build.progenitor).toEqual({ element: 'radiation', pct: 0.6 });
+});
+
+it('has no Valence bonus for a weapon that can’t carry one', () => {
+  withStats('felarx');
+  expect(screen.getByRole('button', { name: /Firing mode$/ })).toBeTruthy();
+  expect(screen.queryByRole('group', { name: 'Valence bonus' })).toBeNull();
 });

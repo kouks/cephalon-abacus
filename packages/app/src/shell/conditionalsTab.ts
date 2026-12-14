@@ -54,12 +54,12 @@ export const conditionalsOf = (
     readers: playerReadersOf({
       library,
       scenario,
-      switches,
       onChange: (player) => {
         write({ player });
       },
     }),
     isSpent: isSpentIn(library),
+    buffIds: (props.build.buffs ?? []).map(({ moduleId }) => moduleId),
     ...defined({ holster: holsterOf(props, weaponName) }),
   };
 };

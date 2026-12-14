@@ -11,13 +11,15 @@ export type TooltipProps = {
   readonly children: ReactElement;
   readonly isOpen?: boolean;
   readonly onOpenChange?: (isOpen: boolean) => void;
+  /** Room for a list of rows, each a name and its state at either end. */
+  readonly isWide?: boolean;
 };
 
 /** A short note about a control, shown on hover and keyboard focus, and gone on Escape. */
-export const Tooltip = ({ content, children, isOpen, onOpenChange }: TooltipProps) => (
+export const Tooltip = ({ content, children, isOpen, onOpenChange, isWide }: TooltipProps) => (
   <TooltipTrigger delay={400} closeDelay={100} {...defined({ isOpen, onOpenChange })}>
     {children}
-    <AriaTooltip className={styles.tooltip} offset={6}>
+    <AriaTooltip className={isWide === true ? styles.wide : styles.tooltip} offset={6}>
       {content}
     </AriaTooltip>
   </TooltipTrigger>

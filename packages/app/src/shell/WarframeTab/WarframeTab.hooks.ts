@@ -1,17 +1,12 @@
-import { type MouseEvent, useId, useState } from 'react';
+import type { MouseEvent } from 'react';
 
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
+import { warframeStatsOf } from '@/conditions/warframeStats';
+
 import { withWarframe } from '../builds';
-import {
-  emptied,
-  NONE,
-  WARFRAME_SLOTS,
-  type WarframeSlot,
-  warframeOptionsOf,
-  warframeSummaryOf,
-} from '../warframe';
-import type { WarframeSectionProps } from './WarframeSection';
+import { emptied, NONE, WARFRAME_SLOTS, type WarframeSlot, warframeOptionsOf } from '../warframe';
+import type { WarframeTabProps } from './WarframeTab';
 
 const LABELS: Readonly<Record<WarframeSlot, string>> = {
   aura: 'Aura',
@@ -28,7 +23,7 @@ const EMPTY: Readonly<Record<WarframeSlot, string>> = {
 /** The module in a slot at its rank, with what it adds where that is known. */
 const equippedOf = (
   instance: ModuleInstance | undefined,
-  { library, gains }: Pick<WarframeSectionProps, 'library' | 'gains'>,
+  { library, gains }: Pick<WarframeTabProps, 'library' | 'gains'>,
 ) => {
   const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
   if (instance === undefined || mod === undefined) return undefined;
@@ -36,10 +31,8 @@ const equippedOf = (
   return { mod, rank: instance.rank ?? 0, ...(gain !== undefined && { gain }) };
 };
 
-/** Whether it is open, and each slot: its options, its module at its rank, and its changes. */
-export const useWarframeSection = ({ library, build, gains, onChange }: WarframeSectionProps) => {
-  const [isOpen, setOpen] = useState(true);
-  const headingId = useId();
+/** Each slot: its options, its module at its rank, and its changes; then the stats' fields. */
+export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabProps) => {
   const warframe = build.warframe ?? {};
   const put = (slot: WarframeSlot, moduleId: string, rank: number) => {
     onChange(withWarframe(build, { ...warframe, [slot]: { moduleId, rank } }));
@@ -68,11 +61,13 @@ export const useWarframeSection = ({ library, build, gains, onChange }: Warframe
     };
   };
   return {
-    isOpen,
-    headingId,
-    toggleLabel: isOpen ? 'Hide Warframe' : 'Show Warframe',
-    summary: warframeSummaryOf(warframe, library),
     slots: WARFRAME_SLOTS.map(slotOf),
-    handleToggle: () => setOpen(!isOpen),
+    stats: warframeStatsOf({
+      library,
+      build: build.build,
+      onChange: (next) => {
+        onChange({ ...build, build: next });
+      },
+    }),
   };
 };

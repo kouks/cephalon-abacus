@@ -93,6 +93,8 @@ export const weaponSchema = object({
   slot: slotSchema,
   class: list(weaponClassSchema),
   compatTags: list(compatTagSchema).exactOptional(),
+  /** The weapon and its variants, which share a riven: the wiki's `Family`, the Kohm's and Kuva Kohm's `kohm`. */
+  family: slugSchema.exactOptional(),
   maxRank: z.union([z.literal(30), z.literal(40)], { error: 'Expected 30 or 40' }),
   /** What fire rate bonuses are multiplied by: 2 on bows and what counts as one (BIBLE §9). */
   fireRateBonusScale: positive.exactOptional(),

@@ -1,7 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
-import { formatDamage, formatShare, formatStat } from '@/format/numbers';
+import { formatShort, formatShare, formatStat } from '@/format/numbers';
 import { damagePartsOf } from '@/damage/damageIcons';
 import type { DealtTableProps } from '@/graphs/DealtTable/DealtTable';
 import type { Range } from '@/graphs/time';
@@ -47,7 +47,7 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, { window
   const lines = SPLITS[split](dealt).filter(({ amount }) => amount > 0);
   const total = sum(lines.map(({ amount }) => amount));
   const seconds = dealt.range.until - dealt.range.from;
-  const dps = (amount: number) => formatDamage(seconds > 0 ? amount / seconds : 0);
+  const dps = (amount: number) => formatShort(seconds > 0 ? amount / seconds : 0);
   const rowOf = (line: Line): DealtRow => {
     const fraction = total > 0 ? line.amount / total : 0;
     const hits = line.hits !== undefined && line.hits > 0 ? line.hits : undefined;
@@ -59,10 +59,10 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, { window
       fraction,
       cells: {
         share: formatShare(fraction),
-        amount: formatDamage(line.amount),
+        amount: formatShort(line.amount),
         hits: or(hits, formatStat),
-        average: or(hits && line.amount / hits, formatDamage),
-        most: or(line.most, formatDamage),
+        average: or(hits && line.amount / hits, formatShort),
+        most: or(line.most, formatShort),
         crit: or(line.crit, formatShare),
         uptime: or(line.uptime, formatShare),
         dps: dps(line.amount),
@@ -74,7 +74,7 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, { window
     words: wordsOf(dealt, window),
     first: FIRST[split],
     rows: lines.map(rowOf),
-    total: { share: formatShare(total > 0 ? 1 : 0), amount: formatDamage(total), dps: dps(total) },
+    total: { share: formatShare(total > 0 ? 1 : 0), amount: formatShort(total), dps: dps(total) },
   };
 };
 

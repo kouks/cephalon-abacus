@@ -1,6 +1,7 @@
 import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
 import type { Bar, BarTip } from '../series';
+import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './BarSeries.css';
 import { useBarSeries } from './BarSeries.hooks';
 
@@ -32,13 +33,17 @@ const Tooltip = ({ tip, style }: { readonly tip: BarTip; readonly style: object 
             {label}
             {detail !== undefined && <span className={styles.tipDetail}> {detail}</span>}
           </dt>
-          <dd>{value}</dd>
+          <dd>
+            <ShortNumber>{value}</ShortNumber>
+          </dd>
         </div>
       ))}
       {tip.notes.map(({ key, label, value }) => (
         <div key={key} className={`${styles.tipRow} ${styles.tipNote}`}>
           <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dd>
+            <ShortNumber>{value}</ShortNumber>
+          </dd>
         </div>
       ))}
     </dl>

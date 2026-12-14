@@ -1,6 +1,6 @@
 import type { Step } from '@abacus/engine';
 
-import { formatDamage, formatSeconds, formatStat } from '@/format/numbers';
+import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 
 import type { debuffLanesOf } from './debuffLanes';
 import type { buffLanesOf, weaponLaneOf } from './lanes';
@@ -67,7 +67,7 @@ export const readingAt = ({ weapon, buffs = [], debuffs = [], layers = [] }: Lan
         key: id,
         label,
         color,
-        value: formatDamage(valueAt(points, t)),
+        value: formatShort(valueAt(points, t)),
       })),
     },
   ].filter(({ rows }) => rows.length > 0),

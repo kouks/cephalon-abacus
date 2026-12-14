@@ -18,18 +18,11 @@ export const numberOrNone = (handle: (value: number | undefined) => void) => (va
   handle(Number.isNaN(value) ? undefined : value);
 };
 
-/** Ability strength and the fight's length: every weapon has them. Kills elsewhere is the conditionals'. */
+/**
+ * The fight's length: every weapon has it. Kills elsewhere is the conditionals', and ability
+ * strength the Warframe's (ABA-356).
+ */
 export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
-  strength: {
-    label: 'Ability strength',
-    unit: 'percent' as const,
-    value: scenario.build.abilityStrength ?? 1,
-    minValue: 0.01,
-    step: 0.01,
-    onChange: numberOrNone((abilityStrength) => {
-      onChange(withBuild(scenario, { abilityStrength }));
-    }),
-  },
   duration: {
     label: 'Fight length',
     unit: 'second' as const,

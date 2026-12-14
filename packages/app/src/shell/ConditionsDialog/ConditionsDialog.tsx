@@ -15,6 +15,7 @@ import { Panel } from '@/ui/Panel/Panel';
 import { Tabs } from '@/ui/Tabs/Tabs';
 
 import { CONDITIONS_TABS, type ConditionsTab } from '../conditionsSummary';
+import { WarframeTab, type WarframeTabProps } from '../WarframeTab/WarframeTab';
 import * as styles from './ConditionsDialog.css';
 
 export type ConditionsDialogProps = {
@@ -23,6 +24,7 @@ export type ConditionsDialogProps = {
   /** The tab it is open at, or none while it is closed. */
   readonly tab: ConditionsTab | undefined;
   readonly onTabChange: (tab: ConditionsTab | undefined) => void;
+  readonly warframe: WarframeTabProps;
   readonly combat: CombatPanelProps;
   readonly effort: EffortFieldsProps;
   readonly conditionals: ConditionalListProps;
@@ -49,6 +51,7 @@ const InTheFight = ({ chips }: Pick<ConditionsDialogProps, 'chips'>) => (
 
 /** What each tab holds, by its id. */
 const contentOf = (props: ConditionsDialogProps) => ({
+  warframe: <WarframeTab {...props.warframe} />,
   combat: (
     <div className={`${ruled} ${styles.halves}`}>
       <CombatPanel {...props.combat} />
@@ -69,8 +72,9 @@ const contentOf = (props: ConditionsDialogProps) => ({
 });
 
 /**
- * What is true in the fight, a tab each: the combat settings and where the shots go, the build's
- * conditionals, and the buffs and debuffs, every one to tick on the left and those in it on the right.
+ * What is true in the fight, a tab each: the Warframe's aura, arcanes and stats, the combat settings
+ * and where the shots go, the build's conditionals, and the buffs and debuffs, every one to tick on
+ * the left and those in it on the right.
  */
 export const ConditionsDialog = (props: ConditionsDialogProps) => {
   const content = contentOf(props);
@@ -87,7 +91,7 @@ export const ConditionsDialog = (props: ConditionsDialogProps) => {
     >
       <Tabs
         label="Fight conditions"
-        selected={props.tab ?? 'combat'}
+        selected={props.tab ?? 'warframe'}
         onChange={(id) => {
           props.onTabChange(CONDITIONS_TABS.find((tab) => tab.id === id)?.id);
         }}
