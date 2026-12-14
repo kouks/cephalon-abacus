@@ -25,7 +25,9 @@ const prepared = async (image: Blob): Promise<Blob> => {
   context.imageSmoothingQuality = 'high';
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-  inkOf(pixels.data);
+  // shortcut: on the main thread, about 0.5 s for a 4000 px screenshot; move it to a worker if
+  // the page stalls.
+  inkOf(pixels.data, pixels.width);
   context.putImageData(pixels, 0, 0);
   return canvas.convertToBlob();
 };

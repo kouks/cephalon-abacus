@@ -2,8 +2,8 @@
  * A riven's stats from the text OCR reads off its card (ABA-110): each line a number and a stat's
  * label, "+136.7% Critical Chance", "x1.46 Damage to Grineer", "-2.7m Range". Each label is the
  * closest stat's, since OCR misreads a letter or two; a line with a number that names no stat is
- * left out, and said. A label that wraps is read with the line after it, and words OCR found
- * around a stat (the card's art, other text on the screen) are dropped.
+ * left out. A label that wraps is read with the line after it, and words OCR found around a stat
+ * (the card's art, other text on the screen, an element's icon before its name) are dropped.
  */
 import { RIVEN_LABELS } from '@abacus/data/riven/rivenLines';
 import type { RivenStatId } from '@abacus/data/riven/rivenStats';
@@ -20,9 +20,12 @@ import {
   type StatDraft,
 } from './rivenDraft';
 
-/** A number and the words after it, anywhere in a line: OCR puts noise either side. */
+/**
+ * A number and the words after it, anywhere in a line: OCR puts noise either side, and reads an
+ * element's icon between them as a mark or two, "+109.8% 2 Toxin" (ABA-372).
+ */
 const STAT =
-  /(?<sign>[+\-−–]?)\s*(?<times>[x×])?\s*(?<number>\d+(?:[.,]\d+)?)\s*[%ms]?\s+(?<label>\p{L}.*)$/iu;
+  /(?<sign>[+\-−–]?)\s*(?<times>[x×])?\s*(?<number>\d+(?:[.,]\d+)?)\s*[%ms]?\s+(?:[^\p{L}\s]{1,2}\s*)?(?<label>\p{L}.*)$/iu;
 
 const STATS = POSITIVE_IDS.map((id) => ({ id, name: RIVEN_LABELS[id] }));
 

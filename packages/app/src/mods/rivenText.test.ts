@@ -44,6 +44,14 @@ describe('rivenStatsIn (ABA-110)', () => {
     ]);
   });
 
+  it('reads past an element’s icon, read as a mark or two, to its name (ABA-372)', () => {
+    expect(rivenStatsIn('+110.1% 2 Toxin\n+60.4% ®Viral\n+55.7% « Ammo Efficiency')).toEqual([
+      { stat: 'toxin', value: 1.101 },
+      { stat: 'viral', value: 0.604 },
+      { stat: 'ammoEfficiency', value: 0.557 },
+    ]);
+  });
+
   it('passes over lines with a number that name no stat', () => {
     expect(rivenStatsIn('+50% Banana Peel\n+12,5% Status Chance')).toEqual([
       { stat: 'statusChance', value: 0.125 },
