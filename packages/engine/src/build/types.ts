@@ -142,9 +142,7 @@ export type Contribution = {
   readonly op: Op;
   readonly value: number;
   /** For a conditional: how it was switched, and the stacks it counted with. */
-  readonly conditional?: {
-    readonly trigger: Trigger;
-    readonly stacks: number;
-    readonly maxStacks: number;
-  };
+  readonly conditional?: Readonly<{ trigger: Trigger; stacks: number; maxStacks: number }>;
+  /** What a value that scales read, and how much: Melee Careen's 10 Cold stacks (ABA-340). */
+  readonly read?: { readonly what: Variable; readonly amount: number };
 };

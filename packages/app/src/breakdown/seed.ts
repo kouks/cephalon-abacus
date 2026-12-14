@@ -1,10 +1,33 @@
-import type { DotTrace, HitTrace } from '@abacus/engine';
+import type { DotTrace, Factor, HitTrace } from '@abacus/engine';
 
-import { formatFlat, formatMultiplier, formatPartial } from '@/format/numbers';
+import { formatDamage, formatFlat, formatMultiplier, formatPartial } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 import type { ChainRow } from './chain';
-import { describeEffect } from './factors';
+import { describeEffect, factorWords, nameOfFactor } from './factors';
+
+/** A factor the seed kept: "faction 1.55x", or a final multiplier by its module, "Melee Careen 2.5x". */
+const keptWords = (factor: Factor) => {
+  const name = factor.name.startsWith('final.')
+    ? nameOfFactor([factor])
+    : factorWords(factor.name).toLowerCase();
+  return `${name} ${formatMultiplier(factor.value)}`;
+};
+
+/**
+ * What the hit's seed is made of (ABA-340): "The hit’s base damage, 61, with its faction 1.55x", the
+ * crit tier's multiplier, and the procs its stack sums.
+ */
+const madeFrom = ({ tier, made }: DotTrace): readonly string[] => {
+  const base = made.kept.find(({ name }) => name === 'base')?.value ?? 0;
+  const rest = made.kept.filter(({ name, value }) => name !== 'base' && value !== 1);
+  const others = rest.length === 0 ? '' : `, with its ${rest.map(keptWords).join(', ')}`;
+  return [
+    `The hit’s base damage, ${formatDamage(base)}${others}`,
+    ...(made.tier === 1 ? [] : [`Crit tier ${String(tier)}, ${formatMultiplier(made.tier)}`]),
+    ...(made.procs === 1 ? [] : [`${String(made.procs)} procs as one stack, their seeds summed`]),
+  ];
+};
 
 /** What put the proc on an extra hit, and the faction it counts again. */
 const againFrom = ({ hooks = [], factors }: HitTrace, nameOf: NameOf) => {
@@ -44,7 +67,7 @@ export const seedRows = (
     cells: [{ value: formatFlat(plus), sofar: formatPartial(seed) }],
   };
   return [
-    { name: 'Seed', from: ['The hit’s seed'], cells: [own] },
+    { name: 'Seed', from: madeFrom(dot), cells: [own] },
     ...(factionAgain === false ? [] : [factionAgain]),
     ...(plusOne === false ? [] : [plusOne]),
   ];

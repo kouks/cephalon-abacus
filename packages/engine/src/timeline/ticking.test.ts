@@ -15,6 +15,7 @@ const dotOf = (change: Partial<DotTrace> = {}): DotTrace => ({
   tier: 0,
   chance: 1,
   seed: 100,
+  made: { kept: [], tier: 1, procs: 1 },
   factors: [],
   damage: 35.35,
   times: [1, 2, 3],

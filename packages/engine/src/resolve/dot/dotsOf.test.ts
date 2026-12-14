@@ -45,3 +45,30 @@ describe('a hit’s procs of one status (BIBLE §8, ABA-95)', () => {
     expect(dotsOf(electric, true)).toEqual(dotsOf(electric, false));
   });
 });
+
+const namesOf = (factors: readonly { readonly name: string }[]) => factors.map(({ name }) => name);
+
+const productOf = (factors: readonly { readonly value: number }[]) =>
+  factors.reduce((product, { value }) => product * value, 1);
+
+describe('what a DoT’s seed is made of (ABA-340)', () => {
+  it('is the hit’s factors it kept, × its crit tier’s multiplier, × the procs its stack sums', () => {
+    const attack = { damage: { slash: 40 }, critChance: 0.5, critMultiplier: 2, statusChance: 0 };
+    const { dots } = hit({
+      attack: { ...attack, ...forced('bleed', 2) },
+      assumptions: { hitProcsTickAsOne: true },
+    }).trace;
+    const made = dots.map(({ seed, made: { kept, tier, procs } }) => ({
+      kept: namesOf(kept),
+      tier,
+      procs,
+      off: Math.abs(productOf(kept) * tier * procs - seed),
+    }));
+    expect(made.map(({ procs }) => procs)).toEqual([2, 2]);
+    expect(made[0]?.tier).toBe(1);
+    // The crit multiplier as the game rounds it.
+    expect(made[1]?.tier).toBeCloseTo(2, 3);
+    expect(made[0]?.kept).toContain('base');
+    expect(made.every(({ off }) => off < 1e-9)).toBe(true);
+  });
+});

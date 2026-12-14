@@ -99,6 +99,15 @@ const valueOf = (
   return shape?.max === undefined ? whole : Math.min(whole, shape.max);
 };
 
+/**
+ * What a value that scales read, and how much (ABA-340). shortcut: the first variable alone, as no
+ * effect in the library scales with two; a list once one does.
+ */
+const readOf = ({ times }: CollectedEffect, variables: Variables) => {
+  const what = times.find(isScaling);
+  return what === undefined ? {} : { read: { what, amount: variableOf(what, variables) } };
+};
+
 const contribute = (
   effect: CollectedEffect,
   conditionals: ReadonlyMap<string, Conditional>,
@@ -106,8 +115,9 @@ const contribute = (
 ): Contribution => {
   const { source, bucket, op } = effect;
   const condition = switchOf(effect);
+  const read = readOf(effect, variables);
   if (condition === undefined) {
-    return { source, bucket, op, value: valueOf(effect, 1, variables) };
+    return { source, bucket, op, value: valueOf(effect, 1, variables), ...read };
   }
   const { trigger, requires = [] } = condition;
   const stacksOn = (name: Trigger) => stacks.get(conditionalKey(source.id, name)) ?? 0;
@@ -115,7 +125,7 @@ const contribute = (
   const count = requires.every((name) => stacksOn(name) > 0) ? stacksOn(trigger) : 0;
   const maxStacks = conditionals.get(key)?.maxStacks ?? count;
   const conditional = { trigger, stacks: count, maxStacks };
-  return { source, bucket, op, value: valueOf(effect, count, variables), conditional };
+  return { source, bucket, op, value: valueOf(effect, count, variables), conditional, ...read };
 };
 
 const isFelt = ({ op, value, conditional }: Contribution) =>
