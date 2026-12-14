@@ -1,0 +1,96 @@
+{
+  "id": "T-115",
+  "question": "Is Secondary Fortifier's x8 to Overguard the whole multiplier, or +800%?",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Used pandero prime.\n\nPhase | White on Overguard\n-- | --\n1, no arcane | 104\n2, Fortifier | 832"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/358, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, AI paused, a rank 30 Pandero Prime with no mods in place of the issue's Aklex Prime, a white body shot on a level 100 Lancer Eximus's Overguard; the issue let any Lancer Eximus do, and the wiki gives them the same stats, so the cases take the Arid one. Secondary Fortifier at rank 5 in phase 2. 104 became 832, x8 in all, as the engine has it (damage.overguard x8): +800% would give 936.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, no arcane",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "arid-lancer-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "overguard": 104
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Phase 2, Secondary Fortifier",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [
+            {
+              "moduleId": "secondary-fortifier"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "arid-lancer-eximus",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "white",
+            "shown": {
+              "overguard": 832
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
