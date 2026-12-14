@@ -18,6 +18,7 @@ const WARNINGS: readonly Warning[] = [
   { code: 'noProgenitor', weaponId: 'soma-prime' },
   { code: 'unknownAttack', attackId: 'alternate' },
   { code: 'noRotation', attackId: 'normal' },
+  { code: 'noMeleeForm', weaponId: 'gram-prime' },
   { code: 'unknownStance', stanceId: 'cleaving-whirlwind' },
   { code: 'unknownZoom', zoom: 6 },
   { code: 'unknownHook', hookId: 'weapon.kohm.spool' },

@@ -48,6 +48,8 @@ const SENTENCES: Sentences = {
     `The weapon has no attack ${n(w.attackId)}, so its first firing mode is shown.`,
   noRotation: (w, n) =>
     `${n(w.attackId)} can't swing into a heavy attack, so there is no rotation.`,
+  noMeleeForm: (w, n) =>
+    `${n(w.weaponId)} has no Incarnon form a heavy attack turns on, so it does no heavy attack.`,
   unknownStance: (w, n) => `${n(w.stanceId)} isn't in the library, so its combo is left out.`,
   unknownZoom: (w) => `The weapon has no ${w.zoom}x zoom, so its hits are as from the hip.`,
   unknownHook: (w) =>

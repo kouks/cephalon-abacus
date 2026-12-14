@@ -1,4 +1,5 @@
 import type { Attack } from '@abacus/data/schema/attack';
+import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Stacks } from '@/build/contributions';
@@ -18,7 +19,7 @@ import type { TimedCombo } from './comboOf';
 export type Arming = {
   readonly attack: Attack;
   readonly aimed: Aimed;
-  readonly heavyAt?: number;
+  readonly heavyAt?: Scenario['build']['heavyAt'];
   readonly stance?: TimedCombo;
 };
 
