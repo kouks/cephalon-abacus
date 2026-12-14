@@ -1,7 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
-import type { Conditional } from '@/build/types';
+import type { Conditional, Source } from '@/build/types';
 import type { TickTrace } from '@/trace/hitTrace';
 
 import type { BeamRamp } from './beam';
@@ -114,6 +114,8 @@ export type Setup = {
   readonly switching?: Switching;
   /** An Incarnon gun's form, which the scenario fires once its gauge is full. Absent: none. */
   readonly incarnon?: IncarnonSetup;
+  /** The module cast in place of each reload, whose extra hits then stay (ABA-388). Absent: none. */
+  readonly castReload?: Source;
   readonly fight: Fight;
   readonly enemy: EnemyState;
 };

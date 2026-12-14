@@ -1,3 +1,5 @@
+import type { Source } from '@/build/types';
+
 import type { FuseEnd } from './fuse';
 import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
@@ -21,23 +23,32 @@ export type TimelineEvent =
   | { readonly kind: 'incarnonSwap'; readonly at: number }
   /** An enemy dies elsewhere in the fight, at the scenario's kill rate (BIBLE §13). */
   | { readonly kind: 'kill'; readonly at: number }
+  /** The player casts a module's ability: Resupply in place of a reload (ABA-388). */
+  | { readonly kind: 'cast'; readonly at: number; readonly source: Source }
   /** Its health is gone: the fight ends, and nothing else at that moment happens. */
   | { readonly kind: 'enemyDeath'; readonly at: number };
 
 export type EventKind = TimelineEvent['kind'];
+
+/** A moment the fight marks but nothing in it handles: a kill elsewhere, or a cast (BIBLE §13). */
+export const isMark = (
+  event: TimelineEvent,
+): event is Extract<TimelineEvent, { kind: 'kill' | 'cast' }> =>
+  event.kind === 'kill' || event.kind === 'cast';
 
 /**
  * Events at the same moment go in this order: the enemy dies before anything else can happen to it,
  * a reload ends before the shot it lets fire, and the ticks of a moment come after its shots, so
  * they meet the procs the shots inflict: an Electricity proc's first tick meets the Viral of the
  * same hit (the wiki's Viral page). A fuse that runs out goes off before the shots of its moment,
- * whose stacks of its status would clear one that has just ended. A kill elsewhere counts for the shots
- * of its moment. A swap to or from an Incarnon form starts, as a reload does, after them all.
+ * whose stacks of its status would clear one that has just ended. A kill elsewhere, or a cast, counts
+ * for the shots of its moment. A swap to or from an Incarnon form starts, as a reload does, after them all.
  */
 export const RANK: Readonly<Record<EventKind, number>> = {
   enemyDeath: 0,
   reloadEnd: 1,
   kill: 2,
+  cast: 2,
   fuseEnd: 3,
   fire: 4,
   procTick: 5,

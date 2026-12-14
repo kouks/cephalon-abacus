@@ -66,7 +66,8 @@ export const sniperMultiplierAt = (hits: number, minHits: number): number =>
 export type { Progress } from '@/metrics/runs';
 export type { DamageSteps } from '@/metrics/dealt';
 export type { Earned, StackLife } from '@/metrics/stackLives';
-export type { FightEvent, Step, Timeline } from '@/metrics/timeline';
+export type { FightEvent } from '@/metrics/fightEvents';
+export type { Step, Timeline } from '@/metrics/timeline';
 export type { Run, Spread } from '@/metrics/spread';
 export type { DamageSource, Summary, UpThing } from '@/metrics/summary';
 

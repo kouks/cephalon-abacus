@@ -12,7 +12,7 @@ import type { CritMultiplier } from './critMultiplier';
 import { modCritMultiplier } from './critMultiplier';
 import { formAmmo, formEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
-import { holsterAmmo, modHolster } from './holster';
+import { castAmmo, holsterAmmo, modHolster } from './holster';
 import type { ModdedStat } from './moddedStat';
 import { basedOn, modStat, modTime, totalIn, whereAny } from './moddedStat';
 
@@ -123,12 +123,15 @@ export type Build = {
   readonly assumptions: Assumptions;
   /** Reloading by holstering (the build's `holsterReload`). */
   readonly holster?: boolean;
+  /** Reloading by casting a module (the build's `reloadByCast`, with a module to cast). */
+  readonly cast?: boolean;
 };
 
 export const attackStats = (weapon: Weapon, attack: Attack, build: Build): AttackStats => {
   const { totals } = build;
   const holster = modHolster(weapon, totals);
   const ammo = formAmmo(weapon, attack, modAmmo(weapon, totals));
+  const reloads = build.holster === true ? holsterAmmo(weapon, attack, { ammo, holster }) : ammo;
   return {
     critChance: modCritChance(attack, totals),
     critMultiplier: modCritMultiplier(attack, build),
@@ -139,7 +142,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     ammoEfficiency: formEfficiency(attack, modStat(totals, 0, ['ammoEfficiency'])),
     ...modTiming(attack, weapon, build),
     ...modGeometry(attack, totals),
-    ...(build.holster === true ? holsterAmmo(weapon, attack, { ammo, holster }) : ammo),
+    ...(build.cast === true ? castAmmo(attack, reloads) : reloads),
     holsterReload: holster,
   };
 };

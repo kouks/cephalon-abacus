@@ -4,6 +4,7 @@ import { readsAttack, withAttack } from './attackVariables';
 import { composeDamage } from './composition/composeDamage';
 import type { Moment } from './contributions';
 import type { Loadout } from './loadout';
+import { reloadCaster } from './reloadByCast';
 import type { Selection } from './selectEffects';
 import { stanceBonuses } from './stanceHit';
 import { attackStats } from './stats/attackStats';
@@ -28,7 +29,8 @@ const modOnce = (loadout: Loadout, attack: Attack, { selection, moment }: At) =>
   const forProcs = { selection: { ...selection, scope: 'proc' as const }, moment };
   const procTotals = sumBuckets(contributionsTo(collected, library, forProcs), library);
   const holster = build.holsterReload === true;
-  const stats = attackStats(weapon, attack, { totals, procTotals, assumptions, holster });
+  const cast = reloadCaster(loadout) !== undefined;
+  const stats = attackStats(weapon, attack, { totals, procTotals, assumptions, holster, cast });
   const context = { build, library, contributions, totals, assumptions };
   return { moment, totals, procTotals, stats, composition: composeDamage(weapon, attack, context) };
 };
