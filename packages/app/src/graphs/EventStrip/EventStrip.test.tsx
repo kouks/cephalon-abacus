@@ -53,3 +53,13 @@ it('marks each Incarnon swap with its glyph, and the form as a band with its len
   // The band first, so the glyph is drawn over it.
   expect(marks.map(({ textContent }) => textContent)).toEqual(['Incarnon form · 7.5 s', '◆']);
 });
+
+it('marks each cast with its glyph, named by its module where it has one (ABA-390)', () => {
+  const casts: readonly FightEvent[] = [
+    { kind: 'cast', t: 2, label: 'Resupply cast' },
+    { kind: 'cast', t: 4 },
+  ];
+  render(<EventStrip events={casts} end={10} shown={['cast']} onToggle={vi.fn()} />);
+  expect(document.querySelector('[title="Resupply cast at 2 s"]')?.textContent).toBe('✦');
+  expect(document.querySelector('[title="Ability cast at 4 s"]')?.textContent).toBe('✦');
+});

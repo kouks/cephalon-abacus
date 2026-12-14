@@ -12,6 +12,11 @@ const EPSILON = 1e-9;
 
 const stacksWords = (count: number) => `${formatStat(count)} ${count === 1 ? 'stack' : 'stacks'}`;
 
+type Magazine = ReturnType<typeof weaponLaneOf>['magazines'][number];
+
+const loadedWords = ({ label, shots }: Magazine) =>
+  `${label.replace('Mag', 'Magazine')} loaded, ${String(shots.length)} shots`;
+
 /** Each reload's start and end in the range, and the magazine it loaded. */
 const weaponRows = ({ fight }: Context, range: Range) => {
   const { magazines } = weaponLaneOf(fight, '');
@@ -42,10 +47,41 @@ const weaponRows = ({ fight }: Context, range: Range) => {
               t: event.until,
               order: 0,
               label: 'Reload ends',
-              what: `${loaded.label.replace('Mag', 'Magazine')} loaded, ${String(loaded.shots.length)} shots`,
+              what: loadedWords(loaded),
             }),
           ]
         : []),
+    ];
+  });
+};
+
+/** "In place of a reload, Magazine 2 loaded, 12 shots", or "At the cast rate". */
+const castWords = (source: { readonly name: string } | undefined, loaded: Magazine | undefined) => {
+  if (source === undefined) return 'At the cast rate';
+  return loaded === undefined
+    ? 'In place of a reload'
+    : `In place of a reload, ${loadedWords(loaded)}`;
+};
+
+/**
+ * Each ability cast in the range (ABA-390): a module's, in place of a reload, and the magazine it
+ * loaded, or one at the cast rate.
+ */
+const castRows = ({ fight }: Context, range: Range) => {
+  const { magazines } = weaponLaneOf(fight, '');
+  const loadedAt = (t: number) => magazines.find((each) => Math.abs(each.t - t) < 1e-6);
+  return fight.timeline.events.flatMap((event, index) => {
+    if (event.kind !== 'cast' || event.t < range.from || event.t >= range.until) return [];
+    return [
+      row({
+        id: `cast-${String(index)}`,
+        kind: 'casts',
+        t: event.t,
+        order: 0,
+        label: `${event.source?.name ?? 'Ability'} cast`,
+        what: castWords(event.source, loadedAt(event.t)),
+        stacks: [],
+      }),
     ];
   });
 };
@@ -79,6 +115,7 @@ export const logOf = (context: Context, window?: Range) => {
     ...statusRows(context, range, all),
     ...buffRows(context, range),
     ...weaponRows(context, range),
+    ...castRows(context, range),
     ...tickRows(context, range),
   ].sort((one, other) => one.t - other.t || one.order - other.order);
   const direct = dealtIn(fight, library, range).hits.reduce((sum, hit) => sum + dealtBy(hit), 0);
@@ -92,13 +129,16 @@ const FIXED = [
   { id: 'weapon', label: 'Weapon' },
 ] as const;
 
-/** The kinds on to start with: each DoT's ticks are many, so they wait to be asked for. */
-export const DEFAULT_LOG_KINDS: readonly LogKind[] = FIXED.map(({ id }) => id);
+const CASTS = { id: 'casts', label: 'Casts' } as const;
 
-/** Each kind of row, and each DoT's ticks the run has, with how many the window has. */
+/** The kinds on to start with: each DoT's ticks are many, so they wait to be asked for. */
+export const DEFAULT_LOG_KINDS: readonly LogKind[] = [...FIXED, CASTS].map(({ id }) => id);
+
+/** Each kind of row, the casts and each DoT's ticks where the run has them, with how many the window has. */
 export const logKindsOf = ({ fight, library }: Context, rows: readonly LogRow[]) =>
   [
     ...FIXED,
+    ...(fight.timeline.events.some(({ kind }) => kind === 'cast') ? [CASTS] : []),
     ...[...new Set(fight.ticks.map(({ status }) => status))].map((status) => ({
       id: `ticks:${status}` as const,
       label: `${nameOf(library, status)} ticks`,

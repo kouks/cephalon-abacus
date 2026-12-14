@@ -25,6 +25,10 @@ export const stacksAt = (steps: readonly Step[], t: number) =>
 
 const stacksWords = (value: number) => `${formatStat(value)} ${value === 1 ? 'stack' : 'stacks'}`;
 
+/** "magazine 3", or "magazine 3 from a Resupply cast" where a module was cast to load it (ABA-390). */
+const magazineWords = (index: number, castBy: string | undefined) =>
+  `magazine ${String(index + 1)}${castBy === undefined ? '' : ` from a ${castBy} cast`}`;
+
 /** "reloading, 3.35 s left", or "magazine 3, 4 shots fired", in its Incarnon form where it is. */
 const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   const reload = weapon.reloads.find((each) => isIn(t, each));
@@ -32,9 +36,10 @@ const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   const index = weapon.magazines.findIndex(({ t: from, until }) =>
     isIn(t, { t: from, until: until + EPSILON * 2 }),
   );
-  const fired = weapon.magazines[index]?.shots.filter((shot) => shot <= t + EPSILON).length ?? 0;
+  const magazine = weapon.magazines[index];
+  const fired = magazine?.shots.filter((shot) => shot <= t + EPSILON).length ?? 0;
   const form = weapon.forms.some((each) => isIn(t, each)) ? ', Incarnon form' : '';
-  return `magazine ${String(index + 1)}, ${formatStat(fired)} ${fired === 1 ? 'shot' : 'shots'} fired${form}`;
+  return `${magazineWords(index, magazine?.castBy)}, ${formatStat(fired)} ${fired === 1 ? 'shot' : 'shots'} fired${form}`;
 };
 
 /** Every lane at a moment: what the weapon was doing, each buff's and status's stacks, each layer's left. */

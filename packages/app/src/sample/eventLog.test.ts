@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatDamage, formatSeconds } from '@/format/numbers';
+import { fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun as fight } from '@/testing/runs';
 
@@ -67,6 +68,22 @@ describe('the run’s events', () => {
       'ticks:bleed',
     ]);
     expect(kinds.reduce((sum, { count }) => sum + count, 0)).toBe(rows.length);
+  });
+
+  it('lists each cast, the one in place of a reload with the magazine it loaded (ABA-390)', () => {
+    const casting = { fight: fightOf(resupplyFight).fight, library };
+    const log = logOf(casting);
+    expect(
+      log.rows.filter(({ kind }) => kind === 'casts').map(({ label, what }) => [label, what]),
+    ).toEqual([
+      [
+        'Resupply cast',
+        expect.stringMatching(/^In place of a reload, Magazine 2 loaded, \d+ shots$/),
+      ],
+      ['Ability cast', 'At the cast rate'],
+    ]);
+    expect(log.rows.some(({ label }) => label.startsWith('Reload'))).toBe(false);
+    expect(logKindsOf(casting, log.rows).map(({ id }) => id)).toContain('casts');
   });
 
   it('puts the stack lives of one moment in one row in expected value', () => {

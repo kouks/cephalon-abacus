@@ -11,7 +11,7 @@ import { byPellet, dealtBy, pelletsIn, type Shot } from './shots';
 const EPSILON = 1e-9;
 
 /** A kind of row the Events view shows or hides: a DoT's ticks a kind each. */
-export type LogKind = 'shots' | 'statuses' | 'buffs' | 'weapon' | `ticks:${string}`;
+export type LogKind = 'shots' | 'statuses' | 'buffs' | 'weapon' | 'casts' | `ticks:${string}`;
 
 /** A row of the run's events: when, what, what it did, the stacks it changed, and its damage. */
 export type LogRow = {

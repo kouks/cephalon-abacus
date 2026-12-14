@@ -1,6 +1,7 @@
 /** What can happen in a fight that the graphs mark, with the glyph that marks it: never colour alone. */
 export const EVENT_KINDS = {
   reload: { name: 'Reloads', one: 'Reload', glyph: 'R' },
+  cast: { name: 'Casts', one: 'Ability cast', glyph: '✦' },
   kill: { name: 'Kills elsewhere', one: 'Kill elsewhere', glyph: '▲' },
   incarnon: { name: 'Incarnon', one: 'Incarnon swap', glyph: '◆' },
   break: { name: 'Breaks', one: 'Layer broken', glyph: '◇' },
@@ -11,7 +12,13 @@ export const EVENT_KINDS = {
 export type EventKind = keyof typeof EVENT_KINDS;
 
 /** Something that happened in the fight: at a moment, or over a stretch of it (a reload, the Incarnon form). */
-export type FightEvent = { readonly kind: EventKind; readonly t: number; readonly until?: number };
+export type FightEvent = {
+  readonly kind: EventKind;
+  readonly t: number;
+  readonly until?: number;
+  /** Its own words, where its kind's say less: "Resupply cast". */
+  readonly label?: string;
+};
 
 /** A line or band every graph draws for an event that is shown. */
 export type Mark = {

@@ -42,10 +42,10 @@ export const useEventStrip = (props: EventStripProps) => {
     },
     markers: marksOf(events, shown)
       .filter(({ t, until }) => isIn(t, until, props))
-      .map(({ id, kind, t, until }) => ({
+      .map(({ id, kind, t, until, label = EVENT_KINDS[kind].one }) => ({
         id,
         glyph: EVENT_KINDS[kind].glyph,
-        title: `${EVENT_KINDS[kind].one} at ${formatStat(t)} s`,
+        title: `${label} at ${formatStat(t)} s`,
         text: until === undefined ? '' : bandText(kind, t, until),
         isBand: until !== undefined,
         style: {

@@ -15,11 +15,25 @@ const EPSILON = 1e-6;
 const isSame = (one: Range, other: Range) =>
   Math.abs(one.from - other.from) < EPSILON && Math.abs(one.until - other.until) < EPSILON;
 
+/**
+ * The reloads, and the casts in place of one, which take no time (ABA-388): a module's, as a cast at
+ * the cast rate has none.
+ */
+export const reloadsOf = ({
+  timeline,
+}: SimulationResult): readonly { t: number; until: number; castBy?: string }[] =>
+  timeline.events.flatMap((event) => {
+    if (event.kind === 'reload') return [{ t: event.t, until: event.until }];
+    return event.kind === 'cast' && event.source !== undefined
+      ? [{ t: event.t, until: event.t, castBy: event.source.name }]
+      : [];
+  });
+
 /** Each magazine, from the run's start or a reload's end until the next reload, or the run's end. */
 const magazinesOf = (fight: SimulationResult): readonly Window[] => {
-  const reloads = eventsOf(fight).filter(({ kind }) => kind === 'reload');
+  const reloads = reloadsOf(fight);
   if (reloads.length === 0) return [];
-  const starts = [0, ...reloads.map(({ until }) => until ?? fight.lasted)];
+  const starts = [0, ...reloads.map(({ until }) => until)];
   return starts.flatMap((from, index) => {
     const until = reloads[index]?.t ?? fight.lasted;
     if (until - from < EPSILON) return [];

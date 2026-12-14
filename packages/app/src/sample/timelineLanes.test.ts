@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { formatSeconds } from '@/format/numbers';
-import { felarx } from '@/testing/fight';
+import { felarx, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -99,6 +99,14 @@ describe('the reading at a moment', () => {
     ).sections;
     expect(sections.map(({ id }) => id)).toEqual(['debuffs']);
     expect(sections[0]?.rows.some(({ value }) => /\.\d stacks$/.test(value))).toBe(true);
+  });
+
+  it('names the cast that loaded a magazine, in place of a reload (ABA-390)', () => {
+    const casting = lanesOf(fightOf(resupplyFight).fight, library, { weapon: 'Felarx' });
+    const magazine = must(casting.weapon.magazines[1], 'A second magazine');
+    const [weapon] = readingAt(shownLanes(casting, DEFAULT_GROUPS), magazine.t + 0.01).sections;
+    expect(weapon?.rows[0]?.value).toMatch(/^magazine 2 from a Resupply cast, \d+ shots? fired/);
+    expect(casting.weapon.reloads).toEqual([]);
   });
 
   it('says a lane of one magazine has no reloads', () => {
