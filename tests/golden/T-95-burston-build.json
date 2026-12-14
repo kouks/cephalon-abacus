@@ -1,0 +1,573 @@
+{
+  "id": "T-95",
+  "question": "What does a Burston build show with Galvanized Aptitude's and Primary Dexterity's stacks?",
+  "bible": "§5",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Prime, Incarnon evolutions: Hoplite Virtue (+42 base damage), Critical parallel (base crit chance +19%, base crit damage +0.4x)\n\nPhase | Numbers in order, colour and icons before each | Notes\n-- | -- | --\n1 no stacks | 6x 3643 yellow, 3 slash procs, 1 puncture proc. |\n2 Aptitude 2 | 3643 yellow puncture, 3998 yellow impact, 2x 4352 yellow puncture, 4352 yellow slash, 4706 yellow slash |\n3 Dexterity 2 | 6x4660 yellow, 3 slash procs, 1 puncture, 1 impact |\n\nArsenal:\ncrit: 100%\ncd: 5x\nstatus: 78%\nslash: 151.4\nimpact: 113.5\npuncture: 113.5\ntotal: 559 (total calculations with base damage incarnon evolutions can be weird as established with lex.)\nmulti: 1.9"
+    },
+    {
+      "on": "2026-12-14",
+      "words": "Sorry, it was:\nevo II: Fortress Salvo +42 base damage\nevo IV: Absolute Valor, +22% crit chance\n\nI was probably looking at another weapon at the time."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/265, on the live game, 45.0.2.1 that day: he tests on the live game alone. A rank 30 Burston Prime with Serration, Split Chamber, Hammer Shot, Point Strike, Vital Sense, Galvanized Aptitude, Primed Bane of Infested and Heavy Caliber at max rank and Primary Dexterity at rank 5, at the body of a level 200 Infested Runner about 10 m away, Steel Path off. Its Incarnon Genesis had two evolutions, Fortress Salvo (+42 base damage) and Absolute Valor (+22% base critical chance), as Pavel wrote in a second report: the first named Hoplite Virtue and Critical Parallel, which he had read off another weapon. The arsenal fits: 40% x 2.5 = 100% critical chance, and a multiplier of 1.8 x 2.8 = 5.04. Every hit is a yellow: 3,643.44 with no stacks. Each hit lists the status it inflicted, and counts those before it: with Aptitude's 2 stacks, 3,643 before any, 3,998 after Puncture, 4,352 after Puncture and Impact, 4,706 after Slash too. That is +80% x 46 / 88 for each status type, as Condition Overload's bonuses count the weapon's own base and not the +42 the evolution adds (the wiki's Condition Overload (Mechanic) page, ABA-391); counting the whole base would give 4,321, 4,999 and 5,677. Dexterity's 2 stacks add +120% to Serration and Heavy Caliber: 3,643.44 x 5.5 / 4.3 = 4,660.22.",
+  "tolerance": {
+    "hits": 0.5,
+    "arsenal": 0.0005
+  },
+  "cases": [
+    {
+      "name": "The arsenal",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "critChance": 1,
+          "statusChance": 0.78,
+          "multishot": 1.9
+        }
+      }
+    },
+    {
+      "name": "The arsenal, to a tenth: damage per type and critical multiplier",
+      "tolerance": {
+        "arsenal": 0.05
+      },
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenalDamage": {
+          "impact": 113.5,
+          "puncture": 113.5,
+          "slash": 151.4
+        },
+        "arsenal": {
+          "critMultiplier": 5
+        }
+      }
+    },
+    {
+      "name": "Phase 1, no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3643
+        }
+      }
+    },
+    {
+      "name": "Phase 2, Aptitude at 2: before any status",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-aptitude",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3643
+        }
+      }
+    },
+    {
+      "name": "Phase 2: after Puncture",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-aptitude",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3998
+        }
+      }
+    },
+    {
+      "name": "Phase 2: after Puncture and Impact",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-aptitude",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1,
+            "knockback": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4352
+        }
+      }
+    },
+    {
+      "name": "Phase 2: after Puncture, Impact and Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-aptitude",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1,
+            "knockback": 1,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4706
+        }
+      }
+    },
+    {
+      "name": "Phase 3, Dexterity at 2",
+      "scenario": {
+        "build": {
+          "weaponId": "burston-prime",
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "hammer-shot"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "galvanized-aptitude"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "heavy-caliber"
+            },
+            {
+              "moduleId": "primary-dexterity"
+            }
+          ],
+          "evolutions": ["burston-fortress-salvo", "burston-absolute-valor"],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-dexterity",
+                "trigger": "onMeleeKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4660
+        }
+      }
+    }
+  ]
+}

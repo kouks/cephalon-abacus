@@ -95,11 +95,15 @@ describe('the Galvanized mods at range (the wiki’s Condition Overload (Mechani
   const modules = [SERRATION, GALVANIZED_APTITUDE];
 
   /** A shot at 30 m on one status type, on 100 base damage. */
-  const farOff = (attack: object, assumptions = {}) => {
+  const farOff = (
+    attack: object,
+    assumptions = {},
+    more: readonly { readonly id: string }[] = [],
+  ) => {
     const far = { ...onEnemy(1), distance: 30 };
     const { perShot } = measureBuild({
       attacks: [attack],
-      modules,
+      modules: [...modules, ...more],
       build: ON,
       scenario: far,
       assumptions,
@@ -109,6 +113,11 @@ describe('the Galvanized mods at range (the wiki’s Condition Overload (Mechani
 
   it('leave their part of the base out of falloff where they add: 100 × (2.65 × 0.2 + 0.8)', () => {
     expect(farOff(FALLING)).toBeCloseTo(133, 9);
+  });
+
+  it('spare the weapon’s own base, not an evolution’s: 100 × (2 × 2.65 × 0.2 + 0.8)', () => {
+    const evolution = mod('evolution', [add('base.damage', 100, { op: 'ADD' })]);
+    expect(farOff(FALLING, {}, [evolution])).toBeCloseTo(186, 9);
   });
 
   it('fall off with the rest if gunCOSkipsFalloff is off: 100 × 3.45 × 0.2', () => {
