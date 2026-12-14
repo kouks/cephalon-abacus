@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
-import { fiveFights, threeExpected } from '@/testing/comparedFights';
+import { fiveFights, threeExpected, twoAlike } from '@/testing/comparedFights';
 import { comparedTabs, sixCompared } from '@/testing/comparison';
 
 import { CompareSheet } from '../CompareSheet/CompareSheet';
@@ -38,6 +38,9 @@ export const MonteCarlo: Story = {};
 
 /** Three in expected value: one fight each, a bead alone where it kills. */
 export const ExpectedValue: Story = { args: { builds: threeExpected } };
+
+/** Two builds that do the same damage: one letter for both where their lines end. */
+export const Alike: Story = { args: { builds: twoAlike } };
 
 /** The builds changed since, and the fights wait for Run. */
 export const OutOfDate: Story = { args: { isOutOfDate: true } };

@@ -19,7 +19,12 @@ export const healthTick = style([
 
 export const dot = style({ width: '8px', height: '8px' });
 
-export const dotLetter = style({ transform: `translate(${theme.space[2]}, -22px)` });
+/** A letter above and beside its dot: to its right, or its left near the health's ticks. */
+export const letterRight = style({ transform: `translate(${theme.space[2]}, -22px)` });
+
+export const letterLeft = style({
+  transform: `translate(calc(-100% - ${theme.space[2]}), -22px)`,
+});
 
 /** Fights of an older scenario, kept until the new ones come, tagged as the runs' section is. */
 export const stale = style({

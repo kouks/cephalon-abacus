@@ -27,6 +27,7 @@ export const letter = style([
     fontSize: theme.size.sm,
     fontWeight: theme.weight.semibold,
     lineHeight: '16px',
+    whiteSpace: 'nowrap',
   },
 ]);
 

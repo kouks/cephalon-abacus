@@ -4,7 +4,7 @@ import { must } from '@abacus/data/assert';
 
 import { fiveFights, threeExpected } from '@/testing/comparedFights';
 
-import { healthOf, killsOf, timeTicksOf } from './fightRows';
+import { endLabelsOf, healthOf, killsOf, timeTicksOf } from './fightRows';
 
 const [a] = fiveFights;
 
@@ -21,6 +21,25 @@ describe('healthOf', () => {
 
   it('says each build’s fight in expected value', () => {
     expect(healthOf(threeExpected, false).label).toMatch(/over each build’s fight: A kills at/);
+  });
+});
+
+describe('endLabelsOf', () => {
+  const axes = { end: 30, most: 1000 };
+  const line = (letter: string, t: number, value = 0) => ({
+    id: letter,
+    letter,
+    end: { t, value },
+  });
+
+  it('gives ends too near to tell apart one letter', () => {
+    const labels = endLabelsOf([line('A', 10), line('B', 20), line('C', 10.5)], axes);
+    expect(labels.map(({ text }) => text)).toEqual(['A · C', 'B']);
+  });
+
+  it('keeps apart ends at one time but far apart in health', () => {
+    const labels = endLabelsOf([line('A', 30, 0), line('B', 30, 500)], axes);
+    expect(labels.map(({ text }) => text)).toEqual(['A', 'B']);
   });
 });
 

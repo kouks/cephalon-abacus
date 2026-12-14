@@ -58,6 +58,29 @@ export const healthOf = (builds: readonly FightBuild[], isMonteCarlo: boolean) =
   };
 };
 
+/** How near two lines' ends may be, as shares of the axes, before their letters overlap. */
+const NEAR = { t: 0.02, value: 0.1 };
+
+type End = { readonly t: number; readonly value: number };
+
+/** The letters where the lines end: ends too near to tell apart share one, "A · B". */
+export const endLabelsOf = (
+  lines: readonly { readonly id: string; readonly letter: string; readonly end: End }[],
+  axes: { readonly end: number; readonly most: number },
+) => {
+  const labels: { id: string; letters: string[]; end: End }[] = [];
+  for (const { id, letter, end } of lines) {
+    const near = labels.find(
+      (label) =>
+        Math.abs(label.end.t - end.t) <= axes.end * NEAR.t &&
+        Math.abs(label.end.value - end.value) <= axes.most * NEAR.value,
+    );
+    if (near === undefined) labels.push({ id, letters: [letter], end });
+    else near.letters.push(letter);
+  }
+  return labels.map(({ id, letters, end }) => ({ id, text: letters.join(' · '), end }));
+};
+
 /** A build's time to kill on the strip: a rod from p10 to p90, a bead at the median, or neither. */
 type KillMark = {
   readonly rod?: { readonly from: number; readonly until: number };

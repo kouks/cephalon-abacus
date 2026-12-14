@@ -15,7 +15,7 @@ export type HealthPlotProps = {
   readonly isUpdating?: boolean;
 };
 
-/** The enemy's health over each build's run: a stepped line each, a dot and its letter where it ends. */
+/** The enemy's health over each build's run: a stepped line each, a dot where it ends, and its letter. */
 export const HealthPlot = (props: HealthPlotProps) => {
   const plot = useHealthPlot(props);
   return (
@@ -39,9 +39,16 @@ export const HealthPlot = (props: HealthPlotProps) => {
         <span key={line.id} aria-hidden>
           <LineSeries {...line.series} />
           <span className={`${marker} ${styles.dot}`} style={line.style} />
-          <span className={`${letter} ${styles.dotLetter}`} style={line.style}>
-            {line.letter}
-          </span>
+        </span>
+      ))}
+      {plot.labels.map((label) => (
+        <span
+          key={label.id}
+          className={`${letter} ${label.isLeft ? styles.letterLeft : styles.letterRight}`}
+          style={label.style}
+          aria-hidden
+        >
+          {label.text}
         </span>
       ))}
     </div>
