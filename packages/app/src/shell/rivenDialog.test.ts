@@ -25,8 +25,7 @@ const dialogOf = ({ library = loaded(), putOn = () => true }: Options = {}) => {
       Promise.resolve(userLibraryOf(libraryFiles, files)),
     ),
   };
-  const unequip = vi.fn();
-  const options = { library, engine, weapon: weaponOf('felarx'), putOn: vi.fn(putOn), unequip };
+  const options = { library, engine, weapon: weaponOf('felarx'), putOn: vi.fn(putOn) };
   return { ...options, dialog: rivenDialogOf(options) };
 };
 
@@ -53,16 +52,7 @@ describe('the riven dialog’s rivens (ABA-352)', () => {
     expect(keptIds(saved.engine)).toEqual(['user:felarx-critatis', 'user:felarx-other']);
     expect(saved.putOn).toHaveBeenCalledWith(other, 8);
     const full = dialogOf({ putOn: () => false });
-    expect(await full.dialog.onSave(other)).toEqual([
-      'Felarx Other is kept. No slot is free: empty one, then equip it from Your rivens',
-    ]);
-  });
-
-  it('takes a riven deleted off the build, and out of the kept items', async () => {
-    const { dialog, engine, unequip } = dialogOf();
-    expect(await dialog.onDelete('user:felarx-critatis')).toEqual([]);
-    expect(unequip).toHaveBeenCalledWith('user:felarx-critatis');
-    expect(keptIds(engine)).toEqual([]);
+    expect(await full.dialog.onSave(other)).toEqual(['Saved, but no slot is free to equip it']);
   });
 
   it('says why an import is refused', async () => {

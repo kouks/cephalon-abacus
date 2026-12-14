@@ -1,64 +1,78 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { focusRing } from '@/ui/Control.css';
 
-export const errors = style({
-  margin: `${theme.space[4]} 0 0`,
-  paddingLeft: theme.space[4],
-  color: theme.color.feedback.danger,
-});
+import { collapsedHeight } from '../CardFrame.css';
+import { cardHeight, cardWidth } from '../ModCard/ModCard.css';
 
-/** The form, and Your rivens beside it: under it, where there is no room. */
+/** Where Your rivens goes under the form: where the form and its card no longer fit beside it. */
+const NARROW = 'screen and (max-width: 56rem)';
+
+/** The form's pane, and the rail of Your rivens at its right, the body's full height. */
 export const layout = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  gap: theme.space[8],
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) 249px',
+  minHeight: '100%',
+  '@media': { [NARROW]: { gridTemplateColumns: 'minmax(0, 1fr)' } },
 });
 
-export const main = style({ flex: '1 1 600px', minWidth: 0 });
-
-export const yours = style({
-  flex: '0 1 260px',
+export const main = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[4],
+  gap: theme.space[5],
+  minWidth: 0,
+  padding: theme.space[5],
 });
 
-export const head = style({ display: 'flex', alignItems: 'center', gap: theme.space[3] });
-
-export const title = style({
-  margin: 0,
-  marginRight: 'auto',
-  fontSize: theme.size.md,
-  fontWeight: theme.weight.semibold,
+export const rail = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.space[3],
+  padding: theme.space[5],
+  borderLeft: `1px solid ${theme.color.line.default}`,
+  background: theme.color.surface.raised,
+  '@media': {
+    [NARROW]: { borderLeft: 0, borderTop: `1px solid ${theme.color.line.default}` },
+  },
 });
+
+/** Export and Import, of equal widths. */
+export const transfer = style({
+  display: 'grid',
+  gridTemplateColumns: '1fr 1fr',
+  gap: theme.space[2],
+});
+
+globalStyle(`${transfer} > *`, { width: '100%' });
 
 export const none = style({ margin: 0, color: theme.color.text.secondary });
 
+/** Each riven collapsed, as the mod picker's are, till hover or keyboard focus opens it. */
 export const list = style({
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.space[6],
+  gap: theme.space[3],
+  vars: { [collapsedHeight]: '6.25rem' },
 });
 
-/** A card, its buttons under it. */
-export const riven = style({
+export const riven = style([
+  focusRing,
+  {
+    position: 'relative',
+    width: '13rem',
+    borderRadius: theme.radius.card,
+    vars: { [cardWidth]: '100%', [cardHeight]: '100%' },
+  },
+]);
+
+export const errors = style({ display: 'flex', flexDirection: 'column', gap: theme.space[1] });
+
+export const error = style({
   display: 'flex',
-  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: theme.space[2],
-  width: '240px',
-});
-
-/** The drop target, and under it what was read off the screenshot, above the stats. */
-export const screenshot = style({ display: 'flex', flexDirection: 'column', gap: theme.space[3] });
-
-export const note = style({
+  gap: '6px',
   margin: 0,
-  color: theme.color.text.secondary,
-  fontSize: theme.size.sm,
+  color: theme.color.feedback.danger,
+  fontSize: theme.size.md,
 });

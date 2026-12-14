@@ -12,9 +12,9 @@ import { fits } from '@/mods/fits';
 import type { RivenDialogProps } from '@/mods/RivenDialog/RivenDialog';
 import { readText } from '@/ocr/readText';
 import { importUserFiles, keepUserFiles } from '@/user/keepUserFiles';
-import { exportOf, withModule, withoutItem } from '@/user/userFiles';
+import { exportOf, withModule } from '@/user/userFiles';
 
-const NO_SLOT = 'No slot is free: empty one, then equip it from Your rivens';
+const NO_SLOT = 'Saved, but no slot is free to equip it';
 
 const errorsOf = (reply: UserReply) => (reply.status === 'loaded' ? [] : reply.errors);
 
@@ -24,8 +24,6 @@ type Options = {
   readonly weapon: Weapon;
   /** Puts a module in a free slot: false where none is free. */
   readonly putOn: (mod: Module, rank: number) => boolean;
-  /** Takes a module out of the slots that have it. */
-  readonly unequip: (modId: string) => void;
 };
 
 const isUsersRiven = (weapon: Weapon) => (mod: Module) =>
@@ -33,12 +31,12 @@ const isUsersRiven = (weapon: Weapon) => (mod: Module) =>
 
 /**
  * What the riven dialog shows and does (ABA-352): the user's rivens for the weapon, each change to
- * them loaded by the engine and kept in the browser, and a riven saved or picked put on.
+ * them loaded by the engine and kept in the browser, and a riven saved put on.
  */
 export const rivenDialogOf = (
   options: Options,
 ): Omit<RivenDialogProps, 'isOpen' | 'onOpenChange'> => {
-  const { library, engine, weapon, putOn, unequip } = options;
+  const { library, engine, weapon, putOn } = options;
   const kept = userFilesOf(library);
   const keep = async (files: readonly LibraryFile[]) =>
     errorsOf(await keepUserFiles(engine, files));
@@ -49,15 +47,7 @@ export const rivenDialogOf = (
     onSave: async (riven) => {
       const errors = await keep(withModule(kept, riven));
       if (errors.length > 0) return errors;
-      return putOn(riven, MAX_RANK) ? [] : [`${riven.name} is kept. ${NO_SLOT}`];
-    },
-    onEquip: (modId) => {
-      const riven = library.modules.get(modId);
-      return riven !== undefined && putOn(riven, MAX_RANK) ? [] : [NO_SLOT];
-    },
-    onDelete: (modId) => {
-      unequip(modId);
-      return keep(withoutItem(kept, modId));
+      return putOn(riven, MAX_RANK) ? [] : [NO_SLOT];
     },
     onImport: async (text) => errorsOf(await importUserFiles(engine, library, text)),
     exported: () => exportOf(kept),

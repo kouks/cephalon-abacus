@@ -49,13 +49,6 @@ const pickersOf = (
       if (mod !== undefined) putOn(mod, rank);
     },
     putOn,
-    /** Takes a module out of every slot that has it: a riven deleted (ABA-352). */
-    unequip: (modId: string) => {
-      if (isOn(modId))
-        change(
-          Object.fromEntries(Object.entries(slots).filter(([, on]) => on?.moduleId !== modId)),
-        );
-    },
   };
 };
 

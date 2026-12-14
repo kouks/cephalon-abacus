@@ -15,8 +15,6 @@ const dialog = (props: Partial<RivenDialogProps> = {}) => {
     isOpen: true,
     onOpenChange: vi.fn(),
     onSave: vi.fn(() => Promise.resolve([])),
-    onEquip: vi.fn(() => []),
-    onDelete: vi.fn(() => Promise.resolve([])),
     onImport: vi.fn(() => Promise.resolve([])),
     exported: vi.fn(() => '{}'),
     readText: vi.fn(() => Promise.resolve('')),
@@ -56,39 +54,39 @@ it('can’t save till its stats make a riven, and cancels without saving', async
   expect(onSave).not.toHaveBeenCalled();
 });
 
-it('stays open and says what went wrong where saving does', async () => {
+it('stays open and says at its foot what went wrong where saving does', async () => {
   const { onOpenChange } = dialog({
-    onSave: () => Promise.resolve(['No slot is free: empty one, then equip it from Your rivens']),
+    onSave: () => Promise.resolve(['Saved, but no slot is free to equip it']),
   });
   await typeRiven();
   await userEvent.click(screen.getByRole('button', { name: 'Save and equip' }));
-  expect((await screen.findByRole('alert')).textContent).toContain('No slot is free');
+  const alert = screen.getByRole('alert');
+  expect(await within(alert).findByText('Saved, but no slot is free to equip it')).toBeTruthy();
   expect(onOpenChange).not.toHaveBeenCalled();
 });
 
-it('lists the user’s rivens, to equip or, once confirmed, delete', async () => {
-  const { onEquip, onDelete } = dialog();
-  const riven = screen.getByRole('listitem', { name: 'Felarx Critatis' });
-  await userEvent.click(within(riven).getByRole('button', { name: 'Equip' }));
-  expect(onEquip).toHaveBeenCalledWith('user:felarx-critatis');
-  await userEvent.click(within(riven).getByRole('button', { name: 'Delete' }));
-  const confirm = screen.getByRole('alertdialog', { name: 'Delete Felarx Critatis?' });
-  await userEvent.click(within(confirm).getByRole('button', { name: 'Delete riven' }));
-  expect(onDelete).toHaveBeenCalledWith('user:felarx-critatis');
+it('lists the user’s rivens to look at, each reached by the keyboard, with nothing to press', () => {
+  dialog();
+  const yours = screen.getByRole('grid', { name: 'Your rivens' });
+  expect(within(yours).getByRole('row', { name: 'Felarx Critatis' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Equip' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
 });
 
 it('imports a file of items, and says why it can’t', async () => {
   const onImport = vi.fn(() => Promise.resolve(['Not JSON: Unexpected token']));
   dialog({ rivens: [], onImport });
-  expect(screen.getByText('None for this weapon yet.')).toBeTruthy();
+  expect(screen.getByText('None for the Felarx yet')).toBeTruthy();
   const input = document.querySelector<HTMLInputElement>('input[accept="application/json"]');
   if (input === null) throw new Error('No file input');
   await userEvent.upload(input, new File(['not json'], 'items.json', { type: 'application/json' }));
   expect(onImport).toHaveBeenCalledWith('not json');
-  expect((await screen.findByRole('alert')).textContent).toBe('Not JSON: Unexpected token');
+  expect(
+    await within(screen.getByRole('alert')).findByText('Not JSON: Unexpected token'),
+  ).toBeTruthy();
 });
 
-it('fills the form from a screenshot, and says to check it and that the card rounds (ABA-110)', async () => {
+it('fills the form from a screenshot, its negative too, with no note (ABA-110, ABA-370)', async () => {
   const text = '+136.7% Multishot\n+110.1% Toxin\n-88.7% Critlcal Chance\n+50% Banana Peel';
   const readText = vi.fn(() => Promise.resolve(text));
   dialog({ readText });
@@ -97,11 +95,11 @@ it('fills the form from a screenshot, and says to check it and that the card rou
   const image = new File(['png'], 'riven.png', { type: 'image/png' });
   await userEvent.upload(input, image);
   expect(readText).toHaveBeenCalledWith(image);
-  const note = await screen.findByRole('status');
-  expect(note.textContent).toContain('Read 3 stats');
-  expect(note.textContent).toContain('+136% may be +135.96%');
-  expect(note.textContent).toContain('Not read: +50% Banana Peel.');
-  expect(screen.getByRole('textbox', { name: 'Multishot' })).toHaveProperty('value', '136.7%');
+  const multishot = await screen.findByRole('textbox', { name: 'Multishot' });
+  expect(multishot).toHaveProperty('value', '136.7%');
+  expect(screen.getByRole('group', { name: 'Negative' })).toBeTruthy();
+  expect(screen.queryByRole('status')).toBeNull();
+  expect(screen.queryByText(/Banana/)).toBeNull();
   expect(screen.getAllByText('-88.7% Critical Chance')).toHaveLength(1);
 });
 

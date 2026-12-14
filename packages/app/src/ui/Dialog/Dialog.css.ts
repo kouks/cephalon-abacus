@@ -90,8 +90,11 @@ export const flush = style([body, { padding: 0 }]);
 export const footer = style({
   display: 'flex',
   flexWrap: 'wrap',
+  alignItems: 'center',
   justifyContent: 'flex-end',
   gap: theme.space[2],
   padding: `${theme.space[3]} ${theme.space[5]}`,
   borderTop: `1px solid ${theme.color.line.default}`,
 });
+
+export const footNote = style({ flex: '1 1 12rem', minWidth: 0 });
