@@ -14,7 +14,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The showcase fight's 200 runs by time to kill, its median lit. */
+/** The showcase fight's runs by time to kill, its median lit. */
 export const Default: Story = {};
 
 /** While the Worker fights them. */

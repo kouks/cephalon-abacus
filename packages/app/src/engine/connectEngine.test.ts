@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { Library } from '@abacus/data/load/library';
 import { scenario } from '@abacus/data/testing/fixtures';
+import { simulateRuns } from '@abacus/engine';
+
+import { felarxFight } from '@/testing/fight';
+import { library as felarxLibrary } from '@/testing/library';
 
 import { connectEngine } from './connectEngine';
 import type { Port, Request, Response } from './protocol';
@@ -134,7 +138,7 @@ describe('the bridge', () => {
   it('fights Monte Carlo of every run in batches on the pool, and any other fight on its own', () => {
     const fighter = makeWorker();
     const { engine, sent } = makeWorker(() => [fighter.port]);
-    const montecarlo = { ...scenario, mode: 'montecarlo', runs: 3 };
+    const montecarlo = { ...scenario, mode: 'montecarlo', runs: 51 };
     void engine.simulate({ ...montecarlo, mode: 'expected' });
     void engine.sampleRun({ ...montecarlo, run: 2 });
     void engine.simulate(montecarlo);
@@ -143,6 +147,25 @@ describe('the bridge', () => {
       { kind: 'runs', id: 1, scenario: montecarlo, from: 0, to: 1 },
       { kind: 'runs', id: 2, scenario: montecarlo, from: 1, to: 2 },
     ]);
+  });
+});
+
+it('fights 50 runs or fewer in batches on its own, and starts no pool for them (ABA-337)', async () => {
+  let started = 0;
+  const { engine, sent, answer } = makeWorker(() => {
+    started += 1;
+    return [makeWorker().port];
+  });
+  const few = { ...felarxFight, runs: 50 };
+  void engine.simulate(few);
+  void engine.evaluate(few);
+  expect(sent.map(({ kind }) => kind)).toEqual(['runs', 'runs', 'evaluate']);
+  expect(started).toBe(0);
+  // What is asked meanwhile waits for the batches in flight, not for the whole fight.
+  const part = simulateRuns(few, felarxLibrary, { from: 0, to: 1 });
+  answer({ kind: 'runs', id: 1, reply: { status: 'ran', part } });
+  await vi.waitFor(() => {
+    expect(sent.map(({ kind }) => kind)).toEqual(['runs', 'runs', 'evaluate', 'runs']);
   });
 });
 
@@ -198,7 +221,7 @@ describe('the user’s items (ABA-351)', () => {
     const reply = engine.userFiles(files);
     answer({ kind: 'user', id: 1, reply: loaded });
     await reply;
-    void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 1 });
+    void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 51 });
     const fewer = engine.userFiles([]);
     answer({ kind: 'user', id: 2, reply: loaded });
     await fewer;
@@ -206,6 +229,7 @@ describe('the user’s items (ABA-351)', () => {
       fighter.sent.map((request) => [request.kind, 'files' in request && request.files]),
     ).toEqual([
       ['user', files],
+      ['runs', false],
       ['runs', false],
       ['user', []],
     ]);

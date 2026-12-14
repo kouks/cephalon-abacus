@@ -18,8 +18,14 @@ export const SHOWCASE_MODS = [
 ] as const;
 
 /**
+ * The runs the landing page fights: the fewest that tell the same best tenth, median and worst tenth
+ * as 200, on the one Worker, as a visit shouldn't spin up the fans (ABA-337).
+ */
+export const SHOWCASE_RUNS = 50;
+
+/**
  * The build the landing page shows: Strun Prime, a crit shotgun, and five mods at a level 150 Heavy
- * Gunner, 200 runs (ABA-326).
+ * Gunner (ABA-326).
  */
 export const SHOWCASE: Scenario = {
   build: {
@@ -33,7 +39,7 @@ export const SHOWCASE: Scenario = {
   distance: 10,
   duration: 30,
   mode: 'montecarlo',
-  runs: 200,
+  runs: SHOWCASE_RUNS,
   seed: 1,
 };
 
