@@ -19,6 +19,15 @@ export const popover = style({
 
 export const list = style({ outline: 'none' });
 
+/** A menu's line under its items: why some can't be pressed. */
+export const foot = style({
+  margin: 0,
+  padding: `${theme.space[2]} ${theme.space[3]} ${theme.space[1]}`,
+  borderTop: `1px solid ${theme.color.line.default}`,
+  color: theme.color.text.muted,
+  fontSize: theme.size.sm,
+});
+
 export const header = style({
   padding: `${theme.space[2]} ${theme.space[3]} ${theme.space[1]}`,
   color: theme.color.text.muted,
@@ -39,6 +48,7 @@ export const item = style({
     '&[data-focused]': { background: theme.color.surface.hover, color: theme.color.text.primary },
     '&[data-selected]': { color: theme.color.text.primary },
     '&[data-focus-visible]': { boxShadow: `inset 0 0 0 1px ${theme.color.accent.base}` },
+    '&[data-disabled]': { color: theme.color.text.muted, cursor: 'default' },
   },
   '@media': { [TOUCH]: { minHeight: theme.control.lg } },
 });

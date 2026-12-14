@@ -5,6 +5,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
+import { type Compared, joining, leaving } from './compared';
 import type { SlotPolarities } from './modSlots';
 import { type WarframeLayout, warframeModulesOf } from './warframe';
 
@@ -29,6 +30,8 @@ export type Builds = {
   readonly selected: string;
   readonly nextId: number;
   readonly shared: Omit<Scenario, 'build'>;
+  /** Which builds the Compare tab compares: the first six where it isn't kept. */
+  readonly compared?: Compared;
 };
 
 /** A bare build of a weapon. */
@@ -65,12 +68,8 @@ export const shownBuild = ({ builds, selected }: Builds): Build =>
 
 const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   const id = String(state.nextId);
-  return {
-    ...state,
-    builds: [...state.builds, { ...build, id }],
-    selected: id,
-    nextId: state.nextId + 1,
-  };
+  const builds = [...state.builds, { ...build, id }];
+  return joining(state, { ...state, builds, selected: id, nextId: state.nextId + 1 }, id);
 };
 
 /** What the screen starts with on a weapon picked first: a bare build of it, after those kept. */
@@ -99,7 +98,7 @@ export const removeBuild = (state: Builds, id: string): Builds => {
   const builds = state.builds.filter((build) => build.id !== id);
   if (builds.length === 0) return state;
   const selected = state.selected === id ? (builds[0]?.id ?? id) : state.selected;
-  return { ...state, builds, selected };
+  return leaving(state, { ...state, builds, selected }, id);
 };
 
 /** The build with its mods in these slots, its modules in slot order, its Warframe's, its buffs. */

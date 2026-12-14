@@ -13,6 +13,7 @@ const meta = {
   args: {
     builds: [{ id: 'a', name: 'Felarx' }],
     selected: 'a',
+    compared: 1,
     weapons: [...library.weapons.values()],
     onSelect: fn(),
     onAdd: fn(),
@@ -34,6 +35,7 @@ const meta = {
         <BuildTabs
           builds={builds}
           selected={selected}
+          compared={Math.min(builds.length, 6)}
           weapons={args.weapons}
           onSelect={setSelected}
           onAdd={(weaponId) => {
@@ -77,6 +79,7 @@ export const Comparing: Story = {
       { id: 'c', name: 'Laetum' },
     ],
     selected: 'compare',
+    compared: 3,
   },
   // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
   parameters: { damageMarks: false },

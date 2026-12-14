@@ -17,6 +17,7 @@ const meta = {
           { id: 'b', name: 'Laetum' },
         ]}
         selected="a"
+        compared={2}
         weapons={[]}
         onSelect={fn()}
         onAdd={fn()}

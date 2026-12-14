@@ -11,6 +11,7 @@ import {
   withWeapon,
 } from './builds';
 import { tabLabel } from './buildTabs';
+import { comparedOf } from './compared';
 
 /** What the tab of the build on screen says: "A · Felarx". */
 export const shownName = (state: Builds) => {
@@ -26,6 +27,7 @@ export const tabsOf = (
 ) => ({
   builds: state.builds,
   selected: state.selected,
+  compared: comparedOf(state).length,
   weapons: library === undefined ? [] : [...library.weapons.values()],
   onSelect: (selected: string) => {
     setState({ ...state, selected });

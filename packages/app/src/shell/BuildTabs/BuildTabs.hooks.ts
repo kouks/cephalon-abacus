@@ -77,7 +77,7 @@ const useRemove = ({ onRemove }: BuildTabsProps) => {
 
 /** The tabs, each build's menu of actions, and the weapon, label and remove dialogs they open. */
 export const useBuildTabs = (props: BuildTabsProps) => {
-  const { builds, selected, onSelect, onCopy } = props;
+  const { builds, selected, compared, onSelect, onCopy } = props;
   const add = useWeapon(props);
   const rename = useRename(props);
   const remove = useRemove(props);
@@ -96,7 +96,7 @@ export const useBuildTabs = (props: BuildTabsProps) => {
     },
   });
   const tabOf = (id: string) => ({ isCurrent: selected === id, onPress: () => onSelect(id) });
-  const compare = { id: COMPARE, label: `Compare ${String(builds.length)}`, tab: tabOf(COMPARE) };
+  const compare = { id: COMPARE, label: `Compare ${String(compared)}`, tab: tabOf(COMPARE) };
   return {
     items: [
       ...builds.map((build, index) => {
