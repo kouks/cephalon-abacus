@@ -29,14 +29,15 @@ export type RunControlsProps = {
 };
 
 /**
- * How the fight runs: expected value, or Monte Carlo with its runs and seed, Run again, or Run where
- * the results are out of date, and how far it has got.
+ * How the fight runs: expected value, or Monte Carlo with its runs and seed, the fight's length either
+ * way, Run again, or Run where the results are out of date, and how far it has got.
  */
 export const RunControls = (props: RunControlsProps) => {
-  const { strategy, monteCarlo, note, progress } = useRunControls(props);
+  const { strategy, length, monteCarlo, note, progress } = useRunControls(props);
   return (
     <div className={styles.controls}>
       <SegmentedControl {...strategy} />
+      <NumberField {...length} />
       {monteCarlo === undefined ? (
         <span className={styles.note}>{note}</span>
       ) : (

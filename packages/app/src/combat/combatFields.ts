@@ -4,7 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { sniperWords } from '@/engine/multipliers';
 import { formatMultiplier } from '@/format/numbers';
 
-import { withBuild, withScenario, zoomOf } from './combat';
+import { withBuild, zoomOf } from './combat';
 
 /** What every field writes to: the scenario, and where a change goes. */
 export type FieldContext = {
@@ -17,22 +17,6 @@ export type FieldContext = {
 export const numberOrNone = (handle: (value: number | undefined) => void) => (value: number) => {
   handle(Number.isNaN(value) ? undefined : value);
 };
-
-/**
- * The fight's length: every weapon has it. Kills elsewhere is the conditionals', and ability
- * strength the Warframe's (ABA-356).
- */
-export const everyWeaponFields = ({ scenario, onChange }: FieldContext) => ({
-  duration: {
-    label: 'Fight length',
-    unit: 'second' as const,
-    value: scenario.duration,
-    minValue: 1,
-    onChange: numberOrNone((duration) => {
-      if (duration !== undefined) onChange(withScenario(scenario, { duration }));
-    }),
-  },
-});
 
 const zoomField = ({ scenario, weapon, onChange }: FieldContext) => {
   const levels = weapon.zoomLevels ?? [];

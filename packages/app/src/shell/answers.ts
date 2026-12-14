@@ -79,9 +79,10 @@ export const withTarget = (shared: Builds['shared'], { enemy, aim, distance }: S
   distance,
 });
 
-/** The run settings the controls wrote, which every build shares. */
-export const withRun = (shared: Builds['shared'], { mode, runs, seed }: Scenario) => ({
+/** The run settings the controls wrote, which every build shares: the fight's length too (ABA-382). */
+export const withRun = (shared: Builds['shared'], { mode, duration, runs, seed }: Scenario) => ({
   ...shared,
   mode,
+  duration,
   ...defined({ runs, seed }),
 });

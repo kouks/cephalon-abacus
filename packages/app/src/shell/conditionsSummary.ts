@@ -38,15 +38,17 @@ const effortWords = ({ aim, distance }: Scenario) => [
   ...(aim.missBy !== undefined && aim.missBy > 0 ? [`Misses by ${formatStat(aim.missBy)} m`] : []),
 ];
 
-/** "20 s", "Not aiming", "Body shots at 10 m": the Combat and effort tab's settings, every one. */
+/**
+ * "Not aiming", "Body shots at 10 m": the Combat and effort tab's settings, every one. The fight's
+ * length is the run's (ABA-382).
+ */
 export const combatPartsOf = (scenario: Scenario, weapon: Weapon) => [
-  `${formatStat(scenario.duration)} s`,
   ...aimingWords(scenario, weapon),
   ...(scenario.build.incarnonForm === true ? ['Incarnon form'] : []),
   ...effortWords(scenario),
 ];
 
-/** "20 s · Not aiming · Body shots at 10 m". */
+/** "Not aiming · Body shots at 10 m". */
 export const combatSummaryOf = (scenario: Scenario, weapon: Weapon) =>
   combatPartsOf(scenario, weapon).join(' · ');
 

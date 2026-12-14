@@ -33,16 +33,14 @@ const SwitchField = (props: SwitchProps) => (
 );
 
 /**
- * The fight's settings, each in the scenario's units: those of every weapon, then aiming for a gun,
- * the form for an Incarnon weapon, the combo, heavy attack and stance for a melee weapon, and the
+ * The fight's settings, each in the scenario's units: aiming for a gun, the form for an Incarnon weapon, the combo, heavy attack and stance for a melee weapon, and the
  * shot combo for a sniper rifle.
  */
 export const CombatPanel = (props: CombatPanelProps) => {
-  const { every, aiming, incarnon, melee, sniper } = useCombatPanel(props);
+  const { aiming, incarnon, melee, sniper } = useCombatPanel(props);
   return (
     <Panel variant="part" title="Combat">
       <div className={styles.fields}>
-        <NumberField {...every.duration} />
         {aiming !== undefined && <SwitchField {...aiming.aiming} />}
         {aiming?.zoom !== undefined && <Select {...aiming.zoom} />}
         {incarnon !== undefined && <SwitchField {...incarnon} />}
