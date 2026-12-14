@@ -38,7 +38,7 @@ export const App = ({ engine }: AppProps) => {
           }
         />
         <Route path="/build" element={<BuildScreen engine={engine} {...defined({ weapon })} />} />
-        <Route path="/share" element={<SharedLink />} />
+        <Route path="/share" element={<SharedLink engine={engine} />} />
         <Route
           path="/debug"
           element={

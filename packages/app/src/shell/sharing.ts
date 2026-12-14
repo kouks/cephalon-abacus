@@ -1,20 +1,29 @@
+import type { Engine } from '@/engine/connectEngine';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
 import { showToast } from '@/ui/toasts';
+import { besideOwn, renamedIn, usedIn } from '@/user/carried';
+import { keepUserFiles } from '@/user/keepUserFiles';
+import { loadUserFiles } from '@/user/userFiles';
 
 import type { Builds } from './builds';
-import { loadBuilds, saveBuilds } from './savedBuilds';
+import { buildsIn, loadBuilds, saveBuilds } from './savedBuilds';
 import { API_VERSION, besideKept, hashOf, type Link } from './shareLink';
 
 type Kept = Pick<Storage, 'getItem' | 'setItem'> | undefined;
 
-/** Copies a link to the builds and the graphs the browser keeps, and says so, or that it couldn't. */
+/**
+ * Copies a link to the builds, the rivens and other items of the user's they use, and the graphs
+ * the browser keeps, and says so, or that it couldn't.
+ */
 export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage()) => {
-  const url = `${location.origin}/share#${await hashOf(builds, loadGraphs(storage))}`;
+  const files = usedIn(builds, loadUserFiles(storage));
+  const url = `${location.origin}/share#${await hashOf(builds, loadGraphs(storage), files)}`;
   try {
     await navigator.clipboard.writeText(url);
     showToast({
       title: 'Link copied',
-      description: 'It holds your builds, target and graphs. Nothing is sent anywhere.',
+      description:
+        'It holds your builds, their rivens, target and graphs. Nothing is sent anywhere.',
       tone: 'success',
     });
   } catch {
@@ -26,10 +35,29 @@ export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage
   }
 };
 
+/**
+ * A link's items beside the player's, loaded by the engine and kept (ABA-286), and its builds with
+ * the ids of those that came in under new ones.
+ */
+const carriedBuilds = async (link: Link, engine: Pick<Engine, 'userFiles'>, storage: Kept) => {
+  if (link.files.length === 0) return link.builds;
+  const { files, renamed } = besideOwn(loadUserFiles(storage), link.files);
+  await keepUserFiles(engine, files);
+  return buildsIn(JSON.parse(renamedIn(JSON.stringify(link.builds), renamed))) ?? link.builds;
+};
+
+type Keep = { readonly engine: Pick<Engine, 'userFiles'>; readonly storage?: Kept };
+
 // shortcut: where the browser keeps nothing, a link opens on the default build; carry it in the
 // history entry instead if that's ever reported.
-/** Keeps a link's builds beside the player's, and its graphs, for the build screen to start on. */
-export const keepLink = (link: Link | undefined, storage: Kept = browserStorage()) => {
+/**
+ * Keeps a link's builds beside the player's, with the user's items they use, and its graphs, for
+ * the build screen to start on.
+ */
+export const keepLink = async (
+  link: Link | undefined,
+  { engine, storage = browserStorage() }: Keep,
+) => {
   if (link === undefined) {
     showToast({
       title: 'This link can’t be opened',
@@ -38,7 +66,8 @@ export const keepLink = (link: Link | undefined, storage: Kept = browserStorage(
     });
     return;
   }
-  saveBuilds(storage, besideKept(loadBuilds(storage), link.builds));
+  const builds = await carriedBuilds(link, engine, storage);
+  saveBuilds(storage, besideKept(loadBuilds(storage), builds));
   if (link.graphs !== undefined) saveGraphs(storage, link.graphs);
   if (link.apiVersion >= API_VERSION) return;
   showToast({

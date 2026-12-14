@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { weaponOf } from '@/testing/library';
+import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, labelBuild } from './builds';
@@ -27,7 +28,13 @@ describe('a share link', () => {
       apiVersion: API_VERSION,
       builds: two,
       graphs: GRAPHS,
+      files: [],
     });
+  });
+
+  it('carries the user’s items its builds use, a riven, as they were (ABA-286)', async () => {
+    const files = [userModules(felarxRiven)];
+    expect((await linkOf(await hashOf(two, GRAPHS, files)))?.files).toEqual(files);
   });
 
   it('is shorter than the JSON it carries', async () => {
