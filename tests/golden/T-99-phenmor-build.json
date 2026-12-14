@@ -7,15 +7,19 @@
     {
       "on": "2026-12-14",
       "words": "Weapon used : [PHENMOR](https://youtu.be/IfEKjLz4Ifk)\nGame version : 45.0.2.1\n\n1. 713 white, 16227 white attrition, 3401 yellow, 6029 orange\n2. 737 white, 15472 white attrition, 3242 yellow, 5748 orange"
+    },
+    {
+      "on": "2026-12-14",
+      "words": "it was 773"
     }
   ],
-  "notes": "Read by rho-94 on 45.0.2.1, with a video, in https://github.com/kouks/cephalon-abacus/issues/269, and confirmed by Pavel on 2026-12-14. The issue's build: a rank 30 Phenmor with Serration, Split Chamber, Point Strike, Vital Sense, Primed Bane of Infested and Vigilante Armaments at max rank, no arcane, and the evolutions Rapid Wrath, Retribution's Vessel, Survivor's Edge and Devouring Attrition, at the body of a level 200 Infested Runner about 10 m away, Steel Path off. Every number recorded fits the library at 44.1.4.1, so Update 45 changed nothing this build uses. The form's numbers differ from the normal shot's only through their split of types, as the wiki's data gives: Slash and Radiation at 18 and 14 of 32 against Puncture and Slash at 10 and 22, with Slash x1.5 on the Infested. Devouring Attrition shows 21 times a white hit (T-90): 16,227 and 15,472 are 21 x 772.72 and 736.78. Phase 1's white, 713, isn't a case: the engine gives 772.72, and the same phase's Attrition hit, 16,227, is 21 times that, where 21 x 713 is 14,973. It is most likely 773 misread, and was asked back on the issue. The form's yellow, 3,242, is 3,242.64 by the engine, 0.02% high, so its case has a tolerance of 0.7, where the phase's white and orange fit within half a unit. A crit multiplier of 4.40066 to 4.40089 would show both yellows, against the engine's 4.40107 (2.0005 x 2.2, BIBLE §7); rounding each type apart would show them too, but 5,749 for the form's orange, which read 5,748.",
+  "notes": "Read by rho-94 on 45.0.2.1, with a video, in https://github.com/kouks/cephalon-abacus/issues/269, and confirmed by Pavel on 2026-12-14. The issue's build: a rank 30 Phenmor with Serration, Split Chamber, Point Strike, Vital Sense, Primed Bane of Infested and Vigilante Armaments at max rank, no arcane, and the evolutions Rapid Wrath, Retribution's Vessel, Survivor's Edge and Devouring Attrition, at the body of a level 200 Infested Runner about 10 m away, Steel Path off. Every number fits the library at 44.1.4.1, so Update 45 changed nothing this build uses. The form's numbers differ from the normal shot's only through their split of types, as the wiki's data gives: Slash and Radiation at 18 and 14 of 32 against Puncture and Slash at 10 and 22, with Slash x1.5 on the Infested. Devouring Attrition shows 21 times a white hit (T-90): 16,227 and 15,472 are 21 x 772.72 and 736.78. Phase 1's white, reported as 713, was 773, as Pavel read it (the last report): the engine gives 772.72, and the same phase's Attrition hit, 16,227, is 21 times that, where 21 x 713 is 14,973. The form's yellow, 3,242, is 3,242.64 by the engine, 0.02% high, so its case has a tolerance of 0.7, where the phase's white and orange fit within half a unit. A crit multiplier of 4.40066 to 4.40089 would show both yellows, against the engine's 4.40107 (2.0005 x 2.2, BIBLE §7); rounding each type apart would show them too, but 5,749 for the form's orange, which read 5,748.",
   "tolerance": {
     "hits": 0.5
   },
   "cases": [
     {
-      "name": "normal shots at the body: a yellow and an orange hit",
+      "name": "normal shots at the body: a white, a yellow and an orange hit",
       "scenario": {
         "build": {
           "weaponId": "phenmor",
@@ -68,6 +72,7 @@
       },
       "observed": {
         "hits": {
+          "white": 773,
           "yellow": 3401,
           "orange": 6029
         }
