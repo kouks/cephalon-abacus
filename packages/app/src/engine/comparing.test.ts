@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
 
 import { engineNow } from '@/testing/engine';
+import { felarxFight } from '@/testing/fight';
 import { felarxExpected } from '@/testing/runs';
 
 import { comparingOn } from './comparing';
@@ -32,8 +34,8 @@ const makeFights = () => {
   return { engine: { ...engineNow, simulate }, simulate, heard, settle };
 };
 
-/** A scenario of so many Monte Carlo runs, its own object. */
-const runsOf = (runs: number) => ({ mode: 'montecarlo', runs });
+/** A whole scenario of so many Monte Carlo runs, its own object. */
+const runsOf = (runs: number): Scenario => ({ ...felarxFight, runs });
 
 describe('a comparison', () => {
   it('evaluates each build, in the order given', async () => {

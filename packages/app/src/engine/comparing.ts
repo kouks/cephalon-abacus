@@ -29,8 +29,8 @@ const inTurn = <Answer>(ask: Ask<Answer>) => {
   };
 };
 
-/** What of a scenario says how many runs its fight has. */
-const runsSchema = scenarioSchema.unwrap().pick({ mode: true, runs: true, run: true });
+/** What of a scenario says how many runs its fight has, the rest of it let by. */
+const runsSchema = scenarioSchema.unwrap().pick({ mode: true, runs: true, run: true }).loose();
 
 /** How many runs a fight of the scenario counts in its progress: one where it isn't Monte Carlo. */
 const runsOf = (scenario: unknown) => {
