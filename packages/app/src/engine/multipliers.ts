@@ -10,3 +10,7 @@ export const comboWords = (hits: number, weapon: Weapon) =>
 /** A sniper combo as the game shows it while aiming, by the engine's rule: "15 hits · 2x". */
 export const sniperWords = (hits: number, minHits: number) =>
   `${String(hits)} hits · ${formatMultiplier(sniperMultiplierAt(hits, minHits))}`;
+
+/** A melee combo's multiplier at so many hits, by the engine's rule. */
+export const comboMultiplierOf = (hits: number, weapon: Weapon) =>
+  comboMultiplierAt(hits, weapon.melee?.comboMost);

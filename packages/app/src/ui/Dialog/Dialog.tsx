@@ -17,7 +17,7 @@ export type DialogProps = {
   readonly actions?: ReactNode;
   /** At its foot's start, before the buttons: what went wrong, said once it has. */
   readonly footNote?: ReactNode;
-  readonly size?: 'md' | 'lg' | 'xl';
+  readonly size?: 'md' | 'wide' | 'lg' | 'xl';
   /** Its body edge to edge, with no padding, for what draws its own: the target dialog's columns. */
   readonly isFlush?: boolean;
 };

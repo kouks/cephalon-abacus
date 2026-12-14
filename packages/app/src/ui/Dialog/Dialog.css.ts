@@ -42,9 +42,13 @@ const modal = style({
   '@media': { [REDUCED_MOTION]: { animation: 'none' } },
 });
 
-/** A form fits the medium; a table and its filters, the large; the target dialog's columns, the widest. */
+/**
+ * A form fits the medium; two columns of fields, the wide (the Melee dialog's); a table and its
+ * filters, the large; the target dialog's columns, the widest.
+ */
 export const modals = styleVariants({
   md: [modal, { width: '560px' }],
+  wide: [modal, { width: '760px' }],
   lg: [modal, { width: '1080px', height: '760px' }],
   xl: [modal, { width: '1440px', height: '820px' }],
 });

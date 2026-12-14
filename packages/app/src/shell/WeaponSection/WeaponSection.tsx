@@ -10,6 +10,7 @@ import { ModPicker } from '@/mods/ModPicker/ModPicker';
 import { RivenDialog } from '@/mods/RivenDialog/RivenDialog';
 import { Button } from '@/ui/Button/Button';
 import { band } from '@/ui/Band.css';
+import { MeleeButton } from '@/melee/MeleeButton/MeleeButton';
 import { Loading } from '@/ui/Loading/Loading';
 import { ValenceBonus } from '@/weapons/ValenceBonus/ValenceBonus';
 import { WeaponCard } from '@/weapons/WeaponCard/WeaponCard';
@@ -25,6 +26,8 @@ export type WeaponSectionProps = {
   /** Keeps the user's rivens: it loads them, and the library comes back with them. */
   readonly engine: Pick<Engine, 'userFiles'>;
   readonly build: Build;
+  /** What the build's tab says: "A · Gram Prime". */
+  readonly buildName: string;
   /** The engine's numbers for each firing mode; absent while it works. */
   readonly attacks?: readonly AttackMetrics[];
   /** What each mod adds to burst DPS, by its id. */
@@ -47,6 +50,7 @@ const WeaponColumn = (section: Section) => (
           attacks={section.attacks}
           attackId={section.attackId}
           onAttackChange={section.handleAttack}
+          {...(section.melee !== undefined && { picker: <MeleeButton {...section.melee} /> })}
           {...(section.valence?.value !== undefined && { progenitor: section.valence.value })}
         >
           {section.valence !== undefined && <ValenceBonus {...section.valence} />}
@@ -109,7 +113,7 @@ export const WeaponSection = (props: WeaponSectionProps) => {
         <span className={styles.kind}>{section.kind}</span>
       </div>
       <div className={styles.capacity}>
-        <ModCapacity {...section.grid} forma={section.forma}>
+        <ModCapacity {...section.grid} forma={section.forma} bonus={section.capacityBonus}>
           <Button size="sm" icon="plus" onPress={section.handleAddRiven}>
             Add riven
           </Button>

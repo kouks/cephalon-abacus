@@ -42,7 +42,10 @@ export type ConditionsSectionProps = {
 export const ConditionsSection = (props: ConditionsSectionProps) => {
   const section = useConditionsSection(props);
   return (
-    <section aria-labelledby={section.headingId} className={`${band} ${ruled} ${styles.band}`}>
+    <section
+      aria-labelledby={section.headingId}
+      className={`${band} ${ruled} ${section.isMelee ? styles.meleeBand : styles.band}`}
+    >
       <div className={styles.title}>
         <h2 id={section.headingId} className={heading}>
           Fight conditions

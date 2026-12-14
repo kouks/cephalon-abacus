@@ -3,22 +3,28 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
-/** A column for each of the four tabs. */
-const LINES = 'repeat(4, minmax(0, 1fr))';
-
 /**
  * Its title, then a button for each tab, a rule between them; the buttons a row under the title
- * where five columns would squeeze their lines, two a row on a narrow screen, and one on a phone.
+ * where they would squeeze their lines, two a row on a narrow screen, and one on a phone.
  */
-export const band = style({
-  display: 'grid',
-  gridTemplateColumns: `15rem ${LINES}`,
-  '@media': {
-    'screen and (max-width: 75rem)': { gridTemplateColumns: LINES },
-    'screen and (max-width: 56rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
-    'screen and (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' },
-  },
-});
+const bandOf = (tabs: number) => {
+  const lines = `repeat(${String(tabs)}, minmax(0, 1fr))`;
+  return style({
+    display: 'grid',
+    gridTemplateColumns: `15rem ${lines}`,
+    '@media': {
+      'screen and (max-width: 75rem)': { gridTemplateColumns: lines },
+      'screen and (max-width: 56rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+      'screen and (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' },
+    },
+  });
+};
+
+/** A column for each of a gun's four tabs. */
+export const band = bandOf(4);
+
+/** A column for each of a melee weapon's three: it has no Combat and effort. */
+export const meleeBand = bandOf(3);
 
 export const title = style({
   display: 'flex',

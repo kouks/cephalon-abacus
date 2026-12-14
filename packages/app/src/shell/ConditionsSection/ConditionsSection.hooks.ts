@@ -9,9 +9,9 @@ import { buffsRowsOf, conditionalsRowsOf, type TipRow, warframeRowsOf } from '..
 import {
   buffsSummaryOf,
   combatPartsOf,
-  CONDITIONS_TABS,
   type ConditionsTab,
   conditionalsSummaryOf,
+  tabsFor,
 } from '../conditionsSummary';
 import { warframeSummaryOf } from '../warframe';
 import type { ConditionsSectionProps } from './ConditionsSection';
@@ -30,12 +30,7 @@ const contentsOf = (
   };
   return {
     warframe: { library, build: shown, gains: props.gains, onChange },
-    combat: {
-      scenario,
-      weapon,
-      stances: [...library.stances.values()],
-      onChange: props.onScenarioChange,
-    },
+    combat: { scenario, weapon, onChange: props.onScenarioChange },
     // Where the shots go is the target's, which every build shares, as the combat settings are.
     effort: { scenario, library, onChange: props.onScenarioChange },
     conditionals: conditionalsOf(props, hit, { write, onSetStatuses, weaponName: weapon.name }),
@@ -77,9 +72,11 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
     setTargetOpen(true);
   });
   const lineOf = linesOf(props, contents);
+  const tabs = tabsFor(contents.combat.weapon);
   return {
     headingId: useId(),
-    tabs: CONDITIONS_TABS.map(({ id, label }) => ({
+    isMelee: contents.combat.weapon.melee !== undefined,
+    tabs: tabs.map(({ id, label }) => ({
       id,
       label,
       ...lineOf(id),
@@ -87,7 +84,7 @@ export const useConditionsSection = (props: ConditionsSectionProps) => {
         setTab(id);
       },
     })),
-    dialog: { buildName: props.buildName, tab, onTabChange: setTab, ...contents },
+    dialog: { buildName: props.buildName, tabs, tab, onTabChange: setTab, ...contents },
     // The target, over the dialog, where a status a module counts is set: new each time, as Change target's.
     target: isTargetOpen
       ? { library, scenario, onOpenChange: setTargetOpen, onChange: props.onTargetChange }

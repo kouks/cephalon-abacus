@@ -19,6 +19,8 @@ export type WeaponCardProps = {
   readonly attacks: readonly AttackMetrics[];
   readonly attackId: string;
   readonly onAttackChange: (attackId: string) => void;
+  /** What stands in for the Firing mode Select: a melee weapon's Melee button (ABA-383). */
+  readonly picker?: ReactNode;
   /** A Kuva, Tenet or Coda weapon's bonus element, the build's or its own: base damage of it. */
   readonly progenitor?: Progenitor;
   /** What goes under the firing mode: a Kuva, Tenet or Coda weapon's Valence bonus. */
@@ -62,12 +64,14 @@ export const WeaponCard = (props: WeaponCardProps) => {
   const card = useWeaponCard(props);
   return (
     <div className={styles.body}>
-      <Select
-        label="Firing mode"
-        options={card.modes}
-        value={props.attackId}
-        onChange={props.onAttackChange}
-      />
+      {props.picker ?? (
+        <Select
+          label="Firing mode"
+          options={card.modes}
+          value={props.attackId}
+          onChange={props.onAttackChange}
+        />
+      )}
       {props.children}
       {card.sections.length > 1 ? (
         // The box scrolls by keyboard too, so it is a stop of its own, as the dealt table's is.

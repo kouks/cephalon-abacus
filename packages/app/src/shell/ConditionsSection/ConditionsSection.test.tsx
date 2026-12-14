@@ -61,6 +61,13 @@ it('sums up each tab in the band', () => {
   );
 });
 
+it('has no Combat and effort for a melee weapon, which the Melee dialog sets up (ABA-383)', () => {
+  renderSection({ ...felarx, build: { ...felarx.build, weaponId: 'gram-prime' } });
+  const band = screen.getByRole('region', { name: 'Fight conditions' });
+  expect(within(band).queryByRole('button', { name: /^Combat and effort/ })).toBeNull();
+  expect(within(band).getAllByRole('button')).toHaveLength(3);
+});
+
 it('lists every item of a tab with its state, on keyboard focus of its line', async () => {
   renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const lines = async (count: number) => {

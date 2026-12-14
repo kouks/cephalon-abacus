@@ -83,6 +83,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       library={library}
       engine={engine}
       build={screen.shown}
+      buildName={screen.buildName}
       gains={screen.run.gains}
       isStale={screen.run.isStale}
       onChange={screen.handleBuild}

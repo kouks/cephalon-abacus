@@ -11,6 +11,8 @@ import { useModCapacity } from './ModCapacity.hooks';
 export type ModCapacityProps = GridSlots & {
   /** How many slots are polarized. */
   readonly forma: number;
+  /** What a named stance adds to the capacity: `STANCE_CAPACITY`. */
+  readonly bonus?: number;
   /** Buttons at the line's end, after the Forma: Add riven. */
   readonly children?: ReactNode;
 };

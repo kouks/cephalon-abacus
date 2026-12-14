@@ -259,7 +259,7 @@ it('keeps the last results, marked out of date, while the engine works on a chan
 });
 
 it('takes the library the user’s items make, while it runs (ABA-351)', async () => {
-  const engine = makeEngineNow();
+  const engine: Engine = { ...makeEngineNow(), simulate: () => new Promise(() => undefined) };
   render(<BuildScreen engine={engine} fightWait={0} />);
   await userEvent.click(await screen.findByRole('button', { name: 'Show mods' }));
   const search = screen.getByRole('searchbox', { name: 'Search mods' });

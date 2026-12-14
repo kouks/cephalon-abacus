@@ -1,5 +1,4 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Stance } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { NumberField } from '@/ui/NumberField/NumberField';
@@ -15,8 +14,6 @@ export type CombatPanelProps = {
   readonly scenario: Scenario;
   /** The build's weapon, whose kind says which rows show. */
   readonly weapon: Weapon;
-  /** Every stance there is: a melee weapon lists those of its class. */
-  readonly stances: readonly Stance[];
   readonly onChange: (scenario: Scenario) => void;
 };
 
@@ -33,11 +30,11 @@ const SwitchField = (props: SwitchProps) => (
 );
 
 /**
- * The fight's settings, each in the scenario's units: aiming for a gun, the form for an Incarnon weapon, the combo, heavy attack and stance for a melee weapon, and the
- * shot combo for a sniper rifle.
+ * A gun's fight settings, each in the scenario's units: aiming, the form for an Incarnon weapon, and
+ * the shot combo for a sniper rifle. A melee weapon has none: the Melee dialog sets it up (ABA-383).
  */
 export const CombatPanel = (props: CombatPanelProps) => {
-  const { aiming, incarnon, melee, sniper } = useCombatPanel(props);
+  const { aiming, incarnon, sniper } = useCombatPanel(props);
   return (
     <Panel variant="part" title="Combat">
       <div className={styles.fields}>
@@ -45,14 +42,6 @@ export const CombatPanel = (props: CombatPanelProps) => {
         {aiming?.zoom !== undefined && <Select {...aiming.zoom} />}
         {incarnon !== undefined && <SwitchField {...incarnon} />}
         {sniper !== undefined && <NumberField {...sniper} />}
-        {melee !== undefined && (
-          <>
-            <NumberField {...melee.combo} />
-            <Select {...melee.heavy} />
-            <Select {...melee.stance} />
-            <Select {...melee.input} />
-          </>
-        )}
       </div>
     </Panel>
   );
