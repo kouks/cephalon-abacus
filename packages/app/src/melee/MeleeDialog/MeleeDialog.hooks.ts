@@ -7,6 +7,7 @@ import {
   attackOf,
   combosDiffer,
   combosOf,
+  hasMeleeForm,
   INPUTS,
   MELEE_AIM,
   isHeavy,
@@ -19,6 +20,9 @@ import { withAttack, withCombo, withStance } from '../meleeWrites';
 import type { MeleeDialogProps } from './MeleeDialog';
 
 const NONE = 'none';
+
+/** A heavy attack only to turn the Incarnon form on, as the build says it (ABA-377). */
+const FORM = 'form';
 /** The most a weapon with no `comboMost` gets to: 12x. */
 const MOST = 12;
 /** More firing modes than this take a Select, not segments. */
@@ -80,7 +84,16 @@ const comboField = ({ build, context, onChange }: MeleeDialogProps) => {
   };
 };
 
-/** When to heavy attack: never, or at a combo multiplier; none for a heavy attack itself. */
+/** The heavy rule an option writes: none, one only to turn the Incarnon form on, or a multiplier. */
+const heavyAtOf = (id: string) => {
+  if (id === NONE) return undefined;
+  return id === FORM ? FORM : Number(id);
+};
+
+/**
+ * When to heavy attack: never, only to turn a melee Incarnon form on where the weapon has one
+ * (ABA-386), or at a combo multiplier; none for a heavy attack itself.
+ */
 const heavyField = ({ build, context, onChange }: MeleeDialogProps) => {
   if (isHeavy(build, context)) return undefined;
   const most = context.weapon.melee?.comboMost ?? MOST;
@@ -89,12 +102,11 @@ const heavyField = ({ build, context, onChange }: MeleeDialogProps) => {
     label: 'Heavy attack',
     options: [
       { id: NONE, label: 'Never' },
+      ...(hasMeleeForm(context) ? [{ id: FORM, label: 'To activate Incarnon' }] : []),
       ...multipliers.map((at) => ({ id: String(at), label: `At ${String(at)}x combo` })),
     ],
     value: String(build.heavyAt ?? NONE),
-    onChange: (id: string) => {
-      onChange(patchedBuild(build, { heavyAt: id === NONE ? undefined : Number(id) }));
-    },
+    onChange: (id: string) => onChange(patchedBuild(build, { heavyAt: heavyAtOf(id) })),
   };
 };
 

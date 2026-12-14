@@ -73,6 +73,10 @@ export const isHeavy = (build: Build, context: MeleeContext) => {
   );
 };
 
+/** Whether a heavy attack at its multiplier turns the weapon's Incarnon form on: Innodem's (ABA-386). */
+export const hasMeleeForm = ({ weapon }: Pick<MeleeContext, 'weapon'>) =>
+  weapon.incarnon?.charge.source === 'heavyAtCombo';
+
 /** The combo swung, where the dialog offers a choice of them. */
 export const pickedCombo = (build: Build, context: MeleeContext) =>
   isNormal(build, context) && combosDiffer(combosOf(build, context))

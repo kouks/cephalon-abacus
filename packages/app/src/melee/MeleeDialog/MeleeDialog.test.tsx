@@ -85,6 +85,23 @@ it('heavy attacks at a multiplier, and never', async () => {
   expect(onChange.mock.lastCall?.[0].heavyAt).toBe(12);
 });
 
+it('heavy attacks only to turn a melee Incarnon form on, offered straight after Never (ABA-386)', async () => {
+  const onChange = dialog(
+    buildOf('innodem', { stance: { id: 'stanceless-dagger', combo: 'neutral' } }),
+  );
+  await userEvent.click(screen.getByRole('button', { name: /Heavy attack/ }));
+  const options = screen.getAllByRole('option').map(({ textContent }) => textContent);
+  expect(options.slice(0, 3)).toEqual(['Never', 'To activate Incarnon', 'At 1x combo']);
+  await userEvent.click(screen.getByRole('option', { name: 'To activate Incarnon' }));
+  expect(onChange.mock.lastCall?.[0].heavyAt).toBe('form');
+});
+
+it('offers no heavy attack for a form where the weapon has none', async () => {
+  dialog(buildOf('gram-prime', STANCELESS));
+  await userEvent.click(screen.getByRole('button', { name: /Heavy attack/ }));
+  expect(screen.queryByRole('option', { name: 'To activate Incarnon' })).toBeNull();
+});
+
 it('starts the fight at a combo, as the game says it', async () => {
   const onChange = dialog(buildOf('gram-prime', { ...STANCELESS, combo: 47 }));
   expect(screen.getByText('47 hits · 3x')).toBeTruthy();

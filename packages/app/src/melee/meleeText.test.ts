@@ -27,6 +27,13 @@ describe('the column’s button (ABA-383)', () => {
     });
   });
 
+  it('names a heavy attack only to turn the Incarnon form on (ABA-386)', () => {
+    const build = buildOf('innodem', { heavyAt: 'form' });
+    expect(buttonLines(build, contextOf('innodem')).detail).toBe(
+      'No stance · Heavy to activate Incarnon',
+    );
+  });
+
   it('names the heavy attack from the combo it starts at, even 1x, and no stance', () => {
     const build = buildOf('gram-prime', {
       attackId: 'heavy',
