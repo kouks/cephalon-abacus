@@ -6,6 +6,7 @@ import type { Fought } from '@/timeline/fight';
 import type { Kept, LeftAt } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
+import { comboSteps } from './comboSteps';
 import { type DamageSteps, dealtOf } from './dealt';
 import { eventsOf, type FightEvent } from './fightEvents';
 import { type Earned, earnedOf, type StackLife, stackLivesOf } from './stackLives';
@@ -31,6 +32,11 @@ export type Timeline = {
   readonly stacks: readonly StackLife[];
   /** What each layer had left. */
   readonly layers: Readonly<Record<Layer, readonly Step[]>>;
+  /**
+   * A melee weapon's combo counter, in hits: expected ones in expected value (ABA-375). Absent: no
+   * counter. The multiplier is `comboMultiplierAt` of it.
+   */
+  readonly combo?: readonly Step[];
   readonly events: readonly FightEvent[];
   /** What each step of the fight dealt, by crit tier, damage type and status. */
   readonly dealt: DamageSteps;
@@ -111,6 +117,7 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
     earned: earnedOf(kept, switchKeys),
     stacks: stackLivesOf(kept, lasted),
     layers: layersOf(fought.layers),
+    ...(fought.combo === undefined ? {} : { combo: comboSteps(fought.combo, lasted) }),
     events: eventsOf(fought, lasted),
     dealt: dealtOf(fought, lasted),
   };
