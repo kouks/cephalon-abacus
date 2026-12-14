@@ -28,7 +28,7 @@ const RAPIER = `
 
 const imported = (entry: string, overrides: readonly StanceOverride[] = []) =>
   importStances({
-    source: `return { Rapier = { ${entry} }, ["Blind Justice"] = { WeaponType = "Nikana" } }`,
+    source: `return { Rapier = { ${entry} } }`,
     overrides,
     gameVersion: '45',
   });
@@ -88,13 +88,12 @@ describe('a class’s combos without a stance, from the wiki’s Module:Stances/
   it('notes a word, a key or a list it has no rule for, and the class the schema refuses', () => {
     const { notes } = imported(`
       Neutral = { Attacks = { { Dmg = { 100, 100 }, Hits = { 1 }, Procs = { "Stun", "" },
-        Types = { "Flip", "" }, Shape = "Heavy" } } },
+        Types = { "Flip", "" }, Shape = "Heavy", Note = "*" } } },
       Note = "*", StancelessStance = true, WeaponType = "Bayonet Saw",
     `);
     expect(notes.map(({ field, value }) => `${field} ${value}`)).toEqual([
       'Note "*"',
       'Neutral.Attacks.1.Shape "Heavy"',
-      'Neutral.Attacks.1.Hits [1]',
       'Neutral.Attacks.1.Types "Flip"',
       'Neutral.Attacks.1.Procs "Stun"',
       'schema.class "\\"bayonet-saw\\" is not a weapon class (schema/weaponClass.ts)"',
@@ -123,5 +122,70 @@ describe('a class’s combos without a stance, from the wiki’s Module:Stances/
     expect(notes).toEqual([
       { weapon: 'Rapier (no stance)', field: 'override', value: '["block"]' },
     ]);
+  });
+});
+
+const named = (entry: string, overrides: readonly StanceOverride[] = []) =>
+  importStances({
+    source: `return { ["Vulpine Mask"] = { ${entry} }, __Legend = { Damage = {} } }`,
+    overrides,
+    gameVersion: '45',
+  });
+
+describe('a named stance, from the wiki’s Module:Stances/data (ABA-376)', () => {
+  const MASK = `
+    Neutral = { Attacks = {
+      { Dmg = { 300, 100 }, Hits = { 1, 1 }, Procs = { "Stagger" }, Types = { "Thrust" },
+        SlashMultiplier = { 2, 1, 1 }, StatusMultiplier = { 1 } },
+      { Dmg = { 200 }, Hits = { 1 }, Procs = { "Puncture" }, Note = "*" },
+    }, Duration = 1.5, Name = "Fox Trot" },
+    StanceName = "Vulpine Mask", WeaponType = "Rapier",
+  `;
+
+  it('maps it by its own id and page, reading each list by hit as the wiki’s module does', () => {
+    const { stances, notes } = named(MASK);
+    expect(notes).toEqual([]);
+    expect(stances).toEqual([
+      {
+        id: 'vulpine-mask',
+        name: 'Vulpine Mask',
+        source: 'https://wiki.warframe.com/w/Vulpine_Mask',
+        gameVersion: '45',
+        class: 'rapier',
+        combos: [
+          {
+            input: 'neutral',
+            name: 'Fox Trot',
+            duration: 1.5,
+            swings: [
+              {
+                hits: [
+                  { multiplier: 3, count: 1, physical: { slash: 2 }, kind: 'thrust' },
+                  { multiplier: 1, count: 1 },
+                ],
+              },
+              {
+                hits: [
+                  { multiplier: 2, count: 1, forcedProcs: [{ status: 'weakened', count: 1 }] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('notes a Conclave stance and a weapon’s own attacks, so neither is written', () => {
+    const { notes } = named(`${MASK} ConclaveOnly = true, UniqueToWeapon = true,`);
+    expect(notes.map(({ weapon, field }) => `${weapon}: ${field}`)).toEqual([
+      'Vulpine Mask: ConclaveOnly',
+      'Vulpine Mask: UniqueToWeapon',
+    ]);
+  });
+
+  it('takes the class an override gives it', () => {
+    const { stances } = named(MASK, [{ stance: 'vulpine-mask', reason: 'a test', class: 'sword' }]);
+    expect(stances[0]?.class).toBe('sword');
   });
 });

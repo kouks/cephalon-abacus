@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { comboInputSchema, stanceSchema } from '@abacus/data/schema/stance';
 import type { Stance } from '@abacus/data/schema/stance';
+import { weaponClassSchema } from '@abacus/data/schema/weaponClass';
 
 import { luaModule } from '../lua';
 import { wikiPage } from '../modules';
@@ -10,7 +11,7 @@ import type { Note, Notes } from '../read';
 import { notesFor, tablesIn } from '../read';
 
 import type { MappedStance } from './stance';
-import { stancelessOf } from './stance';
+import { stanceOf } from './stance';
 
 type Fields = Readonly<Record<string, unknown>>;
 
@@ -28,11 +29,18 @@ const stanceOverrideSchema = z.strictObject({
   swings: z.array(z.record(z.string(), z.unknown())).min(1),
 });
 
-export const stanceOverridesFileSchema = z.strictObject({
-  overrides: z.array(stanceOverrideSchema),
+/** A hand correction to the class a stance is for, with the reason it is right. */
+const classOverrideSchema = z.strictObject({
+  stance: z.string().min(1),
+  reason: z.string().min(1),
+  class: weaponClassSchema,
 });
 
-export type StanceOverride = z.infer<typeof stanceOverrideSchema>;
+export const stanceOverridesFileSchema = z.strictObject({
+  overrides: z.array(z.union([stanceOverrideSchema, classOverrideSchema])),
+});
+
+export type StanceOverride = z.infer<typeof stanceOverridesFileSchema>['overrides'][number];
 
 const swungOver = (swings: readonly Fields[], changes: readonly Fields[]) => [
   ...swings.map((swing, index) => merged(swing, changes[index])),
@@ -44,6 +52,7 @@ const patchedOf = (stance: MappedStance, overrides: readonly StanceOverride[], n
   overrides
     .filter((override) => override.stance === stance.id)
     .reduce<MappedStance>((fields, override) => {
+      if ('class' in override) return { ...fields, class: override.class };
       const inputs = fields.combos.map(({ input }) => input);
       const stale = override.combos.filter((input) => !inputs.includes(input));
       if (stale.length > 0) notes.add('override', stale);
@@ -73,34 +82,44 @@ export type StanceImport = {
   readonly gameVersion: string;
 };
 
+/** What notes and the files call a stance: a class's combos without one say so. */
+const nameOf = ([name, entry]: readonly [string, Fields]) =>
+  entry['StancelessStance'] === true ? `${name} (no stance)` : name;
+
 /**
- * Every class's combos without a stance (ABA-332): each `StancelessStance` entry of the wiki's
- * Module:Stances/data mapped, its overrides applied, and checked by the schema. One that fails it
- * is left out, its problems among the notes, which are by the stance's name.
+ * Every stance of the wiki's Module:Stances/data: each class's combos without a stance (ABA-332)
+ * and each named stance (ABA-376), mapped, their overrides applied, and checked by the schema. One
+ * that fails it is left out, its problems among the notes, which are by the stance's name. The
+ * module's `__Legend` isn't a stance.
  */
 export const importStances = ({ source, overrides, gameVersion }: StanceImport) => {
   const notes: Note[] = [];
-  const stances = tablesIn(luaModule(source))
-    .filter(([, entry]) => entry['StancelessStance'] === true)
-    .flatMap(([name, entry]) => {
-      const own = notesFor(`${name} (no stance)`, notes);
-      const mapped = stancelessOf([name, entry], { notes: own, gameVersion });
-      return checked(patchedOf(mapped, overrides, own), own);
-    });
+  const entries = tablesIn(luaModule(source)).filter(([name]) => !name.startsWith('__'));
+  const stances = entries.flatMap((named) => {
+    const own = notesFor(nameOf(named), notes);
+    const mapped = stanceOf(named, { notes: own, gameVersion });
+    return checked(patchedOf(mapped, overrides, own), own);
+  });
   return { stances, notes };
 };
 
-/** `library/stances/stanceless.json`: every stance the import maps with no note, in the wiki's order. */
-export const stancelessFile = (options: StanceImport) => {
+/**
+ * `library/stances/stanceless.json` and `stances.json`: every stance the import maps with no note,
+ * in the wiki's order, the combos without a stance in the first and the named stances in the second.
+ */
+export const stanceFiles = (options: StanceImport) => {
   const { stances, notes } = importStances(options);
   const noted = new Set(notes.map(({ weapon }) => weapon));
+  const fileOf = (items: readonly Stance[]) => ({
+    schemaVersion: 1,
+    gameVersion: options.gameVersion,
+    source: `https://wiki.warframe.com/w/${wikiPage('stances')}`,
+    items,
+  });
+  const written = stances.filter(({ name }) => !noted.has(name));
   return {
-    file: {
-      schemaVersion: 1,
-      gameVersion: options.gameVersion,
-      source: `https://wiki.warframe.com/w/${wikiPage('stances')}`,
-      items: stances.filter(({ name }) => !noted.has(name)),
-    },
+    stanceless: fileOf(written.filter(({ stanceless }) => stanceless === true)),
+    named: fileOf(written.filter(({ stanceless }) => stanceless !== true)),
     notes,
   };
 };

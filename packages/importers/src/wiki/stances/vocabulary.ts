@@ -11,11 +11,12 @@ export const INPUTS: Readonly<Record<string, ComboInput>> = {
 };
 
 /**
- * A class's combos that aren't a stance's: its heavy, slide and slam attacks, which are the
+ * A class's combos that aren't a stance's: its heavy, heavy slam, slide and slam attacks, which are the
  * weapon's own, and its aerial, wall and finisher attacks, which a fight doesn't do.
  */
 export const NOT_COMBOS: readonly string[] = [
   'Heavy',
+  'Heavy Slam',
   'Slide',
   'Slam',
   'Aerial',
@@ -40,9 +41,15 @@ export const PHYSICAL = {
   SlashMultiplier: 'slash',
 } as const;
 
-/** The statuses a hit forces, by the wiki's names for them, as ids in statuses.json. */
+/**
+ * The statuses a hit forces, by the wiki's names for them, as ids in statuses.json: a damage type's
+ * name is its status.
+ */
 export const PROCS: Readonly<Record<string, string>> = {
   ...PROC_STATUSES,
   Bleed: 'bleed',
   Knockback: 'knockback',
+  Weakened: 'weakened',
+  Puncture: 'weakened',
+  Slash: 'bleed',
 };
