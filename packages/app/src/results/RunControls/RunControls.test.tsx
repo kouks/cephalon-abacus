@@ -1,5 +1,5 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import { act, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -60,4 +60,21 @@ it('follows the runs as they come in, from 0 while an older fight’s are all th
     progress.set({ scenario: lancerFight, done: 200 });
   });
   expect(bar()).toBe('0');
+});
+
+it('sets the fight’s length right after the strategy, in expected value and in Monte Carlo', async () => {
+  for (const mode of ['expected', 'montecarlo'] as const) {
+    const { handleChange } = renderControls({ ...lancerFight, mode });
+    const length = screen.getByRole<HTMLInputElement>('textbox', {
+      name: 'Fight length (seconds)',
+    });
+    const strategy = screen.getByRole('radiogroup', { name: 'Strategy' });
+    expect(
+      strategy.compareDocumentPosition(length) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    await userEvent.clear(length);
+    await userEvent.type(length, '60{Enter}');
+    expect(handleChange.mock.lastCall?.[0].duration).toBe(60);
+    cleanup();
+  }
 });

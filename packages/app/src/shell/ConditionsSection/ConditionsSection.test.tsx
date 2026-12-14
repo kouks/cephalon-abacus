@@ -38,8 +38,6 @@ const renderSection = (build: Build = felarx) => {
 
 const last = <T,>(handle: Mock<(value: T) => void>) => must(handle.mock.lastCall, 'A change')[0];
 
-const field = (name: string) => screen.getByRole<HTMLInputElement>('textbox', { name });
-
 /** Opens the dialog by the band's button that starts with the tab's name. */
 const openAt = async (tab: string) => {
   await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${tab}`) }));
@@ -53,7 +51,7 @@ it('sums up each tab in the band', () => {
     'No aura or arcanes',
   );
   expect(within(band).getByRole('button', { name: /^Combat and effort/ }).textContent).toContain(
-    '20 s · Not aiming · Body shots at 10 m',
+    'Not aiming · Body shots at 10 m',
   );
   expect(within(band).getByRole('button', { name: /^Conditionals/ }).textContent).toMatch(
     /\d+ of \d+ on/,
@@ -93,10 +91,10 @@ it('opens the dialog at the tab pressed, and gives focus back on Escape', async 
 
 it('writes a combat setting into the scenario', async () => {
   const { handleScenario } = renderSection();
-  await openAt('Combat and effort');
-  await userEvent.clear(field('Fight length (seconds)'));
-  await userEvent.type(field('Fight length (seconds)'), '60{Enter}');
-  expect(last(handleScenario).duration).toBe(60);
+  const dialog = await openAt('Combat and effort');
+  await userEvent.click(within(dialog).getByRole('switch', { name: 'Aiming' }));
+  expect(last(handleScenario).build.aiming).toBe(true);
+  expect(within(dialog).queryByRole('textbox', { name: /^Fight length/ })).toBeNull();
 });
 
 it("writes the conditionals the build's mods have into the build", async () => {

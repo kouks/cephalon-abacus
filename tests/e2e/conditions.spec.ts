@@ -56,11 +56,7 @@ test('a line of the band lists its tab in full on hover, and a click still opens
     .getByRole('button', { name: /^Combat and effort/ });
   await line.hover();
   const tooltip = page.getByRole('tooltip');
-  await expect(tooltip.getByRole('listitem')).toHaveText([
-    '20 s',
-    'Not aiming',
-    'Body shots at 10 m',
-  ]);
+  await expect(tooltip.getByRole('listitem')).toHaveText(['Not aiming', 'Body shots at 10 m']);
   expect(await violationsOn(page)).toEqual([]);
   await line.click();
   const dialog = page.getByRole('dialog', { name: 'Fight conditions' });

@@ -30,9 +30,10 @@ it('keeps the latest answers, marked out of date while they are to an older scen
   });
 });
 
-it('keeps the run settings the controls wrote, and nothing else of the scenario', () => {
-  const shared = withRun(DEFAULT_BUILDS.shared, { ...newer, mode: 'expected', duration: 99 });
-  expect(shared).toEqual({ ...DEFAULT_BUILDS.shared, mode: 'expected', seed: 2 });
+it('keeps the run settings the controls wrote, the fight’s length too, and nothing else', () => {
+  const written = { ...newer, mode: 'expected', duration: 99, distance: 50 } as const;
+  const shared = withRun(DEFAULT_BUILDS.shared, written);
+  expect(shared).toEqual({ ...DEFAULT_BUILDS.shared, mode: 'expected', duration: 99, seed: 2 });
 });
 
 it('says what each module adds to burst DPS, from the gains answer alone', () => {

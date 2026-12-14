@@ -27,23 +27,23 @@ describe('combatSummaryOf', () => {
 
   it('names every setting, at its default too, but the strength, which the Warframe tab has', () => {
     expect(combatSummaryOf(scenarioOf({ abilityStrength: 2.45 }), felarxWeapon)).toBe(
-      '20 s · Not aiming · Body shots at 10 m',
+      'Not aiming · Body shots at 10 m',
     );
   });
 
-  it('names the length, aim, form and miss as set', () => {
+  it('names the aim, form and miss as set, and not the length, which is the run’s', () => {
     const scenario = scenarioOf(
       { aiming: true, incarnonForm: true },
       { duration: 60, distance: 20, aim: { head: 0.25, body: 0.75, missBy: 2 } },
     );
     expect(combatSummaryOf(scenario, felarxWeapon)).toBe(
-      '60 s · Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
+      'Aiming · Incarnon form · Head 25% at 20 m · Misses by 2 m',
     );
   });
 
   it('names the part the head’s share hits, and no aiming for a melee weapon', () => {
     const scenario = scenarioOf({}, { aim: { head: 0.5, body: 0.5, weakPoint: 'back' } });
-    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('20 s · Back 50% at 10 m');
+    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('Back 50% at 10 m');
   });
 });
 
