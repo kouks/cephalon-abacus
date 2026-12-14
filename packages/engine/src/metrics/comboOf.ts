@@ -1,9 +1,15 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Stance } from '@abacus/data/schema/stance';
+import type { ComboInput, Stance } from '@abacus/data/schema/stance';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Loadout } from '@/build/loadout';
+import type { Warning } from '@/build/types';
 
-type Asked = NonNullable<Scenario['build']['stance']>;
+import { firingModes } from './firingModes';
+
+/** A stance's combo that a build swings: the stance in its slot and the combo of it it swings. */
+export type Swung = { readonly id: string; readonly combo: ComboInput };
+type Asked = Swung;
 type Combo = Stance['combos'][number];
 
 /** A timed combo: each swing's seconds at attack speed 1 (BIBLE §12). */
@@ -80,4 +86,22 @@ export const timedCombo = (asked: Asked | undefined, loadout: Loadout): TimedCom
   const combo = asked === undefined ? undefined : comboOf(asked, loadout).combo;
   const times = combo === undefined ? undefined : swingTimes(combo, loadout);
   return combo === undefined || times === undefined ? undefined : { ...combo, times };
+};
+
+type Swinging = { readonly weapon: Weapon; readonly attackId: string };
+
+/**
+ * The stance's combo the build swings (BIBLE §12): one it names, with the normal attack, a melee
+ * weapon's first firing mode. A stance with no combo is in its slot alone, and the firing mode swings
+ * as with none; a combo with another attack swings that attack alone, and says so, as no attack of
+ * the game swings a combo at another's damage (ABA-374).
+ */
+export const swungOf = (
+  stance: Scenario['build']['stance'],
+  { weapon, attackId }: Swinging,
+): { readonly swung?: Swung; readonly warnings: readonly Warning[] } => {
+  if (stance?.combo === undefined) return { warnings: [] };
+  const swung = { id: stance.id, combo: stance.combo };
+  if (attackId === firingModes(weapon)[0]?.id) return { swung, warnings: [] };
+  return { warnings: [{ code: 'comboNeedsNormalAttack', stanceId: stance.id, attackId }] };
 };

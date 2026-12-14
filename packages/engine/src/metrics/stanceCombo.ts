@@ -1,6 +1,6 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Stance, StanceHit } from '@abacus/data/schema/stance';
+import type { ComboInput, Stance, StanceHit } from '@abacus/data/schema/stance';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Loadout } from '@/build/loadout';
@@ -9,10 +9,10 @@ import type { Warning } from '@/build/types';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { AttackMetrics, Fight } from './attackMetrics';
-import { comboOf, isApproximate, swingTimes } from './comboOf';
+import { comboOf, isApproximate, type Swung, swingTimes, swungOf } from './comboOf';
 import { attackMetrics, tracesOf } from './attackMetrics';
 
-type Asked = NonNullable<Scenario['build']['stance']>;
+type Asked = Swung;
 type Combo = Stance['combos'][number];
 
 /** One hit of a swing, every time it lands, in closed form. */
@@ -39,7 +39,7 @@ export type StanceSwing = {
 /** A stance's combo once round (BIBLE §12), DoT apart. Its time and DPS need it timed. */
 export type StanceCombo = {
   readonly stanceId: string;
-  readonly combo: Asked['combo'];
+  readonly combo: ComboInput;
   readonly swings: readonly StanceSwing[];
   readonly perCombo: number;
   /** Seconds, at the weapon's attack speed: its swings' times at attack speed 1 ÷ attack speed. */
@@ -128,16 +128,18 @@ const warningsOf = (
 ];
 
 /**
- * A stance's combo in closed form, if the scenario asks for one (BIBLE §12): each hit is the firing
- * mode's attack at the hit's multipliers. None, and a warning, if the library has no such stance,
- * it is of another class, or it has no such combo.
+ * A stance's combo in closed form, if the build swings one (BIBLE §12, `swungOf`): each hit is the
+ * firing mode's attack at the hit's multipliers. None, and a warning, if the library has no such
+ * stance, it is of another class, it has no such combo, or the firing mode isn't the normal attack.
  */
 export const stanceOf = (
-  asked: Asked | undefined,
+  stance: Scenario['build']['stance'],
   setting: Setting,
 ): { readonly stance?: StanceCombo; readonly warnings: readonly Warning[] } => {
-  if (asked === undefined) return { warnings: [] };
-  const { combo, warnings } = comboOf(asked, setting.loadout);
+  const { loadout, attack } = setting;
+  const { swung: asked, warnings: swinging } = swungOf(stance, { ...loadout, attackId: attack.id });
+  if (asked === undefined) return { warnings: swinging };
+  const { combo, warnings } = comboOf(asked, loadout);
   if (combo === undefined) return { warnings };
   return {
     stance: comboMetrics(setting, asked, combo),
