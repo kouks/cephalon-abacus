@@ -2,3 +2,5 @@ pnpm-lock.yaml
 dist/
 coverage/
 storybook-static/
+# Written by `pnpm showcase:write`, and compared as written (ABA-398).
+packages/app/src/landing/showcaseRun.json

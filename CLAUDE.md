@@ -62,6 +62,7 @@ pnpm data:stances --game-version <v>   # write library/stances/stanceless.json t
 pnpm data:rivens --game-version <v>    # write library/rivens.json, the riven stats' name parts and roll coefficients
 pnpm data:update --game-version <v>   # the five writers above, then data:validate, then CHANGELOG/<v>.md (docs/data-updates.md)
 pnpm bench                # how long phase A takes for a full build (the limit is 1 ms)
+pnpm showcase:write       # the landing page's showcase fight again, once the engine fights it otherwise
 pnpm deps:audit           # known vulnerabilities in the dependencies (fails on high or critical)
 pnpm commit:check <file>  # Conventional Commits and Linear ID check (`--text "…"` for a string)
 pnpm branch:check         # the current branch name against the Linear pattern

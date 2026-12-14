@@ -1,12 +1,12 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { SimulationResult } from '@abacus/engine';
 
 import { namesIn } from '@/format/names';
 import { formatDamage } from '@/format/numbers';
-import { whereOf } from '@/sample/shot';
-import { shotsOf } from '@/sample/shots';
 import { shotSummaryOf } from '@/sample/shotSummary';
+
+import type { ShowcaseRun } from './showcaseRun';
+import showcaseRun from './showcaseRun.json';
 
 /** The mods of the build the landing page shows, in their slots' order. */
 export const SHOWCASE_MODS = [
@@ -18,8 +18,8 @@ export const SHOWCASE_MODS = [
 ] as const;
 
 /**
- * The runs the landing page fights: the fewest that tell the same best tenth, median and worst tenth
- * as 200, on the one Worker, as a visit shouldn't spin up the fans (ABA-337).
+ * The runs the landing page shows: the fewest that tell the same best tenth, median and worst tenth
+ * as 200 (ABA-337), so `showcaseRun.test.ts` fights them quickly.
  */
 export const SHOWCASE_RUNS = 50;
 
@@ -47,18 +47,26 @@ export const SHOWCASE: Scenario = {
 const fightWords = ({ build, enemy }: Scenario, library: Library) =>
   `${library.weapons.get(build.weaponId)?.name ?? build.weaponId} on a level ${String(enemy.level)} ${library.enemies.get(enemy.id)?.name ?? enemy.id}`;
 
-/** The first shot of a run with a crit on the head, else its first: its title, where, and pellets. */
-export const showcaseShotOf = (fight: SimulationResult, library: Library) => {
-  const shots = shotsOf(fight.trace);
-  const shot =
-    shots.find(({ hits }) =>
-      hits.some(({ critTier = 0, part }) => critTier > 0 && part?.id === 'head'),
-    ) ?? shots[0];
-  if (shot === undefined) return undefined;
+/**
+ * The showcase's fight, as `showcaseRun.test.ts` checks the engine fights it (ABA-398). JSON's types
+ * are wider than the engine's, so it goes through `unknown`: the test holds it to the engine's own.
+ * Each hit's damage by type is kept as its entries, and becomes a Map again here.
+ */
+const kept = showcaseRun as unknown as ShowcaseRun;
+export const SHOWCASE_RUN: ShowcaseRun = {
+  ...kept,
+  shot: {
+    ...kept.shot,
+    hits: kept.shot.hits.map((hit) => ({ ...hit, perType: new Map(hit.perType) })),
+  },
+};
+
+/** The shot the page opens: its title, where, its damage and its pellets, named from the library. */
+export const showcaseShotOf = ({ shot, where }: ShowcaseRun, library: Library) => {
   const summary = shotSummaryOf(shot, library);
   return {
     title: `Shot ${String(shot.number)}`,
-    where: `${whereOf(fight, shot)} · ${fightWords(SHOWCASE, library)}`,
+    where: `${where} · ${fightWords(SHOWCASE, library)}`,
     damage: formatDamage(summary.total),
     breakdown: { pellets: shot.hits, nameOf: namesIn(library), summary },
   };

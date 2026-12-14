@@ -120,7 +120,7 @@ export const LandingPage = (props: LandingPageProps) => {
             <h2 id="does" className={styles.doesHeading}>
               What it does
             </h2>
-            <Features library={page.library} runs={page.runs} />
+            <Features library={page.library} spread={page.spread} />
           </section>
           <Checked page={page} />
           <Start page={page} />

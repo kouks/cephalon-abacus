@@ -4,26 +4,39 @@ import { expect, it, vi } from 'vitest';
 
 import { browserStorage } from '@/sample/stored';
 import { addBuild, DEFAULT_BUILDS } from '@/shell/builds';
+import { HISTOGRAM_LABELS, runValuesOf } from '@/shell/runsSummary';
 import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
 import { engineNow } from '@/testing/engine';
 import { library, weaponOf } from '@/testing/library';
 
 import inGameTests from '../inGameTests.json';
+import { SHOWCASE_RUN } from '../showcase';
 import { LandingPage } from './LandingPage';
 
-/** The page with a fight that never ends: the tests here are of its words and its call. */
+/** The page, its engine's fights watched: it should ask for none. */
 const renderPage = () => {
   const onStart = vi.fn();
   const onOpen = vi.fn();
+  const simulate = vi.fn(engineNow.simulate);
+  const sampleRun = vi.fn(engineNow.sampleRun);
   render(
     <LandingPage
-      engine={{ ...engineNow, simulate: () => new Promise(() => undefined) }}
+      engine={{ ...engineNow, simulate, sampleRun }}
       onStart={onStart}
       onOpen={onOpen}
     />,
   );
-  return { onStart, onOpen };
+  return { onStart, onOpen, simulate, sampleRun };
 };
+
+it('shows the showcase’s runs and shot kept ahead of time, and fights nothing (ABA-398)', async () => {
+  const { simulate, sampleRun } = renderPage();
+  expect(await screen.findByText(`Shot ${String(SHOWCASE_RUN.shot.number)}`)).toBeTruthy();
+  expect(screen.getByText(SHOWCASE_RUN.where, { exact: false })).toBeTruthy();
+  expect(screen.getByText(HISTOGRAM_LABELS[runValuesOf(SHOWCASE_RUN.spread).unit])).toBeTruthy();
+  expect(simulate).not.toHaveBeenCalled();
+  expect(sampleRun).not.toHaveBeenCalled();
+});
 
 it('counts the library and the in-game tests in its words', async () => {
   renderPage();
