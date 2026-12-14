@@ -1,0 +1,183 @@
+{
+  "id": "T-120",
+  "question": "Do Reinforced Bond's and Ballistarii Might's fire rate add to the fire rate mods?",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "used pandero prime again. Recording at 60 fps.\n\nPhase | First and last shot frames | Arsenal\n-- | -- | --\n1, no mods | 34, 173 | 3\n2, Gunslinger | 443, 525 | 5.16\n3, + Reinforced Bond | 433, 493 | ?\n4, + Ballistarii Might | 28, 101 | ?"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/399, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, AI paused, a rank 30 Pandero Prime (8 rounds, 3 shots a second, semi-automatic) in place of the issue's Afuris, its trigger held through a full magazine, from a video at 60 frames a second: the frames of the first and last shot, so 7 gaps. Gunslinger at rank 5 (+72%) in phases 2 to 4, Reinforced Bond's +60% in phase 3 and Ballistarii Might's +20% in phase 4. Each case's seconds are its frames over 60, and their tolerance two frames, one at each end. Both bonuses add to Gunslinger, as Demonium's does: 7 / (3 x 2.32) = 1.006 s for 60 frames, and 7 / (3 x 1.92) = 1.215 s for 73, where multiplying would give 0.848 s and 1.130 s. The arsenal showed 3 and 5.16 (3 x 1.72); it doesn't show either buff.",
+  "tolerance": {
+    "seconds": 0.034,
+    "arsenal": 0.005
+  },
+  "cases": [
+    {
+      "name": "Phase 1, no mods",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 3
+        },
+        "firing": [
+          {
+            "shots": 7,
+            "seconds": 2.3167
+          }
+        ]
+      }
+    },
+    {
+      "name": "Phase 2, Gunslinger",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "arsenal": {
+          "fireRate": 5.16
+        },
+        "firing": [
+          {
+            "shots": 7,
+            "seconds": 1.3667
+          }
+        ]
+      }
+    },
+    {
+      "name": "Phase 3, Gunslinger and Reinforced Bond",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            },
+            {
+              "moduleId": "reinforced-bond"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 7,
+            "seconds": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Phase 4, Gunslinger and Ballistarii Might",
+      "scenario": {
+        "build": {
+          "weaponId": "pandero-prime",
+          "modules": [
+            {
+              "moduleId": "gunslinger"
+            },
+            {
+              "moduleId": "ballistarii-might"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "heavy-gunner",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "firing": [
+          {
+            "shots": 7,
+            "seconds": 1.2167
+          }
+        ]
+      }
+    }
+  ]
+}
