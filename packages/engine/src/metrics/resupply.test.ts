@@ -76,3 +76,58 @@ describe('Resupply’s extra hits (the wiki’s Resupply page, BIBLE §13)', () 
     expect(extrasOf(after)).toEqual([]);
   });
 });
+
+describe('reloading by casting Resupply (ABA-388)', () => {
+  const reloadAt = 45 / 8;
+  const fightOf = (mode: 'expected' | 'montecarlo', build: object, modules = [RESUPPLY]) => ({
+    ...picking('toxin'),
+    modules,
+    build: { ...picking('toxin').build, ...build },
+    scenario: { duration: 9, mode, runs: 1 },
+  });
+  const shotsOf = (trace: readonly (HitTrace & { readonly t: number })[]) =>
+    trace.filter(({ extraOf }) => extraOf === undefined);
+
+  it('takes no reload time, so sustained DPS is burst DPS, and the card reads 2 s → 0', () => {
+    const cast = measureBuild(fightOf('expected', { reloadByCast: true }));
+    expect(cast.sustainedDps).toBeCloseTo(cast.burstDps, 9);
+    expect(cast.byAttack[0]?.stats.reloadTime).toEqual({ base: 2, value: 0, totals: [] });
+    const reloads = measureBuild(fightOf('expected', {}));
+    expect(reloads.sustainedDps).toBeLessThan(reloads.burstDps);
+  });
+
+  it.each(['expected', 'montecarlo'] as const)(
+    'keeps the extra hit on every shot, and casts in place of each reload (%s)',
+    (mode) => {
+      const { trace, timeline } = simulateBuild(fightOf(mode, { reloadByCast: true }));
+      expect(shotsOf(trace)).toHaveLength(72);
+      expect(extrasOf(trace)).toHaveLength(72);
+      const kinds = timeline.events.map(({ kind }) => kind);
+      expect(kinds).not.toContain('reload');
+      expect(timeline.events.filter(({ kind }) => kind === 'cast')).toEqual([
+        { kind: 'cast', t: reloadAt, source: { id: 'resupply', name: 'resupply' } },
+      ]);
+    },
+  );
+
+  it.each(['expected', 'montecarlo'] as const)(
+    'reloads as before without the flag (%s)',
+    (mode) => {
+      const { trace, timeline } = simulateBuild(fightOf(mode, { reloadByCast: false }));
+      expect(shotsOf(trace)).toHaveLength(56);
+      expect(extrasOf(trace)).toHaveLength(45);
+      expect(timeline.events).toContainEqual({ kind: 'reload', t: reloadAt, until: reloadAt + 2 });
+      expect(timeline.events.map(({ kind }) => kind)).not.toContain('cast');
+    },
+  );
+
+  it('changes nothing without a module a reload clears', () => {
+    const plain = (build: object) => simulateBuild(fightOf('expected', build, [])).timeline.events;
+    expect(plain({ reloadByCast: true })).toEqual(plain({}));
+    expect(plain({ reloadByCast: true })).toContainEqual({
+      kind: 'reload',
+      t: reloadAt,
+      until: reloadAt + 2,
+    });
+  });
+});

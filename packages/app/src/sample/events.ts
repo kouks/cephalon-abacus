@@ -21,7 +21,10 @@ export const eventsOf = (fight: SimulationResult): readonly FightEvent[] =>
     ...(fight.timeToKill === undefined ? [{ kind: 'end' as const, t: fight.lasted }] : []),
     ...fight.timeline.events.flatMap((event): readonly FightEvent[] => {
       if (event.kind === 'reload') return [{ kind: 'reload', t: event.t, until: event.until }];
-      return event.kind === 'swap' ? [] : [{ kind: event.kind, t: event.t }];
+      // shortcut: casts have no marker yet; ABA-390 gives them one.
+      return event.kind === 'swap' || event.kind === 'cast'
+        ? []
+        : [{ kind: event.kind, t: event.t }];
     }),
     ...formsOf(fight),
   ].toSorted((one, other) => one.t - other.t);

@@ -17,7 +17,10 @@ export type Kept = {
 export type LeftAt = { readonly at: number; readonly left: LayersLeft };
 
 /** The events a timeline marks that the fight's state doesn't keep. */
-export type Happened = Extract<TimelineEvent, { kind: 'reloadStart' | 'reloadEnd' | 'kill' }>;
+export type Happened = Extract<
+  TimelineEvent,
+  { kind: 'reloadStart' | 'reloadEnd' | 'kill' | 'cast' }
+>;
 
 /** What changed over a fight, each time it did (BIBLE §9). */
 export type Recorded = {
@@ -32,8 +35,14 @@ const keptOf = ({ enemy, switches = NO_STATUSES }: Fighting, at: number): Kept =
   switches,
 });
 
-const isHappened = (event: TimelineEvent): event is Happened =>
-  event.kind === 'reloadStart' || event.kind === 'reloadEnd' || event.kind === 'kill';
+const HAPPENED: ReadonlySet<TimelineEvent['kind']> = new Set([
+  'reloadStart',
+  'reloadEnd',
+  'kill',
+  'cast',
+]);
+
+const isHappened = (event: TimelineEvent): event is Happened => HAPPENED.has(event.kind);
 
 const sameLeft = (one: LayersLeft, other: LayersLeft) =>
   one.health === other.health && one.shield === other.shield && one.overguard === other.overguard;

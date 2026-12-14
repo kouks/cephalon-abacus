@@ -7,18 +7,11 @@ import type { Kept, LeftAt } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
 import { type DamageSteps, dealtOf } from './dealt';
+import { eventsOf, type FightEvent } from './fightEvents';
 import { type Earned, earnedOf, type StackLife, stackLivesOf } from './stackLives';
 
 /** A value from a time on, until the next step: in expected value, an expected one. */
 export type Step = { readonly t: number; readonly value: number };
-
-/** What happened in a fight, and when (BIBLE §9). A reload lasts until it ends, or the fight does. */
-export type FightEvent =
-  | { readonly kind: 'reload'; readonly t: number; readonly until: number }
-  | { readonly kind: 'kill'; readonly t: number }
-  | { readonly kind: 'swap'; readonly t: number; readonly toForm: boolean }
-  | { readonly kind: 'break'; readonly t: number; readonly layer: Layer }
-  | { readonly kind: 'death'; readonly t: number };
 
 /** What changed over one fight, each from the time it did (BIBLE §9, ABA-184). */
 export type Timeline = {
@@ -92,32 +85,6 @@ const layersOf = (layers: readonly LeftAt[]) => ({
   shield: layerSteps(layers, 'shield'),
   health: layerSteps(layers, 'health'),
 });
-
-/** A layer breaks when what it had left goes to none; health's is the death. */
-const breaksOf = (layers: readonly LeftAt[]): readonly FightEvent[] =>
-  layers
-    .slice(1)
-    .flatMap(({ at, left }, index) =>
-      (['overguard', 'shield'] as const)
-        .filter((layer) => left[layer] <= 0 && (layers[index]?.left[layer] ?? 0) > 0)
-        .map((layer) => ({ kind: 'break' as const, t: at, layer })),
-    );
-
-const reloadsOf = ({ happened }: Fought, lasted: number): readonly FightEvent[] =>
-  happened.flatMap((event, index) => {
-    if (event.kind !== 'reloadStart') return [];
-    const end = happened.slice(index + 1).find(({ kind }) => kind === 'reloadEnd');
-    return [{ kind: 'reload' as const, t: event.at, until: end?.at ?? lasted }];
-  });
-
-const eventsOf = (fought: Fought, lasted: number): readonly FightEvent[] =>
-  [
-    ...reloadsOf(fought, lasted),
-    ...fought.happened.flatMap(({ kind, at }) => (kind === 'kill' ? [{ kind, t: at }] : [])),
-    ...fought.swaps.map(({ at, toForm }) => ({ kind: 'swap' as const, t: at, toForm })),
-    ...breaksOf(fought.layers),
-    ...(fought.diedAt === undefined ? [] : [{ kind: 'death' as const, t: fought.diedAt }]),
-  ].sort((one, other) => one.t - other.t);
 
 type Of = { readonly lasted: number; readonly conditionals: readonly Conditional[] };
 

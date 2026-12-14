@@ -2,6 +2,7 @@ import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Loadout } from '@/build/loadout';
+import { reloadCaster } from '@/build/reloadByCast';
 import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
@@ -85,8 +86,10 @@ export const setupOf = (
   const armed = armedOf(loadout, arming);
   const switching = switchingOf(scenario, { loadout, arming, armed });
   const incarnon = incarnonSetupOf(scenario.build, { loadout, arming });
+  const castReload = reloadCaster(given);
   return {
     ...armed,
+    ...(castReload === undefined ? {} : { castReload }),
     ...(switching === undefined ? {} : { switching }),
     ...(incarnon === undefined ? {} : { incarnon }),
     fight,

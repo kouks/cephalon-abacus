@@ -80,6 +80,8 @@ const buildSchema = object({
    * is holstered until its magazine is full, in place of the reload. Absent or `false`: it reloads.
    */
   holsterReload: z.boolean().exactOptional(),
+  /** In place of reloading, cast a module whose extra hits a reload clears: Resupply (BIBLE §13). */
+  reloadByCast: z.boolean().exactOptional(),
 });
 
 /** DoT stacks the build's hits left on the enemy: of one status, by the crit tier of the hit (0 is white). */

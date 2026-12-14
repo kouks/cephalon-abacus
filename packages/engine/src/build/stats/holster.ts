@@ -37,3 +37,13 @@ export const holsterAmmo = (
     reloadTime: { base: reload.value, value: 1 / holster.value, totals: holster.totals },
   };
 };
+
+/**
+ * Reloading by casting, where the build says so (ABA-388): the magazine is full at once. Its base is
+ * the reload it replaces, so a card reads reload → 0. An Incarnon form's reload stays the gun's.
+ */
+export const castAmmo = (attack: Attack, ammo: Ammo): Ammo => {
+  const reload = ammo.reloadTime;
+  if (reload === undefined || isForm(attack)) return ammo;
+  return { ...ammo, reloadTime: { base: reload.value, value: 0, totals: [] } };
+};

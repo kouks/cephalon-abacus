@@ -2,7 +2,7 @@ import { assertNever } from '@abacus/data/assert';
 
 import type { TickTrace } from '@/trace/hitTrace';
 
-import type { TimelineEvent } from './events';
+import { isMark, type TimelineEvent } from './events';
 import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
 import { deathOf } from './fighting';
 import { selfDestructOf } from './parts';
@@ -14,14 +14,13 @@ import { armedNow, switched, switchingStart } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
 import { pulsesStarted } from './pulse';
 import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
-import type { Handler } from './run';
-import { runUntil } from './run';
+import { type Handler, runUntil } from './run';
 import { afterReload } from './strikes';
+import { reloading } from './reloading';
 import { firstTicks } from './ticking';
 import { firstTurn, meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
-import type { Recorded } from './record';
-import { recorderOf } from './record';
+import { type Recorded, recorderOf } from './record';
 import type { CycleEvent } from './weaponCycle';
 import { advance, loaded } from './weaponCycle';
 
@@ -78,14 +77,15 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
   const { cycle } = armedNow(context, state, event.at);
   const cycled = advance(cycle, { state: state.cycle, event }, context.fight.roller);
-  const reloaded = event.kind === 'reloadStart' ? { reloaded: true as const } : {};
-  return { state: { ...state, cycle: cycled.state, ...reloaded }, next: cycled.next };
+  const handled = { state: { ...state, cycle: cycled.state }, next: cycled.next };
+  return event.kind === 'reloadStart' ? reloading(context.castReload, handled, event.at) : handled;
 };
 
 const handlerOf =
   (context: Context): Handler<Fighting> =>
   (state, event) => {
     if (isTicking(event)) return onTicking(context, state, event);
+    if (isMark(event)) return { state, next: [] };
     switch (event.kind) {
       case 'fire': {
         const from = context.hits.length;
@@ -97,8 +97,6 @@ const handlerOf =
       case 'reloadStart':
       case 'reloadEnd':
         return onCycle(context, state, event);
-      case 'kill':
-        return { state, next: [] };
       case 'enemyDeath':
         return { state: { ...state, diedAt: event.at }, next: [], isOver: true };
       default:
