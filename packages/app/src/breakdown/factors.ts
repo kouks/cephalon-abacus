@@ -49,6 +49,8 @@ const FACTOR_WORDS: Readonly<Record<Exclude<Factor['name'], Final>, string>> = {
   element: 'Element',
   headshot: 'Headshot',
   statusDamage: 'Status damage',
+  extraHits: 'Extra hits',
+  fireRate: 'Fire rate',
 };
 
 const isFinal = (name: Factor['name']): name is Final => name.startsWith('final.');

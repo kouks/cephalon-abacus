@@ -5,7 +5,10 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Contribution, Inflicted, Source, Switched } from '@/build/types';
 import type { Patched } from '@/hooks/patchAttack';
 
-/** The links of the direct-damage chain (BIBLE §3), and of a DoT tick's (§8). A final multiplier has one of its own. */
+/**
+ * The links of the direct-damage chain (BIBLE §3), of a DoT tick's (§8), and of burst DPS's (§15:
+ * its extra hits and fire rate). A final multiplier has one of its own.
+ */
 export type FactorName =
   | 'base'
   | 'share'
@@ -39,9 +42,11 @@ export type FactorName =
   | 'coefficient'
   | 'element'
   | 'headshot'
-  | 'statusDamage';
+  | 'statusDamage'
+  | 'extraHits'
+  | 'fireRate';
 
-/** One multiplier of a hit. */
+/** One multiplier of a hit, or of burst DPS. */
 export type Factor = {
   readonly name: FactorName;
   /** The damage type it is for. Absent: all of them. */
@@ -91,11 +96,7 @@ export type HitTrace = {
   /** The part it landed on, and what it had left before it where it has health of its own (BIBLE §11). */
   readonly part?: { readonly id: string; readonly health?: number };
   /** An Incarnon weapon's gauge, as the shot fired, whether in its form, and until when (BIBLE §14). */
-  readonly incarnon?: {
-    readonly charge: number;
-    readonly isForm: boolean;
-    readonly until?: number;
-  };
+  readonly incarnon?: Readonly<{ charge: number; isForm: boolean; until?: number }>;
 };
 
 /** One crit tier of a DoT proc a hit inflicts: its seed, its tick, and when it ticks (BIBLE §8). */
