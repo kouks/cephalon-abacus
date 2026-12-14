@@ -33,6 +33,8 @@ export type RunSectionProps = {
   readonly onTargetChange: (scenario: Scenario) => void;
   readonly onShowWarnings: () => void;
   readonly onShowLeftOut: () => void;
+  /** Whether it shows the build's results under the run: not on the Compare tab (ABA-408). */
+  readonly hasResults?: boolean;
 };
 
 /** Why there are no results: what the Worker refused, or what the engine threw. */
@@ -73,6 +75,34 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
   </div>
 );
 
+/** The build's results across, what stands in for them while the engine works, or its problem. */
+const Results = ({ reply, ...props }: RunSectionProps) => (
+  <div
+    className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
+    aria-busy={props.isStale}
+  >
+    {reply === undefined && (
+      <div className={styles.pad}>
+        <Loading label="Working out the damage" lines={2} />
+      </div>
+    )}
+    {reply?.status === 'evaluated' && (
+      <ResultsBar
+        result={reply.result}
+        words={attackWordsOf(props.library.weapons.get(props.scenario.build.weaponId))}
+        onShowWarnings={props.onShowWarnings}
+        onShowLeftOut={props.onShowLeftOut}
+        {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
+      />
+    )}
+    {reply !== undefined && reply.status !== 'evaluated' && (
+      <div className={styles.pad}>
+        <Problem problem={reply} />
+      </div>
+    )}
+  </div>
+);
+
 /** The target and how the fight runs side by side, and the build's results across under them. */
 export const RunSection = ({ reply, ...props }: RunSectionProps) => {
   const run = useRunSection(reply);
@@ -87,30 +117,7 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
           {...defined({ progress: props.progress, isOutOfDate: props.isFightOutOfDate })}
         />
       </div>
-      <div
-        className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
-        aria-busy={props.isStale}
-      >
-        {reply === undefined && (
-          <div className={styles.pad}>
-            <Loading label="Working out the damage" lines={2} />
-          </div>
-        )}
-        {reply?.status === 'evaluated' && (
-          <ResultsBar
-            result={reply.result}
-            words={attackWordsOf(props.library.weapons.get(props.scenario.build.weaponId))}
-            onShowWarnings={props.onShowWarnings}
-            onShowLeftOut={props.onShowLeftOut}
-            {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
-          />
-        )}
-        {reply !== undefined && reply.status !== 'evaluated' && (
-          <div className={styles.pad}>
-            <Problem problem={reply} />
-          </div>
-        )}
-      </div>
+      {props.hasResults !== false && <Results {...props} {...defined({ reply })} />}
     </section>
   );
 };

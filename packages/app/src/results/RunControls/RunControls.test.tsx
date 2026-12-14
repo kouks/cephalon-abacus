@@ -78,3 +78,16 @@ it('sets the fight’s length right after the strategy, in expected value and in
     cleanup();
   }
 });
+
+it('counts the runs of every build compared, where the progress says how many', () => {
+  const scenario = { ...lancerFight, mode: 'montecarlo', runs: 200 } as const;
+  const { progress } = renderControls(scenario);
+  act(() => {
+    progress.set({ scenario, done: 250, of: 600 });
+  });
+  const bar = screen.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual([
+    '250',
+    '600',
+  ]);
+});

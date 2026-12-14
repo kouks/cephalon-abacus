@@ -1,0 +1,73 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+
+import type { Engine } from '@/engine/connectEngine';
+import type { FightReply } from '@/engine/protocol';
+import type { Builds } from '@/shell/builds';
+import { comparedState, SIX_PICKS } from '@/testing/comparison';
+import { engineNow } from '@/testing/engine';
+import { felarx } from '@/testing/fight';
+import { library } from '@/testing/library';
+
+import { ComparePage } from './ComparePage';
+
+// The engine runs on the main thread here, for every build compared.
+vi.setConfig({ testTimeout: 20_000 });
+
+const three = comparedState(SIX_PICKS.slice(0, 3), 'expected');
+
+const renderPage = (engine: Engine, state: Builds = three) => {
+  const onChange = vi.fn<(next: Builds) => void>();
+  render(
+    <ComparePage
+      engine={engine}
+      library={library}
+      state={state}
+      onChange={onChange}
+      fightWait={0}
+    />,
+  );
+  return { onChange };
+};
+
+describe('ComparePage', () => {
+  it('works out and fights every build compared, and titles the page', async () => {
+    renderPage(engineNow);
+    expect(document.title).toBe('Compare – Cephalon Abacus');
+    screen.getByRole('button', { name: 'Open C · Felarx · Coat' });
+    const health = await screen.findByRole('img', {
+      name: /^The enemy’s health over each build’s fight: A /,
+    });
+    expect(health.getAttribute('aria-label')).toMatch(
+      /, B (kills at|leaves it) .*, C kills at [\d.]+ s\.$/,
+    );
+    screen.getByRole('img', { name: /^Time to kill\. A: .* C: [\d.]+ s\.$/ });
+    const burst = within(screen.getByRole('row', { name: /^Burst DPS/ })).getAllByRole('cell');
+    expect(burst.map(({ textContent }) => /^[\d,]+/.test(textContent))).toEqual([true, true, true]);
+  });
+
+  it('changes the baseline and opens a build, nothing else', async () => {
+    const { onChange } = renderPage(engineNow);
+    await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
+    expect(onChange.mock.lastCall?.[0].compared?.baseline).toBe('2');
+    await userEvent.click(screen.getByRole('button', { name: 'Open C · Felarx · Coat' }));
+    expect(onChange.mock.lastCall?.[0].selected).toBe('3');
+  });
+
+  it('fights every build again on Run again, counting the runs of all of them', async () => {
+    const fought: FightReply = { status: 'simulated', result: felarx.fight };
+    const simulate = vi.fn<Engine['simulate']>((_scenario, onProgress) => {
+      onProgress?.(20, 20);
+      return Promise.resolve(fought);
+    });
+    const engine = { ...engineNow, simulate, sampleRun: () => Promise.resolve(fought) };
+    renderPage(engine, comparedState(SIX_PICKS.slice(0, 3), 'montecarlo'));
+    await waitFor(() => expect(simulate).toHaveBeenCalledTimes(3));
+    const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
+    await waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('60'));
+    expect(progress.getAttribute('aria-valuemax')).toBe('60');
+    await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
+    await waitFor(() => expect(simulate).toHaveBeenCalledTimes(6));
+  });
+});

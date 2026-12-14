@@ -1,7 +1,7 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-/** How many runs of a scenario's fight are done. */
-type Done = { readonly scenario: Scenario; readonly done: number };
+/** How many runs of a scenario's fight are done, and of how many, where not its own (ABA-408). */
+type Done = { readonly scenario: Scenario; readonly done: number; readonly of?: number };
 
 /**
  * The current fight's runs done, kept outside React's state: what reads it renders again as runs

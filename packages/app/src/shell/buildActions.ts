@@ -1,7 +1,10 @@
 import type { Library } from '@abacus/data/load/library';
 
+import { withPlayerDefaults } from '@/conditions/playerDefaults';
+
 import {
   addBuild,
+  type Build,
   type Builds,
   copyBuild,
   labelBuild,
@@ -12,6 +15,8 @@ import {
 } from './builds';
 import { tabLabel } from './buildTabs';
 import { comparedOf } from './compared';
+import { sharedWritesOf } from './sharedWrites';
+import { shareBuilds } from './sharing';
 
 /** What the tab of the build on screen says: "A · Felarx". */
 export const shownName = (state: Builds) => {
@@ -51,4 +56,17 @@ export const tabsOf = (
   onRemove: (id: string) => {
     setState(removeBuild(state, id));
   },
+});
+
+/** What the screen changes: what the builds share, the build shown, and Share. */
+export const screenActionsOf = (
+  state: Builds,
+  setState: (next: Builds) => void,
+  library: Library | undefined,
+) => ({
+  ...sharedWritesOf(state, setState, library?.weapons.get(shownBuild(state).build.weaponId)),
+  handleBuild: (next: Build) => {
+    setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
+  },
+  handleShare: () => void shareBuilds(state),
 });
