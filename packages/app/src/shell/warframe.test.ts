@@ -37,6 +37,7 @@ it('lists auras for the aura, and Warframe arcanes for the arcanes, not the othe
     'pistol-amp',
     'ready-steel',
     'rifle-amp',
+    'shield-disruption',
     'shotgun-amp',
     'steel-charge',
     'worthy-comradery',

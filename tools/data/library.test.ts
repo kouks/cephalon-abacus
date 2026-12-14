@@ -171,7 +171,7 @@ describe('buckets.json', () => {
         "punchThrough | ADD | stats |  |  | ",
         "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
         "projectileSpeed | STACKING_MULTIPLY | stats |  |  | ",
-        "enemy | MULTIPLY | target |  | armor,damage,health,shield,status | ",
+        "enemy | MULTIPLY | target |  | armor,damage,health,shield,shield-capacity,status | ",
         "enemy.damageByType | MULTIPLY | target |  | impact,puncture,slash,heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral,void,tau,true,cinematic,finisher,shield-drain,energy-drain | ",
       ]
     `);

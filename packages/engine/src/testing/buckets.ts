@@ -59,7 +59,7 @@ export const buckets = libraryFile(
   stat('heavy.efficiency', { scope: {}, op: 'ADD', stage: 'combo', max: 0.9 }),
   stat('heavy.windUp', { scope: {} }),
   {
-    ...members('enemy', 'armor', 'damage', 'health', 'shield', 'status'),
+    ...members('enemy', 'armor', 'damage', 'health', 'shield', 'shield-capacity', 'status'),
     scope: {},
     stage: 'target',
     op: 'MULTIPLY',

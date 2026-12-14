@@ -23,6 +23,7 @@ export type ScalingTerm = {
     | 'growth'
     | 'steelPath'
     | 'limit'
+    | 'capacity'
     | 'whole';
   readonly value: number;
 };

@@ -56,6 +56,10 @@ const SHAPES: readonly Shape[] = [
     },
   ],
   [new RegExp(`^Enemies lose ${NUMBER}% Armor$`), (n) => bare({ bucket: 'enemy.armor' }, n / 100)],
+  [
+    new RegExp(`^Enemies lose ${NUMBER}% Shield Capacity$`),
+    (n) => bare({ bucket: 'enemy.shield-capacity' }, n / 100),
+  ],
 ];
 
 /** Whether the sentence is about something the engine doesn't model. */
