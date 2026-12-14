@@ -29,20 +29,26 @@ const weakPointOf = ({ strikes: [shot] }: Armed) =>
     .filter(({ part }) => part.bodyParts.includes('weakPoint'))
     .reduce((sum, { share }) => sum + share, 0);
 
-/** With casts at a rate, on-cast conditionals earn stacks in a fight, not stay as set (ABA-341). */
-const castingIn = (conditionals: readonly Conditional[], castRate = 0): readonly InFight[] =>
-  castRate > 0
+/** With casts in the fight, on-cast conditionals earn stacks from them, not stay as set (ABA-341). */
+const castingIn = (conditionals: readonly Conditional[], isCasting: boolean): readonly InFight[] =>
+  isCasting
     ? conditionals.map((each) =>
         each.trigger === 'onAbilityCast' ? { ...each, earnsInFight: true as const } : each,
       )
     : conditionals;
 
 /** The firing mode built at each stack count of the build's switches, if some earn stacks. */
-type Armable = { readonly loadout: Loadout; readonly arming: Arming; readonly armed: Armed };
+type Armable = {
+  readonly loadout: Loadout;
+  readonly arming: Arming;
+  readonly armed: Armed;
+  /** A module is cast in place of a reload (ABA-388). */
+  readonly castsToReload: boolean;
+};
 
-const switchingOf = (scenario: Scenario, { loadout, arming, armed }: Armable) => {
+const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload }: Armable) => {
   const { killRate = 0, castRate = 0 } = scenario;
-  const conditionals = castingIn(loadout.collected.conditionals, castRate);
+  const conditionals = castingIn(loadout.collected.conditionals, castRate > 0 || castsToReload);
   if (!conditionals.some(isEarning)) return undefined;
   const switching: Switching = {
     conditionals,
@@ -97,9 +103,10 @@ export const setupOf = (
   const arming = armingOf(scenario.build, given, { attack, aimed });
   const loadout = outOfForm(scenario.build, given, arming);
   const armed = armedOf(loadout, arming);
-  const switching = switchingOf(scenario, { loadout, arming, armed });
-  const incarnon = incarnonSetupOf(scenario.build, { loadout, arming });
   const castReload = reloadCaster(given);
+  const castsToReload = castReload !== undefined;
+  const switching = switchingOf(scenario, { loadout, arming, armed, castsToReload });
+  const incarnon = incarnonSetupOf(scenario.build, { loadout, arming });
   return {
     ...armed,
     ...(castReload === undefined ? {} : { castReload }),
