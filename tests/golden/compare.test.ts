@@ -128,6 +128,12 @@ describe('a mismatch', () => {
     expect(line).toMatch(/^health: shows 600, loses 600$/m);
   });
 
+  it('can be in a shot’s projectiles, the multishot rounded either way', () => {
+    expect(mismatchesOf('T-95', { projectiles: [1, 2, 3] })).toEqual([
+      'projectiles of shot 3: reported 3, computed 2\nA shot fires 1 or 2 at 1.9 multishot',
+    ]);
+  });
+
   it('needs to be about one part', () => {
     const fixture = fixtureOf('T-1');
     const { scenario } = must(fixture.cases[0], 'No case');
