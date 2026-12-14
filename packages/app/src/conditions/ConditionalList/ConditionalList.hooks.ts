@@ -21,10 +21,18 @@ const SPENT = 'the next shot spends them';
 
 type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
 
-const notesOf = (switched: Switched, isSpent: IsSpent, buffIds: readonly string[]) => {
+type Noting = {
+  readonly isSpent: IsSpent;
+  readonly buffIds: readonly string[];
+  /** Whether the fight casts abilities at a rate, which meets on-cast triggers (ABA-341). */
+  readonly isCasting: boolean;
+};
+
+const notesOf = (switched: Switched, { isSpent, buffIds, isCasting }: Noting) => {
   if (switched.trigger === 'whileAiming') return { setBy: AIMING };
   if (buffIds.includes(switched.source.id)) return { setBy: CHIP };
-  if (!isNeverMet(switched.trigger)) return {};
+  const isMet = isCasting && switched.trigger === 'onAbilityCast';
+  if (isMet || !isNeverMet(switched.trigger)) return {};
   return { note: isSpent(switched) ? SPENT : NEVER_MET };
 };
 
@@ -57,7 +65,11 @@ const allButton = (all: Conditionals['all'], props: ConditionalListProps) =>
  */
 const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
   const { conditionals, isAiming, onChange, readers = [], isSpent = () => false } = props;
-  const buffIds = props.buffIds ?? [];
+  const noting = {
+    isSpent,
+    buffIds: props.buffIds ?? [],
+    isCasting: (props.castRate?.value ?? 0) > 0,
+  };
   const readerOf = (id: string) => readers.find(({ moduleId }) => moduleId === id);
   const isFirst = (id: string, index: number) =>
     switches.findIndex(({ source }) => source.id === id) === index;
@@ -71,7 +83,7 @@ const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
     onChange: (stacks: number) => {
       onChange(withStacks(conditionals, switched, stacks));
     },
-    ...notesOf(switched, isSpent, buffIds),
+    ...notesOf(switched, noting),
     ...(isFirst(switched.source.id, index) ? readerParts(readerOf(switched.source.id)) : {}),
   }));
   const readerRows = readers
@@ -98,6 +110,6 @@ export const useConditionalList = (props: ConditionalListProps) => {
       rows.length === 0 && props.holster === undefined && (props.statusNotes ?? []).length === 0,
     allOn: allButton('on', props),
     allOff: allButton('off', props),
-    killRate: props.killRate,
+    rates: [props.killRate, props.castRate].filter((rate) => rate !== undefined),
   };
 };

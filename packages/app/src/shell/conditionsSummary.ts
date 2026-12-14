@@ -62,9 +62,9 @@ export const countedOf = (switches: readonly Switched[]) =>
   switches.filter(({ trigger }) => trigger !== 'whileAiming');
 
 /**
- * "2 of 3 on · Reloads while holstered · 1.5 kills/s": the conditionals that start with stacks, but
- * those aiming sets, which aren't set there, reloading by holstering where it is on, and the kills
- * elsewhere where any are set.
+ * "2 of 3 on · Reloads while holstered · 1.5 kills/s · 0.2 casts/s": the conditionals that start
+ * with stacks, but those aiming sets, which aren't set there, reloading by holstering where it is on,
+ * and the kills elsewhere and ability casts where any are set.
  */
 export const conditionalsSummaryOf = (
   { switches, holster }: ConditionalsTab,
@@ -73,9 +73,11 @@ export const conditionalsSummaryOf = (
   const counted = countedOf(switches);
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
   const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
+  const casts = scenario.castRate === undefined ? [] : [`${formatStat(scenario.castRate)} casts/s`];
   const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
   const count = `${String(on.length)} of ${String(counted.length)} on`;
-  return [counted.length === 0 ? 'None in the build' : count, ...holstered, ...kills].join(' · ');
+  const first = counted.length === 0 ? 'None in the build' : count;
+  return [first, ...holstered, ...kills, ...casts].join(' · ');
 };
 
 /** "Roar, Eclipse (Solar) +1": the first two by name and how many more, or "None in the fight". */

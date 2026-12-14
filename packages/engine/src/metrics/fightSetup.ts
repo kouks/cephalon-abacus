@@ -3,13 +3,14 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Loadout } from '@/build/loadout';
 import { reloadCaster } from '@/build/reloadByCast';
+import type { Conditional } from '@/build/types';
 import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
 import { stateOf } from '@/timeline/enemyState';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
-import { isEarning } from '@/timeline/switches';
+import { type InFight, isEarning } from '@/timeline/switches';
 
 import type { Arming } from './arming';
 import { armedAtStacks, armedOf } from './arming';
@@ -28,19 +29,31 @@ const weakPointOf = ({ strikes: [shot] }: Armed) =>
     .filter(({ part }) => part.bodyParts.includes('weakPoint'))
     .reduce((sum, { share }) => sum + share, 0);
 
+/** With casts at a rate, on-cast conditionals earn stacks in a fight, not stay as set (ABA-341). */
+const castingIn = (conditionals: readonly Conditional[], castRate = 0): readonly InFight[] =>
+  castRate > 0
+    ? conditionals.map((each) =>
+        each.trigger === 'onAbilityCast' ? { ...each, earnsInFight: true as const } : each,
+      )
+    : conditionals;
+
 /** The firing mode built at each stack count of the build's switches, if some earn stacks. */
 type Armable = { readonly loadout: Loadout; readonly arming: Arming; readonly armed: Armed };
 
 const switchingOf = (scenario: Scenario, { loadout, arming, armed }: Armable) => {
-  const { conditionals } = loadout.collected;
+  const { killRate = 0, castRate = 0 } = scenario;
+  const conditionals = castingIn(loadout.collected.conditionals, castRate);
   if (!conditionals.some(isEarning)) return undefined;
-  const { killRate = 0 } = scenario;
   const switching: Switching = {
     conditionals,
     armedAt: armedAtStacks(loadout, arming),
     weakPoint: weakPointOf(armed),
   };
-  return killRate > 0 ? { ...switching, killEvery: 1 / killRate } : switching;
+  return {
+    ...switching,
+    ...(killRate > 0 ? { killEvery: 1 / killRate } : {}),
+    ...(castRate > 0 ? { castEvery: 1 / castRate } : {}),
+  };
 };
 
 /** What the firing mode fires: its attack, and a melee weapon's rotation or stance combo. */

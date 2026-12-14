@@ -44,5 +44,10 @@ export const statusText = style({
   color: theme.color.text.secondary,
 });
 
-/** Kills elsewhere, under the rows whose stacks it earns again. */
-export const kills = style({ maxWidth: '40rem', padding: `${theme.space[4]} ${theme.space[5]}` });
+/** Kills elsewhere and casts, one over the other, under the rows whose stacks they earn again. */
+export const rates = style({
+  display: 'grid',
+  gap: theme.space[4],
+  maxWidth: '40rem',
+  padding: `${theme.space[4]} ${theme.space[5]}`,
+});

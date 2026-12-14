@@ -37,13 +37,18 @@ export type Met = ReadonlyMap<Trigger, number>;
 
 type Earning = Conditional & { readonly stacking: NonNullable<Conditional['stacking']> };
 
+/** A conditional as a fight has it: one whose held trigger the fight meets, casts at a rate (ABA-341). */
+export type InFight = Conditional & { readonly earnsInFight?: true };
+
 /**
  * A conditional that earns and loses stacks in a fight: one with stacks, on something that happens,
- * or that a shot spends (Secondary Surge's casts, set by the scenario, go with the first shot).
+ * that the fight meets though it holds it otherwise, or that a shot spends (Secondary Surge's).
  */
-export const isEarning = (conditional: Conditional): conditional is Earning =>
+export const isEarning = (conditional: InFight): conditional is Earning =>
   conditional.stacking !== undefined &&
-  (!HELD.has(conditional.trigger) || conditional.stacking.decay === 'spent');
+  (conditional.earnsInFight === true ||
+    !HELD.has(conditional.trigger) ||
+    conditional.stacking.decay === 'spent');
 
 /**
  * Its stacks join as statuses' do (BIBLE §13): with `decay: 'one'` each has its own timer and the

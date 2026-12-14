@@ -76,6 +76,8 @@ export type Switching = {
   readonly weakPoint: number;
   /** Seconds from one kill elsewhere to the next, at the scenario's kill rate. Absent: none. */
   readonly killEvery?: number;
+  /** Seconds from one ability cast to the next, at the scenario's cast rate. Absent: none. */
+  readonly castEvery?: number;
 };
 
 /**

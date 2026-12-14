@@ -8,8 +8,8 @@ import type { LeftAt } from '@/timeline/record';
 export type FightEvent =
   | { readonly kind: 'reload'; readonly t: number; readonly until: number }
   | { readonly kind: 'kill'; readonly t: number }
-  /** A module's ability cast: Resupply in place of a reload (ABA-388). */
-  | { readonly kind: 'cast'; readonly t: number; readonly source: Source }
+  /** An ability cast: a module's (Resupply's in place of a reload), or one at the cast rate. */
+  | { readonly kind: 'cast'; readonly t: number; readonly source?: Source }
   | { readonly kind: 'swap'; readonly t: number; readonly toForm: boolean }
   | { readonly kind: 'break'; readonly t: number; readonly layer: Layer }
   | { readonly kind: 'death'; readonly t: number };
@@ -24,12 +24,15 @@ const breaksOf = (layers: readonly LeftAt[]): readonly FightEvent[] =>
         .map((layer) => ({ kind: 'break' as const, t: at, layer })),
     );
 
+const sourceOf = ({ source }: { readonly source?: Source }) =>
+  source === undefined ? {} : { source };
+
 /** Reloads, kills elsewhere and casts. A reload that takes no time, a cast's in its place, isn't one. */
 const happenedOf = ({ happened }: Fought, lasted: number): readonly FightEvent[] =>
   happened.flatMap((event, index): readonly FightEvent[] => {
     const t = event.at;
     if (event.kind === 'kill') return [{ kind: 'kill', t }];
-    if (event.kind === 'cast') return [{ kind: 'cast', t, source: event.source }];
+    if (event.kind === 'cast') return [{ kind: 'cast', t, ...sourceOf(event) }];
     if (event.kind !== 'reloadStart') return [];
     const until = happened.slice(index + 1).find(({ kind }) => kind === 'reloadEnd')?.at ?? lasted;
     return until > t ? [{ kind: 'reload', t, until }] : [];

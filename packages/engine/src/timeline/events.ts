@@ -23,8 +23,11 @@ export type TimelineEvent =
   | { readonly kind: 'incarnonSwap'; readonly at: number }
   /** An enemy dies elsewhere in the fight, at the scenario's kill rate (BIBLE §13). */
   | { readonly kind: 'kill'; readonly at: number }
-  /** The player casts a module's ability: Resupply in place of a reload (ABA-388). */
-  | { readonly kind: 'cast'; readonly at: number; readonly source: Source }
+  /**
+   * The player casts an ability: a module's, Resupply in place of a reload (ABA-388), or, without a
+   * source, one at the scenario's cast rate (ABA-341).
+   */
+  | { readonly kind: 'cast'; readonly at: number; readonly source?: Source }
   /** Its health is gone: the fight ends, and nothing else at that moment happens. */
   | { readonly kind: 'enemyDeath'; readonly at: number };
 

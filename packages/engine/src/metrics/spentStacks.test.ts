@@ -77,9 +77,10 @@ describe('Longbow Sharpshot in a fight (the wiki’s page, ABA-312)', () => {
 });
 
 describe('Secondary Surge in a fight (the wiki’s page, ABA-312)', () => {
-  const surged = (stacks: number) =>
+  const surged = (stacks: number, scenario: object = {}) =>
     gainsOf({
       modules: [SURGE],
+      scenario,
       build: {
         player: { energy: 200 },
         conditionals: {
@@ -97,6 +98,14 @@ describe('Secondary Surge in a fight (the wiki’s page, ABA-312)', () => {
     expect(surged(3)).toEqual([4, 1, 1, 1]);
     expect(surged(14)).toEqual([8, 1, 1, 1]);
   });
+
+  it.each(['expected', 'montecarlo'] as const)(
+    'comes back with each cast at the scenario’s rate, for the shot after it (ABA-341, %s)',
+    (mode) => {
+      expect(surged(1, { castRate: 1, mode, runs: 1 })).toEqual([2, 1, 2, 1]);
+      expect(surged(0, { castRate: 1, mode, runs: 1 })).toEqual([1, 1, 2, 1]);
+    },
+  );
 });
 
 /** Two swings a second, and a heavy attack that winds up for 0.5 s and takes a second after. */

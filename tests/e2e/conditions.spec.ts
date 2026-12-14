@@ -92,3 +92,24 @@ test('the Warframe tab has the stats an arcane reads, and its row in Conditional
   await expect(dialog.getByRole('switch', { name: /^Primary Overcharge/ })).toBeVisible();
   await expect(dialog.getByRole('textbox', { name: 'Energy', exact: true })).toHaveCount(0);
 });
+
+test('an on-cast arcane brings Casts to Conditionals, and the band names the rate set', async ({
+  page,
+}) => {
+  await page.goto('/build');
+  await page.getByRole('button', { name: 'Add arcane, Arcane, empty' }).click();
+  await page
+    .getByRole('dialog', { name: 'Arcanes for Felarx' })
+    .getByRole('row', { name: /^Fractalized Reset/ })
+    .click();
+  const band = page.getByRole('region', { name: 'Fight conditions' });
+  await band.getByRole('button', { name: /^Conditionals/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Fight conditions' });
+  const casts = dialog.getByRole('textbox', { name: 'Casts (a second)' });
+  await casts.fill('0.2');
+  await casts.press('Enter');
+  await expect(casts).toHaveValue('0.2');
+  expect(await violationsOn(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(band.getByRole('button', { name: /^Conditionals/ })).toContainText('0.2 casts/s');
+});
