@@ -9,6 +9,10 @@ const unmodded = (value: number): ModdedStat => ({ base: value, value, totals: [
 /** An Incarnon form's attack (BIBLE §14). */
 export const isForm = ({ flags = [] }: Attack): boolean => flags.includes('incarnon');
 
+/** The combo multiplier a melee form's heavy attack turns it on at (BIBLE §14). Absent: no melee form. */
+export const meleeFormAt = ({ incarnon }: Weapon): number | undefined =>
+  incarnon?.charge.source === 'heavyAtCombo' ? incarnon.charge.combo : undefined;
+
 type Ammo = { readonly magazine?: ModdedStat; readonly reloadTime?: ModdedStat };
 
 /**

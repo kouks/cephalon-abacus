@@ -60,6 +60,11 @@ export type RotationSetup = {
   readonly at: number;
   readonly heavy: ComboSetup;
   readonly cycle: Cycle;
+  /**
+   * The multiplier a melee form turns on at, where the heavy attack is only to turn it on: none
+   * while it is on (BIBLE §14). Absent: a heavy attack each time.
+   */
+  readonly form?: number;
 };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */

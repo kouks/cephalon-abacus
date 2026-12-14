@@ -34,7 +34,7 @@ const buildSchema = object({
   modules: list(moduleInstanceSchema),
   /** The Incarnon evolution choices it took, by id, one a tier (BIBLE §14). Absent: none. */
   evolutions: list(itemIdSchema).exactOptional(),
-  /** In a fight, an Incarnon gun swaps to its form whenever its gauge fills (BIBLE §14). */
+  /** In a fight, an Incarnon gun swaps to its form whenever its gauge fills: guns only (BIBLE §14). */
   incarnonForm: z.boolean().exactOptional(),
   conditionals: conditionalsSchema,
   /** Ids of the elemental modules, first slot first (BIBLE §6). The rest follow as listed above. */
@@ -60,10 +60,10 @@ const buildSchema = object({
    */
   sniperCombo: nonNegative.exactOptional(),
   /**
-   * A melee rotation (BIBLE §12): the firing mode's attacks until the combo multiplier gets to this,
-   * then a heavy attack, again and again. Absent: the firing mode alone.
+   * A melee rotation (BIBLE §12): attacks until the combo multiplier gets to this, then a heavy one,
+   * again and again; `'form'`, one to turn a melee Incarnon form on as it runs out (§14). Absent: none.
    */
-  heavyAt: positiveInt.exactOptional(),
+  heavyAt: z.union([positiveInt, z.literal('form')]).exactOptional(),
   /**
    * A stance in its slot, and the combo of it the build swings (BIBLE §12): with the normal attack,
    * each of the combo's hits is that attack at the hit's multipliers, and the headline is the

@@ -80,6 +80,8 @@ export type Warning =
   | { readonly code: 'unknownAttack'; readonly attackId: string }
   /** A rotation asked of a firing mode that can't swing into a heavy attack (BIBLE §12). */
   | { readonly code: 'noRotation'; readonly attackId: string }
+  /** A heavy attack for a melee Incarnon form, on a weapon without one: none (BIBLE §14). */
+  | { readonly code: 'noMeleeForm'; readonly weaponId: string }
   /** A zoom level the weapon doesn't have: the hits are as from the hip (ABA-55). */
   | { readonly code: 'unknownZoom'; readonly zoom: number }
   /** A hook the weapon or a module names that the registry lacks (BIBLE §14). */

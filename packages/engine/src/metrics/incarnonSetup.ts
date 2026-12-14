@@ -3,7 +3,8 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Stacks } from '@/build/contributions';
 import type { Loadout } from '@/build/loadout';
-import { isForm } from '@/build/stats/formAmmo';
+import { isHeavy } from '@/build/combo';
+import { isForm, meleeFormAt } from '@/build/stats/formAmmo';
 import type { IncarnonSetup } from '@/timeline/fighting';
 
 import type { Arming } from './arming';
@@ -21,9 +22,18 @@ const inForm = ({ collected }: Loadout, stacks: Stacks): Stacks =>
       .map(({ key, maxStacks }) => [key, maxStacks] as const),
   ]);
 
-/** Whether the fight turns the weapon's form on: the scenario says so, and it isn't firing it. */
-const isFought = ({ incarnonForm }: Scenario['build'], { weapon }: Loadout, { attack }: Arming) =>
-  incarnonForm === true && weapon.incarnon !== undefined && !isForm(attack);
+/** Whether the fight lands a heavy attack: from a heavy rule, or the heavy attack as the firing mode. */
+const landsHeavy = ({ heavyAt, attack }: Arming) => heavyAt !== undefined || isHeavy(attack);
+
+/**
+ * Whether the fight turns the weapon's form on (BIBLE §14): a melee form wherever a heavy attack
+ * lands, with no switch; a gun's where the scenario says so and it isn't firing the form already.
+ */
+const isFought = ({ incarnonForm }: Scenario['build'], { weapon }: Loadout, arming: Arming) => {
+  if (weapon.incarnon === undefined) return false;
+  if (meleeFormAt(weapon) !== undefined) return landsHeavy(arming);
+  return incarnonForm === true && !isForm(arming.attack);
+};
 
 /** A fight that turns the form on starts out of it, its bonuses off whatever the scenario says. */
 export const outOfForm = (build: Scenario['build'], loadout: Loadout, arming: Arming): Loadout => {

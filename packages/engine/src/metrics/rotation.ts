@@ -3,6 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { comboCount, keptCount } from '@/build/combo';
+import { meleeFormAt } from '@/build/stats/formAmmo';
 import type { Warning } from '@/build/types';
 
 import { rotationHeavy } from './firingModes';
@@ -77,10 +78,21 @@ const steadyOf = (heavyAt: number, { swing, heavy, stance, ...setting }: Rotatin
 };
 
 type Asked = {
-  readonly heavyAt: number | undefined;
+  readonly heavyAt: Scenario['build']['heavyAt'];
   readonly attackId: string;
   readonly stance?: Scenario['build']['stance'];
 };
+
+type Rotated = { readonly rotation?: Rotation; readonly warnings: readonly Warning[] };
+
+/**
+ * A heavy attack only for a melee form has no steady rotation: one a form's duration, which the
+ * closed form leaves out, as it does the time the form takes to turn on (BIBLE §14). A warning if
+ * the weapon has no melee form, which a fight then does no heavy attack for.
+ */
+const forForm = ({ weapon }: Setting['loadout']): Rotated => ({
+  warnings: meleeFormAt(weapon) === undefined ? [{ code: 'noMeleeForm', weaponId: weapon.id }] : [],
+});
 
 /**
  * A melee rotation's numbers, in closed form, if the scenario asks for one: none, and a warning,
@@ -89,8 +101,9 @@ type Asked = {
 export const rotationOf = (
   { heavyAt, attackId, stance }: Asked,
   { loadout, fight }: Omit<Setting, 'combo'>,
-): { readonly rotation?: Rotation; readonly warnings: readonly Warning[] } => {
+): Rotated => {
   if (heavyAt === undefined) return { warnings: [] };
+  if (heavyAt === 'form') return forForm(loadout);
   const { combo, weapon } = loadout;
   const swing = weapon.attacks.find(({ id }) => id === attackId);
   const heavy = swing === undefined ? undefined : rotationHeavy(weapon, swing);

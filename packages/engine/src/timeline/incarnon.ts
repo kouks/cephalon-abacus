@@ -2,6 +2,7 @@ import { aggregate } from '@/build/aggregate';
 import { totalIn } from '@/build/stats/moddedStat';
 
 import type { TimelineEvent } from './events';
+import type { PelletHit } from './pellet';
 import type { Context, Fighting, IncarnonSetup, TimedHit } from './fighting';
 import { armedNow } from './onSwitches';
 import type { Handler } from './run';
@@ -93,9 +94,9 @@ const expired = (context: Context, before: Fighting, at: number) => {
 };
 
 /** Whether a hit is a heavy attack at the combo multiplier that turns the form on, or more. */
-const turnsOn =
+export const turnsOn =
   (combo: number) =>
-  ({ hit, built, amount }: TimedHit) =>
+  ({ hit, built, amount }: PelletHit) =>
     amount > 0 && built.attack.flags?.includes('heavy') === true && (hit.trace.combo ?? 1) >= combo;
 
 /**
