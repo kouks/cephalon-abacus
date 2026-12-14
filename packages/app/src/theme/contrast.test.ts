@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { AA, contrast, luminance, over } from './contrast';
 import { DARK } from './palette';
 
-const { surface, text, accent, feedback, line, crit, status, rarity } = DARK;
+const { surface, text, accent, feedback, line, crit, status, build, rarity } = DARK;
 
 type Pair = { readonly what: string; readonly fore: string; readonly back: string };
 
@@ -55,6 +55,8 @@ const GRAPHIC: readonly Pair[] = [
   ),
   ...on(crit, grounds, 'crit'),
   ...on(status, grounds, 'status'),
+  // A compared build's column head, lines, rods and legend keys, on the sheet and its group rows.
+  ...on(build, { ...grounds, raised: surface.raised }, 'build'),
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ accent: r.accent }, { from: r.from, to: r.to }, name),
   ),
