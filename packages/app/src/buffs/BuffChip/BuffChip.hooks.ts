@@ -34,7 +34,8 @@ export const useBuffChip = (props: BuffChipProps) => {
   return {
     gives: givesOf(module, strength, props.element),
     element,
-    hasControls: scales || element !== undefined || props.stacks !== undefined,
+    hasControls:
+      scales || element !== undefined || props.stacks !== undefined || props.reload !== undefined,
     removeLabel: `Remove ${module.name}`,
     strength: scales
       ? {

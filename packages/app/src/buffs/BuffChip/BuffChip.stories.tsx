@@ -56,9 +56,13 @@ export const NoStrength: Story = { args: { module: moduleOf('damage-blessing') }
 /** Toxic Lash adds an extra hit of Toxin. */
 export const ExtraHit: Story = { args: { module: moduleOf('toxic-lash') } };
 
-/** Resupply's ammo, of the element its caster picks: Viral, as the fight starts. */
+/** Resupply's ammo, of the element its caster picks: Viral, as the fight starts, and cast to reload. */
 export const ElementPicked: Story = {
-  args: { module: moduleOf('resupply'), element: 'viral' },
+  args: {
+    module: moduleOf('resupply'),
+    element: 'viral',
+    reload: { label: 'Reload using Resupply', defaultSelected: true, onChange: fn() },
+  },
 };
 
 /** Sonar, a debuff on the enemy. */

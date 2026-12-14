@@ -73,3 +73,28 @@ it('has no element where its caster picks none', () => {
   renderChip('roar');
   expect(screen.queryByRole('button', { name: /Element$/ })).toBeNull();
 });
+
+it('reloads by casting Resupply, and takes it back by keyboard', async () => {
+  const handleReload = vi.fn();
+  render(
+    <BuffChip
+      module={moduleOf('resupply')}
+      playerStrength={1}
+      element="viral"
+      reload={{ label: 'Reload using Resupply', isSelected: true, onChange: handleReload }}
+      onStrengthChange={vi.fn()}
+      onElementChange={vi.fn()}
+      onRemove={vi.fn()}
+    />,
+  );
+  const toggle = screen.getByRole('switch', { name: 'Reload using Resupply' });
+  expect(toggle).toHaveProperty('checked', true);
+  toggle.focus();
+  await userEvent.keyboard(' ');
+  expect(handleReload).toHaveBeenLastCalledWith(false);
+});
+
+it('has no reload switch where a reload clears nothing', () => {
+  renderChip('toxic-lash');
+  expect(screen.queryByRole('switch')).toBeNull();
+});
