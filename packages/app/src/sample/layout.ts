@@ -8,7 +8,7 @@ export const SERIES = {
   overguard: { label: 'Overguard', kind: 'line' },
   armor: { label: 'Armor', kind: 'line' },
   gauge: { label: 'Incarnon gauge', kind: 'line' },
-  combo: { label: 'Combo multiplier', kind: 'line' },
+  combo: { label: 'Combo counter', kind: 'line' },
 } as const;
 
 export type SeriesId = keyof typeof SERIES;

@@ -10,10 +10,9 @@ type Hit = SimulationResult['trace'][number];
 const READS = {
   armor: (hit: Hit) => hit.armor,
   gauge: (hit: Hit) => hit.incarnon?.charge,
-  combo: (hit: Hit) => hit.combo,
 } as const;
 
-type LineId = 'health' | 'shield' | 'overguard' | keyof typeof READS;
+type LineId = 'health' | 'shield' | 'overguard' | 'combo' | keyof typeof READS;
 
 const COLORS: Record<LineId, string> = {
   health: theme.color.feedback.danger,
@@ -36,10 +35,13 @@ export const tracedOf = ({ trace }: SimulationResult, read: (hit: Hit) => number
       : [{ t: hit.t, value }];
   });
 
-const pointsOf = (fight: SimulationResult, id: LineId): readonly Step[] =>
-  id === 'health' || id === 'shield' || id === 'overguard'
+/** A layer's and the combo counter's steps, as the run's timeline has them (ABA-375); else what its hits carry. */
+const pointsOf = (fight: SimulationResult, id: LineId): readonly Step[] => {
+  if (id === 'combo') return fight.timeline.combo ?? [];
+  return id === 'health' || id === 'shield' || id === 'overguard'
     ? fight.timeline.layers[id]
     : tracedOf(fight, READS[id]);
+};
 
 /** A line of a graph: its points, the value at the top of its plot, and how it looks. */
 export type Line = {

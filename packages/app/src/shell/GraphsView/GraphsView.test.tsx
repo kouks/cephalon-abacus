@@ -5,11 +5,11 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import * as bars from '@/graphs/BarSeries/BarSeries.css';
-import { DEFAULT_GRAPHS } from '@/sample/layout';
+import { DEFAULT_GRAPHS, TEMPLATES } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
-import { felarx } from '@/testing/fight';
+import { felarx, gram } from '@/testing/fight';
 import { library } from '@/testing/library';
 
 import { GraphsView } from './GraphsView';
@@ -78,4 +78,23 @@ it('splits what it dealt by source, crit tier and damage type', async () => {
   await userEvent.click(screen.getByRole('radio', { name: 'By damage type' }));
   expect(first()).toBe('Damage type');
   expect(within(table()).getByRole('rowheader', { name: 'Impact' })).toBeTruthy();
+});
+
+it('draws a melee run’s combo counter, its legend in hits and its multiplier (ABA-385)', () => {
+  render(
+    <GraphsView
+      words={MELEE_WORDS}
+      fight={gram.fight}
+      library={library}
+      onWindow={vi.fn()}
+      graphs={TEMPLATES.filter(({ id }) => id === 'combo')}
+      onGraphs={vi.fn()}
+      shown={[]}
+      onToggleKind={vi.fn()}
+      onPick={vi.fn()}
+    />,
+  );
+  const legend = screen.getByRole('list', { name: 'Combo in the window' });
+  expect(legend.textContent).toContain('Combo counter');
+  expect(legend.textContent).toContain('4 hits · 1x');
 });

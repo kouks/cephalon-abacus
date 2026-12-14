@@ -30,11 +30,26 @@ const Head = ({ title, words }: { readonly title: string; readonly words?: strin
 type Shown = ReturnType<typeof useTimelineLanes>;
 type Frame = Shown['frame'];
 
-const Weapon = ({ weapon, frame }: Pick<Shown, 'weapon'> & { readonly frame: Frame }) =>
+type Lane = NonNullable<Shown['combo']>;
+
+/** A value over the run as a line, what it was at the end beside it: a layer, the combo counter. */
+const LineLane = ({ label, side, line, frame }: Lane & { readonly frame: Frame }) => (
+  <PlotFrame size="lane" label={label} side={<ShortNumber>{side}</ShortNumber>} {...frame}>
+    <LineSeries {...line} {...frame} />
+  </PlotFrame>
+);
+
+/** The weapon's lane, and under it a melee weapon's combo counter (ABA-385). */
+const Weapon = ({
+  weapon,
+  combo,
+  frame,
+}: Pick<Shown, 'weapon' | 'combo'> & { readonly frame: Frame }) =>
   weapon && (
     <>
       <Head title="Weapon" words={weapon.words} />
       <WeaponLane {...weapon} {...frame} />
+      {combo && <LineLane {...combo} frame={frame} />}
     </>
   );
 
@@ -62,26 +77,18 @@ const Layers = ({ layers, frame }: Pick<Shown, 'layers'> & { readonly frame: Fra
   layers && (
     <>
       <Head title="Layers" words="What each layer had left" />
-      {layers.map(({ id, label, side, line }) => (
-        <PlotFrame
-          key={id}
-          size="lane"
-          label={label}
-          side={<ShortNumber>{side}</ShortNumber>}
-          {...frame}
-        >
-          <LineSeries {...line} {...frame} />
-        </PlotFrame>
+      {layers.map((lane) => (
+        <LineLane key={lane.id} {...lane} frame={frame} />
       ))}
     </>
   );
 
 /** The groups on, each under its head: the weapon, its buffs, the statuses on the enemy, its layers. */
 export const TimelineLanes = (props: TimelineLanesProps) => {
-  const { weapon, buffs, debuffs, layers, frame } = useTimelineLanes(props);
+  const { weapon, combo, buffs, debuffs, layers, frame } = useTimelineLanes(props);
   return (
     <>
-      <Weapon weapon={weapon} frame={frame} />
+      <Weapon weapon={weapon} combo={combo} frame={frame} />
       <Buffs buffs={buffs} frame={frame} />
       <Debuffs debuffs={debuffs} frame={frame} />
       <Layers layers={layers} frame={frame} />

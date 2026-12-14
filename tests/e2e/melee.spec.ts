@@ -9,15 +9,23 @@ const violationsOn = async (page: Page) =>
     ({ id, help }) => `${id}: ${help}`,
   );
 
-test('a melee weapon is set up in its Melee dialog, and axe finds nothing on it or its button (ABA-383)', async ({
-  page,
-}) => {
+/** 200 Monte Carlo runs take several seconds in the Worker on a slow CI runner. */
+const RUNS_DONE = { timeout: 30_000 };
+
+/** A first build, of Gram Prime. */
+const gramPrime = async (page: Page) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Create your first build' }).first().click();
   const picker = page.getByRole('dialog', { name: 'Pick a weapon' });
   await picker.getByRole('combobox').fill('gram prime');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
+};
+
+test('a melee weapon is set up in its Melee dialog, and axe finds nothing on it or its button (ABA-383)', async ({
+  page,
+}) => {
+  await gramPrime(page);
   const weapon = page.getByRole('region', { name: 'Weapon and mods' });
   const capacity = weapon.getByRole('meter', { name: 'Capacity' });
   await expect(capacity).toHaveAttribute('aria-valuetext', '0 of 60');
@@ -41,4 +49,20 @@ test('a melee weapon is set up in its Melee dialog, and axe finds nothing on it 
   expect(await violationsOn(page)).toEqual([]);
   const band = page.getByRole('region', { name: 'Fight conditions' });
   await expect(band.getByRole('button', { name: /^Combat and effort/ })).toHaveCount(0);
+});
+
+test('a melee run draws its combo counter on the graphs and the timeline, and axe finds nothing (ABA-385)', async ({
+  page,
+}) => {
+  await gramPrime(page);
+  const sample = page.getByRole('region', { name: /^Run \d+$/ });
+  await expect(sample.getByRole('heading', { name: 'Damage' })).toBeVisible(RUNS_DONE);
+  await sample.getByRole('button', { name: 'Combo', pressed: false }).click();
+  const legend = sample.getByRole('list', { name: 'Combo in the window' });
+  await expect(legend.getByText('Combo counter')).toBeVisible();
+  await expect(legend).toContainText(/\d+ hits? · [\d.]+x/);
+  expect(await violationsOn(page)).toEqual([]);
+  await sample.getByRole('tab', { name: /^Timeline/ }).click();
+  await expect(sample.getByText('Combo counter')).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
 });

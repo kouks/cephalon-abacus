@@ -1,10 +1,17 @@
+import { counterWords } from '@/engine/multipliers';
+import type { AttackWords } from '@/format/attackWords';
 import { formatCompact, formatShort, formatStat } from '@/format/numbers';
 
 import type { Line } from './lines';
 
-/** Health, shields, Overguard and armor are whole numbers, shortened from a million; the gauge and combo aren't. */
-export const lineWords = ({ id }: Line, value: number) =>
-  id === 'gauge' || id === 'combo' ? formatStat(value) : formatShort(value);
+/**
+ * Health, shields, Overguard and armor are whole numbers, shortened from a million; the gauge isn't;
+ * the combo counter is in hits, with its multiplier (ABA-385).
+ */
+export const lineWords = ({ id }: Line, value: number, { comboMost }: AttackWords) => {
+  if (id === 'combo') return counterWords(value, comboMost);
+  return id === 'gauge' ? formatStat(value) : formatShort(value);
+};
 
 /** A scale's ticks, top to 0; none where nothing is drawn. */
 export const ticksOf = (most: number) =>
