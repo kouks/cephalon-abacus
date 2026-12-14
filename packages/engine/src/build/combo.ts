@@ -40,7 +40,7 @@ export type Combo = {
  * 50 × 0.6000000000000001 that is whole in the game.
  */
 export const keptCount = (share: number, whole: boolean): number =>
-  whole ? Math.ceil(share - 1e-9) : share;
+  whole ? Math.max(0, Math.ceil(share - 1e-9)) : share;
 
 /** A heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
 export const isHeavy = ({ flags }: Attack): boolean => flags?.includes('heavy') === true;

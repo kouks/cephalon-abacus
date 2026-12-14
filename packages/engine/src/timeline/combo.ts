@@ -10,7 +10,7 @@ import type { PelletHit } from './pellet';
 import type { Strike } from './strikes';
 
 /** The points a second the initial combo grows back at, once a heavy attack spends it (the wiki's Melee Combo). */
-const REGROWTH = 40;
+export const REGROWTH = 40;
 
 /** A melee weapon's counter in a fight: its count, when it was set, and when its timer runs out. */
 export type ComboState = {

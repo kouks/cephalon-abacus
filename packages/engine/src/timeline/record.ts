@@ -1,5 +1,6 @@
 import type { LayersLeft } from '@/resolve/applyHit';
 
+import type { ComboState } from './combo';
 import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
 import type { Handler } from './run';
@@ -16,6 +17,9 @@ export type Kept = {
 /** What the enemy's layers had left from a time on. */
 export type LeftAt = { readonly at: number; readonly left: LayersLeft };
 
+/** A melee weapon's counter from a time on, until a shot changes it (BIBLE §12). */
+export type ComboAt = { readonly at: number; readonly state: ComboState };
+
 /** The events a timeline marks that the fight's state doesn't keep. */
 export type Happened = Extract<
   TimelineEvent,
@@ -27,6 +31,11 @@ export type Recorded = {
   readonly kept: readonly Kept[];
   readonly layers: readonly LeftAt[];
   readonly happened: readonly Happened[];
+  /**
+   * A melee weapon's counter each time a shot set it, and the initial combo it falls back and grows
+   * back to (ABA-375). Absent: no counter.
+   */
+  readonly combo?: { readonly initial: number; readonly states: readonly ComboAt[] };
 };
 
 const keptOf = ({ enemy, switches = NO_STATUSES }: Fighting, at: number): Kept => ({
@@ -44,17 +53,24 @@ const HAPPENED: ReadonlySet<TimelineEvent['kind']> = new Set([
 
 const isHappened = (event: TimelineEvent): event is Happened => HAPPENED.has(event.kind);
 
+const keepCombo = (combos: ComboAt[], { combo }: Fighting, at: number) => {
+  if (combo !== undefined && combo !== combos.at(-1)?.state) combos.push({ at, state: combo });
+};
+
 const sameLeft = (one: LayersLeft, other: LayersLeft) =>
   one.health === other.health && one.shield === other.shield && one.overguard === other.overguard;
 
 /**
- * A fight's record from its start, and each event's handler, recording what changed after it. The
- * statuses and switches are replaced, never changed, so a new one is a new map.
+ * A fight's record from its start, with a melee weapon's initial combo, and each event's handler,
+ * recording what changed after it. The statuses, switches and counter are replaced, never changed,
+ * so a new one is a new object.
  */
-export const recorderOf = (start: Fighting) => {
+export const recorderOf = (start: Fighting, initial?: number) => {
   const kept = [keptOf(start, 0)];
   const layers = [{ at: 0, left: start.enemy.left }];
   const happened: Happened[] = [];
+  const combos: ComboAt[] = [];
+  keepCombo(combos, start, 0);
   const recording =
     (handle: Handler<Fighting>): Handler<Fighting> =>
     (state, event) => {
@@ -65,8 +81,10 @@ export const recorderOf = (start: Fighting) => {
       const { left } = handled.state.enemy;
       if (!sameLeft(layers.at(-1)?.left ?? left, left)) layers.push({ at: event.at, left });
       if (isHappened(event)) happened.push(event);
+      keepCombo(combos, handled.state, event.at);
       return handled;
     };
-  const recorded: Recorded = { kept, layers, happened };
+  const combo = initial === undefined ? {} : { combo: { initial, states: combos } };
+  const recorded: Recorded = { kept, layers, happened, ...combo };
   return { recorded, recording };
 };
