@@ -13,7 +13,8 @@ test('a Kuva weapon’s Valence bonus adds its element to the damage, and axe fi
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   const weapon = page.getByRole('region', { name: 'Weapon and mods' });
-  const cold = weapon.getByRole('term').filter({ hasText: 'Cold' });
+  // Each firing mode lists it: the chosen one's comes first (ABA-399).
+  const cold = weapon.getByRole('term').filter({ hasText: 'Cold' }).first();
   await expect(weapon.getByRole('group', { name: 'Valence bonus' })).toBeVisible();
   await expect(cold).toHaveCount(0);
   await weapon.getByRole('button', { name: /Valence bonus, element$/ }).click();

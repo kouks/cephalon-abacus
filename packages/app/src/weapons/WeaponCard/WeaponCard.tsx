@@ -5,6 +5,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { AttackMetrics } from '@abacus/engine';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { subhead } from '@/ui/Band.css';
 import * as control from '@/ui/Control.css';
 import { Select } from '@/ui/Select/Select';
 
@@ -37,9 +38,25 @@ const Value = ({ base, value, isChanged }: StatRow) =>
     value
   );
 
+const Stats = ({ rows }: { readonly rows: readonly StatRow[] }) => (
+  <dl className={styles.stats}>
+    {rows.map((row) => (
+      <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
+        <dt className={styles.label}>
+          <DamageText>{row.label}</DamageText>
+        </dt>
+        <dd className={styles.value}>
+          <Value {...row} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
 /**
- * A weapon's firing mode, and each of that mode's stats, base and with the build. Its name heads the
- * band it sits in.
+ * A weapon's firing mode, and each of its modes' stats, base and with the build: one mode's alone,
+ * or each under its name, the chosen first, in a box capped in height that scrolls (ABA-399). Its
+ * name heads the band it sits in.
  */
 export const WeaponCard = (props: WeaponCardProps) => {
   const card = useWeaponCard(props);
@@ -52,18 +69,19 @@ export const WeaponCard = (props: WeaponCardProps) => {
         onChange={props.onAttackChange}
       />
       {props.children}
-      <dl className={styles.stats}>
-        {card.rows.map((row) => (
-          <div key={row.label} className={row.isPart === true ? styles.part : styles.row}>
-            <dt className={styles.label}>
-              <DamageText>{row.label}</DamageText>
-            </dt>
-            <dd className={styles.value}>
-              <Value {...row} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {card.sections.length > 1 ? (
+        // The box scrolls by keyboard too, so it is a stop of its own, as the dealt table's is.
+        <div className={styles.scroll} role="region" aria-label="Firing modes’ stats" tabIndex={0}>
+          {card.sections.map(({ id, name, rows }) => (
+            <div key={id} className={styles.mode}>
+              <h3 className={subhead}>{name}</h3>
+              <Stats rows={rows} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        card.sections.map(({ id, rows }) => <Stats key={id} rows={rows} />)
+      )}
     </div>
   );
 };

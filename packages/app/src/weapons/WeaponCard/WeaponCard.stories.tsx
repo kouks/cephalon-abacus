@@ -82,10 +82,13 @@ export const Modded: Story = {};
 
 export const Unmodded: Story = { args: cardOf('soma-prime') };
 
-/** Felarx's Incarnon form is a firing mode of its own. */
+/** Felarx's Incarnon form is a firing mode of its own: both modes' stats, the chosen one first. */
 export const FiringModes: Story = { args: cardOf('felarx', ['serration', 'point-strike']) };
 
-/** A melee weapon has no magazine or reload. */
+/** Tiberon Prime's three firing modes, more than the card's height: they scroll inside it (ABA-399). */
+export const ManyFiringModes: Story = { args: cardOf('tiberon-prime', ['serration']) };
+
+/** A melee weapon has no magazine or reload, and an attack for each move, all of them listed. */
 export const Melee: Story = { args: cardOf('gram-prime', ['pressure-point', 'organ-shatter']) };
 
 /** Toxin and cold combine: Felarx deals Impact, Puncture and Slash, and Viral. */

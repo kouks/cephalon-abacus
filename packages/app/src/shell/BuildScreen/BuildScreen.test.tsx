@@ -254,7 +254,8 @@ it('keeps the last results, marked out of date, while the engine works on a chan
   expect(burst.isConnected).toBe(true);
   expect(screen.queryByText('Working out the damage')).toBeNull();
   expect(burst.closest('[aria-busy="true"]')).not.toBeNull();
-  expect(screen.getByText('Critical chance').closest('[aria-busy="true"]')).not.toBeNull();
+  // Each firing mode has its own (ABA-399).
+  expect(screen.getAllByText('Critical chance')[0]?.closest('[aria-busy="true"]')).not.toBeNull();
 });
 
 it('takes the library the user’s items make, while it runs (ABA-351)', async () => {
