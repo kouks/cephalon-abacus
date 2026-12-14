@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 /** What the app must meet on every screen (CLAUDE.md, Accessibility). */
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-/** The showcase's 200 runs take several seconds in the Worker on a slow CI runner. */
+/** The showcase's runs take several seconds in the one Worker on a slow CI runner. */
 const RUNS_DONE = { timeout: 30_000 };
 
 test.describe.configure({ timeout: 60_000 });

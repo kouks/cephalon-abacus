@@ -91,12 +91,15 @@ const fighterFrom =
     }
   };
 
-/** The runs of a Monte Carlo fight of them all, for the pool; none for any other fight. */
+/** Runs a fight on the one Worker gets through before the pool would have started (ABA-337). */
+const FEW_RUNS = 50;
+
+/** The runs of a Monte Carlo fight of more than a few, for the pool; none for any other fight. */
 const pooledRuns = (scenario: unknown) => {
   const parsed = scenarioSchema.safeParse(scenario);
   if (!parsed.success) return undefined;
   const { mode, run, runs = DEFAULT_RUNS } = parsed.data;
-  return mode === 'montecarlo' && run === undefined ? runs : undefined;
+  return mode === 'montecarlo' && run === undefined && runs > FEW_RUNS ? runs : undefined;
 };
 
 type Ports = () => readonly Port<Response, Request>[];

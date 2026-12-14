@@ -134,7 +134,7 @@ describe('the bridge', () => {
   it('fights Monte Carlo of every run in batches on the pool, and any other fight on its own', () => {
     const fighter = makeWorker();
     const { engine, sent } = makeWorker(() => [fighter.port]);
-    const montecarlo = { ...scenario, mode: 'montecarlo', runs: 3 };
+    const montecarlo = { ...scenario, mode: 'montecarlo', runs: 51 };
     void engine.simulate({ ...montecarlo, mode: 'expected' });
     void engine.sampleRun({ ...montecarlo, run: 2 });
     void engine.simulate(montecarlo);
@@ -144,6 +144,17 @@ describe('the bridge', () => {
       { kind: 'runs', id: 2, scenario: montecarlo, from: 1, to: 2 },
     ]);
   });
+});
+
+it('fights 50 runs or fewer on its own, and starts no pool for them (ABA-337)', () => {
+  let started = 0;
+  const { engine, sent } = makeWorker(() => {
+    started += 1;
+    return [makeWorker().port];
+  });
+  void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 50 });
+  expect(sent.map(({ kind }) => kind)).toEqual(['simulate']);
+  expect(started).toBe(0);
 });
 
 describe('the user’s items (ABA-351)', () => {
@@ -198,7 +209,7 @@ describe('the user’s items (ABA-351)', () => {
     const reply = engine.userFiles(files);
     answer({ kind: 'user', id: 1, reply: loaded });
     await reply;
-    void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 1 });
+    void engine.simulate({ ...scenario, mode: 'montecarlo', runs: 51 });
     const fewer = engine.userFiles([]);
     answer({ kind: 'user', id: 2, reply: loaded });
     await fewer;
@@ -206,6 +217,7 @@ describe('the user’s items (ABA-351)', () => {
       fighter.sent.map((request) => [request.kind, 'files' in request && request.files]),
     ).toEqual([
       ['user', files],
+      ['runs', false],
       ['runs', false],
       ['user', []],
     ]);

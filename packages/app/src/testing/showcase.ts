@@ -3,7 +3,7 @@ import { SHOWCASE, showcaseShotOf } from '@/landing/showcase';
 
 import { library } from './library';
 
-/** The landing page's fight over its 200 runs, worked out once for every story that draws it. */
+/** The landing page's fight over its runs, worked out once for every story that draws it. */
 export const showcaseRuns = simulateNow(SHOWCASE, library);
 
 /** The median of those runs, fought again in full. */

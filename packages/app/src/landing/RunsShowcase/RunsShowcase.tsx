@@ -3,6 +3,7 @@ import type { SimulationResult } from '@abacus/engine';
 import { Histogram } from '@/graphs/Histogram/Histogram';
 import { Loading } from '@/ui/Loading/Loading';
 
+import { SHOWCASE_RUNS } from '../showcase';
 import * as styles from './RunsShowcase.css';
 import { useRunsShowcase } from './RunsShowcase.hooks';
 
@@ -17,7 +18,7 @@ export const RunsShowcase = (props: RunsShowcaseProps) => {
   return (
     <div className={styles.runs}>
       {histogram === undefined ? (
-        <Loading label="Fighting 200 runs" lines={4} />
+        <Loading label={`Fighting ${String(SHOWCASE_RUNS)} runs`} lines={4} />
       ) : (
         <>
           <p className={styles.label}>{histogram.label}</p>
