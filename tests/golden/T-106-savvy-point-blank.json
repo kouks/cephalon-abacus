@@ -1,0 +1,386 @@
+{
+  "id": "T-106",
+  "question": "Does Galvanized Savvy add to Primed Point Blank or multiply with it?",
+  "bible": "§5",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Weapon used : [HEK](https://youtu.be/QKipxLHevxk)\nGame version : 45.0.2.1\n\n1. 82 white x 7 (same observations for one or multiple status icons before shot).\n\n2. Format of data = Status icons before shot : Damage numbers observed\n- Fresh shot : 148 white x 6 + 82 white\n- 3 puncture : 148 white x 4 , 213 white, 295 yellow x 2\n- 1 impact + 3 puncture + 1 slash : 279 white x 6\n- 1 impact + 1 slash : 213 white x 6 , 427 yellow\n- 1 puncture : 148 white x 6 , 295 yellow\n- 2 puncture : 148 white x 5, 295 yellow x 2\n- 3 puncture : 148 white x 7\n\n3. 217 white x 7 (same observations for one or multiple status icons before shot).\n\n4. Format of data = Status icons before shot : Damage numbers observed\n- Fresh shot : 217 white x7\n- 1 puncture + 1 slash : 349 white x 6 , 697 yellow\n- 1 puncture : 283 white x 7\n- 2 puncture : 283 white x 5 , 566 yellow x 2\n- 3 puncture : 283 white x 6, 566 yellow"
+    }
+  ],
+  "notes": "Read by rho-94 on 45.0.2.1, with a video, in https://github.com/kouks/cephalon-abacus/issues/276. A rank 30 Hek with Galvanized Savvy, then Galvanized Savvy and Primed Point Blank, at max rank, no arcane, at the body of a level 200 Infested Runner 4 m away, Steel Path off. Savvy's bonus adds to Primed Point Blank, as the Condition Overload page's Attack Catalog says for an attack it doesn't list: with 2 stacks and one status type the Hek shows 283, 82.03 x (1 + 1.65 + 0.8); were they to multiply it would show 391, 82.03 x 2.65 x 1.8. With no stacks the statuses change nothing (phases 1 and 3). A shot's pellets land in turn, and a pellet's status counts for the pellets after it: a fresh Runner's shot showed 148 six times and 82 once, the first pellet, before any status, and a shot on 3 Puncture showed a 213, a pellet after one that added another type. Each case is one status set, read on the pellets that saw it: Puncture alone gives 1 type, however many stacks, and Impact (knockback), Puncture (weakened) and Slash (bleed) give 3. Every number fits the library at 44.1.4.1, within half a unit.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Savvy, no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 82
+        }
+      }
+    },
+    {
+      "name": "Savvy, 2 stacks, no status yet",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 82
+        }
+      }
+    },
+    {
+      "name": "Savvy, 2 stacks, Puncture",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 148,
+          "yellow": 295
+        }
+      }
+    },
+    {
+      "name": "Savvy, 2 stacks, Impact and Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "knockback": 1,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 213,
+          "yellow": 427
+        }
+      }
+    },
+    {
+      "name": "Savvy, 2 stacks, Impact, 3 Puncture and Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "knockback": 1,
+            "weakened": 3,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 279
+        }
+      }
+    },
+    {
+      "name": "Primed Point Blank and Savvy, no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 217
+        }
+      }
+    },
+    {
+      "name": "Primed Point Blank and Savvy, 2 stacks, Puncture",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 283,
+          "yellow": 566
+        }
+      }
+    },
+    {
+      "name": "Primed Point Blank and Savvy, 2 stacks, Puncture and Slash",
+      "scenario": {
+        "build": {
+          "weaponId": "hek",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "galvanized-savvy"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "galvanized-savvy",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 2
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": [],
+          "statuses": {
+            "weakened": 1,
+            "bleed": 1
+          }
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 349,
+          "yellow": 697
+        }
+      }
+    }
+  ]
+}
