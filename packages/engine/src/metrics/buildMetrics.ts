@@ -11,7 +11,9 @@ import type { EnemyStats } from '@/enemy/scaleEnemy';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { AttackMetrics, Fight, Headline } from './attackMetrics';
-import { attackMetrics, tracesOf } from './attackMetrics';
+import { attackMetrics, headlineOf, tracesOf } from './attackMetrics';
+import type { BurstFactor } from './burstFactors';
+import { burstFactorsOf } from './burstFactors';
 import { breakingOf } from './breakResults';
 import {
   checkDetonations,
@@ -36,6 +38,8 @@ import { stanceResult } from './stanceHeadline';
 export type BuildMetrics = Headline & {
   /** What its procs deal over time, which the others leave out (BIBLE §8). */
   readonly dot: Headline;
+  /** The factors of its burst DPS, whose product it is, and each one's share of its gain (BIBLE §15). */
+  readonly burstFactors: readonly BurstFactor[];
   /** The firing mode the headline is for. */
   readonly attackId: string;
   readonly byAttack: readonly AttackMetrics[];
@@ -56,15 +60,6 @@ export type BuildMetrics = Headline & {
   readonly trace: readonly HitTrace[];
   readonly warnings: readonly Warning[];
 };
-
-/** The headline of the firing mode it is for, direct damage and DoT apart. */
-const headlineOf = ({ perShot, burstDps, sustainedDps, lifetimeDamage, dot }: AttackMetrics) => ({
-  perShot,
-  burstDps,
-  sustainedDps,
-  lifetimeDamage,
-  dot,
-});
 
 /** The enemy the hits meet, as the scenario has it: its stats, statuses, DoT stacks and breaks. */
 const fightOf = (scenario: Scenario, loadout: Loadout, assumptions: Partial<Assumptions>) => {
@@ -140,6 +135,7 @@ export const buildMetrics = (
     ...enemyIn(stats, tracesOf(chosen)),
     trace: tracesOf(chosen),
     ...stanceResult(stance, chosen),
+    burstFactors: burstFactorsOf(chosen, attack, stance),
     warnings: [
       ...checksOf(scenario, { loadout, fight, byAttack, stats }),
       ...warnings,

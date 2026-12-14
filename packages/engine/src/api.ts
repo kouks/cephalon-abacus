@@ -21,6 +21,7 @@ export type { Assumption, AssumptionName, Assumptions } from '@/assumptions';
 export type { Contribution, Warning } from '@/build/types';
 export type { EnemyStat, EnemyStats, ScalingTerm } from '@/enemy/scaleEnemy';
 export type { AttackMetrics } from '@/metrics/attackMetrics';
+export type { BurstFactor } from '@/metrics/burstFactors';
 export type { Dealt, LayersLeft } from '@/resolve/applyHit';
 export type { TierDealt } from '@/resolve/dealtOnLayers';
 export type { HitResult } from '@/resolve/resolveHit';

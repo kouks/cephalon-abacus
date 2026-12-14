@@ -72,6 +72,7 @@ describe('evaluate', () => {
       'assumed',
       'attackId',
       'burstDps',
+      'burstFactors',
       'byAttack',
       'dot',
       'layer',

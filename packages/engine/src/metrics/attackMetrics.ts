@@ -79,6 +79,21 @@ const headline = (perShot: number, stats: AttackStats, rates: AttackRates): Head
   };
 };
 
+/** The headline of the firing mode it is for, direct damage and DoT apart. */
+export const headlineOf = ({
+  perShot,
+  burstDps,
+  sustainedDps,
+  lifetimeDamage,
+  dot,
+}: AttackMetrics) => ({
+  perShot,
+  burstDps,
+  sustainedDps,
+  lifetimeDamage,
+  dot,
+});
+
 /** Every hit of a firing mode's shot, and the extra hits they make. */
 export const tracesOf = ({ shots }: Pick<AttackMetrics, 'shots'>): readonly HitTrace[] =>
   shots.flatMap(({ shot }) =>

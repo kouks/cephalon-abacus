@@ -12,6 +12,7 @@ const result: Result = {
   attackId: 'charged',
   perShot: 1234.5,
   burstDps: 9999.4,
+  burstFactors: [],
   sustainedDps: 0,
   lifetimeDamage: Infinity,
   dot: { perShot: 86.1, burstDps: 688.8, sustainedDps: 508.1, lifetimeDamage: Infinity },
