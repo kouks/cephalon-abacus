@@ -9,6 +9,7 @@ import { envelopesOf, filesIn } from '@/user/userFiles';
 
 import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
+import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
 import { buildsIn } from './savedBuilds';
 
 /** The engine's API version, which a link records. Typed by the engine's: a new one won't build here. */
@@ -62,30 +63,38 @@ const bytesOf = (text: string) =>
     char.charCodeAt(0),
   );
 
-/** The builds, graphs and the user's items they use as a link's hash: JSON, deflated, in base64url. */
+/**
+ * The build on screen, the target and run settings, the graphs and the user's items the build uses
+ * as a link's hash: format 2's JSON, deflated, in base64url (ABA-403).
+ */
 export const hashOf = async (
   builds: Builds,
   graphs: readonly Graph[],
   files: readonly LibraryFile[] = [],
 ): Promise<string> => {
-  const carried = envelopesOf(files);
+  const carried = files.length === 0 ? {} : { files: envelopesOf(files) };
   const json = new TextEncoder().encode(
-    JSON.stringify({ apiVersion: API_VERSION, builds, graphs, files: carried }),
+    JSON.stringify({ ...formatTwoOf(builds, graphs), apiVersion: API_VERSION, ...carried }),
   );
   return base64url(await streamed(json, new CompressionStream('deflate-raw')));
 };
 
-/** What a link's hash carries, or nothing where it can't be read: it may be anything. */
+/**
+ * What a link's hash carries, or nothing where it can't be read: it may be anything. Format 2 is
+ * read as format 1, which a link made before it is, and each build gets its modules again.
+ */
 export const linkOf = async (hash: string): Promise<Link | undefined> => {
   try {
     const bytes = await streamed(
       bytesOf(hash.replace(/^#/, '')),
       new DecompressionStream('deflate-raw'),
     );
-    const link = linkSchema.safeParse(JSON.parse(new TextDecoder().decode(bytes)));
-    const builds = link.success ? buildsIn(link.data.builds) : undefined;
-    if (!link.success || builds === undefined) return undefined;
+    const json: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    const link = linkSchema.safeParse(asFormatOne(json));
+    const read = link.success ? buildsIn(link.data.builds) : undefined;
+    if (!link.success || read === undefined) return undefined;
     const { apiVersion, graphs, files } = link.data;
+    const builds = { ...read, builds: read.builds.map(rebuilt) };
     return { apiVersion, builds, graphs: graphsIn(graphs), files: carriedIn(files) };
   } catch {
     return undefined;

@@ -5,7 +5,8 @@ import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { COMPARE } from './buildTabs';
-import { addBuild, DEFAULT_BUILDS, labelBuild } from './builds';
+import { addBuild, DEFAULT_BUILDS, labelBuild, withSlots } from './builds';
+import { formatTwoOf, shownOnly } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, linkOf } from './shareLink';
 
 /** A Felarx and a labelled Braton, the Braton on screen, in expected value. */
@@ -20,16 +21,63 @@ const two = labelBuild(
 
 const GRAPHS = [{ id: 'mine', title: 'Mine', series: ['health'] as const }];
 
+/** A link as one made before format 2 was: all the builds, as JSON, deflated, in base64url. */
+const formatOneHash = async (json: object) => {
+  const stream = new CompressionStream('deflate-raw');
+  const writer = stream.writable.getWriter();
+  void writer.write(new TextEncoder().encode(JSON.stringify(json))).then(() => writer.close());
+  const bytes = new Uint8Array(await new Response(stream.readable).arrayBuffer());
+  return btoa(String.fromCharCode(...bytes))
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replace(/=+$/, '');
+};
+
+/** The Felarx with Primed Point Blank and Blaze in its first slots, as a build screen makes it. */
+const modded = labelBuild(
+  {
+    ...DEFAULT_BUILDS,
+    builds: DEFAULT_BUILDS.builds.map((build) =>
+      withSlots(build, {
+        0: { moduleId: 'primed-point-blank', rank: 10 },
+        1: { moduleId: 'blaze' },
+      }),
+    ),
+  },
+  '1',
+  'Fire',
+);
+
 describe('a share link', () => {
-  it('carries the builds, target, run settings and graphs, in base64url', async () => {
+  it('carries the build on screen alone, the target, run settings and graphs, in base64url (ABA-403)', async () => {
     const hash = await hashOf(two, GRAPHS);
     expect(hash).toMatch(/^[\w-]+$/);
     expect(await linkOf(`#${hash}`)).toEqual({
       apiVersion: API_VERSION,
-      builds: two,
+      builds: shownOnly(two),
       graphs: GRAPHS,
       files: [],
     });
+    expect(shownOnly(two).builds.map(({ name, label }) => `${name} ${label ?? ''}`)).toEqual([
+      'Braton Viral',
+    ]);
+  });
+
+  it('leaves out the modules its slots give again, and what is as the defaults are (ABA-403)', async () => {
+    expect(formatTwoOf(DEFAULT_BUILDS, DEFAULT_GRAPHS)).toEqual({ format: 2 });
+    expect(formatTwoOf(modded, DEFAULT_GRAPHS)).toEqual({
+      format: 2,
+      build: {
+        label: 'Fire',
+        slots: { 0: { moduleId: 'primed-point-blank', rank: 10 }, 1: { moduleId: 'blaze' } },
+      },
+    });
+    expect((await linkOf(await hashOf(modded, DEFAULT_GRAPHS)))?.builds).toEqual(modded);
+  });
+
+  it('opens a link made before format 2, every build in it (ABA-403)', async () => {
+    const hash = await formatOneHash({ apiVersion: 5, builds: two, graphs: GRAPHS, files: {} });
+    expect(await linkOf(hash)).toEqual({ apiVersion: 5, builds: two, graphs: GRAPHS, files: [] });
   });
 
   it('carries the user’s items its builds use, a riven, as they were (ABA-286)', async () => {

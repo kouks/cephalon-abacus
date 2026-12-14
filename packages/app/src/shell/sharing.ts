@@ -7,23 +7,24 @@ import { loadUserFiles } from '@/user/userFiles';
 
 import type { Builds } from './builds';
 import { buildsIn, loadBuilds, saveBuilds } from './savedBuilds';
+import { shownOnly } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, type Link } from './shareLink';
 
 type Kept = Pick<Storage, 'getItem' | 'setItem'> | undefined;
 
 /**
- * Copies a link to the builds, the rivens and other items of the user's they use, and the graphs
- * the browser keeps, and says so, or that it couldn't.
+ * Copies a link to the build on screen, the rivens and other items of the user's it uses, the target
+ * and the graphs the browser keeps, and says so, or that it couldn't (ABA-403).
  */
 export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage()) => {
-  const files = usedIn(builds, loadUserFiles(storage));
+  const files = usedIn(shownOnly(builds), loadUserFiles(storage));
   const url = `${location.origin}/share#${await hashOf(builds, loadGraphs(storage), files)}`;
   try {
     await navigator.clipboard.writeText(url);
     showToast({
       title: 'Link copied',
       description:
-        'It holds your builds, their rivens, target and graphs. Nothing is sent anywhere.',
+        'It holds the build on screen, its rivens, the target and the graphs. Nothing is sent anywhere.',
       tone: 'success',
     });
   } catch {
