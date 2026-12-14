@@ -29,7 +29,18 @@ const burstWith = (warframe: WarframeLayout, enemyId = 'neutral-dummy') => {
 
 it('lists auras for the aura, and Warframe arcanes for the arcanes, not the other’s', () => {
   const aura = warframeOptionsOf('aura', {}, library).map(({ id }) => id);
-  expect(aura).toEqual(['none', 'corrosive-projection']);
+  expect(aura).toEqual([
+    'none',
+    'corrosive-projection',
+    'dead-eye',
+    'empowered-blades',
+    'pistol-amp',
+    'ready-steel',
+    'rifle-amp',
+    'shotgun-amp',
+    'steel-charge',
+    'worthy-comradery',
+  ]);
   const arcanes = warframeOptionsOf('arcane2', { arcane1: ARACHNE }, library).map(({ id }) => id);
   expect(arcanes).toContain('arcane-avenger');
   expect(arcanes).not.toContain('arcane-arachne');

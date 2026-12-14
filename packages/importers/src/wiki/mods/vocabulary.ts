@@ -8,6 +8,11 @@ export type Stat = {
   readonly bucket: string;
   readonly op?: 'ADD';
   readonly times?: 'statusType' | 'comboTier';
+  /** The attacks it reaches, where its words name them. Absent: those its module fits. */
+  readonly filter?: {
+    readonly attackTags: readonly string[];
+    readonly exceptTags?: readonly string[];
+  };
 };
 
 const RIFLES = ['rifle', 'bow', 'crossbow', 'launcher', 'sniper', 'speargun'];

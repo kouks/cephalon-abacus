@@ -29,6 +29,272 @@
         ]
       },
       "effects": [{ "bucket": "enemy.armor", "op": "STACKING_MULTIPLY", "value": -0.18 }]
+    },
+    {
+      "id": "dead-eye",
+      "name": "Dead Eye",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerSniperDamageAuraMod",
+      "source": "https://wiki.warframe.com/w/Dead_Eye",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad receives +52.5% Sniper Rifle Damage"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.525,
+          "filter": { "attackTags": ["sniper"] }
+        }
+      ]
+    },
+    {
+      "id": "empowered-blades",
+      "name": "Empowered Blades",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/FairyQuest/FairyQuestShieldsToCritAuraMod",
+      "source": "https://wiki.warframe.com/w/Empowered_Blades",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": -2,
+      "polarity": "naramon",
+      "description": [
+        "Squad receives +60% Status Chance and Status Damage on Heavy Attacks, but lose 90 Shields per hit."
+      ],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "filter": { "attackTags": ["heavy"], "exceptTags": ["isAoE"] }
+        },
+        {
+          "bucket": "status.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "filter": { "attackTags": ["heavy"], "exceptTags": ["isAoE"] }
+        }
+      ]
+    },
+    {
+      "id": "pistol-amp",
+      "name": "Pistol Amp",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerPistolDamageAuraMod",
+      "source": "https://wiki.warframe.com/w/Pistol_Amp",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad receives +27% Pistol Damage"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.27,
+          "filter": { "attackTags": ["secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "ready-steel",
+      "name": "Ready Steel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerMeleeStartingComboAuraMod",
+      "source": "https://wiki.warframe.com/w/Ready_Steel",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "vazarin",
+      "description": ["Squad begins the mission with +24 Initial Combo"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 24 }]
+    },
+    {
+      "id": "rifle-amp",
+      "name": "Rifle Amp",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerRifleDamageAuraMod",
+      "source": "https://wiki.warframe.com/w/Rifle_Amp",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad receives +27% Rifle Damage"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.27,
+          "filter": { "attackTags": ["primary"], "exceptTags": ["shotgun"] }
+        }
+      ]
+    },
+    {
+      "id": "shotgun-amp",
+      "name": "Shotgun Amp",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerShellDamageAuraMod",
+      "source": "https://wiki.warframe.com/w/Shotgun_Amp",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad receives +18% Shotgun Damage"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.18,
+          "filter": { "attackTags": ["shotgun"] }
+        }
+      ]
+    },
+    {
+      "id": "steel-charge",
+      "name": "Steel Charge",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerMeleeAuraMod",
+      "source": "https://wiki.warframe.com/w/Steel_Charge",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -4,
+      "polarity": "madurai",
+      "description": ["Squad receives +60% Melee Damage"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "filter": { "attackTags": ["melee"] }
+        }
+      ]
+    },
+    {
+      "id": "worthy-comradery",
+      "name": "Worthy Comradery",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerWeakpointCriticalChanceAuraMod",
+      "source": "https://wiki.warframe.com/w/Worthy_Comradery",
+      "gameVersion": "44.1.4.1",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": ["Squad receives +75% Weak Point Critical Chance"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [{ "bucket": "crit.chanceWeakPoint", "op": "STACKING_MULTIPLY", "value": 0.75 }]
     }
   ]
 }
