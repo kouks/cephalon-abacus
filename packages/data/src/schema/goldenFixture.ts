@@ -62,6 +62,8 @@ const observedSchema = object({
   firing: list(
     object({ shots: z.union([positive, z.literal('magazine')]), seconds: positive }),
   ).exactOptional(),
+  /** How many projectiles each shot fired, counted from its numbers: the multishot rounded either way. */
+  projectiles: list(positiveInt).exactOptional(),
   /** What wore an enemy down, layer by layer. The hits go through the layers as the engine has them. */
   depleted: z.array(depletedSchema).min(1).readonly().exactOptional(),
   layered: z.array(layeredSchema).min(1).readonly().exactOptional(),

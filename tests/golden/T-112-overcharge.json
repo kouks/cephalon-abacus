@@ -1,0 +1,121 @@
+{
+  "id": "T-112",
+  "question": "Does Primary Overcharge's multishot add to Split Chamber's, or multiply it?",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Max energy: 380\nUsed Zenith. White damage numbers are 40, yellow 80.\nPhase | Numbers on each of the 10 shots | Engine, average a shot\n-- | -- | --\n1, Overcharge alone | 1: 40, 40; 2: 40, 40, 80; 3: 40, 80; 4: 80, 40, 80; 5: 40, 80; 6: 40, 40; 7: 40, 40; 8: 40, 40, 40; 9: 80, 40, 40; 10: 40, 40  | 1 + 0.35 × max energy ÷ 100 (133%)\n2, with Split Chamber | 1: 40, 40, 80, 40; 2: 40, 40, 80; 3: 40, 80, 40; 4: 80, 40, 80, 40; 5: 40, 40, 40; 6: 40, 40, 40; 7: 40, 40, 80; 8: 40, 40, 40; 9: 80, 40, 40, 80; 10: 40, 40, 40   | 1.9 + 0.35 × max energy ÷ 100 (223%)\n\nCan also confirm that it is additive."
+    },
+    {
+      "on": "2026-12-14",
+      "words": "I confirm the setup and confirm that it was done on an Infested Charger 200."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/355, on the live game, 45.0.2.1 that day: he tests on the live game alone. Simulacrum, a rank 30 Zenith in place of the issue's Veldt, in its auto mode fired a shot at a time, at the body of a level 200 Infested Charger, Steel Path off. The Charger has no armor, so its hits show 39.8 white and 79.7 yellow, the 40 and 80 Pavel read, and the auto mode's x2 between them. Primary Overcharge at rank 5 on a Warframe with 380 max energy and a full bar, nothing cast, so its switch is on: +35% x 380 = +133% multishot. Split Chamber at rank 5 (+90%) in phase 2. Ten single shots a phase, each one's projectiles counted from its numbers. A shot fires the multishot rounded down or up: 2.33 gives 2 or 3, and 1 + 0.9 + 1.33 = 3.23 gives 3 or 4, where multiplying, 1.9 x 2.33 = 4.43, would give 4 or 5 and never the 3 that seven shots of phase 2 showed. So the bonus adds to Split Chamber, as the engine has it. The 24 and 33 projectiles in all are 2.4 and 3.3 a shot.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, Overcharge alone",
+      "scenario": {
+        "build": {
+          "weaponId": "zenith",
+          "attackId": "auto-mode",
+          "modules": [
+            {
+              "moduleId": "primary-overcharge"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-overcharge",
+                "trigger": "whileEnergyAt90",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "maxEnergy": 380
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40,
+          "yellow": 80
+        },
+        "projectiles": [2, 3, 2, 3, 2, 2, 2, 3, 3, 2]
+      }
+    },
+    {
+      "name": "Phase 2, Overcharge and Split Chamber",
+      "scenario": {
+        "build": {
+          "weaponId": "zenith",
+          "attackId": "auto-mode",
+          "modules": [
+            {
+              "moduleId": "primary-overcharge"
+            },
+            {
+              "moduleId": "split-chamber"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-overcharge",
+                "trigger": "whileEnergyAt90",
+                "state": "on"
+              }
+            ]
+          },
+          "elementOrder": [],
+          "player": {
+            "maxEnergy": 380
+          }
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 40,
+          "yellow": 80
+        },
+        "projectiles": [4, 3, 3, 4, 3, 3, 3, 3, 4, 3]
+      }
+    }
+  ]
+}

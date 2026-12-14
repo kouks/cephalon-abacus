@@ -12,6 +12,7 @@ import { compareDepleted } from './depleted';
 import { compareExtras } from './extras';
 import { compareFiring } from './firing';
 import { compareLayered } from './layered';
+import { compareProjectiles } from './projectiles';
 import type { Run } from './replay';
 import { explainHit } from './explain';
 import { compareTicks } from './ticks';
@@ -123,6 +124,7 @@ export const compare = (
     ...compareTotal(observed.arsenalTotal, side),
     ...compareFiring(observed, { attack, stance: run.result.stance }, tolerance),
     ...compareProcs(observed, side),
+    ...compareProjectiles(observed, attack),
     ...compareDepleted(observed, run),
     ...compareLayered(observed, run, tolerance),
     ...compareExtras(observed, attack, tolerance),
