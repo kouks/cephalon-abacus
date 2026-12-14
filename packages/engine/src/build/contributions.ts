@@ -87,14 +87,15 @@ export const startingStacks = ({ conditionals }: Collected): Stacks =>
 export type Moment = { readonly stacks: Stacks; readonly variables: Variables };
 
 const valueOf = (
-  { value, times, shape }: CollectedEffect,
+  { value, times, shape, strength }: CollectedEffect,
   stacks: number,
   variables: Variables,
 ) => {
   const scaling = times.filter(isScaling);
-  const amount = scaling.reduce((product, name) => product * variableOf(name, variables), 1);
-  const whole =
-    value * stacks * (shape === undefined || scaling.length === 0 ? amount : shaped(amount, shape));
+  const start = strength ?? 1;
+  const amount = scaling.reduce((product, name) => product * variableOf(name, variables), start);
+  const bare = shape === undefined || (scaling.length === 0 && strength === undefined);
+  const whole = value * stacks * (bare ? amount : shaped(amount, shape));
   return shape?.max === undefined ? whole : Math.min(whole, shape.max);
 };
 
