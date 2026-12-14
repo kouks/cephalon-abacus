@@ -89,6 +89,16 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     );
   });
 
+  it('gives each attack its part of a trigger per firing mode, an explosion its parent’s (ABA-319)', () => {
+    const split = LAUNCHER.replace('"Active"', '"Semi / Charge"');
+    const { gun, notes } = gunFrom(split);
+    // The detonation's index is 2, whose part is Charge: it has its parent's.
+    expect(gun.attacks.map(({ trigger }) => trigger)).toEqual(['semi', 'semi']);
+    expect(notes.filter((note) => note.includes('Trigger'))).toEqual([]);
+    const unplaced = split.replace('Trigger = "Auto", IncarnonCharges', 'IncarnonCharges');
+    expect(gunFrom(unplaced).notes).toContain('Incarnon.Incarnon Form.Trigger: "Semi / Charge"');
+  });
+
   it('maps its Incarnon form apart, charged on weak point hits (ABA-157)', () => {
     const { gun } = gunFrom(LAUNCHER);
     expect(gun.attacks.map(({ id }) => id)).toEqual(['normal', 'grenade-detonation']);
