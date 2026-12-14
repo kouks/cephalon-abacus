@@ -4,19 +4,22 @@ import { expect, it } from 'vitest';
 
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { browserStorage, loadGraphs } from '@/sample/stored';
+import { makeEngineNow } from '@/testing/engine';
+import { felarxRiven, userModules } from '@/testing/userRiven';
+import { saveUserFiles } from '@/user/userFiles';
 
-import { DEFAULT_BUILDS, labelBuild } from '../builds';
+import { type Builds, DEFAULT_BUILDS, labelBuild } from '../builds';
 import { loadBuilds, saveBuilds } from '../savedBuilds';
 import { hashOf } from '../shareLink';
 import { SharedLink } from './SharedLink';
 
 const Build = () => <p>Build screen at {useLocation().hash || 'no hash'}</p>;
 
-const open = (hash: string) =>
+const open = (hash: string, engine = makeEngineNow()) =>
   render(
     <MemoryRouter initialEntries={[`/share#${hash}`]}>
       <Routes>
-        <Route path="/share" element={<SharedLink />} />
+        <Route path="/share" element={<SharedLink engine={engine} />} />
         <Route path="/build" element={<Build />} />
       </Routes>
     </MemoryRouter>,
@@ -44,4 +47,34 @@ it('opens the player’s own builds, as they were, from a link it can’t read',
   expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
   expect(loadBuilds(browserStorage())?.builds.map(({ label }) => label)).toEqual(['Mine']);
   expect(loadGraphs(browserStorage())).toEqual(DEFAULT_GRAPHS);
+});
+
+/** The builds with a module on the first build's first slot. */
+const withModule = ({ builds, ...rest }: Builds, moduleId: string): Builds => ({
+  ...rest,
+  builds: builds.map((each, index) =>
+    index > 0
+      ? each
+      : {
+          ...each,
+          build: { ...each.build, modules: [...each.build.modules, { moduleId }] },
+          slots: { ...each.slots, 0: { moduleId } },
+        },
+  ),
+});
+
+it('keeps a riven of the player’s id with other stats under a new id, its build on it (ABA-286)', async () => {
+  const theirs = { ...felarxRiven, description: ['+90% Critical Chance'] };
+  saveUserFiles(browserStorage(), [userModules(felarxRiven)]);
+  saveBuilds(browserStorage(), labelBuild(DEFAULT_BUILDS, '1', 'Mine'));
+  const engine = makeEngineNow();
+  const link = withModule(labelBuild(DEFAULT_BUILDS, '1', 'Theirs'), felarxRiven.id);
+  open(await hashOf(link, GRAPHS, [userModules(theirs)]), engine);
+  expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
+  const renamed = `${felarxRiven.id}-2`;
+  const kept = loadBuilds(browserStorage())?.builds.at(-1)?.build.modules;
+  expect(kept?.map(({ moduleId }) => moduleId)).toContain(renamed);
+  const modules = (await engine.library()).modules;
+  expect(modules.get(renamed)?.description).toEqual(theirs.description);
+  expect(modules.get(felarxRiven.id)?.description).toEqual(felarxRiven.description);
 });

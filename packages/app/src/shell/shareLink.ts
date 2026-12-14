@@ -1,9 +1,11 @@
 import { int, object, unknown } from 'zod';
 
+import type { LibraryFile } from '@abacus/data/load/readItems';
 import type { Result } from '@abacus/engine';
 
 import type { Graph } from '@/sample/layout';
 import { graphsIn } from '@/sample/stored';
+import { envelopesOf, filesIn } from '@/user/userFiles';
 
 import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
@@ -12,15 +14,28 @@ import { buildsIn } from './savedBuilds';
 /** The engine's API version, which a link records. Typed by the engine's: a new one won't build here. */
 export const API_VERSION: Result['apiVersion'] = 5;
 
-/** What a link carries: its builds, target and run settings, and its graphs. */
+/** What a link carries: its builds, target and run settings, its graphs, and the user's items. */
 export type Link = {
   readonly apiVersion: number;
   readonly builds: Builds;
   /** None where they couldn't be read: the player's own stay. */
   readonly graphs: readonly Graph[] | undefined;
+  /** The user's items its builds use, a riven (ABA-286); none where they couldn't be read. */
+  readonly files: readonly LibraryFile[];
 };
 
-const linkSchema = object({ apiVersion: int(), builds: unknown(), graphs: unknown() });
+const linkSchema = object({
+  apiVersion: int(),
+  builds: unknown(),
+  graphs: unknown(),
+  files: unknown(),
+});
+
+/** A link's files, as an export holds them, or none: a link from before them has none. */
+const carriedIn = (files: unknown) => {
+  const read = filesIn(JSON.stringify(files ?? {}));
+  return typeof read === 'string' ? [] : read;
+};
 
 /** The bytes through a compression stream, or out of one. */
 const streamed = async (
@@ -47,10 +62,15 @@ const bytesOf = (text: string) =>
     char.charCodeAt(0),
   );
 
-/** The builds and graphs as a link's hash: JSON, deflated, in base64url. */
-export const hashOf = async (builds: Builds, graphs: readonly Graph[]): Promise<string> => {
+/** The builds, graphs and the user's items they use as a link's hash: JSON, deflated, in base64url. */
+export const hashOf = async (
+  builds: Builds,
+  graphs: readonly Graph[],
+  files: readonly LibraryFile[] = [],
+): Promise<string> => {
+  const carried = envelopesOf(files);
   const json = new TextEncoder().encode(
-    JSON.stringify({ apiVersion: API_VERSION, builds, graphs }),
+    JSON.stringify({ apiVersion: API_VERSION, builds, graphs, files: carried }),
   );
   return base64url(await streamed(json, new CompressionStream('deflate-raw')));
 };
@@ -65,7 +85,8 @@ export const linkOf = async (hash: string): Promise<Link | undefined> => {
     const link = linkSchema.safeParse(JSON.parse(new TextDecoder().decode(bytes)));
     const builds = link.success ? buildsIn(link.data.builds) : undefined;
     if (!link.success || builds === undefined) return undefined;
-    return { apiVersion: link.data.apiVersion, builds, graphs: graphsIn(link.data.graphs) };
+    const { apiVersion, graphs, files } = link.data;
+    return { apiVersion, builds, graphs: graphsIn(graphs), files: carriedIn(files) };
   } catch {
     return undefined;
   }

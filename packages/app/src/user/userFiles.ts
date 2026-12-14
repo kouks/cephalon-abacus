@@ -16,13 +16,13 @@ const USER_FOLDER = 'user/';
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Each file's envelope by its path: what is kept, and exported. */
+/** Each file's envelope by its path: what is kept, exported, and carried by a link. */
+export const envelopesOf = (files: readonly LibraryFile[]) =>
+  Object.fromEntries(files.map(({ path, text }) => [path, JSON.parse(text) as unknown]));
+
+/** The envelopes as the browser keeps them and a file exports them. */
 export const exportOf = (files: readonly LibraryFile[]): string =>
-  JSON.stringify(
-    Object.fromEntries(files.map(({ path, text }) => [path, JSON.parse(text) as unknown])),
-    null,
-    2,
-  );
+  JSON.stringify(envelopesOf(files), null, 2);
 
 /** The files an export holds, or why it holds none. */
 export const filesIn = (text: string): readonly LibraryFile[] | string => {
@@ -70,7 +70,11 @@ const envelopeOf = (text: string): Envelope | undefined => {
     : undefined;
 };
 
-const idOf = (item: unknown) => (isRecord(item) ? item['id'] : undefined);
+export const idOf = (item: unknown) => (isRecord(item) ? item['id'] : undefined);
+
+/** Every item of the files. */
+export const itemsIn = (files: readonly LibraryFile[]): readonly unknown[] =>
+  files.flatMap(({ text }) => envelopeOf(text)?.items ?? []);
 
 /** A file's items with another's of the same path, each of the other's replacing one of its id. */
 const joined = (kept: LibraryFile, added: LibraryFile): LibraryFile => {
@@ -105,13 +109,20 @@ export const withModule = (files: readonly LibraryFile[], mod: Module) => {
   ]);
 };
 
-/** The files without the item of an id; a file left with none goes too. */
-export const withoutItem = (files: readonly LibraryFile[], id: string): readonly LibraryFile[] =>
+/** The files with the items whose ids `keep` keeps; a file left with none goes too. */
+export const itemsWhere = (
+  files: readonly LibraryFile[],
+  keep: (id: unknown) => boolean,
+): readonly LibraryFile[] =>
   files.flatMap((file) => {
     const envelope = envelopeOf(file.text);
     if (envelope === undefined) return [file];
-    const items = envelope.items.filter((item) => idOf(item) !== id);
+    const items = envelope.items.filter((item) => keep(idOf(item)));
     return items.length === 0
       ? []
       : [{ path: file.path, text: JSON.stringify({ ...envelope, items }) }];
   });
+
+/** The files without the item of an id. */
+export const withoutItem = (files: readonly LibraryFile[], id: string) =>
+  itemsWhere(files, (other) => other !== id);
