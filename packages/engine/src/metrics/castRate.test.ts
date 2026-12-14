@@ -78,7 +78,7 @@ describe('ability casts at the scenario’s cast rate (ABA-341)', () => {
     expect(stacksOf(fightWith({})).every(([, stacks]) => stacks === 0)).toBe(true);
   });
 
-  it('count a module cast in place of a reload too: Resupply’s, at the end of the magazine', () => {
+  it('count a module cast in place of a reload too, with no rate: Resupply’s, at the end of the magazine', () => {
     const resupply = mod('resupply', [], {
       spawns: [
         {
@@ -95,7 +95,7 @@ describe('ability casts at the scenario’s cast rate (ABA-341)', () => {
         reloadByCast: true,
         conditionals: { all: 'off', overrides: [] },
       },
-      scenario: { duration: 8, castRate: 0.1 },
+      scenario: { duration: 8 },
     });
     const shots = trace.filter(({ extraOf }) => extraOf === undefined);
     const castAt = 45 / 8;
