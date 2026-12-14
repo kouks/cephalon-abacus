@@ -79,6 +79,14 @@ describe('Melee Careen (the wiki’s page, ABA-310)', () => {
     expect(gainOf({ cold: 9.5, modules: [CAREEN] })).toBeCloseTo(1.75, 12);
   });
 
+  it('traces the Cold stacks it read (ABA-340)', () => {
+    const [hit] = measured({ cold: 10, modules: [CAREEN] }).trace;
+    const careen = hit?.factors.find(({ name }) => name === 'final.careen');
+    expect(careen?.effects.map(({ read }) => read)).toEqual([
+      { what: 'stacksOf:cold', amount: 10 },
+    ]);
+  });
+
   it('multiplies with Pressure Point rather than adding to it', () => {
     const both = [CAREEN, PRESSURE_POINT];
     expect(gainOf({ cold: 10, modules: both }, [PRESSURE_POINT])).toBeCloseTo(2.5, 12);

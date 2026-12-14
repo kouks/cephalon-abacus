@@ -38,3 +38,10 @@ it('calls the reduction factor damage taken, and names the type a debuff makes t
   const lines = taken.flatMap(({ effects }) => effects.map(describeEffect));
   expect(lines).toContain('Hakchum (in its storm) +150% Cold');
 });
+
+it('says what a bonus that scales read (ABA-340)', () => {
+  const surge = factorsOf('secondary-surge').filter(({ name }) => name === 'final.surge');
+  expect(surge.flatMap(({ effects }) => effects.map(describeEffect))).toEqual([
+    'Secondary Surge +700% (14 of 14 stacks), from 150 energy',
+  ]);
+});

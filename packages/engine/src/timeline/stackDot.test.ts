@@ -17,6 +17,7 @@ const dotOf = (
   tier,
   chance,
   seed,
+  made: { kept: [], tier: 1, procs: 1 },
   factors: [],
   damage: 0,
   times: [0, 1, 2, 3, 4, 5],

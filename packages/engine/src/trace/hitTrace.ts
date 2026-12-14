@@ -114,6 +114,8 @@ export type DotTrace = {
   /** How likely the hit is to be of the tier. */
   readonly chance: number;
   readonly seed: number;
+  /** The seed's parts: the hit's factors it kept, × its tier's multiplier, × its procs (ABA-340). */
+  readonly made: Readonly<{ kept: readonly Factor[]; tier: number; procs: number }>;
   /** In the order of the tick formula. A tick is their product. */
   readonly factors: readonly Factor[];
   /** One tick, not rounded. */

@@ -1,6 +1,14 @@
+import type { Variable } from '@abacus/data/schema/effect';
 import type { Contribution, Factor } from '@abacus/engine';
 
-import { formatBonus, formatDamage, formatFlat, formatMultiplier } from '@/format/numbers';
+import {
+  formatBonus,
+  formatDamage,
+  formatFlat,
+  formatMultiplier,
+  formatShare,
+  formatStat,
+} from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 type Final = `final.${string}`;
@@ -57,21 +65,53 @@ export const nameOfFactor = (own: readonly Factor[]) => {
   return sources.length > 0 ? sources.join(', ') : factorWords(name);
 };
 
+/** A damage type's name from its id: "Cold". */
+const typeName = (type: string) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`;
+
 /** The type a debuff makes the enemy take more of, where it is one: " Cold" for Hakchum's. */
 const typeTaken = (bucket: string) => {
   const type = /^enemy\.damageByType\.(.+)$/.exec(bucket)?.[1];
-  return type === undefined ? '' : ` ${type.charAt(0).toUpperCase()}${type.slice(1)}`;
+  return type === undefined ? '' : ` ${typeName(type)}`;
+};
+
+type Typed = Extract<Variable, `${string}:${string}`>;
+type Kind = Exclude<Variable, Typed | 'stack' | 'abilityStrength'> | 'stacksOf' | 'statusChanceOf';
+
+/** What a bonus that scales read, in words, so a new variable doesn't build without them (ABA-340). */
+const READ_WORDS: Readonly<Record<Kind, (amount: number, type: string) => string>> = {
+  stacksOf: (amount, type) => `${formatStat(amount)} ${type} stacks on the target`,
+  statusChanceOf: (amount, type) => `${formatShare(amount)} ${type} status chance`,
+  statusType: (amount) => `${formatStat(amount)} status types on the target`,
+  comboTier: (amount) => `combo tier ${formatStat(amount)}`,
+  armor: (amount) => `${formatStat(amount)} armor`,
+  shields: (amount) => `${formatStat(amount)} shields`,
+  overshields: (amount) => `${formatStat(amount)} overshields`,
+  energy: (amount) => `${formatStat(amount)} energy`,
+  maxEnergy: (amount) => `${formatStat(amount)} max energy`,
+  baseAoeRadius: (amount) => `a ${formatStat(amount)} m base radius`,
+  magazine: (amount) => `a magazine of ${formatStat(amount)}`,
+};
+
+const isKind = (kind: string): kind is Kind => kind in READ_WORDS;
+
+/** ", from 10 Cold stacks on the target". */
+const readFrom = ({ read }: Contribution) => {
+  const [kind = '', type = ''] = read?.what.split(':') ?? [];
+  return read === undefined || !isKind(kind)
+    ? ''
+    : `, from ${READ_WORDS[kind](read.amount, typeName(type))}`;
 };
 
 /**
  * A module's part in a factor: "Primed Point Blank +165% (2 of 4 stacks)", "Hakchum (in its storm)
- * +150% Cold".
+ * +150% Cold", "Melee Careen +150%, from 10 Cold stacks on the target".
  */
-export const describeEffect = ({ source, bucket, op, value, conditional }: Contribution) => {
+export const describeEffect = (effect: Contribution) => {
+  const { source, bucket, op, value, conditional } = effect;
   const bonus = op === 'ADD' || op === 'OVERRIDE' ? formatFlat(value) : formatBonus(value);
   const stacks =
     conditional === undefined ? '' : ` (${conditional.stacks} of ${conditional.maxStacks} stacks)`;
-  return `${source.name} ${bonus}${typeTaken(bucket)}${stacks}`;
+  return `${source.name} ${bonus}${typeTaken(bucket)}${stacks}${readFrom(effect)}`;
 };
 
 /** Damage is a number, every other factor a multiplier. */

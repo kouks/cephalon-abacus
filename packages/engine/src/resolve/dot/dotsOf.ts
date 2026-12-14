@@ -9,7 +9,7 @@ import type { Met } from '@/resolve/factors/layerFactors';
 import type { Target } from '@/resolve/target';
 import type { DotTrace, Factor } from '@/trace/hitTrace';
 
-import { seedOf } from './seed';
+import { keptOf, seedOf } from './seed';
 import { tickOf } from './tick';
 import { tickTimes } from './tickTimes';
 
@@ -72,6 +72,7 @@ const seededOf = ({ procs, extra = [], chain }: Inflicted): readonly Seeded[] =>
 export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTrace[] => {
   const { crit, chain, met, target } = inflicted;
   const { procTotals, totals, assumptions, stats } = built;
+  const kept = keptOf(chain, assumptions);
   const hitSeed = seedOf(chain, assumptions);
   const context = { procTotals, totals, target, met, assumptions };
   return seededOf(inflicted).flatMap(({ status, count, extraFaction }) => {
@@ -82,7 +83,8 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
     return stacksOf(dot, count, assumptions).flatMap(({ procs: many, share }) =>
       crit.tiers.map((entry): DotTrace => {
         const { tier, chance, boost } = entry;
-        const tierSeed = seed * shareMultiplier(entry, crit.multiplier.value) * many;
+        const multiplier = shareMultiplier(entry, crit.multiplier.value);
+        const tierSeed = seed * multiplier * many;
         return {
           status,
           count: share,
@@ -91,6 +93,7 @@ export const dotsOf = (built: BuiltAttack, inflicted: Inflicted): readonly DotTr
           ...(extraFaction === undefined ? {} : { extraFaction }),
           chance,
           seed: tierSeed,
+          made: { kept, tier: multiplier, procs: many },
           times,
           ...tickOf(dot, tierSeed, context),
         };

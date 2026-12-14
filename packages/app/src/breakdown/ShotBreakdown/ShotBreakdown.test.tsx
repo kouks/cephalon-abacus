@@ -66,6 +66,11 @@ it('has a card for each DoT the shot set off, which shows its tick in place of a
   expect(screen.getByRole('heading', { name: must(tick, 'A tick').title })).toBeTruthy();
   const table = screen.getByRole('table', { name: 'The tick’s factors' });
   expect(within(table).getByRole('rowheader', { name: /^Seed/ })).toBeTruthy();
+  // The seed's parts (ABA-340): the hit's base damage, and the factors it kept.
+  const seed = tickTableOf(must(tick, 'A tick'), shot.nameOf).rows.find(
+    ({ name }) => name === 'Seed',
+  );
+  expect(seed?.from[0]).toMatch(/^The hit’s base damage, [\d,.]+/);
   expect(within(table).getByRole('rowheader', { name: /^Plus 1/ })).toBeTruthy();
   expect(within(table).getByRole('rowheader', { name: 'One tick' })).toBeTruthy();
   expect(within(table).queryByRole('columnheader', { name: 'All' })).toBeNull();
@@ -102,6 +107,8 @@ it('lists the 0-damage extra hit beside the pellets, and its tick’s faction ag
   ]);
   const seed = table.getByRole('rowheader', { name: /^Seed/ });
   expect(seed.closest('tr')?.textContent).toContain(formatPartial(tick.dot.seed / 1.55));
+  const made = tickTableOf(tick, shot.nameOf).rows.find(({ name }) => name === 'Seed');
+  expect(made?.from[0]).toMatch(/^The hit’s base damage, [\d,.]+, with its faction 1\.55x/);
 });
 
 it('names the hooks that changed the shot, and the fields they changed, as it fired', () => {

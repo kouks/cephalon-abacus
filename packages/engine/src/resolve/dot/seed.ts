@@ -32,8 +32,10 @@ const isKept = ({ name }: Factor, assumptions: Seeding) => {
   return KEPT.has(name) || name.startsWith('final.');
 };
 
-/** A proc's seed before its crit tier: the product of the hit's factors it keeps (T-59: a beam's ramp). */
+/** The hit's factors a proc's seed keeps (T-59: a beam's ramp). */
+export const keptOf = (factors: readonly Factor[], assumptions: Seeding): readonly Factor[] =>
+  factors.filter((each) => isKept(each, assumptions));
+
+/** A proc's seed before its crit tier: the product of the hit's factors it keeps. */
 export const seedOf = (factors: readonly Factor[], assumptions: Seeding): number =>
-  factors
-    .filter((each) => isKept(each, assumptions))
-    .reduce((product, { value }) => product * value, 1);
+  keptOf(factors, assumptions).reduce((product, { value }) => product * value, 1);
