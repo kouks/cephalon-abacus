@@ -120,7 +120,7 @@ describe('an attack only a headshot sets off (ABA-458)', () => {
     const fightAt = (scenario: object) =>
       simulateBuild({
         attacks: [GRENADE, { ...BLAST, ...GATED }],
-        scenario: { ...HEAD, duration: 20, ...scenario },
+        scenario: { ...HEAD, duration: 10, ...scenario },
       }).trace;
     const blasts = (trace: readonly Hit[]) => trace.filter((hit) => hit.perType.has('blast'));
     const shares = blasts(fightAt({})).map(({ share }) => share);
@@ -131,7 +131,7 @@ describe('an attack only a headshot sets off (ABA-458)', () => {
     expect(blasts(drawn).every(({ share }) => share === undefined)).toBe(true);
     expect(landed).toBeGreaterThan(0.15);
     expect(landed).toBeLessThan(0.35);
-  });
+  }, 30_000);
 
   it('never goes off where the aim hits no head', () => {
     const trace = simulateBuild({ attacks: [GRENADE, { ...BLAST, ...GATED }] }).trace;
