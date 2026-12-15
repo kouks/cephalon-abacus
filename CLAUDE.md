@@ -21,7 +21,7 @@ This file has what every task needs. Each package's own conventions are in a `CL
 1. **Right numbers, shown working.** All maths is deterministic, unit-tested code in `packages/engine`. Every result carries a trace that names every factor; a number the trace can't explain is a bug.
 2. **Everything is a module.** A weapon is data; a mod is a list of effects on named buckets. The engine never branches on a weapon or mod id: what effects can't express goes through a registered hook.
 3. **The game changes, the code doesn't.** Damage types, buckets, factions, scaling curves and every item live in versioned data files. A balance patch is a data change.
-4. **Verified against the game.** Wiki examples become unit tests; in-game measurements become golden fixtures that run on every pull request. A rule nobody has confirmed sits behind a named assumption until a test settles it.
+4. **Verified against the game.** Wiki examples become unit tests; in-game measurements become golden fixtures that run on every pull request. A rule the wiki doesn't settle sits behind a named assumption until Pavel or a test settles it; tests are regressions, asked for when the engine is off (the `in-game-test` skill).
 5. **Small, readable code.** Lint and an architecture test enforce small files, small functions and strict boundaries.
 6. **Accessible.** Interactive parts of the app are built on React Aria. Text contrast is tested.
 
