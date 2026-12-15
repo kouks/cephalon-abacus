@@ -32,7 +32,6 @@ describe('an evolution’s effects (ABA-260)', () => {
   it.each([
     ['Increase Base Damage by +24.', 'base.damage', 24],
     ['Increase Base Critical Chance by +12%.', 'base.critChance', 0.12],
-    ['-10% Critical Chance', 'base.critChance', -0.1],
     ['Increase Base Critical Damage Multiplier by +0.4x.', 'base.critMultiplier', 0.4],
     ['Increase Base Status by +6% per projectile.', undefined, 0],
     ['Increase Base Status Chance by +10%', 'base.statusChance', 0.1],
@@ -43,6 +42,13 @@ describe('an evolution’s effects (ABA-260)', () => {
   ])('adds "%s" to the base: %s (ABA-277)', (text, bucket, value) => {
     const want = bucket === undefined ? [] : [{ bucket, op: 'ADD', value }];
     expect(effectsOf([text])).toEqual(want);
+  });
+
+  it.each([
+    ['-10% Critical Chance', 'crit.chanceFlat', -0.1],
+    ['+20% Status Chance', 'status.chanceFlat', 0.2],
+  ])('adds "%s" after mods, flat: %s (ABA-421)', (text, bucket, value) => {
+    expect(effectsOf([text])).toEqual([{ bucket, op: 'ADD', value }]);
   });
 
   it.each([
