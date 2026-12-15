@@ -14,6 +14,7 @@ This file has what every task needs. Each package's own conventions are in a `CL
 | `packages/app/CLAUDE.md`               | The app, components, the design system, numbers and copy                                                         |
 | `tests/golden/CLAUDE.md`               | How a report becomes a golden fixture                                                                            |
 | `.claude/skills/in-game-test/SKILL.md` | Asking for in-game tests, pushing back, and recording readings: the `in-game-test` skill                         |
+| `.claude/skills/release/SKILL.md`      | Releasing the app: its versions, the changelog, the release pull request and the tag: the `release` skill        |
 | `docs/data-updates.md`                 | Refreshing the library for a new game version                                                                    |
 
 ## Product pillars
@@ -44,8 +45,10 @@ pnpm dev                  # the app (Vite), with the engine in a Web Worker
 pnpm build                # every package, then the app into packages/app/dist
 pnpm storybook            # the design system's workshop, on port 6006
 pnpm storybook:build      # Storybook into packages/app/storybook-static (CI builds it)
-pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on main
-pnpm app:preview <alias> # build, then upload a version that isn't deployed, at <alias>-cephalon-abacus.<subdomain>.workers.dev; CI does it per pull request
+pnpm app:deploy           # build, then put packages/app/dist live on Cloudflare Workers (wrangler.jsonc); CI does it on a release tag
+pnpm app:preview <alias> # build, then upload a version that isn't deployed, at <alias>-cephalon-abacus.<subdomain>.workers.dev; CI does it per pull request, and at `main` for staging
+pnpm release:prepare      # the next app and engine versions from the commits since the last tag, and their CHANGELOG.md entry (`--version X.Y.Z` sets the app's)
+pnpm release:notes <v>    # that version's CHANGELOG.md entry, for its GitHub release
 pnpm lint                 # ESLint, zero warnings allowed
 pnpm format               # Prettier write  (format:check in CI)
 pnpm typecheck            # tsc -b across the workspace, tools last
@@ -127,7 +130,9 @@ packages/
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe; screenshots/ is a
                     player's own, which screenshots.spec.ts reads for real
-tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
+tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/),
+                    the release's versions and changelog (release/)
+CHANGELOG.md        every release, newest first, written by release:prepare
 eslint/             ESLint config modules, composed by eslint.config.ts
 docs/data-updates.md   refreshing the library for a new game version
 .github/            workflows, Dependabot, the shared setup action, the issue forms
@@ -203,19 +208,38 @@ Split long files by concern, extract helpers, and use early returns and lookup t
   ```
   branch  ^(feat|fix|perf|refactor|style|test|docs|build|ci|chore|revert)/aba-[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*$
   header  ^(feat|fix|perf|refactor|style|test|docs|build|ci|chore|revert)\(ABA-[1-9][0-9]*\)!?: [a-z].*$   (≤ 72 characters)
+  release ^release/\d+\.\d+\.\d+$, titled ^chore\(release\): \d+\.\d+\.\d+$ with the branch's version
   ```
 
 - **Ticket status:** once Linear's GitHub integration is connected, a linked ticket moves to In Progress when its PR opens and to Done when it merges (Settings → Team → Workflows & automations changes this). Until then, set the status in Linear by hand.
 - **Stacked pull requests** follow Linear's "blocked by": branch from the blocker's branch, open the PR against it, and retarget it to `main` once the first is merged.
-- **Exempt from the ID rules:** Dependabot's branches and its `chore(deps)` pull requests. Nothing else.
+- **Exempt from the ID rules:** Dependabot's branches and its `chore(deps)` pull requests, and a release's (`release/X.Y.Z`, `chore(release): X.Y.Z`, the `release` skill). Nothing else.
 - **Don't commit to `main` directly.** lefthook: pre-commit runs Prettier and ESLint on staged files; commit-msg checks (and fills in) the message; pre-push checks the branch name, then runs typecheck and tests. Don't bypass hooks with `--no-verify`.
+
+## Releases and versions
+
+- **Only a tag goes live.** A merge to `main` goes to staging. A release is a pull request from `release/X.Y.Z` that `pnpm release:prepare` writes. Once it is merged, its commit is tagged `vX.Y.Z`, which deploys it and publishes a GitHub release. The `release` skill does all of it, and has the details.
+- **Three versions:**
+  - the app's (`packages/app/package.json`, the tag);
+  - the engine's (`packages/engine/package.json`), which only commits to `packages/engine/src` move;
+  - the game version the library targets.
+
+  The footer shows the first two; the changelog shows all three.
+
+- **The commits set the versions,** so a type and a `!` mean something to a release:
+  - a `!` bumps the major (the minor while 0.x), and marks a change that breaks what a player keeps: a saved build, a link or a user file;
+  - a `feat` bumps the minor, and anything else the patch;
+  - `feat`, `fix` and `perf` summaries are the changelog's lines, so write them for a player.
+
+  1.0.0 is the public launch.
 
 ## CI (GitHub Actions)
 
-- `.github/workflows/ci.yml`, on every pull request and push to `main`: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, Storybook's build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main`, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
-- `featured`, in the same workflow: `pnpm featured:check`, the landing page's featured builds against what the engine and library give their links now (ABA-497). Each link fights its own runs on the main thread, about 45 s for 200, too slow for `pnpm test`, so it is a Vitest project of its own, out of `test` and `test:coverage`. It runs on every push to `main`, and on a pull request where the engine, the library or the app changes (`packages/engine/`, `packages/data/`, `packages/app/`, `vitest.config.ts` or `pnpm-lock.yaml`, as `changes` finds); skipped, it counts as passed.
+- `.github/workflows/ci.yml`, on every pull request, push to `main` and release tag: `checks` (format, lint, typecheck, unit tests with coverage, golden fixtures, `data:validate`, build, Storybook's build, and `pnpm bench`, which can't fail it) and `e2e` (Playwright's Chromium, `pnpm test:e2e`). `e2e` runs on every push to `main` and release tag, and on a pull request only where it changes the app (`packages/app/`, `tests/e2e/`, `playwright.config.ts` or `pnpm-lock.yaml`, as the `changes` job finds); skipped, it counts as passed, so it can be a required check. A failed e2e run uploads the Playwright report and traces.
+- `featured`, in the same workflow: `pnpm featured:check`, the landing page's featured builds against what the engine and library give their links now (ABA-497). Each link fights its own runs on the main thread, about 45 s for 200, too slow for `pnpm test`, so it is a Vitest project of its own, out of `test` and `test:coverage`. It runs on every push to `main` and release tag, and on a pull request where the engine, the library or the app changes (`packages/engine/`, `packages/data/`, `packages/app/`, `vitest.config.ts` or `pnpm-lock.yaml`, as `changes` finds); skipped, it counts as passed.
 - `preview`, in the same workflow, on a pull request that changes the app, after `checks`, from this repository alone (forks and Dependabot get no secrets): `pnpm app:preview pr-<number>`, a version uploaded but not deployed, at a workers.dev preview address it puts in one comment on the pull request and keeps up to date (ABA-174). Not a required check: Cloudflare being down mustn't block a merge.
-- `deploy`, in the same workflow, after `checks`, `e2e` and `featured` on a push to `main` alone: `pnpm app:deploy`, with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
+- `staging`, in the same workflow, after `checks`, `e2e` and `featured` on a push to `main`: `pnpm app:preview main`, a version uploaded but not deployed, at `main-cephalon-abacus.kx-personal.workers.dev` (ABA-460).
+- `deploy`, in the same workflow, after `checks`, `e2e` and `featured` on a release tag (`v*`) alone: it checks that the tag is the app's version and on `main`, then `pnpm app:deploy`, then a GitHub release with the tag's `CHANGELOG.md` entry (ABA-460). The deploy runs with the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (ABA-172). `wrangler.jsonc` sits at the root, since the build runs across the workspace: the Worker serves `packages/app/dist` with single-page-app fallback, at its custom domain, abacus.idalon.com. Cloudflare's own Git builds stay off, so only CI deploys.
 - `.github/workflows/pull-request-title.yml` checks the title and its ticket ID against the branch.
 - `.github/workflows/audit.yml`: `pnpm deps:audit` on pull requests, pushes to `main` and weekly. Fails on high or critical.
 - **Dependabot** (`.github/dependabot.yml`): npm, weekly, minor and patch only, grouped into one pull request, and only for releases a week old. Majors are done by hand (TypeScript stays `~6.0`).

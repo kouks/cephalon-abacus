@@ -20,7 +20,7 @@ export const link = style([
   { color: theme.color.text.secondary, textUnderlineOffset: '3px', borderRadius: theme.radius.sm },
 ]);
 
-export const links = style([credits, { display: 'flex', gap: theme.space[4] }]);
+export const links = style([credits, { display: 'flex', flexWrap: 'wrap', gap: theme.space[4] }]);
 
 /** A button that reads as the link beside it. */
 export const button = style([
