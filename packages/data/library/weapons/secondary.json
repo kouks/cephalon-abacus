@@ -1358,6 +1358,144 @@
       ]
     },
     {
+      "id": "balefire-charger",
+      "name": "Balefire Charger",
+      "uniqueName": "/Lotus/Powersuits/IronFrame/BlastWeapon",
+      "source": "https://wiki.warframe.com/w/Balefire_Charger",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "AOE"],
+      "family": "balefire-charger",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "electricity": 500 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "gunCOMode": "none",
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "electricity": 1500 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "chargeTime": 2,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "gunCOMode": "none",
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "alt-fire-shot",
+          "name": "Alt Fire Shot",
+          "damage": { "electricity": 500 },
+          "trigger": "burst",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "burstCount": 4,
+          "burstDelay": 0.4,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "balefire-charger-prime",
+      "name": "Balefire Charger Prime",
+      "uniqueName": "/Lotus/Powersuits/IronFrame/BlastWeaponPrime",
+      "source": "https://wiki.warframe.com/w/Balefire_Charger",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "AOE"],
+      "family": "balefire-charger",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "uncharged-shot",
+          "name": "Uncharged Shot",
+          "damage": { "electricity": 500 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "electricity": 1500 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "chargeTime": 2,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "alt-fire-shot",
+          "name": "Alt Fire Shot",
+          "damage": { "electricity": 500 },
+          "trigger": "burst",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.1,
+          "fireRate": 0.75,
+          "ammoCost": 0,
+          "burstCount": 4,
+          "burstDelay": 0.4,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 80,
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "ballistica",
       "name": "Ballistica",
       "uniqueName": "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
@@ -2576,6 +2714,70 @@
       ]
     },
     {
+      "id": "dex-pixia",
+      "name": "Dex Pixia",
+      "uniqueName": "/Lotus/Powersuits/Fairy/FlightPistols",
+      "source": "https://wiki.warframe.com/w/Dex_Pixia",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "BATTERY"],
+      "family": "dex-pixia",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "ammo": { "magazine": 60, "reloadStyle": "battery", "regenRate": 50, "regenDelay": 0.3 },
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 16, "puncture": 16, "slash": 128 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.83,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "dex-pixia-prime",
+      "name": "Dex Pixia Prime",
+      "uniqueName": "/Lotus/Powersuits/Fairy/PrimeFlightPistols",
+      "source": "https://wiki.warframe.com/w/Dex_Pixia",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "BATTERY"],
+      "family": "dex-pixia",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "ammo": { "magazine": 60, "reloadStyle": "battery", "regenRate": 50, "regenDelay": 0.3 },
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 16, "puncture": 16, "slash": 128 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.83,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "dual-cestra",
       "name": "Dual Cestra",
       "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CorpusMinigun/DualCorpusMinigun",
@@ -3463,6 +3665,83 @@
           "ammoCost": 0.5,
           "range": 25,
           "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "glory",
+      "name": "Glory",
+      "uniqueName": "/Lotus/Powersuits/Choir/ChoirEruptWeapon",
+      "source": "https://wiki.warframe.com/w/Glory",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "NO_AIM", "AOE"],
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 150 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1.67,
+          "ammoCost": 0,
+          "aoe": { "radius": 2, "centerPct": 1, "edgePct": 0 },
+          "projectileSpeed": 100,
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "grimoire",
+      "name": "Grimoire",
+      "uniqueName": "/Lotus/Weapons/Tenno/Grimoire/TnGrimoire",
+      "source": "https://wiki.warframe.com/w/Grimoire",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["tome"],
+      "compatTags": ["PROJECTILE", "THROWN"],
+      "family": "grimoire",
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "electricity": 100 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 1.5,
+          "ammoCost": 0,
+          "projectileSpeed": 40,
+          "linkedAttacks": ["normal-radial-attack"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "normal-radial-attack",
+          "name": "Normal Radial Attack",
+          "damage": { "electricity": 50 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.26,
+          "fireRate": 1.5,
+          "ammoCost": 0,
+          "aoe": { "radius": 1, "centerPct": 1, "edgePct": 0.2 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -5850,6 +6129,36 @@
       ]
     },
     {
+      "id": "noctua",
+      "name": "Noctua",
+      "uniqueName": "/Lotus/Powersuits/Pagemaster/ExaltedBook",
+      "source": "https://wiki.warframe.com/w/Noctua_(Weapon)",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["tome"],
+      "compatTags": ["POWER_WEAPON", "AOE"],
+      "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "slash": 250 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1.5,
+          "ammoCost": 0,
+          "projectileSpeed": 80,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "nukor",
       "name": "Nukor",
       "uniqueName": "/Lotus/Weapons/Grineer/Pistols/GrineerMicrowavegun/GrnMicrowavePistol",
@@ -6850,6 +7159,82 @@
           "afterCharge": "fireDelay",
           "projectileSpeed": 100,
           "gunCOMode": { "partial": 0.25 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "regulators",
+      "name": "Regulators",
+      "uniqueName": "/Lotus/Powersuits/Cowgirl/SlingerPistols",
+      "source": "https://wiki.warframe.com/w/Regulators",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "NO_AIM"],
+      "family": "regulators",
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 1.5, "times": ["abilityStrength"] }
+        },
+        { "bucket": "damage.base", "op": "MULTIPLY", "value": 1.5 }
+      ],
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 25, "puncture": 12.5, "slash": 12.5 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 14.8,
+          "ammoCost": 0,
+          "range": 50,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "regulators-prime",
+      "name": "Regulators Prime",
+      "uniqueName": "/Lotus/Powersuits/Cowgirl/PrimeSlingerPistols",
+      "source": "https://wiki.warframe.com/w/Regulators",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["POWER_WEAPON", "NO_AIM"],
+      "family": "regulators",
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 1.5, "times": ["abilityStrength"] }
+        },
+        { "bucket": "damage.base", "op": "MULTIPLY", "value": 1.5 }
+      ],
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 25, "puncture": 12.5, "slash": 12.5 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 14.8,
+          "ammoCost": 0,
+          "range": 50,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

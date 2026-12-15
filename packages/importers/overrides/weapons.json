@@ -1241,6 +1241,124 @@
           "damage": { "impact": 252, "puncture": 94.5, "slash": 283.5 }
         }
       }
+    },
+    {
+      "weapon": "artemis-bow",
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
+      "omitAttacks": [
+        "concentrated-arrow-uncharged-shot",
+        "concentrated-arrow-uncharged-headshot-explosion",
+        "concentrated-arrow-charged-shot",
+        "concentrated-arrow-charged-headshot-explosion"
+      ]
+    },
+    {
+      "weapon": "artemis-bow-prime",
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
+      "omitAttacks": [
+        "concentrated-arrow-uncharged-shot",
+        "concentrated-arrow-uncharged-headshot-explosion",
+        "concentrated-arrow-charged-shot",
+        "concentrated-arrow-charged-headshot-explosion"
+      ]
+    },
+    {
+      "weapon": "grimoire",
+      "reason": "Its alt-fire fires only once a meter fills, in 45 s less 1 s a hit (its page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "omitAttacks": ["active-attack", "active-radial-attack"]
+    },
+    {
+      "weapon": "noctua",
+      "reason": "Its alt-fire fires only once a meter fills, in 60 s less 1 s a hit (its page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "omitAttacks": ["active-attack"]
+    },
+    {
+      "weapon": "neutralizer",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.16x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Neutralize ability's page), 1.25 × strength − 1 at its top rank (ABA-435).",
+      "fields": {
+        "scalesWithAbilityStrength": null,
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 1.25,
+              "times": ["abilityStrength"]
+            }
+          },
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": -1
+          }
+        ]
+      }
+    },
+    {
+      "weapon": "lizzie",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.15x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Exalted Solo ability's page), 1.25 × strength − 1 at its top rank (ABA-435).",
+      "fields": {
+        "scalesWithAbilityStrength": null,
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 1.25,
+              "times": ["abilityStrength"]
+            }
+          },
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": -1
+          }
+        ]
+      }
+    },
+    {
+      "weapon": "regulators",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\". Its data's fire rate of 14.8 is the one after 20 bursts, so the damage is too: +150% (ABA-435).",
+      "fields": {
+        "scalesWithAbilityStrength": null,
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 1.5,
+              "times": ["abilityStrength"]
+            }
+          },
+          {
+            "bucket": "damage.base",
+            "op": "MULTIPLY",
+            "value": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "weapon": "regulators-prime",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\". Its data's fire rate of 14.8 is the one after 20 bursts, so the damage is too: +150% (ABA-435).",
+      "fields": {
+        "scalesWithAbilityStrength": null,
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 1.5,
+              "times": ["abilityStrength"]
+            }
+          },
+          {
+            "bucket": "damage.base",
+            "op": "MULTIPLY",
+            "value": 1.5
+          }
+        ]
+      }
     }
   ]
 }

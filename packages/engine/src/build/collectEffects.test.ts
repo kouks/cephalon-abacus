@@ -70,11 +70,11 @@ describe('rank scaling', () => {
 });
 
 describe('sources', () => {
-  it('come in order: the weapon, the build, the mission', () => {
-    const scenario = makeScenario([{ moduleId: 'serration' }]);
+  it('come in order: the weapon, at the build’s strength (ABA-435), the build, the mission', () => {
+    const scenario = makeScenario([{ moduleId: 'serration' }], { abilityStrength: 2 });
     const mission = { ...scenario.enemy, modifiers: [{ moduleId: 'heavy-caliber' }] };
     const library = makeLibrary([SERRATION, HEAVY_CALIBER], {
-      innatePassives: [add('damage.base', 0.1)],
+      innatePassives: [add('damage.base', { value: 1.5, times: ['abilityStrength'] })],
     });
     const { effects } = collectEffects({ ...scenario, enemy: mission }, library);
     expect(effects.map(({ source }) => source.id)).toEqual([
@@ -82,6 +82,7 @@ describe('sources', () => {
       'serration',
       'heavy-caliber',
     ]);
+    expect(effects[0]?.value).toBe(3);
   });
 
   it('that do not exist are left out, with a warning', () => {

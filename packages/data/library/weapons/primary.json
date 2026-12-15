@@ -354,6 +354,110 @@
       ]
     },
     {
+      "id": "artemis-bow",
+      "name": "Artemis Bow",
+      "uniqueName": "/Lotus/Powersuits/Ranger/ExaltedBow",
+      "source": "https://wiki.warframe.com/w/Artemis_Bow_(Weapon)",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "POWER_WEAPON"],
+      "family": "artemis-bow",
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "ammo": { "magazine": 1, "reloadStyle": "magazine", "reloadTime": 0.9 },
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "base-uncharged-shot",
+          "name": "Base Uncharged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "punchThrough": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "base-charged-shot",
+          "name": "Base Charged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "artemis-bow-prime",
+      "name": "Artemis Bow Prime",
+      "uniqueName": "/Lotus/Powersuits/Ranger/PrimeExaltedBow",
+      "source": "https://wiki.warframe.com/w/Artemis_Bow_(Weapon)",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["bow"],
+      "compatTags": ["PROJECTILE", "POWER_WEAPON"],
+      "family": "artemis-bow",
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["madurai", "madurai", "naramon"],
+      "ammo": { "magazine": 1, "reloadStyle": "magazine", "reloadTime": 0.9 },
+      "scalesWithAbilityStrength": true,
+      "attacks": [
+        {
+          "id": "base-uncharged-shot",
+          "name": "Base Uncharged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "punchThrough": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "base-charged-shot",
+          "name": "Base Charged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "astilla",
       "name": "Astilla",
       "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnGlassShotgun/TnGlassShotgunGun",
@@ -5950,6 +6054,124 @@
       ]
     },
     {
+      "id": "lizzie",
+      "name": "Lizzie",
+      "uniqueName": "/Lotus/Powersuits/Temple/ExaltedGuitar",
+      "source": "https://wiki.warframe.com/w/Lizzie",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["POWER_WEAPON", "BEAM", "ASSAULT_AMMO"],
+      "maxRank": 30,
+      "polarities": ["naramon", "madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 1.25, "times": ["abilityStrength"] }
+        },
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": -1 }
+      ],
+      "ammo": { "magazine": 275, "reloadStyle": "magazine", "reloadTime": 0 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 85 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.35,
+          "critMultiplier": 2.3,
+          "statusChance": 0.35,
+          "fireRate": 8,
+          "ammoCost": 1,
+          "range": 10,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "viral-wave",
+          "name": "Viral Wave",
+          "damage": { "viral": 100 },
+          "trigger": "held",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.33,
+          "ammoCost": 2,
+          "punchThrough": 1.4,
+          "projectileSpeed": 60,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "virus", "count": 1 }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "magnetic-wave",
+          "name": "Magnetic Wave",
+          "damage": { "magnetic": 100 },
+          "trigger": "held",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.33,
+          "ammoCost": 2,
+          "punchThrough": 1.4,
+          "projectileSpeed": 60,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "disrupt", "count": 1 }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cold-wave",
+          "name": "Cold Wave",
+          "damage": { "cold": 100 },
+          "trigger": "held",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.33,
+          "ammoCost": 2,
+          "punchThrough": 1.4,
+          "projectileSpeed": 60,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "freeze", "count": 1 }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "corrosive-wave",
+          "name": "Corrosive Wave",
+          "damage": { "corrosive": 100 },
+          "trigger": "held",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5.33,
+          "ammoCost": 2,
+          "punchThrough": 1.4,
+          "projectileSpeed": 60,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "corrosion", "count": 1 }
+          ],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "mk1-braton",
       "name": "Mk1-Braton",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/StartingRifle",
@@ -6679,6 +6901,50 @@
           "ammoCost": 1,
           "projectileSpeed": 100,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "neutralizer",
+      "name": "Neutralizer",
+      "uniqueName": "/Lotus/Powersuits/Frumentarius/ExaltedSniper",
+      "source": "https://wiki.warframe.com/w/Neutralizer",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "compatTags": ["POWER_WEAPON", "SEMI_AUTO", "SNIPER_AMMO"],
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 1.25, "times": ["abilityStrength"] }
+        },
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": -1 }
+      ],
+      "ammo": { "magazine": 12, "reloadStyle": "magazine", "reloadTime": 2.25 },
+      "zoomLevels": [
+        { "zoom": 2.5, "effects": [] },
+        { "zoom": 4, "effects": [] },
+        { "zoom": 8, "effects": [] }
+      ],
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 12.75, "puncture": 216.75, "slash": 25.5 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.45,
+          "critMultiplier": 3,
+          "statusChance": 0.1,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "punchThrough": 2.5,
+          "range": 1000,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

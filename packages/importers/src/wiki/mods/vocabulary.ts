@@ -41,7 +41,8 @@ export const MOD_TYPES: Readonly<
   Sniper: { kind: 'mod', compat: { slots: ['primary'], classes: ['sniper'] } },
   Shotgun: { kind: 'mod', compat: { slots: ['primary'], classes: ['shotgun'] } },
   Primary: { kind: 'mod', compat: { slots: ['primary'] } },
-  Pistol: { kind: 'mod', compat: { slots: ['secondary'], classes: PISTOLS } },
+  // A tome takes "standard Secondary Weapon mods" too (the Grimoire's and Noctua's pages, ABA-435).
+  Pistol: { kind: 'mod', compat: { slots: ['secondary'], classes: [...PISTOLS, 'tome'] } },
   Melee: { kind: 'mod', compat: { slots: ['melee'] } },
   Warframe: { kind: 'mod', compat: { slots: ['warframe'] }, frame: true },
   Aura: { kind: 'aura', compat: { slots: EVERY_WEAPON } },

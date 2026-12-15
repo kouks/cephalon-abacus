@@ -20,6 +20,25 @@ export const CLASSES: Readonly<Record<string, WeaponClass>> = {
   Tome: 'tome',
 };
 
+/**
+ * An exalted gun's class: the one whose mods its page says it takes, as the Exalted Weapon page has
+ * it: "All Exalted weapons use the Mod classes expected for the class of weapon" (ABA-435).
+ */
+export const EXALTED_CLASSES: Readonly<Record<string, WeaponClass>> = {
+  'Artemis Bow': 'bow', // "Can use the bow-exclusive Thunderbolt mod."
+  'Artemis Bow Prime': 'bow',
+  Lizzie: 'rifle', // "Lizzie uses Rifle Mods."
+  Neutralizer: 'sniper', // "Neutralizer uses Rifle Mods and can equip Sniper Mods."
+  'Balefire Charger': 'pistol', // "The Balefire Charger uses Pistol Mods."
+  'Balefire Charger Prime': 'pistol',
+  'Dex Pixia': 'pistol', // Update 23 "changed the mods that affect Dex Pixia from Primary to Secondary"
+  'Dex Pixia Prime': 'pistol',
+  Glory: 'pistol', // "Glory uses Pistol Mods."
+  Noctua: 'tome', // "Being a tome, Noctua can use the exclusive Tome Mods" and secondary mods.
+  Regulators: 'pistol', // Its damage bonus "stacks additively with damage mods like Hornet Strike".
+  'Regulators Prime': 'pistol',
+};
+
 /** Fire rate bonuses count double on bows and crossbows (BIBLE §9: T-10's Paris, T-91's Zhuge Prime). */
 export const DOUBLED_FIRE_RATE: readonly WeaponClass[] = ['bow', 'crossbow'];
 
