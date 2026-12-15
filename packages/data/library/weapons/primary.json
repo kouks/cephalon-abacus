@@ -3036,6 +3036,41 @@
       ]
     },
     {
+      "id": "coda-bassocyst",
+      "name": "Coda Bassocyst",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/1999InfShotgun/1999InfShotgunWeapon",
+      "source": "https://wiki.warframe.com/w/Coda_Bassocyst",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "family": "bassocyst",
+      "maxRank": 40,
+      "polarities": ["madurai"],
+      "exilusPolarity": "madurai",
+      "valence": true,
+      "ammo": { "magazine": 24, "maxAmmo": 96, "reloadStyle": "magazine", "reloadTime": 2.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "blast": 789, "radiation": 19 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.18,
+          "critMultiplier": 2.2,
+          "statusChance": 0.4,
+          "fireRate": 1.17,
+          "ammoCost": 1,
+          "falloff": { "start": 35, "end": 60, "minPct": 0.3255 },
+          "range": 49.6,
+          "projectileSpeed": 62,
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "coda-bubonico",
       "name": "Coda Bubonico",
       "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaBubonico/CodaBubonicoCannon",
@@ -8375,6 +8410,40 @@
           "fireRate": 2,
           "ammoCost": 1,
           "range": 6,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "paracyst",
+      "name": "Paracyst",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/QuantaFullyInfested/InfQuantaRifle",
+      "source": "https://wiki.warframe.com/w/Paracyst",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "family": "paracyst",
+      "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 60, "maxAmmo": 540, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "toxin": 33 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.3,
+          "fireRate": 8.33,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.05,
+          "projectileSpeed": 100,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

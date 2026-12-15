@@ -50,6 +50,14 @@ describe('firing modes (ABA-289)', () => {
     expect(withModesThatMap(QUANTA, unplaced, [])).toEqual(unchanged);
   });
 
+  it('keep no weapon out for an attack with no place that an override left out', () => {
+    const { attacks } = QUANTA;
+    const withoutShot = { ...QUANTA, attacks: attacks.filter(({ id }) => id !== 'cube-shot') };
+    const notes = [note('Cube Explosion.Trigger'), note('Cube (shot by player).AmmoCost')];
+    const trimmed = withModesThatMap(withoutShot, notes, []);
+    expect(trimmed.weapon.attacks.map(({ id }) => id)).toEqual(['beam']);
+  });
+
   it('change nothing where every mode maps, or where none does', () => {
     expect(withModesThatMap(QUANTA, [note('Zoom')], [])).toEqual({ weapon: QUANTA, leftOut: [] });
     const all = ['Beam.Trigger', 'Cube (direct hit).Trigger', 'Cube (shot by player).AmmoCost'];

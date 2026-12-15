@@ -1488,6 +1488,16 @@
       "omitAttacks": ["grenade-impact", "grenade-bounce-aoe"]
     },
     {
+      "weapon": "paracyst",
+      "reason": "Its harpoon pulls the enemy in and leaves Toxin ticks, which its page gives as 5 over 4 s and the data as 15 Toxin over 5 s, and no page gives its ammo cost: it is mostly crowd control, so it is left out (Pavel, ABA-436).",
+      "omitAttacks": ["infested-harpoon", "infested-harpoon-contact"]
+    },
+    {
+      "weapon": "coda-bassocyst",
+      "reason": "Its alt-fire's data and page disagree: the data gives a 303 Blast projectile with multishot 6, the page a mite that latches onto up to 6 enemies and ticks Impact and Magnetic each second for 10 s, with no multishot. It is left out until they agree (Pavel, ABA-436).",
+      "omitAttacks": ["alt-fire"]
+    },
+    {
       "weapon": "basmu",
       "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying: the data's automatic shot (ABA-436).",
       "attacks": {

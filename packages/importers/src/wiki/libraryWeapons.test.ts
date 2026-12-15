@@ -69,6 +69,7 @@ const SETS = [
       'Kuva Zarr: Cannon Child Bomb: no attack matches',
       'Opticor: Charged Hitscan Direct Hit Radial Attack: no attack matches',
       'Opticor Vandal: Charged Hitscan Radial Attack: no attack matches',
+      'Paracyst: Alt-fire: no attack matches',
       'Phantasma: Alt-fire Child Bomb: no attack matches',
       'Phantasma Prime: Alt-fire Child Bomb: no attack matches',
       'Proboscis Cernos: Radial attack: no attack matches',

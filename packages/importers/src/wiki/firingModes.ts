@@ -49,10 +49,13 @@ const notedIds = (weapon: Mapped, notes: readonly Note[], issues: readonly Issue
 
 /**
  * Whether an attack with no ammo cost has no parent either: something sets it off that the wiki
- * doesn't name, so no firing mode can be said to be whole without it (Opticor's AoE, ABA-289).
+ * doesn't name, so no firing mode can be said to be whole without it (Opticor's AoE, ABA-289). One an
+ * override leaves out, with its reason, keeps nothing out (Paracyst's harpoon, ABA-436).
  */
-const hasUnplaced = (notes: readonly Note[]) =>
-  notes.some(({ field }) => field.endsWith('.AmmoCost'));
+const hasUnplaced = (weapon: Mapped, notes: readonly Note[]) =>
+  weapon.attacks.some((attack) =>
+    notes.some(({ field }) => field === `${nameOf(attack)}.AmmoCost`),
+  );
 
 /** A weapon without its firing modes that have a fault, and the names of the attacks left out. */
 export type Trimmed = { readonly weapon: Mapped; readonly leftOut: readonly string[] };
@@ -70,7 +73,7 @@ export const withModesThatMap = (
   const noted = notedIds(weapon, notes, issues);
   const modes = modesOf(weapon.attacks);
   const faulty = modes.filter((mode) => mode.some((id) => noted.has(id)));
-  if (faulty.length === 0 || faulty.includes(modes[0] ?? []) || hasUnplaced(notes)) {
+  if (faulty.length === 0 || faulty.includes(modes[0] ?? []) || hasUnplaced(weapon, notes)) {
     return { weapon, leftOut: [] };
   }
   const omitAttacks = faulty.flat();
