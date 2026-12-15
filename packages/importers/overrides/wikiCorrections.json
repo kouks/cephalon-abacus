@@ -540,6 +540,114 @@
         "AmmoCost": 1
       },
       "reason": "The wiki gives this shot no AmmoCost, where its quick and charged shots cost 1: a bow has \"an effective magazine of 1\", its only shot (the Bow page, ABA-436)."
+    },
+    {
+      "entry": "Drakgoon",
+      "attack": "Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: \"Uncharged shots fires wide-dispersal shots\", and only the charged shot charges (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Kuva Drakgoon",
+      "attack": "Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: \"Uncharged shots fires wide-dispersal shots\", and only the charged shot charges (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Staticor",
+      "attack": "Uncharged Projectile",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: it fires \"fast-moving energy bolts when uncharged\", and only a full charge costs 5 ammo (its page, Pavel, ABA-437). Its explosion goes off with it."
+    },
+    {
+      "entry": "Ballistica Prime",
+      "attack": "Normal Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: it fires \"four arrows simultaneously in a semi-automatic tight spread\" (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Miter",
+      "attack": "Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: \"weaker uncharged shots can be fired in rapid succession\" (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Miter",
+      "attack": "Incarnon Form",
+      "fields": {
+        "IncarnonCharges": 20
+      },
+      "reason": "The data gives the form no gauge size: \"each charge producing 5 rounds to a maximum of 20\", 4 weak point hits at the data's 5 a hit (the Miter Incarnon Genesis page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Quick Shot",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives it no Multishot, and neither does its page: it fires one projectile (Pavel, ABA-437)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Charged Shot",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives it no Multishot, and neither does its page: it fires one projectile (Pavel, ABA-437)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Perfect Shot",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives it no Multishot, and neither does its page: it fires one projectile (Pavel, ABA-437)."
+    },
+    {
+      "entry": "Higasa",
+      "attack": "Auto",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives it no Multishot, and neither does its page: each of its \"5-round bursts\" is a bullet a round (Pavel, ABA-437)."
+    },
+    {
+      "entry": "Sonicor",
+      "attack": "Explosion",
+      "fields": {
+        "Falloff": {
+          "StartRange": 0,
+          "EndRange": 5,
+          "Reduction": 0
+        }
+      },
+      "reason": "The data's Falloff is empty, beside its Range of 5: \"Shots explode in a 5 meter radius\" and \"Explosion has no Damage Falloff\" (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Simulor",
+      "attack": "Orb Explosion",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The orb's launch, which costs the round, deals no damage, so the library leaves it out and the explosion is the shot, at its round (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Synoid Simulor",
+      "attack": "Orb Explosion",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The orb's launch, which costs the round, deals no damage, so the library leaves it out and the explosion is the shot, at its round (its page, Pavel, ABA-437)."
     }
   ]
 }

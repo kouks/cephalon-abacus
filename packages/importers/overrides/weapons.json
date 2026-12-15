@@ -1586,6 +1586,35 @@
           "gunCOMode": { "partial": 1.64 }
         }
       }
+    },
+    {
+      "weapon": "cinta",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Uncharged Attack as Multiplying: the data's Quick Shot (ABA-437).",
+      "attacks": {
+        "quick-shot": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "higasa",
+      "reason": "Its charged shot \"Cannot fire without a full gauge\", which only kills (10% each) and blocking fill (its page): one enemy can't fill it, and at no ammo cost the sim would fire it for ever, so it is left out (Pavel, ABA-437).",
+      "omitAttacks": ["charged-shot"]
+    },
+    {
+      "weapon": "scyotid",
+      "reason": "Its alt-fire is a snare that \"damages, paralyzes for ~6 seconds, and groups up to 8 enemies within 15 meters\", and its \"Damage is not affected by mods\" (its page): crowd control, left out (Pavel, ABA-437). The data makes it a child of the primary fire, which every shot would set off.",
+      "omitAttacks": ["semi"]
+    },
+    {
+      "weapon": "simulor",
+      "reason": "Its orb's launch deals no damage, so its explosion is the shot (a wiki correction). Orbs merge only where two touch (\"Each orb has a short pull radius that will attract other orbs\", its page), which hangs on where they drift: left out (Pavel, ABA-437).",
+      "omitAttacks": ["orb-launch", "orb-merging-damage"]
+    },
+    {
+      "weapon": "synoid-simulor",
+      "reason": "Its orb's launch deals no damage, so its explosion is the shot (a wiki correction). Orbs merge, and form a singularity at an orb value of 4, only where they touch (its page), which hangs on where they drift: both left out, which understates a player who stacks orbs (Pavel, ABA-437).",
+      "omitAttacks": ["orb-launch", "orb-merging-damage", "fully-stacked-orb-singularity"]
     }
   ]
 }
