@@ -5798,6 +5798,115 @@
       ]
     },
     {
+      "id": "javlok",
+      "name": "Javlok",
+      "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnFlameSpear/GrnFlameSpear",
+      "source": "https://wiki.warframe.com/w/Javlok",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["speargun"],
+      "compatTags": ["PROJECTILE", "AOE", "IMPACTEXPLODE"],
+      "family": "javlok",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "innatePassives": [
+        {
+          "bucket": "base.damage",
+          "op": "ADD",
+          "value": { "value": 60, "times": ["magazine"] },
+          "filter": { "attackTags": ["semi"], "exceptTags": ["projectile"] }
+        },
+        {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 1,
+          "filter": { "attackTags": ["semi"] }
+        },
+        {
+          "bucket": "ammoEfficiency",
+          "op": "OVERRIDE",
+          "value": 0,
+          "filter": { "attackTags": ["semi"] }
+        }
+      ],
+      "ammo": { "magazine": 6, "maxAmmo": 150, "reloadStyle": "magazine", "reloadTime": 1.9 },
+      "attacks": [
+        {
+          "id": "projectile-impact",
+          "name": "Projectile Impact",
+          "damage": { "heat": 160 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "chargeTime": 0.3,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 150,
+          "linkedAttacks": ["projectile-explosion"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "projectile-explosion",
+          "name": "Projectile Explosion",
+          "damage": { "heat": 120 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 3.33,
+          "ammoCost": 0,
+          "chargeTime": 0.3,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 2.4, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "spear-throw-impact",
+          "name": "Spear Throw Impact",
+          "damage": { "impact": 45, "puncture": 75, "slash": 30 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1,
+          "ammoCost": 6,
+          "projectileSpeed": 90,
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "knockdown", "count": 1 }
+          ],
+          "linkedAttacks": ["spear-throw-explosion"],
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        },
+        {
+          "id": "spear-throw-explosion",
+          "name": "Spear Throw Explosion",
+          "damage": { "heat": 300 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "karak",
       "name": "Karak",
       "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerM16Homage/GrineerM16Rifle",

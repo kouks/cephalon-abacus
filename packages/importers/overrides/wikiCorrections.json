@@ -673,6 +673,14 @@
         "FireRate": 2.5
       },
       "reason": "The data gives the DoT ShotType \"DoT\", which the library has no type for, and a FireRate of 0: its ticks land on the enemy the dart hit, \"3 ticks of 59 damage over the course of 2 seconds\" (its page), as the dart fires (Pavel, ABA-463)."
+    },
+    {
+      "entry": "Javlok",
+      "attack": "Spear Throw Impact",
+      "fields": {
+        "AmmoCost": 6
+      },
+      "reason": "The data gives the throw no ammo cost: \"Throwing the Javlok will consume all of the remaining ammo in the magazine\" (its page), and the fight throws from a full one, its 6 rounds (Pavel, ABA-457)."
     }
   ]
 }
