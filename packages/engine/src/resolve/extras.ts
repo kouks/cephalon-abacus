@@ -4,7 +4,14 @@ import type { Landing } from './chain';
 import type { TierDealt } from './dealtOnLayers';
 import { dealtOnLayers } from './dealtOnLayers';
 import type { Defence } from './defence';
-import { extraAttackOf, landingOf, procsOf, weaponHitOf, yellowShareOf } from './extraHit';
+import {
+  extraAttackOf,
+  extraTraceOf,
+  landingOf,
+  procsOf,
+  weaponHitOf,
+  yellowShareOf,
+} from './extraHit';
 import type { HitResult } from './resolveHit';
 import { resolveHit } from './resolveHit';
 
@@ -38,7 +45,7 @@ export const extrasOf = (built: BuiltAttack, { hit, at, defence }: Made): readon
     const extra = extraAttackOf(built, spawn, weaponHit);
     const landing = landingOf(spawn, at);
     const resolved = resolveHit(extra, { ...landing, defence });
-    const trace = { ...resolved.trace, extraOf: spawn.source };
+    const trace = { ...resolved.trace, ...extraTraceOf(spawn, hit.trace.factors) };
     const dealt = defence === undefined ? [] : dealtOnLayers(extra, landing, defence);
     const { onCrit, onProc } = spawn;
     const count =

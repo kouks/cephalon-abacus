@@ -33,6 +33,24 @@ export const debilitateExpected = simulateNow(
   library,
 );
 
+/**
+ * A Braton with Primed Bane of Grineer and Xata's Whisper at 145% strength, at a level 100 Heavy
+ * Gunner, in expected value: each hit makes a Void extra hit of its share of the hit (ABA-418).
+ */
+export const xataExpected = simulateNow(
+  {
+    ...scenarioOf({
+      weaponId: 'braton',
+      modules: [{ moduleId: 'primed-bane-of-grineer' }, { moduleId: 'xatas-whisper' }],
+      abilityStrength: 1.45,
+    }),
+    enemy: { id: 'heavy-gunner', level: 100, steelPath: false, modifiers: [] },
+    duration: 2,
+    run: 0,
+  },
+  library,
+);
+
 /** A Kohm's first shots, as its spool fires them: one pellet, then two, then three (T-89). */
 export const kohmRun = simulateNow(
   {

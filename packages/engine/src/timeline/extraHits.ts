@@ -6,7 +6,7 @@ import { isSameTier } from '@/resolve/crit/critTiers';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
-import { extraAttackOf, landingOf, procsOf, weaponHitOf } from '@/resolve/extraHit';
+import { extraAttackOf, extraTraceOf, landingOf, procsOf, weaponHitOf } from '@/resolve/extraHit';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
@@ -81,7 +81,8 @@ const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spa
   const all = dealtOnLayers(extra, landing, defence);
   const picked = tiersOf(spawn, all, { ...branch, roller, times });
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
-  const trace = { ...hit.trace, t: making.at, pellet: making.pellet, extraOf: spawn.source };
+  const by = extraTraceOf(spawn, making.hit.trace.factors);
+  const trace = { ...hit.trace, t: making.at, pellet: making.pellet, ...by };
   const built = extraAttackOf(making.forPart, spawn, weaponHit);
   const { part } = making.landing;
   const made = { pellet: making.pellet, amount: times, hit: { ...hit, trace }, dealt, built, part };

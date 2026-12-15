@@ -2,7 +2,7 @@ import { totalOf } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { Spawn } from '@/build/spawns';
 import type { BucketTotals } from '@/build/totalBuckets';
-import type { Factor, FactorName } from '@/trace/hitTrace';
+import type { Factor, FactorName, HitTrace } from '@/trace/hitTrace';
 
 import type { Landing } from './chain';
 import type { HitResult } from './resolveHit';
@@ -23,19 +23,35 @@ const NOT_THE_WEAPONS: ReadonlySet<FactorName> = new Set([
 const productOf = (factors: readonly Factor[]) =>
   factors.reduce((product, { value }) => product * value, 1);
 
+const weaponSideOf = (factors: readonly Factor[]) =>
+  factors.filter(({ name }) => !NOT_THE_WEAPONS.has(name));
+
 /**
  * A hit's damage as the weapon deals it, white (the wiki's Extra Hit page): each of its types with
  * every factor on the weapon's side, its elements, faction, body part and final multipliers among
  * them, and none of the target's.
  */
 export const weaponHitOf = (factors: readonly Factor[]): number => {
-  const weapons = factors.filter(({ name }) => !NOT_THE_WEAPONS.has(name));
+  const weapons = weaponSideOf(factors);
   const types = new Set(weapons.flatMap(({ type }) => (type === undefined ? [] : [type])));
   return [...types].reduce(
     (sum, type) =>
       sum + productOf(weapons.filter((each) => each.type === undefined || each.type === type)),
     0,
   );
+};
+
+/**
+ * The module that made an extra hit, and what its base is made of (ABA-418): the hit's factors on the
+ * weapon's side, or a flat spawn's damage, and its share. A copy of the hit is the hit again.
+ */
+export const extraTraceOf = (
+  { source, damageType, flat, pct }: Spawn,
+  factors: readonly Factor[],
+): Pick<HitTrace, 'extraOf' | 'extraBase'> => {
+  if (damageType === 'weapon') return { extraOf: source };
+  const made = flat === undefined ? { kept: weaponSideOf(factors) } : { kept: [], flat };
+  return { extraOf: source, extraBase: { ...made, share: pct } };
 };
 
 /** What the weapon hit has counted already, and an extra hit doesn't count again: a flat one has no faction. */

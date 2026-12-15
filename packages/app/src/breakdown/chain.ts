@@ -4,6 +4,7 @@ import type { Factor, HitTrace } from '@abacus/engine';
 import { formatDamage, formatMultiplier, formatPartial, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
+import { extraBaseFrom } from './extraBase';
 import { describeEffect, nameOfFactor } from './factors';
 
 type Name = Factor['name'];
@@ -63,6 +64,8 @@ export const fromOf = (
   const effects = [...new Set(own.flatMap(({ effects: made }) => made.map(describeEffect)))];
   if (effects.length > 0) return effects;
   const [first] = own;
+  if (first?.name === 'base' && hit.extraBase !== undefined)
+    return extraBaseFrom(hit.extraBase, hit.extraOf);
   const plain = first === undefined ? undefined : PLAIN[first.name];
   return [plain?.(hit, text.nameOf, text.weak) ?? ''].filter(Boolean);
 };
