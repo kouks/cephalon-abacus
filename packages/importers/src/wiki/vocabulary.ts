@@ -85,7 +85,8 @@ export const HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = {
     [2.5, ['knockdown']],
     [2.5, ['knockdown']],
   ],
-  gunblade: [[4], [4], [1, ['ragdoll']], [1, ['ragdoll']]],
+  // The page's two 100% Ragdoll hits show no number: two shots alone (T-130).
+  gunblade: [[4], [4]],
   'heavy-scythe': [
     [2, ['knockback']],
     [2, ['bleed']],

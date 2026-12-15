@@ -1,6 +1,7 @@
 import { weaponClassSchema } from '@abacus/data/schema/weaponClass';
 
 import type { GunContext } from './gun';
+import { heavyBaseOf } from './gunblade';
 import type { LuaTable } from './lua';
 import { formAttackOf, hasRule, meleeAttackOf } from './meleeAttacks';
 import { isIncarnonMelee, meleeFormOf } from './incarnon';
@@ -102,7 +103,8 @@ const attacksOf = (
   const [normal, ...rest] = all.flatMap((attack) => meleeAttackOf(attack, context));
   if (normal?.['id'] !== 'normal')
     return [normal, ...rest].filter((attack) => attack !== undefined);
-  return [normal, ...heavyOf(gun, normal, context), ...slideOf(gun, normal), ...rest];
+  const heavy = heavyOf(gun, heavyBaseOf(normal, context), context);
+  return [normal, ...heavy, ...slideOf(gun, normal), ...rest];
 };
 
 /** One of the wiki's melee weapons, as ours (BIBLE §4, §12); the schema checks it after overrides. */
