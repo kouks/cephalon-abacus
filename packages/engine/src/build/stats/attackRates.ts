@@ -43,6 +43,10 @@ const shotsPerMagazine = ({ ammoCost }: Attack, { magazine, ammoEfficiency }: At
   return magazine === undefined || cost === 0 ? Number.POSITIVE_INFINITY : magazine.value / cost;
 };
 
+/** Whether the weapon reloads after each shot of this attack, as after a spear throw (ABA-436). */
+export const reloadsAfter = ({ flags }: Attack): boolean =>
+  flags?.includes('reloadsAfter') === true;
+
 /** N ÷ (N + rate × reload), where a reload that hides the last delay takes one off N below. */
 const proportion = (shots: number, reloadShots: number, hidesDelay: boolean) =>
   Number.isFinite(shots) ? shots / (shots - (hidesDelay ? 1 : 0) + reloadShots) : 1;
@@ -56,6 +60,6 @@ export const attackRates = (weapon: Weapon, attack: Attack, stats: AttackStats):
   return {
     effectiveFireRate: rate,
     shotsPerMagazine: shots,
-    shootingProportion: proportion(shots, rate * reload, hidesDelay),
+    shootingProportion: proportion(reloadsAfter(attack) ? 1 : shots, rate * reload, hidesDelay),
   };
 };

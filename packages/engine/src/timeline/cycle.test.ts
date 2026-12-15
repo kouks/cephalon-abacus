@@ -9,6 +9,7 @@ import { cycleOf } from './cycle';
 
 const CHARGE = { trigger: 'charge', fireRate: 2, chargeTime: 0.5 };
 const BURST = { trigger: 'burst', fireRate: 5, burstCount: 3, burstDelay: 0.061 };
+const THROW = { flags: ['canHeadshot', 'canCrit', 'reloadsAfter'] };
 const HIDES = {
   ammo: { magazine: 2, reloadStyle: 'magazine', reloadTime: 1, reloadHidesDelay: true },
 };
@@ -59,6 +60,10 @@ describe('a firing mode’s cycle', () => {
     expect(cycleFor({ effects })).toMatchObject({ delay: 1 / 12.8, magazine: 58, reload: 1.6 });
   });
 
+  it('reloads after every spear throw, whatever the magazine holds (ABA-436)', () => {
+    expect(cycleFor({ attack: THROW })).toMatchObject({ delay: 0.125, magazine: 1, reload: 2 });
+  });
+
   it('has the reload hide the last delay where the weapon says so', () => {
     expect(cycleFor({ weaponChange: HIDES })).toMatchObject({ magazine: 2, hidesDelay: true });
   });
@@ -68,6 +73,7 @@ describe('a firing mode’s cycle', () => {
     ['charge, then the fire delay', { ...CHARGE, afterCharge: 'fireDelay' }, {}],
     ['charge, then a reload', { ...CHARGE, afterCharge: 'reload' }, {}],
     ['burst', BURST, {}],
+    ['a spear throw, then a reload', THROW, {}],
     ['a reload that hides the last delay', {}, HIDES],
   ])('fires as many shots a second as the closed form: %s', (_name, attack, weaponChange) => {
     const { weapon, ...built } = measure({ attack, weaponChange });

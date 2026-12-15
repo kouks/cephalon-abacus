@@ -8,6 +8,8 @@ export const attackFlagSchema = z.enum([
   'ignoresGunCO',
   'noFactionMods',
   'mergeMultishotHits',
+  /** The weapon reloads after each shot, whatever the magazine holds: a spear throw (ABA-436). */
+  'reloadsAfter',
   /** A melee heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
   'heavy',
   /** An Incarnon form's: what its perks filter on. The engine sets it on the form's attacks. */

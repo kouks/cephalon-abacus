@@ -298,6 +298,248 @@
         "AmmoCost": 1
       },
       "reason": "The data gives it no ammo cost: its alt-fire \"shoots all remaining ammunition in the magazine in a quick burst\", a round a shot (its page, ABA-438)."
+    },
+    {
+      "entry": "Afentis",
+      "attack": "Spear Throw",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the throw no AmmoCost: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Afentis Prime",
+      "attack": "Spear Throw",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the throw no AmmoCost: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Scourge",
+      "attack": "Spear Throw Impact",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the throw no AmmoCost: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Scourge Prime",
+      "attack": "Spear Throw",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the throw no AmmoCost: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Ferrox",
+      "attack": "Spear Throw",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the throw no AmmoCost: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Ferrox",
+      "attack": "Radial Attack",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Shots explode in a 3.6 meter radius after reaching maximum punch through distance\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Zarr",
+      "attack": "Cannon Mode Cluster Bomb Contact",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives the bomblets no AttackParentIndex: each shot \"explodes ... then splits into 6 smaller bomblets\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Zarr",
+      "attack": "Cannon Mode Cluster Bomb Explosion",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex, where the Kuva Zarr's names its bomblet: each bomblet explodes (its page, ABA-436)."
+    },
+    {
+      "entry": "Kuva Zarr",
+      "attack": "Cannon Mode Cluster Bomb Contact",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives the bomblets no AttackParentIndex: each shot \"explodes ... then splits into 3 smaller bomblets\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Kuva Bramma",
+      "attack": "Cluster Bomb Contact",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives the bomblets no AttackParentIndex: each shot \"explodes ... then splits into 3 smaller bomblets\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Kulstar",
+      "attack": "Cluster Bombs",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives the cluster bombs no AttackParentIndex: the rocket \"explodes ... then splits into 3 smaller cluster bombs\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Kulstar",
+      "attack": "Cluster Bomb Explosion",
+      "fields": {
+        "Multishot": 3
+      },
+      "reason": "The wiki gives this explosion a Multishot of 1 for its 3 cluster bombs, where the Kuva Bramma's and the Zarr's give each bomb's: each of the 3 explodes (its page, ABA-436)."
+    },
+    {
+      "entry": "Buzlok",
+      "attack": "Beacon",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the beacon no AmmoCost: \"Firing the tracking beacon consumes 1 ammo\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Opticor",
+      "attack": "Charged Shot AoE",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Shots explode ... upon impacting with a surface or enemy\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Opticor",
+      "attack": "Quick Shot AoE",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Shots explode ... upon impacting with a surface or enemy\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Opticor Vandal",
+      "attack": "Charged Shot AoE",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Shots explode ... upon impacting with a surface or enemy\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Opticor Vandal",
+      "attack": "Quick Shot AoE",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Shots explode ... upon impacting with a surface or enemy\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Ambassador",
+      "attack": "Charged AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: the charged shot is \"a long-ranged explosive shot\", whose \"Shots explode in a 6 meter radius\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Evensong",
+      "attack": "Charged Radial Attack",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Fully charged shots explode in a 4 meter radius\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Trumna",
+      "attack": "Auto AoE",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Primary fire shoots fully automatic rounds that explode in a 1.6 meter radius\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Trumna",
+      "attack": "Grenade Impact",
+      "fields": {
+        "ShotType": "Projectile",
+        "AmmoCost": 0
+      },
+      "reason": "The wiki gives the grenade no ShotType and no AmmoCost: it \"launches a bouncing grenade\" and \"consumes 0 ammunition\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Trumna",
+      "attack": "Grenade Bounce AoE",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: the grenade \"explodes ... after each bounce\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Trumna Prime",
+      "attack": "Auto AoE",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: \"Primary fire shoots fully automatic rounds that explode in a 1.6 meter radius\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Trumna Prime",
+      "attack": "Grenade Impact",
+      "fields": {
+        "ShotType": "Projectile",
+        "AmmoCost": 0
+      },
+      "reason": "The wiki gives the grenade no ShotType and no AmmoCost: it \"launches a bouncing grenade\" and \"consumes 0 ammunition\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Trumna Prime",
+      "attack": "Grenade Bounce AoE",
+      "fields": {
+        "AttackParentIndex": 3
+      },
+      "reason": "The wiki gives this explosion no AttackParentIndex: the grenade \"explodes ... after each bounce\" (the Alternate Fire page, ABA-436)."
+    },
+    {
+      "entry": "Basmu",
+      "attack": "Held",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives the beams no AmmoCost: they consume \"1 ammo per damage tick instead of 0.5, unlike most other continuous weapons\" (its page, ABA-436)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Quick Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives this shot no AmmoCost: a bow has \"an effective magazine of 1\", its only shot (the Bow page, ABA-436)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Charged Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives this shot no AmmoCost: a bow has \"an effective magazine of 1\", its only shot (the Bow page, ABA-436)."
+    },
+    {
+      "entry": "Cinta",
+      "attack": "Perfect Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives this shot no AmmoCost: a bow has \"an effective magazine of 1\", its only shot (the Bow page, ABA-436)."
+    },
+    {
+      "entry": "Nataruk",
+      "attack": "Perfect Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The wiki gives this shot no AmmoCost, where its quick and charged shots cost 1: a bow has \"an effective magazine of 1\", its only shot (the Bow page, ABA-436)."
     }
   ]
 }
