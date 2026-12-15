@@ -20,7 +20,8 @@ describe('the seed weapons', () => {
     const chances = [...library.weapons.values()].map(
       ({ id }) => `${id} ${crit(id, { modules: [] }).chance.value}`,
     );
-    expect(chances.filter((line) => line.endsWith(' 0'))).toEqual([]);
+    // But Sonicor's shot: "Projectiles have no critical chance", only the explosion (its page).
+    expect(chances.filter((line) => line.endsWith(' 0'))).toEqual(['sonicor 0']);
   });
 
   it('paris with Point Strike and Vital Sense averages 3.55x', () => {

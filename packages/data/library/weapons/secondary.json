@@ -1705,6 +1705,215 @@
       ]
     },
     {
+      "id": "ballistica-prime",
+      "name": "Ballistica Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/PrimeBallistica/PrimeBallistica",
+      "source": "https://wiki.warframe.com/w/Ballistica_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["crossbow"],
+      "compatTags": ["PROJECTILE"],
+      "family": "ballistica",
+      "maxRank": 30,
+      "fireRateBonusScale": 2,
+      "polarities": ["naramon", "madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "incarnon": {
+        "attacks": [
+          {
+            "id": "incarnon-form",
+            "name": "Incarnon Form",
+            "damage": { "slash": 830 },
+            "trigger": "charge",
+            "shotType": "projectile",
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 2.5,
+            "statusChance": 0.3,
+            "fireRate": 3.33,
+            "ammoCost": 1,
+            "chargeTime": 0.4,
+            "afterCharge": "fireDelay",
+            "range": 80,
+            "projectileSpeed": 80,
+            "gunCOMode": "multiplicative",
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        ],
+        "charge": { "source": "weakPointHit", "perHit": 1.5, "max": 18 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "ballistica-headcracker",
+                "name": "Headcracker",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +3.",
+                  "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 3 }]
+              },
+              {
+                "id": "ballistica-prolific-perforation",
+                "name": "Prolific Perforation",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +3.",
+                  "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 3 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "ballistica-rapid-reinforcement",
+                "name": "Rapid Reinforcement",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Reload Speed"],
+                "compat": { "slots": ["secondary"] },
+                "effects": [{ "bucket": "reload", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "ballistica-swift-deliverance",
+                "name": "Swift Deliverance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Projectile Speed"],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.5 }
+                ]
+              },
+              {
+                "id": "ballistica-voids-guidance",
+                "name": "Void's Guidance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% Accuracy", "-40% Weapon Recoil"],
+                "compat": { "slots": ["secondary"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "ballistica-elemental-balance",
+                "name": "Elemental Balance",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Status by +18% per projectile.",
+                  "Increase Base Status by +72% for Incarnon Form."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.72,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
+              },
+              {
+                "id": "ballistica-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +7%.",
+                  "Increase Base Status by +7% per projectile.",
+                  "Increase Base Status by +28% for Incarnon Form"
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.07 },
+                  {
+                    "bucket": "base.statusChance",
+                    "op": "ADD",
+                    "value": 0.28,
+                    "filter": { "attackTags": ["incarnon"] }
+                  }
+                ]
+              },
+              {
+                "id": "ballistica-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Ballistica_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Critical Damage Multiplier by 1.0x."
+                ],
+                "compat": { "slots": ["secondary"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ammo": { "magazine": 32, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal-shot",
+          "name": "Normal Shot",
+          "damage": { "impact": 2, "puncture": 22, "slash": 16 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 4,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 3.33,
+          "ammoCost": 4,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 3.8, "puncture": 41.8, "slash": 30.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 4,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.15,
+          "fireRate": 3.33,
+          "ammoCost": 4,
+          "chargeTime": 0.8,
+          "afterCharge": "fireDelay",
+          "punchThrough": 1,
+          "projectileSpeed": 140,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "bolto",
       "name": "Bolto",
       "uniqueName": "/Lotus/Weapons/Tenno/Pistol/CrossBow",
@@ -7504,6 +7713,40 @@
       ]
     },
     {
+      "id": "scyotid",
+      "name": "Scyotid",
+      "uniqueName": "/Lotus/Weapons/Tenno/ThrowingWeapons/TnOraxiaFlechette/TnOraxiaFlechette",
+      "source": "https://wiki.warframe.com/w/Scyotid",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["thrown"],
+      "compatTags": ["PROJECTILE"],
+      "family": "scyotid",
+      "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 40, "maxAmmo": 320, "reloadStyle": "magazine", "reloadTime": 1.6 },
+      "attacks": [
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": { "puncture": 8, "toxin": 32 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 4,
+          "critChance": 0.24,
+          "critMultiplier": 2.4,
+          "statusChance": 0.18,
+          "fireRate": 2.4,
+          "ammoCost": 1,
+          "punchThrough": 1.6,
+          "projectileSpeed": 60,
+          "gunCOMode": "none",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "secura-dual-cestra",
       "name": "Secura Dual Cestra",
       "uniqueName": "/Lotus/Weapons/Syndicates/PerrinSequence/Pistols/PSDualCestra",
@@ -7947,6 +8190,62 @@
       ]
     },
     {
+      "id": "sonicor",
+      "name": "Sonicor",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpAirPistol/CrpAirPistolArray",
+      "source": "https://wiki.warframe.com/w/Sonicor",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE"],
+      "family": "sonicor",
+      "maxRank": 30,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 15, "maxAmmo": 150, "reloadStyle": "magazine", "reloadTime": 3 },
+      "attacks": [
+        {
+          "id": "projectile-impact",
+          "name": "Projectile Impact",
+          "damage": { "impact": 150 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0,
+          "critMultiplier": 1,
+          "statusChance": 0,
+          "fireRate": 1.25,
+          "ammoCost": 1,
+          "falloff": { "start": 0, "end": 20, "minPct": 0.1667 },
+          "range": 15,
+          "projectileSpeed": 80,
+          "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+          "linkedAttacks": ["explosion"],
+          "gunCOMode": "none",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "damage": { "impact": 50 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1.25,
+          "ammoCost": 0,
+          "aoe": { "radius": 5, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [
+            { "status": "knockback", "count": 1 },
+            { "status": "ragdoll", "count": 1 }
+          ],
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "spectra",
       "name": "Spectra",
       "uniqueName": "/Lotus/Weapons/ClanTech/Energy/CrpLaserPistol",
@@ -8071,6 +8370,89 @@
           "ammoCost": 1,
           "projectileSpeed": 70,
           "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "staticor",
+      "name": "Staticor",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpElectroMag/CrpElectroMag",
+      "source": "https://wiki.warframe.com/w/Staticor",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["thrown"],
+      "compatTags": ["PROJECTILE", "AOE"],
+      "family": "staticor",
+      "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 48, "maxAmmo": 288, "reloadStyle": "magazine", "reloadTime": 1.5 },
+      "attacks": [
+        {
+          "id": "uncharged-projectile",
+          "name": "Uncharged Projectile",
+          "damage": { "radiation": 44 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 2.2,
+          "statusChance": 0.28,
+          "fireRate": 3.5,
+          "ammoCost": 1,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["uncharged-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "uncharged-explosion",
+          "name": "Uncharged Explosion",
+          "damage": { "radiation": 88 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0,
+          "critMultiplier": 1,
+          "statusChance": 0.28,
+          "fireRate": 3.5,
+          "ammoCost": 0,
+          "aoe": { "radius": 2.4, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "fully-charged-projectile",
+          "name": "Fully Charged Projectile",
+          "damage": { "radiation": 44 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 2.2,
+          "statusChance": 0.28,
+          "fireRate": 3.5,
+          "ammoCost": 5,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 40,
+          "linkedAttacks": ["fully-charged-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "fully-charged-explosion",
+          "name": "Fully Charged Explosion",
+          "damage": { "radiation": 106 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.14,
+          "critMultiplier": 2.2,
+          "statusChance": 0.28,
+          "fireRate": 3.5,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 9.6, "centerPct": 1, "edgePct": 0.1 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },

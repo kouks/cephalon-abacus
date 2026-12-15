@@ -94,6 +94,16 @@ describe('wiki corrections (ABA-252)', () => {
     ]);
   });
 
+  it('take a table, which the wiki has caught up with once it has the same values', () => {
+    const table = { StartRange: 0, EndRange: 5, Reduction: 0 };
+    const falloff = { ...RADIAL, fields: { Falloff: table } };
+    const caughtUp = corrected('Gun', GUN, [{ ...falloff, fields: { Falloff: { ...table } } }]);
+    expect(staleCorrections(new Map([['Gun', GUN]]), [falloff])).toEqual([]);
+    expect(staleCorrections(new Map([['Gun', caughtUp]]), [falloff])).toEqual([
+      'Gun, Radial Attack: the wiki has it now',
+    ]);
+  });
+
   it('each still change the wiki’s data: remove one it has caught up with', () => {
     expect(staleCorrections(entries, corrections)).toEqual([]);
   });

@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util';
+
 import { z } from 'zod';
 
 import type { LuaTable } from './lua';
@@ -13,8 +15,11 @@ const correctionSchema = z.strictObject({
   entry: z.string().min(1),
   /** One of its attacks, by its `AttackName`. Absent: the entry itself. */
   attack: z.string().min(1).optional(),
-  /** The wiki's fields and their values: `AttackParentIndex: 2`. */
-  fields: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+  /** The wiki's fields and their values: `AttackParentIndex: 2`, or a table (Sonicor's `Falloff`). */
+  fields: z.record(
+    z.string(),
+    z.union([z.string(), z.number(), z.boolean(), z.record(z.string(), z.number())]),
+  ),
   reason: z.string().min(1),
 });
 
@@ -56,6 +61,6 @@ export const staleCorrections = (
     const target = entry === undefined ? undefined : targetOf(entry, correction);
     if (target === undefined) return [`${name}: the wiki has no such entry or attack`];
     const fields = Object.entries(correction.fields);
-    const isCaughtUp = fields.every(([field, value]) => target[field] === value);
+    const isCaughtUp = fields.every(([field, value]) => isDeepStrictEqual(target[field], value));
     return isCaughtUp ? [`${name}: the wiki has it now`] : [];
   });
