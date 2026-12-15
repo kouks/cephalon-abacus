@@ -1,6 +1,6 @@
 import { heavyBaseOf } from './gunblade';
 import type { HeavyHit } from './heavyTables';
-import { HEAVY_HITS, HEAVY_PROCS, SECOND_HEAVY_HITS, SECOND_HEAVY_PROCS } from './heavyTables';
+import { HEAVY_HITS, HEAVY_PROCS, SECOND_HEAVY_HITS } from './heavyTables';
 import type { LuaTable } from './lua';
 import type { MeleeContext } from './meleeAttacks';
 import { numberAt } from './read';
@@ -93,16 +93,15 @@ export const heavyOf = (gun: LuaTable, normal: Fields, context: Classed): readon
   const { weaponClass = '', notes } = context;
   const base = heavyBaseOf(normal, context);
   const hits = SECOND_HEAVY_HITS[weaponClass];
-  const procs = SECOND_HEAVY_PROCS[weaponClass];
   const first = { id: 'heavy', name: 'Heavy Attack', hits: HEAVY_HITS[weaponClass] };
   const second = {
     id: 'second-heavy',
     name: 'Second Heavy Attack',
     hits,
-    procs: () => procs ?? [],
+    procs: () => [],
   };
   return [
     ...heavyAttackOf(gun, base, { ...first, procs: firstProcsOf(weaponClass, notes) }),
-    ...(hits === undefined && procs === undefined ? [] : heavyAttackOf(gun, base, second)),
+    ...(hits === undefined ? [] : heavyAttackOf(gun, base, second)),
   ];
 };

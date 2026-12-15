@@ -165,8 +165,9 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       linkedAttacks: ['second-heavy-second-hit', 'second-heavy-third-hit'],
     });
     expect(middle).toEqual({ damage: { impact: 40, slash: 160 }, linkedAttacks: undefined });
+    // The class's 6x, not the data's own total of 2x (T-131).
     expect(second('Heavy Blade')).toMatchObject([
-      { damage: { impact: 40, slash: 160 }, forcedProcs: [{ status: 'knockdown', count: 1 }] },
+      { damage: { impact: 120, slash: 480 }, forcedProcs: [{ status: 'knockdown', count: 1 }] },
     ]);
     expect(second('Exalted Weapon')).toEqual([]);
   });

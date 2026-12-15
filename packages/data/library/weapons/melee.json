@@ -852,7 +852,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 180, "slash": 720 },
+          "damage": { "impact": 300, "slash": 1200 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -1976,7 +1976,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "electricity": 392.307692, "impact": 457.692308 },
+          "damage": { "electricity": 300, "impact": 350 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -3037,12 +3037,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": {
-            "corrosive": 656.842105,
-            "impact": 109.473684,
-            "puncture": 410.526316,
-            "slash": 383.157895
-          },
+          "damage": { "corrosive": 720, "impact": 120, "puncture": 450, "slash": 420 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -7878,7 +7873,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 176, "puncture": 264, "slash": 440 },
+          "damage": { "impact": 264, "puncture": 396, "slash": 660 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -14691,7 +14686,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 553, "puncture": 315, "slash": 609, "viral": 231 },
+          "damage": { "impact": 395, "puncture": 225, "slash": 435, "viral": 165 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -17089,7 +17084,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "electricity": 252.277228, "puncture": 90.09901, "slash": 112.623762 },
+          "damage": { "electricity": 252, "puncture": 90, "slash": 112.5 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -27678,7 +27673,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 472.8, "slash": 1891.2 },
+          "damage": { "impact": 197, "slash": 788 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -28449,7 +28444,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "electricity": 560, "impact": 480 },
+          "damage": { "electricity": 700, "impact": 600 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -30833,7 +30828,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 95.9, "puncture": 383.6, "slash": 479.5 },
+          "damage": { "impact": 95.85, "puncture": 383.4, "slash": 479.25 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,
@@ -31924,7 +31919,7 @@
         {
           "id": "second-heavy",
           "name": "Second Heavy Attack",
-          "damage": { "impact": 528.36, "puncture": 31.08, "slash": 476.56 },
+          "damage": { "impact": 792.54, "puncture": 46.62, "slash": 714.84 },
           "trigger": "charge",
           "shotType": "hitscan",
           "multishot": 1,

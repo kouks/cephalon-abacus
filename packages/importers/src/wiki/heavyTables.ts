@@ -65,11 +65,14 @@ export const HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
 /**
  * A class's second heavy attack, which a heavy attack while sliding does too: the second column of
  * the wiki's Melee page's table, as the first's (ABA-396). T-109 read eight classes' and each fit.
+ * A class of one hit has its multiplier, not the weapon's own: T-131's Keratinos showed 5x, not 7x.
+ * A class not in it has none (Exalted weapons, glaives).
  */
 export const SECOND_HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = {
   'assault-saw': [[6, ['ragdoll']]],
   bayonet: [[5, ['weakened']]],
   'blade-and-whip': [[4, ['lifted']], [4, ['knockdown']], [4]],
+  claws: [[5, ['bleed']]],
   dagger: [[2.5, ['bleed']], [2.5]],
   'dual-daggers': [
     [2.5, ['bleed']],
@@ -80,13 +83,24 @@ export const SECOND_HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = 
     [2.5, ['knockdown']],
     [2.5, ['knockdown']],
   ],
+  fist: [[5, ['knockdown']]],
   gunblade: [[4]],
+  hammer: [[6, ['knockdown']]],
+  'heavy-blade': [[6, ['knockdown']]],
   'heavy-scythe': [
     [6, ['ragdoll']],
     [6, ['ragdoll']],
   ],
   machete: [[5, ['knockdown']]],
+  nikana: [[5, ['bleed']]],
+  nunchaku: [[5, ['knockdown']]],
+  polearm: [[6, ['knockdown']]],
+  rapier: [[4.5, ['bleed']]],
+  scythe: [[6, ['bleed']]],
   sparring: [[3], [3], [3], [3, ['bleed']], [3, ['bleed']]],
+  staff: [[5, ['knockdown']]],
+  sword: [[5, ['knockdown']]],
+  'sword-and-shield': [[5, ['knockdown']]],
   tonfa: [
     [2.5, ['bleed']],
     [2.5, ['bleed']],
@@ -96,24 +110,5 @@ export const SECOND_HEAVY_HITS: Readonly<Record<string, readonly HeavyHit[]>> = 
     [3, ['bleed']],
   ],
   warfan: [[5, ['bleed']]],
-};
-
-/**
- * A class's second heavy attack's forced procs, where it is one hit of the first's multiplier: the
- * weapon's own heavy attack with them. A class in neither table has none (Exalted weapons).
- */
-export const SECOND_HEAVY_PROCS: Readonly<Record<string, readonly string[]>> = {
-  claws: ['bleed'],
-  fist: ['knockdown'],
-  hammer: ['knockdown'],
-  'heavy-blade': ['knockdown'],
-  nikana: ['bleed'],
-  nunchaku: ['knockdown'],
-  polearm: ['knockdown'],
-  rapier: ['bleed'],
-  scythe: ['bleed'],
-  staff: ['knockdown'],
-  sword: ['knockdown'],
-  'sword-and-shield': ['knockdown'],
-  whip: ['bleed'],
+  whip: [[4.5, ['bleed']]],
 };
