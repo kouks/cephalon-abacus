@@ -38,6 +38,8 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       'normal',
       'heavy',
       'heavy-second-hit',
+      'second-heavy',
+      'second-heavy-second-hit',
       'slide',
       'slam',
     ]);
@@ -91,7 +93,14 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     const { attacks, notes } = meleeFrom(weaponOf('Machete'));
     const later = ['heavy-second-hit', 'heavy-third-hit', 'heavy-fourth-hit'];
     expect(notes).toEqual(['leftOut.Spectral Dagger.Attacks: "no rule"']);
-    expect(attacks.map(({ id }) => id)).toEqual(['normal', 'heavy', ...later, 'slide', 'slam']);
+    expect(attacks.map(({ id }) => id)).toEqual([
+      'normal',
+      'heavy',
+      ...later,
+      'second-heavy',
+      'slide',
+      'slam',
+    ]);
     expect(attacks[1]).toMatchObject({ damage: { impact: 25, slash: 100 }, linkedAttacks: later });
     expect(attacks[1]).not.toHaveProperty('forcedProcs');
     expect(attacks[3]).toMatchObject({
@@ -130,6 +139,36 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     ]);
     expect(notes).toContain('leftOut.Ranged Attack.Attacks: "no rule"');
     expect(meleeFrom(weaponOf('Gunblade')).notes).toContain('Heavy Attack.Ranged Attack: "none"');
+  });
+
+  it('gives each class its second heavy attack, from the second column (ABA-396)', () => {
+    const second = (weaponClass: string) => {
+      const { attacks } = meleeFrom(weaponOf(weaponClass));
+      return attacks.filter(({ id }) => String(id).startsWith('second-heavy'));
+    };
+    const [machete] = second('Machete');
+    expect(machete).toMatchObject({
+      name: 'Second Heavy Attack',
+      damage: { impact: 100, slash: 400 },
+      trigger: 'charge',
+      chargeTime: 0.4,
+      forcedProcs: [{ status: 'knockdown', count: 1 }],
+      flags: ['canHeadshot', 'canCrit', 'heavy'],
+    });
+    expect(machete).not.toHaveProperty('linkedAttacks');
+    const [first, middle] = second('Dual Nikanas').map(({ damage, linkedAttacks }) => ({
+      damage,
+      linkedAttacks,
+    }));
+    expect(first).toEqual({
+      damage: { impact: 20, slash: 80 },
+      linkedAttacks: ['second-heavy-second-hit', 'second-heavy-third-hit'],
+    });
+    expect(middle).toEqual({ damage: { impact: 40, slash: 160 }, linkedAttacks: undefined });
+    expect(second('Heavy Blade')).toMatchObject([
+      { damage: { impact: 40, slash: 160 }, forcedProcs: [{ status: 'knockdown', count: 1 }] },
+    ]);
+    expect(second('Exalted Weapon')).toEqual([]);
   });
 
   it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
