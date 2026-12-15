@@ -22,6 +22,6 @@ export const pageTitleOf = (tab: BuildTab) => `${namesOf(tab).join(' · ')} – 
 export const actionItems = (count: number) => [
   { id: 'rename', label: 'Rename' },
   { id: 'weapon', label: 'Change weapon' },
-  { id: 'copy', label: 'Copy' },
+  { id: 'duplicate', label: 'Duplicate' },
   ...(count > 1 ? [{ id: 'remove', label: 'Remove' }] : []),
 ];

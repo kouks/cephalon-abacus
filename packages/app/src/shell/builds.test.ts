@@ -6,7 +6,7 @@ import { COMPARE } from './buildTabs';
 import {
   addBuild,
   buildsOn,
-  copyBuild,
+  duplicateBuild,
   DEFAULT_BUILDS,
   removeBuild,
   labelBuild,
@@ -26,9 +26,9 @@ const named = (state: typeof DEFAULT_BUILDS) =>
 const braton = weaponOf('braton');
 
 describe('the builds', () => {
-  it('adds a build of a weapon and copies one with its label, after the others, and shows it', () => {
+  it('adds a build of a weapon and duplicates one with its label, after the others, and shows it', () => {
     const labelled = labelBuild(DEFAULT_BUILDS, '1', ' Viral ');
-    const state = copyBuild(addBuild(labelled, braton), '1');
+    const state = duplicateBuild(addBuild(labelled, braton), '1');
     expect(named(state)).toEqual(['1 Felarx Viral', '2 Braton', '3 Felarx Viral']);
     expect(state.builds[1]?.build.weaponId).toBe('braton');
     expect(state.selected).toBe('3');

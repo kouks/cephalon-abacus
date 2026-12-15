@@ -15,7 +15,7 @@ const renderTabs = (builds = BUILDS) => {
   const handlers = {
     onSelect: vi.fn(),
     onAdd: vi.fn(),
-    onCopy: vi.fn(),
+    onDuplicate: vi.fn(),
     onChangeWeapon: vi.fn(),
     onRename: vi.fn(),
     onRemove: vi.fn(),
@@ -60,6 +60,19 @@ it('labels a build from its menu, by keyboard', async () => {
   await userEvent.type(label, 'Viral');
   await userEvent.click(screen.getByRole('button', { name: 'Rename' }));
   expect(onRename).toHaveBeenCalledWith('a', 'Viral');
+});
+
+it('duplicates a build from its menu', async () => {
+  const { onDuplicate } = renderTabs();
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }));
+  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+    'Rename',
+    'Change weapon',
+    'Duplicate',
+    'Remove',
+  ]);
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
+  expect(onDuplicate).toHaveBeenCalledWith('b');
 });
 
 it('asks before removing a build', async () => {
