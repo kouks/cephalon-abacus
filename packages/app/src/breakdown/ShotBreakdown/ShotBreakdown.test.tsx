@@ -5,7 +5,8 @@ import { expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS } from '@/format/attackWords';
-import { formatDamage, formatPartial } from '@/format/numbers';
+import { formatPartial, formatShort } from '@/format/numbers';
+import * as short from '@/graphs/ShortNumber/ShortNumber.css';
 import { shotPanelOf } from '@/testing/breakdowns';
 import { debilitateExpected, kohmRun, xataExpected } from '@/testing/hookRuns';
 import { felarxMedianRun } from '@/testing/runs';
@@ -48,13 +49,21 @@ it('has a card for each kind of pellet, and shows the factors of the one picked'
 it('sums the shot up beside them, and lists the warnings', () => {
   render(<ShotBreakdown {...breakdown} warnings={['Incarnon charge is left out.']} />);
   const aside = screen.getByRole('complementary', { name: 'The shot in all' });
-  expect(aside.textContent).toContain(formatDamage(breakdown.summary.total));
+  expect(aside.textContent).toContain(formatShort(breakdown.summary.total));
   expect(within(aside).getByRole('list', { name: 'Buffs as it fired' }).textContent).toContain(
     'Galvanized Hell',
   );
   expect(screen.getByRole('list', { name: 'Warnings' }).textContent).toBe(
     'Incarnon charge is left out.',
   );
+});
+
+// ABA-454: a long number would widen the dialog till it scrolls sideways.
+it('shows a shot of a million or more as the graphs do, its unit muted', () => {
+  render(<ShotBreakdown {...breakdown} summary={{ ...breakdown.summary, total: 27_801_678 }} />);
+  const aside = screen.getByRole('complementary', { name: 'The shot in all' });
+  expect(aside.textContent).toContain('27.8M damage');
+  expect(aside.querySelector(`.${short.magnitude}`)?.textContent).toBe('M');
 });
 
 it('has a card for each DoT the shot set off, which shows its tick in place of a pellet', async () => {

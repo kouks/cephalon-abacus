@@ -3,7 +3,7 @@ import type { Contribution, Factor } from '@abacus/engine';
 
 import {
   formatBonus,
-  formatDamage,
+  formatShort,
   formatFlat,
   formatMultiplier,
   formatShare,
@@ -118,7 +118,7 @@ export const describeEffect = (effect: Contribution) => {
 
 /** Damage is a number, every other factor a multiplier. */
 export const formatFactor = ({ name, value }: Factor) =>
-  name === 'base' || name === 'seed' ? formatDamage(value) : formatMultiplier(value);
+  name === 'base' || name === 'seed' ? formatShort(value) : formatMultiplier(value);
 
 const isOne = ({ name, value }: Factor) => name !== 'base' && name !== 'seed' && value === 1;
 

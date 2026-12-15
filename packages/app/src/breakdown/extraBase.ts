@@ -1,6 +1,6 @@
 import type { Factor, HitTrace } from '@abacus/engine';
 
-import { formatDamage, formatMultiplier, formatShare } from '@/format/numbers';
+import { formatShort, formatMultiplier, formatShare } from '@/format/numbers';
 
 import { nameOfFactor } from './factors';
 
@@ -25,7 +25,7 @@ const keptFrom = (kept: readonly Factor[]) => {
     ({ name, type, value }) => name !== 'base' && type === undefined && Math.abs(value - 1) > 1e-9,
   );
   return [
-    ...(base === undefined ? [] : [`The hit’s base damage, ${formatDamage(base.value)}`]),
+    ...(base === undefined ? [] : [`The hit’s base damage, ${formatShort(base.value)}`]),
     ...(typed.length === 0 ? [] : [`Its damage types summed, ${formatMultiplier(typesOf(typed))}`]),
     ...rest.map((factor) => `${nameOfFactor([factor])} ${formatMultiplier(factor.value)}`),
   ];
@@ -36,6 +36,6 @@ const keptFrom = (kept: readonly Factor[]) => {
  * the module's flat damage, then the module's share: "Faction 1.55x", "Xata's Whisper 38%".
  */
 export const extraBaseFrom = ({ kept, flat, share }: ExtraBase, by: By) => [
-  ...(flat === undefined ? keptFrom(kept) : [`A flat ${formatDamage(flat)} damage`]),
+  ...(flat === undefined ? keptFrom(kept) : [`A flat ${formatShort(flat)} damage`]),
   `${by?.name ?? 'Its module'} ${formatShare(share)}`,
 ];

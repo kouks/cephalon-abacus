@@ -1,7 +1,7 @@
 import type { DotTrace, HitTrace } from '@abacus/engine';
 
 import { statusTypeOf } from '@/damage/damageIcons';
-import { formatDamage, formatMultiplier, formatPartial } from '@/format/numbers';
+import { formatShort, formatMultiplier, formatPartial } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 import { type ChainRow, fromOf, isOne, product } from './chain';
@@ -45,7 +45,7 @@ const groupOf = (own: readonly Ticked[], index: number, nameOf: NameOf): TickGro
   return {
     id: `tick-${String(index)}`,
     label: isExtra ? `${name} · from the extra hit` : name,
-    detail: `${formatDamage(tick)} a tick · ${counted(dot.times.length, 'tick')}`,
+    detail: `${formatShort(tick)} a tick · ${counted(dot.times.length, 'tick')}`,
     title: `${articleOf(name)} ${name} tick${isExtra ? ', off the extra hit' : ''}`,
     status: name,
     dot,

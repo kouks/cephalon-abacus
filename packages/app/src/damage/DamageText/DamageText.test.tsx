@@ -3,7 +3,10 @@ import { render } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { describe, expect, it } from 'vitest';
 
+import * as short from '@/graphs/ShortNumber/ShortNumber.css';
+
 import { DAMAGE_ICONS, damagePartsOf } from '../damageIcons';
+import { DamageText } from './DamageText';
 
 type StoryFile = Parameters<typeof composeStories>[0];
 
@@ -85,4 +88,10 @@ it('finds a name marked twice (ABA-394)', () => {
     </p>,
   );
   expect(doubled(document.body)).toBe(1);
+});
+
+it('mutes the unit of a short number, as ShortNumber does (ABA-454)', () => {
+  const { container } = render(<DamageText>12.35M damage · inflicts Heat</DamageText>);
+  expect(container.querySelector(`.${short.magnitude}`)?.textContent).toBe('M');
+  expect(container.textContent).toBe('12.35M damage · inflicts Heat');
 });

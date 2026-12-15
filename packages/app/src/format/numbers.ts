@@ -34,8 +34,12 @@ export const formatShare = (share: number): string => percent.format(share);
 /** 50.4, as the arsenal shows a weapon's damage and multishot. */
 export const formatStat = (value: number): string => tenths.format(value);
 
-/** 1,047.4: damage part of the way through its factors, where whole numbers would hide a step. */
-export const formatPartial = (damage: number): string => oneDecimal.format(damage);
+/**
+ * 1,047.4: damage part of the way through its factors, where whole numbers would hide a step, and
+ * 12.35M from a million on, as in a graph's legend.
+ */
+export const formatPartial = (damage: number): string =>
+  Math.abs(damage) < 1e6 ? oneDecimal.format(damage) : short.format(damage);
 
 /** 8.33/s. */
 export const formatRate = (perSecond: number): string => `${hundredths.format(perSecond)}/s`;

@@ -1,4 +1,5 @@
 import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 
 import type { ChainRow } from '../chain';
 import { FactorName } from '../FactorName/FactorName';
@@ -63,11 +64,21 @@ const Row = ({ name, from, cells, all, hasAll }: ChainRow & HasAll) => (
     </th>
     {cells.map(({ value, sofar }, index) => (
       <td key={index}>
-        <span className={styles.value}>{value}</span>
-        {sofar !== undefined && <span className={styles.sofar}>{sofar}</span>}
+        <span className={styles.value}>
+          <ShortNumber>{value}</ShortNumber>
+        </span>
+        {sofar !== undefined && (
+          <span className={styles.sofar}>
+            <ShortNumber>{sofar}</ShortNumber>
+          </span>
+        )}
       </td>
     ))}
-    {hasAll && <td className={styles.plain}>{all}</td>}
+    {hasAll && (
+      <td className={styles.plain}>
+        <ShortNumber>{all ?? ''}</ShortNumber>
+      </td>
+    )}
   </tr>
 );
 
@@ -77,9 +88,15 @@ const Totals = ({ totals, hasAll }: Pick<FactorTableProps, 'totals'> & HasAll) =
       <tr key={label}>
         <th scope="row">{label}</th>
         {cells.map((cell, index) => (
-          <td key={index}>{cell}</td>
+          <td key={index}>
+            <ShortNumber>{cell}</ShortNumber>
+          </td>
         ))}
-        {hasAll && <td>{all}</td>}
+        {hasAll && (
+          <td>
+            <ShortNumber>{all ?? ''}</ShortNumber>
+          </td>
+        )}
       </tr>
     ))}
   </tfoot>

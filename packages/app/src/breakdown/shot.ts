@@ -1,6 +1,6 @@
 import type { HitTrace } from '@abacus/engine';
 
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 const sum = (values: Iterable<number>) => [...values].reduce((total, value) => total + value, 0);
@@ -29,9 +29,9 @@ const ticksOf = (pellets: readonly HitTrace[], status: string) => {
   const weight = sum(dots.map((dot) => dot.weight));
   if (weight === 0) return undefined;
   return {
-    tick: formatDamage(sum(dots.map((dot) => dot.weight * dot.damage)) / weight),
+    tick: formatShort(sum(dots.map((dot) => dot.weight * dot.damage)) / weight),
     ticks: String(Math.max(...dots.map(({ times }) => times.length))),
-    all: formatDamage(sum(dots.map((dot) => dot.weight * dot.damage * dot.times.length))),
+    all: formatShort(sum(dots.map((dot) => dot.weight * dot.damage * dot.times.length))),
   };
 };
 
@@ -49,10 +49,9 @@ export const setOffRows = (pellets: readonly HitTrace[], nameOf: NameOf) =>
 
 /** The extra hits the shot made, by the module that made them. */
 export const extraRows = (extras: readonly HitTrace[]) =>
-  tally(extras, ({ extraOf }) => extraOf?.name ?? '', totalOf).map(([name, total]) => [
-    name,
-    formatDamage(total),
-  ]);
+  tally(extras, ({ extraOf }) => extraOf?.name ?? '', totalOf).map(
+    ([name, total]) => [name, formatShort(total)] as const,
+  );
 
 /** The build's switches as the shot fired: "Galvanized Hell", "2 of 4", those met first. */
 export const buffsOf = ([first]: readonly HitTrace[]) =>
@@ -85,7 +84,7 @@ export const firedRows = (pellets: readonly HitTrace[], nameOf: NameOf) => {
   const changed = changedBy(pellets, nameOf);
   return [
     { term: 'Hit', value: nameOf(first.layer) },
-    ...(first.armor === undefined ? [] : [{ term: 'Armor', value: formatDamage(first.armor) }]),
+    ...(first.armor === undefined ? [] : [{ term: 'Armor', value: formatShort(first.armor) }]),
     ...(changed.length === 0 ? [] : [{ term: 'Changed by', value: changed.join('; ') }]),
   ];
 };
