@@ -6,10 +6,11 @@ import type { Line } from './lines';
 
 /**
  * Health, shields, Overguard and armor are whole numbers, shortened from a million; the gauge isn't;
- * the combo counter is in hits, with its multiplier (ABA-385).
+ * the combo counter is in hits, with its multiplier (ABA-385); a Tennokai opportunity is up or not.
  */
 export const lineWords = ({ id }: Line, value: number, { comboMost }: AttackWords) => {
   if (id === 'combo') return counterWords(value, comboMost);
+  if (id === 'tennokai') return value > 0 ? 'Up' : 'None';
   return id === 'gauge' ? formatStat(value) : formatShort(value);
 };
 

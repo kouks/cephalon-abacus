@@ -52,3 +52,15 @@ export const gram = fightOf({
   mode: 'montecarlo',
   runs: 1,
 });
+
+/** Gram Prime with Discipline's Merit, a heavy attack on every Tennokai opportunity, for 10 s (ABA-430). */
+export const tennokai = fightOf({
+  ...scenarioOf({
+    weaponId: 'gram-prime',
+    modules: [{ moduleId: 'disciplines-merit' }],
+    heavyOnOpportunity: true,
+  }),
+  duration: 10,
+  mode: 'montecarlo',
+  runs: 1,
+});

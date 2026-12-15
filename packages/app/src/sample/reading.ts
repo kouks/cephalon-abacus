@@ -18,6 +18,8 @@ export type Lanes = {
   readonly layers?: readonly Line[];
   /** A melee weapon's combo counter, with the weapon (ABA-385). */
   readonly combo?: Line & { readonly comboMost: number | undefined };
+  /** Tennokai opportunities, with the weapon (ABA-430). */
+  readonly tennokai?: Line;
 };
 
 const isIn = (t: number, { t: from, until }: { t: number; until: number }) =>
@@ -49,8 +51,15 @@ const weaponAt = (weapon: NonNullable<Lanes['weapon']>, t: number) => {
   return `${magazineWords(index, magazine?.castBy)}, ${counted(fired, weapon.shot)} fired${form}`;
 };
 
-/** What the weapon was doing, and its combo counter in hits and its multiplier. */
-const weaponRows = ({ weapon, combo }: Lanes, t: number) => [
+/** "Up, 1.2 s left" while a Tennokai opportunity is up, until it runs out or is taken, else "None". */
+const opportunityWords = ({ points }: Line, t: number) => {
+  if (stacksAt(points, t) <= 0) return 'None';
+  const end = points.find((point) => point.t > t + EPSILON && point.value <= 0);
+  return end === undefined ? 'Up' : `Up, ${formatSeconds(end.t - t)} left`;
+};
+
+/** What the weapon was doing, its combo counter in hits and its multiplier, and Tennokai. */
+const weaponRows = ({ weapon, combo, tennokai }: Lanes, t: number) => [
   ...(weapon ? [{ key: 'weapon', label: weapon.label, value: weaponAt(weapon, t) }] : []),
   ...(combo
     ? [
@@ -60,6 +69,9 @@ const weaponRows = ({ weapon, combo }: Lanes, t: number) => [
           value: counterWords(valueAt(combo.points, t), combo.comboMost),
         },
       ]
+    : []),
+  ...(tennokai
+    ? [{ key: 'tennokai', label: tennokai.label, value: opportunityWords(tennokai, t) }]
     : []),
 ];
 

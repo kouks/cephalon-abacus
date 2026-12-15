@@ -134,7 +134,10 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
     ...melee,
     ...switching.state,
   };
-  const { recorded, recording } = recorderOf(state, setup.combo?.rules.initial);
+  const { recorded, recording } = recorderOf(state, {
+    initial: setup.combo?.rules.initial,
+    tennokai: setup.rotation?.tennokai !== undefined,
+  });
   const handle = recording(switched(context, handlerOf(context)));
   const end = runUntil({ state, events: [...start.next, ...switching.next] }, handle, until);
   const died = end.diedAt === undefined ? {} : { diedAt: end.diedAt };

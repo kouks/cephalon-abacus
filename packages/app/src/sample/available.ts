@@ -9,6 +9,7 @@ const CHECKS: Partial<Record<SeriesId, (fight: SimulationResult) => boolean>> = 
   armor: ({ trace }) => trace.some(({ armor }) => armor !== undefined),
   gauge: ({ trace }) => trace.some(({ incarnon }) => incarnon !== undefined),
   combo: ({ timeline }) => timeline.combo !== undefined,
+  tennokai: ({ timeline }) => timeline.tennokai !== undefined,
 };
 
 /** The series this run can draw. */
@@ -22,6 +23,7 @@ const MISSING: Partial<Record<SeriesId, string>> = {
   armor: 'The enemy has no armor',
   gauge: 'The weapon has no Incarnon form',
   combo: 'The weapon has no combo counter',
+  tennokai: 'The build has no Tennokai, or no heavy attack to take an opportunity',
 };
 
 export const missingOf = (id: SeriesId) => MISSING[id] ?? 'This run has none of it';

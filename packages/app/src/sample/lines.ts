@@ -12,7 +12,7 @@ const READS = {
   gauge: (hit: Hit) => hit.incarnon?.charge,
 } as const;
 
-type LineId = 'health' | 'shield' | 'overguard' | 'combo' | keyof typeof READS;
+type LineId = 'health' | 'shield' | 'overguard' | 'combo' | 'tennokai' | keyof typeof READS;
 
 const COLORS: Record<LineId, string> = {
   health: theme.color.feedback.danger,
@@ -21,6 +21,7 @@ const COLORS: Record<LineId, string> = {
   armor: theme.color.feedback.warning,
   gauge: theme.color.accent.text,
   combo: theme.color.text.secondary,
+  tennokai: theme.color.accent.base,
 };
 
 const isLine = (id: SeriesId): id is LineId => SERIES[id].kind === 'line';
@@ -35,9 +36,12 @@ export const tracedOf = ({ trace }: SimulationResult, read: (hit: Hit) => number
       : [{ t: hit.t, value }];
   });
 
-/** A layer's and the combo counter's steps, as the run's timeline has them (ABA-375); else what its hits carry. */
+/**
+ * A layer's, the combo counter's and Tennokai's steps, as the run's timeline has them (ABA-375,
+ * ABA-430); else what its hits carry.
+ */
 const pointsOf = (fight: SimulationResult, id: LineId): readonly Step[] => {
-  if (id === 'combo') return fight.timeline.combo ?? [];
+  if (id === 'combo' || id === 'tennokai') return fight.timeline[id] ?? [];
   return id === 'health' || id === 'shield' || id === 'overguard'
     ? fight.timeline.layers[id]
     : tracedOf(fight, READS[id]);

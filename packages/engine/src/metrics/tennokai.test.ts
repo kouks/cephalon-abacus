@@ -120,6 +120,35 @@ describe('Tennokai in a fight (BIBLE §12)', () => {
   });
 });
 
+const stepsOf = (setup: Setup) => simulateBuild(setupOf(setup)).timeline.tennokai;
+
+describe('Tennokai on the fight’s timeline (ABA-430)', () => {
+  it('is 1 while an opportunity is up, and 0 again once a heavy attack takes it', () => {
+    expect(stepsOf({ build: ON_OPPORTUNITY, duration: 6.2 })).toEqual([
+      { t: 0, value: 0 },
+      { t: 1.5, value: 1 },
+      { t: 2.5, value: 0 },
+      { t: 5, value: 1 },
+      { t: 6, value: 0 },
+    ]);
+  });
+
+  it('runs one out after its 2 s where no heavy attack takes it', () => {
+    expect(stepsOf({ build: { heavyAt: 2 }, duration: 7.2 })).toEqual([
+      { t: 0, value: 0 },
+      { t: 1.5, value: 1 },
+      { t: 3.5, value: 0 },
+      { t: 5, value: 1 },
+      { t: 7, value: 0 },
+    ]);
+  });
+
+  it('has none where the fight plays none: with no heavy attack to take one, or no Tennokai', () => {
+    expect(stepsOf({ duration: 6.2 })).toBeUndefined();
+    expect(stepsOf({ effects: [], build: ON_OPPORTUNITY, duration: 6.2 })).toBeUndefined();
+  });
+});
+
 const rotationOf = (setup: Setup) => measureBuild(setupOf(setup));
 
 describe('Tennokai in closed form (BIBLE §12)', () => {
