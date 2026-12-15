@@ -8,11 +8,13 @@ import { library, weaponOf } from '@/testing/library';
 import { EMPTY_DRAFT, type RivenDraft } from '../rivenDraft';
 import { RivenForm } from './RivenForm';
 
-const Form = ({ start = EMPTY_DRAFT }: { readonly start?: RivenDraft }) => {
+type FormProps = { readonly start?: RivenDraft; readonly weapon?: string };
+
+const Form = ({ start = EMPTY_DRAFT, weapon = 'soma-prime' }: FormProps) => {
   const [draft, setDraft] = useState(start);
   return (
     <RivenForm
-      weapon={weaponOf('soma-prime')}
+      weapon={weaponOf(weapon)}
       traits={library.rivens}
       value={draft}
       onChange={setDraft}
@@ -44,6 +46,25 @@ it('asks to pick a stat, offers no None, and shows a value field only once one i
   expect(screen.queryByRole('option', { name: 'None' })).toBeNull();
   await userEvent.click(screen.getByRole('option', { name: 'Critical Chance' }));
   expect(screen.getByRole('textbox', { name: 'Critical Chance' })).toBeTruthy();
+});
+
+it('offers only the stats the weapon’s kind rolls, so Critical Chance shows once (ABA-469)', async () => {
+  const offered = async (weapon: string) => {
+    const { unmount } = render(<Form weapon={weapon} />);
+    await userEvent.click(screen.getByRole('button', { name: /Positive 1/ }));
+    const names = screen.getAllByRole('option').map((option) => option.textContent);
+    unmount();
+    return names;
+  };
+  const gun = await offered('soma-prime');
+  expect(gun).toEqual(expect.arrayContaining(['Critical Chance', 'Fire Rate', 'Zoom']));
+  for (const name of ['Critical Chance (x2 for Heavy Attacks)', 'Attack Speed', 'Range'])
+    expect(gun).not.toContain(name);
+  const melee = await offered('gram-prime');
+  expect(melee).toEqual(
+    expect.arrayContaining(['Critical Chance (x2 for Heavy Attacks)', 'Attack Speed', 'Range']),
+  );
+  for (const name of ['Critical Chance', 'Fire Rate', 'Zoom']) expect(melee).not.toContain(name);
 });
 
 it('shows what a stat rolls before its value is typed, with no mark till it is', async () => {
