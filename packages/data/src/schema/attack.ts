@@ -80,7 +80,7 @@ const optionalShape = {
   beam: beamSchema.exactOptional(),
   punchThrough: nonNegative.exactOptional(),
   /** The combo points each hit adds, 1 if absent: its multiplier in a stance table (T-64). */
-  comboPoints: positive.exactOptional(),
+  comboPoints: nonNegative.exactOptional(),
   range: positive.exactOptional(),
   /** Metres within which a stance's ranged hit of it is × the hit's multiplier, and × 1 beyond (T-86). */
   stanceWithin: positive.exactOptional(),
@@ -98,6 +98,8 @@ const optionalShape = {
   onHeadshot: z.literal(true).exactOptional(),
   /** Thrown at each reload's start, not fired: the Catabolysts' grenade (ABA-459). */
   onReload: z.literal(true).exactOptional(),
+  /** Swung only as a hit of its weapon's own combo, never alone: Verdilac's wave (ABA-448). */
+  inCombo: z.literal(true).exactOptional(),
   /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
    * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged

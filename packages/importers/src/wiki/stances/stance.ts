@@ -26,7 +26,13 @@ const ATTACK_KEYS = [
   ...Object.keys(PHYSICAL),
 ];
 const COMBO_KEYS = ['Attacks', 'Duration', 'Image', 'Name'];
-const STANCE_KEYS = ['StanceName', 'StancelessStance', 'WeaponType', ...Object.keys(INPUTS)];
+const STANCE_KEYS = [
+  'StanceName',
+  'StancelessStance',
+  'UniqueToWeapon',
+  'WeaponType',
+  ...Object.keys(INPUTS),
+];
 
 /** A note for each key it has no rule for. */
 const noteOthers = (table: LuaTable, known: readonly string[], { notes, at }: At) => {
@@ -109,9 +115,9 @@ const pageOf = (name: string) => `https://wiki.warframe.com/w/${name.replaceAll(
 
 /**
  * A stance from its entry in the wiki's Module:Stances/data: a class's combos without a stance,
- * from a `StancelessStance` entry (ABA-332), or a named stance (ABA-376). A combo for each input it
- * has, and a note for what has no rule, such as a Conclave stance's `ConclaveOnly` or a weapon's
- * own attacks' `UniqueToWeapon`.
+ * from a `StancelessStance` entry (ABA-332), a named stance (ABA-376), or a weapon's own combos,
+ * from a `UniqueToWeapon` entry of the weapon's name (ABA-448). A combo for each input it has, and a
+ * note for what has no rule, such as a Conclave stance's `ConclaveOnly`.
  */
 export const stanceOf = (
   [name, entry]: readonly [string, LuaTable],
@@ -126,6 +132,7 @@ export const stanceOf = (
     gameVersion,
     class: slugOf(stringAt(entry, 'WeaponType') ?? ''),
     ...(stanceless ? { stanceless: true } : {}),
+    ...(entry['UniqueToWeapon'] === true ? { weapon: slugOf(name) } : {}),
     combos: Object.entries(INPUTS).flatMap(([word, input]) => {
       const combo = entry[word];
       return isTable(combo) ? [comboOf(input, combo, { notes, at: `${word}.` })] : [];

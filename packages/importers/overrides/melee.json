@@ -327,6 +327,110 @@
       "weapon": "glaive-prime",
       "reason": "The data forces Impact on its bounce explosion, where no other glaive's forces any: \"Explosion from this mod does not inflict guaranteed procs unlike manual detonations\" (Volatile Rebound's page, ABA-442).",
       "attacks": { "throw-bounce-explosion": { "forcedProcs": null } }
+    },
+    {
+      "weapon": "verdilac",
+      "reason": "Its block combo hurls an Energy Wave with each swing, which the weapon data has, of the normal attack's 213 as Toxin, and which doesn't build combo (its page, ABA-448). Its explosion at the end of its 35 m is left out, past the enemy it passes through.",
+      "addAttacks": [
+        {
+          "after": "normal",
+          "attack": {
+            "id": "energy-wave",
+            "name": "Energy Wave",
+            "damage": { "toxin": 213 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "range": 35,
+            "multishot": 1,
+            "critChance": 0.3,
+            "critMultiplier": 2.5,
+            "statusChance": 0.21,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "comboPoints": 0,
+            "inCombo": true,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "nepheri",
+      "reason": "Its neutral combo hurls four Fireballs, which the weapon data has at 131 Heat, each \"50% of the weapon's base damage\" and the combo hit's 50%, so the attack is the normal attack's 261; they don't build combo (its page, ABA-448).",
+      "addAttacks": [
+        {
+          "after": "normal",
+          "attack": {
+            "id": "fireballs",
+            "name": "Fireballs",
+            "damage": { "heat": 261 },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "range": 20,
+            "projectileSpeed": 100,
+            "multishot": 1,
+            "critChance": 0.21,
+            "critMultiplier": 2.3,
+            "statusChance": 0.33,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "comboPoints": 0,
+            "inCombo": true,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "korumm",
+      "reason": "Its block combo ends in its Tactical Combo Slam Attack, a 10 m Electricity shockwave with no falloff, which the weapon data has at 1,040, the combo hit's 400% of the normal attack's 260 (its page, ABA-448). Its forced Impact is the hit's Knockback.",
+      "addAttacks": [
+        {
+          "after": "normal",
+          "attack": {
+            "id": "tactical-combo-slam-attack",
+            "name": "Tactical Combo Slam Attack",
+            "damage": { "electricity": 260 },
+            "trigger": "semi",
+            "shotType": "aoe",
+            "aoe": { "radius": 10, "centerPct": 1, "edgePct": 1 },
+            "multishot": 1,
+            "critChance": 0,
+            "critMultiplier": 1,
+            "statusChance": 0.5,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "inCombo": true,
+            "flags": ["isAoE"]
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "azothane",
+      "reason": "Its block combo releases \"a 10 meter shockwave centered around the impact point, dealing 85 Heat damage with a guaranteed Impact proc\", with no falloff, and each enemy hit adds 4 to the combo (its page, ABA-448): the combo hit's 50% of the normal attack's 170, at its crit and status, which the page doesn't give. The weapon data has no shockwave.",
+      "addAttacks": [
+        {
+          "after": "normal",
+          "attack": {
+            "id": "shockwave",
+            "name": "Shockwave",
+            "damage": { "heat": 170 },
+            "trigger": "semi",
+            "shotType": "aoe",
+            "aoe": { "radius": 10, "centerPct": 1, "edgePct": 1 },
+            "multishot": 1,
+            "critChance": 0.34,
+            "critMultiplier": 3,
+            "statusChance": 0.22,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "comboPoints": 4,
+            "inCombo": true,
+            "flags": ["isAoE", "canCrit"]
+          }
+        }
+      ]
     }
   ]
 }

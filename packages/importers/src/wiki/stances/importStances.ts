@@ -10,6 +10,7 @@ import { merged } from '../overrides';
 import type { Note, Notes } from '../read';
 import { notesFor, tablesIn } from '../read';
 
+import { hitAttackOverrideSchema, withHitAttacks } from './hitAttacks';
 import type { MappedStance } from './stance';
 import { stanceOf } from './stance';
 
@@ -37,7 +38,7 @@ const classOverrideSchema = z.strictObject({
 });
 
 export const stanceOverridesFileSchema = z.strictObject({
-  overrides: z.array(z.union([stanceOverrideSchema, classOverrideSchema])),
+  overrides: z.array(z.union([stanceOverrideSchema, classOverrideSchema, hitAttackOverrideSchema])),
 });
 
 export type StanceOverride = z.infer<typeof stanceOverridesFileSchema>['overrides'][number];
@@ -53,6 +54,7 @@ const patchedOf = (stance: MappedStance, overrides: readonly StanceOverride[], n
     .filter((override) => override.stance === stance.id)
     .reduce<MappedStance>((fields, override) => {
       if ('class' in override) return { ...fields, class: override.class };
+      if ('attack' in override) return fields;
       const inputs = fields.combos.map(({ input }) => input);
       const stale = override.combos.filter((input) => !inputs.includes(input));
       if (stale.length > 0) notes.add('override', stale);
@@ -98,7 +100,9 @@ export const importStances = ({ source, overrides, gameVersion }: StanceImport) 
   const stances = entries.flatMap((named) => {
     const own = notesFor(nameOf(named), notes);
     const mapped = stanceOf(named, { notes: own, gameVersion });
-    return checked(patchedOf(mapped, overrides, own), own);
+    return checked(patchedOf(mapped, overrides, own), own).map((stance) =>
+      withHitAttacks(stance, overrides),
+    );
   });
   return { stances, notes };
 };

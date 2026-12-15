@@ -1,7 +1,16 @@
 import { z } from 'zod';
 
 import { forcedProcSchema } from './attack';
-import { itemShape, list, nonNegative, object, positive, positiveInt } from './primitives';
+import {
+  itemIdSchema,
+  itemShape,
+  list,
+  nonNegative,
+  object,
+  positive,
+  positiveInt,
+  slugSchema,
+} from './primitives';
 import { weaponClassSchema } from './weaponClass';
 
 /** What a hit multiplies a physical type by, besides its multiplier: the wiki's SlashMultiplier. */
@@ -10,6 +19,9 @@ const physicalSchema = object({
   puncture: positive.exactOptional(),
   slash: positive.exactOptional(),
 });
+
+/** How a hit hits where it isn't a sweep: a slam, a spin (the wiki's "360"), a wave or a thrust. */
+export const stanceHitKindSchema = z.enum(['slam', 'spin', 'ranged', 'thrust']);
 
 /** One part of a swing, as the wiki's Module:Stances/data has it (BIBLE §12). */
 const hitSchema = object({
@@ -21,8 +33,9 @@ const hitSchema = object({
   /** The wiki's StatusMultiplier, which it doesn't explain: 2 on a few hits. */
   statusMultiplier: positive.exactOptional(),
   forcedProcs: list(forcedProcSchema).exactOptional(),
-  /** How it hits where it isn't a sweep: a slam, a spin (the wiki's "360"), a wave or a thrust. */
-  kind: z.enum(['slam', 'spin', 'ranged', 'thrust']).exactOptional(),
+  kind: stanceHitKindSchema.exactOptional(),
+  /** The weapon's attack it is, in a weapon's own combo: Verdilac's wave (ABA-448). Absent: by kind. */
+  attack: slugSchema.exactOptional(),
 });
 
 /** A swing: the wiki's attack, one animation, and the hits it lands. */
@@ -71,6 +84,8 @@ export const stanceSchema = object({
   ...itemShape,
   class: weaponClassSchema,
   stanceless: z.literal(true).exactOptional(),
+  /** The weapon whose own combos these are, each in place of its stance's for its input (ABA-448). */
+  weapon: itemIdSchema.exactOptional(),
   combos: z.array(comboSchema).min(1).readonly(),
 }).superRefine(({ combos }, context) => {
   checkCombos(combos, context);

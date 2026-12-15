@@ -6,7 +6,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { meleeContextOf as contextOf } from '@/testing/melee';
 import { scenarioOf } from '@/testing/scenario';
 
-import { combosOf, combosDiffer, modeLabel } from './meleeSetup';
+import { combosOf, combosDiffer, modeLabel, namedStancesOf } from './meleeSetup';
 import { buttonLines } from './meleeText';
 import { startingStance, withAttack, withCombo, withStance } from './meleeWrites';
 
@@ -112,5 +112,17 @@ describe('what the dialog writes', () => {
       id: 'cleaving-whirlwind',
       combo: 'neutral',
     });
+  });
+});
+
+describe('a weapon’s own combo (ABA-448)', () => {
+  const verdilac = contextOf('verdilac');
+
+  it('takes its stance’s place for its input, and is no stance to pick', () => {
+    const build = buildOf('verdilac', { stance: { id: 'burning-wasp', combo: 'block' } });
+    const names = combosOf(build, verdilac).map(({ input, name }) => `${input}: ${name ?? ''}`);
+    expect(names).toContain('block: Verdilac Block (unofficial)');
+    expect(namedStancesOf(verdilac).map(({ id }) => id)).toEqual(['burning-wasp', 'coiling-viper']);
+    expect(verdilac.modes.map(({ attackId }) => attackId)).not.toContain('energy-wave');
   });
 });

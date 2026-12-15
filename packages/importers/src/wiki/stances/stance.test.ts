@@ -176,12 +176,33 @@ describe('a named stance, from the wiki’s Module:Stances/data (ABA-376)', () =
     ]);
   });
 
-  it('notes a Conclave stance and a weapon’s own attacks, so neither is written', () => {
-    const { notes } = named(`${MASK} ConclaveOnly = true, UniqueToWeapon = true,`);
+  it('notes a Conclave stance, so it isn’t written', () => {
+    const { notes } = named(`${MASK} ConclaveOnly = true,`);
     expect(notes.map(({ weapon, field }) => `${weapon}: ${field}`)).toEqual([
       'Vulpine Mask: ConclaveOnly',
-      'Vulpine Mask: UniqueToWeapon',
     ]);
+  });
+
+  it('ties a weapon’s own combos to it, and names their hits’ attack by override (ABA-448)', () => {
+    const own = MASK.replace(
+      'Procs = { "Puncture" }',
+      'Procs = { "Tesla Chain" }, Types = { "Slam" }',
+    );
+    const reason = 'a test';
+    const override = { stance: 'vulpine-mask', reason, kind: 'slam' as const, attack: 'shockwave' };
+    const { stances, notes } = named(`${own} UniqueToWeapon = true,`, [override]);
+    expect(notes).toEqual([]);
+    expect(stances[0]?.weapon).toBe('vulpine-mask');
+    expect(stances[0]?.combos[0]?.swings[1]?.hits).toEqual([
+      {
+        multiplier: 2,
+        count: 1,
+        forcedProcs: [{ status: 'tesla-chain', count: 1 }],
+        kind: 'slam',
+        attack: 'shockwave',
+      },
+    ]);
+    expect(stances[0]?.combos[0]?.swings[0]?.hits[0]).not.toHaveProperty('attack');
   });
 
   it('takes the class an override gives it', () => {
