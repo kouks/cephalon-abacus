@@ -210,6 +210,19 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(unknown).toContainEqual(expect.stringMatching(/^Class: .*Unknown/));
   });
 
+  it('reads an empty tag as none, and any other it can’t read as a note (ABA-464)', () => {
+    const tagged = (tags: string) =>
+      gunFrom(LAUNCHER.replace('MaxRank = 30,', `MaxRank = 30, CompatibilityTags = ${tags},`));
+    const onTags = ({ notes }: { notes: readonly string[] }) =>
+      notes.filter((note) => note.startsWith('CompatibilityTags'));
+    const empty = tagged('{ "" }');
+    expect(empty.gun).not.toHaveProperty('compatTags');
+    expect(onTags(empty)).toEqual([]);
+    const vectis = tagged('{ "Vectis", "SEMI_AUTO" }');
+    expect(vectis.gun).toMatchObject({ compatTags: ['SEMI_AUTO'] });
+    expect(onTags(vectis)).toEqual(['CompatibilityTags: "Vectis"']);
+  });
+
   it('gives no reserve where the wiki gives none, and a battery its delay from empty', () => {
     const battery = LAUNCHER.replace('AmmoMax = math.huge', 'AmmoMax = 0').replace(
       'Reload = 2.5,',

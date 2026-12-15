@@ -50,10 +50,10 @@ const SETS = [
     mapOf: gunOf,
     least: 200,
     // Overrides place Bubonico's Main-fire and Alt-fire, Cedo's, Cernos Prime's, Cinta's, Fulmin's,
-    // Harpak's, Stahlta's, Tenet Ferrox's and Tenet Plinx's, and those of ABA-436's guns but Trumna's
-    // Alt-fire. Glaxion Vandal's beam AoE and Zenith's disk are attacks the library lacks; Proboscis
-    // Cernos's two are N/A on AoE attacks, as their absence says; the rest are on firing modes left
-    // out (ABA-289).
+    // Harpak's, Stahlta's, Tenet Ferrox's, Tenet Plinx's and Vadarya Prime's strikes (ABA-464), and
+    // those of ABA-436's guns but Trumna's Alt-fire. Glaxion Vandal's beam AoE and Zenith's disk are
+    // attacks the library lacks; Proboscis Cernos's two are N/A on AoE attacks, as their absence
+    // says; the rest are on firing modes left out (ABA-289).
     unplaced: [
       'Basmu: Main-fire: no attack matches',
       'Bubonico: Main-fire: no attack matches',
@@ -81,6 +81,7 @@ const SETS = [
       'Tenet Ferrox: Hitscan AoE Direct: no attack matches',
       'Trumna: Main-fire Hitscan Radial Attack: no attack matches',
       'Trumna: Alt-fire: no attack matches',
+      'Vadarya Prime: Primary Fire Lightning Strikes: no attack matches',
       'Zarr: Cannon Child Bomb: no attack matches',
       'Zenith: Alt-fire Disk Bonk: no attack matches',
       'Azima: Alt-Fire Turret Bullets: no attack matches',

@@ -54,9 +54,13 @@ const classOf = (gun: LuaTable, notes: Notes) =>
     ? lookup(EXALTED_CLASSES, stringAt(gun, 'Name'), { notes, at: 'Class' })
     : lookup(CLASSES, stringAt(gun, 'Class'), { notes, at: 'Class' });
 
-/** Its tags, upper case as DE writes them; anything else ("Vectis") is a note. */
+/**
+ * Its tags, upper case as DE writes them; an empty one is none (Vadarya Prime's `{ "" }`), and
+ * anything else ("Vectis") a note.
+ */
 const tagsOf = (gun: LuaTable, notes: Notes) =>
   listAt(gun, 'CompatibilityTags').filter((tag): tag is string => {
+    if (tag === '') return false;
     const isTag = typeof tag === 'string' && /^[A-Z][A-Z0-9_]*$/.test(tag);
     if (!isTag) notes.add('CompatibilityTags', tag);
     return isTag;
