@@ -123,10 +123,11 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       chargeTime: 0.4,
     });
     expect(attacks[1]).not.toHaveProperty('forcedProcs');
-    expect(attacks[3]).toMatchObject({
-      damage: { blast: 80 },
-      forcedProcs: [{ status: 'ragdoll', count: 1 }],
-    });
+    // Two shots of 400%, and none of the Melee page's 100% Ragdoll hits (T-130).
+    expect(attacks.map(({ id }) => id).filter((id) => String(id).startsWith('heavy'))).toEqual([
+      'heavy',
+      'heavy-second-hit',
+    ]);
     expect(notes).toContain('leftOut.Ranged Attack.Attacks: "no rule"');
     expect(meleeFrom(weaponOf('Gunblade')).notes).toContain('Heavy Attack.Ranged Attack: "none"');
   });

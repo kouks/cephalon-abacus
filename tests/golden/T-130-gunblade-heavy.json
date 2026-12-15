@@ -1,0 +1,90 @@
+{
+  "id": "T-130",
+  "question": "What does a gunblade's heavy attack fire?",
+  "bible": "§12",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-15",
+      "words": "1, first heavy: numbers and how many of each: 320x20 only\n1, second heavy: numbers and how many of each: 320x10 only\n2, Impact stacks at 8 m: 0\n2, Impact stacks at 2 m: 0\nGame version: 45.0.2.1"
+    },
+    {
+      "on": "2026-12-15",
+      "words": "1. mag, yes\n2. I also tested on charger.\n3. yes the shots hit."
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/500, as a table, on game version 45.0.2.1, on Mag, the numbers counted from a slowed-down video. Redeemer Prime at rank 30 with no mods and no stance, heavy attacks at 1x combo, at 2 m from Follie's barrel (clem-armorless, as in T-109). The first heavy attack showed 320 twenty times and nothing else, two shots of 10 pellets at 400% of one pellet's 80, and the second heavy attack 320 ten times, one shot (T-109's fixture has it). The Melee page's two 100% Ragdoll hits on the first and one on the second would show 80s, and showed none, on a Charger too, so a gunblade's heavy attacks are the 400% shots alone (ABA-395). On a level 100 Lancer, the first heavy attack's shots hit at 8 m and left no Impact stack, nor at 2 m, where the Redeemer Prime page's Tips give a forced Impact on each pellet past 4 m: the engine forces none, so the numbers carry no case. How many hits there were is in the importer's test, as a case reads one hit's number.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Redeemer Prime, the first heavy attack's first shot, at 2 m",
+      "scenario": {
+        "build": {
+          "weaponId": "redeemer-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 2,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 320
+        },
+        "projectiles": [10]
+      }
+    },
+    {
+      "name": "Redeemer Prime, the first heavy attack's second shot, at 2 m",
+      "scenario": {
+        "build": {
+          "weaponId": "redeemer-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 2,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 320
+        },
+        "hitsOf": "heavy-second-hit"
+      }
+    }
+  ]
+}
