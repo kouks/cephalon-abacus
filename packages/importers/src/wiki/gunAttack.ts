@@ -11,6 +11,8 @@ export type AttackContext = {
   readonly notes: Notes;
   /** The weapon's trigger, which an attack without its own has, or a part of (`triggerOf`). */
   readonly trigger: string | undefined;
+  /** The wiki gives it no magazine: an exalted gun that spends energy or shields, or the Grimoire. */
+  readonly noMagazine?: boolean;
   /** Shots to its full fire rate, where it spools up. */
   readonly spool: number | undefined;
   /** What follows its charged shots, which the wiki's data doesn't say (`afterChargeOf`). */
@@ -54,10 +56,12 @@ const linkedOf = (attack: LuaTable, siblings: readonly LuaTable[]) => {
 };
 
 /**
- * Ammo a shot uses: what it says, none for one another attack sets off (an explosion), and a round of
+ * Ammo a shot uses: none on a gun with no magazine, which spends none, or energy or shields the
+ * library leaves out (ABA-435); else what it says, none for one another attack sets off (an explosion), and a round of
  * the gauge for an Incarnon form's, whose magazine is its gauge in rounds (BIBLE §14).
  */
-const ammoCostOf = (attack: LuaTable, notes: Notes) => {
+const ammoCostOf = (attack: LuaTable, { notes, noMagazine }: AttackContext) => {
+  if (noMagazine === true) return 0;
   const cost = numberAt(attack, 'AmmoCost');
   if (cost !== undefined || numberAt(attack, 'AttackParentIndex') !== undefined) return cost ?? 0;
   if (numberAt(attack, 'IncarnonCharges') !== undefined) return 1;
@@ -115,7 +119,7 @@ export const gunAttackOf = (attack: LuaTable, weapon: AttackContext) => {
     critMultiplier: numberAt(attack, 'CritMultiplier'),
     statusChance: numberAt(attack, 'StatusChance'),
     fireRate: numberAt(attack, 'FireRate'),
-    ammoCost: ammoCostOf(attack, notes),
+    ammoCost: ammoCostOf(attack, context),
     ...timingOf(attack, trigger, context),
     ...reachOf(attack, shotType === 'aoe', notes),
     ...(punchThrough ? { punchThrough } : {}),

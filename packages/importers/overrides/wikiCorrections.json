@@ -167,6 +167,88 @@
         "Multishot": 5
       },
       "reason": "The data gives one bullet, but the Sarpa's page says each shot is a burst of 5 bullets, and its heavy attack a 4x multiplier from the 175 shot damage, 5 bullets of 35 (ABA-395)."
+    },
+    {
+      "entry": "Artemis Bow",
+      "attack": "Base Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto",
+        "AmmoCost": 1
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: a tap fires it, and \"Damage is unaffected by charge amount\" (its page, ABA-435). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
+    },
+    {
+      "entry": "Artemis Bow",
+      "attack": "Base Charged Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
+    },
+    {
+      "entry": "Artemis Bow Prime",
+      "attack": "Base Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto",
+        "AmmoCost": 1
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: a tap fires it, and \"Damage is unaffected by charge amount\" (its page, ABA-435). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
+    },
+    {
+      "entry": "Artemis Bow Prime",
+      "attack": "Base Charged Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
+    },
+    {
+      "entry": "Balefire Charger",
+      "attack": "Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but it is the uncharged shot: Balefire \"can be charged\" for its charged shot, up to 2 s (the Balefire ability's page, ABA-435)."
+    },
+    {
+      "entry": "Balefire Charger Prime",
+      "attack": "Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto"
+      },
+      "reason": "The data gives it Burst, with no burst count, and its alt-fire no trigger: the two are swapped from the Balefire Charger's, which the Prime shares a page with (ABA-435)."
+    },
+    {
+      "entry": "Balefire Charger Prime",
+      "attack": "Alt Fire Shot",
+      "fields": {
+        "Trigger": "Burst"
+      },
+      "reason": "The data gives it no trigger of its own, so it takes the weapon's Charge, but its burst count of 4 and the Balefire Charger's same attack say Burst (ABA-435)."
+    },
+    {
+      "entry": "Dex Pixia",
+      "fields": {
+        "ReloadStyle": "Regenerate",
+        "ReloadDelay": 0.3
+      },
+      "reason": "The data gives its regeneration but no ReloadStyle: its page and Razorwing's say \"ammo regenerates over time\", 50 a second after \"a 0.3 second delay\" when it stops firing, where the data gives 0.25 s (ABA-435)."
+    },
+    {
+      "entry": "Dex Pixia Prime",
+      "fields": {
+        "ReloadStyle": "Regenerate",
+        "ReloadDelay": 0.3
+      },
+      "reason": "The data gives its regeneration but no ReloadStyle: its page and Razorwing's say \"ammo regenerates over time\", 50 a second after \"a 0.3 second delay\" when it stops firing, where the data gives 0.25 s (ABA-435)."
+    },
+    {
+      "entry": "Neutralizer",
+      "attack": "Normal Attack",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives it no multishot: one bullet a shot, as its page and the Neutralize ability's describe it (ABA-435)."
     }
   ]
 }

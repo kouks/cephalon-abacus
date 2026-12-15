@@ -147,6 +147,33 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(gun).toMatchObject({ fireRateBonusScale: 2, sniperCombo: { minHits: 5, reset: 2 } });
   });
 
+  it('gives an exalted gun the class whose mods it takes, strength, and no magazine where it has none (ABA-435)', () => {
+    const exalted = (name: string) =>
+      LAUNCHER.replace('Name = "Big Gun"', `Name = "${name}"`).replace(
+        '"Launcher"',
+        '"Exalted Weapon"',
+      );
+    const charged = exalted('Artemis Bow')
+      .replace('"Active"', '"Charge"')
+      .replace('ShotSpeed = 20,', 'ChargeTime = 1,');
+    const { gun: bow } = gunFrom(charged);
+    expect(bow).toMatchObject({
+      class: ['bow'],
+      scalesWithAbilityStrength: true,
+      fireRateBonusScale: 2,
+    });
+    expect(bow.attacks[0]).toMatchObject({ afterCharge: 'reload' });
+    const glory = gunFrom(
+      exalted('Glory').replace('Magazine = 5,', 'Magazine = 0,').replace('AmmoCost = 1,', ''),
+    );
+    expect(glory.gun).toMatchObject({ class: ['pistol'] });
+    expect(glory.gun).not.toHaveProperty('ammo');
+    expect(glory.gun.attacks.map((attack) => attack['ammoCost'])).toEqual([0, 0]);
+    expect(glory.notes.filter((note) => note.includes('AmmoCost'))).toEqual([]);
+    const unknown = gunFrom(exalted('Unknown')).notes;
+    expect(unknown).toContainEqual(expect.stringMatching(/^Class: .*Unknown/));
+  });
+
   it('gives no reserve where the wiki gives none, and a battery its delay from empty', () => {
     const battery = LAUNCHER.replace('AmmoMax = math.huge', 'AmmoMax = 0').replace(
       'Reload = 2.5,',

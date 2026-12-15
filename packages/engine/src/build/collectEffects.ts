@@ -94,7 +94,8 @@ const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Check
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
  * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
  * of (BIBLE §5, §13), and the extra hits and status stacks the modules give. It scales them by rank,
- * leaves out modules that exclude each other and effects on locked buckets, and lists the build's
+ * and by ability strength where they say so, the weapon's own too (the Regulators', ABA-435), leaves
+ * out modules that exclude each other and effects on locked buckets, and lists the build's
  * conditionals.
  */
 export const collectEffects = (
@@ -108,7 +109,7 @@ export const collectEffects = (
   const { equipped, warnings } = equip([...instances, ...enemy.modifiers], { modules, strength });
   const zoom = zoomOf(build, weapon);
   const all = [
-    ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
+    ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], { share: 1, strength }),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
     ...moduleEffectsOf(equipped, library).filter((effect) => isKept(effect, assumptions)),
   ];

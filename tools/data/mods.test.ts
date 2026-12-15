@@ -171,7 +171,7 @@ describe('the seed mods', () => {
       'primary : sniper',
       'primary secondary melee archgun archmelee companion exalted amp railjack : any',
       'secondary : any BEAM',
-      'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow',
+      'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow tome',
       'warframe : any',
     ]);
   });

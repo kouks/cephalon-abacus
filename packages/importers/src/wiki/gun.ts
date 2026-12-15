@@ -1,3 +1,5 @@
+import type { WeaponClass } from '@abacus/data/schema/weaponClass';
+
 import type { LuaTable } from './lua';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
@@ -5,7 +7,7 @@ import { slotPolaritiesOf } from './polarity';
 import { field, listAt, lookup, numberAt, slugAt, slugOf, stringAt } from './read';
 import { gunAttackOf } from './gunAttack';
 import { gunFormOf, isFormAttack } from './incarnon';
-import { AFTER_CHARGE, CLASSES, DOUBLED_FIRE_RATE, SLOTS } from './vocabulary';
+import { AFTER_CHARGE, CLASSES, DOUBLED_FIRE_RATE, EXALTED_CLASSES, SLOTS } from './vocabulary';
 import { valenceOf } from './valence';
 import { zoomLevelsOf } from './zoom';
 
@@ -17,9 +19,20 @@ export type GunContext = {
   readonly procs: ReadonlyMap<string, string>;
 };
 
-/** A magazine and its reload, a reload round by round, or a battery that refills (BIBLE §4). */
+/** A battery's refill. The cycle empties it, and some wait longer from empty (Basmu, Shedu: ABA-434). */
+const regenOf = (gun: LuaTable) => ({
+  regenRate: numberAt(gun, 'ReloadRate'),
+  regenDelay: numberAt(gun, 'ReloadDelayEmpty') ?? numberAt(gun, 'ReloadDelay'),
+});
+
+/**
+ * A magazine and its reload, a reload round by round, or a battery that refills (BIBLE §4). None
+ * where the wiki's magazine is 0, so it never reloads: an exalted gun that spends energy or shields
+ * (the Exalted Weapon page), or the Grimoire, which "does not have a magazine" (ABA-435).
+ */
 const ammoOf = (gun: LuaTable, notes: Notes) => {
   const maxAmmo = numberAt(gun, 'AmmoMax');
+  if (numberAt(gun, 'Magazine') === 0) return undefined;
   const shared = {
     magazine: numberAt(gun, 'Magazine'),
     // 0: no reserve, as on a battery or an exalted gun, so the magazine refills for ever (ABA-434).
@@ -30,13 +43,16 @@ const ammoOf = (gun: LuaTable, notes: Notes) => {
   if (style === undefined) return { ...shared, reloadStyle: 'magazine', reloadTime: reload };
   if (style === 'ByRound') return { ...shared, reloadStyle: 'perShell', reloadTime: reload };
   if (style !== 'Regenerate') notes.add('ReloadStyle', style);
-  const regen = {
-    regenRate: numberAt(gun, 'ReloadRate'),
-    // The cycle empties it, and some wait longer from empty (Basmu, Shedu: their pages, ABA-434).
-    regenDelay: numberAt(gun, 'ReloadDelayEmpty') ?? numberAt(gun, 'ReloadDelay'),
-  };
-  return { ...shared, reloadStyle: 'battery', ...regen };
+  return { ...shared, reloadStyle: 'battery', ...regenOf(gun) };
 };
+
+const isExalted = (gun: LuaTable) => stringAt(gun, 'Class') === 'Exalted Weapon';
+
+/** Its class; an exalted gun's is the class whose mods it takes (ABA-435). */
+const classOf = (gun: LuaTable, notes: Notes) =>
+  isExalted(gun)
+    ? lookup(EXALTED_CLASSES, stringAt(gun, 'Name'), { notes, at: 'Class' })
+    : lookup(CLASSES, stringAt(gun, 'Class'), { notes, at: 'Class' });
 
 /** Its tags, upper case as DE writes them; anything else ("Vectis") is a note. */
 const tagsOf = (gun: LuaTable, notes: Notes) =>
@@ -54,17 +70,17 @@ const sniperComboOf = (gun: LuaTable) => {
 
 /**
  * What follows a charged shot, by the wiki's Fire Rate page: a bow reloads, its magazine one arrow,
- * and the rest wait their fire delay, but where `AFTER_CHARGE` names the gun. A bow's Incarnon form
- * fires from its gauge, so it waits its fire delay too (ABA-278).
+ * the Artemis Bow too (ABA-435), and the rest wait their fire delay, but where `AFTER_CHARGE` names
+ * the gun. A bow's Incarnon form fires from its gauge, so it waits its fire delay too (ABA-278).
  */
-const afterChargeOf = (gun: LuaTable, isForm: boolean) => {
+const afterChargeOf = (gun: LuaTable, reloads: boolean) => {
   const name = stringAt(gun, 'Name') ?? '';
   if (name in AFTER_CHARGE) return AFTER_CHARGE[name];
-  return stringAt(gun, 'Class') === 'Bow' && !isForm ? 'reload' : 'fireDelay';
+  return reloads ? 'reload' : 'fireDelay';
 };
 
 /** Its attacks, and its Incarnon form's apart (ABA-157). */
-const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
+const attacksOf = (gun: LuaTable, { notes, procs }: GunContext, weaponClass?: WeaponClass) => {
   const all = listAt(gun, 'Attacks').filter(
     (attack): attack is LuaTable => typeof attack === 'object' && attack !== null,
   );
@@ -73,13 +89,14 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
     procs,
     trigger: stringAt(gun, 'Trigger'),
     spool: numberAt(gun, 'Spool'),
+    noMagazine: numberAt(gun, 'Magazine') === 0,
     siblings: all,
   };
   const form = all.filter((attack) => isFormAttack(attack, all));
   // The form's notes apart, as a form left out takes them with it (weaponFiles, ABA-252).
   const formNotes: Notes = { add: (key, value) => notes.add(`Incarnon.${key}`, value) };
   const mapped = (attacks: readonly LuaTable[], into: Notes, isForm = false) => {
-    const afterCharge = afterChargeOf(gun, isForm);
+    const afterCharge = afterChargeOf(gun, weaponClass === 'bow' && !isForm);
     return attacks.map((attack) => gunAttackOf(attack, { ...context, notes: into, afterCharge }));
   };
   return {
@@ -95,7 +112,7 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext) => {
 export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
   const { notes } = context;
   const name = stringAt(gun, 'Name') ?? '';
-  const weaponClass = lookup(CLASSES, stringAt(gun, 'Class'), { notes, at: 'Class' });
+  const weaponClass = classOf(gun, notes);
   const tags = tagsOf(gun, notes);
   const doubled = weaponClass !== undefined && DOUBLED_FIRE_RATE.includes(weaponClass);
   return {
@@ -112,9 +129,10 @@ export const gunOf = (gun: LuaTable, context: GunContext): Mapped => {
     ...valenceOf(gun),
     ...(doubled ? { fireRateBonusScale: 2 } : {}),
     ...slotPolaritiesOf(gun, notes),
-    ammo: ammoOf(gun, notes),
+    ...(isExalted(gun) ? { scalesWithAbilityStrength: true } : {}),
+    ...field('ammo', ammoOf(gun, notes)),
     ...zoomLevelsOf(gun, notes),
     ...sniperComboOf(gun),
-    ...attacksOf(gun, context),
+    ...attacksOf(gun, context, weaponClass),
   };
 };
