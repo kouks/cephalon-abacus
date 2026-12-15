@@ -89,6 +89,25 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     ]);
   });
 
+  it('swings Shattered Lash’s thrust as its normal attack, and its sweep as one of its own', () => {
+    const lash = weaponOf('Exalted Weapon')
+      .replace('"Normal Attack"', '"Damage"')
+      .replace('"Spectral Dagger"', '"Arcing Damage"');
+    const { attacks } = meleeFrom(lash);
+    expect(attacks.map(({ id }) => id)).toEqual([
+      'normal',
+      'heavy',
+      'slide',
+      'slam',
+      'arcing-damage',
+    ]);
+    expect(attacks.at(-1)).toMatchObject({
+      name: 'Arcing Damage',
+      damage: { heat: 1 },
+      trigger: 'semi',
+    });
+  });
+
   it('gives a machete’s heavy attack its four hits of 125%, the third with Bleed (ABA-290)', () => {
     const { attacks, notes } = meleeFrom(weaponOf('Machete'));
     const later = ['heavy-second-hit', 'heavy-third-hit', 'heavy-fourth-hit'];

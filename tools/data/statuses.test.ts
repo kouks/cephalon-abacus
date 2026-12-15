@@ -16,7 +16,7 @@ describe('statuses.json', () => {
     );
     const others = [...library.statuses.keys()].filter((id) => !procs.includes(id));
     expect(procs.every((proc) => library.statuses.has(proc))).toBe(true);
-    expect(others).toEqual(['microwave', 'lifted', 'knockdown', 'ragdoll']);
+    expect(others).toEqual(['microwave', 'lifted', 'knockdown', 'ragdoll', 'stun']);
   });
 
   it.each([
@@ -64,6 +64,7 @@ describe('statuses.json', () => {
         "lifted | 1.5 s + 1 s a combo tier | most 1 | C",
         "knockdown | 3 s | most 1 | C",
         "ragdoll | 3 s | most 1 | C",
+        "stun | 3 s | most 1 | C",
       ]
     `);
   });
