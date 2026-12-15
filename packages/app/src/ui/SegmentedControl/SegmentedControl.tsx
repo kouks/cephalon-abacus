@@ -76,9 +76,10 @@ const Card = ({ id, label, detail, color, section }: Option) => (
  * Head, the run to analyze.
  */
 export const SegmentedControl = (props: SegmentedControlProps) => {
-  const { group, groupClass, isCards, isVertical, reason, reasonId } = useSegmentedControl(props);
+  const { group, groupClass, isCards, isVertical, reason, reasonId, pressKept } =
+    useSegmentedControl(props);
   return (
-    <div className={isVertical ? styles.list : styles.root}>
+    <div className={isVertical ? styles.list : styles.root} {...pressKept}>
       <ToggleButtonGroup className={groupClass} {...group}>
         {props.options.map((option) =>
           isCards ? (

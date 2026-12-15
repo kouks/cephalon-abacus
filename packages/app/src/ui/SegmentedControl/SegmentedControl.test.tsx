@@ -91,3 +91,24 @@ it('names each card by its label and detail, and moves between cards with the ar
   await userEvent.keyboard('{ArrowLeft} ');
   expect(handleChange).toHaveBeenCalledWith('fastest');
 });
+
+it('keeps the card pressed after focus was outside, not the one focused last (ABA-419)', async () => {
+  const handleChange = vi.fn();
+  render(
+    <>
+      <SegmentedControl
+        label="Pellets"
+        options={[...OPTIONS, { id: 'tail', label: 'Tail' }]}
+        value="body"
+        onChange={handleChange}
+        variant="cards"
+      />
+      <button type="button">Elsewhere</button>
+    </>,
+  );
+  await userEvent.click(screen.getByRole('radio', { name: 'Head' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Elsewhere' }));
+  await userEvent.click(screen.getByRole('radio', { name: 'Tail' }));
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Tail' }));
+  expect(handleChange).toHaveBeenLastCalledWith('tail');
+});
