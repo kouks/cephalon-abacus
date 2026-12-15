@@ -39,6 +39,9 @@ const by =
 const base = (bucket: string, per = 100, filter?: Fields) =>
   by(`base.${bucket}`, { op: 'ADD', per, ...(filter ? { filter } : {}) });
 
+/** A native Incarnon's plain "+10% Critical Chance": "added after mods as a flat value" (ABA-421). */
+const flat = (bucket: string) => by(bucket, { op: 'ADD' });
+
 const FORM = { attackTags: ['incarnon'] };
 /** A line's words, its number as `#`: "+20", "-10" or "0.4". */
 const said = (words: string) =>
@@ -77,8 +80,8 @@ const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
   [said('# Base Magazine Capacity'), base('magazine', 1)],
   [said('Increase Base Ammo Capacity by #'), base('ammoMax', 1)],
   [said('# Base Multishot'), base('multishot', 1)],
-  [said('#% Critical Chance'), base('critChance')],
-  [said('#% Status Chance'), base('statusChance')],
+  [said('#% Critical Chance'), flat('crit.chanceFlat')],
+  [said('#% Status Chance'), flat('status.chanceFlat')],
   [
     said('#% Direct Damage per Status Type affecting the target'),
     (value) => ({

@@ -4327,8 +4327,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
-                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 },
-                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]
@@ -5949,8 +5949,8 @@
                 "description": ["+20% Status Chance", "-10% Critical Chance"],
                 "compat": { "slots": ["secondary"] },
                 "effects": [
-                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.2 },
-                  { "bucket": "base.critChance", "op": "ADD", "value": -0.1 }
+                  { "bucket": "status.chanceFlat", "op": "ADD", "value": 0.2 },
+                  { "bucket": "crit.chanceFlat", "op": "ADD", "value": -0.1 }
                 ]
               }
             ]

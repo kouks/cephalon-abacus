@@ -232,7 +232,7 @@
     },
     {
       "weapon": "felarx",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Felarx page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Felarx page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance are added after mods as a flat value, as each evolution's notes on the page say, and as T-90's arsenal showed: a Felarx with Racking Wrath and a -88.7% crit chance riven at -7.7% (ABA-421).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -353,12 +353,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "base.critChance",
+                      "bucket": "crit.chanceFlat",
                       "op": "ADD",
                       "value": 0.1
                     },
                     {
-                      "bucket": "base.statusChance",
+                      "bucket": "status.chanceFlat",
                       "op": "ADD",
                       "value": 0.025
                     }
@@ -394,12 +394,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "base.statusChance",
+                      "bucket": "status.chanceFlat",
                       "op": "ADD",
                       "value": 0.05
                     },
                     {
-                      "bucket": "base.critChance",
+                      "bucket": "crit.chanceFlat",
                       "op": "ADD",
                       "value": -0.1
                     }
@@ -465,7 +465,7 @@
     },
     {
       "weapon": "phenmor",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Phenmor page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Phenmor page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance are added after mods as a flat value, as each evolution's notes on the page say, and as T-90's arsenal showed: a Felarx with Racking Wrath and a -88.7% crit chance riven at -7.7% (ABA-421).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -587,12 +587,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "base.critChance",
+                      "bucket": "crit.chanceFlat",
                       "op": "ADD",
                       "value": 0.1
                     },
                     {
-                      "bucket": "base.statusChance",
+                      "bucket": "status.chanceFlat",
                       "op": "ADD",
                       "value": 0.1
                     }
@@ -628,12 +628,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "base.statusChance",
+                      "bucket": "status.chanceFlat",
                       "op": "ADD",
                       "value": 0.2
                     },
                     {
-                      "bucket": "base.critChance",
+                      "bucket": "crit.chanceFlat",
                       "op": "ADD",
                       "value": -0.1
                     }
@@ -703,7 +703,7 @@
     },
     {
       "weapon": "laetum",
-      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Laetum page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance add to the base, which mods then multiply, as the wiki's Incarnon page's 31.5.7 notes say (ABA-277).",
+      "reason": "Its Incarnon evolutions, from tier 2, as the library has them from the wiki's Laetum page (ABA-145 to ABA-148). The weapon data doesn't list evolutions. Their critical and status chance are added after mods as a flat value, as each evolution's notes on the page say, and as T-90's arsenal showed: a Felarx with Racking Wrath and a -88.7% crit chance riven at -7.7% (ABA-421).",
       "fields": {
         "incarnon": {
           "evolutions": [
@@ -870,12 +870,12 @@
                   },
                   "effects": [
                     {
-                      "bucket": "base.statusChance",
+                      "bucket": "status.chanceFlat",
                       "op": "ADD",
                       "value": 0.2
                     },
                     {
-                      "bucket": "base.critChance",
+                      "bucket": "crit.chanceFlat",
                       "op": "ADD",
                       "value": -0.1
                     }
