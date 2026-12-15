@@ -2908,7 +2908,7 @@
         {
           "id": "charged-shot",
           "name": "Charged Shot",
-          "damage": { "impact": 126, "puncture": 47.25, "slash": 141.75 },
+          "damage": { "impact": 252, "puncture": 94.5, "slash": 283.5 },
           "trigger": "charge",
           "shotType": "projectile",
           "multishot": 1,

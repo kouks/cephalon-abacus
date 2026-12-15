@@ -1208,10 +1208,19 @@
     },
     {
       "weapon": "epitaph",
-      "reason": "Its charged shot deals twice the data module's and the Arsenal's 300: T-118 read 731 white with no mods on a level 100 Charger, where 300 gives 365.6, and every reading carried the x2. The Epitaph page's Known Bugs speak of a charge bonus (2x) on charged shots (ABA-331). Whether Epitaph Prime's doubles too waits for T-128.",
+      "reason": "Its charged shot deals twice the data module's and the Arsenal's 300: T-118 read 731 white with no mods on a level 100 Charger, where 300 gives 365.6, and every reading carried the x2. The Epitaph page's Known Bugs speak of a charge bonus (2x) on charged shots (ABA-331). Epitaph Prime's doubles too (T-128).",
       "attacks": {
         "charged-shot": {
           "damage": { "impact": 240, "puncture": 90, "slash": 270 }
+        }
+      }
+    },
+    {
+      "weapon": "epitaph-prime",
+      "reason": "Its charged shot deals twice the data module's and the Arsenal's 315, as the base Epitaph's does: T-128 read 768 white and 2,304 yellow with no mods on a level 100 Charger, where 315 gives 383.9, and the base Epitaph's 731 and 1,903 beside it as the check (ABA-331).",
+      "attacks": {
+        "charged-shot": {
+          "damage": { "impact": 252, "puncture": 94.5, "slash": 283.5 }
         }
       }
     }
