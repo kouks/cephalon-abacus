@@ -180,6 +180,159 @@
           }
         ]
       }
+    },
+    {
+      "module": "mentors-legacy",
+      "reason": "Enables Tennokai (BIBLE §12, ABA-379), which no rule reads.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "module": "conditions-perfection",
+      "reason": "Enables Tennokai, and its status chance reaches Tennokai attacks alone, added to the mods such as Melee Prowess, as its page says (ABA-379).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "filter": {
+              "attackTags": ["tennokai"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "disciplines-merit",
+      "reason": "Enables Tennokai, an opportunity each 7, 6, 5 and 4 swings that land by rank in place of the chance, as its page says (ABA-379).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "tennokai.every",
+            "op": "ADD",
+            "value": 4,
+            "perRank": [1.75, 1.5, 1.25, 1]
+          }
+        ]
+      }
+    },
+    {
+      "module": "dreamers-wrath",
+      "reason": "Enables Tennokai: its +50% multiplies the chance, 22.5% at max rank, and its critical damage reaches Tennokai attacks alone, added to the mods such as Organ Shatter, as its page says (ABA-379).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "tennokai.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.5
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.32,
+            "filter": {
+              "attackTags": ["tennokai"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "masters-edge",
+      "reason": "Enables Tennokai, and its damage reaches Tennokai attacks alone, added to the mods such as Pressure Point, as its page says (ABA-379).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "filter": {
+              "attackTags": ["tennokai"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "opportunitys-reach",
+      "reason": "Enables Tennokai: a window of 2.8, 3.2, 3.6 and 4 s by rank, the base 2 s and more, and +3 m range on Tennokai attacks alone, 0.75 m a rank, as its page says (ABA-379).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "tennokai.window",
+            "op": "ADD",
+            "value": 2,
+            "perRank": [0.4, 0.6, 0.8, 1]
+          },
+          {
+            "bucket": "range",
+            "op": "ADD",
+            "value": 3,
+            "filter": {
+              "attackTags": ["tennokai"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "truths-flame",
+      "reason": "Enables Tennokai, and +30%, 40%, 60% and 120% damage by rank on Tennokai attacks once a Tennokai attack has killed, added to the mods such as Pressure Point, as its page says (ABA-379): a switch, as a fight has one enemy. Its extra 4 s opportunity after a kill and its curse, 100 Heat a second to the player, are left out.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "tennokai.enabled",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2,
+            "perRank": [0.25, 0.3333333333333333, 0.5, 1],
+            "filter": {
+              "attackTags": ["tennokai"]
+            },
+            "condition": {
+              "trigger": "onTennokaiKill",
+              "target": "self"
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
