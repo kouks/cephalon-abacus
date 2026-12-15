@@ -17,10 +17,15 @@ const BRANCH = new RegExp(`^${TYPE}/aba-([1-9][0-9]*)-[a-z0-9]+(?:-[a-z0-9]+)*$`
 const HEADER = new RegExp(String.raw`^${TYPE}\(ABA-([1-9][0-9]*)\)!?: [a-z].*$`);
 const UNSCOPED = new RegExp(`^(${TYPE})(!?: .*)$`);
 const DEPENDABOT_HEADER = /^chore\(deps(?:-dev)?\): /;
+const RELEASE_BRANCH = /^release\/(\d+\.\d+\.\d+)$/;
+const RELEASE_HEADER = /^chore\(release\): (\d+\.\d+\.\d+)$/;
 
 const MAX_HEADER = 72;
 
 const isDependabot = (branch: string) => branch.startsWith('dependabot/');
+
+/** The version a release branch prepares (`release/0.2.0`), or undefined on any other branch. */
+const releaseOf = (branch: string) => RELEASE_BRANCH.exec(branch)?.[1];
 
 /** The ticket a branch belongs to (`ABA-14`), or undefined when it names none. */
 export const ticketOf = (branch: string) => {
@@ -29,14 +34,22 @@ export const ticketOf = (branch: string) => {
 };
 
 export const checkBranch = (branch: string): readonly string[] => {
-  if (isDependabot(branch) || ticketOf(branch) !== undefined) return [];
+  if (isDependabot(branch) || releaseOf(branch) !== undefined || ticketOf(branch) !== undefined)
+    return [];
   const name = branch === '' ? 'A detached HEAD' : `Branch "${branch}"`;
   return [`${name} does not match <type>/aba-<n>-<short-topic>, e.g. feat/aba-14-quantization.`];
 };
 
+/** Dependabot's own titles, and a release branch's title of its version, name no ticket. */
+const isExempt = (header: string, branch: string) => {
+  if (isDependabot(branch)) return DEPENDABOT_HEADER.test(header);
+  const release = releaseOf(branch);
+  return release !== undefined && RELEASE_HEADER.exec(header)?.[1] === release;
+};
+
 /** What is wrong with a commit header or a pull request title on `branch`. */
 export const checkHeader = (header: string, branch: string): readonly string[] => {
-  if (isDependabot(branch) && DEPENDABOT_HEADER.test(header)) return [];
+  if (isExempt(header, branch)) return [];
 
   const problems: string[] = [];
   if (header.length > MAX_HEADER) {
