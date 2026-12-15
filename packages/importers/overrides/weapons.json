@@ -1244,7 +1244,7 @@
     },
     {
       "weapon": "artemis-bow",
-      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the augments (ABA-449).",
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
       "omitAttacks": [
         "concentrated-arrow-uncharged-shot",
         "concentrated-arrow-uncharged-headshot-explosion",
@@ -1254,7 +1254,7 @@
     },
     {
       "weapon": "artemis-bow-prime",
-      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the augments (ABA-449).",
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
       "omitAttacks": [
         "concentrated-arrow-uncharged-shot",
         "concentrated-arrow-uncharged-headshot-explosion",
