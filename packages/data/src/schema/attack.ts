@@ -99,6 +99,8 @@ const optionalShape = {
    * explosion (ABA-458).
    */
   onHeadshot: z.literal(true).exactOptional(),
+  /** Thrown at each reload's start, not fired: the Catabolysts' grenade (ABA-459). */
+  onReload: z.literal(true).exactOptional(),
   /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
    * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged

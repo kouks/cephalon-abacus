@@ -74,10 +74,11 @@ const onShot = (context: Context, state: Fighting, event: Shot) => {
 };
 
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
-  const { cycle } = armedNow(context, state, event.at);
+  const { cycle, thrown } = armedNow(context, state, event.at);
   const cycled = advance(cycle, { state: state.cycle, event }, context.fight.roller);
   const handled = { state: { ...state, cycle: cycled.state }, next: cycled.next };
-  return event.kind === 'reloadStart' ? reloading(context.castReload, handled, event.at) : handled;
+  const throwing = { at: event.at, thrown };
+  return event.kind === 'reloadStart' ? reloading(context.castReload, handled, throwing) : handled;
 };
 
 const handlerOf =

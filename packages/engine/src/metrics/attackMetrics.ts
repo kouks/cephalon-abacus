@@ -17,7 +17,7 @@ import type { HitTrace } from '@/trace/hitTrace';
 
 import type { BreakResult, Breaking } from './breakResults';
 import { breakResultsOf } from './breakResults';
-import { withLinked } from './firingModes';
+import { reloadThrowsOf, withLinked } from './firingModes';
 
 /** The four numbers of a firing mode (BIBLE §9). */
 export type Headline = {
@@ -69,13 +69,26 @@ const shotsCarried = ({ magazine, maxAmmo }: AttackStats, { shotsPerMagazine }: 
     ? Number.POSITIVE_INFINITY
     : shotsPerMagazine * (1 + maxAmmo.value / magazine.value);
 
-const headline = (perShot: number, stats: AttackStats, rates: AttackRates): Headline => {
-  const burstDps = perShot * rates.effectiveFireRate;
+/** The reloads with every round the weapon can carry: one for each magazine in reserve. */
+const reloadsCarried = ({ magazine, maxAmmo }: AttackStats) =>
+  magazine === undefined || maxAmmo === undefined
+    ? Number.POSITIVE_INFINITY
+    : maxAmmo.value / magazine.value;
+
+type Rated = { readonly stats: AttackStats; readonly rates: AttackRates };
+
+/** Its numbers, with what each reload throws where it throws something (ABA-459). */
+const headline = (perShot: number, perReload: number, { stats, rates }: Rated): Headline => {
+  const { effectiveFireRate: rate, shootingProportion: shooting, shotsPerMagazine } = rates;
+  const burstDps = perShot * rate;
+  const throwsOver = (reloads: number) => (perReload === 0 ? 0 : perReload * reloads);
   return {
     perShot,
     burstDps,
-    sustainedDps: burstDps * rates.shootingProportion,
-    lifetimeDamage: perShot === 0 ? 0 : perShot * shotsCarried(stats, rates),
+    sustainedDps: burstDps * shooting + throwsOver((rate * shooting) / shotsPerMagazine),
+    lifetimeDamage:
+      (perShot === 0 ? 0 : perShot * shotsCarried(stats, rates)) +
+      throwsOver(reloadsCarried(stats)),
   };
 };
 
@@ -105,22 +118,24 @@ export const attackMetrics = (loadout: Loadout, attack: Attack, fight: Fight): A
   const built = buildAttack(loadout, attack);
   const { stats, rates, composition } = built;
   const { taken = [], statusTypes = 0, stacks, breaking, ...at } = fight;
-  const shots = withLinked(attack, loadout.weapon).map((fired) => {
-    const buildFor: Parameters<typeof expectedShot>[0]['buildFor'] = (bodyParts) =>
-      metEnemy(buildAttack(loadout, fired, { bodyParts }), { taken, statusTypes, stacks });
-    return { attackId: fired.id, shot: expectedShot({ buildFor, ...at, reach: stats.range }) };
-  });
-  const perShot = shots.reduce((sum, { shot }) => sum + shot.total, 0);
-  const dot = headline(
-    shots.reduce((sum, { shot }) => sum + shot.dot, 0),
-    stats,
-    rates,
-  );
+  const shotsOf = (attacks: readonly Attack[], reach = stats.range) =>
+    attacks.map((fired) => {
+      const buildFor: Parameters<typeof expectedShot>[0]['buildFor'] = (bodyParts) =>
+        metEnemy(buildAttack(loadout, fired, { bodyParts }), { taken, statusTypes, stacks });
+      return { attackId: fired.id, shot: expectedShot({ buildFor, ...at, reach }) };
+    });
+  const shots = shotsOf(withLinked(attack, loadout.weapon));
+  const throws = reloadThrowsOf(loadout.weapon);
+  const thrown = throws[0] && shotsOf(throws, buildAttack(loadout, throws[0]).stats.range);
+  const sum = (of: typeof shots | undefined, key: 'total' | 'dot') =>
+    (of ?? []).reduce((all, { shot }) => all + shot[key], 0);
+  const perShot = sum(shots, 'total');
+  const dot = headline(sum(shots, 'dot'), sum(thrown, 'dot'), built);
   const { id: attackId, name } = attack;
   return {
     attackId,
     name,
-    ...headline(perShot, stats, rates),
+    ...headline(perShot, sum(thrown, 'total'), built),
     dot,
     stats,
     rates,

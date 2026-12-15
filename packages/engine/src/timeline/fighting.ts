@@ -63,7 +63,7 @@ export type TimedHit = PelletHit & { readonly at: number };
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
 export type Armed = Pick<
   Setup,
-  'cycle' | 'strikes' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked'
+  'cycle' | 'strikes' | 'thrown' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked'
 >;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
@@ -91,6 +91,8 @@ export type IncarnonSetup = {
 export type Setup = {
   readonly cycle: Cycle;
   readonly strikes: readonly Strike[];
+  /** What each reload throws as it starts: the Catabolysts' grenade (ABA-459). Absent: nothing. */
+  readonly thrown?: readonly Strike[];
   /** A melee weapon's combo, and its strikes at each count. Absent: any other weapon. */
   readonly combo?: ComboSetup;
   /** A sniper rifle's shot combo, and its strikes at each count. Absent: none, or from the hip. */

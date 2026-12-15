@@ -5,10 +5,13 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { asTennokai, isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 
-/** The attacks a player can fire. The others are set off by one of these: a grenade's explosion. */
+/**
+ * The attacks a player can fire. The others are set off by one of these (a grenade's explosion) or
+ * thrown by a reload (the Catabolysts' grenade).
+ */
 export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
   const linked = new Set(attacks.flatMap(({ linkedAttacks = [] }) => linkedAttacks));
-  const modes = attacks.filter(({ id }) => !linked.has(id));
+  const modes = attacks.filter(({ id, onReload }) => !linked.has(id) && onReload !== true);
   return modes.length > 0 ? modes : [must(attacks[0], 'The schema requires an attack')];
 };
 
@@ -32,6 +35,12 @@ export const withLinked = (first: Attack, { attacks }: Weapon): readonly Attack[
   }
   return chain;
 };
+
+/** What each reload throws as it starts, with everything that sets off (ABA-459). None: most weapons. */
+export const reloadThrowsOf = (weapon: Weapon): readonly Attack[] =>
+  weapon.attacks
+    .filter(({ onReload }) => onReload === true)
+    .flatMap((thrown) => withLinked(thrown, weapon));
 
 /**
  * A heavy attack as a Tennokai one (BIBLE §12), on a loadout whose weapon has it so: each heavy hit
