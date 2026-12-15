@@ -1,7 +1,7 @@
 import type { EnemyState } from './enemyState';
 import type { Explosion } from './explosion';
+import { deathOf } from './enemyState';
 import type { Context, Fighting } from './fighting';
-import { deathOf } from './fighting';
 import { fusesLit } from './fuse';
 import { selfDestructOf } from './parts';
 import { pulsesStarted } from './pulse';

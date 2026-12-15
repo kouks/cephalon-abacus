@@ -30,6 +30,7 @@ import { enemyStatuses, statusTypesOf } from './enemyStatuses';
 import { firingModes } from './firingModes';
 import type { Rotation } from './rotation';
 import { rotationOf } from './rotation';
+import { tennokaiLeftOut } from './rotationTennokai';
 import type { StanceCombo } from './stanceCombo';
 import { stanceOf } from './stanceCombo';
 import { stanceResult } from './stanceHeadline';
@@ -99,6 +100,7 @@ const checksOf = (scenario: Scenario, { loadout, fight, byAttack, chosen, stats 
     ...checkLanding(byAttack, aim),
     ...checkMerged([chosen], library),
     ...checkDetonations([chosen], { ...library, spawns: collected.spawns }),
+    ...tennokaiLeftOut(scenario.build, { loadout, attackId: chosen.attackId }),
   ];
 };
 

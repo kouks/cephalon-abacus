@@ -64,12 +64,13 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
 
 /** What the firing mode fires: its attack, and a melee weapon's rotation or stance combo. */
 const armingOf = (build: Scenario['build'], loadout: Loadout, base: Arming): Arming => {
-  const { heavyAt } = build;
+  const { heavyAt, heavyOnOpportunity } = build;
   const { swung } = swungOf(build.stance, { ...loadout, attackId: base.attack.id });
   const stance = timedCombo(swung, loadout);
   return {
     ...base,
     ...(heavyAt === undefined ? {} : { heavyAt }),
+    ...(heavyOnOpportunity === undefined ? {} : { heavyOnOpportunity }),
     ...(stance === undefined ? {} : { stance }),
   };
 };

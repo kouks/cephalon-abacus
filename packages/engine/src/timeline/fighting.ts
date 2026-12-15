@@ -8,12 +8,12 @@ import type { BeamRamp } from './beam';
 import type { ComboSetup, ComboState } from './combo';
 import type { Cycle } from './cycle';
 import type { EnemyState } from './enemyState';
-import type { TimelineEvent } from './events';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import type { Pulsing } from './pulse';
 import type { SniperSetup, SniperState } from './sniper';
 import type { Statuses } from './statuses';
+import type { Opportunity, TennokaiSetup } from './tennokai';
 import type { CycleState } from './weaponCycle';
 
 /**
@@ -32,8 +32,10 @@ export type Fighting = {
   readonly combo?: ComboState;
   /** A sniper rifle's shot combo counter, while aiming (BIBLE §4). Absent: none. */
   readonly sniper?: SniperState;
-  /** A rotation's next attack is its heavy attack. Absent: no rotation. */
-  readonly heavyNext?: boolean;
+  /** A rotation's next attack is its heavy attack, or its Tennokai one. Absent: no rotation. */
+  readonly heavyNext?: boolean | 'tennokai';
+  /** Tennokai's next opportunity, and the one up (BIBLE §12). Absent: none yet, or not enabled. */
+  readonly tennokai?: Opportunity;
   /** The stance combo's next swing, from 0. Absent: no stance. */
   readonly swing?: number;
   /** The stacks of the conditionals that earn them, by key (BIBLE §13). Absent: the build has none. */
@@ -65,6 +67,8 @@ export type RotationSetup = {
    * while it is on (BIBLE §14). Absent: a heavy attack each time.
    */
   readonly form?: number;
+  /** Its heavy attack on a Tennokai opportunity, which keeps the counter. Absent: not enabled. */
+  readonly tennokai?: TennokaiSetup;
 };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
@@ -140,10 +144,6 @@ export type Context = Setup & {
  * form's reload, a melee form's at once.
  */
 export type Swap = { readonly at: number; readonly until: number; readonly toForm: boolean };
-
-/** The enemy dies at the moment its health is gone. */
-export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>
-  left.health <= 0 ? [{ kind: 'enemyDeath', at }] : [];
 
 /** Whether an Incarnon weapon is in its form at a time: a melee weapon's lasts until it runs out. */
 export const isInForm = ({ incarnon }: Fighting, at: number): boolean =>

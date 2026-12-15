@@ -18,6 +18,19 @@ const HITS_PER_TIER = 20;
 const MOST = 12;
 const SHORTEST = 0.1;
 
+/** A Tennokai opportunity's chance a swing, and its seconds (the wiki's Melee page, Tennokai). */
+const TENNOKAI = { chance: 0.15, window: 2 };
+
+/** Tennokai's rules, where the build enables it (BIBLE §12). */
+export type Tennokai = {
+  /** The chance a swing that lands opens an opportunity. */
+  readonly chance: number;
+  /** The seconds an opportunity is up. */
+  readonly window: number;
+  /** An opportunity every so many swings that land, in place of the chance: Discipline's Merit. */
+  readonly every?: number;
+};
+
 /** A melee weapon's combo counter: where it is, and the rules it keeps to (BIBLE §12). */
 export type Combo = {
   /** The count it is at: the scenario's, and never below the initial combo. */
@@ -32,6 +45,8 @@ export type Combo = {
   readonly efficiency: number;
   /** The multiplier it stops at. */
   readonly most: number;
+  /** Tennokai, where a module enables it. Absent: not enabled. */
+  readonly tennokai?: Tennokai;
 };
 
 /**
@@ -44,6 +59,15 @@ export const keptCount = (share: number, whole: boolean): number =>
 
 /** A heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
 export const isHeavy = ({ flags }: Attack): boolean => flags?.includes('heavy') === true;
+
+/** A heavy attack on a Tennokai opportunity, which keeps the combo (BIBLE §12). */
+export const isTennokai = ({ flags }: Attack): boolean => flags?.includes('tennokai') === true;
+
+/** A heavy attack as a Tennokai one: with the `tennokai` tag, which Tennokai's mods filter on. */
+export const asTennokai = (heavy: Attack): Attack => ({
+  ...heavy,
+  flags: [...(heavy.flags ?? []), 'tennokai'],
+});
 
 /** 1x below 20 hits, then 1x more every 20, up to the weapon's most: 12x at 220 (BIBLE §12). */
 export const comboMultiplier = (count: number, most = MOST): number =>
@@ -65,6 +89,17 @@ export const moddedOf = ({ weapon, collected, library }: Equipped) => {
   return (bucket: string, base: number): number => aggregate(totalIn(totals, bucket), base);
 };
 
+/** Tennokai's rules, if a module enables it: Dreamer's Wrath's +50% makes 15% into 22.5%. */
+const tennokaiOf = (modded: ReturnType<typeof moddedOf>): Tennokai | undefined => {
+  if (modded('tennokai.enabled', 0) <= 0) return undefined;
+  const every = modded('tennokai.every', 0);
+  return {
+    chance: modded('tennokai.chance', TENNOKAI.chance),
+    window: modded('tennokai.window', TENNOKAI.window),
+    ...(every > 0 ? { every } : {}),
+  };
+};
+
 /** A melee weapon's combo, with its modules; none for any other weapon. */
 export const comboOf = (
   build: Scenario['build'],
@@ -74,6 +109,7 @@ export const comboOf = (
   if (melee === undefined) return undefined;
   const modded = moddedOf({ weapon, collected, library });
   const initial = modded('combo.initial', 0);
+  const tennokai = tennokaiOf(modded);
   return {
     count: Math.max(build.combo ?? 0, initial),
     initial,
@@ -81,6 +117,7 @@ export const comboOf = (
     chance: modded('combo.chance', 0),
     efficiency: modded('heavy.efficiency', 0),
     most: melee.comboMost ?? MOST,
+    ...(tennokai === undefined ? {} : { tennokai }),
   };
 };
 

@@ -26,6 +26,10 @@ const LEFT_OUT = {
     `${attack} is counted from its first shot: the time the gauge takes to fill is left out.`,
   incarnonSwaps: (attack: string) =>
     `${attack}'s numbers leave out the swaps to the Incarnon form: only the fight counts them, in the time to kill and the sample run.`,
+  tennokaiWindUp: (attack: string) =>
+    `${attack} winds up at its base speed on Tennokai: how much faster it is there is left out.`,
+  tennokaiHeavies: (attack: string) =>
+    `The heavy attacks on Tennokai opportunities are left out of ${attack}'s numbers: only the fight counts them.`,
 } as const;
 
 /** Each engine warning as a sentence, with its data (BIBLE §15: no code the player has to decode). */

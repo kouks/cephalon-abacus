@@ -1,7 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Combo } from '@/build/combo';
-import { comboMultiplier, isHeavy, keptCount } from '@/build/combo';
+import { comboMultiplier, isHeavy, isTennokai, keptCount } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { Roller } from '@/resolve/roller';
@@ -33,7 +33,7 @@ export type ComboSetup = {
 };
 
 const spendsOf = (strikes: readonly Strike[], loadout: Loadout): Spends | undefined =>
-  strikes.some(({ built }) => isHeavy(built.attack))
+  strikes.some(({ built }) => isHeavy(built.attack) && !isTennokai(built.attack))
     ? {
         windUp: strikes[0]?.built.stats.chargeTime?.value ?? 0,
         keepsWhole: loadout.assumptions.heavyKeepsWholeCount,
@@ -99,7 +99,7 @@ export const strikesNow = (
     : setup.strikesAt(countAt(state, { at, paused: setup.spends?.windUp }, setup.rules));
 
 /** A hit of the attack fired, not an extra hit or an explosion it sets off, that gets to the enemy. */
-const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =>
+export const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =>
   built.attack.id === fired?.id &&
   hit.trace.extraOf === undefined &&
   reachesTarget(hit.trace.factors);

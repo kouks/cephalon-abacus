@@ -1,8 +1,8 @@
 import { assertNever } from '@abacus/data/assert';
 
 import type { TimelineEvent } from './events';
+import { deathOf } from './enemyState';
 import type { Context, Fighting } from './fighting';
-import { deathOf } from './fighting';
 import type { FuseEnd } from './fuse';
 import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
