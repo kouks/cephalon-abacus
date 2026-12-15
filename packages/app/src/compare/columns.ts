@@ -4,7 +4,6 @@ import type { Result, SimulationResult } from '@abacus/engine';
 
 import { holsterRowOf } from '@/conditions/holster';
 import type { GainsReply, Problem, Reply } from '@/engine/protocol';
-import { attackWordsOf } from '@/format/attackWords';
 import type { Share } from '@/graphs/series';
 import { metricsOf, type Metric } from '@/results/results';
 import type { Build } from '@/shell/builds';
@@ -112,9 +111,8 @@ const answeredOf = ({ reply, fight, isFightOutOfDate = false }: ColumnAnswers, o
   if (reply === undefined) return {};
   if (reply.status !== 'evaluated') return { problem: problemOf(reply) };
   const stats = statsOf(reply.result, on);
-  const words = attackWordsOf(on.library.weapons.get(on.scenario.build.weaponId));
   return {
-    metrics: metricsOf(reply.result, { fight, isFightOutOfDate, words }),
+    metrics: metricsOf({ fight, isFightOutOfDate }),
     ...(stats !== undefined && { stats }),
   };
 };

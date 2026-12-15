@@ -1,4 +1,10 @@
-import { formatBonus, formatDamage, formatSeconds, formatStat } from '@/format/numbers';
+import {
+  formatBonus,
+  formatDamage,
+  formatSeconds,
+  formatShort,
+  formatStat,
+} from '@/format/numbers';
 import type { Metric } from '@/results/results';
 
 import type { SheetBuild } from './columns';
@@ -32,10 +38,16 @@ const changeOf = (metric: Metric, base: Metric | undefined) => {
   return { change: { text: formatBonus(by), direction } };
 };
 
-/** The middle 80% of the runs and how many killed, "10.4–14.9 s · 100% kill", or what it says. */
-const noteOf = ({ spread, note }: Metric) => {
+/**
+ * The middle 80% of the runs, "71,230–102,050", with how many killed, "10.4–14.9 s · 100% kill", or
+ * what it says.
+ */
+const noteOf = ({ spread, unit, note }: Metric) => {
   if (spread === undefined) return note === undefined ? {} : { note };
-  const range = `${formatStat(spread.p10)}–${formatStat(spread.p90)} s`;
+  const range =
+    unit === 'damage'
+      ? `${formatShort(spread.p10)}–${formatShort(spread.p90)}`
+      : `${formatStat(spread.p10)}–${formatStat(spread.p90)} s`;
   return { note: note === undefined ? range : `${range} · ${note}` };
 };
 

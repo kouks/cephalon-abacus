@@ -1,6 +1,5 @@
 import type { Result, SimulationResult } from '@abacus/engine';
 
-import type { AttackWords } from '@/format/attackWords';
 import { Button } from '@/ui/Button/Button';
 
 import { HeadlineMetric } from '../HeadlineMetric/HeadlineMetric';
@@ -9,12 +8,10 @@ import { useResultsBar } from './ResultsBar.hooks';
 
 export type ResultsBarProps = {
   readonly result: Result;
-  /** The fight over time, for the time to kill; absent until it has run. */
+  /** The fight, which the metrics are of; absent until it has run. */
   readonly fight?: SimulationResult;
   /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
   readonly isFightOutOfDate?: boolean;
-  /** The weapon's words for its shots: a melee weapon's swings (ABA-384). */
-  readonly words: AttackWords;
   readonly onShowWarnings: () => void;
   /** Opens what is left out, and what is assumed (ABA-287). */
   readonly onShowLeftOut: () => void;
@@ -28,8 +25,8 @@ const NoticeButton = ({ words, onPress }: { words: string | undefined; onPress: 
   );
 
 /**
- * A build's headline: burst, sustained, DoT, per shot and time to kill, what it warns of, and the
- * open assumptions it rests on.
+ * A build's headline from its fight: DPS, DoT DPS and time to kill, what it warns of, and the open
+ * assumptions it rests on.
  */
 export const ResultsBar = (props: ResultsBarProps) => {
   const { metrics, warnings, leftOut, assumed } = useResultsBar(props);

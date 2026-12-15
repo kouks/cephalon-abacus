@@ -4,10 +4,10 @@ import type { ResultsBarProps } from './ResultsBar';
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
 
 /** The metrics, and the notice buttons' words where there is something to show. */
-export const useResultsBar = ({ result, fight, isFightOutOfDate, words }: ResultsBarProps) => {
+export const useResultsBar = ({ result, fight, isFightOutOfDate }: ResultsBarProps) => {
   const counts = noticeCounts(result, fight);
   return {
-    metrics: metricsOf(result, { fight, isFightOutOfDate, words }),
+    metrics: metricsOf({ fight, isFightOutOfDate }),
     warnings:
       counts.warnings > 0
         ? `Show ${counts.warnings} ${plural(counts.warnings, 'warning', 'warnings')}`

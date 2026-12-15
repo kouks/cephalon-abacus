@@ -44,6 +44,11 @@ export const OutOfDate: Story = {
   args: { reply: { status: 'evaluated', result }, fight, progress: doneOf(0), isStale: true },
 };
 
+/** The damage worked out again, the fight of the change still to come: its numbers kept till then. */
+export const FightUpdating: Story = {
+  args: { reply: { status: 'evaluated', result }, fight, progress: doneOf(0), isFightStale: true },
+};
+
 /** Before the engine answers. */
 export const Working: Story = {};
 

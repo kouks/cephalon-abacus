@@ -1,8 +1,9 @@
 import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { simulateNow } from '@/engine/evaluateNow';
 import { formatDamage } from '@/format/numbers';
+import { felarxFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
 import { scenarioOf } from '@/testing/scenario';
@@ -10,8 +11,8 @@ import { scenarioOf } from '@/testing/scenario';
 import { enemyStateWords, enemyStatsOf, metricsOf, targetWords } from './results';
 
 const { result, fight } = resultsOf(lancerFight);
-const ttk = (simulation?: SimulationResult) =>
-  metricsOf(result, { fight: simulation, words: GUN_WORDS }).at(-1);
+const ttk = (simulation?: SimulationResult) => metricsOf({ fight: simulation }).at(-1);
+const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);
 
 it('says what is on the enemy in words, and nothing of the aim', () => {
   const enemy = { ...lancerFight.enemy, broken: ['shield' as const] };
@@ -38,6 +39,34 @@ it('gives a time to kill only once fought, and the median and kills over many ru
   expect(ttk(fight)?.value).toBe(fight.timeToKill);
   const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 }).fight;
   expect(ttk(drawn)).toMatchObject({ value: drawn.spread?.timeToKill.median, note: '100% kill' });
+});
+
+it('gives DPS and DoT DPS over the fight’s length, and the median run’s DPS over many', () => {
+  const [dps, dot] = metricsOf({ fight });
+  expect(dps?.value).toBe((fight.direct + fight.dot) / fight.lasted);
+  expect(dot?.value).toBe(fight.dot / fight.lasted);
+  const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 }).fight;
+  const { p10, median, p90 } = drawn.spread?.dps ?? {};
+  expect(metricsOf({ fight: drawn })[0]).toMatchObject({
+    value: median,
+    spread: { p10, p90, runs: 20 },
+  });
+});
+
+it('gives the DoT of every run over the time of every run, as each run fought alone has it', () => {
+  const scenario = { ...felarxFight, runs: 6 };
+  const drawn = simulateNow(scenario, library);
+  const alone = Array.from({ length: 6 }, (_, run) => simulateNow({ ...scenario, run }, library));
+  const dot = sum(alone.map((each) => each.dot)) / sum(alone.map((each) => each.lasted));
+  expect(dot).toBeGreaterThan(0);
+  expect(Math.abs((metricsOf({ fight: drawn })[1]?.value ?? 0) / dot - 1)).toBeLessThan(1e-9);
+});
+
+it('shows a dash and why on every metric before the fight, and while it waits for Run', () => {
+  expect(metricsOf({}).map(({ note }) => note)).toEqual(Array(3).fill('Not fought yet'));
+  expect(
+    metricsOf({ fight, isFightOutOfDate: true }).map(({ value, note }) => [value, note]),
+  ).toEqual(Array(3).fill([undefined, 'Waits for Run']));
 });
 
 it('names the target after the faction it counts as, where that is not its own', () => {

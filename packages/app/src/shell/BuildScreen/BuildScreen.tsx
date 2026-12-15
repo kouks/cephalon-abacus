@@ -72,6 +72,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       onChange={screen.handleChange}
       onRerun={screen.run.handleRerun}
       isStale={screen.run.isStale}
+      isFightStale={screen.run.isFightStale}
       isFightOutOfDate={screen.run.isFightOutOfDate}
       onTargetChange={screen.handleTarget}
       onShowWarnings={screen.notices.handleShowWarnings}

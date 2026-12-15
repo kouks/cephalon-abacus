@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS, MELEE_WORDS, attackWordsOf, counted } from '@/format/attackWords';
-import { metricsOf } from '@/results/results';
 import { gram } from '@/testing/fight';
 import { library, weaponOf } from '@/testing/library';
 
@@ -46,11 +45,5 @@ describe('a melee build’s sample run in its words', () => {
     expect(weaponLaneOf(fight, 'Gram Prime', words).words).toMatch(/^\d+ swings/);
     const summary = shotSummaryOf(must(shots[0], 'No swing'), { library, words });
     expect(summary.words).toMatch(/^damage in \d+ hits?$/);
-  });
-
-  it('names its damage per swing', () => {
-    const labels = metricsOf(gram.result, { fight, words }).map(({ label }) => label);
-    expect(labels).toContain('Per swing');
-    expect(labels).not.toContain('Per shot');
   });
 });

@@ -19,7 +19,7 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
 }) => {
   await page.goto('/build');
   // The weapons come with the library, which the first numbers need: a pick before it is lost.
-  await expect(page.getByText('Burst DPS').first()).toBeVisible();
+  await expect(page.getByText('DoT DPS').first()).toBeVisible();
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   await page.getByRole('combobox', { name: 'Weapon' }).fill('braton');
   // Picked by key, as a phone's tray covers the list: once it is filtered, the Braton is first.

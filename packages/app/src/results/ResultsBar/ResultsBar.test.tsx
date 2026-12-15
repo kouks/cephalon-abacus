@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import { GUN_WORDS } from '@/format/attackWords';
+import { formatDamage } from '@/format/numbers';
 import { lancerFight, resultsOf, tauFight } from '@/testing/results';
 
 import { ResultsBar } from './ResultsBar';
@@ -13,14 +13,13 @@ it('shows each metric and opens what is left out by keyboard', async () => {
   const handleShowLeftOut = vi.fn();
   render(
     <ResultsBar
-      words={GUN_WORDS}
       result={result}
       fight={fight}
       onShowWarnings={vi.fn()}
       onShowLeftOut={handleShowLeftOut}
     />,
   );
-  for (const label of ['Burst DPS', 'Sustained', 'DoT DPS', 'Per shot', 'Time to kill']) {
+  for (const label of ['DPS', 'DoT DPS', 'Time to kill']) {
     expect(screen.getByText(label)).toBeTruthy();
   }
   screen.getByRole('button', { name: /left out/ }).focus();
@@ -33,7 +32,6 @@ it('opens what is left out on the open assumptions the build and its fight read'
   const tau = resultsOf(tauFight);
   render(
     <ResultsBar
-      words={GUN_WORDS}
       result={tau.result}
       fight={tau.fight}
       onShowWarnings={vi.fn()}
@@ -46,13 +44,33 @@ it('opens what is left out on the open assumptions the build and its fight read'
 
 it('shows no assumed button where every rule read is confirmed', () => {
   render(
+    <ResultsBar result={result} fight={fight} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />,
+  );
+  expect(screen.queryByRole('button', { name: /assumed/ })).toBeNull();
+});
+
+it('shows where the middle 80% of the runs came out, in full on keyboard focus', async () => {
+  const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 });
+  const { p10, p90 } = drawn.fight.spread?.dps ?? { p10: 0, p90: 0 };
+  render(<ResultsBar {...drawn} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />);
+  await userEvent.tab();
+  const strip = screen.getAllByRole('button', { name: /the middle 80% of 20 runs$/ })[0];
+  expect(strip).toBe(document.activeElement);
+  expect((await screen.findByRole('tooltip')).textContent).toBe(
+    `The middle 80% of 20 runs${formatDamage(p10)} to ${formatDamage(p90)}`,
+  );
+});
+
+it('waits for Run on every metric while the fight is of an older build', () => {
+  render(
     <ResultsBar
-      words={GUN_WORDS}
       result={result}
       fight={fight}
+      isFightOutOfDate
       onShowWarnings={vi.fn()}
       onShowLeftOut={vi.fn()}
     />,
   );
-  expect(screen.queryByRole('button', { name: /assumed/ })).toBeNull();
+  expect(screen.getAllByText('Waits for Run')).toHaveLength(3);
+  expect(screen.getAllByText('—')).toHaveLength(3);
 });

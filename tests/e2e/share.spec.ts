@@ -1,8 +1,20 @@
 import { expect, type Page, test } from '@playwright/test';
 
-/** The burst DPS headline's value. */
-const burstOn = (page: Page) =>
-  page.locator('dt', { hasText: /^Burst DPS$/ }).locator('xpath=following-sibling::dd[1]');
+/** A DPS label: the headline's, and the runs section's of its own. */
+const dpsLabel = (page: Page) => page.locator('dt', { hasText: /^DPS$/ });
+
+/** The DPS headline's value. */
+const dpsOn = (page: Page) =>
+  page
+    .getByRole('region', { name: 'Target and run' })
+    .locator('dt', { hasText: /^DPS$/ })
+    .locator('xpath=following-sibling::dd[1]');
+
+/** 200 Monte Carlo runs take several seconds in the Worker on a slow CI runner. */
+const RUNS_DONE = { timeout: 30_000 };
+
+// It waits for a Monte Carlo fight, then an expected one.
+test.describe.configure({ timeout: 90_000 });
 
 test('a shared link opens the same builds and results in a fresh browser', async ({
   browser,
@@ -15,9 +27,15 @@ test('a shared link opens the same builds and results in a fresh browser', async
   await page.getByRole('menuitem', { name: 'Rename' }).click();
   await page.getByRole('textbox', { name: 'Label' }).fill('Viral');
   await page.getByRole('button', { name: 'Rename' }).click();
+  // The Monte Carlo fight first, so the band is Updating from the switch until its own fight is in.
+  const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await page.getByRole('radio', { name: 'Expected value' }).click();
-  await expect(burstOn(page)).toHaveText(/\d/);
-  const burst = await burstOn(page).textContent();
+  const updating = page.locator('[aria-busy="true"]', { has: dpsLabel(page) });
+  await expect(updating).not.toHaveCount(0);
+  await expect(updating).toHaveCount(0);
+  await expect(dpsOn(page)).toHaveText(/\d/);
+  const dps = await dpsOn(page).textContent();
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByText('Link copied')).toBeVisible();
   // The e2e project has no DOM types: the page reads its clipboard by the expression's text.
@@ -31,5 +49,5 @@ test('a shared link opens the same builds and results in a fresh browser', async
     fresh.getByRole('button', { name: 'A · Felarx · Viral', exact: true }),
   ).toBeVisible();
   await expect(fresh.getByRole('radio', { name: 'Expected value' })).toBeChecked();
-  await expect(burstOn(fresh)).toHaveText(burst ?? 'no burst DPS read');
+  await expect(dpsOn(fresh)).toHaveText(dps ?? 'no DPS read');
 });
