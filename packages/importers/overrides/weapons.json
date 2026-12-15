@@ -1666,6 +1666,50 @@
           }
         }
       ]
+    },
+    {
+      "weapon": "javlok",
+      "reason": "The throw \"will consume all of the remaining ammo in the magazine\", and \"For each round remaining in the magazine when thrown, an additional 20% damage will be added to the 300 AoE damage\"; Ammo Efficiency doesn't save the rounds, and multishot doesn't apply (its page). The fight throws from a full magazine, then reloads, as every spear throw does (Pavel, ABA-457): its explosion's base gains 60 a round of the modded magazine, 660 at 6 rounds, and the throw's impact and explosion take no multishot or ammo efficiency. shortcut: the throw costs the base magazine's 6 rounds, so a magazine mod spends less reserve than the game does. The Condition Overload (Mechanic) page's catalog gives its Main-fire, the projectile impact, Multiplying.",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "base.damage",
+            "op": "ADD",
+            "value": {
+              "value": 60,
+              "times": ["magazine"]
+            },
+            "filter": {
+              "attackTags": ["semi"],
+              "exceptTags": ["projectile"]
+            }
+          },
+          {
+            "bucket": "multishot",
+            "op": "OVERRIDE",
+            "value": 1,
+            "filter": {
+              "attackTags": ["semi"]
+            }
+          },
+          {
+            "bucket": "ammoEfficiency",
+            "op": "OVERRIDE",
+            "value": 0,
+            "filter": {
+              "attackTags": ["semi"]
+            }
+          }
+        ]
+      },
+      "attacks": {
+        "projectile-impact": {
+          "gunCOMode": "multiplicative"
+        },
+        "spear-throw-impact": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
     }
   ]
 }
