@@ -9,6 +9,7 @@ import { envelopesOf, filesIn } from '@/user/userFiles';
 
 import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
+import { renumbered } from './compared';
 import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
 import { buildsIn } from './savedBuilds';
 
@@ -64,8 +65,9 @@ const bytesOf = (text: string) =>
   );
 
 /**
- * The build on screen, the target and run settings, the graphs and the user's items the build uses
- * as a link's hash: format 2's JSON, deflated, in base64url (ABA-403).
+ * The build on screen, or on Compare the builds compared (ABA-417), the target and run settings,
+ * the graphs and the user's items they use as a link's hash: format 2's JSON, deflated, in
+ * base64url (ABA-403).
  */
 export const hashOf = async (
   builds: Builds,
@@ -110,18 +112,17 @@ const selectedOf = (carried: Builds, renumbered: Builds['builds']) => {
 
 /**
  * A link's builds after the kept ones, numbered on from them so none of the player's is lost, its
- * build on screen, and its target and run settings.
+ * build on screen, and its target and run settings; on Compare, comparing its builds (ABA-417).
  */
 export const besideKept = (kept: Builds | undefined, carried: Builds): Builds => {
   if (kept === undefined) return carried;
-  const renumbered = carried.builds.map((build, index) => ({
-    ...build,
-    id: String(kept.nextId + index),
-  }));
+  const ids = new Map(carried.builds.map(({ id }, index) => [id, String(kept.nextId + index)]));
+  const builds = carried.builds.map((build) => ({ ...build, id: ids.get(build.id) ?? build.id }));
   return {
-    builds: [...kept.builds, ...renumbered],
-    selected: selectedOf(carried, renumbered),
-    nextId: kept.nextId + renumbered.length,
+    builds: [...kept.builds, ...builds],
+    selected: selectedOf(carried, builds),
+    nextId: kept.nextId + builds.length,
     shared: carried.shared,
+    ...(carried.selected === COMPARE && { compared: renumbered(carried, ids) }),
   };
 };
