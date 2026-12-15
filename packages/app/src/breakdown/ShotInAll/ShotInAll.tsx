@@ -4,8 +4,10 @@ import type { AttackWords } from '@/format/attackWords';
 import { DamageText } from '@/damage/DamageText/DamageText';
 import { DamageTypeIcon } from '@/damage/DamageTypeIcon/DamageTypeIcon';
 import type { NameOf } from '@/format/warnings';
+import { ShortNumber } from '@/graphs/ShortNumber/ShortNumber';
 import type { shotSummaryOf } from '@/sample/shotSummary';
 
+import { AsItFired } from '../AsItFired/AsItFired';
 import * as styles from './ShotInAll.css';
 import { useShotInAll } from './ShotInAll.hooks';
 
@@ -23,7 +25,12 @@ export type ShotInAllProps = {
 
 type InAll = ReturnType<typeof useShotInAll>;
 
-const Dash = () => <span className={styles.none}>–</span>;
+/** A number, its unit muted from a million on, or a muted dash where there is none. */
+const Cell = ({ children }: { readonly children: string | undefined }) => (
+  <td className={children === undefined ? styles.none : undefined}>
+    <ShortNumber>{children ?? '–'}</ShortNumber>
+  </td>
+);
 
 /** What the pellets set off: each status, its procs, and the DoT they tick, if they do. */
 const SetOff = ({ rows }: { readonly rows: InAll['setOff'] }) => (
@@ -42,9 +49,9 @@ const SetOff = ({ rows }: { readonly rows: InAll['setOff'] }) => (
           <th scope="row">
             <DamageText>{status}</DamageText> <span className={styles.procs}>{procs}</span>
           </th>
-          <td>{dot.tick ?? <Dash />}</td>
-          <td>{dot.ticks ?? <Dash />}</td>
-          <td>{dot.all ?? <Dash />}</td>
+          <Cell>{dot.tick}</Cell>
+          <Cell>{dot.ticks}</Cell>
+          <Cell>{dot.all}</Cell>
         </tr>
       ))}
     </tbody>
@@ -75,7 +82,7 @@ const Types = ({ types, label }: Pick<InAll, 'types'> & { readonly label: string
               <DamageTypeIcon type={id} />
               {label}
             </th>
-            <td>{amount}</td>
+            <Cell>{amount}</Cell>
             <td className={styles.share}>{share}</td>
           </tr>
         ))}
@@ -84,27 +91,18 @@ const Types = ({ types, label }: Pick<InAll, 'types'> & { readonly label: string
   </>
 );
 
-/** The enemy and the buffs as the shot fired. */
-const Fired = ({ fired, buffs }: Pick<InAll, 'fired' | 'buffs'>) => (
-  <>
-    <dl className={styles.fired}>
-      {fired.map(({ term, value }) => (
-        <div key={term} className={styles.term}>
-          <dt>{term}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-    {buffs.length > 0 && (
-      <ul className={styles.chips} aria-label="Buffs as it fired">
-        {buffs.map(({ name, stacks, isMet }) => (
-          <li key={name} className={isMet ? styles.met : styles.chip}>
-            {name} <span className={styles.stacks}>{stacks}</span>
-          </li>
-        ))}
-      </ul>
-    )}
-  </>
+/** The extra hits it made, each its damage. */
+const Extras = ({ extras }: Pick<InAll, 'extras'>) => (
+  <ul className={styles.extras}>
+    {extras.map(([name, damage]) => (
+      <li key={name}>
+        {name}{' '}
+        <span className={styles.share}>
+          <ShortNumber>{damage}</ShortNumber>
+        </span>
+      </li>
+    ))}
+  </ul>
 );
 
 /** The shot in all: its damage, by type, what it set off, the enemy and buffs as it fired, its extra hits. */
@@ -116,7 +114,10 @@ export const ShotInAll = (props: ShotInAllProps) => {
         The shot in all
       </h3>
       <p className={styles.part}>
-        <span className={styles.total}>{inAll.total}</span> {inAll.words}
+        <span className={styles.total}>
+          <ShortNumber>{inAll.total}</ShortNumber>
+        </span>{' '}
+        {inAll.words}
       </p>
       <section className={styles.part} aria-label="By damage type">
         <h4 className={styles.subhead}>By damage type</h4>
@@ -130,18 +131,12 @@ export const ShotInAll = (props: ShotInAllProps) => {
       )}
       <section className={styles.part} aria-label="As it fired">
         <h4 className={styles.subhead}>As it fired</h4>
-        <Fired fired={inAll.fired} buffs={inAll.buffs} />
+        <AsItFired fired={inAll.fired} buffs={inAll.buffs} />
       </section>
       {inAll.extras.length > 0 && (
         <section className={styles.part} aria-label="Extra hits">
           <h4 className={styles.subhead}>Extra hits</h4>
-          <ul className={styles.extras}>
-            {inAll.extras.map(([name, damage]) => (
-              <li key={name}>
-                {name} <span className={styles.share}>{damage}</span>
-              </li>
-            ))}
-          </ul>
+          <Extras extras={inAll.extras} />
         </section>
       )}
     </aside>

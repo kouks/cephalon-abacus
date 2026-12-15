@@ -1,7 +1,7 @@
 import type { HitTrace } from '@abacus/engine';
 
 import { type AttackWords, capitalised, counted } from '@/format/attackWords';
-import { formatDamage, formatShare, formatStat } from '@/format/numbers';
+import { formatShort, formatShare, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 import { tierOf } from '@/graphs/tiers';
 import { pelletsIn } from '@/sample/shots';
@@ -64,7 +64,7 @@ const groupOf = (
   const count = pelletsIn(hits);
   const part = nameOf(first?.part?.id ?? 'body').toLowerCase();
   const { label, kind, ...tier } = whichOf(hits, words.pellet);
-  const each = formatDamage(first === undefined ? 0 : totalOf(first));
+  const each = formatShort(first === undefined ? 0 : totalOf(first));
   return {
     id: `group-${String(index)}`,
     label: label === '' ? part : `${label} · ${part}`,

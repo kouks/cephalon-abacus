@@ -1,6 +1,6 @@
 import type { DotTrace, Factor, HitTrace } from '@abacus/engine';
 
-import { formatDamage, formatFlat, formatMultiplier, formatPartial } from '@/format/numbers';
+import { formatShort, formatFlat, formatMultiplier, formatPartial } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 import type { ChainRow } from './chain';
@@ -23,7 +23,7 @@ const madeFrom = ({ tier, made }: DotTrace): readonly string[] => {
   const rest = made.kept.filter(({ name, value }) => name !== 'base' && value !== 1);
   const others = rest.length === 0 ? '' : `, with its ${rest.map(keptWords).join(', ')}`;
   return [
-    `The hit’s base damage, ${formatDamage(base)}${others}`,
+    `The hit’s base damage, ${formatShort(base)}${others}`,
     ...(made.tier === 1 ? [] : [`Crit tier ${String(tier)}, ${formatMultiplier(made.tier)}`]),
     ...(made.procs === 1 ? [] : [`${String(made.procs)} procs as one stack, their seeds summed`]),
   ];

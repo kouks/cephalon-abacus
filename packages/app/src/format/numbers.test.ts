@@ -26,6 +26,8 @@ describe('numbers', () => {
   it.each([
     [1047.44, '1,047.4'],
     [190, '190.0'],
+    [999_999.94, '999,999.9'],
+    [27_801_678, '27.8M'],
   ])('show %d damage part of the way as %s', (damage, text) => {
     expect(formatPartial(damage)).toBe(text);
   });

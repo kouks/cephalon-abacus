@@ -1,7 +1,7 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Factor, HitTrace } from '@abacus/engine';
 
-import { formatDamage, formatMultiplier, formatPartial, formatStat } from '@/format/numbers';
+import { formatShort, formatMultiplier, formatPartial, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 import { extraBaseFrom } from './extraBase';
@@ -36,7 +36,7 @@ const PLAIN: Partial<Record<Name, (hit: HitTrace, nameOf: NameOf, weak: string) 
   bodyPart: ({ part }, nameOf) => `The ${nameOf(part?.id ?? 'body').toLowerCase()}`,
   vulnerability: ({ layer }, nameOf, weak) => [nameOf(layer), weak].filter(Boolean).join(', '),
   layer: ({ layer }, nameOf) => nameOf(layer),
-  armor: ({ armor }) => (armor === undefined ? '' : `${formatDamage(armor)} armor`),
+  armor: ({ armor }) => (armor === undefined ? '' : `${formatShort(armor)} armor`),
   gate: () => 'The shield gate',
   coefficient: () => 'Its status’s share of the seed',
 };

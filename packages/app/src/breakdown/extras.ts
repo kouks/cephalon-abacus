@@ -1,7 +1,7 @@
 import type { HitTrace } from '@abacus/engine';
 
 import { statusTypeOf } from '@/damage/damageIcons';
-import { formatDamage, formatStat } from '@/format/numbers';
+import { formatShort, formatStat } from '@/format/numbers';
 import type { NameOf } from '@/format/warnings';
 
 import type { FactorTableProps } from './FactorTable/FactorTable';
@@ -25,7 +25,7 @@ export const extraGroupsOf = (extras: readonly HitTrace[], nameOf: NameOf): Pell
     return {
       id: `extra-${String(index)}`,
       label: `Extra hit · ${name}`,
-      detail: [`${formatDamage(damage)} damage`, ...inflicts(statuses.map(nameOf))].join(' · '),
+      detail: [`${formatShort(damage)} damage`, ...inflicts(statuses.map(nameOf))].join(' · '),
       title: `An extra hit ${name} made`,
       isExtra: true,
       ...(hits.length > 1 && { many: `The ${formatStat(hits.length)} extra hits` }),
