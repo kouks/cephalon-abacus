@@ -32,7 +32,10 @@ const Title = ({ label, detail }: { readonly label: string; readonly detail: str
   </span>
 );
 
-/** A status on the enemy over time: its stacks as steps with their count, a mark where a proc lands, and its uptime. */
+/**
+ * A status on the enemy over time: its stacks as steps with their count, a mark where procs land,
+ * those too close to read folded into one with their sum (ABA-473), and its uptime.
+ */
 export const StackLane = (props: StackLaneProps) => {
   const lane = useStackLane(props);
   return (
@@ -44,7 +47,7 @@ export const StackLane = (props: StackLaneProps) => {
       end={props.end}
       {...(props.marks && { marks: props.marks })}
     >
-      <div role="img" aria-label={lane.summary} className={styles.lane}>
+      <div ref={lane.ref} role="img" aria-label={lane.summary} className={styles.lane}>
         <svg className={styles.svg} viewBox="0 0 100 100" preserveAspectRatio="none">
           <path d={lane.area} fill={props.color} fillOpacity={0.25} />
           <path
