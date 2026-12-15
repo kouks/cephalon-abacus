@@ -5,26 +5,34 @@ import { besideOwn, renamedIn, usedIn } from '@/user/carried';
 import { keepUserFiles } from '@/user/keepUserFiles';
 import { loadUserFiles } from '@/user/userFiles';
 
+import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
+import { comparedOf } from './compared';
 import { buildsIn, loadBuilds, saveBuilds } from './savedBuilds';
-import { shownOnly } from './linkFormat';
+import { sharedOf } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, type Link } from './shareLink';
 
 type Kept = Pick<Storage, 'getItem' | 'setItem'> | undefined;
 
+/** What a link holds, as its toast says: the build on screen, or on Compare the builds compared. */
+const heldIn = (builds: Builds) =>
+  builds.selected === COMPARE
+    ? `the ${String(comparedOf(builds).length)} compared builds, their rivens`
+    : 'the build on screen, its rivens';
+
 /**
- * Copies a link to the build on screen, the rivens and other items of the user's it uses, the target
- * and the graphs the browser keeps, and says so, or that it couldn't (ABA-403).
+ * Copies a link to the build on screen, or on Compare the builds compared (ABA-417), the rivens and
+ * other items of the user's they use, the target and the graphs the browser keeps, and says so, or
+ * that it couldn't (ABA-403).
  */
 export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage()) => {
-  const files = usedIn(shownOnly(builds), loadUserFiles(storage));
+  const files = usedIn(sharedOf(builds), loadUserFiles(storage));
   const url = `${location.origin}/share#${await hashOf(builds, loadGraphs(storage), files)}`;
   try {
     await navigator.clipboard.writeText(url);
     showToast({
       title: 'Link copied',
-      description:
-        'It holds the build on screen, its rivens, the target and the graphs. Nothing is sent anywhere.',
+      description: `It holds ${heldIn(builds)}, the target and the graphs. Nothing is sent anywhere.`,
       tone: 'success',
     });
   } catch {

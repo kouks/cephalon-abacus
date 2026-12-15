@@ -1,26 +1,38 @@
-import { describe, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 
-import { changesFrom, withChanges } from './linkFormat';
+import { DEFAULT_GRAPHS } from '@/sample/layout';
+import { comparing } from '@/testing/comparing';
 
-const BASE = { a: 1, b: { c: [1, 2], d: 'x' }, e: true };
+import { COMPARE } from './buildTabs';
+import { comparedOnly, formatTwoOf, sharedOf, shownOnly } from './linkFormat';
 
-/** The base without its `e`. */
-const LACKING = { a: 1, b: { c: [1, 2], d: 'x' } };
-
-describe('what a value changes from a base (ABA-403)', () => {
-  it('is nothing where they are the same, and an object’s keys that differ', () => {
-    expect(changesFrom(BASE, BASE)).toBeUndefined();
-    expect(changesFrom({ ...BASE, b: { ...BASE.b, d: 'y' } }, BASE)).toEqual({ b: { d: 'y' } });
+it('carries on Compare the builds compared alone, numbered from 1, their colours and baseline (ABA-417)', () => {
+  const carried = comparedOnly(comparing);
+  expect(carried.builds.map(({ id, name, label }) => [id, name, label ?? ''])).toEqual([
+    ['1', 'Braton', 'Viral'],
+    ['2', 'Soma Prime', ''],
+  ]);
+  expect(carried).toMatchObject({
+    selected: COMPARE,
+    nextId: 3,
+    compared: { colours: { 1: 1, 2: 2 }, baseline: '2' },
   });
+  expect(sharedOf(comparing)).toEqual(carried);
+  expect(sharedOf({ ...comparing, selected: '2' })).toEqual(
+    shownOnly({ ...comparing, selected: '2' }),
+  );
+});
 
-  it('writes an array whole, a new key whole, and a key the value lacks as null', () => {
-    const value = { ...LACKING, b: { ...BASE.b, c: [1, 3] }, f: { g: 1 } };
-    expect(changesFrom(value, BASE)).toEqual({ b: { c: [1, 3] }, e: null, f: { g: 1 } });
+it('writes each compared build as it changes the base, which are compared, and Compare (ABA-417)', () => {
+  const two = formatTwoOf(comparing, DEFAULT_GRAPHS);
+  expect(two).toMatchObject({
+    format: 2,
+    selected: COMPARE,
+    compared: { colours: { 1: 1, 2: 2 }, baseline: '2' },
   });
-
-  it('gives the value again laid over the base', () => {
-    for (const value of [BASE, { ...LACKING, f: [{ g: 1 }] }, { ...BASE, b: 'flat' }]) {
-      expect(withChanges(BASE, changesFrom(value, BASE))).toEqual(value);
-    }
-  });
+  expect(two).not.toHaveProperty('build');
+  expect('builds' in two && two.builds).toEqual([
+    { name: 'Braton', label: 'Viral', build: { weaponId: 'braton' } },
+    { id: '2', name: 'Soma Prime', build: { weaponId: 'soma-prime' } },
+  ]);
 });

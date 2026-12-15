@@ -116,3 +116,17 @@ export const keptCompared = ({ builds, compared }: Comparing): Compared | undefi
     ...(isKept && baseline !== undefined && { baseline }),
   };
 };
+
+/**
+ * The compared builds under new ids, as a link's builds are numbered (ABA-417): their colours, and
+ * the baseline where the player picked one.
+ */
+export const renumbered = (state: Comparing, ids: ReadonlyMap<string, string>): Compared => {
+  const picked = state.compared?.baseline;
+  const baseline = picked === undefined ? undefined : ids.get(picked);
+  const colours = comparedOf(state).flatMap(({ build, colour }) => {
+    const id = ids.get(build.id);
+    return id === undefined ? [] : [[id, colour] as const];
+  });
+  return { colours: Object.fromEntries(colours), ...(baseline !== undefined && { baseline }) };
+};
