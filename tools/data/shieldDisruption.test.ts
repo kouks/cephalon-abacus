@@ -26,10 +26,10 @@ const statsOf = (enemyId: string, modules: readonly string[] = []) =>
   must(buildMetrics(parsedOf(enemyId, modules), library).enemy, 'The enemy has stats');
 
 describe('Shield Disruption: the enemy loses 18% of its shield capacity (ABA-363)', () => {
-  it('cuts a Crewman’s shield from its fraction, kept whole once after', () => {
+  it('cuts a Crewman’s whole shield, kept whole again after (T-124)', () => {
     const plain = statsOf('crewman').shield;
     const cut = statsOf('crewman', ['shield-disruption']).shield;
-    expect(cut.value).toBe(Math.round((plain.fraction ?? plain.value) * 0.82));
+    expect(cut.value).toBe(Math.round(plain.value * 0.82));
     expect(cut.value).toBeLessThan(plain.value);
     expect(cut.terms.at(-2)).toEqual({ name: 'capacity', value: expect.any(Number) as number });
   });

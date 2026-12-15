@@ -23,8 +23,9 @@ const capacityOf = (collected: Collected, library: Library) => {
 };
 
 /**
- * The enemy's stats with the build's cut off its shield capacity, from the shield with its fraction
- * and kept whole once after, as armor strips are (T-54). Copies add up: 4 × 18% is 72% [W].
+ * The enemy's stats with the build's cut off its shield capacity: from the shield the game has kept
+ * whole, then kept whole again, as T-124 read 6,566 of a Crewman's 8,007. Copies add up: 4 × 18%
+ * is 72% [W].
  */
 export const cutShield = (
   stats: EnemyStats | undefined,
@@ -34,7 +35,7 @@ export const cutShield = (
   const total = capacityOf(collected, library);
   if (stats === undefined || total === undefined || stats.shield.value === 0) return stats;
   const { shield } = stats;
-  const capacity = Math.max(aggregate(total, shield.fraction ?? shield.value), 0);
+  const capacity = Math.max(aggregate(total, shield.value), 0);
   const value = toWhole(capacity, roundingOf('shield', library));
   const terms: ScalingTerm[] = [...shield.terms, { name: 'capacity', value: capacity }];
   if (value !== capacity) terms.push({ name: 'whole', value });
