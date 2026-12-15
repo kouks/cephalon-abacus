@@ -17,61 +17,10 @@
       "words": "Yes, it was yellow."
     }
   ],
-  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/361, the second report in chat, on game version 45 with a couple of hotfixes: he tests on the live game alone. The base Epitaph at rank 30 with no mods, its charged shot, and Secondary Surge at rank 5, on Mag, whose Pull cost 31.25 energy. A level 100 Infested Charger, Steel Path off, body shots. Surge gives +0.5% for each point of energy a cast leaves, and casts add up to x8: 380 before a cast leaves 348.75, x2.74375 (the bar's 2.74), and a second cast leaving 317.5 takes it to x4.33125 (the bar's 4.33). The step for each whole 200 that the wiki's description reads as is out. The HUD shows energy rounded down (348.75 as 348, 317.5 as 317), so the 192 before a cast that Pavel corrected from 182 is 192 to 193: the case takes 192.5, 161.25 left, with a tolerance of 1.9, the 1.83 that half a point of energy moves the hit. How many casts reached x8 isn't reported; the case takes 14 at 348.75 left, well past it. The engine takes one energy for every cast, though each cast leaves less: two casts from 380 are its x4.33 at their mean, 333.125 left. The charged shot deals twice what the wiki and the Arsenal show (120 Impact, 45 Puncture, 135 Slash, 300 in all): 731 white with no cast, where 300 gives 365.625 on the Charger, and every reading carries the x2. The Epitaph's wiki page has no x2, but its Known Bugs speak of a charge bonus (2x) on charged shots. The library leaves the base Epitaph out (its after-charge rule), so the fixture brings it, with the charged shot at twice the wiki's damage, until the library has it (ABA-331). The 1445 after 223 Pavel read again as 3734 at the bar's 1.96, which he called white, then, asked, yellow (the third report): 1903 x 1.96 = 3730. 223 before the cast is 223 to 224, and 192 after it 192 to 193, so 192 to 192.75 left: the case takes the middle, 192.375, with a tolerance of 3.6, the 3.57 that 0.375 of a point moves the yellow.",
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/361, the second report in chat, on game version 45 with a couple of hotfixes: he tests on the live game alone. The base Epitaph at rank 30 with no mods, its charged shot, and Secondary Surge at rank 5, on Mag, whose Pull cost 31.25 energy. A level 100 Infested Charger, Steel Path off, body shots. Surge gives +0.5% for each point of energy a cast leaves, and casts add up to x8: 380 before a cast leaves 348.75, x2.74375 (the bar's 2.74), and a second cast leaving 317.5 takes it to x4.33125 (the bar's 4.33). The step for each whole 200 that the wiki's description reads as is out. The HUD shows energy rounded down (348.75 as 348, 317.5 as 317), so the 192 before a cast that Pavel corrected from 182 is 192 to 193: the case takes 192.5, 161.25 left, with a tolerance of 1.9, the 1.83 that half a point of energy moves the hit. How many casts reached x8 isn't reported; the case takes 14 at 348.75 left, well past it. The engine takes one energy for every cast, though each cast leaves less: two casts from 380 are its x4.33 at their mean, 333.125 left. The charged shot deals twice what the wiki and the Arsenal show (120 Impact, 45 Puncture, 135 Slash, 300 in all): 731 white with no cast, where 300 gives 365.625 on the Charger, and every reading carries the x2. The Epitaph's wiki page has no x2, but its Known Bugs speak of a charge bonus (2x) on charged shots. The library's base Epitaph deals twice the wiki's on a charged shot (ABA-331). The 1445 after 223 Pavel read again as 3734 at the bar's 1.96, which he called white, then, asked, yellow (the third report): 1903 x 1.96 = 3730. 223 before the cast is 223 to 224, and 192 after it 192 to 193, so 192 to 192.75 left: the case takes the middle, 192.375, with a tolerance of 3.6, the 3.57 that 0.375 of a point moves the yellow.",
   "tolerance": {
     "hits": 0.5
   },
-  "weapons": [
-    {
-      "id": "epitaph",
-      "name": "Epitaph",
-      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/TnWraitheSidearm/TnWraitheSidearmWeapon",
-      "source": "https://wiki.warframe.com/w/Epitaph",
-      "gameVersion": "44.1.4.1",
-      "slot": "secondary",
-      "class": ["pistol"],
-      "compatTags": ["PROJECTILE", "SINGLESHOT", "AOE"],
-      "maxRank": 30,
-      "polarities": ["madurai", "madurai"],
-      "exilusPolarity": "naramon",
-      "ammo": {
-        "magazine": 1,
-        "maxAmmo": 40,
-        "reloadStyle": "magazine",
-        "reloadTime": 0.6
-      },
-      "attacks": [
-        {
-          "id": "charged-shot",
-          "name": "Charged Shot",
-          "damage": {
-            "impact": 240,
-            "puncture": 90,
-            "slash": 270
-          },
-          "trigger": "charge",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.48,
-          "critMultiplier": 2.6,
-          "statusChance": 0.04,
-          "fireRate": 1.5,
-          "ammoCost": 1,
-          "chargeTime": 0.36,
-          "afterCharge": "fireDelay",
-          "punchThrough": 2,
-          "projectileSpeed": 200,
-          "forcedProcs": [
-            {
-              "status": "knockback",
-              "count": 1
-            }
-          ],
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
   "cases": [
     {
       "name": "No cast",

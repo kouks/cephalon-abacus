@@ -1,0 +1,86 @@
+{
+  "id": "T-128",
+  "question": "Does Epitaph Prime's charged shot deal twice its listed damage, as the base Epitaph's does?",
+  "bible": "§4",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-15",
+      "words": "1, Epitaph Prime: 768 white, 2304 yellow\n2, base Epitaph (check): 731 white, 1903 yellow\nWarframe used: Mag\nGame version: 45.0.2.1"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/498, as a table, on game version 45.0.2.1. Epitaph Prime and the base Epitaph at rank 30 with no mods, a full charged shot at a level 100 Infested Charger's body, Steel Path off, AI paused, on Mag with no ability cast. Epitaph Prime's charged shot deals twice its listed 315 (126 Impact, 47.25 Puncture, 141.75 Slash), as the base Epitaph's deals twice its 300 (T-118): 768 white where 315 gives 383.9, and 2,304 yellow at its x3. The base Epitaph's 731 and 1,903 repeat T-118's, so the enemy, its level and the Warframe are as there. The library's Epitaph Prime deals twice the wiki's on a charged shot (ABA-331), the charge bonus (2x) the Epitaph page's Known Bugs speak of.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Epitaph Prime, charged shot",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph-prime",
+          "attackId": "charged-shot",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 768,
+          "yellow": 2304
+        }
+      }
+    },
+    {
+      "name": "Base Epitaph, charged shot: the check",
+      "scenario": {
+        "build": {
+          "weaponId": "epitaph",
+          "attackId": "charged-shot",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "charger",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 3,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 731,
+          "yellow": 1903
+        }
+      }
+    }
+  ]
+}

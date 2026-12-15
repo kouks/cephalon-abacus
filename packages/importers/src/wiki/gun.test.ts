@@ -129,8 +129,6 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(afterCharges(bow)).toEqual(['reload', 'reload', 'fireDelay', 'fireDelay']);
     const lanka = charged.replace('Name = "Big Gun"', 'Name = "Lanka"');
     expect(afterCharges(lanka)).toEqual(Array(4).fill('none'));
-    const epitaph = charged.replace('Name = "Big Gun"', 'Name = "Epitaph"');
-    expect(afterCharges(epitaph)).toEqual(Array(4).fill(undefined));
     expect(gunFrom(charged).gun.attacks[0]).not.toHaveProperty('projectileSpeed');
   });
 
