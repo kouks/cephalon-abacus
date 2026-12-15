@@ -96,3 +96,46 @@ describe('an attack that repeats (ABA-463)', () => {
     expect(perShot(REPEATS)).toBeCloseTo(grenade + 3 * blast, 9);
   });
 });
+
+describe('an attack only a headshot sets off (ABA-458)', () => {
+  const HEAD = { aim: { head: 0.25, body: 0.75 } };
+  const GATED = { onHeadshot: true };
+
+  it('counts as often as the aim hits the head in a shot’s expected damage', () => {
+    const perShot = (blast: object, links: readonly string[] = ['blast']) =>
+      measureBuild({
+        attacks: [
+          { ...GRENADE, linkedAttacks: links },
+          { ...BLAST, ...blast },
+        ],
+        scenario: HEAD,
+      }).perShot;
+    const grenade = perShot({}, []);
+    const blast = perShot({}) - grenade;
+    expect(blast).toBeGreaterThan(0);
+    expect(perShot(GATED)).toBeCloseTo(grenade + 0.25 * blast, 9);
+  });
+
+  it('lands as that share of a blast in a fight, and on about that share of shots drawn', () => {
+    const fightAt = (scenario: object) =>
+      simulateBuild({
+        attacks: [GRENADE, { ...BLAST, ...GATED }],
+        scenario: { ...HEAD, duration: 20, ...scenario },
+      }).trace;
+    const blasts = (trace: readonly Hit[]) => trace.filter((hit) => hit.perType.has('blast'));
+    const shares = blasts(fightAt({})).map(({ share }) => share);
+    expect(shares.length).toBeGreaterThan(20);
+    expect(new Set(shares)).toEqual(new Set([0.25]));
+    const drawn = fightAt({ mode: 'montecarlo', seed: 7 });
+    const landed = blasts(drawn).length / drawn.filter((hit) => hit.perType.has('impact')).length;
+    expect(blasts(drawn).every(({ share }) => share === undefined)).toBe(true);
+    expect(landed).toBeGreaterThan(0.15);
+    expect(landed).toBeLessThan(0.35);
+  });
+
+  it('never goes off where the aim hits no head', () => {
+    const trace = simulateBuild({ attacks: [GRENADE, { ...BLAST, ...GATED }] }).trace;
+    expect(trace.length).toBeGreaterThan(0);
+    expect(trace.some((hit) => hit.perType.has('blast'))).toBe(false);
+  });
+});

@@ -6,6 +6,7 @@ import type { Loadout } from '@/build/loadout';
 import { withLinked } from '@/metrics/firingModes';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { ModdedStat } from '@/build/stats/moddedStat';
+import type { Roller } from '@/resolve/roller';
 import type { AimedPart, Target } from '@/resolve/target';
 import { partsHit } from '@/resolve/target';
 
@@ -48,6 +49,23 @@ export const strikesOf = (
     reach,
     missBy: aim.missBy,
   }));
+};
+
+/** Below this, the parts' shares add up to 1, as an aim's do. */
+const WHOLE = 1e-9;
+
+/**
+ * How much of a pellet lands on each part, as the roller picks them: shares short of 1 land nowhere
+ * with the rest, as a headshot's explosion does on a body shot (ABA-458).
+ */
+export const partsPicked = (roller: Roller, parts: readonly StruckPart[], weight: number) => {
+  const missed = 1 - parts.reduce((sum, { share }) => sum + share, 0);
+  const weights = new Map<StruckPart | undefined, number>(parts.map((each) => [each, each.share]));
+  if (missed > WHOLE) weights.set(undefined, missed);
+  const picked = [...roller.pick(weights, weight)];
+  return new Map(
+    picked.flatMap(([part, amount]) => (part === undefined ? [] : [[part, amount] as const])),
+  );
 };
 
 const uncleared = (built: BuiltAttack): BuiltAttack => ({

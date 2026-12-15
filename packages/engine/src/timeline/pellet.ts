@@ -27,6 +27,7 @@ import type { Statuses } from './statuses';
 import { stacksOn, statusTypesAt } from './statuses';
 import type { Capped } from './statusRules';
 import type { Strike } from './strikes';
+import { partsPicked } from './strikes';
 
 /** The enemy as the library and the scenario have it, and how the hits are rolled. */
 export type Fight = {
@@ -81,7 +82,7 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const meets = seen ?? state.statuses;
   const taken = takenFrom({ ...state, statuses: meets }, fight.library);
   const statusTypes = statusTypesAt(meets, state.at);
-  const parts = roller.pick(new Map(strike.parts.map((each) => [each, each.share])), weight);
+  const parts = partsPicked(roller, strike.parts, weight);
   const { distance, reach, missBy } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = metEnemy(forPart, { taken, statusTypes, stacks: stacksOn(meets, state.at) });

@@ -10303,6 +10303,72 @@
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
+    },
+    {
+      "id": "zymos",
+      "name": "Zymos",
+      "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfUzi/InfUziWeapon",
+      "source": "https://wiki.warframe.com/w/Zymos",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "family": "zymos",
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 17, "maxAmmo": 51, "reloadStyle": "magazine", "reloadTime": 3.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 9.2, "puncture": 13.8 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 2.3,
+          "statusChance": 0.3,
+          "fireRate": 1.33,
+          "ammoCost": 1,
+          "projectileSpeed": 79,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["radial-attack", "headshot-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "radial-attack",
+          "name": "Radial Attack",
+          "damage": { "toxin": 61 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 2.3,
+          "statusChance": 0.3,
+          "fireRate": 1.33,
+          "ammoCost": 0,
+          "aoe": { "radius": 3.3, "centerPct": 1, "edgePct": 0.7 },
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "headshot-explosion",
+          "name": "Headshot Explosion",
+          "damage": { "toxin": 953 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 2.3,
+          "statusChance": 0.5,
+          "fireRate": 1.33,
+          "ammoCost": 0,
+          "aoe": { "radius": 3.3, "centerPct": 1, "edgePct": 0.7 },
+          "forcedProcs": [{ "status": "knockdown", "count": 1 }],
+          "explosionDelay": 1.1,
+          "onHeadshot": true,
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
     }
   ]
 }

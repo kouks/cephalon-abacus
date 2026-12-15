@@ -107,12 +107,20 @@ const unaimed = (target: Target, { part, share }: AimedPart): AimedPart => ({
   share,
 });
 
+type Aiming = { readonly aim: Scenario['aim']; readonly target: Target };
+
 /** The parts an attack hits: AoE that can't headshot hits the body, wherever it is aimed. */
-export const partsHit = (
-  { flags = [] }: Attack,
-  { aim, target }: { readonly aim: Scenario['aim']; readonly target: Target },
-): readonly AimedPart[] => {
+const partsAimed = ({ flags = [] }: Attack, { aim, target }: Aiming): readonly AimedPart[] => {
   if (flags.includes('canHeadshot')) return aimAt(aim, target);
   if (flags.includes('isAoE')) return [{ part: bodyOf(target), share: 1 }];
   return aimAt(aim, target).map((aimed) => unaimed(target, aimed));
 };
+
+/**
+ * The parts an attack hits, and how often: one that only a headshot sets off goes off as often as
+ * the aim's head share, and its shares add up to that (Zymos's explosion, ABA-458).
+ */
+export const partsHit = (attack: Attack, aiming: Aiming): readonly AimedPart[] =>
+  attack.onHeadshot === true
+    ? partsAimed(attack, aiming).map((part) => ({ ...part, share: part.share * aiming.aim.head }))
+    : partsAimed(attack, aiming);
