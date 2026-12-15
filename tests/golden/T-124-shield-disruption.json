@@ -1,0 +1,221 @@
+{
+  "id": "T-124",
+  "question": "How much shield does Shield Disruption take off a Crewman?",
+  "bible": "§10",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-14",
+      "words": "Data format = Phase : damage numbers observed per shot\n- LV 100, NO AURA : 8007 blue + 72052 yellow , 14360 blue + 334 yellow , 8007 blue + 27958 white\n- LV 100, SHIELD DISRUPTION : 5362 blue + 77342 yellow , 14227 + 467 yellow,  5362 blue + 33248 white\n- LV 80, SHIELD DISRUPTION : 4503 blue + 79060 yellow, 14184 blue + 510 yellow, 4503 blue + 34966 white"
+    },
+    {
+      "on": "2026-12-15",
+      "words": "Game version : 45.0.2.1\nWarframe used : Inaros Prime with no mods except aura mod when needed\nCorpus Tech lv 100\nNo aura : 36783\nShield disruption : 35564\nMachinist lv 100\nNo aura : 14680\nShield disruption : 14463\nCrewman lv 100\nNo aura : 8007\nShield disruption : 6566"
+    },
+    {
+      "on": "2026-12-15",
+      "words": "[Pavel, from the video, asked whether a Shield Osprey was near the Corpus Tech, what showed on health, where the shots aimed, and whether the aura could have been on twice] 1. no\n2.\nCrewman 100 no SD: 8007 shield, 72052 yellow crit\nCrewman 100 with SD: 6566 shield, 74934 yellow crit\nMachinist 100 no SD: 14680 shield, didn't break\nMachinist 100 with SD: 14463 shield, 217 yellow crit\nTech 100 no SD: 36783 shield, 14500 yellow crit\nTech 100 with SD: 35564 shield, 16938 yellow crit\n3. aimed at head\n4. the simulacrum is seemingly buggy, so there is a possibility."
+    }
+  ],
+  "notes": "Answered by rho (a player), with videos that Pavel checked: the Simulacrum, AI paused, Steel Path off, a fresh enemy for every shot, Inaros Prime with Shield Disruption at rank 5 in its aura slot where a phase says so, and the T-46 Lanka (Serration, Radiated Reload, Primed Bane of Corpus, Stormbringer, Hellfire, Critical Delay, all at max), charged unscoped shots at the head from about 10 m. A headshot that breaks a Crewman's shields shows them to the digit. With the aura its 8,007 showed 6,566: 18% off the whole shield, kept whole again. Cut from the shield's fraction (8,006.68), it would show 6,565. The health numbers agree: each is twice what is left of the shot after the shield, 2 × (44,033 − 6,566) = 74,934. The first readings with the aura, 5,362 at level 100 and 4,503 at level 80, are 33% off: rho found the Simulacrum sometimes keeps buffs from an earlier loadout, and two cuts in a row fit them, so they have no case. The Corpus Tech's shield read 36,783 and 35,564, where the wiki's 250 at base level 15 gives 14,883, and the aura took 3% of it, not 18%; no Shield Osprey was near. Its health numbers are twice what is left of the same 44,033 as the Crewman's, so its head breaks as the Crewman's does, which the library doesn't have. That is ABA-432. The Machinist's 14,680 didn't break its 15,346, so it is the shot's own damage (the engine gives 14,694), and with the aura 14,463 and 217 are the shield gate's split, its 1.0x head no weak point, from a shield of about 10,340: two cuts in a row, the Simulacrum again. Those have no case either.",
+  "weapons": [
+    {
+      "id": "lanka",
+      "name": "Lanka",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/Railgun",
+      "source": "https://wiki.warframe.com/w/Lanka",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "maxRank": 30,
+      "ammo": {
+        "magazine": 10,
+        "maxAmmo": 72,
+        "reloadStyle": "magazine",
+        "reloadTime": 2
+      },
+      "attacks": [
+        {
+          "id": "partially-charged",
+          "name": "Partially Charged Shot",
+          "damage": {
+            "electricity": 200
+          },
+          "trigger": "charge",
+          "chargeTime": 0.33,
+          "afterCharge": "none",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "falloff": {
+            "start": 400,
+            "end": 600,
+            "minPct": 0.5
+          },
+          "projectileSpeed": 200,
+          "punchThrough": 1.5,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged",
+          "name": "Charged Shot",
+          "damage": {
+            "electricity": 525
+          },
+          "trigger": "charge",
+          "chargeTime": 1,
+          "afterCharge": "none",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 250,
+          "punchThrough": 5,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    }
+  ],
+  "tolerance": {},
+  "cases": [
+    {
+      "name": "Crewman, level 100, no aura",
+      "scenario": {
+        "build": {
+          "weaponId": "lanka",
+          "attackId": "charged",
+          "modules": [
+            {
+              "moduleId": "serration",
+              "rank": 10
+            },
+            {
+              "moduleId": "radiated-reload",
+              "rank": 3
+            },
+            {
+              "moduleId": "primed-bane-of-corpus",
+              "rank": 10
+            },
+            {
+              "moduleId": "stormbringer",
+              "rank": 5
+            },
+            {
+              "moduleId": "hellfire",
+              "rank": 5
+            },
+            {
+              "moduleId": "critical-delay",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "yellow",
+            "shown": {
+              "shield": 8007,
+              "health": 72052
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Crewman, level 100, Shield Disruption",
+      "scenario": {
+        "build": {
+          "weaponId": "lanka",
+          "attackId": "charged",
+          "modules": [
+            {
+              "moduleId": "serration",
+              "rank": 10
+            },
+            {
+              "moduleId": "radiated-reload",
+              "rank": 3
+            },
+            {
+              "moduleId": "primed-bane-of-corpus",
+              "rank": 10
+            },
+            {
+              "moduleId": "stormbringer",
+              "rank": 5
+            },
+            {
+              "moduleId": "hellfire",
+              "rank": 5
+            },
+            {
+              "moduleId": "critical-delay",
+              "rank": 5
+            },
+            {
+              "moduleId": "shield-disruption",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "crewman",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "layered": [
+          {
+            "colour": "yellow",
+            "shown": {
+              "shield": 6566,
+              "health": 74934
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
