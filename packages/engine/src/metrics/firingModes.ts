@@ -44,3 +44,14 @@ export const rotationHeavy = (weapon: Weapon, swing: Attack): Attack | undefined
   hasHeavy(swing, weapon)
     ? undefined
     : firingModes(weapon).find((attack) => hasHeavy(attack, weapon));
+
+/**
+ * A rotation's heavy attacks in the order a fight does them: its heavy attack and, where its class
+ * has one, its second, which alternate (ABA-396). None if it has no heavy attack.
+ */
+export const rotationHeavies = (weapon: Weapon, swing: Attack): readonly Attack[] => {
+  const first = rotationHeavy(weapon, swing);
+  const second = weapon.attacks.find(({ id }) => id === weapon.melee?.secondHeavy);
+  if (first === undefined) return [];
+  return second === undefined || second === first ? [first] : [first, second];
+};

@@ -68,7 +68,7 @@ it('offers no choice of combos where every input swings the same', () => {
 
 it('swings a heavy attack, which drops the heavy rule and has no field for it', async () => {
   const onChange = dialog(buildOf('gram-prime', { ...STANCELESS, heavyAt: 6 }));
-  await userEvent.click(screen.getByRole('radio', { name: 'Heavy' }));
+  await pick(/Attack/, 'Heavy');
   expect(onChange.mock.lastCall?.[0]).toMatchObject({ attackId: 'heavy' });
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyAt');
 });
@@ -120,7 +120,7 @@ it('has no Heavy on Tennokai without a Tennokai mod, or on a heavy attack, which
   expect(screen.queryByRole('switch', { name: 'Heavy on Tennokai' })).toBeNull();
   const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
   const onChange = dialog(build, { hasTennokai: true });
-  await userEvent.click(screen.getByRole('radio', { name: 'Heavy' }));
+  await pick(/Attack/, 'Heavy');
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyOnOpportunity');
 });
 

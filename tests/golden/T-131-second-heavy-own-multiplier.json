@@ -1,0 +1,55 @@
+{
+  "id": "T-131",
+  "question": "Does a weapon's own heavy multiplier hold for its second heavy attack?",
+  "bible": "§12",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-15",
+      "words": "1, first heavy: the first heavy attack is a whirlwind (player spins and does many small attacks): 584 yellow, 278 white x5, 835 white (viral) + total 4 slash procs and 1 puncture)\n2, second heavy: 1182\n3, slide heavy: 1182\nGame version: 45.0.2.1"
+    },
+    {
+      "on": "2026-12-15",
+      "words": "1. follie, no abilities\n2. they're in order. 835 was one number that procced viral.\n3. 0 and 0"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/501, as a table, on game version 45.0.2.1. Keratinos at rank 30 with no mods and no stance, heavy attacks at 1x combo, on Follie's barrel, a neutral target with no armor (clem-armorless, as in T-109). Its second heavy attack and its slide heavy attack, which is the second, both showed 1,182: 500% of its normal attack's 244, quantized to 236.4, the claws' 5x on the Melee page and the lunge of 500% its own page gives it. The weapon data's 7x (1,655) holds for neither, so a class's second heavy attack is its class's multiplier, not the weapon's own (ABA-396). Its first heavy attack is a spin, as its page says, but of seven hits in order, 584 yellow (278 at its 2.1), 278 five times, then 835, one number that procced Viral (the second report, asked which Warframe, whether the numbers came in order and what the combo counter showed: 0 before and after). The 278s are about 1.177x of the quantized normal attack and the 835 three of them, which fit neither the page's 6 hits of 100% nor the data's one of 7x, so it has no case here until ABA-429 explains it.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Keratinos, the second heavy attack, and the slide heavy attack, which is the same",
+      "scenario": {
+        "build": {
+          "weaponId": "keratinos",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1182
+        }
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { comboSetupOf } from '@/timeline/combo';
 import { cycleOf } from '@/timeline/cycle';
 import type { Armed } from '@/timeline/fighting';
 import { hookedOf } from '@/timeline/hooked';
-import { rotationSetupOf } from '@/timeline/rotation';
+import { rotationSetupOf } from '@/timeline/rotationSetup';
 import { sniperSetupOf } from '@/timeline/sniper';
 import { stanceSwingsOf } from '@/timeline/stance';
 import type { Aimed } from '@/timeline/strikes';

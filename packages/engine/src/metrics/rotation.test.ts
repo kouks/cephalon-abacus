@@ -35,6 +35,19 @@ const RECALL = attackOf('recall', {
   flags: ['isAoE', 'heavy'],
 });
 
+/** A second heavy attack, a third of the first, that winds up for a second (ABA-396). */
+const SECOND = attackOf('second-heavy', {
+  damage: { impact: 30, puncture: 30, slash: 40 },
+  trigger: 'charge',
+  chargeTime: 1,
+  afterCharge: 'fireDelay',
+  fireRate: 1,
+  ammoCost: 0,
+  statusChance: 0,
+  flags: ['canHeadshot', 'heavy'],
+});
+const TWO_HEAVIES = { attacks: [SWING, HEAVY, SECOND], melee: { secondHeavy: 'second-heavy' } };
+
 const BLOOD_RUSH = add('crit.chanceCombo', { value: 0.4, times: ['comboTier'] });
 
 type Setup = {
@@ -43,11 +56,12 @@ type Setup = {
   readonly build?: object;
   readonly duration?: number;
   readonly heavyKeepsWholeCount?: boolean;
+  readonly melee?: object;
 };
 
 const setupOf = ({ attacks = [SWING, HEAVY], effects = [], build = {}, ...rest }: Setup) => ({
   attacks,
-  weaponChange: { melee: MELEE },
+  weaponChange: { melee: { ...MELEE, ...rest.melee } },
   modules: [mod('build', effects)],
   build: { heavyAt: 3, ...build },
   scenario: { duration: rest.duration ?? 20 },
@@ -63,6 +77,10 @@ const stepsOf = (setup: Setup = {}) =>
   rotationOf(setup).rotation?.steps.map(({ attackId, combo, count }) => [attackId, combo, count]);
 
 const isHeavy = ({ factors }: HitTrace) => factors.some(({ name }) => name === 'combo');
+
+/** What a hit dealt, its types' damage together. */
+const totalOf = (perType: HitTrace['perType']) =>
+  [...perType.values()].reduce((sum, value) => sum + value, 0);
 
 describe('a melee rotation in closed form (BIBLE §12)', () => {
   it('swings until the count gets to the multiplier, then a heavy attack at it', () => {
@@ -149,6 +167,16 @@ describe('a melee rotation in closed form (BIBLE §12)', () => {
     expect(warnings).toContainEqual({ code: 'noRotation', attackId: 'heavy' });
   });
 
+  it('alternates two heavy attacks, half the cycles each, and their time (ABA-396)', () => {
+    expect(stepsOf(TWO_HEAVIES)).toEqual([
+      ['normal', 1, 20],
+      ['normal', 2, 20],
+      ['heavy', 3, 0.5],
+      ['second-heavy', 3, 0.5],
+    ]);
+    expect(rotationOf(TWO_HEAVIES).rotation?.cycleTime).toBeCloseTo(20 + (1.5 + 2) / 2, 12);
+  });
+
   it('has none where the scenario doesn’t ask', () => {
     const { rotation, warnings } = measureBuild({
       attacks: [SWING, HEAVY],
@@ -202,6 +230,13 @@ describe('a melee rotation in a fight deals what the closed form does, cycle by 
     const effects = [add('combo.initial', 30, { op: 'ADD' })];
     const { rotation, fight } = fought({ effects, build: { heavyAt: 2 } }, 2);
     expect(rotation?.cycleTime).toBeCloseTo(1.5, 12);
+    expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
+  });
+
+  it('with two heavy attacks, one after the other (ABA-396)', () => {
+    const { rotation, fight } = fought(TWO_HEAVIES, 2);
+    const [first, second] = fight.trace.filter(isHeavy).map(({ perType }) => totalOf(perType));
+    expect(first).toBeCloseTo(3 * (second ?? 0), 6);
     expect(fight.direct).toBeCloseTo(2 * (rotation?.perCycle ?? 0), 6);
   });
 

@@ -13,7 +13,7 @@
       "words": "I confirmed his numbers."
     }
   ],
-  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/322, with a video, on the live game, 45.0.2.1 that day (rho's T-123 the same day), and confirmed by Pavel in chat. Simulacrum, Follie's barrel, a neutral target with no armor, so each number is the hit as it is; the cases take the armorless Clem, a neutral target too. Each weapon with no mods, each heavy attack at 1x. One number was written for each heavy attack: the size of its hits, not how many there were. Every first heavy attack fits the Melee page's table, a share of the normal attack: Dex Dakra 355 (250% of 142), Kronen Prime 530 (250% of 212), Gunsen Prime 563 (250% of 225, 562.5), Fang Prime 445 (250% of 178), Machete 150 (125% of 120), Hespar 560 (200% of 280), and Sun & Moon 380 (200% of 190) for its first hits and 1,140 (600%) for its last; the weapon data's one-hit totals give none of them. Redeemer Prime's 320 is the table's 400% of one pellet of its gun's shot, 80 Blast, as the wiki's Redeemer Prime page says its heavy attack is 4x the shot's 800, which the library has fired since ABA-395, where it took 400% of the blade's 212, 848. The second heavy attacks, which the library lacks (ABA-396), fit the table's second column too: Dex Dakra 355, Kronen Prime 530 and Fang Prime 445 (250% again), Gunsen Prime 1,125 and Machete 600 (500%), Hespar 1,680 (600%), Redeemer Prime 320 (400% of a pellet), and Sun & Moon 190 (100%) and 570 (300%), its 200% hit not written.",
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/322, with a video, on the live game, 45.0.2.1 that day (rho's T-123 the same day), and confirmed by Pavel in chat. Simulacrum, Follie's barrel, a neutral target with no armor, so each number is the hit as it is; the cases take the armorless Clem, a neutral target too. Each weapon with no mods, each heavy attack at 1x. One number was written for each heavy attack: the size of its hits, not how many there were. Every first heavy attack fits the Melee page's table, a share of the normal attack: Dex Dakra 355 (250% of 142), Kronen Prime 530 (250% of 212), Gunsen Prime 563 (250% of 225, 562.5), Fang Prime 445 (250% of 178), Machete 150 (125% of 120), Hespar 560 (200% of 280), and Sun & Moon 380 (200% of 190) for its first hits and 1,140 (600%) for its last; the weapon data's one-hit totals give none of them. Redeemer Prime's 320 is the table's 400% of one pellet of its gun's shot, 80 Blast, as the wiki's Redeemer Prime page says its heavy attack is 4x the shot's 800, which the library has fired since ABA-395, where it took 400% of the blade's 212, 848. The second heavy attacks, which the library has since ABA-396, fit the table's second column too: Dex Dakra 355, Kronen Prime 530 and Fang Prime 445 (250% again), Gunsen Prime 1,125 and Machete 600 (500%), Hespar 1,680 (600%), Redeemer Prime 320 (400% of a pellet), and Sun & Moon 190 (100%) and 570 (300%), its 200% hit not written.",
   "tolerance": {
     "hits": 0.5
   },
@@ -314,6 +314,304 @@
           "white": 1140
         },
         "hitsOf": "heavy-fourth-hit"
+      }
+    },
+    {
+      "name": "Dex Dakra (dual swords), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "dex-dakra",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 355
+        }
+      }
+    },
+    {
+      "name": "Kronen Prime (tonfa), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "kronen-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 530
+        }
+      }
+    },
+    {
+      "name": "Gunsen Prime (warfan), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "gunsen-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1125
+        }
+      }
+    },
+    {
+      "name": "Fang Prime (dual daggers), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "fang-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 445
+        }
+      }
+    },
+    {
+      "name": "Machete, the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "machete",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 600
+        }
+      }
+    },
+    {
+      "name": "Hespar (heavy scythe), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "hespar",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1680
+        }
+      }
+    },
+    {
+      "name": "Redeemer Prime (gunblade), the second heavy attack",
+      "scenario": {
+        "build": {
+          "weaponId": "redeemer-prime",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 320
+        }
+      }
+    },
+    {
+      "name": "Sun & Moon (dual nikanas), the second heavy attack: its first hit",
+      "scenario": {
+        "build": {
+          "weaponId": "sun-moon",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 190
+        }
+      }
+    },
+    {
+      "name": "Sun & Moon (dual nikanas), the second heavy attack: its last hit",
+      "scenario": {
+        "build": {
+          "weaponId": "sun-moon",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "attackId": "second-heavy"
+        },
+        "enemy": {
+          "id": "clem-armorless",
+          "level": 1,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 1,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 570
+        },
+        "hitsOf": "second-heavy-third-hit"
       }
     }
   ]

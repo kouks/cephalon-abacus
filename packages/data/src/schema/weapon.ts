@@ -62,6 +62,8 @@ const meleeSchema = object({
   slam: slugSchema.exactOptional(),
   /** The attack a stance's ranged hits are: Exalted Blade's energy wave (BIBLE §12). */
   ranged: slugSchema.exactOptional(),
+  /** Its second heavy attack, which a fight alternates with the first (ABA-396). Absent: one. */
+  secondHeavy: slugSchema.exactOptional(),
 });
 
 const gauge = { perHit: positive, max: positive };
