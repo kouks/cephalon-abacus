@@ -51,17 +51,20 @@ export const withStance = (build: Build, id: string | undefined, context: MeleeC
 
 /**
  * The build swinging another firing mode: its stance stays, with a combo only for the normal attack,
- * and a heavy attack or heavy slam drops the heavy rule, as it does no heavy attack of its own.
+ * and a heavy attack or heavy slam drops the heavy rules, as it does no heavy attack of its own.
  */
-export const withAttack = (build: Build, attackId: string, context: MeleeContext) =>
-  patchedBuild(build, {
+export const withAttack = (build: Build, attackId: string, context: MeleeContext) => {
+  const isHeavy = isHeavyMode(attackId, context);
+  return patchedBuild(build, {
     attackId,
     stance: stanceFor(slottedOf(build, context)?.id, build.stance?.combo, {
       context,
       isNormal: isNormalMode(attackId, context),
     }),
-    heavyAt: isHeavyMode(attackId, context) ? undefined : build.heavyAt,
+    heavyAt: isHeavy ? undefined : build.heavyAt,
+    heavyOnOpportunity: isHeavy ? undefined : build.heavyOnOpportunity,
   });
+};
 
 /** The build swinging another of its stance's combos. */
 export const withCombo = (build: Build, combo: ComboInput) =>

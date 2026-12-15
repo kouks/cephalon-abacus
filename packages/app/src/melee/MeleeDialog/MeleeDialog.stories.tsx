@@ -90,6 +90,17 @@ export const Glaive: Story = {
   },
 };
 
+/** A Tennokai mod on the build: a heavy attack on every opportunity, beside the heavy rule (ABA-428). */
+export const Tennokai: Story = {
+  args: {
+    build: buildOf('gram-prime', {
+      stance: { id: 'cleaving-whirlwind', combo: 'forward' },
+      heavyOnOpportunity: true,
+    }),
+    context: { ...meleeContextOf('gram-prime'), hasTennokai: true },
+  },
+};
+
 /** Innodem, a melee Incarnon weapon: a heavy attack only to turn its form on, after Never (ABA-386). */
 export const Incarnon: Story = {
   args: {

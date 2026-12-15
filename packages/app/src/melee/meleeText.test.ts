@@ -27,6 +27,14 @@ describe('the column’s button (ABA-383)', () => {
     });
   });
 
+  it('names a heavy attack on Tennokai, with a Tennokai mod alone (ABA-428)', () => {
+    const build = buildOf('gram-prime', { heavyAt: 12, heavyOnOpportunity: true });
+    expect(buttonLines(build, { ...gram, hasTennokai: true }).detail).toBe(
+      'No stance · Heavy at 12x · Heavy on Tennokai',
+    );
+    expect(buttonLines(build, gram).detail).toBe('No stance · Heavy at 12x');
+  });
+
   it('names a heavy attack only to turn the Incarnon form on (ABA-386)', () => {
     const build = buildOf('innodem', { heavyAt: 'form' });
     expect(buttonLines(build, contextOf('innodem')).detail).toBe(

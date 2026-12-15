@@ -16,12 +16,12 @@ const buildOf = (weaponId: string, build: Partial<Build> = {}) =>
 
 const STANCELESS = { stance: { id: 'stanceless-heavy-blade', combo: 'neutral' as const } };
 
-const dialog = (build: Build) => {
+const dialog = (build: Build, { hasTennokai = false } = {}) => {
   const onChange = vi.fn<(next: Build) => void>();
   render(
     <MeleeDialog
       build={build}
-      context={meleeContextOf(build.weaponId)}
+      context={{ ...meleeContextOf(build.weaponId), hasTennokai }}
       buildName="A · Gram Prime"
       isOpen
       onOpenChange={vi.fn()}
@@ -100,6 +100,28 @@ it('offers no heavy attack for a form where the weapon has none', async () => {
   dialog(buildOf('gram-prime', STANCELESS));
   await userEvent.click(screen.getByRole('button', { name: /Heavy attack/ }));
   expect(screen.queryByRole('option', { name: 'To activate Incarnon' })).toBeNull();
+});
+
+it('heavy attacks on every Tennokai opportunity with a Tennokai mod (ABA-428)', async () => {
+  const onChange = dialog(buildOf('gram-prime', STANCELESS), { hasTennokai: true });
+  await userEvent.click(screen.getByRole('switch', { name: 'Heavy on Tennokai' }));
+  expect(onChange.mock.lastCall?.[0].heavyOnOpportunity).toBe(true);
+});
+
+it('stops heavy attacking on Tennokai, which leaves it out of the build', async () => {
+  const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
+  const onChange = dialog(build, { hasTennokai: true });
+  await userEvent.click(screen.getByRole('switch', { name: 'Heavy on Tennokai' }));
+  expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyOnOpportunity');
+});
+
+it('has no Heavy on Tennokai without a Tennokai mod, or on a heavy attack, which drops it', async () => {
+  dialog(buildOf('gram-prime', STANCELESS));
+  expect(screen.queryByRole('switch', { name: 'Heavy on Tennokai' })).toBeNull();
+  const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
+  const onChange = dialog(build, { hasTennokai: true });
+  await userEvent.click(screen.getByRole('radio', { name: 'Heavy' }));
+  expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyOnOpportunity');
 });
 
 it('starts the fight at a combo, as the game says it', async () => {

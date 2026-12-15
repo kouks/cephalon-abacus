@@ -110,6 +110,19 @@ const heavyField = ({ build, context, onChange }: MeleeDialogProps) => {
   };
 };
 
+/** A heavy attack on each Tennokai opportunity, beside the heavy rule, with a Tennokai mod (ABA-428). */
+const tennokaiField = ({ build, context, onChange }: MeleeDialogProps) => {
+  if (!context.hasTennokai || isHeavy(build, context)) return undefined;
+  return {
+    label: 'Heavy on Tennokai',
+    states: { on: 'Every opportunity', off: 'Never' },
+    isSelected: build.heavyOnOpportunity === true,
+    onChange: (isOn: boolean) => {
+      onChange(patchedBuild(build, { heavyOnOpportunity: isOn ? true : undefined }));
+    },
+  };
+};
+
 /** Each field of the dialog, each writing its change into the build at once. */
 export const useMeleeDialog = (props: MeleeDialogProps) => ({
   stance: stanceField(props),
@@ -117,5 +130,6 @@ export const useMeleeDialog = (props: MeleeDialogProps) => ({
   attack: attackField(props),
   combo: comboField(props),
   heavy: heavyField(props),
+  tennokai: tennokaiField(props),
   foot: `Melee hits land on the head ${formatShare(MELEE_AIM.head)} of the time`,
 });

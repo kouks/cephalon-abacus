@@ -29,8 +29,13 @@ export const swings = style([column]);
 /** A number of a few digits. */
 export const start = style({ width: '7rem' });
 
-/** Half the column, as the Select's options are short. */
-export const heavy = style({ width: `calc(50% - ${theme.space[2]})` });
+/** The heavy rule in half the column, as its options are short, and Heavy on Tennokai beside it. */
+export const heavy = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.space[4],
+  alignItems: 'start',
+});
 
 /** One muted line across the foot. */
 export const foot = style({
