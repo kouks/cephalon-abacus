@@ -5,10 +5,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Contribution, Inflicted, Source, Switched } from '@/build/types';
 import type { Patched } from '@/hooks/patchAttack';
 
-/**
- * The links of the direct-damage chain (BIBLE §3), of a DoT tick's (§8), and of burst DPS's (§15:
- * its extra hits and fire rate). A final multiplier has one of its own.
- */
+/** The direct-damage chain's links (BIBLE §3), a DoT tick's (§8) and burst DPS's (§15); a final multiplier has its own. */
 export type FactorName =
   | 'base'
   | 'share'
