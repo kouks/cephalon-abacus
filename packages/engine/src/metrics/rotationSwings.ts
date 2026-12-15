@@ -43,6 +43,8 @@ export type RotationStep = {
   readonly dot: number;
   /** Every hit of one of it. */
   readonly trace: readonly HitTrace[];
+  /** A Tennokai heavy attack, which keeps the counter (BIBLE §12). Absent: not one. */
+  readonly tennokai?: true;
 };
 
 const metricsAt = (setting: Setting, { attack, stance }: Landing, count: number) => {

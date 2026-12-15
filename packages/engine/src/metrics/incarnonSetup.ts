@@ -22,16 +22,20 @@ const inForm = ({ collected }: Loadout, stacks: Stacks): Stacks =>
       .map(({ key, maxStacks }) => [key, maxStacks] as const),
   ]);
 
-/** Whether the fight lands a heavy attack: from a heavy rule, or the heavy attack as the firing mode. */
-const landsHeavy = ({ heavyAt, attack }: Arming) => heavyAt !== undefined || isHeavy(attack);
+/** Whether the fight lands a heavy attack: a heavy rule's, Tennokai's, or the firing mode's own. */
+const landsHeavy = ({ heavyAt, heavyOnOpportunity, attack }: Arming, { combo }: Loadout) =>
+  heavyAt !== undefined ||
+  (heavyOnOpportunity === true && combo?.tennokai !== undefined) ||
+  isHeavy(attack);
 
 /**
  * Whether the fight turns the weapon's form on (BIBLE §14): a melee form wherever a heavy attack
  * lands, with no switch; a gun's where the scenario says so and it isn't firing the form already.
  */
-const isFought = ({ incarnonForm }: Scenario['build'], { weapon }: Loadout, arming: Arming) => {
+const isFought = ({ incarnonForm }: Scenario['build'], loadout: Loadout, arming: Arming) => {
+  const { weapon } = loadout;
   if (weapon.incarnon === undefined) return false;
-  if (meleeFormAt(weapon) !== undefined) return landsHeavy(arming);
+  if (meleeFormAt(weapon) !== undefined) return landsHeavy(arming, loadout);
   return incarnonForm === true && !isForm(arming.attack);
 };
 

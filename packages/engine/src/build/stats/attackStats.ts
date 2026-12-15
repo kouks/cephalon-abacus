@@ -4,7 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { Assumptions } from '@/assumptions';
 import type { BucketTotal } from '@/build/aggregate';
 import { aggregate, joinTotals } from '@/build/aggregate';
-import { isHeavy } from '@/build/combo';
+import { isHeavy, isTennokai } from '@/build/combo';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import { modCritChance } from './critChance';
@@ -86,9 +86,10 @@ const modAmmo = ({ ammo }: Weapon, totals: BucketTotals) => {
 };
 
 /** A heavy attack's charge is its wind-up, which wind-up speed shortens and attack speed doesn't. */
+// A Tennokai heavy attack's wind-up takes no other bonus (the wiki's Melee page).
 const chargeOf = (attack: Attack, chargeTime: number, { total, totals }: Speeds) =>
   isHeavy(attack)
-    ? modTime(chargeTime, totalIn(totals, 'heavy.windUp'))
+    ? modTime(chargeTime, totalIn(totals, isTennokai(attack) ? 'tennokai.windUp' : 'heavy.windUp'))
     : modChargeTime(chargeTime, total);
 
 type Speeds = { readonly total: BucketTotal; readonly totals: BucketTotals };

@@ -2,7 +2,8 @@ import { must } from '@abacus/data/assert';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { isHeavy } from '@/build/combo';
+import { asTennokai, isHeavy } from '@/build/combo';
+import type { Loadout } from '@/build/loadout';
 
 /** The attacks a player can fire. The others are set off by one of these: a grenade's explosion. */
 export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
@@ -19,6 +20,18 @@ export const withLinked = (first: Attack, { attacks }: Weapon): readonly Attack[
     chain.push(...next.filter((attack) => !chain.includes(attack)));
   }
   return chain;
+};
+
+/**
+ * A heavy attack as a Tennokai one (BIBLE §12), on a loadout whose weapon has it so: each heavy hit
+ * of it, its own and those it sets off (a dagger's second), keeps the counter and takes the tag.
+ */
+export const tennokaiHeavyOf = (loadout: Loadout, heavy: Attack) => {
+  const chain = new Set(withLinked(heavy, loadout.weapon).map(({ id }) => id));
+  const marked = (attack: Attack) =>
+    chain.has(attack.id) && isHeavy(attack) ? asTennokai(attack) : attack;
+  const weapon = { ...loadout.weapon, attacks: loadout.weapon.attacks.map(marked) };
+  return { loadout: { ...loadout, weapon }, attack: marked(heavy) };
 };
 
 const hasHeavy = (attack: Attack, weapon: Weapon) => withLinked(attack, weapon).some(isHeavy);

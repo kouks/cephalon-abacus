@@ -10,6 +10,7 @@ import { rotationHeavy } from './firingModes';
 import { steadyCounts } from './rotationCount';
 import type { RotationStep, Setting } from './rotationSwings';
 import { pointsOf, stepOf, swingPoints, swingsOf } from './rotationSwings';
+import { tennokaiSteps } from './rotationTennokai';
 import type { TimedCombo } from './comboOf';
 import { swungOf, timedCombo } from './comboOf';
 
@@ -25,7 +26,11 @@ export type Rotation = {
   readonly perCycle: number;
   readonly dps: number;
   /** The same of what its procs deal over time, apart (BIBLE §8). */
-  readonly dot: { readonly perCycle: number; readonly dps: number };
+  readonly dot: { readonly perCycle: number; readonly dps: number }; /**
+   * How often its heavy attack comes in a Tennokai opportunity, which swings a Tennokai heavy attack
+   * first (BIBLE §12). Absent: Tennokai isn't enabled.
+   */
+  readonly tennokai?: number;
 };
 
 const sum = (steps: readonly RotationStep[], of: (step: RotationStep) => number) =>
@@ -71,10 +76,16 @@ const steadyOf = (heavyAt: number, { swing, heavy, stance, ...setting }: Rotatin
   const restarts = loadout.assumptions.heavyRestartsCombo;
   const climb = { from: combo.initial, to: comboCount(heavyAt), points, restarts };
   const counts = steadyCounts(keep, climb, combo.most);
-  return totalsOf(heavyAt, [
-    ...counts.swings.map((each) => stepOf(setting, must(swings[each.swing], 'Its swing'), each)),
+  const climbed = counts.swings.map((each) =>
+    stepOf(setting, must(swings[each.swing], 'Its swing'), each),
+  );
+  const tennokai = tennokaiSteps(setting, { heavy, swings: climbed, heavies: counts.heavies });
+  const totals = totalsOf(heavyAt, [
+    ...climbed,
+    ...tennokai.steps,
     ...counts.heavies.map((each) => stepOf(setting, { landings: [{ attack: heavy }] }, each)),
   ]);
+  return { ...totals, ...(tennokai.share === undefined ? {} : { tennokai: tennokai.share }) };
 };
 
 type Asked = {

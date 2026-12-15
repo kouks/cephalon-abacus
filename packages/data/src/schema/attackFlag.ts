@@ -1,0 +1,17 @@
+import { z } from 'zod';
+
+/** What sets an attack apart, which the engine's rules read and effects filter on (BIBLE §4). */
+export const attackFlagSchema = z.enum([
+  'canHeadshot',
+  'canCrit',
+  'isAoE',
+  'ignoresGunCO',
+  'noFactionMods',
+  'mergeMultishotHits',
+  /** A melee heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
+  'heavy',
+  /** An Incarnon form's: what its perks filter on. The engine sets it on the form's attacks. */
+  'incarnon',
+  /** A heavy attack on a Tennokai opportunity, which keeps the combo (BIBLE §12). The engine sets it. */
+  'tennokai',
+]);

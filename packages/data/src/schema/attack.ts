@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { attackFlagSchema } from './attackFlag';
 import { damageMapSchema } from './damageType';
 import { list, nonNegative, object, positive, positiveInt, slugSchema } from './primitives';
 
@@ -15,19 +16,6 @@ export const attackTriggerSchema = z.enum([
 ]);
 
 const shotTypeSchema = z.enum(['hitscan', 'projectile', 'aoe', 'continuous']);
-
-const flagSchema = z.enum([
-  'canHeadshot',
-  'canCrit',
-  'isAoE',
-  'ignoresGunCO',
-  'noFactionMods',
-  'mergeMultishotHits',
-  /** A melee heavy attack or heavy slam: × the combo multiplier, and it spends the combo (BIBLE §12). */
-  'heavy',
-  /** An Incarnon form's: what its perks filter on. The engine sets it on the form's attacks. */
-  'incarnon',
-]);
 
 const spoolSchema = object({
   shotsToMax: positiveInt,
@@ -109,7 +97,7 @@ const optionalShape = {
   gunCOMode: z
     .union([z.literal('multiplicative'), z.literal('none'), object({ partial: positive })])
     .exactOptional(),
-  flags: list(flagSchema).exactOptional(),
+  flags: list(attackFlagSchema).exactOptional(),
 };
 
 type OptionalField = keyof typeof optionalShape;

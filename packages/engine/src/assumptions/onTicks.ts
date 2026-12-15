@@ -137,4 +137,13 @@ export const ON_TICKS = {
     test: 'T-68',
     bible: '§12',
   },
+  /** The wiki's Melee page doesn't say. If not, a swing can open one while one is up, which renews it. */
+  tennokaiOneAtATime: {
+    words: 'A Tennokai opportunity can’t open while one is up, and can at once after it.',
+    default: true,
+    settled: false,
+    test: 'T-132',
+    issue: 502,
+    bible: '§12',
+  },
 } as const satisfies Readonly<Record<string, Assumption>>;

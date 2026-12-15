@@ -51,6 +51,8 @@ export const swingCycle = ({ swings, cycle }: Pick<Setup, 'swings' | 'cycle'>, s
 export const swingAfter = ({ swings }: Pick<Setup, 'swings'>, state: Fighting) => {
   if (swings === undefined) return {};
   const swing = state.swing ?? 0;
-  if (state.heavyNext === true) return { swing: swings.restarts() ? 0 : swing };
+  if (state.heavyNext === true || state.heavyNext === 'tennokai') {
+    return { swing: swings.restarts() ? 0 : swing };
+  }
   return { swing: (swing + 1) % swings.each.length };
 };

@@ -601,6 +601,56 @@
       "confidence": "W"
     },
     {
+      "id": "tennokai.enabled",
+      "name": "Tennokai enabled",
+      "source": "https://wiki.warframe.com/w/Melee#Tennokai",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
+      "id": "tennokai.chance",
+      "name": "Tennokai opportunity chance",
+      "source": "https://wiki.warframe.com/w/Melee#Tennokai",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
+      "id": "tennokai.window",
+      "name": "Tennokai opportunity window",
+      "source": "https://wiki.warframe.com/w/Melee#Tennokai",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
+      "id": "tennokai.every",
+      "name": "Tennokai opportunity every so many hits",
+      "source": "https://wiki.warframe.com/w/Melee#Tennokai",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
+      "id": "tennokai.windUp",
+      "name": "Tennokai wind-up speed",
+      "source": "https://wiki.warframe.com/w/Melee#Tennokai",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "T"
+    },
+    {
       "id": "range",
       "name": "Range",
       "source": "https://wiki.warframe.com/w/Range",
