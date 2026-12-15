@@ -40,6 +40,7 @@ describe('the seed weapons', () => {
         "Penta, Grenade Impact: 1/s, 5 shots, shooting 66.67%",
         "Penta, Grenade Detonation: 1/s, Infinity shots, shooting 100%",
         "Nagantaka Prime, Semi-Auto: 2.5/s, 11 shots, shooting 65.67%",
+        "Nagantaka Prime, Burst Shot: 8.46/s, 11 shots, shooting 36.11%",
         "Kohm, Fully Spooled: 3.67/s, 61.25 shots, shooting 89.3%",
         "Kuva Kohm, Fully Spooled: 4.17/s, 52.25 shots, shooting 86.24%",
         "Lex, Normal Attack: 1.08/s, 6 shots, shooting 70.21%",

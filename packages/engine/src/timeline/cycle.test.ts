@@ -45,6 +45,15 @@ describe('a firing mode’s cycle', () => {
     });
   });
 
+  it('fires a Mag Burst of the whole magazine, modded, in one burst (ABA-438)', () => {
+    const attack = { ...BURST, burstCount: 'magazine' };
+    expect(cycleFor({ attack }).burst.count).toBe(45);
+    expect(cycleFor({ attack, effects: [add('magazine', 0.3)] }).burst).toEqual({
+      count: 58,
+      delay: 0.061,
+    });
+  });
+
   it('has the modded stats: a faster fire rate, magazine and reload', () => {
     const effects = [add('fireRate', 0.6), add('magazine', 0.3), add('reload', 0.25)];
     expect(cycleFor({ effects })).toMatchObject({ delay: 1 / 12.8, magazine: 58, reload: 1.6 });

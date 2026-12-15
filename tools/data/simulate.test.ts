@@ -44,6 +44,7 @@ describe('every seed weapon, in a fight over time', () => {
         "Amprex, Normal Attack: 6.083 s, 1538 direct, 570 DoT",
         "Penta, Grenade Impact: 7.500 s, 2166 direct, 41 DoT",
         "Nagantaka Prime, Semi-Auto: 4.000 s, 1805 direct, 458 DoT",
+        "Nagantaka Prime, Burst Shot: 3.600 s, 1970 direct, 803 DoT",
         "Kohm, Fully Spooled: 3.656 s, 2145 direct, 76 DoT",
         "Kuva Kohm, Fully Spooled: 3.697 s, 2073 direct, 82 DoT",
         "Lex, Normal Attack: 19.469 s, 2008 direct, 41 DoT",

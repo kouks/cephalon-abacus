@@ -21,9 +21,13 @@ const chargedRate = ({ afterCharge }: Attack, stats: AttackStats) => {
   return 1 / (charge + must(stats.reloadTime, 'A bow has ammo').value);
 };
 
+/** A burst's shots, one for an attack with none: a Mag Burst's, its whole magazine (ABA-438). */
+export const burstCountOf = ({ burstCount = 1 }: Attack, { magazine }: AttackStats) =>
+  burstCount === 'magazine' ? must(magazine, 'A Mag Burst has a magazine').value : burstCount;
+
 /** count ÷ (1 ÷ fire rate + (count − 1) × delay). T-17 confirms count − 1. */
-const burstRate = ({ burstCount }: Attack, stats: AttackStats) => {
-  const count = must(burstCount, 'The schema requires a burst count');
+const burstRate = (attack: Attack, stats: AttackStats) => {
+  const count = burstCountOf(attack, stats);
   const delay = must(stats.burstDelay, 'The schema requires a burst delay').value;
   return count / (1 / stats.fireRate.value + (count - 1) * delay);
 };

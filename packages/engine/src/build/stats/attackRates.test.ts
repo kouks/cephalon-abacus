@@ -34,6 +34,10 @@ describe('effective fire rate', () => {
     expect(rateOf(BURST, add('fireRate', 0.6))).toBeCloseTo(9.3168 * 1.6, 3);
   });
 
+  it('fires a Mag Burst of the whole magazine, 45 shots (ABA-438)', () => {
+    expect(rateOf({ ...BURST, burstCount: 'magazine' })).toBeCloseTo(45 / (0.2 + 44 * 0.061), 12);
+  });
+
   it('does not stretch the delays of a slowed burst', () => {
     expect(rateOf(BURST, add('fireRate', -0.5))).toBeCloseTo(3 / (0.4 + 2 * 0.061), 12);
   });

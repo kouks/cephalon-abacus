@@ -215,20 +215,21 @@
     },
     {
       "weapon": "nagantaka-prime",
-      "reason": "The data module rounds to one place; the library's are 1% and 9% of its 173 (BIBLE §6's worked example, composeDamage.test.ts).",
+      "reason": "The data module rounds to one place; the library's are 1% and 9% of its 173 (BIBLE §6's worked example, composeDamage.test.ts), on its burst shot too (ABA-438).",
       "attacks": {
         "semi-auto": {
           "damage": {
             "impact": 1.73,
             "puncture": 15.57
           }
+        },
+        "burst-shot": {
+          "damage": {
+            "impact": 1.73,
+            "puncture": 15.57
+          }
         }
       }
-    },
-    {
-      "weapon": "nagantaka-prime",
-      "reason": "Its burst shot's trigger, \"Mag Burst\", has no rule yet, so the library has its semi-automatic shot alone.",
-      "omitAttacks": ["burst-shot"]
     },
     {
       "weapon": "felarx",
@@ -1057,10 +1058,31 @@
     },
     {
       "weapon": "bubonico",
-      "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying, which the wiki's data calls Auto, beside a projectile Burst, so neither the name nor the kind places it (ABA-434).",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying, which the wiki's data calls Auto, beside a projectile Burst, so neither the name nor the kind places it (ABA-434). Its Alt-fire, Multiplying too, is the data's Burst (ABA-438).",
       "attacks": {
         "auto": {
           "gunCOMode": "multiplicative"
+        },
+        "burst": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "tenet-plinx",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Alt Fire Impact as Multiplying, which the wiki's data calls Alt-Fire, beside a projectile Semi-Auto, so neither the name nor the kind places it (ABA-438).",
+      "attacks": {
+        "alt-fire": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "tenet-ferrox",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Hitscan AoE Direct as 333% of the bonus: the data's Radial Attack, which the kind can't place beside the spear's Attraction Field (ABA-438).",
+      "attacks": {
+        "radial-attack": {
+          "gunCOMode": { "partial": 3.33 }
         }
       }
     },
