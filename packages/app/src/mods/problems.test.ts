@@ -45,3 +45,16 @@ it('says why a module is wrong where it is, and nothing where it is right', () =
     'A Warframe arcane goes in the Warframe section',
   ]);
 });
+
+it('lets one riven on a weapon: two each say they can’t go with the other', () => {
+  const first = mod('first', { kind: 'riven' });
+  const second = mod('second', { kind: 'riven' });
+  const soma = weaponOf('soma-prime');
+  expect(problemsOf(soma, [{ kind: 'mod', mod: first }])).toEqual([undefined]);
+  expect(
+    problemsOf(soma, [
+      { kind: 'mod', mod: first },
+      { kind: 'mod', mod: second },
+    ]),
+  ).toEqual(["Can't go with The second", "Can't go with The first"]);
+});

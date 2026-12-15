@@ -53,6 +53,28 @@ it('leaves out what is on already, and says what that excludes', () => {
   ]);
 });
 
+it('marks every other riven while one is on', () => {
+  const riven = (id: string) => ({
+    ...moduleOf('vital-sense'),
+    id,
+    name: id,
+    kind: 'riven' as const,
+  });
+  const [on, other] = [riven('Soma Critacron'), riven('Soma Visi-ata')];
+  const found = pickableOf({
+    weapon: soma,
+    kind: 'mod',
+    modules: [...modules, on, other],
+    equipped: [on],
+    search: '',
+    parts,
+    polarity: undefined,
+    order: 'name',
+  });
+  const rivens = found.filter(({ mod }) => mod.kind === 'riven');
+  expect(rivens).toEqual([{ mod: other, clash: "Can't go with Soma Critacron" }]);
+});
+
 it('picks a mod at its max rank', () => {
   expect(maxRankOf(moduleOf('serration'))).toBe(10);
   expect(maxRankOf(moduleOf('primary-merciless'))).toBe(5);
