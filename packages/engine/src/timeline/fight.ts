@@ -2,22 +2,19 @@ import { assertNever } from '@abacus/data/assert';
 
 import type { TickTrace } from '@/trace/hitTrace';
 
-import { isMark, type TimelineEvent } from './events';
+import { isMark, isShot, type Shot, type TimelineEvent } from './events';
+import { explosionsOf, strikingNow } from './explosion';
 import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
-import { deathOf } from './fighting';
-import { selfDestructOf } from './parts';
 import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
-import { fusesLit } from './fuse';
+import { landed, onExplosion } from './landing';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow, switched, switchingStart } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
-import { pulsesStarted } from './pulse';
 import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
 import { type Handler, runUntil } from './run';
 import { afterReload } from './strikes';
 import { reloading } from './reloading';
-import { firstTicks } from './ticking';
 import { firstTurn, meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
 import { type Recorded, recorderOf } from './record';
@@ -33,7 +30,10 @@ const shotStrikes = (armed: Setup, state: Fighting, at: number) =>
   armed.hooked?.(state.cycle.shots) ??
   armed.strikes;
 
-/** A shot against the enemy as it is then: stacks that have ended by then do nothing (BIBLE §3). */
+/**
+ * A shot against the enemy as it is then: stacks that have ended by then do nothing (BIBLE §3). Its
+ * delayed explosions go off later, at the stats it fired at (ABA-412).
+ */
 const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { at, weight } = event;
   const before = { ...state.enemy, at };
@@ -42,36 +42,35 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
   const now = shotStrikes(armed, state, at);
   const strikes = state.reloaded === true ? afterReload(now) : now;
-  const pulled = pullTrigger(before, { strikes, weight, ...ramp }, context.fight);
+  const shot = { strikes: strikingNow(strikes), weight, ...ramp };
+  const pulled = pullTrigger(before, shot, context.fight);
   const { roller } = context.fight;
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
   const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
-  context.hits.push(...pulled.hits.map((hit) => ({ ...hit, at })));
-  context.ticks.push(...pulled.ticks);
-  const { target } = context.fight;
-  const ticks = pulled.hits.flatMap((hit) => firstTicks(hit, { at, target }));
-  const started = pulsesStarted(pulled.state, state.pulsing);
+  const after = landed(context, state, { before, pulled, at });
   const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
-  const fuses = fusesLit(pulled.state);
   return {
     state: {
-      ...state,
-      enemy: pulled.state,
+      ...after.state,
       cycle: cycled.state,
-      pulsing: started.pulsing,
       ...melee.state,
       ...sniper,
       ...(ramp.ramp === undefined ? {} : { beam: { at, share: ramp.ramp } }),
     },
     next: [
-      ...deathOf(pulled.state, at),
-      ...selfDestructOf(before.parts, pulled.state.parts, { target, at }),
+      ...after.next,
       ...cycled.next,
-      ...ticks,
-      ...started.next,
-      ...fuses,
+      ...explosionsOf(strikes, { at, weight, pellets: pulled.pellets }),
     ],
   };
+};
+
+/** A shot, or an explosion one set off, and what an Incarnon weapon's gauge makes of its hits. */
+const onShot = (context: Context, state: Fighting, event: Shot) => {
+  const from = context.hits.length;
+  const handled =
+    event.kind === 'fire' ? onFire(context, state, event) : onExplosion(context, state, event);
+  return afterShot(context, state, { handled, from, at: event.at });
 };
 
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
@@ -86,12 +85,8 @@ const handlerOf =
   (state, event) => {
     if (isTicking(event)) return onTicking(context, state, event);
     if (isMark(event)) return { state, next: [] };
+    if (isShot(event)) return onShot(context, state, event);
     switch (event.kind) {
-      case 'fire': {
-        const from = context.hits.length;
-        const handled = onFire(context, state, event);
-        return afterShot(context, state, { handled, from, at: event.at });
-      }
       case 'incarnonSwap':
         return onSwap(context, state, event.at);
       case 'reloadStart':

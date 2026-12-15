@@ -70,8 +70,7 @@ const beamSchema = object({
 
 /**
  * A status the attack always inflicts, whatever its status chance, by its id in statuses.json:
- * Nagantaka's Knockback (Impact). `within` is how near the target has to be: Arca Plasmor's reaches
- * 14 m.
+ * Nagantaka's Knockback (Impact). `within` is how near the target has to be: Arca Plasmor's, 14 m.
  */
 export const forcedProcSchema = object({
   status: slugSchema,
@@ -100,6 +99,8 @@ const optionalShape = {
   forcedProcs: list(forcedProcSchema).exactOptional(),
   /** Attacks of the same weapon that this one sets off, by id. */
   linkedAttacks: list(slugSchema).exactOptional(),
+  /** Seconds from the shot that sets it off until it goes off, at the stats of that shot (ABA-412). */
+  explosionDelay: positive.exactOptional(),
   /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
    * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged
@@ -140,8 +141,7 @@ export const attackSchema = object({
   ...optionalShape,
 }).superRefine((attack, context) => {
   for (const reason of [attack.trigger, attack.shotType]) {
-    for (const field of REQUIRED_BY[reason] ?? []) {
-      if (attack[field] !== undefined) continue;
+    for (const field of (REQUIRED_BY[reason] ?? []).filter((key) => attack[key] === undefined)) {
       context.addIssue({ code: 'custom', path: [field], message: `"${reason}" needs ${field}` });
     }
   }

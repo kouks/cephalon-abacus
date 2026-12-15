@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+
+import { must } from '@abacus/data/assert';
+
+import { add, mod } from '@/testing/build';
+import { BLAST, GRENADE, attackOf, simulateBuild } from '@/testing/metrics';
+
+/** Secondary Enervate at rank 5: +10% flat critical chance a hit, gone after 6 big crits (its wiki page). */
+const ENERVATE = mod('secondary-enervate', [
+  add('crit.chanceFlat', 0.1, {
+    op: 'ADD',
+    condition: {
+      trigger: 'onHit',
+      target: 'self',
+      stacks: { max: 30, perTrigger: 1, decay: 'all', resetOn: 'onBigCrit', resetAfter: 6 },
+    },
+  }),
+]);
+
+/** A projectile at 0% critical chance that can crit, 4 shots a second, and its blast 0.7 s after it. */
+const fight = (blast: object = { explosionDelay: 0.7 }) =>
+  simulateBuild({
+    modules: [ENERVATE],
+    attacks: [
+      attackOf('grenade', {
+        ...GRENADE,
+        ...{ shotType: 'projectile', projectileSpeed: 100 },
+        ...{ critChance: 0, critMultiplier: 2, fireRate: 4 },
+      }),
+      { ...BLAST, critMultiplier: 2, flags: ['isAoE', 'canCrit'], ...blast },
+    ],
+    build: { conditionals: { all: 'off', overrides: [] } },
+    scenario: { duration: 3 },
+  }).trace;
+
+type Hit = ReturnType<typeof fight>[number];
+
+const stacksOf = ({ switches = [] }: Hit) => switches[0]?.stacks;
+
+const shotsOf = (trace: readonly Hit[]) => trace.filter(({ firedAt }) => firedAt === undefined);
+
+describe('a delayed explosion (ABA-412)', () => {
+  const trace = fight();
+  const grenades = shotsOf(trace);
+  const blasts = trace.filter(({ firedAt }) => firedAt !== undefined);
+
+  it('goes off its delay after the shot that set it off, numbered after its pellets', () => {
+    const grenade = must(grenades[0], 'No shot');
+    const blast = must(blasts[0], 'No explosion');
+    expect(blast.firedAt).toBe(grenade.t);
+    expect(blast.t).toBeCloseTo(grenade.t + 0.7, 9);
+    expect(blast.pellet).toBe(grenade.pellet + 1);
+  });
+
+  it('lands at the stacks its shot fired at, not at those it meets (Pavel)', () => {
+    const fired = new Map(grenades.map((hit) => [hit.t, stacksOf(hit)]));
+    expect(blasts.length).toBeGreaterThan(5);
+    for (const blast of blasts) expect(stacksOf(blast)).toBe(fired.get(blast.firedAt ?? -1));
+  });
+
+  it('counts as a hit when it goes off: Secondary Enervate gains its stack then', () => {
+    expect(grenades.slice(0, 6).map(stacksOf)).toEqual([0, 1, 2, 4, 6, 8]);
+    const together = new Map(fight({}).map((hit) => [hit.t, stacksOf(hit)]));
+    expect([...together.values()].slice(0, 6)).toEqual([0, 2, 4, 6, 8, 10]);
+  });
+
+  it('goes off with its shot without a delay', () => {
+    expect(fight({}).every(({ firedAt }) => firedAt === undefined)).toBe(true);
+  });
+});

@@ -143,6 +143,22 @@
         "Trigger": "Auto"
       },
       "reason": "The wiki's Trigger, \"Auto / Semi\", runs the other way to its attacks, whose first is the Semi-Auto Mode, so the part at this attack's index is Semi (ABA-319). Its name says full auto."
+    },
+    {
+      "entry": "Kompressa",
+      "attack": "Explosion",
+      "fields": {
+        "ExplosionDelay": 0.7
+      },
+      "reason": "The wiki gives 0.6 s and notes \"0.6 - 0.8\" beside it: the middle of that, 0.7 s, every time (Pavel, ABA-412)."
+    },
+    {
+      "entry": "Kompressa Prime",
+      "attack": "Explosion",
+      "fields": {
+        "ExplosionDelay": 0.7
+      },
+      "reason": "The wiki gives 0.6 s and notes \"0.6 - 0.8\" beside it: the middle of that, 0.7 s, every time (Pavel, ABA-412)."
     }
   ]
 }

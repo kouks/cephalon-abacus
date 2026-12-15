@@ -60,6 +60,8 @@ export type Factor = {
 export type HitTrace = {
   /** Simulated seconds. */
   readonly t: number;
+  /** A delayed explosion's: when the shot that set it off fired (ABA-412). Absent: at `t`. */
+  readonly firedAt?: number;
   readonly pellet: number;
   /** In the order of the chain. A type's damage is the product of the factors for it. */
   readonly factors: readonly Factor[];

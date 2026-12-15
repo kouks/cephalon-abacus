@@ -5,14 +5,20 @@ type Hit = SimulationResult['trace'][number];
 /** A shot: the weapon's own hits at one moment, its pellets, numbered from the run's first. */
 export type Shot = { readonly number: number; readonly t: number; readonly hits: readonly Hit[] };
 
-/** The run's shots, in order: extra hits are a module's, not the weapon's. */
+/**
+ * The run's shots, in order: extra hits are a module's, not the weapon's, and a delayed explosion's
+ * hits are the shot's that set it off (ABA-412).
+ */
 export const shotsOf = (trace: readonly Hit[]): readonly Shot[] => {
   const shots: { number: number; t: number; hits: Hit[] }[] = [];
   for (const hit of trace) {
     if (hit.extraOf !== undefined) continue;
-    const last = shots.at(-1);
-    if (last !== undefined && Math.abs(last.t - hit.t) < 1e-9) last.hits.push(hit);
-    else shots.push({ number: shots.length + 1, t: hit.t, hits: [hit] });
+    const t = hit.firedAt ?? hit.t;
+    const isIt = (each: Shot) => Math.abs(each.t - t) < 1e-9;
+    // An explosion whose shot fired before a window's hits is one of its own, out of order.
+    const shot = hit.firedAt === undefined ? shots.at(-1) : shots.findLast(isIt);
+    if (shot !== undefined && isIt(shot)) shot.hits.push(hit);
+    else shots.push({ number: shots.length + 1, t, hits: [hit] });
   }
   return shots;
 };

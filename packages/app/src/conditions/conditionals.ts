@@ -86,17 +86,18 @@ const stacksIn = (state: ConditionalState, most: number) => {
   return state === 'off' ? 0 : Math.min(state.stacks, most);
 };
 
+/** What `all` sets a conditional to: none where only a fight builds its stacks (ABA-412). */
+const allFor = ({ startsEmpty }: Switched, { all }: Conditionals) =>
+  startsEmpty === true ? 'off' : all;
+
 /** The stacks a conditional starts with, as the engine sets them; aiming sets `whileAiming`. */
-export const startingStacks = (
-  { source, trigger, maxStacks }: Switched,
-  settings: Conditionals,
-  isAiming: boolean,
-) => {
+export const startingStacks = (switched: Switched, settings: Conditionals, isAiming: boolean) => {
+  const { source, trigger, maxStacks } = switched;
   if (trigger === 'whileAiming') return isAiming ? maxStacks : 0;
   const override = settings.overrides.find(
     (entry) => entry.sourceId === source.id && entry.trigger === trigger,
   );
-  return stacksIn(override?.state ?? settings.all, maxStacks);
+  return stacksIn(override?.state ?? allFor(switched, settings), maxStacks);
 };
 
 const stateOf = (stacks: number, most: number): ConditionalState => {
@@ -107,14 +108,15 @@ const stateOf = (stacks: number, most: number): ConditionalState => {
 /** The settings with one conditional starting at `stacks`: no override where `all` says as much. */
 export const withStacks = (
   settings: Conditionals,
-  { source, trigger, maxStacks }: Switched,
+  switched: Switched,
   stacks: number,
 ): Conditionals => {
+  const { source, trigger, maxStacks } = switched;
   const others = settings.overrides.filter(
     (entry) => entry.sourceId !== source.id || entry.trigger !== trigger,
   );
   const state = stateOf(stacks, maxStacks);
-  const isAsAll = state === settings.all;
+  const isAsAll = state === allFor(switched, settings);
   return {
     all: settings.all,
     overrides: isAsAll ? others : [...others, { sourceId: source.id, trigger, state }],

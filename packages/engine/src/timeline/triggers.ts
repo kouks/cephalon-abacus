@@ -9,7 +9,7 @@ import type { HitResult } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
 
 import type { EnemyState } from './enemyState';
-import type { TimelineEvent } from './events';
+import { isShot, type TimelineEvent } from './events';
 import { gateShare } from './gate';
 import type { PelletHit } from './pellet';
 import type { Met } from './switches';
@@ -71,12 +71,13 @@ const amountOf = (hits: readonly PelletHit[]) => hits.reduce((sum, { amount }) =
 
 /**
  * A shot meets `onHit` once, a projectile's pellets once each (Secondary Enervate's page), and
- * `onBigCrit` as likely as one of its hits is an orange crit or more, once however many.
+ * `onBigCrit` as likely as one of its hits is an orange crit or more, once however many. A delayed
+ * explosion is a shot of its own (ABA-412).
  * shortcut: a shot's big crits count as many as they are expected, up to one; exact with one pellet.
  */
 const shotHits = ({ event, hits }: Pick<Happened, 'event' | 'hits'>): Counts => {
   const own = hits.filter(isOwn);
-  if (event.kind !== 'fire' || own.length === 0) return [];
+  if (!isShot(event) || own.length === 0) return [];
   const projectiles = amountOf(own.filter(isProjectile));
   const others = own.some((hit) => !isProjectile(hit)) ? event.weight : 0;
   const big = own.reduce((sum, { hit, amount }) => sum + amount * tierShare(hit, 2), 0);
