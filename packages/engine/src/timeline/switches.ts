@@ -17,6 +17,7 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'incarnonFormActive',
   'onDamaged',
   'onMeleeKill',
+  'onTennokaiKill',
   'onPrimaryKill',
   'onCompanionHit',
   'onWallLatch',

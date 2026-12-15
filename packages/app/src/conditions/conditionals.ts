@@ -23,6 +23,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onShieldBreak: 'on shield break',
   onDamaged: 'when damaged',
   onMeleeKill: 'on melee kill',
+  onTennokaiKill: 'on Tennokai kill',
   onPrimaryKill: 'on primary kill',
   onCompanionHit: 'on companion hit',
   onWallLatch: 'on wall latch',
@@ -64,6 +65,7 @@ export const triggerWords = (trigger: Trigger) =>
 const NEVER_MET: ReadonlySet<Trigger> = new Set([
   'onDamaged',
   'onMeleeKill',
+  'onTennokaiKill',
   'onPrimaryKill',
   'onCompanionHit',
   'onWallLatch',

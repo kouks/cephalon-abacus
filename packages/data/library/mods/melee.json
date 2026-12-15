@@ -149,6 +149,30 @@
       ]
     },
     {
+      "id": "conditions-perfection",
+      "name": "Condition's Perfection",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/PerfectCondition",
+      "source": "https://wiki.warframe.com/w/Condition's_Perfection",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["Enables Tennokai. Increases status chance by +100% on Tennokai attacks."],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "filter": { "attackTags": ["tennokai"] }
+        }
+      ]
+    },
+    {
       "id": "corrupt-charge",
       "name": "Corrupt Charge",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorruptedHeavyDamageChargeSpeedMod",
@@ -164,6 +188,54 @@
       "effects": [
         { "bucket": "combo.initial", "op": "ADD", "value": 30 },
         { "bucket": "combo.duration", "op": "STACKING_MULTIPLY", "value": -0.5 }
+      ]
+    },
+    {
+      "id": "disciplines-merit",
+      "name": "Discipline's Merit",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/CertainStrike",
+      "source": "https://wiki.warframe.com/w/Discipline's_Merit",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": [
+        "Enables Tennokai. Opportunities occur every 4 melee hits instead of at random."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        { "bucket": "tennokai.every", "op": "ADD", "value": 4, "perRank": [1.75, 1.5, 1.25, 1] }
+      ]
+    },
+    {
+      "id": "dreamers-wrath",
+      "name": "Dreamer's Wrath",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/FocusedAttack",
+      "source": "https://wiki.warframe.com/w/Dreamer's_Wrath",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": [
+        "Enables Tennokai. Increases opportunity chance by 50% and critical damage by 32% for Tennokai attacks."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        { "bucket": "tennokai.chance", "op": "STACKING_MULTIPLY", "value": 0.5 },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.32,
+          "filter": { "attackTags": ["tennokai"] }
+        }
       ]
     },
     {
@@ -694,6 +766,30 @@
       ]
     },
     {
+      "id": "masters-edge",
+      "name": "Master's Edge",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/HeavyAgression",
+      "source": "https://wiki.warframe.com/w/Master's_Edge",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["Enables Tennokai. Increases Tennokai damage by 60%."],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "filter": { "attackTags": ["tennokai"] }
+        }
+      ]
+    },
+    {
       "id": "melee-prowess",
       "name": "Melee Prowess",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponStunChanceMod",
@@ -707,6 +803,22 @@
       "description": ["+90% Status Chance"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "mentors-legacy",
+      "name": "Mentor's Legacy",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/TennokaiBaseMod",
+      "source": "https://wiki.warframe.com/w/Mentor's_Legacy",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 0, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["Enables Tennokai."],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "tennokai.enabled", "op": "ADD", "value": 1 }]
     },
     {
       "id": "molten-impact",
@@ -737,6 +849,28 @@
       "description": ["+90% Cold"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "opportunitys-reach",
+      "name": "Opportunity's Reach",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/PerfectReach",
+      "source": "https://wiki.warframe.com/w/Opportunity's_Reach",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Enables Tennokai. Increases opportunity window to 4.0s and melee range by 3m for Tennokai attacks."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        { "bucket": "tennokai.window", "op": "ADD", "value": 2, "perRank": [0.4, 0.6, 0.8, 1] },
+        { "bucket": "range", "op": "ADD", "value": 3, "filter": { "attackTags": ["tennokai"] } }
+      ]
     },
     {
       "id": "organ-shatter",
@@ -1077,6 +1211,37 @@
       "description": ["+90% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "truths-flame",
+      "name": "Truth's Flame",
+      "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/CursedSyndicateEmpoweredHeavyMeleeMod",
+      "source": "https://wiki.warframe.com/w/Truth's_Flame",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": [
+        "Enables Tennokai.",
+        "Tennokai kills grant an additional 4s Tennokai opportunity and increase Tennokai damage by 120%.",
+        "CURSE: Suffer 100 Heat Damage/s for 6s.",
+        "+1 'Truth'"
+      ],
+      "exilus": true,
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "tennokai.enabled", "op": "ADD", "value": 1 },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": { "trigger": "onTennokaiKill", "target": "self" },
+          "filter": { "attackTags": ["tennokai"] },
+          "perRank": [0.25, 0.3333333333333333, 0.5, 1]
+        }
+      ]
     },
     {
       "id": "vicious-frost",

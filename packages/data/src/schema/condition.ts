@@ -6,9 +6,9 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
- * A fight never meets `onDamaged`, `onMeleeKill`, `onPrimaryKill`, `onCompanionHit`, `onWallLatch`,
- * `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to `whileThroughShields`):
- * they stay as the scenario sets them.
+ * A fight never meets `onDamaged`, `onMeleeKill`, `onTennokaiKill`, `onPrimaryKill`, `onCompanionHit`,
+ * `onWallLatch`, `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to
+ * `whileThroughShields`): they stay as the scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -29,6 +29,8 @@ const namedTriggerSchema = z.enum([
   'onShieldBreak',
   'onDamaged',
   'onMeleeKill',
+  /** A kill with a Tennokai heavy attack (BIBLE §12): Truth's Flame. */
+  'onTennokaiKill',
   /** A kill with the primary weapon, while another is out: Arcane Blade Charger. */
   'onPrimaryKill',
   /** A hit of the player's companion: Vicious Bond's armor strips. */
