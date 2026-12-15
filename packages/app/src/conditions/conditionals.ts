@@ -38,6 +38,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileInvisible: 'while invisible',
   whileThroughShields: 'through shields',
   whileAiming: 'while aiming',
+  whileOutsideField: 'shot from outside its field',
   incarnonFormActive: 'in Incarnon form',
 };
 
@@ -79,6 +80,7 @@ const NEVER_MET: ReadonlySet<Trigger> = new Set([
   'whileBuffingAllies',
   'whileInvisible',
   'whileThroughShields',
+  'whileOutsideField',
 ]);
 
 export const isNeverMet = (trigger: Trigger) => NEVER_MET.has(trigger);

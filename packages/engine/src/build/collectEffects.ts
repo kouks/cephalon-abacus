@@ -13,13 +13,14 @@ import { equip } from './equip';
 import { applyLocks } from './locks';
 import { setsWorn } from './sets';
 import { collectSpawns } from './spawns';
-import type { Collected, Warning } from './types';
+import type { Collected, CollectedEffect, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
 import { unknownHooks } from '@/hooks/patchAttack';
 import { procHooksOf } from '@/hooks/procHooks';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 type Exalting = Pick<Assumptions, 'exaltedScalesWithStrength'>;
+type Assumed = Exalting & Pick<Assumptions, 'outsideFieldTriples'>;
 
 /** An exalted weapon deals × its warframe's ability strength, if `exaltedScalesWithStrength` (T-82). */
 const exaltedOf = (
@@ -43,6 +44,13 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
     return { effects: [], warnings: [{ code: 'unknownZoom', zoom: aiming } as const] };
   return { effects: level.effects, warnings: [] };
 };
+
+/**
+ * A bullet from outside a field takes the field's own bonus for it, if `outsideFieldTriples`; else the
+ * field steers it to the head, where the scenario aims (T-129). The flag is read only where it applies.
+ */
+const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
+  effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
 /** The modules' effects, then their sets' bonuses, × the pieces that count (BIBLE §13). */
 const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
@@ -92,7 +100,7 @@ const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Check
 export const collectEffects = (
   { build, enemy }: Scenario,
   library: Library,
-  assumptions: Exalting = DEFAULT_ASSUMPTIONS,
+  assumptions: Assumed = DEFAULT_ASSUMPTIONS,
 ): Collected => {
   const weapon = findWeapon(library, build.weaponId);
   const strength = build.abilityStrength ?? 1;
@@ -102,7 +110,7 @@ export const collectEffects = (
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], NONE),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
-    ...moduleEffectsOf(equipped, library),
+    ...moduleEffectsOf(equipped, library).filter((effect) => isKept(effect, assumptions)),
   ];
   const free = applyLocks(
     all,

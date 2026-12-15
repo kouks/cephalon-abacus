@@ -2,6 +2,15 @@ import type { Assumption } from './assumption';
 
 /** The rules of a hit the wiki doesn't settle: its stats, crits, falloff, armor and shields. */
 export const ON_HITS = {
+  /** If not: the field steers the bullet to the head, where the scenario aims it. */
+  outsideFieldTriples: {
+    words: 'A bullet shot into Magnetize’s field from outside it takes ×3 of its own.',
+    default: true,
+    settled: false,
+    test: 'T-129',
+    issue: 499,
+    bible: '§11',
+  },
   /** (T-91) Paris charges in 0.23 s with +60%. Confirmed: T-10's Paris, and T-91's crossbows. */
   bowFireRateDoubled: {
     words: 'Fire rate bonuses count double on bows and crossbows.',
