@@ -9,6 +9,7 @@ export const SERIES = {
   armor: { label: 'Armor', kind: 'line' },
   gauge: { label: 'Incarnon gauge', kind: 'line' },
   combo: { label: 'Combo counter', kind: 'line' },
+  tennokai: { label: 'Tennokai opportunity', kind: 'line' },
 } as const;
 
 export type SeriesId = keyof typeof SERIES;
@@ -29,7 +30,7 @@ export const TEMPLATES: readonly Graph[] = [
   { id: 'types', title: 'Damage by type', series: ['types'] },
   { id: 'layers', title: 'Layers', series: ['overguard', 'shield', 'armor', 'health'] },
   { id: 'gauge', title: 'Incarnon gauge', series: ['gauge'] },
-  { id: 'combo', title: 'Combo', series: ['combo'] },
+  { id: 'combo', title: 'Combo', series: ['combo', 'tennokai'] },
 ];
 
 export const DEFAULT_GRAPHS = TEMPLATES.slice(0, 2);

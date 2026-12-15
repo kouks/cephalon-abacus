@@ -28,7 +28,13 @@ const comboLaneOf = (fight: SimulationResult, { comboMost }: AttackWords) => {
   return line && { ...line, isDashed: false, comboMost };
 };
 
-/** Every group's lanes: the weapon and its combo counter, each buff that earns stacks, each status, each layer. */
+/** Tennokai opportunities, a lane under the combo counter's (ABA-430); none where the run plays none. */
+const tennokaiLaneOf = (fight: SimulationResult) => {
+  const [line] = linesOf(fight, ['tennokai']);
+  return line && { ...line, isDashed: false };
+};
+
+/** Every group's lanes: the weapon, its combo counter and Tennokai, each buff that earns stacks, each status, each layer. */
 export const lanesOf = (
   fight: SimulationResult,
   library: Library,
@@ -40,6 +46,7 @@ export const lanesOf = (
 ) => ({
   weapon: weaponLaneOf(fight, weapon, words),
   combo: comboLaneOf(fight, words),
+  tennokai: tennokaiLaneOf(fight),
   buffs: buffLanesOf(fight),
   debuffs: debuffLanesOf(fight, library, window),
   layers: linesOf(fight, ['overguard', 'shield', 'armor', 'health']).map((line) => ({
@@ -50,17 +57,21 @@ export const lanesOf = (
 
 type All = ReturnType<typeof lanesOf>;
 
-/** How many rows a group has: the weapon's one once it has fired, and its combo counter's. */
+/** How many rows a group has: the weapon's one once it has fired, its combo counter's and Tennokai's. */
 export const countOf = (lanes: All, group: Group) => {
   if (group !== 'weapon') return lanes[group].length;
   const fired = lanes.weapon.magazines.some(({ shots }) => shots.length > 0) ? 1 : 0;
-  return fired + (lanes.combo === undefined ? 0 : 1);
+  return fired + [lanes.combo, lanes.tennokai].filter((lane) => lane !== undefined).length;
 };
 
 /** The lanes of the groups on, and none of those off. */
 export const shownLanes = (lanes: All, groups: readonly Group[]): Lanes => ({
   ...(groups.includes('weapon')
-    ? { weapon: lanes.weapon, ...(lanes.combo && { combo: lanes.combo }) }
+    ? {
+        weapon: lanes.weapon,
+        ...(lanes.combo && { combo: lanes.combo }),
+        ...(lanes.tennokai && { tennokai: lanes.tennokai }),
+      }
     : {}),
   ...(groups.includes('buffs') ? { buffs: lanes.buffs } : {}),
   ...(groups.includes('debuffs') ? { debuffs: lanes.debuffs } : {}),

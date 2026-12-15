@@ -39,17 +39,19 @@ const LineLane = ({ label, side, line, frame }: Lane & { readonly frame: Frame }
   </PlotFrame>
 );
 
-/** The weapon's lane, and under it a melee weapon's combo counter (ABA-385). */
+/** The weapon's lane, and under it a melee weapon's combo counter (ABA-385) and Tennokai (ABA-430). */
 const Weapon = ({
   weapon,
   combo,
+  tennokai,
   frame,
-}: Pick<Shown, 'weapon' | 'combo'> & { readonly frame: Frame }) =>
+}: Pick<Shown, 'weapon' | 'combo' | 'tennokai'> & { readonly frame: Frame }) =>
   weapon && (
     <>
       <Head title="Weapon" words={weapon.words} />
       <WeaponLane {...weapon} {...frame} />
       {combo && <LineLane {...combo} frame={frame} />}
+      {tennokai && <LineLane {...tennokai} frame={frame} />}
     </>
   );
 
@@ -85,10 +87,10 @@ const Layers = ({ layers, frame }: Pick<Shown, 'layers'> & { readonly frame: Fra
 
 /** The groups on, each under its head: the weapon, its buffs, the statuses on the enemy, its layers. */
 export const TimelineLanes = (props: TimelineLanesProps) => {
-  const { weapon, combo, buffs, debuffs, layers, frame } = useTimelineLanes(props);
+  const { weapon, combo, tennokai, buffs, debuffs, layers, frame } = useTimelineLanes(props);
   return (
     <>
-      <Weapon weapon={weapon} combo={combo} frame={frame} />
+      <Weapon weapon={weapon} combo={combo} tennokai={tennokai} frame={frame} />
       <Buffs buffs={buffs} frame={frame} />
       <Debuffs debuffs={debuffs} frame={frame} />
       <Layers layers={layers} frame={frame} />

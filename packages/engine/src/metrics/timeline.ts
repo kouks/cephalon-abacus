@@ -3,7 +3,7 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { Conditional, Source } from '@/build/types';
 import type { Fought } from '@/timeline/fight';
-import type { Kept, LeftAt } from '@/timeline/record';
+import type { Kept, LeftAt, Window } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
 import { comboSteps } from './comboSteps';
@@ -37,6 +37,11 @@ export type Timeline = {
    * counter. The multiplier is `comboMultiplierAt` of it.
    */
   readonly combo?: readonly Step[];
+  /**
+   * 1 while a Tennokai opportunity is up, until it runs out or a heavy attack takes it, else 0
+   * (ABA-430). Absent: the fight plays none, as it does only with a heavy attack to take one.
+   */
+  readonly tennokai?: readonly Step[];
   readonly events: readonly FightEvent[];
   /** What each step of the fight dealt, by crit tier, damage type and status. */
   readonly dealt: DamageSteps;
@@ -80,6 +85,15 @@ const keysOf = (kept: readonly Kept[], read: (each: Kept) => Statuses) => [
   ...new Set(kept.flatMap((each) => [...read(each).keys()])),
 ];
 
+const windowSteps = (windows: readonly Window[], lasted: number) => {
+  const steps: Step[] = [{ t: 0, value: 0 }];
+  for (const { at, until } of windows.filter((each) => each.at < lasted)) {
+    stepped(steps, at, 1);
+    if (until < lasted) stepped(steps, until, 0);
+  }
+  return steps;
+};
+
 const layerSteps = (layers: readonly LeftAt[], layer: Layer) => {
   const steps: Step[] = [];
   for (const { at, left } of layers) stepped(steps, at, left[layer]);
@@ -118,6 +132,7 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
     stacks: stackLivesOf(kept, lasted),
     layers: layersOf(fought.layers),
     ...(fought.combo === undefined ? {} : { combo: comboSteps(fought.combo, lasted) }),
+    ...(fought.tennokai === undefined ? {} : { tennokai: windowSteps(fought.tennokai, lasted) }),
     events: eventsOf(fought, lasted),
     dealt: dealtOf(fought, lasted),
   };

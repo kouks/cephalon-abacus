@@ -18,5 +18,6 @@ export const useTimelineLanes = ({ lanes, start, end, marks }: TimelineLanesProp
   debuffs: lanes.debuffs,
   layers: lanes.layers?.map((line) => lineLaneOf(line, end)),
   combo: lanes.combo && lineLaneOf(lanes.combo, end),
+  tennokai: lanes.tennokai && lineLaneOf(lanes.tennokai, end),
   frame: { start, end, marks },
 });
