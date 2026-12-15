@@ -20,12 +20,16 @@ const KIND_PROBLEMS: Readonly<Record<SlotKind, (mod: Module) => string | undefin
   },
 };
 
+/** Two of one exclusive group, or two rivens: the game takes one riven on a weapon. */
+const excludes = (mod: Module, other: Module) =>
+  (mod.exclusiveGroup !== undefined && other.exclusiveGroup === mod.exclusiveGroup) ||
+  (mod.kind === 'riven' && other.kind === 'riven');
+
 /** Why a module can't go beside the others: it is one of them, or one of them excludes it. */
 export const clashOf = (mod: Module, others: readonly Module[]) => {
   const twice = others.find((other) => other.id === mod.id);
   if (twice !== undefined) return `${mod.name} is in another slot`;
-  const group = mod.exclusiveGroup;
-  const excluded = others.find((other) => group !== undefined && other.exclusiveGroup === group);
+  const excluded = others.find((other) => excludes(mod, other));
   return excluded === undefined ? undefined : `Can't go with ${excluded.name}`;
 };
 
