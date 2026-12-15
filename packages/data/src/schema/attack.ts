@@ -89,6 +89,8 @@ const optionalShape = {
   linkedAttacks: list(slugSchema).exactOptional(),
   /** Seconds from the shot that sets it off until it goes off, at the stats of that shot (ABA-412). */
   explosionDelay: positive.exactOptional(),
+  /** Set off only while aiming at this zoom level: the Komorex's explosion, at 3.5x (ABA-439). */
+  zoom: positive.exactOptional(),
   /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
    * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged

@@ -249,6 +249,15 @@
         "Multishot": 1
       },
       "reason": "The data gives it no multishot: one bullet a shot, as its page and the Neutralize ability's describe it (ABA-435)."
+    },
+    {
+      "entry": "Komorex",
+      "attack": "3.5x Zoom Radial Attack",
+      "fields": {
+        "ShotType": "AoE",
+        "AttackParentIndex": 1
+      },
+      "reason": "The data gives it no shot type and nothing that sets it off: the second zoom \"adds a 3.5 meter explosion\" to the shot, where the shot lands on the last target its punch-through can't pass (its page, ABA-439)."
     }
   ]
 }

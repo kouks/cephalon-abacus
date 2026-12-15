@@ -6,6 +6,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { Assumptions } from '@/assumptions';
 import { settledOf } from '@/assumptions';
 
+import { asAimed } from './aimed';
 import { collectEffects } from './collectEffects';
 import type { Combo } from './combo';
 import { findWeapon } from './incarnon';
@@ -35,7 +36,7 @@ export const makeLoadout = (
   assumptions: Partial<Assumptions> = {},
 ): Loadout => {
   const { build } = scenario;
-  const weapon = findWeapon(library, build.weaponId);
+  const weapon = asAimed(findWeapon(library, build.weaponId), build);
   const all = settledOf(assumptions);
   const collected = collectEffects(scenario, library, all);
   const combo = comboOf(build, { weapon, collected, library });

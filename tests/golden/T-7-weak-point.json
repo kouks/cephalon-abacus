@@ -17,59 +17,7 @@
       "words": "Level 20 Crewman. Aklex, no mods, no other external sources of damage.\nDied after 3 shots, all white non-crits.\n1: 547 shield + 1 health damage\n2: 997 health + broken helmet (30% health-ish left)\n3: 548 health -> dead"
     }
   ],
-  "notes": "Asked for in the Simulacrum with AI paused, Steel Path off, a fresh plain Crewman for every shot, the T-46 Lanka build (Serration, Radiated Reload, Primed Bane of Corpus, Stormbringer, Hellfire, Critical Delay, all at max), charged and unscoped at the head from about 10 m, with no aura, arcanes, companion, abilities or shards, and no numbers were predicted to Pavel. The shield shows what it had left, 8,007 and 10,881 (whole shields, T-46), so the head lets all of the rest through: under the 5% gate the level 100 white would show about 21,300 on it. Health loses all of the rest too: 14,029 of 15,207.5 leaves 7.7% at level 100, and 11,155 of 19,019.3 leaves 41% at 150, which Pavel put at about 5% and 40%; the yellows kill. The yellows show no headcrit on a Crewman's head, as the library has it: with one, the level 100 yellow would show about 160,000. The numbers on health are each twice what health took less 100 (27,958 = 2 × 14,029.1 − 100, and so are the other three, to the digit), which is T-43's number for a hit that breaks a part: the Crewman's helmet, which Pavel sees break off, and only once the shields are gone, as it loses only what health takes. It has 100 at levels 100 and 150 alike (ABA-59). Lanka's charged shot is in the fixture, with Radiated Reload, for the reason in T-38. The third report, three unmodded Aklex shots on a level 20 Crewman, can only be headshots: 548 is three times the 183 a body shows, and only it breaks 547 shields at once. The first shot shows what the shields had and lets 1.44 through; the second breaks the helmet and shows 997, and the Crewman keeps 234 of 784 (30%); the third shows a plain 548 and kills, so the head is 3x after the helmet is gone. 997 is 2 × 548 − 99: the breaking number seems to start from the hit as shown, as the exact 2 × 548.44 − 98.56 would show 998. Aklex is in the fixture for the reason in T-42.",
-  "weapons": [
-    {
-      "id": "lanka",
-      "name": "Lanka",
-      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/Railgun",
-      "source": "https://wiki.warframe.com/w/Lanka",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["sniper"],
-      "maxRank": 30,
-      "ammo": { "magazine": 10, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2 },
-      "attacks": [
-        {
-          "id": "partially-charged",
-          "name": "Partially Charged Shot",
-          "damage": { "electricity": 200 },
-          "trigger": "charge",
-          "chargeTime": 0.33,
-          "afterCharge": "none",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
-          "projectileSpeed": 200,
-          "punchThrough": 1.5,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "charged",
-          "name": "Charged Shot",
-          "damage": { "electricity": 525 },
-          "trigger": "charge",
-          "chargeTime": 1,
-          "afterCharge": "none",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "projectileSpeed": 250,
-          "punchThrough": 5,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
+  "notes": "Asked for in the Simulacrum with AI paused, Steel Path off, a fresh plain Crewman for every shot, the T-46 Lanka build (Serration, Radiated Reload, Primed Bane of Corpus, Stormbringer, Hellfire, Critical Delay, all at max), charged and unscoped at the head from about 10 m, with no aura, arcanes, companion, abilities or shards, and no numbers were predicted to Pavel. The shield shows what it had left, 8,007 and 10,881 (whole shields, T-46), so the head lets all of the rest through: under the 5% gate the level 100 white would show about 21,300 on it. Health loses all of the rest too: 14,029 of 15,207.5 leaves 7.7% at level 100, and 11,155 of 19,019.3 leaves 41% at 150, which Pavel put at about 5% and 40%; the yellows kill. The yellows show no headcrit on a Crewman's head, as the library has it: with one, the level 100 yellow would show about 160,000. The numbers on health are each twice what health took less 100 (27,958 = 2 × 14,029.1 − 100, and so are the other three, to the digit), which is T-43's number for a hit that breaks a part: the Crewman's helmet, which Pavel sees break off, and only once the shields are gone, as it loses only what health takes. It has 100 at levels 100 and 150 alike (ABA-59). The third report, three unmodded Aklex shots on a level 20 Crewman, can only be headshots: 548 is three times the 183 a body shows, and only it breaks 547 shields at once. The first shot shows what the shields had and lets 1.44 through; the second breaks the helmet and shows 997, and the Crewman keeps 234 of 784 (30%); the third shows a plain 548 and kills, so the head is 3x after the helmet is gone. 997 is 2 × 548 − 99: the breaking number seems to start from the hit as shown, as the exact 2 × 548.44 − 98.56 would show 998. Aklex is in the fixture for the reason in T-42.",
   "tolerance": {},
   "cases": [
     {
@@ -77,7 +25,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -107,7 +55,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
