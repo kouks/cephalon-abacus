@@ -13835,6 +13835,56 @@
       ]
     },
     {
+      "id": "vadarya-prime",
+      "name": "Vadarya Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeLightningGun/PrimeLightningGun",
+      "source": "https://wiki.warframe.com/w/Vadarya_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["sniper"],
+      "family": "vadarya-prime",
+      "maxRank": 30,
+      "polarities": ["madurai", "naramon"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 16, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2.6 },
+      "sniperCombo": { "minHits": 3, "reset": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "electricity": 400 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 2.8,
+          "statusChance": 0.18,
+          "fireRate": 2.8,
+          "ammoCost": 1,
+          "chargeTime": 0.75,
+          "afterCharge": "fireDelay",
+          "range": 300,
+          "linkedAttacks": ["lightning-strikes"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "lightning-strikes",
+          "name": "Primary Fire Lightning Strikes",
+          "damage": { "electricity": 400 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1.235,
+          "critChance": 0.4,
+          "critMultiplier": 2.8,
+          "statusChance": 0.18,
+          "fireRate": 2.8,
+          "ammoCost": 0,
+          "gunCOMode": "none",
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
       "id": "vaykor-hek",
       "name": "Vaykor Hek",
       "uniqueName": "/Lotus/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek",
