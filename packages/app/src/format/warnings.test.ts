@@ -40,6 +40,7 @@ const WARNINGS: readonly Warning[] = [
   { code: 'leftOut', attackId: 'normal', what: 'detonationExtras' },
   { code: 'leftOut', attackId: 'normal', what: 'statusMultiplier' },
   { code: 'leftOut', attackId: 'normal', what: 'incarnonCharge' },
+  { code: 'leftOut', attackId: 'normal', what: 'incarnonSwaps' },
   { code: 'enemyLeftOut', enemyId: 'zealoid-prelate', what: 'attenuation' },
 ];
 
@@ -86,6 +87,6 @@ describe('warnings', () => {
   );
 
   it('tells what is left out from what is wrong with the build', () => {
-    expect(WARNINGS.filter(isLeftOut)).toHaveLength(7);
+    expect(WARNINGS.filter(isLeftOut)).toHaveLength(8);
   });
 });

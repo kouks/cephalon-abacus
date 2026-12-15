@@ -43,6 +43,36 @@ describe('the metrics say that they leave out', () => {
     const warnings = warningsOf({ attacks: [GRENADE, blast] });
     expect(warnings).toEqual([{ code: 'leftOut', attackId: 'blast', what: 'spoolUp' }]);
   });
+
+  it('of the firing mode shown alone (ABA-420)', () => {
+    const spool = attackOf('spool', { trigger: 'autoSpool', spool: { shotsToMax: 4 } });
+    const beam = attackOf('beam', { trigger: 'held', shotType: 'continuous', beam: BEAM });
+    const shown = (attackId: string) => warningsOf({ attacks: [spool, beam], build: { attackId } });
+    expect(shown('spool')).toEqual([{ code: 'leftOut', attackId: 'spool', what: 'spoolUp' }]);
+    expect(shown('beam')).toEqual([{ code: 'leftOut', attackId: 'beam', what: 'beamRamp' }]);
+  });
+});
+
+describe('the metrics say of an Incarnon gun that they leave out (ABA-420)', () => {
+  const incarnon = {
+    attacks: [attackOf('form')],
+    charge: { source: 'weakPointHit', perHit: 2, max: 60 },
+    evolutions: [],
+  };
+  const of = (build: object) => warningsOf({ weaponChange: { incarnon }, build });
+
+  it('the swaps to the form, from the normal firing mode with the form on in the fight', () => {
+    expect(of({ incarnonForm: true })).toEqual([
+      { code: 'leftOut', attackId: 'normal', what: 'incarnonSwaps' },
+    ]);
+    expect(of({})).toEqual([]);
+  });
+
+  it('the time the gauge takes to fill, from the form’s firing mode', () => {
+    const charge = [{ code: 'leftOut', attackId: 'form', what: 'incarnonCharge' }];
+    expect(of({ attackId: 'form' })).toEqual(charge);
+    expect(of({ attackId: 'form', incarnonForm: true })).toEqual(charge);
+  });
 });
 
 describe('the metrics warn', () => {

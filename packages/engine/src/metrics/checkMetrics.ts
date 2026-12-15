@@ -1,3 +1,4 @@
+import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Layer } from '@abacus/data/schema/damageTypeRule';
@@ -5,6 +6,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { EnemyLeftOut, LeftOut } from '@/build/leftOut';
+import { isForm, meleeFormAt } from '@/build/stats/formAmmo';
 import type { CollectedSpawn, Warning } from '@/build/types';
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import { blastRadius } from '@/resolve/factors/landingFactor';
@@ -24,17 +26,33 @@ const leftOutOf = (attack: Attack): readonly LeftOut[] => {
   return found.filter(([, isLeftOut]) => isLeftOut).map(([what]) => what);
 };
 
-/** What the closed form doesn't count: a beam's ramp-up is for the timeline (ABA-26). */
-const warnLeftOut = (weapon: Weapon): readonly Warning[] =>
-  firingModes(weapon)
-    .flatMap((mode) => withLinked(mode, weapon))
-    .flatMap((attack) =>
-      leftOutOf(attack).map((what): Warning => ({
-        code: 'leftOut',
-        attackId: attack.id,
-        what,
-      })),
-    );
+/** The firing mode the result is of: the one the build asks for, or the first. */
+const shownMode = ({ attackId }: Scenario['build'], weapon: Weapon): Attack => {
+  const modes = firingModes(weapon);
+  return modes.find(({ id }) => id === attackId) ?? must(modes[0], 'A weapon has a firing mode');
+};
+
+/** A gun the fight swaps to its form, firing its normal mode: the metrics are that mode alone. */
+const isSwapping = ({ incarnonForm }: Scenario['build'], weapon: Weapon, mode: Attack) =>
+  incarnonForm === true &&
+  weapon.incarnon !== undefined &&
+  meleeFormAt(weapon) === undefined &&
+  !isForm(mode);
+
+/**
+ * What the closed form doesn't count of the firing mode shown and what it sets off: a beam's
+ * ramp-up is for the timeline (ABA-26), and so are the swaps to an Incarnon form (ABA-420).
+ */
+const warnLeftOut = (build: Scenario['build'], weapon: Weapon): readonly Warning[] => {
+  const mode = shownMode(build, weapon);
+  const swaps = isSwapping(build, weapon, mode) ? (['incarnonSwaps'] as const) : [];
+  return [
+    ...withLinked(mode, weapon).flatMap((attack) =>
+      leftOutOf(attack).map((what): Warning => ({ code: 'leftOut', attackId: attack.id, what })),
+    ),
+    ...swaps.map((what): Warning => ({ code: 'leftOut', attackId: mode.id, what })),
+  ];
+};
 
 /** What an enemy takes off damage that isn't counted. The neutral dummy takes nothing off. */
 const warnEnemy = ({ id }: Scenario['enemy'], { enemies }: Library): readonly Warning[] => {
@@ -64,7 +82,7 @@ export const checkMetrics = (
 ): readonly Warning[] => [
   ...warnAttack(build, weapon),
   ...warnPart(aim, target),
-  ...warnLeftOut(weapon),
+  ...warnLeftOut(build, weapon),
   ...warnEnemy(enemy, library),
 ];
 

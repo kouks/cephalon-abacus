@@ -82,11 +82,13 @@ type Checked = {
   readonly loadout: Loadout;
   readonly fight: Fight;
   readonly byAttack: readonly AttackMetrics[];
+  /** The firing mode the result is of, whose left-out notes alone are given (ABA-420). */
+  readonly chosen: AttackMetrics;
   readonly stats: EnemyStats | undefined;
 };
 
 /** What doesn't work as written in the build, the enemy and the firing modes. */
-const checksOf = (scenario: Scenario, { loadout, fight, byAttack, stats }: Checked) => {
+const checksOf = (scenario: Scenario, { loadout, fight, byAttack, chosen, stats }: Checked) => {
   const { library, weapon, collected } = loadout;
   const { aim, distance } = scenario;
   return [
@@ -95,8 +97,8 @@ const checksOf = (scenario: Scenario, { loadout, fight, byAttack, stats }: Check
     ...checkLayer(fight.defence.layer, stats),
     ...checkRange(byAttack, distance),
     ...checkLanding(byAttack, aim),
-    ...checkMerged(byAttack, library),
-    ...checkDetonations(byAttack, { ...library, spawns: collected.spawns }),
+    ...checkMerged([chosen], library),
+    ...checkDetonations([chosen], { ...library, spawns: collected.spawns }),
   ];
 };
 
@@ -137,7 +139,7 @@ export const buildMetrics = (
     ...stanceResult(stance, chosen),
     burstFactors: burstFactorsOf(chosen, attack, stance),
     warnings: [
-      ...checksOf(scenario, { loadout, fight, byAttack, stats }),
+      ...checksOf(scenario, { loadout, fight, byAttack, chosen, stats }),
       ...warnings,
       ...rotating,
       ...stancing,

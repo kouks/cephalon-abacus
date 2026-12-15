@@ -170,11 +170,16 @@ it('adds a build of the weapon picked, which shares the target and run settings,
   }
 });
 
-it('lists what the numbers leave out as sentences', async () => {
+it('lists what the numbers leave out as sentences: the swaps to the Incarnon form (ABA-420)', async () => {
   renderScreen();
-  await userEvent.click(await screen.findByRole('button', { name: /left out$/ }));
+  await screen.findByText('Burst DPS');
+  expect(screen.queryByRole('button', { name: /left out$/ })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: /^Combat and effort/ }));
+  await userEvent.click(screen.getByRole('switch', { name: 'Swap to Incarnon form' }));
+  await userEvent.keyboard('{Escape}');
+  await userEvent.click(await screen.findByRole('button', { name: 'Show 1 left out' }));
   const dialog = await screen.findByRole('dialog', { name: 'Left out of the numbers' });
-  expect(dialog.textContent).toContain('Left out of the numbers');
+  expect(dialog.textContent).toContain('numbers leave out the swaps to the Incarnon form');
 });
 
 it('equips mods by hand into the build its JSON would be, number for number', async () => {

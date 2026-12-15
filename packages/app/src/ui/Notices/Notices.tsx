@@ -30,10 +30,7 @@ const List = ({
           key={notice.key}
           className={isProblem ? `${styles.item} ${styles.problem}` : styles.item}
         >
-          <span>
-            {notice.sentence}
-            <span className={styles.code}>{notice.code}</span>
-          </span>
+          <span>{notice.sentence}</span>
         </li>
       ))}
     </ul>

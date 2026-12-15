@@ -23,7 +23,9 @@ const LEFT_OUT = {
     `The extra hits off ${attack}'s Blast detonations are left out.`,
   statusMultiplier: (attack: string) => `The stance's status multiplier on ${attack} is left out.`,
   incarnonCharge: (attack: string) =>
-    `The time ${attack}'s Incarnon gauge takes to fill is left out.`,
+    `${attack} is counted from its first shot: the time the gauge takes to fill is left out.`,
+  incarnonSwaps: (attack: string) =>
+    `${attack}'s numbers leave out the swaps to the Incarnon form: only the fight counts them, in the time to kill and the sample run.`,
 } as const;
 
 /** Each engine warning as a sentence, with its data (BIBLE §15: no code the player has to decode). */
