@@ -17,70 +17,7 @@
       "words": "Ogris: 7.1m, 80% falloff"
     }
   ],
-  "notes": "A level 200 Runner, paused in the Simulacrum, and no numbers were predicted to Pavel. A reading of 3 m is taken as its middle, 2.5 m. An explosion counts up to the enemy's body, which is about half a metre out from where the distance is taken to. Placed by eye, so the tolerance is about a third of a metre. The wiki's straight line to the edge damage is far off near the rim. Ogris is not in the library yet.",
-  "weapons": [
-    {
-      "id": "ogris",
-      "name": "Ogris",
-      "uniqueName": "/Lotus/Weapons/ClanTech/Chemical/RocketLauncher",
-      "source": "https://wiki.warframe.com/w/Ogris",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["launcher"],
-      "compatTags": ["PROJECTILE", "AOE", "SINGLESHOT"],
-      "maxRank": 30,
-      "ammo": {
-        "magazine": 5,
-        "maxAmmo": 20,
-        "reloadStyle": "magazine",
-        "reloadTime": 2.5
-      },
-      "attacks": [
-        {
-          "id": "rocket-impact",
-          "name": "Rocket Impact",
-          "damage": {
-            "blast": 100
-          },
-          "trigger": "charge",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 2,
-          "statusChance": 0.35,
-          "fireRate": 1.5,
-          "ammoCost": 1,
-          "projectileSpeed": 60,
-          "chargeTime": 0.3,
-          "afterCharge": "fireDelay",
-          "linkedAttacks": ["rocket-explosion"],
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "rocket-explosion",
-          "name": "Rocket Explosion",
-          "damage": {
-            "blast": 600
-          },
-          "shotType": "aoe",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 2,
-          "statusChance": 0.35,
-          "fireRate": 1.5,
-          "ammoCost": 0,
-          "trigger": "semi",
-          "aoe": {
-            "radius": 7.1,
-            "centerPct": 1,
-            "edgePct": 0.2,
-            "losRequired": false
-          },
-          "flags": ["canCrit", "isAoE"]
-        }
-      ]
-    }
-  ],
+  "notes": "A level 200 Runner, paused in the Simulacrum, and no numbers were predicted to Pavel. A reading of 3 m is taken as its middle, 2.5 m. An explosion counts up to the enemy's body, which is about half a metre out from where the distance is taken to. Placed by eye, so the tolerance is about a third of a metre. The wiki's straight line to the edge damage is far off near the rim.",
   "tolerance": {
     "hits": 45
   },

@@ -71,7 +71,8 @@ const optionalShape = {
   chargeTime: positive.exactOptional(),
   /** What follows a charged shot: the fire delay, a reload (bows), or nothing (Lanka). */
   afterCharge: z.enum(['fireDelay', 'reload', 'none']).exactOptional(),
-  burstCount: positiveInt.exactOptional(),
+  /** Shots a burst fires: `'magazine'` empties it, a Mag Burst (the wiki's Trigger Type page, ABA-438). */
+  burstCount: z.union([positiveInt, z.literal('magazine')]).exactOptional(),
   burstDelay: nonNegative.exactOptional(),
   spool: spoolSchema.exactOptional(),
   falloff: falloffSchema.exactOptional(),

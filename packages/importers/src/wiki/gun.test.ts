@@ -83,9 +83,9 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
       'Normal Attack.ForcedProcs: "Frenzy"',
     ]);
     expect(gun.attacks[0]).toMatchObject({ forcedProcs: [{ status: 'knockback', count: 1 }] });
-    const odd = LAUNCHER.replace('"Launcher"', '"Arch-Gun"').replace('"Active"', '"Mag Burst"');
+    const odd = LAUNCHER.replace('"Launcher"', '"Arch-Gun"').replace('"Active"', '"Twin Burst"');
     expect(gunFrom(odd).notes).toEqual(
-      expect.arrayContaining(['Class: "Arch-Gun"', 'Normal Attack.Trigger: "Mag Burst"']),
+      expect.arrayContaining(['Class: "Arch-Gun"', 'Normal Attack.Trigger: "Twin Burst"']),
     );
   });
 
@@ -97,6 +97,42 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(notes.filter((note) => note.includes('Trigger'))).toEqual([]);
     const unplaced = split.replace('Trigger = "Auto", IncarnonCharges', 'IncarnonCharges');
     expect(gunFrom(unplaced).notes).toContain('Incarnon.Incarnon Form.Trigger: "Semi / Charge"');
+  });
+
+  it('maps Auto-Burst and Mag Burst to bursts, a Mag Burst of the whole magazine (ABA-438)', () => {
+    const shot =
+      'Damage = { Impact = 10 }, CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1, FireRate = 2, Multishot = 1, AmmoCost = 1';
+    const { gun, notes } = gunFrom(`{
+      Name = "Burst Gun", Link = "Burst Gun", Slot = "Primary", Class = "Rifle", MaxRank = 30,
+      Magazine = 6, Reload = 2, AmmoMax = 100, Trigger = "Auto-Burst / Mag Burst",
+      Attacks = {
+        { AttackIndex = 1, AttackName = "Normal Attack", ${shot}, ShotType = "Projectile",
+          BurstCount = 2, BurstDelay = 0.08 },
+        { AttackIndex = 2, AttackName = "Burst Shot", ${shot}, ShotType = "Projectile", BurstDelay = 0.12 },
+        { AttackIndex = 3, AttackParentIndex = 1, AttackName = "Normal Attack AoE", ${shot},
+          ShotType = "AoE", Falloff = { StartRange = 0, EndRange = 2, Reduction = 0 } },
+      },
+    }`);
+    expect(notes.filter((note) => note.includes('Trigger'))).toEqual([]);
+    expect(
+      gun.attacks.map(({ trigger, burstCount, burstDelay }) => [trigger, burstCount, burstDelay]),
+    ).toEqual([
+      ['burst', 2, 0.08],
+      ['burst', 'magazine', 0.12],
+      // The explosion goes off with the burst that sets it off.
+      ['burst', 2, 0.08],
+    ]);
+  });
+
+  it('maps Charged Auto to a charge, an explosion with its parent’s trigger and charge (ABA-438)', () => {
+    const charged = LAUNCHER.replace('"Active"', '"Charged Auto"')
+      .replace('ShotSpeed = 20,', 'ShotSpeed = 20, ChargeTime = 0.4,')
+      .replace('Trigger = "Auto", IncarnonCharges', 'Trigger = "Semi", IncarnonCharges');
+    const { gun } = gunFrom(charged);
+    const timings = [...gun.attacks, ...formAttacksOf(gun)].map(
+      ({ trigger, chargeTime }) => `${String(trigger)} ${String(chargeTime)}`,
+    );
+    expect(timings).toEqual(['charge 0.4', 'charge 0.4', 'semi undefined', 'semi undefined']);
   });
 
   it('maps its Incarnon form apart, charged on weak point hits (ABA-157)', () => {

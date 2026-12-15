@@ -258,6 +258,46 @@
         "AttackParentIndex": 1
       },
       "reason": "The data gives it no shot type and nothing that sets it off: the second zoom \"adds a 3.5 meter explosion\" to the shot, where the shot lands on the last target its punch-through can't pass (its page, ABA-439)."
+    },
+    {
+      "entry": "Battacor",
+      "attack": "Secondary Fire",
+      "fields": {
+        "AmmoCost": 0
+      },
+      "reason": "The data gives it no ammo cost: its alt-fire \"consumes 0 ammunition\", using charges from primary fire kills that multiply its damage, and fires with none (the Alternate Fire page, ABA-438)."
+    },
+    {
+      "entry": "Battacor",
+      "attack": "Secondary Fire AoE",
+      "fields": {
+        "AttackParentIndex": 2
+      },
+      "reason": "The data gives it the primary fire as its parent, but it is the alt-fire's: the beam creates \"a 3.4 meter area of effect explosion on impact\" (the Alternate Fire page, ABA-438)."
+    },
+    {
+      "entry": "Tenet Ferrox",
+      "attack": "Radial Attack",
+      "fields": {
+        "AttackParentIndex": 1
+      },
+      "reason": "The data gives it no ammo cost or parent: the charged shots \"explode in a 4 meter radius after reaching maximum punch through distance\" (its page, ABA-438)."
+    },
+    {
+      "entry": "Tenet Ferrox",
+      "attack": "Spear Throw",
+      "fields": {
+        "AmmoCost": 0
+      },
+      "reason": "The data gives it no ammo cost: \"Throwing the spear consumes no ammo\" (its page, ABA-438)."
+    },
+    {
+      "entry": "Tenet Detron",
+      "attack": "Burst Shot",
+      "fields": {
+        "AmmoCost": 1
+      },
+      "reason": "The data gives it no ammo cost: its alt-fire \"shoots all remaining ammunition in the magazine in a quick burst\", a round a shot (its page, ABA-438)."
     }
   ]
 }

@@ -4,6 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { BuiltAttack } from '@/build/buildAttack';
 import { patchAttack } from '@/hooks/patchAttack';
 import type { AttackRates } from '@/build/stats/attackRates';
+import { burstCountOf } from '@/build/stats/attackRates';
 import type { AttackStats } from '@/build/stats/attackStats';
 
 /** How a firing mode spends its time, in seconds, with the numbers of the closed form (BIBLE §9). */
@@ -33,9 +34,9 @@ const delayOf = ({ trigger, afterCharge }: Attack, { fireRate }: AttackStats) =>
 const magazineOf = ({ afterCharge }: Attack, { shotsPerMagazine }: AttackRates) =>
   afterCharge === 'reload' ? 1 : shotsPerMagazine;
 
-const burstOf = ({ burstCount = 1 }: Attack, { burstDelay }: AttackStats) => ({
-  count: burstCount,
-  delay: burstDelay?.value ?? 0,
+const burstOf = (attack: Attack, stats: AttackStats) => ({
+  count: burstCountOf(attack, stats),
+  delay: stats.burstDelay?.value ?? 0,
 });
 
 /** A spool-up the data says all of: where it starts, and what each shot adds. */

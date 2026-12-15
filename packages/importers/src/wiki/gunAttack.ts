@@ -69,15 +69,6 @@ const ammoCostOf = (attack: LuaTable, { notes, noMagazine }: AttackContext) => {
   return undefined;
 };
 
-const timingOf = (attack: LuaTable, trigger: string | undefined, context: AttackContext) => ({
-  ...field('chargeTime', numberAt(attack, 'ChargeTime')),
-  ...(trigger === 'charge' ? field('afterCharge', context.afterCharge) : {}),
-  ...field('burstCount', numberAt(attack, 'BurstCount')),
-  ...field('burstDelay', numberAt(attack, 'BurstDelay')),
-  ...field('explosionDelay', numberAt(attack, 'ExplosionDelay')),
-  ...(trigger === 'autoSpool' ? { spool: { shotsToMax: context.spool } } : {}),
-});
-
 /** The attack that sets this one off, if any. */
 const parentOf = (attack: LuaTable, siblings: readonly LuaTable[]) => {
   const index = numberAt(attack, 'AttackParentIndex');
@@ -86,18 +77,38 @@ const parentOf = (attack: LuaTable, siblings: readonly LuaTable[]) => {
 };
 
 /**
- * An attack's trigger in the wiki's words: its own, else its weapon's. Where the weapon's has a part
- * per firing mode ("Auto / Charge"), an attack another sets off has its parent's, and the rest the
- * part at their `AttackIndex`; one past the last parts keeps the whole, a note (ABA-319).
+ * An attack's trigger in the wiki's words: its own, else its parent's, else its weapon's (ABA-438).
+ * Where the weapon's has a part per firing mode ("Auto / Charge"), an attack has the part at its
+ * `AttackIndex`; one past the last parts keeps the whole, a note (ABA-319).
  */
 const triggerOf = (attack: LuaTable, weapon: AttackContext): string | undefined => {
   const own = stringAt(attack, 'Trigger');
-  const parts = (weapon.trigger ?? '').split(' / ');
-  if (own !== undefined || parts.length < 2) return own ?? weapon.trigger;
   const parent = parentOf(attack, weapon.siblings);
+  if (own !== undefined) return own;
   if (parent !== undefined) return triggerOf(parent, weapon);
+  const parts = (weapon.trigger ?? '').split(' / ');
+  if (parts.length < 2) return weapon.trigger;
   return parts[(numberAt(attack, 'AttackIndex') ?? 0) - 1] ?? weapon.trigger;
 };
+
+/** A timing of its own, or else its parent's: an explosion goes off with the shot that sets it off. */
+const timeAt = (attack: LuaTable, key: string, { siblings }: AttackContext) => {
+  const parent = parentOf(attack, siblings);
+  return numberAt(attack, key) ?? (parent === undefined ? undefined : numberAt(parent, key));
+};
+
+/** A burst's shots: a Mag Burst's are the whole magazine (the wiki's Trigger Type page, ABA-438). */
+const burstCountOf = (attack: LuaTable, context: AttackContext) =>
+  triggerOf(attack, context) === 'Mag Burst' ? 'magazine' : timeAt(attack, 'BurstCount', context);
+
+const timingOf = (attack: LuaTable, trigger: string | undefined, context: AttackContext) => ({
+  ...field('chargeTime', timeAt(attack, 'ChargeTime', context)),
+  ...(trigger === 'charge' ? field('afterCharge', context.afterCharge) : {}),
+  ...field('burstCount', burstCountOf(attack, context)),
+  ...field('burstDelay', timeAt(attack, 'BurstDelay', context)),
+  ...field('explosionDelay', numberAt(attack, 'ExplosionDelay')),
+  ...(trigger === 'autoSpool' ? { spool: { shotsToMax: context.spool } } : {}),
+});
 
 /** One of the wiki's attacks, as ours (BIBLE §4); the schema checks it once overrides apply. */
 export const gunAttackOf = (attack: LuaTable, weapon: AttackContext) => {

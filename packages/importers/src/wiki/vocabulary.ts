@@ -54,6 +54,11 @@ export const TRIGGERS: Readonly<Record<string, Attack['trigger']>> = {
   'Auto-Spool': 'autoSpool',
   // The wiki's Trigger Type page: a tap charges it in full, and it can't be released early.
   'Auto-Charge': 'charge',
+  // The same page: bursts "while the fire button is held down" (Battacor), or the whole magazine
+  // in one (`burstCountOf`); and a full charge fires itself, the next charging while held (Tenet Ferrox).
+  'Auto-Burst': 'burst',
+  'Mag Burst': 'burst',
+  'Charged Auto': 'charge',
 };
 
 /**
