@@ -2588,6 +2588,56 @@
       ]
     },
     {
+      "id": "coda-tysis",
+      "name": "Coda Tysis",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/Pistols/CodaTysis",
+      "source": "https://wiki.warframe.com/w/Coda_Tysis",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE"],
+      "family": "tysis",
+      "maxRank": 40,
+      "polarities": ["vazarin"],
+      "exilusPolarity": "madurai",
+      "valence": true,
+      "ammo": { "magazine": 18, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 18, "puncture": 32, "slash": 26 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.13,
+          "critMultiplier": 2,
+          "statusChance": 0.5,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "projectileSpeed": 75,
+          "linkedAttacks": ["corrosive-dot"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "corrosive-dot",
+          "name": "Corrosive DoT",
+          "damage": { "corrosive": 59 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.13,
+          "critMultiplier": 2,
+          "statusChance": 0.5,
+          "fireRate": 2.5,
+          "ammoCost": 0,
+          "repeats": { "count": 3, "every": 1 },
+          "gunCOMode": "none",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "cyanex",
       "name": "Cyanex",
       "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpSentAmalgPistol/CrpSentAmalgPistol",
@@ -9209,6 +9259,55 @@
           "fireRate": 25,
           "ammoCost": 1,
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tysis",
+      "name": "Tysis",
+      "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfestedDartPistol/InfestedDartPistol",
+      "source": "https://wiki.warframe.com/w/Tysis",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE"],
+      "family": "tysis",
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 11, "maxAmmo": 210, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "impact": 9, "puncture": 23, "slash": 17 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.5,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "projectileSpeed": 75,
+          "linkedAttacks": ["corrosive-dot"],
+          "gunCOMode": { "partial": 1 },
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "corrosive-dot",
+          "name": "Corrosive DoT",
+          "damage": { "corrosive": 27 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.5,
+          "fireRate": 2.5,
+          "ammoCost": 0,
+          "repeats": { "count": 3, "every": 1 },
+          "gunCOMode": "none",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

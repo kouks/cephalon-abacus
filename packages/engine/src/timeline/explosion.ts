@@ -23,7 +23,8 @@ type Fired = { readonly at: number; readonly weight: number; readonly pellets: n
 
 /**
  * A shot's delayed strikes, each going off its delay after it.
- * shortcut: two delayed strikes of one shot would number their pellets alike; no weapon has two.
+ * shortcut: two delayed strikes of one shot number their pellets alike (Tysis's ticks), which only
+ * labels them, as each is an event of its own; count them on if a pellet's number ever matters.
  */
 export const explosionsOf = (strikes: readonly Strike[], shot: Fired): readonly Explosion[] =>
   strikes.filter(isDelayed).map((strike) => ({

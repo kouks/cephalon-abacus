@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { add, mod } from '@/testing/build';
-import { BLAST, GRENADE, attackOf, simulateBuild } from '@/testing/metrics';
+import { BLAST, GRENADE, attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 
 /** Secondary Enervate at rank 5: +10% flat critical chance a hit, gone after 6 big crits (its wiki page). */
 const ENERVATE = mod('secondary-enervate', [
@@ -66,5 +66,33 @@ describe('a delayed explosion (ABA-412)', () => {
 
   it('goes off with its shot without a delay', () => {
     expect(fight({}).every(({ firedAt }) => firedAt === undefined)).toBe(true);
+  });
+});
+
+describe('an attack that repeats (ABA-463)', () => {
+  const REPEATS = { repeats: { count: 3, every: 1 } };
+
+  it('lands with its shot, then once a second after it, as Tysis’s DoT ticks do', () => {
+    const trace = fight(REPEATS);
+    const first = must(trace[0], 'No shot');
+    const blasts = trace.filter(
+      (hit) => hit.perType.has('blast') && (hit.firedAt ?? hit.t) === first.t,
+    );
+    expect(blasts.map(({ t }) => t - first.t)).toEqual([0, 1, 2]);
+    expect(blasts.map(({ firedAt }) => firedAt)).toEqual([undefined, first.t, first.t]);
+  });
+
+  it('counts each of its hits in a shot’s expected damage', () => {
+    const perShot = (blast: object, links: readonly string[] = ['blast']) =>
+      measureBuild({
+        attacks: [
+          { ...GRENADE, linkedAttacks: links },
+          { ...BLAST, ...blast },
+        ],
+      }).perShot;
+    const grenade = perShot({}, []);
+    const blast = perShot({}) - grenade;
+    expect(blast).toBeGreaterThan(0);
+    expect(perShot(REPEATS)).toBeCloseTo(grenade + 3 * blast, 9);
   });
 });
