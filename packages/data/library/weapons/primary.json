@@ -1800,6 +1800,40 @@
       ]
     },
     {
+      "id": "bubonico",
+      "name": "Bubonico",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon",
+      "source": "https://wiki.warframe.com/w/Bubonico",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE", "AOE", "BATTERY"],
+      "family": "bubonico",
+      "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 27, "reloadStyle": "battery", "regenRate": 9, "regenDelay": 1.5 },
+      "attacks": [
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": { "impact": 2, "puncture": 13, "slash": 19, "toxin": 7 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.25,
+          "critMultiplier": 2.3,
+          "statusChance": 0.0929,
+          "fireRate": 3.83,
+          "ammoCost": 1,
+          "falloff": { "start": 19, "end": 41, "minPct": 0.5 },
+          "projectileSpeed": 57,
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "burston",
       "name": "Burston",
       "uniqueName": "/Lotus/Weapons/Tenno/Rifle/BurstRifle",
@@ -2438,6 +2472,77 @@
           "punchThrough": 1,
           "projectileSpeed": 95,
           "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "coda-bubonico",
+      "name": "Coda Bubonico",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaBubonico/CodaBubonicoCannon",
+      "source": "https://wiki.warframe.com/w/Coda_Bubonico",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["shotgun"],
+      "compatTags": ["PROJECTILE", "AOE", "BATTERY"],
+      "family": "bubonico",
+      "maxRank": 40,
+      "polarities": ["naramon", "madurai", "naramon"],
+      "exilusPolarity": "madurai",
+      "valence": true,
+      "ammo": { "magazine": 36, "reloadStyle": "battery", "regenRate": 9, "regenDelay": 1.5 },
+      "attacks": [
+        {
+          "id": "auto",
+          "name": "Auto",
+          "damage": { "impact": 2, "puncture": 13, "slash": 19, "toxin": 7 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 7,
+          "critChance": 0.27,
+          "critMultiplier": 2.3,
+          "statusChance": 0.101429,
+          "fireRate": 5.33,
+          "ammoCost": 1,
+          "falloff": { "start": 19, "end": 41, "minPct": 0.5 },
+          "punchThrough": 1.9,
+          "projectileSpeed": 57,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "coda-hema",
+      "name": "Coda Hema",
+      "uniqueName": "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaHema",
+      "source": "https://wiki.warframe.com/w/Coda_Hema",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE"],
+      "family": "hema",
+      "maxRank": 40,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "naramon",
+      "valence": true,
+      "ammo": { "magazine": 72, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "viral": 52 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2.3,
+          "statusChance": 0.3,
+          "fireRate": 5.33,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.1,
+          "projectileSpeed": 150,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3808,6 +3913,136 @@
       ]
     },
     {
+      "id": "flux-rifle",
+      "name": "Flux Rifle",
+      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/CrpLaserRifle",
+      "source": "https://wiki.warframe.com/w/Flux_Rifle",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["BEAM", "ASSAULT_AMMO", "BATTERY"],
+      "family": "flux-rifle",
+      "maxRank": 30,
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 50, "reloadStyle": "battery", "regenRate": 40, "regenDelay": 1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 4.84, "slash": 17.16 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.1,
+          "critMultiplier": 2,
+          "statusChance": 0.24,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "punchThrough": 0.5,
+          "range": 30,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "fulmin",
+      "name": "Fulmin",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnWispRifle/TnWispRifle",
+      "source": "https://wiki.warframe.com/w/Fulmin",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE", "BATTERY"],
+      "family": "fulmin",
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 60, "reloadStyle": "battery", "regenRate": 30, "regenDelay": 1 },
+      "attacks": [
+        {
+          "id": "full-auto-mode",
+          "name": "Full Auto Mode",
+          "damage": { "electricity": 25, "puncture": 8 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.4,
+          "statusChance": 0.1,
+          "fireRate": 9.33,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "semi-auto-mode",
+          "name": "Semi-Auto Mode",
+          "damage": { "electricity": 400, "impact": 100 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.2,
+          "statusChance": 0.16,
+          "fireRate": 2.17,
+          "ammoCost": 10,
+          "falloff": { "start": 10, "end": 20, "minPct": 0.3334 },
+          "projectileSpeed": 100,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "fulmin-prime",
+      "name": "Fulmin Prime",
+      "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeFulmin/PrimeFulmin",
+      "source": "https://wiki.warframe.com/w/Fulmin_Prime",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE", "BATTERY"],
+      "family": "fulmin",
+      "maxRank": 30,
+      "polarities": ["naramon"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 80, "reloadStyle": "battery", "regenRate": 40, "regenDelay": 0.7 },
+      "attacks": [
+        {
+          "id": "full-auto-mode",
+          "name": "Full Auto Mode",
+          "damage": { "electricity": 25, "puncture": 8 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 2.4,
+          "statusChance": 0.1,
+          "fireRate": 9.33,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "semi-auto-mode",
+          "name": "Semi-Auto Mode",
+          "damage": { "electricity": 440, "impact": 110 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.2,
+          "statusChance": 0.22,
+          "fireRate": 2.17,
+          "ammoCost": 10,
+          "falloff": { "start": 12, "end": 24, "minPct": 0.3334 },
+          "projectileSpeed": 120,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "glaxion",
       "name": "Glaxion",
       "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
@@ -4330,6 +4565,55 @@
       ]
     },
     {
+      "id": "haalvu",
+      "name": "Haalvu",
+      "uniqueName": "/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
+      "source": "https://wiki.warframe.com/w/Haalvu",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["PROJECTILE", "ASSAULT_AMMO"],
+      "family": "haalvu",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "universal",
+      "ammo": { "magazine": 150, "reloadStyle": "battery", "regenRate": 300, "regenDelay": 0.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "tau": 33 },
+          "trigger": "auto",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.5,
+          "statusChance": 0.19,
+          "fireRate": 13,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "tau": 34 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 1.8,
+          "statusChance": 0.26,
+          "fireRate": 12,
+          "ammoCost": 1.5,
+          "burstCount": 2,
+          "burstDelay": 0.05,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "harpak",
       "name": "Harpak",
       "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrnHarpoonGun/GrnHarpoonGun",
@@ -4408,6 +4692,41 @@
           "ammoCost": 1,
           "falloff": { "start": 10, "end": 20, "minPct": 0.2 },
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "hema",
+      "name": "Hema",
+      "uniqueName": "/Lotus/Weapons/Infested/LongGuns/InfWFAccompanyingPri/InfestedBurstRifle",
+      "source": "https://wiki.warframe.com/w/Hema",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE"],
+      "family": "hema",
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 60, "reloadStyle": "magazine", "reloadTime": 2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "viral": 47 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.11,
+          "critMultiplier": 2,
+          "statusChance": 0.25,
+          "fireRate": 5,
+          "ammoCost": 1,
+          "burstCount": 3,
+          "burstDelay": 0.1,
+          "projectileSpeed": 150,
+          "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -8053,6 +8372,54 @@
           "fireRate": 2,
           "ammoCost": 0,
           "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "shedu",
+      "name": "Shedu",
+      "uniqueName": "/Lotus/Weapons/Sentients/Shedu/SheduHeavyWeapon",
+      "source": "https://wiki.warframe.com/w/Shedu",
+      "gameVersion": "44.1.4.1",
+      "slot": "primary",
+      "class": ["rifle"],
+      "compatTags": ["ASSAULT_AMMO", "PROJECTILE", "AOE", "BATTERY"],
+      "family": "shedu",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "ammo": { "magazine": 7, "reloadStyle": "battery", "regenRate": 28, "regenDelay": 1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 71 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.1,
+          "statusChance": 0.23,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "projectileSpeed": 200,
+          "linkedAttacks": ["radial-attack"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "radial-attack",
+          "name": "Radial Attack",
+          "damage": { "electricity": 87 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2.1,
+          "statusChance": 0.29,
+          "fireRate": 2.5,
+          "ammoCost": 0,
+          "aoe": { "radius": 6.6, "centerPct": 1, "edgePct": 0.4 },
           "flags": ["canCrit", "isAoE"]
         }
       ]

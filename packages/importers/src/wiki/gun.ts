@@ -22,7 +22,8 @@ const ammoOf = (gun: LuaTable, notes: Notes) => {
   const maxAmmo = numberAt(gun, 'AmmoMax');
   const shared = {
     magazine: numberAt(gun, 'Magazine'),
-    ...(maxAmmo === Infinity ? {} : field('maxAmmo', maxAmmo)),
+    // 0: no reserve, as on a battery or an exalted gun, so the magazine refills for ever (ABA-434).
+    ...(maxAmmo === Infinity || maxAmmo === 0 ? {} : field('maxAmmo', maxAmmo)),
   };
   const reload = numberAt(gun, 'Reload');
   const style = stringAt(gun, 'ReloadStyle');
@@ -31,7 +32,8 @@ const ammoOf = (gun: LuaTable, notes: Notes) => {
   if (style !== 'Regenerate') notes.add('ReloadStyle', style);
   const regen = {
     regenRate: numberAt(gun, 'ReloadRate'),
-    regenDelay: numberAt(gun, 'ReloadDelay'),
+    // The cycle empties it, and some wait longer from empty (Basmu, Shedu: their pages, ABA-434).
+    regenDelay: numberAt(gun, 'ReloadDelayEmpty') ?? numberAt(gun, 'ReloadDelay'),
   };
   return { ...shared, reloadStyle: 'battery', ...regen };
 };

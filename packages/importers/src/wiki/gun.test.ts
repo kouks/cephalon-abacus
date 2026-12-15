@@ -146,4 +146,17 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     });
     expect(gun).toMatchObject({ fireRateBonusScale: 2, sniperCombo: { minHits: 5, reset: 2 } });
   });
+
+  it('gives no reserve where the wiki gives none, and a battery its delay from empty', () => {
+    const battery = LAUNCHER.replace('AmmoMax = math.huge', 'AmmoMax = 0').replace(
+      'Reload = 2.5,',
+      'Reload = 2.5, ReloadStyle = "Regenerate", ReloadRate = 10, ReloadDelay = 0.2, ReloadDelayEmpty = 2,',
+    );
+    expect(gunFrom(battery).gun['ammo']).toEqual({
+      magazine: 5,
+      reloadStyle: 'battery',
+      regenRate: 10,
+      regenDelay: 2,
+    });
+  });
 });
