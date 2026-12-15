@@ -681,6 +681,22 @@
         "AmmoCost": 6
       },
       "reason": "The data gives the throw no ammo cost: \"Throwing the Javlok will consume all of the remaining ammo in the magazine\" (its page), and the fight throws from a full one, its 6 rounds (Pavel, ABA-457)."
+    },
+    {
+      "entry": "Catabolyst",
+      "attack": "Reload From Empty Impact",
+      "fields": {
+        "AmmoCost": 0
+      },
+      "reason": "The data gives the grenade no ammo cost: \"Reload throws a grenade at the reticle\" (its page), so the reload throws it, and it spends no round (Pavel, ABA-459)."
+    },
+    {
+      "entry": "Coda Catabolyst",
+      "attack": "Reload From Empty Impact",
+      "fields": {
+        "AmmoCost": 0
+      },
+      "reason": "The data gives the grenade no ammo cost: \"Reload throws a grenade at the reticle\" (its page), so the reload throws it, and it spends no round (Pavel, ABA-459)."
     }
   ]
 }

@@ -14,6 +14,8 @@ import { stanceSwingsOf } from '@/timeline/stance';
 import type { Aimed } from '@/timeline/strikes';
 import { strikesOf } from '@/timeline/strikes';
 
+import { reloadThrowsOf } from './firingModes';
+
 import type { TimedCombo } from './comboOf';
 
 export type Arming = {
@@ -34,9 +36,11 @@ export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
   const rotation = rotationSetupOf(heavyAt, { loadout, swing: attack, aimed, onOpportunity });
   const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
   const swinging = stance && stanceSwingsOf(loadout, cycle, { attack, aimed, combo: stance });
+  const [thrown] = reloadThrowsOf(loadout.weapon);
   return {
     cycle,
     strikes: strikesOf(loadout, attack, aimed),
+    ...(thrown === undefined ? {} : { thrown: strikesOf(loadout, thrown, aimed) }),
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
     ...(hooked === undefined ? {} : { hooked }),

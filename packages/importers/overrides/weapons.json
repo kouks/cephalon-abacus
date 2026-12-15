@@ -1720,6 +1720,36 @@
         }
       },
       "omitAttacks": ["homing-spore-contact", "homing-spore-explosion"]
+    },
+    {
+      "weapon": "catabolyst",
+      "reason": "\"Reload throws a grenade at the reticle\", and \"Damage, critical chance, status chance, and explosion range increase when reloading with no ammo in the magazine\" (its page). A fight empties the magazine before each reload, so every reload throws the grenade from empty, and the partial reload's is left out; \"Reload from empty has an innate -20% Reload Speed buff applied to its base reload time of 1.7 seconds\", so every reload takes 1.7 ÷ 0.8 = 2.125 s (Pavel, ABA-459).",
+      "fields": {
+        "ammo": {
+          "reloadTime": 2.125
+        }
+      },
+      "attacks": {
+        "reload-from-empty-impact": {
+          "onReload": true
+        }
+      },
+      "omitAttacks": ["partial-reload-impact", "partial-reload-explosion"]
+    },
+    {
+      "weapon": "coda-catabolyst",
+      "reason": "\"Reload throws a grenade at the reticle\", and \"Damage, critical chance, status chance, and explosion range increase when reloading with no ammo in the magazine\" (its page). A fight empties the magazine before each reload, so every reload throws the grenade from empty, and the partial reload's is left out; \"Reload from empty has an innate -20% Reload Speed buff applied to its base reload time of 1.7 seconds\", so every reload takes 1.7 ÷ 0.8 = 2.125 s (Pavel, ABA-459).",
+      "fields": {
+        "ammo": {
+          "reloadTime": 2.125
+        }
+      },
+      "attacks": {
+        "reload-from-empty-impact": {
+          "onReload": true
+        }
+      },
+      "omitAttacks": ["partial-reload-impact", "partial-reload-explosion"]
     }
   ]
 }
