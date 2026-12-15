@@ -22,7 +22,7 @@ export type BuildTabsProps = {
   readonly weapons: readonly Weapon[];
   /** A new build, bare, of the weapon picked. */
   readonly onAdd: (weaponId: string) => void;
-  readonly onCopy: (id: string) => void;
+  readonly onDuplicate: (id: string) => void;
   /** The build of this id, moved to the weapon picked: the mods that fit stay. */
   readonly onChangeWeapon: (id: string, weaponId: string) => void;
   /** A label after the build's weapon; an empty one clears it. */
@@ -45,7 +45,7 @@ const Add = ({ open, title, dialog, weapons, handleWeapon }: AddProps) => (
 );
 
 /**
- * The builds, each named by its weapon and label, with its actions (rename, change weapon, copy,
+ * The builds, each named by its weapon and label, with its actions (rename, change weapon, duplicate,
  * remove), Compare once there are two, and a button that adds one for the weapon picked. Removing
  * asks first, as a build can't come back.
  */

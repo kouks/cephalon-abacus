@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { type Build, type Builds, copyBuild, DEFAULT_BUILDS, removeBuild } from './builds';
+import { type Build, type Builds, duplicateBuild, DEFAULT_BUILDS, removeBuild } from './builds';
 import {
   baselineOf,
   canToggle,
@@ -39,10 +39,10 @@ describe('the builds compared', () => {
 
   it('take a build added or copied while fewer than six are, in the first free colour', () => {
     const three = withCompared(keptBefore(4), '2', false);
-    const added = copyBuild(three, '1');
+    const added = duplicateBuild(three, '1');
     expect(idsOf(added)).toEqual(['1', '3', '4', '5']);
     expect(coloursOf(added)).toEqual({ 1: 0, 3: 2, 4: 3, 5: 1 });
-    expect(idsOf(copyBuild(keptBefore(6), '1'))).toHaveLength(6);
+    expect(idsOf(duplicateBuild(keptBefore(6), '1'))).toHaveLength(6);
   });
 
   it('keep their colours as others are ticked, unticked or removed', () => {

@@ -77,7 +77,7 @@ const useRemove = ({ onRemove }: BuildTabsProps) => {
 
 /** The tabs, each build's menu of actions, and the weapon, label and remove dialogs they open. */
 export const useBuildTabs = (props: BuildTabsProps) => {
-  const { builds, selected, compared, onSelect, onCopy } = props;
+  const { builds, selected, compared, onSelect, onDuplicate } = props;
   const add = useWeapon(props);
   const rename = useRename(props);
   const remove = useRemove(props);
@@ -91,7 +91,7 @@ export const useBuildTabs = (props: BuildTabsProps) => {
     onAction: (action: string) => {
       if (action === 'rename') rename.start({ id: build.id, name: build.label ?? '' });
       if (action === 'weapon') add.start({ id: build.id });
-      if (action === 'copy') onCopy(build.id);
+      if (action === 'duplicate') onDuplicate(build.id);
       if (action === 'remove') remove.start({ id: build.id, label });
     },
   });

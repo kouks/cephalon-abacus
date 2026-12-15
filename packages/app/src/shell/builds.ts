@@ -79,8 +79,8 @@ export const buildsOn = (weapon: Pick<Weapon, 'id' | 'name'>, kept?: Builds): Bu
 /** A new, bare build of the weapon, on screen. */
 export const addBuild = (state: Builds, weapon: Weapon): Builds => withBuild(state, bareOn(weapon));
 
-/** A copy of a build, after the others, on screen. */
-export const copyBuild = (state: Builds, id: string): Builds => {
+/** The same build again, after the others, on screen: the menu's Duplicate. */
+export const duplicateBuild = (state: Builds, id: string): Builds => {
   const build = state.builds.find((each) => each.id === id);
   return build === undefined ? state : withBuild(state, build);
 };

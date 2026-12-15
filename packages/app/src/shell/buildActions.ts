@@ -6,7 +6,7 @@ import {
   addBuild,
   type Build,
   type Builds,
-  copyBuild,
+  duplicateBuild,
   labelBuild,
   removeBuild,
   shownBuild,
@@ -47,8 +47,8 @@ export const tabsOf = (
     if (weapon === undefined || library === undefined || build === undefined) return;
     setState(withShown(state, withWeapon(build, weapon, library)));
   },
-  onCopy: (id: string) => {
-    setState(copyBuild(state, id));
+  onDuplicate: (id: string) => {
+    setState(duplicateBuild(state, id));
   },
   onRename: (id: string, label: string) => {
     setState(labelBuild(state, id, label));

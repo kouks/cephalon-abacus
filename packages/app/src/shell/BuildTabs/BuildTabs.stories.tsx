@@ -17,7 +17,7 @@ const meta = {
     weapons: [...library.weapons.values()],
     onSelect: fn(),
     onAdd: fn(),
-    onCopy: fn(),
+    onDuplicate: fn(),
     onChangeWeapon: fn(),
     onRename: fn(),
     onRemove: fn(),
@@ -41,7 +41,7 @@ const meta = {
           onAdd={(weaponId) => {
             add({ id: '', name: library.weapons.get(weaponId)?.name ?? weaponId });
           }}
-          onCopy={(id) => {
+          onDuplicate={(id) => {
             const build = builds.find((each) => each.id === id);
             if (build !== undefined) add(build);
           }}
