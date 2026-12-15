@@ -38,8 +38,10 @@ it('gives each factor the same share whatever order the others are in', () => {
     fc.property(chain, ([base, values]) => {
       const forward = sharesOf(factorsOf(base, values)).slice(1);
       const backward = sharesOf(factorsOf(base, values.toReversed())).slice(1);
+      // Near no gain a share runs into the thousands, and the other order moves it by an ulp of that.
       backward.toReversed().forEach((share, index) => {
-        expect(share).toBeCloseTo(forward[index] ?? Number.NaN, 9);
+        const other = forward[index] ?? Number.NaN;
+        expect(Math.abs(share - other)).toBeLessThanOrEqual(1e-9 * Math.max(1, Math.abs(other)));
       });
     }),
   );
