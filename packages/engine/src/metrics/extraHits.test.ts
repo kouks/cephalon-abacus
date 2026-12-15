@@ -67,6 +67,30 @@ describe('an extra hit (the wiki’s Extra Hit page, BIBLE §13)', () => {
     expect(extra.dots[0]?.damage).toBeCloseTo((50.7 + 1) * 0.5 * 1.3, 4);
   });
 
+  it('says what its base is: the hit’s factors on the weapon’s side, and its share (ABA-418)', () => {
+    const bane = mod('bane', [add('damage.faction.grineer', 0.3)]);
+    const modules = [bane, INFECTED, LASH];
+    const { extra } = rowsOf({ attacks: [PLAIN], modules, enemies: [TARGET], scenario: ON_TARGET });
+    const { kept, share } = must(extra.extraBase, 'What its base is');
+    const untyped = kept.filter(({ type, value }) => type === undefined && value !== 1);
+    const types = kept.filter(({ type }) => type !== undefined);
+    expect(untyped.map(({ name, value }) => [name, value])).toEqual([
+      ['base', 100],
+      ['faction', 1.3],
+    ]);
+    expect(types.map(({ name }) => name)).toEqual(['share', 'share']);
+    expect(types.reduce((sum, { value }) => sum + value, 0)).toBeCloseTo(1.90625, 12);
+    expect(share).toBe(0.3);
+    const base = extra.factors.find(({ name }) => name === 'base');
+    expect(base?.value).toBeCloseTo(100 * 1.90625 * 1.3 * 0.3, 9);
+  });
+
+  it('says a flat one’s base is its own damage', () => {
+    const flat = mod('flat', [], { spawns: [{ ...spawnOf(1, 'heat'), flat: 750 }] });
+    const { extra } = rowsOf({ attacks: [PLAIN], modules: [flat] });
+    expect(extra.extraBase).toEqual({ kept: [], flat: 750, share: 1 });
+  });
+
   it('is of the hit’s crit tier, so it is its share of the hit, crits and all', () => {
     const critting = { ...PLAIN, critChance: 0.5, critMultiplier: 2, flags: ['canCrit'] };
     const { hit, extra } = rowsOf({ attacks: [critting], modules: [LASH] });
@@ -118,6 +142,9 @@ describe('an extra hit in a fight (BIBLE §9, §13)', () => {
     const [hit, extra] = trace;
     expect(hit?.extraOf).toBeUndefined();
     expect(extra).toMatchObject({ t: hit?.t, pellet: hit?.pellet, extraOf: { id: 'lash' } });
+    const { kept = [], share } = extra?.extraBase ?? {};
+    expect(share).toBe(0.3);
+    expect(kept.find(({ name }) => name === 'base')?.value).toBe(100);
     expect(ticks.some(({ status }) => status === 'poison')).toBe(true);
   });
 

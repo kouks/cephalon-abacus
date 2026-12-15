@@ -7,10 +7,11 @@ import { must } from '@abacus/data/assert';
 import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage, formatPartial } from '@/format/numbers';
 import { shotPanelOf } from '@/testing/breakdowns';
-import { debilitateExpected, kohmRun } from '@/testing/hookRuns';
+import { debilitateExpected, kohmRun, xataExpected } from '@/testing/hookRuns';
 import { felarxMedianRun } from '@/testing/runs';
 
-import { groupsOf } from '../pellets';
+import { extraGroupsOf } from '../extras';
+import { factorTableOf, groupsOf } from '../pellets';
 import { tickGroupsOf, tickTableOf } from '../ticks';
 import { ShotBreakdown } from './ShotBreakdown';
 
@@ -118,4 +119,22 @@ it('names the hooks that changed the shot, and the fields they changed, as it fi
   render(<ShotBreakdown {...shotPanelOf(kohmRun, 1).breakdown} />);
   const fired = within(screen.getByRole('complementary', { name: 'The shot in all' }));
   expect(fired.getByText('Kohm spool · multishot, status chance, ammo cost')).toBeTruthy();
+});
+
+it('lists what an extra hit’s base damage is made of, the hit’s faction among it (ABA-418)', async () => {
+  const shot = shotPanelOf(xataExpected, 1).breakdown;
+  render(<ShotBreakdown {...shot} />);
+  await userEvent.click(cardsIn().getByRole('radio', { name: /^Extra hit · Xata's Whisper,/ }));
+  expect(screen.getByRole('rowheader', { name: /^Base damage/ })).toBeTruthy();
+  const [extra] = extraGroupsOf(shot.extras, shot.nameOf);
+  const table = factorTableOf(must(extra, 'The extra hits'), {
+    nameOf: shot.nameOf,
+    words: GUN_WORDS,
+  });
+  expect(table?.rows.find(({ name }) => name === 'Base damage')?.from).toEqual([
+    expect.stringMatching(/^The hit’s base damage, [\d,.]+$/),
+    expect.stringMatching(/^Its damage types summed, [\d.]+x$/),
+    'Faction 1.55x',
+    "Xata's Whisper 37.7%",
+  ]);
 });

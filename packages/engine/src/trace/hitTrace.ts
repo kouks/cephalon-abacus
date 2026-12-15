@@ -81,8 +81,9 @@ export type HitTrace = {
   readonly inflicted?: readonly Inflicted[];
   /** The hooks that changed its attack or procs, and the fields they changed (BIBLE §14). Absent: none. */
   readonly hooks?: readonly Patched[];
-  /** An extra hit's: the module that made it, from the hit of the same pellet before it (BIBLE §13). */
+  /** An extra hit's: the module that made it from the pellet's hit, and that hit's parts (§13). */
   readonly extraOf?: Source;
+  readonly extraBase?: Readonly<{ kept: readonly Factor[]; flat?: number; share: number }>;
   /** The combo multiplier a melee weapon's hit is at (BIBLE §12). */
   readonly combo?: number;
   /** Each of the build's switches and the stacks it was at (BIBLE §13). Absent: the build has none. */

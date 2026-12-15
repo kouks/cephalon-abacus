@@ -108,6 +108,7 @@ describe('Melee Duplicate (the wiki’s Melee Duplicate and Extra Hit pages, ABA
     const { hit, extras } = hitOf({ modules: [bane, DUPLICATE], change });
     const [copy] = extras;
     expect(copy?.hit.trace.extraOf?.id).toBe('duplicate');
+    expect(copy?.hit.trace.extraBase).toBeUndefined();
     expect(copy?.hit.total).toBeCloseTo(hit.total, 12);
     expect(copy?.hit.trace.factors.map(({ name }) => name)).toEqual(
       hit.trace.factors.map(({ name }) => name),
