@@ -111,6 +111,8 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
         { AttackIndex = 2, AttackName = "Burst Shot", ${shot}, ShotType = "Projectile", BurstDelay = 0.12 },
         { AttackIndex = 3, AttackParentIndex = 1, AttackName = "Normal Attack AoE", ${shot},
           ShotType = "AoE", Falloff = { StartRange = 0, EndRange = 2, Reduction = 0 } },
+        { AttackIndex = 4, AttackParentIndex = 3, AttackName = "Bomblet", ${shot},
+          ShotType = "Projectile" },
       },
     }`);
     expect(notes.filter((note) => note.includes('Trigger'))).toEqual([]);
@@ -119,7 +121,8 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     ).toEqual([
       ['burst', 2, 0.08],
       ['burst', 'magazine', 0.12],
-      // The explosion goes off with the burst that sets it off.
+      // The explosion goes off with the burst that sets it off, and so do its bomblets (ABA-441).
+      ['burst', 2, 0.08],
       ['burst', 2, 0.08],
     ]);
   });

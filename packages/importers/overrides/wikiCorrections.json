@@ -100,25 +100,31 @@
       "entry": "Quanta",
       "attack": "Cube (shot by player)",
       "fields": {
-        "AttackParentIndex": 2
+        "AmmoCost": 10,
+        "Trigger": "Semi",
+        "ShotType": "AoE"
       },
-      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex, ammo cost, trigger or ShotType. A cube explodes on contact, after a delay, or, \"if damaged by any player in any way\", in a 6 meter radius (its page): the alt fire is the cube stopped by the target and detonated by the beam, at the cube's 10 rounds, and the cube's direct hit and small explosion are left out (Pavel, ABA-289, ABA-441)."
     },
     {
       "entry": "Quanta Vandal",
       "attack": "Cube (shot by player)",
       "fields": {
-        "AttackParentIndex": 2
+        "AmmoCost": 10,
+        "Trigger": "Semi",
+        "ShotType": "AoE"
       },
-      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex, ammo cost, trigger or ShotType. A cube explodes on contact, after a delay, or, \"if damaged by any player in any way\", in a 6 meter radius (its page): the alt fire is the cube stopped by the target and detonated by the beam, at the cube's 10 rounds, and the cube's direct hit and small explosion are left out (Pavel, ABA-289, ABA-441)."
     },
     {
       "entry": "Tenet Quanta",
       "attack": "Cube (shot by player)",
       "fields": {
-        "AttackParentIndex": 2
+        "AmmoCost": 10,
+        "Trigger": "Semi",
+        "ShotType": "AoE"
       },
-      "reason": "The wiki gives the cube the player shoots no AttackParentIndex. It is the alt fire's cube, a long-lived projectile that explodes on impact, after a delay, or when the player shoots it (Pavel, ABA-289), so it belongs to the alt fire and costs no ammo of its own."
+      "reason": "The wiki gives the cube the player shoots no AttackParentIndex, ammo cost, trigger or ShotType. A cube explodes on contact, after a delay, or, \"if damaged by any player in any way\", in a 6 meter radius (its page): the alt fire is the cube stopped by the target and detonated by the beam, at the cube's 10 rounds, and the cube's direct hit and small explosion are left out (Pavel, ABA-289, ABA-441)."
     },
     {
       "entry": "Phantasma",
@@ -697,6 +703,111 @@
         "AmmoCost": 0
       },
       "reason": "The data gives the grenade no ammo cost: \"Reload throws a grenade at the reticle\" (its page), so the reload throws it, and it spends no round (Pavel, ABA-459)."
+    },
+    {
+      "entry": "Hind",
+      "attack": "Semi-Auto Mode",
+      "fields": {
+        "ShotType": "Hit-Scan",
+        "Range": 300
+      },
+      "reason": "The data gives the semi-auto mode no ShotType or Range. It is the same rifle's \"single-shot Semi-Auto Alt Fire\" (its page), hit-scan at 300 m as the burst is, and as Kuva Hind's Semi-Auto is in the data (ABA-441)."
+    },
+    {
+      "entry": "Pandero Prime",
+      "attack": "Alt-Fire",
+      "fields": {
+        "ShotType": "Hit-Scan",
+        "Range": 300
+      },
+      "reason": "The data gives the alt-fire no ShotType or Range, where Pandero's, the same burst of \"all remaining rounds\" (Pandero's page), is hit-scan at 300 m (ABA-441)."
+    },
+    {
+      "entry": "Athodai",
+      "attack": "Alt-Fire",
+      "fields": {
+        "Trigger": "Mag Burst",
+        "BurstDelay": 0.08333333333333333
+      },
+      "reason": "The data gives the alt-fire a Burst with no count or delay. It ejects \"all remaining ammunition in the magazine in a quick burst\", a cone that \"consumes 1 ammo per damage tick\" (its page): a Mag Burst, a round a tick at its fire rate of 12 (ABA-441)."
+    },
+    {
+      "entry": "Athodai Prime",
+      "attack": "Alt-Fire",
+      "fields": {
+        "Trigger": "Mag Burst",
+        "BurstDelay": 0.08333333333333333
+      },
+      "reason": "The data gives the alt-fire a Burst with no count or delay. It ejects \"all remaining ammunition in the magazine in a quick burst\", a cone that \"consumes 1 ammo per damage tick\" (its page): a Mag Burst, a round a tick at its fire rate of 12 (ABA-441)."
+    },
+    {
+      "entry": "Alternox",
+      "attack": "Alt-Fire Explosion",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives the explosion no Multishot: the sphere \"pulses once per second over 10 seconds before exploding\", once (its page, ABA-441)."
+    },
+    {
+      "entry": "Alternox Prime",
+      "attack": "Alt-Fire Explosion",
+      "fields": {
+        "Multishot": 1
+      },
+      "reason": "The data gives the explosion no Multishot: the sphere \"pulses once per second over 10 seconds before exploding\", once (its page, ABA-441)."
+    },
+    {
+      "entry": "Neutralizer",
+      "attack": "Cryo Grenade",
+      "fields": {
+        "Multishot": 1,
+        "Falloff": {
+          "StartRange": 0,
+          "EndRange": 10,
+          "Reduction": 0
+        }
+      },
+      "reason": "The data gives the grenade no Multishot or Falloff, beside its Range of 10: it \"explodes in a 10 meter radius\" (its page), which gives it no falloff (ABA-441)."
+    },
+    {
+      "entry": "Phantasma",
+      "attack": "Plasma Bomb Impact",
+      "fields": {
+        "AmmoCost": 11
+      },
+      "reason": "\"Charging consumes ammo, up to a full magazine on full charge\" (its page), where the data gives 2: a full charge, at the data's damage, spends the magazine's 11 (Pavel, ABA-441)."
+    },
+    {
+      "entry": "Phantasma Prime",
+      "attack": "Plasma Bomb Impact",
+      "fields": {
+        "AmmoCost": 11
+      },
+      "reason": "\"Charging consumes ammo, up to a full magazine on full charge\" (its page), where the data gives 2: a full charge, at the data's damage, spends the magazine's 11 (Pavel, ABA-441)."
+    },
+    {
+      "entry": "Phantasma",
+      "attack": "Cluster Bombs Explosion",
+      "fields": {
+        "Falloff": {
+          "StartRange": 0,
+          "EndRange": 2,
+          "Reduction": 0
+        }
+      },
+      "reason": "The data's Falloff is empty, beside its Range of 2, and the page gives the bomblets' explosion none: each bomblet homes onto its target, which is at the centre (ABA-441)."
+    },
+    {
+      "entry": "Phantasma Prime",
+      "attack": "Cluster Bombs Explosion",
+      "fields": {
+        "Falloff": {
+          "StartRange": 0,
+          "EndRange": 2,
+          "Reduction": 0
+        }
+      },
+      "reason": "The data's Falloff is empty, beside its Range of 2, and the page gives the bomblets' explosion none: each bomblet homes onto its target, which is at the centre (ABA-441)."
     }
   ]
 }

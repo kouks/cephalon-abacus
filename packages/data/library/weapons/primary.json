@@ -368,6 +368,38 @@
           "projectileSpeed": 60,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-contact",
+          "name": "Alt-Fire Contact",
+          "damage": { "impact": 5, "puncture": 37.5, "slash": 7.5 },
+          "trigger": "active",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.44,
+          "fireRate": 1.5,
+          "ammoCost": 4,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["alt-fire-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-explosion",
+          "name": "Alt-Fire Explosion",
+          "damage": { "electricity": 100 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.44,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "explosionDelay": 10,
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -401,6 +433,38 @@
           "projectileSpeed": 60,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-contact",
+          "name": "Alt-Fire Contact",
+          "damage": { "impact": 7, "puncture": 52.5, "slash": 10.5 },
+          "trigger": "active",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.5,
+          "fireRate": 1.5,
+          "ammoCost": 4,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["alt-fire-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-explosion",
+          "name": "Alt-Fire Explosion",
+          "damage": { "electricity": 140 },
+          "trigger": "active",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.02,
+          "critMultiplier": 2,
+          "statusChance": 0.5,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 0.4 },
+          "explosionDelay": 10,
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -5732,6 +5796,21 @@
           "burstDelay": 0.12,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "semi-auto-mode",
+          "name": "Semi-Auto Mode",
+          "damage": { "impact": 12, "puncture": 12, "slash": 36 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.1,
+          "fireRate": 2.5,
+          "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -8304,6 +8383,25 @@
           "projectileSpeed": 70,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "charged-shot",
+          "name": "Charged Shot",
+          "damage": { "impact": 369, "puncture": 20.5, "slash": 20.5 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.15,
+          "critMultiplier": 2,
+          "statusChance": 0.49,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 0.5,
+          "afterCharge": "reload",
+          "punchThrough": 1,
+          "projectileSpeed": 85,
+          "gunCOMode": { "partial": 0.5 },
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -8595,6 +8693,23 @@
           "punchThrough": 2.5,
           "range": 1000,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cryo-grenade",
+          "name": "Cryo Grenade",
+          "damage": { "cold": 20 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2,
+          "statusChance": 0,
+          "fireRate": 1.33,
+          "ammoCost": 3,
+          "aoe": { "radius": 10, "centerPct": 1, "edgePct": 1 },
+          "projectileSpeed": 100,
+          "forcedProcs": [{ "status": "freeze", "count": 10 }],
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -9593,6 +9708,80 @@
           "ammoCost": 0.5,
           "range": 20,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "plasma-bomb-impact",
+          "name": "Plasma Bomb Impact",
+          "damage": { "impact": 15 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 11,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 25,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["plasma-bomb-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "plasma-bomb-explosion",
+          "name": "Plasma Bomb Explosion",
+          "damage": { "radiation": 73 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 4.8, "centerPct": 1, "edgePct": 0.5 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["cluster-bombs-impact"],
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "cluster-bombs-impact",
+          "name": "Cluster Bombs Impact",
+          "damage": { "impact": 3 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 5,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 6,
+          "linkedAttacks": ["cluster-bombs-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cluster-bombs-explosion",
+          "name": "Cluster Bombs Explosion",
+          "damage": { "radiation": 18 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 2, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -9625,6 +9814,80 @@
           "ammoCost": 0.5,
           "range": 25,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "plasma-bomb-impact",
+          "name": "Plasma Bomb Impact",
+          "damage": { "impact": 15 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 11,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 25,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["plasma-bomb-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "plasma-bomb-explosion",
+          "name": "Plasma Bomb Explosion",
+          "damage": { "radiation": 73 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 4.8, "centerPct": 1, "edgePct": 0.5 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["cluster-bombs-impact"],
+          "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "cluster-bombs-impact",
+          "name": "Cluster Bombs Impact",
+          "damage": { "impact": 3 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 5,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "projectileSpeed": 6,
+          "linkedAttacks": ["cluster-bombs-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cluster-bombs-explosion",
+          "name": "Cluster Bombs Explosion",
+          "damage": { "radiation": 18 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.03,
+          "critMultiplier": 1.5,
+          "statusChance": 0.37,
+          "fireRate": 2,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "fireDelay",
+          "aoe": { "radius": 2, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -10328,6 +10591,21 @@
           "ammoCost": 0.5,
           "range": 50,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cube-shot-by-player",
+          "name": "Cube (shot by player)",
+          "damage": { "blast": 600 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.26,
+          "fireRate": 4,
+          "ammoCost": 10,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 1 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -10360,6 +10638,21 @@
           "ammoCost": 0.5,
           "range": 50,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cube-shot-by-player",
+          "name": "Cube (shot by player)",
+          "damage": { "blast": 600 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.26,
+          "fireRate": 4,
+          "ammoCost": 10,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 1 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -13239,6 +13532,21 @@
           "ammoCost": 0.5,
           "range": 50,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "cube-shot-by-player",
+          "name": "Cube (shot by player)",
+          "damage": { "blast": 600 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.05,
+          "critMultiplier": 1.5,
+          "statusChance": 0.26,
+          "fireRate": 4,
+          "ammoCost": 10,
+          "aoe": { "radius": 6, "centerPct": 1, "edgePct": 1 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
