@@ -5,7 +5,8 @@ import type { GunContext } from './gun';
 import type { Classed } from './heavy';
 import { heavyOf, scaledTo } from './heavy';
 import type { LuaTable } from './lua';
-import { formAttackOf, hasRule, meleeAttackOf } from './meleeAttacks';
+import { attackOrShotOf } from './gunblade';
+import { formAttackOf, hasRule } from './meleeAttacks';
 import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
@@ -42,7 +43,7 @@ const attacksOf = (
   gun: LuaTable,
   context: Classed,
 ): readonly Fields[] => {
-  const [normal, ...rest] = all.flatMap((attack) => meleeAttackOf(attack, context));
+  const [normal, ...rest] = all.flatMap((attack) => attackOrShotOf(attack, context));
   if (normal?.['id'] !== 'normal')
     return [normal, ...rest].filter((attack) => attack !== undefined);
   return [normal, ...heavyOf(gun, normal, context), ...slideOf(gun, normal), ...rest];
@@ -61,6 +62,7 @@ const meleeBlockOf = (
     followThrough: numberAt(gun, 'FollowThrough'),
     stanceClass,
     ...(has('slam') ? { slam: 'slam' } : {}),
+    ...(has('ranged-attack') ? { ranged: 'ranged-attack' } : {}),
     ...(has('second-heavy') ? { secondHeavy: 'second-heavy' } : {}),
   };
 };

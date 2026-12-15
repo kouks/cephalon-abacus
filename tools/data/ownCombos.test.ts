@@ -51,3 +51,18 @@ describe('a weapon’s own combo, in place of its stance’s (their pages, ABA-4
     expect(other.map(({ attackId }) => attackId)).not.toContain('energy-wave');
   });
 });
+
+describe('a gunblade’s combo, firing its gun (the Gunblade page, ABA-470)', () => {
+  it.each([
+    ['redeemer', 90],
+    ['sarpa', 105],
+    ['stropha', 2100],
+    ['vastilok', 207],
+  ])('%s: Bullet Dance’s 3x ranged hit is its shot, %d a pellet, and no firing mode', (...row) => {
+    const [weaponId, shown] = row;
+    const { modes, hits } = swing(weaponId, { id: 'bullet-dance', combo: 'forward-block' });
+    expect(hits[0]?.attackId).toBe('ranged-attack');
+    expect(hits[0]?.shown).toBeCloseTo(shown, 9);
+    expect(modes).not.toContain('ranged-attack');
+  });
+});
