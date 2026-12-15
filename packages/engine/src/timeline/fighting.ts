@@ -11,9 +11,10 @@ import type { EnemyState } from './enemyState';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import type { Pulsing } from './pulse';
+import type { RotationSetup } from './rotationSetup';
 import type { SniperSetup, SniperState } from './sniper';
 import type { Statuses } from './statuses';
-import type { Opportunity, TennokaiSetup } from './tennokai';
+import type { Opportunity } from './tennokai';
 import type { CycleState } from './weaponCycle';
 
 /**
@@ -34,6 +35,8 @@ export type Fighting = {
   readonly sniper?: SniperState;
   /** A rotation's next attack is its heavy attack, or its Tennokai one. Absent: no rotation. */
   readonly heavyNext?: boolean | 'tennokai';
+  /** A rotation's next heavy attack is its second, as they take turns (ABA-396). Absent: none. */
+  readonly second?: boolean;
   /** Tennokai's next opportunity, and the one up (BIBLE §12). Absent: none yet, or not enabled. */
   readonly tennokai?: Opportunity;
   /** The stance combo's next swing, from 0. Absent: no stance. */
@@ -56,20 +59,6 @@ export type Fighting = {
 
 /** One pellet's hit on one part, and when it landed. */
 export type TimedHit = PelletHit & { readonly at: number };
-
-/** A rotation's heavy attack: the count it waits for, what it strikes, and its cycle (BIBLE §12). */
-export type RotationSetup = {
-  readonly at: number;
-  readonly heavy: ComboSetup;
-  readonly cycle: Cycle;
-  /**
-   * The multiplier a melee form turns on at, where the heavy attack is only to turn it on: none
-   * while it is on (BIBLE §14). Absent: a heavy attack each time.
-   */
-  readonly form?: number;
-  /** Its heavy attack on a Tennokai opportunity, which keeps the counter. Absent: not enabled. */
-  readonly tennokai?: TennokaiSetup;
-};
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
 export type Armed = Pick<

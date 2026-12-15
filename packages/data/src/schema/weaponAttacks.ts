@@ -5,10 +5,14 @@ import type { Attack } from './attack';
 type AttackLists = {
   readonly attacks: readonly Attack[];
   readonly incarnon?: { readonly attacks: readonly Attack[] };
-  readonly melee?: { readonly slam?: string; readonly ranged?: string };
+  readonly melee?: {
+    readonly slam?: string;
+    readonly ranged?: string;
+    readonly secondHeavy?: string;
+  };
 };
 
-/** Attack ids are unique in a weapon, and linked attacks, its slam and its ranged name one of them. */
+/** Attack ids are unique in a weapon, and its linked attacks, slam, ranged and second heavy name one. */
 export const checkAttacks = (
   { attacks, incarnon, melee }: AttackLists,
   context: z.RefinementCtx,
@@ -33,7 +37,7 @@ export const checkAttacks = (
       report([...path, 'linkedAttacks', index], `No other attack here has the id "${target}"`);
     }
   });
-  for (const key of ['slam', 'ranged'] as const) {
+  for (const key of ['slam', 'ranged', 'secondHeavy'] as const) {
     const target = melee?.[key];
     if (target !== undefined && !ids.includes(target)) {
       report(['melee', key], `No attack here has the id "${target}"`);

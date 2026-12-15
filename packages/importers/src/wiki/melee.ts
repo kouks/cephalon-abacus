@@ -40,6 +40,23 @@ const attacksOf = (
   return [normal, ...heavyOf(gun, normal, context), ...slideOf(gun, normal), ...rest];
 };
 
+/** Its `melee` block: the stats a combo reads, and its slam and second heavy attack, if it has them. */
+const meleeBlockOf = (
+  gun: LuaTable,
+  stanceClass: ReturnType<typeof classOf>,
+  attacks: ReturnType<typeof attacksOf>,
+) => {
+  const has = (wanted: string) => attacks.some(({ id }) => id === wanted);
+  return {
+    range: numberAt(gun, 'MeleeRange'),
+    comboDuration: numberAt(gun, 'ComboDur'),
+    followThrough: numberAt(gun, 'FollowThrough'),
+    stanceClass,
+    ...(has('slam') ? { slam: 'slam' } : {}),
+    ...(has('second-heavy') ? { secondHeavy: 'second-heavy' } : {}),
+  };
+};
+
 /** One of the wiki's melee weapons, as ours (BIBLE §4, §12); the schema checks it after overrides. */
 export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext): Mapped => {
   const name = stringAt(gun, 'Name') ?? '';
@@ -70,13 +87,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     ...valenceOf(gun),
     ...slotPolaritiesOf(gun, notes),
     ...(weaponClass === 'exalted-weapon' ? { scalesWithAbilityStrength: true } : {}),
-    melee: {
-      range: numberAt(gun, 'MeleeRange'),
-      comboDuration: numberAt(gun, 'ComboDur'),
-      followThrough: numberAt(gun, 'FollowThrough'),
-      stanceClass: weaponClass,
-      ...(attacks.some(({ id }) => id === 'slam') ? { slam: 'slam' } : {}),
-    },
+    melee: meleeBlockOf(gun, weaponClass, attacks),
     attacks,
     ...meleeFormOf(gun, form, notes),
   };

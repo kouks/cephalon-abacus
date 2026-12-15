@@ -19,7 +19,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -220,7 +221,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -338,7 +340,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -455,7 +458,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -573,7 +577,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -691,7 +696,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -815,7 +821,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -933,7 +940,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1066,7 +1074,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1184,7 +1193,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "two-handed-nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1318,7 +1328,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1436,7 +1447,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1553,7 +1565,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1703,7 +1716,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1821,7 +1835,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -1939,7 +1954,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2057,7 +2073,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2175,7 +2192,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2293,7 +2311,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2611,7 +2630,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "blade-and-whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2758,7 +2778,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2876,7 +2897,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -2995,7 +3017,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -3124,7 +3147,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -3305,7 +3329,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -3430,7 +3455,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -3716,7 +3742,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -3881,7 +3908,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4046,7 +4074,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4164,7 +4193,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4281,7 +4311,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4432,7 +4463,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4582,7 +4614,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -4699,7 +4732,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5020,7 +5054,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "rapier",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5138,7 +5173,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "rapier",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5256,7 +5292,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5406,7 +5443,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5626,7 +5664,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "blade-and-whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5774,7 +5813,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -5892,7 +5932,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6041,7 +6082,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6191,7 +6233,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6341,7 +6384,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6490,7 +6534,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6640,7 +6685,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6789,7 +6835,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -6939,7 +6986,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7088,7 +7136,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7237,7 +7286,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7386,7 +7436,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7536,7 +7587,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7686,7 +7738,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7836,7 +7889,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -7954,7 +8008,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -8072,7 +8127,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "rapier",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -8190,7 +8246,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -8340,7 +8397,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -8457,7 +8515,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9079,7 +9138,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9229,7 +9289,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9378,7 +9439,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9496,7 +9558,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9613,7 +9676,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9730,7 +9794,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9848,7 +9913,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -9966,7 +10032,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10084,7 +10151,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10201,7 +10269,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10319,7 +10388,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10436,7 +10506,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10553,7 +10624,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -10713,7 +10785,8 @@
         "comboDuration": 5,
         "followThrough": 1,
         "stanceClass": "assault-saw",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11238,7 +11311,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11356,7 +11430,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11474,7 +11549,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11592,7 +11668,8 @@
         "comboDuration": 6,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11710,7 +11787,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -11844,7 +11922,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12296,7 +12375,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12413,7 +12493,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12531,7 +12612,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12685,7 +12767,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12805,7 +12888,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -12923,7 +13007,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -13088,7 +13173,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -13450,7 +13536,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -13803,7 +13890,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -13921,7 +14009,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "blade-and-whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14069,7 +14158,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14187,7 +14277,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14348,7 +14439,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14499,7 +14591,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14649,7 +14742,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -14767,7 +14861,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -15202,7 +15297,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -15382,7 +15478,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -15562,7 +15659,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -15742,7 +15840,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -15860,7 +15959,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16020,7 +16120,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16137,7 +16238,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16287,7 +16389,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16438,7 +16541,8 @@
         "comboDuration": 5,
         "followThrough": 1,
         "stanceClass": "assault-saw",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16636,7 +16740,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -16754,7 +16859,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "blade-and-whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17047,7 +17153,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17165,7 +17272,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17282,7 +17390,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17443,7 +17552,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17603,7 +17713,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17720,7 +17831,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17838,7 +17950,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -17956,7 +18069,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "blade-and-whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18103,7 +18217,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18227,7 +18342,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18344,7 +18460,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18461,7 +18578,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18611,7 +18729,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18761,7 +18880,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -18922,7 +19042,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19072,7 +19193,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19190,7 +19312,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19307,7 +19430,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "nunchaku",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19425,7 +19549,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "nunchaku",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19542,7 +19667,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19721,7 +19847,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -19871,7 +19998,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20021,7 +20149,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "dual-daggers",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20170,7 +20299,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20287,7 +20417,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20562,7 +20693,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20683,7 +20815,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -20803,7 +20936,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21082,7 +21216,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "two-handed-nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21215,7 +21350,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21336,7 +21472,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21486,7 +21623,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21651,7 +21789,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21800,7 +21939,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -21960,7 +22100,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "sparring",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22140,7 +22281,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22289,7 +22431,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22406,7 +22549,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22566,7 +22710,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22729,7 +22874,8 @@
         "comboDuration": 9,
         "followThrough": 0.5,
         "stanceClass": "nunchaku",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22847,7 +22993,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -22964,7 +23111,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23098,7 +23246,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23232,7 +23381,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23382,7 +23532,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23499,7 +23650,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "gunblade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23639,7 +23791,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "gunblade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23779,7 +23932,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -23896,7 +24050,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24048,7 +24203,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24166,7 +24322,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24284,7 +24441,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24402,7 +24560,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24520,7 +24679,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24638,7 +24798,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "gunblade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24774,7 +24935,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -24892,7 +25054,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25010,7 +25173,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25128,7 +25292,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25246,7 +25411,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25698,7 +25864,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "nunchaku",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25816,7 +25983,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "dagger",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -25967,7 +26135,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26084,7 +26253,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26202,7 +26372,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26319,7 +26490,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26437,7 +26609,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26555,7 +26728,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26673,7 +26847,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "machete",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26834,7 +27009,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -26951,7 +27127,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "gunblade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27091,7 +27268,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "dual-nikanas",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27284,7 +27462,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27401,7 +27580,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27518,7 +27698,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27636,7 +27817,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27753,7 +27935,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "two-handed-nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -27887,7 +28070,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "two-handed-nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28021,7 +28205,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28139,7 +28324,8 @@
         "comboDuration": 5,
         "followThrough": 0.9,
         "stanceClass": "fist",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28257,7 +28443,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28407,7 +28594,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "sword-and-shield",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28525,7 +28713,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28644,7 +28833,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28762,7 +28952,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "two-handed-nikana",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -28895,7 +29086,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29060,7 +29252,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29178,7 +29371,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "staff",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29296,7 +29490,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29414,7 +29609,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "tonfa",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29564,7 +29760,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -29713,7 +29910,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "dual-swords",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30064,7 +30262,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "gunblade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30204,7 +30403,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "polearm",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30321,7 +30521,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30439,7 +30640,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30556,7 +30758,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30674,7 +30877,8 @@
         "comboDuration": 5,
         "followThrough": 0.8,
         "stanceClass": "claws",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30791,7 +30995,8 @@
         "comboDuration": 5,
         "followThrough": 0.5,
         "stanceClass": "whip",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -30909,7 +31114,8 @@
         "comboDuration": 5,
         "followThrough": 0.7,
         "stanceClass": "warfan",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31043,7 +31249,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "bayonet",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31176,7 +31383,8 @@
         "comboDuration": 10,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31293,7 +31501,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31411,7 +31620,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31529,7 +31739,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31633,7 +31844,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -31882,7 +32094,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "hammer",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -32036,7 +32249,8 @@
         "comboDuration": 5,
         "followThrough": 0.4,
         "stanceClass": "heavy-scythe",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {
@@ -32201,7 +32415,8 @@
         "comboDuration": 5,
         "followThrough": 0.6,
         "stanceClass": "heavy-blade",
-        "slam": "slam"
+        "slam": "slam",
+        "secondHeavy": "second-heavy"
       },
       "attacks": [
         {

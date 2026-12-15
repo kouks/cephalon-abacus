@@ -65,7 +65,9 @@ const heavyDps = (weaponId: string, heavyId: string | undefined, combo: number) 
 const lineOf = (weaponId: string) => {
   const normal = metricsOf(weaponId).sustainedDps;
   const rotations = [2, 7, 12].map((heavyAt) => metricsOf(weaponId, { heavyAt }).rotation);
-  const heavyId = rotations[0]?.steps.at(-1)?.attackId;
+  // The first heavy attack: the first step that isn't a swing, as a second one follows it (ABA-396).
+  const [swing, ...rest] = rotations[0]?.steps ?? [];
+  const heavyId = rest.find(({ attackId }) => attackId !== swing?.attackId)?.attackId;
   const heavies = [0, 120, 220].map((combo) => dps(heavyDps(weaponId, heavyId, combo)));
   const rotating = rotations.map((rotation) => dps(rotation?.dps ?? 0));
   return `${weaponId}: normal ${dps(normal)}, ${heavyId} ${heavies.join('/')}, rotation ${rotating.join('/')}`;

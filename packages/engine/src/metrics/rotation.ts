@@ -6,7 +6,7 @@ import { comboCount, keptCount } from '@/build/combo';
 import { meleeFormAt } from '@/build/stats/formAmmo';
 import type { Warning } from '@/build/types';
 
-import { rotationHeavy } from './firingModes';
+import { rotationHeavies } from './firingModes';
 import { steadyCounts } from './rotationCount';
 import type { RotationStep, Setting } from './rotationSwings';
 import { pointsOf, stepOf, swingPoints, swingsOf } from './rotationSwings';
@@ -52,7 +52,8 @@ const totalsOf = (heavyAt: number, steps: readonly RotationStep[]): Rotation => 
 
 type Rotating = Setting & {
   readonly swing: Attack;
-  readonly heavy: Attack;
+  /** Its heavy attacks, which alternate: a share of each a cycle (ABA-396). */
+  readonly heavies: readonly Attack[];
   readonly stance: TimedCombo | undefined;
 };
 
@@ -60,13 +61,15 @@ type Rotating = Setting & {
  * Each cycle once steady: swings until the count gets to the one the heavy attack waits for, then
  * the heavy attack at the count they got to. It keeps its share of that and of its own points (a
  * glaive's throw), or the initial combo if more, which grows back at 40 a second before the next
- * swing (BIBLE §12). With a stance, the swings are its combo's, in order from its first.
+ * swing (BIBLE §12). With a stance, the swings are its combo's, in order from its first. Two heavy
+ * attacks alternate, so each is half the cycles (ABA-396).
  */
-const steadyOf = (heavyAt: number, { swing, heavy, stance, ...setting }: Rotating) => {
+const steadyOf = (heavyAt: number, { swing, heavies, stance, ...setting }: Rotating) => {
   const { combo, loadout } = setting;
   const swings = swingsOf(setting, swing, stance);
   const points = swings.map((each) => swingPoints(setting, each));
   if (points.every((each) => each === 0)) return undefined;
+  const heavy = must(heavies[0], 'A rotation has a heavy attack');
   const own = pointsOf(setting, { attack: heavy });
   const whole = loadout.assumptions.heavyKeepsWholeCount;
   // shortcut: the initial combo is all back by the next swing (40 a second over the heavy attack's
@@ -83,7 +86,15 @@ const steadyOf = (heavyAt: number, { swing, heavy, stance, ...setting }: Rotatin
   const totals = totalsOf(heavyAt, [
     ...climbed,
     ...tennokai.steps,
-    ...counts.heavies.map((each) => stepOf(setting, { landings: [{ attack: heavy }] }, each)),
+    ...heavies.flatMap((attack) =>
+      counts.heavies.map((each) =>
+        stepOf(
+          setting,
+          { landings: [{ attack }] },
+          { ...each, count: each.count / heavies.length },
+        ),
+      ),
+    ),
   ]);
   return { ...totals, ...(tennokai.share === undefined ? {} : { tennokai: tennokai.share }) };
 };
@@ -117,12 +128,12 @@ export const rotationOf = (
   if (heavyAt === 'form') return forForm(loadout);
   const { combo, weapon } = loadout;
   const swing = weapon.attacks.find(({ id }) => id === attackId);
-  const heavy = swing === undefined ? undefined : rotationHeavy(weapon, swing);
+  const heavies = swing === undefined ? [] : rotationHeavies(weapon, swing);
   const rotation =
-    combo === undefined || swing === undefined || heavy === undefined
+    combo === undefined || swing === undefined || heavies.length === 0
       ? undefined
       : steadyOf(heavyAt, {
-          ...{ loadout, combo, fight, swing, heavy },
+          ...{ loadout, combo, fight, swing, heavies },
           stance: timedCombo(swungOf(stance, { weapon, attackId }).swung, loadout),
         });
   return rotation === undefined
