@@ -103,6 +103,34 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(attacks[2]).not.toHaveProperty('forcedProcs');
   });
 
+  it('fires a gunblade’s gun on a heavy attack, each hit a share of one pellet (ABA-395)', () => {
+    const gun = `{ AttackName = "Ranged Attack", Damage = { Blast = 80 }, Multishot = 10,
+      ShotType = "Hit-Scan", CritChance = 0.24, CritMultiplier = 2.2, StatusChance = 0.09,
+      FireRate = 1, PunchThrough = 1, ChargeTime = 0.39, ForcedProcs = { "Impact" },
+      Falloff = { StartRange = 10, EndRange = 30, Reduction = 0.9375 } },
+    { AttackName = "Spectral Dagger"`;
+    const gunblade = weaponOf('Gunblade').replace('{ AttackName = "Spectral Dagger"', gun);
+    const { attacks, notes } = meleeFrom(gunblade);
+    expect(attacks[1]).toMatchObject({
+      damage: { blast: 320 },
+      multishot: 10,
+      shotType: 'hitscan',
+      critChance: 0.24,
+      statusChance: 0.09,
+      punchThrough: 1,
+      falloff: { start: 10, end: 30, minPct: 0.0625 },
+      trigger: 'charge',
+      chargeTime: 0.4,
+    });
+    expect(attacks[1]).not.toHaveProperty('forcedProcs');
+    expect(attacks[3]).toMatchObject({
+      damage: { blast: 80 },
+      forcedProcs: [{ status: 'ragdoll', count: 1 }],
+    });
+    expect(notes).toContain('leftOut.Ranged Attack.Attacks: "no rule"');
+    expect(meleeFrom(weaponOf('Gunblade')).notes).toContain('Heavy Attack.Ranged Attack: "none"');
+  });
+
   it('makes an Incarnon weapon’s unmapped attack its form, as the Incarnon page times it', () => {
     const innodem = weaponOf('Dagger')
       .replace('Name = "Sharp Thing"', 'Name = "Innodem", Traits = { "Zariman", "Incarnon" }')

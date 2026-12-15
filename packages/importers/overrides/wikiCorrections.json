@@ -159,6 +159,14 @@
         "ExplosionDelay": 0.7
       },
       "reason": "The wiki gives 0.6 s and notes \"0.6 - 0.8\" beside it: the middle of that, 0.7 s, every time (Pavel, ABA-412)."
+    },
+    {
+      "entry": "Sarpa",
+      "attack": "Ranged Attack",
+      "fields": {
+        "Multishot": 5
+      },
+      "reason": "The data gives one bullet, but the Sarpa's page says each shot is a burst of 5 bullets, and its heavy attack a 4x multiplier from the 175 shot damage, 5 bullets of 35 (ABA-395)."
     }
   ]
 }
