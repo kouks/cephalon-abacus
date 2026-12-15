@@ -11,58 +11,6 @@
     { "on": "2026-11-28", "words": "yes I can confirm that those were the conditions." }
   ],
   "notes": "Asked for in the Simulacrum, AI paused, Steel Path off, a plain Lancer at level 110 (1,449 armor), no aura, the T-46 Lanka build at rank 30, charged and unscoped at the body from about 10 m, at least 7 s between Lanka hits so its shot combo never builds, with Corrosive stacks put on by a melee with only Toxin and Electricity, and no numbers predicted; which melee is not recorded. At level 110 the three rules show different numbers at every count from 1 to 10. Every reading fits the armor left rounded down, which the engine does for every strip (T-48). Keeping the fraction would show 4,326 to 5,944 and a white 3,146; rounding the amount stripped down, 4,324 to 5,943 and a white 3,145.",
-  "weapons": [
-    {
-      "id": "lanka",
-      "name": "Lanka",
-      "uniqueName": "/Lotus/Weapons/ClanTech/Energy/Railgun",
-      "source": "https://wiki.warframe.com/w/Lanka",
-      "gameVersion": "44.1.4.1",
-      "slot": "primary",
-      "class": ["sniper"],
-      "maxRank": 30,
-      "ammo": { "magazine": 10, "maxAmmo": 72, "reloadStyle": "magazine", "reloadTime": 2 },
-      "attacks": [
-        {
-          "id": "partially-charged",
-          "name": "Partially Charged Shot",
-          "damage": { "electricity": 200 },
-          "trigger": "charge",
-          "chargeTime": 0.33,
-          "afterCharge": "none",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "falloff": { "start": 400, "end": 600, "minPct": 0.5 },
-          "projectileSpeed": 200,
-          "punchThrough": 1.5,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "charged",
-          "name": "Charged Shot",
-          "damage": { "electricity": 525 },
-          "trigger": "charge",
-          "chargeTime": 1,
-          "afterCharge": "none",
-          "shotType": "projectile",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 1,
-          "projectileSpeed": 250,
-          "punchThrough": 5,
-          "flags": ["canHeadshot", "canCrit"]
-        }
-      ]
-    }
-  ],
   "tolerance": { "hits": 0.5 },
   "cases": [
     {
@@ -70,7 +18,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -95,7 +43,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -126,7 +74,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -157,7 +105,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -188,7 +136,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -219,7 +167,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -250,7 +198,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -281,7 +229,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },
@@ -312,7 +260,7 @@
       "scenario": {
         "build": {
           "weaponId": "lanka",
-          "attackId": "charged",
+          "attackId": "charged-shot",
           "modules": [
             { "moduleId": "serration", "rank": 10 },
             { "moduleId": "radiated-reload", "rank": 3 },

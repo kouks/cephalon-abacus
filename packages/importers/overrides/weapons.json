@@ -1274,7 +1274,7 @@
     },
     {
       "weapon": "neutralizer",
-      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.16x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Neutralize ability's page), 1.25 × strength − 1 at its top rank (ABA-435).",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.16x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Neutralize ability's page), 1.25 × strength − 1 at its top rank (ABA-435). Its zoom levels' bonuses are not in the data: \"+40% / +60% / +80% critical damage multiplier\" at 2.5x, 4.0x and 8.0x (its page, ABA-439).",
       "fields": {
         "scalesWithAbilityStrength": null,
         "innatePassives": [
@@ -1290,6 +1290,38 @@
             "bucket": "damage.base",
             "op": "STACKING_MULTIPLY",
             "value": -1
+          }
+        ],
+        "zoomLevels": [
+          {
+            "zoom": 2.5,
+            "effects": [
+              {
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.4
+              }
+            ]
+          },
+          {
+            "zoom": 4,
+            "effects": [
+              {
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "zoom": 8,
+            "effects": [
+              {
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.8
+              }
+            ]
           }
         ]
       }
@@ -1358,6 +1390,15 @@
             "value": 1.5
           }
         ]
+      }
+    },
+    {
+      "weapon": "komorex",
+      "reason": "Only the second zoom sets off its explosion: \"Zoom again to fire a bursting viral round\" (its codex entry, quoted on its page, ABA-439).",
+      "attacks": {
+        "3-5x-zoom-radial-attack": {
+          "zoom": 3.5
+        }
       }
     }
   ]

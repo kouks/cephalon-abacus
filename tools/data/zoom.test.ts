@@ -68,3 +68,64 @@ describe('Vectis Prime’s zoom levels (BIBLE §11, ABA-55)', () => {
     expect(aimed(6)).toEqual(['whileAiming 1']);
   });
 });
+type With = { readonly modules?: readonly string[]; readonly attackId?: string };
+
+/** A weapon's firing mode, its first unless named, on a Runner's body as the build aims it. */
+const aimedWith = (weaponId: string, aiming: Aiming, { modules = [], attackId }: With = {}) => {
+  const build = {
+    ...scenario.build,
+    weaponId,
+    modules: modules.map((moduleId) => ({ moduleId })),
+    aiming,
+  };
+  const enemy = { id: 'runner', level: 1, steelPath: false, modifiers: [] };
+  const parsed = scenarioSchema.parse({ ...scenario, build, enemy, aim: { head: 0, body: 1 } });
+  const { byAttack } = evaluate(parsed, library);
+  const named = byAttack.find((each) => each.attackId === attackId);
+  return must(named ?? byAttack[0], 'An attack');
+};
+
+const firstHit = (aimed: ReturnType<typeof aimedWith>) =>
+  must(aimed.shots[0]?.shot.hits[0], 'A hit').hit;
+
+describe('the snipers’ zoom bonuses (ABA-439)', () => {
+  it.each([
+    { aiming: 2.5, bonus: 0.35 },
+    { aiming: 5, bonus: 0.5 },
+  ])(
+    'rubico prime crit damage at $aiming is +$bonus, added to Vital Sense',
+    ({ aiming, bonus }) => {
+      const multiplier = (at: Aiming) =>
+        aimedWith('rubico-prime', at, { modules: ['vital-sense'] }).stats.critMultiplier.value;
+      expect(multiplier(aiming) / multiplier(false)).toBeCloseTo((2.2 + bonus) / 2.2, 9);
+    },
+  );
+
+  it('lanka crit chance with point strike at 8x is 112.5%, added after mods', () => {
+    const chance = (aiming: Aiming) => {
+      const aimed = aimedWith('lanka', aiming, {
+        modules: ['point-strike'],
+        attackId: 'charged-shot',
+      });
+      return firstHit(aimed).crit.chance.value;
+    };
+    expect(chance(false)).toBeCloseTo(0.25 * 2.5, 12);
+    expect(chance(8)).toBeCloseTo(0.25 * 2.5 + 0.5, 12);
+  });
+
+  it('give the komorex at 3.5x twice its Impact, Puncture and Slash, a quarter of its fire rate, and its explosion', () => {
+    const [hip, low, high] = [false, 2, 3.5].map((aiming) => aimedWith('komorex', aiming));
+    const [from, at] = [must(hip, 'From the hip'), must(high, 'At 3.5x')];
+    const shares = (aimed: typeof at) =>
+      firstHit(aimed)
+        .trace.factors.filter(({ name }) => name === 'share')
+        .map(({ value }) => value * 32);
+    // 9.7, 40.74 and 46.56 of 97 in 32nds: 3, 13 and 15, then twice as much, 6, 27 and 31.
+    expect([shares(from), shares(at)]).toEqual([
+      [3, 13, 15],
+      [6, 27, 31],
+    ]);
+    expect(at.stats.fireRate.value / from.stats.fireRate.value).toBeCloseTo(0.25, 12);
+    expect([hip, low, high].map((each) => each?.shots.length)).toEqual([1, 1, 2]);
+  });
+});

@@ -20,7 +20,7 @@ const gunFrom = (lua: string) => {
 const LAUNCHER = `{
   Name = "Big Gun", Link = "Big Gun", Slot = "Primary", Class = "Launcher", MaxRank = 30,
   Magazine = 5, Reload = 2.5, AmmoMax = math.huge, Trigger = "Active", IncarnonChargeGain = 3,
-  Zoom = { "3x Zoom (+30% Headshot Damage)", "6x (+20% Critical Chance)" },
+  Zoom = { "3x Zoom (+30% Headshot Damage)", "6x (+20% Reload Speed)" },
   Attacks = {
     { AttackIndex = 1, AttackName = "Normal Attack", Damage = { Impact = 75 }, AmmoCost = 1,
       CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.1, FireRate = 1, Multishot = 1,
@@ -79,7 +79,7 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
   it('notes what it has no rule for, rather than guess, and drops a stagger (ABA-289)', () => {
     const { gun, notes } = gunFrom(LAUNCHER);
     expect(notes).toEqual([
-      'Zoom: "6x (+20% Critical Chance)"',
+      'Zoom: "6x (+20% Reload Speed)"',
       'Normal Attack.ForcedProcs: "Frenzy"',
     ]);
     expect(gun.attacks[0]).toMatchObject({ forcedProcs: [{ status: 'knockback', count: 1 }] });
