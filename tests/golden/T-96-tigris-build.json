@@ -1,0 +1,393 @@
+{
+  "id": "T-96",
+  "question": "A Tigris build's pellets with Roar at 100% and 200% ability strength, and with Shrapnel Shot",
+  "bible": "§13",
+  "gameVersion": "45.0.2.1",
+  "reports": [
+    {
+      "on": "2026-12-15",
+      "words": "Tigris Prime with mod configuration suggested in setup\nNo abilities used\n- 1509 white x 14, 6339 yellow x 2\nRhino with 100% str roar, no shrapnel shot\n- 1996 white x 11, 8384 yellow x 5\nRhino with 100% str roar and shrapnel shot\n- 1996 white x 6, 12336 yellow x 5\nRhino with 200% str roar, no shrapnel shot\n- 2482 white x 12, 10428 yellow x 4\n- 2482 white x 4 (2 punctures), 10428 yellow, 62571 yellow slash\nRhino with 200% str roar and shrapnel shot\n- 2482 white x 13, 15345 yellow x 2\nNo orange crits observed during [tests](https://youtu.be/jcxtu5PTDp8)."
+    },
+    {
+      "on": "2026-12-15",
+      "words": "I can confirm the numbers."
+    }
+  ],
+  "notes": "Read by rho-94 in https://github.com/kouks/cephalon-abacus/issues/266, with a video, on the live game, 45.0.2.1 that day, and confirmed by Pavel on 2026-12-15. Simulacrum, AI paused, Steel Path off, a rank 30 Tigris Prime with Primed Point Blank, Hell's Chamber, Primed Ravage, Blunderbuss, Vicious Spread, Shrapnel Shot and Primed Bane of Infested at max rank, no arcane, on Rhino, at the body of a level 200 Infested Runner about 4 m away, inside the shotgun's falloff. Every number fits the library at 44.1.4.1, so Update 45 changed nothing this build uses. Roar's +50% at 100% ability strength adds to Primed Bane of Infested's +55%: x2.05 against x1.55, 1,508.89 to 1,995.63, and +100% at 200% strength x2.55, 2,482.37, where multiplying would give x1.5 and x2. Shrapnel Shot's +99% adds to Primed Ravage's +110%, a crit multiplier of 2 x 3.09 = 6.18 against 4.2, and the whites stay. The 62,571 in phase 4 is a crit pellet in the head: the Runner's head is x3, and x2 more for a crit headshot, 6 x 10,428.48 = 62,570.88. No orange, as the build's crit chance is 10% x 1.9 = 19%.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, no abilities",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": false
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1509,
+          "yellow": 6339
+        }
+      }
+    },
+    {
+      "name": "Phase 2, Roar at 100% strength",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "roar"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 1
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1996,
+          "yellow": 8384
+        }
+      }
+    },
+    {
+      "name": "Phase 3, Roar at 100% strength, aimed after a kill: Shrapnel Shot",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "roar"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "shrapnel-shot",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "abilityStrength": 1
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1996,
+          "yellow": 12336
+        }
+      }
+    },
+    {
+      "name": "Phase 4, Roar at 200% strength",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "roar"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 2
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2482,
+          "yellow": 10428
+        }
+      }
+    },
+    {
+      "name": "Phase 4, Roar at 200% strength, a pellet in the head",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "roar"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "aiming": false,
+          "abilityStrength": 2
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 62571
+        }
+      }
+    },
+    {
+      "name": "Phase 5, Roar at 200% strength, aimed after a kill: Shrapnel Shot",
+      "scenario": {
+        "build": {
+          "weaponId": "tigris-prime",
+          "modules": [
+            {
+              "moduleId": "primed-point-blank"
+            },
+            {
+              "moduleId": "hells-chamber"
+            },
+            {
+              "moduleId": "primed-ravage"
+            },
+            {
+              "moduleId": "blunderbuss"
+            },
+            {
+              "moduleId": "vicious-spread"
+            },
+            {
+              "moduleId": "shrapnel-shot"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "roar"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "shrapnel-shot",
+                "trigger": "onKill",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "aiming": true,
+          "abilityStrength": 2
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 4,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2482,
+          "yellow": 15345
+        }
+      }
+    }
+  ]
+}
