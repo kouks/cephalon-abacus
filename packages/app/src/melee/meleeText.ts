@@ -32,17 +32,23 @@ const stanceWords = (build: Build, context: MeleeContext) =>
   isNormal(build, context) ? [slottedOf(build, context)?.name ?? 'No stance'] : [];
 
 /** "Heavy at 12x", or "Heavy to activate Incarnon" for one only to turn the form on (ABA-386). */
-const heavyWords = ({ heavyAt }: Build) => {
+const heavyAtWords = ({ heavyAt }: Build) => {
   if (heavyAt === undefined) return [];
   return [heavyAt === 'form' ? 'Heavy to activate Incarnon' : `Heavy at ${String(heavyAt)}x`];
 };
+
+/** The heavy rule, and "Heavy on Tennokai" where a Tennokai mod is on the build (ABA-428). */
+const heavyWords = (build: Build, { hasTennokai }: MeleeContext) => [
+  ...heavyAtWords(build),
+  ...(hasTennokai && build.heavyOnOpportunity === true ? ['Heavy on Tennokai'] : []),
+];
 
 const detailOf = (build: Build, context: MeleeContext) => {
   const heavy = isHeavy(build, context);
   const multiplier = comboMultiplierOf(build.combo ?? 0, context.weapon);
   return [
     ...stanceWords(build, context),
-    ...(heavy ? [] : heavyWords(build)),
+    ...(heavy ? [] : heavyWords(build, context)),
     ...(multiplier > 1 || heavy ? [`From a ${formatMultiplier(multiplier)} combo`] : []),
   ].join(' · ');
 };

@@ -10,11 +10,15 @@ export const MELEE_AIM = { head: 0.15, body: 0.85 } as const;
 /** A firing mode as the engine names it: `Result.byAttack`'s id and name. */
 export type Mode = { readonly attackId: string; readonly name: string };
 
-/** What a melee build is set up from: its weapon, its firing modes and every stance there is. */
+/**
+ * What a melee build is set up from: its weapon, its firing modes, every stance there is, and whether
+ * a module on the build turns Tennokai on (ABA-428).
+ */
 export type MeleeContext = {
   readonly weapon: Weapon;
   readonly modes: readonly Mode[];
   readonly stances: readonly Stance[];
+  readonly hasTennokai: boolean;
 };
 
 /** What the stances are picked from: the weapon and every stance there is. */

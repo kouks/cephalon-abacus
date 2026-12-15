@@ -6,6 +6,7 @@ import { NumberField } from '@/ui/NumberField/NumberField';
 import { RadioGroup } from '@/ui/RadioGroup/RadioGroup';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { Select } from '@/ui/Select/Select';
+import { SwitchField } from '@/ui/SwitchField/SwitchField';
 
 import type { MeleeContext } from '../meleeSetup';
 import * as styles from './MeleeDialog.css';
@@ -40,7 +41,7 @@ const AttackField = ({ attack: { isSelect, ...attack } }: Pick<Fields, 'attack'>
 /**
  * A melee weapon's setup in one place (ABA-383): the stance in its slot and the combo the fight starts
  * at on the left; the attack, the stance's combo where it has a choice of them, and when to heavy
- * attack on the right. Each change applies at once.
+ * attack, on Tennokai too with a Tennokai mod, on the right. Each change applies at once.
  */
 export const MeleeDialog = (props: MeleeDialogProps) => {
   const fields = useMeleeDialog(props);
@@ -66,6 +67,7 @@ export const MeleeDialog = (props: MeleeDialogProps) => {
           {fields.heavy !== undefined && (
             <div className={styles.heavy}>
               <Select {...fields.heavy} />
+              {fields.tennokai !== undefined && <SwitchField {...fields.tennokai} />}
             </div>
           )}
         </div>

@@ -4,8 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Panel } from '@/ui/Panel/Panel';
 import { Select } from '@/ui/Select/Select';
-import * as control from '@/ui/Control.css';
-import { Switch, type SwitchProps } from '@/ui/Switch/Switch';
+import { SwitchField } from '@/ui/SwitchField/SwitchField';
 
 import * as styles from './CombatPanel.css';
 import { useCombatPanel } from './CombatPanel.hooks';
@@ -16,18 +15,6 @@ export type CombatPanelProps = {
   readonly weapon: Weapon;
   readonly onChange: (scenario: Scenario) => void;
 };
-
-/** A switch laid out as a field: its label above, and On or Off beside it in the box row. */
-const SwitchField = (props: SwitchProps) => (
-  <div className={control.field}>
-    <span className={control.label} aria-hidden="true">
-      {props.label}
-    </span>
-    <div className={styles.switchBox}>
-      <Switch {...props} isLabelHidden states={props.states ?? { on: 'On', off: 'Off' }} />
-    </div>
-  </div>
-);
 
 /**
  * A gun's fight settings, each in the scenario's units: aiming, the form for an Incarnon weapon, and

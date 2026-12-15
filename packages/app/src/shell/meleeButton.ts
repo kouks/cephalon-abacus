@@ -1,3 +1,4 @@
+import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
@@ -5,6 +6,12 @@ import { slottedOf } from '@/melee/meleeSetup';
 import { STANCE_CAPACITY } from '@/mods/capacity';
 
 import type { WeaponSectionProps } from './WeaponSection/WeaponSection';
+
+/** Whether a module on the build turns Tennokai on: a Tennokai mod (ABA-428). */
+const hasTennokaiOn = ({ modules }: Scenario['build'], library: Library) =>
+  modules.some(({ moduleId }) =>
+    library.modules.get(moduleId)?.effects.some(({ bucket }) => bucket === 'tennokai.enabled'),
+  );
 
 /**
  * A melee weapon's Melee button, in place of its Firing mode Select, once its firing modes are known
@@ -17,7 +24,12 @@ export const meleePartsOf = (props: WeaponSectionProps, weapon: Weapon) => {
   const isSlotted = slottedOf(build.build, { weapon, stances }) !== undefined;
   const melee = attacks && {
     build: build.build,
-    context: { weapon, modes: attacks, stances },
+    context: {
+      weapon,
+      modes: attacks,
+      stances,
+      hasTennokai: hasTennokaiOn(build.build, props.library),
+    },
     buildName: props.buildName,
     onChange: (next: Scenario['build']) => {
       onChange({ ...build, build: next });

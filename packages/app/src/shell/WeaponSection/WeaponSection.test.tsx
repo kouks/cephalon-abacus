@@ -233,6 +233,18 @@ it('has the Melee button in place of a firing mode for a melee weapon, which wri
   expect(onChange.mock.lastCall?.[0].build.stance?.id).toBe('cleaving-whirlwind');
 });
 
+it('offers a heavy attack on Tennokai with a Tennokai mod on the build alone (ABA-428)', async () => {
+  withStats('gram-prime', { modules: [{ moduleId: 'disciplines-merit' }] });
+  await userEvent.click(screen.getByRole('button', { name: 'Normal attack, No stance' }));
+  expect(screen.getByRole('switch', { name: 'Heavy on Tennokai' })).toBeTruthy();
+});
+
+it('has no heavy attack on Tennokai without a Tennokai mod', async () => {
+  withStats('gram-prime', { modules: [{ moduleId: 'pressure-point' }] });
+  await userEvent.click(screen.getByRole('button', { name: 'Normal attack, No stance' }));
+  expect(screen.queryByRole('switch', { name: 'Heavy on Tennokai' })).toBeNull();
+});
+
 it('has 10 more capacity with a named stance in its slot, and none more without', () => {
   withStats('gram-prime', { stance: { id: 'cleaving-whirlwind' } });
   const meter = screen.getByRole('meter', { name: 'Capacity' });
