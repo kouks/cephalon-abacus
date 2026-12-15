@@ -39,12 +39,11 @@ export const TRIGGERS: Readonly<Record<string, Attack['trigger']>> = {
 
 /**
  * What follows a charged shot where the wiki's Fire Rate page says other than its fire delay: the
- * Lanka goes straight to its next charge, and the page names the Epitaph an exception with no rule,
- * so it has none and stays a note.
+ * Lanka goes straight to its next charge. The page names the Epitaph an exception too, but the
+ * Epitaph's own page says it waits its fire delay and never reloads, which is the rule (ABA-331).
  */
-export const AFTER_CHARGE: Readonly<Record<string, Attack['afterCharge'] | undefined>> = {
+export const AFTER_CHARGE: Readonly<Record<string, Attack['afterCharge']>> = {
   Lanka: 'none',
-  Epitaph: undefined,
 };
 
 export const SHOT_TYPES: Readonly<Record<string, Attack['shotType']>> = {

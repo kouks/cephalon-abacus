@@ -1205,6 +1205,15 @@
       "fields": {
         "family": "sagek"
       }
+    },
+    {
+      "weapon": "epitaph",
+      "reason": "Its charged shot deals twice the data module's and the Arsenal's 300: T-118 read 731 white with no mods on a level 100 Charger, where 300 gives 365.6, and every reading carried the x2. The Epitaph page's Known Bugs speak of a charge bonus (2x) on charged shots (ABA-331). Whether Epitaph Prime's doubles too waits for T-128.",
+      "attacks": {
+        "charged-shot": {
+          "damage": { "impact": 240, "puncture": 90, "slash": 270 }
+        }
+      }
     }
   ]
 }
