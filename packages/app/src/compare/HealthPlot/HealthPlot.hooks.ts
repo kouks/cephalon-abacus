@@ -17,7 +17,13 @@ export const useHealthPlot = ({ builds, end, isMonteCarlo }: HealthPlotProps) =>
     ticks: health.ticks.map(({ value, label }) => ({ label, style: { top: y(value) } })),
     lines: health.lines.map((line) => ({
       ...line,
-      series: { points: line.points, end, most: health.most, color: buildColour(line.colour) },
+      series: {
+        points: line.points,
+        end,
+        until: line.end.t,
+        most: health.most,
+        color: buildColour(line.colour),
+      },
       style: { ...buildPaint(line.colour), ...at(line.end) },
     })),
     labels: endLabelsOf(health.lines, { end, most: health.most }).map((label) => ({
