@@ -1945,6 +1945,39 @@
       ]
     },
     {
+      "id": "cantare",
+      "name": "Cantare",
+      "uniqueName": "/Lotus/Weapons/Tenno/ThrowingWeapons/TnChoirframeKunai/TnChoirframeKunai",
+      "source": "https://wiki.warframe.com/w/Cantare",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["thrown"],
+      "compatTags": ["PROJECTILE", "THROWN"],
+      "family": "cantare",
+      "maxRank": 30,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 6, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 27, "slash": 63 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.18,
+          "critMultiplier": 2,
+          "statusChance": 0.22,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "punchThrough": 1.4,
+          "projectileSpeed": 70,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "castanas",
       "name": "Castanas",
       "uniqueName": "/Lotus/Weapons/Tenno/ThrowingWeapons/StickyBomb/StickyBombs",
@@ -2252,6 +2285,39 @@
           "ammoCost": 0,
           "aoe": { "radius": 0.7, "centerPct": 1, "edgePct": 0.8 },
           "flags": ["canCrit", "isAoE"]
+        }
+      ]
+    },
+    {
+      "id": "cycron",
+      "name": "Cycron",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
+      "source": "https://wiki.warframe.com/w/Cycron",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["BEAM", "BATTERY"],
+      "family": "cycron",
+      "maxRank": 30,
+      "polarities": ["naramon", "naramon"],
+      "exilusPolarity": "naramon",
+      "ammo": { "magazine": 40, "reloadStyle": "battery", "regenRate": 40, "regenDelay": 1 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 8, "radiation": 10, "slash": 5 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.12,
+          "critMultiplier": 1.8,
+          "statusChance": 0.3,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "punchThrough": 1,
+          "range": 24,
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -6148,6 +6214,37 @@
       ]
     },
     {
+      "id": "plinx",
+      "name": "Plinx",
+      "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpSonificBlastor/CrpBlastorWeapon",
+      "source": "https://wiki.warframe.com/w/Plinx",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "BATTERY"],
+      "family": "plinx",
+      "maxRank": 30,
+      "exilusPolarity": "madurai",
+      "ammo": { "magazine": 10, "reloadStyle": "battery", "regenRate": 20, "regenDelay": 0.8 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 20, "puncture": 26 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.32,
+          "critMultiplier": 3,
+          "statusChance": 0.04,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "range": 100,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "pox",
       "name": "Pox",
       "uniqueName": "/Lotus/Weapons/Infested/Pistols/InfProximityStars/InfProximityStars",
@@ -6754,6 +6851,52 @@
           "projectileSpeed": 100,
           "gunCOMode": { "partial": 0.25 },
           "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "riot-848",
+      "name": "Riot-848",
+      "uniqueName": "/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon",
+      "source": "https://wiki.warframe.com/w/Riot-848",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "family": "riot-848",
+      "maxRank": 30,
+      "polarities": ["madurai"],
+      "ammo": { "magazine": 16, "reloadStyle": "magazine", "reloadTime": 1.2 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "puncture": 12 },
+          "trigger": "auto",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.2,
+          "statusChance": 0.26,
+          "fireRate": 8,
+          "ammoCost": 1,
+          "projectileSpeed": 120,
+          "linkedAttacks": ["radial-attack"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "radial-attack",
+          "name": "Radial Attack",
+          "damage": { "blast": 48 },
+          "trigger": "auto",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.26,
+          "critMultiplier": 2.2,
+          "statusChance": 0.26,
+          "fireRate": 8,
+          "ammoCost": 0,
+          "aoe": { "radius": 1.5, "centerPct": 1, "edgePct": 0.5 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -7713,6 +7856,40 @@
       ]
     },
     {
+      "id": "tenet-cycron",
+      "name": "Tenet Cycron",
+      "uniqueName": "/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
+      "source": "https://wiki.warframe.com/w/Tenet_Cycron",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["BEAM", "BATTERY"],
+      "family": "cycron",
+      "maxRank": 40,
+      "polarities": ["naramon", "naramon"],
+      "exilusPolarity": "naramon",
+      "valence": true,
+      "ammo": { "magazine": 40, "reloadStyle": "battery", "regenRate": 40, "regenDelay": 0.5 },
+      "attacks": [
+        {
+          "id": "normal",
+          "name": "Normal Attack",
+          "damage": { "heat": 22 },
+          "trigger": "held",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 1.8,
+          "statusChance": 0.4,
+          "fireRate": 12,
+          "ammoCost": 0.5,
+          "punchThrough": 1,
+          "range": 28,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
       "id": "tenet-diplos",
       "name": "Tenet Diplos",
       "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
@@ -7747,6 +7924,39 @@
           "ammoCost": 1,
           "punchThrough": 1,
           "projectileSpeed": 50,
+          "flags": ["canHeadshot", "canCrit"]
+        }
+      ]
+    },
+    {
+      "id": "tenet-plinx",
+      "name": "Tenet Plinx",
+      "uniqueName": "/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
+      "source": "https://wiki.warframe.com/w/Tenet_Plinx",
+      "gameVersion": "44.1.4.1",
+      "slot": "secondary",
+      "class": ["pistol"],
+      "compatTags": ["PROJECTILE", "AOE", "BATTERY"],
+      "family": "plinx",
+      "maxRank": 40,
+      "polarities": ["madurai", "madurai"],
+      "exilusPolarity": "madurai",
+      "valence": true,
+      "ammo": { "magazine": 10, "reloadStyle": "battery", "regenRate": 20, "regenDelay": 0.8 },
+      "attacks": [
+        {
+          "id": "semi-auto",
+          "name": "Semi-Auto",
+          "damage": { "heat": 30, "puncture": 40 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.44,
+          "critMultiplier": 3,
+          "statusChance": 0.12,
+          "fireRate": 3.33,
+          "ammoCost": 1,
+          "range": 100,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]

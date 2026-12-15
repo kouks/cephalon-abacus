@@ -49,13 +49,17 @@ const SETS = [
     file: 'weapons.json',
     mapOf: gunOf,
     least: 200,
-    // Overrides place Cedo's, Cernos Prime's, Harpak's and Stahlta's. Glaxion Vandal's beam AoE and
+    // Overrides place Bubonico's Main-fire, Cedo's, Cernos Prime's, Fulmin's, Harpak's and Stahlta's.
+    // Glaxion Vandal's beam AoE and
     // Zenith's disk are attacks the library lacks; Proboscis Cernos's two are N/A on AoE attacks, as
     // their absence says; the rest are on firing modes left out (ABA-289).
     unplaced: [
+      'Bubonico: Main-fire: no attack matches',
+      'Bubonico: Alt-fire: no attack matches',
       'Cedo: Alt-fire: no attack matches',
       'Cedo Prime: Alt-fire: no attack matches',
       'Cernos Prime: Charged Attack: no attack matches',
+      'Fulmin: Semi-Mode: no attack matches',
       'Glaxion Vandal: Normal Attack Hitscan AoE: no attack matches',
       'Harpak: Alt-fire: no attack matches',
       'Phantasma: Alt-fire Child Bomb: no attack matches',
@@ -65,6 +69,7 @@ const SETS = [
       'Stahlta: Main-fire: no attack matches',
       'Zenith: Alt-fire Disk Bonk: no attack matches',
       'Azima: Alt-Fire Turret Bullets: no attack matches',
+      'Tenet Plinx: Alt Fire Impact: no attack matches',
     ],
   },
   {
