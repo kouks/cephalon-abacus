@@ -38,10 +38,4 @@ export const item = style({
 
 export const problem = style({ '::before': { background: theme.color.feedback.warning } });
 
-export const code = style({
-  marginLeft: theme.space[2],
-  color: theme.color.text.muted,
-  fontSize: theme.size.sm,
-});
-
 export const none = style({ margin: 0, color: theme.color.text.muted });

@@ -9,10 +9,20 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 
 const library = loadRealLibrary();
 
-/** Laetum at a level 1 Lancer's head, with the evolutions taken and every conditional on or off. */
-const laetum = (evolutions: readonly string[] = [], all: 'on' | 'off' = 'off') => {
+/**
+ * Laetum at a level 1 Lancer's head, with the evolutions taken, every conditional on or off, and
+ * what else the build changes.
+ */
+const laetum = (evolutions: readonly string[] = [], all: 'on' | 'off' = 'off', change = {}) => {
   const conditionals = { all, overrides: [] };
-  const build = { ...scenario.build, weaponId: 'laetum', modules: [], evolutions, conditionals };
+  const build = {
+    ...scenario.build,
+    weaponId: 'laetum',
+    modules: [],
+    evolutions,
+    conditionals,
+    ...change,
+  };
   const enemy = { id: 'lancer', level: 1, steelPath: false, modifiers: [] };
   const aim = { head: 1, body: 0 };
   return evaluate(scenarioSchema.parse({ ...scenario, build, enemy, aim }), library);
@@ -32,11 +42,17 @@ describe('an Incarnon form (BIBLE §14, ABA-145)', () => {
     expect(shots).toEqual(['incarnon-form', 'auto-radial-attack']);
   });
 
-  it('warns that its own ammo, its charge, is left to the fight', () => {
-    expect(laetum().warnings).toContainEqual({
+  it('warns that its own ammo, its charge, and the swaps to it are left to the fight (ABA-420)', () => {
+    const leftOut = (change: object) => laetum([], 'off', change).warnings;
+    expect(leftOut({ attackId: 'incarnon-form' })).toContainEqual({
       code: 'leftOut',
       attackId: 'incarnon-form',
       what: 'incarnonCharge',
+    });
+    expect(leftOut({ incarnonForm: true })).toContainEqual({
+      code: 'leftOut',
+      attackId: 'normal',
+      what: 'incarnonSwaps',
     });
   });
 

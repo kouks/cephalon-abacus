@@ -19,7 +19,7 @@ it('lists the build’s problems, then what is left out, each once', () => {
     'Serration is at rank 12, above its most, 10; it counts at 10.',
   );
   expect(problems?.querySelectorAll('li')).toHaveLength(1);
-  expect(leftOut?.textContent).toContain('Auto is counted fully spooled up, from its first shot.');
+  expect(leftOut?.textContent).toBe('Auto is counted fully spooled up, from its first shot.');
 });
 
 it('says when there is nothing to warn of', () => {
