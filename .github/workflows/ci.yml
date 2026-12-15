@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -68,8 +69,8 @@ jobs:
 
   # The featured builds' kept numbers, against what the engine and library give their links now
   # (ABA-497). Each link fights its own runs, about 45 s for 200, too slow for the unit tests. Every
-  # push to main runs it, before the deploy; a pull request only where `changes` says. Skipped counts
-  # as passed.
+  # push to main or a tag runs it, before staging or the deploy; a pull request only where `changes`
+  # says. Skipped counts as passed.
   featured:
     needs: changes
     if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.featured == 'true') }}
@@ -80,8 +81,9 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm featured:check
 
-  # The built app in a browser, on a desktop and a phone, with axe (ABA-173). Every push to main runs
-  # it, before the deploy; a pull request only where it changes the app. Skipped counts as passed.
+  # The built app in a browser, on a desktop and a phone, with axe (ABA-173). Every push to main or a
+  # tag runs it, before staging or the deploy; a pull request only where it changes the app. Skipped
+  # counts as passed.
   e2e:
     needs: changes
     if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.app == 'true') }}
@@ -139,8 +141,9 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
           OUTPUT: ${{ runner.temp }}/wrangler.ndjson
 
-  # A push to main that passes the checks goes live on Cloudflare Workers (ABA-172).
-  deploy:
+  # A push to main that passes the checks goes to staging: a version uploaded, not deployed, at the
+  # `main` preview alias. Only a release tag goes live (ABA-460).
+  staging:
     needs: [checks, unit, e2e, featured]
     # Explicit results: `changes`, skipped on a push, would otherwise skip every job after it.
     if: >-
@@ -150,12 +153,51 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
+      group: staging
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm app:preview main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  # A release tag on main that passes the checks goes live on Cloudflare Workers (ABA-172), then
+  # becomes a GitHub release with its CHANGELOG.md entry (ABA-460).
+  deploy:
+    needs: [checks, unit, e2e, featured]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      && needs.checks.result == 'success' && needs.unit.result == 'success'
+      && needs.e2e.result == 'success' && needs.featured.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
       group: deploy
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup
+      # The tag names the app's version, on a commit main has.
+      - run: |
+          if [ "$TAG" != "v$(jq -r .version packages/app/package.json)" ]; then
+            echo "$TAG is not the app's version in packages/app/package.json" >&2; exit 1
+          fi
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$TAG is not on main" >&2; exit 1; }
+        env:
+          TAG: ${{ github.ref_name }}
       - run: pnpm app:deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - run: |
+          node tools/release/notes.ts "${TAG#v}" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "Cephalon Abacus ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
