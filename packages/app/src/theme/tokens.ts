@@ -17,7 +17,7 @@ export const tokens = {
     display: "'Saira Semi Condensed', Saira, system-ui, sans-serif",
   },
   weight: { regular: '400', medium: '500', semibold: '600', bold: '700' },
-  /** Each size with its line height, from captions to the burst DPS headline. */
+  /** Each size with its line height, from captions to the DPS headline. */
   size: {
     xs: '11px',
     sm: '12px',

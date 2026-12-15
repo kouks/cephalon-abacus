@@ -3,10 +3,12 @@ import { globalStyle, style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { ruled } from '@/ui/Band.css';
 
+import { ground } from '../HeadlineMetric/HeadlineMetric.css';
+
 /** The metrics, a cell each, then the notices' cell, a rule between each, wrapping as they must. */
 export const bar = style([ruled, { display: 'flex', flexWrap: 'wrap' }]);
 
-/** As many metrics a row as fit, each wide enough for a DPS in the millions and its spread. */
+/** As many metrics a row as fit, each wide enough for a DPS in the millions and its strip. */
 export const metrics = style([
   ruled,
   {
@@ -17,8 +19,11 @@ export const metrics = style([
   },
 ]);
 
-// Burst DPS, the number most read, on the raised ground.
-globalStyle(`${metrics} > :first-child`, { background: theme.color.surface.raised });
+// DPS, the number most read, on the raised ground, which its bead's ring is cut from too.
+globalStyle(`${metrics} > :first-child`, {
+  vars: { [ground]: theme.color.surface.raised },
+  background: theme.color.surface.raised,
+});
 
 export const notices = style({
   display: 'flex',

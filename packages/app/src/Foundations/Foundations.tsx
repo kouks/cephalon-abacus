@@ -42,7 +42,7 @@ const Sizes = ({ sizes }: Pick<View, 'sizes'>) =>
       <span className={styles.swatch}>
         {size.name} · {size.value}
       </span>
-      <span style={{ fontSize: size.size }}>Burst DPS 68,175</span>
+      <span style={{ fontSize: size.size }}>DPS 68,175</span>
     </div>
   ));
 

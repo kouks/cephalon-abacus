@@ -20,14 +20,14 @@ test('the build screen shows the default build’s results, and a new seed runs 
 }) => {
   await page.goto('/build');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cephalon Abacus');
-  await expect(page.getByText('Burst DPS', { exact: true })).toBeVisible();
+  await expect(page.getByText('DoT DPS', { exact: true })).toBeVisible();
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   const seed = page.getByRole('textbox', { name: 'Seed' });
   await seed.fill('7');
   await seed.press('Enter');
-  // Monte Carlo waits for Run once a fight is in (ABA-300), and says so beside it (ABA-321).
-  await expect(page.getByText('Waits for Run')).toBeVisible();
+  // Monte Carlo waits for Run once a fight is in (ABA-300), and says so on each number (ABA-297).
+  await expect(page.getByText('Waits for Run')).toHaveCount(3);
   await expect(
     page.getByRole('region', { name: 'Target and run' }).getByText('Out of date'),
   ).toBeVisible();

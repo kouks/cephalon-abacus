@@ -16,7 +16,7 @@ export const section = style([
   {
     display: 'flex',
     flexWrap: 'wrap',
-    // Its corners clip the raised burst DPS.
+    // Its corners clip the raised DPS.
     overflow: 'hidden',
     '@media': {
       'screen and (min-width: 60rem)': {
@@ -47,8 +47,8 @@ export const pad = style({ padding: `${theme.space[4]} ${theme.space[5]}` });
 export const problems = style({ margin: 0, paddingInlineStart: theme.space[5] });
 
 /**
- * Results for an older scenario, kept until the new ones come: an "Updating" tag in the corner, the
- * numbers left at full contrast, which dimming them would break.
+ * Results for an older scenario, or an older fight, kept until the new ones come: an "Updating" tag
+ * in the corner, the numbers left at full contrast, which dimming them would break.
  */
 export const stale = style({
   position: 'relative',

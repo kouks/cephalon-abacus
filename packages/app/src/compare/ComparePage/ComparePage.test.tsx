@@ -43,8 +43,8 @@ describe('ComparePage', () => {
       /, B (kills at|leaves it) .*, C kills at [\d.]+ s\.$/,
     );
     screen.getByRole('img', { name: /^Time to kill\. A: .* C: [\d.]+ s\.$/ });
-    const burst = within(screen.getByRole('row', { name: /^Burst DPS/ })).getAllByRole('cell');
-    expect(burst.map(({ textContent }) => /^[\d,]+/.test(textContent))).toEqual([true, true, true]);
+    const dps = within(screen.getByRole('row', { name: /^DPS/ })).getAllByRole('cell');
+    expect(dps.map(({ textContent }) => /^[\d,]+/.test(textContent))).toEqual([true, true, true]);
   });
 
   it('changes the baseline and opens a build, nothing else', async () => {

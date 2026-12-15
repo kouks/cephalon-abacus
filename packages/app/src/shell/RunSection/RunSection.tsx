@@ -2,7 +2,6 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
-import { attackWordsOf } from '@/format/attackWords';
 import type { Problem as ReplyProblem, Reply } from '@/engine/protocol';
 import type { FightProgress } from '@/results/fightProgress';
 import { ResultsBar } from '@/results/ResultsBar/ResultsBar';
@@ -25,6 +24,8 @@ export type RunSectionProps = {
   readonly progress?: FightProgress;
   /** Whether the results are for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
+  /** Whether the fight is of an older scenario, while this one's waits or runs (ABA-297). */
+  readonly isFightStale?: boolean;
   /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
   readonly isFightOutOfDate?: boolean;
   readonly onChange: (scenario: Scenario) => void;
@@ -75,33 +76,39 @@ const Target = (props: TargetProps & { readonly run: ReturnType<typeof useRunSec
   </div>
 );
 
+/** The results are the fight's too, so they update with it, unless it waits for Run (ABA-297). */
+const isUpdating = ({ isStale, isFightStale, isFightOutOfDate }: RunSectionProps) =>
+  isStale === true || (isFightStale === true && isFightOutOfDate !== true);
+
 /** The build's results across, what stands in for them while the engine works, or its problem. */
-const Results = ({ reply, ...props }: RunSectionProps) => (
-  <div
-    className={props.isStale === true ? `${styles.results} ${styles.stale}` : styles.results}
-    aria-busy={props.isStale}
-  >
-    {reply === undefined && (
-      <div className={styles.pad}>
-        <Loading label="Working out the damage" lines={2} />
-      </div>
-    )}
-    {reply?.status === 'evaluated' && (
-      <ResultsBar
-        result={reply.result}
-        words={attackWordsOf(props.library.weapons.get(props.scenario.build.weaponId))}
-        onShowWarnings={props.onShowWarnings}
-        onShowLeftOut={props.onShowLeftOut}
-        {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
-      />
-    )}
-    {reply !== undefined && reply.status !== 'evaluated' && (
-      <div className={styles.pad}>
-        <Problem problem={reply} />
-      </div>
-    )}
-  </div>
-);
+const Results = ({ reply, ...props }: RunSectionProps) => {
+  const isBusy = isUpdating(props);
+  return (
+    <div
+      className={isBusy ? `${styles.results} ${styles.stale}` : styles.results}
+      aria-busy={isBusy}
+    >
+      {reply === undefined && (
+        <div className={styles.pad}>
+          <Loading label="Working out the damage" lines={2} />
+        </div>
+      )}
+      {reply?.status === 'evaluated' && (
+        <ResultsBar
+          result={reply.result}
+          onShowWarnings={props.onShowWarnings}
+          onShowLeftOut={props.onShowLeftOut}
+          {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
+        />
+      )}
+      {reply !== undefined && reply.status !== 'evaluated' && (
+        <div className={styles.pad}>
+          <Problem problem={reply} />
+        </div>
+      )}
+    </div>
+  );
+};
 
 /** The target and how the fight runs side by side, and the build's results across under them. */
 export const RunSection = ({ reply, ...props }: RunSectionProps) => {

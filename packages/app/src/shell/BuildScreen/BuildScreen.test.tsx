@@ -7,10 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
-import { evaluateNow } from '@/engine/evaluateNow';
-import { formatDamage } from '@/format/numbers';
 import { engineNow, makeEngineNow } from '@/testing/engine';
-import { library } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import type { TopBarProps } from '../TopBar/TopBar';
@@ -61,7 +58,7 @@ const renderScreen = ({ fightWait = 0, keptFight = () => undefined, fought }: Op
 it('shows the default build’s results against the default target, and how far the runs got', async () => {
   renderScreen();
   expect(await screen.findByRole('heading', { level: 1, name: 'Cephalon Abacus' })).toBeTruthy();
-  expect(await screen.findByText('Burst DPS')).toBeTruthy();
+  expect(await screen.findByText('DoT DPS')).toBeTruthy();
   expect(screen.getByText('Clem · level 9,999')).toBeTruthy();
   expect(screen.getByRole('checkbox', { name: 'Steel Path', checked: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
@@ -127,7 +124,8 @@ it('waits for Run in Monte Carlo once a fight is in, its results out of date til
   await userEvent.clear(seed);
   await userEvent.type(seed, '7{Enter}');
   await waitFor(() => expect(sent('evaluate').at(-1)?.seed).toBe(7));
-  expect(await screen.findByText('Waits for Run')).toBeTruthy();
+  // On each of the band's three numbers.
+  expect(await screen.findAllByText('Waits for Run')).toHaveLength(3);
   const toolbar = screen.getByRole('button', { name: 'Run' }).parentElement ?? document.body;
   expect(within(toolbar).getByText('Out of date')).toBeTruthy();
   expect(sent('simulate')).toHaveLength(1);
@@ -172,7 +170,7 @@ it('adds a build of the weapon picked, which shares the target and run settings,
 
 it('lists what the numbers leave out as sentences: the swaps to the Incarnon form (ABA-420)', async () => {
   renderScreen();
-  await screen.findByText('Burst DPS');
+  await screen.findByText('DoT DPS');
   expect(screen.queryByRole('button', { name: /left out$/ })).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: /^Combat and effort/ }));
   await userEvent.click(screen.getByRole('switch', { name: 'Swap to Incarnon form' }));
@@ -184,7 +182,7 @@ it('lists what the numbers leave out as sentences: the swaps to the Incarnon for
 
 it('equips mods by hand into the build its JSON would be, number for number', async () => {
   const { sent } = renderScreen();
-  await screen.findByText('Burst DPS');
+  await screen.findByText('DoT DPS');
   await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
@@ -203,8 +201,6 @@ it('equips mods by hand into the build its JSON would be, number for number', as
   }`);
   const scenario = scenarioSchema.parse(json);
   expect(sent('evaluate').at(-1)).toEqual(scenario);
-  const { burstDps } = evaluateNow(scenario, library);
-  expect((await screen.findAllByText(formatDamage(burstDps))).length).toBeGreaterThan(0);
   const slot = await screen.findByRole('button', { name: 'Slot 1: Point Blank, rank 5' });
   await waitFor(() => {
     // The slot's button lies over its card, which shows the gain.
@@ -214,7 +210,7 @@ it('equips mods by hand into the build its JSON would be, number for number', as
 
 it('changes the weapon from its tab, dropping the mods that don’t fit it', async () => {
   const { sent } = renderScreen();
-  await screen.findByText('Burst DPS');
+  await screen.findByText('DoT DPS');
   await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
@@ -228,7 +224,7 @@ it('changes the weapon from its tab, dropping the mods that don’t fit it', asy
 
 it('polarizes a slot, halving its mod’s drain, and counts the Forma', async () => {
   renderScreen();
-  await screen.findByText('Burst DPS');
+  await screen.findByText('DoT DPS');
   await userEvent.click(screen.getByRole('button', { name: 'Add mod, Slot 2, empty' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
@@ -251,13 +247,13 @@ it('keeps the last results, marked out of date, while the engine works on a chan
     simulate: () => new Promise(() => undefined),
   };
   render(<BuildScreen engine={engine} />);
-  const burst = await screen.findByText('Burst DPS');
+  const dot = await screen.findByText('DoT DPS');
   await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
   await userEvent.click(screen.getByRole('row', { name: /^Point Blank/ }));
-  expect(burst.isConnected).toBe(true);
+  expect(dot.isConnected).toBe(true);
   expect(screen.queryByText('Working out the damage')).toBeNull();
-  expect(burst.closest('[aria-busy="true"]')).not.toBeNull();
+  expect(dot.closest('[aria-busy="true"]')).not.toBeNull();
   // Each firing mode has its own (ABA-399).
   expect(screen.getAllByText('Critical chance')[0]?.closest('[aria-busy="true"]')).not.toBeNull();
 });
@@ -284,7 +280,7 @@ it('renders the run controls alone as runs come in, not the whole screen (ABA-33
     },
   };
   render(<BuildScreen engine={engine} fightWait={0} />);
-  await screen.findByText('Burst DPS');
+  await screen.findByText('DoT DPS');
   await waitFor(() => expect(report).toBeDefined());
   await act(() => new Promise((settle) => setTimeout(settle, 50)));
   const before = topBar.renders;

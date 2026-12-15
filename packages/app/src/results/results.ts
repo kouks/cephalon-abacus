@@ -2,7 +2,6 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
-import type { AttackWords } from '@/format/attackWords';
 import { assumedRows } from '@/engine/assumptions';
 import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
@@ -14,17 +13,35 @@ export type Metric = {
   /** Absent: not known yet. */
   readonly value?: number;
   readonly unit: 'damage' | 'seconds';
-  readonly spread?: { readonly p10: number; readonly p90: number };
+  /** Where the middle 80% of a Monte Carlo fight's runs came out, and how many runs there were. */
+  readonly spread?: { readonly p10: number; readonly p90: number; readonly runs: number };
   readonly note?: string;
 };
 
-const ttkOf = (fight: SimulationResult | undefined): Metric => {
+const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);
+
+/** Direct and DoT over the fight's length; in Monte Carlo, the median run's, and the middle 80%. */
+const dpsOf = ({ direct, dot, lasted, spread }: SimulationResult): Metric => {
+  if (spread === undefined) return { label: 'DPS', unit: 'damage', value: (direct + dot) / lasted };
+  const { p10, median, p90 } = spread.dps;
+  return { label: 'DPS', unit: 'damage', value: median, spread: { p10, p90, runs: spread.runs } };
+};
+
+/**
+ * DoT over the fight's length; in Monte Carlo, all runs' DoT (the ticks' share) over all their time.
+ */
+const dotDpsOf = ({ dot, lasted, spread, summary }: SimulationResult) => {
+  if (spread === undefined) return dot / lasted;
+  const ticks = sum(summary.sources.map(({ kind, share }) => (kind === 'ticks' ? share : 0)));
+  const total = (of: 'damage' | 'lasted') => sum(spread.each.map((run) => run[of]));
+  return (ticks * total('damage')) / total('lasted');
+};
+
+const ttkOf = ({ spread, timeToKill, lasted }: SimulationResult): Metric => {
   const label = 'Time to kill';
-  if (fight === undefined) return { label, unit: 'seconds', note: 'Not fought yet' };
-  const { spread, timeToKill } = fight;
   if (spread === undefined) {
     return timeToKill === undefined
-      ? { label, unit: 'seconds', note: `Lives ${formatStat(fight.lasted)} s` }
+      ? { label, unit: 'seconds', note: `Lives ${formatStat(lasted)} s` }
       : { label, unit: 'seconds', value: timeToKill };
   }
   const { median, p10, p90 } = spread.timeToKill;
@@ -35,33 +52,33 @@ const ttkOf = (fight: SimulationResult | undefined): Metric => {
     unit: 'seconds',
     value: median,
     note,
-    ...(p10 !== undefined && p90 !== undefined && { spread: { p10, p90 } }),
+    ...(p10 !== undefined && p90 !== undefined && { spread: { p10, p90, runs: spread.runs } }),
   };
 };
 
-/** The build's headline: burst, sustained, DoT, per shot, and the fight's time to kill. */
-export const metricsOf = (
-  result: Result,
-  {
-    fight,
-    isFightOutOfDate = false,
-    words,
-  }: {
-    readonly fight?: SimulationResult | undefined;
-    readonly isFightOutOfDate?: boolean | undefined;
-    /** "Per shot", or a melee weapon's "Per swing" (ABA-384). */
-    readonly words: AttackWords;
-  },
-): readonly Metric[] => [
-  { label: 'Burst DPS', value: result.burstDps, unit: 'damage' },
-  { label: 'Sustained', value: result.sustainedDps, unit: 'damage' },
-  { label: 'DoT DPS', value: result.dot.sustainedDps, unit: 'damage' },
-  { label: `Per ${words.shot}`, value: result.perShot, unit: 'damage' },
+const UNITS = [
+  ['DPS', 'damage'],
+  ['DoT DPS', 'damage'],
+  ['Time to kill', 'seconds'],
+] as const;
+
+/** Each metric with a dash, and why. */
+const noted = (note: string): readonly Metric[] =>
+  UNITS.map(([label, unit]) => ({ label, unit, note }));
+
+/** The build's headline, from its fight: DPS, DoT DPS and time to kill (ABA-297). */
+export const metricsOf = ({
+  fight,
+  isFightOutOfDate = false,
+}: {
+  readonly fight?: SimulationResult | undefined;
+  readonly isFightOutOfDate?: boolean | undefined;
+}): readonly Metric[] => {
   // A Monte Carlo fight of an older build shows nothing of it until Run fights this one (ABA-321).
-  isFightOutOfDate
-    ? { label: 'Time to kill', unit: 'seconds', note: 'Waits for Run' }
-    : ttkOf(fight),
-];
+  if (isFightOutOfDate) return noted('Waits for Run');
+  if (fight === undefined) return noted('Not fought yet');
+  return [dpsOf(fight), { label: 'DoT DPS', unit: 'damage', value: dotDpsOf(fight) }, ttkOf(fight)];
+};
 
 /** What the build and its fight rest on that no test has settled (ABA-287). */
 export const assumedIn = (result: Result, fight?: SimulationResult) =>

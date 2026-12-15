@@ -32,13 +32,13 @@ describe('CompareSheet', () => {
   it('sets each change against the baseline, which a head’s radio picks', async () => {
     const onBaseline = vi.fn();
     const { rerender } = render(<CompareSheet {...props({ onBaseline })} />);
-    const [a, b] = cellsOf('Burst DPS');
+    const [a, b] = cellsOf('DPS');
     expect(a?.textContent).not.toContain('%');
-    expect(b?.textContent).toMatch(/\+\d.*% vs A · Felarx$/);
+    expect(b?.textContent).toMatch(/\+\d.*% vs A · Felarx[\d,]+–[\d,]+$/);
     await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
     expect(onBaseline).toHaveBeenCalledWith('2');
     rerender(<CompareSheet {...props({ baseline: '2' })} />);
-    expect(cellsOf('Burst DPS')[0]?.textContent).toMatch(/-\d.*% vs B · Felarx · Crit$/);
+    expect(cellsOf('DPS')[0]?.textContent).toMatch(/-\d.*% vs B · Felarx · Crit[\d,]+–[\d,]+$/);
     expect(
       screen.getByRole<HTMLInputElement>('radio', { name: 'Baseline: B · Felarx · Crit' }).checked,
     ).toBe(true);
