@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { formatDamage } from '@/format/numbers';
-import { lancerFight, resultsOf, tauFight } from '@/testing/results';
+import { lancerFight, magnetizeFight, resultsOf } from '@/testing/results';
 
 import { ResultsBar } from './ResultsBar';
 
@@ -29,11 +29,11 @@ it('shows each metric and opens what is left out by keyboard', async () => {
 
 it('opens what is left out on the open assumptions the build and its fight read', async () => {
   const handleShowLeftOut = vi.fn();
-  const tau = resultsOf(tauFight);
+  const magnetize = resultsOf(magnetizeFight);
   render(
     <ResultsBar
-      result={tau.result}
-      fight={tau.fight}
+      result={magnetize.result}
+      fight={magnetize.fight}
       onShowWarnings={vi.fn()}
       onShowLeftOut={handleShowLeftOut}
     />,

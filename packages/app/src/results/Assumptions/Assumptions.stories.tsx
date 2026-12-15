@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { lancerFight, resultsOf, tauFight } from '@/testing/results';
+import { lancerFight, magnetizeFight, resultsOf } from '@/testing/results';
 
 import { assumedIn } from '../results';
 import { Assumptions } from './Assumptions';
@@ -13,17 +13,17 @@ const assumedOf = (scenario: typeof lancerFight) => {
 const meta = {
   title: 'Results/Assumptions',
   component: Assumptions,
-  args: { assumed: assumedOf(tauFight) },
+  args: { assumed: assumedOf(magnetizeFight) },
 } satisfies Meta<typeof Assumptions>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Soma Prime at a Lancer with Tau's three stacks: how Tau adds chance is open, until T-9. */
+/** Soma Prime at a Lancer in Magnetize: what a bullet from outside it takes is open, until T-129. */
 export const OneOpen: Story = {};
 
-/** The same without Tau: every rule the numbers read is confirmed. */
+/** The same without Magnetize: every rule the numbers read is confirmed. */
 export const AllConfirmed: Story = { args: { assumed: assumedOf(lancerFight) } };
 
 /** A build that read none. */
