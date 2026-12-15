@@ -40,8 +40,15 @@ describe('crit chance', () => {
     expect(chance({ attack: attackWith(0.12), effects })).toBeCloseTo(0.75, 12);
   });
 
-  it('never drops below zero', () => {
-    expect(chance({ effects: [add('crit.chance', -1.5)] })).toBe(0);
+  it('keeps a chance below zero, as the arsenal shows it (ABA-465)', () => {
+    expect(chance({ effects: [add('crit.chance', -1.5)] })).toBeCloseTo(-0.1, 12);
+  });
+
+  it('felarx with a -88.7% riven and Racking Wrath is -7.7%, and 17.3% with 5 Weakened stacks', () => {
+    const effects = [add('crit.chance', -0.887), flat(-0.1)];
+    expect(chance({ attack: attackWith(0.2), effects })).toBeCloseTo(-0.0774, 12);
+    const weakened = [...effects, flat(0.25)];
+    expect(chance({ attack: attackWith(0.2), effects: weakened })).toBeCloseTo(0.1726, 12);
   });
 
   it('stays at zero for an attack that can’t crit, whatever is added', () => {

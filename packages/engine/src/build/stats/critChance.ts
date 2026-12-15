@@ -15,7 +15,11 @@ const setChance = (totals: readonly BucketTotal[]) => {
   return set.length === 0 ? undefined : Math.max(...set);
 };
 
-/** (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7). */
+/**
+ * (base + base bonuses) × (1 + relative + per combo tier + on weak points) + flat (BIBLE §7). Below
+ * zero it stays, as the arsenal shows it, so a flat bonus such as Weakened's adds to it (ABA-465);
+ * `critTiers` rolls it as zero.
+ */
 export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => {
   const base = attack.critChance;
   if (!canCrit(attack)) return { base, value: 0, totals: [] };
@@ -27,6 +31,6 @@ export const modCritChance = (attack: Attack, all: BucketTotals): ModdedStat => 
 
   const totals = [...whereAny(added), relative, combo, weakPoint, flat];
   const modded = aggregate(joinTotals(relative, combo, weakPoint), aggregate(added, base));
-  const value = setChance(totals) ?? Math.max(aggregate(flat, modded), 0);
+  const value = setChance(totals) ?? aggregate(flat, modded);
   return { base, value, totals };
 };
