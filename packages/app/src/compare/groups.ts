@@ -100,7 +100,7 @@ export const groupsOf = (builds: readonly SheetBuild[]): readonly Group[] => [
 
 /** What a group says beside its title, and the rows it shows, all of them or those that differ. */
 export const shownOf = ({ id, rows }: Group, isOnlyDiffering: boolean) => {
-  const lead = id === 'mods' ? ['What each adds to DPS'] : [];
+  const lead = id === 'mods' ? ['What each adds to burst DPS'] : [];
   const same = rows.filter((row) => row.isSame).length;
   if (!isOnlyDiffering || id === 'sources' || same === 0) {
     return { note: lead.join(''), rows };
