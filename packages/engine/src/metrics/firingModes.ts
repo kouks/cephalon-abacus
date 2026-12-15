@@ -12,12 +12,23 @@ export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
   return modes.length > 0 ? modes : [must(attacks[0], 'The schema requires an attack')];
 };
 
-/** An attack, and everything it sets off, each once. */
+/** An attack as each of its hits: one that repeats, each after the last by its `every` (ABA-463). */
+const hitsOf = (attack: Attack): readonly Attack[] => {
+  const { repeats, explosionDelay = 0 } = attack;
+  if (repeats === undefined) return [attack];
+  const later = Array.from({ length: repeats.count - 1 }, (_, index) => ({
+    ...attack,
+    explosionDelay: explosionDelay + (index + 1) * repeats.every,
+  }));
+  return [attack, ...later];
+};
+
+/** An attack, and everything it sets off, each once, or as often as it repeats. */
 export const withLinked = (first: Attack, { attacks }: Weapon): readonly Attack[] => {
   const chain = [first];
   for (const { linkedAttacks = [] } of chain) {
     const next = attacks.filter(({ id }) => linkedAttacks.includes(id));
-    chain.push(...next.filter((attack) => !chain.includes(attack)));
+    chain.push(...next.filter((attack) => !chain.includes(attack)).flatMap(hitsOf));
   }
   return chain;
 };

@@ -1615,6 +1615,26 @@
       "weapon": "synoid-simulor",
       "reason": "Its orb's launch deals no damage, so its explosion is the shot (a wiki correction). Orbs merge, and form a singularity at an orb value of 4, only where they touch (its page), which hangs on where they drift: both left out, which understates a player who stacks orbs (Pavel, ABA-437).",
       "omitAttacks": ["orb-launch", "orb-merging-damage", "fully-stacked-orb-singularity"]
+    },
+    {
+      "weapon": "tysis",
+      "reason": "Its DoT is \"3 ticks of 27 damage over the course of 2 seconds\", each its own hit, as \"This allows a single dart to proc multiple times\" (its page): one as the dart lands, then one a second, as the page gives no interval (Pavel, ABA-463). The Condition Overload (Mechanic) page's catalog says its bonus \"Does not affect DoT\".",
+      "attacks": {
+        "corrosive-dot": {
+          "repeats": { "count": 3, "every": 1 },
+          "gunCOMode": "none"
+        }
+      }
+    },
+    {
+      "weapon": "coda-tysis",
+      "reason": "Its DoT is \"3 ticks of 59 damage over the course of 2 seconds\", each its own hit, as \"This allows a single dart to proc multiple times\" (its page): one as the dart lands, then one a second, as the page gives no interval (Pavel, ABA-463). The Condition Overload (Mechanic) page's catalog says its bonus \"Does not affect DoT\".",
+      "attacks": {
+        "corrosive-dot": {
+          "repeats": { "count": 3, "every": 1 },
+          "gunCOMode": "none"
+        }
+      }
     }
   ]
 }

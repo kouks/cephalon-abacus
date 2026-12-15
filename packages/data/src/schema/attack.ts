@@ -90,6 +90,8 @@ const optionalShape = {
   linkedAttacks: list(slugSchema).exactOptional(),
   /** Seconds from the shot that sets it off until it goes off, at the stats of that shot (ABA-412). */
   explosionDelay: positive.exactOptional(),
+  /** Its hits in all, the first as it lands, the rest `every` s apart: Tysis's DoT ticks (ABA-463). */
+  repeats: object({ count: positiveInt, every: positive }).exactOptional(),
   /** Set off only while aiming at this zoom level: the Komorex's explosion, at 3.5x (ABA-439). */
   zoom: positive.exactOptional(),
   /**
