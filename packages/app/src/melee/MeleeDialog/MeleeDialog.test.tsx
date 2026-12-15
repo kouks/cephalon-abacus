@@ -120,7 +120,7 @@ it('has no Heavy on Tennokai without a Tennokai mod, or on a heavy attack, which
   expect(screen.queryByRole('switch', { name: 'Heavy on Tennokai' })).toBeNull();
   const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
   const onChange = dialog(build, { hasTennokai: true });
-  await userEvent.click(screen.getByRole('radio', { name: 'Heavy' }));
+  await pick(/Attack/, 'Heavy');
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyOnOpportunity');
 });
 
