@@ -88,6 +88,7 @@ export const dark = {
     lifted: '#A9B4C2',
     knockdown: '#A0A8B3',
     ragdoll: '#B7BEC8',
+    stun: '#AEB0BD',
   },
 };
 

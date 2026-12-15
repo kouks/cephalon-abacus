@@ -88,6 +88,7 @@ export const PROC_STATUSES: Readonly<Record<string, string>> = {
   Knockdown: 'knockdown',
   Ragdoll: 'ragdoll',
   Lifted: 'lifted',
+  Stun: 'stun',
 };
 
 /** Families whose Incarnon form charges on direct hits, not weak point hits (the wiki's Incarnon page). */

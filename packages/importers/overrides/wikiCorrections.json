@@ -648,6 +648,13 @@
         "AmmoCost": 1
       },
       "reason": "The orb's launch, which costs the round, deals no damage, so the library leaves it out and the explosion is the shot, at its round (its page, Pavel, ABA-437)."
+    },
+    {
+      "entry": "Enkaus",
+      "fields": {
+        "InternalName": "/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon"
+      },
+      "reason": "The data gives its InternalName as \"Enkaus\", not its path: WFCD's warframe-items has the path, beside the same Update 42.0 (Pavel, ABA-440)."
     }
   ]
 }

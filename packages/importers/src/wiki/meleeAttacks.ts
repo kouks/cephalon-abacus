@@ -57,11 +57,15 @@ const aoeOf = (attack: LuaTable, curve: object) => {
   };
 };
 
-const normalOf = (attack: LuaTable, context: MeleeContext): Fields => ({
-  ...named(attack, 'normal', context),
-  shotType: 'hitscan',
-  flags: ['canHeadshot', 'canCrit'],
-});
+const swingOf =
+  (id: string) =>
+  (attack: LuaTable, context: MeleeContext): Fields => ({
+    ...named(attack, id, context),
+    shotType: 'hitscan',
+    flags: ['canHeadshot', 'canCrit'],
+  });
+
+const normalOf = swingOf('normal');
 
 /** A slam adds 2 combo points; a heavy slam is × the combo and spends it (BIBLE §12). */
 const slamOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
@@ -111,11 +115,19 @@ export const formAttackOf = (attack: LuaTable, context: MeleeContext): Fields =>
 
 type AttackRule = (attack: LuaTable, context: MeleeContext) => Fields;
 
+/** The rules by the attack's name: Shattered Lash's thrust is its normal attack (Pavel, ABA-440). */
+const BY_NAME = new Map<string, AttackRule>([
+  ['Normal Attack', normalOf],
+  ['Damage', normalOf],
+  ['Arcing Damage', swingOf('arcing-damage')],
+  ['Slam Attack', slamOf(false)],
+  ['Heavy Slam Attack', slamOf(true)],
+]);
+
 const ruleOf = (attack: LuaTable): AttackRule | undefined => {
   const name = stringAt(attack, 'AttackName') ?? '';
-  if (name === 'Normal Attack') return normalOf;
-  if (name === 'Slam Attack') return slamOf(false);
-  if (name === 'Heavy Slam Attack') return slamOf(true);
+  const byName = BY_NAME.get(name);
+  if (byName !== undefined) return byName;
   if (stringAt(attack, 'ShotType') === 'Thrown') return throwOf;
   return name.endsWith(' Recall Explosion') ? recallOf : undefined;
 };

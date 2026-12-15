@@ -87,7 +87,7 @@ describe('a class’s combos without a stance, from the wiki’s Module:Stances/
 
   it('notes a word, a key or a list it has no rule for, and the class the schema refuses', () => {
     const { notes } = imported(`
-      Neutral = { Attacks = { { Dmg = { 100, 100 }, Hits = { 1 }, Procs = { "Stun", "" },
+      Neutral = { Attacks = { { Dmg = { 100, 100 }, Hits = { 1 }, Procs = { "Impair", "" },
         Types = { "Flip", "" }, Shape = "Heavy", Note = "*" } } },
       Note = "*", StancelessStance = true, WeaponType = "Bayonet Saw",
     `);
@@ -95,7 +95,7 @@ describe('a class’s combos without a stance, from the wiki’s Module:Stances/
       'Note "*"',
       'Neutral.Attacks.1.Shape "Heavy"',
       'Neutral.Attacks.1.Types "Flip"',
-      'Neutral.Attacks.1.Procs "Stun"',
+      'Neutral.Attacks.1.Procs "Impair"',
       'schema.class "\\"bayonet-saw\\" is not a weapon class (schema/weaponClass.ts)"',
       'schema.combos.0.swings.0.hits.1.count "Invalid input: expected number, received undefined"',
     ]);

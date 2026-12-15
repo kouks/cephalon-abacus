@@ -36,11 +36,11 @@ it('adds a status by keyboard and takes it off by its button', async () => {
   screen.getByRole('button', { name: /Add a status/ }).focus();
   await userEvent.keyboard('{Enter}');
   await userEvent.keyboard('{End}{Enter}');
-  expect(enemy()?.statuses).toEqual({ virus: 4, ragdoll: 1 });
+  expect(enemy()?.statuses).toEqual({ virus: 4, stun: 1 });
 
   screen.getByRole('button', { name: 'Remove Virus' }).focus();
   await userEvent.keyboard('{Enter}');
-  expect(enemy()?.statuses).toEqual({ ragdoll: 1 });
+  expect(enemy()?.statuses).toEqual({ stun: 1 });
 });
 
 it('marks each status it can add once, as every damage word is (ABA-394)', async () => {

@@ -294,6 +294,29 @@
           ]
         }
       }
+    },
+    {
+      "weapon": "shattered-lash",
+      "reason": "Each cast that hits adds 20 combo, up to 220 (12x), where a swing adds 1 (its page, Pavel, ABA-440).",
+      "attacks": {
+        "normal": { "comboPoints": 20 },
+        "arcing-damage": { "comboPoints": 20 }
+      }
+    },
+    {
+      "weapon": "shattered-lash-prime",
+      "reason": "Each cast that hits adds 20 combo, up to 220 (12x), where a swing adds 1 (its page, Pavel, ABA-440).",
+      "attacks": {
+        "normal": { "comboPoints": 20 },
+        "arcing-damage": { "comboPoints": 20 }
+      }
+    },
+    {
+      "weapon": "xoris",
+      "reason": "The data gives it no ComboDur: it \"uniquely has infinite combo duration\", and \"the timer does not tick down, but combo stacks are still consumed by heavy attacks\" (its page, Pavel, ABA-440).",
+      "fields": {
+        "melee": { "comboDuration": "endless" }
+      }
     }
   ]
 }

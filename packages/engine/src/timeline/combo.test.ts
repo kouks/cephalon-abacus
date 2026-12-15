@@ -50,6 +50,11 @@ describe('a melee weapon’s combo in a fight (BIBLE §12)', () => {
     expect(combosOf({ rate: 1, duration: 3.5, combo: 120, melee })).toEqual([7, 1, 1, 1]);
   });
 
+  it('never falls back where its duration is endless: the Xoris’s (ABA-440)', () => {
+    const melee = { comboDuration: 'endless' };
+    expect(combosOf({ rate: 0.1, duration: 25, combo: 120, melee })).toEqual([7, 7, 7]);
+  });
+
   it('falls back to the initial combo, which mods raise: Corrupt Charge’s 30', () => {
     const charge = mod('charge', [add('combo.initial', 30, { op: 'ADD' })]);
     const melee = { comboDuration: 0.5 };

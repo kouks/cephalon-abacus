@@ -100,6 +100,9 @@ const tennokaiOf = (modded: ReturnType<typeof moddedOf>): Tennokai | undefined =
   };
 };
 
+/** An endless combo duration (Xoris's) as seconds: the timer never runs out. */
+const secondsOf = (duration: number | 'endless') => (duration === 'endless' ? Infinity : duration);
+
 /** A melee weapon's combo, with its modules; none for any other weapon. */
 export const comboOf = (
   build: Scenario['build'],
@@ -113,7 +116,7 @@ export const comboOf = (
   return {
     count: Math.max(build.combo ?? 0, initial),
     initial,
-    duration: Math.max(modded('combo.duration', melee.comboDuration), SHORTEST),
+    duration: Math.max(modded('combo.duration', secondsOf(melee.comboDuration)), SHORTEST),
     chance: modded('combo.chance', 0),
     efficiency: modded('heavy.efficiency', 0),
     most: melee.comboMost ?? MOST,

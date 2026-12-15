@@ -53,7 +53,8 @@ const sniperComboSchema = object({
  */
 const meleeSchema = object({
   range: positive,
-  comboDuration: positive,
+  /** Seconds a hit keeps the combo going, or `'endless'`: Xoris's never runs out (BIBLE §12). */
+  comboDuration: z.union([positive, z.literal('endless')]),
   followThrough: nonNegative,
   stanceClass: weaponClassSchema,
   /** The combo multiplier it stops at, where not 12x: Venka Prime's 13x (BIBLE §12). */
