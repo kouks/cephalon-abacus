@@ -19,6 +19,7 @@ const FILES = {
     Primary: 'primary',
     Pistol: 'pistol',
     Melee: 'melee',
+    'Thrown Melee': 'melee',
     Warframe: 'warframe',
     Aura: 'aura',
   },

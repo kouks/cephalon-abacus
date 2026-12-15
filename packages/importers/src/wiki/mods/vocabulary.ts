@@ -1,7 +1,4 @@
-/**
- * The wiki's words in mod text, in ours (ABA-159). A word with no entry is a note for a person,
- * never a guess (CLAUDE.md).
- */
+/** The wiki's words in mod text, in ours (ABA-159): one with no entry is a note, never a guess. */
 
 /** What a stat adds to: a bucket, its op (absent: STACKING_MULTIPLY), what it scales with. */
 export type Stat = {
@@ -44,6 +41,8 @@ export const MOD_TYPES: Readonly<
   // A tome takes "standard Secondary Weapon mods" too (the Grimoire's and Noctua's pages, ABA-435).
   Pistol: { kind: 'mod', compat: { slots: ['secondary'], classes: [...PISTOLS, 'tome'] } },
   Melee: { kind: 'mod', compat: { slots: ['melee'] } },
+  // A glaive's: the Wolf Sledge throws too, but takes none (its page, ABA-442).
+  'Thrown Melee': { kind: 'mod', compat: { slots: ['melee'], classes: ['glaive'] } },
   Warframe: { kind: 'mod', compat: { slots: ['warframe'] }, frame: true },
   Aura: { kind: 'aura', compat: { slots: EVERY_WEAPON } },
 };

@@ -94,10 +94,7 @@ const optionalShape = {
   repeats: object({ count: positiveInt, every: positive }).exactOptional(),
   /** Set off only while aiming at this zoom level: the Komorex's explosion, at 3.5x (ABA-439). */
   zoom: positive.exactOptional(),
-  /**
-   * Set off by a headshot alone, as often as the aim's head share, whatever it hits: Zymos's
-   * explosion (ABA-458).
-   */
+  /** Set off by a headshot alone, as often as the aim's head share, wherever it lands (ABA-458). */
   onHeadshot: z.literal(true).exactOptional(),
   /** Thrown at each reload's start, not fired: the Catabolysts' grenade (ABA-459). */
   onReload: z.literal(true).exactOptional(),
@@ -130,7 +127,8 @@ export const attackSchema = object({
   damage: damageMapSchema,
   trigger: attackTriggerSchema,
   shotType: shotTypeSchema,
-  multishot: positive,
+  /** 0: none fire unless an effect raises it, a glaive's bounce explosion (ABA-442). */
+  multishot: nonNegative,
   critChance: nonNegative,
   /** 0 on attacks that can't crit. */
   critMultiplier: nonNegative,

@@ -163,6 +163,7 @@ describe('the seed mods', () => {
     );
     expect([...new Set(compat)].sort()).toEqual([
       'melee : any',
+      'melee : glaive',
       'primary : any',
       'primary : any BEAM',
       'primary : rifle',
@@ -276,9 +277,8 @@ describe('exclusive groups', () => {
   });
 
   it('let the rest combine: Serration, Heavy Caliber, Split Chamber and Vigilante Armaments', () => {
-    expect(
-      warningsOf('serration', 'heavy-caliber', 'split-chamber', 'vigilante-armaments'),
-    ).toEqual([]);
+    const all = warningsOf('serration', 'heavy-caliber', 'split-chamber', 'vigilante-armaments');
+    expect(all).toEqual([]);
   });
 
   it('lock multishot with Acuity', () => {

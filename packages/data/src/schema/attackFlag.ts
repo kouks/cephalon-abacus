@@ -16,4 +16,6 @@ export const attackFlagSchema = z.enum([
   'incarnon',
   /** A heavy attack on a Tennokai opportunity, which keeps the combo (BIBLE §12). The engine sets it. */
   'tennokai',
+  /** A glaive's bounce explosion, which Volatile Rebound's chance sets off (ABA-442). */
+  'bounce',
 ]);
