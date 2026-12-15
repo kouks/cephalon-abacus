@@ -24,6 +24,8 @@ const describeTiers = (...args: Parameters<typeof critTiers>) =>
 
 describe('crit tiers', () => {
   it.each([
+    [-0.077, '0: 100%'],
+    [-1.5, '0: 100%'],
     [0, '0: 100%'],
     [0.2, '0: 80%, 1: 20%'],
     [1, '1: 100%'],

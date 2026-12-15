@@ -58,14 +58,18 @@ const boost = (tiers: readonly TierChance[], { tier: at, chance: odds, times }: 
     ),
   );
 
-/** Every 100% is a sure tier, and the rest is the chance of one more. Raises, then boosts, in order. */
+/**
+ * Every 100% is a sure tier, and the rest is the chance of one more; a chance below zero is white
+ * hits alone (ABA-465). Raises, then boosts, in order.
+ */
 export const critTiers = (
   critChance: number,
   raises: readonly TierRaise[] = [],
   boosts: readonly TierBoost[] = [],
 ): readonly TierChance[] => {
-  const sure = Math.floor(critChance);
-  const more = critChance - sure;
+  const chance = Math.max(critChance, 0);
+  const sure = Math.floor(chance);
+  const more = chance - sure;
   const rolled = [
     { tier: sure, chance: 1 - more },
     { tier: sure + 1, chance: more },

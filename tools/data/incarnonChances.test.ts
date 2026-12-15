@@ -36,8 +36,9 @@ describe("a native Incarnon's evolution chances (BIBLE §14, ABA-421)", () => {
   it("add after mods, flat: T-90's arsenal, -7.7% crit chance and 14.9% status a pellet", () => {
     const { stats, shots } = normalShot();
     const hit = must(shots[0]?.shot.hits[0], 'A hit').hit;
-    // 20% × (1 - 0.887) - 10% = -7.74%, which no crit can come of.
-    expect(hit.crit.chance.value).toBe(0);
+    // 20% × (1 - 0.887) - 10% = -7.74%, as the arsenal shows it, which no crit can come of (ABA-465).
+    expect(stats.critChance.value).toBeCloseTo(-0.0774, 12);
+    expect(new Set(hit.crit.tiers.map(({ tier }) => tier))).toEqual(new Set([0]));
     expect(stats.statusChance.value).toBeCloseTo(0.149, 3);
   });
 });
