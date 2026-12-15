@@ -96,7 +96,7 @@ describe('a class’s combos without a stance, from the wiki’s Module:Stances/
       'Neutral.Attacks.1.Shape "Heavy"',
       'Neutral.Attacks.1.Types "Flip"',
       'Neutral.Attacks.1.Procs "Impair"',
-      'schema.class "\\"bayonet-saw\\" is not a weapon class (schema/weaponClass.ts)"',
+      'schema.class "\\"bayonet-saw\\" is not a stance class (schema/weaponClass.ts)"',
       'schema.combos.0.swings.0.hits.1.count "Invalid input: expected number, received undefined"',
     ]);
   });

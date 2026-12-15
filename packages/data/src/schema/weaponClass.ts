@@ -67,6 +67,20 @@ export const weaponClassSchema = z.enum([...GUN_CLASSES, ...MELEE_CLASSES], {
   error: ({ input }) => `"${String(input)}" is not a weapon class (schema/weaponClass.ts)`,
 });
 
+/** The exalted weapons with a stance of their own, which no other weapon takes (ABA-447). */
+const EXALTED_STANCES = [
+  'desert-wind',
+  'exalted-blade',
+  'iron-staff',
+  'shadow-claws',
+  'valkyr-talons',
+] as const;
+
+/** The stances a melee weapon takes: its class's, or an exalted weapon's own. */
+export const stanceClassSchema = z.enum([...MELEE_CLASSES, ...EXALTED_STANCES], {
+  error: ({ input }) => `"${String(input)}" is not a stance class (schema/weaponClass.ts)`,
+});
+
 /** A free tag mods filter on, e.g. "AOE" or "INCARNON"; the game's "HEAVY SCYTHE_STANCE" has a space. */
 export const compatTagSchema = z
   .string()
@@ -74,3 +88,4 @@ export const compatTagSchema = z
 
 export type Slot = z.infer<typeof slotSchema>;
 export type WeaponClass = z.infer<typeof weaponClassSchema>;
+export type StanceClass = z.infer<typeof stanceClassSchema>;

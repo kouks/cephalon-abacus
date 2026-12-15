@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { comboInputSchema, stanceSchema } from '@abacus/data/schema/stance';
 import type { Stance } from '@abacus/data/schema/stance';
-import { weaponClassSchema } from '@abacus/data/schema/weaponClass';
+import { stanceClassSchema } from '@abacus/data/schema/weaponClass';
 
 import { luaModule } from '../lua';
 import { wikiPage } from '../modules';
@@ -34,7 +34,7 @@ const stanceOverrideSchema = z.strictObject({
 const classOverrideSchema = z.strictObject({
   stance: z.string().min(1),
   reason: z.string().min(1),
-  class: weaponClassSchema,
+  class: stanceClassSchema,
 });
 
 export const stanceOverridesFileSchema = z.strictObject({

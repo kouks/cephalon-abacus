@@ -11,7 +11,7 @@ import {
   positiveInt,
   slugSchema,
 } from './primitives';
-import { weaponClassSchema } from './weaponClass';
+import { stanceClassSchema } from './weaponClass';
 
 /** What a hit multiplies a physical type by, besides its multiplier: the wiki's SlashMultiplier. */
 const physicalSchema = object({
@@ -82,7 +82,7 @@ const checkCombos = (combos: readonly Checked[], context: z.RefinementCtx) => {
  */
 export const stanceSchema = object({
   ...itemShape,
-  class: weaponClassSchema,
+  class: stanceClassSchema,
   stanceless: z.literal(true).exactOptional(),
   /** The weapon whose own combos these are, each in place of its stance's for its input (ABA-448). */
   weapon: itemIdSchema.exactOptional(),

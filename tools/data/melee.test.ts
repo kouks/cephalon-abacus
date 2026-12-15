@@ -143,7 +143,7 @@ it('the seed melee weapons carry their melee numbers, as the wiki gives them (BI
       "Heat Dagger | range 1.75 m, combo 5 s, follow-through 0.9 | heavy 520 + 520 after 0.4 s, slide 416 | stance dagger",
       "Innodem | range 1.8 m, combo 5 s, follow-through 0.9 | heavy 900 + 900 after 0.4 s, slide 720 | stance dagger",
       "Glaive Prime | range 1.25 m, combo 5 s, follow-through 0.7 | no heavy, slide 328 | stance glaive",
-      "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-weapon, scales with ability strength",
+      "Exalted Umbra Blade | range 2.8 m, combo 5 s, follow-through 1 | heavy 1250 after 0.6 s, slide 536 | stance exalted-blade, scales with ability strength",
     ]
   `);
 });

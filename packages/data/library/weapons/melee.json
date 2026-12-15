@@ -4934,7 +4934,7 @@
         "range": 1.2,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "desert-wind",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -5034,7 +5034,7 @@
         "range": 1.2,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "desert-wind",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -8717,7 +8717,7 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "exalted-blade",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -8818,7 +8818,7 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "exalted-blade",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -8919,7 +8919,7 @@
         "range": 2.8,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "exalted-blade",
         "slam": "slam",
         "ranged": "wave"
       },
@@ -13928,7 +13928,7 @@
         "range": 3.5,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "iron-staff",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -14029,7 +14029,7 @@
         "range": 3.5,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "iron-staff",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -25931,7 +25931,7 @@
         "range": 1.5,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "shadow-claws",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -26032,7 +26032,7 @@
         "range": 1.5,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "shadow-claws",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -30777,7 +30777,7 @@
         "range": 2.15,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "valkyr-talons",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,
@@ -30878,7 +30878,7 @@
         "range": 2.15,
         "comboDuration": 5,
         "followThrough": 1,
-        "stanceClass": "exalted-weapon",
+        "stanceClass": "valkyr-talons",
         "slam": "slam"
       },
       "scalesWithAbilityStrength": true,

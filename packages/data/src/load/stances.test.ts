@@ -51,7 +51,7 @@ describe('a stance', () => {
       { combos: [{ ...combo, swings: [{ ...swing, seconds: 1 }, swing] }] },
       'combos[0].swings: Time every swing, or none',
     ],
-    ['an unknown class', { class: 'greatsword' }, 'class: "greatsword" is not a weapon class'],
+    ['an unknown class', { class: 'greatsword' }, 'class: "greatsword" is not a stance class'],
   ])('refuses %s', (_name, change, message) => {
     expect(errorsOf({ ...stance, ...change })).toEqual([
       expect.stringContaining(`stances/a.json: items[0].${message}`),

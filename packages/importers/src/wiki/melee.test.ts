@@ -89,6 +89,16 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     ]);
   });
 
+  it('gives an exalted weapon the stance of its family, where it has one (ABA-447)', () => {
+    const stanceOf = (weaponClass: string, family: string) => {
+      const lua = weaponOf(weaponClass).replace('Name =', `Family = "${family}", Name =`);
+      return (meleeFrom(lua).weapon['melee'] as Record<string, unknown>)['stanceClass'];
+    };
+    expect(stanceOf('Exalted Weapon', 'Iron Staff')).toBe('iron-staff');
+    expect(stanceOf('Exalted Weapon', 'Whipclaw')).toBe('exalted-weapon');
+    expect(stanceOf('Staff', 'Iron Staff')).toBe('staff');
+  });
+
   it('swings Shattered Lash’s thrust as its normal attack, and its sweep as one of its own', () => {
     const lash = weaponOf('Exalted Weapon')
       .replace('"Normal Attack"', '"Damage"')

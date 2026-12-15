@@ -2241,7 +2241,7 @@
       "name": "Exalted Blade",
       "source": "https://wiki.warframe.com/w/Exalted_Blade",
       "gameVersion": "44.1.4.1",
-      "class": "exalted-weapon",
+      "class": "exalted-blade",
       "combos": [
         {
           "input": "neutral",
@@ -3888,6 +3888,124 @@
       ]
     },
     {
+      "id": "hysteria",
+      "name": "Hysteria",
+      "source": "https://wiki.warframe.com/w/Hysteria",
+      "gameVersion": "44.1.4.1",
+      "class": "valkyr-talons",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Fervor",
+          "duration": 2.85,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 2, "count": 2, "kind": "spin" }] },
+            { "hits": [{ "multiplier": 2, "count": 2, "kind": "spin" }] },
+            {
+              "hits": [
+                { "multiplier": 3, "count": 1, "forcedProcs": [{ "status": "bleed", "count": 1 }] }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 3, "count": 2, "forcedProcs": [{ "status": "stun", "count": 1 }] }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Rage",
+          "duration": 1.7,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 2, "count": 1 }] },
+            { "hits": [{ "multiplier": 2, "count": 1 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "bleed", "count": 1 }],
+                  "kind": "spin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Delirium",
+          "duration": 2.4,
+          "swings": [
+            {
+              "hits": [
+                { "multiplier": 3, "count": 1, "forcedProcs": [{ "status": "bleed", "count": 1 }] }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 3, "count": 2, "forcedProcs": [{ "status": "stun", "count": 1 }] }
+              ]
+            },
+            { "hits": [{ "multiplier": 2.5, "count": 3 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Madness",
+          "duration": 3.6,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 1.5, "count": 2 }] },
+            { "hits": [{ "multiplier": 1.5, "count": 3 }] },
+            { "hits": [{ "multiplier": 2, "count": 2 }] },
+            { "hits": [{ "multiplier": 2.5, "count": 3 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "iron-phoenix",
       "name": "Iron Phoenix",
       "source": "https://wiki.warframe.com/w/Iron_Phoenix",
@@ -4369,6 +4487,268 @@
       ]
     },
     {
+      "id": "primal-fury",
+      "name": "Primal Fury",
+      "source": "https://wiki.warframe.com/w/Primal_Fury",
+      "gameVersion": "44.1.4.1",
+      "class": "iron-staff",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Falling Oak Buster",
+          "duration": 3.2,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 4 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 4,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                },
+                { "multiplier": 1, "count": 1, "kind": "spin" },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }],
+                  "kind": "spin"
+                },
+                { "multiplier": 1, "count": 2, "kind": "spin" }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Spinning Crash Technique",
+          "duration": 2.8,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 1, "count": 1 }] },
+            { "hits": [{ "multiplier": 1, "count": 4, "kind": "spin" }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 4,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Rolling Boulder Rush",
+          "duration": 3.95,
+          "swings": [
+            {
+              "hits": [
+                { "multiplier": 1, "count": 4, "kind": "spin" },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "slam"
+                }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 2, "count": 1 },
+                { "multiplier": 2, "count": 1, "kind": "slam" }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "slam"
+                }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 1, "count": 2 },
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "lifted", "count": 1 }],
+                  "kind": "slam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Cyclone Lightning Strike",
+          "duration": 1.9,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "forcedProcs": [
+                    { "status": "knockback", "count": 1 },
+                    { "status": "weakened", "count": 1 }
+                  ]
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ravenous-wraith",
+      "name": "Ravenous Wraith",
+      "source": "https://wiki.warframe.com/w/Ravenous_Wraith",
+      "gameVersion": "44.1.4.1",
+      "class": "shadow-claws",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Cleaving Claws",
+          "duration": 2.8,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                }
+              ]
+            },
+            { "hits": [{ "multiplier": 2, "count": 1 }] },
+            {
+              "hits": [
+                { "multiplier": 2, "count": 2, "forcedProcs": [{ "status": "bleed", "count": 1 }] }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                },
+                { "multiplier": 2, "count": 1, "forcedProcs": [{ "status": "bleed", "count": 1 }] },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Soul Thresher",
+          "duration": 2.3,
+          "swings": [
+            { "hits": [{ "multiplier": 1, "count": 2 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 4,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Reaping Cyclone",
+          "duration": 2.4,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 4,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                },
+                { "multiplier": 2, "count": 2, "forcedProcs": [{ "status": "bleed", "count": 1 }] }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 1, "count": 2 },
+                { "multiplier": 2, "count": 2 },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [
+                    { "status": "bleed", "count": 1 },
+                    { "status": "ragdoll", "count": 1 }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Void Torrent",
+          "duration": 3.1,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 6,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }]
+                }
+              ]
+            },
+            { "hits": [{ "multiplier": 2, "count": 1 }] },
+            { "hits": [{ "multiplier": 2, "count": 1 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "knockdown", "count": 1 }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "reaping-spiral",
       "name": "Reaping Spiral",
       "source": "https://wiki.warframe.com/w/Reaping_Spiral",
@@ -4682,6 +5062,256 @@
               "hits": [
                 { "multiplier": 2, "count": 2 },
                 { "multiplier": 1, "count": 1, "kind": "slam" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serene-storm",
+      "name": "Serene Storm",
+      "source": "https://wiki.warframe.com/w/Serene_Storm",
+      "gameVersion": "44.1.4.1",
+      "class": "desert-wind",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Trespass Denied",
+          "duration": 3.5,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward",
+          "name": "Father's Lesson",
+          "duration": 2.5,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "block",
+          "name": "Patience Shattered",
+          "duration": 4.1,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 3,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 4,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [
+                    { "status": "ragdoll", "count": 1 },
+                    { "status": "knockback", "count": 1 }
+                  ],
+                  "kind": "ranged"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "forward-block",
+          "name": "Final Sunrise",
+          "duration": 3.15,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "lifted", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "lifted", "count": 1 }],
+                  "kind": "ranged"
+                }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 1,
+                  "count": 2,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                {
+                  "multiplier": 1,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "lifted", "count": 1 }],
+                  "kind": "ranged"
+                }
               ]
             }
           ]
