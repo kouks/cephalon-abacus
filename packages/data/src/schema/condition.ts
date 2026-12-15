@@ -8,7 +8,7 @@ import { list, object, positive, positiveInt } from './primitives';
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
  * A fight never meets `onDamaged`, `onMeleeKill`, `onTennokaiKill`, `onPrimaryKill`, `onCompanionHit`,
  * `onWallLatch`, `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to
- * `whileThroughShields`): they stay as the scenario sets them.
+ * `whileOutsideField`): they stay as the scenario sets them.
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -53,6 +53,11 @@ const namedTriggerSchema = z.enum([
   /** While shots go through the caster's shields, a stack a shield: Electric Shield's Electricity. */
   'whileThroughShields',
   'whileAiming',
+  /**
+   * Shooting into the field around the enemy from outside it, which the scenario says: Magnetize's,
+   * whose bullets from outside take x3 more (T-123, ABA-393).
+   */
+  'whileOutsideField',
   'incarnonFormActive',
 ]);
 
