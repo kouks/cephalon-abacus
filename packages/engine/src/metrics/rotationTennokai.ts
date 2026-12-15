@@ -2,11 +2,11 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Tennokai } from '@/build/combo';
-import { asTennokai } from '@/build/combo';
 import type { LeftOut } from '@/build/leftOut';
 import type { Loadout } from '@/build/loadout';
 import type { Warning } from '@/build/types';
 
+import { tennokaiHeavyOf } from './firingModes';
 import type { ByMultiplier } from './rotationCount';
 import type { RotationStep, Setting } from './rotationSwings';
 import { stepOf } from './rotationSwings';
@@ -45,9 +45,10 @@ export const tennokaiSteps = (setting: Setting, { heavy, swings, heavies }: Clim
   const rules = setting.combo.tennokai;
   const share = rules === undefined ? 0 : tennokaiShare(rules, swings);
   if (share === 0) return { steps: [] };
-  const landings = [{ attack: asTennokai(heavy) }];
+  const { loadout, attack } = tennokaiHeavyOf(setting.loadout, heavy);
+  const landings = [{ attack }];
   const steps = heavies.map((each): RotationStep => ({
-    ...stepOf(setting, { landings }, { ...each, count: each.count * share }),
+    ...stepOf({ ...setting, loadout }, { landings }, { ...each, count: each.count * share }),
     tennokai: true,
   }));
   return { steps, share };

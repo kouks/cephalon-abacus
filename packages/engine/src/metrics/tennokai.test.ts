@@ -21,6 +21,12 @@ const HEAVY = attackOf('heavy', {
   flags: ['heavy'],
 });
 
+/** A dagger's heavy attack: two hits, the first setting off the second, each a heavy one. */
+const TWO_HITS = [
+  { ...HEAVY, linkedAttacks: ['heavy-second'] },
+  { ...HEAVY, id: 'heavy-second', name: 'heavy-second' },
+];
+
 const ENABLED = add('tennokai.enabled', 1, { op: 'ADD' });
 /** Discipline's Merit: an opportunity each 4 swings that land. */
 const MERIT = add('tennokai.every', 4, { op: 'ADD' });
@@ -31,14 +37,15 @@ const EDGE = add('damage.base', 0.6, {
 });
 
 type Setup = {
+  readonly heavy?: readonly object[];
   readonly effects?: readonly object[];
   readonly build?: object;
   readonly duration?: number;
   readonly oneAtATime?: boolean;
 };
 
-const setupOf = ({ effects = [ENABLED, MERIT], build = {}, ...rest }: Setup) => ({
-  attacks: [SWING, HEAVY],
+const setupOf = ({ heavy = [HEAVY], effects = [ENABLED, MERIT], build = {}, ...rest }: Setup) => ({
+  attacks: [SWING, ...heavy],
   weaponChange: { melee: MELEE },
   modules: [mod('build', effects)],
   build,
@@ -69,6 +76,15 @@ describe('Tennokai in a fight (BIBLE §12)', () => {
     const combos = trace.map(({ combo = 0 }) => combo);
     expect(trace.filter(isHeavy).length).toBeGreaterThan(3);
     expect(combos[0]).toBe(2);
+    expect(combos).toEqual(combos.toSorted((a, b) => a - b));
+  });
+
+  it('keeps the count with a heavy attack of two hits, each hit a Tennokai one', () => {
+    const effects = [ENABLED, MERIT, EDGE];
+    const setup = { heavy: TWO_HITS, effects, build: { ...ON_OPPORTUNITY, combo: 20 } };
+    const { trace } = simulateBuild(setupOf(setup));
+    const combos = trace.map(({ combo = 0 }) => combo);
+    expect(trace.filter(isHeavy).length).toBeGreaterThan(6);
     expect(combos).toEqual(combos.toSorted((a, b) => a - b));
   });
 
@@ -122,6 +138,13 @@ describe('Tennokai in closed form (BIBLE §12)', () => {
       ['heavy', 2, 1, true],
       ['heavy', 2, 1, undefined],
     ]);
+  });
+
+  it('gives each hit of a two-hit heavy attack Tennokai’s bonuses', () => {
+    const effects = [ENABLED, MERIT, EDGE];
+    const { rotation } = rotationOf({ heavy: TWO_HITS, effects, build: { heavyAt: 2 } });
+    const [tennokai, own] = rotation?.steps.slice(1).map(({ perShot }) => perShot) ?? [];
+    expect(tennokai).toBeCloseTo(1.6 * (own ?? 0), 9);
   });
 
   it('has one where any of the window’s 4 swings opens one at 15%: 1 − 0.85⁴', () => {

@@ -2,8 +2,9 @@ import type { Attack } from '@abacus/data/schema/attack';
 
 import { buildAttack } from '@/build/buildAttack';
 import type { Tennokai } from '@/build/combo';
-import { asTennokai, isHeavy } from '@/build/combo';
+import { isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
+import { tennokaiHeavyOf } from '@/metrics/firingModes';
 import type { Roller } from '@/resolve/roller';
 
 import type { ComboSetup } from './combo';
@@ -37,10 +38,11 @@ export const tennokaiSetupOf = (
 ): TennokaiSetup | undefined => {
   const rules = loadout.combo?.tennokai;
   if (rules === undefined) return undefined;
-  const attack = asTennokai(heavy);
-  const setup = comboSetupOf(loadout, (at) => strikesOf(at, attack, aimed));
+  const tennokai = tennokaiHeavyOf(loadout, heavy);
+  const { attack } = tennokai;
+  const setup = comboSetupOf(tennokai.loadout, (at) => strikesOf(at, attack, aimed));
   if (setup === undefined) return undefined;
-  const cycle = cycleOf(loadout.weapon, buildAttack(loadout, attack));
+  const cycle = cycleOf(loadout.weapon, buildAttack(tennokai.loadout, attack));
   const oneAtATime = () => loadout.assumptions.tennokaiOneAtATime;
   return { rules, heavy: setup, cycle, onOpportunity, oneAtATime };
 };
