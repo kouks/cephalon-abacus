@@ -89,11 +89,15 @@ export const ON_HITS = {
     test: 'T-54',
     bible: '§10',
   },
-  /** The wiki's Tau page: 30% with three stacks is 30% × 1.3. If not, it adds points: 30% + 30%. */
+  /**
+   * The wiki's Tau page: 30% with three stacks is 30% × 1.3, not 30% + 30%; forced procs take none.
+   * Pavel saw it: 300% with one stack procs as 330%, and a weapon that put 204 Heat stacks on a Shock
+   * Eximus put 406 on a Blitz Eximus with 10 Tau stacks, ×2 where adding gives ×1.33 (no fixture).
+   */
   tauChanceMultiplied: {
     words: 'Tau’s vulnerability multiplies the status chance a hit brings.',
     default: true,
-    settled: false,
+    settled: true,
     test: 'T-9',
     bible: '§8',
   },
