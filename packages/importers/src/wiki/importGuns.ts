@@ -9,12 +9,12 @@ import type { GunContext } from './gun';
 import type { EvolutionPage } from './evolutions/evolutions';
 import { withListedEvolutions } from './evolutions/evolutions';
 import { gunOf } from './gun';
-import { faultsOn, markedLeftOut, withModesThatMap } from './firingModes';
+import { LEFT_OUT, faultsOn, markedLeftOut, withModesThatMap } from './firingModes';
 import { withWrittenForm } from './incarnon';
 import type { LuaTable } from './lua';
 import { luaModule } from './lua';
 import type { Mapped, Override } from './overrides';
-import { applyOverride, staleAttacks } from './overrides';
+import { applyOverride, formAttacksOf, staleAttacks } from './overrides';
 import type { Note, Notes } from './read';
 import { notesFor, tablesIn } from './read';
 
@@ -51,6 +51,24 @@ const patched = (mapped: Mapped, overrides: readonly Override[], notes: Notes) =
       for (const id of staleAttacks(weapon, override)) notes.add('override', `no attack "${id}"`);
       return applyOverride(weapon, override);
     }, mapped);
+
+/**
+ * Its notes, with those on the attacks its overrides leave out marked so: an override gives its
+ * reason, so they keep no weapon out (Paracyst's harpoon, ABA-436).
+ */
+const withOmitted = (read: Mapped, overrides: readonly Override[], notes: readonly Note[]) => {
+  const ids = overrides
+    .filter(({ weapon }) => weapon === read['id'])
+    .flatMap(({ omitAttacks = [] }) => omitAttacks);
+  const names = [...read.attacks, ...formAttacksOf(read)]
+    .filter((attack) => ids.includes(String(attack['id'])))
+    .map((attack) => String(attack['name']));
+  return notes.map((note) =>
+    names.some((name) => note.field.startsWith(`${name}.`))
+      ? { ...note, field: `${LEFT_OUT}.${note.field}` }
+      : note,
+  );
+};
 
 /**
  * The weapon as the schema checks it. A form it refuses is left out with a note, and the weapon
@@ -98,7 +116,8 @@ export const importGuns = (options: GunImport): Imported => {
       const own = notesFor(key, mine);
       const mapped = mapOf(corrected(key, gun, corrections), { notes: own, gameVersion, procs });
       const read = withListedEvolutions(withGunCO(mapped, catalog, own), evolutions, gameVersion);
-      const parsed = checked(key, withWrittenForm(patched(read, overrides, own), own), mine);
+      const written = withWrittenForm(patched(read, overrides, own), own);
+      const parsed = checked(key, written, withOmitted(read, overrides, mine));
       notes.push(...parsed.notes);
       return parsed.success ? [parsed.data] : [];
     });

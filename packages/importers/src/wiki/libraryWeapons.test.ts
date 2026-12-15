@@ -50,25 +50,37 @@ const SETS = [
     mapOf: gunOf,
     least: 200,
     // Overrides place Bubonico's Main-fire and Alt-fire, Cedo's, Cernos Prime's, Fulmin's, Harpak's,
-    // Stahlta's, Tenet Ferrox's and Tenet Plinx's.
+    // Stahlta's, Tenet Ferrox's and Tenet Plinx's, and those of ABA-436's guns but Trumna's Alt-fire.
     // Glaxion Vandal's beam AoE and
     // Zenith's disk are attacks the library lacks; Proboscis Cernos's two are N/A on AoE attacks, as
     // their absence says; the rest are on firing modes left out (ABA-289).
     unplaced: [
+      'Basmu: Main-fire: no attack matches',
       'Bubonico: Main-fire: no attack matches',
       'Bubonico: Alt-fire: no attack matches',
+      'Buzlok: Alt-fire: no attack matches',
       'Cedo: Alt-fire: no attack matches',
       'Cedo Prime: Alt-fire: no attack matches',
       'Cernos Prime: Charged Attack: no attack matches',
+      'Ferrox: Hitscan AoE Direct: no attack matches',
       'Fulmin: Semi-Mode: no attack matches',
       'Glaxion Vandal: Normal Attack Hitscan AoE: no attack matches',
       'Harpak: Alt-fire: no attack matches',
+      'Kuva Zarr: Cannon Child Bomb: no attack matches',
+      'Opticor: Charged Hitscan Direct Hit Radial Attack: no attack matches',
+      'Opticor Vandal: Charged Hitscan Radial Attack: no attack matches',
+      'Paracyst: Alt-fire: no attack matches',
       'Phantasma: Alt-fire Child Bomb: no attack matches',
       'Phantasma Prime: Alt-fire Child Bomb: no attack matches',
       'Proboscis Cernos: Radial attack: no attack matches',
       'Proboscis Cernos: Tendrils: no attack matches',
+      'Scourge: Throw: no attack matches',
+      'Scourge Prime: Throw: no attack matches',
       'Stahlta: Main-fire: no attack matches',
       'Tenet Ferrox: Hitscan AoE Direct: no attack matches',
+      'Trumna: Main-fire Hitscan Radial Attack: no attack matches',
+      'Trumna: Alt-fire: no attack matches',
+      'Zarr: Cannon Child Bomb: no attack matches',
       'Zenith: Alt-fire Disk Bonk: no attack matches',
       'Azima: Alt-Fire Turret Bullets: no attack matches',
       'Tenet Plinx: Alt Fire Impact: no attack matches',

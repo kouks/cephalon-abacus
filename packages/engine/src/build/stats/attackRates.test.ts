@@ -79,6 +79,12 @@ describe('ammo', () => {
     expect(measure({ attack }).rates.shootingProportion).toBe(1);
   });
 
+  it('reloads after every spear throw, but carries every round: 1 ÷ (1 + 8 x 2) (ABA-436)', () => {
+    const attack = { flags: ['canHeadshot', 'canCrit', 'reloadsAfter'] };
+    const { shotsPerMagazine, shootingProportion } = measure({ attack }).rates;
+    expect([shotsPerMagazine, shootingProportion]).toEqual([45, 1 / 17]);
+  });
+
   it('counts the reload of other charged weapons', () => {
     const attack = { ...CHARGE, afterCharge: 'none' };
     expect(measure({ attack }).rates.shootingProportion).toBeCloseTo(45 / (45 + 2 * 2), 12);

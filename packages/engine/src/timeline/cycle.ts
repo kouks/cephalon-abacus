@@ -4,7 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { BuiltAttack } from '@/build/buildAttack';
 import { patchAttack } from '@/hooks/patchAttack';
 import type { AttackRates } from '@/build/stats/attackRates';
-import { burstCountOf } from '@/build/stats/attackRates';
+import { burstCountOf, reloadsAfter } from '@/build/stats/attackRates';
 import type { AttackStats } from '@/build/stats/attackStats';
 
 /** How a firing mode spends its time, in seconds, with the numbers of the closed form (BIBLE §9). */
@@ -30,9 +30,9 @@ export type Cycle = {
 const delayOf = ({ trigger, afterCharge }: Attack, { fireRate }: AttackStats) =>
   trigger === 'charge' && afterCharge !== 'fireDelay' ? 0 : 1 / fireRate.value;
 
-/** A charge that reloads does so after every shot, whatever the magazine: 1 ÷ (charge + reload). */
-const magazineOf = ({ afterCharge }: Attack, { shotsPerMagazine }: AttackRates) =>
-  afterCharge === 'reload' ? 1 : shotsPerMagazine;
+/** A charge that reloads, or a spear throw, does so after every shot, whatever the magazine. */
+const magazineOf = (attack: Attack, { shotsPerMagazine }: AttackRates) =>
+  attack.afterCharge === 'reload' || reloadsAfter(attack) ? 1 : shotsPerMagazine;
 
 const burstOf = (attack: Attack, stats: AttackStats) => ({
   count: burstCountOf(attack, stats),

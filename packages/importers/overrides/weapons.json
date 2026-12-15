@@ -1422,6 +1422,170 @@
           "zoom": 3.5
         }
       }
+    },
+    {
+      "weapon": "afentis",
+      "reason": "The weapon reloads after each throw, whatever is left in the magazine: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "afentis-prime",
+      "reason": "The weapon reloads after each throw, whatever is left in the magazine: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "scourge",
+      "reason": "The weapon reloads after each throw, whatever is left in the magazine: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436).",
+      "attacks": {
+        "spear-throw-impact": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "scourge-prime",
+      "reason": "The weapon reloads after each throw, whatever is left in the magazine: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "ferrox",
+      "reason": "The weapon reloads after each throw, whatever is left in the magazine: \"Throw consumes 1 round of ammunition, then reloads the weapon\" (the Alternate Fire page, ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "tenet-ferrox",
+      "reason": "The weapon reloads after each throw: \"Throwing the spear consumes no ammo. Afterwards, a reload cycle must complete before it can fire or be thrown again\" (its page, ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
+        }
+      }
+    },
+    {
+      "weapon": "trumna",
+      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "omitAttacks": ["grenade-impact", "grenade-bounce-aoe"]
+    },
+    {
+      "weapon": "trumna-prime",
+      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "omitAttacks": ["grenade-impact", "grenade-bounce-aoe"]
+    },
+    {
+      "weapon": "paracyst",
+      "reason": "Its harpoon pulls the enemy in and leaves Toxin ticks, which its page gives as 5 over 4 s and the data as 15 Toxin over 5 s, and no page gives its ammo cost: it is mostly crowd control, so it is left out (Pavel, ABA-436).",
+      "omitAttacks": ["infested-harpoon", "infested-harpoon-contact"]
+    },
+    {
+      "weapon": "coda-bassocyst",
+      "reason": "Its alt-fire's data and page disagree: the data gives a 303 Blast projectile with multishot 6, the page a mite that latches onto up to 6 enemies and ticks Impact and Magnetic each second for 10 s, with no multishot. It is left out until they agree (Pavel, ABA-436).",
+      "omitAttacks": ["alt-fire"]
+    },
+    {
+      "weapon": "basmu",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire as Multiplying: the data's automatic shot (ABA-436).",
+      "attacks": {
+        "auto": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "buzlok",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Alt-fire as Multiplying: the data's Beacon (ABA-436).",
+      "attacks": {
+        "beacon": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "ferrox",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Hitscan AoE Direct as 350%, Adding: the data's Radial Attack of its charged shot (ABA-436).",
+      "attacks": {
+        "radial-attack": {
+          "gunCOMode": { "partial": 3.5 }
+        }
+      }
+    },
+    {
+      "weapon": "zarr",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Cannon Child Bomb as 167%, Adding: the data's Cannon Mode Cluster Bomb Contact (ABA-436).",
+      "attacks": {
+        "cannon-mode-cluster-bomb-contact": {
+          "gunCOMode": { "partial": 1.67 }
+        }
+      }
+    },
+    {
+      "weapon": "kuva-zarr",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Cannon Child Bomb as 333%, Adding: the data's Cannon Mode Cluster Bomb Contact (ABA-436).",
+      "attacks": {
+        "cannon-mode-cluster-bomb-contact": {
+          "gunCOMode": { "partial": 3.33 }
+        }
+      }
+    },
+    {
+      "weapon": "opticor",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Charged Hitscan Direct Hit Radial Attack as 250%, Adding: the data's Charged Shot AoE (ABA-436).",
+      "attacks": {
+        "charged-shot-aoe": {
+          "gunCOMode": { "partial": 2.5 }
+        }
+      }
+    },
+    {
+      "weapon": "opticor-vandal",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Charged Hitscan Radial Attack as 200%, Adding: the data's Charged Shot AoE (ABA-436).",
+      "attacks": {
+        "charged-shot-aoe": {
+          "gunCOMode": { "partial": 2 }
+        }
+      }
+    },
+    {
+      "weapon": "scourge",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Throw as Multiplying: the data's Spear Throw Impact (ABA-436).",
+      "attacks": {
+        "spear-throw-impact": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "scourge-prime",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Throw as Multiplying: the data's Spear Throw (ABA-436).",
+      "attacks": {
+        "spear-throw": {
+          "gunCOMode": "multiplicative"
+        }
+      }
+    },
+    {
+      "weapon": "trumna",
+      "reason": "The Condition Overload (Mechanic) page's catalog lists its Main-fire Hitscan Radial Attack as 164%, Adding: the data's Auto AoE (ABA-436).",
+      "attacks": {
+        "auto-aoe": {
+          "gunCOMode": { "partial": 1.64 }
+        }
+      }
     }
   ]
 }
