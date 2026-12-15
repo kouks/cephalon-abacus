@@ -1710,6 +1710,16 @@
           "flags": ["canHeadshot", "canCrit", "reloadsAfter"]
         }
       }
+    },
+    {
+      "weapon": "zymos",
+      "reason": "\"Headshots stun targets for 1.1 second ... before exploding for 953 Toxin damage\" (its page): only a headshot sets the explosion off (Pavel, ABA-458), which the data's 1.1 s delay times. Its spores \"home-in on nearby enemies within 20 meters\", other enemies than the one a fight has, so they are left out (Pavel, ABA-458).",
+      "attacks": {
+        "headshot-explosion": {
+          "onHeadshot": true
+        }
+      },
+      "omitAttacks": ["homing-spore-contact", "homing-spore-explosion"]
     }
   ]
 }

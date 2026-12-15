@@ -95,6 +95,11 @@ const optionalShape = {
   /** Set off only while aiming at this zoom level: the Komorex's explosion, at 3.5x (ABA-439). */
   zoom: positive.exactOptional(),
   /**
+   * Set off by a headshot alone, as often as the aim's head share, whatever it hits: Zymos's
+   * explosion (ABA-458).
+   */
+  onHeadshot: z.literal(true).exactOptional(),
+  /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
    * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged
    * bow's half, the Pox's 250%). Absent: added in full, or not at all on an AoE attack.
