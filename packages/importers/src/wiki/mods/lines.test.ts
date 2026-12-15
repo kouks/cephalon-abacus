@@ -111,6 +111,10 @@ describe('a mod’s description, as effects (ABA-159)', () => {
     expect(notes).toEqual([]);
     const ammo = 'Squad receives +150% Rifle Ammo Recovery';
     expect(read(ammo).notes).toEqual([ammo]);
+    // Elemental Focus, Update 45, with a capital.
+    expect(read('Squad Receives +12% Status Chance').effects).toEqual([
+      { bucket: 'status.chance', op: 'STACKING_MULTIPLY', value: 0.12 },
+    ]);
   });
 
   it('reads what an aura takes off the enemy: armor, and shield capacity (ABA-363)', () => {

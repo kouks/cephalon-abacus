@@ -33,6 +33,7 @@ it('lists auras for the aura, and Warframe arcanes for the arcanes, not the othe
     'none',
     'corrosive-projection',
     'dead-eye',
+    'elemental-focus',
     'empowered-blades',
     'pistol-amp',
     'ready-steel',

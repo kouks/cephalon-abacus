@@ -98,6 +98,21 @@
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
     },
     {
+      "id": "caustic-span",
+      "name": "Caustic Span",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
+      "source": "https://wiki.warframe.com/w/Caustic_Span",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+60% Corrosive", "+1 Range"],
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.corrosive", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
       "id": "collision-force",
       "name": "Collision Force",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponEventMeleeImpactDamageMod",

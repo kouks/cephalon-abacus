@@ -167,6 +167,49 @@
           }
         ]
       }
+    },
+    {
+      "module": "caustic-span",
+      "reason": "Its +1 Range has no effect on damage: only its +60% Corrosive goes in.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.element.corrosive",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6
+          }
+        ]
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "module": "sensate-barrel",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-claws",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-edge",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-rounds",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-shell",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-shot",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "sensate-strike",
+      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
     }
   ]
 }

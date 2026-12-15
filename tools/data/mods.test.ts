@@ -47,7 +47,7 @@ describe('the seed mods', () => {
         "Gladiator Might r5 | melee: any | crit.damage 60% | set gladiator",
         "Gladiator Rush r5 | melee: any | combo.duration +6 | set gladiator",
         "Gladiator Vice r5 | melee: any | fireRate 30% | set gladiator",
-        "Hornet Strike r10 | secondary: pistol | damage.base 220%",
+        "Hornet Strike r10 | secondary: pistol | damage.base 220% | group hornet-strike",
         "Barrel Diffusion r5 | secondary: pistol | multishot 120% | group barrel-diffusion",
         "Lethal Torrent r5 | secondary: pistol | fireRate 60%, multishot 60%",
         "Pistol Gambit r5 | secondary: pistol | crit.chance 120% | group pistol-gambit",
@@ -67,7 +67,7 @@ describe('the seed mods', () => {
         "Concussion Rounds r5 | secondary: pistol | damage.ips.impact 90%",
         "No Return r5 | secondary: pistol | damage.ips.puncture 90%",
         "Razor Shot r5 | secondary: pistol | damage.ips.slash 90%",
-        "Gunslinger r5 | secondary: pistol | fireRate 72%",
+        "Gunslinger r5 | secondary: pistol | fireRate 72% | group gunslinger",
         "Expel Grineer r5 | secondary: pistol | damage.faction.grineer 30% | group expel-grineer",
         "Primed Expel Grineer r10 | secondary: pistol | damage.faction.grineer 55% | group expel-grineer",
         "Pistol Acuity r10 | secondary: pistol | weakPoint.damage +3.498, crit.chanceWeakPoint 349.8% | locks multishot",
@@ -176,9 +176,9 @@ describe('the seed mods', () => {
     ]);
   });
 
-  it('come from the official wiki, checked against one version', () => {
+  it('come from the official wiki, checked against the library’s version, or 45.0.3 for the Update 45 mods brought in early (ABA-411)', () => {
     for (const { source } of mods) expect(source).toMatch(/^https:\/\/wiki\.warframe\.com\/w\//);
-    expect(new Set(mods.map(({ gameVersion }) => gameVersion))).toEqual(new Set(['44.1.4.1']));
+    expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['44.1.4.1', '45.0.3']));
   });
 });
 
