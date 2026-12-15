@@ -8,6 +8,8 @@ export type LineSeriesProps = {
   readonly start?: number;
   /** The fight's length in seconds, or the window's end. */
   readonly end: number;
+  /** Where the line stops, if before the end: where a build killed (ABA-414). */
+  readonly until?: number;
   /** The value at the top of the plot. */
   readonly most: number;
   /** A theme colour. */
