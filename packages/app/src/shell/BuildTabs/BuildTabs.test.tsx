@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -187,4 +187,21 @@ it('renames and removes a comparison, its builds left (ABA-486)', async () => {
   ).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Remove comparison' }));
   expect(onRemove).toHaveBeenCalledWith('c3');
+});
+
+it('lists the builds and the comparisons apart, the comparisons ruled off (ABA-487)', () => {
+  renderTabs();
+  const builds = screen.getByRole('list', { name: 'Builds' });
+  const comparisons = screen.getByRole('list', { name: 'Comparisons' });
+  expect(within(builds).getAllByRole('listitem')).toHaveLength(2);
+  expect(within(comparisons).getByRole('button', { name: 'A · Compare · Heat' })).toBeTruthy();
+  expect(comparisons.parentElement?.contains(screen.getByRole('button', { name: 'Compare' }))).toBe(
+    true,
+  );
+});
+
+it('has no comparisons side with one build and none to show (ABA-487)', () => {
+  renderTabs([{ id: 'a', name: 'Felarx' }], []);
+  expect(screen.getByRole('list', { name: 'Builds' })).toBeTruthy();
+  expect(screen.queryByRole('list', { name: 'Comparisons' })).toBeNull();
 });
