@@ -88,7 +88,7 @@ it('asks before removing a build', async () => {
   expect(onRemove).toHaveBeenCalledWith('b');
 });
 
-it('keeps the last build, and adds one for the weapon picked, by keyboard', async () => {
+it('keeps the last build, and adds one for the weapon picked, named, by keyboard', async () => {
   const { onAdd } = renderTabs([{ id: 'a', name: 'Felarx' }], []);
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
   expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
@@ -98,10 +98,17 @@ it('keeps the last build, and adds one for the weapon picked, by keyboard', asyn
   await userEvent.keyboard('{Enter}');
   await userEvent.tab();
   await userEvent.tab();
+  // The weapon first, the name after (ABA-488).
   expect(document.activeElement).toBe(screen.getByRole('combobox', { name: 'Weapon' }));
   await userEvent.keyboard('laetum');
   await userEvent.keyboard('{ArrowDown}{Enter}');
-  expect(onAdd).toHaveBeenCalledWith('laetum');
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Name' }));
+  await userEvent.keyboard('Heat');
+  expect(screen.getByText('B · Laetum · Heat')).toBeTruthy();
+  await userEvent.tab();
+  await userEvent.keyboard('{Enter}');
+  expect(onAdd).toHaveBeenCalledWith('laetum', 'Heat');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
@@ -111,10 +118,14 @@ it("changes a build's weapon from its menu, by keyboard", async () => {
   await userEvent.keyboard('{Enter}');
   await userEvent.click(screen.getByRole('menuitem', { name: 'Change weapon' }));
   expect(screen.getByRole('dialog', { name: 'Change weapon' })).toBeTruthy();
+  // Rename names it, not this.
+  expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull();
   await userEvent.tab();
   await userEvent.tab();
   await userEvent.keyboard('braton');
   await userEvent.keyboard('{ArrowDown}{Enter}');
+  await userEvent.tab();
+  await userEvent.keyboard('{Enter}');
   expect(onChangeWeapon).toHaveBeenCalledWith('b', 'braton');
 });
 
@@ -144,10 +155,10 @@ it('adds a comparison of the builds picked (ABA-486)', async () => {
   const { onCompare } = renderTabs();
   await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
   expect(screen.getByRole('dialog', { name: 'Add comparison' })).toBeTruthy();
-  await userEvent.click(screen.getByRole('checkbox', { name: 'B · Laetum · Heat' }));
-  await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
+  // Every build ticked as it opens, the header as the new tab will read.
+  expect(screen.getByText('B · Compare · Felarx vs Laetum · Heat')).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
-  expect(onCompare).toHaveBeenCalledWith(['a', 'b']);
+  expect(onCompare).toHaveBeenCalledWith(['a', 'b'], 'Felarx vs Laetum · Heat');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 

@@ -2,11 +2,13 @@ import { type MouseEvent, useState } from 'react';
 
 import {
   actionItems,
+  buildName,
   COMPARISON_ACTIONS,
   comparisonLabel,
   type ComparisonTab,
   tabLabel,
 } from '../buildTabs';
+import { MOST_COMPARED } from '../compared';
 import { actionOf, dialogsOf, type Open, type Tab } from '../tabDialogs';
 import type { BuildTabsProps } from './BuildTabs';
 
@@ -48,6 +50,7 @@ export const useBuildTabs = (props: BuildTabsProps) => {
     const tab = { ...build, kind: 'build' as const };
     return { id: build.id, label, tab: tabOf(build.id), ...menuOf(tab, label) };
   });
+  const firstSix = builds.slice(0, MOST_COMPARED).map(({ id }) => id);
   const comparisonItems = comparisons.map((comparison: ComparisonTab, index) => {
     const label = comparisonLabel(comparison, index);
     const tab = { ...comparison, kind: 'comparison' as const };
@@ -57,11 +60,17 @@ export const useBuildTabs = (props: BuildTabsProps) => {
   return {
     buildItems,
     comparisonItems,
-    choices: builds.map((build, index) => ({ id: build.id, label: tabLabel(build, index) })),
+    choices: builds.map((build, index) => ({
+      id: build.id,
+      label: tabLabel(build, index),
+      name: buildName(build),
+    })),
     handleAdd: () => {
       setOpen({ dialog: 'weapon' });
     },
-    handleCompare: builds.length > 1 ? () => setOpen({ dialog: 'picks', ticked: [] }) : undefined,
+    // Every build ticked as it opens, up to six.
+    handleCompare:
+      builds.length > 1 ? () => setOpen({ dialog: 'picks', ticked: firstSix }) : undefined,
     ...dialogsOf(open, setOpen, props),
   };
 };

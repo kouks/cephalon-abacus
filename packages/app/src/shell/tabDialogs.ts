@@ -13,7 +13,14 @@ type Set = (open: Open | undefined) => void;
 
 type Handlers = Pick<
   BuildTabsProps,
-  'onAdd' | 'onChangeWeapon' | 'onCompare' | 'onChangeCompared' | 'onRename' | 'onRemove'
+  | 'builds'
+  | 'comparisons'
+  | 'onAdd'
+  | 'onChangeWeapon'
+  | 'onCompare'
+  | 'onChangeCompared'
+  | 'onRename'
+  | 'onRemove'
 >;
 
 const openOf = (isOpen: boolean, set: Set) => ({
@@ -23,32 +30,37 @@ const openOf = (isOpen: boolean, set: Set) => ({
   },
 });
 
-/** The weapon dialog: a weapon picked adds a build of it, or moves a build to it. */
-const weaponOf = (open: Open | undefined, set: Set, { onAdd, onChangeWeapon }: Handlers) => {
+/** The weapon dialog: a weapon picked adds a build after the others (ABA-488), or moves a build. */
+const weaponOf = (open: Open | undefined, set: Set, handlers: Handlers) => {
   const id = open?.dialog === 'weapon' ? open.id : undefined;
+  const added = { title: 'Add build', place: handlers.builds.length };
   return {
     ...openOf(open?.dialog === 'weapon', set),
-    title: id === undefined ? 'Add build' : 'Change weapon',
-    handleWeapon: (weaponId: string) => {
-      if (id === undefined) onAdd(weaponId);
-      else onChangeWeapon(id, weaponId);
+    ...(id === undefined ? added : { title: 'Change weapon' }),
+    onPick: (weaponId: string, name: string) => {
+      if (id === undefined) handlers.onAdd(weaponId, name);
+      else handlers.onChangeWeapon(id, weaponId);
       set(undefined);
     },
   };
 };
 
-/** The builds dialog: a new comparison of the builds picked, or a comparison's builds changed. */
-const picksOf = (open: Open | undefined, set: Set, { onCompare, onChangeCompared }: Handlers) => {
+/** The builds dialog: a comparison of the builds picked, after the others, or one's builds. */
+const picksOf = (open: Open | undefined, set: Set, handlers: Handlers) => {
   const picks = open?.dialog === 'picks' ? open : undefined;
   const id = picks?.id;
+  const added = {
+    title: 'Add comparison',
+    confirmLabel: 'Compare',
+    place: handlers.comparisons.length,
+  };
   return {
     ...openOf(picks !== undefined, set),
-    title: id === undefined ? 'Add comparison' : 'Change builds',
-    confirmLabel: id === undefined ? 'Compare' : 'Save',
+    ...(id === undefined ? added : { title: 'Change builds', confirmLabel: 'Save' }),
     ticked: picks?.ticked ?? [],
-    onConfirm: (ids: readonly string[]) => {
-      if (id === undefined) onCompare(ids);
-      else onChangeCompared(id, ids);
+    onConfirm: (ids: readonly string[], name: string) => {
+      if (id === undefined) handlers.onCompare(ids, name);
+      else handlers.onChangeCompared(id, ids);
       set(undefined);
     },
   };

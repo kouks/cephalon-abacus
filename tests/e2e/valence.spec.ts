@@ -9,9 +9,11 @@ test('a Kuva weapon’s Valence bonus adds its element to the damage, and axe fi
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Create your first build' }).first().click();
-  await page.getByRole('dialog', { name: 'Pick a weapon' }).getByRole('combobox').fill('kuva hek');
+  const picker = page.getByRole('dialog', { name: 'Add build' });
+  await picker.getByRole('combobox').fill('kuva hek');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
+  await picker.getByRole('button', { name: 'Add build' }).click();
   const weapon = page.getByRole('region', { name: 'Weapon and mods' });
   // Each firing mode lists it: the chosen one's comes first (ABA-399).
   const cold = weapon.getByRole('term').filter({ hasText: 'Cold' }).first();

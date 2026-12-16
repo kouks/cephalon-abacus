@@ -6,7 +6,7 @@ import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { Menu } from '@/ui/Menu/Menu';
 import { TextField } from '@/ui/TextField/TextField';
-import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
+import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
 import type { BuildTab, ComparisonTab } from '../buildTabs';
 import * as styles from './BuildTabs.css';
@@ -21,10 +21,10 @@ export type BuildTabsProps = {
   readonly onSelect: (id: string) => void;
   /** What a new build can be for: the library's weapons and the user's own. */
   readonly weapons: readonly Weapon[];
-  /** A new build, bare, of the weapon picked. */
-  readonly onAdd: (weaponId: string) => void;
-  /** A new comparison of the builds picked. */
-  readonly onCompare: (ids: readonly string[]) => void;
+  /** A new build, bare, of the weapon picked, labelled as typed (ABA-488); an empty label is none. */
+  readonly onAdd: (weaponId: string, label: string) => void;
+  /** A new comparison of the builds picked, labelled as typed or filled in. */
+  readonly onCompare: (ids: readonly string[], label: string) => void;
   /** The build of this id, moved to the weapon picked: the mods that fit stay. */
   readonly onChangeWeapon: (id: string, weaponId: string) => void;
   /** The comparison of this id, comparing the builds picked now. */
@@ -68,13 +68,7 @@ const Dialogs = ({
   readonly weapons: readonly Weapon[];
 }) => (
   <>
-    <Dialog
-      title={tabs.weapon.title}
-      isOpen={tabs.weapon.isOpen}
-      onOpenChange={tabs.weapon.onOpenChange}
-    >
-      <WeaponPicker weapons={weapons} onChange={tabs.weapon.handleWeapon} />
-    </Dialog>
+    <WeaponDialog weapons={weapons} {...tabs.weapon} />
     <ComparisonDialog builds={tabs.choices} {...tabs.picks} />
     <Dialog
       title={tabs.rename.title}

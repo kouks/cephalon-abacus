@@ -71,10 +71,14 @@ it('starts a build of the weapon picked from its call', async () => {
   const { onStart } = renderPage();
   const [call] = await screen.findAllByRole('button', { name: 'Create your first build' });
   await userEvent.click(call ?? document.body);
-  expect(screen.getByRole('dialog', { name: 'Pick a weapon' })).toBeTruthy();
+  expect(screen.getByRole('dialog', { name: 'Add build' })).toBeTruthy();
   await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'laetum');
   await userEvent.keyboard('{ArrowDown}{Enter}');
-  expect(onStart).toHaveBeenCalledWith(library.weapons.get('laetum'));
+  // The first build: A, named as typed (ABA-488).
+  expect(screen.getByText('A · Laetum')).toBeTruthy();
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Heat');
+  await userEvent.click(screen.getByRole('button', { name: 'Add build' }));
+  expect(onStart).toHaveBeenCalledWith(library.weapons.get('laetum'), 'Heat');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
@@ -100,12 +104,30 @@ it('has the builds’ tabs once kept, each opening the build screen on it', asyn
 it('opens a new comparison of the builds kept on the build screen (ABA-486)', async () => {
   saveBuilds(browserStorage(), addBuild(DEFAULT_BUILDS, weaponOf('laetum')));
   const { onOpen } = renderPage();
+  // Both builds ticked as it opens.
   await userEvent.click(await screen.findByRole('button', { name: 'Compare' }));
-  await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
-  await userEvent.click(screen.getByRole('checkbox', { name: 'B · Laetum' }));
   await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
   expect(onOpen).toHaveBeenCalledOnce();
   const kept = loadBuilds(browserStorage());
   expect(kept?.selected).toBe('c3');
   expect(kept?.comparisons?.map(({ id }) => id)).toEqual(['c3']);
+});
+
+it('opens a build added from the tabs on the build screen, named as typed (ABA-488)', async () => {
+  saveBuilds(browserStorage(), DEFAULT_BUILDS);
+  const { onOpen, onStart } = renderPage();
+  await userEvent.click(await screen.findByRole('button', { name: 'Build' }));
+  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'laetum');
+  await userEvent.click(screen.getByRole('option', { name: 'Laetum' }));
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Heat');
+  expect(screen.getByText('B · Laetum · Heat')).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Add build' }));
+  expect(onOpen).toHaveBeenCalledOnce();
+  expect(onStart).not.toHaveBeenCalled();
+  const kept = loadBuilds(browserStorage());
+  expect(kept?.builds.map(({ name, label }) => [name, label])).toEqual([
+    ['Felarx', undefined],
+    ['Laetum', 'Heat'],
+  ]);
+  expect(kept?.selected).toBe('2');
 });

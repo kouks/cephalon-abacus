@@ -14,15 +14,24 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
+/** A second build, of the Braton, from its dialog (ABA-488). */
+const addBraton = async (page: Page) => {
+  await page.getByRole('button', { name: 'Build', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add build' });
+  await dialog.getByRole('combobox', { name: 'Weapon' }).fill('braton');
+  // Picked by key, as a phone's tray covers the list: once it is filtered, the Braton is first.
+  await expect(page.getByRole('option', { name: 'Braton', exact: true })).toBeVisible();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await dialog.getByRole('button', { name: 'Add build' }).click();
+};
+
 /** A comparison of the two builds, from its dialog (ABA-486), scanned as it is open. */
 const addComparison = async (page: Page) => {
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   const picks = page.getByRole('dialog', { name: 'Add comparison' });
-  // Ticked by key, as React Aria hides the input under the box it draws.
-  for (const name of ['A · Felarx', 'B · Braton']) {
-    await picks.getByRole('checkbox', { name }).focus();
-    await page.keyboard.press('Space');
-  }
+  // Every build ticked as it opens.
+  await expect(picks.getByRole('checkbox', { name: 'B · Braton' })).toBeChecked();
   expect(await violationsOn(page)).toEqual([]);
   await picks.getByRole('button', { name: 'Compare' }).click();
 };
@@ -33,14 +42,9 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await page.goto('/build');
   // The weapons come with the library, which the first numbers need: a pick before it is lost.
   await expect(page.getByText('DoT DPS').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Build', exact: true }).click();
-  await page.getByRole('combobox', { name: 'Weapon' }).fill('braton');
-  // Picked by key, as a phone's tray covers the list: once it is filtered, the Braton is first.
-  await expect(page.getByRole('option', { name: 'Braton', exact: true })).toBeVisible();
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
+  await addBraton(page);
   await addComparison(page);
-  await expect(page).toHaveTitle('A · Compare – Cephalon Abacus');
+  await expect(page).toHaveTitle('A · Compare · Felarx vs Braton – Cephalon Abacus');
   const sheet = page.getByRole('table', { name: 'Builds compared' });
   await expect(sheet.getByRole('button', { name: 'Open B · Braton' })).toBeVisible();
   // Both builds' runs, counted together.
@@ -56,7 +60,7 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await page.keyboard.press('Space');
   await expect(sheet.getByRole('rowheader', { name: 'Warframe' })).toBeVisible();
   // Its builds change from its tab's menu (ABA-486), the dialog it was added by.
-  await page.getByRole('button', { name: 'Actions for A · Compare' }).click();
+  await page.getByRole('button', { name: 'Actions for A · Compare · Felarx vs Braton' }).click();
   await page.getByRole('menuitem', { name: 'Change builds' }).click();
   const change = page.getByRole('dialog', { name: 'Change builds' });
   await expect(change.getByRole('checkbox', { name: 'B · Braton' })).toBeChecked();

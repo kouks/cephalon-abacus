@@ -16,10 +16,11 @@ const RUNS_DONE = { timeout: 30_000 };
 const gramPrime = async (page: Page) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Create your first build' }).first().click();
-  const picker = page.getByRole('dialog', { name: 'Pick a weapon' });
+  const picker = page.getByRole('dialog', { name: 'Add build' });
   await picker.getByRole('combobox').fill('gram prime');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
+  await picker.getByRole('button', { name: 'Add build' }).click();
 };
 
 test('a melee weapon is set up in its Melee dialog, and axe finds nothing on it or its button (ABA-383)', async ({

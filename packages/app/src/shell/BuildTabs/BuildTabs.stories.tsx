@@ -24,14 +24,15 @@ const Stateful = (args: BuildTabsProps) => {
       comparisons={comparisons}
       selected={selected}
       onSelect={setSelected}
-      onAdd={(weaponId) => {
+      onAdd={(weaponId, label) => {
         const id = String(Date.now());
-        setBuilds([...builds, { id, name: library.weapons.get(weaponId)?.name ?? weaponId }]);
+        const name = library.weapons.get(weaponId)?.name ?? weaponId;
+        setBuilds([...builds, { id, name, label }]);
         setSelected(id);
       }}
-      onCompare={(ids) => {
+      onCompare={(ids, label) => {
         const id = `c${String(Date.now())}`;
-        setComparisons([...comparisons, { id, builds: ids }]);
+        setComparisons([...comparisons, { id, label, builds: ids }]);
         setSelected(id);
       }}
       onRename={(id, label) => {
