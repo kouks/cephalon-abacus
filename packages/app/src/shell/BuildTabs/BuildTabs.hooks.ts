@@ -55,7 +55,8 @@ export const useBuildTabs = (props: BuildTabsProps) => {
     return { id: comparison.id, label, tab: tabOf(comparison.id), ...menu };
   });
   return {
-    items: [...buildItems, ...comparisonItems],
+    buildItems,
+    comparisonItems,
     choices: builds.map((build, index) => ({ id: build.id, label: tabLabel(build, index) })),
     handleAdd: () => {
       setOpen({ dialog: 'weapon' });

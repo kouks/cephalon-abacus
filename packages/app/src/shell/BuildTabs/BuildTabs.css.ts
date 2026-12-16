@@ -2,12 +2,45 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+const PHONE = 'screen and (max-width: 40rem)';
+
 export const nav = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: theme.space[2],
+});
+
+/** A kind's tabs and the button that adds one. */
+export const group = style({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: theme.space[1],
 });
+
+const rule = `1px solid ${theme.color.line.strong}`;
+
+/**
+ * The comparisons, straight after the builds, ruled off from them, where they are found at a
+ * glance (at the nav's end they were missed); under them on a phone.
+ */
+export const comparisons = style([
+  group,
+  {
+    paddingInlineStart: theme.space[2],
+    borderInlineStart: rule,
+    '@media': {
+      [PHONE]: {
+        flexBasis: '100%',
+        paddingInlineStart: 0,
+        paddingBlockStart: theme.space[1],
+        borderInlineStart: 'none',
+        borderBlockStart: rule,
+      },
+    },
+  },
+]);
 
 export const list = style({
   display: 'flex',
@@ -18,5 +51,5 @@ export const list = style({
   listStyle: 'none',
 });
 
-/** A build's tab and its actions, side by side. */
+/** A tab and its actions, side by side. */
 export const item = style({ display: 'flex', alignItems: 'center' });

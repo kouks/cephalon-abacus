@@ -38,6 +38,27 @@ export type BuildTabsProps = {
 
 type Tabs = ReturnType<typeof useBuildTabs>;
 
+/** One kind's tabs, a list of its own name, each tab beside its menu. */
+const TabList = ({
+  label,
+  items,
+}: {
+  readonly label: string;
+  readonly items: Tabs['buildItems'];
+}) => (
+  <ul aria-label={label} className={styles.list}>
+    {items.map(({ id, label: name, tab, actions, handleContextMenu }) => (
+      // A right-click on a tab opens its menu, as its chevron does.
+      <li key={id} className={styles.item} onContextMenu={handleContextMenu}>
+        <Button variant="ghost" {...tab}>
+          {name}
+        </Button>
+        <Menu {...actions} />
+      </li>
+    ))}
+  </ul>
+);
+
 /** The dialogs the tabs open: a build's weapon, a comparison's builds, a label, a removal. */
 const Dialogs = ({
   tabs,
@@ -77,32 +98,30 @@ const Dialogs = ({
 );
 
 /**
- * The builds, each named by its weapon and label, then the comparisons (ABA-486), each tab with its
- * actions behind its chevron or a right-click, and the buttons that add a build of the weapon
- * picked and, with two builds, a comparison of those picked. Removing asks first.
+ * The builds, each named by its weapon and label, and the button that adds one of the weapon
+ * picked; then, ruled off after them, the comparisons (ABA-486, ABA-487) and, with two builds, the
+ * button that adds one of those picked. Each tab has its actions behind its chevron or a
+ * right-click. Removing asks first.
  */
 export const BuildTabs = (props: BuildTabsProps) => {
   const tabs = useBuildTabs(props);
   return (
     <nav aria-label="Builds" className={styles.nav}>
-      <ul className={styles.list}>
-        {tabs.items.map(({ id, label, tab, actions, handleContextMenu }) => (
-          // A right-click on a tab opens its menu, as its chevron does.
-          <li key={id} className={styles.item} onContextMenu={handleContextMenu}>
-            <Button variant="ghost" {...tab}>
-              {label}
-            </Button>
-            <Menu {...actions} />
-          </li>
-        ))}
-      </ul>
-      <Button variant="ghost" icon="plus" onPress={tabs.handleAdd}>
-        Build
-      </Button>
-      {tabs.handleCompare !== undefined && (
-        <Button variant="ghost" icon="plus" onPress={tabs.handleCompare}>
-          Compare
+      <div className={styles.group}>
+        <TabList label="Builds" items={tabs.buildItems} />
+        <Button variant="ghost" icon="plus" onPress={tabs.handleAdd}>
+          Build
         </Button>
+      </div>
+      {(tabs.handleCompare !== undefined || tabs.comparisonItems.length > 0) && (
+        <div className={styles.comparisons}>
+          <TabList label="Comparisons" items={tabs.comparisonItems} />
+          {tabs.handleCompare !== undefined && (
+            <Button variant="ghost" icon="plus" onPress={tabs.handleCompare}>
+              Compare
+            </Button>
+          )}
+        </div>
       )}
       <Dialogs tabs={tabs} weapons={props.weapons} />
     </nav>
