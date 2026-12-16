@@ -4,7 +4,7 @@ import { must } from '@abacus/data/assert';
 
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 import { mod } from '@/testing/build';
-import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import { attackOf, BLAST, measureBuild, simulateBuild } from '@/testing/metrics';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import { hunterMunitions } from './critProcs';
@@ -80,6 +80,19 @@ describe('Hunter Munitions (its page, ABA-512)', () => {
   it('with internal bleeding, a crit with impact below 2.5 fire rate procs slash 79% of the time', () => {
     const hit = hitOf({ critChance: 1, statusChance: 1, fireRate: 2 }, [MUNITIONS, BLEEDING]);
     expect(bleedIn(hit)).toBeCloseTo(0.79, 12);
+  });
+
+  it('procs on the direct hit and on the explosion of an exploding shot', () => {
+    const grenade = attackOf('grenade', {
+      ...RIFLE,
+      flags: CRITS,
+      critChance: 0.5,
+      linkedAttacks: ['blast'],
+    });
+    const blast = { ...BLAST, statusChance: 0, flags: ['isAoE', 'canCrit'], critChance: 0.5 };
+    const build = { modules: [{ moduleId: MUNITIONS.id }] };
+    const { trace } = measureBuild({ attacks: [grenade, blast], modules: [MUNITIONS], build });
+    expect(trace.map(bleedIn)).toEqual([0.15, 0.15]);
   });
 
   it('procs Slash in a Monte Carlo fight on drawn crits alone', () => {
