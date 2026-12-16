@@ -23998,6 +23998,166 @@
       "family": "praedos",
       "maxRank": 30,
       "polarities": ["madurai", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.4,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 5, "duration": 90 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "praedos-seismic-slam",
+                "name": "Seismic Slam",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Slam Radius"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-whirling-flurry",
+                "name": "Whirling Flurry",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Attack Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+              },
+              {
+                "id": "praedos-drifting-grace",
+                "name": "Drifting Grace",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Sprint Speed", "+20% Slide"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "praedos-shockwave-synergy",
+                "name": "Shockwave Synergy",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["For each enemy hit by Slam radius, gain 4 Combo Count"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-reaching-lunge",
+                "name": "Reaching Lunge",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1.5m Slide Attack Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "praedos-swift-transmute",
+                "name": "Swift Transmute",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Reach 3x Combo and Heavy Attack to activate Incarnon Form"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-evolved-ascension",
+                "name": "Evolved Ascension",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Parkour Velocity"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-vaulting-leap",
+                "name": "Vaulting Leap",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Double Jump strength by +100%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "praedos-transfigured-momentum",
+                "name": "Transfigured Momentum",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Slide Kill: +50% Heavy Attack Efficiency for 30s"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "praedos-kinetic-harmony",
+                "name": "Kinetic Harmony",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Heavy Attack Wind Up Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 1 }]
+              },
+              {
+                "id": "praedos-universal-readiness",
+                "name": "Universal Readiness",
+                "source": "https://wiki.warframe.com/w/Praedos",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Collecting ammo grants 5 Melee Combo counter"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -32773,6 +32933,172 @@
       "compatTags": ["HEAVY SCYTHE_STANCE"],
       "family": "thalys",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.4,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 90 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "thalys-dreadful-reach",
+                "name": "Dreadful Reach",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Weapon Status Effect: +0.1 Range for 8 seconds. Stacks 20x"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-whirling-flurry",
+                "name": "Whirling Flurry",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Attack Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.2 }]
+              },
+              {
+                "id": "thalys-raging-drift",
+                "name": "Raging Drift",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+80% Attack Speed while sliding", "+20% Slide"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "thalys-nimble-scythe",
+                "name": "Nimble Scythe",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["For each enemy hit by Slide Attack, gain +5 Combo Count"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-echoes-of-rage",
+                "name": "Echoes of Rage",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Combo Count on Shard Damage"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "thalys-swift-transmute",
+                "name": "Swift Transmute",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Reach 3x Combo and Heavy Attack to activate Incarnon Form"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-vaulting-leap",
+                "name": "Vaulting Leap",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Jump and Double Jump Height"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-devastating-mercy",
+                "name": "Devastating Mercy",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Ground Finishers knock enemies down in 6m radius"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "thalys-explosive-growth",
+                "name": "Explosive Growth",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Shards grow when a new shard is created, up to 3 times. Fully grown shards erupt out of the embedded enemy, dealing x2 damage and impaling them on the spot."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-chain-shatter",
+                "name": "Chain Shatter",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Heavy attacks detonate shards. Shards caught within the blast radius will also detonate"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "thalys-void-splinters",
+                "name": "Void Splinters",
+                "source": "https://wiki.warframe.com/w/Thalys",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Shard duration is increased to 30s. Shards become weak spots that have +100% Critical Chance when damaged. Shard damage is reduced by -50%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.8,
         "comboDuration": 5,
