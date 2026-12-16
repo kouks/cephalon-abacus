@@ -109,3 +109,20 @@ it('opens a new comparison of the builds kept on the build screen (ABA-486)', as
   expect(kept?.selected).toBe('c3');
   expect(kept?.comparisons?.map(({ id }) => id)).toEqual(['c3']);
 });
+
+it('opens a build added from the tabs on the build screen, named as typed (ABA-488)', async () => {
+  saveBuilds(browserStorage(), DEFAULT_BUILDS);
+  const { onOpen, onStart } = renderPage();
+  await userEvent.click(await screen.findByRole('button', { name: 'Build' }));
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'Heat');
+  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'laetum');
+  await userEvent.click(screen.getByRole('option', { name: 'Laetum' }));
+  expect(onOpen).toHaveBeenCalledOnce();
+  expect(onStart).not.toHaveBeenCalled();
+  const kept = loadBuilds(browserStorage());
+  expect(kept?.builds.map(({ name, label }) => [name, label])).toEqual([
+    ['Felarx', undefined],
+    ['Laetum', 'Heat'],
+  ]);
+  expect(kept?.selected).toBe('2');
+});

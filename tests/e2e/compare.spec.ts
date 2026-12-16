@@ -40,7 +40,7 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await addComparison(page);
-  await expect(page).toHaveTitle('A · Compare – Cephalon Abacus');
+  await expect(page).toHaveTitle('A · Compare · Felarx vs Braton – Cephalon Abacus');
   const sheet = page.getByRole('table', { name: 'Builds compared' });
   await expect(sheet.getByRole('button', { name: 'Open B · Braton' })).toBeVisible();
   // Both builds' runs, counted together.
@@ -56,7 +56,7 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await page.keyboard.press('Space');
   await expect(sheet.getByRole('rowheader', { name: 'Warframe' })).toBeVisible();
   // Its builds change from its tab's menu (ABA-486), the dialog it was added by.
-  await page.getByRole('button', { name: 'Actions for A · Compare' }).click();
+  await page.getByRole('button', { name: 'Actions for A · Compare · Felarx vs Braton' }).click();
   await page.getByRole('menuitem', { name: 'Change builds' }).click();
   const change = page.getByRole('dialog', { name: 'Change builds' });
   await expect(change.getByRole('checkbox', { name: 'B · Braton' })).toBeChecked();

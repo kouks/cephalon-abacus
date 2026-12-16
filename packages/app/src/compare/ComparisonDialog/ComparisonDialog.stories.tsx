@@ -10,10 +10,11 @@ const meta = {
     title: 'Add comparison',
     confirmLabel: 'Compare',
     builds: [
-      { id: '1', label: 'A · Felarx' },
-      { id: '2', label: 'B · Felarx · Heat' },
-      { id: '3', label: 'C · Laetum' },
+      { id: '1', label: 'A · Felarx', name: 'Felarx' },
+      { id: '2', label: 'B · Felarx · Heat', name: 'Felarx · Heat' },
+      { id: '3', label: 'C · Laetum', name: 'Laetum' },
     ],
+    hasName: true,
     ticked: [],
     isOpen: true,
     onOpenChange: fn(),
@@ -27,10 +28,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A new comparison: nothing ticked, so Compare waits for two builds. */
+/** A new comparison: nothing ticked, so Compare waits for two builds, and the name follows the ticks. */
 export const NewComparison: Story = {};
 
 /** A comparison's builds, changed from its menu: those it compares are ticked. */
 export const ChangeBuilds: Story = {
-  args: { title: 'Change builds', confirmLabel: 'Save', ticked: ['1', '3'] },
+  args: { title: 'Change builds', confirmLabel: 'Save', hasName: false, ticked: ['1', '3'] },
 };

@@ -42,6 +42,10 @@ const comparisonTabsOf = (state: Builds) =>
     builds: comparedOf(comparingIn(state, comparison)).map(({ build }) => build.id),
   }));
 
+/** The tab just added and on screen, labelled where a label was typed (ABA-488). */
+const named = (state: Builds, label: string, labelOf: typeof labelBuild) =>
+  label.trim() === '' ? state : labelOf(state, state.selected, label);
+
 /** The tabs' props: the builds and comparisons, the one on screen, and each action on them. */
 export const tabsOf = (
   state: Builds,
@@ -55,9 +59,9 @@ export const tabsOf = (
   onSelect: (selected: string) => {
     setState({ ...state, selected });
   },
-  onAdd: (weaponId: string) => {
+  onAdd: (weaponId: string, label: string) => {
     const weapon = library?.weapons.get(weaponId);
-    if (weapon !== undefined) setState(addBuild(state, weapon));
+    if (weapon !== undefined) setState(named(addBuild(state, weapon), label, labelBuild));
   },
   onChangeWeapon: (id: string, weaponId: string) => {
     const weapon = library?.weapons.get(weaponId);
@@ -65,8 +69,8 @@ export const tabsOf = (
     if (weapon === undefined || library === undefined || build === undefined) return;
     setState(withShown(state, withWeapon(build, weapon, library)));
   },
-  onCompare: (ids: readonly string[]) => {
-    setState(addComparison(state, ids));
+  onCompare: (ids: readonly string[], label: string) => {
+    setState(named(addComparison(state, ids), label, labelComparison));
   },
   onChangeCompared: (id: string, ids: readonly string[]) => {
     setState(withComparedBuilds(state, id, ids));

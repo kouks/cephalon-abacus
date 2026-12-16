@@ -169,7 +169,7 @@ it('adds a build of the weapon picked, which shares the target and run settings,
     await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'B · Braton' }));
     await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
-    expect(document.title).toBe('A · Compare – Cephalon Abacus');
+    expect(document.title).toBe('A · Compare · Felarx vs Braton – Cephalon Abacus');
     // A comparison's screen asks nothing of its own, not even the fight it had waiting.
     vi.advanceTimersByTime(60_000);
     expect(sent('simulate').filter(({ build }) => build.weaponId === 'braton')).toHaveLength(1);

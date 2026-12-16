@@ -6,7 +6,6 @@ import type { Engine } from '@/engine/connectEngine';
 import { browserStorage } from '@/sample/stored';
 import { tabsOf } from '@/shell/buildActions';
 import { type Builds, shownBuild } from '@/shell/builds';
-import { addComparison } from '@/shell/comparisons';
 import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
 import { rivenManagerOf } from '@/shell/rivenManager';
 import { shareBuilds } from '@/shell/sharing';
@@ -52,11 +51,11 @@ const pointsOf = (version: string) => [
 ];
 
 /**
- * The builds the browser kept, if any: their tabs, each opening the build screen on it, Add, which
- * picks a weapon as the call does, a new comparison, opened, the other actions kept as the build
- * screen keeps them, Share, and the riven manager, a riven deleted there taken off them too.
+ * The builds the browser kept, if any: their tabs, each opening the build screen on it, as a build
+ * or comparison added does, the other actions kept as the build screen keeps them, Share, and the
+ * riven manager, a riven deleted there taken off them too.
  */
-const useKept = (library: Library | undefined, { engine, onStart, onOpen }: LandingPageProps) => {
+const useKept = (library: Library | undefined, { engine, onOpen }: LandingPageProps) => {
   const [kept, setKept] = useState(() => loadBuilds(browserStorage()));
   const [isManaging, setManaging] = useState(false);
   if (kept === undefined) return undefined;
@@ -64,25 +63,20 @@ const useKept = (library: Library | undefined, { engine, onStart, onOpen }: Land
     saveBuilds(browserStorage(), next);
     setKept(next);
   };
-  const tabs = tabsOf(kept, keep, library);
+  const open = (next: Builds) => {
+    saveBuilds(browserStorage(), next);
+    onOpen();
+  };
+  const opening = tabsOf(kept, open, library);
   return {
     gameVersion: library?.weapons.get(shownBuild(kept).build.weaponId)?.gameVersion ?? '',
     tabs: {
-      ...tabs,
+      ...tabsOf(kept, keep, library),
       // None is on screen here: each opens it.
       selected: '',
-      onSelect: (selected: string) => {
-        saveBuilds(browserStorage(), { ...kept, selected });
-        onOpen();
-      },
-      onCompare: (ids: readonly string[]) => {
-        saveBuilds(browserStorage(), addComparison(kept, ids));
-        onOpen();
-      },
-      onAdd: (weaponId: string) => {
-        const weapon = library?.weapons.get(weaponId);
-        if (weapon !== undefined) onStart(weapon);
-      },
+      onSelect: opening.onSelect,
+      onAdd: opening.onAdd,
+      onCompare: opening.onCompare,
     },
     handleShare: () => void shareBuilds(kept),
     rivens: { isOpen: isManaging, onOpenChange: setManaging },

@@ -2,6 +2,7 @@ import { type MouseEvent, useState } from 'react';
 
 import {
   actionItems,
+  buildName,
   COMPARISON_ACTIONS,
   comparisonLabel,
   type ComparisonTab,
@@ -57,7 +58,11 @@ export const useBuildTabs = (props: BuildTabsProps) => {
   return {
     buildItems,
     comparisonItems,
-    choices: builds.map((build, index) => ({ id: build.id, label: tabLabel(build, index) })),
+    choices: builds.map((build, index) => ({
+      id: build.id,
+      label: tabLabel(build, index),
+      name: buildName(build),
+    })),
     handleAdd: () => {
       setOpen({ dialog: 'weapon' });
     },

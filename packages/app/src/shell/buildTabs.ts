@@ -15,8 +15,11 @@ const namesOf = ({ name, label }: BuildTab) =>
 export const tabLabel = (tab: BuildTab, index: number) =>
   [letterOf(index), ...namesOf(tab)].join(' · ');
 
+/** A build by its weapon and label, without its letter: "Felarx · Viral crit". */
+export const buildName = (tab: BuildTab) => namesOf(tab).join(' · ');
+
 /** The page's title on the build screen: "Felarx · Viral crit – Cephalon Abacus" (ABA-397). */
-export const pageTitleOf = (tab: BuildTab) => `${namesOf(tab).join(' · ')} – Cephalon Abacus`;
+export const pageTitleOf = (tab: BuildTab) => `${buildName(tab)} – Cephalon Abacus`;
 
 /** A build tab's actions: remove only where another build would be left. */
 export const actionItems = (count: number) => [

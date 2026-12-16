@@ -88,7 +88,7 @@ it('asks before removing a build', async () => {
   expect(onRemove).toHaveBeenCalledWith('b');
 });
 
-it('keeps the last build, and adds one for the weapon picked, by keyboard', async () => {
+it('keeps the last build, and adds one for the weapon picked, named, by keyboard', async () => {
   const { onAdd } = renderTabs([{ id: 'a', name: 'Felarx' }], []);
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
   expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
@@ -98,10 +98,14 @@ it('keeps the last build, and adds one for the weapon picked, by keyboard', asyn
   await userEvent.keyboard('{Enter}');
   await userEvent.tab();
   await userEvent.tab();
+  // Named first, as picking the weapon adds the build (ABA-488).
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Name' }));
+  await userEvent.keyboard('Heat');
+  await userEvent.tab();
   expect(document.activeElement).toBe(screen.getByRole('combobox', { name: 'Weapon' }));
   await userEvent.keyboard('laetum');
   await userEvent.keyboard('{ArrowDown}{Enter}');
-  expect(onAdd).toHaveBeenCalledWith('laetum');
+  expect(onAdd).toHaveBeenCalledWith('laetum', 'Heat');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
@@ -111,6 +115,8 @@ it("changes a build's weapon from its menu, by keyboard", async () => {
   await userEvent.keyboard('{Enter}');
   await userEvent.click(screen.getByRole('menuitem', { name: 'Change weapon' }));
   expect(screen.getByRole('dialog', { name: 'Change weapon' })).toBeTruthy();
+  // Rename names it, not this.
+  expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull();
   await userEvent.tab();
   await userEvent.tab();
   await userEvent.keyboard('braton');
@@ -147,7 +153,7 @@ it('adds a comparison of the builds picked (ABA-486)', async () => {
   await userEvent.click(screen.getByRole('checkbox', { name: 'B · Laetum · Heat' }));
   await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
   await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
-  expect(onCompare).toHaveBeenCalledWith(['a', 'b']);
+  expect(onCompare).toHaveBeenCalledWith(['a', 'b'], 'Felarx vs Laetum · Heat');
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 

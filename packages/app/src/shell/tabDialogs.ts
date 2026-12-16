@@ -4,7 +4,7 @@ type Kind = 'build' | 'comparison';
 
 /** The dialog a tab or the add buttons opened: for a new build or comparison where it has no id. */
 export type Open =
-  | { readonly dialog: 'weapon'; readonly id?: string }
+  | { readonly dialog: 'weapon'; readonly id?: string; readonly name?: string }
   | { readonly dialog: 'picks'; readonly id?: string; readonly ticked: readonly string[] }
   | { readonly dialog: 'rename'; readonly id: string; readonly name: string; readonly kind: Kind }
   | { readonly dialog: 'remove'; readonly id: string; readonly label: string; readonly kind: Kind };
@@ -23,14 +23,22 @@ const openOf = (isOpen: boolean, set: Set) => ({
   },
 });
 
-/** The weapon dialog: a weapon picked adds a build of it, or moves a build to it. */
+/**
+ * The weapon dialog: a weapon picked adds a build of it, named as typed (ABA-488), or moves a build
+ * to it, which Rename names.
+ */
 const weaponOf = (open: Open | undefined, set: Set, { onAdd, onChangeWeapon }: Handlers) => {
-  const id = open?.dialog === 'weapon' ? open.id : undefined;
+  const weapon = open?.dialog === 'weapon' ? open : undefined;
+  const id = weapon?.id;
   return {
-    ...openOf(open?.dialog === 'weapon', set),
+    ...openOf(weapon !== undefined, set),
     title: id === undefined ? 'Add build' : 'Change weapon',
+    name:
+      weapon === undefined || id !== undefined
+        ? undefined
+        : { value: weapon.name ?? '', onChange: (name: string) => set({ ...weapon, name }) },
     handleWeapon: (weaponId: string) => {
-      if (id === undefined) onAdd(weaponId);
+      if (id === undefined) onAdd(weaponId, weapon?.name ?? '');
       else onChangeWeapon(id, weaponId);
       set(undefined);
     },
@@ -45,9 +53,10 @@ const picksOf = (open: Open | undefined, set: Set, { onCompare, onChangeCompared
     ...openOf(picks !== undefined, set),
     title: id === undefined ? 'Add comparison' : 'Change builds',
     confirmLabel: id === undefined ? 'Compare' : 'Save',
+    hasName: id === undefined,
     ticked: picks?.ticked ?? [],
-    onConfirm: (ids: readonly string[]) => {
-      if (id === undefined) onCompare(ids);
+    onConfirm: (ids: readonly string[], name: string) => {
+      if (id === undefined) onCompare(ids, name);
       else onChangeCompared(id, ids);
       set(undefined);
     },
