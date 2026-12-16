@@ -42,6 +42,7 @@ const statField = (key: string, value: number | undefined, write: (value?: numbe
 });
 
 const LABELS: Readonly<Record<Exclude<Stat, 'energy' | 'maxEnergy'>, string>> = {
+  health: 'Health',
   armor: 'Armor',
   shields: 'Shields',
   overshields: 'Overshields',
@@ -66,11 +67,11 @@ export const warframeStatsOf = ({
   const write = (next: Player) => {
     onChange({ ...build, player: next });
   };
-  const of = (stat: 'health' | keyof typeof LABELS) => ({
+  const of = (stat: keyof typeof LABELS) => ({
     ...statField(stat, player[stat], (value) => {
       write(defined({ ...player, [stat]: value }));
     }),
-    label: stat === 'health' ? 'Health' : LABELS[stat],
+    label: LABELS[stat],
   });
   const shields = (['shields', 'overshields'] as const).filter((stat) => read.has(stat));
   return [

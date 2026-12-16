@@ -753,6 +753,534 @@
       "module": "amalgam-ripkas-true-steel",
       "reason": "Its +20% reload speed is a shotgun's, which a build of the Ripkas doesn't fire: asked on ABA-433. Gore has no effect on damage. Only its critical chance is in.",
       "fields": {}
+    },
+    {
+      "module": "biotic-rounds",
+      "reason": "\"+150% Viral and Magnetic Damage and Status Chance for 15s\" on a weak point kill is +150% of each of the three, added to the mods such as Rifle Aptitude, and another weak point kill renews it (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.element.viral",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 15
+              }
+            }
+          },
+          {
+            "bucket": "damage.element.magnetic",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 15
+              }
+            }
+          },
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 15
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "pain-points",
+      "reason": "+60% weak point damage a stack, 10 stacks at most, which all go 5 s after the last, added to Pistol Acuity's (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "weakPoint.damage",
+            "op": "ADD",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 5
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "leaded-gas",
+      "reason": "\"+300% Gas Damage and Status Chance for 6s\" on a weak point hit is +300% of each (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.element.gas",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 6
+              }
+            }
+          },
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 6
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "hata-satya",
+      "reason": "+1.2% critical chance a hit, multishot's and punch through's each, up to 500%, added to Point Strike's, and gone on a reload (its page). Holstering ends it too, which a fight doesn't do.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.012,
+              "times": ["stack"],
+              "max": 5
+            },
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 417,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onReload"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "critical-precision",
+      "reason": "+10% critical chance a headshot, each projectile's, up to 500%, on the burst fire alone, added to Point Strike's (its page). Missing a burst loses 100%, and a fight doesn't miss.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.1,
+            "condition": {
+              "trigger": "onHeadshot",
+              "target": "self",
+              "stacks": {
+                "max": 50,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            },
+            "filter": {
+              "attackTags": ["burst"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "combat-reload",
+      "reason": "+120% reload speed for 3 s once a shot's 5 pellets are headshots. shortcut: any headshot sets it off, as no trigger counts a shot's headshots; exact where the aim is all heads.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "reload",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2,
+            "condition": {
+              "trigger": "onHeadshot",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "precision-strike",
+      "reason": "+150% reload speed for 5 s once the grenade hits an enemy directly, renewed by each (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "reload",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5,
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 5
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "clip-delegation",
+      "reason": "+15% status chance and multishot a shot landed, 15 at most, for the next magazine (its page): from the first reload on, as the Sobek's 20 rounds land 15 shots and more. shortcut: every magazine after the first gets the 15.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 2.25,
+            "condition": {
+              "trigger": "onReload",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          },
+          {
+            "bucket": "multishot",
+            "op": "STACKING_MULTIPLY",
+            "value": 2.25,
+            "condition": {
+              "trigger": "onReload",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "exposing-harpoon",
+      "reason": "+300% critical chance for 15 s on a hit by the harpoon, the Harpak's alternate fire, added to Point Strike's (its page): a switch, as a fight fires one attack.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onAltFireHit",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "eximus-advantage",
+      "reason": "+600% damage for 10 s on an Eximus's weak point, added to Hornet Strike's (its page: weak point hits count too, and renew it).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 6,
+            "condition": {
+              "trigger": "onWeakPointHit",
+              "requires": ["whileEximus"],
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 10
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "unseen-dread",
+      "reason": "+175% critical damage while invisible, from any source, added to Vital Sense's (its page). Its invisibility on a shot that strikes 3 enemies needs more enemies than a fight has.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.75,
+            "condition": {
+              "trigger": "whileInvisible",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "zazvat-kar",
+      "reason": "+75% ammo efficiency while airborne (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "ammoEfficiency",
+            "op": "ADD",
+            "value": 0.75,
+            "condition": {
+              "trigger": "whileAirborne",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "range-advantage",
+      "reason": "+300% damage while no enemy is within 10 m, added to Hornet Strike's (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "whileNoEnemyNear",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "dreadful-killshot",
+      "reason": "+20% damage and status chance for every 75 of the Warframe's health, rounded down to a whole 20%, at most 360%, each added to the mods (its page): 1,350 health gives all of it.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.2,
+              "times": ["health"],
+              "per": 75,
+              "max": 3.6
+            }
+          },
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.2,
+              "times": ["health"],
+              "per": 75,
+              "max": 3.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "necrophagic-vigor",
+      "reason": "+20% critical chance and damage for every 20 health a reload drains, half the Warframe's most for a full magazine, at most 360%, added to Point Strike's and Vital Sense's (its page): from the first reload on, as a fight reloads its magazine in full; 720 health gives all of it.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.2,
+              "times": ["health"],
+              "per": 40,
+              "max": 3.6
+            },
+            "condition": {
+              "trigger": "onReload",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.2,
+              "times": ["health"],
+              "per": 40,
+              "max": 3.6
+            },
+            "condition": {
+              "trigger": "onReload",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "sentient-surge",
+      "reason": "+60% status and critical chance a tendril, 4 at most, added to the mods (its page). A kill with the weapon makes a tendril, and a reload takes them all (the Ocucor's page): a fight's kills come at the scenario's kill rate, and rebuild them after each reload.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 4,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onReload"
+              }
+            }
+          },
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 4,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onReload"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "critical-mutation",
+      "reason": "+30% critical chance and damage a kill, 10 at most, added to Pistol Gambit's and Target Cracker's (its page), at the scenario's kill rate. A reload whose grenade strikes fewer than 3 enemies loses 30%, which isn't in: asked on ABA-433.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "flux-overdrive",
+      "reason": "+150% status chance always, added to the mods, and between 0% and +100.8% more as the beam fires, which multiplies the rest (its page). shortcut: the swing's mean, +50.4%, all the time.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.5
+          },
+          {
+            "bucket": "status.chance",
+            "op": "MULTIPLY",
+            "value": 0.504
+          }
+        ]
+      }
+    },
+    {
+      "module": "burning-hate",
+      "reason": "An enemy with a Heat status that the Hate damages takes 120% more status damage from then on, from any source, multiplying Melee Elementalist's and faction (its page). The procs of the hit that sets it off get none, as no trigger's hit does.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.damage",
+            "op": "MULTIPLY",
+            "value": 1.2,
+            "condition": {
+              "trigger": "onStatus:heat",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

@@ -54,6 +54,8 @@ const namedTriggerSchema = z.enum([
   'onTauronStrike',
   /** A kill by the Operator or a Tauron Strike: Zid-An Uskos. */
   'onOperatorKill',
+  /** A hit by the weapon's alternate fire, while another attack is the one fired: Exposing Harpoon. */
+  'onAltFireHit',
   'whileOvershields',
   /** While the player has 90% of their energy or more: Primary Overcharge. */
   'whileEnergyAt90',
@@ -69,6 +71,12 @@ const namedTriggerSchema = z.enum([
   'whileThroughShields',
   /** While the player slides or aim glides: Akimbo Slip Shot. */
   'whileSliding',
+  /** While the player is in the air: Zazvat-Kar. */
+  'whileAirborne',
+  /** While no enemy is within 10 m of the player: Range Advantage. */
+  'whileNoEnemyNear',
+  /** While the enemy is an Eximus: Eximus Advantage. */
+  'whileEximus',
   'whileAiming',
   /**
    * A magazine's first shot: the counter, rounded up, reads one less than its most after it
@@ -114,8 +122,9 @@ export const conditionSchema = object({
     /** Seconds. Absent: for the rest of the mission (Melee Crescendo). */
     duration: positive.exactOptional(),
     /**
-     * They all go once `resetOn` has been met `resetAfter` times since they last went: Secondary
-     * Enervate's after 6 big crits. Absent: only as `decay` says.
+     * They all go once `resetOn` has been met `resetAfter` times since they last went, once where
+     * that is absent: Secondary Enervate's after 6 big crits, Hata-Satya's on a reload. Absent:
+     * only as `decay` says.
      */
     resetOn: namedTriggerSchema.exactOptional(),
     resetAfter: positiveInt.exactOptional(),

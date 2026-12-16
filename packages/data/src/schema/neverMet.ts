@@ -22,6 +22,7 @@ export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
   'onTransference',
   'onTauronStrike',
   'onOperatorKill',
+  'onAltFireHit',
   'whileOvershields',
   'whileEnergyAt90',
   'whileBuffingAllies',
@@ -30,5 +31,8 @@ export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
   'whileOpenToMercy',
   'whileThroughShields',
   'whileSliding',
+  'whileAirborne',
+  'whileNoEnemyNear',
+  'whileEximus',
   'whileOutsideField',
 ]);

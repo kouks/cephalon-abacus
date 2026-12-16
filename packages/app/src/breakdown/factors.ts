@@ -85,6 +85,7 @@ const READ_WORDS: Readonly<Record<Kind, (amount: number, type: string) => string
   statusChanceOf: (amount, type) => `${formatShare(amount)} ${type} status chance`,
   statusType: (amount) => `${formatStat(amount)} status types on the target`,
   comboTier: (amount) => `combo tier ${formatStat(amount)}`,
+  health: (amount) => `${formatStat(amount)} health`,
   armor: (amount) => `${formatStat(amount)} armor`,
   shields: (amount) => `${formatStat(amount)} shields`,
   overshields: (amount) => `${formatStat(amount)} overshields`,
