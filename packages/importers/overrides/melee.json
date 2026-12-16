@@ -439,6 +439,34 @@
         "heavy": { "flags": ["canHeadshot", "canCrit", "heavy", "noCombo"] },
         "heavy-attack-glaive-aoe": { "flags": ["isAoE", "canCrit", "heavy", "noCombo"] }
       }
+    },
+    {
+      "weapon": "orvius",
+      "reason": "An uncharged throw hovers over the first enemy for 3 s and deals \"3 ticks of damage\" before it explodes (its page): the data's Hover Attack, 75 Cold at 60% status, three times, not × the combo (Pavel, ABA-472).",
+      "attacks": {
+        "throw": {
+          "linkedAttacks": ["hover-attack", "throw-bounce-explosion", "throw-recall-explosion"]
+        }
+      },
+      "addAttacks": [
+        {
+          "after": "throw",
+          "attack": {
+            "id": "hover-attack",
+            "name": "Hover Attack",
+            "damage": { "cold": 75 },
+            "trigger": "semi",
+            "shotType": "hitscan",
+            "multishot": 3,
+            "critChance": 0.2,
+            "critMultiplier": 2.2,
+            "statusChance": 0.6,
+            "fireRate": 0.75,
+            "ammoCost": 0,
+            "flags": ["canHeadshot", "canCrit"]
+          }
+        }
+      ]
     }
   ]
 }

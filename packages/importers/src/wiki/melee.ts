@@ -11,7 +11,7 @@ import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
-import { isSetAside } from './thrownHeavy';
+import { isSetAside } from './setAside';
 import { valenceOf } from './valence';
 import { field, listAt, numberAt, slugAt, slugOf, stringAt } from './read';
 
@@ -65,7 +65,7 @@ const meleeBlockOf = (
     followThrough: numberAt(gun, 'FollowThrough'),
     stanceClass,
     ...(has('slam') ? { slam: 'slam' } : {}),
-    ...(has('ranged-attack') ? { ranged: 'ranged-attack' } : {}),
+    ...field('ranged', attacks.find((attack) => attack['inCombo'] === true)?.['id']),
     ...(has('second-heavy') ? { secondHeavy: 'second-heavy' } : {}),
   };
 };

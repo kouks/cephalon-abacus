@@ -21,8 +21,9 @@ const SHOT_PARTS = [
 ];
 
 /**
- * A gunblade's gun, the wiki's Ranged Attack: a shot of its pellets, which its combos' ranged hits
- * fire (the Gunblade page, ABA-470), and no firing mode of its own.
+ * A gunblade's gun, the wiki's Ranged Attack, or a bayonet's, its Gunshot: a shot of its pellets,
+ * which its combos' ranged hits fire (the Gunblade page, ABA-470; Harrowing Spire's page, Pavel,
+ * ABA-472), and no firing mode of its own.
  */
 const shotOf = (ranged: LuaTable, context: MeleeContext): Fields => ({
   ...formAttackOf(ranged, context),
@@ -31,8 +32,11 @@ const shotOf = (ranged: LuaTable, context: MeleeContext): Fields => ({
   inCombo: true,
 });
 
-const isShot = (attack: LuaTable, { weaponClass }: Classed) =>
-  weaponClass === 'gunblade' && stringAt(attack, 'AttackName') === 'Ranged Attack';
+/** The wiki's name for a class's gun. */
+const GUNS: Readonly<Record<string, string>> = { gunblade: 'Ranged Attack', bayonet: 'Gunshot' };
+
+const isShot = (attack: LuaTable, { weaponClass = '' }: Classed) =>
+  GUNS[weaponClass] !== undefined && stringAt(attack, 'AttackName') === GUNS[weaponClass];
 
 /** A melee attack as ours, a gunblade's shot among them. */
 export const attackOrShotOf = (attack: LuaTable, context: Classed): readonly Fields[] =>

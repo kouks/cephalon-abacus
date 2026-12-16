@@ -842,6 +842,12 @@
       "attack": "Heavy Attack Glaive AoE",
       "fields": { "Damage": { "Impact": 60, "Slash": 240 } },
       "reason": "\"The glaive and its AoE have a 3x damage multiplier\" (its page), which the data's 200 and 100 leave out: Condition Overload's page lists the glaive at 600 (Pavel, ABA-471)."
+    },
+    {
+      "entry": "Sigma & Octantis",
+      "attack": "Shield Throw Explosion",
+      "fields": { "AttackName": "Shield Throw Recall Explosion" },
+      "reason": "A heavy attack while the shield flies sets off \"an explosion\" of 50 Blast in 4 m and brings the shield back (its page), as a glaive's recall explosion does; the data names it as no glaive's is, so no rule found it (ABA-472)."
     }
   ]
 }
