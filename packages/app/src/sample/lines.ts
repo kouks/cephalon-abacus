@@ -9,7 +9,9 @@ type Hit = SimulationResult['trace'][number];
 /** What each line reads of a hit, where the run's state doesn't step it. */
 const READS = {
   armor: (hit: Hit) => hit.armor,
-  gauge: (hit: Hit) => hit.incarnon?.charge,
+  // A gun's gauge as a share of full: filling, full at the swap, then the form's rounds (ABA-478).
+  gauge: ({ incarnon }: Hit) =>
+    incarnon?.full === undefined ? undefined : incarnon.charge / incarnon.full,
 } as const;
 
 type LineId = 'health' | 'shield' | 'overguard' | 'combo' | 'tennokai' | keyof typeof READS;
@@ -61,8 +63,10 @@ export type Line = {
 export const linesOf = (fight: SimulationResult, series: readonly SeriesId[]): readonly Line[] =>
   series.filter(isLine).flatMap((id, index) => {
     const points = pointsOf(fight, id);
-    const most = Math.max(0, ...points.map(({ value }) => value));
-    if (most <= 0) return [];
+    const top = Math.max(0, ...points.map(({ value }) => value));
+    if (top <= 0) return [];
+    // The gauge's top is full, however far it got.
+    const most = id === 'gauge' ? 1 : top;
     const { label } = SERIES[id];
     return [{ id, label, points, most, color: COLORS[id], isDashed: index % 2 === 1 }];
   });

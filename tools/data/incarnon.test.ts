@@ -87,8 +87,13 @@ describe('an Incarnon form (BIBLE §14, ABA-145)', () => {
   });
 });
 
-/** Laetum in a fight at the neutral dummy, this much at its head, firing its form once its gauge is full. */
-const fight = (incarnonForm: boolean, mode: 'expected' | 'montecarlo' = 'expected', head = 1) => {
+type Fight = { mode?: 'expected' | 'montecarlo'; head?: number; run?: number };
+
+/**
+ * Laetum in a fight at the neutral dummy, this much at its head, firing its form once its gauge is
+ * full; one run named, with every hit traced.
+ */
+const fight = (incarnonForm: boolean, { mode = 'expected', head = 1, run }: Fight = {}) => {
   const build = { ...scenario.build, weaponId: 'laetum', modules: [], incarnonForm };
   const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
   const aim = { head, body: 1 - head };
@@ -100,6 +105,7 @@ const fight = (incarnonForm: boolean, mode: 'expected' | 'montecarlo' = 'expecte
     duration: 45,
     mode,
     runs: 2,
+    ...(run === undefined ? {} : { run }),
   });
   return simulate(parsed, library);
 };
@@ -120,20 +126,30 @@ describe('an Incarnon gun in a fight (BIBLE §14, ABA-146)', () => {
     expect(recorded[0]?.until).toBeCloseTo(6.8, 9);
   });
 
-  it('traces the gauge each shot fired at, 18 a headshot before it, and the form’s hits', () => {
-    const { trace } = fight(true);
-    const before = trace.filter(({ t }) => t < 4.8);
+  it('traces the gauge after each shot out of its full 216: 18 a headshot, to full at the swap', () => {
+    const before = fight(true).trace.filter(({ t }) => t < 4.8);
     expect(before.length).toBeGreaterThan(0);
     for (const { t, incarnon } of before) {
-      expect(incarnon).toEqual({ charge: 18 * Math.round(t / 0.4), isForm: false });
+      const charge = 18 * (Math.round(t / 0.4) + 1);
+      expect(incarnon).toEqual({ charge, isForm: false, full: 216 });
     }
-    const form = trace.filter(({ t }) => t >= 6.8 && t < 39);
-    expect(form.length).toBeGreaterThan(0);
-    expect(form.every(({ incarnon }) => incarnon?.isForm === true)).toBe(true);
+    expect(before.at(-1)?.incarnon?.charge).toBe(216);
+  });
+
+  it('traces the form’s rounds left after each shot, falling a round a shot to none (ABA-478)', () => {
+    const { trace } = fight(true, { mode: 'montecarlo', run: 0 });
+    const form = trace.filter(({ incarnon }) => incarnon?.isForm === true);
+    expect(form.every(({ t }) => t >= 6.8 && t < 6.8 + 216 / 6.67 + 1e-9)).toBe(true);
+    const left = [...new Set(form.map(({ incarnon }) => incarnon?.charge))];
+    expect(left).toHaveLength(216);
+    left.forEach((rounds, shot) => {
+      expect(rounds).toBeCloseTo(215 - shot, 9);
+    });
+    expect(form.at(-1)?.incarnon).toEqual({ charge: 0, isForm: true, full: 216 });
   });
 
   it('fills the gauge with drawn pellets in Monte Carlo too', () => {
-    expect(fight(true, 'montecarlo').swaps?.[0]?.at).toBeCloseTo(4.8, 9);
+    expect(fight(true, { mode: 'montecarlo' }).swaps?.[0]?.at).toBeCloseTo(4.8, 9);
   });
 
   it('never swaps unless the scenario says to', () => {
@@ -141,8 +157,8 @@ describe('an Incarnon gun in a fight (BIBLE §14, ABA-146)', () => {
   });
 
   it('fills the gauge from weak points alone: half of the shots on the head take twice as long', () => {
-    expect(fight(true, 'expected', 0).swaps).toBeUndefined();
-    expect(fight(true, 'expected', 0.5).swaps?.[0]?.at).toBeCloseTo(23 * 0.4 + 2 + 0.4, 9);
+    expect(fight(true, { head: 0 }).swaps).toBeUndefined();
+    expect(fight(true, { head: 0.5 }).swaps?.[0]?.at).toBeCloseTo(23 * 0.4 + 2 + 0.4, 9);
   });
 
   it('has the form’s gauge as its magazine, which mods don’t change', () => {

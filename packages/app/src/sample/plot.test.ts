@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { GUN_WORDS } from '@/format/attackWords';
 import { felarx, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
+import { scenarioOf } from '@/testing/scenario';
 
 import { barsOf, binOf, totalsOf } from './bars';
 import { eventsOf } from './events';
 import { linesOf } from './lines';
 import { buffLanesOf } from './lanes';
+import { lineWords, sideOf } from './table';
 import { runSummaryOf } from './words';
 
 const { fight } = felarx;
@@ -58,6 +60,35 @@ describe('what the sample run’s graphs draw', () => {
     expect(health?.points[0]?.value).toBe(health?.most);
     expect(gauge?.isDashed).toBe(true);
     expect(gauge?.most).toBeGreaterThan(0);
+  });
+
+  it('draws the gauge as a share of full: to 100% at the swap, then down to 0% in the form (ABA-478)', () => {
+    // Laetum's headshots fill it in 12 shots; one run named, so every hit is traced.
+    const laetum = fightOf({
+      ...scenarioOf({ weaponId: 'laetum', incarnonForm: true }),
+      aim: { head: 1, body: 0, missBy: 0 },
+      duration: 45,
+      mode: 'montecarlo',
+      runs: 1,
+      run: 0,
+    });
+    const [gauge] = linesOf(laetum.fight, ['gauge']);
+    const values = gauge?.points.map(({ value }) => value) ?? [];
+    const full = values.indexOf(1);
+    const empty = values.indexOf(0, full);
+    expect(full).toBeGreaterThan(0);
+    expect(empty).toBeGreaterThan(full);
+    const rising = values.slice(0, full + 1);
+    expect(rising).toEqual(rising.toSorted((one, other) => one - other));
+    const falling = values.slice(full, empty + 1);
+    expect(falling).toEqual(falling.toSorted((one, other) => other - one));
+    expect(falling).toHaveLength(217);
+    expect(values[empty + 1]).toBeCloseTo(18 / 216, 9);
+    expect(gauge?.most).toBe(1);
+    expect(gauge && [sideOf([gauge]), lineWords(gauge, 1, GUN_WORDS)]).toEqual([
+      ['100%', '50%', '0'],
+      '100%',
+    ]);
   });
 
   it('has a lane for each Galvanized mod’s stacks, as a share of its most', () => {
