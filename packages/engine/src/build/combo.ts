@@ -1,16 +1,14 @@
 import { must } from '@abacus/data/assert';
 import type { Reference } from '@abacus/data/load/library';
 import type { Attack } from '@abacus/data/schema/attack';
-import type { Player } from '@abacus/data/schema/player';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { aggregate } from './aggregate';
-import type { Moment } from './contributions';
-import { NO_VARIABLES } from './contributions';
 import { selectionOf } from './selectEffects';
 import { totalIn } from './stats/moddedStat';
-import { startOf, totalBuckets } from './totalBuckets';
+import type { BucketTotals } from './totalBuckets';
+import { totalBuckets } from './totalBuckets';
 import type { Collected } from './types';
 
 /** The hits a tier takes, the multiplier most weapons stop at, and the shortest timer (the wiki's Melee Combo). */
@@ -47,6 +45,8 @@ export type Combo = {
   readonly most: number;
   /** Tennokai, where a module enables it. Absent: not enabled. */
   readonly tennokai?: Tennokai;
+  /** Each status whose damage adds a hit, by its chance a time: Relentless Combination's Bleed. */
+  readonly onStatus?: ReadonlyMap<string, number>;
 };
 
 /**
@@ -82,12 +82,26 @@ export type Equipped = {
   readonly library: Pick<Reference, 'buckets' | 'factions'>;
 };
 
-/** A stat of the weapon's first attack as its modules leave it: a combo's buckets. */
-export const moddedOf = ({ weapon, collected, library }: Equipped) => {
+const totalsOf = ({ weapon, collected, library }: Equipped) => {
   const first = must(weapon.attacks[0], 'A weapon has an attack');
-  const totals = totalBuckets(collected, library, { selection: selectionOf(weapon, first) });
-  return (bucket: string, base: number): number => aggregate(totalIn(totals, bucket), base);
+  return totalBuckets(collected, library, { selection: selectionOf(weapon, first) });
 };
+
+const moddedIn = (totals: BucketTotals) => (bucket: string, base: number) =>
+  aggregate(totalIn(totals, bucket), base);
+
+/** A stat of the weapon's first attack as its modules leave it: a combo's buckets. */
+export const moddedOf = (equipped: Equipped) => moddedIn(totalsOf(equipped));
+
+const ON_STATUS = 'combo.onStatus.';
+
+/** Each status whose damage adds a hit to the combo, by its chance a time (ABA-506). */
+const onStatusOf = (totals: BucketTotals): ReadonlyMap<string, number> =>
+  new Map(
+    [...totals]
+      .filter(([bucket, total]) => bucket.startsWith(ON_STATUS) && total.contributions.length > 0)
+      .map(([bucket, total]) => [bucket.slice(ON_STATUS.length), aggregate(total, 0)]),
+  );
 
 /** Tennokai's rules, if a module enables it: Dreamer's Wrath's +50% makes 15% into 22.5%. */
 const tennokaiOf = (modded: ReturnType<typeof moddedOf>): Tennokai | undefined => {
@@ -110,9 +124,11 @@ export const comboOf = (
 ): Combo | undefined => {
   const { melee } = weapon;
   if (melee === undefined) return undefined;
-  const modded = moddedOf({ weapon, collected, library });
+  const totals = totalsOf({ weapon, collected, library });
+  const modded = moddedIn(totals);
   const initial = modded('combo.initial', 0);
   const tennokai = tennokaiOf(modded);
+  const onStatus = onStatusOf(totals);
   return {
     count: Math.max(build.combo ?? 0, initial),
     initial,
@@ -121,22 +137,6 @@ export const comboOf = (
     efficiency: modded('heavy.efficiency', 0),
     most: melee.comboMost ?? MOST,
     ...(tennokai === undefined ? {} : { tennokai }),
+    ...(onStatus.size === 0 ? {} : { onStatus }),
   };
 };
-
-/**
- * How a build starts: its switches' stacks, at its combo's tier, with the player's armor, shields and
- * energy (BIBLE §13). Blood Rush reads the multiplier less 1.
- */
-export const momentOf = (
-  collected: Collected,
-  combo: Combo | undefined,
-  player?: Player,
-): Moment => ({
-  ...startOf(collected),
-  variables: {
-    ...NO_VARIABLES,
-    comboTier: combo === undefined ? 0 : comboMultiplier(combo.count, combo.most) - 1,
-    ...(player === undefined ? {} : { player }),
-  },
-});

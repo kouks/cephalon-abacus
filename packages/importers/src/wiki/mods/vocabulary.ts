@@ -41,6 +41,11 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   'Slam Attack Damage': { bucket: 'damage.multiplier.slam', filter: { attackTags: ['slam'] } },
   'Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
   'Additional Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
+  // Relentless Combination's: a hit for each Slash proc and each Bleed tick (its page, ABA-506).
+  'chance to increase Melee Combo Counter when Slash Status deals damage': {
+    bucket: 'combo.onStatus.bleed',
+    op: 'ADD',
+  },
   // Target Acquired's: it adds to the weapon's own headshot bonus (its page: the Vectis's 30% is 90%).
   'to Headshot Multiplier': { bucket: 'headshot.damage' },
   'Heavy Attack Efficiency': { bucket: 'heavy.efficiency', op: 'ADD' },

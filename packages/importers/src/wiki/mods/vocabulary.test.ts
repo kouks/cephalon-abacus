@@ -116,4 +116,12 @@ describe('the mods ABA-426 reads', () => {
       stacks: { max: 2, perTrigger: 1, decay: 'stepped', duration: 24 },
     });
   });
+
+  it('reads a Slash status that deals damage as hits for the combo (ABA-506)', () => {
+    const line = '+100% chance to increase Melee Combo Counter when Slash Status deals damage';
+    expect(read(line)).toMatchObject({
+      effects: [{ bucket: 'combo.onStatus.bleed', op: 'ADD', value: 1 }],
+      notes: [],
+    });
+  });
 });

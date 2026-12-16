@@ -8,6 +8,7 @@ import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
 import type { Pulsing, PulseTick } from './pulse';
 import { nextPulse, pulseAt, pulsesStarted } from './pulse';
+import { tickedCombo } from './statusCombo';
 import type { ProcTick, Ticking } from './ticking';
 import { firstTicks, nextTick } from './ticking';
 
@@ -28,8 +29,9 @@ const landed = (context: Context, state: Fighting, { at, proc }: { at: number; p
 export const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick) => {
   const enemy = landed(context, state, { at, proc });
   const started = pulsesStarted(enemy, state.pulsing);
+  const combo = tickedCombo(context, state, { kind: 'procTick', at, proc });
   return {
-    state: { ...state, enemy, pulsing: started.pulsing },
+    state: { ...state, enemy, pulsing: started.pulsing, ...combo },
     next: [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next],
   };
 };

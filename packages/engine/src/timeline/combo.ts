@@ -7,6 +7,7 @@ import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { Roller } from '@/resolve/roller';
 
 import type { PelletHit } from './pellet';
+import { pointsOf } from './statusHits';
 import type { Strike } from './strikes';
 
 /** The points a second the initial combo grows back at, once a heavy attack spends it (the wiki's Melee Combo). */
@@ -107,17 +108,15 @@ export const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =
 type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly roller: Roller };
 
 /**
- * Each hit of the attack fired that gets to the enemy adds its attack's points (a stance hit's own),
- * and one more with the combo chance, and starts the timer again. Hits that miss add none, nor do a
- * heavy attack's, nor the explosions a glaive's throw sets off (the wiki's Volatile Rebound).
+ * Each hit of the attack fired that gets to the enemy adds its points (`pointsOf`) and starts the
+ * timer again. Hits that miss add none, nor do a heavy attack's, nor the explosions a glaive's throw
+ * sets off (the wiki's Volatile Rebound).
  */
 const gained = (state: ComboState, { rules, fired }: ComboSetup, { at, hits, roller }: Hits) => {
   if (fired !== undefined && isHeavy(fired)) return state;
-  const pointsOf = ({ amount, built }: PelletHit) =>
-    amount * ((built.attack.comboPoints ?? 1) + roller.count(rules.chance));
   const points = hits
     .filter((hit) => isLanded(hit, fired))
-    .reduce((sum, hit) => sum + pointsOf(hit), 0);
+    .reduce((sum, hit) => sum + pointsOf(rules, hit, roller), 0);
   if (points === 0) return state;
   return { count: countAt(state, { at }, rules) + points, since: at, until: at + rules.duration };
 };

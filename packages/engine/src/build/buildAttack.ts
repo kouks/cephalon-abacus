@@ -8,7 +8,7 @@ import type { ProcHooks } from '@/hooks/procHooks';
 import { patchAttack } from '@/hooks/patchAttack';
 
 import type { Composition } from './composition/composeDamage';
-import { momentOf } from './combo';
+import { momentOf } from './moment';
 import { switchesAt } from './conditionals';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
