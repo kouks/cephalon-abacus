@@ -93,6 +93,7 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   'Magazine Capacity': { bucket: 'magazine' },
   'Blast Range': { bucket: 'aoeRadius' },
   'Projectile Speed': { bucket: 'projectileSpeed' },
+  'Beam Range': { bucket: 'range', filter: { attackTags: ['BEAM'] } },
   'Combo Duration': { bucket: 'combo.duration' },
   'Direct Damage per Status Type affecting the target': {
     bucket: 'damage.conditionOverload',
