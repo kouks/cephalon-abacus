@@ -13,6 +13,7 @@ import { Button, type ButtonProps } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 import * as list from '../OptionList/OptionList.css';
 import { type Option, sectionsOf } from '../options';
+import { defined } from '../props';
 import { useMenu } from './Menu.hooks';
 
 /** An action, or with `isChecked` a setting it turns on or off, or with `items` a submenu. */
@@ -35,6 +36,9 @@ export type MenuProps = {
   readonly onAction: (id: string) => void;
   /** A line under the items, which describes the menu: why some can't be pressed. */
   readonly foot?: string;
+  /** Opened from outside too, as a right-click on what it acts on opens it (ABA-477). */
+  readonly isOpen?: boolean;
+  readonly onOpenChange?: (isOpen: boolean) => void;
 };
 
 /** A list of settings is checkboxes, which a press toggles (`onAction`) without closing it. */
@@ -87,7 +91,7 @@ const Item = ({ item, onAction }: ItemProps) => {
 export const Menu = (props: MenuProps) => {
   const { handleAction, foot } = useMenu(props);
   return (
-    <MenuTrigger>
+    <MenuTrigger {...defined({ isOpen: props.isOpen, onOpenChange: props.onOpenChange })}>
       <Button {...props.trigger} />
       <Popover className={list.popover} offset={4}>
         <AriaMenu
