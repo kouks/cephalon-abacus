@@ -99,7 +99,7 @@ const Dialogs = ({
 
 /**
  * The builds, each named by its weapon and label, and the button that adds one of the weapon
- * picked; then, ruled off at the end, the comparisons (ABA-486, ABA-487) and, with two builds, the
+ * picked; then, ruled off after them, the comparisons (ABA-486, ABA-487) and, with two builds, the
  * button that adds one of those picked. Each tab has its actions behind its chevron or a
  * right-click. Removing asks first.
  */

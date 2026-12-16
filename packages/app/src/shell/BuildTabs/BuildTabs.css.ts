@@ -21,17 +21,18 @@ export const group = style({
 
 const rule = `1px solid ${theme.color.line.strong}`;
 
-/** The comparisons, at the nav's end, ruled off from the builds; under them on a phone. */
+/**
+ * The comparisons, straight after the builds, ruled off from them, where they are found at a
+ * glance (at the nav's end they were missed); under them on a phone.
+ */
 export const comparisons = style([
   group,
   {
-    marginInlineStart: 'auto',
     paddingInlineStart: theme.space[2],
     borderInlineStart: rule,
     '@media': {
       [PHONE]: {
         flexBasis: '100%',
-        marginInlineStart: 0,
         paddingInlineStart: 0,
         paddingBlockStart: theme.space[1],
         borderInlineStart: 'none',
