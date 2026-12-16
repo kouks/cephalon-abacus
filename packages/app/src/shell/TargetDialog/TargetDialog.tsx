@@ -23,21 +23,24 @@ export type TargetDialogProps = {
 
 type Target = ReturnType<typeof useTargetDialog>;
 
-/** Clem's stats as a card of rows, each name beside its value, its armor's switch at its row's end. */
-const ClemColumn = ({ rows, armor, countsAs }: NonNullable<Target['clem']>) => (
+/** Clem's stats as a card of rows, each name beside its value, a layer's switch at its row's end. */
+const ClemColumn = ({ rows, layers, countsAs }: NonNullable<Target['clem']>) => (
   <div className={styles.clem}>
     <dl className={styles.stats}>
-      {rows.map(({ id, term, value }) => (
-        <div key={id} className={styles.stat}>
-          <dt className={styles.term}>{term}</dt>
-          <dd className={styles.value}>{value}</dd>
-          {id === 'armor' && (
-            <dd className={styles.toggle}>
-              <Switch {...armor} />
-            </dd>
-          )}
-        </div>
-      ))}
+      {rows.map(({ id, term, value }) => {
+        const layer = layers.get(id);
+        return (
+          <div key={id} className={styles.stat}>
+            <dt className={styles.term}>{term}</dt>
+            <dd className={styles.value}>{value}</dd>
+            {layer !== undefined && (
+              <dd className={styles.toggle}>
+                <Switch {...layer} />
+              </dd>
+            )}
+          </div>
+        );
+      })}
     </dl>
     <Select {...countsAs} />
   </div>

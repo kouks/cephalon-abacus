@@ -9,7 +9,35 @@ export const CLEM = 'clem';
 /** Clem without armor, which its column's switch moves to (ABA-248). */
 export const CLEM_ARMORLESS = 'clem-armorless';
 
-export const isClem = (id: string) => id === CLEM || id === CLEM_ARMORLESS;
+/** The layers Clem's column switches on and off, each a Clem of its own in the library (ABA-500). */
+export type ClemLayers = {
+  readonly armor: boolean;
+  readonly shields: boolean;
+  readonly overguard: boolean;
+};
+
+/** The Clem with these layers: "clem", "clem-armorless", … "clem-armorless-shielded-overguarded". */
+export const clemOf = ({ armor, shields, overguard }: ClemLayers) =>
+  [CLEM, !armor && 'armorless', shields && 'shielded', overguard && 'overguarded']
+    .filter((part) => part !== false)
+    .join('-');
+
+/** The layers a Clem has, by its id. */
+export const layersOf = (id: string): ClemLayers => ({
+  armor: !id.includes('-armorless'),
+  shields: id.includes('-shielded'),
+  overguard: id.includes('-overguarded'),
+});
+
+const BOTH = [false, true] as const;
+
+const CLEMS = new Set(
+  BOTH.flatMap((armor) =>
+    BOTH.flatMap((shields) => BOTH.map((overguard) => clemOf({ armor, shields, overguard }))),
+  ),
+);
+
+export const isClem = (id: string) => CLEMS.has(id);
 
 /** What a target can be: the dialog's first column. */
 export const TARGET_KINDS = [

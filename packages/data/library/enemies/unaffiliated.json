@@ -198,6 +198,108 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ]
+    },
+    {
+      "id": "clem-overguarded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 0,
+      "baseArmor": 2700,
+      "baseOverguard": 240,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "clem-shielded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 250000,
+      "baseArmor": 2700,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "clem-shielded-overguarded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 250000,
+      "baseArmor": 2700,
+      "baseOverguard": 240,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "clem-armorless-overguarded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 0,
+      "baseArmor": 0,
+      "baseOverguard": 240,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "clem-armorless-shielded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 250000,
+      "baseArmor": 0,
+      "baseOverguard": 0,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
+    },
+    {
+      "id": "clem-armorless-shielded-overguarded",
+      "name": "Clem",
+      "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+      "gameVersion": "45.0.3",
+      "faction": "neutral",
+      "scalingProfile": "unaffiliated",
+      "baseLevel": 1,
+      "baseHealth": 1000000,
+      "baseShield": 250000,
+      "baseArmor": 0,
+      "baseOverguard": 240,
+      "bodyParts": [
+        { "id": "body", "multiplier": 1 },
+        { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
+      ]
     }
   ]
 }

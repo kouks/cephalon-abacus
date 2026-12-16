@@ -97,7 +97,7 @@ it('offers battle groups and custom enemies, and says why not yet', () => {
 
 it('starts Clem without armor, and puts it on and off again by its switch', async () => {
   const { handleChange } = renderDialog();
-  expect(screen.getAllByText('None', { selector: 'dd' })).toHaveLength(2);
+  expect(screen.getAllByText('None', { selector: 'dd' })).toHaveLength(3);
   await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
   expect(screen.getByText('2,700', { selector: 'dd' })).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
@@ -113,4 +113,22 @@ it('keeps Clem’s armor on through another kind and back', async () => {
   await userEvent.click(screen.getByRole('radio', { name: /^One enemy/ }));
   await userEvent.click(screen.getByRole('radio', { name: /^Clem/ }));
   expect(screen.getByRole('switch', { name: /^Armor/ })).toHaveProperty('checked', true);
+});
+
+it('puts shields and Overguard on and off by their switches, each changing only its own (ABA-500)', async () => {
+  const { handleChange } = renderDialog();
+  const use = async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+    return used(handleChange).enemy.id;
+  };
+  await userEvent.click(screen.getByRole('switch', { name: /^Shields/ }));
+  expect(screen.getByText('250,000', { selector: 'dd' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('switch', { name: /^Overguard/ }));
+  expect(screen.getByText('240', { selector: 'dd' })).toBeTruthy();
+  expect(await use()).toBe('clem-armorless-shielded-overguarded');
+  await userEvent.click(screen.getByRole('switch', { name: /^Armor/ }));
+  expect(await use()).toBe('clem-shielded-overguarded');
+  await userEvent.click(screen.getByRole('switch', { name: /^Shields/ }));
+  expect(await use()).toBe('clem-overguarded');
+  expect(screen.getByRole('switch', { name: /^Overguard/ })).toHaveProperty('checked', true);
 });

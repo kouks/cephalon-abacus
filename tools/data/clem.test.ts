@@ -59,6 +59,18 @@ describe('Clem, the app’s default target (ABA-186)', () => {
     },
   );
 
+  it('has the layers its switches give: about a billion shields and 250 million Overguard at level 9999 on the Steel Path (ABA-500)', () => {
+    const scenarioOf = scenarioSchema.parse({
+      ...fightOn('felarx', []),
+      enemy: { id: 'clem-shielded-overguarded', level: 9999, steelPath: true, modifiers: [] },
+      duration: 1,
+    });
+    const enemy = must(simulate(scenarioOf, library).enemy, 'Its stats');
+    expect(enemy.shield.value / 1e9).toBeCloseTo(1, 1);
+    expect(enemy.overguard.value / 2.5e8).toBeCloseTo(1, 1);
+    expect(enemy.armor.value).toBe(2700);
+  });
+
   it('has no weaknesses or faction bonuses until it counts as a faction', () => {
     const bare = burstOf('tigris-prime', []);
     expect(burstOf('tigris-prime', ['primed-cleanse-grineer'])).toBe(bare);
