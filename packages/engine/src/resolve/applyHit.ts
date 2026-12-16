@@ -82,8 +82,11 @@ const throughBreaksOf = (layer: Layer, carry: Carry, hit: LayeredHit) => {
   return byLayer;
 };
 
-/** A layer that is gone is skipped, but for shields in the gate's window. Health is always met. */
-const isMet = (layer: Layer, left: number, { isGated }: Options) =>
+/**
+ * A layer that is gone is skipped, but for shields in the gate's window. Health is always met. The
+ * hit's damage on a layer that isn't met is never read, so `dealtOnLayers` resolves none (ABA-498).
+ */
+export const isMet = (layer: Layer, left: number, { isGated }: Pick<Options, 'isGated'>) =>
   layer === 'health' || left > 0 || (layer === 'shield' && isGated);
 
 /**
