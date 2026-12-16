@@ -10,7 +10,11 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 const library = loadRealLibrary();
 const incarnons = [...library.weapons.values()].filter(({ incarnon }) => incarnon !== undefined);
 const firing = incarnons.filter(({ incarnon }) => (incarnon?.attacks.length ?? 0) > 0);
-const genesis = incarnons.filter(({ incarnon }) => incarnon?.attacks.length === 0);
+/** Praedos's and Thalys's own forms, with no attacks of their own either, give attack speed (ABA-483). */
+const NATIVE = ['praedos', 'thalys'];
+const genesis = incarnons.filter(
+  ({ id, incarnon }) => incarnon?.attacks.length === 0 && !NATIVE.includes(id),
+);
 
 const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
 
@@ -49,6 +53,22 @@ describe('the Incarnon weapons (BIBLE §14, ABA-148)', () => {
   });
 });
 
+/** The firing mode's attack, as `evaluate` gives it. */
+const normalOf = (weaponId: string, all: string) =>
+  must(
+    evaluate(scenarioOf(weaponId, { all }), library).byAttack.find(
+      ({ attackId }) => attackId === 'normal',
+    ),
+    'A normal attack',
+  );
+
+describe('a native melee Incarnon’s form (BIBLE §14, ABA-483)', () => {
+  it.each(NATIVE)('%s swings 40% faster in its form', (weaponId) => {
+    const rate = (all: string) => normalOf(weaponId, all).stats.fireRate.value;
+    expect(rate('on') / rate('off')).toBeCloseTo(1.4, 9);
+  });
+});
+
 describe('a melee Genesis form (BIBLE §14, ABA-481)', () => {
   it('is on 24 weapons, each with its evolutions', () => {
     expect(genesis).toHaveLength(24);
@@ -57,10 +77,7 @@ describe('a melee Genesis form (BIBLE §14, ABA-481)', () => {
 
   /** Its +100% melee damage, which adds to Pressure Point's (the Genesis pages). */
   it.each(genesis.map(({ id }) => id))('%s swings twice as hard in its form', (weaponId) => {
-    const normal = (all: string) =>
-      evaluate(scenarioOf(weaponId, { all }), library).byAttack.find(
-        ({ attackId }) => attackId === 'normal',
-      )?.perShot ?? 0;
+    const normal = (all: string) => normalOf(weaponId, all).perShot;
     expect(normal('off')).toBeGreaterThan(0);
     expect(normal('on') / normal('off')).toBeCloseTo(2, 9);
   });

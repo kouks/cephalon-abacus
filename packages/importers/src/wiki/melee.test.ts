@@ -248,6 +248,17 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(meleeFrom(weaponOf('Dagger')).weapon).not.toHaveProperty('incarnon');
   });
 
+  it('gives an Incarnon weapon a form with no attacks of its own, as its page times it (ABA-483)', () => {
+    const praedos = weaponOf('Tonfa')
+      .replace('Name = "Sharp Thing"', 'Name = "Praedos", Traits = { "Zariman", "Incarnon" }')
+      .replace('{ AttackName = "Odd Swing", Damage = { Heat = 1 } },', '');
+    expect(meleeFrom(praedos).weapon['incarnon']).toEqual({
+      attacks: [],
+      charge: { source: 'heavyAtCombo', combo: 5, duration: 90 },
+      evolutions: [],
+    });
+  });
+
   it('links a throw’s bounce explosion, which none sets off without Volatile Rebound (ABA-442)', () => {
     const explosion = (name: string) => `{ AttackName = "${name}", Damage = { Blast = 190 },
       CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.2, FireRate = 1, ShotType = "AoE",

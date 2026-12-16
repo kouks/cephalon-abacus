@@ -68,11 +68,12 @@ export const isIncarnonMelee = (weapon: LuaTable): boolean =>
 /**
  * A melee form (BIBLE §14): a heavy attack at 6x turns it on for 180 s, but for those the wiki's
  * Incarnon page names. One whose duration the weapon data gives otherwise is a note. A Genesis's,
- * which the data gives a duration, has no attacks of its own: it swings the weapon's (ABA-481).
+ * which the data gives a duration, may have no attacks of its own, as may an Incarnon weapon's: it
+ * swings the weapon's (ABA-481, ABA-483).
  */
 export const meleeFormOf = (weapon: LuaTable, attacks: readonly Fields[], notes: Notes) => {
   const given = numberAt(weapon, 'IncarnonDuration');
-  if (attacks.length === 0 && given === undefined) return {};
+  if (given === undefined && !isIncarnonMelee(weapon)) return {};
   const { combo, duration } = { ...MELEE_FORM, ...MELEE_FORM_EXCEPTIONS[familyOf(weapon)] };
   if (given !== undefined && given !== duration) notes.add('IncarnonDuration', given);
   return formOf(attacks, { source: 'heavyAtCombo', combo, duration });
