@@ -56,11 +56,11 @@ const hitCounts = (
 export const isOwn = ({ hit }: PelletHit) =>
   hit.trace.extraOf === undefined && reachesTarget(hit.trace.factors);
 
-/**
- * A melee weapon's hit of an attack that isn't heavy (Melee Animosity's page).
- * shortcut: a slam counts too, as only its id tells it from a swing; matters only to a slam rotation.
- */
-const isNormalMelee = ({ built }: PelletHit) => built.combo !== undefined && !isHeavy(built.attack);
+/** A melee weapon's hit of an attack that isn't heavy or a slam (Melee Animosity's page). */
+const isNormalMelee = ({ built }: PelletHit) =>
+  built.combo !== undefined &&
+  !isHeavy(built.attack) &&
+  built.attack.flags?.includes('slam') !== true;
 
 /** A shot that's a normal melee attack meets `onNormalMeleeHit` once, however many hits it makes. */
 const normalMeleeHit = ({ event, hits }: Pick<Happened, 'event' | 'hits'>) =>

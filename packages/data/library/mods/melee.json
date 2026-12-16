@@ -937,6 +937,28 @@
       ]
     },
     {
+      "id": "maiming-strike",
+      "name": "Maiming Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Event/SlideAttackCritChanceMod",
+      "source": "https://wiki.warframe.com/w/Maiming_Strike",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+150% Critical Chance for Slide Attack"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "filter": { "attackTags": ["slide"] }
+        }
+      ]
+    },
+    {
       "id": "masters-edge",
       "name": "Master's Edge",
       "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/HeavyAgression",
@@ -1320,6 +1342,28 @@
       "effects": [
         { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 },
         { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.1 }
+      ]
+    },
+    {
+      "id": "seismic-wave",
+      "name": "Seismic Wave",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeSlamDamageMod",
+      "source": "https://wiki.warframe.com/w/Seismic_Wave",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+200% Slam Attack Damage"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.multiplier.slam",
+          "op": "STACKING_MULTIPLY",
+          "value": 2,
+          "filter": { "attackTags": ["slam"] }
+        }
       ]
     },
     {

@@ -148,6 +148,13 @@ describe('damage bonuses', () => {
     ]);
   });
 
+  it('meet a multiplier of its own after them, which the trace shows: Seismic Wave (ABA-502)', () => {
+    const seismic = mod('seismic-wave', [add('damage.multiplier.slam', 2)]);
+    const { moddedBase } = compose({ modules: [...modules, seismic] });
+    expect(moddedBase.value).toBeCloseTo(795, 12);
+    expect(moddedBase.totals.map(({ bucket }) => bucket)).toContain('damage.multiplier.slam');
+  });
+
   it('never take it below zero', () => {
     const hit = compose({ modules: [mod('riven', [add('damage.base', -1.5)])] });
     expect(hit.moddedBase.value).toBe(0);

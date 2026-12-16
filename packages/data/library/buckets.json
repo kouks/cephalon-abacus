@@ -143,6 +143,22 @@
       "members": "factionModGroup"
     },
     {
+      "id": "damage.multiplier",
+      "name": "Damage multipliers of their own, on base damage",
+      "source": "https://wiki.warframe.com/w/Seismic_Wave",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1,
+        "proc": 1,
+        "extraHit": 1,
+        "aoe": 1
+      },
+      "stage": "composition",
+      "confidence": "W",
+      "members": "any"
+    },
+    {
       "id": "damage.final",
       "name": "Final damage",
       "source": "https://wiki.warframe.com/w/Calculating_Bonuses",

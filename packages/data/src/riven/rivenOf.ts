@@ -62,7 +62,12 @@ const AT_MAX: Readonly<Record<Shown, (shown: number, scale: number) => number>> 
 const effectsOf = (stat: RivenStat, shown: number): readonly Effect[] => {
   if (stat.bucket === undefined) return [];
   const value = FROM_SHOWN[stat.shown](shown);
-  const effect: Effect = { bucket: stat.bucket, op: stat.op ?? 'STACKING_MULTIPLY', value };
+  const effect: Effect = {
+    bucket: stat.bucket,
+    op: stat.op ?? 'STACKING_MULTIPLY',
+    value,
+    ...(stat.onlyOn === undefined ? {} : { filter: { attackTags: [stat.onlyOn] } }),
+  };
   return stat.heavyToo === true
     ? [effect, { ...effect, filter: { attackTags: ['heavy'] } }]
     : [effect];

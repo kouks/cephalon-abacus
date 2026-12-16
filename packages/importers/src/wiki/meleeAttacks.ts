@@ -70,12 +70,13 @@ const swingOf =
 const normalOf = swingOf('normal');
 
 /** A slam adds 2 combo points; a heavy slam is × the combo and spends it (BIBLE §12). */
+// Both are slams to Seismic Wave: its page says it raises Jat Kusar's heavy explosion (ABA-502).
 const slamOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
   ...named(attack, heavy ? 'heavy-slam' : 'slam', context),
   shotType: 'aoe',
   ...aoeOf(attack, { curve: 'linear' }),
   ...(heavy ? {} : { comboPoints: 2 }),
-  flags: heavy ? ['isAoE', 'canCrit', 'heavy'] : ['isAoE', 'canCrit'],
+  flags: heavy ? ['isAoE', 'canCrit', 'heavy', 'slam'] : ['isAoE', 'canCrit', 'slam'],
 });
 
 /** A glaive's throw: 4 combo points (T-64), and it sets off its explosions (BIBLE §12). */
