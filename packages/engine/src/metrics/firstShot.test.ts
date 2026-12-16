@@ -11,6 +11,13 @@ const CHAMBER = mod('charged-chamber', [
   }),
 ]);
 
+/** Synth Charge: +200% on a magazine's last shot, a multiplier of its own (its page). */
+const CHARGE = mod('synth-charge', [
+  add('damage.multiplier.lastShot', 2, {
+    condition: { trigger: 'whileLastInMagazine', target: 'self' },
+  }),
+]);
+
 /** Each shot's damage, in order: the test rifle never crits. */
 const shotsOf = ({ trace }: { readonly trace: readonly HitTrace[] }) => {
   const byTime = new Map<number, number>();
@@ -32,9 +39,9 @@ const fightOf = (modules: readonly { readonly id: string }[], all: 'on' | 'off')
   });
 
 /** What the modules multiply each shot by, against the same fight without them, to 9 places. */
-const gainsOf = (all: 'on' | 'off') => {
+const gainsOf = (all: 'on' | 'off', modules = [CHAMBER]) => {
   const plain = shotsOf(fightOf([], all));
-  return shotsOf(fightOf([CHAMBER], all)).map(
+  return shotsOf(fightOf(modules, all)).map(
     (dealt, shot) => Math.round((dealt / (plain[shot] ?? 0)) * 1e9) / 1e9,
   );
 };
@@ -48,4 +55,20 @@ describe('Charged Chamber in a fight (its page, ABA-504)', () => {
       expect(gains).toEqual(gains.map((_, shot) => (shot % 3 === 0 ? 1.4 : 1)));
     },
   );
+});
+
+describe('Synth Charge in a fight (its page, ABA-513)', () => {
+  it.each(['on', 'off'] as const)(
+    'gives each magazine’s last shot x3 and no other, the switches all %s',
+    (all) => {
+      const gains = gainsOf(all, [CHARGE]);
+      expect(gains.length).toBeGreaterThan(6);
+      expect(gains).toEqual(gains.map((_, shot) => (shot % 3 === 2 ? 3 : 1)));
+    },
+  );
+
+  it('multiplies apart from Charged Chamber, each on its own shot', () => {
+    const gains = gainsOf('off', [CHAMBER, CHARGE]);
+    expect(gains.slice(0, 6)).toEqual([1.4, 1, 3, 1.4, 1, 3]);
+  });
 });

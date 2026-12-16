@@ -20,19 +20,41 @@ export const isFirstInMagazine = ({ magazine, rounds }: Cycle, { shots }: CycleS
   return spent >= 1 && spent < 2;
 };
 
-/** A conditional a fight sets shot by shot, whatever the scenario says: a magazine's first shot. */
-export const isPerShot = ({ trigger }: Pick<Conditional, 'trigger'>): boolean =>
-  trigger === 'whileFirstInMagazine';
+/**
+ * Whether a magazine's next shot is its last (Synth Charge's page, ABA-513): the one that empties
+ * it, a share of one in expected value counting as the shot, and no shot past it. A shot that spends
+ * nothing never is.
+ */
+export const isLastInMagazine = ({ magazine }: Cycle, { shots }: CycleState): boolean =>
+  Number.isFinite(magazine) &&
+  rounded(shots) < rounded(magazine) &&
+  rounded(shots + 1) >= rounded(magazine);
 
-/** The stacks, with each conditional set shot by shot at its most on a first shot, else at none. */
-export const withFirstShot = (
+/** Which of a magazine's shots the next is. */
+export type ShotIn = { readonly first: boolean; readonly last: boolean };
+
+/** The conditionals a fight sets shot by shot, whatever the scenario says, and on which shot. */
+const PER_SHOT: Partial<Record<Conditional['trigger'], keyof ShotIn>> = {
+  whileFirstInMagazine: 'first',
+  whileLastInMagazine: 'last',
+};
+
+/** A conditional a fight sets shot by shot: a magazine's first shot, or its last. */
+export const isPerShot = ({ trigger }: Pick<Conditional, 'trigger'>): boolean =>
+  PER_SHOT[trigger] !== undefined;
+
+/** The stacks, with each conditional set shot by shot at its most on its shot, else at none. */
+export const withShotIn = (
   stacks: Stacks,
   conditionals: readonly Conditional[],
-  isFirst: boolean,
+  shot: ShotIn,
 ): Stacks => {
   const perShot = conditionals.filter(isPerShot);
   if (perShot.length === 0) return stacks;
   const next = new Map(stacks);
-  for (const { key, maxStacks } of perShot) next.set(key, isFirst ? maxStacks : 0);
+  for (const { key, maxStacks, trigger } of perShot) {
+    const which = PER_SHOT[trigger];
+    next.set(key, which !== undefined && shot[which] ? maxStacks : 0);
+  }
   return next;
 };

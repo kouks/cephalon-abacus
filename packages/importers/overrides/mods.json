@@ -476,6 +476,29 @@
       }
     },
     {
+      "module": "synth-charge",
+      "reason": "\"+200% Bonus Damage on final shot. Requires Magazine 6 or higher.\" at max rank: the last shot of a magazine, never in an Incarnon form or of a continuous weapon, takes a multiplier of its own, as its page says it \"stacks multiplicatively with Hornet Strike\", its area damage too, and only a base magazine of 6 or more takes the mod, whatever mods make it (its page, ABA-513).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.multiplier.lastShot",
+            "op": "STACKING_MULTIPLY",
+            "value": 2,
+            "condition": {
+              "trigger": "whileLastInMagazine",
+              "target": "self"
+            },
+            "filter": {
+              "exceptTags": ["continuous", "incarnon"]
+            }
+          }
+        ],
+        "compat": {
+          "minMagazine": 6
+        }
+      }
+    },
+    {
       "module": "internal-bleeding",
       "reason": "\"Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)\" at max rank: an Impact proc has the chance of a Slash proc on the same hit, one at most, and none where the hit procs Slash itself (its page). Effects can't add a proc from another, so a hook does it (ABA-505).",
       "fields": {
