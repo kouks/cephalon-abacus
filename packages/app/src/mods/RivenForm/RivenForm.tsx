@@ -4,6 +4,7 @@ import { MAX_RANK } from '@abacus/data/riven/rivenOf';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { Button } from '@/ui/Button/Button';
+import { ComboBox } from '@/ui/ComboBox/ComboBox';
 import { Icon } from '@/ui/Icon/Icon';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Select } from '@/ui/Select/Select';
@@ -70,7 +71,7 @@ const Rolls = (rolls: StatRolls) => {
 
 const Stat = ({ select, value, rolls }: StatField) => (
   <div className={styles.stat}>
-    <Select {...select} />
+    <ComboBox {...select} />
     {value !== undefined && <NumberField {...value} />}
     {rolls !== undefined && <Rolls {...rolls} />}
   </div>

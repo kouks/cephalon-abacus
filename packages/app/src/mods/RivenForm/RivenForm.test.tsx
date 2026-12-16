@@ -40,7 +40,7 @@ it('shows its card from the start, and names it by its rolls as they are typed',
 
 it('asks to pick a stat, offers no None, and shows a value field only once one is picked', async () => {
   render(<Form />);
-  expect(screen.getAllByText('Pick a stat')).toHaveLength(2);
+  expect(screen.getAllByPlaceholderText('Pick a stat')).toHaveLength(2);
   expect(screen.queryAllByRole('textbox')).toHaveLength(0);
   await userEvent.click(screen.getByRole('button', { name: /Positive 1/ }));
   expect(screen.queryByRole('option', { name: 'None' })).toBeNull();
@@ -97,6 +97,22 @@ it('says where each value sits in what it rolls, and when it is out of it', asyn
   await userEvent.tab();
   expect(screen.queryByRole('meter')).toBeNull();
   expect(multishot.getAttribute('aria-invalid')).toBe('true');
+});
+
+it('finds a stat by typing, under Base and Spliced, and a negative’s under neither (ABA-499)', async () => {
+  render(<Form />);
+  await userEvent.type(screen.getByRole('combobox', { name: 'Positive 1' }), 'vir');
+  expect(screen.getAllByRole('option').map(({ textContent }) => textContent)).toEqual(['Viral']);
+  await userEvent.click(screen.getByRole('option', { name: 'Viral' }));
+  expect(screen.getByRole('textbox', { name: 'Viral' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: /Positive 2/ }));
+  expect(screen.getByRole('group', { name: 'Base' })).toBeTruthy();
+  expect(screen.getByRole('group', { name: 'Spliced' })).toBeTruthy();
+  await userEvent.keyboard('{Escape}');
+  await userEvent.click(screen.getByRole('button', { name: 'Add a negative' }));
+  await userEvent.click(screen.getByRole('button', { name: /Negative/ }));
+  expect(screen.getAllByRole('option').length).toBeGreaterThan(0);
+  expect(screen.queryByRole('group', { name: 'Base' })).toBeNull();
 });
 
 it('adds a negative under the positives, and takes it away again', async () => {
