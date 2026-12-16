@@ -29,6 +29,17 @@ const setOf = (mod: LuaTable): string | undefined => {
   return set === undefined ? undefined : slugOf(set.replace(/ Set$/, ''));
 };
 
+/**
+ * Its type's compat, and the trigger every firing mode must have where it says so: the Cannonades'
+ * "Only compatible with Semi-Auto Trigger", which the wiki's tag `SEMI_AUTO` can't give, as 5 guns
+ * have it of the many that fire only semi-auto (ABA-503).
+ */
+const compatOf = (mod: LuaTable, compat: object | undefined) =>
+  compat !== undefined &&
+  (stringAt(mod, 'Description') ?? '').includes('Only compatible with Semi-Auto Trigger')
+    ? { ...compat, triggers: ['semi'] }
+    : compat;
+
 /** Its effects and locks from its description; a Warframe mod's stats are the Warframe's. */
 const readOf = (mod: LuaTable, isFrame: boolean, notes: Notes) =>
   isFrame ? { effects: [], locks: [] } : readDescription(stringAt(mod, 'Description') ?? '', notes);
@@ -81,7 +92,7 @@ export const modOf = (mod: LuaTable, { notes, gameVersion }: ModContext) => {
     kind: type?.kind ?? 'mod',
     rank: { max: numberAt(mod, 'MaxRank') ?? 0, perRank: 'linear' },
     ...cardOf(mod, notes),
-    ...field('compat', type?.compat),
+    ...field('compat', compatOf(mod, type?.compat)),
     ...field('exclusiveGroup', groupOf(mod)),
     ...field('set', setOf(mod)),
     effects,

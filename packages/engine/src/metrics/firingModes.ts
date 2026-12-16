@@ -1,19 +1,14 @@
 import { must } from '@abacus/data/assert';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
+import { firedAttacks } from '@abacus/data/schema/weaponAttacks';
 
 import { asTennokai, isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 
-/**
- * The attacks a player can fire. The others are set off by one of these (a grenade's explosion),
- * thrown by a reload (the Catabolysts' grenade), or swung in the weapon's own combo (Verdilac's wave).
- */
+/** The attacks a player can fire (`firedAttacks`), or its first where none is. */
 export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
-  const linked = new Set(attacks.flatMap(({ linkedAttacks = [] }) => linkedAttacks));
-  const modes = attacks.filter(
-    ({ id, onReload, inCombo }) => !linked.has(id) && onReload !== true && inCombo !== true,
-  );
+  const modes = firedAttacks(attacks);
   return modes.length > 0 ? modes : [must(attacks[0], 'The schema requires an attack')];
 };
 

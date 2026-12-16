@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { weaponOf } from '@/testing/library';
+import { moduleOf, weaponOf } from '@/testing/library';
 import { felarxRiven } from '@/testing/riven';
 
 import { EMPTY_DRAFT, rivenOfDraft } from './rivenDraft';
@@ -18,4 +18,12 @@ it('fits a riven made for a weapon to its variants, which share its family', () 
   expect(made.module.compat.families).toEqual(['kohm']);
   expect(fits(made.module, weaponOf('kuva-kohm'))).toBe(true);
   expect(fits(made.module, weaponOf('felarx'))).toBe(false);
+});
+
+it('fits a Cannonade to a weapon whose every firing mode is semi-auto, its Incarnon form’s too (ABA-503)', () => {
+  const cannonade = moduleOf('semi-rifle-cannonade');
+  expect(fits(cannonade, weaponOf('latron'))).toBe(true);
+  expect(fits(cannonade, weaponOf('nagantaka'))).toBe(false);
+  expect(fits(cannonade, weaponOf('torid'))).toBe(false);
+  expect(fits(moduleOf('semi-pistol-cannonade'), weaponOf('efv-8-mars'))).toBe(false);
 });

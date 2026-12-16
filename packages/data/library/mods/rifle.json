@@ -1601,6 +1601,33 @@
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.5 }]
     },
     {
+      "id": "semi-rifle-cannonade",
+      "name": "Semi-Rifle Cannonade",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/RifleSemiAutoFantasyMod",
+      "source": "https://wiki.warframe.com/w/Semi-Rifle_Cannonade",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": [
+        "Only compatible with Semi-Auto Trigger. Fire Rate cannot be modified.",
+        "+240% Damage",
+        "+1.5 Punch Through"
+      ],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"],
+        "triggers": ["semi"]
+      },
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.4 },
+        { "bucket": "punchThrough", "op": "ADD", "value": 1.5 }
+      ],
+      "locks": ["fireRate"]
+    },
+    {
       "id": "serration",
       "name": "Serration",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",

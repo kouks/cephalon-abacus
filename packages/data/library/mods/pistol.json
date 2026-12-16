@@ -2405,6 +2405,41 @@
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 2.1 }]
     },
     {
+      "id": "semi-pistol-cannonade",
+      "name": "Semi-Pistol Cannonade",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/PistolSemiAutoFantasyMod",
+      "source": "https://wiki.warframe.com/w/Semi-Pistol_Cannonade",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": [
+        "Only compatible with Semi-Auto Trigger. Fire Rate cannot be modified.",
+        "+300% Damage",
+        "+1.5 Punch Through"
+      ],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ],
+        "triggers": ["semi"]
+      },
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 3 },
+        { "bucket": "punchThrough", "op": "ADD", "value": 1.5 }
+      ],
+      "locks": ["fireRate"]
+    },
+    {
       "id": "sharpened-bullets",
       "name": "Sharpened Bullets",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/CritDamageWhileAimingPistolMod",
