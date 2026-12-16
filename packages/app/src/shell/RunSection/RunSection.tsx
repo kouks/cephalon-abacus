@@ -81,7 +81,11 @@ const isUpdating = ({ isStale, isFightStale, isFightOutOfDate }: RunSectionProps
   isStale === true || (isFightStale === true && isFightOutOfDate !== true);
 
 /** The build's results across, what stands in for them while the engine works, or its problem. */
-const Results = ({ reply, ...props }: RunSectionProps) => {
+const Results = ({
+  reply,
+  isFolded,
+  ...props
+}: RunSectionProps & { readonly isFolded: boolean }) => {
   const isBusy = isUpdating(props);
   return (
     <div
@@ -98,6 +102,7 @@ const Results = ({ reply, ...props }: RunSectionProps) => {
           result={reply.result}
           onShowWarnings={props.onShowWarnings}
           onShowLeftOut={props.onShowLeftOut}
+          isFolded={isFolded}
           {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
         />
       )}
@@ -114,7 +119,12 @@ const Results = ({ reply, ...props }: RunSectionProps) => {
 export const RunSection = ({ reply, ...props }: RunSectionProps) => {
   const run = useRunSection(reply);
   return (
-    <section aria-label="Target and run" className={styles.section} style={run.style}>
+    <section
+      ref={run.sectionRef}
+      aria-label="Target and run"
+      className={styles.section}
+      style={run.style}
+    >
       <Target {...props} run={run} />
       <div className={styles.run}>
         <RunControls
@@ -124,7 +134,9 @@ export const RunSection = ({ reply, ...props }: RunSectionProps) => {
           {...defined({ progress: props.progress, isOutOfDate: props.isFightOutOfDate })}
         />
       </div>
-      {props.hasResults !== false && <Results {...props} {...defined({ reply })} />}
+      {props.hasResults !== false && (
+        <Results {...props} isFolded={run.isFolded} {...defined({ reply })} />
+      )}
     </section>
   );
 };

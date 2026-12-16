@@ -18,6 +18,8 @@ export type HeadlineMetricProps = {
   readonly change?: { readonly by: number; readonly baseline: string };
   /** On the strip's line, after it: "98% kill", "Waits for Run". */
   readonly note?: string;
+  /** Folded, as the results are once stuck on scroll: no strip or note (ABA-476). */
+  readonly isFolded?: boolean;
 };
 
 type View = ReturnType<typeof useHeadlineMetric>;
@@ -56,7 +58,7 @@ export const HeadlineMetric = (props: HeadlineMetricProps) => {
       <dt className={styles.label}>{props.label}</dt>
       <dd className={styles.value}>{view.value}</dd>
       {view.change !== undefined && <dd className={styles.change}>{view.change}</dd>}
-      {(view.strip !== undefined || props.note !== undefined) && (
+      {props.isFolded !== true && (view.strip !== undefined || props.note !== undefined) && (
         <dd className={styles.line}>
           {view.strip !== undefined && <Strip strip={view.strip} view={view} />}
           {props.note}
