@@ -1170,7 +1170,7 @@
     },
     {
       "module": "sentient-surge",
-      "reason": "+60% status and critical chance a tendril, 4 at most, added to the mods (its page). A kill makes a tendril, and a reload takes them all, which a fight against one enemy never does: the tendrils are a switch, kept until Pavel says how kills count (ABA-433).",
+      "reason": "+60% status and critical chance a tendril, 4 at most, added to the mods (its page). A kill with the weapon makes a tendril, and a reload takes them all (the Ocucor's page): a fight's kills come at the scenario's kill rate, and rebuild them after each reload.",
       "fields": {
         "effects": [
           {
@@ -1183,7 +1183,8 @@
               "stacks": {
                 "max": 4,
                 "perTrigger": 1,
-                "decay": "all"
+                "decay": "all",
+                "resetOn": "onReload"
               }
             }
           },
@@ -1197,7 +1198,8 @@
               "stacks": {
                 "max": 4,
                 "perTrigger": 1,
-                "decay": "all"
+                "decay": "all",
+                "resetOn": "onReload"
               }
             }
           }
@@ -1206,7 +1208,7 @@
     },
     {
       "module": "critical-mutation",
-      "reason": "+30% critical chance and damage a kill, 10 at most, added to Pistol Gambit's and Target Cracker's (its page). A reload whose grenade strikes fewer than 3 enemies loses 30%, which isn't in: kept until Pavel says how kills count (ABA-433).",
+      "reason": "+30% critical chance and damage a kill, 10 at most, added to Pistol Gambit's and Target Cracker's (its page), at the scenario's kill rate. A reload whose grenade strikes fewer than 3 enemies loses 30%, which isn't in: asked on ABA-433.",
       "fields": {
         "effects": [
           {

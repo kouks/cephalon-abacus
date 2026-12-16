@@ -81,13 +81,6 @@ describe('the augments on a trigger, at their most (their pages, ABA-523)', () =
       ratio: 4,
     },
     {
-      id: 'sentient-surge',
-      weaponId: 'ocucor',
-      stat: 'critical chance at 4 tendrils',
-      read: critChance,
-      ratio: 3.4,
-    },
-    {
       id: 'critical-mutation',
       weaponId: 'catabolyst',
       stat: 'critical chance at 10 kills',
@@ -176,6 +169,35 @@ describe('Hata-Satya: +1.2% critical chance a hit, gone on a reload (its page, A
       ...Array.from({ length: reloaded - 1 }, () => true),
     ]);
     expect(trace.slice(reloaded, reloaded + 2).map(isRaised)).toEqual([false, true]);
+  });
+});
+
+describe('Sentient Surge: +60% a tendril, a kill each, at most 4, gone on a reload (its page, ABA-523)', () => {
+  it('builds an Ocucor’s tendrils at the kill rate, then loses them at the reload', () => {
+    const build = {
+      ...scenario.build,
+      weaponId: 'ocucor',
+      modules: [{ moduleId: 'sentient-surge' }],
+      conditionals: { all: 'on', overrides: [] },
+    };
+    const enemy = { id: 'heavy-gunner', level: 100, steelPath: false, modifiers: [] };
+    const fight = {
+      ...scenario,
+      build,
+      enemy,
+      aim: { head: 0, body: 1 },
+      duration: 20,
+      killRate: 2,
+    };
+    const { trace } = simulate(scenarioSchema.parse(fight), library);
+    const tendrils = trace.map(({ switches = [] }) => switches[0]?.stacks ?? 0);
+    const reloaded = trace.findIndex(
+      ({ t }, index) => index > 0 && t - (trace[index - 1]?.t ?? 0) > 1,
+    );
+    expect(reloaded).toBeGreaterThan(1);
+    expect(tendrils[0]).toBe(0);
+    expect(tendrils[reloaded - 1]).toBe(4);
+    expect(tendrils[reloaded]).toBeLessThan(2);
   });
 });
 

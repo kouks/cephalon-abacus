@@ -953,7 +953,7 @@
           "condition": {
             "trigger": "onKill",
             "target": "self",
-            "stacks": { "max": 4, "perTrigger": 1, "decay": "all" }
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "all", "resetOn": "onReload" }
           }
         },
         {
@@ -963,7 +963,7 @@
           "condition": {
             "trigger": "onKill",
             "target": "self",
-            "stacks": { "max": 4, "perTrigger": 1, "decay": "all" }
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "all", "resetOn": "onReload" }
           }
         }
       ]
