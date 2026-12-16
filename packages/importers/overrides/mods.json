@@ -838,6 +838,48 @@
         "Type": "Pistol"
       },
       "reason": "Its page: \"Crack Shot is a Pistol mod\", and its internal name is /Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod. Module:Mods/data types it Rifle (ABA-495)."
+    },
+    {
+      "entry": "Carnis Mandible",
+      "fields": {
+        "Description": "+120% <DT_SLASH_COLOR>Slash\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Carnis Stinger",
+      "fields": {
+        "Description": "+120% <DT_SLASH_COLOR>Slash\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Jugulus Barbs",
+      "fields": {
+        "Description": "+120% <DT_PUNCTURE_COLOR>Puncture\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Jugulus Spines",
+      "fields": {
+        "Description": "+120% <DT_PUNCTURE_COLOR>Puncture\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Saxum Thorax",
+      "fields": {
+        "Description": "+120% <DT_IMPACT_COLOR>Impact\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Saxum Spittle",
+      "fields": {
+        "Description": "+120% <DT_IMPACT_COLOR>Impact\r\n+60% Status Chance"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
     }
   ]
 }

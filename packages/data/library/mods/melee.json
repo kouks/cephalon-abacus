@@ -121,6 +121,25 @@
       ]
     },
     {
+      "id": "carnis-mandible",
+      "name": "Carnis Mandible",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Ashen/AshenMandibleMod",
+      "source": "https://wiki.warframe.com/w/Carnis_Mandible",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Slash", "+60% Status Chance"],
+      "compat": { "slots": ["melee"] },
+      "set": "carnis",
+      "effects": [
+        { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "caustic-span",
       "name": "Caustic Span",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
@@ -881,6 +900,25 @@
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.5 }]
     },
     {
+      "id": "jugulus-barbs",
+      "name": "Jugulus Barbs",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeBarbsMod",
+      "source": "https://wiki.warframe.com/w/Jugulus_Barbs",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Puncture", "+60% Status Chance"],
+      "compat": { "slots": ["melee"] },
+      "set": "jugulus",
+      "effects": [
+        { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "killing-blow",
       "name": "Killing Blow",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeHeavyDamageMod",
@@ -1359,6 +1397,71 @@
       "effects": [
         { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 },
         { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.1 }
+      ]
+    },
+    {
+      "id": "sacrificial-pressure",
+      "name": "Sacrificial Pressure",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA",
+      "source": "https://wiki.warframe.com/w/Sacrificial_Pressure",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "umbra",
+      "description": ["+110% Melee Damage", "x1.33 Damage to Sentients"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "pressure-point",
+      "set": "sacrificial",
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.1 },
+        { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }
+      ]
+    },
+    {
+      "id": "sacrificial-steel",
+      "name": "Sacrificial Steel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB",
+      "source": "https://wiki.warframe.com/w/Sacrificial_Steel",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 6,
+      "polarity": "umbra",
+      "description": ["+220% Critical Chance (x2 for Heavy Attacks)", "x1.33 Damage to Sentients"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "true-steel",
+      "set": "sacrificial",
+      "effects": [
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 2.2 },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.2,
+          "filter": { "attackTags": ["heavy"] }
+        },
+        { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }
+      ]
+    },
+    {
+      "id": "saxum-thorax",
+      "name": "Saxum Thorax",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Femur/FemurThoraxMod",
+      "source": "https://wiki.warframe.com/w/Saxum_Thorax",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Impact", "+60% Status Chance"],
+      "compat": { "slots": ["melee"] },
+      "set": "saxum",
+      "effects": [
+        { "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
       ]
     },
     {

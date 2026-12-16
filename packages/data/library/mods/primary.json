@@ -4,6 +4,22 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
+      "id": "hunter-track",
+      "name": "Hunter Track",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterTrackMod",
+      "source": "https://wiki.warframe.com/w/Hunter_Track",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+90% Status Duration"],
+      "compat": { "slots": ["primary"] },
+      "set": "hunter",
+      "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
       "id": "sinister-reach",
       "name": "Sinister Reach",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBeamDistanceMod",
