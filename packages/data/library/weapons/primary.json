@@ -668,6 +668,14 @@
       "maxRank": 30,
       "fireRateBonusScale": 2,
       "polarities": ["madurai", "madurai", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.5,
+          "filter": { "attackTags": ["augment"], "bodyPart": "weakPoint" }
+        }
+      ],
       "ammo": { "magazine": 1, "reloadStyle": "magazine", "reloadTime": 0.9 },
       "scalesWithAbilityStrength": true,
       "attacks": [
@@ -704,6 +712,76 @@
           "punchThrough": 1,
           "projectileSpeed": 100,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "concentrated-arrow-uncharged-shot",
+          "name": "Concentrated Arrow Uncharged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 150,
+          "linkedAttacks": ["concentrated-arrow-uncharged-headshot-explosion"],
+          "flags": ["canHeadshot", "canCrit", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-uncharged-headshot-explosion",
+          "name": "Concentrated Arrow Uncharged Headshot Explosion",
+          "damage": { "blast": 500 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "onHeadshot": true,
+          "flags": ["canCrit", "isAoE", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-charged-shot",
+          "name": "Concentrated Arrow Charged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "projectileSpeed": 150,
+          "linkedAttacks": ["concentrated-arrow-charged-headshot-explosion"],
+          "flags": ["canHeadshot", "canCrit", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-charged-headshot-explosion",
+          "name": "Concentrated Arrow Charged Headshot Explosion",
+          "damage": { "blast": 500 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "onHeadshot": true,
+          "flags": ["canCrit", "isAoE", "augment"]
         }
       ]
     },
@@ -720,6 +798,14 @@
       "maxRank": 30,
       "fireRateBonusScale": 2,
       "polarities": ["madurai", "madurai", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": 0.5,
+          "filter": { "attackTags": ["augment"], "bodyPart": "weakPoint" }
+        }
+      ],
       "ammo": { "magazine": 1, "reloadStyle": "magazine", "reloadTime": 0.9 },
       "scalesWithAbilityStrength": true,
       "attacks": [
@@ -756,6 +842,76 @@
           "punchThrough": 1,
           "projectileSpeed": 100,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "concentrated-arrow-uncharged-shot",
+          "name": "Concentrated Arrow Uncharged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "projectileSpeed": 150,
+          "linkedAttacks": ["concentrated-arrow-uncharged-headshot-explosion"],
+          "flags": ["canHeadshot", "canCrit", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-uncharged-headshot-explosion",
+          "name": "Concentrated Arrow Uncharged Headshot Explosion",
+          "damage": { "blast": 500 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.25,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "onHeadshot": true,
+          "flags": ["canCrit", "isAoE", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-charged-shot",
+          "name": "Concentrated Arrow Charged Shot",
+          "damage": { "impact": 33.6, "puncture": 192, "slash": 14.4 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 1,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "projectileSpeed": 150,
+          "linkedAttacks": ["concentrated-arrow-charged-headshot-explosion"],
+          "flags": ["canHeadshot", "canCrit", "augment"]
+        },
+        {
+          "id": "concentrated-arrow-charged-headshot-explosion",
+          "name": "Concentrated Arrow Charged Headshot Explosion",
+          "damage": { "blast": 500 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.5,
+          "critMultiplier": 2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 1,
+          "afterCharge": "reload",
+          "aoe": { "radius": 7, "centerPct": 1, "edgePct": 1 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "onHeadshot": true,
+          "flags": ["canCrit", "isAoE", "augment"]
         }
       ]
     },

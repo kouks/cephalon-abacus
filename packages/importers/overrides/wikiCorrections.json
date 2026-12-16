@@ -192,6 +192,24 @@
       "reason": "Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
     },
     {
+      "entry": "Artemis Bow",
+      "attack": "Concentrated Arrow Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto",
+        "AmmoCost": 1
+      },
+      "reason": "The data gives it the Charge trigger, but it is the uncharged shot, as the Base Uncharged Shot is: a tap fires it, and \"Charging shots will not increase arrow damage\" (Concentrated Arrow's page, ABA-529). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433)."
+    },
+    {
+      "entry": "Artemis Bow",
+      "attack": "Concentrated Arrow Charged Shot",
+      "fields": {
+        "ChargeTime": 1,
+        "AmmoCost": 1
+      },
+      "reason": "The data gives its 1 s charge to its explosion, which a headshot sets off and isn't charged, so it is the shot's, as the Base Charged Shot's is (ABA-529). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433)."
+    },
+    {
       "entry": "Artemis Bow Prime",
       "attack": "Base Uncharged Shot",
       "fields": {
@@ -207,6 +225,24 @@
         "AmmoCost": 1
       },
       "reason": "Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433). As a bow, it nocks its next arrow, its 0.9 s reload, after each shot (the Fire Rate page lists it with the bows, ABA-435)."
+    },
+    {
+      "entry": "Artemis Bow Prime",
+      "attack": "Concentrated Arrow Uncharged Shot",
+      "fields": {
+        "Trigger": "Semi-Auto",
+        "AmmoCost": 1
+      },
+      "reason": "The data gives it the Charge trigger, but it is the uncharged shot, as the Base Uncharged Shot is: a tap fires it, and \"Charging shots will not increase arrow damage\" (Concentrated Arrow's page, ABA-529). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433)."
+    },
+    {
+      "entry": "Artemis Bow Prime",
+      "attack": "Concentrated Arrow Charged Shot",
+      "fields": {
+        "ChargeTime": 1,
+        "AmmoCost": 1
+      },
+      "reason": "The data gives its 1 s charge to its explosion, which a headshot sets off and isn't charged, so it is the shot's, as the Base Charged Shot's is (ABA-529). Its 15 is the energy a shot costs (\"Each shot consumes 15 energy\", the Artemis Bow ability's page), and it \"Does not use ammunition\" (its page): the library leaves energy out (ABA-433)."
     },
     {
       "entry": "Balefire Charger",

@@ -1266,23 +1266,61 @@
     },
     {
       "weapon": "artemis-bow",
-      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
-      "omitAttacks": [
-        "concentrated-arrow-uncharged-shot",
-        "concentrated-arrow-uncharged-headshot-explosion",
-        "concentrated-arrow-charged-shot",
-        "concentrated-arrow-charged-headshot-explosion"
-      ]
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, which its page says \"will add a flat +50% critical chance to the weapon's final critical chance\" on \"Weakpoint hits (including headshots)\", \"not affected by power strength\", where the explosion \"does not gain the +50% flat critical chance\". Only a headshot sets the explosion off, which \"deals 500 Blast damage with a 20% status chance and forces an Impact proc\", where the data module has no status chance (ABA-529).",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "crit.chanceFlat",
+            "op": "ADD",
+            "value": 0.5,
+            "filter": { "attackTags": ["augment"], "bodyPart": "weakPoint" }
+          }
+        ]
+      },
+      "attacks": {
+        "concentrated-arrow-uncharged-shot": { "flags": ["canHeadshot", "canCrit", "augment"] },
+        "concentrated-arrow-uncharged-headshot-explosion": {
+          "chargeTime": null,
+          "onHeadshot": true,
+          "statusChance": 0.2,
+          "flags": ["canCrit", "isAoE", "augment"]
+        },
+        "concentrated-arrow-charged-shot": { "flags": ["canHeadshot", "canCrit", "augment"] },
+        "concentrated-arrow-charged-headshot-explosion": {
+          "onHeadshot": true,
+          "statusChance": 0.2,
+          "flags": ["canCrit", "isAoE", "augment"]
+        }
+      }
     },
     {
       "weapon": "artemis-bow-prime",
-      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, and their explosion goes off on a headshot alone, which a linked attack can't say: they come in with the Warframe augments that touch weapon damage (ABA-450).",
-      "omitAttacks": [
-        "concentrated-arrow-uncharged-shot",
-        "concentrated-arrow-uncharged-headshot-explosion",
-        "concentrated-arrow-charged-shot",
-        "concentrated-arrow-charged-headshot-explosion"
-      ]
+      "reason": "Its Concentrated Arrow attacks are those of Ivara's augment of that name, which its page says \"will add a flat +50% critical chance to the weapon's final critical chance\" on \"Weakpoint hits (including headshots)\", \"not affected by power strength\", where the explosion \"does not gain the +50% flat critical chance\". Only a headshot sets the explosion off, which \"deals 500 Blast damage with a 20% status chance and forces an Impact proc\", where the data module has no status chance (ABA-529).",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "crit.chanceFlat",
+            "op": "ADD",
+            "value": 0.5,
+            "filter": { "attackTags": ["augment"], "bodyPart": "weakPoint" }
+          }
+        ]
+      },
+      "attacks": {
+        "concentrated-arrow-uncharged-shot": { "flags": ["canHeadshot", "canCrit", "augment"] },
+        "concentrated-arrow-uncharged-headshot-explosion": {
+          "chargeTime": null,
+          "onHeadshot": true,
+          "statusChance": 0.2,
+          "flags": ["canCrit", "isAoE", "augment"]
+        },
+        "concentrated-arrow-charged-shot": { "flags": ["canHeadshot", "canCrit", "augment"] },
+        "concentrated-arrow-charged-headshot-explosion": {
+          "onHeadshot": true,
+          "statusChance": 0.2,
+          "flags": ["canCrit", "isAoE", "augment"]
+        }
+      }
     },
     {
       "weapon": "grimoire",
