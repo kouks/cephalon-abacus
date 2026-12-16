@@ -1,9 +1,9 @@
-import { aggregate } from '@/build/aggregate';
-import { totalIn } from '@/build/stats/moddedStat';
+import type { HitTrace } from '@/trace/hitTrace';
 
 import type { TimelineEvent } from './events';
 import type { PelletHit } from './pellet';
-import type { Context, Fighting, IncarnonSetup, TimedHit } from './fighting';
+import type { Context, Fighting, IncarnonSetup } from './fighting';
+import { chargedBy, type Gauge } from './gauge';
 import { armedNow } from './onSwitches';
 import type { Handler } from './run';
 import { loaded } from './weaponCycle';
@@ -16,33 +16,6 @@ const FULL = 1e-9;
 const NORMAL: NonNullable<Fighting['incarnon']> = { charge: 0, isForm: false };
 const FORM: NonNullable<Fighting['incarnon']> = { charge: 0, isForm: true };
 
-/**
- * Whether a hit fills the gauge: a pellet on a weak point, or any direct hit, as the weapon says.
- * Extra hits and explosions don't (the wiki's Laetum page).
- */
-const isDirect = ({ hit, built }: TimedHit) =>
-  hit.trace.extraOf === undefined && built.attack.flags?.includes('isAoE') !== true;
-
-type Gauge = Extract<IncarnonSetup['charge'], { readonly perHit: number }>;
-
-const fills =
-  ({ source }: Gauge) =>
-  (hit: TimedHit) =>
-    isDirect(hit) && (source === 'directHit' || hit.part.bodyParts.includes('weakPoint'));
-
-/**
- * What a shot's hits add to the gauge, in rounds: its share of each pellet in expected value, each
- * with what its bonuses on a head add (Incarnon Efficiency's +50%, the wiki's Laetum page).
- */
-const chargedBy = (charge: Gauge, hits: readonly TimedHit[]) =>
-  hits
-    .filter(fills(charge))
-    .reduce(
-      (sum, { amount, built }) =>
-        sum + amount * charge.perHit * aggregate(totalIn(built.totals, 'incarnon.charge'), 1),
-      0,
-    );
-
 const isCycle = ({ kind }: TimelineEvent) => kind === 'fire' || kind === 'reloadStart';
 
 /** The cycle's next event, a shot or a reload, becomes a swap at its time. */
@@ -53,8 +26,8 @@ const swapInstead = (next: readonly TimelineEvent[]): readonly TimelineEvent[] =
     : next;
 };
 
-/** Each hit of the shot with the gauge it fired at and whether in the form. */
-const traced = (context: Context, from: number, incarnon: NonNullable<Fighting['incarnon']>) => {
+/** Each hit of the shot with the gauge and whether in the form. */
+const traced = (context: Context, from: number, incarnon: NonNullable<HitTrace['incarnon']>) => {
   for (const [index, hit] of context.hits.entries()) {
     if (index < from) continue;
     context.hits[index] = { ...hit, hit: { ...hit.hit, trace: { ...hit.hit.trace, incarnon } } };
@@ -65,22 +38,36 @@ type Shot = { readonly handled: Handled; readonly from: number; readonly at: num
 type Swing = Extract<IncarnonSetup['charge'], { readonly source: 'heavyAtCombo' }>;
 
 /**
+ * In the form, the rounds its magazine has left after a shot: its gauge, which was full at the
+ * swap, falling with each shot to none at the last (ABA-478).
+ */
+const roundsLeft = (
+  context: Context,
+  state: Fighting,
+  { at, max }: { at: number; max: number },
+) => {
+  const { magazine } = armedNow(context, state, at).cycle;
+  return magazine > 0 ? (max * state.cycle.left) / magazine : 0;
+};
+
+/**
  * After a shot of an Incarnon gun (BIBLE §14): out of its form, its hits fill the gauge, and once it
  * is full the gun swaps to its form instead of firing again; in the form, it swaps back once its
- * rounds are spent, instead of reloading.
+ * rounds are spent, instead of reloading. Its hits carry the gauge after it, out of full.
  */
 const afterGunShot = (
   context: Context,
   before: Fighting,
-  { handled, from, charge }: Shot & { readonly charge: Gauge },
+  { handled, from, at, charge }: Shot & { readonly charge: Gauge },
 ) => {
   const now = before.incarnon ?? NORMAL;
-  traced(context, from, now);
   const added = now.isForm ? 0 : chargedBy(charge, context.hits.slice(from));
   const filled = Math.min(now.charge + added, charge.max);
   const isDue = now.isForm
     ? handled.next.some(({ kind }) => kind === 'reloadStart')
     : filled >= charge.max - FULL;
+  const gauge = now.isForm ? roundsLeft(context, handled.state, { at, max: charge.max }) : filled;
+  traced(context, from, { ...now, charge: gauge, full: charge.max });
   const state = { ...handled.state, incarnon: { ...now, charge: filled } };
   return { ...handled, state, ...(isDue ? { next: swapInstead(handled.next) } : {}) };
 };
