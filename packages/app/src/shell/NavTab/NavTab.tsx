@@ -12,8 +12,6 @@ export type NavTabProps = {
   readonly kind: 'build' | 'comparison';
   /** What it says: "A · Felarx", "A · Compare". */
   readonly label: string;
-  /** Archived, and shown as it is on screen: marked so (ABA-490). */
-  readonly isArchived?: boolean;
   readonly tab: { readonly isCurrent: boolean; readonly onPress: () => void };
   readonly actions: MenuProps;
   readonly handleContextMenu: (event: MouseEvent) => void;
@@ -31,12 +29,6 @@ export const NavTab = (props: NavTabProps) => {
     <li {...item} className={styles.item}>
       <Button variant="ghost" {...props.tab}>
         {props.label}
-        {props.isArchived === true && (
-          <>
-            {' '}
-            <span className={styles.archived}>Archived</span>
-          </>
-        )}
       </Button>
       <Menu {...props.actions} />
     </li>

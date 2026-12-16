@@ -13,10 +13,3 @@ export const item = style({
     '&[data-dragging]': { opacity: 0.5 },
   },
 });
-
-/** The word an archived tab opened carries, muted beside its name. */
-export const archived = style({
-  color: theme.color.text.muted,
-  fontSize: theme.size.sm,
-  fontWeight: theme.weight.regular,
-});

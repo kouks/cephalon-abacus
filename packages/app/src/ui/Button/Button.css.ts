@@ -63,6 +63,16 @@ export const button = recipe({
         fontWeight: theme.weight.semibold,
         selectors: { '&[data-hovered]': { background: theme.color.text.primary } },
       },
+      /** A quiet one that deletes: muted, in the danger colour while hovered or focused (ABA-501). */
+      bin: {
+        color: theme.color.text.muted,
+        selectors: {
+          '&[data-hovered], &[data-focus-visible]': {
+            background: theme.color.surface.danger,
+            color: theme.color.feedback.danger,
+          },
+        },
+      },
       ghost: {
         color: theme.color.text.secondary,
         selectors: {

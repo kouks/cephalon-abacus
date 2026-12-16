@@ -38,6 +38,12 @@ const TEXT: readonly Pair[] = [
     back: feedback.warning,
   },
   ...on(feedback, grounds, 'feedback'),
+  // What deletes, in a menu on the raised ground, and on its own ground while focused (ABA-501).
+  ...on(
+    { danger: feedback.danger },
+    { raised: surface.raised, danger: surface.danger },
+    'feedback',
+  ),
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
   ),

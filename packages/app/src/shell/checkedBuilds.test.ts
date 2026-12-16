@@ -56,6 +56,19 @@ describe('builds checked against the library', () => {
     expect(checked.dropped).toEqual(['gone']);
   });
 
+  it('never put what is archived on screen, and keep a build shown (ABA-501)', () => {
+    const state = bratonWith(DEFAULT_BUILDS, GONE);
+    const onArchived = { ...state, archived: ['1'], selected: '1' };
+    expect(checkedIn(onArchived, library).state).toMatchObject({ archived: ['1'], selected: '2' });
+    const gone = {
+      ...shownBuild(state),
+      build: { ...shownBuild(state).build, weaponId: 'gone' },
+    };
+    const rest = { ...state, builds: [...DEFAULT_BUILDS.builds, gone], archived: ['1'] };
+    const left = checkedIn({ ...rest, selected: '2' }, library).state;
+    expect(left).toMatchObject({ archived: [], selected: '1' });
+  });
+
   it('start on a bare Felarx where every build’s weapon is gone', () => {
     const gone = {
       ...shownBuild(DEFAULT_BUILDS),

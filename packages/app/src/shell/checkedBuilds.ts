@@ -4,6 +4,7 @@ import type { ModuleInstance } from '@abacus/data/schema/scenario';
 import type { Layout } from '@/mods/layout';
 
 import { type Build, type Builds, DEFAULT_BUILDS, withSlots } from './builds';
+import { archivedOf } from './archive';
 import { isComparison } from './comparisons';
 import type { WarframeLayout } from './warframe';
 
@@ -61,11 +62,22 @@ const checkedEnemy = ({ enemy }: Builds['shared'], library: Library) =>
     ? { enemy, gone: NOTHING }
     : { enemy: DEFAULT_BUILDS.shared.enemy, gone: [enemy.id] };
 
-/** The build or comparison on screen, or the first build where it went. */
-const selectedIn = (state: Builds, builds: readonly Build[]) =>
-  isComparison(state, state.selected) || builds.some(({ id }) => id === state.selected)
-    ? state.selected
-    : (builds[0]?.id ?? DEFAULT_BUILDS.selected);
+/** The archive, without the first build where every build left is in it: one must show (ABA-501). */
+const archivedIn = (state: Builds, builds: readonly Build[]) => {
+  const archived = archivedOf(state);
+  return builds.every(({ id }) => archived.includes(id))
+    ? archived.filter((id) => id !== builds[0]?.id)
+    : archived;
+};
+
+/** The build or comparison on screen, or the first build shown where it went: never one archived. */
+const selectedIn = (state: Builds, builds: readonly Build[], archived: readonly string[]) => {
+  const isShown = (id: string) => !archived.includes(id);
+  const isThere =
+    isComparison(state, state.selected) || builds.some(({ id }) => id === state.selected);
+  if (isThere && isShown(state.selected)) return state.selected;
+  return builds.find(({ id }) => isShown(id))?.id ?? DEFAULT_BUILDS.selected;
+};
 
 /**
  * The builds the browser kept, or a link carried, without what this library lacks: a build on a
@@ -79,9 +91,17 @@ export const checkedIn = (state: Builds, library: Library | undefined): Checked 
   const dropped = [...gone, ...enemyGone];
   if (dropped.length === 0) return { state, dropped: NOTHING };
   const kept = builds.length > 0 ? builds : DEFAULT_BUILDS.builds;
+  const archived = archivedIn(state, kept);
+  const shelf = state.archived === undefined ? {} : { archived };
   const shared = { ...state.shared, enemy };
   return {
-    state: { ...state, builds: kept, selected: selectedIn(state, kept), shared },
+    state: {
+      ...state,
+      builds: kept,
+      ...shelf,
+      selected: selectedIn(state, kept, archived),
+      shared,
+    },
     dropped,
   };
 };

@@ -9,7 +9,7 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
-test('a build archived leaves the tabs for the archive, opens from there and comes back (ABA-490)', async ({
+test('a build archived leaves the tabs for the archive, opens from there and is deleted there (ABA-501)', async ({
   page,
 }) => {
   await page.goto('/build');
@@ -25,16 +25,21 @@ test('a build archived leaves the tabs for the archive, opens from there and com
   await page.getByRole('menuitem', { name: 'Archive' }).click();
   const builds = page.getByRole('list', { name: 'Builds' });
   await expect(builds.getByRole('button', { name: 'A · Braton', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Archive', exact: true }).click();
+  const shelf = page.getByRole('button', { name: 'Archive', exact: true });
+  await shelf.click();
   const archive = page.getByRole('dialog', { name: 'Archive' });
   await expect(archive.getByRole('button', { name: 'Restore Felarx' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
+  // A name pressed restores it as well as opening it: what is archived is never on screen.
   await archive.getByRole('button', { name: 'Felarx', exact: true }).click();
   await expect(page).toHaveTitle('Felarx – Cephalon Abacus');
-  await expect(builds.getByRole('button', { name: 'B · Felarx Archived' })).toBeVisible();
-  expect(await violationsOn(page)).toEqual([]);
-  await page.getByRole('button', { name: 'Actions for B · Felarx' }).click();
-  await page.getByRole('menuitem', { name: 'Restore' }).click();
   await expect(builds.getByRole('button', { name: 'B · Felarx', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Archive', exact: true })).toHaveCount(0);
+  await expect(shelf).toHaveCount(0);
+  await page.getByRole('button', { name: 'Actions for B · Felarx' }).click();
+  await page.getByRole('menuitem', { name: 'Archive' }).click();
+  await shelf.click();
+  await archive.getByRole('button', { name: 'Delete Felarx' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete build' }).click();
+  await expect(shelf).toHaveCount(0);
+  await expect(builds.getByRole('button', { name: 'A · Braton', exact: true })).toBeFocused();
 });

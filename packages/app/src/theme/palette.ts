@@ -11,6 +11,8 @@ export const dark = {
     raised: '#1A1E24',
     hover: '#1C2026',
     selected: '#20262E',
+    /** Under what deletes, while it is focused or hovered: a menu's Delete, the archive's bin. */
+    danger: '#33211F',
   },
   line: {
     subtle: '#1E232A',

@@ -24,31 +24,33 @@ export const pageTitleOf = (tab: BuildTab) => `${buildName(tab)} – Cephalon Ab
 /** The tabs either side of one, among its kind's shown, where it has them. */
 export type Neighbours = { readonly left: string | undefined; readonly right: string | undefined };
 
-/** Where a tab is: whether it is archived (ABA-490), and whether it may leave the tabs shown. */
-export type Place = Neighbours & { readonly isArchived: boolean; readonly canLeave: boolean };
+/** Where a tab is, and whether it may leave the tabs shown: the last build shown can't. */
+export type Place = Neighbours & { readonly canLeave: boolean };
 
-/** Archive, or Restore where it is archived; the last build shown can't leave the tabs. */
-const shelfOf = ({ isArchived, canLeave }: Place) => {
-  if (isArchived) return [{ id: 'restore', label: 'Restore' }];
-  return canLeave ? [{ id: 'archive', label: 'Archive' }] : [];
-};
+/** Its edits, then its moves, then archive and delete, each group ruled off (ABA-501). */
+const edit = (id: string, label: string, icon: 'pencil' | 'swap' | 'copy') =>
+  ({ id, label, icon, group: 'edit' }) as const;
 
-const REMOVE = { id: 'remove', label: 'Remove' };
+const ARROWS = { left: 'arrowLeft', right: 'arrowRight' } as const;
 
-/** Move left and right where there is room: dragging isn't the only way (ABA-489, WCAG 2.5.7). */
-const movesOf = ({ left, right }: Neighbours) => [
-  ...(left === undefined ? [] : [{ id: 'left', label: 'Move left' }]),
-  ...(right === undefined ? [] : [{ id: 'right', label: 'Move right' }]),
-];
+/** A move, where there is room: dragging isn't the only way (ABA-489, WCAG 2.5.7). */
+const move = (side: 'left' | 'right', to: string | undefined) =>
+  to === undefined ? [] : [{ id: side, label: `Move ${side}`, icon: ARROWS[side], group: 'move' }];
 
-/** A build tab's actions: archive and remove only where another build would be shown. */
+const movesOf = ({ left, right }: Neighbours) => [...move('left', left), ...move('right', right)];
+
+const SHELF = [
+  { id: 'archive', label: 'Archive', icon: 'archive', group: 'shelf' },
+  { id: 'remove', label: 'Delete', icon: 'bin', group: 'shelf', tone: 'danger' },
+] as const;
+
+/** A build tab's actions: archive and delete only where another build would be shown. */
 export const actionItems = (place: Place) => [
-  { id: 'rename', label: 'Rename' },
-  { id: 'weapon', label: 'Change weapon' },
-  { id: 'duplicate', label: 'Duplicate' },
+  edit('rename', 'Rename', 'pencil'),
+  edit('weapon', 'Change weapon', 'swap'),
+  edit('duplicate', 'Duplicate', 'copy'),
   ...movesOf(place),
-  ...shelfOf(place),
-  ...(place.isArchived || place.canLeave ? [REMOVE] : []),
+  ...(place.canLeave ? SHELF : []),
 ];
 
 /** A comparison as its tab names it (ABA-486): its label, and the builds it compares, by id. */
@@ -66,12 +68,28 @@ export const comparisonName = ({ label }: Pick<ComparisonTab, 'label'>) =>
 export const comparisonLabel = (comparison: Pick<ComparisonTab, 'label'>, index: number) =>
   `${letterOf(index)} · ${comparisonName(comparison)}`;
 
+/** What is archived, by kind: a comparison by its label alone, "Compare" with none (ABA-501). */
+export const shelvedOf = (tabs: {
+  readonly builds: readonly BuildTab[];
+  readonly comparisons: readonly ComparisonTab[];
+  readonly archived: readonly string[];
+}) => ({
+  builds: tabs.builds
+    .filter(({ id }) => tabs.archived.includes(id))
+    .map((build) => ({ id: build.id, name: buildName(build) })),
+  comparisons: tabs.comparisons
+    .filter(({ id }) => tabs.archived.includes(id))
+    .map(({ id, label }) => ({
+      id,
+      name: label === undefined || label === '' ? 'Compare' : label,
+    })),
+});
+
 /** A comparison tab's actions. */
 export const comparisonActions = (place: Place) => [
-  { id: 'rename', label: 'Rename' },
-  { id: 'builds', label: 'Change builds' },
-  { id: 'duplicate', label: 'Duplicate' },
+  edit('rename', 'Rename', 'pencil'),
+  edit('builds', 'Change builds', 'swap'),
+  edit('duplicate', 'Duplicate', 'copy'),
   ...movesOf(place),
-  ...shelfOf(place),
-  REMOVE,
+  ...SHELF,
 ];

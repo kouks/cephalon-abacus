@@ -25,7 +25,7 @@ import {
   removeComparison,
   withComparedBuilds,
 } from './comparisons';
-import { archivedOf, archiveTab, restoreTab } from './archive';
+import { archivedOf, archiveTab, openTab, restoreTab } from './archive';
 import { sharedWritesOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
 import { moveTab } from './tabOrder';
@@ -83,8 +83,8 @@ export const tabsOf = (
   archived: archivedOf(state),
   selected: state.selected,
   weapons: library === undefined ? [] : [...library.weapons.values()],
-  onSelect: (selected: string) => {
-    setState({ ...state, selected });
+  onSelect: (id: string) => {
+    setState(openTab(state, id));
   },
   onAdd: (weaponId: string, label: string) => {
     const weapon = library?.weapons.get(weaponId);
