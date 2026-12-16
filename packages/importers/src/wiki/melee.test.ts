@@ -219,4 +219,30 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(weapon).not.toHaveProperty('incarnon');
     expect(notes).toContain('Incarnon: "a form with no attacks of its own"');
   });
+
+  it('links a throw’s bounce explosion, which none sets off without Volatile Rebound (ABA-442)', () => {
+    const explosion = (name: string) => `{ AttackName = "${name}", Damage = { Blast = 190 },
+      CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.2, FireRate = 1, ShotType = "AoE",
+      Falloff = { StartRange = 0, EndRange = 4.8, Reduction = 0.4 } },`;
+    const glaive = weaponOf('Glaive').replace(
+      '{ AttackName = "Spectral Dagger", Damage = { Heat = 1 } },',
+      `{ AttackName = "Throw", Damage = { Slash = 100 }, CritChance = 0.1, CritMultiplier = 2,
+        StatusChance = 0.2, FireRate = 1, ShotType = "Thrown", Range = 30 },
+      ${explosion('Throw Bounce Explosion')} ${explosion('Throw Recall Explosion')}`,
+    );
+    const { attacks } = meleeFrom(glaive);
+    const byId = new Map(attacks.map((attack) => [attack['id'], attack]));
+    expect(byId.get('throw')).toMatchObject({
+      linkedAttacks: ['throw-bounce-explosion', 'throw-recall-explosion'],
+    });
+    expect(byId.get('throw-bounce-explosion')).toMatchObject({
+      multishot: 0,
+      shotType: 'aoe',
+      flags: ['isAoE', 'canCrit', 'bounce'],
+    });
+    expect(byId.get('throw-recall-explosion')).toMatchObject({
+      multishot: 1,
+      flags: ['isAoE', 'canCrit', 'heavy'],
+    });
+  });
 });

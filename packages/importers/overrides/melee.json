@@ -317,6 +317,16 @@
       "fields": {
         "melee": { "comboDuration": "endless" }
       }
+    },
+    {
+      "weapon": "wolf-sledge",
+      "reason": "Its throw explodes on each strike with no mod, as its page says (Update 29.5), where a glaive's bounce explosion needs Volatile Rebound (ABA-442); it can't take glaive mods.",
+      "attacks": { "throw-bounce-explosion": { "multishot": 1 } }
+    },
+    {
+      "weapon": "glaive-prime",
+      "reason": "The data forces Impact on its bounce explosion, where no other glaive's forces any: \"Explosion from this mod does not inflict guaranteed procs unlike manual detonations\" (Volatile Rebound's page, ABA-442).",
+      "attacks": { "throw-bounce-explosion": { "forcedProcs": null } }
     }
   ]
 }

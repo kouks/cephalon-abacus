@@ -10,7 +10,7 @@ export type MeleeContext = {
   readonly notes: Notes;
   /** The status each damage type procs, by the type's id. */
   readonly procs: ReadonlyMap<string, string>;
-  /** The weapon's attacks, to find a throw's recall explosion. */
+  /** The weapon's attacks, to find a throw's explosions. */
   readonly siblings: readonly LuaTable[];
 };
 
@@ -34,6 +34,8 @@ const statsOf = (attack: LuaTable) => ({
   fireRate: numberAt(attack, 'FireRate'),
   ammoCost: 0,
 });
+
+const idOf = (attack: LuaTable) => attackIdOf(stringAt(attack, 'AttackName') ?? '');
 
 const named = (attack: LuaTable, id: string, context: MeleeContext) => ({
   id,
@@ -76,13 +78,11 @@ const slamOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => 
   flags: heavy ? ['isAoE', 'canCrit', 'heavy'] : ['isAoE', 'canCrit'],
 });
 
-/** A glaive's throw: 4 combo points (T-64), and it sets off its recall explosion (BIBLE §12). */
+/** A glaive's throw: 4 combo points (T-64), and it sets off its explosions (BIBLE §12). */
 const throwOf = (attack: LuaTable, context: MeleeContext) => {
-  const id = attackIdOf(stringAt(attack, 'AttackName') ?? '');
-  const recall = `${id}-recall-explosion`;
-  const recalls = context.siblings.some(
-    (sibling) => attackIdOf(stringAt(sibling, 'AttackName') ?? '') === recall,
-  );
+  const id = idOf(attack);
+  const explosion = new RegExp(`^${id}-(bounce|recall)-explosion$`);
+  const linked = context.siblings.map(idOf).filter((each) => explosion.test(each));
   const punchThrough = numberAt(attack, 'PunchThrough');
   return {
     ...named(attack, id, context),
@@ -91,22 +91,26 @@ const throwOf = (attack: LuaTable, context: MeleeContext) => {
     ...field('projectileSpeed', numberAt(attack, 'ShotSpeed')),
     ...(punchThrough ? { punchThrough } : {}),
     comboPoints: 4,
-    ...(recalls ? { linkedAttacks: [recall] } : {}),
+    ...(linked.length > 0 ? { linkedAttacks: linked } : {}),
     flags: ['canHeadshot', 'canCrit'],
   };
 };
 
-/** A throw's recall explosion, which is the glaive's heavy attack (BIBLE §12, ABA-88). */
-const recallOf = (attack: LuaTable, context: MeleeContext) => ({
-  ...named(attack, attackIdOf(stringAt(attack, 'AttackName') ?? ''), context),
+/**
+ * A throw's recall explosion, the glaive's heavy attack (BIBLE §12, ABA-88), or its bounce
+ * explosion, which none sets off but at Volatile Rebound's chance (ABA-442).
+ */
+const explosionOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
+  ...named(attack, idOf(attack), context),
   shotType: 'aoe',
   ...aoeOf(attack, {}),
-  flags: ['isAoE', 'canCrit', 'heavy'],
+  ...(heavy ? {} : { multishot: 0 }),
+  flags: ['isAoE', 'canCrit', heavy ? 'heavy' : 'bounce'],
 });
 
 /** An Incarnon form's own attack (Innodem's Dagger Projectile): a shot, as a gun's (BIBLE §14). */
 export const formAttackOf = (attack: LuaTable, context: MeleeContext): Fields => ({
-  ...named(attack, attackIdOf(stringAt(attack, 'AttackName') ?? ''), context),
+  ...named(attack, idOf(attack), context),
   shotType: stringAt(attack, 'ShotType') === 'Projectile' ? 'projectile' : 'hitscan',
   ...field('projectileSpeed', numberAt(attack, 'ShotSpeed')),
   ...reachOf(attack, false, context.notes),
@@ -129,17 +133,14 @@ const ruleOf = (attack: LuaTable): AttackRule | undefined => {
   const byName = BY_NAME.get(name);
   if (byName !== undefined) return byName;
   if (stringAt(attack, 'ShotType') === 'Thrown') return throwOf;
-  return name.endsWith(' Recall Explosion') ? recallOf : undefined;
+  if (name.endsWith(' Recall Explosion')) return explosionOf(true);
+  return name.endsWith(' Bounce Explosion') ? explosionOf(false) : undefined;
 };
 
 /** Whether a rule maps the attack: on an Incarnon weapon, one that none does is its form's. */
 export const hasRule = (attack: LuaTable): boolean => ruleOf(attack) !== undefined;
 
-/**
- * One of the wiki's melee attacks, as ours, or a note that it is left out, which keeps no weapon out
- * (ABA-289): a glaive's bounce explosions come only with Volatile Rebound, which the library doesn't
- * have, and other attacks have no rule yet.
- */
+/** A melee attack as ours, or a note that one no rule maps is left out, not its weapon (ABA-289). */
 export const meleeAttackOf = (attack: LuaTable, context: MeleeContext): readonly Fields[] => {
   const rule = ruleOf(attack);
   const name = stringAt(attack, 'AttackName') ?? '';

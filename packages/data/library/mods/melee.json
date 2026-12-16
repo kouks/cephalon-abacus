@@ -536,6 +536,21 @@
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 0.6 }]
     },
     {
+      "id": "flawed-whirlwind",
+      "name": "Flawed Whirlwind",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaiveSpeedModBeginner",
+      "source": "https://wiki.warframe.com/w/Whirlwind",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+120% Projectile Speed"],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
       "id": "focus-energy",
       "name": "Focus Energy",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/FocusEnergyMod",
@@ -1280,6 +1295,56 @@
       ]
     },
     {
+      "id": "volatile-quick-return",
+      "name": "Volatile Quick Return",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveExplodingReflectionDecreaseMod",
+      "source": "https://wiki.warframe.com/w/Volatile_Quick_Return",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": [
+        "-4 Bounce",
+        "+3 Blast Radius",
+        "+100% Chance to explode on Bounce (Disables Punch Through)"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "exclusiveGroup": "rebound",
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 1,
+          "filter": { "attackTags": ["bounce"] }
+        }
+      ]
+    },
+    {
+      "id": "volatile-rebound",
+      "name": "Volatile Rebound",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveExplodingReflectionIncreaseMod",
+      "source": "https://wiki.warframe.com/w/Volatile_Rebound",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "naramon",
+      "description": ["+100% Chance to explode on Bounce (Disables Punch Through)"],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "exclusiveGroup": "rebound",
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 1,
+          "filter": { "attackTags": ["bounce"] }
+        }
+      ]
+    },
+    {
       "id": "volcanic-edge",
       "name": "Volcanic Edge",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/FireEventMeleeMod",
@@ -1335,6 +1400,22 @@
           "value": { "value": 0.4, "times": ["comboTier"] }
         }
       ]
+    },
+    {
+      "id": "whirlwind",
+      "name": "Whirlwind",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveSpeedMod",
+      "source": "https://wiki.warframe.com/w/Whirlwind",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+180% Projectile Speed"],
+      "exilus": true,
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 1.8 }]
     }
   ]
 }
