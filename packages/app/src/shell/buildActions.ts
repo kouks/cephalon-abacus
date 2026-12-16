@@ -11,8 +11,8 @@ import {
   removeBuild,
   shownBuild,
   withShown,
-  withWeapon,
 } from './builds';
+import { withWeapon } from './withWeapon';
 import { tabLabel } from './buildTabs';
 import { comparedOf } from './compared';
 import {

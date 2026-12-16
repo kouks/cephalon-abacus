@@ -5,6 +5,8 @@ import type { ModuleInstance } from '@abacus/data/schema/scenario';
 import { isWarframeArcane } from '@/buffs/buffs';
 import type { Option } from '@/ui/options';
 
+import { piecesSummaryOf } from './setPieces';
+
 /** The Warframe's slots a weapon build has: its aura and two arcanes. Archon Shards come later. */
 export const WARFRAME_SLOTS = ['aura', 'arcane1', 'arcane2'] as const;
 
@@ -44,10 +46,18 @@ export const warframeOptionsOf = (
   return [{ id: NONE, label: 'None' }, ...modules.map(({ id, name }) => ({ id, label: name }))];
 };
 
-/** What the band says: "Corrosive Projection · Arcane Tempo", or "No aura or arcanes". */
-export const warframeSummaryOf = (warframe: WarframeLayout, library: Library) => {
+/**
+ * What the band says: "Corrosive Projection · Arcane Tempo · Vigilante Set ×2", or "No aura or
+ * arcanes".
+ */
+export const warframeSummaryOf = (
+  warframe: WarframeLayout,
+  library: Library,
+  pieces: readonly ModuleInstance[] = [],
+) => {
   const names = warframeModulesOf(warframe).map(
     ({ moduleId }) => library.modules.get(moduleId)?.name ?? moduleId,
   );
-  return names.length === 0 ? 'No aura or arcanes' : names.join(' · ');
+  const all = [...names, ...piecesSummaryOf(pieces, library)];
+  return all.length === 0 ? 'No aura or arcanes' : all.join(' · ');
 };

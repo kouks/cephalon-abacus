@@ -4,7 +4,8 @@ import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
 import { warframeStatsOf } from '@/conditions/warframeStats';
 
-import { withWarframe } from '../builds';
+import { withPieces, withWarframe } from '../builds';
+import { warframeSetsOf, wearing, wornOf } from '../setPieces';
 import { emptied, NONE, WARFRAME_SLOTS, type WarframeSlot, warframeOptionsOf } from '../warframe';
 import type { WarframeTabProps } from './WarframeTab';
 
@@ -31,7 +32,21 @@ const equippedOf = (
   return { mod, rank: instance.rank ?? 0, ...(gain !== undefined && { gain }) };
 };
 
-/** Each slot: its options, its module at its rank, and its changes; then the stats' fields. */
+/** A stepper for each set the Warframe can wear pieces of, up to its pieces (ABA-531). */
+const setsOf = ({ library, build, onChange }: WarframeTabProps) => {
+  const pieces = build.pieces ?? [];
+  return warframeSetsOf(library).map((set) => ({
+    key: set.id,
+    label: set.name,
+    value: wornOf(pieces, set),
+    maxValue: set.pieces.length,
+    onChange: (count: number) => {
+      onChange(withPieces(build, wearing(pieces, set, count)));
+    },
+  }));
+};
+
+/** Each slot: its options, its module at its rank, and its changes; the sets; the stats' fields. */
 export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabProps) => {
   const warframe = build.warframe ?? {};
   const put = (slot: WarframeSlot, moduleId: string, rank: number) => {
@@ -62,6 +77,7 @@ export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabP
   };
   return {
     slots: WARFRAME_SLOTS.map(slotOf),
+    sets: setsOf({ library, build, gains, onChange }),
     stats: warframeStatsOf({
       library,
       build: build.build,

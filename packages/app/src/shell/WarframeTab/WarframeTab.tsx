@@ -5,6 +5,7 @@ import { ruled } from '@/ui/Band.css';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Panel } from '@/ui/Panel/Panel';
 import { Select } from '@/ui/Select/Select';
+import { Stepper } from '@/ui/Stepper/Stepper';
 
 import type { Build } from '../builds';
 import type { Gains } from '../modSlots';
@@ -41,7 +42,8 @@ const SlotColumn = (slot: Slot) => {
 /**
  * The fight conditions' Warframe tab (ABA-356): its aura and two Warframe arcanes, picked by name,
  * each card with its rank and gain under its slot's Select, emptied by a right-click or None; and
- * beside them its stats, plain fields, which the modules that read them scale with.
+ * beside them its stats, plain fields, which the modules that read them scale with, and how many
+ * pieces it wears of each set whose bonus reaches the weapon (ABA-531).
  */
 export const WarframeTab = (props: WarframeTabProps) => {
   const tab = useWarframeTab(props);
@@ -59,6 +61,13 @@ export const WarframeTab = (props: WarframeTabProps) => {
           <div className={styles.fields}>
             {tab.stats.map(({ key, ...field }) => (
               <NumberField key={key} {...field} />
+            ))}
+          </div>
+        </Panel>
+        <Panel variant="part" title="Set pieces">
+          <div className={styles.fields}>
+            {tab.sets.map(({ key, ...stepper }) => (
+              <Stepper key={key} {...stepper} />
             ))}
           </div>
         </Panel>

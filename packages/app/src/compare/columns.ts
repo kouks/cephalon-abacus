@@ -99,7 +99,7 @@ const conditionsOf = (build: Build, result: Result | undefined, { scenario, libr
   const weapon = library.weapons.get(scenario.build.weaponId);
   const switches = switchesOf(result);
   return {
-    warframe: warframeSummaryOf(build.warframe ?? {}, library),
+    warframe: warframeSummaryOf(build.warframe ?? {}, library, build.pieces),
     combat: weapon === undefined ? '' : combatSummaryOf(scenario, weapon),
     conditionals: conditionalsSummaryOf({ switches, ...holsterOf(result, weapon?.name) }, scenario),
     buffs: buffsSummaryOf(build, library),

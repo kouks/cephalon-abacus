@@ -54,7 +54,7 @@ type Story = StoryObj<typeof meta>;
 /** Nothing on yet: an aura and two arcanes to pick, and the stats a bare build hasn't set. */
 export const Empty: Story = {};
 
-/** Corrosive Projection and Arcane Arachne, each card with its rank, and Arachne's gain; stats set. */
+/** Corrosive Projection and Arcane Arachne, each card with its rank, and Arachne's gain; stats set; both Vigilante pieces worn. */
 export const Equipped: Story = {
   args: {
     build: {
@@ -68,6 +68,7 @@ export const Equipped: Story = {
         aura: { moduleId: 'corrosive-projection', rank: 5 },
         arcane1: { moduleId: 'arcane-arachne', rank: 5 },
       },
+      pieces: [{ moduleId: 'vigilante-pursuit' }, { moduleId: 'vigilante-vigor' }],
     },
   },
 };
