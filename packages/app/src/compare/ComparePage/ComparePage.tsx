@@ -23,14 +23,14 @@ export type ComparePageProps = {
 const NONE = () => undefined;
 
 /**
- * The Compare tab (ABA-408): the target and how the fights run, which every build shares, then the
- * compared builds side by side. Nothing here changes a build; its head opens its tab.
+ * A comparison's tab (ABA-408, ABA-486): the target and how the fights run, which every build
+ * shares, then the compared builds side by side. Nothing here changes a build; its head opens its tab.
  */
 export const ComparePage = (props: ComparePageProps) => {
   const page = useComparePage(props);
   return (
     <>
-      <title>Compare – Cephalon Abacus</title>
+      <title>{page.title}</title>
       {page.scenario === undefined ? (
         <Loading label="Comparing the builds" />
       ) : (
@@ -50,7 +50,6 @@ export const ComparePage = (props: ComparePageProps) => {
       )}
       <CompareSheet
         builds={page.columns}
-        menu={{ ...page.menu, onToggle: page.handleToggle }}
         baseline={page.baseline}
         onBaseline={page.handleBaseline}
         onOpen={page.handleOpen}

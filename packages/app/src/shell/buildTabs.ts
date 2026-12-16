@@ -25,3 +25,24 @@ export const actionItems = (count: number) => [
   { id: 'duplicate', label: 'Duplicate' },
   ...(count > 1 ? [{ id: 'remove', label: 'Remove' }] : []),
 ];
+
+/** A comparison as its tab names it (ABA-486): its label, and the builds it compares, by id. */
+export type ComparisonTab = {
+  readonly id: string;
+  readonly label?: string;
+  readonly builds: readonly string[];
+};
+
+/** What a comparison's tab says: "A · Compare", or "A · Compare · Crit" once labelled. */
+export const comparisonLabel = ({ label }: Pick<ComparisonTab, 'label'>, index: number) =>
+  [letterOf(index), 'Compare', label]
+    .filter((part) => part !== undefined && part !== '')
+    .join(' · ');
+
+/** A comparison tab's actions. */
+export const COMPARISON_ACTIONS = [
+  { id: 'rename', label: 'Rename' },
+  { id: 'builds', label: 'Change builds' },
+  { id: 'duplicate', label: 'Duplicate' },
+  { id: 'remove', label: 'Remove' },
+];

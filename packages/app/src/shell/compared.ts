@@ -5,12 +5,19 @@ export const MOST_COMPARED = 6;
 export const LEAST_COMPARED = 2;
 
 /**
- * The builds the Compare tab compares, by id, each with the colour it took when it joined, 0 to 5,
+ * The builds a comparison compares, by id, each with the colour it took when it joined, 0 to 5,
  * which it keeps until it leaves; and the baseline, where the player picked one.
  */
 export type Compared = {
   readonly colours: Readonly<Record<string, number>>;
   readonly baseline?: string;
+};
+
+/** A comparison on its tab (ABA-486): the builds it compares, and the label the player gave it. */
+export type Comparison = {
+  readonly id: string;
+  readonly label?: string;
+  readonly compared: Compared;
 };
 
 type Comparing = {
@@ -39,6 +46,18 @@ const without = ({ colours, baseline }: Compared, id: string): Compared => ({
 
 const countOf = ({ colours }: Compared) => Object.keys(colours).length;
 
+/**
+ * The builds of these ids compared (ABA-486): each keeps the colour it had, the others take the
+ * free ones in order, and the baseline stays while it is compared.
+ */
+export const comparing = (ids: readonly string[], before?: Compared): Compared => {
+  const colours = Object.entries(before?.colours ?? {}).filter(([id]) => ids.includes(id));
+  const kept: Compared = { colours: Object.fromEntries(colours) };
+  const all = ids.reduce((sum, id) => (id in sum.colours ? sum : joined(sum, id)), kept);
+  const baseline = before?.baseline;
+  return { ...all, ...(baseline !== undefined && ids.includes(baseline) && { baseline }) };
+};
+
 /** The compared builds in tab order, each with its place among all builds and its colour. */
 export const comparedOf = <B extends { readonly id: string }>(state: {
   readonly builds: readonly B[];
@@ -61,33 +80,10 @@ export const baselineOf = <B extends { readonly id: string }>(state: {
   return all.find(({ build }) => build.id === picked) ?? all[0];
 };
 
-/** Can this build be ticked or unticked: not past six, and not under two. */
-export const canToggle = (state: Comparing, id: string) => {
-  const compared = comparedIn(state);
-  const count = countOf(compared);
-  return id in compared.colours ? count > LEAST_COMPARED : count < MOST_COMPARED;
-};
-
-/** The state with a build compared or not, where it can be. */
-export const withCompared = <S extends Comparing>(state: S, id: string, isCompared: boolean): S => {
-  const compared = comparedIn(state);
-  if (isCompared === id in compared.colours || !canToggle(state, id)) return state;
-  return { ...state, compared: isCompared ? joined(compared, id) : without(compared, id) };
-};
-
 /** The state with this compared build as the baseline. */
 export const withBaseline = <S extends Comparing>(state: S, id: string): S => {
   const compared = comparedIn(state);
   return id in compared.colours ? { ...state, compared: { ...compared, baseline: id } } : state;
-};
-
-/** A new build, last, joins while fewer than six are compared. */
-export const joining = <S extends Comparing>(before: Comparing, after: S, id: string): S => {
-  const compared = comparedIn(before);
-  return {
-    ...after,
-    compared: countOf(compared) < MOST_COMPARED ? joined(compared, id) : compared,
-  };
 };
 
 /**

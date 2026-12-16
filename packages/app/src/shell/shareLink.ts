@@ -7,9 +7,9 @@ import type { Graph } from '@/sample/layout';
 import { graphsIn } from '@/sample/stored';
 import { envelopesOf, filesIn } from '@/user/userFiles';
 
-import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
 import { renumbered } from './compared';
+import { comparingIn, comparisonsOf } from './comparisons';
 import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
 import { buildsIn } from './savedBuilds';
 
@@ -103,26 +103,35 @@ export const linkOf = async (hash: string): Promise<Link | undefined> => {
   }
 };
 
-/** A link's build on screen, as numbered after the kept ones, or the first of them. */
-const selectedOf = (carried: Builds, renumbered: Builds['builds']) => {
-  if (carried.selected === COMPARE) return COMPARE;
-  const index = carried.builds.findIndex(({ id }) => id === carried.selected);
-  return renumbered[index]?.id ?? renumbered[0]?.id ?? COMPARE;
+/** A link's tab on screen, as numbered after the kept ones, or its first build. */
+const selectedOf = (carried: Builds, renumbered: Pick<Builds, 'builds' | 'comparisons'>) => {
+  const all = [...carried.builds, ...comparisonsOf(carried)];
+  const now = [...renumbered.builds, ...comparisonsOf(renumbered)];
+  const index = all.findIndex(({ id }) => id === carried.selected);
+  return now[index]?.id ?? renumbered.builds[0]?.id ?? carried.selected;
 };
 
 /**
  * A link's builds after the kept ones, numbered on from them so none of the player's is lost, its
- * build on screen, and its target and run settings; on Compare, comparing its builds (ABA-417).
+ * comparison after the kept ones too (ABA-417, ABA-486), its tab on screen, and its target and run
+ * settings.
  */
 export const besideKept = (kept: Builds | undefined, carried: Builds): Builds => {
   if (kept === undefined) return carried;
   const ids = new Map(carried.builds.map(({ id }, index) => [id, String(kept.nextId + index)]));
   const builds = carried.builds.map((build) => ({ ...build, id: ids.get(build.id) ?? build.id }));
+  const nextId = kept.nextId + builds.length;
+  const comparisons = comparisonsOf(carried).map((each, index) => ({
+    ...each,
+    id: `c${String(nextId + index)}`,
+    compared: renumbered(comparingIn(carried, each), ids),
+  }));
+  const all = [...comparisonsOf(kept), ...comparisons];
   return {
     builds: [...kept.builds, ...builds],
-    selected: selectedOf(carried, builds),
-    nextId: kept.nextId + builds.length,
+    selected: selectedOf(carried, { builds, comparisons }),
+    nextId: nextId + comparisons.length,
     shared: carried.shared,
-    ...(carried.selected === COMPARE && { compared: renumbered(carried, ids) }),
+    ...(all.length > 0 && { comparisons: all }),
   };
 };

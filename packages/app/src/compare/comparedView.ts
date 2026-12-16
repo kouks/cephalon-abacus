@@ -2,7 +2,8 @@ import type { Library } from '@abacus/data/load/library';
 
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import type { Build, Builds } from '@/shell/builds';
-import { type comparedOf, withBaseline, withCompared } from '@/shell/compared';
+import type { comparedOf } from '@/shell/compared';
+import { withShownBaseline } from '@/shell/comparisons';
 import { defined } from '@/ui/props';
 
 import { columnOf } from './columns';
@@ -64,15 +65,12 @@ export const comparedViewOf = (of: Of) => {
   };
 };
 
-/** What the Compare tab changes: the baseline, the builds compared, and the tab shown. */
+/** What a comparison changes: its baseline, and the tab shown. */
 export const compareActionsOf = (state: Builds, onChange: (next: Builds) => void) => ({
   handleBaseline: (id: string) => {
-    onChange(withBaseline(state, id));
+    onChange(withShownBaseline(state, id));
   },
   handleOpen: (id: string) => {
     onChange({ ...state, selected: id });
-  },
-  handleToggle: (id: string, isCompared: boolean) => {
-    onChange(withCompared(state, id, isCompared));
   },
 });

@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 import { focusRing, TOUCH } from '@/ui/Control.css';
@@ -15,13 +15,12 @@ const cell = {
 } as const;
 
 /**
- * The rail's top: the Builds menu and the switch, at the foot of the head, on the raised ground.
- * The switch stands 10px taller than the design's 24px row (32px, and 2px over its notes),
- * so the gap and the foot give it back.
+ * The rail's top: the switch, at the foot of the head, on the raised ground, level with the
+ * Baseline radios. Its track keeps to its label's last line, so a label that wraps in a narrow
+ * rail grows up from the radios' line, not around it.
  */
 export const corner = style({
   ...cell,
-  paddingBottom: `calc(${theme.space[1]} + 2px)`,
   verticalAlign: 'bottom',
   background: theme.color.surface.raised,
 });
@@ -30,7 +29,15 @@ export const cornerParts = style({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: theme.space[2],
+});
+
+// The switch's row ends on its last line, which with the 2px over its notes puts the track's middle
+// 12px over the cell's padding: the radios' 24px row's; on a phone, their 44px row's, 10px higher.
+globalStyle(`${cornerParts} label`, {
+  alignItems: 'flex-end',
+  '@media': {
+    [TOUCH]: { paddingBottom: `calc((${theme.control.lg} - ${theme.space[6]}) / 2)` },
+  },
 });
 
 /** A build's head: a bar of its colour along the top, ruled off from the column before. */

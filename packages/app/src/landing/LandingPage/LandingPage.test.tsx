@@ -96,3 +96,16 @@ it('has the builds’ tabs once kept, each opening the build screen on it', asyn
   expect(loadBuilds(browserStorage())?.selected).toBe('1');
   expect(onStart).not.toHaveBeenCalled();
 });
+
+it('opens a new comparison of the builds kept on the build screen (ABA-486)', async () => {
+  saveBuilds(browserStorage(), addBuild(DEFAULT_BUILDS, weaponOf('laetum')));
+  const { onOpen } = renderPage();
+  await userEvent.click(await screen.findByRole('button', { name: 'Compare' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: 'B · Laetum' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+  expect(onOpen).toHaveBeenCalledOnce();
+  const kept = loadBuilds(browserStorage());
+  expect(kept?.selected).toBe('c3');
+  expect(kept?.comparisons?.map(({ id }) => id)).toEqual(['c3']);
+});

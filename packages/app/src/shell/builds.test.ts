@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { COMPARE } from './buildTabs';
 import {
   addBuild,
   buildsOn,
@@ -18,6 +17,7 @@ import {
   withWarframe,
   withWeapon,
 } from './builds';
+import { addComparison } from './comparisons';
 import { library, weaponOf } from '@/testing/library';
 
 const named = (state: typeof DEFAULT_BUILDS) =>
@@ -52,8 +52,8 @@ describe('the builds', () => {
     expect(named(labelBuild(two, '1', '  '))).toEqual(['1 Felarx', '2 Braton Slash']);
   });
 
-  it('shows the first build while Compare is on screen', () => {
-    const state = { ...addBuild(DEFAULT_BUILDS, braton), selected: COMPARE };
+  it('shows the first build while a comparison is on screen', () => {
+    const state = addComparison(addBuild(DEFAULT_BUILDS, braton), ['1', '2']);
     expect(shownBuild(state).id).toBe('1');
   });
 

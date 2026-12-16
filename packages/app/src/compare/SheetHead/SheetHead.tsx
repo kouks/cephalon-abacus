@@ -3,7 +3,6 @@ import { Button } from 'react-aria-components';
 import { hidden } from '@/ui/Control.css';
 import { Switch } from '@/ui/Switch/Switch';
 
-import { BuildsMenu, type BuildsMenuProps } from '../BuildsMenu/BuildsMenu';
 import type { useCompareSheet } from '../CompareSheet/CompareSheet.hooks';
 import * as styles from './SheetHead.css';
 
@@ -11,7 +10,6 @@ type View = ReturnType<typeof useCompareSheet>;
 
 export type SheetHeadProps = {
   readonly heads: View['heads'];
-  readonly menu: BuildsMenuProps;
   readonly differing: View['differing'];
 };
 
@@ -43,13 +41,12 @@ const Head = ({ head }: { readonly head: View['heads'][number] }) => (
   </th>
 );
 
-/** The sheet's head row: the Builds menu and "Only what differs", then a head for each build. */
-export const SheetHead = ({ heads, menu, differing }: SheetHeadProps) => (
+/** The sheet's head row: "Only what differs", then a head for each build. */
+export const SheetHead = ({ heads, differing }: SheetHeadProps) => (
   <thead>
     <tr>
       <td className={styles.corner}>
         <div className={styles.cornerParts}>
-          <BuildsMenu {...menu} />
           <Switch label="Only what differs" {...differing} />
         </div>
       </td>

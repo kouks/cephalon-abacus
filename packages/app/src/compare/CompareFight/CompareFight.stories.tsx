@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { fiveFights, threeExpected, twoAlike } from '@/testing/comparedFights';
-import { comparedTabs, sixCompared } from '@/testing/comparison';
+import { sixCompared } from '@/testing/comparison';
 
 import { CompareSheet } from '../CompareSheet/CompareSheet';
 import { CompareFight, type CompareFightProps } from './CompareFight';
@@ -13,7 +13,6 @@ const InSheet = (props: CompareFightProps) => {
   return (
     <CompareSheet
       builds={builds}
-      menu={{ builds: comparedTabs, compared: builds.map(({ id }) => id), onToggle: fn() }}
       baseline="1"
       onBaseline={fn()}
       onOpen={fn()}

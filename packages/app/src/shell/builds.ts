@@ -5,14 +5,12 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
 import type { BuildTab } from './buildTabs';
-import { type Compared, joining, leaving } from './compared';
+import type { Comparison } from './compared';
+import { leavingAll } from './comparisons';
 import type { SlotPolarities } from './modSlots';
 import { type WarframeLayout, warframeModulesOf } from './warframe';
 
-/**
- * A build on its tab, which slot each of its mods is in, which writes its modules, and the
- * polarity Forma gave its slots.
- */
+/** A build on its tab, its mods by slot, which write its modules, and its slots' Forma. */
 export type Build = BuildTab & {
   readonly build: Scenario['build'];
   readonly slots: Layout;
@@ -23,15 +21,16 @@ export type Build = BuildTab & {
   readonly buffs?: readonly ModuleInstance[];
 };
 
-/** The screen's state: the builds, the one on screen, and the target and run settings they share. */
+/** The screen's state: the builds, their comparisons, the one on screen, and what they share. */
 export type Builds = {
   readonly builds: readonly Build[];
-  /** A build's id, or `COMPARE`. */
+  /** A build's id, or a comparison's. */
   readonly selected: string;
+  /** The next id: a build's, or a comparison's after a "c". */
   readonly nextId: number;
   readonly shared: Omit<Scenario, 'build'>;
-  /** Which builds the Compare tab compares: the first six where it isn't kept. */
-  readonly compared?: Compared;
+  /** Each its own tab, after the builds' (ABA-486). */
+  readonly comparisons?: readonly Comparison[];
 };
 
 /** A bare build of a weapon. */
@@ -62,14 +61,14 @@ export const DEFAULT_BUILDS: Builds = {
   },
 };
 
-/** The build on screen, or the first while Compare is. */
+/** The build on screen, or the first while a comparison is. */
 export const shownBuild = ({ builds, selected }: Builds): Build =>
   builds.find(({ id }) => id === selected) ?? builds[0] ?? FELARX;
 
 const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   const id = String(state.nextId);
   const builds = [...state.builds, { ...build, id }];
-  return joining(state, { ...state, builds, selected: id, nextId: state.nextId + 1 }, id);
+  return { ...state, builds, selected: id, nextId: state.nextId + 1 };
 };
 
 /** What the screen starts with on a weapon picked first: a bare build of it, after those kept. */
@@ -93,12 +92,12 @@ export const labelBuild = (state: Builds, id: string, label: string): Builds => 
   ),
 });
 
-/** Without a build, the first on screen if it was. The last one stays. */
+/** Without a build, the first on screen if it was, and in no comparison. The last one stays. */
 export const removeBuild = (state: Builds, id: string): Builds => {
   const builds = state.builds.filter((build) => build.id !== id);
   if (builds.length === 0) return state;
   const selected = state.selected === id ? (builds[0]?.id ?? id) : state.selected;
-  return leaving(state, { ...state, builds, selected }, id);
+  return leavingAll(state, { ...state, builds, selected }, id);
 };
 
 /** The build with its mods in these slots, its modules in slot order, its Warframe's, its buffs. */

@@ -14,6 +14,19 @@ const violationsOn = async (page: Page) => {
   return violations.map(({ id, help }) => `${id}: ${help}`);
 };
 
+/** A comparison of the two builds, from its dialog (ABA-486), scanned as it is open. */
+const addComparison = async (page: Page) => {
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  const picks = page.getByRole('dialog', { name: 'Add comparison' });
+  // Ticked by key, as React Aria hides the input under the box it draws.
+  for (const name of ['A · Felarx', 'B · Braton']) {
+    await picks.getByRole('checkbox', { name }).focus();
+    await page.keyboard.press('Space');
+  }
+  expect(await violationsOn(page)).toEqual([]);
+  await picks.getByRole('button', { name: 'Compare' }).click();
+};
+
 test('compares two builds side by side, and opens one from its head (ABA-108)', async ({
   page,
 }) => {
@@ -26,8 +39,8 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await expect(page.getByRole('option', { name: 'Braton', exact: true })).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Compare 2' }).click();
-  await expect(page).toHaveTitle('Compare – Cephalon Abacus');
+  await addComparison(page);
+  await expect(page).toHaveTitle('A · Compare – Cephalon Abacus');
   const sheet = page.getByRole('table', { name: 'Builds compared' });
   await expect(sheet.getByRole('button', { name: 'Open B · Braton' })).toBeVisible();
   // Both builds' runs, counted together.
@@ -42,10 +55,11 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await sheet.getByRole('switch', { name: 'Only what differs' }).focus();
   await page.keyboard.press('Space');
   await expect(sheet.getByRole('rowheader', { name: 'Warframe' })).toBeVisible();
-  await sheet.getByRole('button', { name: 'Builds' }).click();
-  // Two builds compared are the fewest: neither can leave.
-  await expect(page.getByRole('menuitemcheckbox', { name: 'A · Felarx' })).toBeDisabled();
-  expect(await violationsOn(page)).toEqual([]);
+  // Its builds change from its tab's menu (ABA-486), the dialog it was added by.
+  await page.getByRole('button', { name: 'Actions for A · Compare' }).click();
+  await page.getByRole('menuitem', { name: 'Change builds' }).click();
+  const change = page.getByRole('dialog', { name: 'Change builds' });
+  await expect(change.getByRole('checkbox', { name: 'B · Braton' })).toBeChecked();
   await page.keyboard.press('Escape');
   await sheet.getByRole('button', { name: 'Open B · Braton' }).click();
   await expect(page).toHaveTitle('Braton – Cephalon Abacus');

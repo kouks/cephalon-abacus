@@ -1,24 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn, userEvent, within } from 'storybook/test';
 
-import { comparedTabs, sixCompared } from '@/testing/comparison';
+import { sixCompared } from '@/testing/comparison';
 
 import { CompareSheet } from './CompareSheet';
 
 const three = sixCompared.slice(0, 3);
-
-const menuOf = (builds: typeof sixCompared) => ({
-  builds: comparedTabs,
-  compared: builds.map(({ id }) => id),
-  onToggle: fn(),
-});
 
 const meta = {
   title: 'Compare/CompareSheet',
   component: CompareSheet,
   args: {
     builds: three,
-    menu: menuOf(three),
     baseline: '1',
     onBaseline: fn(),
     onOpen: fn(),
@@ -33,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 export const ThreeBuilds: Story = {};
 
 /** Six, the most: one that never kills, another weapon, and one the engine failed on. */
-export const SixBuilds: Story = { args: { builds: sixCompared, menu: menuOf(sixCompared) } };
+export const SixBuilds: Story = { args: { builds: sixCompared } };
 
 /** The same three against the second. */
 export const AgainstB: Story = { args: { baseline: '2' } };

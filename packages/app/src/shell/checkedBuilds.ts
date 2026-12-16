@@ -3,8 +3,8 @@ import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
 import type { Layout } from '@/mods/layout';
 
-import { COMPARE } from './buildTabs';
 import { type Build, type Builds, DEFAULT_BUILDS, withSlots } from './builds';
+import { isComparison } from './comparisons';
 import type { WarframeLayout } from './warframe';
 
 /** The builds as they were, or without what the library lacks, and what that was, by id. */
@@ -61,10 +61,10 @@ const checkedEnemy = ({ enemy }: Builds['shared'], library: Library) =>
     ? { enemy, gone: NOTHING }
     : { enemy: DEFAULT_BUILDS.shared.enemy, gone: [enemy.id] };
 
-/** The build on screen, or the first where it went. */
-const selectedIn = (builds: readonly Build[], selected: string) =>
-  selected === COMPARE || builds.some(({ id }) => id === selected)
-    ? selected
+/** The build or comparison on screen, or the first build where it went. */
+const selectedIn = (state: Builds, builds: readonly Build[]) =>
+  isComparison(state, state.selected) || builds.some(({ id }) => id === state.selected)
+    ? state.selected
     : (builds[0]?.id ?? DEFAULT_BUILDS.selected);
 
 /**
@@ -81,7 +81,7 @@ export const checkedIn = (state: Builds, library: Library | undefined): Checked 
   const kept = builds.length > 0 ? builds : DEFAULT_BUILDS.builds;
   const shared = { ...state.shared, enemy };
   return {
-    state: { ...state, builds: kept, selected: selectedIn(kept, state.selected), shared },
+    state: { ...state, builds: kept, selected: selectedIn(state, kept), shared },
     dropped,
   };
 };

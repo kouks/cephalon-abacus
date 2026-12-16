@@ -34,7 +34,7 @@ const renderPage = (engine: Engine, state: Builds = three) => {
 describe('ComparePage', () => {
   it('works out and fights every build compared, and titles the page', async () => {
     renderPage(engineNow);
-    expect(document.title).toBe('Compare – Cephalon Abacus');
+    expect(document.title).toBe('A · Compare – Cephalon Abacus');
     screen.getByRole('button', { name: 'Open C · Felarx · Coat' });
     const health = await screen.findByRole('img', {
       name: /^The enemy’s health over each build’s fight: A /,
@@ -50,7 +50,7 @@ describe('ComparePage', () => {
   it('changes the baseline and opens a build, nothing else', async () => {
     const { onChange } = renderPage(engineNow);
     await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
-    expect(onChange.mock.lastCall?.[0].compared?.baseline).toBe('2');
+    expect(onChange.mock.lastCall?.[0].comparisons?.[0]?.compared.baseline).toBe('2');
     await userEvent.click(screen.getByRole('button', { name: 'Open C · Felarx · Coat' }));
     expect(onChange.mock.lastCall?.[0].selected).toBe('3');
   });
