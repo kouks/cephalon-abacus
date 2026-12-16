@@ -47,7 +47,8 @@ export type Size = keyof typeof HEIGHTS;
 
 export const plot = styleVariants(HEIGHTS, (height, size) => [
   plotBase,
-  { height },
+  // A graph's plot grows with a legend taller than it, so its scales stay on it (ABA-474).
+  size === 'tall' ? { minHeight: height } : { height },
   size === 'axis' ? {} : { borderBottom: `1px solid ${theme.color.line.strong}` },
   size === 'row' ? { background: theme.color.surface.raised } : {},
 ]);

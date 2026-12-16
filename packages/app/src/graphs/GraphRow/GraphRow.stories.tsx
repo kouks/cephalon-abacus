@@ -5,7 +5,7 @@ import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS } from '@/format/attackWords';
 import { graphViewOf, shownIn } from '@/sample/graphView';
-import { TEMPLATES } from '@/sample/layout';
+import { CUSTOM, type Graph, TEMPLATES } from '@/sample/layout';
 import { felarx, fightOf } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
@@ -24,8 +24,13 @@ const gram = fightOf({
 });
 
 /** A template's graph of a fight, as the Graphs view draws it, in a window or whole. */
-const rowOf = (index: number, window?: { from: number; until: number }, fight = felarx.fight) => {
-  const graph = must(TEMPLATES[index], `No template ${String(index)}`);
+const rowOf = (
+  which: number | Graph,
+  window?: { from: number; until: number },
+  fight = felarx.fight,
+) => {
+  const graph =
+    typeof which === 'number' ? must(TEMPLATES[which], `No template ${String(which)}`) : which;
   const context = {
     fight,
     library,
@@ -102,3 +107,8 @@ export const IncarnonGauge: Story = { args: rowOf(4) };
 
 /** Gram Prime's combo multiplier. */
 export const Combo: Story = { args: rowOf(5, undefined, gram.fight) };
+
+/** A legend taller than the plot, which grows to it, so its scales stay on it (ABA-474). */
+export const LongLegend: Story = {
+  args: rowOf({ ...CUSTOM, series: ['types', 'dot', 'overguard', 'shield', 'armor', 'health'] }),
+};
