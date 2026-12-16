@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
@@ -112,4 +112,26 @@ it("changes a build's weapon from its menu, by keyboard", async () => {
   await userEvent.keyboard('braton');
   await userEvent.keyboard('{ArrowDown}{Enter}');
   expect(onChangeWeapon).toHaveBeenCalledWith('b', 'braton');
+});
+
+it('opens a build’s menu by a right-click on its tab, as its chevron does (ABA-477)', async () => {
+  const { onDuplicate } = renderTabs();
+  await userEvent.pointer({
+    keys: '[MouseRight]',
+    target: screen.getByRole('button', { name: 'B · Laetum · Heat' }),
+  });
+  // Focus is in the menu, so the keyboard goes on from Shift+F10 or the Menu key.
+  expect(screen.getByRole('menu').contains(document.activeElement)).toBe(true);
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
+  expect(onDuplicate).toHaveBeenCalledWith('b');
+  expect(screen.queryByRole('menu')).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
+  expect(screen.getByRole('menu')).toBeTruthy();
+});
+
+it('leaves a right-click on Compare to the browser, as it has no menu', () => {
+  renderTabs();
+  expect(fireEvent.contextMenu(screen.getByRole('button', { name: 'Compare 2' }))).toBe(true);
+  expect(screen.queryByRole('menu')).toBeNull();
+  expect(fireEvent.contextMenu(screen.getByRole('button', { name: 'A · Felarx' }))).toBe(false);
 });

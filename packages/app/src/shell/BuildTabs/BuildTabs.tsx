@@ -46,7 +46,7 @@ const Add = ({ open, title, dialog, weapons, handleWeapon }: AddProps) => (
 
 /**
  * The builds, each named by its weapon and label, with its actions (rename, change weapon, duplicate,
- * remove), Compare once there are two, and a button that adds one for the weapon picked. Removing
+ * remove) behind its chevron or a right-click, Compare once there are two, and a button that adds one for the weapon picked. Removing
  * asks first, as a build can't come back.
  */
 export const BuildTabs = (props: BuildTabsProps) => {
@@ -54,8 +54,9 @@ export const BuildTabs = (props: BuildTabsProps) => {
   return (
     <nav aria-label="Builds" className={styles.nav}>
       <ul className={styles.list}>
-        {tabs.items.map(({ id, label, tab, actions }) => (
-          <li key={id} className={styles.item}>
+        {tabs.items.map(({ id, label, tab, actions, handleContextMenu }) => (
+          // A right-click on a build's tab opens its menu, as its chevron does; Compare has none.
+          <li key={id} className={styles.item} onContextMenu={handleContextMenu}>
             <Button variant="ghost" {...tab}>
               {label}
             </Button>
