@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { library, weaponOf } from '@/testing/library';
+import { felarxRiven } from '@/testing/userRiven';
 
 import { RivenDialog, type RivenDialogProps } from './RivenDialog';
 
@@ -13,7 +14,6 @@ const dialog = (props: Partial<RivenDialogProps> = {}) => {
     isOpen: true,
     onOpenChange: vi.fn(),
     onSave: vi.fn(() => Promise.resolve([])),
-    onAllRivens: vi.fn(),
     readText: vi.fn(() => Promise.resolve('')),
     ...props,
   };
@@ -63,7 +63,8 @@ it('stays open and says at its foot what went wrong where saving does', async ()
 });
 
 it('closes as Cancel does and opens the riven manager on All rivens, with no rail (ABA-494)', async () => {
-  const { onSave, onOpenChange, onAllRivens } = dialog();
+  const onAllRivens = vi.fn();
+  const { onSave, onOpenChange } = dialog({ onAllRivens });
   expect(screen.queryByRole('grid')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Export' })).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: 'All rivens' }));
@@ -95,4 +96,37 @@ it('says when a screenshot holds no riven stats', async () => {
   if (input === null) throw new Error('No image input');
   await userEvent.upload(input, new File(['png'], 'arsenal.png', { type: 'image/png' }));
   expect(await screen.findByText('No riven stats in it: is it a riven’s card?')).toBeTruthy();
+});
+
+it('edits a riven: its form filled as saved, its builds named, and no All rivens (ABA-510)', async () => {
+  const riven = { ...felarxRiven, polarity: 'madurai' as const };
+  const { onSave } = dialog({ editing: { riven, builds: ['A · Felarx', 'C · Felarx crit'] } });
+  const edit = screen.getByRole('dialog', { name: 'Edit riven' });
+  expect(within(edit).getByText('On A · Felarx and C · Felarx crit')).toBeTruthy();
+  expect(within(edit).queryByRole('button', { name: 'All rivens' })).toBeNull();
+  expect(screen.getByRole('textbox', { name: 'Critical Chance' })).toHaveProperty(
+    'value',
+    '136.7%',
+  );
+  expect(screen.getByRole('textbox', { name: 'Multishot' })).toHaveProperty('value', '64%');
+  expect(screen.getByRole('button', { name: /Madurai/ })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Save riven' }));
+  expect(onSave).toHaveBeenCalledWith(
+    expect.objectContaining({ description: felarxRiven.description, polarity: 'madurai' }),
+  );
+});
+
+it('leaves the polarity as it was where a screenshot fills the stats', async () => {
+  const riven = { ...felarxRiven, polarity: 'naramon' as const };
+  dialog({
+    editing: { riven, builds: [] },
+    readText: () => Promise.resolve('+90% Toxin\n+60% Multishot'),
+  });
+  expect(screen.queryByText(/^On /)).toBeNull();
+  const input = document.querySelector<HTMLInputElement>('input[accept^="image/"]');
+  if (input === null) throw new Error('No image input');
+  await userEvent.upload(input, new File(['png'], 'riven.png', { type: 'image/png' }));
+  expect(await screen.findByRole('textbox', { name: 'Toxin' })).toHaveProperty('value', '90%');
+  expect(screen.queryByRole('textbox', { name: 'Critical Chance' })).toBeNull();
+  expect(screen.getByRole('button', { name: /Naramon/ })).toBeTruthy();
 });

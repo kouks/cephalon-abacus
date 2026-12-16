@@ -1,3 +1,4 @@
+import { isValidElement, type ReactElement } from 'react';
 import {
   type Key,
   Header,
@@ -33,8 +34,8 @@ type MenuItemOption = Omit<Option, 'icon'> & {
 };
 
 export type MenuProps = {
-  /** The button that opens it: its text, or an icon with a label. */
-  readonly trigger: ButtonProps;
+  /** The button that opens it: its text, or an icon with a label; or the caller's own. */
+  readonly trigger: ButtonProps | ReactElement;
   /**
    * Each action, with an optional section and badge (a shortcut, a count), or, with `items`, a
    * submenu of them: a graph's Series. A (sub)menu whose items all have `isChecked` is of
@@ -119,7 +120,7 @@ export const Menu = (props: MenuProps) => {
   const { handleAction, foot } = useMenu(props);
   return (
     <MenuTrigger {...defined({ isOpen: props.isOpen, onOpenChange: props.onOpenChange })}>
-      <Button {...props.trigger} />
+      {isValidElement(props.trigger) ? props.trigger : <Button {...props.trigger} />}
       <Popover className={list.popover} offset={4}>
         <AriaMenu
           className={list.list}

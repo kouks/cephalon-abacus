@@ -1,6 +1,11 @@
 import type { Enemy } from '@abacus/data/schema/enemy';
 
-import { slugOf } from '@/mods/rivenDraft';
+/** A name as an id's slug: "My Lancer" is my-lancer. */
+const slugOf = (name: string) =>
+  name
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '');
 
 /** An enemy of the player's own, as its form holds it. */
 export type EnemyDraft = {
