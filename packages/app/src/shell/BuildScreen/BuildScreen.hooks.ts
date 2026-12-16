@@ -127,24 +127,24 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
   const { state, dropped } = useMemo(() => checkedIn(kept, library), [kept, library]);
   useEffect(() => keepBuilds(state, dropped), [state, dropped]);
   const shown = shownBuild(state);
-  const { build } = shown;
-  const asking = useScenario(state, build, library);
-  const { scenario } = asking;
+  const asking = useScenario(state, shown.build, library);
   const isComparing = state.selected === COMPARE;
   const run = useRun(engine, asking, { wait: fightWait, isPaused: isComparing });
+  const [isManaging, setManaging] = useState(false);
   return {
     library,
     state,
     setState,
-    scenario,
+    scenario: asking.scenario,
     run,
     notices: useNotices(run, library),
     isComparing,
-    gameVersion: library?.weapons.get(build.weaponId)?.gameVersion ?? '',
+    gameVersion: library?.weapons.get(shown.build.weaponId)?.gameVersion ?? '',
     tabs: tabsOf(state, setState, library),
     shown,
     buildName: shownName(state),
-    attacks: attacksOf(run, build),
+    attacks: attacksOf(run, shown.build),
+    rivens: { isOpen: isManaging, onOpenChange: setManaging },
     ...screenActionsOf(state, setState, library),
   };
 };

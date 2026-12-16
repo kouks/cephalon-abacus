@@ -10,6 +10,7 @@ const meta = {
     name: {
       control: 'select',
       options: [
+        'bin',
         'check',
         'chevronDown',
         'chevronLeft',

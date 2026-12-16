@@ -3,6 +3,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { ComparePage } from '@/compare/ComparePage/ComparePage';
 import type { Engine } from '@/engine/connectEngine';
+import { RivenManager } from '@/mods/RivenManager/RivenManager';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { Loading } from '@/ui/Loading/Loading';
 import { Notices } from '@/ui/Notices/Notices';
@@ -15,6 +16,7 @@ import { pageTitleOf } from '../buildTabs';
 import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
+import { rivenManagerOf } from '../rivenManager';
 import { RunSection } from '../RunSection/RunSection';
 import { TopBar } from '../TopBar/TopBar';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
@@ -98,20 +100,25 @@ const Sections = ({ screen, library, engine }: Of) => (
 
 type MainProps = { readonly screen: Screen; readonly engine: Engine; readonly fightWait?: number };
 
-/** The compared builds on Compare, or the build shown, once the library is in. */
+/** Compare's builds or the build shown, and the riven manager, once the library is in. */
 const Main = ({ screen, engine, fightWait }: MainProps) => {
   const { library } = screen;
   if (library === undefined) return <Loading label="Loading the library" />;
-  return screen.isComparing ? (
-    <ComparePage
-      engine={engine}
-      library={library}
-      state={screen.state}
-      onChange={screen.setState}
-      {...defined({ fightWait })}
-    />
-  ) : (
-    <Sections screen={screen} library={library} engine={engine} />
+  return (
+    <>
+      <RivenManager {...rivenManagerOf(library, engine, screen)} {...screen.rivens} />
+      {screen.isComparing ? (
+        <ComparePage
+          engine={engine}
+          library={library}
+          state={screen.state}
+          onChange={screen.setState}
+          {...defined({ fightWait })}
+        />
+      ) : (
+        <Sections screen={screen} library={library} engine={engine} />
+      )}
+    </>
   );
 };
 
@@ -123,7 +130,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
     <div className={styles.screen}>
       {/* React puts it in the head, before index.html's, and takes it out as the screen goes. */}
       {!screen.isComparing && <title>{pageTitleOf(screen.shown)}</title>}
-      <TopBar gameVersion={screen.gameVersion} onShare={screen.handleShare}>
+      <TopBar gameVersion={screen.gameVersion} onShare={screen.handleShare} rivens={screen.rivens}>
         <BuildTabs {...screen.tabs} />
       </TopBar>
       <main className={styles.main}>

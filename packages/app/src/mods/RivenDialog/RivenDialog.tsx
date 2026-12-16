@@ -5,7 +5,7 @@ import { FileTrigger, GridList, GridListItem } from 'react-aria-components';
 import { subhead } from '@/ui/Band.css';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
-import { Icon } from '@/ui/Icon/Icon';
+import { ErrorList } from '@/ui/ErrorList/ErrorList';
 import { ImageDrop } from '@/ui/ImageDrop/ImageDrop';
 
 import { ModCard } from '../ModCard/ModCard';
@@ -71,18 +71,6 @@ const Actions = ({ handleCancel, handleSave, save }: ReturnType<typeof useRivenD
   </>
 );
 
-/** What went wrong saving or importing, at the foot's start. */
-const Errors = ({ errors }: { readonly errors: readonly string[] }) => (
-  <div role="alert" className={styles.errors}>
-    {errors.map((error) => (
-      <p key={error} className={styles.error}>
-        <Icon name="warning" />
-        {error}
-      </p>
-    ))}
-  </div>
-);
-
 /**
  * A riven for the build's weapon, made from what its card shows, typed or read off a screenshot
  * (ABA-110), kept in this browser and equipped (ABA-352); beside it the user's rivens for it, to
@@ -99,7 +87,7 @@ export const RivenDialog = (props: RivenDialogProps) => {
       isOpen={props.isOpen}
       onOpenChange={dialog.handleOpenChange}
       actions={<Actions {...dialog} />}
-      footNote={<Errors errors={dialog.errors} />}
+      footNote={<ErrorList errors={dialog.errors} />}
     >
       <div className={styles.layout}>
         <div className={styles.main}>
