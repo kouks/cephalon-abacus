@@ -506,6 +506,19 @@
         "effects": [],
         "hooks": ["mod.point-attraction"]
       }
+    },
+    {
+      "module": "shattering-impact",
+      "reason": "\"Impact Damage reduces enemy Armor by 6\" at max rank: each melee hit whose attack has any Impact, with no proc needed, takes 6 off the enemy's base armor for good, before the percentage strips (its page, ABA-507). No rule reads the sentence.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "armor.shatter",
+            "op": "ADD",
+            "value": 6
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
