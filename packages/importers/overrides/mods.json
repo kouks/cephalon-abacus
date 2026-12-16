@@ -1281,6 +1281,155 @@
           }
         ]
       }
+    },
+    {
+      "module": "split-flights",
+      "reason": "+100% multishot a hit, at most 4, all gone 2 s after the last, added to the mods; its spread doesn't change damage. Its page names the bows it doesn't fit, and it shares Split Chamber's slot (its page). The crossbows are among those it doesn't fit.",
+      "fields": {
+        "compat": {
+          "classes": ["bow"],
+          "exceptWeapons": [
+            "artemis-bow",
+            "artemis-bow-prime",
+            "kuva-bramma",
+            "lenz",
+            "prisma-lenz",
+            "nataruk",
+            "nunchasa",
+            "proboscis-cernos"
+          ]
+        },
+        "exclusiveGroup": "split-chamber",
+        "effects": [
+          {
+            "bucket": "multishot",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 4,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "power-throw",
+      "reason": "+2 punch through, and on each consecutive throw +100% throw damage, up to 3 stacks: its page's buff counts to 3, and the damage rises with them [W?]. A multiplier of its own, as its page says it multiplies Pressure Point's, on the thrown glaive and its explosions, not its slams. A fight earns a stack a hit of a throw, where the game counts throws held from one to the next [shortcut].",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "punchThrough",
+            "op": "ADD",
+            "value": 2
+          },
+          {
+            "bucket": "damage.multiplier.powerThrow",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 3,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            },
+            "filter": {
+              "attackTags": ["projectile", "bounce", "heavy"],
+              "exceptTags": ["slam"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "flawed-power-throw",
+      "reason": "+1.3 punch through, and on each consecutive throw +66.7% throw damage, up to 3 stacks: its page's buff counts to 3, and the damage rises with them [W?]. A multiplier of its own, as its page says it multiplies Pressure Point's, on the thrown glaive and its explosions, not its slams. A fight earns a stack a hit of a throw, where the game counts throws held from one to the next [shortcut].",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "punchThrough",
+            "op": "ADD",
+            "value": 1.3
+          },
+          {
+            "bucket": "damage.multiplier.powerThrow",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.667,
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 3,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            },
+            "filter": {
+              "attackTags": ["projectile", "bounce", "heavy"],
+              "exceptTags": ["slam"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "combo-killer",
+      "reason": "+5 s combo duration (its page). Its reset of the combo timer comes with a kill by the secondary weapon, which a fight with the glaive doesn't make.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "combo.duration",
+            "op": "ADD",
+            "value": 5
+          }
+        ]
+      }
+    },
+    {
+      "module": "lohk-canticle",
+      "reason": "+30% fire rate for 15 s on a kill, at the scenario's kill rate, to the player and their allies (the Tome Mods page): the Tome's own here, and the primary's as a buff (`lohk-canticle-buff`).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "fireRate",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.3,
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "all",
+                "duration": 15
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "combo-fury",
+      "reason": "Its +100% reload speed and magazine for 12 s on a melee kill are the secondary weapon's: a buff (`combo-fury-buff`). On the glaive it does nothing.",
+      "fields": {
+        "effects": []
+      }
+    },
+    {
+      "module": "mark-of-the-beast",
+      "reason": "Its +120% status and critical chance for 24 s after 6 melee kills are the secondary weapon's: a buff (`mark-of-the-beast-buff`). On the glaive it does nothing.",
+      "fields": {
+        "effects": []
+      }
     }
   ],
   "leftOut": [
@@ -1669,6 +1818,13 @@
         "Description": "+30% chance to apply <DT_SLASH_COLOR>Slash on Critical"
       },
       "reason": "Its card shows Slash's icon with no word after it, which the text loses: the word in its place (ABA-512)."
+    },
+    {
+      "entry": "Flawed Sure Shot",
+      "fields": {
+        "Type": "Pistol"
+      },
+      "reason": "The wiki's data types it `{Pistol}`, a typo: Sure Shot's page gives it and its Flawed one as Pistol mods (ABA-524)."
     }
   ]
 }

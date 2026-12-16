@@ -53,3 +53,13 @@ it('fits an augment to its whole family, or to the one variant its type names (A
   expect(fits(moduleOf('gilded-truth'), weaponOf('burston-prime'))).toBe(true);
   expect(fits(moduleOf('gilded-truth'), weaponOf('burston'))).toBe(false);
 });
+
+it('fits Split Flights to the bows but those its page rules out, and no crossbow (ABA-524)', () => {
+  const flights = moduleOf('split-flights');
+  for (const id of ['paris', 'cernos-prime', 'daikyu']) {
+    expect(fits(flights, weaponOf(id))).toBe(true);
+  }
+  for (const id of ['lenz', 'kuva-bramma', 'nataruk', 'attica', 'zhuge-prime']) {
+    expect(fits(flights, weaponOf(id))).toBe(false);
+  }
+});

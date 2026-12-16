@@ -173,6 +173,44 @@
       ]
     },
     {
+      "id": "combo-fury",
+      "name": "Combo Fury",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnKillBuffSecondary",
+      "source": "https://wiki.warframe.com/w/Combo_Fury",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": [
+        "On Melee Kill:",
+        "+100% Reload Speed",
+        "+100% Magazine Capacity for 12s on Secondary Weapon"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": []
+    },
+    {
+      "id": "combo-killer",
+      "name": "Combo Killer",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveSecondaryHeadshotKillMod",
+      "source": "https://wiki.warframe.com/w/Combo_Killer",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": [
+        "+5s Combo Duration",
+        "On Kill with Secondary Weapon:",
+        "Reset Melee Combo Timer"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 5 }]
+    },
+    {
       "id": "condition-overload",
       "name": "Condition Overload",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponDamageIfVictimProcActive",
@@ -511,6 +549,38 @@
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "organ-shatter",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
+      "id": "flawed-power-throw",
+      "name": "Flawed Power Throw",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaivePowerthrowModBeginner",
+      "source": "https://wiki.warframe.com/w/Power_Throw",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "+1.3 Punch Through",
+        "On Consecutive throw (Max stacks 3):",
+        "+66.7% Throw Damage"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": [
+        { "bucket": "punchThrough", "op": "ADD", "value": 1.3 },
+        {
+          "bucket": "damage.multiplier.powerThrow",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.667,
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 3, "perTrigger": 1, "decay": "all" }
+          },
+          "filter": { "attackTags": ["projectile", "bounce", "heavy"], "exceptTags": ["slam"] }
+        }
+      ]
     },
     {
       "id": "flawed-pressure-point",
@@ -997,6 +1067,24 @@
       ]
     },
     {
+      "id": "mark-of-the-beast",
+      "name": "Mark of the Beast",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnSixKillsBuffSecondary",
+      "source": "https://wiki.warframe.com/w/Mark_of_the_Beast",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": [
+        "On 6 Melee Kills within 6s:",
+        "+120% Status and Critical Chance for Secondary Weapon for 24s"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": []
+    },
+    {
       "id": "masters-edge",
       "name": "Master's Edge",
       "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/HeavyAgression",
@@ -1137,6 +1225,38 @@
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "organ-shatter",
       "effects": [{ "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "power-throw",
+      "name": "Power Throw",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaivePowerthrowMod",
+      "source": "https://wiki.warframe.com/w/Power_Throw",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "+2 Punch Through",
+        "On Consecutive throw (Max stacks 3):",
+        "+100% Throw Damage"
+      ],
+      "compat": { "slots": ["melee"], "classes": ["glaive"] },
+      "effects": [
+        { "bucket": "punchThrough", "op": "ADD", "value": 2 },
+        {
+          "bucket": "damage.multiplier.powerThrow",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 3, "perTrigger": 1, "decay": "all" }
+          },
+          "filter": { "attackTags": ["projectile", "bounce", "heavy"], "exceptTags": ["slam"] }
+        }
+      ]
     },
     {
       "id": "pressure-point",

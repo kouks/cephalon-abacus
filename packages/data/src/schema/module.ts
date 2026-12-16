@@ -38,6 +38,8 @@ const compatSchema = object({
   families: list(slugSchema).exactOptional(),
   /** The weapons it fits, by id, where its page names fewer than a family: Gilded Truth's Burston Prime. */
   weapons: list(slugSchema).exactOptional(),
+  /** The weapons of those it would fit that its page says it doesn't: Split Flights' Lenz. */
+  exceptWeapons: list(slugSchema).exactOptional(),
   /** The triggers every attack its weapon fires must have: the Cannonades' semi-auto (their pages). */
   triggers: list(attackTriggerSchema).exactOptional(),
   /** The least base magazine its weapon must have, whatever mods make it: Synth Charge's 6. */

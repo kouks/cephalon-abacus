@@ -31,6 +31,10 @@ export const MOD_TYPES: Readonly<Record<string, ModType>> = {
   // A tome takes "standard Secondary Weapon mods" too (the Grimoire's and Noctua's pages, ABA-435).
   Pistol: { kind: 'mod', compat: { slots: ['secondary'], classes: [...PISTOLS, 'tome'] } },
   Melee: { kind: 'mod', compat: { slots: ['melee'] } },
+  Thrown: { kind: 'mod', compat: { slots: ['secondary'], classes: ['thrown'] } },
+  Tome: { kind: 'mod', compat: { slots: ['secondary'], classes: ['tome'] } },
+  // Thunderbolt's page puts crossbows with the bows (ABA-524).
+  Bow: { kind: 'mod', compat: { slots: ['primary'], classes: ['bow', 'crossbow'] } },
   // A glaive's: the Wolf Sledge throws too, but takes none (its page, ABA-442).
   'Thrown Melee': { kind: 'mod', compat: { slots: ['melee'], classes: ['glaive'] } },
   Warframe: { kind: 'mod', compat: { slots: ['warframe'] }, frame: true },
@@ -61,7 +65,10 @@ export const FILES = {
     Sniper: 'rifle',
     Shotgun: 'shotgun',
     Primary: 'primary',
+    Bow: 'primary',
     Pistol: 'pistol',
+    Thrown: 'pistol',
+    Tome: 'pistol',
     Melee: 'melee',
     'Thrown Melee': 'melee',
     Warframe: 'warframe',

@@ -4,6 +4,22 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
+      "id": "arrow-mutation",
+      "name": "Arrow Mutation",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBowConvertAmmoMod",
+      "source": "https://wiki.warframe.com/w/Arrow_Mutation",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["Converts Secondary ammo pickups to 50% of Ammo Pick Up."],
+      "exilus": true,
+      "compat": { "slots": ["primary"], "classes": ["bow", "crossbow"] },
+      "effects": []
+    },
+    {
       "id": "hunter-munitions",
       "name": "Hunter Munitions",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterMunitionsMod",
@@ -51,6 +67,51 @@
       "exilus": true,
       "compat": { "slots": ["primary"], "tags": ["BEAM"] },
       "effects": [{ "bucket": "range", "op": "ADD", "value": 12 }]
+    },
+    {
+      "id": "split-flights",
+      "name": "Split Flights",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/BowMultiShotOnHitMod",
+      "source": "https://wiki.warframe.com/w/Split_Flights",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": [
+        "On Hit:",
+        "+100% Multishot",
+        "-180% Accuracy for 2s. Stacks up to 4x.",
+        "(Non-AOE Bows)"
+      ],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["bow"],
+        "exceptWeapons": [
+          "artemis-bow",
+          "artemis-bow-prime",
+          "kuva-bramma",
+          "lenz",
+          "prisma-lenz",
+          "nataruk",
+          "nunchasa",
+          "proboscis-cernos"
+        ]
+      },
+      "exclusiveGroup": "split-chamber",
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "all", "duration": 2 }
+          }
+        }
+      ]
     },
     {
       "id": "vigilante-armaments",

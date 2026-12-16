@@ -1056,6 +1056,33 @@
       "effects": [{ "bucket": "magazine", "op": "STACKING_MULTIPLY", "value": 0.1 }]
     },
     {
+      "id": "flawed-sure-shot",
+      "name": "Flawed Sure Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponStunChanceModBeginner",
+      "source": "https://wiki.warframe.com/w/Sure_Shot",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 2,
+      "polarity": "vazarin",
+      "description": ["+4% Status Chance"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "exclusiveGroup": "sure-shot",
+      "effects": [{ "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.04 }]
+    },
+    {
       "id": "flawed-target-cracker",
       "name": "Flawed Target Cracker",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Beginner/WeaponCritDamageModBeginner",
@@ -1688,6 +1715,36 @@
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.6 },
         { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
+      "id": "lohk-canticle",
+      "name": "Lohk Canticle",
+      "uniqueName": "/Lotus/Upgrades/Grimoire/LohkAuraMod",
+      "source": "https://wiki.warframe.com/w/Lohk_Canticle",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Killing enemies grants Allies within Affinity Range +30% Fire Rate for 15s."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["secondary"], "classes": ["tome"] },
+      "exclusiveGroup": "fass-canticle",
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 15 }
+          }
+        }
       ]
     },
     {
