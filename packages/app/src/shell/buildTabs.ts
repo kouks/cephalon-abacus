@@ -21,11 +21,21 @@ export const buildName = (tab: BuildTab) => namesOf(tab).join(' · ');
 /** The page's title on the build screen: "Felarx · Viral crit – Cephalon Abacus" (ABA-397). */
 export const pageTitleOf = (tab: BuildTab) => `${buildName(tab)} – Cephalon Abacus`;
 
+/** The tabs either side of one, among its kind's, where it has them. */
+export type Neighbours = { readonly left: string | undefined; readonly right: string | undefined };
+
+/** Move left and right where there is room: dragging isn't the only way (ABA-489, WCAG 2.5.7). */
+const movesOf = ({ left, right }: Neighbours) => [
+  ...(left === undefined ? [] : [{ id: 'left', label: 'Move left' }]),
+  ...(right === undefined ? [] : [{ id: 'right', label: 'Move right' }]),
+];
+
 /** A build tab's actions: remove only where another build would be left. */
-export const actionItems = (count: number) => [
+export const actionItems = (count: number, neighbours: Neighbours) => [
   { id: 'rename', label: 'Rename' },
   { id: 'weapon', label: 'Change weapon' },
   { id: 'duplicate', label: 'Duplicate' },
+  ...movesOf(neighbours),
   ...(count > 1 ? [{ id: 'remove', label: 'Remove' }] : []),
 ];
 
@@ -43,9 +53,10 @@ export const comparisonLabel = ({ label }: Pick<ComparisonTab, 'label'>, index: 
     .join(' · ');
 
 /** A comparison tab's actions. */
-export const COMPARISON_ACTIONS = [
+export const comparisonActions = (neighbours: Neighbours) => [
   { id: 'rename', label: 'Rename' },
   { id: 'builds', label: 'Change builds' },
   { id: 'duplicate', label: 'Duplicate' },
+  ...movesOf(neighbours),
   { id: 'remove', label: 'Remove' },
 ];

@@ -19,6 +19,7 @@ const renderTabs = (builds = BUILDS, comparisons = COMPARISONS) => {
     onAdd: vi.fn(),
     onCompare: vi.fn(),
     onDuplicate: vi.fn(),
+    onMove: vi.fn(),
     onChangeWeapon: vi.fn(),
     onChangeCompared: vi.fn(),
     onRename: vi.fn(),
@@ -73,6 +74,7 @@ it('duplicates a build from its menu', async () => {
     'Rename',
     'Change weapon',
     'Duplicate',
+    'Move left',
     'Remove',
   ]);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
@@ -215,4 +217,16 @@ it('has no comparisons side with one build and none to show (ABA-487)', () => {
   renderTabs([{ id: 'a', name: 'Felarx' }], []);
   expect(screen.getByRole('list', { name: 'Builds' })).toBeTruthy();
   expect(screen.queryByRole('list', { name: 'Comparisons' })).toBeNull();
+});
+
+it('moves a tab from its menu, where there is room (ABA-489)', async () => {
+  const { onMove } = renderTabs();
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
+  expect(screen.queryByRole('menuitem', { name: 'Move left' })).toBeNull();
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Move right' }));
+  expect(onMove).toHaveBeenCalledWith('a', 'b');
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }));
+  expect(screen.queryByRole('menuitem', { name: 'Move right' })).toBeNull();
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Move left' }));
+  expect(onMove).toHaveBeenLastCalledWith('b', 'a');
 });

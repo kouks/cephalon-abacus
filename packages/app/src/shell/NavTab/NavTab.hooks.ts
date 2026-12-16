@@ -1,0 +1,53 @@
+import { useRef, useState } from 'react';
+import { type DragTypes, type DropItem, isTextDropItem } from 'react-aria-components';
+import { useDrag } from 'react-aria-components/useDrag';
+import { useDrop } from 'react-aria-components/useDrop';
+
+import type { NavTabProps } from './NavTab';
+
+/** What a dragged tab carries, by kind: its id, under a type no other drag has. */
+const TYPES = {
+  build: 'application/x-abacus-build-tab',
+  comparison: 'application/x-abacus-comparison-tab',
+};
+
+/** The id of the tab of this kind among what was dropped, if one was. */
+const droppedId = async (items: readonly DropItem[], type: string) => {
+  const item = items.find((dropped) => isTextDropItem(dropped) && dropped.types.has(type));
+  return item !== undefined && isTextDropItem(item) ? item.getText(type) : undefined;
+};
+
+/** Its tab, a drag source of its id and a drop target of its kind's. */
+export const useNavTab = ({ id, kind, label, handleContextMenu, onMove }: NavTabProps) => {
+  const ref = useRef<HTMLLIElement>(null);
+  const [isDragged, setDragged] = useState(false);
+  const type = TYPES[kind];
+  // No drag button: its menu moves it by keyboard, so Tab stops on the tab and its chevron alone.
+  const { dragProps } = useDrag({
+    hasDragButton: true,
+    getItems: () => [{ [type]: id, 'text/plain': label }],
+    onDragStart: () => setDragged(true),
+    onDragEnd: () => setDragged(false),
+  });
+  const { dropProps, isDropTarget } = useDrop({
+    ref,
+    hasDropButton: false,
+    getDropOperation: (types: DragTypes) => (types.has(type) ? 'move' : 'cancel'),
+    onDrop: ({ items }: { readonly items: readonly DropItem[] }) => {
+      void droppedId(items, type).then((dropped) => {
+        if (dropped !== undefined && dropped !== id) onMove(dropped, id);
+      });
+    },
+  });
+  return {
+    item: {
+      ref,
+      // The one takes drops, the other starts drags: their handlers don't overlap.
+      ...dropProps,
+      ...dragProps,
+      onContextMenu: handleContextMenu,
+      'data-drop-target': (isDropTarget && !isDragged) || undefined,
+      'data-dragging': isDragged || undefined,
+    },
+  };
+};

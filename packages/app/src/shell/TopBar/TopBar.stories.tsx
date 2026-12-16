@@ -25,6 +25,7 @@ const meta = {
         onCompare={fn()}
         onChangeCompared={fn()}
         onDuplicate={fn()}
+        onMove={fn()}
         onChangeWeapon={fn()}
         onRename={fn()}
         onRemove={fn()}
