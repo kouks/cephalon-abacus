@@ -16,7 +16,123 @@
       "compat": {
         "slots": ["primary", "secondary", "melee", "exalted"]
       },
-      "effects": [{ "bucket": "damage.ipsFromBase", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+      "effects": [
+        {
+          "bucket": "damage.ipsFromBase",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "void-strike",
+      "name": "Void Strike (at full energy)",
+      "source": "https://wiki.warframe.com/w/Focus/Madurai",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "void-fuel",
+      "name": "Void Fuel (while Void Strike lasts)",
+      "source": "https://wiki.warframe.com/w/Focus/Madurai",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.25, 0.5, 0.75, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "ammoEfficiency",
+          "op": "ADD",
+          "value": 0.4
+        }
+      ]
+    },
+    {
+      "id": "killers-rush",
+      "name": "Killer's Rush",
+      "source": "https://wiki.warframe.com/w/Focus/Naramon",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "opening-slam",
+      "name": "Opening Slam",
+      "source": "https://wiki.warframe.com/w/Focus/Naramon",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.chance",
+          "op": "ADD",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "vexoric-tauron-strike",
+      "name": "Vexoric Tauron Strike",
+      "source": "https://wiki.warframe.com/w/Focus/Naramon",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.25, 0.5, 0.75, 1]
+      },
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 8,
+          "condition": {
+            "trigger": "onTauronStrike",
+            "target": "self",
+            "stacks": {
+              "max": 30,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
     }
   ]
 }
