@@ -109,7 +109,10 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
   const roller = at.roller ?? EXPECTED_ROLLER;
   const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
-  const { procs, extra, hooked } = withHookProcs(built, rolled, roller);
+  const { procs, extra, hooked } = withHookProcs(built, rolled, {
+    roller,
+    weakPoint: at.part.bodyParts.includes('weakPoint'),
+  });
   const dots = dotsOf(built, { procs, extra, crit, chain, met, target: at.target });
   const traced = { ...built, hooks: [...built.hooks, ...hooked] };
   const trace = {

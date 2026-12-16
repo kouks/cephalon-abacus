@@ -6,6 +6,8 @@ import { HOOKS } from './registry';
 export type ProcHooks = {
   readonly ids: readonly string[];
   readonly basesOf: ReadonlyMap<string, readonly string[]>;
+  /** Each hook's module's rank, as a share of its most: 1 for the weapon's own. */
+  readonly shares: ReadonlyMap<string, number>;
 };
 
 /** Each combined status's base statuses, from the damage types its type combines (BIBLE §6). */
@@ -17,11 +19,16 @@ const basesOf = ({ damageTypes }: Library): ReadonlyMap<string, readonly string[
     }),
   );
 
-/** The hooks named that add procs, if any (Primary Debilitate's), with the bases they read. */
+/**
+ * The hooks named that add procs, if any (Primary Debilitate's), by their module's rank share, with
+ * the bases they read.
+ */
 export const procHooksOf = (
-  ids: readonly string[],
+  shares: ReadonlyMap<string, number>,
   library: Library,
 ): { readonly procHooks?: ProcHooks } => {
-  const adding = ids.filter((id) => HOOKS.get(id)?.addProcs !== undefined);
-  return adding.length === 0 ? {} : { procHooks: { ids: adding, basesOf: basesOf(library) } };
+  const adding = [...shares.keys()].filter((id) => HOOKS.get(id)?.addProcs !== undefined);
+  return adding.length === 0
+    ? {}
+    : { procHooks: { ids: adding, basesOf: basesOf(library), shares } };
 };

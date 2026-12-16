@@ -27,6 +27,9 @@ const context = (stacks: number, assumptions = DEFAULT_ASSUMPTIONS) => ({
   stacks: new Map([['corrosion', stacks]]),
   basesOf: BASES,
   pellets: 1,
+  fireRate: 1,
+  weakPoint: false,
+  share: 1,
   assumptions,
 });
 

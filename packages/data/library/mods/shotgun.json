@@ -984,6 +984,24 @@
       ]
     },
     {
+      "id": "magnetic-welt",
+      "name": "Magnetic Welt",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponMagneticOnImpactShotgunMod",
+      "source": "https://wiki.warframe.com/w/Magnetic_Welt",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": [
+        "Impact Status Effects have 35% chance to apply a Magnetic Status Effect (x2 when Fire Rate is below 2.5)"
+      ],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [],
+      "hooks": ["mod.magnetic-welt"]
+    },
+    {
       "id": "nano-applicator",
       "name": "Nano-Applicator",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Event/StatusProcWhileAimingShotgunMod",
@@ -1027,6 +1045,22 @@
         { "bucket": "weakPoint.damage", "op": "ADD", "value": 1.8 },
         { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 }
       ]
+    },
+    {
+      "id": "point-attraction",
+      "name": "Point Attraction",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod",
+      "source": "https://wiki.warframe.com/w/Point_Attraction",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["Weak Point hits apply Void Status effect with a duration of 2 sec."],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [],
+      "hooks": ["mod.point-attraction"]
     },
     {
       "id": "point-blank",
