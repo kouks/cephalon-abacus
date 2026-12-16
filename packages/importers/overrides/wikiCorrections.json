@@ -848,6 +848,16 @@
       "attack": "Shield Throw Explosion",
       "fields": { "AttackName": "Shield Throw Recall Explosion" },
       "reason": "A heavy attack while the shield flies sets off \"an explosion\" of 50 Blast in 4 m and brings the shield back (its page), as a glaive's recall explosion does; the data names it as no glaive's is, so no rule found it (ABA-472)."
+    },
+    {
+      "entry": "Obex",
+      "fields": { "IncarnonDuration": 90 },
+      "reason": "Obex's Incarnon form lasts 90 s, as its Genesis page and the wiki's Incarnon page say; the data has 180 (ABA-481)."
+    },
+    {
+      "entry": "Prisma Obex",
+      "fields": { "IncarnonDuration": 90 },
+      "reason": "Obex's Incarnon form lasts 90 s, as its Genesis page and the wiki's Incarnon page say; the data has 180 (ABA-481)."
     }
   ]
 }

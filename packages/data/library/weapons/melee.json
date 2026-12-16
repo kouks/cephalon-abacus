@@ -14,6 +14,129 @@
       "compatTags": ["SWORDS_AND_SHIELD_STANCE"],
       "family": "ack-brunt",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "ack-brunt-templars-wrath",
+                "name": "Templar's Wrath",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +150.",
+                  "With Armor Over 450: +70% Heavy Attack Efficiency."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 150 }]
+              },
+              {
+                "id": "ack-brunt-shieldmaidens-rush",
+                "name": "Shieldmaiden's Rush",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +150.",
+                  "On Shield Break: +300% Combo Count Chance while Blocking for 11 seconds."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 150 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "ack-brunt-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.7 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.7 }]
+              },
+              {
+                "id": "ack-brunt-abiding-hold",
+                "name": "Abiding Hold",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ack-brunt-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+70% Heavy Attack Windup Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.7 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "ack-brunt-rogue-readiness",
+                "name": "Rogue Readiness",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Kill: 50% chance for Primary and Secondary weapons instantly reload."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ack-brunt-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +17%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.17 }]
+              },
+              {
+                "id": "ack-brunt-versatile-creed",
+                "name": "Versatile Creed",
+                "source": "https://wiki.warframe.com/w/Ack_&_Brunt_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +9%.",
+                  "Increase Base Status Chance by +9%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.09 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.09 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -335,6 +458,130 @@
       "family": "anku",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "anku-edge-of-justice",
+                "name": "Edge of Justice",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "With Melee Weapon Equipped: +40% Attack Speed."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }
+                ]
+              },
+              {
+                "id": "anku-guardians-promise",
+                "name": "Guardian's Promise",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50.",
+                  "With Overshields: +80% Heavy Attack Efficiency."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "anku-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer paused when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "anku-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "anku-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Heavy Attack Wind Up Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "anku-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "anku-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +14%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }
+                ]
+              },
+              {
+                "id": "anku-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Anku_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +12%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.12 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.8,
         "comboDuration": 5,
@@ -1329,6 +1576,144 @@
       "family": "bo",
       "maxRank": 30,
       "polarities": ["vazarin"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 4,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.efficiency",
+          "op": "ADD",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "bo-stalwart-oak",
+                "name": "Stalwart Oak",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +110.",
+                  "With Armor over 450:",
+                  "+30 Parry Angle",
+                  "+300% Combo Count Chance while Blocking."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 110 }]
+              },
+              {
+                "id": "bo-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "bo-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.5 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.5 }]
+              },
+              {
+                "id": "bo-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Base Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "bo-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Slash Status on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +12%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
+              },
+              {
+                "id": "bo-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +34%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.34 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 3,
         "comboDuration": 5,
@@ -1448,6 +1833,144 @@
       "family": "bo",
       "maxRank": 30,
       "polarities": ["vazarin", "madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 4,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.efficiency",
+          "op": "ADD",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "bo-stalwart-oak",
+                "name": "Stalwart Oak",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +34.",
+                  "With Armor over 450:",
+                  "+30 Parry Angle",
+                  "+300% Combo Count Chance while Blocking."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 34 }]
+              },
+              {
+                "id": "bo-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "bo-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.5 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.5 }]
+              },
+              {
+                "id": "bo-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Base Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "bo-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Slash Status on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +6%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.06 }
+                ]
+              },
+              {
+                "id": "bo-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +30%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.3 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 3,
         "comboDuration": 5,
@@ -2312,6 +2835,125 @@
       "family": "ceramic-dagger",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "ceramic-dagger-gun-and-blade",
+                "name": "Gun and Blade",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "On Primary Kill: +1 Initial Combo. Stacks up to 100x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+              },
+              {
+                "id": "ceramic-dagger-breachers-opportunity",
+                "name": "Breacher's Opportunity",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +120.",
+                  "On Shield Break: Increase Base Damage by +80 for 8s."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 120 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "ceramic-dagger-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "ceramic-dagger-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              },
+              {
+                "id": "ceramic-dagger-rogue-readiness",
+                "name": "Rogue Readiness",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Kill: 40% chance for Instantly Reload Primary and Secondary weapons."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "ceramic-dagger-red-right-hand",
+                "name": "Red Right Hand",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ceramic-dagger-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +30%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.3 }]
+              },
+              {
+                "id": "ceramic-dagger-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +30%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.3 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.8,
         "comboDuration": 5,
@@ -4992,6 +5634,123 @@
       "family": "destreza",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "destreza-weighted-impetus",
+                "name": "Weighted Impetus",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50",
+                  "On Heavy Attack Kill: +100% Heavy Attack Wind Up Speed for 8s"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+              },
+              {
+                "id": "destreza-piercing-stature",
+                "name": "Piercing Stature",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50",
+                  "On Puncture Status Effect: Gain +20% Status Chance for 6 seconds. Stacks 5x"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "destreza-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "destreza-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Base Heavy Attack Efficiency set at 30%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "destreza-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "destreza-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "destreza-critical-forte",
+                "name": "Critical Forte",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Multiplier by +1.2x"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 1.2 }]
+              },
+              {
+                "id": "destreza-decisive-stature",
+                "name": "Decisive Stature",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by 25% of current Status Chance, up to 35%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -5111,6 +5870,123 @@
       "family": "destreza",
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "destreza-weighted-impetus",
+                "name": "Weighted Impetus",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40",
+                  "On Heavy Attack Kill: +100% Heavy Attack Wind Up Speed for 8s"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+              },
+              {
+                "id": "destreza-piercing-stature",
+                "name": "Piercing Stature",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +40",
+                  "On Puncture Status Effect: Gain +20% Status Chance for 6 seconds. Stacks 5x"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "destreza-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "destreza-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Base Heavy Attack Efficiency set at 30%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "destreza-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "destreza-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +16%"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.16 }]
+              },
+              {
+                "id": "destreza-critical-forte",
+                "name": "Critical Forte",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Multiplier by +0.6x"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 }]
+              },
+              {
+                "id": "destreza-decisive-stature",
+                "name": "Decisive Stature",
+                "source": "https://wiki.warframe.com/w/Destreza_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by 25% of current Status Chance, up to 35%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -6322,6 +7198,123 @@
       "family": "dual-ichor",
       "maxRank": 30,
       "polarities": ["vazarin"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "dual-ichor-alchemists-wrath",
+                "name": "Alchemist's Wrath",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "5 additional Combos on targets affected by Toxin."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              },
+              {
+                "id": "dual-ichor-ronins-rush",
+                "name": "Ronin's Rush",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "On striking target with final move of Neutral Combo: +30% Attack Speed for 33s."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "dual-ichor-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.6 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.6 }]
+              },
+              {
+                "id": "dual-ichor-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+7s Combo Duration."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 7 }]
+              },
+              {
+                "id": "dual-ichor-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Heavy Attack Windup Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 1 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "dual-ichor-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +34%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.34 }]
+              },
+              {
+                "id": "dual-ichor-poison-parasite",
+                "name": "Poison Parasite",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On killing an enemy with 3+ Toxin Stacks: +33 Heal Regen/s for 9s."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "dual-ichor-universal-readiness",
+                "name": "Universal Readiness",
+                "source": "https://wiki.warframe.com/w/Dual_Ichor_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Collecting ammo grants 5 Melee Combo counter."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.3,
         "comboDuration": 5,
@@ -9647,6 +10640,124 @@
       "compatTags": ["FIST_STANCE"],
       "family": "furax",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "furax-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +110.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 110 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              },
+              {
+                "id": "furax-kill-joy",
+                "name": "Kill Joy",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "+10% Attack Speed per enemy within 6m, stacks up to 5x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "furax-moonrise-velocity",
+                "name": "Moonrise Velocity",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "furax-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "furax-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Bleed on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-kinetic-killer",
+                "name": "Kinetic Killer",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Damage Multiplier to 4x on Slide Attacks."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +24%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.24 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -9765,6 +10876,124 @@
       "compatTags": ["FIST_STANCE"],
       "family": "furax",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "furax-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +65.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 65 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              },
+              {
+                "id": "furax-kill-joy",
+                "name": "Kill Joy",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +55.",
+                  "+10% Attack Speed per enemy within 6m, stacks up to 5x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 55 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "furax-moonrise-velocity",
+                "name": "Moonrise Velocity",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "furax-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "furax-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Bleed on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-kinetic-killer",
+                "name": "Kinetic Killer",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Damage Multiplier to 4x on Slide Attacks."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +14%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -12592,6 +13821,130 @@
       "compatTags": ["SCYTHES_STANCE"],
       "family": "hate",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "hate-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              },
+              {
+                "id": "hate-stalkers-legacy",
+                "name": "Stalker's Legacy",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +30.",
+                  "With Dread and Despair equipped: +30 Initial Combo."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "hate-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.8 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.8 }]
+              },
+              {
+                "id": "hate-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Heavy Attack Wind Up Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+              },
+              {
+                "id": "hate-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+10s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 10 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "hate-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +10%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.1 }]
+              },
+              {
+                "id": "hate-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "hate-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Hate_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +6%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.8,
         "comboDuration": 5,
@@ -17892,6 +19245,148 @@
       "compatTags": ["HAMMERS_STANCE"],
       "family": "magistar",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 30,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.windUp",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "magistar-crushing-verdict",
+                "name": "Crushing Verdict",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Channeled Ability active: Increase Follow Through by +40%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+              },
+              {
+                "id": "magistar-edge-of-justice",
+                "name": "Edge Of Justice",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Melee Weapon Equipped: +40% Attack Speed."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "magistar-seismic-slam",
+                "name": "Seismic Slam",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Slam Radius."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "magistar-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1.4 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1.4 }]
+              },
+              {
+                "id": "magistar-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Heavy Attack Wind Up Speed."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "magistar-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Chance of Bleed on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "magistar-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +8%.",
+                  "Increase Base Status Chance by +8%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.08 }
+                ]
+              },
+              {
+                "id": "magistar-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +16%.",
+                  "Increase Base Critical Damage Multiplier by +1x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.16 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -18521,6 +20016,144 @@
       "family": "bo",
       "maxRank": 30,
       "polarities": ["vazarin"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 4,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.efficiency",
+          "op": "ADD",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "bo-stalwart-oak",
+                "name": "Stalwart Oak",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "With Armor over 450:",
+                  "+30 Parry Angle",
+                  "+300% Combo Count Chance while Blocking."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              },
+              {
+                "id": "bo-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +85.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 85 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "bo-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.5 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.5 }]
+              },
+              {
+                "id": "bo-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Base Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+20% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "bo-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Slash Status on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "bo-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +15%.",
+                  "Increase Base Status Chance by +15%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.15 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.15 }
+                ]
+              },
+              {
+                "id": "bo-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Bo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +38%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.38 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 3,
         "comboDuration": 5,
@@ -18639,6 +20272,124 @@
       "compatTags": ["FIST_STANCE"],
       "family": "furax",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "furax-swordsmans-flourish",
+                "name": "Swordsman's Flourish",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Melee Weapon Equipped: +100% Combo Count Chance"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  { "bucket": "combo.chance", "op": "ADD", "value": 1 }
+                ]
+              },
+              {
+                "id": "furax-kill-joy",
+                "name": "Kill Joy",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80.",
+                  "+10% Attack Speed per enemy within 6m, stacks up to 5x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "furax-moonrise-velocity",
+                "name": "Moonrise Velocity",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "furax-overhand",
+                "name": "Overhand",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Heavy Attack Efficiency set at 20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "furax-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+40% chance of Bleed on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-kinetic-killer",
+                "name": "Kinetic Killer",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Damage Multiplier to 4x on Slide Attacks."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "furax-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Furax_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +22%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.22 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -19059,6 +20810,133 @@
       "family": "nami-solo",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "nami-solo-brigands-frenzy",
+                "name": "Brigand's Frenzy",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80.",
+                  "On Equip: +30% Attack Speed for 4s."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+              },
+              {
+                "id": "nami-solo-masters-flourish",
+                "name": "Master's Flourish",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +80.",
+                  "On Finisher Kill: +40 Health per second for 10s."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "nami-solo-lone-blade",
+                "name": "Lone Blade",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["With Melee Weapon Equipped: Increase Base Follow Through by +60%"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "nami-solo-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Heavy Attack Windup Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              },
+              {
+                "id": "nami-solo-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+6s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "nami-solo-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +21%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.21 }]
+              },
+              {
+                "id": "nami-solo-versatile-creed",
+                "name": "Versatile Creed",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +14%.",
+                  "Increase Base Status Chance by +14%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.14 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.14 }
+                ]
+              },
+              {
+                "id": "nami-solo-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +30%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.3 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -19864,6 +21742,137 @@
       "compatTags": ["SPARRING_STANCE"],
       "family": "obex",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 90 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "obex-balanced-stagger",
+                "name": "Balanced Stagger",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50",
+                  "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+              },
+              {
+                "id": "obex-armored-finisher",
+                "name": "Armored Finisher",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +50",
+                  "With Armor over 450: +80% Finisher Damage."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "obex-rapid-conclusion",
+                "name": "Rapid Conclusion",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Finisher Kill: +2.5% Parkour Velocity. Stacks up to 16x."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "obex-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1.2 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1.2 }]
+              },
+              {
+                "id": "obex-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "obex-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%",
+                  "Increase Base Status Chance by +18%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.18 }
+                ]
+              },
+              {
+                "id": "obex-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +28%"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.28 }]
+              },
+              {
+                "id": "obex-critical-coefficient",
+                "name": "Critical Coefficient",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Damage Multiplier by +0.6x. Effect doubles in Incarnon Form."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 0.6,
+                    "condition": { "trigger": "incarnonFormActive", "target": "self" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -20195,6 +22204,127 @@
       "family": "okina",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "okina-seeing-red",
+                "name": "Seeing Red",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +60.",
+                  "5 additional Combos on targets affected by Slash Status"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 60 }]
+              },
+              {
+                "id": "okina-synergist-surety",
+                "name": "Synergist Surety",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +60.",
+                  "On Critical Hit: +8% Status Damage for 10s. Stacks up to 5x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 60 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "okina-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "okina-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "okina-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "okina-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +12%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.12 }]
+              },
+              {
+                "id": "okina-alchemy-of-war",
+                "name": "Alchemy of War",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +16%.", "+25% Status Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.16 }]
+              },
+              {
+                "id": "okina-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +6%",
+                  "Increase Base Status Chance by +10%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.06 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.7,
         "comboDuration": 5,
@@ -20346,6 +22476,127 @@
       "family": "okina",
       "maxRank": 30,
       "polarities": ["madurai", "madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "okina-seeing-red",
+                "name": "Seeing Red",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "5 additional Combos on targets affected by Slash Status"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+              },
+              {
+                "id": "okina-synergist-surety",
+                "name": "Synergist Surety",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "On Critical Hit: +6% Status Damage for 10s. Stacks up to 5x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "okina-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "okina-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "okina-swordsmans-celerity",
+                "name": "Swordsman's Celerity",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Movement Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "okina-commodores-fortune",
+                "name": "Commodore's Fortune",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +6%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.06 }]
+              },
+              {
+                "id": "okina-alchemy-of-war",
+                "name": "Alchemy of War",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +12%.", "+25% Status Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }]
+              },
+              {
+                "id": "okina-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +2%",
+                  "Increase Base Status Chance by +8%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.02 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.08 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.7,
         "comboDuration": 5,
@@ -22375,6 +24626,137 @@
       "compatTags": ["SPARRING_STANCE"],
       "family": "obex",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 90 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "obex-balanced-stagger",
+                "name": "Balanced Stagger",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10",
+                  "20% chance to stun enemies hit by a Neutral Combo, opening them to finishers."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+              },
+              {
+                "id": "obex-armored-finisher",
+                "name": "Armored Finisher",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10",
+                  "With Armor over 450: +80% Finisher Damage."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "obex-rapid-conclusion",
+                "name": "Rapid Conclusion",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["On Finisher Kill: +2.5% Parkour Velocity. Stacks up to 16x."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "obex-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1.2 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1.2 }]
+              },
+              {
+                "id": "obex-standoff",
+                "name": "Standoff",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Combo Timer pauses when weapon is holstered."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "obex-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +10%",
+                  "Increase Base Status Chance by +12%"
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.1 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.12 }
+                ]
+              },
+              {
+                "id": "obex-absolute-dominion",
+                "name": "Absolute Dominion",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "obex-critical-coefficient",
+                "name": "Critical Coefficient",
+                "source": "https://wiki.warframe.com/w/Obex_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Damage Multiplier by +0.6x. Effect doubles in Incarnon Form."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.6 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 0.6,
+                    "condition": { "trigger": "incarnonFormActive", "target": "self" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -22706,6 +25088,127 @@
       "compatTags": ["SWORDS_STANCE"],
       "family": "skana",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "skana-guardians-promise",
+                "name": "Guardian's Promise",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Overshields: +80% Heavy Attack Efficiency."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+              },
+              {
+                "id": "skana-wartime-nerve",
+                "name": "Wartime Nerve",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "+9 Combo Count on undamaged enemies."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "skana-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.4 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.4 }]
+              },
+              {
+                "id": "skana-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+6s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
+              },
+              {
+                "id": "skana-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Heavy Attack Wind Up Speed."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "skana-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
+              },
+              {
+                "id": "skana-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "skana-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +25%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.25 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -24742,6 +27245,148 @@
       "family": "magistar",
       "maxRank": 30,
       "polarities": ["madurai"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "combo.initial",
+          "op": "ADD",
+          "value": 30,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.windUp",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "magistar-crushing-verdict",
+                "name": "Crushing Verdict",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Channeled Ability active: Increase Follow Through by +40%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+              },
+              {
+                "id": "magistar-edge-of-justice",
+                "name": "Edge Of Justice",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Melee Weapon Equipped: +40% Attack Speed."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 }
+                ]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "magistar-seismic-slam",
+                "name": "Seismic Slam",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+100% Slam Radius."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "magistar-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1.4 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1.4 }]
+              },
+              {
+                "id": "magistar-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+30% Heavy Attack Wind Up Speed."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.3 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "magistar-flashing-bleed",
+                "name": "Flashing Bleed",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Chance of Bleed on Impact Status Effect."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "magistar-subtle-force",
+                "name": "Subtle Force",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +8%.",
+                  "Increase Base Status Chance by +8%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.08 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.08 }
+                ]
+              },
+              {
+                "id": "magistar-critical-parallel",
+                "name": "Critical Parallel",
+                "source": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Critical Damage Multiplier by +0.2x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.critMultiplier", "op": "ADD", "value": 0.2 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.6,
         "comboDuration": 5,
@@ -26634,6 +29279,131 @@
       "family": "sibear",
       "maxRank": 30,
       "polarities": ["vazarin"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "heavy.windUp",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "sibear-masters-shatter",
+                "name": "Master's Shatter",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "10 additional Combo on targets affected by Cold Status."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+              },
+              {
+                "id": "sibear-thanes-wrath",
+                "name": "Thane's Wrath",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +20.",
+                  "With Armor Over 450: Increase Base Damage by +40."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "sibear-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "sibear-kinetic-harmony",
+                "name": "Kinetic Harmony",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+60% Heavy Attack Wind Up Speed"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+              },
+              {
+                "id": "sibear-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+6s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "sibear-mounting-avalanche",
+                "name": "Mounting Avalanche",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On Killing Enemy With 3+ Cold Stacks: +15 Initial Combo for 10s. Stacks up to 4x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "sibear-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +25%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.25 }]
+              },
+              {
+                "id": "sibear-red-right-hand",
+                "name": "Red Right Hand",
+                "source": "https://wiki.warframe.com/w/Sibear_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.6,
         "comboDuration": 5,
@@ -27141,6 +29911,127 @@
       "compatTags": ["SWORDS_STANCE"],
       "family": "skana",
       "maxRank": 30,
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "skana-guardians-promise",
+                "name": "Guardian's Promise",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +100.",
+                  "With Overshields: +80% Heavy Attack Efficiency."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+              },
+              {
+                "id": "skana-wartime-nerve",
+                "name": "Wartime Nerve",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +90.",
+                  "+9 Combo Count on undamaged enemies."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "skana-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.4 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.4 }]
+              },
+              {
+                "id": "skana-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+6s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
+              },
+              {
+                "id": "skana-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Heavy Attack Wind Up Speed."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "skana-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +12%.",
+                  "Increase Base Status Chance by +10%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.12 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }
+                ]
+              },
+              {
+                "id": "skana-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +20%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.2 }]
+              },
+              {
+                "id": "skana-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +25%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.25 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,
@@ -27260,6 +30151,127 @@
       "family": "skana",
       "maxRank": 30,
       "polarities": ["madurai", "naramon"],
+      "innatePassives": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 180 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "skana-guardians-promise",
+                "name": "Guardian's Promise",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "With Overshields: +80% Heavy Attack Efficiency."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+              },
+              {
+                "id": "skana-wartime-nerve",
+                "name": "Wartime Nerve",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Damage by +10.",
+                  "+9 Combo Count on undamaged enemies."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "skana-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+0.4 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 0.4 }]
+              },
+              {
+                "id": "skana-resolute-force",
+                "name": "Resolute Force",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+6s Combo Duration"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": 6 }]
+              },
+              {
+                "id": "skana-swift-break",
+                "name": "Swift Break",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["+50% Heavy Attack Wind Up Speed."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.5 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "skana-survivors-edge",
+                "name": "Survivor's Edge",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": [
+                  "Increase Base Critical Chance by +2%.",
+                  "Increase Base Status Chance by +4%."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  { "bucket": "base.critChance", "op": "ADD", "value": 0.02 },
+                  { "bucket": "base.statusChance", "op": "ADD", "value": 0.04 }
+                ]
+              },
+              {
+                "id": "skana-elemental-excess",
+                "name": "Elemental Excess",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Status Chance by +10%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.statusChance", "op": "ADD", "value": 0.1 }]
+              },
+              {
+                "id": "skana-absolute-valor",
+                "name": "Absolute Valor",
+                "source": "https://wiki.warframe.com/w/Skana_Incarnon_Genesis",
+                "gameVersion": "44.1.4.1",
+                "kind": "evolution",
+                "description": ["Increase Base Critical Chance by +4%."],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "base.critChance", "op": "ADD", "value": 0.04 }]
+              }
+            ]
+          }
+        ]
+      },
       "melee": {
         "range": 2.5,
         "comboDuration": 5,

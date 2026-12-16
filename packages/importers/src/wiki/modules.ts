@@ -18,7 +18,7 @@ export const ENEMY_PARTITIONS = [
 
 export type EnemyPartition = (typeof ENEMY_PARTITIONS)[number];
 
-/** The guns an Incarnon Genesis fits, by the family its page names. */
+/** The weapons an Incarnon Genesis fits, by the family its page names: guns, then melee. */
 const GENESIS = [
   'Angstrum',
   'Atomos',
@@ -51,11 +51,25 @@ const GENESIS = [
   'Vasto',
   'Vectis',
   'Zylok',
+  'Ack & Brunt',
+  'Anku',
+  'Bo',
+  'Ceramic Dagger',
+  'Destreza',
+  'Dual Ichor',
+  'Furax',
+  'Hate',
+  'Magistar',
+  'Nami Solo',
+  'Obex',
+  'Okina',
+  'Sibear',
+  'Skana',
 ];
 
 /**
- * The pages that list a gun's Incarnon evolutions (ABA-260), by the file each is saved as: each
- * Genesis's, and the Onos's own. A melee Genesis's form has no attacks, so it isn't read.
+ * The pages that list an Incarnon weapon's evolutions (ABA-260), by the file each is saved as:
+ * each Genesis's, and the Onos's own.
  */
 export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
   ...Object.fromEntries(

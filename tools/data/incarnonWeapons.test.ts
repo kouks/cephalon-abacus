@@ -9,14 +9,23 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 
 const library = loadRealLibrary();
 const incarnons = [...library.weapons.values()].filter(({ incarnon }) => incarnon !== undefined);
+const firing = incarnons.filter(({ incarnon }) => (incarnon?.attacks.length ?? 0) > 0);
+const genesis = incarnons.filter(({ incarnon }) => incarnon?.attacks.length === 0);
 
 const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
 
 /** A weapon at the neutral dummy, this much at its head, with these evolutions. */
-const scenarioOf = (weaponId: string, { head = 1, evolutions = [] as string[] } = {}) =>
+const scenarioOf = (
+  weaponId: string,
+  { head = 1, evolutions = [] as string[], all = 'off' } = {},
+) =>
   scenarioSchema.parse({
     ...scenario,
-    build: { ...scenario.build, weaponId, modules: [], evolutions, incarnonForm: true },
+    build: {
+      ...scenario.build,
+      ...{ weaponId, modules: [], evolutions, incarnonForm: true },
+      conditionals: { all, overrides: [] },
+    },
     enemy,
     aim: { head, body: 1 - head },
     duration: 30,
@@ -30,13 +39,30 @@ describe('the Incarnon weapons (BIBLE §14, ABA-148)', () => {
     expect(sources).toEqual(new Set(['weakPointHit', 'directHit', 'heavyAtCombo']));
   });
 
-  it.each(incarnons.map(({ id }) => id))('%s evaluates in both forms', (weaponId) => {
+  it.each(firing.map(({ id }) => id))('%s evaluates in both forms', (weaponId) => {
     const weapon = must(library.weapons.get(weaponId), weaponId);
     const form = must(weapon.incarnon?.attacks[0], 'A form attack').id;
     const { byAttack } = evaluate(scenarioOf(weaponId), library);
     const perShot = (id: string) => byAttack.find(({ attackId }) => attackId === id)?.perShot ?? 0;
     expect(perShot(must(weapon.attacks[0], 'An attack').id)).toBeGreaterThan(0);
     expect(perShot(form)).toBeGreaterThan(0);
+  });
+});
+
+describe('a melee Genesis form (BIBLE §14, ABA-481)', () => {
+  it('is on 24 weapons, each with its evolutions', () => {
+    expect(genesis).toHaveLength(24);
+    expect(genesis.filter(({ incarnon }) => incarnon?.evolutions.length !== 3)).toEqual([]);
+  });
+
+  /** Its +100% melee damage, which adds to Pressure Point's (the Genesis pages). */
+  it.each(genesis.map(({ id }) => id))('%s swings twice as hard in its form', (weaponId) => {
+    const normal = (all: string) =>
+      evaluate(scenarioOf(weaponId, { all }), library).byAttack.find(
+        ({ attackId }) => attackId === 'normal',
+      )?.perShot ?? 0;
+    expect(normal('off')).toBeGreaterThan(0);
+    expect(normal('on') / normal('off')).toBeCloseTo(2, 9);
   });
 });
 

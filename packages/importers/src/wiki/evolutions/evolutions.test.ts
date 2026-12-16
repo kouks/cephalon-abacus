@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 import { slugOf } from '../read';
 import type { EvolutionPage } from './evolutions';
-import { effectsOf, evolutionPagesIn, withListedEvolutions } from './evolutions';
+import { evolutionPagesIn, withListedEvolutions } from './evolutions';
+import { effectsOf } from './rules';
 import { linesFor } from './table';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
@@ -69,6 +70,26 @@ describe('an evolution’s effects (ABA-260)', () => {
     ).toEqual([add, { ...add, filter: form }]);
   });
 
+  it.each([
+    ['+100% Melee Damage', 'damage.base', 1],
+    ['+40% Attack Speed', 'fireRate', 0.4],
+    ['+70% Heavy Attack Windup Speed', 'heavy.windUp', 0.7],
+    ['+60% Heavy Attack Wind Up Speed.', 'heavy.windUp', 0.6],
+  ])('multiplies a melee weapon’s "%s" into %s (ABA-481)', (text, bucket, value) => {
+    expect(effectsOf([text])).toEqual([{ bucket, op: 'STACKING_MULTIPLY', value }]);
+  });
+
+  it.each([
+    ['+50% Heavy Attack Efficiency', 'heavy.efficiency', 0.5],
+    ['+30 Initial Combo', 'combo.initial', 30],
+    ['+6s Combo Duration', 'combo.duration', 6],
+    ['+0.4 Range', 'range', 0.4],
+    ['With Melee Weapon Equipped: +100% Combo Count Chance', 'combo.chance', 1],
+    ['Increase Base Critical Multiplier by +1.2x', 'base.critMultiplier', 1.2],
+  ])('adds a melee weapon’s "%s" to %s (ABA-481)', (text, bucket, value) => {
+    expect(effectsOf([text])).toEqual([{ bucket, op: 'ADD', value }]);
+  });
+
   it('stops at a line that sets a condition', () => {
     expect(effectsOf(['+25% Fire Rate', 'On Reload:', '+30% Multishot'])).toEqual([
       { bucket: 'fireRate', op: 'STACKING_MULTIPLY', value: 0.25 },
@@ -81,6 +102,7 @@ const PAGE: EvolutionPage = {
   page: 'Braton_Incarnon_Genesis',
   table: {
     variants: ['Braton', 'Braton Prime'],
+    form: [],
     choices: [
       {
         tier: 2,
@@ -123,6 +145,56 @@ describe('a gun’s listed evolutions', () => {
     ['no page lists', { ...gun, name: 'Braton Vandal' }],
   ])('are none on a gun that %s', (_, weapon) => {
     expect(withListedEvolutions(weapon, [PAGE], '44.1')).toBe(weapon);
+  });
+});
+
+/** Obex's: its form, a choice its page says does nothing, and one that doubles in the form. */
+const MELEE_PAGE: EvolutionPage = {
+  key: 'obex',
+  page: 'Obex_Incarnon_Genesis',
+  table: {
+    variants: ['Obex'],
+    form: ['Reach 6x Combo and then Heavy Attack to activate Incarnon Form.', '+100% Melee Damage'],
+    choices: [
+      {
+        tier: 2,
+        name: 'Armored Finisher',
+        lines: ['Increase Base Damage by +X'],
+        values: [{ X: '50' }],
+      },
+      {
+        tier: 4,
+        name: 'Critical Coefficient',
+        lines: [
+          'Increase Base Critical Damage Multiplier by +0.6x. Effect doubles in Incarnon Form.',
+        ],
+        values: [{}],
+      },
+    ],
+  },
+};
+
+describe('a melee Genesis’s listed evolutions (ABA-481)', () => {
+  const sword = { name: 'Obex', slot: 'melee', attacks: [], incarnon: { attacks: [] } };
+  const listed = withListedEvolutions(sword, [MELEE_PAGE], '44.1');
+  const condition = { trigger: 'incarnonFormActive', target: 'self' };
+  const add = { bucket: 'base.critMultiplier', op: 'ADD', value: 0.6 };
+
+  it('give the form’s bonuses as the weapon’s passives while it is on', () => {
+    expect(listed['innatePassives']).toEqual([
+      { bucket: 'damage.base', op: 'STACKING_MULTIPLY', value: 1, condition },
+    ]);
+  });
+
+  it('take what doubles in the form while it is on, and nothing its page says does nothing', () => {
+    expect(listed).toMatchObject({
+      incarnon: {
+        evolutions: [
+          { tier: 2, choices: [{ id: 'obex-armored-finisher', effects: [] }] },
+          { tier: 4, choices: [{ effects: [add, { ...add, condition }] }] },
+        ],
+      },
+    });
   });
 });
 

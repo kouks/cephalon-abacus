@@ -27,7 +27,7 @@ const weaponOf = (weaponClass: string) => `{
     { AttackName = "Slam Attack", Damage = { Impact = 300 }, CritChance = 0.1, CritMultiplier = 2,
       StatusChance = 0.2, FireRate = 1, ShotType = "AoE", Range = 5,
       Falloff = { StartRange = 0, EndRange = 5, Reduction = 0.5 }, ForcedProcs = { "Impact" } },
-    { AttackName = "Spectral Dagger", Damage = { Heat = 1 } },
+    { AttackName = "Odd Swing", Damage = { Heat = 1 } },
   },
 }`;
 
@@ -84,7 +84,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
   it('notes an attack it has no rule for, and a class whose heavy procs it doesn’t know', () => {
     const { notes } = meleeFrom(weaponOf('Glaive'));
     expect(notes).toEqual([
-      'leftOut.Spectral Dagger.Attacks: "no rule"',
+      'leftOut.Odd Swing.Attacks: "no rule"',
       'Heavy Attack.ForcedProcs: "glaive"',
     ]);
   });
@@ -102,7 +102,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
   it('swings Shattered Lash’s thrust as its normal attack, and its sweep as one of its own', () => {
     const lash = weaponOf('Exalted Weapon')
       .replace('"Normal Attack"', '"Damage"')
-      .replace('"Spectral Dagger"', '"Arcing Damage"');
+      .replace('"Odd Swing"', '"Arcing Damage"');
     const { attacks } = meleeFrom(lash);
     expect(attacks.map(({ id }) => id)).toEqual([
       'normal',
@@ -121,7 +121,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
   it('gives a machete’s heavy attack its four hits of 125%, the third with Bleed (ABA-290)', () => {
     const { attacks, notes } = meleeFrom(weaponOf('Machete'));
     const later = ['heavy-second-hit', 'heavy-third-hit', 'heavy-fourth-hit'];
-    expect(notes).toEqual(['leftOut.Spectral Dagger.Attacks: "no rule"']);
+    expect(notes).toEqual(['leftOut.Odd Swing.Attacks: "no rule"']);
     expect(attacks.map(({ id }) => id)).toEqual([
       'normal',
       'heavy',
@@ -146,8 +146,8 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       ShotType = "Hit-Scan", CritChance = 0.24, CritMultiplier = 2.2, StatusChance = 0.09,
       FireRate = 1, PunchThrough = 1, ChargeTime = 0.39, ForcedProcs = { "Impact" },
       Falloff = { StartRange = 10, EndRange = 30, Reduction = 0.9375 } },
-    { AttackName = "Spectral Dagger"`;
-    const gunblade = weaponOf('Gunblade').replace('{ AttackName = "Spectral Dagger"', gun);
+    { AttackName = "Odd Swing"`;
+    const gunblade = weaponOf('Gunblade').replace('{ AttackName = "Odd Swing"', gun);
     const { weapon, attacks } = meleeFrom(gunblade);
     expect(attacks[1]).toMatchObject({
       damage: { blast: 320 },
@@ -179,9 +179,9 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
   it('fires a bayonet’s Gunshot on its combos’ ranged hits (Harrowing Spire’s page, ABA-472)', () => {
     const shot = `{ AttackName = "Gunshot", Damage = { Puncture = 182 }, ShotType = "Projectile",
       CritChance = 0.4, CritMultiplier = 3.2, StatusChance = 0.2, FireRate = 1 },
-    { AttackName = "Spectral Dagger"`;
+    { AttackName = "Odd Swing"`;
     const { weapon, attacks } = meleeFrom(
-      weaponOf('Bayonet').replace('{ AttackName = "Spectral Dagger"', shot),
+      weaponOf('Bayonet').replace('{ AttackName = "Odd Swing"', shot),
     );
     expect(weapon['melee']).toMatchObject({ ranged: 'gunshot' });
     expect(attacks.find(({ id }) => id === 'gunshot')).toMatchObject({ inCombo: true });
@@ -226,25 +226,26 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
         'Damage = { Radiation = 360 }, ShotType = "Projectile", ShotSpeed = 60, Range = 21',
       );
     const { weapon, attacks } = meleeFrom(innodem);
-    expect(attacks.map(({ id }) => id)).not.toContain('spectral-dagger');
+    expect(attacks.map(({ id }) => id)).not.toContain('odd-swing');
     expect(weapon).toMatchObject({
       incarnon: {
-        attacks: [
-          { id: 'spectral-dagger', shotType: 'projectile', projectileSpeed: 60, range: 21 },
-        ],
+        attacks: [{ id: 'odd-swing', shotType: 'projectile', projectileSpeed: 60, range: 21 }],
         charge: { source: 'heavyAtCombo', combo: 5, duration: 90 },
       },
     });
   });
 
-  it('notes a Genesis form with no attacks of its own', () => {
+  it('gives a Genesis form, which the data gives a duration, no attacks of its own (ABA-481)', () => {
     const genesis = weaponOf('Dagger').replace(
       'MaxRank = 30,',
       'MaxRank = 30, IncarnonDuration = 180,',
     );
-    const { weapon, notes } = meleeFrom(genesis);
-    expect(weapon).not.toHaveProperty('incarnon');
-    expect(notes).toContain('Incarnon: "a form with no attacks of its own"');
+    expect(meleeFrom(genesis).weapon['incarnon']).toEqual({
+      attacks: [],
+      charge: { source: 'heavyAtCombo', combo: 6, duration: 180 },
+      evolutions: [],
+    });
+    expect(meleeFrom(weaponOf('Dagger')).weapon).not.toHaveProperty('incarnon');
   });
 
   it('links a throw’s bounce explosion, which none sets off without Volatile Rebound (ABA-442)', () => {
@@ -252,7 +253,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.2, FireRate = 1, ShotType = "AoE",
       Falloff = { StartRange = 0, EndRange = 4.8, Reduction = 0.4 } },`;
     const glaive = weaponOf('Glaive').replace(
-      '{ AttackName = "Spectral Dagger", Damage = { Heat = 1 } },',
+      '{ AttackName = "Odd Swing", Damage = { Heat = 1 } },',
       `{ AttackName = "Throw", Damage = { Slash = 100 }, CritChance = 0.1, CritMultiplier = 2,
         StatusChance = 0.2, FireRate = 1, ShotType = "Thrown", Range = 30 },
       ${explosion('Throw Bounce Explosion')} ${explosion('Throw Recall Explosion')}`,

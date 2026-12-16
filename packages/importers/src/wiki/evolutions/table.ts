@@ -13,16 +13,19 @@ export type EvolutionChoice = {
   readonly values: readonly Values[];
 };
 
-/** A page's Evolutions table: the weapons it is for, and each choice from tier 2 on. */
+/** A page's Evolutions table: its weapons, the form's lines, and each choice from tier 2 on. */
 export type EvolutionTable = {
   readonly variants: readonly string[];
+  /** Tier 1's lines, the form itself: a melee Genesis's bonuses while it is on (ABA-481). */
+  readonly form: readonly string[];
   readonly choices: readonly EvolutionChoice[];
 };
 
 const valuesOf = (cell: Cell): Values =>
   Object.fromEntries(
-    [...cell.content.matchAll(/\b([A-Z])\s*=\s*([^<\n]+)/g)].map(([, key = '', value = '']) => [
-      key,
+    // A key may be written in lower case: Obex's "x = 50".
+    [...cell.content.matchAll(/\b([A-Za-z])\s*=\s*([^<\n]+)/g)].map(([, key = '', value = '']) => [
+      key.toUpperCase(),
       plainOf(value),
     ]),
   );
@@ -62,7 +65,7 @@ const rowsIn = (page: string): readonly string[] => {
 
 /**
  * A page's Evolutions table (ABA-260): the variants its header names (or the page's own weapon,
- * where it names none: Onos), and each choice from tier 2 on, tier 1 being the form.
+ * where it names none: Onos), the form's lines (tier 1), and each choice from tier 2 on.
  */
 export const evolutionTableOf = (page: string, weapon: string): EvolutionTable => {
   const rows = rowsIn(page);
@@ -72,13 +75,14 @@ export const evolutionTableOf = (page: string, weapon: string): EvolutionTable =
   const variants = named.length > 0 ? named : [weapon];
   const count = named.length;
   let tier = 0;
-  const choices = rows.slice(first).flatMap((row) => {
+  const all = rows.slice(first).flatMap((row) => {
     tier = tierIn(row) ?? tier;
     const isChoice = row.startsWith('|') || tierIn(row) !== undefined;
-    const choice = isChoice && tier > 1 ? choiceOf(tier, row, count) : undefined;
+    const choice = isChoice && tier > 0 ? choiceOf(tier, row, count) : undefined;
     return choice === undefined ? [] : [choice];
   });
-  return { variants, choices };
+  const form = all.filter((choice) => choice.tier === 1).flatMap(({ lines }) => lines);
+  return { variants, form, choices: all.filter((choice) => choice.tier > 1) };
 };
 
 /** A choice's lines for one variant of the table, its values in place. */
