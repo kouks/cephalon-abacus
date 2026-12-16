@@ -67,7 +67,7 @@ it('shows the default build’s results against the default target, and how far 
   expect(screen.getByText('Clem · level 9,999')).toBeTruthy();
   expect(screen.getByRole('checkbox', { name: 'Steel Path', checked: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'A · Felarx' })).toBeTruthy();
-  expect(screen.getByText('Update 44 · 44.1.4.1')).toBeTruthy();
+  expect(screen.getByText('Update 45 · 45.0.3')).toBeTruthy();
   const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
   expect(progress.getAttribute('aria-valuenow')).toBe('200');
 });

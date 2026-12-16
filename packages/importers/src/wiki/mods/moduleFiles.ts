@@ -1,5 +1,6 @@
 import type { Module } from '@abacus/data/schema/module';
 
+import type { Correction } from '../corrections';
 import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
 import { wikiPage } from '../modules';
@@ -44,6 +45,8 @@ export type ModuleSources = {
   readonly overrides: Readonly<Record<Folder, readonly ModOverride[]>>;
   /** Modules a person keeps out, each with its reason. Absent: none. */
   readonly leftOut?: Readonly<Partial<Record<Folder, readonly LeftOutModule[]>>>;
+  /** Fixes to the wiki's entries (ABA-491). Absent: none. */
+  readonly corrections?: Readonly<Partial<Record<Folder, readonly Correction[]>>>;
   /** The library's sets (`sets/`): a piece of another waits for it. */
   readonly sets: ReadonlySet<string>;
   readonly gameVersion: string;
@@ -102,6 +105,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
     source,
     gameVersion: sources.gameVersion,
     overrides: sources.overrides[folder],
+    corrections: sources.corrections?.[folder] ?? [],
   };
   const { modules, notes } = IMPORTERS[folder](options);
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === KEYS[folder]) ?? [];

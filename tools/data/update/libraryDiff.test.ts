@@ -44,6 +44,14 @@ describe('the library diff (ABA-47)', () => {
     ]);
   });
 
+  it('counts no stamp as a change, an Incarnon evolution’s inside a whole list too (ABA-491)', () => {
+    const evolutions = (gameVersion: string, value: number) => ({
+      incarnon: { evolutions: [{ tier: 2, choices: [{ id: 'reverie', gameVersion, value }] }] },
+    });
+    expect(fieldChanges(evolutions('44.1', 1), evolutions('45.0', 1))).toEqual([]);
+    expect(fieldChanges(evolutions('44.1', 1), evolutions('45.0', 2))).toHaveLength(1);
+  });
+
   it('keys a list of items by id, and keeps other lists whole', () => {
     const was = { attacks: [{ id: 'a', x: 1 }], flags: ['boss'] };
     const is = {

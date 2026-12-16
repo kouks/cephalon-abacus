@@ -52,15 +52,15 @@ const TRAITS: Readonly<Record<string, readonly RivenStatId[]>> = {
   'Gas Damage': ['gas'],
   'Heavy Attack Wind Up Speed': ['heavyWindUp'],
   'Magnetic Damage': ['magnetic'],
-  'Melee Damage On Heavy Attack': ['heavyDamage'],
+  'Melee Damage on Heavy Attack': ['heavyDamage'],
   'Parry Angle': ['parryAngle'],
   'Radiation Damage': ['radiation'],
   'Reload While Holstered': ['reloadWhileHolstered'],
   'Slam Attack Damage': ['slamDamage'],
   'Status Damage': ['statusDamage'],
   'Viral Damage': ['viral'],
-  'Weakpoint Damage': ['weakPointDamage'],
-  'Weakpoint Critical Chance': ['weakPointCritChance'],
+  'Weak Point Damage': ['weakPointDamage'],
+  'Weak Point Critical Chance': ['weakPointCritChance'],
 };
 
 export type RivenImport = { readonly source: string; readonly gameVersion: string };

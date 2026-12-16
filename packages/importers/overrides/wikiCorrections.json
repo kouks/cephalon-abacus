@@ -858,6 +858,18 @@
       "entry": "Prisma Obex",
       "fields": { "IncarnonDuration": 90 },
       "reason": "Obex's Incarnon form lasts 90 s, as its Genesis page and the wiki's Incarnon page say; the data has 180 (ABA-481)."
+    },
+    {
+      "entry": "Corecracker",
+      "attack": "Alt-Fire",
+      "fields": { "AttackIndex": 2 },
+      "reason": "Its page: the alternate fire \"shoots all remaining rounds in the magazine in a quick burst\", whose \"shots explode in a 4 meter radius\". The data gives all three attacks AttackIndex 1, so no explosion can name it as its parent (ABA-491)."
+    },
+    {
+      "entry": "Corecracker",
+      "attack": "Alt-Fire Radial Attack",
+      "fields": { "AttackParentIndex": 2, "FireRate": 4.1667 },
+      "reason": "Its page: the alternate fire's \"shots explode in a 4 meter radius\", so each goes off with a shot, at the alt-fire's fire rate, which the data leaves out (ABA-491)."
     }
   ]
 }

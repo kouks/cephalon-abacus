@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 
 import { describe, expect, it } from 'vitest';
 
@@ -13,6 +14,11 @@ import { judged, moduleFiles } from './moduleFiles';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+
+/** The version the library was written at, which its import must give again. */
+const { gameVersion } = JSON.parse(read('packages/data/library/mods/rifle.json')) as {
+  gameVersion: string;
+};
 
 const libraryOf = (folder: string) =>
   readdirSync(path.join(root, `packages/data/library/${folder}`)).flatMap(
@@ -39,20 +45,32 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
   const file = modOverridesFileSchema.parse(
     JSON.parse(read(`packages/importers/overrides/${folder}.json`)),
   );
-  const { overrides } = file;
+  const { overrides, corrections } = file;
   const source = read(`packages/importers/wiki/${folder}.lua`);
-  const imported = importer({ source, gameVersion: '44.1.4.1', overrides });
+  const imported = importer({ source, gameVersion, overrides, corrections });
 
   it.each(libraryOf(folder).map((module) => [module['id'], module] as const))(
     'imports %s as the library has it, with its overrides',
     (id, module) => {
       const found = imported.modules.find((each) => each.id === id);
       const notes = imported.notes.filter((note) => note.weapon === module['name']);
-      // Each at the version it was checked against: Update 45's came in early (ABA-411).
-      const atOwn = found && { ...found, gameVersion: module['gameVersion'] };
-      expect(atOwn, JSON.stringify(notes)).toEqual(module);
+      expect(found, JSON.stringify(notes)).toEqual(module);
     },
   );
+
+  it('keeps a correction only while the wiki’s own text maps to other effects (ABA-491)', () => {
+    const effectsOf = (given: typeof corrections) =>
+      new Map(
+        importer({ source, gameVersion: '1', overrides: [], corrections: given }).modules.map(
+          ({ name, effects }) => [name, effects],
+        ),
+      );
+    const [wiki, corrected] = [effectsOf([]), effectsOf(corrections)];
+    const stale = corrections.filter(
+      ({ entry }) => !wiki.has(entry) || isDeepStrictEqual(wiki.get(entry), corrected.get(entry)),
+    );
+    expect(stale.map(({ entry }) => entry)).toEqual([]);
+  });
 
   it('maps every entry, or says why not', () => {
     const failed = new Set(
@@ -75,40 +93,29 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
   });
 });
 
-/** Each module at the version the library checked it against: Update 45's came in early (ABA-411). */
-const atOwnVersions = (written: ModuleFile, kept: ModuleFile): ModuleFile => {
-  const own = new Map(kept.items.map(({ id, gameVersion }) => [id, gameVersion]));
-  const items = written.items.map((item) => ({
-    ...item,
-    gameVersion: own.get(item.id) ?? item.gameVersion,
-  }));
-  return { ...written, items };
-};
-
 describe('the library’s mod and arcane files (ABA-161)', () => {
   const sets = JSON.parse(read('packages/data/library/sets/sets.json')) as {
     items: { id: string }[];
   };
+  const overridesOf = (folder: string) =>
+    modOverridesFileSchema.parse(JSON.parse(read(`packages/importers/overrides/${folder}.json`)));
+  const mods = overridesOf('mods');
+  const arcanes = overridesOf('arcanes');
   const sources: ModuleSources = {
     modules: {
       mods: read('packages/importers/wiki/mods.lua'),
       arcanes: read('packages/importers/wiki/arcanes.lua'),
     },
-    overrides: {
-      mods: modOverridesFileSchema.parse(JSON.parse(read('packages/importers/overrides/mods.json')))
-        .overrides,
-      arcanes: modOverridesFileSchema.parse(
-        JSON.parse(read('packages/importers/overrides/arcanes.json')),
-      ).overrides,
-    },
+    overrides: { mods: mods.overrides, arcanes: arcanes.overrides },
+    corrections: { mods: mods.corrections, arcanes: arcanes.corrections },
     sets: new Set(sets.items.map(({ id }) => id)),
-    gameVersion: '44.1.4.1',
+    gameVersion,
   };
 
   it.each(['mods', 'arcanes'] as const)('writes %s as the library has them', (folder) => {
     for (const [file, content] of Object.entries(moduleFiles(folder, sources))) {
       const kept = JSON.parse(read(`packages/data/library/${folder}/${file}.json`)) as ModuleFile;
-      expect(atOwnVersions(content, kept)).toEqual(kept);
+      expect(content).toEqual(kept);
     }
   });
 

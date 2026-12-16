@@ -1799,6 +1799,14 @@
           "afterCharge": "none"
         }
       }
+    },
+    {
+      "weapon": "vondar",
+      "reason": "Its alt-fire launches its missiles only once 18 hits have charged it (its page), a gauge the gated alt-fires wait for (ABA-468). Its page also says multishot adds damage, not projectiles, which the library doesn't model. The data module gives it no Family; it has no variants, so it is a family of its own (ABA-491).",
+      "omitAttacks": ["alternate-fire"],
+      "fields": {
+        "family": "vondar"
+      }
     }
   ]
 }

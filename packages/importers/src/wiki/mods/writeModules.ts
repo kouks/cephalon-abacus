@@ -43,6 +43,7 @@ const sources: ModuleSources = {
   },
   overrides: { mods: files.mods.overrides, arcanes: files.arcanes.overrides },
   leftOut: { mods: files.mods.leftOut, arcanes: files.arcanes.leftOut },
+  corrections: { mods: files.mods.corrections, arcanes: files.arcanes.corrections },
   sets: new Set(sets.items.map(({ id }) => id)),
   gameVersion,
 };

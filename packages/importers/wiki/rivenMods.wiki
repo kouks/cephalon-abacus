@@ -59,23 +59,21 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Faction Damage || x1.46 — x1.56 || x1.60 — x1.74 || x1.36 — x1.45 || x1.48 — x1.59 || x0.55 — x0.64 || x0.71 — x0.76 || 
 |-
-| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Elemental Damage {{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
+| style="text-align: left | Physical Damage{{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
 | style="text-align: left | Critical Chance || 151.9% — 185.6% || 200.5% — 245.0% || 121.5% — 148.5% || 160.4% — 196.0% || -121.5% — -148.5% || -80.2% — -98.0% || 
 |-
 | style="text-align: left | Critical Damage || 121.5% — 148.5% || 160.4% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
 |-
-| style="text-align: left | Damage || 167.1% — 204.2% || 220.5% — 269.5% || 133.7% — 163.4% || 176.4% — 215.6% || -133.7% — -163.4% || &#x2007;-88.2% — -107.8% || 
+| style="text-align: left | Damage || 167.1% — 204.2% || 220.5% — 269.5% || 133.6% — 163.3% || 176.4% — 215.6% || -133.6% — -163.3% || &#x2007;-88.2% — -107.8% || 
 |-
-| style="text-align: left | Rate of Fire || 60.8% — 74.3% || 80.2% — 98.1% || 48.6% — 59.4% || 64.2% — 78.5% || -48.6% — -59.4% || -32.1% — -39.2% || 
+| style="text-align: left | Rate of Fire || 60.8% — 74.3% || 80.2% — 98.1% || 48.6% — 59.4% || 64.2% — 78.4% || -48.6% — -59.4% || -32.1% — -39.2% || 
 |-
 | style="text-align: left | Projectile Speed || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
 |-
-| style="text-align: left | Physical Damage || 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.1% — -78.4% || 
-|-
-| style="text-align: left | Magazine Capacity || 50.6% — 61.9% || 66.82% — 81.7%&#x2007; || 40.5% — 49.5% || 53.5% — 65.3% || -40.5% — -49.5% || -26.7% — -32.7% || 
+| style="text-align: left | Magazine Capacity || 50.6% — 61.9% || 66.8% — 81.7%&#x2007; || 40.5% — 49.5% || 53.5% — 65.3% || -40.5% — -49.5% || -26.7% — -32.7% || 
 |-
 | style="text-align: left | Multishot || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
 |-
@@ -95,7 +93,7 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.5% — 44.6% || 48.1% — 58.8% ||  —  ||  —  || 
+| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.4% — 44.5% || 48.1% — 58.8% ||  —  ||  —  || 
 |-
 | style="text-align: left | Combined Elemental Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
@@ -105,9 +103,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Status Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
 |-
 |}
 |-|Shotgun Attribute Ranges=
@@ -120,21 +118,19 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Faction Damage || x1.46 — x1.56 || x1.60 — x1.74 || x1.36 — x1.45 || x1.48 — x1.59 || x0.55 — x0.64 || x0.71 — x0.76 || 
 |-
-| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Elemental Damage {{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
+| style="text-align: left | Physical Damage{{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
 | style="text-align: left | Critical Chance || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
 |-
 | style="text-align: left | Critical Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
 |-
-| style="text-align: left | Damage || 166.8% — 203.8% || 220.1% — 269.0% || 133.4% — 163.1% || 176.1% — 215.2% || -133.4% — -163.1% || &#x2007;-88.1% — -107.6% || 
+| style="text-align: left | Damage || 166.8% — 203.8% || 220.1% — 269.0% || 133.4% — 163.1% || 176.1% — 215.2% || -133.4% — -163.1% || &#x2007;-88.0% — -107.6% || 
 |-
 | style="text-align: left | Rate of Fire || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
 |-
 | style="text-align: left | Projectile Speed || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
-|-
-| style="text-align: left | Physical Damage || 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.1% — -78.4% || 
 |-
 | style="text-align: left | Magazine Capacity || 50.6% — 61.9% || 66.8% — 81.7% || 40.5% — 49.5% || 53.5% — 65.3% || -40.5% — -49.5% || -26.7% — -32.7% || 
 |-
@@ -150,13 +146,13 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Recoil || &#x2007;-91.1% — -111.4% || -120.3% — -147.0% || -72.9% — -89.1% || &#x2007;-96.2% — -117.6% || +72.9% — +89.1% || +48.1% — +58.8% || 
 |-
-| style="text-align: left | Zoom || 42.5% — 52.0% || 56.1% — 68.6% || 34.0% — 41.6% || 44.9% — 54.9% || -34.0% — -41.6% || -22.5% — -27.4% || 
+| style="text-align: left | Zoom || 42.5% — 52.0% || 56.1% — 68.6% || 34.0% — 41.6% || 44.9% — 54.9% || -34.0% — -41.6% || -22.4% — -27.4% || 
 |-
 ! colspan="8" | Spliced Attributes
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.5% — 44.6% || 48.1% — 58.8% ||  —  ||  —  || 
+| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.4% — 44.5% || 48.1% — 58.8% ||  —  ||  —  || 
 |-
 | style="text-align: left | Combined Elemental Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
@@ -166,9 +162,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Status Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
 |-
 |}
 |-|Pistol Attribute Ranges=
@@ -181,9 +177,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Faction Damage || x1.46 — x1.56 || x1.60 — x1.74 || x1.36 — x1.45 || x1.48 — x1.59 || x0.55 — x0.64 || x0.71 — x0.76 || 
 |-
-| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Elemental Damage {{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
+| style="text-align: left | Physical Damage{{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
 | style="text-align: left | Critical Chance || 151.9% — 185.6% || 200.5% — 245.0% || 121.5% — 148.5% || 160.4% — 196.0% || -121.5% — -148.5% || -80.2% — -98.0% || 
 |-
@@ -194,8 +190,6 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 | style="text-align: left | Rate of Fire || 75.6% — 92.4% || &#x2007;99.8% — 122.0% || 60.5% — 74.0% || 79.9% — 97.6% || -60.5% — -74.0% || -39.9% — -48.8% || 
 |-
 | style="text-align: left | Projectile Speed || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
-|-
-| style="text-align: left | Physical Damage || 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.1% — -78.4% || 
 |-
 | style="text-align: left | Magazine Capacity || 50.6% — 61.9% || 66.8% — 81.7% || 40.5% — 49.5% || 53.5% — 65.3% || -40.5% — -49.5% || -26.7% — -32.7% || 
 |-
@@ -217,7 +211,7 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.5% — 44.6% || 48.1% — 58.8% ||  —  ||  —  || 
+| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.4% — 44.5% || 48.1% — 58.8% ||  —  ||  —  || 
 |-
 | style="text-align: left | Combined Elemental Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
@@ -227,9 +221,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Status Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
 |-
 |}
 |-|Archgun Attribute Ranges=
@@ -238,23 +232,21 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Ammo Maximum || 101.2% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.6% || -80.9% — -98.9% || -53.4% — -65.3% || 
+| style="text-align: left | Ammo Maximum || 101.1% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.5% || -80.9% — -98.9% || -53.4% — -65.3% || 
 |-
 | style="text-align: left | Faction Damage || x1.46 — x1.56 || x1.60 — x1.74 || x1.36 — x1.45 || x1.48 — x1.59 || x0.55 — x0.64 || x0.71 — x0.76 || 
 |-
-| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| 121.2% — 148.1% || 160.0% — 195.5% || &#x2007;97.0% — 118.5% || 128.0% — 156.4% || &#x2007;-97.0% — -118.5% || -64.0% — -78.2% || 
+| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| 121.2% — 148.1% || 160.0% — 195.5% || &#x2007;97.0% — 118.5% || 128.0% — 156.4% ||  —  ||  —  || 
 |-
-| style="text-align: left | Elemental Damage {{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Physical Damage{{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
-| style="text-align: left | Critical Chance || 101.2% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.6% || -80.9% — -98.9% || -53.4% — -65.3% || 
+| style="text-align: left | Critical Chance || 101.1% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.5% || -80.9% — -98.9% || -53.4% — -65.3% || 
 |-
-| style="text-align: left | Critical Damage || 81.1% — 99.1% || 107.1% — 130.8% || 64.9% — 79.3% || &#x2007;85.6% — 104.7% || -64.9% — -79.3% || -52.3% — -42.8% || 
+| style="text-align: left | Critical Damage || 81.1% — 99.1% || 107.1% — 130.8% || 64.9% — 79.3% || &#x2007;85.6% — 104.7% || -64.9% — -79.3% || -42.8% — -52.3% || 
 |-
-| style="text-align: left | Damage || 101.2% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.6% || -80.9% — -98.9% || -53.4% — -65.3% || 
+| style="text-align: left | Damage || 101.1% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.5% || -80.9% — -98.9% || -53.4% — -65.3% || 
 |-
-| style="text-align: left | Rate of Fire || 60.8% — 74.3% || 80.2% — 98.1% || 48.6% — 59.4% || 64.2% — 78.5% || -48.6% — -59.4% || -32.1% — -39.2% || 
-|- 
-| style="text-align: left | Physical Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Rate of Fire || 60.8% — 74.3% || 80.2% — 98.1% || 48.6% — 59.4% || 64.2% — 78.4% || -48.6% — -59.4% || -32.1% — -39.2% || 
 |-
 | style="text-align: left | Magazine Capacity || 61.1% — 74.6% || 80.6% — 98.5% || 48.8% — 59.7% || 64.5% — 78.8% || -48.8% — -59.7% || -32.2% — -39.4% || 
 |-
@@ -262,7 +254,7 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Punch Through || 2.7m — 3.3m || 3.6m — 4.4m || 2.2m — 2.7m || 2.9m — 3.5m ||  —  ||  —  || 
 |-
-| style="text-align: left | Reload Speed || 101.2% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.6% || -80.9% — -98.9% || -53.4% — -65.3% || 
+| style="text-align: left | Reload Speed || 101.1% — 123.6% || 133.5% — 163.2% || 80.9% — 98.9% || 106.8% — 130.5% || -80.9% — -98.9% || -53.4% — -65.3% || 
 |- 
 | style="text-align: left | Status Chance || 61.1% — 74.6% || 80.6% — 98.5% || 48.8% — 59.7% || 64.5% — 78.8% || -48.8% — -59.7% || -32.2% — -39.4% || 
 |-
@@ -276,7 +268,7 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.5% — 44.6% || 48.1% — 58.8% ||  —  ||  —  || 
+| style="text-align: left | Ammo Efficiency || 45.6% — 55.7% || 60.1% — 73.5% || 36.4% — 44.5% || 48.1% — 58.8% ||  —  ||  —  || 
 |-
 | style="text-align: left | Combined Elemental Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
@@ -284,9 +276,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Status Damage || &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Damage || 227.8% — 278.4% || 300.7% — 367.5% || 182.3% — 222.8% || 240.6% — 294.0% ||  —  ||  —  || 
 |-
-| style="text-align: left | Weakpoint Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
+| style="text-align: left | Weak Point Critical Chance || 250.6% — 306.3% || 330.8% — 404.3% || 200.5% — 245.0% || 264.6% — 323.4% ||  —  ||  —  || 
 |-
 |}
 |-|Melee Attribute Ranges=
@@ -295,19 +287,19 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 ! Attribute !! {{Text|green|+3 -1 (Positive)}} !! {{Text|green|+2 -1 (Positive)}} !! {{Text|green|+3 -0 (Positive)}} !! {{Text|green|+2 -0 (Positive)}} !! {{Text|red|+3 -1 (Negative)}} !! {{Text|red|+2 -1 (Negative)}} !!   Notes
 |-
-| style="text-align: left | Additional Combo Count Chance || 59.5% — 72.7% || 78.6% — 96.0% || 47.6% — 58.2% || 62.8% — 76.8% ||  —  ||  —  || 
+| style="text-align: left | Additional Combo Count Chance || 59.5% — 72.7% || 78.5% — 96.0% || 47.6% — 58.2% || 62.8% — 76.8% ||  —  ||  —  || 
 |-
 | style="text-align: left | Chance to Gain Combo Count ||  —  ||  —  ||  —  ||  —  || &#x2007;-84.9% — -103.8% || -56.1% — -68.5% || 
 |-
 | style="text-align: left | Faction Damage || x1.46 — x1.56 || x1.60 — x1.74 || x1.36 — x1.45 || x1.48 — x1.59 || x0.55 — x0.64 || x0.71 — x0.76 || 
 |-
-| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% || -72.9% — -89.1% || -48.1% — -58.8% || 
+| style="text-align: left | Elemental Damage{{D|Cold|ㅤ}}{{D|Electricity|ㅤ}}{{D|Heat|ㅤ}}{{D|Toxin|ㅤ}}|| &#x2007;91.1% — 111.4% || 120.3% — 147.0% || 72.9% — 89.1% || &#x2007;96.2% — 117.6% ||  —  ||  —  || 
 |-
-| style="text-align: left | Elemental Damage {{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 121.5% — 148.5% || 160.3% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
+| style="text-align: left | Physical Damage{{D|Impact|ㅤ}} {{D|Puncture|ㅤ}} {{D|Slash|ㅤ}}|| 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
 | style="text-align: left | Combo Duration || &#x2007;8.2s — 10.0s || 10.8s — 13.2s || 6.6s — 8.0s || &#x2007;8.7s — 10.6s || -6.6s — -8.0s || -4.3s — -5.3s || 
 |-
-| style="text-align: left | Critical Chance (x2 for Heavy Attacks) || 182.3% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
+| style="text-align: left | Critical Chance (x2 for Heavy Attacks) || 182.2% — 222.8% || 240.6% — 294.0% || 145.8% — 178.2% || 192.5% — 235.2% || -145.8% — -178.2% || &#x2007;-96.2% — -117.6% || 
 |-
 | style="text-align: left | Critical Chance for Slide Attack || 121.5% — 148.5% || 160.4% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
 |-
@@ -317,11 +309,9 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Finisher Damage || 121.2% — 148.1% || 160.0% — 195.5% || &#x2007;97.0% — 118.5% || 128.0% — 156.4% || &#x2007;-97.0% — -118.5% || -64.0% — -78.2% || 
 |-
-| style="text-align: left | Attack Speed || 55.6% — 67.9% || 73.4% — 89.7% || 44.5% — 54.4% || 58.7% — 71.7% || -44.5% — -54.4% || -29.4% — -35.9% || 
+| style="text-align: left | Attack Speed || 55.6% — 67.9% || 73.4% — 89.7% || 44.5% — 54.4% || 58.7% — 71.7% || -44.5% — -54.4% || -29.3% — -35.9% || 
 |-
-| style="text-align: left | Initial Combo || 24.8 — 30.3 || 32.7 — 40.0 || 19.9 — 24.3 || 26.2 — 32.0 || -19.9 — -24.3 || -13.1 — -16.0 || 
-|-
-| style="text-align: left | Physical Damage || 121.5% — 148.5% || 160.4% — 196.0% || &#x2007;97.2% — 118.8% || 128.3% — 156.8% || &#x2007;-97.2% — -118.8% || -64.2% — -78.4% || 
+| style="text-align: left | Initial Combo || 24.8 — 30.3 || 32.7 — 40.0 || 19.8 — 24.2 || 26.1 — 32.0 ||  —  ||  —  || 
 |-
 | style="text-align: left | Heavy Attack Efficiency || 74.4% — 90.9% || &#x2007;98.2% — 120.0% || 59.5% — 72.7% || 78.5% — 96.0% || -59.5% — -72.7% || -39.3% — -48.0% || 
 |-
@@ -343,7 +333,7 @@ Riven Mods are unique compared to other Mods in a variety of ways:
 |-
 | style="text-align: left | Melee Damage on Heavy Attack || 121.2% — 148.1% || 160.0% — 195.5% || &#x2007;97.0% — 118.5% || 128.0% — 156.4% ||  —  ||  —  || 
 |-
-| style="text-align: left | Parry Angle || &#x2007;82.0% — 100.2% || 108.3% — 132.3% || 65.6% — 80.2% || &#x2007;86.6% — 105.6% ||  —  ||  —  || 
+| style="text-align: left | Parry Angle || &#x2007;82.0% — 100.2% || 108.3% — 132.3% || 65.6% — 80.2% || &#x2007;86.6% — 105.9% ||  —  ||  —  || 
 |-
 | style="text-align: left | Slam Attack Damage || 121.2% — 148.1% || 160.0% — 195.5% || &#x2007;97.0% — 118.5% || 128.0% — 156.4% ||  —  ||  —  || 
 |-
@@ -821,103 +811,103 @@ The 32 traits and their base values for Rank 8 (max rank) Rivens are as follows.
 {| class="wikitable sortable"
 |+ Attributes and their base value<ref name="ExportUpgrades_en.json">ExportUpgrades_en.json file from [[Public Export]]</ref>
 |-
-! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol !! Archgun !! Melee / Zaw
+! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol / Kitgun !! Archgun !! Melee / Zaw
 |-
-| style="text-align: left | Additional [[Melee#Combo Counter|Combo Count]] Chance<sup>1</sup>
-| style="text-align: left | Laci || Nus || – || – || – || – || 58.77%
+| style="text-align: left" | Additional [[Melee#Combo Counter|Combo Count]] Chance<sup>1</sup>
+| style="text-align: left" | Laci || Nus || – || – || – || – || 58.77%
 |-
-| style="text-align: left | Chance to Gain [[Melee#Combo Counter|Combo Count]]<sup>3</sup>
-| style="text-align: left | – || – || – || – || – || – || 104.85%
+| style="text-align: left" | Chance to Gain [[Melee#Combo Counter|Combo Count]]<sup>3</sup>
+| style="text-align: left" | – || – || – || – || – || – || 104.85%
 |-
-| style="text-align: left | [[Ammo Maximum]]
-| style="text-align: left | Ampi || Bin || 49.95% || 90% || 90% || 99.9% || –
+| style="text-align: left" | [[Ammo Maximum]]
+| style="text-align: left" | Ampi || Bin || 49.95% || 90% || 90% || 99.9% || –
 |-
-| style="text-align: left | Damage vs. {{Faction|Corpus}}
-| style="text-align: left | Manti || Tron || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
+| style="text-align: left" | Damage vs. {{Faction|Corpus}}
+| style="text-align: left" | Manti || Tron || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
 |-
-| style="text-align: left | Damage vs. {{Faction|Grineer}}
-| style="text-align: left | Argi || Con || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
+| style="text-align: left" | Damage vs. {{Faction|Grineer}}
+| style="text-align: left" | Argi || Con || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
 |-
-| style="text-align: left | Damage vs. {{Faction|Infested}}
-| style="text-align: left | Pura || Ada || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
+| style="text-align: left" | Damage vs. {{Faction|Infested}}
+| style="text-align: left" | Pura || Ada || x0.45 || x0.45 || x0.45 || x0.45 || x0.45
 |-
-| style="text-align: left | {{D|Cold}} Damage<sup>1</sup>
-| style="text-align: left | Geli || Do || 90% || 90% || 90% || 119.7% || 90%
+| style="text-align: left" | {{D|Cold}} Damage<sup>1</sup>
+| style="text-align: left" | Geli || Do || 90% || 90% || 90% || 119.7% || 90%
 |-
-| style="text-align: left | [[Melee Combo#Combo Duration|Combo Duration]]
-| style="text-align: left | Tempi || Nem || – || – || – || – || 8.1s
+| style="text-align: left" | [[Melee Combo#Combo Duration|Combo Duration]]
+| style="text-align: left" | Tempi || Nem || – || – || – || – || 8.1s
 |-
-| style="text-align: left | [[Critical#Critical Hit Chance|Critical Chance]] /<br />Critical Chance (x2 for Heavy Attacks)
-| style="text-align: left | Crita || Cron || 149.99% || 90% || 149.99% || 99.9% || 180%
+| style="text-align: left" | [[Critical#Critical Hit Chance|Critical Chance]] /<br />Critical Chance (x2 for Heavy Attacks)
+| style="text-align: left" | Crita || Cron || 149.994% || 90% || 149.994% || 99.9% || 180%
 |-
-| style="text-align: left | [[Critical#Critical Hit Chance|Critical Chance]] for [[Slide Attack]]
-| style="text-align: left | Pleci || Nent || – || – || – || – || 120%
+| style="text-align: left" | [[Critical#Critical Hit Chance|Critical Chance]] for [[Slide Attack]]
+| style="text-align: left" | Pleci || Nent || – || – || – || – || 120.006%
 |-
-| style="text-align: left | [[Critical#Critical Damage Multiplier|Critical Damage]]
-| style="text-align: left | Acri || Tis || 119.997% || 90% || 90% || 80.1% || 90%
+| style="text-align: left" | [[Critical#Critical Damage Multiplier|Critical Damage]]
+| style="text-align: left" | Acri || Tis || 119.997% || 90% || 90% || 80.1% || 90%
 |-
-| style="text-align: left | [[Damage]] / <br />Melee Damage<sup>1</sup>
-| style="text-align: left | Visi || Ata || 165% || 164.7% || 219.6% || 99.9% || 164.7%
+| style="text-align: left" | [[Damage]] /<br />Melee Damage<sup>1</sup>
+| style="text-align: left" | Visi || Ata || 164.9997% || 164.7% || 219.6% || 99.9% || 164.7%<sup>1</sup>
 |-
-| style="text-align: left | {{D|Electricity}} Damage<sup>1</sup>
-| style="text-align: left | Vexi || Tio || 90% || 90% || 90% || 119.7% || 90%
+| style="text-align: left" | {{D|Electricity}} Damage<sup>1</sup>
+| style="text-align: left" | Vexi || Tio || 90% || 90% || 90% || 119.7% || 90%
 |-
-| style="text-align: left | {{D|Heat}} Damage<sup>1</sup>
-| style="text-align: left | Igni || Pha || 90% || 90% || 90% || 119.7% || 90%
+| style="text-align: left" | {{D|Heat}} Damage<sup>1</sup>
+| style="text-align: left" | Igni || Pha || 90% || 90% || 90% || 119.7% || 90%
 |-
-| style="text-align: left | [[Finisher]] Damage
-| style="text-align: left | Exi || Cta || – || – || – || – || 119.7%
+| style="text-align: left" | [[Finisher]] Damage
+| style="text-align: left" | Exi || Cta || – || – || – || – || 119.7%
 |-
-| style="text-align: left | [[Fire Rate]] (x2 for [[Bows]]) /<br />[[Attack Speed]]
-| style="text-align: left | Croni || Dra || 60.03% || 90% || 74.7% || 60.03% || 54.9%
+| style="text-align: left" | [[Fire Rate]] (x2 for [[Bows]]) /<br />[[Attack Speed]]
+| style="text-align: left" | Croni || Dra || 60.03% || 90% || 74.7% || 60.03% || 54.9%
 |-
-| style="text-align: left | [[Projectile Speed]]
-| style="text-align: left | Conci || Nak || 90% || 90% || 90% || – || –
+| style="text-align: left" | [[Projectile Speed]]
+| style="text-align: left" | Conci || Nak || 90% || 90% || 90% || – || –
 |-
-| style="text-align: left | [[Initial Combo]]
-| style="text-align: left | Para || Um || – || – || – || – || 24.5
+| style="text-align: left" | [[Initial Combo]]<sup>1</sup>
+| style="text-align: left" | Para || Um || – || – || – || – || 24.5016
 |-
-| style="text-align: left | {{D|Impact}} Damage<sup>2</sup>
-| style="text-align: left | Magna || Ton || 119.97% || 119.97% || 119.97% || 90% || 119.7%
+| style="text-align: left" | {{D|Impact}} Damage<sup>2</sup>
+| style="text-align: left" | Magna || Ton || 180% || 180% || 180% || 180% || 180%
 |-
-| style="text-align: left | [[Magazine Capacity]]
-| style="text-align: left | Arma || Tin || 49.995% || 49.995% || 49.995% || 60.3% || –
+| style="text-align: left" | [[Magazine Capacity]]
+| style="text-align: left" | Arma || Tin || 49.995% || 49.995% || 49.995% || 60.3% || –
 |-
-| style="text-align: left | [[Heavy Attack Efficiency]]
-| style="text-align: left | Forti || Us || – || – || – || – || 73.44%
+| style="text-align: left" | [[Heavy Attack Efficiency]]
+| style="text-align: left" | Forti || Us || – || – || – || – || 73.44%
 |-
-| style="text-align: left | [[Multishot]]
-| style="text-align: left | Sati || Can || 90% || 119.7% || 119.7% || 60.3% || –
+| style="text-align: left" | [[Multishot]]
+| style="text-align: left" | Sati || Can || 90% || 119.7% || 119.7% || 60.3% || –
 |-
-| style="text-align: left | {{D|Toxin}} Damage<sup>1</sup>
-| style="text-align: left | Toxi || Tox || 90% || 90% || 90% || 119.7% || 90%
+| style="text-align: left" | {{D|Toxin}} Damage<sup>1</sup>
+| style="text-align: left" | Toxi || Tox || 90% || 90% || 90% || 119.7% || 90%
 |-
-| style="text-align: left | [[Punch Through]]<sup>1</sup>
-| style="text-align: left | Lexi || Nok || 2.7m || 2.7m || 2.7m || 2.7m || –
+| style="text-align: left" | [[Punch Through]]<sup>1</sup>
+| style="text-align: left" | Lexi || Nok || 2.7m || 2.7m || 2.7m || 2.7m || –
 |-
-| style="text-align: left | {{D|Puncture}} Damage<sup>2</sup>
-| style="text-align: left | Insi || Cak || 119.997% || 119.997% || 119.997% || 90% || 119.997%
+| style="text-align: left" | {{D|Puncture}} Damage<sup>2</sup>
+| style="text-align: left" | Insi || Cak || 180% || 180% || 180% || 180% || 180%
 |-
-| style="text-align: left | [[Reload Speed]]
-| style="text-align: left | Feva || Tak || 49.995% || 49.995% || 49.995% || 99.9% || –
+| style="text-align: left" | [[Reload Speed]]
+| style="text-align: left" | Feva || Tak || 49.995% || 49.995% || 49.995% || 99.9% || –
 |-
-| style="text-align: left | [[Range]]
-| style="text-align: left | Locti || Tor || – || – || – || – || 1.94m
+| style="text-align: left" | [[Range]]
+| style="text-align: left" | Locti || Tor || – || – || – || – || 1.9422m
 |-
-| style="text-align: left | {{D|Slash}} Damage<sup>2</sup>
-| style="text-align: left | Sci || Sus || 119.97% || 119.97% || 119.97% || 90% || 119.7%
+| style="text-align: left" | {{D|Slash}} Damage<sup>2</sup>
+| style="text-align: left" | Sci || Sus || 180% || 180% || 180% || 180% || 180%
 |-
-| style="text-align: left | [[Status Effect#Status Chance|Status Chance]]
-| style="text-align: left | Hexa || Dex || 90% || 90% || 90% || 60.3% || 90%
+| style="text-align: left" | [[Status Effect#Status Chance|Status Chance]]
+| style="text-align: left" | Hexa || Dex || 90% || 90% || 90% || 60.3% || 90%
 |-
-| style="text-align: left | [[Status Duration]]
-| style="text-align: left | Deci || Des || 99.99% || 99.99% || 99.99% || 99.99% || 99.99%
+| style="text-align: left" | [[Status Duration]]
+| style="text-align: left" | Deci || Des || 99.99% || 99.99% || 99.99% || 99.99% || 99.99%
 |-
-| style="text-align: left | [[Weapon Recoil]]
-| style="text-align: left | Zeti || Mag || 90% || 90% || 90% || 90% || –
+| style="text-align: left" | [[Weapon Recoil]]
+| style="text-align: left" | Zeti || Mag || 90% || 90% || 90% || 90% || –
 |-
-| style="text-align: left | [[Zoom]]
-| style="text-align: left | Hera || Lis || 59.99% || 41.994% || 80.1% || 59.99% || –
+| style="text-align: left" | [[Zoom]]
+| style="text-align: left" | Hera || Lis || 59.994% || 41.994% || 80.1% || 59.994% || –
 |-
 |}
 ; Legend/Notes&#58;
@@ -929,14 +919,13 @@ The 32 traits and their base values for Rank 8 (max rank) Rivens are as follows.
 [[Robotic Weapons]] use the base values of their associated weapon class (e.g. {{Weapon|Deconstructor}} = Melee, {{Weapon|Sweeper}} = Shotgun, etc.).
 * Certain traits on existing Companion Rivens are considered ''"vintage"'' ([[Zoom]], [[Weapon Recoil]], [[Ammo Maximum]]). They can '''not''' be cycled into and can only be obtained through trading, making the traits they splice into also unobtainable on Companion Rivens.
 ** For the Melee weapon class, these include [[Combo Duration]], [[Critical Chance]] for [[Slide Attack]], [[Finisher Damage]], [[Heavy Attack Efficiency]], [[Initial Combo]], and [[Melee_Combo#Additional_Combo_Count_Chance|Chance to Gain Combo Count]].
-
 === Spliced Traits ===
 Using a {{Resource|Riven Splicer}}, players can combine two existing traits into a spliced trait. Note that spliced traits will <u>'''always'''</u> be positive. The 18 spliced traits and their base values are as follows.
 
 {| class="wikitable sortable"
 |+ Traits and their base values<ref name="ExportUpgrades_en.json"/>
 |-
-! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol !! Archgun !! Melee / Zaw
+! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol / Kitgun !! Archgun !! Melee / Zaw
 |-
 | [[Ammo Efficiency]]
 | Parci || Pia || 45% || 45% || 45% || 45% || –
@@ -959,25 +948,25 @@ Using a {{Resource|Riven Splicer}}, players can combine two existing traits into
 | {{D|Gas}} Damage
 | Cali || Fel || 90% || 90% || 90% || 90% || 90%
 |-
-| [[Heavy Attack Wind Up Speed]]
-| Veri || Lus || – || – || – || – || 119.7%
+| [[Heavy Attack Wind Up Speed]]<sup>2</sup>
+| Uti || Tia || – || – || – || – || 119.7%
 |-
 | {{D|Magnetic}} Damage
 | Magni || Bra || 90% || 90% || 90% || 90% || 90%
 |-
-| Melee Damage On Heavy Attack
-| Robi || Ndo || – || – || – || – || 119.7%
+| Melee Damage on Heavy Attack<sup>2</sup>
+| Tori || Bo || – || – || – || – || 119.7%
 |-
-| [[Melee#Blocking|Parry Angle]]<sup>1</sup>
+| [[Melee#Blocking|Parry Angle]]<sup>1,2</sup>
 | Defi || So || – || – || – || – || 81%
 |-
 | {{D|Radiation}} Damage
 | Radi || Lo || 90% || 90% || 90% || 90% || 90%
 |-
 | [[Reload#Reloading While Holstered|Reload While Holstered]]
-| Auxi || Rro || 90% || 90% || 90% || – || –
+| Parci || Pia || 90% || 90% || 90% || – || –
 |-
-| Slam Attack Damage
+| Slam Attack Damage<sup>2</sup>
 | Proci || Lam || – || – || – || – || 119.7%
 |-
 | [[Status Damage]]
@@ -986,14 +975,15 @@ Using a {{Resource|Riven Splicer}}, players can combine two existing traits into
 | {{D|Viral}} Damage
 | Cari || Sco || 90% || 90% || 90% || 90% || 90%
 |-
-| Weakpoint Damage
+| Weak Point Damage
 | Eni || Vo || 225% || 225% || 225% || 225% || –
 |-
-| Weakpoint Critical Chance
+| Weak Point Critical Chance
 | Exiti || Eus || 247.5% || 247.5% || 247.5% || 247.5% || –
 |}
 ; Legend/Notes&#58;
-<small><sup>1</sup>Bonus is a percentage despite not being shown as such in-game.</small>
+<small><sup>1</sup>Bonus is a percentage despite not being shown as such in-game.<br />
+<sup>2</sup>On [[Zaw]] Rivens, these traits currently use the prefix/suffix Laci / Nus.</small>
 
 {{PrettyCollapsible|Detailed Explanation of Attribute Value Formula
 |Width_Collapsed=85%
@@ -1002,233 +992,20 @@ Using a {{Resource|Riven Splicer}}, players can combine two existing traits into
 |Icon_Size=25px
 |Icon_Space=3px
 }}
-For ordinary rifle, shotgun and pistol Riven attributes, the attribute modifier before display conversion and rounding has the following mathematical form:
-	
+For all weapon classes (both ordinary and spliced traits), the following formula gives the mathematical attribute modifier before display conversion and rounding. The game uses single-precision intermediate calculations, so displayed values can differ at rounding boundaries:
+
 :{{MathText|1=''v'' = ''b'' × 10 × (''r'' + 1) × ''D'' × ''L'' × ''W''}}
-	
 :{{MathText|1=''W'' = 0.9 + 0.2''u''}}
-	
-The game performs the calculation step by step using 32-bit floating-point arithmetic.
-	
-	
-* ''v'' is the attribute modifier before display conversion and rounding.
-	
-* ''b'' is the attribute's base coefficient for the Riven's weapon class, listed in the tables below.
-	
-* ''r'' is the Riven's rank, from 0 to 8. The factor 10 is a fixed scaling constant.
-	
-* ''D'' is a constant [[Riven Disposition]] value of <code>1.2</code>.
-	
-* ''L'' is the bonus or malus multiplier from the table below, determined by the number of positive and negative attributes.
-	
-* ''u'' is the attribute's normalized quality value, with 0 ≤ ''u'' ≤ 1.
-	
-* ''W'' is the '''variation multiplier''', ranging from 0.9 to 1.1; ''u'' = 0.5 gives ''W'' = 1.
-	
-	
-Before display rounding, percentage modifiers use 100''v''%, except Ammo Efficiency and Chance to Gain Combo Count, which use −100''v''%. Faction damage uses ×(1 + ''v'').
-	
-	
-The bonus and malus multipliers (''L'') are:
-{| class="wikitable"
-|-
-! Type of Stats
-! Bonus
-! Malus/Negative/Curse
-|-
-| 2 Bonus, 0 Malus
-| 0.99
-| 0
-|-
-| 2 Bonus, 1 Malus
-| 1.2375
-| -0.495
-|-
-| 3 Bonus, 0 Malus
-| 0.75
-| 0
-|-
-| 3 Bonus, 1 Malus
-| 0.9375
-| -0.75
-|-
-|}
-*Note that when viewed in the trade or Mod Collection menus, a Riven's displayed weapon are always the base weapon variant named in the mod.
 
-=== Base Values ===
-The following table lists the base coefficients (''b'') for the 32 ordinary attributes. These coefficients are used with the rank factor in the formula above.
+* ''b'' is the trait's base coefficient: divide the Rank 8 base value in the tables above by 90 (or by 9000 for percentage traits). Use a negative ''b'' for [[Weapon Recoil]], [[Ammo Efficiency]], and Chance to Gain [[Melee#Combo Counter|Combo Count]].
+* ''r'' is the Riven's rank (0 to 8), and 10 is a fixed scaling constant.
+* ''D'' is the constant [[Riven Disposition]] multiplier of <code>1.2</code>.
+* ''L'' is the bonus or malus multiplier from the table in [[#Attribute Value Formula|Attribute Value Formula]] above.
+* ''u'' is the normalized roll quality (0 ≤ ''u'' ≤ 1), giving variation multiplier ''W'' ∈ [0.9, 1.1] (''u'' = 0.5 gives ''W'' = 1).
 
-{| class="wikitable sortable"
-|+ Ordinary attribute base coefficients (''b'')
-|-
-! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol / Kitgun !! Archgun !! Melee / Zaw
-|-
-| Additional [[Melee#Combo Counter|Combo Count]] Chance<sup>1</sup>
-| Laci || Nus || – || – || – || – || 0.00653
-|-
-| Chance to Gain [[Melee#Combo Counter|Combo Count]]<sup>3</sup>
-| – || – || – || – || – || – || -0.01165
-|-
-| [[Ammo Maximum]]
-| Ampi || Bin || 0.00555 || 0.01 || 0.01 || 0.0111 || –
-|-
-| Damage vs. {{Faction|Corpus}}
-| Manti || Tron || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| Damage vs. {{Faction|Grineer}}
-| Argi || Con || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| Damage vs. {{Faction|Infested}}
-| Pura || Ada || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| {{D|Cold}} Damage<sup>1</sup>
-| Geli || Do || 0.01 || 0.01 || 0.01 || 0.0133 || 0.01
-|-
-| [[Melee Combo#Combo Duration|Combo Duration]]
-| Tempi || Nem || – || – || – || – || 0.09
-|-
-| [[Critical#Critical Hit Chance|Critical Chance]] /<br />Critical Chance (x2 for Heavy Attacks)
-| Crita || Cron || 0.016666 || 0.01 || 0.016666 || 0.0111 || 0.02
-|-
-| [[Critical#Critical Hit Chance|Critical Chance]] for [[Slide Attack]]
-| Pleci || Nent || – || – || – || – || 0.013334
-|-
-| [[Critical#Critical Damage Multiplier|Critical Damage]]
-| Acri || Tis || 0.013333 || 0.01 || 0.01 || 0.0089 || 0.01
-|-
-| [[Damage]] / <br />Melee Damage<sup>1</sup>
-| Visi || Ata || 0.0183333 || 0.0183 || 0.0244 || 0.0111 || 0.0183
-|-
-| {{D|Electricity}} Damage<sup>1</sup>
-| Vexi || Tio || 0.01 || 0.01 || 0.01 || 0.0133 || 0.01
-|-
-| {{D|Heat}} Damage<sup>1</sup>
-| Igni || Pha || 0.01 || 0.01 || 0.01 || 0.0133 || 0.01
-|-
-| [[Finisher]] Damage
-| Exi || Cta || – || – || – || – || 0.0133
-|-
-| [[Fire Rate]] (x2 for [[Bows]]) /<br />[[Attack Speed]]
-| Croni || Dra || 0.00667 || 0.01 || 0.0083 || 0.00667 || 0.0061
-|-
-| [[Projectile Speed]]
-| Conci || Nak || 0.01 || 0.01 || 0.01 || – || –
-|-
-| [[Initial Combo]]<sup>1</sup>
-| Para || Um || – || – || – || – || 0.27224
-|-
-| {{D|Impact}} Damage<sup>2</sup>
-| Magna || Ton || 0.013333 || 0.013333 || 0.013333 || 0.01 || 0.0133
-|-
-| [[Magazine Capacity]]
-| Arma || Tin || 0.005555 || 0.005555 || 0.005555 || 0.0067 || –
-|-
-| [[Heavy Attack Efficiency]]
-| Forti || Us || – || – || – || – || 0.00816
-|-
-| [[Multishot]]
-| Sati || Can || 0.01 || 0.0133 || 0.0133 || 0.0067 || –
-|-
-| {{D|Toxin}} Damage<sup>1</sup>
-| Toxi || Tox || 0.01 || 0.01 || 0.01 || 0.0133 || 0.01
-|-
-| [[Punch Through]]<sup>1</sup>
-| Lexi || Nok || 0.03 || 0.03 || 0.03 || 0.03 || –
-|-
-| {{D|Puncture}} Damage<sup>2</sup>
-| Insi || Cak || 0.01333 || 0.01333 || 0.01333 || 0.01 || 0.0133
-|-
-| [[Reload Speed]]
-| Feva || Tak || 0.005555 || 0.005555 || 0.005555 || 0.0111 || –
-|-
-| [[Range]]
-| Locti || Tor || – || – || – || – || 0.02158
-|-
-| {{D|Slash}} Damage<sup>2</sup>
-| Sci || Sus || 0.013333 || 0.013333 || 0.013333 || 0.01 || 0.0133
-|-
-| [[Status Effect#Status Chance|Status Chance]]
-| Hexa || Dex || 0.01 || 0.01 || 0.01 || 0.0067 || 0.01
-|-
-| [[Status Duration]]
-| Deci || Des || 0.01111 || 0.01111 || 0.01111 || 0.01111 || 0.01111
-|-
-| [[Weapon Recoil]]
-| Zeti || Mag || -0.01 || -0.01 || -0.01 || -0.01 || –
-|-
-| [[Zoom]]
-| Hera || Lis || 0.006666 || 0.004666 || 0.0089 || 0.006666 || –
-|-
-|}
-; Legend/Notes&#58;
-<small>
-<sup>1</sup>Positive traits only (i.e. these attributes will never be a negative trait)<br />
-<sup>2</sup>Weapons without more than 25% of a physical damage type usually cannot roll that respective attribute. For example, a {{Weapon|Simulor}} Riven will never have +/- {{D|Slash}} Damage stat. Exceptions exist on a case by case basis.<br />
-<sup>3</sup>Negative traits only (i.e. these attributes will never be a positive trait)</small>
+Before display rounding, percentage traits display as 100''v''% (except [[Ammo Efficiency]] and Chance to Gain [[Melee#Combo Counter|Combo Count]], which display as −100''v''%), faction damage displays as ×(1 + ''v''), and flat traits display as ''v''.
 
-=== Spliced Values ===
-
-{| class="wikitable sortable"
-|+ Spliced attribute base coefficients (''b'')
-|-
-! Effect !! Prefix/Core !! Suffix !! Rifle !! Shotgun !! Pistol / Kitgun !! Archgun !! Melee / Zaw
-|-
-| [[Ammo Efficiency]]
-| Parci || Pia || -0.005 || -0.005 || -0.005 || -0.005 || –
-|-
-| {{D|Blast}} Damage
-| Fraga || Tus || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| {{D|Corrosive}} Damage
-| Cori || Or || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| Damage vs. {{Faction|Orokin}}
-| Effi || Tas || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| Damage vs. {{Faction|Scaldra}}
-| Exsi || Llo || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| Damage vs. {{Faction|Techrot}}
-| Muti || Gia || 0.005 || 0.005 || 0.005 || 0.005 || 0.005
-|-
-| {{D|Gas}} Damage
-| Cali || Fel || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| [[Heavy Attack Wind Up Speed]]
-| Veri || Lus || – || – || – || – || 0.0133
-|-
-| {{D|Magnetic}} Damage
-| Magni || Bra || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| Melee Damage On Heavy Attack
-| Robi || Ndo || – || – || – || – || 0.0133
-|-
-| [[Melee#Blocking|Parry Angle]]<sup>1</sup>
-| Defi || So || – || – || – || – || 0.009
-|-
-| {{D|Radiation}} Damage
-| Radi || Lo || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| [[Reload#Reloading While Holstered|Reload While Holstered]]
-| Auxi || Rro || 0.01 || 0.01 || 0.01 || – || –
-|-
-| Slam Attack Damage
-| Proci || Lam || – || – || – || – || 0.0133
-|-
-| [[Status Damage]]
-| Plaga || Mna || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| {{D|Viral}} Damage
-| Cari || Sco || 0.01 || 0.01 || 0.01 || 0.01 || 0.01
-|-
-| Weakpoint Damage
-| Eni || Vo || 0.025 || 0.025 || 0.025 || 0.025 || –
-|-
-| Weakpoint Critical Chance
-| Exiti || Eus || 0.0275 || 0.0275 || 0.0275 || 0.0275 || –
-|}
-; Legend/Notes&#58;
-<small><sup>1</sup>Bonus is a percentage despite not being shown as such in-game.</small>
+*Note that when viewed in the trade or Mod Collection menus, a Riven's displayed values use the base weapon variant named on the mod.
 {{PrettyCollapsible/End}}
 
 {{anchor|Cycling}} {{anchor|Rerolling}}

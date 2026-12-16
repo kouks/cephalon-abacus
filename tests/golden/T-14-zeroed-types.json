@@ -20,6 +20,24 @@
   "notes": "No numbers were reported, only the outcome. The Riven's values are from a screenshot of it, Vectis Sati-acricron. Jupiter is not in the library.",
   "modules": [
     {
+      "id": "fanged-fusillade-44-1-4-1",
+      "name": "Fanged Fusillade",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponEventSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Fanged_Fusillade",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+120% Slash"],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    },
+    {
       "id": "vectis-sati-acricron",
       "name": "Vectis Sati-acricron",
       "source": "https://wiki.warframe.com/w/Riven_Mods",
@@ -64,7 +82,7 @@
               "moduleId": "vectis-sati-acricron"
             },
             {
-              "moduleId": "fanged-fusillade",
+              "moduleId": "fanged-fusillade-44-1-4-1",
               "rank": 0
             }
           ],

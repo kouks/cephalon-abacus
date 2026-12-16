@@ -11,11 +11,16 @@ import { importStances, stanceFiles, stanceOverridesFileSchema } from './importS
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 
+/** The version the library was written at, which its import must give again. */
+const { gameVersion } = JSON.parse(read('packages/data/library/stances/stances.json')) as {
+  gameVersion: string;
+};
+
 const source = read('packages/importers/wiki/stances.lua');
 const { overrides } = stanceOverridesFileSchema.parse(
   JSON.parse(read('packages/importers/overrides/stances.json')),
 );
-const options = { source, overrides, gameVersion: '44.1.4.1' };
+const options = { source, overrides, gameVersion };
 
 const entries = tablesIn(luaModule(source));
 const { stances, notes } = importStances(options);

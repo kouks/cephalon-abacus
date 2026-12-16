@@ -17,10 +17,11 @@ const POLARITIES: Readonly<Record<string, Polarity>> = {
 
 /**
  * Words for no polarity. A mod the wiki gives Universal, None or Any costs the same in every slot; a
- * slot of None or blank has none. Vinquibus's second slot is "Aura", which no mod has, so none.
+ * slot of None or blank has none. Vinquibus's second slot is "Aura", which no mod has, so none, and
+ * so is Corecracker's "Omni", which its page calls Aura (ABA-491).
  */
 const NO_MOD_POLARITY = ['Universal', 'None', 'Any'];
-const NO_SLOT_POLARITY = ['', 'None', 'Aura'];
+const NO_SLOT_POLARITY = ['', 'None', 'Aura', 'Omni'];
 
 type Words = { readonly none: readonly string[]; readonly notes: Notes; readonly at: string };
 

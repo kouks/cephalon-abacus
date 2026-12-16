@@ -54,6 +54,9 @@ Some weak points, like {{E|Rogue Culverin}}'s arm canisters and {{Faction|Scaldr
 <div class="tabber-borderless">{{#tag:tabber|
 Mods=
 <gallery captionposition="below" captionalign="center" hideaddbutton="true" spacing="small" navigation="false" column="3" position="center" bordersize="none" bordercolor="#FFFFFF">
+CrackShotMod.png|link=Crack Shot|{{M|Crack Shot}}|alt=Crack Shot
+FocusFireMod.png|link=Focus Fire|{{M|Focus Fire}}|alt=Focus Fire
+OverkillMod.png|link=Overkill|{{M|Overkill}}|alt=Overkill
 PrimaryAcuityMod.png|link=Primary Acuity|{{M|Primary Acuity}}|alt=Primary Acuity
 PistolAcuityMod.png|link=Pistol Acuity|{{M|Pistol Acuity}}|alt=Pistol Acuity
 WorthyComraderyMod.png|link=Worthy Comradery|{{M|Worthy Comradery}}|alt=Worthy Comradery

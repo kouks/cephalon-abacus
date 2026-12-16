@@ -10,6 +10,26 @@
     }
   ],
   "notes": "The predictions that matched, in semi-auto: 251, 666 and 257, where unquantized damage would show 253 with Crash Course.",
+  "modules": [
+    {
+      "id": "crash-course-44-1-4-1",
+      "name": "Crash Course",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod",
+      "source": "https://wiki.warframe.com/w/Crash_Course",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+120% Impact"],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [{ "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 }]
+    }
+  ],
   "tolerance": {
     "hits": 0.5
   },
@@ -89,7 +109,7 @@
           "weaponId": "nagantaka-prime",
           "modules": [
             {
-              "moduleId": "crash-course"
+              "moduleId": "crash-course-44-1-4-1"
             }
           ],
           "conditionals": {

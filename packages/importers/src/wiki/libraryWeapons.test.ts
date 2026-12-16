@@ -17,6 +17,11 @@ import { weaponFiles } from './weaponFiles';
 
 const root = path.resolve(import.meta.dirname, '../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+
+/** The version the library was written at, which its import must give again. */
+const { gameVersion } = JSON.parse(read('packages/data/library/weapons/primary.json')) as {
+  gameVersion: string;
+};
 const itemsOf = (file: string): readonly Record<string, unknown>[] =>
   (JSON.parse(read(`packages/data/library/${file}`)) as { items: Record<string, unknown>[] }).items;
 
@@ -116,7 +121,7 @@ describe.each(SETS)('the wiki’s $title, imported', (set) => {
   const overrides = overridesIn(file);
   const imported = importGuns({
     sources: modules.map((name) => read(`packages/importers/wiki/${name}.lua`)),
-    gameVersion: '44.1.4.1',
+    gameVersion,
     procs,
     overrides,
     corrections,
@@ -172,7 +177,7 @@ describe('the library’s weapon files (ABA-158)', () => {
       conditionOverload,
       evolutions,
       procs,
-      gameVersion: '44.1.4.1',
+      gameVersion,
     });
     for (const name of WIKI_MODULES) {
       expect(files[name]).toEqual(JSON.parse(read(`packages/data/library/weapons/${name}.json`)));

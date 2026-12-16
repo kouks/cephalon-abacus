@@ -36,8 +36,10 @@ export const reachOf = (attack: LuaTable, isAoE: boolean, notes: Notes) => {
     numberAt(falloff, key),
   );
   if (!isAoE) {
+    const range = numberAt(attack, 'Range');
     return {
-      ...field('range', numberAt(attack, 'Range')),
+      // A range of 0 (Vondar's) is none, as a shot speed of 0 is (ABA-491).
+      ...(range ? { range } : {}),
       ...field('falloff', shotFalloffOf(start, end, reduction)),
     };
   }

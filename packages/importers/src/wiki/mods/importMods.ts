@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { moduleSchema } from '@abacus/data/schema/module';
 import type { Module } from '@abacus/data/schema/module';
 
+import { type Correction, corrected, correctionSchema } from '../corrections';
 import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
 import { merged } from '../overrides';
@@ -27,6 +28,8 @@ const leftOutSchema = z.strictObject({ module: z.string().min(1), reason: z.stri
 export const modOverridesFileSchema = z.strictObject({
   overrides: z.array(modOverrideSchema),
   leftOut: z.array(leftOutSchema).default([]),
+  /** Fixes to the wiki's entries, set before they are mapped (ABA-491). */
+  corrections: z.array(correctionSchema).default([]),
 });
 
 export type LeftOutModule = z.infer<typeof leftOutSchema>;
@@ -38,6 +41,8 @@ export type ModImport = {
   readonly source: string;
   readonly gameVersion: string;
   readonly overrides: readonly ModOverride[];
+  /** Absent: none. */
+  readonly corrections?: readonly Correction[];
 };
 
 type Table = {
@@ -49,14 +54,15 @@ type Table = {
  * The wiki's mods or arcanes as ours: each mapped, its overrides applied, and checked by the schema.
  * One that fails it is left out, its problems among the notes. Entries the wiki marks to ignore are.
  */
-const importModules = ({ source, gameVersion, overrides }: ModImport, { key, mapOf }: Table) => {
+const importModules = (options: ModImport, { key, mapOf }: Table) => {
+  const { source, gameVersion, overrides, corrections = [] } = options;
   const notes: Note[] = [];
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === key) ?? [];
   const modules = tablesIn(table)
     .filter(([, entry]) => entry['_IgnoreEntry'] !== true)
     .flatMap(([name, entry]): Module[] => {
       const own = notesFor(name, notes);
-      const mapped = mapOf(entry, { notes: own, gameVersion });
+      const mapped = mapOf(corrected(name, entry, corrections), { notes: own, gameVersion });
       const patched = overrides
         .filter((override) => override.module === mapped['id'])
         .reduce((fields, { fields: changes }) => merged(fields, changes), mapped);

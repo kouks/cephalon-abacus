@@ -31,6 +31,7 @@ export const EXALTED_CLASSES: Readonly<Record<string, WeaponClass>> = {
   Neutralizer: 'sniper', // "Neutralizer uses Rifle Mods and can equip Sniper Mods."
   'Balefire Charger': 'pistol', // "The Balefire Charger uses Pistol Mods."
   'Balefire Charger Prime': 'pistol',
+  Corecracker: 'pistol', // "Corecracker uses Pistol Mods."
   'Dex Pixia': 'pistol', // Update 23 "changed the mods that affect Dex Pixia from Primary to Secondary"
   'Dex Pixia Prime': 'pistol',
   Glory: 'pistol', // "Glory uses Pistol Mods."

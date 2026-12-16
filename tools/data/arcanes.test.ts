@@ -90,7 +90,7 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
 
   it('come from the official wiki, checked against one version', () => {
     for (const { source } of arcanes) expect(source).toMatch(/^https:\/\/wiki\.warframe\.com\/w\//);
-    expect(new Set(arcanes.map(({ gameVersion }) => gameVersion))).toEqual(new Set(['44.1.4.1']));
+    expect(new Set(arcanes.map(({ gameVersion }) => gameVersion))).toEqual(new Set(['45.0.3']));
   });
 });
 

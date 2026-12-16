@@ -64,9 +64,9 @@ describe('the seed mods', () => {
         "Primed Convulsion r10 | secondary: pistol | damage.element.electricity 165% | group convulsion",
         "Pathogen Rounds r5 | secondary: pistol | damage.element.toxin 90%",
         "Magnetic Might r3 | secondary: pistol | damage.element.magnetic 60%, crit.damage 40%",
-        "Concussion Rounds r5 | secondary: pistol | damage.ips.impact 90%",
-        "No Return r5 | secondary: pistol | damage.ips.puncture 90%",
-        "Razor Shot r5 | secondary: pistol | damage.ips.slash 90%",
+        "Concussion Rounds r5 | secondary: pistol | damage.ips.impact 150%",
+        "No Return r5 | secondary: pistol | damage.ips.puncture 150%",
+        "Razor Shot r5 | secondary: pistol | damage.ips.slash 150%",
         "Gunslinger r5 | secondary: pistol | fireRate 72% | group gunslinger",
         "Expel Grineer r5 | secondary: pistol | damage.faction.grineer 30% | group expel-grineer",
         "Primed Expel Grineer r10 | secondary: pistol | damage.faction.grineer 55% | group expel-grineer",
@@ -97,10 +97,10 @@ describe('the seed mods', () => {
         "Infected Clip r5 | primary: rifle | damage.element.toxin 90%",
         "Thermite Rounds r3 | primary: rifle | damage.element.heat 60%, status.chance 60%",
         "Malignant Force r3 | primary: rifle | damage.element.toxin 60%, status.chance 60%",
-        "Crash Course r5 | primary: rifle | damage.ips.impact 120%",
-        "Piercing Hit r5 | primary: rifle | damage.ips.puncture 90%",
-        "Sawtooth Clip r5 | primary: rifle | damage.ips.slash 90%",
-        "Fanged Fusillade r5 | primary: rifle | damage.ips.slash 120%",
+        "Crash Course r5 | primary: rifle | damage.ips.impact 180%, damage.base 60%",
+        "Piercing Hit r5 | primary: rifle | damage.ips.puncture 150%",
+        "Sawtooth Clip r5 | primary: rifle | damage.ips.slash 150%",
+        "Fanged Fusillade r5 | primary: rifle | damage.ips.slash 180%, status.duration 45%",
         "Speed Trigger r5 | primary: rifle | fireRate 60%",
         "Shred r5 | primary: rifle | fireRate 30%, punchThrough +1.2 | group shred",
         "Primed Shred r10 | primary: rifle | fireRate 55%, punchThrough +2.2 | group shred",
@@ -134,9 +134,9 @@ describe('the seed mods', () => {
         "Charged Shell r5 | primary: shotgun | damage.element.electricity 90% | group charged-shell",
         "Primed Charged Shell r10 | primary: shotgun | damage.element.electricity 165% | group charged-shell",
         "Contagious Spread r5 | primary: shotgun | damage.element.toxin 90%",
-        "Disruptor r5 | primary: shotgun | damage.ips.impact 90%",
-        "Flechette r5 | primary: shotgun | damage.ips.puncture 90%",
-        "Shredder r5 | primary: shotgun | damage.ips.slash 90%",
+        "Disruptor r5 | primary: shotgun | damage.ips.impact 150%",
+        "Flechette r5 | primary: shotgun | damage.ips.puncture 150%",
+        "Shredder r5 | primary: shotgun | damage.ips.slash 150%",
         "Cleanse Grineer r5 | primary: shotgun | damage.faction.grineer 30% | group cleanse-grineer",
         "Primed Cleanse Grineer r10 | primary: shotgun | damage.faction.grineer 55% | group cleanse-grineer",
         "Atomic Fallout r3 | primary: shotgun | damage.element.radiation 60%, magazine 40%",
@@ -177,9 +177,9 @@ describe('the seed mods', () => {
     ]);
   });
 
-  it('come from the official wiki, checked against the library’s version, or 45.0.3 for the Update 45 mods brought in early (ABA-411)', () => {
+  it('come from the official wiki, checked against one version', () => {
     for (const { source } of mods) expect(source).toMatch(/^https:\/\/wiki\.warframe\.com\/w\//);
-    expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['44.1.4.1', '45.0.3']));
+    expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['45.0.3']));
   });
 });
 
@@ -218,7 +218,7 @@ describe('ranks, as the game displays them', () => {
     ['critical-delay', 4, 'fireRate', -16.6, 1],
     ['critical-delay', 5, 'fireRate', -20, 1],
     ['primed-pistol-gambit', 4, 'crit.chance', 85, 0],
-    ['fanged-fusillade', 0, 'damage.ips.slash', 20, 0],
+    ['fanged-fusillade', 0, 'damage.ips.slash', 30, 0],
     ['fatal-acceleration', 0, 'projectileSpeed', 10, 0],
     ['galvanized-scope', 0, 'crit.chance', 10.9, 1],
     ['galvanized-scope', 4, 'crit.chance', 54.6, 1],
