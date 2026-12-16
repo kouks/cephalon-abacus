@@ -1,4 +1,3 @@
-import { LEFT_OUT } from './firingModes';
 import type { LuaTable } from './lua';
 import type { MeleeContext } from './meleeAttacks';
 import { explosionOf, formAttackOf, hasRule } from './meleeAttacks';
@@ -27,13 +26,6 @@ const NAMES: Readonly<Record<string, string>> = {
   'second-heavy': 'Second Heavy Attack',
 };
 
-/** Attacks that wait for the engine, and why (ABA-471). */
-const WAITING = new Map([
-  ['Energy Disk', "melee damage mods don't reach it (ABA-479)"],
-  ['Corrosive Wave', "melee damage mods don't reach it (ABA-479)"],
-  ['Corrosive Pool', 'it lingers (ABA-466)'],
-]);
-
 const slotOf = (attack: LuaTable) => THROWN.get(stringAt(attack, 'AttackName') ?? '');
 
 /** The thrown heavy attack that sets it off: not a slam, which the data gives a parent too. */
@@ -44,19 +36,9 @@ const throwOf = (attack: LuaTable, { siblings }: MeleeContext) => {
   return parent !== undefined && slotOf(parent) !== undefined ? parent : undefined;
 };
 
-const isThrownPart = (attack: LuaTable, context: MeleeContext) =>
+/** Whether the wiki's attack is a heavy attack that throws, or what one sets off (Edun's explosion). */
+export const isThrownPart = (attack: LuaTable, context: MeleeContext): boolean =>
   slotOf(attack) !== undefined || throwOf(attack, context) !== undefined;
-
-/**
- * Whether the wiki's attack is mapped as a heavy attack, or what one sets off (Edun's explosion), or
- * waits, noted with why: so no other rule maps it.
- */
-export const isSetAside = (attack: LuaTable, context: MeleeContext): boolean => {
-  const name = stringAt(attack, 'AttackName') ?? '';
-  const reason = WAITING.get(name);
-  if (reason !== undefined) context.notes.add(`${LEFT_OUT}.${name}.Attacks`, reason);
-  return reason !== undefined || isThrownPart(attack, context);
-};
 
 /** A heavy attack that throws: the wiki's shot, wound up as a heavy attack, with what it sets off. */
 const thrownOf =

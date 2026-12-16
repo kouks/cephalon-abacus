@@ -66,3 +66,10 @@ describe('a gunblade’s combo, firing its gun (the Gunblade page, ABA-470)', ()
     expect(modes).not.toContain('ranged-attack');
   });
 });
+
+it('fires a bayonet’s Gunshot on Harrowing Spire’s block combo, 3x, and no firing mode (ABA-472)', () => {
+  const { modes, hits } = swing('vinquibus-melee', { id: 'harrowing-spire', combo: 'block' });
+  expect(hits[0]?.attackId).toBe('gunshot');
+  expect(hits[0]?.shown).toBeCloseTo(780, 9);
+  expect(modes).not.toContain('gunshot');
+});

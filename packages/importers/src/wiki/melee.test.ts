@@ -176,6 +176,17 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(meleeFrom(weaponOf('Gunblade')).notes).toContain('Heavy Attack.Ranged Attack: "none"');
   });
 
+  it('fires a bayonet’s Gunshot on its combos’ ranged hits (Harrowing Spire’s page, ABA-472)', () => {
+    const shot = `{ AttackName = "Gunshot", Damage = { Puncture = 182 }, ShotType = "Projectile",
+      CritChance = 0.4, CritMultiplier = 3.2, StatusChance = 0.2, FireRate = 1 },
+    { AttackName = "Spectral Dagger"`;
+    const { weapon, attacks } = meleeFrom(
+      weaponOf('Bayonet').replace('{ AttackName = "Spectral Dagger"', shot),
+    );
+    expect(weapon['melee']).toMatchObject({ ranged: 'gunshot' });
+    expect(attacks.find(({ id }) => id === 'gunshot')).toMatchObject({ inCombo: true });
+  });
+
   it('gives each class its second heavy attack, from the second column (ABA-396)', () => {
     const second = (weaponClass: string) => {
       const { attacks } = meleeFrom(weaponOf(weaponClass));

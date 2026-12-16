@@ -20785,7 +20785,21 @@
           "comboPoints": 4,
           "range": 30,
           "projectileSpeed": 35,
-          "linkedAttacks": ["throw-bounce-explosion", "throw-recall-explosion"],
+          "linkedAttacks": ["hover-attack", "throw-bounce-explosion", "throw-recall-explosion"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "hover-attack",
+          "name": "Hover Attack",
+          "damage": { "cold": 75 },
+          "trigger": "semi",
+          "shotType": "hitscan",
+          "multishot": 3,
+          "critChance": 0.2,
+          "critMultiplier": 2.2,
+          "statusChance": 0.6,
+          "fireRate": 0.75,
+          "ammoCost": 0,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -26826,7 +26840,23 @@
           "range": 24,
           "projectileSpeed": 60,
           "forcedProcs": [{ "status": "stun", "count": 1 }],
+          "linkedAttacks": ["shield-throw-recall-explosion"],
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "shield-throw-recall-explosion",
+          "name": "Shield Throw Recall Explosion",
+          "damage": { "blast": 50 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.28,
+          "critMultiplier": 2.2,
+          "statusChance": 0.16,
+          "fireRate": 1.08,
+          "ammoCost": 0,
+          "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0 },
+          "flags": ["isAoE", "canCrit", "heavy"]
         },
         {
           "id": "slam",
@@ -31938,6 +31968,7 @@
         "followThrough": 0.4,
         "stanceClass": "bayonet",
         "slam": "slam",
+        "ranged": "gunshot",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -32017,6 +32048,22 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "gunshot",
+          "name": "Gunshot",
+          "damage": { "puncture": 182, "slash": 78 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.4,
+          "critMultiplier": 3.2,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
