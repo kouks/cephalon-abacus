@@ -1417,6 +1417,29 @@
       "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "semi-shotgun-cannonade",
+      "name": "Semi-Shotgun Cannonade",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/ShotgunSemiAutoFantasyMod",
+      "source": "https://wiki.warframe.com/w/Semi-Shotgun_Cannonade",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": [
+        "Only compatible with Semi-Auto Trigger. Fire Rate cannot be modified.",
+        "+240% Damage",
+        "+1.5 Punch Through"
+      ],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"], "triggers": ["semi"] },
+      "effects": [
+        { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.4 },
+        { "bucket": "punchThrough", "op": "ADD", "value": 1.5 }
+      ],
+      "locks": ["fireRate"]
+    },
+    {
       "id": "shotgun-elementalist",
       "name": "Shotgun Elementalist",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/ShotgunStatusDamageDuoMod",

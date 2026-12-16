@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { attackTriggerSchema } from './attack';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
 import { checkSharedStacks } from './sharedStacks';
@@ -35,6 +36,8 @@ const compatSchema = object({
   tags: list(compatTagSchema).exactOptional(),
   /** The weapon families it fits, by a weapon's `family`: a riven fits its weapon and its variants. */
   families: list(slugSchema).exactOptional(),
+  /** The triggers every attack its weapon fires must have: the Cannonades' semi-auto (their pages). */
+  triggers: list(attackTriggerSchema).exactOptional(),
 });
 
 /** A mod's or a slot's polarity. A universal slot takes every mod at half its drain (Gotva Prime). */

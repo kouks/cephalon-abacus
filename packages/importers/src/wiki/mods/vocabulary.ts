@@ -108,9 +108,12 @@ export const IGNORED_SENTENCES: readonly RegExp[] = [
   /^Converts Secondary ammo pickups to [\d.]+% of Ammo Pick Up$/,
   // An aura's share for the rest of the squad: the player's own is its "You lose" line (Melee Guidance).
   /^Squadmates gain /,
+  // The Cannonades' compat, which mod.ts reads.
+  /^Only compatible with Semi-Auto Trigger$/,
 ];
 
-/** Whole sentences that lock a stat: Acuity's multishot. */
+/** Whole sentences that lock a stat: Acuity's multishot, the Cannonades' fire rate. */
 export const LOCKS: Readonly<Record<string, string>> = {
   'Multishot cannot be modified': 'multishot',
+  'Fire Rate cannot be modified': 'fireRate',
 };

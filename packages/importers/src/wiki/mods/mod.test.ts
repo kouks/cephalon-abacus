@@ -17,6 +17,23 @@ const modFrom = (lua: string) => {
 };
 
 describe('a wiki mod, as our module (ABA-159)', () => {
+  it('fits a Cannonade to semi-auto weapons alone, and locks their fire rate (ABA-503)', () => {
+    const { mod, notes } = modFrom(`{
+      Name = "Semi-Rifle Cannonade", Type = "Rifle", MaxRank = 5,
+      Description = "Only compatible with Semi-Auto Trigger. Fire Rate cannot be modified.\\r\\n+240% Damage",
+    }`);
+    expect(mod).toMatchObject({
+      compat: {
+        slots: ['primary'],
+        classes: ['rifle', 'bow', 'crossbow', 'launcher', 'sniper', 'speargun'],
+        triggers: ['semi'],
+      },
+      locks: ['fireRate'],
+      effects: [{ bucket: 'damage.base', op: 'STACKING_MULTIPLY', value: 2.4 }],
+    });
+    expect(notes).toEqual([]);
+  });
+
   it('maps its fields, and names its group after the shortest mod it excludes', () => {
     const { mod } = modFrom(`{
       Name = "Primed Hell's Chamber", Type = "Shotgun", MaxRank = 10, Set = "Hunter Set",
