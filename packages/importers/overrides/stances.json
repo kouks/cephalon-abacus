@@ -103,8 +103,8 @@
     },
     {
       "stance": "exalted-blade",
-      "reason": "It is Exalted Blade's, which the library's weapons class as an exalted weapon, where the wiki's data says Sword: a sword can't take it (ABA-376).",
-      "class": "exalted-weapon"
+      "reason": "It is Exalted Blade's alone, where the wiki's data says Sword: a sword can't take it (ABA-376), nor another exalted weapon (ABA-447).",
+      "class": "exalted-blade"
     },
     {
       "stance": "verdilac",

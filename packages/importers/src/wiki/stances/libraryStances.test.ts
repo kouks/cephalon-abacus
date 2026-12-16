@@ -35,7 +35,7 @@ describe('the library’s stances (ABA-332, ABA-376)', () => {
     expect(notedOf('Bayonet (no stance)').map(({ field }) => field)).toEqual(['schema.combos']);
   });
 
-  it('leave out only Conclave stances, weapons’ own combos no fight swings (ABA-448), and exalted weapons’ stances', () => {
+  it('leave out only Conclave stances, and weapons’ own combos no fight swings (ABA-448)', () => {
     const named = entries.filter(
       ([name, e]) => e['StancelessStance'] !== true && !name.startsWith('__'),
     );
@@ -46,13 +46,8 @@ describe('the library’s stances (ABA-332, ABA-376)', () => {
       return e['ConclaveOnly'] === true || swingsNone ? [] : [`${name}: ${field}`];
     };
     expect(named).toHaveLength(106);
-    expect(left).toHaveLength(43);
-    expect(left.flatMap(why)).toEqual([
-      'Hysteria: schema.class',
-      'Primal Fury: schema.class',
-      'Ravenous Wraith: schema.class',
-      'Serene Storm: schema.class',
-    ]);
+    expect(left).toHaveLength(39);
+    expect(left.flatMap(why)).toEqual([]);
   });
 
   it('has no override for a stance the import doesn’t have', () => {

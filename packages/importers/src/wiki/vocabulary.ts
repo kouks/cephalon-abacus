@@ -78,10 +78,10 @@ export const SHOT_TYPES: Readonly<Record<string, Attack['shotType']>> = {
 };
 
 /**
- * Forced procs that are only an animation, with no effect on damage (Pavel, ABA-289): left out, as a
- * status would count for Condition Overload.
+ * Forced procs with no effect on damage, left out, as a status would count for Condition Overload: a
+ * stagger is only an animation (Pavel, ABA-289), and Condition Overload's page doesn't count a disarm.
  */
-export const ANIMATION_PROCS: readonly string[] = ['Stagger', 'Big Stagger'];
+export const ANIMATION_PROCS: readonly string[] = ['Stagger', 'Big Stagger', 'Disarmed'];
 
 /** Forced procs the wiki names by status, not by damage type, by their ids in statuses.json. */
 export const PROC_STATUSES: Readonly<Record<string, string>> = {

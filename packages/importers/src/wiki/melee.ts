@@ -1,4 +1,5 @@
-import { weaponClassSchema } from '@abacus/data/schema/weaponClass';
+import type { StanceClass, WeaponClass } from '@abacus/data/schema/weaponClass';
+import { stanceClassSchema, weaponClassSchema } from '@abacus/data/schema/weaponClass';
 
 import type { GunContext } from './gun';
 import type { Classed } from './heavy';
@@ -19,6 +20,13 @@ const classOf = (gun: LuaTable, notes: Notes) => {
   const parsed = weaponClassSchema.safeParse(slugOf(stringAt(gun, 'Class') ?? ''));
   if (!parsed.success) notes.add('Class', stringAt(gun, 'Class'));
   return parsed.data;
+};
+
+/** Its class's stances, or its own: an exalted weapon's family, where it has one (ABA-447). */
+const stanceClassOf = (gun: LuaTable, weaponClass: WeaponClass | undefined) => {
+  const family = slugAt(gun, 'Family');
+  const own = weaponClass === 'exalted-weapon' && stanceClassSchema.safeParse(family).success;
+  return stanceClassSchema.safeParse(own ? family : weaponClass).data;
 };
 
 /** Its slide attack: 2 combo points (ABA-88). */
@@ -43,7 +51,7 @@ const attacksOf = (
 /** Its `melee` block: the stats a combo reads, and its slam and second heavy attack, if it has them. */
 const meleeBlockOf = (
   gun: LuaTable,
-  stanceClass: ReturnType<typeof classOf>,
+  stanceClass: StanceClass | undefined,
   attacks: ReturnType<typeof attacksOf>,
 ) => {
   const has = (wanted: string) => attacks.some(({ id }) => id === wanted);
@@ -87,7 +95,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     ...valenceOf(gun),
     ...slotPolaritiesOf(gun, notes),
     ...(weaponClass === 'exalted-weapon' ? { scalesWithAbilityStrength: true } : {}),
-    melee: meleeBlockOf(gun, weaponClass, attacks),
+    melee: meleeBlockOf(gun, stanceClassOf(gun, weaponClass), attacks),
     attacks,
     ...meleeFormOf(gun, form, notes),
   };
