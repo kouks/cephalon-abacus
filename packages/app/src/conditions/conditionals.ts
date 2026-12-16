@@ -52,6 +52,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileAirborne: 'while airborne',
   whileNoEnemyNear: 'while no enemy is within 10 m',
   whileEximus: 'against an Eximus',
+  perEnemyAffected: 'for each enemy the ability reaches',
   whileAiming: 'while aiming',
   whileFirstInMagazine: 'on the first shot of a magazine',
   whileLastInMagazine: 'on the last shot of a magazine',

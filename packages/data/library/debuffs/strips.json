@@ -458,6 +458,35 @@
           "value": -1.0
         }
       ]
+    },
+    {
+      "id": "wrecking-wall",
+      "name": "Wrecking Wall (per cast)",
+      "source": "https://wiki.warframe.com/w/Wrecking_Wall",
+      "gameVersion": "45.0.3",
+      "kind": "enemyDebuff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "companion", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": -0.5,
+            "times": ["stack", "abilityStrength"]
+          },
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": {
+              "max": 2,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
     }
   ]
 }

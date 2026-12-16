@@ -37,7 +37,9 @@ export const BuffChip = (props: BuffChipProps) => {
   const chip = useBuffChip(props);
   return (
     <div role="group" aria-label={props.module.name} className={styles.chip}>
-      <strong className={styles.name}>{props.module.name}</strong>
+      <strong className={styles.name}>
+        <DamageText>{props.module.name}</DamageText>
+      </strong>
       <Button
         variant="ghost"
         size="xs"

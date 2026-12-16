@@ -77,6 +77,8 @@ const namedTriggerSchema = z.enum([
   'whileNoEnemyNear',
   /** While the enemy is an Eximus: Eximus Advantage. */
   'whileEximus',
+  /** A stack an enemy the ability reaches, as the player counts them: Rift Torrent, Furious Javelin. */
+  'perEnemyAffected',
   'whileAiming',
   /**
    * A magazine's first shot: the counter, rounded up, reads one less than its most after it
