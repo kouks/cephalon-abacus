@@ -15,8 +15,18 @@ test('the landing page shows a real shot and its runs, and axe finds nothing on 
   );
   await expect(page.getByRole('radiogroup', { name: /pellets/i })).toBeVisible();
   await expect(page.getByRole('table', { name: 'In-game tests' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Featured builds' })).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
+});
+
+test('a featured build’s card opens the build screen on its build (ABA-497)', async ({ page }) => {
+  await page.goto('/');
+  const card = page.getByRole('region', { name: 'Featured builds' }).getByRole('link').first();
+  const name = await card.textContent();
+  await card.click();
+  await expect(page).toHaveURL(/\/build$/);
+  await expect(page.getByRole('button', { name: `A · ${name ?? ''}`, exact: true })).toBeVisible();
 });
 
 test('its call picks a weapon, and the build screen starts on it', async ({ page }) => {

@@ -2,6 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
+import { strip } from '../FeaturedBuilds/FeaturedBuilds.css';
 import { container, heading, split } from '../Page.css';
 
 export const page = style({ background: theme.color.surface.ground });
@@ -17,6 +18,8 @@ export const hero = style([
     gap: '48px 56px',
     paddingTop: '48px',
     paddingBottom: '104px',
+    // The featured builds, where there are any, take the room under it.
+    selectors: { [`&:has(+ ${strip})`]: { paddingBottom: '72px' } },
   },
 ]);
 

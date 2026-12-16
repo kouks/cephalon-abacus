@@ -31,27 +31,44 @@ jobs:
       - run: pnpm bench
         continue-on-error: true
 
-  # Whether a pull request changes the app, which is when e2e runs on it.
+  # Whether a pull request changes the app, which is when e2e runs on it, and whether it changes what
+  # the featured builds' numbers rest on: the engine, the library or the app.
   changes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       app: ${{ steps.diff.outputs.app }}
+      featured: ${{ steps.diff.outputs.featured }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: diff
         run: |
-          if git diff --name-only "origin/$BASE...HEAD" | grep -qE "$APP"; then
-            echo app=true >> "$GITHUB_OUTPUT"
-          else
-            echo app=false >> "$GITHUB_OUTPUT"
-          fi
+          changed=$(git diff --name-only "origin/$BASE...HEAD")
+          if grep -qE "$APP" <<< "$changed"; then app=true; else app=false; fi
+          if grep -qE "$FEATURED" <<< "$changed"; then featured=true; else featured=false; fi
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+          echo "featured=$featured" >> "$GITHUB_OUTPUT"
         env:
           BASE: ${{ github.base_ref }}
           APP: '^(packages/app/|tests/e2e/|playwright\.config\.ts$|pnpm-lock\.yaml$)'
+          FEATURED: '^(packages/(engine|data|app)/|vitest\.config\.ts$|pnpm-lock\.yaml$)'
+
+  # The featured builds' kept numbers, against what the engine and library give their links now
+  # (ABA-497). Each link fights its own runs, about 45 s for 200, too slow for the unit tests. Every
+  # push to main runs it, before the deploy; a pull request only where `changes` says. Skipped counts
+  # as passed.
+  featured:
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.featured == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm featured:check
 
   # The built app in a browser, on a desktop and a phone, with axe (ABA-173). Every push to main runs
   # it, before the deploy; a pull request only where it changes the app. Skipped counts as passed.
@@ -113,11 +130,12 @@ jobs:
 
   # A push to main that passes the checks goes live on Cloudflare Workers (ABA-172).
   deploy:
-    needs: [checks, e2e]
+    needs: [checks, e2e, featured]
     # Explicit results: `changes`, skipped on a push, would otherwise skip every job after it.
     if: >-
       ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-      && needs.checks.result == 'success' && needs.e2e.result == 'success' }}
+      && needs.checks.result == 'success' && needs.e2e.result == 'success'
+      && needs.featured.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
