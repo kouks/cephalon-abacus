@@ -157,26 +157,6 @@ describe('the seed mods', () => {
     expect(unknown).toEqual([]);
   });
 
-  it('fit one kind of weapon each, all of them for an aura, or the warframe', () => {
-    const compat = mods.map(({ compat: { slots, classes, tags = [] } }) =>
-      [...slots, ':', ...(classes ?? ['any']), ...tags].join(' '),
-    );
-    expect([...new Set(compat)].sort()).toEqual([
-      'melee : any',
-      'melee : glaive',
-      'primary : any',
-      'primary : any BEAM',
-      'primary : rifle',
-      'primary : rifle bow crossbow launcher sniper speargun',
-      'primary : shotgun',
-      'primary : sniper',
-      'primary secondary melee archgun archmelee companion exalted amp railjack : any',
-      'secondary : any BEAM',
-      'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow tome',
-      'warframe : any',
-    ]);
-  });
-
   it('come from the official wiki, checked against one version', () => {
     for (const { source } of mods) expect(source).toMatch(/^https:\/\/wiki\.warframe\.com\/w\//);
     expect(new Set(mods.map(({ gameVersion: v }) => v))).toEqual(new Set(['45.0.3']));

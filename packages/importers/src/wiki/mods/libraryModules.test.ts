@@ -4,6 +4,8 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { describe, expect, it } from 'vitest';
 
+import { slotSchema } from '@abacus/data/schema/weaponClass';
+
 import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
 import { slugOf, tablesIn } from '../read';
@@ -11,6 +13,7 @@ import { slugOf, tablesIn } from '../read';
 import { importArcanes, importMods, modOverridesFileSchema } from './importMods';
 import type { ModuleFile, ModuleSources } from './moduleFiles';
 import { judged, moduleFiles } from './moduleFiles';
+import { augmentTargets } from './modTypes';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
@@ -30,6 +33,16 @@ const libraryOf = (folder: string) =>
       ).items,
   );
 
+/** The library's weapons, which augments fit (ABA-522). */
+const weapons = augmentTargets(
+  libraryOf('weapons').map(({ id, name, slot, family }) => ({
+    id: String(id),
+    name: String(name),
+    slot: slotSchema.parse(slot),
+    ...(typeof family === 'string' ? { family } : {}),
+  })),
+);
+
 const SETS = [
   { title: 'mods (ABA-159)', folder: 'mods', key: 'Mods', importer: importMods, least: 600 },
   {
@@ -47,7 +60,7 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
   );
   const { overrides, corrections } = file;
   const source = read(`packages/importers/wiki/${folder}.lua`);
-  const imported = importer({ source, gameVersion, overrides, corrections });
+  const imported = importer({ source, gameVersion, overrides, corrections, augments: weapons });
 
   it.each(libraryOf(folder).map((module) => [module['id'], module] as const))(
     'imports %s as the library has it, with its overrides',
@@ -109,6 +122,7 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
     overrides: { mods: mods.overrides, arcanes: arcanes.overrides },
     corrections: { mods: mods.corrections, arcanes: arcanes.corrections },
     sets: new Set(sets.items.map(({ id }) => id)),
+    weapons,
     gameVersion,
   };
 

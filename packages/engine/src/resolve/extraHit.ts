@@ -60,6 +60,7 @@ const isSpent = ({ factionRule, flat }: Spawn, bucket: string) =>
   bucket.startsWith('damage.final.') ||
   bucket === 'weakPoint.damage' ||
   bucket === 'headshot.damage' ||
+  bucket === 'bodyshot.damage' ||
   (factionRule === 'once' && flat === undefined && bucket.startsWith('damage.faction.'));
 
 const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>

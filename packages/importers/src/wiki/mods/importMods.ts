@@ -13,6 +13,7 @@ import { notesFor, tablesIn } from '../read';
 import { arcaneOf } from './arcane';
 import type { ModContext } from './mod';
 import { modOf } from './mod';
+import type { AugmentTargets } from './modTypes';
 
 /** A hand correction to a mod or arcane, with the reason it is right: fields merge, lists replace. */
 const modOverrideSchema = z.strictObject({
@@ -43,6 +44,8 @@ export type ModImport = {
   readonly overrides: readonly ModOverride[];
   /** Absent: none. */
   readonly corrections?: readonly Correction[];
+  /** The library's weapons by name, for an augment's `Type` (ABA-522). Absent: none. */
+  readonly augments?: AugmentTargets;
 };
 
 type Table = {
@@ -55,14 +58,18 @@ type Table = {
  * One that fails it is left out, its problems among the notes. Entries the wiki marks to ignore are.
  */
 const importModules = (options: ModImport, { key, mapOf }: Table) => {
-  const { source, gameVersion, overrides, corrections = [] } = options;
+  const { source, gameVersion, overrides, corrections = [], augments = new Map() } = options;
   const notes: Note[] = [];
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === key) ?? [];
   const modules = tablesIn(table)
     .filter(([, entry]) => entry['_IgnoreEntry'] !== true)
     .flatMap(([name, entry]): Module[] => {
       const own = notesFor(name, notes);
-      const mapped = mapOf(corrected(name, entry, corrections), { notes: own, gameVersion });
+      const mapped = mapOf(corrected(name, entry, corrections), {
+        notes: own,
+        gameVersion,
+        augments,
+      });
       const patched = overrides
         .filter((override) => override.module === mapped['id'])
         .reduce((fields, { fields: changes }) => merged(fields, changes), mapped);

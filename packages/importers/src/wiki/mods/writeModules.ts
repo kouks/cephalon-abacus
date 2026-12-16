@@ -3,7 +3,7 @@
  * wiki's modules in `packages/importers/wiki/` and the overrides (ABA-161), and says what it left
  * out and why: each module a person keeps out, with its reason (ABA-291). Only this writes those files.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -12,6 +12,7 @@ import { format, resolveConfig } from 'prettier';
 import { modOverridesFileSchema } from './importMods';
 import type { Folder, ModuleSources } from './moduleFiles';
 import { judged, moduleFiles } from './moduleFiles';
+import { augmentTargets } from './modTypes';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFile(path.join(root, file), 'utf8');
@@ -36,6 +37,15 @@ const sets = JSON.parse(await read('packages/data/library/sets/sets.json')) as {
   readonly items: readonly { readonly id: string }[];
 };
 
+type WeaponFile = { readonly items: Parameters<typeof augmentTargets>[0] };
+const weaponFiles = await readdir(path.join(root, 'packages/data/library/weapons'));
+const weapons = await Promise.all(
+  weaponFiles.map(async (file) => {
+    const content = await read(`packages/data/library/weapons/${file}`);
+    return (JSON.parse(content) as WeaponFile).items;
+  }),
+);
+
 const sources: ModuleSources = {
   modules: {
     mods: await read('packages/importers/wiki/mods.lua'),
@@ -45,6 +55,7 @@ const sources: ModuleSources = {
   leftOut: { mods: files.mods.leftOut, arcanes: files.arcanes.leftOut },
   corrections: { mods: files.mods.corrections, arcanes: files.arcanes.corrections },
   sets: new Set(sets.items.map(({ id }) => id)),
+  weapons: augmentTargets(weapons.flat()),
   gameVersion,
 };
 

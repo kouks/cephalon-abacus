@@ -30,6 +30,7 @@ export const buckets = libraryFile(
   ...['base.magazine', 'base.ammoMax'].map((id) => stat(id, { scope: {}, op: 'ADD' })),
   stat('weakPoint.damage', { scope: { direct: 1 }, op: 'ADD', bodyPart: 'weakPoint' }),
   stat('headshot.damage', { scope: { direct: 1 }, bodyPart: 'head' }),
+  stat('bodyshot.damage', { scope: { direct: 1, proc: 2 }, bodyPart: 'body' }),
   members('damage.ips', 'impact', 'puncture', 'slash'),
   { ...bucket, id: 'damage.ipsFromBase', scope: { direct: 1, aoe: 1 } },
   { ...bucket, id: 'damage.conditionOverload', scope: { direct: 1, proc: 1, aoe: 1, extraHit: 1 } },

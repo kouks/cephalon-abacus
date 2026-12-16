@@ -576,6 +576,20 @@
       "confidence": "W"
     },
     {
+      "id": "bodyshot.damage",
+      "name": "Body shot damage",
+      "source": "https://wiki.warframe.com/w/Meticulous_Aim",
+      "gameVersion": "44.1.4.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "direct": 1,
+        "proc": 2
+      },
+      "stage": "hit",
+      "bodyPart": "body",
+      "confidence": "W"
+    },
+    {
       "id": "heavy.efficiency",
       "name": "Heavy attack efficiency",
       "source": "https://wiki.warframe.com/w/Heavy_Attack_Efficiency",

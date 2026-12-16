@@ -11,7 +11,7 @@ import { adaptationFactors, tickHitCap } from '@/resolve/adaptation';
 import type { Defence } from '@/resolve/defence';
 import { tickAttenuation } from '@/resolve/attenuation';
 import { amplifierFactor, overguardFactors } from '@/resolve/factors/amplifierFactor';
-import { factionFactor, headshotFactor } from '@/resolve/factors/bonusFactors';
+import { bodyshotFactor, factionFactor, headshotFactor } from '@/resolve/factors/bonusFactors';
 import { effectsOf, factor } from '@/resolve/factors/factor';
 import type { Met } from '@/resolve/factors/layerFactors';
 import { layerFactors } from '@/resolve/factors/layerFactors';
@@ -62,8 +62,8 @@ const seedFactor = (seed: number, { dot, statusDamage, assumptions }: Seeding): 
 };
 
 /**
- * (seed × (1 + status damage) + 1) × c × (1 + element) × (1 + faction) × (1 + headshot damage):
- * faction and headshot damage a second time.
+ * (seed × (1 + status damage) + 1) × c × (1 + element) × (1 + faction) × (1 + headshot damage) ×
+ * (1 + body shot damage): faction, headshot and body shot damage a second time.
  */
 export const attackerSide = (
   dot: DotRule,
@@ -77,6 +77,7 @@ export const attackerSide = (
     elementFactor(context.procTotals, dot),
     factionFactor(context.procTotals, context.target),
     headshotFactor(context.procTotals),
+    bodyshotFactor(context.procTotals),
     statusDamage,
   ];
 };
@@ -118,6 +119,7 @@ export const bonusesOf = (
   elementFactor(procTotals, dot).value *
   factionFactor(procTotals, target).value *
   headshotFactor(procTotals).value *
+  bodyshotFactor(procTotals).value *
   statusDamageFactor(procTotals).value;
 
 /** In binary32, step by step, as the game works the attacker's side (the wiki's Damage/Calculation page). */

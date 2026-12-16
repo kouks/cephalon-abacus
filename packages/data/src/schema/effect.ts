@@ -63,8 +63,11 @@ const valueSchema = z.union([z.number(), exprSchema], {
   error: 'Expected a number, or { value, times: ["stack" | "statusType" | …] }',
 });
 
-/** A hit location that bonuses ask for. A part can be both (BIBLE §11). */
-export const bodyPartSchema = z.enum(['head', 'weakPoint']);
+/**
+ * A hit location that bonuses ask for. A part can be both (BIBLE §11). `body` is anywhere but a
+ * head, as a body shot is to Meticulous Aim's page ("anything but a headshot").
+ */
+export const bodyPartSchema = z.enum(['head', 'weakPoint', 'body']);
 
 const filterSchema = object({
   attackTags: list(z.string().min(1)).exactOptional(),
