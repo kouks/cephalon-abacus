@@ -7,10 +7,13 @@ const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission']);
 const mods = [...library.modules.values()].filter(({ kind }) => !OTHERS.has(kind));
 
 it('fit one kind of weapon each, all of them for an aura, the warframe, or an augment’s weapons', () => {
-  const compat = mods.map(({ compat: { slots, classes, tags = [], families, weapons } }) => {
-    const named = [...(families === undefined ? [] : ['family']), ...(weapons ?? [])];
-    return [...slots, ':', ...(classes ?? ['any']), ...tags, ...named].join(' ');
-  });
+  const compat = mods.map(
+    ({ compat: { slots, classes, tags = [], families, weapons, exceptWeapons } }) => {
+      const except = exceptWeapons === undefined ? [] : ['except', ...exceptWeapons];
+      const named = [...(families === undefined ? [] : ['family']), ...(weapons ?? []), ...except];
+      return [...slots, ':', ...(classes ?? ['any']), ...tags, ...named].join(' ');
+    },
+  );
   expect([...new Set(compat)].sort()).toEqual([
     'melee : any',
     'melee : any family',
@@ -23,6 +26,8 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
     'primary : any hek kuva-hek',
     'primary : any paris-prime',
     'primary : any soma-prime',
+    'primary : bow crossbow',
+    'primary : bow except artemis-bow artemis-bow-prime kuva-bramma lenz prisma-lenz nataruk nunchasa proboscis-cernos',
     'primary : rifle',
     'primary : rifle bow crossbow launcher sniper speargun',
     'primary : shotgun',
@@ -34,6 +39,7 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
     'secondary : any family',
     'secondary : any kunai',
     'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow tome',
+    'secondary : tome',
     'warframe : any',
   ]);
 });

@@ -71,7 +71,7 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
     },
   );
 
-  it('keeps a correction only while the wiki’s own data maps to another module (ABA-491)', () => {
+  it('keeps a correction only while the wiki’s own data maps to another module, or to none (ABA-491, ABA-524)', () => {
     const modulesOf = (given: typeof corrections) =>
       new Map(
         importer({ source, gameVersion: '1', overrides: [], corrections: given }).modules.map(
@@ -79,8 +79,8 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
         ),
       );
     const [wiki, corrected] = [modulesOf([]), modulesOf(corrections)];
-    const stale = corrections.filter(
-      ({ entry }) => !wiki.has(entry) || isDeepStrictEqual(wiki.get(entry), corrected.get(entry)),
+    const stale = corrections.filter(({ entry }) =>
+      isDeepStrictEqual(wiki.get(entry), corrected.get(entry)),
     );
     expect(stale.map(({ entry }) => entry)).toEqual([]);
   });

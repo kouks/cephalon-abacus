@@ -14,9 +14,14 @@ const firesOnly = (asked: readonly Attack['trigger'][] | undefined, weapon: Weap
     asked.includes(trigger),
   );
 
-/** Of a family and a weapon it names, if it names any: a riven's family, an augment's variants. */
-const isNamed = ({ families, weapons }: Module['compat'], { id, family }: Weapon) =>
-  hasAny(families, family === undefined ? [] : [family]) && hasAny(weapons, [id]);
+/**
+ * Of a family and a weapon it names, if it names any, and none it rules out: a riven's family, an
+ * augment's variants, Split Flights' bows but the Lenz.
+ */
+const isNamed = ({ families, weapons, exceptWeapons = [] }: Module['compat'], weapon: Weapon) =>
+  hasAny(families, weapon.family === undefined ? [] : [weapon.family]) &&
+  hasAny(weapons, [weapon.id]) &&
+  !exceptWeapons.includes(weapon.id);
 
 /** Its base magazine is at least the least it asks for, if it asks (Synth Charge's page). */
 const holdsAtLeast = (least: number | undefined, { ammo }: Weapon) =>
@@ -24,7 +29,7 @@ const holdsAtLeast = (least: number | undefined, { ammo }: Weapon) =>
 
 /**
  * A module fits a weapon of one of its slots, and of a class, tag, family and id it asks for, if it
- * asks, whose every firing mode has a trigger it asks for, and whose base magazine holds the least
+ * asks, but an id it rules out, whose every firing mode has a trigger it asks for, and whose base magazine holds the least
  * it asks for, if it asks.
  */
 export const fits = ({ compat }: Module, weapon: Weapon) =>
