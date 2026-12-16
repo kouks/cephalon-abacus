@@ -38,7 +38,7 @@ it('saves and equips a riven typed in, then closes', async () => {
   await typeRiven();
   await userEvent.click(screen.getByRole('button', { name: 'Save and equip' }));
   expect(onSave).toHaveBeenCalledOnce();
-  expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ id: 'user:felarx-saticron' }));
+  expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ name: 'Felarx Saticron' }));
   expect(onOpenChange).toHaveBeenCalledWith(false);
 });
 

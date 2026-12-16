@@ -1,9 +1,9 @@
 import type { Effect } from '@/schema/effect';
 import type { Module, Polarity } from '@/schema/module';
 import { moduleSchema } from '@/schema/module';
-import { USER_PREFIX } from '@/schema/primitives';
 import type { Slot, WeaponClass } from '@/schema/weaponClass';
 
+import { rivenIdOf } from './rivenId';
 import { lineOf, RIVEN_LABELS } from './rivenLines';
 import type { RivenStat, RivenStatId, Shown } from './rivenStats';
 import { RIVEN_STATS } from './rivenStats';
@@ -22,8 +22,8 @@ export const MAX_RANK = 8;
 /** A riven's drain at rank 0: one more a rank, 18 at max (Pavel, 13 Dec 2026). */
 const DRAIN = 10;
 
+/** A riven as the game shows it; its id is made from what makes it (`rivenIdOf`, ABA-509). */
 export type RivenInput = {
-  readonly id: string;
   readonly name: string;
   readonly gameVersion: string;
   readonly slot: Slot;
@@ -73,13 +73,10 @@ const rankProblems = (rank: number) =>
     ? []
     : [`A riven's rank is a whole number from 0 to ${String(MAX_RANK)}`];
 
-const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string[] => {
+const problemsOf = ({ stats, rank = MAX_RANK }: RivenInput): readonly string[] => {
   const ids = stats.map(({ stat }) => stat);
   const spliced = ids.filter((stat) => RIVEN_STATS[stat].spliced === true);
   return [
-    ...(id.startsWith(USER_PREFIX)
-      ? []
-      : [`A riven is a user's item: its id starts "${USER_PREFIX}"`]),
     ...(ids.length > MOST_STATS ? [`A riven has at most ${MOST_STATS} stats`] : []),
     ...(spliced.length > 1 ? ['A riven has at most one spliced trait'] : []),
     ...(new Set(ids).size < ids.length ? ['A riven has each stat once'] : []),
@@ -89,7 +86,7 @@ const problemsOf = ({ id, stats, rank = MAX_RANK }: RivenInput): readonly string
 
 /** A riven from its stats as the game shows them: a user's module (BIBLE §13, ABA-170). */
 export const rivenOf = (input: RivenInput): RivenResult => {
-  const { id, name, gameVersion, slot, classes, family, rank = MAX_RANK, drain, polarity } = input;
+  const { name, gameVersion, slot, classes, family, rank = MAX_RANK, drain, polarity } = input;
   const problems = problemsOf(input);
   if (problems.length > 0) return { ok: false, problems };
   const scale = (MAX_RANK + 1) / (rank + 1);
@@ -98,22 +95,25 @@ export const rivenOf = (input: RivenInput): RivenResult => {
     shown: decimal(AT_MAX[RIVEN_STATS[stat].shown](shown, scale)),
   }));
 
-  const parsed = moduleSchema.safeParse({
-    id,
-    name,
-    source: SOURCE,
-    gameVersion,
-    kind: 'riven',
+  const parts = {
     compat: {
       slots: [slot],
       ...(classes === undefined ? {} : { classes }),
       ...(family === undefined ? {} : { families: [family] }),
     },
     effects: stats.flatMap(({ stat, shown }) => effectsOf(RIVEN_STATS[stat], shown)),
-    rank: { max: MAX_RANK, perRank: 'linear' },
     drain: drain === undefined ? DRAIN : drain - rank,
     ...(polarity === undefined ? {} : { polarity }),
     description: stats.map(({ stat, shown }) => lineOf(stat, shown)),
+  };
+  const parsed = moduleSchema.safeParse({
+    id: rivenIdOf(parts),
+    name,
+    source: SOURCE,
+    gameVersion,
+    kind: 'riven',
+    rank: { max: MAX_RANK, perRank: 'linear' },
+    ...parts,
   });
   if (!parsed.success) return { ok: false, problems: parsed.error.issues.map((i) => i.message) };
 

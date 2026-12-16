@@ -103,8 +103,12 @@ export const mergedFiles = (
   return [...byPath.values()];
 };
 
-/** The files with a module of the user's, in place of one of its id: a riven saved (ABA-352). */
+/**
+ * The files with a module of the user's: a riven saved (ABA-352). One of its id is kept as it is,
+ * as a riven's id is made from its stats: it is the same riven (ABA-509).
+ */
 export const withModule = (files: readonly LibraryFile[], mod: Module) => {
+  if (itemsIn(files).some((item) => idOf(item) === mod.id)) return files;
   const { gameVersion, source } = mod;
   const envelope = { schemaVersion: SCHEMA_VERSION, gameVersion, source, items: [mod] };
   return mergedFiles(files, [
@@ -125,6 +129,13 @@ export const itemsWhere = (
       ? []
       : [{ path: file.path, text: JSON.stringify({ ...envelope, items }) }];
   });
+
+/** The text with each id renamed, wherever it is a whole string in it. */
+export const renamedIn = (text: string, renamed: ReadonlyMap<string, string>) =>
+  [...renamed].reduce(
+    (out, [from, to]) => out.replaceAll(JSON.stringify(from), JSON.stringify(to)),
+    text,
+  );
 
 /** The files without the item of an id. */
 export const withoutItem = (files: readonly LibraryFile[], id: string) =>

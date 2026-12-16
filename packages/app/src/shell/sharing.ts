@@ -1,9 +1,10 @@
 import type { Engine } from '@/engine/connectEngine';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
 import { showToast } from '@/ui/toasts';
-import { besideOwn, renamedIn, usedIn } from '@/user/carried';
+import { besideOwn, usedIn } from '@/user/carried';
 import { keepUserFiles } from '@/user/keepUserFiles';
-import { loadUserFiles } from '@/user/userFiles';
+import { withRivenIds } from '@/user/rivenIds';
+import { loadUserFiles, renamedIn } from '@/user/userFiles';
 
 import type { Builds } from './builds';
 import { comparedOf } from './compared';
@@ -47,13 +48,16 @@ export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage
 
 /**
  * A link's items beside the player's, loaded by the engine and kept (ABA-286), and its builds with
- * the ids of those that came in under new ones.
+ * the ids of those that came in under new ones: an old link's rivens under the ids their stats
+ * make (ABA-509), and one of an id the player has for another under a free one.
  */
 const carriedBuilds = async (link: Link, engine: Pick<Engine, 'userFiles'>, storage: Kept) => {
   if (link.files.length === 0) return link.builds;
-  const { files, renamed } = besideOwn(loadUserFiles(storage), link.files);
+  const carried = withRivenIds(link.files);
+  const { files, renamed } = besideOwn(loadUserFiles(storage), carried.files);
   await keepUserFiles(engine, files);
-  return buildsIn(JSON.parse(renamedIn(JSON.stringify(link.builds), renamed))) ?? link.builds;
+  const text = renamedIn(renamedIn(JSON.stringify(link.builds), carried.renamed), renamed);
+  return buildsIn(JSON.parse(text)) ?? link.builds;
 };
 
 type Keep = { readonly engine: Pick<Engine, 'userFiles'>; readonly storage?: Kept };

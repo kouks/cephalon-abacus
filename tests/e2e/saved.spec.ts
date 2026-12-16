@@ -59,4 +59,18 @@ test('a riven the browser kept is in the library, and a build keeps it after a r
   await expect(slot).toBeVisible();
   await page.reload();
   await expect(slot).toBeVisible();
+  // A build kept before ABA-509 names it by its name: it follows it to the id its stats make.
+  const BUILDS = 'abacus.builds.v1';
+  const HASHED = /"user:riven-[0-9a-f]{8}"/g;
+  expect(await page.evaluate((key) => localStorage.getItem(key), BUILDS)).toMatch(HASHED);
+  await page.evaluate(
+    ({ key, hashed }) => {
+      const kept = localStorage.getItem(key) ?? '';
+      localStorage.setItem(key, kept.replace(new RegExp(hashed, 'g'), '"user:felarx-critatis"'));
+    },
+    { key: BUILDS, hashed: HASHED.source },
+  );
+  await page.reload();
+  await expect(slot).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), BUILDS)).toMatch(HASHED);
 });

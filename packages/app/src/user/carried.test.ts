@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
-import { besideOwn, renamedIn, usedIn } from './carried';
-import { itemsIn } from './userFiles';
+import { besideOwn, usedIn } from './carried';
+import { itemsIn, renamedIn } from './userFiles';
 
 /** Another riven of the same name, so of the same id, with other stats. */
 const theirs = { ...felarxRiven, description: ['+90% Critical Chance'] };
@@ -23,6 +23,11 @@ describe('the user’s items a share link carries (ABA-286)', () => {
     expect(idsIn(files)).toEqual([other.id, felarxRiven.id]);
     expect(renamed.size).toBe(0);
     expect(besideOwn([userModules(felarxRiven)], [userModules(felarxRiven)]).renamed.size).toBe(0);
+  });
+
+  it('take a riven of the player’s id that only its name or version sets apart as theirs (ABA-509)', () => {
+    const named = { ...felarxRiven, name: 'Felarx Prime Critatis', gameVersion: '45.0.3' };
+    expect(besideOwn([userModules(felarxRiven)], [userModules(named)]).renamed.size).toBe(0);
   });
 
   it('keep one of the player’s ids with other stats under a new id, beside theirs', () => {

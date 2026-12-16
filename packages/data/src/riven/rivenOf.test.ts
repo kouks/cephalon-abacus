@@ -5,7 +5,6 @@ import type { RivenStatId } from './rivenStats';
 import { rivenOf } from './rivenOf';
 
 const input = (stats: RivenInput['stats'], change: Partial<RivenInput> = {}): RivenInput => ({
-  id: 'user:my-riven',
   name: 'My riven',
   gameVersion: '44.1.4.1',
   slot: 'primary',
@@ -33,7 +32,7 @@ describe('rivenOf', () => {
       { stat: 'critChance', shown: -88.7 },
     ]);
     expect(module).toMatchObject({
-      id: 'user:my-riven',
+      id: expect.stringMatching(/^user:riven-[0-9a-f]{8}$/) as unknown,
       kind: 'riven',
       compat: { slots: ['primary'] },
     });
@@ -109,12 +108,6 @@ describe('rivenOf', () => {
   const all = (stats: readonly RivenStatId[]) => stats.map((stat) => ({ stat, shown: 90 }));
 
   it.each([
-    {
-      what: 'a plain id',
-      stats: [],
-      change: { id: 'my-riven' },
-      problem: 'A riven is a user\'s item: its id starts "user:"',
-    },
     {
       what: 'five stats',
       stats: all(['damage', 'multishot', 'critChance', 'critDamage', 'toxin']),

@@ -2,7 +2,6 @@ import { rivenOf } from '@abacus/data/riven/rivenOf';
 
 /** T-90's Felarx riven, from the stats the game showed: a user's item, as a riven always is. */
 const made = rivenOf({
-  id: 'user:felarx-riven',
   name: 'Felarx Critatis',
   gameVersion: '44.1.4.1',
   slot: 'primary',
