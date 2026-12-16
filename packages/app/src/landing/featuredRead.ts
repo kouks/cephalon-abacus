@@ -1,0 +1,93 @@
+import { must } from '@abacus/data/assert';
+import type { Library } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { SimulationResult } from '@abacus/engine';
+
+import { libraryFiles } from '@/engine/libraryFiles';
+import { userLibraryOf } from '@/engine/userLibrary';
+import { formatMetric } from '@/format/numbers';
+import { materialOf } from '@/mods/cards';
+import { inSlot, type Layout } from '@/mods/layout';
+import { metricsOf, targetWords } from '@/results/results';
+import type { Build } from '@/shell/builds';
+import { checkedIn } from '@/shell/checkedBuilds';
+import { type Link, linkOf } from '@/shell/shareLink';
+import { scenarioOf } from '@/shell/sharedWrites';
+
+import type { FeaturedBuild } from './featuredBuilds';
+
+/** A featured link's one build, the scenario the build screen fights, and the library with its items. */
+export type FeaturedFight = {
+  readonly hash: string;
+  readonly build: Build;
+  readonly scenario: Scenario;
+  readonly library: Library;
+};
+
+const NUMBERED = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+
+/** The library with the link's items, a riven, or why it can't be: they don't load, or it lacks some of the link's. */
+const libraryOf = ({ builds, files }: Link) => {
+  const loaded = userLibraryOf(libraryFiles, files);
+  if (loaded.status !== 'loaded')
+    return `carries items that don’t load: ${loaded.errors.join('; ')}`;
+  const { dropped } = checkedIn(builds, loaded.library);
+  return dropped.length === 0
+    ? loaded.library
+    : `uses what the library lacks: ${dropped.join(', ')}`;
+};
+
+/** Why a link's builds can't be featured, if they can't: one build, fought in Monte Carlo. */
+const refusalOf = ({ builds, shared }: Link['builds']) => {
+  if (builds.length !== 1) return `carries ${String(builds.length)} builds, not one`;
+  return shared.mode === 'montecarlo' ? undefined : 'isn’t fought in Monte Carlo';
+};
+
+/**
+ * A featured link read, ready to fight as the build screen fights it: or an error that names it,
+ * by its place in the list and how it starts, where it can't be read, isn't fought in Monte Carlo,
+ * or uses what the library lacks.
+ */
+export const featuredFightOf = async (link: string, index: number): Promise<FeaturedFight> => {
+  const fail = (why: string) =>
+    new Error(`Featured link ${String(index + 1)} (${link.slice(0, 60)}…) ${why}`);
+  const hash = link.slice(Math.max(link.indexOf('#'), 0));
+  const read = await linkOf(hash);
+  if (read === undefined) throw fail('can’t be read');
+  const refusal = refusalOf(read.builds);
+  if (refusal !== undefined) throw fail(refusal);
+  const library = libraryOf(read);
+  if (typeof library === 'string') throw fail(library);
+  const build = must(read.builds.builds[0], 'A featured link carries one build');
+  return { hash, build, scenario: scenarioOf(read.builds.shared, build.build, library), library };
+};
+
+/** A slot's mod as its tile shows it, or null where it is empty. */
+const tileOf = (slots: Layout, slot: number, library: Library) => {
+  const mod = library.modules.get(inSlot(slots, slot)?.moduleId ?? '');
+  return mod === undefined ? null : { name: mod.name, material: materialOf(mod) };
+};
+
+/** What its card shows: its name, target, median DPS and time to kill, and its eight mods. */
+export const featuredBuildOf = (
+  { hash, build, scenario, library }: FeaturedFight,
+  fight: SimulationResult,
+): FeaturedBuild => {
+  const metrics = metricsOf({ fight });
+  const worded = (label: string) =>
+    formatMetric(
+      must(
+        metrics.find((metric) => metric.label === label),
+        `Its ${label}`,
+      ),
+    );
+  return {
+    name: build.name,
+    ...(build.label !== undefined && build.label !== '' && { label: build.label }),
+    target: targetWords(scenario, library),
+    dps: worded('DPS'),
+    timeToKill: worded('Time to kill'),
+    mods: NUMBERED.map((slot) => tileOf(build.slots, slot, library)),
+    hash,
+  };
+};

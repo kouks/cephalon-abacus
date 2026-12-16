@@ -9,6 +9,8 @@ import { Button } from '@/ui/Button/Button';
 import { Loading } from '@/ui/Loading/Loading';
 import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
+import { FEATURED_BUILDS } from '../featuredBuilds';
+import { FeaturedBuilds } from '../FeaturedBuilds/FeaturedBuilds';
 import { Features } from '../Features/Features';
 import { LandingHeader } from '../LandingHeader/LandingHeader';
 import { frame, heading, lead, picture, text } from '../Page.css';
@@ -112,9 +114,9 @@ const Header = ({ page: { kept, version } }: Of) =>
   );
 
 /**
- * What the app is, shown with its own panels on a real fight, the in-game tests it is checked
- * against, and a button that picks a new build's weapon, once the library is in. The header is
- * the build screen's, with their tabs, once the browser keeps builds.
+ * What the app is, shown with its own panels on a real fight, builds featured (ABA-497), the
+ * in-game tests it is checked against, and a button that picks a new build's weapon, once the
+ * library is in. The header is the build screen's, with their tabs, once the browser keeps builds.
  */
 export const LandingPage = (props: LandingPageProps) => {
   const page = useLandingPage(props);
@@ -128,6 +130,7 @@ export const LandingPage = (props: LandingPageProps) => {
       ) : (
         <main>
           <Hero page={page} />
+          <FeaturedBuilds builds={FEATURED_BUILDS} />
           <section aria-labelledby="does" className={styles.does}>
             <h2 id="does" className={styles.doesHeading}>
               What it does

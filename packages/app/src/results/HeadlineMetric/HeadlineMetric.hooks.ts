@@ -1,16 +1,9 @@
 import { useState } from 'react';
 
-import {
-  formatBonus,
-  formatDamage,
-  formatSeconds,
-  formatShort,
-  formatStat,
-} from '@/format/numbers';
+import { formatBonus, formatDamage, formatMetric, formatShort, formatStat } from '@/format/numbers';
 
 import type { HeadlineMetricProps } from './HeadlineMetric';
 
-const FULL = { damage: formatDamage, seconds: formatSeconds };
 const SHORT = { damage: formatShort, seconds: (seconds: number) => `${formatStat(seconds)} s` };
 
 /** The strip of a Monte Carlo metric: its ends, where its median falls between them, and its words. */
@@ -24,7 +17,7 @@ const stripOf = ({ unit, value, spread }: HeadlineMetricProps) => {
     high,
     at: `${String(((value - p10) / (p90 - p10)) * 100)}%`,
     title,
-    range: `${FULL[unit](p10)} to ${FULL[unit](p90)}`,
+    range: `${formatMetric({ unit, value: p10 })} to ${formatMetric({ unit, value: p90 })}`,
     // After the ends, for screen readers alone: its name is what it shows, as voice control needs.
     heard: `, ${title.toLowerCase()}`,
   };
@@ -35,10 +28,10 @@ const stripOf = ({ unit, value, spread }: HeadlineMetricProps) => {
  * press too, since a phone has no hover.
  */
 export const useHeadlineMetric = (props: HeadlineMetricProps) => {
-  const { value, unit, change } = props;
+  const { change } = props;
   const [isOpen, setOpen] = useState(false);
   return {
-    value: value === undefined ? '—' : FULL[unit](value),
+    value: formatMetric(props),
     strip: stripOf(props),
     change: change === undefined ? undefined : `${formatBonus(change.by)} vs ${change.baseline}`,
     isOpen,
