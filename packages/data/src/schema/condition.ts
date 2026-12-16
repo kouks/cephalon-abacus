@@ -23,6 +23,8 @@ const namedTriggerSchema = z.enum([
   'onNormalMeleeHit',
   /** A shot of the weapon's own gets to the enemy: once a shot, or once a pellet of a projectile (Secondary Enervate). */
   'onHit',
+  /** A hit procs a status, of any type: Spring-Loaded Blade. */
+  'onStatus',
   /** A shot lands an orange crit or higher, once a shot however many: Secondary Enervate's reset. */
   'onBigCrit',
   'onReload',
@@ -50,6 +52,10 @@ const namedTriggerSchema = z.enum([
   'whileBuffingAllies',
   /** While the player is invisible: Arcane Crepuscular. */
   'whileInvisible',
+  /** While the enemy is Lifted, which heavy slams do (the Lifted page): Enduring Affliction. */
+  'whileLifted',
+  /** While the enemy is open to a Mercy kill (the Parazon page): Exploitation. */
+  'whileOpenToMercy',
   /** While shots go through the caster's shields, a stack a shield: Electric Shield's Electricity. */
   'whileThroughShields',
   'whileAiming',

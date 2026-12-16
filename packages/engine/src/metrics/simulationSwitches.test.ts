@@ -128,6 +128,16 @@ describe('triggers a fight’s own hits meet (ABA-32)', () => {
     ]);
   });
 
+  it('earns from a proc of any type on `onStatus` (ABA-426)', () => {
+    const module = buffOn('onStatus', 2, { duration: 20 });
+    const attack = { damage: { cold: 100 }, statusChance: 0.5 };
+    expect(stacksOf(fightWith({ module, attack })).slice(0, 3)).toEqual([
+      [0, 0],
+      [0.5, 0.5],
+      [1, 1],
+    ]);
+  });
+
   it('earns nothing from a proc of another type', () => {
     const module = buffOn('onStatus:heat', 2, { duration: 20 });
     const attack = { damage: { cold: 100 }, statusChance: 1 };

@@ -4,6 +4,26 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
+      "id": "amalgam-organ-shatter",
+      "name": "Amalgam Organ Shatter",
+      "uniqueName": "/Lotus/Upgrades/Mods/DualSource/Melee/CritDamageChargeSpeedMod",
+      "source": "https://wiki.warframe.com/w/Amalgam_Organ_Shatter",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "amalgam",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+85% Critical Damage", "+60% Heavy Attack Wind Up Speed"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "organ-shatter",
+      "effects": [
+        { "bucket": "crit.damage", "op": "STACKING_MULTIPLY", "value": 0.85 },
+        { "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "auger-strike",
       "name": "Auger Strike",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponEventPunctureDamageMod",
@@ -260,6 +280,50 @@
       "effects": [
         { "bucket": "combo.duration", "op": "ADD", "value": 10 },
         { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.4 }
+      ]
+    },
+    {
+      "id": "enduring-affliction",
+      "name": "Enduring Affliction",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Channel/ChannelProcTimeExtendOnHitMod",
+      "source": "https://wiki.warframe.com/w/Enduring_Affliction",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["+100% Status Chance on Lifted enemies"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1,
+          "condition": { "trigger": "whileLifted", "target": "self" }
+        }
+      ]
+    },
+    {
+      "id": "enduring-strike",
+      "name": "Enduring Strike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Channel/ChannelStatusMod",
+      "source": "https://wiki.warframe.com/w/Enduring_Strike",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "zenurik",
+      "description": ["+20% Additional Combo Count Chance on Lifted enemies"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "combo.chance",
+          "op": "ADD",
+          "value": 0.2,
+          "condition": { "trigger": "whileLifted", "target": "self" }
+        }
       ]
     },
     {
@@ -542,6 +606,30 @@
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1 }]
     },
     {
+      "id": "flawed-true-steel",
+      "name": "Flawed True Steel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner",
+      "source": "https://wiki.warframe.com/w/True_Steel",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+80% Critical Chance (x2 for Heavy Attacks)"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "true-steel",
+      "effects": [
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 0.8 },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.8,
+          "filter": { "attackTags": ["heavy"] }
+        }
+      ]
+    },
+    {
       "id": "flawed-whirlwind",
       "name": "Flawed Whirlwind",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaiveSpeedModBeginner",
@@ -675,6 +763,45 @@
       ]
     },
     {
+      "id": "galvanized-steel",
+      "name": "Galvanized Steel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Steel",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": [
+        "+110% Critical Chance (x2 for Heavy Attacks)",
+        "On Melee Kill:",
+        "+30% Critical Damage for 20s. Stacks up to 4x."
+      ],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "true-steel",
+      "effects": [
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 1.1 },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.1,
+          "filter": { "attackTags": ["heavy"] }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+          }
+        }
+      ]
+    },
+    {
       "id": "gladiator-might",
       "name": "Gladiator Might",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Gladiator/MeleeGladiatorMightMod",
@@ -754,6 +881,29 @@
       "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.5 }]
     },
     {
+      "id": "killing-blow",
+      "name": "Killing Blow",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeHeavyDamageMod",
+      "source": "https://wiki.warframe.com/w/Killing_Blow",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+120% Melee Damage On Heavy Attack", "+60% Heavy Attack Wind Up Speed"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "filter": { "attackTags": ["heavy"] }
+        },
+        { "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "lasting-sting",
       "name": "Lasting Sting",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponProcTimeMod",
@@ -808,6 +958,25 @@
           "value": 0.6,
           "filter": { "attackTags": ["tennokai"] }
         }
+      ]
+    },
+    {
+      "id": "melee-elementalist",
+      "name": "Melee Elementalist",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/MeleeStatusDamageDuoMod",
+      "source": "https://wiki.warframe.com/w/Melee_Elementalist",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["+90% Status Damage", "+60% Heavy Attack Wind Up Speed"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "melee-elementalist",
+      "effects": [
+        { "bucket": "status.damage", "op": "STACKING_MULTIPLY", "value": 0.9 },
+        { "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.6 }
       ]
     },
     {
@@ -990,6 +1159,22 @@
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1.65 }]
     },
     {
+      "id": "primed-reach",
+      "name": "Primed Reach",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeRangeIncModExpert",
+      "source": "https://wiki.warframe.com/w/Primed_Reach",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "legendary",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+3 Range"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "reach",
+      "effects": [{ "bucket": "range", "op": "ADD", "value": 3 }]
+    },
+    {
       "id": "primed-smite-corpus",
       "name": "Primed Smite Corpus",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageCorpusExpert",
@@ -1068,6 +1253,40 @@
       "compat": { "slots": ["melee"] },
       "exclusiveGroup": "smite-the-murmur",
       "effects": [{ "bucket": "damage.faction.murmur", "op": "STACKING_MULTIPLY", "value": 0.55 }]
+    },
+    {
+      "id": "quickening",
+      "name": "Quickening",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Channel/ChannelFireRateMod",
+      "source": "https://wiki.warframe.com/w/Quickening",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+40% Attack Speed", "+20% Combo Count Chance"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.4 },
+        { "bucket": "combo.chance", "op": "ADD", "value": 0.2 }
+      ]
+    },
+    {
+      "id": "reach",
+      "name": "Reach",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeRangeIncMod",
+      "source": "https://wiki.warframe.com/w/Reach",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+1.5 Range"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "reach",
+      "effects": [{ "bucket": "range", "op": "ADD", "value": 1.5 }]
     },
     {
       "id": "reflex-coil",
@@ -1219,6 +1438,32 @@
       ]
     },
     {
+      "id": "spring-loaded-blade",
+      "name": "Spring-Loaded Blade",
+      "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod",
+      "source": "https://wiki.warframe.com/w/Spring-Loaded_Blade",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["On Status Effect: +1 Range for 24s. Stacks up to 2 times."],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 1,
+          "condition": {
+            "trigger": "onStatus",
+            "target": "self",
+            "stacks": { "max": 2, "perTrigger": 1, "decay": "one", "duration": 24 }
+          }
+        }
+      ]
+    },
+    {
       "id": "sundering-strike",
       "name": "Sundering Strike",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod",
@@ -1232,6 +1477,48 @@
       "description": ["+150% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.5 }]
+    },
+    {
+      "id": "true-punishment",
+      "name": "True Punishment",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/Channel/ChannelCritsMod",
+      "source": "https://wiki.warframe.com/w/True_Punishment",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "zenurik",
+      "description": ["+100% Additional Combo Count Chance", "-50% Combo Duration"],
+      "compat": { "slots": ["melee"] },
+      "effects": [
+        { "bucket": "combo.chance", "op": "ADD", "value": 1 },
+        { "bucket": "combo.duration", "op": "STACKING_MULTIPLY", "value": -0.5 }
+      ]
+    },
+    {
+      "id": "true-steel",
+      "name": "True Steel",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod",
+      "source": "https://wiki.warframe.com/w/True_Steel",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+120% Critical Chance (x2 for Heavy Attacks)"],
+      "compat": { "slots": ["melee"] },
+      "exclusiveGroup": "true-steel",
+      "effects": [
+        { "bucket": "crit.chance", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "filter": { "attackTags": ["heavy"] }
+        }
+      ]
     },
     {
       "id": "truths-flame",

@@ -69,7 +69,7 @@ it('leaves out what the build has on, and says what that excludes', async () => 
   picker();
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'serration');
   const rows = screen.getAllByRole('row').map((row) => row.textContent);
-  expect(rows).toHaveLength(2);
+  expect(rows).toHaveLength(3);
   expect(rows.every((row) => row.includes("Can't go with Serration"))).toBe(true);
 });
 

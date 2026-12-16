@@ -72,9 +72,9 @@ describe('conditions', () => {
   const stacks = { max: 2, perTrigger: 1, decay: 'one', duration: 20 };
 
   it.each([
-    [{ trigger: 'onKill', target: 'self', stacks }, true],
     [{ trigger: 'onStatus:shield-drain', target: 'enemy' }, true],
-    [{ trigger: 'onStatus', target: 'enemy' }, false],
+    [{ trigger: 'onStatus', target: 'self', stacks }, true],
+    [{ trigger: 'onStatus:nothing', target: 'enemy' }, false],
     [{ trigger: 'onKill' }, false],
     [{ trigger: 'onKill', target: 'self', stacks: { ...stacks, max: 1.5 } }, false],
     [{ trigger: 'onWeakPointHit', requires: ['whileAiming'], target: 'self' }, true],

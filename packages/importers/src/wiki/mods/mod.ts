@@ -5,7 +5,7 @@ import { field, listAt, lookup, numberAt, slugOf, stringAt } from '../read';
 import { readDescription } from './lines';
 import { modPolarityOf } from '../polarity';
 
-import { FAMILIES, MOD_TYPES, RARITIES } from './vocabulary';
+import { FAMILIES, MOD_TYPES, RARITIES } from './modTypes';
 
 export type ModContext = { readonly notes: Notes; readonly gameVersion: string };
 

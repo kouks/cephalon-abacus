@@ -26,6 +26,9 @@ const filterOf = ({ target }: Qualifiers) =>
         },
       };
 
+/** The effect again, on heavy attacks alone: True Steel's "(x2 for Heavy Attacks)" (its page). */
+const onHeavy = (effect: Effect): Effect => ({ ...effect, filter: { attackTags: ['heavy'] } });
+
 /** A sentence's effects, two where it joins stats with "and", or undefined where one has no rule. */
 const effectsOf = (sentence: string, context: Context): readonly Effect[] | undefined => {
   const qualifiers = qualifiersOf(sentence);
@@ -33,11 +36,12 @@ const effectsOf = (sentence: string, context: Context): readonly Effect[] | unde
   const condition = conditionOf(context, qualifiers);
   const untimed = condition === undefined && qualifiers.duration !== undefined;
   if (untimed || stats.some((stat) => stat === undefined)) return undefined;
-  return stats.flatMap((stat) =>
+  const effects = stats.flatMap((stat) =>
     stat === undefined
       ? []
       : [{ ...stat, ...(condition === undefined ? {} : { condition }), ...filterOf(qualifiers) }],
   );
+  return qualifiers.heavyTwice ? [...effects, ...effects.map(onHeavy)] : effects;
 };
 
 /** One sentence's read, or a note that it has no rule. */
@@ -51,7 +55,7 @@ const sentenceOf = (sentence: string, context: Context, notes: Notes): Read => {
   return { effects: effects ?? [], locks: [], slots: effects === undefined ? [] : slots };
 };
 
-const STACKS = /\. Stacks up to (\d+)x\.?$/;
+const STACKS = /\. Stacks up to (\d+)(?:x| times)\.?$/;
 
 /** A line's sentences, after the stacks its last one gives the rest. */
 const sentencesOf = (line: string) => {

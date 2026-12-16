@@ -22,6 +22,10 @@ export const TRIGGERS: Readonly<Record<string, string>> = {
   Damaged: 'onDamaged',
   Roll: 'onRoll',
   'Ability Cast': 'onAbilityCast',
+  /** Holster Amp's: swapping to the weapon (its page: on the swap animation's end). */
+  Equip: 'onWeaponSwap',
+  /** Spring-Loaded Blade's: a status of any type. */
+  'Status Effect': 'onStatus',
   'Overshields Active': 'whileOvershields',
   'Buffing Ally Warframes': 'whileBuffingAllies',
 };

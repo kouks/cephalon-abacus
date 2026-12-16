@@ -16,4 +16,6 @@ export const SQUAD_STATS: Readonly<Record<string, Stat>> = {
   'Sniper Rifle Damage': { bucket: 'damage.base', filter: { attackTags: ['sniper'] } },
   'Pistol Damage': { bucket: 'damage.base', filter: { attackTags: ['secondary'] } },
   'Melee Damage': { bucket: 'damage.base', filter: { attackTags: ['melee'] } },
+  // Holster Amp's: guns alone, not melee or exalted melee (its page).
+  'Weapon Damage': { bucket: 'damage.base', filter: { attackTags: ['primary', 'secondary'] } },
 };

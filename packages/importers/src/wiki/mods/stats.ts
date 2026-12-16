@@ -43,6 +43,19 @@ const SHAPES: readonly Shape[] = [
     (n, [name = '']) => bare(SQUAD_STATS[name] ?? PERCENT_STATS[name], n / 100),
   ],
   [
+    // Holster Amp's "On Equip: Squad gains 60% Weapon Damage for 3s".
+    new RegExp(`^Squad gains ${NUMBER}% (.+)$`),
+    (n, [name = '']) => bare(SQUAD_STATS[name] ?? PERCENT_STATS[name], n / 100),
+  ],
+  [
+    // An aura's cost to the player who wears it: Melee Guidance's "You lose 6s Melee Combo Duration".
+    new RegExp(`^You lose ${NUMBER}([ms]?) (.+)$`),
+    (n, [unit, name = '']) => {
+      const stat = FLAT_STATS[name];
+      return stat?.unit === unit ? bare(stat, -n) : undefined;
+    },
+  ],
+  [
     new RegExp(`^x${NUMBER} Damage to (.+)$`),
     (n, [name = '']) => {
       const group = FACTIONS[name];

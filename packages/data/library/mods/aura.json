@@ -134,6 +134,75 @@
       ]
     },
     {
+      "id": "holster-amp",
+      "name": "Holster Amp",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerHolsterSpeedAuraMod",
+      "source": "https://wiki.warframe.com/w/Holster_Amp",
+      "gameVersion": "45.0.3",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": -2,
+      "polarity": "naramon",
+      "description": ["On Equip:", "Squad gains 60% Weapon Damage for 3s"],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.6,
+          "condition": {
+            "trigger": "onWeaponSwap",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 3 }
+          },
+          "filter": { "attackTags": ["primary", "secondary"] }
+        }
+      ]
+    },
+    {
+      "id": "melee-guidance",
+      "name": "Melee Guidance",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/WarframeAuraBladedRestraintMod",
+      "source": "https://wiki.warframe.com/w/Melee_Guidance",
+      "gameVersion": "45.0.3",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": [
+        "You lose 6s Melee Combo Duration",
+        "Squadmates gain 12s Melee Combo Duration"
+      ],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [{ "bucket": "combo.duration", "op": "ADD", "value": -6 }]
+    },
+    {
       "id": "pistol-amp",
       "name": "Pistol Amp",
       "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerPistolDamageAuraMod",
@@ -321,6 +390,38 @@
           "value": 0.6,
           "filter": { "attackTags": ["melee"] }
         }
+      ]
+    },
+    {
+      "id": "swift-momentum",
+      "name": "Swift Momentum",
+      "uniqueName": "/Lotus/Upgrades/Mods/Aura/WarframeAuraWickedStrikesMod",
+      "source": "https://wiki.warframe.com/w/Swift_Momentum",
+      "gameVersion": "45.0.3",
+      "kind": "aura",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": -2,
+      "polarity": "madurai",
+      "description": [
+        "Squad receives +30% Heavy Attack Wind Up Speed and +6s Melee Combo Duration"
+      ],
+      "compat": {
+        "slots": [
+          "primary",
+          "secondary",
+          "melee",
+          "archgun",
+          "archmelee",
+          "companion",
+          "exalted",
+          "amp",
+          "railjack"
+        ]
+      },
+      "effects": [
+        { "bucket": "heavy.windUp", "op": "STACKING_MULTIPLY", "value": 0.3 },
+        { "bucket": "combo.duration", "op": "ADD", "value": 6 }
       ]
     },
     {

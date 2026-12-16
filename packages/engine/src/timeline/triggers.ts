@@ -45,6 +45,7 @@ const hitCounts = (
     ['onWeakPointHit', on('weakPoint')],
     ['onCrit', amount * critShare(hit)],
     ['onPlainHit', amount * (1 - critShare(hit)) * noProcShare(hit)],
+    ['onStatus', amount * hit.trace.procs.reduce((sum, { count }) => sum + count, 0)],
     ...hit.trace.procs.flatMap(({ status, count }) =>
       statusTriggers(status, library).map((trigger) => [trigger, amount * count] as const),
     ),

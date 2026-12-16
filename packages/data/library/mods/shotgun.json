@@ -324,6 +324,28 @@
       ]
     },
     {
+      "id": "death-sender",
+      "name": "Death Sender",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod",
+      "source": "https://wiki.warframe.com/w/Death_Sender",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+300% Weakpoint Damage to enemies open to Mercy Kills"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        {
+          "bucket": "weakPoint.damage",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "whileOpenToMercy", "target": "self" }
+        }
+      ]
+    },
+    {
       "id": "disruptor",
       "name": "Disruptor",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponImpactDamageMod",

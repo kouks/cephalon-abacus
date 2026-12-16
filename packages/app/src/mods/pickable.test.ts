@@ -31,7 +31,12 @@ const said = (search: string) =>
 
 it('lists the mods that fit the weapon, by name, and finds them by any part of it', () => {
   const names = pick({ search: 'serration' }).map(({ mod }) => mod.name);
-  expect(names).toEqual(['Amalgam Serration', 'Flawed Serration', 'Serration']);
+  expect(names).toEqual([
+    'Amalgam Serration',
+    'Flawed Serration',
+    'Serration',
+    'Spectral Serration',
+  ]);
   const all = pick({}).map(({ mod }) => mod.id);
   expect(all).not.toContain('hornet-strike');
   expect(all).not.toContain('primary-merciless');
@@ -50,6 +55,7 @@ it('leaves out what is on already, and says what that excludes', () => {
   expect(found.map(({ mod, clash }) => [mod.id, clash])).toEqual([
     ['amalgam-serration', "Can't go with Serration"],
     ['flawed-serration', "Can't go with Serration"],
+    ['spectral-serration', "Can't go with Serration"],
   ]);
 });
 
