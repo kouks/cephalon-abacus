@@ -9,7 +9,7 @@ import { RIVEN_REVISION, wikiPage } from '../modules';
 import type { TraitRow } from './traitTables';
 import { traitRowsOf } from './traitTables';
 
-/** The stats each row is, by its Effect: a row for a gun's stat and a melee weapon's is both. */
+/** The stats each row is, by its Effect: a row for a gun's stat and a melee weapon's is both, gun first. */
 const TRAITS: Readonly<Record<string, readonly RivenStatId[]>> = {
   'Additional Combo Count Chance': ['comboChance'],
   'Chance to Gain Combo Count': ['comboGainChance'],
@@ -78,14 +78,24 @@ const statsOf = (row: TraitRow): readonly RivenStatId[] | string => {
   return astray.length === 0 ? ids : `${row.effect}: ${astray.join(', ')} in the other table`;
 };
 
-const traitOf = (id: RivenStatId, row: TraitRow, gameVersion: string): RivenTrait => ({
+/** A row of two stats rolls the first on guns and the second on melee weapons alone (ABA-469). */
+const coefficientsOf = (row: TraitRow, place: number, of: number): RivenTrait['coefficients'] => {
+  if (of === 1) return row.coefficients;
+  const { melee, ...guns } = row.coefficients;
+  if (place === 0) return guns;
+  return melee === undefined ? {} : { melee };
+};
+
+type Placed = { readonly row: TraitRow; readonly place: number; readonly of: number };
+
+const traitOf = (id: RivenStatId, { row, place, of }: Placed, gameVersion: string): RivenTrait => ({
   id,
   name: RIVEN_LABELS[id],
   source: RIVEN_SOURCE,
   gameVersion,
   ...(row.prefix === undefined ? {} : { prefix: row.prefix }),
   ...(row.suffix === undefined ? {} : { suffix: row.suffix }),
-  coefficients: row.coefficients,
+  coefficients: coefficientsOf(row, place, of),
 });
 
 /** The page's riven stats as library items (ABA-342), and a note for each row it can't place. */
@@ -93,7 +103,9 @@ export const importRivens = ({ source, gameVersion }: RivenImport) => {
   const rows = traitRowsOf(source).map((row) => ({ row, stats: statsOf(row) }));
   return {
     traits: rows.flatMap(({ row, stats }) =>
-      typeof stats === 'string' ? [] : stats.map((id) => traitOf(id, row, gameVersion)),
+      typeof stats === 'string'
+        ? []
+        : stats.map((id, place) => traitOf(id, { row, place, of: stats.length }, gameVersion)),
     ),
     notes: rows.flatMap(({ stats }) => (typeof stats === 'string' ? [stats] : [])),
   };

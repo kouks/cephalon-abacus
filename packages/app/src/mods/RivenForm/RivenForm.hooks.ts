@@ -1,4 +1,5 @@
 import { rivenKindOf } from '@abacus/data/riven/rivenReading';
+import type { RivenStatId } from '@abacus/data/riven/rivenStats';
 
 import {
   cardOf,
@@ -9,6 +10,7 @@ import {
   type Side,
   signedOf,
   type StatDraft,
+  statsOf,
 } from '../rivenDraft';
 import { polarityFieldOf, statFieldOf } from '../rivenFields';
 import { rangesOf } from '../rivenRanges';
@@ -23,6 +25,31 @@ const signed = (side: Side & { readonly isNegative: boolean }) => (next: StatDra
     : { ...next, value: signedOf(next.stat, next.value, side) };
 
 type Change = RivenFormProps['onChange'];
+
+/**
+ * The stats the weapon's kind of riven rolls, so each shows once: a gun's Critical Chance, a melee
+ * weapon's Critical Chance (x2 for Heavy Attacks) (ABA-469). A picked stat stays, to show as picked.
+ */
+const rolledOf = (ids: readonly RivenStatId[], { kind, traits }: Side, stat?: RivenStatId) =>
+  kind === undefined
+    ? ids
+    : ids.filter((id) => id === stat || traits.get(id)?.coefficients[kind] !== undefined);
+
+type Ranges = ReturnType<typeof rangesOf>;
+
+/** The place at `at`, a positive or, after them, the negative: its label, stats and reading. */
+const placeOf = (
+  draft: RivenDraft,
+  at: number,
+  { side, ranges }: { side: Side; ranges: Ranges },
+) => {
+  const isNegative = at === draft.positives.length;
+  return {
+    label: isNegative ? 'Negative' : `Positive ${String(at + 1)}`,
+    ids: rolledOf(isNegative ? NEGATIVE_IDS : POSITIVE_IDS, side, statsOf(draft)[at]?.stat),
+    reading: ranges.get(at),
+  };
+};
 
 /** The button that adds a third positive, or takes it away. */
 const thirdOf = (draft: RivenDraft, onChange: Change) => {
@@ -65,23 +92,15 @@ export const useRivenForm = ({ weapon, traits, value: draft, onChange }: RivenFo
     onChange({ ...draft, negative: signed({ isNegative: true, kind, traits })(next) });
   };
   const { negative } = draft;
-  const negativePlace = { label: 'Negative', ids: NEGATIVE_IDS };
+  const places = { side: { kind, traits }, ranges };
   return {
     card: cardOf(draft, weapon, draftReadingOf(draft, weapon, traits)),
     positives: draft.positives.map((stat, index) =>
-      statFieldOf(
-        stat,
-        { label: `Positive ${String(index + 1)}`, ids: POSITIVE_IDS, reading: ranges.get(index) },
-        changePositive(index),
-      ),
+      statFieldOf(stat, placeOf(draft, index, places), changePositive(index)),
     ),
     negative:
       negative &&
-      statFieldOf(
-        negative,
-        { ...negativePlace, reading: ranges.get(draft.positives.length) },
-        changeNegative,
-      ),
+      statFieldOf(negative, placeOf(draft, draft.positives.length, places), changeNegative),
     negativeButton: negativeButtonOf(draft, onChange),
     polarity: polarityFieldOf(draft.polarity, (polarity) => {
       onChange({ ...draft, polarity });

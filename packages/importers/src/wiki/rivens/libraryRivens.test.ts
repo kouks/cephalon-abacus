@@ -20,6 +20,19 @@ describe('the library’s riven stats (ABA-342)', () => {
     expect(importRivens(options).notes).toEqual([]);
   });
 
+  it('roll a shared row’s gun stat on guns alone, and its melee stat on melee (ABA-469)', () => {
+    const kinds = new Map(
+      importRivens(options).traits.map(({ id, coefficients }) => [id, Object.keys(coefficients)]),
+    );
+    const guns = ['rifle', 'shotgun', 'pistol', 'archgun'];
+    expect([kinds.get('critChance'), kinds.get('fireRate')]).toEqual([guns, guns]);
+    expect([kinds.get('critChanceHeavy'), kinds.get('attackSpeed')]).toEqual([
+      ['melee'],
+      ['melee'],
+    ]);
+    expect(kinds.get('critDamage')).toEqual([...guns, 'melee']);
+  });
+
   it('note a row whose Effect no stat has, or that sits in the other table', () => {
     const changed = source
       .replace('\n| [[Multishot]]\n', '\n| [[Luck]]\n')

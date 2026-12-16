@@ -104,13 +104,7 @@
       "gameVersion": "44.1.4.1",
       "prefix": "Crita",
       "suffix": "Cron",
-      "coefficients": {
-        "rifle": 0.016666,
-        "shotgun": 0.01,
-        "pistol": 0.016666,
-        "archgun": 0.0111,
-        "melee": 0.02
-      }
+      "coefficients": { "rifle": 0.016666, "shotgun": 0.01, "pistol": 0.016666, "archgun": 0.0111 }
     },
     {
       "id": "critChanceHeavy",
@@ -119,13 +113,7 @@
       "gameVersion": "44.1.4.1",
       "prefix": "Crita",
       "suffix": "Cron",
-      "coefficients": {
-        "rifle": 0.016666,
-        "shotgun": 0.01,
-        "pistol": 0.016666,
-        "archgun": 0.0111,
-        "melee": 0.02
-      }
+      "coefficients": { "melee": 0.02 }
     },
     {
       "id": "slideCritChance",
@@ -212,13 +200,7 @@
       "gameVersion": "44.1.4.1",
       "prefix": "Croni",
       "suffix": "Dra",
-      "coefficients": {
-        "rifle": 0.00667,
-        "shotgun": 0.01,
-        "pistol": 0.0083,
-        "archgun": 0.00667,
-        "melee": 0.0061
-      }
+      "coefficients": { "rifle": 0.00667, "shotgun": 0.01, "pistol": 0.0083, "archgun": 0.00667 }
     },
     {
       "id": "attackSpeed",
@@ -227,13 +209,7 @@
       "gameVersion": "44.1.4.1",
       "prefix": "Croni",
       "suffix": "Dra",
-      "coefficients": {
-        "rifle": 0.00667,
-        "shotgun": 0.01,
-        "pistol": 0.0083,
-        "archgun": 0.00667,
-        "melee": 0.0061
-      }
+      "coefficients": { "melee": 0.0061 }
     },
     {
       "id": "projectileSpeed",
