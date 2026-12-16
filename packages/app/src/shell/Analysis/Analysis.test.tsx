@@ -23,6 +23,7 @@ const renderAnalysis = (fight = felarxRuns, scenario: Scenario = { ...felarxFigh
       scenario={scenario}
       fight={fight}
       fightScenario={scenario}
+      tab="1"
       storage={memoryStorage()}
     />,
   );
@@ -58,4 +59,16 @@ it('draws the expected-value fight in expected value', async () => {
   expect(await screen.findByRole('heading', { name: 'Damage' })).toBeTruthy();
   expect(runs()).toEqual([0]);
   expect(screen.queryByRole('radiogroup', { name: 'Run to analyze' })).toBeNull();
+});
+
+it('draws no other tab’s run while this one’s fight is worked out, and its own again (ABA-480)', async () => {
+  const expected = { ...felarxFight, mode: 'expected' } as const;
+  const props = { engine: engineNow, library, scenario: expected, storage: memoryStorage() };
+  const own = { fight: felarxExpected, fightScenario: expected };
+  const { rerender } = render(<Analysis {...props} tab="1" {...own} />);
+  expect(await screen.findByRole('heading', { name: 'Damage' })).toBeTruthy();
+  rerender(<Analysis {...props} tab="2" />);
+  expect(screen.queryByRole('heading', { name: 'Damage' })).toBeNull();
+  rerender(<Analysis {...props} tab="1" {...own} />);
+  expect(screen.getByRole('heading', { name: 'Damage' })).toBeTruthy();
 });

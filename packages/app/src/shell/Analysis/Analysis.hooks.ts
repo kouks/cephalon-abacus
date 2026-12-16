@@ -8,7 +8,7 @@ import type { Engine } from '@/engine/connectEngine';
 import { wordsOf } from '@/format/names';
 import type { FightReply } from '@/engine/protocol';
 
-import type { Answer } from '../answers';
+import { type ByTab, keepAnswer } from '../answers';
 import { pickerOf, pickWordsOf, runName } from '../runPicks';
 import type { AnalysisProps } from './Analysis';
 
@@ -24,20 +24,25 @@ const usePicked = (fight: SimulationResult | undefined) => {
   };
 };
 
-/** The run fought again in full: the one picked, or the one fight in expected value. */
-const useSampleRun = (engine: Engine, scenario: Scenario | undefined, run: number | undefined) => {
+type Sampling = {
+  readonly scenario: Scenario | undefined;
+  readonly run: number | undefined;
+  readonly tab: string;
+};
+
+/** The run fought again in full, picked or the one in expected value, kept by tab (ABA-480). */
+const useSampleRun = (engine: Engine, { scenario, run, tab }: Sampling) => {
   // A stable identity: the run is fought again only when its scenario or index does change.
   const request = useMemo(
     () => (scenario === undefined ? undefined : { ...scenario, run: run ?? 0 }),
     [scenario, run],
   );
-  const [answer, setAnswer] = useState<Answer<FightReply>>();
+  const [answers, setAnswers] = useState<ByTab<FightReply>>(new Map());
   useEffect(() => {
     if (request === undefined) return;
-    void engine.sampleRun(request).then((reply) => {
-      if (reply !== undefined) setAnswer({ scenario: request, reply });
-    });
-  }, [engine, request]);
+    void engine.sampleRun(request).then(keepAnswer(setAnswers, { scenario: request, tab }));
+  }, [engine, request, tab]);
+  const answer = answers.get(tab);
   return {
     fight: answer?.reply.status === 'simulated' ? answer.reply.result : undefined,
     isStale: answer !== undefined && answer.scenario !== request,
@@ -66,9 +71,10 @@ const runFightOf = ({ fight, isStale }: Sample) =>
   fight === undefined || isStale ? {} : { runFight: fight };
 
 /** The run picked among the fight's, and that run fought again in full to draw. */
-export const useAnalysis = ({ engine, library, scenario, fight, fightScenario }: AnalysisProps) => {
+export const useAnalysis = (props: AnalysisProps) => {
+  const { engine, library, scenario, fight, fightScenario, tab } = props;
   const { run, handlePick } = usePicked(fight);
-  const sample = useSampleRun(engine, fightScenario, run);
+  const sample = useSampleRun(engine, { scenario: fightScenario, run, tab });
   const weapon = library.weapons.get(scenario.build.weaponId);
   return {
     runs: { onPick: handlePick, ...(run === undefined ? {} : { run }), ...runFightOf(sample) },

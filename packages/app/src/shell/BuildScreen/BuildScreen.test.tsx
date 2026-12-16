@@ -33,17 +33,22 @@ type Options = {
   readonly keptFight?: Engine['keptFight'];
   /** What a fight answers: nothing, unless it says. */
   readonly fought?: FightReply;
+  /** Which scenarios' evaluations never come: none, unless it says. */
+  readonly lost?: (scenario: Scenario) => boolean;
 };
 
 /**
  * The main-thread engine, with what it was sent. Its fights say every run is done and go
  * unanswered: 200 runs take too long on the main thread, and the e2e tests fight in the Worker.
  */
-const renderScreen = ({ fightWait = 0, keptFight = () => undefined, fought }: Options = {}) => {
+const renderScreen = (options: Options = {}) => {
+  const { fightWait = 0, keptFight = () => undefined, fought, lost = () => false } = options;
   const engine: Engine = {
     ...engineNow,
     keptFight,
-    evaluate: vi.fn(engineNow.evaluate),
+    evaluate: vi.fn<Engine['evaluate']>((scenario) =>
+      lost(scenario as Scenario) ? new Promise(() => undefined) : engineNow.evaluate(scenario),
+    ),
     simulate: vi.fn<Engine['simulate']>((_scenario, onProgress) => {
       onProgress?.(200, 200);
       return Promise.resolve(fought);
@@ -117,8 +122,9 @@ it('fights a scenario the engine kept at once, without the wait', async () => {
   }
 });
 
-it('waits for Run in Monte Carlo once a fight is in, its results out of date till then', async () => {
-  const { sent } = renderScreen({ fought: { status: 'failed', message: 'Fought' } });
+it('waits for Run in Monte Carlo once the tab’s fight is in, a new tab’s alone (ABA-480)', async () => {
+  const fought = { status: 'failed', message: 'Fought' } as const;
+  const { sent } = renderScreen({ fought, lost: ({ build }) => build.weaponId === 'braton' });
   await waitFor(() => expect(sent('simulate')).toHaveLength(1));
   const seed = screen.getByRole('textbox', { name: 'Seed' });
   await userEvent.clear(seed);
@@ -132,13 +138,20 @@ it('waits for Run in Monte Carlo once a fight is in, its results out of date til
   await userEvent.click(screen.getByRole('button', { name: 'Run' }));
   expect(sent('simulate').at(-1)?.seed).toBe(7);
   expect(await screen.findByRole('button', { name: 'Run again' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }));
+  await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
+  await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  expect(screen.getByText('Working out the damage')).toBeTruthy();
+  await waitFor(() => expect(sent('simulate').at(-1)?.build.weaponId).toBe('braton'));
+  await userEvent.click(screen.getByRole('button', { name: 'A · Felarx' }));
+  expect(screen.queryByText('Working out the damage')).toBeNull();
   // Expected value fights every change, as it did.
   await userEvent.click(screen.getByRole('radio', { name: 'Expected value' }));
   await waitFor(() => expect(sent('simulate').at(-1)?.mode).toBe('expected'));
 });
 
 it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
-  // The screen's fight waits, as for any change in expected value, till after Compare opens.
+  // A tab's first fight is at once (ABA-480), a change's waits, as in expected value, past Compare.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
   try {
     const { sent } = renderScreen({ fightWait: 60_000 });
@@ -152,12 +165,14 @@ it('adds a build of the weapon picked, which shares the target and run settings,
     expect(document.title).toBe('Braton – Cephalon Abacus');
     expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
     expect(sent('evaluate').at(-1)?.mode).toBe('expected');
+    await waitFor(() => expect(sent('simulate').at(-1)?.build.weaponId).toBe('braton'));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Steel Path', checked: true }));
     await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
     expect(document.title).toBe('Compare – Cephalon Abacus');
     // On Compare, the screen asks the engine nothing of its own, which would replace the
     // comparison's: not the fight it had waiting, which the comparison's fakes never reach.
     vi.advanceTimersByTime(60_000);
-    expect(sent('simulate').map(({ build }) => build.weaponId)).not.toContain('braton');
+    expect(sent('simulate').filter(({ build }) => build.weaponId === 'braton')).toHaveLength(1);
     const asked = sent('evaluate').length;
     await userEvent.click(screen.getByRole('radio', { name: 'Monte Carlo' }));
     await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
@@ -237,16 +252,7 @@ it('polarizes a slot, halving its mod’s drain, and counts the Forma', async ()
 });
 
 it('keeps the last results, marked out of date, while the engine works on a change', async () => {
-  const engine: Engine = {
-    ...engineNow,
-    evaluate: vi.fn<Engine['evaluate']>((scenario) =>
-      vi.mocked(engine.evaluate).mock.calls.length > 1
-        ? new Promise(() => undefined)
-        : engineNow.evaluate(scenario),
-    ),
-    simulate: () => new Promise(() => undefined),
-  };
-  render(<BuildScreen engine={engine} />);
+  renderScreen({ lost: ({ build }) => build.modules.length > 0 });
   const dot = await screen.findByText('DoT DPS');
   await userEvent.click(screen.getByRole('button', { name: 'Show mods' }));
   await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'point blank');
