@@ -66,6 +66,21 @@ describe('the catalog on a weapon’s attacks (ABA-261)', () => {
     ]);
   });
 
+  it('gives a heavy attack’s later hits its first’s row, by the page’s name for it (ABA-471)', () => {
+    const attacks = [
+      { id: 'heavy', name: 'Heavy Attack' },
+      { id: 'heavy-second-hit', name: 'Heavy Attack Second Hit' },
+      { id: 'second-heavy', name: 'Second Heavy Attack' },
+    ];
+    const rows = [row('Heavy Attack Projectile', { partial: 0.25 })];
+    const weapon = withGunCO({ name: 'Felarx', attacks }, rows, notesFor('Felarx', []));
+    expect(weapon.attacks.map((attack) => attack['gunCOMode'])).toEqual([
+      { partial: 0.25 },
+      { partial: 0.25 },
+      undefined,
+    ]);
+  });
+
   it('leaves a weapon the catalog doesn’t name alone', () => {
     const notes: Note[] = [];
     const rows = [{ ...row('Normal Attack', 'none'), weapons: ['Hek'] }];

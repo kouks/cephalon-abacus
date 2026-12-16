@@ -18,4 +18,6 @@ export const attackFlagSchema = z.enum([
   'tennokai',
   /** A glaive's bounce explosion, which Volatile Rebound's chance sets off (ABA-442). */
   'bounce',
+  /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
+  'noCombo',
 ]);

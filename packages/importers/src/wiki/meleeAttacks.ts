@@ -100,7 +100,7 @@ const throwOf = (attack: LuaTable, context: MeleeContext) => {
  * A throw's recall explosion, the glaive's heavy attack (BIBLE §12, ABA-88), or its bounce
  * explosion, which none sets off but at Volatile Rebound's chance (ABA-442).
  */
-const explosionOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
+export const explosionOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
   ...named(attack, idOf(attack), context),
   shotType: 'aoe',
   ...aoeOf(attack, {}),

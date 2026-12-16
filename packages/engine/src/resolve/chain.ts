@@ -42,13 +42,15 @@ const critFactors = ({ chance, multiplier, raised, boosted, critOnly, expected }
 ];
 
 /**
- * A heavy attack deals × the combo multiplier it is at (the wiki's Melee page), and so does a
- * stance's slam hit, which doesn't spend it (T-79: 300, 900 and 1,703 at 1x, 3x and 6x).
+ * A heavy attack deals × the combo multiplier it is at (the wiki's Melee page), but one marked
+ * `noCombo` (ABA-471), and so does a stance's slam hit, which doesn't spend it (T-79: 300, 900 and
+ * 1,703 at 1x, 3x and 6x).
  */
-const comboFactors = ({ attack, combo, stance }: BuiltAttack) =>
-  (isHeavy(attack) || stance?.kind === 'slam') && combo !== undefined
-    ? [factor('combo', combo)]
-    : [];
+const isMultiplied = ({ attack, stance }: BuiltAttack) =>
+  (isHeavy(attack) && attack.flags?.includes('noCombo') !== true) || stance?.kind === 'slam';
+
+const comboFactors = (built: BuiltAttack) =>
+  isMultiplied(built) && built.combo !== undefined ? [factor('combo', built.combo)] : [];
 
 /** A sniper rifle's shot combo multiplies every hit while aiming, its explosions too (BIBLE §4). */
 const sniperFactors = ({ sniperCombo }: BuiltAttack) =>
