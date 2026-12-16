@@ -268,27 +268,6 @@
       "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 1 }]
     },
     {
-      "id": "crack-shot",
-      "name": "Crack Shot",
-      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
-      "source": "https://wiki.warframe.com/w/Crack_Shot",
-      "gameVersion": "45.0.3",
-      "kind": "mod",
-      "rank": { "max": 5, "perRank": "linear" },
-      "rarity": "rare",
-      "drain": 6,
-      "polarity": "naramon",
-      "description": ["+180% Weak Point Damage", "+60% Cold"],
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
-      },
-      "effects": [
-        { "bucket": "weakPoint.damage", "op": "ADD", "value": 1.8 },
-        { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 }
-      ]
-    },
-    {
       "id": "crash-course",
       "name": "Crash Course",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod",
@@ -1131,27 +1110,6 @@
       },
       "exclusiveGroup": "metal-auger",
       "effects": [{ "bucket": "punchThrough", "op": "ADD", "value": 2.1 }]
-    },
-    {
-      "id": "overkill",
-      "name": "Overkill",
-      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
-      "source": "https://wiki.warframe.com/w/Overkill",
-      "gameVersion": "45.0.3",
-      "kind": "mod",
-      "rank": { "max": 5, "perRank": "linear" },
-      "rarity": "rare",
-      "drain": 6,
-      "polarity": "naramon",
-      "description": ["+180% Weak Point Damage", "+60% Toxin"],
-      "compat": {
-        "slots": ["primary"],
-        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
-      },
-      "effects": [
-        { "bucket": "weakPoint.damage", "op": "ADD", "value": 1.8 },
-        { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 }
-      ]
     },
     {
       "id": "piercing-caliber",

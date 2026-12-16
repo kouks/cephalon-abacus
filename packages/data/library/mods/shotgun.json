@@ -938,6 +938,24 @@
       ]
     },
     {
+      "id": "overkill",
+      "name": "Overkill",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
+      "source": "https://wiki.warframe.com/w/Overkill",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+180% Weak Point Damage", "+60% Toxin"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        { "bucket": "weakPoint.damage", "op": "ADD", "value": 1.8 },
+        { "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "point-blank",
       "name": "Point Blank",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponDamageAmountMod",
