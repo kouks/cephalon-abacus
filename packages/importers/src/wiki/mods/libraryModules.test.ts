@@ -137,6 +137,6 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
     const outcome = (id: string) =>
       judged('mods', noAugur).each.find(({ module }) => module.id === id)?.outcome;
     expect(outcome('augur-message')).toBe('noSet');
-    expect(outcome('hunter-munitions')).toBe('notes');
+    expect(outcome('motus-setup')).toBe('notes');
   });
 });

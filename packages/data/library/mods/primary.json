@@ -4,6 +4,23 @@
   "source": "https://wiki.warframe.com/w/Module:Mods/data",
   "items": [
     {
+      "id": "hunter-munitions",
+      "name": "Hunter Munitions",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterMunitionsMod",
+      "source": "https://wiki.warframe.com/w/Hunter_Munitions",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["+30% chance to apply Slash on Critical"],
+      "compat": { "slots": ["primary"] },
+      "set": "hunter",
+      "effects": [],
+      "hooks": ["mod.hunter-munitions"]
+    },
+    {
       "id": "hunter-track",
       "name": "Hunter Track",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Hunter/PrimaryHunterTrackMod",

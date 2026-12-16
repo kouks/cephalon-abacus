@@ -508,6 +508,14 @@
       }
     },
     {
+      "module": "hunter-munitions",
+      "reason": "\"+30% chance to apply Slash on Critical\" at max rank: a crit of any tier has the chance of a Slash proc, whatever the status chance, beside the hit's own Slash but one with Internal Bleeding's, and its Slash carries the crit's multiplier (its page). Effects can't add a proc on a crit, so a hook does it (ABA-512).",
+      "fields": {
+        "effects": [],
+        "hooks": ["mod.hunter-munitions"]
+      }
+    },
+    {
       "module": "shattering-impact",
       "reason": "\"Impact Damage reduces enemy Armor by 6\" at max rank: each melee hit whose attack has any Impact, with no proc needed, takes 6 off the enemy's base armor for good, before the percentage strips (its page, ABA-507). No rule reads the sentence.",
       "fields": {
@@ -880,6 +888,13 @@
         "Description": "+120% <DT_IMPACT_COLOR>Impact\r\n+60% Status Chance"
       },
       "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 120%\", which its stats table has. Module:Mods/data and the page's own card still have +90% (ABA-511)."
+    },
+    {
+      "entry": "Hunter Munitions",
+      "fields": {
+        "Description": "+30% chance to apply <DT_SLASH_COLOR>Slash on Critical"
+      },
+      "reason": "Its card shows Slash's icon with no word after it, which the text loses: the word in its place (ABA-512)."
     }
   ]
 }

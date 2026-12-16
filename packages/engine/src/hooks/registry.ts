@@ -4,6 +4,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 
 import { afflictions } from './afflictions';
+import { hunterMunitions } from './critProcs';
 import { debilitate } from './debilitate';
 import { encumber } from './encumber';
 import { onImpact, pointAttraction } from './impactProcs';
@@ -43,14 +44,19 @@ export type AddedProcs = {
   readonly onExtraHit?: true;
 };
 
+/** What a hook whose procs come on a crit alone reads besides: what the build's other hooks added. */
+export type CritContext = ProcContext & { readonly added: ReadonlyMap<string, number> };
+
 /**
  * A mechanic effects can't express (BIBLE §14). It reads a context and returns changes, never
  * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's, and
- * `addProcs` the procs a hit adds to those it rolled.
+ * `addProcs` the procs a hit adds to those it rolled, and `addCritProcs` those it adds if it crits,
+ * after the others', as likely as it crits and of its crit tiers alone.
  */
 export type Hook = {
   readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack;
   readonly addProcs?: (context: ProcContext, procs: readonly Proc[]) => readonly AddedProcs[];
+  readonly addCritProcs?: (context: CritContext, procs: readonly Proc[]) => readonly AddedProcs[];
 };
 
 /** Every hook, by the id weapons and modules name it by. */
@@ -63,4 +69,5 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['mod.hemorrhage', { addProcs: onImpact('bleed') }],
   ['mod.magnetic-welt', { addProcs: onImpact('disrupt') }],
   ['mod.point-attraction', { addProcs: pointAttraction }],
+  ['mod.hunter-munitions', { addCritProcs: hunterMunitions }],
 ]);

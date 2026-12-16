@@ -43,6 +43,8 @@ export const resupplyFight: Scenario = {
     reloadByCast: true,
   },
   castRate: 0.25,
+  // A seed whose magazine runs out before the Incarnon form, so a Resupply cast loads the second.
+  seed: 4,
 };
 
 /** Gram Prime, drawn for 5 s at the neutral dummy: its swings, and the hits of each (ABA-384). */

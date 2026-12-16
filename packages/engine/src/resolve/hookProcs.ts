@@ -12,13 +12,17 @@ type Hooked = {
   readonly procs: readonly Proc[];
   /** Those of `procs` that come on a 0-damage extra hit (Primary Debilitate's). */
   readonly extra: readonly Proc[];
+  /** Those of `procs` that come on a crit alone (Hunter Munitions'), as likely as the hit crits. */
+  readonly critOnly: readonly Proc[];
   readonly hooked: readonly Patched[];
 };
 
-/** Where the hit lands, and what rolls its procs. */
-type Rolled = { readonly roller: Roller; readonly weakPoint: boolean };
+/** Where the hit lands, how much of it crits (0 or 1 drawn), and what rolls its procs. */
+type Rolled = { readonly roller: Roller; readonly weakPoint: boolean; readonly crit: number };
 
 type Picked = { readonly counts: ReadonlyMap<string, number>; readonly onExtraHit: boolean };
+
+type Added = { readonly id: string; readonly picked: readonly Picked[] };
 
 /** What a hook adds, as many as the roller counts, each one of its statuses as the roller picks. */
 const pickedBy = (added: readonly AddedProcs[], roller: Roller): readonly Picked[] =>
@@ -32,37 +36,64 @@ const countsOf = (procs: readonly Proc[]) =>
 
 const countsIn = (picked: readonly Picked[]) => picked.map(({ counts }) => counts);
 
-/**
- * A hit's procs, with those the build's hooks add from the stacks on the enemy (BIBLE §14): Primary
- * Debilitate's base status, Secondary Encumber's random one, Melee Afflictions' stacks. The trace
- * names each hook that added some, as having changed `procs`.
- */
-export const withHookProcs = (
+const pickedIn = (added: readonly Added[]) => added.flatMap(({ picked }) => picked);
+
+const named = (id: string, picked: readonly Picked[]): Added => ({
+  id,
+  picked: picked.filter(({ counts }) => counts.size > 0),
+});
+
+/** The procs the hooks add on the hit, then those they add if it crits, as likely as it does. */
+const addedBy = (
   built: BuiltAttack,
   procs: readonly Proc[],
-  { roller, weakPoint }: Rolled,
-): Hooked => {
-  const { procHooks, stacks = new Map<string, number>(), assumptions } = built;
-  if (procHooks === undefined) return { procs, extra: [], hooked: [] };
-  const { stats } = built;
+  { roller, weakPoint, crit }: Rolled,
+) => {
+  const { procHooks, stacks = new Map<string, number>(), assumptions, stats } = built;
+  const { ids = [], basesOf = new Map<string, readonly string[]>() } = procHooks ?? {};
+  const pellets = stats.multishot.value;
   const context = {
     stacks,
-    basesOf: procHooks.basesOf,
-    pellets: stats.multishot.value,
+    basesOf,
+    pellets,
     fireRate: stats.fireRate.value,
     weakPoint,
     assumptions,
   };
-  const added = procHooks.ids.map((id) => {
-    const share = procHooks.shares.get(id) ?? 1;
-    const picked = pickedBy(HOOKS.get(id)?.addProcs?.({ ...context, share }, procs) ?? [], roller);
-    return { id, picked: picked.filter(({ counts }) => counts.size > 0) };
+  const shareOf = (id: string) => procHooks?.shares.get(id) ?? 1;
+  const own = ids.map((id) =>
+    named(
+      id,
+      pickedBy(HOOKS.get(id)?.addProcs?.({ ...context, share: shareOf(id) }, procs) ?? [], roller),
+    ),
+  );
+  const added = countsOf(merged(...countsIn(pickedIn(own))));
+  const onCrit = ids.map((id) => {
+    const adding = HOOKS.get(id)?.addCritProcs?.({ ...context, share: shareOf(id), added }, procs);
+    const likely = (adding ?? []).map((each) => ({ ...each, count: each.count * crit }));
+    return named(id, pickedBy(likely, roller));
   });
-  const picked = added.flatMap((each) => each.picked);
+  return { own, onCrit };
+};
+
+/**
+ * A hit's procs, with those the build's hooks add from the stacks on the enemy (BIBLE §14): Primary
+ * Debilitate's base status, Secondary Encumber's random one, Melee Afflictions' stacks, Hunter
+ * Munitions' Slash on a crit. The trace names each hook that added some, as having changed `procs`.
+ */
+export const withHookProcs = (
+  built: BuiltAttack,
+  procs: readonly Proc[],
+  rolled: Rolled,
+): Hooked => {
+  if (built.procHooks === undefined) return { procs, extra: [], critOnly: [], hooked: [] };
+  const { own, onCrit } = addedBy(built, procs, rolled);
+  const picked = [...pickedIn(own), ...pickedIn(onCrit)];
   return {
     procs: merged(countsOf(procs), ...countsIn(picked)),
     extra: merged(...countsIn(picked.filter(({ onExtraHit }) => onExtraHit))),
-    hooked: added
+    critOnly: merged(...countsIn(pickedIn(onCrit))),
+    hooked: [...own, ...onCrit]
       .filter((each) => each.picked.length > 0)
       .map(({ id }) => ({ id, fields: ['procs'] })),
   };

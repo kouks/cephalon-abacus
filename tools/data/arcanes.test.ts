@@ -187,7 +187,9 @@ describe('Secondary Cryogenic (BIBLE §13, ABA-129)', () => {
   const traceOf = (modules: readonly object[], mode: 'expected' | 'montecarlo' = 'expected') => {
     const build = { ...scenario.build, weaponId: 'lex', modules };
     const enemy = { id: 'heavy-gunner', level: 200, steelPath: false, modifiers: [] };
-    const fight = { ...scenario, build, enemy, aim: { head: 0, body: 1 }, duration: 5, mode };
+    // A drawn fight long enough to roll Puncture procs, however the seed falls.
+    const duration = mode === 'montecarlo' ? 20 : 5;
+    const fight = { ...scenario, build, enemy, aim: { head: 0, body: 1 }, duration, mode };
     return simulate(scenarioSchema.parse(fight), library).trace;
   };
   const critOf = (hit: { readonly factors: readonly { name: string; value: number }[] }) =>
