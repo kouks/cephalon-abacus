@@ -65,6 +65,11 @@ const namedTriggerSchema = z.enum([
    */
   'whileFirstInMagazine',
   /**
+   * A magazine's last shot, the one that empties it (Synth Charge's page, ABA-513). A fight sets
+   * it shot by shot; elsewhere the scenario does.
+   */
+  'whileLastInMagazine',
+  /**
    * Shooting into the field around the enemy from outside it, which the scenario says: Magnetize's,
    * whose bullets from outside take x3 more (T-123, ABA-393).
    */

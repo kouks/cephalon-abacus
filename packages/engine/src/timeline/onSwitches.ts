@@ -1,7 +1,7 @@
 import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
-import { isFirstInMagazine, withFirstShot } from './firstShot';
+import { isFirstInMagazine, isLastInMagazine, withShotIn } from './firstShot';
 import type { Handler } from './run';
 import { resetBy } from './resets';
 import { spentBy } from './spent';
@@ -20,14 +20,15 @@ const firing = ({ switching, incarnon, fight, enemy }: Setup, armed: Armed): Set
 
 /**
  * The stacks the build's switches are at: those they start with where none earn any, and a
- * magazine's first shot as the shot is (ABA-504).
- * shortcut: the first shot counts the magazine as the fight began, not as switches change it.
+ * magazine's first and last shots as the shot is (ABA-504, ABA-513).
+ * shortcut: the shots count the magazine as the fight began, not as switches change it.
  */
 const stacksOf = ({ switching, cycle }: Setup, state: Fighting, at: number) => {
   if (switching === undefined) return new Map<string, number>();
   const { conditionals } = switching;
   const stacks = stacksNow(conditionals, state.switches ?? NO_STATUSES, at);
-  return withFirstShot(stacks, conditionals, isFirstInMagazine(cycle, state.cycle));
+  const first = isFirstInMagazine(cycle, state.cycle);
+  return withShotIn(stacks, conditionals, { first, last: isLastInMagazine(cycle, state.cycle) });
 };
 
 /**

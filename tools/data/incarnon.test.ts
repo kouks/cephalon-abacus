@@ -167,3 +167,26 @@ describe('an Incarnon gun in a fight (BIBLE §14, ABA-146)', () => {
     expect(rates.shotsPerMagazine).toBe(216);
   });
 });
+
+/** A factor Synth Charge is among the sources of. */
+const isCharged = ({ effects }: { readonly effects: readonly { source: { id: string } }[] }) =>
+  effects.some(({ source }) => source.id === 'synth-charge');
+
+describe('Synth Charge on an Incarnon weapon (its page, ABA-513)', () => {
+  it('raises the last shot of the normal mode’s magazine, and none of the form’s', () => {
+    const build = {
+      ...scenario.build,
+      weaponId: 'laetum',
+      modules: [{ moduleId: 'synth-charge' }],
+      incarnonForm: true,
+    };
+    const enemy = { id: 'heavy-gunner', level: 100, steelPath: false, modifiers: [] };
+    const aim = { head: 1, body: 0 };
+    const fight = { ...scenario, build, enemy, aim, duration: 20 };
+    const { trace } = simulate(scenarioSchema.parse(fight), library);
+    const charged = trace.filter(({ factors }) => factors.some(isCharged));
+    // Its 12 rounds empty at 4.4 s; the form it swaps to fires its 12th shot at 8.45 s, for none.
+    expect(trace.some(({ t }) => t.toFixed(2) === '8.45')).toBe(true);
+    expect(charged.map(({ t }) => t.toFixed(2))).toEqual(['4.40']);
+  });
+});

@@ -15,6 +15,7 @@ import { addStack, NO_STATUSES, stacksAt } from './statuses';
 const HELD: ReadonlySet<Trigger> = new Set([
   'whileAiming',
   'whileFirstInMagazine',
+  'whileLastInMagazine',
   'incarnonFormActive',
   'onDamaged',
   'onMeleeKill',
