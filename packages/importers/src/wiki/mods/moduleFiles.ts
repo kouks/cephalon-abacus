@@ -1,6 +1,6 @@
 import type { Module } from '@abacus/data/schema/module';
 
-import type { Correction } from '../corrections';
+import { corrected, type Correction } from '../corrections';
 import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
 import { wikiPage } from '../modules';
@@ -101,15 +101,16 @@ const fileOf = (folder: Folder, entry: LuaTable): string =>
 /** What a folder's import gives: each module with its file and outcome, and the schema's misses. */
 export const judged = (folder: Folder, sources: ModuleSources) => {
   const source = sources.modules[folder];
-  const options: ModImport = {
+  const options = {
     source,
     gameVersion: sources.gameVersion,
     overrides: sources.overrides[folder],
     corrections: sources.corrections?.[folder] ?? [],
-  };
+  } satisfies ModImport;
   const { modules, notes } = IMPORTERS[folder](options);
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === KEYS[folder]) ?? [];
-  const entries = new Map(tablesIn(table).map(([, entry]) => [stringAt(entry, 'Name'), entry]));
+  const fixed = tablesIn(table).map(([key, entry]) => corrected(key, entry, options.corrections));
+  const entries = new Map(fixed.map((entry) => [stringAt(entry, 'Name'), entry]));
   const overridden = new Set(options.overrides.map((override) => override.module));
   const reviewed = new Set((sources.leftOut?.[folder] ?? []).map(({ module }) => module));
   const failed = new Set(

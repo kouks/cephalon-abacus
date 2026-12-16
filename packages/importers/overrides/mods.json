@@ -343,7 +343,9 @@
             "bucket": "multishot",
             "op": "OVERRIDE",
             "value": 1,
-            "filter": { "attackTags": ["bounce"] }
+            "filter": {
+              "attackTags": ["bounce"]
+            }
           }
         ]
       }
@@ -357,7 +359,9 @@
             "bucket": "multishot",
             "op": "OVERRIDE",
             "value": 1,
-            "filter": { "attackTags": ["bounce"] }
+            "filter": {
+              "attackTags": ["bounce"]
+            }
           }
         ]
       }
@@ -718,6 +722,20 @@
         "Description": "+20% <DT_SLASH_COLOR>Slash"
       },
       "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Shredder from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Overkill",
+      "fields": {
+        "Type": "Shotgun"
+      },
+      "reason": "Its page: \"Overkill is a Shotgun mod\", and its internal name is /Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod. Module:Mods/data types it Rifle (ABA-495)."
+    },
+    {
+      "entry": "Crack Shot",
+      "fields": {
+        "Type": "Pistol"
+      },
+      "reason": "Its page: \"Crack Shot is a Pistol mod\", and its internal name is /Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod. Module:Mods/data types it Rifle (ABA-495)."
     }
   ]
 }

@@ -199,6 +199,35 @@
       ]
     },
     {
+      "id": "crack-shot",
+      "name": "Crack Shot",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+      "source": "https://wiki.warframe.com/w/Crack_Shot",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+180% Weak Point Damage", "+60% Cold"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "effects": [
+        { "bucket": "weakPoint.damage", "op": "ADD", "value": 1.8 },
+        { "bucket": "damage.element.cold", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "creeping-bullseye",
       "name": "Creeping Bullseye",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritChanceFireRatePistol",
