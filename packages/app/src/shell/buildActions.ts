@@ -25,6 +25,7 @@ import {
   removeComparison,
   withComparedBuilds,
 } from './comparisons';
+import { archivedOf, archiveTab, restoreTab } from './archive';
 import { sharedWritesOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
 import { moveTab } from './tabOrder';
@@ -49,6 +50,12 @@ const named = (state: Builds, label: string, labelOf: typeof labelBuild) =>
 
 /** The actions a build's tab and a comparison's share, by the kind of tab the id is. */
 const eitherKindOf = (state: Builds, setState: (next: Builds) => void) => ({
+  onArchive: (id: string) => {
+    setState(archiveTab(state, id));
+  },
+  onRestore: (id: string) => {
+    setState(restoreTab(state, id));
+  },
   onMove: (id: string, to: string) => {
     setState(moveTab(state, id, to));
   },
@@ -73,6 +80,7 @@ export const tabsOf = (
 ) => ({
   builds: state.builds,
   comparisons: comparisonTabsOf(state),
+  archived: archivedOf(state),
   selected: state.selected,
   weapons: library === undefined ? [] : [...library.weapons.values()],
   onSelect: (selected: string) => {

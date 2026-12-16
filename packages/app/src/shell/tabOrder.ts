@@ -1,3 +1,4 @@
+import { isArchived } from './archive';
 import type { Builds } from './builds';
 import { comparisonsOf, isComparison } from './comparisons';
 
@@ -18,7 +19,10 @@ export const movedIn = <T extends { readonly id: string }>(
 };
 
 /** A build's or comparison's tab moved to another of its kind's place; comparisons name builds by id. */
-export const moveTab = (state: Builds, id: string, to: string): Builds =>
-  isComparison(state, id)
+export const moveTab = (state: Builds, id: string, to: string): Builds => {
+  // An archived tab keeps its place after the others (ABA-490).
+  if (isArchived(state, id) || isArchived(state, to)) return state;
+  return isComparison(state, id)
     ? { ...state, comparisons: movedIn(comparisonsOf(state), id, to) }
     : { ...state, builds: movedIn(state.builds, id, to) };
+};

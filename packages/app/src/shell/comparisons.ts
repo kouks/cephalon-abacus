@@ -1,3 +1,4 @@
+import { archivedOf, ordered } from './archive';
 import type { Builds } from './builds';
 import { comparisonLabel } from './buildTabs';
 import { type Compared, type Comparison, comparing, leaving, withBaseline } from './compared';
@@ -40,7 +41,7 @@ const changed = (state: Builds, id: string, change: (comparison: Comparison) => 
 
 const withComparison = (state: Builds, made: Omit<Comparison, 'id'>): Builds => {
   const id = `c${String(state.nextId)}`;
-  const comparisons = [...comparisonsOf(state), { ...made, id }];
+  const comparisons = ordered([...comparisonsOf(state), { ...made, id }], archivedOf(state));
   return { ...state, comparisons, selected: id, nextId: state.nextId + 1 };
 };
 

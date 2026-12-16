@@ -7,6 +7,7 @@ import { Dialog } from '@/ui/Dialog/Dialog';
 import { TextField } from '@/ui/TextField/TextField';
 import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
+import { Archive } from '../Archive/Archive';
 import type { BuildTab, ComparisonTab } from '../buildTabs';
 import { NavTab, type NavTabProps } from '../NavTab/NavTab';
 import * as styles from './BuildTabs.css';
@@ -18,6 +19,8 @@ export type BuildTabsProps = {
   readonly comparisons: readonly ComparisonTab[];
   /** A build's id, or a comparison's. */
   readonly selected: string;
+  /** The ids of the builds and comparisons archived, whose tabs show only while on screen. */
+  readonly archived: readonly string[];
   readonly onSelect: (id: string) => void;
   /** What a new build can be for: the library's weapons and the user's own. */
   readonly weapons: readonly Weapon[];
@@ -36,6 +39,9 @@ export type BuildTabsProps = {
   /** A label after the build's weapon or the comparison's "Compare"; an empty one clears it. */
   readonly onRename: (id: string, label: string) => void;
   readonly onRemove: (id: string) => void;
+  /** Out of the tabs, into the archive (ABA-490), or back. */
+  readonly onArchive: (id: string) => void;
+  readonly onRestore: (id: string) => void;
 };
 
 type Tabs = ReturnType<typeof useBuildTabs>;
@@ -111,6 +117,11 @@ export const BuildTabs = (props: BuildTabsProps) => {
               Compare
             </Button>
           )}
+        </div>
+      )}
+      {tabs.shelved.length > 0 && (
+        <div className={styles.archive}>
+          <Archive items={tabs.shelved} onOpen={props.onSelect} onRestore={props.onRestore} />
         </div>
       )}
       <Dialogs tabs={tabs} weapons={props.weapons} />

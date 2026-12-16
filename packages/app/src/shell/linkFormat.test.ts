@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { comparing, comparingCarried } from '@/testing/comparing';
 
+import { archiveTab } from './archive';
 import { COMPARE } from './buildTabs';
 import { formatTwoOf, sharedOf, shownOnly } from './linkFormat';
 
@@ -35,4 +36,11 @@ it('writes each compared build as it changes the base, which are compared, and C
     { name: 'Braton', label: 'Viral', build: { weaponId: 'braton' } },
     { id: '2', name: 'Soma Prime', build: { weaponId: 'soma-prime' } },
   ]);
+});
+
+it('carries none of what is archived, nor which (ABA-490)', () => {
+  const archived = archiveTab(comparing, '1');
+  expect(archived.archived).toEqual(['1']);
+  expect(sharedOf(archived)).not.toHaveProperty('archived');
+  expect(sharedOf({ ...archived, selected: '3' })).not.toHaveProperty('archived');
 });

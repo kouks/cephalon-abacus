@@ -13,13 +13,15 @@ const BUILDS = [
 
 const COMPARISONS = [{ id: 'c3', label: 'Heat', builds: ['a', 'b'] }];
 
-const renderTabs = (builds = BUILDS, comparisons = COMPARISONS) => {
+const renderTabs = (builds = BUILDS, comparisons = COMPARISONS, archived: string[] = []) => {
   const handlers = {
     onSelect: vi.fn(),
     onAdd: vi.fn(),
     onCompare: vi.fn(),
     onDuplicate: vi.fn(),
     onMove: vi.fn(),
+    onArchive: vi.fn(),
+    onRestore: vi.fn(),
     onChangeWeapon: vi.fn(),
     onChangeCompared: vi.fn(),
     onRename: vi.fn(),
@@ -29,6 +31,7 @@ const renderTabs = (builds = BUILDS, comparisons = COMPARISONS) => {
     <BuildTabs
       builds={builds}
       comparisons={comparisons}
+      archived={archived}
       selected="a"
       weapons={[...library.weapons.values()]}
       {...handlers}
@@ -75,6 +78,7 @@ it('duplicates a build from its menu', async () => {
     'Change weapon',
     'Duplicate',
     'Move left',
+    'Archive',
     'Remove',
   ]);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
@@ -173,6 +177,7 @@ it('opens a comparison, and changes its builds from its menu (ABA-486)', async (
     'Rename',
     'Change builds',
     'Duplicate',
+    'Archive',
     'Remove',
   ]);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Change builds' }));
@@ -229,4 +234,67 @@ it('moves a tab from its menu, where there is room (ABA-489)', async () => {
   expect(screen.queryByRole('menuitem', { name: 'Move right' })).toBeNull();
   await userEvent.click(screen.getByRole('menuitem', { name: 'Move left' }));
   expect(onMove).toHaveBeenLastCalledWith('b', 'a');
+});
+
+it('hides what is archived but the one on screen, marked, its menu restoring it (ABA-490)', async () => {
+  const { onRestore, onArchive } = renderTabs([...BUILDS, { id: 'c', name: 'Soma' }], COMPARISONS, [
+    'a',
+    'c3',
+  ]);
+  const builds = screen.getByRole('list', { name: 'Builds' });
+  expect(
+    within(builds)
+      .getAllByRole('button', { name: /^[A-Z] · / })
+      .map((tab) => tab.textContent),
+  ).toEqual(['A · Felarx Archived', 'B · Laetum · Heat', 'C · Soma']);
+  expect(screen.queryByRole('list', { name: 'Comparisons' })?.textContent ?? '').not.toContain(
+    'Compare ·',
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
+  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+    'Rename',
+    'Change weapon',
+    'Duplicate',
+    'Restore',
+    'Remove',
+  ]);
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Restore' }));
+  expect(onRestore).toHaveBeenCalledWith('a');
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Archive' }));
+  expect(onArchive).toHaveBeenCalledWith('b');
+});
+
+it('keeps the last build shown in the tabs (ABA-490)', async () => {
+  renderTabs(BUILDS, [], ['b']);
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
+  expect(screen.queryByRole('menuitem', { name: 'Archive' })).toBeNull();
+  expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
+});
+
+it('lists what is archived at the nav’s end, each opened or restored there (ABA-490)', async () => {
+  const { onSelect, onRestore } = renderTabs(BUILDS, COMPARISONS, ['b', 'c3']);
+  await userEvent.click(screen.getByRole('button', { name: 'Archive' }));
+  const archive = screen.getByRole('dialog', { name: 'Archive' });
+  expect(
+    within(archive)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Laetum · Heat', 'Compare · Heat']);
+  await userEvent.click(within(archive).getByRole('button', { name: 'Restore Compare · Heat' }));
+  expect(onRestore).toHaveBeenCalledWith('c3');
+  await userEvent.click(within(archive).getByRole('button', { name: 'Laetum · Heat' }));
+  expect(onSelect).toHaveBeenCalledWith('b');
+  expect(screen.queryByRole('dialog', { name: 'Archive' })).toBeNull();
+});
+
+it('has no archive while nothing is archived', () => {
+  renderTabs();
+  expect(screen.queryByRole('button', { name: 'Archive' })).toBeNull();
+});
+
+it('ticks the builds shown as a comparison opens, not those archived (ABA-490)', async () => {
+  renderTabs([...BUILDS, { id: 'd', name: 'Soma' }].reverse(), [], ['a']);
+  await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+  expect(screen.getByText('A · Compare · Soma vs Laetum · Heat')).toBeTruthy();
 });
