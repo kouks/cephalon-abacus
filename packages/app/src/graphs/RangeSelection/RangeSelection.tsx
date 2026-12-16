@@ -23,8 +23,8 @@ export type RangeSelectionProps = {
 };
 
 /**
- * A stretch of the fight to look at: dragged across the graph, or an edge dragged by its handle or
- * set by the arrow keys. It frames the stretch and shades the rest.
+ * A stretch of the fight to look at: dragged across the graph, moved by a drag inside it, or an
+ * edge dragged by its handle or set by the arrow keys. It frames the stretch and shades the rest.
  */
 export const RangeSelection = (props: RangeSelectionProps) => {
   const { area, shown, slider, thumbs } = useRangeSelection(props);

@@ -99,3 +99,44 @@ it('moves one edge alone by dragging its handle', async () => {
   ]);
   expect(handleChange).toHaveBeenLastCalledWith({ from: 2, until: 8 });
 });
+
+/** A window of 2 s to 4 s over a plot 100px wide and 10 s long: a second is 10px. */
+const grabbed = () => {
+  const rendered = renderRange({ from: 2, until: 4 });
+  rendered.area.getBoundingClientRect = () => DOMRect.fromRect({ x: 0, width: 100 });
+  rendered.area.setPointerCapture = vi.fn();
+  return rendered;
+};
+
+it('moves the window by a drag inside it, its length kept (ABA-475)', () => {
+  const { handleChange, area } = grabbed();
+  fireEvent.pointerDown(area, { clientX: 30, button: 0, pointerId: 1 });
+  expect(area.style.cursor).toBe('grabbing');
+  fireEvent.pointerMove(area, { clientX: 55 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 4.5, until: 6.5 });
+  fireEvent.pointerMove(area, { clientX: 21 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 1.1, until: 3.1 });
+  fireEvent.pointerUp(area);
+  // Dropped, the pointer is still over the window, ready to grab it again.
+  expect(area.style.cursor).toBe('grab');
+});
+
+it('stops the window at the run’s start and end, without shrinking it', () => {
+  const { handleChange, area } = grabbed();
+  fireEvent.pointerDown(area, { clientX: 30, button: 0, pointerId: 1 });
+  fireEvent.pointerMove(area, { clientX: 0 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 0, until: 2 });
+  fireEvent.pointerMove(area, { clientX: 100 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 8, until: 10 });
+});
+
+it('shows a grab hand over the window, and still picks by a drag from outside it', () => {
+  const { handleChange, area } = grabbed();
+  fireEvent.pointerMove(area, { clientX: 30 });
+  expect(area.style.cursor).toBe('grab');
+  fireEvent.pointerMove(area, { clientX: 70 });
+  expect(area.style.cursor).toBe('');
+  fireEvent.pointerDown(area, { clientX: 70, button: 0, pointerId: 1 });
+  fireEvent.pointerMove(area, { clientX: 90 });
+  expect(handleChange).toHaveBeenLastCalledWith({ from: 7, until: 9 });
+});
