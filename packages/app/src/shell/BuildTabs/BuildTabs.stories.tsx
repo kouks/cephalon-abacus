@@ -5,9 +5,10 @@ import { fn } from 'storybook/test';
 import { library } from '@/testing/library';
 
 import type { BuildTab, ComparisonTab } from '../buildTabs';
+import { movedIn } from '../tabOrder';
 import { BuildTabs, type BuildTabsProps } from './BuildTabs';
 
-/** Opening, adding and labelling done on the story's own state; the other actions are logged. */
+/** Opening, adding, moving and labelling done on the story's own state; the rest is logged. */
 const Stateful = (args: BuildTabsProps) => {
   const [builds, setBuilds] = useState<readonly BuildTab[]>(args.builds);
   const [comparisons, setComparisons] = useState<readonly ComparisonTab[]>(args.comparisons);
@@ -35,6 +36,10 @@ const Stateful = (args: BuildTabsProps) => {
         setComparisons([...comparisons, { id, label, builds: ids }]);
         setSelected(id);
       }}
+      onMove={(id, to) => {
+        setBuilds(movedIn(builds, id, to));
+        setComparisons(movedIn(comparisons, id, to));
+      }}
       onRename={(id, label) => {
         setBuilds(relabel(builds, id, label));
         setComparisons(relabel(comparisons, id, label));
@@ -55,6 +60,7 @@ const meta = {
     onAdd: fn(),
     onCompare: fn(),
     onDuplicate: fn(),
+    onMove: fn(),
     onChangeWeapon: fn(),
     onChangeCompared: fn(),
     onRename: fn(),

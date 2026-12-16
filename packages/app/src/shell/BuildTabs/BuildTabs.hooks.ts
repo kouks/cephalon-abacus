@@ -3,13 +3,14 @@ import { type MouseEvent, useState } from 'react';
 import {
   actionItems,
   buildName,
-  COMPARISON_ACTIONS,
+  comparisonActions,
   comparisonLabel,
   type ComparisonTab,
   tabLabel,
 } from '../buildTabs';
 import { MOST_COMPARED } from '../compared';
-import { actionOf, dialogsOf, type Open, type Tab } from '../tabDialogs';
+import { actionOf, type Tab } from '../tabActions';
+import { dialogsOf, type Open } from '../tabDialogs';
 import type { BuildTabsProps } from './BuildTabs';
 
 /**
@@ -29,7 +30,7 @@ const useMenus = (props: BuildTabsProps, act: ReturnType<typeof actionOf>) => {
         label: `Actions for ${label}`,
         variant: 'ghost' as const,
       },
-      items: tab.kind === 'build' ? actionItems(props.builds.length) : COMPARISON_ACTIONS,
+      items: tab.kind === 'build' ? actionItems(props.builds.length, tab) : comparisonActions(tab),
       onAction: act(tab, label, ticked),
     },
     handleContextMenu: (event: MouseEvent) => {
@@ -39,23 +40,30 @@ const useMenus = (props: BuildTabsProps, act: ReturnType<typeof actionOf>) => {
   });
 };
 
+/** The tabs either side of the one at `index`. */
+const neighboursOf = (list: readonly { readonly id: string }[], index: number) => ({
+  left: list[index - 1]?.id,
+  right: list[index + 1]?.id,
+});
+
 /** The builds' and comparisons' tabs, each one's menu of actions, and the dialogs they open. */
 export const useBuildTabs = (props: BuildTabsProps) => {
-  const { builds, comparisons, selected, onSelect } = props;
+  const { builds, comparisons, selected, onSelect, onMove } = props;
   const [open, setOpen] = useState<Open>();
-  const menuOf = useMenus(props, actionOf(setOpen, props.onDuplicate));
+  const menuOf = useMenus(props, actionOf(setOpen, props));
   const tabOf = (id: string) => ({ isCurrent: selected === id, onPress: () => onSelect(id) });
   const buildItems = builds.map((build, index) => {
     const label = tabLabel(build, index);
-    const tab = { ...build, kind: 'build' as const };
-    return { id: build.id, label, tab: tabOf(build.id), ...menuOf(tab, label) };
+    const tab = { ...build, kind: 'build' as const, ...neighboursOf(builds, index) };
+    const item = { id: build.id, kind: tab.kind, label, tab: tabOf(build.id), onMove };
+    return { ...item, ...menuOf(tab, label) };
   });
   const firstSix = builds.slice(0, MOST_COMPARED).map(({ id }) => id);
   const comparisonItems = comparisons.map((comparison: ComparisonTab, index) => {
     const label = comparisonLabel(comparison, index);
-    const tab = { ...comparison, kind: 'comparison' as const };
+    const tab = { ...comparison, kind: 'comparison' as const, ...neighboursOf(comparisons, index) };
     const menu = menuOf(tab, label, comparison.builds);
-    return { id: comparison.id, label, tab: tabOf(comparison.id), ...menu };
+    return { id: comparison.id, kind: tab.kind, label, tab: tabOf(comparison.id), onMove, ...menu };
   });
   return {
     buildItems,

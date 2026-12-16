@@ -131,3 +131,17 @@ it('opens a build added from the tabs on the build screen, named as typed (ABA-4
   ]);
   expect(kept?.selected).toBe('2');
 });
+
+it('letters the tabs in their new order once one is moved (ABA-489)', async () => {
+  saveBuilds(browserStorage(), addBuild(DEFAULT_BUILDS, weaponOf('laetum')));
+  renderPage();
+  await userEvent.click(await screen.findByRole('button', { name: 'Actions for A · Felarx' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Move right' }));
+  const builds = screen.getByRole('list', { name: 'Builds' });
+  expect(
+    within(builds)
+      .getAllByRole('button', { name: /^[A-Z] · / })
+      .map((tab) => tab.textContent),
+  ).toEqual(['A · Laetum', 'B · Felarx']);
+  expect(loadBuilds(browserStorage())?.builds.map(({ id }) => id)).toEqual(['2', '1']);
+});

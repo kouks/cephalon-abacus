@@ -1,6 +1,6 @@
 import type { BuildTabsProps } from './BuildTabs/BuildTabs';
 
-type Kind = 'build' | 'comparison';
+export type Kind = 'build' | 'comparison';
 
 /** The dialog a tab or the add buttons opened: for a new build or comparison where it has no id. */
 export type Open =
@@ -9,7 +9,7 @@ export type Open =
   | { readonly dialog: 'rename'; readonly id: string; readonly name: string; readonly kind: Kind }
   | { readonly dialog: 'remove'; readonly id: string; readonly label: string; readonly kind: Kind };
 
-type Set = (open: Open | undefined) => void;
+export type Set = (open: Open | undefined) => void;
 
 type Handlers = Pick<
   BuildTabsProps,
@@ -126,25 +126,3 @@ export const dialogsOf = (open: Open | undefined, set: Set, handlers: Handlers) 
   rename: renameOf(open, set, handlers),
   remove: removeOf(open, set, handlers),
 });
-
-/** A tab, a build's or a comparison's, with the label it has. */
-export type Tab = { readonly id: string; readonly label?: string; readonly kind: Kind };
-
-/** What a tab's menu item does: the dialog it opens, or the copy it makes. */
-export const actionOf =
-  (set: Set, onDuplicate: (id: string) => void) =>
-  (tab: Tab, label: string, ticked: readonly string[]) =>
-  (action: string) => {
-    const { id, kind } = tab;
-    if (action === 'duplicate') {
-      onDuplicate(id);
-      return;
-    }
-    const opens: Readonly<Record<string, Open>> = {
-      rename: { dialog: 'rename', id, name: tab.label ?? '', kind },
-      weapon: { dialog: 'weapon', id },
-      builds: { dialog: 'picks', id, ticked },
-      remove: { dialog: 'remove', id, label, kind },
-    };
-    set(opens[action]);
-  };

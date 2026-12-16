@@ -50,6 +50,3 @@ export const list = style({
   padding: 0,
   listStyle: 'none',
 });
-
-/** A tab and its actions, side by side. */
-export const item = style({ display: 'flex', alignItems: 'center' });

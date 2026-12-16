@@ -27,6 +27,7 @@ import {
 } from './comparisons';
 import { sharedWritesOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
+import { moveTab } from './tabOrder';
 
 /** What the tab of the build on screen says: "A · Felarx". */
 export const shownName = (state: Builds) => {
@@ -45,6 +46,24 @@ const comparisonTabsOf = (state: Builds) =>
 /** The tab just added and on screen, labelled where a label was typed (ABA-488). */
 const named = (state: Builds, label: string, labelOf: typeof labelBuild) =>
   label.trim() === '' ? state : labelOf(state, state.selected, label);
+
+/** The actions a build's tab and a comparison's share, by the kind of tab the id is. */
+const eitherKindOf = (state: Builds, setState: (next: Builds) => void) => ({
+  onMove: (id: string, to: string) => {
+    setState(moveTab(state, id, to));
+  },
+  onDuplicate: (id: string) => {
+    setState(isComparison(state, id) ? duplicateComparison(state, id) : duplicateBuild(state, id));
+  },
+  onRename: (id: string, label: string) => {
+    setState(
+      isComparison(state, id) ? labelComparison(state, id, label) : labelBuild(state, id, label),
+    );
+  },
+  onRemove: (id: string) => {
+    setState(isComparison(state, id) ? removeComparison(state, id) : removeBuild(state, id));
+  },
+});
 
 /** The tabs' props: the builds and comparisons, the one on screen, and each action on them. */
 export const tabsOf = (
@@ -75,17 +94,7 @@ export const tabsOf = (
   onChangeCompared: (id: string, ids: readonly string[]) => {
     setState(withComparedBuilds(state, id, ids));
   },
-  onDuplicate: (id: string) => {
-    setState(isComparison(state, id) ? duplicateComparison(state, id) : duplicateBuild(state, id));
-  },
-  onRename: (id: string, label: string) => {
-    setState(
-      isComparison(state, id) ? labelComparison(state, id, label) : labelBuild(state, id, label),
-    );
-  },
-  onRemove: (id: string) => {
-    setState(isComparison(state, id) ? removeComparison(state, id) : removeBuild(state, id));
-  },
+  ...eitherKindOf(state, setState),
 });
 
 /** What the screen changes: what the builds share, the build shown, and Share. */

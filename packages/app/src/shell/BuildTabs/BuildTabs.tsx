@@ -4,11 +4,11 @@ import { ComparisonDialog } from '@/compare/ComparisonDialog/ComparisonDialog';
 import { AlertDialog } from '@/ui/AlertDialog/AlertDialog';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
-import { Menu } from '@/ui/Menu/Menu';
 import { TextField } from '@/ui/TextField/TextField';
 import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
 import type { BuildTab, ComparisonTab } from '../buildTabs';
+import { NavTab, type NavTabProps } from '../NavTab/NavTab';
 import * as styles from './BuildTabs.css';
 import { useBuildTabs } from './BuildTabs.hooks';
 
@@ -31,6 +31,8 @@ export type BuildTabsProps = {
   readonly onChangeCompared: (id: string, ids: readonly string[]) => void;
   /** These take a build's id or a comparison's. */
   readonly onDuplicate: (id: string) => void;
+  /** The tab of `id` moved to the place of `to`'s, another of its kind (ABA-489). */
+  readonly onMove: (id: string, to: string) => void;
   /** A label after the build's weapon or the comparison's "Compare"; an empty one clears it. */
   readonly onRename: (id: string, label: string) => void;
   readonly onRemove: (id: string) => void;
@@ -38,23 +40,17 @@ export type BuildTabsProps = {
 
 type Tabs = ReturnType<typeof useBuildTabs>;
 
-/** One kind's tabs, a list of its own name, each tab beside its menu. */
+/** One kind's tabs, a list of its own name. */
 const TabList = ({
   label,
   items,
 }: {
   readonly label: string;
-  readonly items: Tabs['buildItems'];
+  readonly items: readonly NavTabProps[];
 }) => (
   <ul aria-label={label} className={styles.list}>
-    {items.map(({ id, label: name, tab, actions, handleContextMenu }) => (
-      // A right-click on a tab opens its menu, as its chevron does.
-      <li key={id} className={styles.item} onContextMenu={handleContextMenu}>
-        <Button variant="ghost" {...tab}>
-          {name}
-        </Button>
-        <Menu {...actions} />
-      </li>
+    {items.map((item) => (
+      <NavTab key={item.id} {...item} />
     ))}
   </ul>
 );
