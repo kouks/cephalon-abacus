@@ -140,11 +140,11 @@ describe('a heavy attack only for the melee form: heavyAt "form" (BIBLE §14, AB
   });
 
   it('warns on a weapon with no melee form, and does no heavy attack', () => {
-    const options = { weaponId: 'skana' };
+    const options = { weaponId: 'nikana' };
     expect(fought(100, 'form', options).heavies).toEqual([]);
     expect(fight(100, 'form', options).warnings).toContainEqual({
       code: 'noMeleeForm',
-      weaponId: 'skana',
+      weaponId: 'nikana',
     });
   });
 });

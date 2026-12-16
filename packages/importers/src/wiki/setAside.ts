@@ -19,6 +19,14 @@ const LEFT_OUT_WHY = new Map([
     "no page has it, and its numbers are the Edun's explosion's (Pavel, ABA-472)",
   ],
   ['Hover Attack', 'an override has it, set off by the throw (ABA-472)'],
+  ...[
+    'Spectral Axe',
+    'Spectral Axe Explosion',
+    'Spectral Blade',
+    'Spectral Blade Explosion',
+    'Spectral Dagger',
+    'Spectral Dagger Explosion',
+  ].map((name) => [name, "an Incarnon Genesis form's attack (ABA-482)"] as const),
 ]);
 
 /**

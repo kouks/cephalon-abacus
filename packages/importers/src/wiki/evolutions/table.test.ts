@@ -30,7 +30,7 @@ const GENESIS = `Intro.
 |
 * Increase Base Damage by '''+X'''.
 * With [[Channeled Abilities|Channeled Ability]] active: '''+50%''' Ammo Efficiency
-| style="text-align:center" | X = 24
+| style="text-align:center" | x = 24
 | style="text-align:center" | X = 4
 |
 * Notes.
@@ -65,6 +65,10 @@ describe('a page’s Evolutions table (ABA-260)', () => {
     expect(table.variants).toEqual(['Braton', 'Braton Prime']);
   });
 
+  it('reads the form’s lines, tier 1 (ABA-481)', () => {
+    expect(table.form).toEqual(['Weakpoint hits charge Incarnon Transmutation.']);
+  });
+
   it('reads each choice from tier 2, each variant’s values in its lines', () => {
     expect(table.choices.map(({ tier, name }) => [tier, name])).toEqual([
       [2, 'Daring Reverie'],
@@ -76,6 +80,11 @@ describe('a page’s Evolutions table (ABA-260)', () => {
       'With Channeled Ability active: +50% Ammo Efficiency',
     ]);
     expect(battle && linesFor(battle, 0)).toEqual(['-50% Weapon Recoil.']);
+  });
+
+  it('reads a value whose key is in lower case, as Obex’s page has it (ABA-481)', () => {
+    const [reverie] = table.choices;
+    expect(reverie && linesFor(reverie, 0)[0]).toBe('Increase Base Damage by +24.');
   });
 
   it('is the page’s own weapon’s where it names none', () => {

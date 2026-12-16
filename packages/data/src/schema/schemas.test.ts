@@ -112,6 +112,8 @@ describe('weapons', () => {
   const form = { ...attack, id: 'incarnon-form' };
   const charge = { source: 'weakPointHit', perHit: 1, max: 10 };
   const incarnon = { attacks: [], charge, evolutions: [] };
+  const fired = { ...incarnon, attacks: [form] };
+  const swung = { ...incarnon, charge: { source: 'heavyAtCombo', combo: 6, duration: 180 } };
   const battery = { magazine: 50, reloadStyle: 'battery', regenRate: 10, regenDelay: 1 };
 
   it.each([
@@ -121,15 +123,13 @@ describe('weapons', () => {
     ['a progenitor bonus above 60%', { progenitor: { element: 'heat', pct: 0.61 } }, false],
     ['a sniper combo', { sniperCombo: combo }, true],
     ['a sniper combo of part of a hit', { sniperCombo: { ...combo, minHits: 1.5 } }, false],
-    ['an Incarnon form', { incarnon: { ...incarnon, attacks: [form] } }, true],
+    ['an Incarnon form', { incarnon: fired }, true],
     ['a form with no attack', { incarnon }, false],
+    ['a melee form with no attack (ABA-481)', { incarnon: swung }, true],
     ['a form that reuses an id', { incarnon: { ...incarnon, attacks: [attack] } }, false],
     [
       'a link to the form',
-      {
-        incarnon: { ...incarnon, attacks: [form] },
-        attacks: [{ ...attack, linkedAttacks: ['incarnon-form'] }],
-      },
+      { incarnon: fired, attacks: [{ ...attack, linkedAttacks: [form.id] }] },
       true,
     ],
     ['no attacks', { attacks: [] }, false],

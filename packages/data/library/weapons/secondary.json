@@ -1274,7 +1274,7 @@
                 "kind": "evolution",
                 "description": ["+7 Range."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 7 }]
               },
               {
                 "id": "atomos-mercenary-chamber",
@@ -4067,7 +4067,7 @@
                 "kind": "evolution",
                 "description": ["+8 Range"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
               },
               {
                 "id": "gammacor-extended-volley",
@@ -8859,7 +8859,7 @@
                 "kind": "evolution",
                 "description": ["+8 Range"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
               },
               {
                 "id": "gammacor-extended-volley",

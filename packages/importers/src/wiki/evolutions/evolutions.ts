@@ -1,10 +1,9 @@
 import { EVOLUTION_PAGES } from '../modules';
 import type { Mapped } from '../overrides';
 import { slugOf } from '../read';
+import { FORM, effectsOf } from './rules';
 import type { EvolutionChoice, EvolutionTable } from './table';
 import { evolutionTableOf, linesFor } from './table';
-
-type Fields = Readonly<Record<string, unknown>>;
 
 /** A page that lists evolutions: the file it is saved as (`braton`), its title, and its table. */
 export type EvolutionPage = {
@@ -13,110 +12,52 @@ export type EvolutionPage = {
   readonly table: EvolutionTable;
 };
 
-/** Every saved page's table, read from `packages/importers/wiki/evolutions/`. */
+/**
+ * Every saved page's table, read from `packages/importers/wiki/evolutions/`. A table that names no
+ * weapon is its page's: the Onos's, or a Genesis's weapon (Hate's, ABA-481).
+ */
 export const evolutionPagesIn = (read: (file: string) => string): readonly EvolutionPage[] =>
   Object.entries(EVOLUTION_PAGES).map(([key, page]) => ({
     key,
     page,
     table: evolutionTableOf(
       read(`packages/importers/wiki/evolutions/${key}.wiki`),
-      page.replaceAll('_', ' '),
+      page.replaceAll('_', ' ').replace(/ Incarnon Genesis$/, ''),
     ),
   }));
 
-type Rule = {
-  readonly op?: string;
-  /** What the line's number is over: 100 for a percentage, 1 for a flat amount. */
-  readonly per?: number;
-  readonly filter?: Fields;
-};
-
-const by =
-  (bucket: string, { op = 'STACKING_MULTIPLY', per = 100, filter }: Rule = {}) =>
-  (value: number) => ({ bucket, op, value: value / per, ...(filter ? { filter } : {}) });
-
-/** "Increase Base …" adds to the base, before mods multiply it (the wiki's Incarnon page, 31.5.7). */
-const base = (bucket: string, per = 100, filter?: Fields) =>
-  by(`base.${bucket}`, { op: 'ADD', per, ...(filter ? { filter } : {}) });
-
-/** A native Incarnon's plain "+10% Critical Chance": "added after mods as a flat value" (ABA-421). */
-const flat = (bucket: string) => by(bucket, { op: 'ADD' });
-
-const FORM = { attackTags: ['incarnon'] };
-/** A line's words, its number as `#`: "+20", "-10" or "0.4". */
-const said = (words: string) =>
-  new RegExp(`^${words.replace('#', String.raw`([+-]?\d+(?:\.\d+)?)`)}\\.?$`);
-
-/**
- * The lines a bucket says exactly, unconditional; the rest are the description alone. A base stat
- * set "to" a value, or by a share of another, or for a while, has no rule (ABA-277).
- */
-const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
-  [said('#% Reload Speed'), by('reload')],
-  [
-    said('#% Magazine Reloaded(?:/s| per second) when Holstered'),
-    by('holsterReload', { op: 'ADD' }),
-  ],
-  [said('#% Projectile Speed'), by('projectileSpeed')],
-  [said('#% Fire Rate'), by('fireRate')],
-  [said('#% Multishot'), by('multishot')],
-  [said('#% Headshot Damage'), by('headshot.damage')],
-  [said('Headshots Build #% more Incarnon Transmutation charge'), by('incarnon.charge')],
-  [said('Increase Base Damage by #'), base('damage', 1)],
-  [said('Increase Base Critical Chance by #%'), base('critChance')],
-  [said('Increase Base Critical Damage Multiplier by #x'), base('critMultiplier', 1)],
-  [said('Increase Base Status(?: Chance)? by #%'), base('statusChance')],
-  [
-    said('Increase Base Status(?: Chance)? by #% for Incarnon Form'),
-    base('statusChance', 100, FORM),
-  ],
-  // Sybaris's: the form takes it twice, as the wiki's Incarnon page's patch notes say it should.
-  [said('Increase Base Status Chance by #% Effect doubles in Incarnon Form'), base('statusChance')],
-  [
-    said('Increase Base Status Chance by #% Effect doubles in Incarnon Form'),
-    base('statusChance', 100, FORM),
-  ],
-  [said('Increase Base Magazine Capacity by #'), base('magazine', 1)],
-  [said('# Base Magazine Capacity'), base('magazine', 1)],
-  [said('Increase Base Ammo Capacity by #'), base('ammoMax', 1)],
-  [said('# Base Multishot'), base('multishot', 1)],
-  [said('#% Critical Chance'), flat('crit.chanceFlat')],
-  [said('#% Status Chance'), flat('status.chanceFlat')],
-  [
-    said('#% Direct Damage per Status Type affecting the target'),
-    (value) => ({
-      bucket: 'damage.conditionOverload',
-      op: 'STACKING_MULTIPLY',
-      value: { value: value / 100, times: ['statusType'] },
-    }),
-  ],
-];
-
-const effectOf = (text: string): readonly Fields[] =>
-  RULES.flatMap(([rule, effect]) => {
-    const found = rule.exec(text)?.[1];
-    return found === undefined ? [] : [effect(Number(found))];
-  });
-
-/** Each line's effect, up to one that ends in a condition ("With Dread and Hate equipped:"). */
-export const effectsOf = (lines: readonly string[]): readonly Fields[] => {
-  const until = lines.findIndex((line) => line.endsWith(':'));
-  return lines.slice(0, until < 0 ? lines.length : until).flatMap(effectOf);
-};
-
 type Context = { readonly page: EvolutionPage; readonly variant: number; readonly weapon: Mapped };
+type Fields = Readonly<Record<string, unknown>>;
 
-const moduleOf = (choice: EvolutionChoice, { page, variant, weapon }: Context, version: string) => {
+const IN_FORM = { trigger: 'incarnonFormActive', target: 'self' };
+
+/** Its page's notes: "Bonus base damage does not function" (ABA-481). */
+const NO_EFFECT: ReadonlySet<string> = new Set(['obex-armored-finisher']);
+
+/** A melee form swings the weapon's own attacks, so "in Incarnon Form" is while it is on. */
+const inMeleeForm = (effect: Fields): Fields => {
+  const { filter, ...rest } = effect;
+  return filter === FORM ? { ...rest, condition: IN_FORM } : effect;
+};
+
+const effectsFor = (id: string, lines: readonly string[], { weapon }: Context) => {
+  if (NO_EFFECT.has(id)) return [];
+  return weapon['slot'] === 'melee' ? effectsOf(lines).map(inMeleeForm) : effectsOf(lines);
+};
+
+const moduleOf = (choice: EvolutionChoice, context: Context, version: string) => {
+  const { page, variant, weapon } = context;
   const lines = linesFor(choice, variant);
+  const id = `${page.key}-${slugOf(choice.name)}`;
   return {
-    id: `${page.key}-${slugOf(choice.name)}`,
+    id,
     name: choice.name,
     source: `https://wiki.warframe.com/w/${page.page}`,
     gameVersion: version,
     kind: 'evolution',
     description: lines,
     compat: { slots: [weapon['slot']] },
-    effects: effectsOf(lines),
+    effects: effectsFor(id, lines, context),
   };
 };
 
@@ -130,9 +71,20 @@ const tiersOf = (context: Context, version: string) => {
   }));
 };
 
+/** A melee Genesis's form's bonuses, its tier 1 lines, as the weapon's passives in it (ABA-481). */
+const formBonusesOf = ({ page, weapon }: Context) => {
+  const bonuses = weapon['slot'] === 'melee' ? effectsOf(page.table.form) : [];
+  if (bonuses.length === 0) return {};
+  const passives = weapon['innatePassives'];
+  const own: readonly unknown[] = Array.isArray(passives) ? passives : [];
+  return {
+    innatePassives: [...own, ...bonuses.map((bonus) => ({ ...bonus, condition: IN_FORM }))],
+  };
+};
+
 /**
- * A gun's form with the evolutions its page lists (ABA-260): its Genesis's, as its variant has
- * them, or its own. An override that gives them still wins (Torid's).
+ * A weapon's form with the evolutions its page lists (ABA-260): its Genesis's, as its variant has
+ * them, or its own, and a melee form's bonuses. An override that gives them still wins (Torid's).
  */
 export const withListedEvolutions = (
   weapon: Mapped,
@@ -144,5 +96,6 @@ export const withListedEvolutions = (
   const page = pages.find(({ table }) => table.variants.includes(name));
   if (typeof incarnon !== 'object' || incarnon === null || page === undefined) return weapon;
   const context = { page, variant: page.table.variants.indexOf(name), weapon };
-  return { ...weapon, incarnon: { ...incarnon, evolutions: tiersOf(context, gameVersion) } };
+  const evolutions = tiersOf(context, gameVersion);
+  return { ...weapon, incarnon: { ...incarnon, evolutions }, ...formBonusesOf(context) };
 };

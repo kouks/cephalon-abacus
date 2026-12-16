@@ -82,12 +82,15 @@ const chargeSchema = z.discriminatedUnion('source', [
  * An Incarnon form (BIBLE §14): its attacks, which join the weapon's with the `incarnon` flag, the
  * first a gun's form's firing mode; what turns it on; and its evolutions from tier 2 on, tier 1
  * being the form, each choice a module a build can take. Its bonuses are the weapon's passives on
- * `incarnonFormActive`.
+ * `incarnonFormActive`. A melee form may have no attacks: a Genesis's swings the weapon's own.
  */
 const incarnonSchema = object({
-  attacks: z.array(attackSchema).min(1).readonly(),
+  attacks: z.array(attackSchema).readonly(),
   charge: chargeSchema,
   evolutions: list(object({ tier: positiveInt, choices: z.array(moduleSchema).min(1).readonly() })),
+}).refine(({ attacks, charge }) => attacks.length > 0 || charge.source === 'heavyAtCombo', {
+  error: "A gun's form fires an attack of its own",
+  path: ['attacks'],
 });
 
 /** A weapon is data only: weapon-level fields plus its attacks (BIBLE §4). */
