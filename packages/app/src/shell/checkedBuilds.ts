@@ -30,16 +30,24 @@ const knownIn = (layout: Layout | WarframeLayout, library: Library) => {
   };
 };
 
+/** A list's modules that the library has, and the ids of those it lacks. */
+const knownOf = (list: readonly ModuleInstance[] = [], library: Library) => {
+  const isKnown = isKnownIn(library);
+  return {
+    kept: list.filter(isKnown),
+    gone: list.filter((each) => !isKnown(each)).map(({ moduleId }) => moduleId),
+  };
+};
+
 /** A build without the modules the library lacks, and their ids; itself where it lacks none. */
 const checkedBuild = (build: Build, library: Library) => {
   const slots = knownIn(build.slots, library);
   const warframe = knownIn(build.warframe ?? {}, library);
-  const isKnown = isKnownIn(library);
-  const buffs = build.buffs ?? [];
-  const lost = buffs.filter((buff) => !isKnown(buff)).map(({ moduleId }) => moduleId);
-  const gone = [...slots.gone, ...warframe.gone, ...lost];
+  const pieces = knownOf(build.pieces, library);
+  const buffs = knownOf(build.buffs, library);
+  const gone = [...slots.gone, ...warframe.gone, ...pieces.gone, ...buffs.gone];
   if (gone.length === 0) return { build, gone };
-  const fewer = { ...build, warframe: warframe.layout, buffs: buffs.filter(isKnown) };
+  const fewer = { ...build, warframe: warframe.layout, pieces: pieces.kept, buffs: buffs.kept };
   return { build: withSlots(fewer, slots.layout), gone };
 };
 

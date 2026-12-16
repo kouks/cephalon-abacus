@@ -53,7 +53,7 @@ const linesOf = ({ library, build, scenario }: ConditionsSectionProps, contents:
   const combat = combatPartsOf(scenario, contents.combat.weapon);
   const lines: Record<ConditionsTab, { summary: string; rows: readonly TipRow[] }> = {
     warframe: {
-      summary: warframeSummaryOf(build.warframe ?? {}, library),
+      summary: warframeSummaryOf(build.warframe ?? {}, library, build.pieces),
       rows: warframeRowsOf(build.warframe ?? {}, library),
     },
     combat: { summary: combat.join(' · '), rows: combat.map((name) => ({ name })) },

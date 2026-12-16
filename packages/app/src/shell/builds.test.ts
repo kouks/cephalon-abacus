@@ -15,8 +15,8 @@ import {
   withShown,
   withSlots,
   withWarframe,
-  withWeapon,
 } from './builds';
+import { withWeapon } from './withWeapon';
 import { addComparison } from './comparisons';
 import { library, weaponOf } from '@/testing/library';
 

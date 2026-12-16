@@ -59,6 +59,10 @@ it('sums itself up, and writes its modules in slot order', () => {
   );
   expect(warframeSummaryOf({ arcane1: ARACHNE }, library)).toBe('Arcane Arachne');
   expect(warframeSummaryOf({}, library)).toBe('No aura or arcanes');
+  const vigor = { moduleId: 'vigilante-vigor' };
+  expect(warframeSummaryOf({ arcane1: ARACHNE }, library, [vigor])).toBe(
+    'Arcane Arachne · Vigilante Set ×1',
+  );
   expect(warframeModulesOf(warframe)).toEqual([CORROSIVE, ARACHNE, AVENGER]);
   expect(emptied(warframe, 'aura')).toEqual({ arcane2: AVENGER, arcane1: ARACHNE });
 });

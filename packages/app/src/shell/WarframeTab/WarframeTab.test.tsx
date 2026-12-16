@@ -99,3 +99,13 @@ it('writes ability strength by keyboard', async () => {
   await userEvent.type(field('Ability strength'), '245{Enter}');
   expect(onChange.mock.lastCall?.[0].build.abilityStrength).toBe(2.45);
 });
+
+it('wears a set’s pieces by its stepper, after the aura and arcanes (ABA-531)', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const arachne = { moduleId: 'arcane-arachne', rank: 5 };
+  const onChange = renderTab({ ...felarx, warframe: { arcane1: arachne } });
+  await userEvent.click(screen.getByRole('button', { name: /Increase Vigilante Set/ }));
+  const next = onChange.mock.lastCall?.[0];
+  expect(next?.pieces).toEqual([{ moduleId: 'vigilante-pursuit' }]);
+  expect(next?.build.modules).toEqual([arachne, { moduleId: 'vigilante-pursuit' }]);
+});

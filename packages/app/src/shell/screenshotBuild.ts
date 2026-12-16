@@ -14,7 +14,8 @@ import type { SlotId } from '@/mods/slots';
 import { namesIn } from '@/ocr/namesIn';
 import type { ReadWord } from '@/ocr/words';
 
-import { type Build, withSlots, withWeapon } from './builds';
+import { type Build, withSlots } from './builds';
+import { withWeapon } from './withWeapon';
 import { MOD_SLOTS, type Slotted, slotted } from './screenshotSlots';
 
 export type Reading<Item> = {

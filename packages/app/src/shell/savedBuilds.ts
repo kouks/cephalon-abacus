@@ -30,6 +30,7 @@ const buildSchema = object({
     arcane1: moduleInstanceSchema.exactOptional(),
     arcane2: moduleInstanceSchema.exactOptional(),
   }).exactOptional(),
+  pieces: array(moduleInstanceSchema).exactOptional(),
   buffs: array(moduleInstanceSchema).exactOptional(),
 });
 

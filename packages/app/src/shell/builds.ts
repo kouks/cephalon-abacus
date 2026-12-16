@@ -1,8 +1,7 @@
-import type { Library } from '@abacus/data/load/library';
 import type { ModuleInstance, Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
+import { type Layout, modulesOf } from '@/mods/layout';
 
 import { archivedOf, ordered } from './archive';
 import type { BuildTab } from './buildTabs';
@@ -18,6 +17,8 @@ export type Build = BuildTab & {
   readonly polarities?: SlotPolarities;
   /** Its Warframe's aura and arcanes, whose modules follow the weapon's. */
   readonly warframe?: WarframeLayout;
+  /** The pieces of sets its Warframe wears, whose modules follow the aura and arcanes (ABA-531). */
+  readonly pieces?: readonly ModuleInstance[];
   /** The buffs and debuffs in its fight, whose modules follow the Warframe's. */
   readonly buffs?: readonly ModuleInstance[];
 };
@@ -111,6 +112,7 @@ export const withSlots = (build: Build, slots: Layout): Build => ({
     modules: [
       ...modulesOf(slots),
       ...warframeModulesOf(build.warframe ?? {}),
+      ...(build.pieces ?? []),
       ...(build.buffs ?? []),
     ],
   },
@@ -120,24 +122,13 @@ export const withSlots = (build: Build, slots: Layout): Build => ({
 export const withWarframe = (build: Build, warframe: WarframeLayout): Build =>
   withSlots({ ...build, warframe }, build.slots);
 
+/** The build with its Warframe wearing these pieces of sets, after its aura and arcanes. */
+export const withPieces = (build: Build, pieces: readonly ModuleInstance[]): Build =>
+  withSlots({ ...build, pieces }, build.slots);
+
 /** The build with these buffs and debuffs in its fight, after its other modules. */
 export const withBuffs = (build: Build, buffs: readonly ModuleInstance[]): Build =>
   withSlots({ ...build, buffs }, build.slots);
-
-/**
- * The build on another weapon, its tab named for it, with the mods that fit it. What was the old
- * one's goes: its firing mode, evolutions, stance, combat settings and Forma. Its label stays.
- */
-export const withWeapon = (build: Build, weapon: Weapon, library: Library): Build => {
-  const { conditionals, elementOrder } = build.build;
-  const moved = {
-    ...build,
-    polarities: {},
-    name: weapon.name,
-    build: { weaponId: weapon.id, modules: [], conditionals, elementOrder },
-  };
-  return withSlots(moved, fittingOn(build.slots, weapon, library));
-};
 
 /** The state with the build on screen changed. */
 export const withShown = (state: Builds, next: Build): Builds => ({

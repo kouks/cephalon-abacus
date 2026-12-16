@@ -14,6 +14,7 @@ const bratonWith = (state: Builds, gone: typeof GONE) => {
   const build = {
     ...shownBuild(added),
     warframe: { arcane1: gone },
+    pieces: [{ moduleId: 'vigilante-vigor' }, gone],
     buffs: [{ moduleId: 'roar' }, gone],
   };
   return withShown(added, withSlots(build, { 0: SERRATION, 1: gone }));
@@ -28,14 +29,21 @@ describe('builds checked against the library', () => {
     expect(checkedIn(unknown, undefined).state).toBe(unknown);
   });
 
-  it('lose the modules it lacks, from the slots, the Warframe and the buffs, and say which', () => {
+  it('lose the modules it lacks, from the slots, the Warframe, its pieces and the buffs, and say which', () => {
     const { state, dropped } = checkedIn(bratonWith(DEFAULT_BUILDS, GONE), library);
     const braton = shownBuild(state);
+    const vigor = { moduleId: 'vigilante-vigor' };
     expect(braton.slots).toEqual({ 0: SERRATION });
     expect(braton.warframe).toEqual({});
+    expect(braton.pieces).toEqual([vigor]);
     expect(braton.buffs).toEqual([{ moduleId: 'roar' }]);
-    expect(braton.build.modules).toEqual([SERRATION, { moduleId: 'roar' }]);
-    expect(dropped).toEqual(['primed-nothing', 'primed-nothing', 'primed-nothing']);
+    expect(braton.build.modules).toEqual([SERRATION, vigor, { moduleId: 'roar' }]);
+    expect(dropped).toEqual([
+      'primed-nothing',
+      'primed-nothing',
+      'primed-nothing',
+      'primed-nothing',
+    ]);
   });
 
   it('lose a build on a weapon it lacks, and show the first where that one was on screen', () => {
