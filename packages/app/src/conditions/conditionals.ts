@@ -41,6 +41,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileOpenToMercy: 'while the enemy is open to a mercy kill',
   whileThroughShields: 'through shields',
   whileAiming: 'while aiming',
+  whileFirstInMagazine: 'on the first shot of a magazine',
   whileOutsideField: 'shot from outside its field',
   incarnonFormActive: 'in Incarnon form',
 };

@@ -10,6 +10,7 @@ import type { Roller } from '@/resolve/roller';
 import { stateOf } from '@/timeline/enemyState';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
+import { isPerShot } from '@/timeline/firstShot';
 import { type InFight, isEarning } from '@/timeline/switches';
 
 import type { Arming } from './arming';
@@ -49,7 +50,7 @@ type Armable = {
 const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload }: Armable) => {
   const { killRate = 0, castRate = 0 } = scenario;
   const conditionals = castingIn(loadout.collected.conditionals, castRate > 0 || castsToReload);
-  if (!conditionals.some(isEarning)) return undefined;
+  if (!conditionals.some((each) => isEarning(each) || isPerShot(each))) return undefined;
   const switching: Switching = {
     conditionals,
     armedAt: armedAtStacks(loadout, arming),

@@ -440,6 +440,40 @@
           }
         ]
       }
+    },
+    {
+      "module": "primed-chamber",
+      "reason": "Primed Chamber's \"+100% Damage on first shot in Magazine\" is a multiplier of its own, \"applied multiplicatively after all other modifiers\" and adding to Charged Chamber's, on the shot after which the magazine counter reads one less than its most (its page, ABA-504): the reader would put it in damage.base, beside Serration.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.multiplier.firstShot",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "whileFirstInMagazine",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "charged-chamber",
+      "reason": "Charged Chamber's \"+40% Damage on first shot in Magazine\" is a multiplier of its own, \"applied multiplicatively after all other modifiers\" and adding to Primed Chamber's, on the shot after which the magazine counter reads one less than its most (its page, ABA-504): the reader would put it in damage.base, beside Serration.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.multiplier.firstShot",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.4,
+            "condition": {
+              "trigger": "whileFirstInMagazine",
+              "target": "self"
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

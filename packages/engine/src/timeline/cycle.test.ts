@@ -20,12 +20,13 @@ const cycleFor = (setup: Setup) => {
 };
 
 describe('a firing mode’s cycle', () => {
-  it('is the test rifle’s: 8 shots a second, 45 to a magazine, 2 s to reload', () => {
+  it('is the test rifle’s: 8 shots a second, 45 to a magazine of 45 rounds, 2 s to reload', () => {
     expect(cycleFor({})).toEqual({
       charge: 0,
       burst: { count: 1, delay: 0 },
       delay: 0.125,
       magazine: 45,
+      rounds: 45,
       reload: 2,
       hidesDelay: false,
     });

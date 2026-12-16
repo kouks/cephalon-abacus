@@ -17,6 +17,8 @@ export type Cycle = {
   readonly delay: number;
   /** Shots per magazine, which can have a share of one: unlimited when shots cost nothing. */
   readonly magazine: number;
+  /** The magazine in rounds, as its counter shows it: a magazine's first shot reads it (ABA-504). */
+  readonly rounds?: number;
   /** After the magazine's last shot and its delay. */
   readonly reload: number;
   /** The reload starts at the last shot, in place of its delay (Vectis). */
@@ -62,6 +64,7 @@ export const cycleOf = (weapon: Weapon, { attack, stats, rates }: Built): Cycle 
   burst: burstOf(attack, stats),
   delay: delayOf(attack, stats),
   magazine: magazineOf(attack, rates),
+  ...(stats.magazine === undefined ? {} : { rounds: stats.magazine.value }),
   reload: stats.reloadTime?.value ?? 0,
   hidesDelay: weapon.ammo?.reloadHidesDelay === true,
   ...spoolOf(attack),
