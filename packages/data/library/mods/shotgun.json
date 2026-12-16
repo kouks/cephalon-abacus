@@ -742,6 +742,57 @@
       ]
     },
     {
+      "id": "galvanized-acceleration",
+      "name": "Galvanized Acceleration",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponProjectileSpeedSPMod",
+      "source": "https://wiki.warframe.com/w/Galvanized_Acceleration",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 10, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "galvanized",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": [
+        "+30% Projectile Speed and +30% Beam Range",
+        "On Kill:",
+        "+30% Projectile Speed and +30% Beam Range for 10s. Stacks up to 2x."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "exclusiveGroup": "fatal-acceleration",
+      "effects": [
+        { "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.3 },
+        {
+          "bucket": "range",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "filter": { "attackTags": ["BEAM"] }
+        },
+        {
+          "bucket": "projectileSpeed",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+          }
+        },
+        {
+          "bucket": "range",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+          },
+          "filter": { "attackTags": ["BEAM"] }
+        }
+      ]
+    },
+    {
       "id": "galvanized-hell",
       "name": "Galvanized Hell",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponFireIterationsSPMod",

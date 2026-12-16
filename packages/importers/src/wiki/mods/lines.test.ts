@@ -189,6 +189,18 @@ describe('an arcane’s description, as effects (ABA-160)', () => {
     ]);
   });
 
+  it('reads a share of beam range, for beams alone: Galvanized Acceleration fits any shotgun (ABA-496)', () => {
+    expect(read('+30% Projectile Speed and +30% Beam Range').effects).toEqual([
+      { bucket: 'projectileSpeed', op: 'STACKING_MULTIPLY', value: 0.3 },
+      {
+        bucket: 'range',
+        op: 'STACKING_MULTIPLY',
+        value: 0.3,
+        filter: { attackTags: ['BEAM'] },
+      },
+    ]);
+  });
+
   it('reads a header on the line of its sentence', () => {
     const { effects } = read('On Weak Point Hit: +300% Damage for 18s on Secondary Weapon');
     expect(effects[0]).toMatchObject({
