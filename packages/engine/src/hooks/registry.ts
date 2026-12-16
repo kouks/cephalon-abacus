@@ -6,6 +6,7 @@ import type { Assumptions } from '@/assumptions';
 import { afflictions } from './afflictions';
 import { debilitate } from './debilitate';
 import { encumber } from './encumber';
+import { onImpact, pointAttraction } from './impactProcs';
 import { kohmSpool } from './kohmSpool';
 
 /** What a hook reads of where an attack is fired. */
@@ -22,6 +23,12 @@ export type ProcContext = {
   readonly basesOf: ReadonlyMap<string, readonly string[]>;
   /** The pellets of the hit's shot: its multishot. */
   readonly pellets: number;
+  /** The attack's modded fire rate. */
+  readonly fireRate: number;
+  /** Whether the hit is on a weak point. */
+  readonly weakPoint: boolean;
+  /** The hook's module's rank, as a share of its most: 1 at max rank, and for the weapon's own. */
+  readonly share: number;
   readonly assumptions: Assumptions;
 };
 
@@ -52,4 +59,8 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['arcane.primary-debilitate', { addProcs: debilitate }],
   ['arcane.secondary-encumber', { addProcs: encumber }],
   ['arcane.melee-afflictions', { addProcs: afflictions }],
+  ['mod.internal-bleeding', { addProcs: onImpact('bleed') }],
+  ['mod.hemorrhage', { addProcs: onImpact('bleed') }],
+  ['mod.magnetic-welt', { addProcs: onImpact('disrupt') }],
+  ['mod.point-attraction', { addProcs: pointAttraction }],
 ]);

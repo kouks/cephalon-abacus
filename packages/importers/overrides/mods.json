@@ -474,6 +474,38 @@
           }
         ]
       }
+    },
+    {
+      "module": "internal-bleeding",
+      "reason": "\"Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)\" at max rank: an Impact proc has the chance of a Slash proc on the same hit, one at most, and none where the hit procs Slash itself (its page). Effects can't add a proc from another, so a hook does it (ABA-505).",
+      "fields": {
+        "effects": [],
+        "hooks": ["mod.internal-bleeding"]
+      }
+    },
+    {
+      "module": "hemorrhage",
+      "reason": "\"Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)\" at max rank: an Impact proc has the chance of a Slash proc on the same hit, one at most, and none where the hit procs Slash itself (its page). Effects can't add a proc from another, so a hook does it (ABA-505).",
+      "fields": {
+        "effects": [],
+        "hooks": ["mod.hemorrhage"]
+      }
+    },
+    {
+      "module": "magnetic-welt",
+      "reason": "\"Impact Status Effects have 35% chance to apply a Magnetic Status Effect (x2 when Fire Rate is below 2.5)\" at max rank: an Impact proc has the chance of a Magnetic proc on the same hit, one at most, and none where the hit procs Magnetic itself (its page). Effects can't add a proc from another, so a hook does it (ABA-505).",
+      "fields": {
+        "effects": [],
+        "hooks": ["mod.magnetic-welt"]
+      }
+    },
+    {
+      "module": "point-attraction",
+      "reason": "\"Weak Point hits apply Void Status effect with a duration of 2 sec.\": a weak point hit procs Void, which deals nothing but counts as a status on the enemy (its page). Effects can't add a proc by where a hit lands, so a hook does it (ABA-505); the proc lasts Void's own duration.",
+      "fields": {
+        "effects": [],
+        "hooks": ["mod.point-attraction"]
+      }
     }
   ],
   "leftOut": [

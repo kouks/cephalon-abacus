@@ -1279,6 +1279,35 @@
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "hemorrhage",
+      "name": "Hemorrhage",
+      "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponBleedOnImpactPistolMod",
+      "source": "https://wiki.warframe.com/w/Hemorrhage",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": [
+        "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)"
+      ],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "effects": [],
+      "hooks": ["mod.hemorrhage"]
+    },
+    {
       "id": "hollow-point",
       "name": "Hollow Point",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritDamagePistol",

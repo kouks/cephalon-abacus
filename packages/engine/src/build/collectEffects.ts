@@ -70,7 +70,12 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
 const procsBrought = (equipped: readonly Equipped[], weapon: Weapon, library: Library) => ({
   inflicts: collectInflicts(equipped),
   ...procHooksOf(
-    [...(weapon.perkHooks ?? []), ...equipped.flatMap(({ module }) => module.hooks ?? [])],
+    new Map([
+      ...(weapon.perkHooks ?? []).map((id) => [id, 1] as const),
+      ...equipped.flatMap(({ module, share }) =>
+        (module.hooks ?? []).map((id) => [id, share] as const),
+      ),
+    ]),
     library,
   ),
 });

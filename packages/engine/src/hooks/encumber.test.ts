@@ -10,6 +10,9 @@ const context = (pellets: number) => ({
   stacks: new Map<string, number>(),
   basesOf: new Map<string, readonly string[]>(),
   pellets,
+  fireRate: 1,
+  weakPoint: false,
+  share: 1,
   assumptions: DEFAULT_ASSUMPTIONS,
 });
 

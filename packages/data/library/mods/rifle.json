@@ -1079,6 +1079,27 @@
       "effects": [{ "bucket": "damage.element.toxin", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "internal-bleeding",
+      "name": "Internal Bleeding",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBleedOnImpactProcRifleMod",
+      "source": "https://wiki.warframe.com/w/Internal_Bleeding",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": [
+        "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire Rate is below 2.5)"
+      ],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [],
+      "hooks": ["mod.internal-bleeding"]
+    },
+    {
       "id": "magazine-warp",
       "name": "Magazine Warp",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponClipMaxMod",

@@ -16,6 +16,9 @@ const context = (assumptions = DEFAULT_ASSUMPTIONS) => ({
   stacks: ON_ENEMY,
   basesOf: new Map<string, readonly string[]>(),
   pellets: 1,
+  fireRate: 1,
+  weakPoint: false,
+  share: 1,
   assumptions,
 });
 

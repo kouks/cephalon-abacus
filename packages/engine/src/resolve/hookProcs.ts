@@ -15,6 +15,9 @@ type Hooked = {
   readonly hooked: readonly Patched[];
 };
 
+/** Where the hit lands, and what rolls its procs. */
+type Rolled = { readonly roller: Roller; readonly weakPoint: boolean };
+
 type Picked = { readonly counts: ReadonlyMap<string, number>; readonly onExtraHit: boolean };
 
 /** What a hook adds, as many as the roller counts, each one of its statuses as the roller picks. */
@@ -37,14 +40,22 @@ const countsIn = (picked: readonly Picked[]) => picked.map(({ counts }) => count
 export const withHookProcs = (
   built: BuiltAttack,
   procs: readonly Proc[],
-  roller: Roller,
+  { roller, weakPoint }: Rolled,
 ): Hooked => {
   const { procHooks, stacks = new Map<string, number>(), assumptions } = built;
-  if (procHooks === undefined || procs.length === 0) return { procs, extra: [], hooked: [] };
-  const pellets = built.stats.multishot.value;
-  const context = { stacks, basesOf: procHooks.basesOf, pellets, assumptions };
+  if (procHooks === undefined) return { procs, extra: [], hooked: [] };
+  const { stats } = built;
+  const context = {
+    stacks,
+    basesOf: procHooks.basesOf,
+    pellets: stats.multishot.value,
+    fireRate: stats.fireRate.value,
+    weakPoint,
+    assumptions,
+  };
   const added = procHooks.ids.map((id) => {
-    const picked = pickedBy(HOOKS.get(id)?.addProcs?.(context, procs) ?? [], roller);
+    const share = procHooks.shares.get(id) ?? 1;
+    const picked = pickedBy(HOOKS.get(id)?.addProcs?.({ ...context, share }, procs) ?? [], roller);
     return { id, picked: picked.filter(({ counts }) => counts.size > 0) };
   });
   const picked = added.flatMap((each) => each.picked);
