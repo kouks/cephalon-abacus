@@ -73,3 +73,16 @@ it('fits Thunderbolt to the bows and crossbows but the Lenz and the Zhuge Prime 
     expect(fits(bolt, weaponOf(id))).toBe(false);
   }
 });
+
+it.each([
+  { id: 'airburst-rounds', fits: ['lex', 'glory', 'noctua'], not: ['regulators', 'dex-pixia'] },
+  { id: 'razorwing-blitz', fits: ['dex-pixia-prime', 'diwata'], not: ['lex', 'gram-prime'] },
+  { id: 'blending-talons', fits: ['garuda-talons', 'garuda-prime-talons'], not: ['gram-prime'] },
+  { id: 'chromatic-blade', fits: ['exalted-blade', 'exalted-umbra-blade'], not: ['desert-wind'] },
+  { id: 'reactive-storm', fits: ['desert-wind'], not: ['exalted-blade'] },
+  { id: 'blazing-glory-rapid', fits: ['glory'], not: ['lex'] },
+])('fits $id to the weapons its page names (ABA-530)', ({ id, fits: named, not }) => {
+  const buff = moduleOf(id);
+  for (const weaponId of named) expect(fits(buff, weaponOf(weaponId))).toBe(true);
+  for (const weaponId of not) expect(fits(buff, weaponOf(weaponId))).toBe(false);
+});

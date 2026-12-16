@@ -36,7 +36,7 @@ export const Checkbox = (props: CheckboxProps) => {
             {/* The spaces between the parts are text of their own, so its name reads "or Reap 2x". */}
             {props.lead !== undefined && <span className={styles.lead}>{props.lead}</span>}
             {props.lead !== undefined && ' '}
-            {label}
+            <DamageText>{label}</DamageText>
             {props.detail !== undefined && ' '}
             {props.detail !== undefined && (
               <span className={styles.detail}>

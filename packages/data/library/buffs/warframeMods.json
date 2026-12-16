@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "45.0.3",
+  "source": "https://wiki.warframe.com/w/Warframe_Augment_Mods",
+  "items": [
+    {
+      "id": "vigorous-swap",
+      "name": "Vigorous Swap (after a swap)",
+      "source": "https://wiki.warframe.com/w/Vigorous_Swap",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.65,
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tek-collateral-buff",
+      "name": "Tek Collateral (inside the marked zone)",
+      "source": "https://wiki.warframe.com/w/Tek_Collateral",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fireball-frenzy",
+      "name": "Fireball Frenzy",
+      "source": "https://wiki.warframe.com/w/Fireball_Frenzy",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "freeze-force",
+      "name": "Freeze Force",
+      "source": "https://wiki.warframe.com/w/Freeze_Force",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shock-trooper",
+      "name": "Shock Trooper",
+      "source": "https://wiki.warframe.com/w/Shock_Trooper",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "venom-dose",
+      "name": "Venom Dose",
+      "source": "https://wiki.warframe.com/w/Venom_Dose",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.corrosive",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "smite-infusion",
+      "name": "Smite Infusion",
+      "source": "https://wiki.warframe.com/w/Smite_Infusion",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.radiation",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermal-transfer-cold",
+      "name": "Thermal Transfer (Cold)",
+      "source": "https://wiki.warframe.com/w/Thermal_Transfer",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ],
+      "exclusiveGroup": "thermal-transfer"
+    },
+    {
+      "id": "thermal-transfer-heat",
+      "name": "Thermal Transfer (Heat)",
+      "source": "https://wiki.warframe.com/w/Thermal_Transfer",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ],
+      "exclusiveGroup": "thermal-transfer"
+    },
+    {
+      "id": "thermal-transfer-blast",
+      "name": "Thermal Transfer (both, Blast)",
+      "source": "https://wiki.warframe.com/w/Thermal_Transfer",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.blast",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 1.5,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["POWER_WEAPON"]
+          }
+        }
+      ],
+      "exclusiveGroup": "thermal-transfer"
+    },
+    {
+      "id": "valence-formation-heat",
+      "name": "Valence Formation (Heat)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-cold",
+      "name": "Valence Formation (Cold)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-electricity",
+      "name": "Valence Formation (Electricity)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-toxin",
+      "name": "Valence Formation (Toxin)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.toxin",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-blast",
+      "name": "Valence Formation (Blast)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.blast",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-corrosive",
+      "name": "Valence Formation (Corrosive)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.corrosive",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-gas",
+      "name": "Valence Formation (Gas)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.gas",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-magnetic",
+      "name": "Valence Formation (Magnetic)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.magnetic",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-radiation",
+      "name": "Valence Formation (Radiation)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.radiation",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "valence-formation-viral",
+      "name": "Valence Formation (Viral)",
+      "source": "https://wiki.warframe.com/w/Valence_Formation",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.viral",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ],
+      "exclusiveGroup": "valence-formation"
+    },
+    {
+      "id": "gastroparesis",
+      "name": "Gastroparesis (5 enemies eaten)",
+      "source": "https://wiki.warframe.com/w/Gastroparesis",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "gastroparesis",
+          "pct": 0.75,
+          "damageType": "gas",
+          "filter": {
+            "exceptTags": ["incarnon"]
+          },
+          "procRule": "always",
+          "critRule": "never",
+          "factionRule": "again"
+        }
+      ]
+    },
+    {
+      "id": "thrall-pact",
+      "name": "Thrall Pact (per thrall)",
+      "source": "https://wiki.warframe.com/w/Thrall_Pact",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.25,
+            "times": ["stack", "abilityStrength"]
+          },
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": {
+              "max": 7,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rift-torrent",
+      "name": "Rift Torrent (per enemy surged)",
+      "source": "https://wiki.warframe.com/w/Rift_Torrent",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["stack", "abilityStrength"]
+          },
+          "condition": {
+            "trigger": "perEnemyAffected",
+            "target": "self",
+            "stacks": {
+              "max": 20,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "furious-javelin",
+      "name": "Furious Javelin (per enemy hit)",
+      "source": "https://wiki.warframe.com/w/Furious_Javelin",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.final.furious-javelin",
+          "op": "MULTIPLY",
+          "value": {
+            "value": 0.15,
+            "times": ["stack", "abilityStrength"]
+          },
+          "condition": {
+            "trigger": "perEnemyAffected",
+            "target": "self",
+            "stacks": {
+              "max": 20,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "undying-rampage",
+      "name": "Undying Rampage (per melee kill)",
+      "source": "https://wiki.warframe.com/w/Undying_Rampage",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.2,
+            "times": ["stack"]
+          },
+          "condition": {
+            "trigger": "onMeleeKill",
+            "target": "self",
+            "stacks": {
+              "max": 40,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "airburst-rounds",
+      "name": "Airburst Rounds (at its cap)",
+      "source": "https://wiki.warframe.com/w/Airburst_Rounds",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"],
+        "exceptWeapons": ["dex-pixia", "dex-pixia-prime", "regulators", "regulators-prime"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "id": "chromatic-blade",
+      "name": "Chromatic Blade (its status chance)",
+      "source": "https://wiki.warframe.com/w/Chromatic_Blade",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["exalted-blade"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 3.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["slam"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reactive-storm",
+      "name": "Reactive Storm (its status chance)",
+      "source": "https://wiki.warframe.com/w/Reactive_Storm",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["desert-wind"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 2.5,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elusive-retribution",
+      "name": "Elusive Retribution (at its most)",
+      "source": "https://wiki.warframe.com/w/Elusive_Retribution",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.3,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blazing-glory",
+      "name": "Blazing Glory (at its cap)",
+      "source": "https://wiki.warframe.com/w/Blazing_Glory",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.5
+        }
+      ],
+      "exclusiveGroup": "blazing-glory"
+    },
+    {
+      "id": "blazing-glory-rapid",
+      "name": "Blazing Glory (Rapid Glory at its cap)",
+      "source": "https://wiki.warframe.com/w/Blazing_Glory",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"],
+        "weapons": ["glory"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.5
+        }
+      ],
+      "exclusiveGroup": "blazing-glory"
+    },
+    {
+      "id": "merulina-guardian",
+      "name": "Merulina Guardian (after a heal)",
+      "source": "https://wiki.warframe.com/w/Merulina_Guardian",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        },
+        {
+          "bucket": "reload",
+          "op": "STACKING_MULTIPLY",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "razorwing-blitz",
+      "name": "Razorwing Blitz (per cast)",
+      "source": "https://wiki.warframe.com/w/Razorwing_Blitz",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary", "melee"],
+        "families": ["dex-pixia", "diwata"]
+      },
+      "effects": [
+        {
+          "bucket": "fireRate",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.25,
+            "times": ["stack", "abilityStrength"]
+          },
+          "condition": {
+            "trigger": "onAbilityCast",
+            "target": "self",
+            "stacks": {
+              "max": 4,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shadow-haze",
+      "name": "Shadow Haze (on enemies Reap marks)",
+      "source": "https://wiki.warframe.com/w/Shadow_Haze",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.chanceFlat",
+          "op": "ADD",
+          "value": {
+            "value": 0.5,
+            "times": ["abilityStrength"]
+          },
+          "scope": ["direct"]
+        }
+      ]
+    },
+    {
+      "id": "rising-storm",
+      "name": "Rising Storm (its combo duration)",
+      "source": "https://wiki.warframe.com/w/Rising_Storm",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.duration",
+          "op": "ADD",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "blending-talons",
+      "name": "Blending Talons (on enemies with Slash)",
+      "source": "https://wiki.warframe.com/w/Blending_Talons",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["garuda-talons"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.chance",
+          "op": "ADD",
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

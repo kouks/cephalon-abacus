@@ -34,5 +34,6 @@ export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
   'whileAirborne',
   'whileNoEnemyNear',
   'whileEximus',
+  'perEnemyAffected',
   'whileOutsideField',
 ]);
