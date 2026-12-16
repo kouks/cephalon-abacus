@@ -140,7 +140,7 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
       props.onChange({ ...build, build: { ...build.build, attackId } });
     },
     ...handlers,
-    riven: rivenDialogOf({ library, engine: props.engine, weapon, ...handlers }),
+    riven: rivenDialogOf({ ...props, weapon, ...handlers }),
     importing: { library, build, onReplace: props.onChange, readWords },
     incarnon: incarnonOf(props, weapon),
     valence: valenceOf(props, weapon),

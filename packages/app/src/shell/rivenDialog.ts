@@ -3,15 +3,13 @@ import type { LibraryFile } from '@abacus/data/load/readItems';
 import { userFilesOf } from '@abacus/data/load/userItems';
 import { MAX_RANK } from '@abacus/data/riven/rivenOf';
 import type { Module } from '@abacus/data/schema/module';
-import { USER_PREFIX } from '@abacus/data/schema/primitives';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
-import { fits } from '@/mods/fits';
 import type { RivenDialogProps } from '@/mods/RivenDialog/RivenDialog';
 import { readText } from '@/ocr/readText';
-import { errorsOf, importUserFiles, keepUserFiles } from '@/user/keepUserFiles';
-import { exportOf, withModule } from '@/user/userFiles';
+import { errorsOf, keepUserFiles } from '@/user/keepUserFiles';
+import { withModule } from '@/user/userFiles';
 
 const NO_SLOT = 'Saved, but no slot is free to equip it';
 
@@ -21,33 +19,32 @@ type Options = {
   readonly weapon: Weapon;
   /** Puts a module in a free slot: false where none is free. */
   readonly putOn: (mod: Module, rank: number) => boolean;
+  /** The riven manager's, which All rivens opens. */
+  readonly rivens: { readonly onOpenChange: (isOpen: boolean) => void };
 };
 
-const isUsersRiven = (weapon: Weapon) => (mod: Module) =>
-  mod.kind === 'riven' && mod.id.startsWith(USER_PREFIX) && fits(mod, weapon);
-
 /**
- * What the riven dialog shows and does (ABA-352): the user's rivens for the weapon, each change to
- * them loaded by the engine and kept in the browser, and a riven saved put on.
+ * What the riven dialog does (ABA-352): a riven saved loaded by the engine, kept in the browser and
+ * put on, and All rivens opening the riven manager (ABA-494).
  */
 export const rivenDialogOf = (
   options: Options,
 ): Omit<RivenDialogProps, 'isOpen' | 'onOpenChange'> => {
-  const { library, engine, weapon, putOn } = options;
+  const { library, engine, weapon, putOn, rivens } = options;
   const kept = userFilesOf(library);
   const keep = async (files: readonly LibraryFile[]) =>
     errorsOf(await keepUserFiles(engine, files));
   return {
     weapon,
     traits: library.rivens,
-    rivens: [...library.modules.values()].filter(isUsersRiven(weapon)),
     onSave: async (riven) => {
       const errors = await keep(withModule(kept, riven));
       if (errors.length > 0) return errors;
       return putOn(riven, MAX_RANK) ? [] : [NO_SLOT];
     },
-    onImport: async (text) => errorsOf(await importUserFiles(engine, library, text)),
-    exported: () => exportOf(kept),
+    onAllRivens: () => {
+      rivens.onOpenChange(true);
+    },
     readText,
   };
 };

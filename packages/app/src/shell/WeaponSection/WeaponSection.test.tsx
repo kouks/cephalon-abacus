@@ -24,6 +24,7 @@ const section = (build = BARE) => {
       buildName="A · Felarx"
       gains={new Map()}
       onChange={onChange}
+      rivens={{ onOpenChange: vi.fn() }}
     />,
   );
   return onChange;
@@ -46,6 +47,7 @@ const Kept = ({ onChange }: { readonly onChange: (build: Build) => void }) => {
       buildName="A · Felarx"
       gains={new Map()}
       onChange={handleChange}
+      rivens={{ onOpenChange: vi.fn() }}
     />
   );
 };
@@ -163,6 +165,7 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
       buildName="A · Felarx"
       gains={new Map()}
       onChange={onChange}
+      rivens={{ onOpenChange: vi.fn() }}
     />,
   );
   await userEvent.click(screen.getByRole('button', { name: 'Add riven' }));
@@ -206,6 +209,7 @@ const withStats = (weaponId: string, patch: Partial<Build['build']> = {}) => {
       attacks={evaluateNow(scenario, library).byAttack}
       gains={new Map()}
       onChange={onChange}
+      rivens={{ onOpenChange: vi.fn() }}
     />,
   );
   return onChange;

@@ -91,6 +91,7 @@ const Sections = ({ screen, library, engine }: Of) => (
       gains={screen.run.gains}
       isStale={screen.run.isStale}
       onChange={screen.handleBuild}
+      rivens={screen.rivens}
       {...defined({ attacks: screen.attacks })}
     />
     <Conditions screen={screen} library={library} />

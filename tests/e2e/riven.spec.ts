@@ -25,7 +25,7 @@ const openManager = async (page: Page) => {
   return page.getByRole('dialog', { name: 'Rivens' });
 };
 
-test('a riven typed in is named by its rolls, equipped, kept after a reload and exported', async ({
+test('a riven typed in is named by its rolls, equipped, kept after a reload, and exported from All rivens', async ({
   page,
 }) => {
   await page.goto('/build');
@@ -49,7 +49,9 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await expect(slot).toBeVisible();
   await page.reload();
   await expect(slot).toBeVisible();
-  const manager = await openManager(page);
+  await page.getByRole('button', { name: 'Add riven' }).click();
+  await dialog.getByRole('button', { name: 'All rivens' }).click();
+  const manager = page.getByRole('dialog', { name: 'Rivens' });
   await expect(manager.getByRole('row', { name: 'Felarx Saticron' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   const download = page.waitForEvent('download');
