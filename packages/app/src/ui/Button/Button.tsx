@@ -11,7 +11,7 @@ type Content =
   | { readonly icon: IconProps['name']; readonly label: string; readonly children?: never };
 
 export type ButtonProps = Content & {
-  readonly variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  readonly variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'bin';
   readonly size?: 'xs' | 'sm' | 'md' | 'lg';
   readonly type?: 'button' | 'submit';
   readonly onPress?: () => void;

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { Menu } from './Menu';
+import * as styles from './Menu.css';
 
 const ITEMS = [
   { id: 'damage', label: 'Damage over time', section: 'Graph' },
@@ -130,4 +131,29 @@ it('says at its foot why a setting can’t be toggled, and doesn’t toggle it',
   await userEvent.click(disabled);
   expect(handleAction).not.toHaveBeenCalled();
   expect(screen.getByRole('menu', { description: 'Six builds at most' })).toBeTruthy();
+});
+
+it('rules off its groups and tones what deletes (ABA-501)', async () => {
+  render(
+    <Menu
+      trigger={{ children: 'Actions' }}
+      items={[
+        { id: 'rename', label: 'Rename', icon: 'pencil', group: 'edit' },
+        { id: 'copy', label: 'Duplicate', icon: 'copy', group: 'edit' },
+        { id: 'left', label: 'Move left', icon: 'arrowLeft', group: 'move' },
+        { id: 'delete', label: 'Delete', icon: 'bin', group: 'shelf', tone: 'danger' },
+      ]}
+      onAction={vi.fn()}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+  expect(screen.getAllByRole('separator')).toHaveLength(2);
+  expect(screen.getByRole('menuitem', { name: 'Delete' }).className).toBe(styles.danger);
+  expect(screen.getByRole('menuitem', { name: 'Rename' }).className).not.toBe(styles.danger);
+});
+
+it('draws no rule where no item has a group', async () => {
+  render(<Menu trigger={{ children: 'Add a graph' }} items={ITEMS} onAction={vi.fn()} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Add a graph' }));
+  expect(screen.queryByRole('separator')).toBeNull();
 });

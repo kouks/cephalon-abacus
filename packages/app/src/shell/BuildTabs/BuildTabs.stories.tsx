@@ -102,9 +102,3 @@ export const WithArchive: Story = {
   args: { ...Comparing.args, archived: ['c', 'c5'] },
   parameters: { damageMarks: false },
 };
-
-/** The archived build opened from the archive: its tab shows, marked so, while it is on screen. */
-export const ArchivedOpen: Story = {
-  args: { ...WithArchive.args, selected: 'c' },
-  parameters: { damageMarks: false },
-};

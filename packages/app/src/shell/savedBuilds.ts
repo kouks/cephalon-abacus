@@ -79,7 +79,7 @@ const parsed = (text: string): unknown => {
 
 /**
  * What was kept, its next id one no build or comparison has yet, its comparisons of builds it has,
- * and its tab on screen one it has.
+ * and its tab on screen one it has, not archived, as one kept before ABA-501 may be.
  */
 const settled = ({ builds, shared, ...state }: output<typeof buildsSchema>): Builds => {
   const ids = builds.map(({ id }) => id);
@@ -91,10 +91,11 @@ const settled = ({ builds, shared, ...state }: output<typeof buildsSchema>): Bui
   const kept = keptComparisons({ ...state, builds, nextId });
   const tabs = [...ids, ...kept.comparisons.map(({ id }) => id)];
   const archived = keptArchive(state.archived ?? [], ids, tabs);
+  const shown = tabs.filter((id) => !archived.includes(id));
   return {
     builds: ordered(builds, archived),
     shared,
-    selected: tabs.includes(kept.selected) ? kept.selected : (ids[0] ?? ''),
+    selected: shown.includes(kept.selected) ? kept.selected : (shown[0] ?? ''),
     nextId: kept.nextId,
     ...(kept.comparisons.length > 0 && { comparisons: ordered(kept.comparisons, archived) }),
     ...(archived.length > 0 && { archived }),

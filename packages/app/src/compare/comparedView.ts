@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
+import { openTab } from '@/shell/archive';
 import type { Build, Builds } from '@/shell/builds';
 import type { comparedOf } from '@/shell/compared';
 import { withShownBaseline } from '@/shell/comparisons';
@@ -71,6 +72,6 @@ export const compareActionsOf = (state: Builds, onChange: (next: Builds) => void
     onChange(withShownBaseline(state, id));
   },
   handleOpen: (id: string) => {
-    onChange({ ...state, selected: id });
+    onChange(openTab(state, id));
   },
 });

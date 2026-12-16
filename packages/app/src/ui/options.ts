@@ -14,11 +14,13 @@ export type Option = {
   readonly keywords?: string;
 };
 
-export type OptionSection = { readonly name?: string; readonly options: readonly Option[] };
+export type OptionSection<T = Option> = { readonly name?: string; readonly options: readonly T[] };
 
-/** Options under their sections, each section where its first option is. */
-export const sectionsOf = (options: readonly Option[]): readonly OptionSection[] => {
-  const sections = new Map<string | undefined, Option[]>();
+/** Options under their sections, each section where its first option is: a menu's items too. */
+export const sectionsOf = <T extends Pick<Option, 'section'>>(
+  options: readonly T[],
+): readonly OptionSection<T>[] => {
+  const sections = new Map<string | undefined, T[]>();
   for (const option of options) {
     const section = sections.get(option.section) ?? [];
     section.push(option);

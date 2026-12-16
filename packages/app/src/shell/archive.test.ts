@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { weaponOf } from '@/testing/library';
 
-import { archiveTab, archivedOf, ordered, restoreTab, shownBuilds } from './archive';
+import { archiveTab, archivedOf, openTab, ordered, restoreTab, shownBuilds } from './archive';
 import { addBuild, DEFAULT_BUILDS, duplicateBuild, removeBuild } from './builds';
 import { addComparison, comparisonsOf } from './comparisons';
 import { moveTab } from './tabOrder';
@@ -77,5 +77,20 @@ describe('archiveTab and restoreTab (ABA-490)', () => {
   it('opens the first build shown where the one on screen is removed', () => {
     const archived = archiveTab(three, '1');
     expect(removeBuild({ ...archived, selected: '2' }, '2').selected).toBe('3');
+  });
+});
+
+describe('openTab (ABA-501)', () => {
+  it('restores what is archived, the last of its kind, and puts it on screen', () => {
+    const opened = openTab(archiveTab(archiveTab(three, '1'), 'c4'), '1');
+    expect(ids(opened.builds)).toBe('2 3 1');
+    expect(archivedOf(opened)).toEqual(['c4']);
+    expect(opened.selected).toBe('1');
+    expect(archivedOf(openTab(archiveTab(three, 'c4'), 'c4'))).toEqual([]);
+  });
+
+  it('puts a shown tab on screen and leaves the archive be', () => {
+    const archived = archiveTab(three, '1');
+    expect(openTab(archived, '3')).toEqual({ ...archived, selected: '3' });
   });
 });

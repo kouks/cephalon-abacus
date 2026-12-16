@@ -19,8 +19,9 @@ export type BuildTabsProps = {
   readonly comparisons: readonly ComparisonTab[];
   /** A build's id, or a comparison's. */
   readonly selected: string;
-  /** The ids of the builds and comparisons archived, whose tabs show only while on screen. */
+  /** The ids of the builds and comparisons archived, whose tabs never show (ABA-501). */
   readonly archived: readonly string[];
+  /** On screen: an archived one restored first, from the archive (ABA-501). */
   readonly onSelect: (id: string) => void;
   /** What a new build can be for: the library's weapons and the user's own. */
   readonly weapons: readonly Weapon[];
@@ -87,6 +88,7 @@ const Dialogs = ({
       isOpen={tabs.remove.isOpen}
       onOpenChange={tabs.remove.onOpenChange}
       onConfirm={tabs.remove.onConfirm}
+      restoreFocus={tabs.restoreFocus}
     >
       {tabs.remove.text}
     </AlertDialog>
@@ -97,12 +99,12 @@ const Dialogs = ({
  * The builds, each named by its weapon and label, and the button that adds one of the weapon
  * picked; then, ruled off after them, the comparisons (ABA-486, ABA-487) and, with two builds, the
  * button that adds one of those picked. Each tab has its actions behind its chevron or a
- * right-click. Removing asks first.
+ * right-click. Deleting asks first, from the menu or the archive.
  */
 export const BuildTabs = (props: BuildTabsProps) => {
   const tabs = useBuildTabs(props);
   return (
-    <nav aria-label="Builds" className={styles.nav}>
+    <nav ref={tabs.ref} aria-label="Builds" className={styles.nav}>
       <div className={styles.group}>
         <TabList label="Builds" items={tabs.buildItems} />
         <Button variant="ghost" icon="plus" onPress={tabs.handleAdd}>
@@ -119,9 +121,15 @@ export const BuildTabs = (props: BuildTabsProps) => {
           )}
         </div>
       )}
-      {tabs.shelved.length > 0 && (
+      {tabs.isShelving && (
         <div className={styles.archive}>
-          <Archive items={tabs.shelved} onOpen={props.onSelect} onRestore={props.onRestore} />
+          <Archive
+            {...tabs.shelved}
+            onOpen={props.onSelect}
+            onRestore={props.onRestore}
+            onDelete={tabs.handleDelete}
+            restoreFocus={tabs.restoreFocus}
+          />
         </div>
       )}
       <Dialogs tabs={tabs} weapons={props.weapons} />

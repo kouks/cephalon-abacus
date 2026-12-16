@@ -6,18 +6,26 @@ import {
   MenuSection,
   MenuTrigger,
   Popover,
+  Separator,
   SubmenuTrigger,
 } from 'react-aria-components';
 
 import { Button, type ButtonProps } from '../Button/Button';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconProps } from '../Icon/Icon';
 import * as list from '../OptionList/OptionList.css';
 import { type Option, sectionsOf } from '../options';
 import { defined } from '../props';
+import * as styles from './Menu.css';
 import { useMenu } from './Menu.hooks';
 
 /** An action, or with `isChecked` a setting it turns on or off, or with `items` a submenu. */
-type MenuItemOption = Option & {
+type MenuItemOption = Omit<Option, 'icon'> & {
+  /** Drawn before its label, muted (ABA-501). */
+  readonly icon?: IconProps['name'];
+  /** Items of a group sit together, a rule between groups: a group with no items has none. */
+  readonly group?: string;
+  /** What deletes, in the danger colour. */
+  readonly tone?: 'danger';
   readonly isChecked?: boolean;
   /** It can't be pressed: the menu's `foot` says why. */
   readonly isDisabled?: boolean;
@@ -56,16 +64,26 @@ type ItemProps = {
   readonly onAction: (key: Key) => void;
 };
 
+const classOf = ({ isChecked, tone }: MenuItemOption) => {
+  if (isChecked !== undefined) return list.items.check;
+  return tone === 'danger' ? styles.danger : list.item;
+};
+
 const Item = ({ item, onAction }: ItemProps) => {
   const row = (
     <MenuItem
       id={item.id}
       textValue={item.label}
       isDisabled={item.isDisabled === true}
-      className={item.isChecked === undefined ? list.item : list.items.check}
+      className={classOf(item)}
     >
       {item.isChecked !== undefined && (
         <span className={list.mark}>{item.isChecked && <Icon name="check" />}</span>
+      )}
+      {item.icon !== undefined && (
+        <span className={styles.icon}>
+          <Icon name={item.icon} />
+        </span>
       )}
       <span className={list.label}>{item.label}</span>
       {item.badge !== undefined && <span className={list.badge}>{item.badge}</span>}
@@ -87,6 +105,15 @@ const Item = ({ item, onAction }: ItemProps) => {
   );
 };
 
+/** The items, a rule before each that starts another group than the one before it's. */
+const ruled = (items: readonly MenuItemOption[], onAction: (key: Key) => void) =>
+  items.flatMap((item, at) => [
+    ...(at > 0 && item.group !== items[at - 1]?.group
+      ? [<Separator key={`rule-${item.id}`} className={styles.rule} />]
+      : []),
+    <Item key={item.id} item={item} onAction={onAction} />,
+  ]);
+
 /** Actions behind a button, some in a submenu: a graph's, an events lane's, a build tab's. */
 export const Menu = (props: MenuProps) => {
   const { handleAction, foot } = useMenu(props);
@@ -102,13 +129,11 @@ export const Menu = (props: MenuProps) => {
         >
           {sectionsOf(props.items).map(({ name, options }) =>
             name === undefined ? (
-              options.map((item) => <Item key={item.id} item={item} onAction={handleAction} />)
+              ruled(options, handleAction)
             ) : (
               <MenuSection key={name} id={name}>
                 <Header className={list.header}>{name}</Header>
-                {options.map((item) => (
-                  <Item key={item.id} item={item} onAction={handleAction} />
-                ))}
+                {ruled(options, handleAction)}
               </MenuSection>
             ),
           )}

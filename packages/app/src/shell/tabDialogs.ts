@@ -104,11 +104,11 @@ const renameOf = (open: Open | undefined, set: Set, { onRename }: Handlers) => {
 };
 
 const REMOVE = {
-  build: { title: 'Remove build', goes: 'and its mods and conditions go' },
-  comparison: { title: 'Remove comparison', goes: 'goes. Its builds stay' },
+  build: { title: 'Delete build', goes: 'and its mods and conditions go' },
+  comparison: { title: 'Delete comparison', goes: 'goes. Its builds stay' },
 };
 
-/** The remove alert: a build goes with its mods, a comparison alone. */
+/** The delete alert: a build goes with its mods, a comparison alone. */
 const removeOf = (open: Open | undefined, set: Set, { onRemove }: Handlers) => {
   const removing = open?.dialog === 'remove' ? open : undefined;
   const { title, goes } = REMOVE[removing?.kind ?? 'build'];

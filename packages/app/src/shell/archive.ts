@@ -45,3 +45,12 @@ export const restoreTab = (state: Builds, id: string): Builds =>
     state,
     archivedOf(state).filter((each) => each !== id),
   );
+
+/**
+ * A build or comparison on screen, restored first where it is archived, the last of its kind: what
+ * is archived is never on screen (ABA-501). A tab, the archive and a Compare column's head open so.
+ */
+export const openTab = (state: Builds, id: string): Builds => ({
+  ...(isArchived(state, id) ? restoreTab(state, id) : state),
+  selected: id,
+});

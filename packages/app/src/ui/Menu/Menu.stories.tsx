@@ -32,16 +32,23 @@ export const Open: Story = {
   },
 };
 
-/** A build tab's actions, behind an icon. */
+/** A build tab's actions, behind an icon: each with its icon, in groups ruled off, Delete in red. */
 export const IconTrigger: Story = {
   args: {
-    trigger: { icon: 'chevronDown', label: 'Build actions', variant: 'ghost' },
+    trigger: { icon: 'chevronDown', label: 'Actions for A · Felarx', variant: 'ghost' },
     items: [
-      { id: 'rename', label: 'Rename' },
-      { id: 'duplicate', label: 'Duplicate' },
-      { id: 'share', label: 'Copy share link' },
-      { id: 'close', label: 'Close tab' },
+      { id: 'rename', label: 'Rename', icon: 'pencil', group: 'edit' },
+      { id: 'weapon', label: 'Change weapon', icon: 'swap', group: 'edit' },
+      { id: 'duplicate', label: 'Duplicate', icon: 'copy', group: 'edit' },
+      { id: 'left', label: 'Move left', icon: 'arrowLeft', group: 'move' },
+      { id: 'right', label: 'Move right', icon: 'arrowRight', group: 'move' },
+      { id: 'archive', label: 'Archive', icon: 'archive', group: 'shelf' },
+      { id: 'remove', label: 'Delete', icon: 'bin', group: 'shelf', tone: 'danger' },
     ],
+  },
+  play: async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
   },
 };
 

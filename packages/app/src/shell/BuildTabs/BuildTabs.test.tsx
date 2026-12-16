@@ -79,25 +79,27 @@ it('duplicates a build from its menu', async () => {
     'Duplicate',
     'Move left',
     'Archive',
-    'Remove',
+    'Delete',
   ]);
+  // Its edits, its moves, then archive and delete, each group ruled off (ABA-501).
+  expect(screen.getAllByRole('separator')).toHaveLength(2);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
   expect(onDuplicate).toHaveBeenCalledWith('b');
 });
 
-it('asks before removing a build', async () => {
+it('asks before deleting a build', async () => {
   const { onRemove } = renderTabs();
   await userEvent.click(screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }));
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Remove' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
   expect(onRemove).not.toHaveBeenCalled();
-  await userEvent.click(screen.getByRole('button', { name: 'Remove build' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Delete build' }));
   expect(onRemove).toHaveBeenCalledWith('b');
 });
 
 it('keeps the last build, and adds one for the weapon picked, named, by keyboard', async () => {
   const { onAdd } = renderTabs([{ id: 'a', name: 'Felarx' }], []);
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
-  expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
+  expect(screen.queryByRole('menuitem', { name: 'Delete' })).toBeNull();
   await userEvent.keyboard('{Escape}');
   expect(screen.queryByRole('button', { name: /Compare/ })).toBeNull();
   screen.getByRole('button', { name: 'Build' }).focus();
@@ -178,7 +180,7 @@ it('opens a comparison, and changes its builds from its menu (ABA-486)', async (
     'Change builds',
     'Duplicate',
     'Archive',
-    'Remove',
+    'Delete',
   ]);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Change builds' }));
   expect(
@@ -189,7 +191,7 @@ it('opens a comparison, and changes its builds from its menu (ABA-486)', async (
   expect(onChangeCompared).toHaveBeenCalledWith('c3', ['a', 'b', 'd']);
 });
 
-it('renames and removes a comparison, its builds left (ABA-486)', async () => {
+it('renames and deletes a comparison, its builds left (ABA-486)', async () => {
   const { onRename, onRemove } = renderTabs();
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Compare · Heat' }));
   await userEvent.click(screen.getByRole('menuitem', { name: 'Rename' }));
@@ -199,11 +201,11 @@ it('renames and removes a comparison, its builds left (ABA-486)', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Rename' }));
   expect(onRename).toHaveBeenCalledWith('c3', '');
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Compare · Heat' }));
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Remove' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
   expect(
     screen.getByText("A · Compare · Heat goes. Its builds stay. This can't be undone."),
   ).toBeTruthy();
-  await userEvent.click(screen.getByRole('button', { name: 'Remove comparison' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Delete comparison' }));
   expect(onRemove).toHaveBeenCalledWith('c3');
 });
 
@@ -236,8 +238,8 @@ it('moves a tab from its menu, where there is room (ABA-489)', async () => {
   expect(onMove).toHaveBeenLastCalledWith('b', 'a');
 });
 
-it('hides what is archived but the one on screen, marked, its menu restoring it (ABA-490)', async () => {
-  const { onRestore, onArchive } = renderTabs([...BUILDS, { id: 'c', name: 'Soma' }], COMPARISONS, [
+it('never shows what is archived in the tabs, nor offers to restore it there (ABA-501)', async () => {
+  const { onArchive } = renderTabs([...BUILDS, { id: 'c', name: 'Soma' }], COMPARISONS, [
     'a',
     'c3',
   ]);
@@ -246,21 +248,13 @@ it('hides what is archived but the one on screen, marked, its menu restoring it 
     within(builds)
       .getAllByRole('button', { name: /^[A-Z] · / })
       .map((tab) => tab.textContent),
-  ).toEqual(['A · Felarx Archived', 'B · Laetum · Heat', 'C · Soma']);
+  ).toEqual(['A · Laetum · Heat', 'B · Soma']);
+  expect(screen.queryByText('Archived')).toBeNull();
   expect(screen.queryByRole('list', { name: 'Comparisons' })?.textContent ?? '').not.toContain(
     'Compare ·',
   );
-  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
-  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
-    'Rename',
-    'Change weapon',
-    'Duplicate',
-    'Restore',
-    'Remove',
-  ]);
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Restore' }));
-  expect(onRestore).toHaveBeenCalledWith('a');
-  await userEvent.click(screen.getByRole('button', { name: 'Actions for B · Laetum · Heat' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Laetum · Heat' }));
+  expect(screen.queryByRole('menuitem', { name: 'Restore' })).toBeNull();
   await userEvent.click(screen.getByRole('menuitem', { name: 'Archive' }));
   expect(onArchive).toHaveBeenCalledWith('b');
 });
@@ -269,23 +263,18 @@ it('keeps the last build shown in the tabs (ABA-490)', async () => {
   renderTabs(BUILDS, [], ['b']);
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
   expect(screen.queryByRole('menuitem', { name: 'Archive' })).toBeNull();
-  expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
+  expect(screen.queryByRole('menuitem', { name: 'Delete' })).toBeNull();
 });
 
-it('lists what is archived at the nav’s end, each opened or restored there (ABA-490)', async () => {
-  const { onSelect, onRestore } = renderTabs(BUILDS, COMPARISONS, ['b', 'c3']);
+it('lists what is archived at the nav’s end, deleted from there once asked (ABA-501)', async () => {
+  const { onRemove } = renderTabs(BUILDS, COMPARISONS, ['b', 'c3']);
   await userEvent.click(screen.getByRole('button', { name: 'Archive' }));
   const archive = screen.getByRole('dialog', { name: 'Archive' });
-  expect(
-    within(archive)
-      .getAllByRole('listitem')
-      .map((item) => item.textContent),
-  ).toEqual(['Laetum · Heat', 'Compare · Heat']);
-  await userEvent.click(within(archive).getByRole('button', { name: 'Restore Compare · Heat' }));
-  expect(onRestore).toHaveBeenCalledWith('c3');
-  await userEvent.click(within(archive).getByRole('button', { name: 'Laetum · Heat' }));
-  expect(onSelect).toHaveBeenCalledWith('b');
-  expect(screen.queryByRole('dialog', { name: 'Archive' })).toBeNull();
+  expect(within(archive).getByRole('button', { name: 'Heat' })).toBeTruthy();
+  await userEvent.click(within(archive).getByRole('button', { name: 'Delete Laetum · Heat' }));
+  expect(onRemove).not.toHaveBeenCalled();
+  await userEvent.click(screen.getByRole('button', { name: 'Delete build' }));
+  expect(onRemove).toHaveBeenCalledWith('b');
 });
 
 it('has no archive while nothing is archived', () => {

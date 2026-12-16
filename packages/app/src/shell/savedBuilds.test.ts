@@ -116,4 +116,9 @@ describe('the builds the browser keeps', () => {
     expect(every).toMatchObject({ builds: [{ id: '1' }, { id: '2' }], archived: ['2'] });
     expect(loadBuilds(kept(JSON.stringify({ ...two, archived: [] })))).toEqual(two);
   });
+
+  it('opens on the first build shown where an archived one was on screen (ABA-501)', () => {
+    const onArchived = { ...archiveTab(two, '1'), selected: '1' };
+    expect(loadBuilds(kept(JSON.stringify(onArchived)))?.selected).toBe('2');
+  });
 });
