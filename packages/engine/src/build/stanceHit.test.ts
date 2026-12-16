@@ -65,6 +65,20 @@ describe('a stance hit as the firing mode’s attack (BIBLE §12)', () => {
     expect([id, comboPoints]).toEqual(['wave', 1]);
   });
 
+  it('is the attack it names in a weapon’s own combo, whole, at that attack’s points (ABA-448)', () => {
+    const tremor = { ...attack, id: 'tremor', damage: { impact: 600 } };
+    const own = weaponSchema.parse({
+      ...blade,
+      attacks: [...blade.attacks, { ...tremor, id: 'shockwave', comboPoints: 4 }, tremor],
+    });
+    const slam = { multiplier: 0.5, count: 1, kind: 'slam' as const, attack: 'shockwave' };
+    const { id, damage, comboPoints } = stanceAttackOf(knocks, slam, own);
+    expect([id, damage, comboPoints]).toEqual(['shockwave', { impact: 600 }, 4]);
+    expect(stanceAttackOf(knocks, { ...slam, attack: 'tremor' }, own).comboPoints).toBe(0);
+    const wave = { ...slam, kind: 'ranged' as const, attack: 'wave' };
+    expect(stanceAttackOf(knocks, wave, own).comboPoints).toBe(1);
+  });
+
   it('sets off nothing: the wave the firing mode sets off is the stance’s other hits', () => {
     const swing = must(blade.attacks[0], 'The normal attack');
     expect(stanceAttackOf(swing, { multiplier: 3, count: 1 }, blade).linkedAttacks).toEqual([]);

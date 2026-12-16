@@ -260,6 +260,34 @@
       ]
     },
     {
+      "id": "azothane",
+      "name": "Azothane",
+      "source": "https://wiki.warframe.com/w/Azothane",
+      "gameVersion": "44.1.4.1",
+      "class": "two-handed-nikana",
+      "weapon": "azothane",
+      "combos": [
+        {
+          "input": "block",
+          "name": "Azothane Block (unofficial)",
+          "duration": 3.1,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 0.5,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "slam",
+                  "attack": "shockwave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bleeding-willow",
       "name": "Bleeding Willow",
       "source": "https://wiki.warframe.com/w/Bleeding_Willow",
@@ -3970,6 +3998,50 @@
       ]
     },
     {
+      "id": "korumm",
+      "name": "Korumm",
+      "source": "https://wiki.warframe.com/w/Korumm",
+      "gameVersion": "44.1.4.1",
+      "class": "polearm",
+      "weapon": "korumm",
+      "combos": [
+        {
+          "input": "block",
+          "name": "Korumm Block (unofficial)",
+          "duration": 4.15,
+          "swings": [
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 1,
+                  "forcedProcs": [
+                    { "status": "tesla-chain", "count": 1 },
+                    { "status": "knockdown", "count": 1 }
+                  ]
+                },
+                {
+                  "multiplier": 3,
+                  "count": 1,
+                  "forcedProcs": [
+                    { "status": "bleed", "count": 1 },
+                    { "status": "ragdoll", "count": 1 }
+                  ]
+                },
+                {
+                  "multiplier": 4,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "slam",
+                  "attack": "tactical-combo-slam-attack"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "malicious-raptor",
       "name": "Malicious Raptor",
       "source": "https://wiki.warframe.com/w/Malicious_Raptor",
@@ -4166,6 +4238,43 @@
             { "hits": [{ "multiplier": 2, "count": 2 }] },
             { "hits": [{ "multiplier": 2, "count": 2 }] },
             { "hits": [{ "multiplier": 3, "count": 2 }] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nepheri",
+      "name": "Nepheri",
+      "source": "https://wiki.warframe.com/w/Nepheri",
+      "gameVersion": "44.1.4.1",
+      "class": "dual-daggers",
+      "weapon": "nepheri",
+      "combos": [
+        {
+          "input": "neutral",
+          "name": "Nepheri Neutral (unofficial)",
+          "duration": 2.87,
+          "swings": [
+            { "hits": [{ "multiplier": 2, "count": 2 }] },
+            {
+              "hits": [
+                {
+                  "multiplier": 2,
+                  "count": 2,
+                  "forcedProcs": [
+                    { "status": "knockback", "count": 1 },
+                    { "status": "bleed", "count": 1 }
+                  ]
+                },
+                {
+                  "multiplier": 0.5,
+                  "count": 4,
+                  "forcedProcs": [{ "status": "knockback", "count": 1 }],
+                  "kind": "ranged",
+                  "attack": "fireballs"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -6156,6 +6265,45 @@
                   "count": 1,
                   "forcedProcs": [{ "status": "knockdown", "count": 1 }]
                 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verdilac",
+      "name": "Verdilac",
+      "source": "https://wiki.warframe.com/w/Verdilac",
+      "gameVersion": "44.1.4.1",
+      "class": "whip",
+      "weapon": "verdilac",
+      "combos": [
+        {
+          "input": "block",
+          "name": "Verdilac Block (unofficial)",
+          "duration": 4,
+          "swings": [
+            {
+              "hits": [
+                { "multiplier": 4, "count": 2 },
+                { "multiplier": 4, "count": 1, "kind": "ranged", "attack": "energy-wave" }
+              ]
+            },
+            {
+              "hits": [
+                { "multiplier": 2, "count": 2, "forcedProcs": [{ "status": "bleed", "count": 1 }] },
+                { "multiplier": 2, "count": 1, "kind": "ranged", "attack": "energy-wave" }
+              ]
+            },
+            {
+              "hits": [
+                {
+                  "multiplier": 5,
+                  "count": 1,
+                  "forcedProcs": [{ "status": "ragdoll", "count": 1 }]
+                },
+                { "multiplier": 5, "count": 1, "kind": "ranged", "attack": "energy-wave" }
               ]
             }
           ]

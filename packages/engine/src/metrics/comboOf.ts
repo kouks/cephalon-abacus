@@ -62,8 +62,15 @@ export const swingTimes = (combo: Combo, timing: Timing): readonly number[] | un
   return ownTimes(combo) ?? (each === undefined ? undefined : swings.map(() => each));
 };
 
-/** The combo the scenario asks for, or why there is none. */
-export const comboOf = (asked: Asked, { library, weapon }: Loadout) => {
+/** The weapon's own combo for an input, in place of its stance's (ABA-448): Verdilac's block. */
+const ownCombo = ({ library, weapon }: Loadout, input: ComboInput) =>
+  [...library.stances.values()]
+    .find((stance) => stance.weapon === weapon.id)
+    ?.combos.find((combo) => combo.input === input);
+
+/** The combo the scenario asks for, the weapon's own where it has one, or why there is none. */
+export const comboOf = (asked: Asked, loadout: Loadout) => {
+  const { library, weapon } = loadout;
   const stanceId = asked.id;
   const stance = library.stances.get(stanceId);
   if (stance === undefined) return { warnings: [{ code: 'unknownStance', stanceId } as const] };
@@ -72,7 +79,8 @@ export const comboOf = (asked: Asked, { library, weapon }: Loadout) => {
       warnings: [{ code: 'otherClassStance', stanceId, stanceClass: stance.class } as const],
     };
   }
-  const combo = stance.combos.find(({ input }) => input === asked.combo);
+  const combo =
+    ownCombo(loadout, asked.combo) ?? stance.combos.find(({ input }) => input === asked.combo);
   return combo === undefined
     ? { warnings: [{ code: 'noStanceCombo', stanceId, combo: asked.combo } as const] }
     : { combo, warnings: [] };

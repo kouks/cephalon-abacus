@@ -105,6 +105,30 @@
       "stance": "exalted-blade",
       "reason": "It is Exalted Blade's, which the library's weapons class as an exalted weapon, where the wiki's data says Sword: a sword can't take it (ABA-376).",
       "class": "exalted-weapon"
+    },
+    {
+      "stance": "verdilac",
+      "reason": "Its block combo's ranged hits are its Energy Wave, of the normal attack's damage as Toxin, × each hit's multiplier: \"Projectile damage is affected by these multipliers\" (its page, ABA-448).",
+      "kind": "ranged",
+      "attack": "energy-wave"
+    },
+    {
+      "stance": "nepheri",
+      "reason": "Its neutral combo's ranged hits are its Fireballs, each \"50% of the weapon's base damage\" as Heat, the hit's 50% (its page, ABA-448).",
+      "kind": "ranged",
+      "attack": "fireballs"
+    },
+    {
+      "stance": "korumm",
+      "reason": "Its block combo's slam is its Tactical Combo Slam Attack, a 10 m Electricity shockwave of 400%, the hit's multiplier (its page, ABA-448).",
+      "kind": "slam",
+      "attack": "tactical-combo-slam-attack"
+    },
+    {
+      "stance": "azothane",
+      "reason": "Its block combo's slam is a 10 m shockwave of 85 Heat with no falloff, the hit's 50% of the normal attack's 170 (its page, ABA-448).",
+      "kind": "slam",
+      "attack": "shockwave"
     }
   ]
 }

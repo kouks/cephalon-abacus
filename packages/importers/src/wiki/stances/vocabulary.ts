@@ -49,6 +49,7 @@ export const PROCS: Readonly<Record<string, string>> = {
   ...PROC_STATUSES,
   Bleed: 'bleed',
   Knockback: 'knockback',
+  'Tesla Chain': 'tesla-chain',
   Weakened: 'weakened',
   Puncture: 'weakened',
   Slash: 'bleed',

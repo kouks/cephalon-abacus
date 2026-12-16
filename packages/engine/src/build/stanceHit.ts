@@ -14,21 +14,28 @@ const SLAM_SHARE = 0.5;
 const halved = (damage: Attack['damage']) =>
   Object.fromEntries(Object.entries(damage).map(([type, value]) => [type, value * SLAM_SHARE]));
 
-/** The attack a hit is: the weapon's slam or ranged attack for a slam or a wave, or the firing mode's. */
+/**
+ * The attack a hit is: the one it names (ABA-448), the weapon's slam or ranged attack for a slam or a
+ * wave, or the firing mode's.
+ */
 const baseOf = (attack: Attack, hit: StanceHit, weapon: Weapon) => {
   const key = hit.kind === 'slam' || hit.kind === 'ranged' ? hit.kind : undefined;
-  const id = key === undefined ? undefined : weapon.melee?.[key];
+  const id = hit.attack ?? (key === undefined ? undefined : weapon.melee?.[key]);
   return weapon.attacks.find((each) => each.id === id) ?? attack;
 };
 
+/** Whether a hit is the weapon's slam attack, at its 2x halved (T-79), not one a combo names. */
+const isWeaponSlam = (hit: StanceHit) => hit.kind === 'slam' && hit.attack === undefined;
+
 /**
- * A hit's combo points (the wiki's calcTotalComboGain): its multiplier, rounded, but a slam adds
- * none (T-16), and a wave its attack's own, 1 (T-64: Exalted Blade's 300% swing and its 300% wave
- * add 4 together).
+ * A hit's combo points (the wiki's calcTotalComboGain): its multiplier, rounded, but the weapon's
+ * slam adds none (T-16), and a wave or a hit's own attack its attack's own, 1 for a wave (T-64:
+ * Exalted Blade's 300% swing and its 300% wave add 4 together) and none for a slam.
  */
 const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
   if (base === attack) return Math.round(hit.multiplier);
-  return hit.kind === 'ranged' ? (base.comboPoints ?? 1) : 0;
+  if (isWeaponSlam(hit)) return 0;
+  return base.comboPoints ?? (hit.kind === 'ranged' ? 1 : 0);
 };
 
 /**
@@ -43,7 +50,7 @@ export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): 
   const base = baseOf(attack, hit, weapon);
   return {
     ...base,
-    ...(hit.kind === 'slam' && base !== attack && { damage: halved(base.damage) }),
+    ...(isWeaponSlam(hit) && base !== attack && { damage: halved(base.damage) }),
     multishot: base.multishot * hit.count,
     forcedProcs: [...(base.forcedProcs ?? []), ...(hit.forcedProcs ?? [])],
     comboPoints: pointsOf(attack, base, hit),

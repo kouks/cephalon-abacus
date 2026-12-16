@@ -1212,6 +1212,23 @@
           "flags": ["canHeadshot", "canCrit"]
         },
         {
+          "id": "shockwave",
+          "name": "Shockwave",
+          "damage": { "heat": 170 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.34,
+          "critMultiplier": 3,
+          "statusChance": 0.22,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 10, "centerPct": 1, "edgePct": 1 },
+          "comboPoints": 4,
+          "inCombo": true,
+          "flags": ["isAoE", "canCrit"]
+        },
+        {
           "id": "heavy",
           "name": "Heavy Attack",
           "damage": { "impact": 306, "puncture": 204, "slash": 510 },
@@ -16147,6 +16164,22 @@
           "flags": ["canHeadshot", "canCrit"]
         },
         {
+          "id": "tactical-combo-slam-attack",
+          "name": "Tactical Combo Slam Attack",
+          "damage": { "electricity": 260 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0,
+          "critMultiplier": 1,
+          "statusChance": 0.5,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 10, "centerPct": 1, "edgePct": 1 },
+          "inCombo": true,
+          "flags": ["isAoE"]
+        },
+        {
           "id": "heavy",
           "name": "Heavy Attack",
           "damage": { "impact": 312, "puncture": 624, "slash": 624 },
@@ -19346,6 +19379,24 @@
           "statusChance": 0.33,
           "fireRate": 1,
           "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "fireballs",
+          "name": "Fireballs",
+          "damage": { "heat": 261 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.21,
+          "critMultiplier": 2.3,
+          "statusChance": 0.33,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "comboPoints": 0,
+          "range": 20,
+          "projectileSpeed": 100,
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -31677,6 +31728,23 @@
           "statusChance": 0.21,
           "fireRate": 1,
           "ammoCost": 0,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "energy-wave",
+          "name": "Energy Wave",
+          "damage": { "toxin": 213 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.5,
+          "statusChance": 0.21,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "comboPoints": 0,
+          "range": 35,
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {

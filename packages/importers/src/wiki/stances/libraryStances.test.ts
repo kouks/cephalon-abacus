@@ -35,17 +35,18 @@ describe('the library’s stances (ABA-332, ABA-376)', () => {
     expect(notedOf('Bayonet (no stance)').map(({ field }) => field)).toEqual(['schema.combos']);
   });
 
-  it('leave out only Conclave stances, a weapon’s own attacks, and exalted weapons’ stances', () => {
+  it('leave out only Conclave stances, weapons’ own combos no fight swings (ABA-448), and exalted weapons’ stances', () => {
     const named = entries.filter(
       ([name, e]) => e['StancelessStance'] !== true && !name.startsWith('__'),
     );
     const left = named.filter(([name]) => notedOf(name).length > 0);
-    const why = ([name, e]: (typeof named)[number]) =>
-      e['ConclaveOnly'] === true || e['UniqueToWeapon'] === true
-        ? []
-        : [`${name}: ${notedOf(name).at(-1)?.field ?? ''}`];
+    const why = ([name, e]: (typeof named)[number]) => {
+      const field = notedOf(name).at(-1)?.field ?? '';
+      const swingsNone = e['UniqueToWeapon'] === true && field === 'schema.combos';
+      return e['ConclaveOnly'] === true || swingsNone ? [] : [`${name}: ${field}`];
+    };
     expect(named).toHaveLength(106);
-    expect(left).toHaveLength(47);
+    expect(left).toHaveLength(43);
     expect(left.flatMap(why)).toEqual([
       'Hysteria: schema.class',
       'Primal Fury: schema.class',

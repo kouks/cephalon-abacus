@@ -43,19 +43,25 @@ export const stancelessOf = ({ weapon, stances }: Stances) =>
     (stance) => stance.stanceless === true && stance.class === weapon.melee?.stanceClass,
   );
 
-/** The named stances the weapon's class can take. */
+/** The named stances the weapon's class can take, not a weapon's own combos (ABA-448). */
 export const namedStancesOf = ({ weapon, stances }: Stances) =>
   stances.filter(
-    (stance) => stance.stanceless !== true && stance.class === weapon.melee?.stanceClass,
+    (stance) =>
+      stance.stanceless !== true &&
+      stance.weapon === undefined &&
+      stance.class === weapon.melee?.stanceClass,
   );
 
 /** The named stance in the slot, or none: the class's own combos are no stance. */
 export const slottedOf = (build: Build, context: Stances) =>
   namedStancesOf(context).find(({ id }) => id === build.stance?.id);
 
-/** The combos the build swings from: its stance's, or the class's own. */
-export const combosOf = (build: Build, context: MeleeContext) =>
-  (slottedOf(build, context) ?? stancelessOf(context))?.combos ?? [];
+/** The combos the build swings from: its stance's, or the class's own, and the weapon's own instead. */
+export const combosOf = (build: Build, context: MeleeContext) => {
+  const own = context.stances.find((stance) => stance.weapon === context.weapon.id)?.combos ?? [];
+  const combos = (slottedOf(build, context) ?? stancelessOf(context))?.combos ?? [];
+  return combos.map((combo) => own.find(({ input }) => input === combo.input) ?? combo);
+};
 
 /** Whether its combos are worth a choice: some input swings another combo than the rest. */
 export const combosDiffer = (combos: readonly Stance['combos'][number][]) =>

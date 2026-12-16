@@ -6,12 +6,14 @@ import { asTennokai, isHeavy } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 
 /**
- * The attacks a player can fire. The others are set off by one of these (a grenade's explosion) or
- * thrown by a reload (the Catabolysts' grenade).
+ * The attacks a player can fire. The others are set off by one of these (a grenade's explosion),
+ * thrown by a reload (the Catabolysts' grenade), or swung in the weapon's own combo (Verdilac's wave).
  */
 export const firingModes = ({ attacks }: Weapon): readonly Attack[] => {
   const linked = new Set(attacks.flatMap(({ linkedAttacks = [] }) => linkedAttacks));
-  const modes = attacks.filter(({ id, onReload }) => !linked.has(id) && onReload !== true);
+  const modes = attacks.filter(
+    ({ id, onReload, inCombo }) => !linked.has(id) && onReload !== true && inCombo !== true,
+  );
   return modes.length > 0 ? modes : [must(attacks[0], 'The schema requires an attack')];
 };
 
