@@ -45,26 +45,32 @@ const facing = (defence: Defence, left: LayersLeft): Defence => ({
 });
 
 /**
- * How much of the branch makes it: all, a yellow crit's chance of it (Melee Duplicate), or one for
- * each proc of its status the hit inflicts (Cascadia Empowered).
+ * How much of the branch makes it: all, its chance of it (Thunderbolt), a yellow crit's chance of it
+ * (Melee Duplicate), or one for each proc of its status the hit inflicts (Cascadia Empowered).
  */
-const madeOf = ({ onCrit, onProc }: Spawn, { tier }: Branch, { roller, hit }: Making) => {
+const madeOf = ({ onCrit, onProc, chance }: Spawn, { tier }: Branch, { roller, hit }: Making) => {
   if (onProc !== undefined) return procsOf(hit, onProc);
-  if (onCrit === undefined) return 1;
+  if (onCrit === undefined) return chance === undefined ? 1 : roller.count(chance);
   return tier.tier === 1 ? roller.count(onCrit) : 0;
 };
 
 type Picking = { readonly roller: Roller; readonly times: number };
 
-/** Its crit tier: the hit's, or its own as the roller picks it (Melee Duplicate's, the wiki). */
+/**
+ * Its crit tier: the hit's, its own as the roller picks it (Melee Duplicate's, the wiki), or white,
+ * whatever the hit's, for a flat one, which can't crit (`extraAttackOf`).
+ */
 const tiersOf = (
   spawn: Spawn,
   all: readonly TierDealt[],
   { tier, roller, times }: Picking & Branch,
-) =>
-  spawn.critRule === 'independent'
-    ? roller.pick(new Map(all.map((each) => [each, each.chance])), times)
-    : new Map(all.filter((each) => isSameTier(each, tier)).map((each) => [each, times]));
+) => {
+  if (spawn.critRule === 'independent') {
+    return roller.pick(new Map(all.map((each) => [each, each.chance])), times);
+  }
+  const own = spawn.flat === undefined ? all.filter((each) => isSameTier(each, tier)) : all;
+  return new Map(own.map((each) => [each, times * (spawn.flat === undefined ? 1 : each.chance)]));
+};
 
 type Spawning = { readonly branch: Branch; readonly making: Making; readonly weaponHit: number };
 

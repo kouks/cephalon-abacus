@@ -4,7 +4,7 @@ import { must } from '@abacus/data/assert';
 import { enemy } from '@abacus/data/testing/fixtures';
 
 import { add, mod } from '@/testing/build';
-import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
+import { attackOf, BLAST, GRENADE, measureBuild, simulateBuild } from '@/testing/metrics';
 import type { HitTrace } from '@/trace/hitTrace';
 
 /** An extra hit of a share of each hit, as one damage type, that procs as its rule says. */
@@ -157,5 +157,57 @@ describe('an extra hit in a fight (BIBLE §9, §13)', () => {
     });
     expect(timeToKill).toBe(0);
     expect(trace.map(({ extraOf }) => extraOf)).toEqual([undefined]);
+  });
+});
+
+/** Thunderbolt at its most: 30% of hits explode for a flat 250 Blast, of the weapon's own hits. */
+const BOLT = { ...spawnOf(1, 'blast', 'never'), flat: 250, chance: 0.3, factionRule: 'once' };
+
+describe('an extra hit with a chance (Thunderbolt’s page, ABA-527)', () => {
+  it('comes of a share of the hits in expected value: 100 and 30% of 250', () => {
+    const thunder = mod('thunder', [], { spawns: [BOLT] });
+    expect(measureBuild({ attacks: [PLAIN], modules: [thunder] }).perShot).toBeCloseTo(175, 9);
+  });
+
+  it('takes its chance at the module’s rank, its damage whole', () => {
+    const ranked = mod('ranked', [], { rank: { max: 3, perRank: 'linear' }, spawns: [BOLT] });
+    const setup = {
+      attacks: [PLAIN],
+      modules: [ranked],
+      build: { modules: [{ moduleId: 'ranked', rank: 0 }] },
+    };
+    expect(measureBuild(setup).perShot).toBeCloseTo(100 + 0.075 * 250, 9);
+  });
+
+  it('comes of the attacks its filter lets in alone: a grenade’s, not the blast it sets off', () => {
+    const anywhere = mod('anywhere', [], { spawns: [BOLT] });
+    const direct = mod('direct', [], { spawns: [{ ...BOLT, filter: { exceptTags: ['linked'] } }] });
+    const shot = (thunder: typeof anywhere) =>
+      measureBuild({ attacks: [GRENADE, BLAST], modules: [thunder] }).perShot;
+    expect(shot(anywhere) - shot(direct)).toBeCloseTo(75, 9);
+  });
+
+  it('is white whatever the hit’s crit, as a flat one takes none of the weapon’s bonuses', () => {
+    const thunder = mod('thunder', [], { spawns: [BOLT] });
+    const critting = { ...PLAIN, critChance: 0.5, critMultiplier: 2, flags: ['canCrit'] };
+    const shot = (modules: readonly (typeof thunder)[]) =>
+      measureBuild({ attacks: [critting], modules }).perShot;
+    expect(shot([thunder]) - shot([])).toBeCloseTo(75, 9);
+  });
+
+  it('comes of about as many hits in a Monte Carlo fight, each whole and white', () => {
+    const thunder = mod('thunder', [], { spawns: [BOLT] });
+    const critting = { ...PLAIN, critChance: 0.5, critMultiplier: 2, flags: ['canCrit'] };
+    const { trace } = simulateBuild({
+      attacks: [critting],
+      modules: [thunder],
+      scenario: { duration: 60, mode: 'montecarlo', seed: 1, run: 0 },
+    });
+    const hits = trace.filter(({ extraOf }) => extraOf === undefined).length;
+    const bolts = trace.filter(({ extraOf }) => extraOf?.id === 'thunder');
+    expect(hits).toBeGreaterThanOrEqual(100);
+    expect(bolts.length / hits).toBeGreaterThan(0.2);
+    expect(bolts.length / hits).toBeLessThan(0.4);
+    expect(bolts.every((bolt) => Math.abs(totalOf(bolt) - 250) < 1e-9)).toBe(true);
   });
 });

@@ -27,6 +27,7 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
     'primary : any paris-prime',
     'primary : any soma-prime',
     'primary : bow crossbow',
+    'primary : bow crossbow except lenz prisma-lenz zhuge-prime',
     'primary : bow except artemis-bow artemis-bow-prime kuva-bramma lenz prisma-lenz nataruk nunchasa proboscis-cernos',
     'primary : rifle',
     'primary : rifle bow crossbow launcher sniper speargun',

@@ -114,6 +114,39 @@
       ]
     },
     {
+      "id": "thunderbolt",
+      "name": "Thunderbolt",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/BowExplosionChanceMod",
+      "source": "https://wiki.warframe.com/w/Thunderbolt",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+30% Chance to Explode (Use with Caution)"],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["bow", "crossbow"],
+        "exceptWeapons": ["lenz", "prisma-lenz", "zhuge-prime"]
+      },
+      "exclusiveGroup": "thunderbolt",
+      "effects": [],
+      "spawns": [
+        {
+          "id": "thunderbolt",
+          "pct": 1,
+          "damageType": "blast",
+          "flat": 250,
+          "chance": 0.3,
+          "filter": { "attackTags": ["projectile"], "exceptTags": ["linked"] },
+          "procRule": "never",
+          "critRule": "never",
+          "factionRule": "once"
+        }
+      ]
+    },
+    {
       "id": "vigilante-armaments",
       "name": "Vigilante Armaments",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteArmamentsMod",

@@ -47,12 +47,12 @@ export const extrasOf = (built: BuiltAttack, { hit, at, defence }: Made): readon
     const resolved = resolveHit(extra, { ...landing, defence });
     const trace = { ...resolved.trace, ...extraTraceOf(spawn, hit.trace.factors) };
     const dealt = defence === undefined ? [] : dealtOnLayers(extra, landing, defence);
-    const { onCrit, onProc } = spawn;
+    const { onCrit, onProc, chance = 1 } = spawn;
     const count =
       onProc !== undefined
         ? procsOf(hit, onProc)
         : onCrit === undefined
-          ? 1
+          ? chance
           : yellowShareOf(hit) * onCrit;
     return { hit: { ...resolved, trace }, count, dealt };
   });
