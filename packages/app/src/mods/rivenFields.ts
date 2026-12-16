@@ -1,10 +1,11 @@
 import { RIVEN_LABELS } from '@abacus/data/riven/rivenLines';
 import type { RivenResult } from '@abacus/data/riven/rivenOf';
 import type { StatReading } from '@abacus/data/riven/rivenReading';
-import type { RivenStatId } from '@abacus/data/riven/rivenStats';
+import { RIVEN_STATS, type RivenStatId } from '@abacus/data/riven/rivenStats';
 import { type Polarity, polaritySchema } from '@abacus/data/schema/module';
 
 import { formatUnit } from '@/format/units';
+import type { ComboBoxProps } from '@/ui/ComboBox/ComboBox';
 import type { NumberFieldProps } from '@/ui/NumberField/NumberField';
 import type { Option } from '@/ui/options';
 import type { SelectProps } from '@/ui/Select/Select';
@@ -73,7 +74,7 @@ const rollsOf = (stat: RivenStatId, value: number | undefined, reading?: StatRea
 };
 
 export type StatField = {
-  readonly select: SelectProps;
+  readonly select: ComboBoxProps;
   /** Its value, once a stat is picked. */
   readonly value?: NumberFieldProps;
   /** What the stat rolls, once the riven's kind and counts say. */
@@ -106,17 +107,32 @@ const valueFieldOf = (
   },
 });
 
-/** A stat's select, its value once picked, and what it rolls, labelled for screen readers alone. */
+const isSpliced = (id: RivenStatId) => RIVEN_STATS[id].spliced === true;
+
+/** Its stats by name, under Base and Spliced where it has both: a negative has none spliced. */
+const statOptionsOf = (ids: readonly RivenStatId[]) => {
+  const sectioned = ids.some(isSpliced);
+  return ids.map((id) => ({
+    id,
+    label: RIVEN_LABELS[id],
+    ...(sectioned && { section: isSpliced(id) ? 'Spliced' : 'Base' }),
+  }));
+};
+
+/**
+ * A stat's field, found by typing (ABA-499), its value once picked, and what it rolls, labelled
+ * for screen readers alone.
+ */
 export const statFieldOf = (
   { stat, value }: StatDraft,
   { label, ids, reading }: Place,
   onChange: (change: StatDraft) => void,
 ): StatField => {
-  const select: SelectProps = {
+  const select: ComboBoxProps = {
     label,
     isLabelHidden: true,
     placeholder: 'Pick a stat',
-    options: ids.map((id) => ({ id, label: RIVEN_LABELS[id] })),
+    options: statOptionsOf(ids),
     value: stat ?? null,
     onChange: (id) => {
       const picked = ids.find((known) => known === id);

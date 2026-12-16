@@ -12,8 +12,12 @@ const violationsOn = async (page: Page) => {
 type Stat = { readonly place: string; readonly name: string; readonly value: string };
 
 const pickStat = async (dialog: Locator, { place, name, value }: Stat) => {
-  await dialog.getByRole('button', { name: new RegExp(place) }).click();
-  await dialog.page().getByRole('option', { name, exact: true }).click();
+  // Typed and picked by keys: Playwright's scrolling hides a phone's list of stats while it clicks.
+  const stat = dialog.getByRole('combobox', { name: place, exact: true });
+  await stat.click();
+  await stat.pressSequentially(name);
+  await stat.press('ArrowDown');
+  await stat.press('Enter');
   const field = dialog.getByRole('textbox', { name, exact: true });
   await field.fill(value);
   await field.press('Tab');
@@ -115,6 +119,6 @@ test('a screenshot of a riven fills the form, read in the browser (ABA-110)', as
   await expect(field('Toxin')).toHaveValue('111.3%', { timeout: 60_000 });
   await expect(field('Multishot')).toHaveValue('64.1%');
   await expect(field('Zoom')).toHaveValue('-45.6%');
-  await expect(dialog.getByRole('button', { name: /Negative$/ })).toContainText('Zoom');
+  await expect(dialog.getByRole('combobox', { name: 'Negative' })).toHaveValue('Zoom');
   expect(await violationsOn(page)).toEqual([]);
 });
