@@ -12,7 +12,7 @@ import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
 
 import { leftAfter } from './broken';
-import { asDrawn } from './drawnTier';
+import { asDrawn, critDrawn } from './drawnTier';
 import type { PelletHit } from './pellet';
 
 /** One crit tier of a pellet's hit, how much of the pellet it is, and what it left. */
@@ -77,9 +77,9 @@ const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spa
   const landing = landingOf(spawn, making.landing);
   const defence = facing(making.defence, sofar.left);
   const extra = extraAttackOf(making.built, spawn, weaponHit);
-  const resolved = resolveHit(extra, { ...landing, defence, roller });
   const all = dealtOnLayers(extra, landing, defence);
   const picked = tiersOf(spawn, all, { ...branch, roller, times });
+  const resolved = resolveHit(extra, { ...landing, defence, roller, crit: critDrawn(picked) });
   const { hit, dealt } = asDrawn({ hit: resolved, dealt: all }, picked);
   const by = extraTraceOf(spawn, making.hit.trace.factors);
   const trace = { ...hit.trace, t: making.at, pellet: making.pellet, ...by };

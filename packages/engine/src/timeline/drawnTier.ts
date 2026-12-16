@@ -35,3 +35,10 @@ export const asDrawn = ({ hit, dealt }: Drawn, picked: ReadonlyMap<TierDealt, nu
     dealt: [{ ...only, chance: 1 }],
   };
 };
+
+/** How much of a hit crits, as its tier was drawn: 0 or 1. A mix of tiers: none, its crit chance. */
+export const critDrawn = (picked: ReadonlyMap<TierDealt, number>): number | undefined => {
+  const [only, ...more] = [...picked.keys()];
+  if (only === undefined || more.length > 0) return undefined;
+  return only.tier > 0 ? 1 : 0;
+};

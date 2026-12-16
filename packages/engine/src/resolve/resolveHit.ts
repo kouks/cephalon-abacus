@@ -42,9 +42,15 @@ type At = Landing & {
   readonly defence?: Defence | undefined;
   /** How the procs are rolled. Absent: in expected value. */
   readonly roller?: Roller | undefined;
+  /** How much of the hit crits, as its tier was drawn: 0 or 1. Absent: its crit chance. */
+  readonly crit?: number | undefined;
 };
 
 const sum = (values: Iterable<number>) => [...values].reduce((total, value) => total + value, 0);
+
+/** How likely the hit crits, at any tier. */
+const critChanceOf = (tiers: readonly TierChance[]) =>
+  sum(tiers.filter(({ tier }) => tier > 0).map(({ chance }) => chance));
 
 type Traced = Pick<HitTrace, 'factors' | 'perType' | 'procs' | 'dots'> & {
   readonly met: Met | undefined;
@@ -108,12 +114,15 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const { crit, met, chain, types, factors, tiers } = hitDamage(built, at);
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
   const roller = at.roller ?? EXPECTED_ROLLER;
-  const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
-  const { procs, extra, hooked } = withHookProcs(built, rolled, {
+  const reaches = reachesTarget(chain);
+  const rolled = reaches ? rollProcs(built, at, roller) : [];
+  const { procs, extra, critOnly, hooked } = withHookProcs(built, rolled, {
     roller,
     weakPoint: at.part.bodyParts.includes('weakPoint'),
+    crit: reaches ? (at.crit ?? critChanceOf(crit.tiers)) : 0,
   });
-  const dots = dotsOf(built, { procs, extra, crit, chain, met, target: at.target });
+  const inflicted = { procs, extra, critOnly, crit, chain, met, target: at.target };
+  const dots = dotsOf(built, inflicted);
   const traced = { ...built, hooks: [...built.hooks, ...hooked] };
   const trace = {
     ...traceOf({ factors, perType, procs, dots, met, built: traced }),

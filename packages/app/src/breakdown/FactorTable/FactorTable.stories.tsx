@@ -12,8 +12,8 @@ import { felarxMedianRun } from '@/testing/runs';
 import { factorTableOf, groupsOf } from '../pellets';
 import { FactorTable } from './FactorTable';
 
-const tableIn = (fight: typeof felarxMedianRun, index: number) => {
-  const { pellets, nameOf } = shotPanelOf(fight, 5).breakdown;
+const tableIn = (fight: typeof felarxMedianRun, index: number, shot = 5) => {
+  const { pellets, nameOf } = shotPanelOf(fight, shot).breakdown;
   const group = must(groupsOf(pellets, { nameOf: nameOf, words: GUN_WORDS }).at(index), 'No group');
   return must(factorTableOf(group, { nameOf: nameOf, words: GUN_WORDS }), 'No pellet');
 };
@@ -52,4 +52,4 @@ export const First: Story = {};
 export const Last: Story = { args: tableOf(-1) };
 
 /** Five elements' mods on one factor: still one line a row, the modules in its name's tooltip. */
-export const FiveElements: Story = { args: tableIn(fiveElements, 0) };
+export const FiveElements: Story = { args: tableIn(fiveElements, 0, 1) };

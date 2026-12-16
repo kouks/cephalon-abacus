@@ -4,273 +4,273 @@
     "seed": 1,
     "killed": 1,
     "dps": {
-      "mean": 65214.72564957947,
-      "p10": 47585.01234819813,
-      "median": 66111.18355806064,
-      "p90": 78493.25380064332
+      "mean": 68436.26979567407,
+      "p10": 49003.23722709422,
+      "median": 72714.02568080061,
+      "p90": 79079.76176595988
     },
     "timeToKill": {
-      "mean": 2.05951951951952,
+      "mean": 1.9594594594594605,
       "p10": 1.5015015015015014,
       "median": 1.8768768768768767,
       "p90": 2.627627627627627
     },
     "each": [
       {
-        "damage": 146671.38919613475,
+        "damage": 139450.52688908853,
         "lasted": 2.252252252252252,
         "timeToKill": 2.252252252252252
       },
       {
-        "damage": 118391.86204394515,
+        "damage": 137803.5963927948,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 145767.1479075132,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 116006.64719888287,
         "lasted": 1.5015015015015014,
         "timeToKill": 1.5015015015015014
       },
       {
-        "damage": 130502.84940996472,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 140097.02822617136,
+        "damage": 133866.9621872548,
         "lasted": 2.252252252252252,
         "timeToKill": 2.252252252252252
       },
       {
-        "damage": 122854.05623233382,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 119519.46649856224,
+        "damage": 119307.8159093577,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 116459.57244277562,
+        "damage": 140650.51281423,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 141645.75265829466,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 127081.44126938397,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 119281.96546173382,
+        "damage": 119402.09723857683,
         "lasted": 1.5015015015015014,
         "timeToKill": 1.5015015015015014
       },
       {
-        "damage": 153068.35081048092,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 119179.44148632819,
-        "lasted": 3.3783783783783776,
-        "timeToKill": 3.3783783783783776
-      },
-      {
-        "damage": 140089.68132100347,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 136102.38507587547,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 116329.13383520512,
-        "lasted": 3.0030030030030024,
-        "timeToKill": 3.0030030030030024
-      },
-      {
-        "damage": 133090.70532646746,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 141514.7605947234,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 118186.95582637144,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 122722.04383370506,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 133279.26070477196,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 140563.11759195625,
+        "damage": 118534.16131828984,
         "lasted": 2.252252252252252,
         "timeToKill": 2.252252252252252
       },
       {
-        "damage": 119808.95059513523,
+        "damage": 122592.36985490394,
         "lasted": 1.5015015015015014,
         "timeToKill": 1.5015015015015014
       },
       {
-        "damage": 118558.61186998541,
+        "damage": 130752.75236741167,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 147322.17304925545,
+        "damage": 133531.39868348846,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 117741.24660086844,
-        "lasted": 1.5015015015015014,
-        "timeToKill": 1.5015015015015014
-      },
-      {
-        "damage": 129236.1537461705,
+        "damage": 129175.79357336892,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 119655.99010874527,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 143483.67579082688,
+        "damage": 135480.42843468665,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 116606.8305294458,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 140455.90719493123,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 127850.46294140338,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 114857.2207094689,
-        "lasted": 2.5015015015015014,
-        "timeToKill": 2.5015015015015014
-      },
-      {
-        "damage": 141116.72354690914,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 133990.5101524749,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 133406.13057121562,
+        "damage": 128762.25998110342,
         "lasted": 2.627627627627627,
         "timeToKill": 2.627627627627627
       },
       {
-        "damage": 134991.4318955796,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 118321.57096124486,
+        "damage": 118053.76788013933,
         "lasted": 1.5015015015015014,
         "timeToKill": 1.5015015015015014
       },
       {
-        "damage": 147074.0567846736,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 151607.29581688668,
-        "lasted": 2.252252252252252,
-        "timeToKill": 2.252252252252252
-      },
-      {
-        "damage": 125371.69661427726,
+        "damage": 135308.13427267224,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 147639.82346808843,
-        "lasted": 3.0030030030030024,
-        "timeToKill": 3.0030030030030024
+        "damage": 130078.84730869121,
+        "lasted": 2.252252252252252,
+        "timeToKill": 2.252252252252252
       },
       {
-        "damage": 135073.55116198148,
+        "damage": 130737.5473139874,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 125035.69310712718,
+        "damage": 118726.61258646712,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 129551.29505093457,
+        "lasted": 2.252252252252252,
+        "timeToKill": 2.252252252252252
+      },
+      {
+        "damage": 116578.13023346322,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 135689.9242203184,
         "lasted": 2.627627627627627,
         "timeToKill": 2.627627627627627
       },
       {
-        "damage": 124279.79237318385,
+        "damage": 115726.34375248202,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 140268.0062015534,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 119884.04450435075,
+        "damage": 117768.87158608655,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       },
       {
-        "damage": 116891.8071683384,
-        "lasted": 1.8768768768768767,
-        "timeToKill": 1.8768768768768767
-      },
-      {
-        "damage": 134639.86128054996,
-        "lasted": 3.0030030030030024,
-        "timeToKill": 3.0030030030030024
-      },
-      {
-        "damage": 131977.08944336552,
+        "damage": 121546.27887439162,
         "lasted": 2.252252252252252,
         "timeToKill": 2.252252252252252
       },
       {
-        "damage": 115744.20424729535,
-        "lasted": 1.7507507507507507,
-        "timeToKill": 1.7507507507507507
+        "damage": 124062.11397966827,
+        "lasted": 3.0030030030030024,
+        "timeToKill": 3.0030030030030024
       },
       {
-        "damage": 145352.4948352839,
+        "damage": 121048.45100738143,
+        "lasted": 2.252252252252252,
+        "timeToKill": 2.252252252252252
+      },
+      {
+        "damage": 154463.39832216807,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 125837.03627819859,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 144935.92317074095,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 114511.24707668358,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 146930.3146317952,
+        "lasted": 2.252252252252252,
+        "timeToKill": 2.252252252252252
+      },
+      {
+        "damage": 116101.80228976494,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 136475.27342492604,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 140086.34265058965,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 120144.2647814576,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 148422.97628746222,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 118040.62893933919,
+        "lasted": 3.0030030030030024,
+        "timeToKill": 3.0030030030030024
+      },
+      {
+        "damage": 128859.38419132815,
+        "lasted": 3.0030030030030024,
+        "timeToKill": 3.0030030030030024
+      },
+      {
+        "damage": 120993.25892948733,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 123469.04400495351,
+        "lasted": 2.627627627627627,
+        "timeToKill": 2.627627627627627
+      },
+      {
+        "damage": 142192.33354780247,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 117416.0010927233,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 147191.90092845334,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 115751.87162590041,
+        "lasted": 1.5015015015015014,
+        "timeToKill": 1.5015015015015014
+      },
+      {
+        "damage": 132544.21740858897,
+        "lasted": 2.252252252252252,
+        "timeToKill": 2.252252252252252
+      },
+      {
+        "damage": 145102.39455175627,
+        "lasted": 1.8768768768768767,
+        "timeToKill": 1.8768768768768767
+      },
+      {
+        "damage": 139160.37991469906,
         "lasted": 1.8768768768768767,
         "timeToKill": 1.8768768768768767
       }
     ],
     "picks": {
-      "fastest": 21,
-      "median": 43,
-      "slowest": 11
+      "fastest": 9,
+      "median": 1,
+      "slowest": 39
     }
   },
   "shot": {
@@ -346,7 +346,292 @@
           },
           {
             "name": "crit",
+            "value": 4.627692307692309,
+            "effects": [
+              {
+                "source": {
+                  "id": "critical-deceleration",
+                  "name": "Critical Deceleration"
+                },
+                "bucket": "crit.chance",
+                "op": "STACKING_MULTIPLY",
+                "value": 2
+              },
+              {
+                "source": {
+                  "id": "primed-ravage",
+                  "name": "Primed Ravage"
+                },
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.1
+              }
+            ]
+          },
+          {
+            "name": "bodyPart",
             "value": 1,
+            "effects": []
+          },
+          {
+            "name": "range",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "falloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "landing",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "radialFalloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "vulnerability",
+            "value": 1.5,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "amplifier",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "reduction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          }
+        ],
+        "perType": [
+          [
+            "impact",
+            53.297999999999995
+          ],
+          [
+            "puncture",
+            12.690000000000001
+          ],
+          [
+            "slash",
+            32.994
+          ],
+          [
+            "heat",
+            48.222
+          ]
+        ],
+        "layer": "health",
+        "procs": [],
+        "dots": [],
+        "armor": 2700,
+        "switches": [
+          {
+            "source": {
+              "id": "galvanized-hell",
+              "name": "Galvanized Hell"
+            },
+            "trigger": "onKill",
+            "stacks": 0,
+            "maxStacks": 4
+          }
+        ],
+        "part": {
+          "id": "body"
+        },
+        "critTier": 1
+      },
+      {
+        "t": 0,
+        "pellet": 1,
+        "factors": [
+          {
+            "name": "base",
+            "value": 175.5,
+            "effects": [
+              {
+                "source": {
+                  "id": "primed-point-blank",
+                  "name": "Primed Point Blank"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.65
+              },
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "name": "share",
+            "value": 0.4375,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "share",
+            "value": 0.15625,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "share",
+            "value": 0.40625,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "share",
+            "value": 0.59375,
+            "effects": [
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.element.heat",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ],
+            "type": "heat"
+          },
+          {
+            "name": "faction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "crit",
+            "value": 9.255384615384617,
             "effects": [
               {
                 "source": {
@@ -527,19 +812,19 @@
         "perType": [
           [
             "impact",
-            34.551562499999996
+            319.788
           ],
           [
             "puncture",
-            8.226562499999998
+            76.14
           ],
           [
             "slash",
-            21.389062499999994
+            197.964
           ],
           [
             "heat",
-            31.260937499999994
+            289.332
           ]
         ],
         "layer": "health",
@@ -560,11 +845,428 @@
         "part": {
           "id": "head"
         },
-        "critTier": 0
+        "critTier": 1
       },
       {
         "t": 0,
-        "pellet": 1,
+        "pellet": 2,
+        "factors": [
+          {
+            "name": "base",
+            "value": 175.5,
+            "effects": [
+              {
+                "source": {
+                  "id": "primed-point-blank",
+                  "name": "Primed Point Blank"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.65
+              },
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "name": "share",
+            "value": 0.4375,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "share",
+            "value": 0.15625,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "share",
+            "value": 0.40625,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "share",
+            "value": 0.59375,
+            "effects": [
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.element.heat",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ],
+            "type": "heat"
+          },
+          {
+            "name": "faction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "crit",
+            "value": 4.627692307692309,
+            "effects": [
+              {
+                "source": {
+                  "id": "critical-deceleration",
+                  "name": "Critical Deceleration"
+                },
+                "bucket": "crit.chance",
+                "op": "STACKING_MULTIPLY",
+                "value": 2
+              },
+              {
+                "source": {
+                  "id": "primed-ravage",
+                  "name": "Primed Ravage"
+                },
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.1
+              }
+            ]
+          },
+          {
+            "name": "bodyPart",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "range",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "falloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "landing",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "radialFalloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "vulnerability",
+            "value": 1.5,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "amplifier",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "reduction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          }
+        ],
+        "perType": [
+          [
+            "impact",
+            53.297999999999995
+          ],
+          [
+            "puncture",
+            12.690000000000001
+          ],
+          [
+            "slash",
+            32.994
+          ],
+          [
+            "heat",
+            48.222
+          ]
+        ],
+        "layer": "health",
+        "procs": [
+          {
+            "status": "bleed",
+            "count": 1
+          }
+        ],
+        "dots": [
+          {
+            "status": "bleed",
+            "count": 1,
+            "tier": 1,
+            "chance": 1,
+            "seed": 812.1600000000002,
+            "made": {
+              "kept": [
+                {
+                  "name": "base",
+                  "value": 175.5,
+                  "effects": [
+                    {
+                      "source": {
+                        "id": "primed-point-blank",
+                        "name": "Primed Point Blank"
+                      },
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 1.65
+                    },
+                    {
+                      "source": {
+                        "id": "blaze",
+                        "name": "Blaze"
+                      },
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.6
+                    }
+                  ]
+                },
+                {
+                  "name": "faction",
+                  "value": 1,
+                  "effects": []
+                },
+                {
+                  "name": "bodyPart",
+                  "value": 1,
+                  "effects": []
+                },
+                {
+                  "name": "falloff",
+                  "value": 1,
+                  "effects": []
+                },
+                {
+                  "name": "radialFalloff",
+                  "value": 1,
+                  "effects": []
+                }
+              ],
+              "tier": 4.627692307692309,
+              "procs": 1
+            },
+            "times": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "factors": [
+              {
+                "name": "seed",
+                "value": 813.1600000000002,
+                "effects": []
+              },
+              {
+                "name": "coefficient",
+                "value": 0.35,
+                "effects": []
+              },
+              {
+                "name": "element",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "faction",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "headshot",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "statusDamage",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "vulnerability",
+                "value": 1,
+                "effects": [],
+                "type": "cinematic"
+              },
+              {
+                "name": "layer",
+                "value": 1,
+                "effects": [],
+                "type": "cinematic"
+              },
+              {
+                "name": "armor",
+                "value": 1,
+                "effects": [],
+                "type": "cinematic"
+              },
+              {
+                "name": "amplifier",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "reduction",
+                "value": 1,
+                "effects": []
+              }
+            ],
+            "damage": 284.6059875488281
+          }
+        ],
+        "armor": 2700,
+        "switches": [
+          {
+            "source": {
+              "id": "galvanized-hell",
+              "name": "Galvanized Hell"
+            },
+            "trigger": "onKill",
+            "stacks": 0,
+            "maxStacks": 4
+          }
+        ],
+        "part": {
+          "id": "body"
+        },
+        "critTier": 1
+      },
+      {
+        "t": 0,
+        "pellet": 3,
         "factors": [
           {
             "name": "base",
@@ -849,1147 +1551,7 @@
       },
       {
         "t": 0,
-        "pellet": 2,
-        "factors": [
-          {
-            "name": "base",
-            "value": 175.5,
-            "effects": [
-              {
-                "source": {
-                  "id": "primed-point-blank",
-                  "name": "Primed Point Blank"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.65
-              },
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ]
-          },
-          {
-            "name": "share",
-            "value": 0.4375,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "share",
-            "value": 0.15625,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "share",
-            "value": 0.40625,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "share",
-            "value": 0.59375,
-            "effects": [
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.element.heat",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ],
-            "type": "heat"
-          },
-          {
-            "name": "faction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "crit",
-            "value": 4.627692307692309,
-            "effects": [
-              {
-                "source": {
-                  "id": "critical-deceleration",
-                  "name": "Critical Deceleration"
-                },
-                "bucket": "crit.chance",
-                "op": "STACKING_MULTIPLY",
-                "value": 2
-              },
-              {
-                "source": {
-                  "id": "primed-ravage",
-                  "name": "Primed Ravage"
-                },
-                "bucket": "crit.damage",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.1
-              }
-            ]
-          },
-          {
-            "name": "bodyPart",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "range",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "falloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "landing",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "radialFalloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "vulnerability",
-            "value": 1.5,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "amplifier",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "reduction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          }
-        ],
-        "perType": [
-          [
-            "impact",
-            53.297999999999995
-          ],
-          [
-            "puncture",
-            12.690000000000001
-          ],
-          [
-            "slash",
-            32.994
-          ],
-          [
-            "heat",
-            48.222
-          ]
-        ],
-        "layer": "health",
-        "procs": [],
-        "dots": [],
-        "armor": 2700,
-        "switches": [
-          {
-            "source": {
-              "id": "galvanized-hell",
-              "name": "Galvanized Hell"
-            },
-            "trigger": "onKill",
-            "stacks": 0,
-            "maxStacks": 4
-          }
-        ],
-        "part": {
-          "id": "body"
-        },
-        "critTier": 1
-      },
-      {
-        "t": 0,
-        "pellet": 3,
-        "factors": [
-          {
-            "name": "base",
-            "value": 175.5,
-            "effects": [
-              {
-                "source": {
-                  "id": "primed-point-blank",
-                  "name": "Primed Point Blank"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.65
-              },
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ]
-          },
-          {
-            "name": "share",
-            "value": 0.4375,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "share",
-            "value": 0.15625,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "share",
-            "value": 0.40625,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "share",
-            "value": 0.59375,
-            "effects": [
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.element.heat",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ],
-            "type": "heat"
-          },
-          {
-            "name": "faction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "crit",
-            "value": 4.627692307692309,
-            "effects": [
-              {
-                "source": {
-                  "id": "critical-deceleration",
-                  "name": "Critical Deceleration"
-                },
-                "bucket": "crit.chance",
-                "op": "STACKING_MULTIPLY",
-                "value": 2
-              },
-              {
-                "source": {
-                  "id": "primed-ravage",
-                  "name": "Primed Ravage"
-                },
-                "bucket": "crit.damage",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.1
-              }
-            ]
-          },
-          {
-            "name": "bodyPart",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "range",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "falloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "landing",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "radialFalloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "vulnerability",
-            "value": 1.5,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "amplifier",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "reduction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          }
-        ],
-        "perType": [
-          [
-            "impact",
-            53.297999999999995
-          ],
-          [
-            "puncture",
-            12.690000000000001
-          ],
-          [
-            "slash",
-            32.994
-          ],
-          [
-            "heat",
-            48.222
-          ]
-        ],
-        "layer": "health",
-        "procs": [],
-        "dots": [],
-        "armor": 2700,
-        "switches": [
-          {
-            "source": {
-              "id": "galvanized-hell",
-              "name": "Galvanized Hell"
-            },
-            "trigger": "onKill",
-            "stacks": 0,
-            "maxStacks": 4
-          }
-        ],
-        "part": {
-          "id": "body"
-        },
-        "critTier": 1
-      },
-      {
-        "t": 0,
         "pellet": 4,
-        "factors": [
-          {
-            "name": "base",
-            "value": 175.5,
-            "effects": [
-              {
-                "source": {
-                  "id": "primed-point-blank",
-                  "name": "Primed Point Blank"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.65
-              },
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ]
-          },
-          {
-            "name": "share",
-            "value": 0.4375,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "share",
-            "value": 0.15625,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "share",
-            "value": 0.40625,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "share",
-            "value": 0.59375,
-            "effects": [
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.element.heat",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ],
-            "type": "heat"
-          },
-          {
-            "name": "faction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "crit",
-            "value": 9.255384615384617,
-            "effects": [
-              {
-                "source": {
-                  "id": "critical-deceleration",
-                  "name": "Critical Deceleration"
-                },
-                "bucket": "crit.chance",
-                "op": "STACKING_MULTIPLY",
-                "value": 2
-              },
-              {
-                "source": {
-                  "id": "primed-ravage",
-                  "name": "Primed Ravage"
-                },
-                "bucket": "crit.damage",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.1
-              }
-            ]
-          },
-          {
-            "name": "bodyPart",
-            "value": 3,
-            "effects": []
-          },
-          {
-            "name": "range",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "falloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "landing",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "radialFalloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "vulnerability",
-            "value": 1.5,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "amplifier",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "reduction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          }
-        ],
-        "perType": [
-          [
-            "impact",
-            319.788
-          ],
-          [
-            "puncture",
-            76.14
-          ],
-          [
-            "slash",
-            197.964
-          ],
-          [
-            "heat",
-            289.332
-          ]
-        ],
-        "layer": "health",
-        "procs": [],
-        "dots": [],
-        "armor": 2700,
-        "switches": [
-          {
-            "source": {
-              "id": "galvanized-hell",
-              "name": "Galvanized Hell"
-            },
-            "trigger": "onKill",
-            "stacks": 0,
-            "maxStacks": 4
-          }
-        ],
-        "part": {
-          "id": "head"
-        },
-        "critTier": 1
-      },
-      {
-        "t": 0,
-        "pellet": 5,
-        "factors": [
-          {
-            "name": "base",
-            "value": 175.5,
-            "effects": [
-              {
-                "source": {
-                  "id": "primed-point-blank",
-                  "name": "Primed Point Blank"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.65
-              },
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.base",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ]
-          },
-          {
-            "name": "share",
-            "value": 0.4375,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "share",
-            "value": 0.15625,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "share",
-            "value": 0.40625,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "share",
-            "value": 0.59375,
-            "effects": [
-              {
-                "source": {
-                  "id": "blaze",
-                  "name": "Blaze"
-                },
-                "bucket": "damage.element.heat",
-                "op": "STACKING_MULTIPLY",
-                "value": 0.6
-              }
-            ],
-            "type": "heat"
-          },
-          {
-            "name": "faction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "crit",
-            "value": 9.255384615384617,
-            "effects": [
-              {
-                "source": {
-                  "id": "critical-deceleration",
-                  "name": "Critical Deceleration"
-                },
-                "bucket": "crit.chance",
-                "op": "STACKING_MULTIPLY",
-                "value": 2
-              },
-              {
-                "source": {
-                  "id": "primed-ravage",
-                  "name": "Primed Ravage"
-                },
-                "bucket": "crit.damage",
-                "op": "STACKING_MULTIPLY",
-                "value": 1.1
-              }
-            ]
-          },
-          {
-            "name": "bodyPart",
-            "value": 3,
-            "effects": []
-          },
-          {
-            "name": "range",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "falloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "landing",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "radialFalloff",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "vulnerability",
-            "value": 1.5,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "vulnerability",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "layer",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "armor",
-            "value": 0.09999999999999998,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "amplifier",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "least",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          },
-          {
-            "name": "reduction",
-            "value": 1,
-            "effects": []
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "impact"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "puncture"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "slash"
-          },
-          {
-            "name": "gate",
-            "value": 1,
-            "effects": [],
-            "type": "heat"
-          }
-        ],
-        "perType": [
-          [
-            "impact",
-            319.788
-          ],
-          [
-            "puncture",
-            76.14
-          ],
-          [
-            "slash",
-            197.964
-          ],
-          [
-            "heat",
-            289.332
-          ]
-        ],
-        "layer": "health",
-        "procs": [],
-        "dots": [],
-        "armor": 2700,
-        "switches": [
-          {
-            "source": {
-              "id": "galvanized-hell",
-              "name": "Galvanized Hell"
-            },
-            "trigger": "onKill",
-            "stacks": 0,
-            "maxStacks": 4
-          }
-        ],
-        "part": {
-          "id": "head"
-        },
-        "critTier": 1
-      },
-      {
-        "t": 0,
-        "pellet": 6,
         "factors": [
           {
             "name": "base",
@@ -2274,7 +1836,7 @@
       },
       {
         "t": 0,
-        "pellet": 7,
+        "pellet": 5,
         "factors": [
           {
             "name": "base",
@@ -2341,7 +1903,7 @@
           },
           {
             "name": "crit",
-            "value": 4.627692307692309,
+            "value": 1,
             "effects": [
               {
                 "source": {
@@ -2365,7 +1927,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 1,
+            "value": 3,
             "effects": []
           },
           {
@@ -2522,19 +2084,19 @@
         "perType": [
           [
             "impact",
-            53.297999999999995
+            34.551562499999996
           ],
           [
             "puncture",
-            12.690000000000001
+            8.226562499999998
           ],
           [
             "slash",
-            32.994
+            21.389062499999994
           ],
           [
             "heat",
-            48.222
+            31.260937499999994
           ]
         ],
         "layer": "health",
@@ -2553,7 +2115,577 @@
           }
         ],
         "part": {
-          "id": "body"
+          "id": "head"
+        },
+        "critTier": 0
+      },
+      {
+        "t": 0,
+        "pellet": 6,
+        "factors": [
+          {
+            "name": "base",
+            "value": 175.5,
+            "effects": [
+              {
+                "source": {
+                  "id": "primed-point-blank",
+                  "name": "Primed Point Blank"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.65
+              },
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "name": "share",
+            "value": 0.4375,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "share",
+            "value": 0.15625,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "share",
+            "value": 0.40625,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "share",
+            "value": 0.59375,
+            "effects": [
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.element.heat",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ],
+            "type": "heat"
+          },
+          {
+            "name": "faction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "crit",
+            "value": 9.255384615384617,
+            "effects": [
+              {
+                "source": {
+                  "id": "critical-deceleration",
+                  "name": "Critical Deceleration"
+                },
+                "bucket": "crit.chance",
+                "op": "STACKING_MULTIPLY",
+                "value": 2
+              },
+              {
+                "source": {
+                  "id": "primed-ravage",
+                  "name": "Primed Ravage"
+                },
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.1
+              }
+            ]
+          },
+          {
+            "name": "bodyPart",
+            "value": 3,
+            "effects": []
+          },
+          {
+            "name": "range",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "falloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "landing",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "radialFalloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "vulnerability",
+            "value": 1.5,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "amplifier",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "reduction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          }
+        ],
+        "perType": [
+          [
+            "impact",
+            319.788
+          ],
+          [
+            "puncture",
+            76.14
+          ],
+          [
+            "slash",
+            197.964
+          ],
+          [
+            "heat",
+            289.332
+          ]
+        ],
+        "layer": "health",
+        "procs": [],
+        "dots": [],
+        "armor": 2700,
+        "switches": [
+          {
+            "source": {
+              "id": "galvanized-hell",
+              "name": "Galvanized Hell"
+            },
+            "trigger": "onKill",
+            "stacks": 0,
+            "maxStacks": 4
+          }
+        ],
+        "part": {
+          "id": "head"
+        },
+        "critTier": 1
+      },
+      {
+        "t": 0,
+        "pellet": 7,
+        "factors": [
+          {
+            "name": "base",
+            "value": 175.5,
+            "effects": [
+              {
+                "source": {
+                  "id": "primed-point-blank",
+                  "name": "Primed Point Blank"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.65
+              },
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "name": "share",
+            "value": 0.4375,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "share",
+            "value": 0.15625,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "share",
+            "value": 0.40625,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "share",
+            "value": 0.59375,
+            "effects": [
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.element.heat",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ],
+            "type": "heat"
+          },
+          {
+            "name": "faction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "crit",
+            "value": 9.255384615384617,
+            "effects": [
+              {
+                "source": {
+                  "id": "critical-deceleration",
+                  "name": "Critical Deceleration"
+                },
+                "bucket": "crit.chance",
+                "op": "STACKING_MULTIPLY",
+                "value": 2
+              },
+              {
+                "source": {
+                  "id": "primed-ravage",
+                  "name": "Primed Ravage"
+                },
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.1
+              }
+            ]
+          },
+          {
+            "name": "bodyPart",
+            "value": 3,
+            "effects": []
+          },
+          {
+            "name": "range",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "falloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "landing",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "radialFalloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "vulnerability",
+            "value": 1.5,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "amplifier",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "reduction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          }
+        ],
+        "perType": [
+          [
+            "impact",
+            319.788
+          ],
+          [
+            "puncture",
+            76.14
+          ],
+          [
+            "slash",
+            197.964
+          ],
+          [
+            "heat",
+            289.332
+          ]
+        ],
+        "layer": "health",
+        "procs": [],
+        "dots": [],
+        "armor": 2700,
+        "switches": [
+          {
+            "source": {
+              "id": "galvanized-hell",
+              "name": "Galvanized Hell"
+            },
+            "trigger": "onKill",
+            "stacks": 0,
+            "maxStacks": 4
+          }
+        ],
+        "part": {
+          "id": "head"
         },
         "critTier": 1
       },
@@ -2626,7 +2758,7 @@
           },
           {
             "name": "crit",
-            "value": 1,
+            "value": 9.255384615384617,
             "effects": [
               {
                 "source": {
@@ -2807,19 +2939,19 @@
         "perType": [
           [
             "impact",
-            34.551562499999996
+            319.788
           ],
           [
             "puncture",
-            8.226562499999998
+            76.14
           ],
           [
             "slash",
-            21.389062499999994
+            197.964
           ],
           [
             "heat",
-            31.260937499999994
+            289.332
           ]
         ],
         "layer": "health",
@@ -2840,7 +2972,7 @@
         "part": {
           "id": "head"
         },
-        "critTier": 0
+        "critTier": 1
       },
       {
         "t": 0,
@@ -3766,7 +3898,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 4.627692307692309,
             "effects": [
               {
                 "source": {
@@ -3790,7 +3922,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -3947,19 +4079,19 @@
         "perType": [
           [
             "impact",
-            319.788
+            53.297999999999995
           ],
           [
             "puncture",
-            76.14
+            12.690000000000001
           ],
           [
             "slash",
-            197.964
+            32.994
           ],
           [
             "heat",
-            289.332
+            48.222
           ]
         ],
         "layer": "health",
@@ -3978,7 +4110,7 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
         "critTier": 1
       },
@@ -4051,7 +4183,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 1,
             "effects": [
               {
                 "source": {
@@ -4232,19 +4364,19 @@
         "perType": [
           [
             "impact",
-            319.788
+            34.551562499999996
           ],
           [
             "puncture",
-            76.14
+            8.226562499999998
           ],
           [
             "slash",
-            197.964
+            21.389062499999994
           ],
           [
             "heat",
-            289.332
+            31.260937499999994
           ]
         ],
         "layer": "health",
@@ -4265,7 +4397,7 @@
         "part": {
           "id": "head"
         },
-        "critTier": 1
+        "critTier": 0
       },
       {
         "t": 0,
@@ -4336,7 +4468,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 4.627692307692309,
             "effects": [
               {
                 "source": {
@@ -4360,7 +4492,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -4517,19 +4649,19 @@
         "perType": [
           [
             "impact",
-            319.788
+            53.297999999999995
           ],
           [
             "puncture",
-            76.14
+            12.690000000000001
           ],
           [
             "slash",
-            197.964
+            32.994
           ],
           [
             "heat",
-            289.332
+            48.222
           ]
         ],
         "layer": "health",
@@ -4548,7 +4680,7 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
         "critTier": 1
       },
@@ -4906,7 +5038,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 4.627692307692309,
             "effects": [
               {
                 "source": {
@@ -4930,7 +5062,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -5087,19 +5219,19 @@
         "perType": [
           [
             "impact",
-            319.788
+            53.297999999999995
           ],
           [
             "puncture",
-            76.14
+            12.690000000000001
           ],
           [
             "slash",
-            197.964
+            32.994
           ],
           [
             "heat",
-            289.332
+            48.222
           ]
         ],
         "layer": "health",
@@ -5118,7 +5250,7 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
         "critTier": 1
       },
@@ -5673,8 +5805,150 @@
           ]
         ],
         "layer": "health",
-        "procs": [],
-        "dots": [],
+        "procs": [
+          {
+            "status": "ignite",
+            "count": 1
+          }
+        ],
+        "dots": [
+          {
+            "status": "ignite",
+            "count": 1,
+            "tier": 1,
+            "chance": 1,
+            "seed": 4872.960000000001,
+            "made": {
+              "kept": [
+                {
+                  "name": "base",
+                  "value": 175.5,
+                  "effects": [
+                    {
+                      "source": {
+                        "id": "primed-point-blank",
+                        "name": "Primed Point Blank"
+                      },
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 1.65
+                    },
+                    {
+                      "source": {
+                        "id": "blaze",
+                        "name": "Blaze"
+                      },
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.6
+                    }
+                  ]
+                },
+                {
+                  "name": "faction",
+                  "value": 1,
+                  "effects": []
+                },
+                {
+                  "name": "bodyPart",
+                  "value": 3,
+                  "effects": []
+                },
+                {
+                  "name": "falloff",
+                  "value": 1,
+                  "effects": []
+                },
+                {
+                  "name": "radialFalloff",
+                  "value": 1,
+                  "effects": []
+                }
+              ],
+              "tier": 9.255384615384617,
+              "procs": 1
+            },
+            "times": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "factors": [
+              {
+                "name": "seed",
+                "value": 4873.960000000001,
+                "effects": []
+              },
+              {
+                "name": "coefficient",
+                "value": 0.5,
+                "effects": []
+              },
+              {
+                "name": "element",
+                "value": 1.6,
+                "effects": [
+                  {
+                    "source": {
+                      "id": "blaze",
+                      "name": "Blaze"
+                    },
+                    "bucket": "damage.element.heat",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6
+                  }
+                ]
+              },
+              {
+                "name": "faction",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "headshot",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "statusDamage",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "vulnerability",
+                "value": 1,
+                "effects": [],
+                "type": "heat"
+              },
+              {
+                "name": "layer",
+                "value": 1,
+                "effects": [],
+                "type": "heat"
+              },
+              {
+                "name": "armor",
+                "value": 0.09999999999999998,
+                "effects": [],
+                "type": "heat"
+              },
+              {
+                "name": "amplifier",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "reduction",
+                "value": 1,
+                "effects": []
+              }
+            ],
+            "damage": 389.91679687499993
+          }
+        ],
         "armor": 2700,
         "switches": [
           {
@@ -5761,7 +6035,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 4.627692307692309,
             "effects": [
               {
                 "source": {
@@ -5785,7 +6059,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -5942,156 +6216,24 @@
         "perType": [
           [
             "impact",
-            319.788
+            53.297999999999995
           ],
           [
             "puncture",
-            76.14
+            12.690000000000001
           ],
           [
             "slash",
-            197.964
+            32.994
           ],
           [
             "heat",
-            289.332
+            48.222
           ]
         ],
         "layer": "health",
-        "procs": [
-          {
-            "status": "bleed",
-            "count": 1
-          }
-        ],
-        "dots": [
-          {
-            "status": "bleed",
-            "count": 1,
-            "tier": 1,
-            "chance": 1,
-            "seed": 4872.960000000001,
-            "made": {
-              "kept": [
-                {
-                  "name": "base",
-                  "value": 175.5,
-                  "effects": [
-                    {
-                      "source": {
-                        "id": "primed-point-blank",
-                        "name": "Primed Point Blank"
-                      },
-                      "bucket": "damage.base",
-                      "op": "STACKING_MULTIPLY",
-                      "value": 1.65
-                    },
-                    {
-                      "source": {
-                        "id": "blaze",
-                        "name": "Blaze"
-                      },
-                      "bucket": "damage.base",
-                      "op": "STACKING_MULTIPLY",
-                      "value": 0.6
-                    }
-                  ]
-                },
-                {
-                  "name": "faction",
-                  "value": 1,
-                  "effects": []
-                },
-                {
-                  "name": "bodyPart",
-                  "value": 3,
-                  "effects": []
-                },
-                {
-                  "name": "falloff",
-                  "value": 1,
-                  "effects": []
-                },
-                {
-                  "name": "radialFalloff",
-                  "value": 1,
-                  "effects": []
-                }
-              ],
-              "tier": 9.255384615384617,
-              "procs": 1
-            },
-            "times": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ],
-            "factors": [
-              {
-                "name": "seed",
-                "value": 4873.960000000001,
-                "effects": []
-              },
-              {
-                "name": "coefficient",
-                "value": 0.35,
-                "effects": []
-              },
-              {
-                "name": "element",
-                "value": 1,
-                "effects": []
-              },
-              {
-                "name": "faction",
-                "value": 1,
-                "effects": []
-              },
-              {
-                "name": "headshot",
-                "value": 1,
-                "effects": []
-              },
-              {
-                "name": "statusDamage",
-                "value": 1,
-                "effects": []
-              },
-              {
-                "name": "vulnerability",
-                "value": 1,
-                "effects": [],
-                "type": "cinematic"
-              },
-              {
-                "name": "layer",
-                "value": 1,
-                "effects": [],
-                "type": "cinematic"
-              },
-              {
-                "name": "armor",
-                "value": 1,
-                "effects": [],
-                "type": "cinematic"
-              },
-              {
-                "name": "amplifier",
-                "value": 1,
-                "effects": []
-              },
-              {
-                "name": "reduction",
-                "value": 1,
-                "effects": []
-              }
-            ],
-            "damage": 1705.885986328125
-          }
-        ],
+        "procs": [],
+        "dots": [],
         "armor": 2700,
         "switches": [
           {
@@ -6105,7 +6247,7 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
         "critTier": 1
       },
@@ -6463,7 +6605,7 @@
           },
           {
             "name": "crit",
-            "value": 1,
+            "value": 4.627692307692309,
             "effects": [
               {
                 "source": {
@@ -6487,7 +6629,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -6644,19 +6786,19 @@
         "perType": [
           [
             "impact",
-            34.551562499999996
+            53.297999999999995
           ],
           [
             "puncture",
-            8.226562499999998
+            12.690000000000001
           ],
           [
             "slash",
-            21.389062499999994
+            32.994
           ],
           [
             "heat",
-            31.260937499999994
+            48.222
           ]
         ],
         "layer": "health",
@@ -6675,9 +6817,9 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
-        "critTier": 0
+        "critTier": 1
       },
       {
         "t": 0,
@@ -6748,7 +6890,7 @@
           },
           {
             "name": "crit",
-            "value": 9.255384615384617,
+            "value": 1,
             "effects": [
               {
                 "source": {
@@ -6772,7 +6914,7 @@
           },
           {
             "name": "bodyPart",
-            "value": 3,
+            "value": 1,
             "effects": []
           },
           {
@@ -6929,19 +7071,19 @@
         "perType": [
           [
             "impact",
-            319.788
+            11.517187499999997
           ],
           [
             "puncture",
-            76.14
+            2.7421874999999996
           ],
           [
             "slash",
-            197.964
+            7.129687499999998
           ],
           [
             "heat",
-            289.332
+            10.420312499999998
           ]
         ],
         "layer": "health",
@@ -6960,9 +7102,9 @@
           }
         ],
         "part": {
-          "id": "head"
+          "id": "body"
         },
-        "critTier": 1
+        "critTier": 0
       },
       {
         "t": 0,
@@ -7252,6 +7394,291 @@
       {
         "t": 0,
         "pellet": 24,
+        "factors": [
+          {
+            "name": "base",
+            "value": 175.5,
+            "effects": [
+              {
+                "source": {
+                  "id": "primed-point-blank",
+                  "name": "Primed Point Blank"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.65
+              },
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.base",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ]
+          },
+          {
+            "name": "share",
+            "value": 0.4375,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "share",
+            "value": 0.15625,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "share",
+            "value": 0.40625,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "share",
+            "value": 0.59375,
+            "effects": [
+              {
+                "source": {
+                  "id": "blaze",
+                  "name": "Blaze"
+                },
+                "bucket": "damage.element.heat",
+                "op": "STACKING_MULTIPLY",
+                "value": 0.6
+              }
+            ],
+            "type": "heat"
+          },
+          {
+            "name": "faction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "crit",
+            "value": 1,
+            "effects": [
+              {
+                "source": {
+                  "id": "critical-deceleration",
+                  "name": "Critical Deceleration"
+                },
+                "bucket": "crit.chance",
+                "op": "STACKING_MULTIPLY",
+                "value": 2
+              },
+              {
+                "source": {
+                  "id": "primed-ravage",
+                  "name": "Primed Ravage"
+                },
+                "bucket": "crit.damage",
+                "op": "STACKING_MULTIPLY",
+                "value": 1.1
+              }
+            ]
+          },
+          {
+            "name": "bodyPart",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "range",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "falloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "landing",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "radialFalloff",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "vulnerability",
+            "value": 1.5,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "vulnerability",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "layer",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "armor",
+            "value": 0.09999999999999998,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "amplifier",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "least",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          },
+          {
+            "name": "reduction",
+            "value": 1,
+            "effects": []
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "impact"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "puncture"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "slash"
+          },
+          {
+            "name": "gate",
+            "value": 1,
+            "effects": [],
+            "type": "heat"
+          }
+        ],
+        "perType": [
+          [
+            "impact",
+            11.517187499999997
+          ],
+          [
+            "puncture",
+            2.7421874999999996
+          ],
+          [
+            "slash",
+            7.129687499999998
+          ],
+          [
+            "heat",
+            10.420312499999998
+          ]
+        ],
+        "layer": "health",
+        "procs": [],
+        "dots": [],
+        "armor": 2700,
+        "switches": [
+          {
+            "source": {
+              "id": "galvanized-hell",
+              "name": "Galvanized Hell"
+            },
+            "trigger": "onKill",
+            "stacks": 0,
+            "maxStacks": 4
+          }
+        ],
+        "part": {
+          "id": "body"
+        },
+        "critTier": 0
+      },
+      {
+        "t": 0,
+        "pellet": 25,
         "factors": [
           {
             "name": "base",
