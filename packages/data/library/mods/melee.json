@@ -1327,6 +1327,23 @@
       "effects": [{ "bucket": "heavy.efficiency", "op": "ADD", "value": 0.6 }]
     },
     {
+      "id": "relentless-combination",
+      "name": "Relentless Combination",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeComboChanceFromDot",
+      "source": "https://wiki.warframe.com/w/Relentless_Combination",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": [
+        "+100% chance to increase Melee Combo Counter when Slash Status deals damage."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "combo.onStatus.bleed", "op": "ADD", "value": 1 }]
+    },
+    {
       "id": "rending-strike",
       "name": "Rending Strike",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod",
