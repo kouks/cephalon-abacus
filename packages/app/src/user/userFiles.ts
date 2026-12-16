@@ -10,6 +10,9 @@ import type { Module } from '@abacus/data/schema/module';
 /** Where the browser keeps them, by version: a new shape gets a new key. */
 export const USER_KEY = 'abacus.user.v1';
 
+/** What a file of them is called, exported. */
+export const EXPORT_NAME = 'abacus-items.json';
+
 /** The folder every user file is in. */
 const USER_FOLDER = 'user/';
 

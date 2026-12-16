@@ -7,16 +7,13 @@ import { USER_PREFIX } from '@abacus/data/schema/primitives';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
-import type { UserReply } from '@/engine/protocol';
 import { fits } from '@/mods/fits';
 import type { RivenDialogProps } from '@/mods/RivenDialog/RivenDialog';
 import { readText } from '@/ocr/readText';
-import { importUserFiles, keepUserFiles } from '@/user/keepUserFiles';
+import { errorsOf, importUserFiles, keepUserFiles } from '@/user/keepUserFiles';
 import { exportOf, withModule } from '@/user/userFiles';
 
 const NO_SLOT = 'Saved, but no slot is free to equip it';
-
-const errorsOf = (reply: UserReply) => (reply.status === 'loaded' ? [] : reply.errors);
 
 type Options = {
   readonly library: Library;

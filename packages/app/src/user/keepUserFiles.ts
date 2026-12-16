@@ -8,6 +8,9 @@ import { browserStorage } from '@/sample/stored';
 
 import { filesIn, mergedFiles, saveUserFiles } from './userFiles';
 
+/** What went wrong loading the user's files, if anything. */
+export const errorsOf = (reply: UserReply) => (reply.status === 'loaded' ? [] : reply.errors);
+
 /**
  * The user's files loaded with the library's in place of those before and, once the engine takes
  * them, kept in the browser as the library has them (ABA-351); or why it doesn't take them.

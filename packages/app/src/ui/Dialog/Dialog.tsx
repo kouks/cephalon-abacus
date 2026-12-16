@@ -15,7 +15,10 @@ export type DialogProps = {
   readonly children: ReactNode;
   /** The buttons at its foot: the one that finishes it last. */
   readonly actions?: ReactNode;
-  /** At its foot's start, before the buttons: what went wrong, said once it has. */
+  /**
+   * At its foot's start, before the buttons: what went wrong, said once it has. A dialog with no
+   * buttons has a foot for it alone.
+   */
   readonly footNote?: ReactNode;
   readonly size?: 'md' | 'wide' | 'lg' | 'xl';
   /** Its body edge to edge, with no padding, for what draws its own: the target dialog's columns. */
@@ -65,7 +68,9 @@ export const Dialog = ({
               <Button icon="close" label="Close" variant="ghost" onPress={close} />
             </header>
             <div className={isFlush ? styles.flush : styles.body}>{children}</div>
-            {actions !== undefined && <Foot actions={actions} footNote={footNote} />}
+            {(actions !== undefined || footNote !== undefined) && (
+              <Foot actions={actions} footNote={footNote} />
+            )}
           </>
         )}
       </AriaDialog>

@@ -3,14 +3,12 @@ import { useState } from 'react';
 import { rivenKindOf } from '@abacus/data/riven/rivenReading';
 
 import { download } from '@/user/download';
+import { EXPORT_NAME } from '@/user/userFiles';
 
 import { draftReadingOf, EMPTY_DRAFT, type RivenDraft, rivenOfDraft } from '../rivenDraft';
 import { saveOf } from '../rivenFields';
 import { draftOfRead, rivenStatsIn } from '../rivenText';
 import type { RivenDialogProps } from './RivenDialog';
-
-/** What the file of the user's items is called. */
-const EXPORT_NAME = 'abacus-items.json';
 
 /** The riven as typed, saving it, and what went wrong last: it opens on an empty form. */
 const useDraft = (props: RivenDialogProps) => {

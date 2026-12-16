@@ -1,6 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Engine } from '@/engine/connectEngine';
+import { RivenManager } from '@/mods/RivenManager/RivenManager';
 import { BuildTabs } from '@/shell/BuildTabs/BuildTabs';
 import { Footer } from '@/shell/Footer/Footer';
 import { TopBar } from '@/shell/TopBar/TopBar';
@@ -93,6 +94,24 @@ const Start = ({ page }: Of) => (
   </section>
 );
 
+/** The page's own header, or the build screen's on the builds kept, with their riven manager. */
+const Header = ({ page: { kept, version } }: Of) =>
+  kept === undefined ? (
+    <LandingHeader version={version} />
+  ) : (
+    <>
+      <TopBar
+        gameVersion={kept.gameVersion}
+        isTitle={false}
+        onShare={kept.handleShare}
+        rivens={kept.rivens}
+      >
+        <BuildTabs {...kept.tabs} />
+      </TopBar>
+      {kept.manager !== undefined && <RivenManager {...kept.manager} {...kept.rivens} />}
+    </>
+  );
+
 /**
  * What the app is, shown with its own panels on a real fight, the in-game tests it is checked
  * against, and a button that picks a new build's weapon, once the library is in. The header is
@@ -102,13 +121,7 @@ export const LandingPage = (props: LandingPageProps) => {
   const page = useLandingPage(props);
   return (
     <div className={styles.page}>
-      {page.kept === undefined ? (
-        <LandingHeader version={page.version} />
-      ) : (
-        <TopBar gameVersion={page.kept.gameVersion} isTitle={false} onShare={page.kept.handleShare}>
-          <BuildTabs {...page.kept.tabs} />
-        </TopBar>
-      )}
+      <Header page={page} />
       {page.library === undefined ? (
         <main className={styles.loading}>
           <Loading label="Loading the library" />

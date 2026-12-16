@@ -19,6 +19,12 @@ const pickStat = async (dialog: Locator, { place, name, value }: Stat) => {
   await field.press('Tab');
 };
 
+/** The riven manager, opened from the top bar. */
+const openManager = async (page: Page) => {
+  await page.getByRole('button', { name: 'Rivens', exact: true }).click();
+  return page.getByRole('dialog', { name: 'Rivens' });
+};
+
 test('a riven typed in is named by its rolls, equipped, kept after a reload and exported', async ({
   page,
 }) => {
@@ -43,13 +49,36 @@ test('a riven typed in is named by its rolls, equipped, kept after a reload and 
   await expect(slot).toBeVisible();
   await page.reload();
   await expect(slot).toBeVisible();
-  await page.getByRole('button', { name: 'Add riven' }).click();
-  const yours = page.getByRole('row', { name: 'Felarx Saticron' });
-  await expect(yours).toBeVisible();
+  const manager = await openManager(page);
+  await expect(manager.getByRole('row', { name: 'Felarx Saticron' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export' }).click();
+  await manager.getByRole('button', { name: 'Export' }).click();
   expect((await download).suggestedFilename()).toBe('abacus-items.json');
+});
+
+test('a riven deleted in the manager comes off its build, and no toast says it went (ABA-493)', async ({
+  page,
+}) => {
+  await page.goto('/build');
+  await page.getByRole('button', { name: 'Add riven' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add riven' });
+  await pickStat(dialog, { place: 'Positive 1', name: 'Critical Chance', value: '110' });
+  await pickStat(dialog, { place: 'Positive 2', name: 'Multishot', value: '150' });
+  await dialog.getByRole('button', { name: 'Save and equip' }).click();
+  const slot = page.getByRole('button', { name: 'Slot 1: Felarx Saticron, rank 8' });
+  await expect(slot).toBeVisible();
+  const manager = await openManager(page);
+  await manager.getByRole('button', { name: 'Delete Felarx Saticron' }).click();
+  const question = page.getByRole('alertdialog', { name: 'Delete Felarx Saticron?' });
+  await expect(question).toContainText("It comes off 1 build: A · Felarx. This can't be undone.");
+  await question.getByRole('button', { name: 'Delete riven' }).click();
+  await expect(manager.getByRole('heading', { name: 'No rivens yet' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(slot).toHaveCount(0);
+  await expect(page.getByText('Some of your builds are gone from the library')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Add mod, Slot 1, empty' })).toBeVisible();
 });
 
 /** A riven's card as the game draws it: light text over textured purple, bright crystals and all. */

@@ -2,6 +2,8 @@ import * as styles from './Icon.css';
 
 const PATHS = {
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  /** A bin, its lid and handle over its tapered body: the riven board's, from a 16 grid. */
+  bin: 'M4.5 6.75h15M9.75 6.75V4.5h4.5v2.25M6.75 6.75l.75 12.75h9l.75-12.75',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   chevronDown: 'M6 9l6 6 6-6',
   chevronLeft: 'M15 6l-6 6 6 6',

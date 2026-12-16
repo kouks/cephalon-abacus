@@ -6,6 +6,7 @@ import { Icon } from '@/ui/Icon/Icon';
 import { defined } from '@/ui/props';
 import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
+import { corner } from '../Corner.css';
 import type { DroppedMod } from '../drag';
 import { ModCard } from '../ModCard/ModCard';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
@@ -69,7 +70,7 @@ const Badge = ({ problem }: { readonly problem: string | undefined }) =>
 /** On the slot's corner, whatever its card does, so it stays where the pointer goes (ABA-322). */
 const Polarity = ({ label, polarity, onPolarize }: ModSlotProps) =>
   onPolarize !== undefined && (
-    <span className={styles.polarizer}>
+    <span className={corner}>
       <Polarizer slotLabel={label} polarity={polarity} onChange={onPolarize} />
     </span>
   );

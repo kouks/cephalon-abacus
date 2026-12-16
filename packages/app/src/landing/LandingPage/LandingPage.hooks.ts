@@ -7,6 +7,7 @@ import { browserStorage } from '@/sample/stored';
 import { tabsOf } from '@/shell/buildActions';
 import { type Builds, shownBuild } from '@/shell/builds';
 import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
+import { rivenManagerOf } from '@/shell/rivenManager';
 import { shareBuilds } from '@/shell/sharing';
 
 import inGameTests from '../inGameTests.json';
@@ -21,6 +22,8 @@ const useShowcase = (engine: Engine) => {
   const [library, setLibrary] = useState<Library>();
   useEffect(() => {
     void engine.library().then(setLibrary);
+    // The user's items change it: a riven deleted or imported (ABA-493).
+    return engine.onLibrary(setLibrary);
   }, [engine]);
   const shot = useMemo(
     () => (library === undefined ? undefined : showcaseShotOf(SHOWCASE_RUN, library)),
@@ -49,10 +52,12 @@ const pointsOf = (version: string) => [
 
 /**
  * The builds the browser kept, if any: their tabs, each opening the build screen on it, Add, which
- * picks a weapon as the call does, the other actions kept as the build screen keeps them, and Share.
+ * picks a weapon as the call does, the other actions kept as the build screen keeps them, Share,
+ * and the riven manager, a riven deleted there taken off them too.
  */
-const useKept = (library: Library | undefined, { onStart, onOpen }: LandingPageProps) => {
+const useKept = (library: Library | undefined, { engine, onStart, onOpen }: LandingPageProps) => {
   const [kept, setKept] = useState(() => loadBuilds(browserStorage()));
+  const [isManaging, setManaging] = useState(false);
   if (kept === undefined) return undefined;
   const keep = (next: Builds) => {
     saveBuilds(browserStorage(), next);
@@ -75,6 +80,8 @@ const useKept = (library: Library | undefined, { onStart, onOpen }: LandingPageP
       },
     },
     handleShare: () => void shareBuilds(kept),
+    rivens: { isOpen: isManaging, onOpenChange: setManaging },
+    manager: library && rivenManagerOf(library, engine, { state: kept, setState: keep }),
   };
 };
 

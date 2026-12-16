@@ -33,6 +33,15 @@ export const EASE = `${theme.motion.fast} ${theme.motion.ease}`;
 /** A card being dragged stays collapsed and still, and so does the browser's picture of it. */
 const STILL = ':not([data-dragged])';
 
+/**
+ * Holds a collapsible card and what sits on its corner: hovered, or holding keyboard focus, it
+ * keeps its card open, so a kept riven's bin doesn't fold the card it deletes (ABA-493).
+ */
+export const holdsOpen = style({});
+
+const HELD = (target: string) =>
+  `${holdsOpen}:hover ${target}, ${holdsOpen}:has([data-focus-visible]) ${target}`;
+
 /** Holds a card: its column's width. */
 export const frame = style({
   display: 'block',
@@ -53,7 +62,7 @@ export const collapsible = style([
         zIndex: 0,
         selectors: {
           // Over the sticky results (RunSection's 10), which would cut off a top row's card.
-          [`&${STILL}:hover, [data-focus-visible] &${STILL}, &${STILL}:has([data-focus-visible])`]:
+          [`&${STILL}:hover, [data-focus-visible] &${STILL}, &${STILL}:has([data-focus-visible]), ${HELD(`&${STILL}`)}`]:
             {
               zIndex: 11,
             },
@@ -66,7 +75,7 @@ export const collapsible = style([
 /** A selector for what is under an opened card: hovered or focused by keyboard, and not dragged. */
 const OPEN = (target: string) => {
   const open = `${collapsible}${STILL}`;
-  return `${open}:hover ${target}, [data-focus-visible] ${open} ${target}, ${open}:has([data-focus-visible]) ${target}`;
+  return `${open}:hover ${target}, [data-focus-visible] ${open} ${target}, ${open}:has([data-focus-visible]) ${target}, ${HELD(`${open} ${target}`)}`;
 };
 
 /** Anything in an opened card, for what it folds away (`CardFold.css.ts`). */

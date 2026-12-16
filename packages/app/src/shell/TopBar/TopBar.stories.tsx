@@ -10,6 +10,7 @@ const meta = {
   args: {
     gameVersion: '44.1.4.1',
     onShare: fn(),
+    rivens: { onOpenChange: fn() },
     children: (
       <BuildTabs
         builds={[
@@ -32,5 +33,5 @@ const meta = {
 
 export default meta;
 
-/** The name, two builds, the game version, Share and Save. */
+/** The name, two builds, the game version, Rivens and Share. */
 export const WithBuilds: StoryObj<typeof meta> = {};

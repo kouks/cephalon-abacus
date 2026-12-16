@@ -13,13 +13,15 @@ export type TopBarProps = {
   /** The build tabs. */
   readonly children: ReactNode;
   readonly onShare: () => void;
+  /** The riven manager, which Rivens opens (ABA-493). */
+  readonly rivens: { readonly onOpenChange: (isOpen: boolean) => void };
   /** The name is the page's heading, as on the build screen; the landing page has its own. */
   readonly isTitle?: boolean;
 };
 
-/** The app's name, a link home, its builds, the game version it is for, and Share. */
+/** The app's name, a link home, its builds, the game version it is for, Rivens and Share. */
 export const TopBar = (props: TopBarProps) => {
-  const { version, Name } = useTopBar(props);
+  const { version, Name, handleRivens } = useTopBar(props);
   return (
     <header className={styles.bar}>
       <Name className={styles.name}>
@@ -31,6 +33,9 @@ export const TopBar = (props: TopBarProps) => {
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>
+        <Button variant="ghost" onPress={handleRivens}>
+          Rivens
+        </Button>
         <Button variant="secondary" onPress={props.onShare}>
           Share
         </Button>

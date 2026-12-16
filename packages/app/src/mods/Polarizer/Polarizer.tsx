@@ -10,6 +10,7 @@ import {
 
 import { Icon } from '@/ui/Icon/Icon';
 
+import { cornerButton } from '../Corner.css';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
 import * as styles from './Polarizer.css';
 import { usePolarizer } from './Polarizer.hooks';
@@ -31,7 +32,7 @@ export const Polarizer = (props: PolarizerProps) => {
   const polarizer = usePolarizer(props);
   return (
     <DialogTrigger {...polarizer.trigger}>
-      <Button className={styles.trigger} aria-label={polarizer.label}>
+      <Button className={cornerButton} aria-label={polarizer.label}>
         {props.polarity === undefined ? (
           <Icon name="plus" />
         ) : (
