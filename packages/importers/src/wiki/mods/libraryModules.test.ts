@@ -122,7 +122,7 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
   it.each([
     ['blind-shot', 'pvp'],
     ['tactical-reload', 'mapped'],
-    ['augur-message', 'noSet'],
+    ['augur-message', 'mapped'],
     ['vitality', 'warframe'],
     ['vigilante-pursuit', 'mapped'],
     ['primary-acuity', 'overridden'],
@@ -130,5 +130,13 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
     expect(judged('mods', sources).each.find(({ module }) => module.id === id)?.outcome).toBe(
       outcome,
     );
+  });
+
+  it('leaves out a piece of a set the library lacks', () => {
+    const noAugur = { ...sources, sets: new Set([...sources.sets].filter((id) => id !== 'augur')) };
+    const outcome = (id: string) =>
+      judged('mods', noAugur).each.find(({ module }) => module.id === id)?.outcome;
+    expect(outcome('augur-message')).toBe('noSet');
+    expect(outcome('hunter-munitions')).toBe('notes');
   });
 });

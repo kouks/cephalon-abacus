@@ -39,6 +39,160 @@
           }
         }
       ]
+    },
+    {
+      "id": "sacrificial",
+      "name": "Sacrificial Set",
+      "source": "https://wiki.warframe.com/w/Sacrificial_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 2,
+      "effects": []
+    },
+    {
+      "id": "umbral",
+      "name": "Umbral Set",
+      "source": "https://wiki.warframe.com/w/Umbral_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter Set",
+      "source": "https://wiki.warframe.com/w/Hunter_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 6,
+      "effects": []
+    },
+    {
+      "id": "augur",
+      "name": "Augur Set",
+      "source": "https://wiki.warframe.com/w/Augur_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 6,
+      "effects": []
+    },
+    {
+      "id": "mecha",
+      "name": "Mecha Set",
+      "source": "https://wiki.warframe.com/w/Mecha_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 4,
+      "effects": []
+    },
+    {
+      "id": "carnis",
+      "name": "Carnis Set",
+      "source": "https://wiki.warframe.com/w/Carnis_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "jugulus",
+      "name": "Jugulus Set",
+      "source": "https://wiki.warframe.com/w/Jugulus_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "saxum",
+      "name": "Saxum Set",
+      "source": "https://wiki.warframe.com/w/Saxum_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "motus",
+      "name": "Motus Set",
+      "source": "https://wiki.warframe.com/w/Motus_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "proton",
+      "name": "Proton Set",
+      "source": "https://wiki.warframe.com/w/Proton_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "aero",
+      "name": "Aero Set",
+      "source": "https://wiki.warframe.com/w/Aero_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "synth",
+      "name": "Synth Set",
+      "source": "https://wiki.warframe.com/w/Synth_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 4,
+      "effects": [
+        {
+          "bucket": "holsterReload",
+          "op": "ADD",
+          "value": 0.05,
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tek",
+      "name": "Tek Set",
+      "source": "https://wiki.warframe.com/w/Tek_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 4,
+      "effects": []
+    },
+    {
+      "id": "strain",
+      "name": "Strain Set",
+      "source": "https://wiki.warframe.com/w/Strain_Set",
+      "gameVersion": "44.1.4.1",
+      "pieces": 4,
+      "effects": []
+    },
+    {
+      "id": "amar",
+      "name": "Amar Set",
+      "source": "https://wiki.warframe.com/w/Amar%27s_Contempt",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "boreal",
+      "name": "Boreal Set",
+      "source": "https://wiki.warframe.com/w/Boreal%27s_Contempt",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": []
+    },
+    {
+      "id": "nira",
+      "name": "Nira Set",
+      "source": "https://wiki.warframe.com/w/Nira%27s_Contempt",
+      "gameVersion": "44.1.4.1",
+      "pieces": 3,
+      "effects": [
+        {
+          "bucket": "damage.multiplier.slam",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "filter": {
+            "attackTags": ["slam"]
+          }
+        }
+      ]
     }
   ]
 }

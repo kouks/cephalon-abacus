@@ -28,6 +28,25 @@ const hitOf = ({ weaponId, moduleIds, combo }: Setup) => {
   return must(metrics.byAttack[0]?.shots[0]?.shot.hits[0], 'A hit').hit;
 };
 
+/** A weapon's attack, built at the body of a level 1 Lancer. */
+const attackOf = ({ weaponId, moduleIds }: Setup, attackId: string) =>
+  must(
+    buildMetrics(
+      scenarioSchema.parse({
+        ...scenario,
+        build: {
+          ...scenario.build,
+          weaponId,
+          modules: moduleIds.map((moduleId) => ({ moduleId })),
+        },
+        enemy: { ...scenario.enemy, id: 'lancer', level: 1 },
+        aim: { head: 0, body: 1 },
+      }),
+      library,
+    ).byAttack.find((each) => each.attackId === attackId),
+    'The attack',
+  );
+
 const tierShares = (setup: Setup) =>
   hitOf(setup).tiers.map(({ tier, chance }) => [tier, Number(chance.toFixed(6))]);
 const critChance = (setup: Setup) =>
@@ -86,6 +105,29 @@ describe('the Gladiator set (BIBLE §12, ABA-127)', () => {
     expect(at(GLADIATOR) / base).toBeCloseTo((1 + 1.2) / 1.6, 9);
     expect(critSources({ weaponId: 'heat-dagger', moduleIds: GLADIATOR, combo: 40 })).toContain(
       'Gladiator Set',
+    );
+  });
+});
+
+describe('the sets ABA-511 adds, from their pages', () => {
+  it('Nira: +150% slam damage a piece, beside Seismic Wave', () => {
+    const slamOf = (moduleIds: readonly string[]) =>
+      must(attackOf({ weaponId: 'lesion', moduleIds }, 'slam').shots[0], 'A shot').shot.total;
+    const plain = slamOf([]);
+    expect(slamOf(['niras-anguish', 'niras-hatred']) / plain).toBeCloseTo(1 + 3, 9);
+    expect(slamOf(['niras-anguish', 'seismic-wave']) / plain).toBeCloseTo(1 + 1.5 + 2, 9);
+  });
+
+  it('Synth: holstered guns reload 5% of the magazine a second a piece', () => {
+    const { stats } = attackOf({ weaponId: 'lato', moduleIds: ['synth-reflex'] }, 'normal');
+    expect(stats.holsterReload.value).toBeCloseTo(0.05, 9);
+  });
+
+  it('gives the pieces of the sets whose bonus stays with the Warframe nothing more', () => {
+    const at = (moduleIds: readonly string[]) => hitOf({ weaponId: 'lato', moduleIds }).total;
+    expect(at(['augur-pact', ...['augur-accord', 'augur-message', 'augur-reach']])).toBeCloseTo(
+      at(['augur-pact']),
+      9,
     );
   });
 });

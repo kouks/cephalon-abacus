@@ -62,6 +62,60 @@
       ]
     },
     {
+      "id": "augur-pact",
+      "name": "Augur Pact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Augur/SecondaryAugurPactMod",
+      "source": "https://wiki.warframe.com/w/Augur_Pact",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Damage"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "set": "augur",
+      "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
+      "id": "augur-seeker",
+      "name": "Augur Seeker",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Augur/SecondaryAugurSeekerMod",
+      "source": "https://wiki.warframe.com/w/Augur_Seeker",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": ["+90% Status Duration"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "set": "augur",
+      "effects": [{ "bucket": "status.duration", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
       "id": "barrel-diffusion",
       "name": "Barrel Diffusion",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsMod",
@@ -113,6 +167,36 @@
         ]
       },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.8 }]
+    },
+    {
+      "id": "carnis-stinger",
+      "name": "Carnis Stinger",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Ashen/AshenStingerMod",
+      "source": "https://wiki.warframe.com/w/Carnis_Stinger",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Slash", "+60% Status Chance"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "set": "carnis",
+      "effects": [
+        { "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
     },
     {
       "id": "caustic-fortuity",
@@ -1461,6 +1545,36 @@
       ]
     },
     {
+      "id": "jugulus-spines",
+      "name": "Jugulus Spines",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSpinesMod",
+      "source": "https://wiki.warframe.com/w/Jugulus_Spines",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Puncture", "+60% Status Chance"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "set": "jugulus",
+      "effects": [
+        { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
+    },
+    {
       "id": "kinbound-gunslinger",
       "name": "Kinbound Gunslinger",
       "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
@@ -2377,6 +2491,36 @@
       "exilus": true,
       "compat": { "slots": ["secondary"], "tags": ["BEAM"] },
       "effects": [{ "bucket": "range", "op": "ADD", "value": 8 }]
+    },
+    {
+      "id": "saxum-spittle",
+      "name": "Saxum Spittle",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Femur/FemurSpittleMod",
+      "source": "https://wiki.warframe.com/w/Saxum_Spittle",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+120% Impact", "+60% Status Chance"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "set": "saxum",
+      "effects": [
+        { "bucket": "damage.ips.impact", "op": "STACKING_MULTIPLY", "value": 1.2 },
+        { "bucket": "status.chance", "op": "STACKING_MULTIPLY", "value": 0.6 }
+      ]
     },
     {
       "id": "scorch",
