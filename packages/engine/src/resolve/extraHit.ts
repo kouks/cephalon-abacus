@@ -72,6 +72,13 @@ const unspent = (totals: BucketTotals, spawn: Spawn): BucketTotals =>
   );
 
 /**
+ * A flat one can't crit, as none of the weapon's bonuses but faction changes it (Cascadia Empowered's
+ * page, Concealed Explosives').
+ */
+const flagsOf = ({ flags = [] }: BuiltAttack['attack'], { flat }: Spawn) =>
+  flat === undefined ? flags : flags.filter((flag) => flag !== 'canCrit');
+
+/**
  * An extra hit as an attack of its own (BIBLE §13): its type alone, on the weapon hit's damage times
  * its share, with faction once more and nothing else the weapon hit has counted. It procs as its rule
  * says, at the weapon's status chance, and makes no extra hits of its own. A copy of the hit (Melee
@@ -85,7 +92,7 @@ export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: numbe
   const rolls = procRule === 'statusChance' && status !== undefined;
   return {
     ...built,
-    attack: { ...built.attack, forcedProcs: forced },
+    attack: { ...built.attack, flags: flagsOf(built.attack, spawn), forcedProcs: forced },
     totals: unspent(built.totals, spawn),
     // The weapon hit has the stance's multipliers in it already.
     stance: undefined,

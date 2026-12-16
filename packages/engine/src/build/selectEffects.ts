@@ -16,15 +16,23 @@ export type Selection = {
   readonly damageType?: DamageType;
 };
 
+/** Another of the weapon's attacks sets it off: a Kuva Bramma's bombs, of its arrow. */
+const isLinked = ({ attacks, incarnon }: Weapon, { id }: Attack) =>
+  [...attacks, ...(incarnon?.attacks ?? [])].some(({ linkedAttacks = [] }) =>
+    linkedAttacks.includes(id),
+  );
+
 /**
- * What `filter.attackTags` can name: the attack's trigger, shot type and flags, and the weapon's slot,
- * classes and tags (an Entropic Eximus takes less from primary and secondary weapons alone).
+ * What `filter.attackTags` can name: the attack's trigger, shot type and flags, `linked` where
+ * another attack sets it off, and the weapon's slot, classes and tags (an Entropic Eximus takes less
+ * from primary and secondary weapons alone).
  */
 export const attackTagsOf = (weapon: Weapon, attack: Attack): ReadonlySet<string> =>
   new Set([
     attack.trigger,
     attack.shotType,
     ...(attack.flags ?? []),
+    ...(isLinked(weapon, attack) ? ['linked'] : []),
     weapon.slot,
     ...weapon.class,
     ...(weapon.compatTags ?? []),

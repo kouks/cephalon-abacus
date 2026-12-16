@@ -107,3 +107,28 @@ describe('Flawed Sure Shot, whose wiki type is a typo (its page, ABA-524)', () =
     );
   });
 });
+
+describe('Thunderbolt: a 30% chance of 250 Blast a projectile (its page, ABA-527)', () => {
+  /** A weapon's shot at the neutral dummy, with Thunderbolt or without, less without. */
+  const boltOf = (weaponId: string) => {
+    const shot = (modules: readonly string[]) => {
+      const build = {
+        ...scenario.build,
+        weaponId,
+        modules: modules.map((moduleId) => ({ moduleId })),
+      };
+      const enemy = { ...scenario.enemy, id: 'neutral-dummy' };
+      const parsed = scenarioSchema.parse({ ...scenario, build, enemy, aim: { head: 0, body: 1 } });
+      return must(buildMetrics(parsed, library).byAttack[0], 'A shot').perShot;
+    };
+    return shot(['thunderbolt']) - shot([]);
+  };
+
+  it('adds 30% of 250 to a Paris’s arrow, which no damage mod raises', () => {
+    expect(boltOf('paris')).toBeCloseTo(0.3 * 250, 9);
+  });
+
+  it('comes of a Kuva Bramma’s arrow alone, not its bombs', () => {
+    expect(boltOf('kuva-bramma')).toBeCloseTo(0.3 * 250, 9);
+  });
+});

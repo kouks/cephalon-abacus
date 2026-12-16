@@ -1430,6 +1430,32 @@
       "fields": {
         "effects": []
       }
+    },
+    {
+      "module": "thunderbolt",
+      "reason": "A 30% chance a projectile explodes for 250 Blast on the target, which no base damage or elemental mod raises but faction mods do, so faction counts once (its page). Its page doesn't say whether the explosion crits or inflicts a status; Concealed Explosives' page says its own doesn't, and the library takes the same [W?]. Only the arrow makes one, not what it sets off, such as a Kuva Bramma's bombs. Its page says the explosion dissolves the arrow, so it might stop what the arrow would set off after, which the library keeps [W?]. It doesn't fit the Lenz, and it does nothing on the Zhuge Prime, whose bolts already explode (its page).",
+      "fields": {
+        "compat": {
+          "exceptWeapons": ["lenz", "prisma-lenz", "zhuge-prime"]
+        },
+        "effects": [],
+        "spawns": [
+          {
+            "id": "thunderbolt",
+            "pct": 1,
+            "damageType": "blast",
+            "flat": 250,
+            "chance": 0.3,
+            "filter": {
+              "attackTags": ["projectile"],
+              "exceptTags": ["linked"]
+            },
+            "procRule": "never",
+            "critRule": "never",
+            "factionRule": "once"
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

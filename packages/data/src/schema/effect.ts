@@ -70,10 +70,14 @@ const valueSchema = z.union([z.number(), exprSchema], {
  */
 export const bodyPartSchema = z.enum(['head', 'weakPoint', 'body']);
 
-const filterSchema = object({
+const TAGS = {
   attackTags: list(z.string().min(1)).exactOptional(),
   /** Tags it leaves out, of those `attackTags` lets in: Arcane Acceleration's shotguns. */
   exceptTags: list(z.string().min(1)).exactOptional(),
+};
+
+const filterSchema = object({
+  ...TAGS,
   damageTypes: list(damageTypeSchema).exactOptional(),
   bodyPart: bodyPartSchema.exactOptional(),
 });
@@ -104,12 +108,7 @@ export const spawnInstanceSchema = object({
    * "weapon" is a copy of the hit (Melee Duplicate); "chosen" is the element the build picks
    * (Resupply); "proc" is each status's own type, one for each the hit inflicts (Cascadia Empowered).
    */
-  damageType: z.union([
-    damageTypeSchema,
-    z.literal('weapon'),
-    z.literal('chosen'),
-    z.literal('proc'),
-  ]),
+  damageType: z.union([damageTypeSchema, z.enum(['weapon', 'chosen', 'proc'])]),
   /**
    * Its damage before its share, in place of the hit's: Cascadia Empowered's 750, which none of the
    * weapon's bonuses change but faction, which it counts once.
@@ -122,6 +121,10 @@ export const spawnInstanceSchema = object({
    * share: Melee Duplicate's 25% to 100% (an orange crit makes none, the wiki and T-67).
    */
   onCrit: z.number().positive().max(1).exactOptional(),
+  /** Each hit makes it as likely as this, which the rank scales: Thunderbolt's 30% (its page). */
+  chance: z.number().positive().max(1).exactOptional(),
+  /** The attacks whose hits make it, by tag: Thunderbolt's arrows, not a Kuva Bramma's bombs. */
+  filter: object(TAGS).exactOptional(),
   /** A reload clears it (Resupply). */
   clearedByReload: z.literal(true).exactOptional(),
   /** Battery weapons don't get it (Resupply). */

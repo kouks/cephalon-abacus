@@ -1,5 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
+import type { SpawnInstance } from '@abacus/data/schema/effect';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Equipped } from './equip';
@@ -17,6 +18,12 @@ export type Spawn = Omit<CollectedSpawn, 'damageType'> & {
   readonly onProc?: string;
 };
 
+/** Its rank scales the chance a hit makes it, where it has one, or else its share (BIBLE §13). */
+const rankedOf = ({ onCrit, chance }: SpawnInstance, pct: number, share: number) => {
+  if (onCrit !== undefined) return { onCrit: onCrit * share };
+  return chance === undefined ? { pct: pct * share } : { chance: chance * share };
+};
+
 const choosesElement = ({ module }: Equipped) =>
   (module.spawns ?? []).some(({ damageType }) => damageType === 'chosen');
 
@@ -31,10 +38,8 @@ export const collectSpawns = (equipped: readonly Equipped[]) => ({
       const damageType = spawn.damageType === 'chosen' ? element : spawn.damageType;
       if (damageType === undefined) return [];
       const source = { id: module.id, name: module.name };
-      const { onCrit } = spawn;
       const pct = spawn.pct * (spawn.scalesWithAbilityStrength === true ? strength : 1);
-      const ranked = onCrit === undefined ? { pct: pct * share } : { onCrit: onCrit * share };
-      return [{ ...spawn, damageType, source, ...ranked }];
+      return [{ ...spawn, damageType, source, ...rankedOf(spawn, pct, share) }];
     }),
   ),
   warnings: equipped
@@ -44,8 +49,17 @@ export const collectSpawns = (equipped: readonly Equipped[]) => ({
 
 type Fitted = Pick<Weapon, 'class' | 'ammo' | 'slot'>;
 
-const fits = ({ notOnBatteries }: CollectedSpawn, { ammo }: Fitted) =>
-  notOnBatteries !== true || ammo?.reloadStyle !== 'battery';
+/** The attack it comes of: its weapon and tags (`attackTagsOf`). */
+type Making = { readonly weapon: Fitted; readonly tags: ReadonlySet<string> };
+
+/** Its filter lets the attack's tags in, as an effect's does (`selectEffects`). */
+const isLetIn = (
+  { attackTags, exceptTags = [] }: NonNullable<SpawnInstance['filter']>,
+  tags: ReadonlySet<string>,
+) => (attackTags?.some((tag) => tags.has(tag)) ?? true) && !exceptTags.some((tag) => tags.has(tag));
+
+const fits = ({ notOnBatteries, filter = {} }: CollectedSpawn, { weapon, tags }: Making) =>
+  (notOnBatteries !== true || weapon.ammo?.reloadStyle !== 'battery') && isLetIn(filter, tags);
 
 const isDoubledOn = ({ doubledFor = [] }: CollectedSpawn, weapon: Fitted) =>
   doubledFor.some((each) => each === weapon.slot || weapon.class.some((type) => type === each));
@@ -89,17 +103,21 @@ const copied = (spawns: readonly Spawn[]): readonly Spawn[] => {
 
 /**
  * The extra hits of an attack's hits on this weapon: doubled on the classes or slots a spawn says,
- * and none on a battery weapon for one that says so (the wiki's Resupply page).
+ * none on a battery weapon for one that says so (the wiki's Resupply page), and none of an attack
+ * its filter leaves out (Thunderbolt's page).
  */
 export const spawnsOf = (
   spawns: readonly CollectedSpawn[],
   library: Pick<Library, 'damageTypes'>,
-  weapon: Fitted,
+  making: Making,
 ): readonly Spawn[] =>
   copied(
     spawns
-      .filter((spawn) => fits(spawn, weapon))
+      .filter((spawn) => fits(spawn, making))
       .flatMap((spawn) =>
-        typedOf({ ...spawn, pct: spawn.pct * (isDoubledOn(spawn, weapon) ? 2 : 1) }, library),
+        typedOf(
+          { ...spawn, pct: spawn.pct * (isDoubledOn(spawn, making.weapon) ? 2 : 1) },
+          library,
+        ),
       ),
   );

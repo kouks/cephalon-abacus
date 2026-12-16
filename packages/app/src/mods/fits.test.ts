@@ -63,3 +63,13 @@ it('fits Split Flights to the bows but those its page rules out, and no crossbow
     expect(fits(flights, weaponOf(id))).toBe(false);
   }
 });
+
+it('fits Thunderbolt to the bows and crossbows but the Lenz and the Zhuge Prime (ABA-527)', () => {
+  const bolt = moduleOf('thunderbolt');
+  for (const id of ['paris', 'attica', 'zhuge']) {
+    expect(fits(bolt, weaponOf(id))).toBe(true);
+  }
+  for (const id of ['lenz', 'prisma-lenz', 'zhuge-prime']) {
+    expect(fits(bolt, weaponOf(id))).toBe(false);
+  }
+});

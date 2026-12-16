@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { SpawnInstance } from '#data/schema/effect.ts';
 import type { Module } from '#data/schema/module.ts';
 import { scenarioSchema } from '#data/schema/scenario.ts';
 import { scenario } from '#data/testing/fixtures.ts';
@@ -10,6 +11,20 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 const library = loadRealLibrary();
 
 const spawning = [...library.modules.values()].filter(({ spawns = [] }) => spawns.length > 0);
+
+const percent = (share: number) => `${String(Number((share * 100).toFixed(4)))}%`;
+
+/** When it comes: on a share of crits or of hits, of the attacks its filter lets in. */
+const whenOf = ({
+  onCrit,
+  chance,
+  filter,
+}: Pick<SpawnInstance, 'onCrit' | 'chance' | 'filter'>) => [
+  ...(onCrit === undefined ? [] : [`on ${percent(onCrit)} of crits`]),
+  ...(chance === undefined ? [] : [`on ${percent(chance)} of hits`]),
+  ...(filter?.attackTags === undefined ? [] : [`of ${filter.attackTags.join(' ')}`]),
+  ...(filter?.exceptTags === undefined ? [] : [`not of ${filter.exceptTags.join(' ')}`]),
+];
 
 const describeBuff = ({ name, rank, compat, spawns = [] }: Module) =>
   [
@@ -25,12 +40,12 @@ const describeBuff = ({ name, rank, compat, spawns = [] }: Module) =>
         clearedByReload,
         notOnBatteries,
         offDetonations,
-        onCrit,
         scalesWithAbilityStrength,
+        ...when
       }) =>
         [
           `extra hit of ${flat === undefined ? `${Number((pct * 100).toFixed(4))}%` : `${String(flat)} flat`} as ${damageType}, procs ${procRule}`,
-          ...(onCrit === undefined ? [] : [`on ${Number((onCrit * 100).toFixed(4))}% of crits`]),
+          ...whenOf(when),
           ...doubledFor.map((each) => `doubled for ${each}`),
           ...(clearedByReload === true ? ['cleared by a reload'] : []),
           ...(notOnBatteries === true ? ['not on batteries'] : []),
@@ -49,6 +64,7 @@ describe('the seed modules that make extra hits (BIBLE §13)', () => {
         "Toxic Lash r3 | primary secondary melee archgun | extra hit of 30% as toxin, procs always, doubled for melee, × ability strength",
         "Xata's Whisper r3 | primary secondary melee archgun | extra hit of 26% as void, procs statusChance, off Blast detonations too, × ability strength",
         "Resupply r3 | primary secondary | extra hit of 25% as chosen, procs always, doubled for sniper, cleared by a reload, not on batteries, × ability strength",
+        "Thunderbolt r3 | primary | extra hit of 250 flat as blast, procs never, on 30% of hits, of projectile, not of linked",
       ]
     `);
   });
