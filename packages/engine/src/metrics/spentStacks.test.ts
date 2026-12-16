@@ -159,3 +159,21 @@ describe('Melee Animosity in a rotation (the wiki’s page, ABA-312)', () => {
     expect(trace.filter((hit) => !isHeavy(hit)).every((hit) => animosityOf(hit) === 0)).toBe(true);
   });
 });
+
+describe('Melee Animosity under slams (its wiki page, ABA-502)', () => {
+  const SLAM = attackOf('slam', { fireRate: 2, ammoCost: 0, statusChance: 0, flags: ['slam'] });
+
+  it('gains no stack from a slam, which is no normal attack', () => {
+    const { trace } = simulateBuild({
+      attacks: [SLAM],
+      weaponChange: {
+        melee: { range: 2.9, comboDuration: 5, followThrough: 0.6, stanceClass: 'heavy-blade' },
+      },
+      modules: [ANIMOSITY],
+      build: { conditionals: { all: 'off', overrides: [] } },
+      scenario: { duration: 4 },
+    });
+    expect(trace.length).toBeGreaterThan(2);
+    expect(trace.map((hit) => hit.switches?.[0]?.stacks ?? 0)).toEqual(trace.map(() => 0));
+  });
+});

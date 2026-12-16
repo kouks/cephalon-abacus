@@ -83,11 +83,23 @@ describe('rivenOf', () => {
   it('says what it leaves out, and makes no effect of it', () => {
     const { module, leftOut } = made([
       { stat: 'damage', shown: 100 },
-      { stat: 'slideCritChance', shown: 120 },
+      { stat: 'finisherDamage', shown: 120 },
     ]);
     expect(module.effects.map(({ bucket }) => bucket)).toEqual(['damage.base']);
-    expect(leftOut).toEqual([
-      'Critical Chance on Slide Attack: the engine leaves out a slide attack, which no attack tag names',
+    expect(leftOut).toEqual(['Finisher Damage: the engine leaves out finishers']);
+  });
+
+  it('gives a slide or a slam alone its stat (ABA-502)', () => {
+    const { module } = made(
+      [
+        { stat: 'slideCritChance', shown: 120 },
+        { stat: 'slamDamage', shown: 90 },
+      ],
+      { slot: 'melee' },
+    );
+    expect(module.effects.map(({ bucket, filter }) => [bucket, filter?.attackTags])).toEqual([
+      ['crit.chance', ['slide']],
+      ['damage.multiplier.slam', ['slam']],
     ]);
   });
 

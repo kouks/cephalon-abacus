@@ -31,12 +31,13 @@ const stanceClassOf = (gun: LuaTable, weaponClass: WeaponClass | undefined) => {
   return stanceClassSchema.safeParse(own ? family : weaponClass).data;
 };
 
-/** Its slide attack: 2 combo points (ABA-88). */
+/** Its slide attack: 2 combo points (ABA-88), flagged for what reaches slides alone (ABA-502). */
 const slideOf = (gun: LuaTable, normal: Fields) => {
   const total = numberAt(gun, 'SlideAttack');
   if (!total) return [];
   const damage = scaledTo(normal, total);
-  return [{ ...normal, id: 'slide', name: 'Slide Attack', damage, comboPoints: 2 }];
+  const flags = [...((normal['flags'] as readonly string[] | undefined) ?? []), 'slide'];
+  return [{ ...normal, id: 'slide', name: 'Slide Attack', damage, comboPoints: 2, flags }];
 };
 
 const attacksOf = (

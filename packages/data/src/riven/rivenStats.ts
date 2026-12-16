@@ -12,6 +12,8 @@ export type RivenStat = {
   readonly op?: 'ADD';
   /** Once more on heavy attacks: "x2 for Heavy Attacks". */
   readonly heavyToo?: true;
+  /** On the attacks with this flag alone: a slide attack's (ABA-502). */
+  readonly onlyOn?: string;
   /** Only a spliced trait has it: a riven has at most one (Update 44.1). */
   readonly spliced?: true;
   /** Why a stat changes nothing here. */
@@ -72,7 +74,7 @@ export const RIVEN_STATS = {
   heavyEfficiency: percent('heavy.efficiency', { op: 'ADD' }),
   comboChance: percent('combo.chance', { op: 'ADD' }),
   comboGainChance: unmodelled('the chance to gain combo count', { negated: true }),
-  slideCritChance: unmodelled('a slide attack, which no attack tag names'),
+  slideCritChance: percent('crit.chance', { onlyOn: 'slide' }),
   finisherDamage: unmodelled('finishers'),
   recoil: unmodelled('recoil'),
   zoom: unmodelled('zoom'),
@@ -91,8 +93,8 @@ export const RIVEN_STATS = {
   ammoEfficiency: percent('ammoEfficiency', { op: 'ADD', negated: true, ...spliced }),
   heavyWindUp: percent('heavy.windUp', spliced),
   reloadWhileHolstered: percent('holsterReload', { op: 'ADD', ...spliced }),
-  heavyDamage: unmodelled('melee damage on heavy attacks, whose bucket no source gives', spliced),
-  slamDamage: unmodelled('a slam attack, which no attack tag names', spliced),
+  heavyDamage: percent('damage.base', { onlyOn: 'heavy', ...spliced }),
+  slamDamage: percent('damage.multiplier.slam', { onlyOn: 'slam', ...spliced }),
   parryAngle: unmodelled('parry angle', spliced),
 } as const satisfies Record<string, RivenStat>;
 

@@ -35,6 +35,10 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   // Killing Blow's: it adds to Pressure Point (its page).
   'Melee Damage On Heavy Attack': { bucket: 'damage.base', filter: { attackTags: ['heavy'] } },
   'Heavy Attack Wind Up Speed': { bucket: 'heavy.windUp' },
+  // Maiming Strike's: it adds to True Steel (its page), on slide attacks alone (ABA-502).
+  'Critical Chance for Slide Attack': { bucket: 'crit.chance', filter: { attackTags: ['slide'] } },
+  // Seismic Wave's: a multiplier of its own on base damage (its page), on slams alone.
+  'Slam Attack Damage': { bucket: 'damage.multiplier.slam', filter: { attackTags: ['slam'] } },
   'Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
   'Additional Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
   // Target Acquired's: it adds to the weapon's own headshot bonus (its page: the Vectis's 30% is 90%).

@@ -19,13 +19,32 @@ export const overloadShare = ({ gunCOMode, flags }: Attack): number => {
 export const basedDamage = (base: number, totals: BucketTotals): number =>
   aggregate(totalIn(totals, 'base.damage'), base);
 
+const OWN = 'damage.multiplier.';
+
+/**
+ * Each multiplier of its own on base damage: Seismic Wave's "multiplicative to base damage" (its
+ * page, ABA-502). One with nothing on it is left out.
+ */
+const ownMultipliers = (totals: BucketTotals) =>
+  [...totals]
+    .filter(([bucket, total]) => bucket.startsWith(OWN) && total.contributions.length > 0)
+    .map(([, total]) => total);
+
+/** The modded base, times each multiplier of its own, which the trace shows beside its bonuses. */
+const withOwn = (modded: ModdedStat, totals: BucketTotals): ModdedStat => {
+  const own = ownMultipliers(totals);
+  if (own.length === 0) return modded;
+  const value = own.reduce((product, total) => product * aggregate(total, 1), modded.value);
+  return { ...modded, value: Math.max(value, 0), totals: [...modded.totals, ...own] };
+};
+
 /**
  * (Total base damage + base bonuses) × (1 + damage.base), with Condition Overload's bonuses as the
  * attack takes them (its `gunCOMode`, the wiki's Condition Overload (Mechanic) page, BIBLE §5):
  * beside the others, as a share of them, times them, or not at all. Beside them, they count the
  * weapon's own base alone, not what an Incarnon evolution adds to it (the page, T-95).
  */
-export const modBase = (base: number, totals: BucketTotals, attack: Attack): ModdedStat => {
+const bonusedBase = (base: number, totals: BucketTotals, attack: Attack): ModdedStat => {
   const based = totalIn(totals, 'base.damage');
   const start = basedDamage(base, totals);
   const bonus = totalIn(totals, 'damage.base');
@@ -44,3 +63,7 @@ export const modBase = (base: number, totals: BucketTotals, attack: Attack): Mod
     totals: [...whereAny(based), joined],
   };
 };
+
+/** The modded base: with its bonuses, then times each multiplier of its own (Seismic Wave's). */
+export const modBase = (base: number, totals: BucketTotals, attack: Attack): ModdedStat =>
+  withOwn(bonusedBase(base, totals, attack), totals);

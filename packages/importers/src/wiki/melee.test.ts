@@ -73,11 +73,12 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(attacks.find(({ id }) => id === 'slide')).toMatchObject({
       damage: { impact: 60, slash: 240 },
       comboPoints: 2,
+      flags: ['canHeadshot', 'canCrit', 'slide'],
     });
     expect(attacks.find(({ id }) => id === 'slam')).toMatchObject({
       aoe: { radius: 5, curve: 'linear' },
       comboPoints: 2,
-      flags: ['isAoE', 'canCrit'],
+      flags: ['isAoE', 'canCrit', 'slam'],
     });
   });
 

@@ -16,6 +16,10 @@ export const attackFlagSchema = z.enum([
   'incarnon',
   /** A heavy attack on a Tennokai opportunity, which keeps the combo (BIBLE §12). The engine sets it. */
   'tennokai',
+  /** A melee slide attack: what Maiming Strike's critical chance reaches (ABA-502). */
+  'slide',
+  /** A melee slam or heavy slam: what Seismic Wave's damage reaches (ABA-502). */
+  'slam',
   /** A glaive's bounce explosion, which Volatile Rebound's chance sets off (ABA-442). */
   'bounce',
   /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
