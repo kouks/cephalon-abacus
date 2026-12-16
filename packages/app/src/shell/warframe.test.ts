@@ -35,12 +35,15 @@ it('lists auras for the aura, and Warframe arcanes for the arcanes, not the othe
     'dead-eye',
     'elemental-focus',
     'empowered-blades',
+    'holster-amp',
+    'melee-guidance',
     'pistol-amp',
     'ready-steel',
     'rifle-amp',
     'shield-disruption',
     'shotgun-amp',
     'steel-charge',
+    'swift-momentum',
     'worthy-comradery',
   ]);
   const arcanes = warframeOptionsOf('arcane2', { arcane1: ARACHNE }, library).map(({ id }) => id);

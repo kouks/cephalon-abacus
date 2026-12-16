@@ -417,6 +417,29 @@
           }
         ]
       }
+    },
+    {
+      "module": "spring-loaded-blade",
+      "reason": "Its two stacks each run out on their own timer (its page: \"two stacks give up to +2 m, each with its own timer\"), not one at a time as a Galvanized mod's do.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "range",
+            "op": "ADD",
+            "value": 1,
+            "condition": {
+              "trigger": "onStatus",
+              "target": "self",
+              "stacks": {
+                "max": 2,
+                "perTrigger": 1,
+                "decay": "one",
+                "duration": 24
+              }
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

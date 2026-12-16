@@ -12,57 +12,6 @@ export type Stat = {
   };
 };
 
-const RIFLES = ['rifle', 'bow', 'crossbow', 'launcher', 'sniper', 'speargun'];
-const PISTOLS = ['pistol', 'dual-pistol', 'shotgun-sidearm', 'dual-shotgun', 'thrown', 'crossbow'];
-const EVERY_WEAPON = [
-  'primary',
-  'secondary',
-  'melee',
-  'archgun',
-  'archmelee',
-  'companion',
-  'exalted',
-  'amp',
-  'railjack',
-];
-
-/**
- * A mod's `Type`: the slots and classes it fits, and its kind. A Warframe mod's stats are the
- * Warframe's, which no weapon reads, so it has no effects (`frame`); the library has it for its set.
- */
-export const MOD_TYPES: Readonly<
-  Record<string, { readonly kind: 'mod' | 'aura'; readonly compat: object; readonly frame?: true }>
-> = {
-  Rifle: { kind: 'mod', compat: { slots: ['primary'], classes: RIFLES } },
-  'Assault Rifle': { kind: 'mod', compat: { slots: ['primary'], classes: ['rifle'] } },
-  Sniper: { kind: 'mod', compat: { slots: ['primary'], classes: ['sniper'] } },
-  Shotgun: { kind: 'mod', compat: { slots: ['primary'], classes: ['shotgun'] } },
-  Primary: { kind: 'mod', compat: { slots: ['primary'] } },
-  // A tome takes "standard Secondary Weapon mods" too (the Grimoire's and Noctua's pages, ABA-435).
-  Pistol: { kind: 'mod', compat: { slots: ['secondary'], classes: [...PISTOLS, 'tome'] } },
-  Melee: { kind: 'mod', compat: { slots: ['melee'] } },
-  // A glaive's: the Wolf Sledge throws too, but takes none (its page, ABA-442).
-  'Thrown Melee': { kind: 'mod', compat: { slots: ['melee'], classes: ['glaive'] } },
-  Warframe: { kind: 'mod', compat: { slots: ['warframe'] }, frame: true },
-  Aura: { kind: 'aura', compat: { slots: EVERY_WEAPON } },
-};
-
-export const RARITIES: Readonly<Record<string, string>> = {
-  Common: 'common',
-  Uncommon: 'uncommon',
-  Rare: 'rare',
-  Legendary: 'legendary',
-};
-
-/** The classes whose cards look their own; any other class looks as its rarity. */
-export const FAMILIES: Readonly<Record<string, string>> = {
-  Amalgam: 'amalgam',
-  Archon: 'archon',
-  Galvanized: 'galvanized',
-  Peculiar: 'peculiar',
-  Requiem: 'requiem',
-};
-
 const TYPES = ['Heat', 'Cold', 'Electricity', 'Toxin', 'Blast', 'Corrosive', 'Gas', 'Magnetic'];
 const ELEMENTS = [...TYPES, 'Radiation', 'Viral'];
 const PHYSICAL = ['Impact', 'Puncture', 'Slash'];
@@ -79,9 +28,17 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   'Critical Damage': { bucket: 'crit.damage' },
   'Weak Point Critical Chance': { bucket: 'crit.chanceWeakPoint' },
   'Weak Point Damage': { bucket: 'weakPoint.damage', op: 'ADD' },
+  'Weakpoint Damage': { bucket: 'weakPoint.damage', op: 'ADD' },
   'Status Chance': { bucket: 'status.chance' },
   'Status Duration': { bucket: 'status.duration' },
   'Status Damage': { bucket: 'status.damage' },
+  // Killing Blow's: it adds to Pressure Point (its page).
+  'Melee Damage On Heavy Attack': { bucket: 'damage.base', filter: { attackTags: ['heavy'] } },
+  'Heavy Attack Wind Up Speed': { bucket: 'heavy.windUp' },
+  'Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
+  'Additional Combo Count Chance': { bucket: 'combo.chance', op: 'ADD' },
+  // Target Acquired's: it adds to the weapon's own headshot bonus (its page: the Vectis's 30% is 90%).
+  'to Headshot Multiplier': { bucket: 'headshot.damage' },
   'Heavy Attack Efficiency': { bucket: 'heavy.efficiency', op: 'ADD' },
   'Ammo Maximum': { bucket: 'ammoMax' },
   'Ammo Efficiency': { bucket: 'ammoEfficiency', op: 'ADD' },
@@ -118,6 +75,9 @@ export const FLAT_STATS: Readonly<Record<string, Stat & { readonly unit: string 
   'Initial Combo': { bucket: 'combo.initial', op: 'ADD', unit: '' },
   'Beam Range': { bucket: 'range', op: 'ADD', unit: 'm' },
   'Combo Duration': { bucket: 'combo.duration', op: 'ADD', unit: 's' },
+  'Melee Combo Duration': { bucket: 'combo.duration', op: 'ADD', unit: 's' },
+  // Reach's: metres, though the text has no unit (its page).
+  Range: { bucket: 'range', op: 'ADD', unit: '' },
 };
 
 /** `xN Damage to <faction>`: its `factionModGroup` (factions.json). */
@@ -142,6 +102,8 @@ export const IGNORED_STATS: ReadonlySet<string> = new Set([
 export const IGNORED_SENTENCES: readonly RegExp[] = [
   /^Improves the Blast Radius of weapons with Radial Attacks$/,
   /^Converts Secondary ammo pickups to [\d.]+% of Ammo Pick Up$/,
+  // An aura's share for the rest of the squad: the player's own is its "You lose" line (Melee Guidance).
+  /^Squadmates gain /,
 ];
 
 /** Whole sentences that lock a stat: Acuity's multishot. */

@@ -30,6 +30,8 @@ const HELD: ReadonlySet<Trigger> = new Set([
   'whileEnergyAt90',
   'whileBuffingAllies',
   'whileInvisible',
+  'whileLifted',
+  'whileOpenToMercy',
   'whileThroughShields',
   'whileOutsideField',
 ]);
