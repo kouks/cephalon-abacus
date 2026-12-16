@@ -73,8 +73,8 @@ const traceOf = ({ factors, perType, procs, dots, met, built }: Traced): HitTrac
   ...(built.statusTypes === undefined ? {} : { statusTypes: built.statusTypes }),
 });
 
-/** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */
-export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
+/** A hit's damage before its procs: its crit, the layer it met, its factors and each crit tier's. */
+const hitDamage = (built: BuiltAttack, at: At) => {
   const { attack, totals, assumptions, composition } = built;
   const crit = hitCrit(attack, { ...at.part, totals, assumptions });
   const met =
@@ -93,8 +93,20 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const shared = { types, multiplier, after };
   const capped = capsOf(built, at.defence, tierDamage(shared, crit.tiers));
   const factors = [...chain, ...least, ...after, ...capped.factors];
+  return { crit, met, chain, types, factors, tiers: capped.tiers };
+};
+
+/**
+ * Each crit tier's damage of one hit, without its procs, DoTs or trace: what a layer it meets takes
+ * (ABA-498). `resolveHit`'s tiers, at a fraction of the cost.
+ */
+export const hitTiers = (built: BuiltAttack, at: At): HitResult['tiers'] =>
+  hitDamage(built, at).tiers;
+
+/** Phase B (BIBLE §3): one hit on one part of a target, with the mean of its crit tiers. */
+export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
+  const { crit, met, chain, types, factors, tiers } = hitDamage(built, at);
   const perType = new Map(types.map(({ type }) => [type, damageOf(type, factors)]));
-  const { tiers } = capped;
   const roller = at.roller ?? EXPECTED_ROLLER;
   const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const { procs, extra, hooked } = withHookProcs(built, rolled, roller);
