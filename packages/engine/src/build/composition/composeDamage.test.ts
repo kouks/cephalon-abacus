@@ -155,6 +155,12 @@ describe('damage bonuses', () => {
     expect(moddedBase.totals.map(({ bucket }) => bucket)).toContain('damage.multiplier.slam');
   });
 
+  it('charged chamber on a vectis with serration deals 834.75 (its page, ABA-504)', () => {
+    const chamber = mod('charged-chamber', [add('damage.multiplier.firstShot', 0.4)]);
+    const { moddedBase } = compose({ damage: { impact: 225 }, modules: [SERRATION, chamber] });
+    expect(moddedBase.value).toBeCloseTo(834.75, 9);
+  });
+
   it('never take it below zero', () => {
     const hit = compose({ modules: [mod('riven', [add('damage.base', -1.5)])] });
     expect(hit.moddedBase.value).toBe(0);

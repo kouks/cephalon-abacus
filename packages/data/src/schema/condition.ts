@@ -60,6 +60,11 @@ const namedTriggerSchema = z.enum([
   'whileThroughShields',
   'whileAiming',
   /**
+   * A magazine's first shot: the counter, rounded up, reads one less than its most after it
+   * (Primed Chamber's page). A fight sets it shot by shot; elsewhere the scenario does.
+   */
+  'whileFirstInMagazine',
+  /**
    * Shooting into the field around the enemy from outside it, which the scenario says: Magnetize's,
    * whose bullets from outside take x3 more (T-123, ABA-393).
    */

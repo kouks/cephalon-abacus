@@ -1,6 +1,7 @@
 import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
+import { isFirstInMagazine, withFirstShot } from './firstShot';
 import type { Handler } from './run';
 import { resetBy } from './resets';
 import { spentBy } from './spent';
@@ -17,11 +18,17 @@ const firing = ({ switching, incarnon, fight, enemy }: Setup, armed: Armed): Set
   ...(incarnon === undefined ? {} : { incarnon }),
 });
 
-/** The stacks the build's switches are at: those they start with where none earn any. */
-const stacksOf = (switching: Switching | undefined, state: Fighting, at: number) =>
-  switching === undefined
-    ? new Map<string, number>()
-    : stacksNow(switching.conditionals, state.switches ?? NO_STATUSES, at);
+/**
+ * The stacks the build's switches are at: those they start with where none earn any, and a
+ * magazine's first shot as the shot is (ABA-504).
+ * shortcut: the first shot counts the magazine as the fight began, not as switches change it.
+ */
+const stacksOf = ({ switching, cycle }: Setup, state: Fighting, at: number) => {
+  if (switching === undefined) return new Map<string, number>();
+  const { conditionals } = switching;
+  const stacks = stacksNow(conditionals, state.switches ?? NO_STATUSES, at);
+  return withFirstShot(stacks, conditionals, isFirstInMagazine(cycle, state.cycle));
+};
 
 /**
  * The firing mode at the stacks the build's switches are at, at a time (BIBLE §13): an Incarnon
@@ -29,7 +36,7 @@ const stacksOf = (switching: Switching | undefined, state: Fighting, at: number)
  */
 export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
   const { switching, incarnon } = setup;
-  const stacks = stacksOf(switching, state, at);
+  const stacks = stacksOf(setup, state, at);
   if (isInForm(state, at) && incarnon !== undefined) {
     return firing(setup, incarnon.armedAt(stacks));
   }
