@@ -43,6 +43,16 @@ describe('the wiki’s worked ticks (Damage/Calculation), before target defences
   });
 });
 
+describe('the body shot double-dip (Meticulous Aim’s page, ABA-522)', () => {
+  it('is body shot damage in the seed, and in the tick: -45% twice on a body hit', () => {
+    const aim = mod('meticulous-aim', [add('bodyshot.damage', -0.45)]);
+    const tick = dotOf({ slash: 1000 }, { modules: [aim] });
+    const bodyshot = tick.factors.filter(({ name }) => name === 'bodyPart');
+    expect(tick.seed).toBeCloseTo(550, 9);
+    expect(bodyshot.map(({ value }) => value)).toEqual([0.55]);
+  });
+});
+
 describe('the faction double-dip (the wiki’s Slash page)', () => {
   const ratio = (value: number) =>
     dotOf({ slash: 1000 }, { modules: [bane(value)], target: GRINEER }).damage /
@@ -122,6 +132,7 @@ describe('what a tick takes, and what it doesn’t', () => {
       'element',
       'faction',
       'headshot',
+      'bodyPart',
       'statusDamage',
       'vulnerability toxin',
       'layer toxin',

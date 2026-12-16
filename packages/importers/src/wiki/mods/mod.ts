@@ -5,9 +5,24 @@ import { field, listAt, lookup, numberAt, slugOf, stringAt } from '../read';
 import { readDescription } from './lines';
 import { modPolarityOf } from '../polarity';
 
-import { FAMILIES, MOD_TYPES, RARITIES } from './modTypes';
+import type { AugmentTargets } from './modTypes';
+import { FAMILIES, MOD_TYPES, RARITIES, augmentType } from './modTypes';
 
-export type ModContext = { readonly notes: Notes; readonly gameVersion: string };
+export type ModContext = {
+  readonly notes: Notes;
+  readonly gameVersion: string;
+  /** The library's weapons by name, for an augment's `Type` (ABA-522). Absent: none. */
+  readonly augments?: AugmentTargets;
+};
+
+/** Its `Type`'s slots, classes and kind, or its weapon's, where it is that weapon's augment. */
+const typeOf = (mod: LuaTable, { notes, augments }: ModContext) => {
+  const type = stringAt(mod, 'Type');
+  const weapon = type === undefined ? undefined : augments?.get(type);
+  return weapon === undefined
+    ? lookup(MOD_TYPES, type, { notes, at: 'Type' })
+    : augmentType(weapon);
+};
 
 /** Flawed mods are the starter copies, kept out of the groups the rest share. */
 const isGrouped = (name: unknown): name is string =>
@@ -79,9 +94,10 @@ export const sourceOf = (mod: LuaTable, name: string) =>
   `https://wiki.warframe.com/w/${(stringAt(mod, 'Link') ?? name).replaceAll(' ', '_')}`;
 
 /** One of the wiki's mods as ours (ABA-159), for its overrides and then the schema. */
-export const modOf = (mod: LuaTable, { notes, gameVersion }: ModContext) => {
+export const modOf = (mod: LuaTable, context: ModContext) => {
+  const { notes, gameVersion } = context;
   const name = stringAt(mod, 'Name') ?? '';
-  const type = lookup(MOD_TYPES, stringAt(mod, 'Type'), { notes, at: 'Type' });
+  const type = typeOf(mod, context);
   const { effects, locks } = readOf(mod, type?.frame === true, notes);
   return {
     id: slugOf(name),

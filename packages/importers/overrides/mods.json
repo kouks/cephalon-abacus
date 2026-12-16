@@ -550,6 +550,200 @@
           }
         ]
       }
+    },
+    {
+      "module": "toxic-sequence",
+      "reason": "Its +1 'Sequence' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its status duration is in.",
+      "fields": {}
+    },
+    {
+      "module": "gilded-truth",
+      "reason": "Its +1 'Truth' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its fire rate is in.",
+      "fields": {}
+    },
+    {
+      "module": "gleaming-blight",
+      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its status chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "justice-blades",
+      "reason": "Its +1 'Justice' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its melee damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "eroding-blight",
+      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its magazine is in.",
+      "fields": {}
+    },
+    {
+      "module": "deadly-sequence",
+      "reason": "Its +1 'Sequence' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its critical chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "scattered-justice",
+      "reason": "Its +1 'Justice' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its multishot is in. It fits the Hek and Kuva Hek, not the Vaykor Hek, which has a Justice effect of its own (its page, from DE's Update 35.6 notes).",
+      "fields": {
+        "compat": {
+          "families": null,
+          "weapons": ["hek", "kuva-hek"]
+        }
+      }
+    },
+    {
+      "module": "blade-of-truth",
+      "reason": "Its +1 'Truth' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its melee damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "entropy-flight",
+      "reason": "Its +1 'Entropy' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its projectile speed is in. Its page has it \"exclusive to the Kestrel\", so the Kestrel Prime doesn't take it.",
+      "fields": {
+        "compat": {
+          "families": null,
+          "weapons": ["kestrel"]
+        }
+      }
+    },
+    {
+      "module": "stockpiled-blight",
+      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its magazine is in. Its page has it \"exclusive to the Kunai\", so the Mk1-Kunai doesn't take it.",
+      "fields": {
+        "compat": {
+          "families": null,
+          "weapons": ["kunai"]
+        }
+      }
+    },
+    {
+      "module": "toxic-blight",
+      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its Toxin is in.",
+      "fields": {}
+    },
+    {
+      "module": "bright-purity",
+      "reason": "Its +1 'Purity' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its melee damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "shattering-justice",
+      "reason": "Its +1 'Justice' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its status chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "sequence-burn",
+      "reason": "Its +1 'Sequence' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its beam range is in.",
+      "fields": {}
+    },
+    {
+      "module": "lasting-purity",
+      "reason": "Its +1 'Purity' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its damage while aiming is in.",
+      "fields": {}
+    },
+    {
+      "module": "stinging-truth",
+      "reason": "\"+40 Magazine Capacity\" is a flat 40 rounds, added after the other magazine mods (its page). Its +1 'Truth' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "magazine",
+            "op": "ADD",
+            "value": 40
+          }
+        ]
+      }
+    },
+    {
+      "module": "entropy-burst",
+      "reason": "\"+20 Final Status Chance\" adds 20% to the status chance after every multiplier, so the Supra's 30% is 50% (its page). Its +1 'Entropy' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "status.chance",
+            "op": "ADD",
+            "value": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "module": "meticulous-aim",
+      "reason": "+105% headshot damage, added to the other headshot bonuses such as Target Acquired's, and -45% body shot damage, which multiplies the rest on any hit but a headshot and counts twice on its DoTs (its page).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "headshot.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.05
+          },
+          {
+            "bucket": "bodyshot.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": -0.45
+          }
+        ]
+      }
+    },
+    {
+      "module": "amanata-pressure",
+      "reason": "Its random status on heavy attacks at a combo of 8x needs a rule that picks statuses at random (ABA-526): only its melee damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "higasa-serration",
+      "reason": "Its alternate fire's random status needs a rule that picks statuses at random (ABA-526): only its damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "dizzying-rounds",
+      "reason": "Its stun and finisher opening within 8 m have no effect on damage: a fight has no finishers. Only its status chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "efficient-beams",
+      "reason": "It spends ammo only on a beam that deals damage, and every beam of a fight hits its enemy, so that changes nothing. Only its status chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "photon-overcharge",
+      "reason": "Its energy orbs have no effect on damage: only its critical damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "metamorphic-magazine",
+      "reason": "Its petrify is crowd control, with no effect on damage: only its magazine and ammo are in.",
+      "fields": {}
+    },
+    {
+      "module": "bhisaj-bal",
+      "reason": "Its health restore has no effect on damage: only its status chance is in.",
+      "fields": {}
+    },
+    {
+      "module": "amalgam-daikyu-target-acquired",
+      "reason": "Its life steal on Nikanas and its arrow pickup have no effect on the Daikyu's damage: a fight picks up no ammo. Only its headshot damage is in.",
+      "fields": {}
+    },
+    {
+      "module": "amalgam-argonak-metal-auger",
+      "reason": "Its armor strip is by a dagger's hits, the melee weapon's, which a build of the Argonak doesn't swing: asked on ABA-433. Its reveal has no effect on damage. Only its punch through is in.",
+      "fields": {}
+    },
+    {
+      "module": "amalgam-furax-body-count",
+      "reason": "Its +45% fire rate is the secondary weapon's, which a build of the Furax doesn't fire: asked on ABA-433. Its Blast on melee kills reaches enemies in 15 m, and a fight has one. Only its combo duration is in.",
+      "fields": {}
+    },
+    {
+      "module": "amalgam-javlok-magazine-warp",
+      "reason": "Its +100% combo count chance is while blocking with a melee shield, which a build of the Javlok doesn't do: asked on ABA-433. Only its magazine is in.",
+      "fields": {}
+    },
+    {
+      "module": "amalgam-ripkas-true-steel",
+      "reason": "Its +20% reload speed is a shotgun's, which a build of the Ripkas doesn't fire: asked on ABA-433. Gore has no effect on damage. Only its critical chance is in.",
+      "fields": {}
     }
   ],
   "leftOut": [
@@ -580,6 +774,26 @@
     {
       "module": "sensate-strike",
       "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    },
+    {
+      "module": "exalted-blade",
+      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+    },
+    {
+      "module": "hysteria",
+      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+    },
+    {
+      "module": "primal-fury",
+      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+    },
+    {
+      "module": "ravenous-wraith",
+      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+    },
+    {
+      "module": "serene-storm",
+      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
     }
   ],
   "corrections": [

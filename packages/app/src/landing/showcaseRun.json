@@ -1211,6 +1211,11 @@
                 "effects": []
               },
               {
+                "name": "bodyPart",
+                "value": 1,
+                "effects": []
+              },
+              {
                 "name": "statusDamage",
                 "value": 1,
                 "effects": []
@@ -5909,6 +5914,11 @@
               },
               {
                 "name": "headshot",
+                "value": 1,
+                "effects": []
+              },
+              {
+                "name": "bodyPart",
                 "value": 1,
                 "effects": []
               },

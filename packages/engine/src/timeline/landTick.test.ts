@@ -130,6 +130,7 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
       'element',
       'faction',
       'headshot',
+      'bodyPart',
       'statusDamage',
       'vulnerability',
       'layer',

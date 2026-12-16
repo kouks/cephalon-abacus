@@ -34,3 +34,9 @@ export const headshotFactor = (procTotals: BucketTotals): Factor => {
   const total = memberTotal(procTotals, 'headshot.damage');
   return factor('headshot', aggregate(total, 1), total.contributions);
 };
+
+/** Body shot damage a second time, on the ticks of a body hit's procs, as headshot damage counts (Meticulous Aim's page: "always applied twice" to them). */
+export const bodyshotFactor = (procTotals: BucketTotals): Factor => {
+  const total = memberTotal(procTotals, 'bodyshot.damage');
+  return factor('bodyPart', aggregate(total, 1), total.contributions);
+};

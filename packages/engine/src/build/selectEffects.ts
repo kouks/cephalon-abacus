@@ -36,10 +36,14 @@ export const selectionOf = (weapon: Weapon, attack: Attack): Selection => ({
   attackTags: attackTagsOf(weapon, attack),
 });
 
+/** A hit on the parts counts for one: `body` for any of them but a head. */
+const isOn = (part: BodyPart, parts: ReadonlySet<BodyPart> | undefined) =>
+  part === 'body' ? parts?.has('head') === false : parts?.has(part) === true;
+
 /** A bucket without a scope (fire rate, magazine) is not about damage, so it reaches everything. */
 const reaches = ({ scope: reach, bodyPart }: Bucket, { scope, bodyParts }: Selection) => {
   const isInScope = Object.keys(reach).length === 0 || reach[scope] !== undefined;
-  return isInScope && (bodyPart === undefined || bodyParts?.has(bodyPart) === true);
+  return isInScope && (bodyPart === undefined || isOn(bodyPart, bodyParts));
 };
 
 const matches = <Value>(wanted: readonly Value[] | undefined, has: (value: Value) => boolean) =>
@@ -51,7 +55,7 @@ const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) =>
     matches(filter.attackTags, (tag) => selection.attackTags.has(tag)) &&
     !(filter.exceptTags ?? []).some((tag) => selection.attackTags.has(tag)) &&
     matches(filter.damageTypes, (type) => type === selection.damageType) &&
-    matches(parts, (part) => selection.bodyParts?.has(part) === true)
+    matches(parts, (part) => isOn(part, selection.bodyParts))
   );
 };
 

@@ -9,30 +9,8 @@ import { stringAt, tablesIn } from '../read';
 
 import type { LeftOutModule, ModImport, ModOverride } from './importMods';
 import { importArcanes, importMods } from './importMods';
-
-/** The library file each `Type` goes in: `mods/<file>.json`, `arcanes/<file>.json`. */
-const FILES = {
-  mods: {
-    Rifle: 'rifle',
-    'Assault Rifle': 'rifle',
-    Sniper: 'rifle',
-    Shotgun: 'shotgun',
-    Primary: 'primary',
-    Pistol: 'pistol',
-    Melee: 'melee',
-    'Thrown Melee': 'melee',
-    Warframe: 'warframe',
-    Aura: 'aura',
-  },
-  arcanes: {
-    Primary: 'primary',
-    Bow: 'primary',
-    Shotgun: 'primary',
-    Secondary: 'secondary',
-    Melee: 'melee',
-    Warframe: 'warframe',
-  },
-} as const satisfies Record<string, Record<string, string>>;
+import type { AugmentTargets } from './modTypes';
+import { FILES } from './modTypes';
 
 export type Folder = keyof typeof FILES;
 
@@ -49,6 +27,8 @@ export type ModuleSources = {
   readonly corrections?: Readonly<Partial<Record<Folder, readonly Correction[]>>>;
   /** The library's sets (`sets/`): a piece of another waits for it. */
   readonly sets: ReadonlySet<string>;
+  /** The library's weapons: an augment fits one (ABA-522) and goes in `mods/augments.json`. */
+  readonly weapons: AugmentTargets;
   readonly gameVersion: string;
 };
 
@@ -95,8 +75,11 @@ const outcomeOf = (module: Module, judged: Judged, sets: ReadonlySet<string>): O
   return overridden.has(module.id) ? 'overridden' : fromNotes(module, judged);
 };
 
-const fileOf = (folder: Folder, entry: LuaTable): string =>
-  (FILES[folder] as Readonly<Record<string, string>>)[stringAt(entry, 'Type') ?? ''] ?? '';
+const fileOf = (folder: Folder, entry: LuaTable, weapons: AugmentTargets): string => {
+  const type = stringAt(entry, 'Type') ?? '';
+  const file = (FILES[folder] as Readonly<Record<string, string | undefined>>)[type];
+  return file ?? (weapons.has(type) ? 'augments' : '');
+};
 
 /** What a folder's import gives: each module with its file and outcome, and the schema's misses. */
 export const judged = (folder: Folder, sources: ModuleSources) => {
@@ -106,6 +89,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
     gameVersion: sources.gameVersion,
     overrides: sources.overrides[folder],
     corrections: sources.corrections?.[folder] ?? [],
+    augments: sources.weapons,
   } satisfies ModImport;
   const { modules, notes } = IMPORTERS[folder](options);
   const [, table = {}] = tablesIn(luaModule(source)).find(([name]) => name === KEYS[folder]) ?? [];
@@ -120,7 +104,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
     const entry = entries.get(module.name) ?? {};
     return {
       module,
-      file: fileOf(folder, entry),
+      file: fileOf(folder, entry, sources.weapons),
       outcome: outcomeOf(module, { entry, notes, overridden, reviewed }, sources.sets),
     };
   });
@@ -135,7 +119,9 @@ export const moduleFiles = (
   const written = judged(folder, sources).each.filter(
     ({ outcome }) => outcome === 'mapped' || outcome === 'overridden',
   );
-  const files = [...new Set(Object.values(FILES[folder]))];
+  // An augment's file: its `Type` names a weapon, which `FILES` can't list (ABA-522).
+  const augments = folder === 'mods' ? ['augments'] : [];
+  const files = [...new Set([...Object.values(FILES[folder]), ...augments])];
   return Object.fromEntries(
     files.map((file) => [
       file,

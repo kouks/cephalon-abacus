@@ -35,3 +35,21 @@ it('fits Synth Charge to a base magazine of 6 or more, and no smaller (its page,
   expect(fits(charge, weaponOf('detron'))).toBe(false);
   expect(fits(charge, weaponOf('epitaph'))).toBe(false);
 });
+
+it('fits an augment to the variants its page names: Scattered Justice to the Hek and Kuva Hek (ABA-522)', () => {
+  const justice = moduleOf('scattered-justice');
+  expect(fits(justice, weaponOf('hek'))).toBe(true);
+  expect(fits(justice, weaponOf('kuva-hek'))).toBe(true);
+  expect(fits(justice, weaponOf('vaykor-hek'))).toBe(false);
+  expect(fits(justice, weaponOf('sobek'))).toBe(false);
+});
+
+it('fits an augment to its whole family, or to the one variant its type names (ABA-522)', () => {
+  const purity = moduleOf('bright-purity');
+  for (const id of ['skana', 'skana-prime', 'prisma-skana']) {
+    expect(fits(purity, weaponOf(id))).toBe(true);
+  }
+  expect(fits(purity, weaponOf('dual-skana'))).toBe(false);
+  expect(fits(moduleOf('gilded-truth'), weaponOf('burston-prime'))).toBe(true);
+  expect(fits(moduleOf('gilded-truth'), weaponOf('burston'))).toBe(false);
+});
