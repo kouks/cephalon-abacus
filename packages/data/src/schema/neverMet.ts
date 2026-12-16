@@ -1,0 +1,34 @@
+import type { Trigger } from './condition';
+
+/**
+ * Triggers a fight with one weapon at one enemy never meets, as what the player does or has besides
+ * the weapon: their stacks stay as the scenario sets them (BIBLE §13).
+ */
+export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
+  'onDamaged',
+  'onMeleeKill',
+  'onTennokaiKill',
+  'onPrimaryKill',
+  'onCompanionHit',
+  'onWallLatch',
+  'onFinisherKill',
+  'onRoll',
+  'onAbilityCast',
+  'onOwnShieldBreak',
+  'onWeaponSwap',
+  'onSecondaryWeakPointKill',
+  'onEnergyPickup',
+  'onHealthPickup',
+  'onTransference',
+  'onTauronStrike',
+  'onOperatorKill',
+  'whileOvershields',
+  'whileEnergyAt90',
+  'whileBuffingAllies',
+  'whileInvisible',
+  'whileLifted',
+  'whileOpenToMercy',
+  'whileThroughShields',
+  'whileSliding',
+  'whileOutsideField',
+]);

@@ -4,6 +4,26 @@
   "source": "https://wiki.warframe.com/w/Module:Arcane/data",
   "items": [
     {
+      "id": "akimbo-slip-shot",
+      "name": "Akimbo Slip Shot",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
+      "source": "https://wiki.warframe.com/w/Akimbo_Slip_Shot",
+      "gameVersion": "45.0.3",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["While sliding or aim gliding: Gain 65% ammo efficiency with Dual Pistols."],
+      "compat": { "slots": ["secondary"], "classes": ["dual-pistol"] },
+      "effects": [
+        {
+          "bucket": "ammoEfficiency",
+          "op": "ADD",
+          "value": 0.65,
+          "condition": { "trigger": "whileSliding", "target": "self" }
+        }
+      ]
+    },
+    {
       "id": "cascadia-accuracy",
       "name": "Cascadia Accuracy",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",

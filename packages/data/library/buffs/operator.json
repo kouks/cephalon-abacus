@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4.1",
+  "source": "https://wiki.warframe.com/w/Module:Arcane/data",
+  "items": [
+    {
+      "id": "magus-aggress",
+      "name": "Magus Aggress",
+      "source": "https://wiki.warframe.com/w/Magus_Aggress",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "classes": ["heavy-blade", "hammer"]
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onTransference",
+            "target": "self",
+            "stacks": {
+              "max": 1,
+              "perTrigger": 1,
+              "decay": "all",
+              "resetOn": "onHit",
+              "resetAfter": 4
+            }
+          },
+          "filter": {
+            "attackTags": ["heavy-blade", "hammer"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zid-an-asheir",
+      "name": "Zid-An Asheir",
+      "source": "https://wiki.warframe.com/w/Zid-An_Asheir",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.06,
+          "condition": {
+            "trigger": "onTauronStrike",
+            "target": "self",
+            "stacks": {
+              "max": 50,
+              "perTrigger": 1,
+              "decay": "all",
+              "duration": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zid-an-haras",
+      "name": "Zid-An Haras",
+      "source": "https://wiki.warframe.com/w/Zid-An_Haras",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "ammoEfficiency",
+          "op": "ADD",
+          "value": 0.48,
+          "condition": {
+            "trigger": "onTauronStrike",
+            "target": "self"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zid-an-uskos",
+      "name": "Zid-An Uskos",
+      "source": "https://wiki.warframe.com/w/Zid-An_Uskos",
+      "gameVersion": "44.1.4.1",
+      "kind": "buff",
+      "compat": {
+        "slots": ["secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.024,
+            "times": ["stack"],
+            "max": 2.5
+          },
+          "condition": {
+            "trigger": "onOperatorKill",
+            "target": "self",
+            "stacks": {
+              "max": 105,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

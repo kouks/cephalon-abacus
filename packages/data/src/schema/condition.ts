@@ -6,9 +6,7 @@ import { list, object, positive, positiveInt } from './primitives';
 /**
  * What switches a conditional on (BIBLE §13). How many status types are on the target, or the combo
  * tier, are not triggers but variables an effect's value scales with (`statusType`, `comboTier`).
- * A fight never meets `onDamaged`, `onMeleeKill`, `onTennokaiKill`, `onPrimaryKill`, `onCompanionHit`,
- * `onWallLatch`, `onFinisherKill` or what the player does or has besides the weapon (`onRoll` to
- * `whileOutsideField`): they stay as the scenario sets them.
+ * Those a fight never meets stay as the scenario sets them (`NEVER_MET`).
  */
 const namedTriggerSchema = z.enum([
   'always',
@@ -45,6 +43,17 @@ const namedTriggerSchema = z.enum([
   'onOwnShieldBreak',
   /** Swapping to the weapon: Secondary Outburst. */
   'onWeaponSwap',
+  /** A weak point kill with the secondary, while another weapon is out: Arcane Pistoleer. */
+  'onSecondaryWeakPointKill',
+  /** Picking up an energy orb, or a health orb: Arcane Thermodynamic. */
+  'onEnergyPickup',
+  'onHealthPickup',
+  /** Transference into the Warframe, for a melee attack: Magus Aggress. */
+  'onTransference',
+  /** A Tauron Strike, a stack for each enemy it hits: the Zid-An artifacts. */
+  'onTauronStrike',
+  /** A kill by the Operator or a Tauron Strike: Zid-An Uskos. */
+  'onOperatorKill',
   'whileOvershields',
   /** While the player has 90% of their energy or more: Primary Overcharge. */
   'whileEnergyAt90',
@@ -58,6 +67,8 @@ const namedTriggerSchema = z.enum([
   'whileOpenToMercy',
   /** While shots go through the caster's shields, a stack a shield: Electric Shield's Electricity. */
   'whileThroughShields',
+  /** While the player slides or aim glides: Akimbo Slip Shot. */
+  'whileSliding',
   'whileAiming',
   /**
    * A magazine's first shot: the counter, rounded up, reads one less than its most after it

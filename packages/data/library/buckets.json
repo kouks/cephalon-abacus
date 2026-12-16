@@ -539,6 +539,16 @@
       "max": 0.75
     },
     {
+      "id": "ammoCost",
+      "name": "Ammo a shot spends",
+      "source": "https://wiki.warframe.com/w/Arcane_Pistoleer",
+      "gameVersion": "44.1.4.1",
+      "op": "MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "weakPoint.damage",
       "name": "Weak point damage",
       "source": "https://wiki.warframe.com/w/Enemy_Body_Parts",
