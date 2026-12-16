@@ -91,10 +91,13 @@ const triggerOf = (attack: LuaTable, weapon: AttackContext): string | undefined 
   return parts[(numberAt(attack, 'AttackIndex') ?? 0) - 1] ?? weapon.trigger;
 };
 
-/** A timing of its own, or else its parent's: an explosion goes off with the shot that sets it off. */
-const timeAt = (attack: LuaTable, key: string, { siblings }: AttackContext) => {
-  const parent = parentOf(attack, siblings);
-  return numberAt(attack, key) ?? (parent === undefined ? undefined : numberAt(parent, key));
+/**
+ * A timing of its own, or else its parent's, or theirs: an explosion goes off with the shot that sets
+ * it off, and so do the bomblets it scatters (Phantasma's, ABA-441).
+ */
+const timeAt = (attack: LuaTable, key: string, context: AttackContext): number | undefined => {
+  const parent = parentOf(attack, context.siblings);
+  return numberAt(attack, key) ?? (parent === undefined ? undefined : timeAt(parent, key, context));
 };
 
 /** A burst's shots: a Mag Burst's are the whole magazine (the wiki's Trigger Type page, ABA-438). */

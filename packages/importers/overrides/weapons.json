@@ -1286,17 +1286,22 @@
     },
     {
       "weapon": "grimoire",
-      "reason": "Its alt-fire fires only once a meter fills, in 45 s less 1 s a hit (its page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "reason": "Its alt-fire fires only once a meter fills, in 45 s less 1 s a hit (its page), which no fire rate can say: it waits for the gated alt-fires (ABA-468).",
       "omitAttacks": ["active-attack", "active-radial-attack"]
     },
     {
       "weapon": "noctua",
-      "reason": "Its alt-fire fires only once a meter fills, in 60 s less 1 s a hit (its page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "reason": "Its alt-fire fires only once a meter fills, in 60 s less 1 s a hit (its page), which no fire rate can say: it waits for the gated alt-fires (ABA-468).",
       "omitAttacks": ["active-attack"]
     },
     {
       "weapon": "neutralizer",
-      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.16x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Neutralize ability's page), 1.25 × strength − 1 at its top rank (ABA-435). Its zoom levels' bonuses are not in the data: \"+40% / +60% / +80% critical damage multiplier\" at 2.5x, 4.0x and 8.0x (its page, ABA-439).",
+      "attacks": {
+        "cryo-grenade": {
+          "forcedProcs": [{ "status": "freeze", "count": 10 }]
+        }
+      },
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: its \"damage multiplier of 1x / 1.08x / 1.16x / 1.25x\" is \"additive to base damage mods such as Serration\", less 1 (the Neutralize ability's page), 1.25 × strength − 1 at its top rank (ABA-435). Its zoom levels' bonuses are not in the data: \"+40% / +60% / +80% critical damage multiplier\" at 2.5x, 4.0x and 8.0x (its page, ABA-439). Its Cryo Grenade inflicts \"10 Cold stacks\" (its page, ABA-441), where the data forces one; its lingering field is left out (ABA-466).",
       "fields": {
         "scalesWithAbilityStrength": null,
         "innatePassives": [
@@ -1479,12 +1484,12 @@
     },
     {
       "weapon": "trumna",
-      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gated alt-fires (ABA-468).",
       "omitAttacks": ["grenade-impact", "grenade-bounce-aoe"]
     },
     {
       "weapon": "trumna-prime",
-      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gun firing modes left out (ABA-441).",
+      "reason": "Its alt-fire fires only with a full gauge, \"after 5 primary fire kills\" (the Alternate Fire page), which no fire rate can say: it waits for the gated alt-fires (ABA-468).",
       "omitAttacks": ["grenade-impact", "grenade-bounce-aoe"]
     },
     {
@@ -1750,6 +1755,50 @@
         }
       },
       "omitAttacks": ["partial-reload-impact", "partial-reload-explosion"]
+    },
+    {
+      "weapon": "alternox",
+      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", each pulse in 6 m (its page): damage over time the engine can't place yet, left out (ABA-466). Its contact and explosion come in (ABA-441).",
+      "omitAttacks": ["alt-fire-damage-over-time"]
+    },
+    {
+      "weapon": "alternox-prime",
+      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", each pulse in 6 m (its page): damage over time the engine can't place yet, left out (ABA-466). Its contact and explosion come in (ABA-441).",
+      "omitAttacks": ["alt-fire-damage-over-time"]
+    },
+    {
+      "weapon": "mutalist-cernos",
+      "reason": "Its arrows leave a Toxin cloud that deals damage \"every second\" for 10 seconds, each tick a forced Toxin proc (its page): damage over time the engine can't place yet, left out (ABA-466), so its charged shot comes in (ABA-441).",
+      "omitAttacks": ["toxin-cloud"]
+    },
+    {
+      "weapon": "quanta",
+      "reason": "Its alt fire is the cube the beam detonates (a wiki correction): the cube's direct hit and its 0.5 m explosion, which a detonated cube doesn't deal, are left out (Pavel, ABA-441).",
+      "omitAttacks": ["cube-direct-hit", "cube-explosion"]
+    },
+    {
+      "weapon": "quanta-vandal",
+      "reason": "Its alt fire is the cube the beam detonates (a wiki correction): the cube's direct hit and its 0.5 m explosion, which a detonated cube doesn't deal, are left out (Pavel, ABA-441).",
+      "omitAttacks": ["cube-direct-hit", "cube-explosion"]
+    },
+    {
+      "weapon": "tenet-quanta",
+      "reason": "Its alt fire is the cube the beam detonates (a wiki correction): the cube's direct hit and its 0.5 m explosion, which a detonated cube doesn't deal, are left out (Pavel, ABA-441).",
+      "omitAttacks": ["cube-direct-hit", "cube-explosion"]
+    },
+    {
+      "weapon": "efv-8-mars",
+      "reason": "The wiki gives its alt-fire's charge no time, only a fire rate of 1.5: as Onos's form's (ABA-278), it charges in 1 ÷ 1.5 s and fires as it is full, with no delay after, its explosion with it (ABA-441).",
+      "attacks": {
+        "alt-fire": {
+          "chargeTime": 0.6666666666666666,
+          "afterCharge": "none"
+        },
+        "alt-fire-aoe": {
+          "chargeTime": 0.6666666666666666,
+          "afterCharge": "none"
+        }
+      }
     }
   ]
 }

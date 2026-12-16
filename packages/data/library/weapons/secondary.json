@@ -1111,6 +1111,24 @@
           "ammoCost": 1,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "heat": 88 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.18,
+          "critMultiplier": 2,
+          "statusChance": 0.24,
+          "fireRate": 12,
+          "ammoCost": 1,
+          "burstCount": "magazine",
+          "burstDelay": 0.08333333333333333,
+          "punchThrough": 2,
+          "range": 13,
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },
@@ -1142,6 +1160,24 @@
           "fireRate": 5,
           "ammoCost": 1,
           "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "heat": 100 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.2,
+          "critMultiplier": 2.5,
+          "statusChance": 0.35,
+          "fireRate": 12,
+          "ammoCost": 1,
+          "burstCount": "magazine",
+          "burstDelay": 0.08333333333333333,
+          "punchThrough": 2,
+          "range": 16,
           "flags": ["canHeadshot", "canCrit"]
         }
       ]
@@ -3462,6 +3498,41 @@
           "fireRate": 6.5,
           "ammoCost": 1,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "corrosive": 35 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.27,
+          "critMultiplier": 2.1,
+          "statusChance": 0.33,
+          "fireRate": 1.5,
+          "ammoCost": 3,
+          "chargeTime": 0.6666666666666666,
+          "afterCharge": "none",
+          "projectileSpeed": 22,
+          "linkedAttacks": ["alt-fire-aoe"],
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire-aoe",
+          "name": "Alt-Fire AoE",
+          "damage": { "corrosive": 313 },
+          "trigger": "charge",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.27,
+          "critMultiplier": 2.1,
+          "statusChance": 0.33,
+          "fireRate": 6.5,
+          "ammoCost": 0,
+          "chargeTime": 0.6666666666666666,
+          "afterCharge": "none",
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 0.2 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },
@@ -7042,6 +7113,23 @@
           "statusChance": 0.24,
           "fireRate": 3,
           "ammoCost": 1,
+          "range": 300,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "alt-fire",
+          "name": "Alt-Fire",
+          "damage": { "impact": 26, "puncture": 26, "slash": 52 },
+          "trigger": "burst",
+          "shotType": "hitscan",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.8,
+          "statusChance": 0.24,
+          "fireRate": 4.17,
+          "ammoCost": 1,
+          "burstCount": "magazine",
+          "burstDelay": 0.1,
           "range": 300,
           "flags": ["canHeadshot", "canCrit"]
         }
