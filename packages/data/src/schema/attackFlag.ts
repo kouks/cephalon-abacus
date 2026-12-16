@@ -24,4 +24,6 @@ export const attackFlagSchema = z.enum([
   'bounce',
   /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
   'noCombo',
+  /** An attack a Warframe augment gives its exalted weapon: Concentrated Arrow's (ABA-529). */
+  'augment',
 ]);
