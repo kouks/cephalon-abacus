@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "gameVersion": "44.1.4.1",
+  "gameVersion": "45.0.3",
   "source": "https://wiki.warframe.com/w/Module:Stances/data",
   "items": [
     {
       "id": "astral-twilight",
       "name": "Astral Twilight",
       "source": "https://wiki.warframe.com/w/Astral_Twilight",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "glaive",
       "combos": [
         {
@@ -177,7 +177,7 @@
       "id": "atlantis-vulcan",
       "name": "Atlantis Vulcan",
       "source": "https://wiki.warframe.com/w/Atlantis_Vulcan",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "nunchaku",
       "combos": [
         {
@@ -263,7 +263,7 @@
       "id": "azothane",
       "name": "Azothane",
       "source": "https://wiki.warframe.com/w/Azothane",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "two-handed-nikana",
       "weapon": "azothane",
       "combos": [
@@ -291,7 +291,7 @@
       "id": "bleeding-willow",
       "name": "Bleeding Willow",
       "source": "https://wiki.warframe.com/w/Bleeding_Willow",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "polearm",
       "combos": [
         {
@@ -386,7 +386,7 @@
       "id": "blind-justice",
       "name": "Blind Justice",
       "source": "https://wiki.warframe.com/w/Blind_Justice",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "nikana",
       "combos": [
         {
@@ -518,7 +518,7 @@
       "id": "brutal-tide",
       "name": "Brutal Tide",
       "source": "https://wiki.warframe.com/w/Brutal_Tide",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sparring",
       "combos": [
         {
@@ -625,7 +625,7 @@
       "id": "bullet-dance",
       "name": "Bullet Dance",
       "source": "https://wiki.warframe.com/w/Bullet_Dance",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "gunblade",
       "combos": [
         {
@@ -876,7 +876,7 @@
       "id": "burning-wasp",
       "name": "Burning Wasp",
       "source": "https://wiki.warframe.com/w/Burning_Wasp",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "whip",
       "combos": [
         {
@@ -953,7 +953,7 @@
       "id": "butchers-revelry",
       "name": "Butcher's Revelry",
       "source": "https://wiki.warframe.com/w/Butcher's_Revelry",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "assault-saw",
       "combos": [
         {
@@ -1080,7 +1080,7 @@
       "id": "carving-mantis",
       "name": "Carving Mantis",
       "source": "https://wiki.warframe.com/w/Carving_Mantis",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-swords",
       "combos": [
         {
@@ -1185,7 +1185,7 @@
       "id": "clashing-forest",
       "name": "Clashing Forest",
       "source": "https://wiki.warframe.com/w/Clashing_Forest",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "staff",
       "combos": [
         {
@@ -1286,7 +1286,7 @@
       "id": "cleaving-whirlwind",
       "name": "Cleaving Whirlwind",
       "source": "https://wiki.warframe.com/w/Cleaving_Whirlwind",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "heavy-blade",
       "combos": [
         {
@@ -1407,7 +1407,7 @@
       "id": "coiling-viper",
       "name": "Coiling Viper",
       "source": "https://wiki.warframe.com/w/Coiling_Viper",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "whip",
       "combos": [
         {
@@ -1506,7 +1506,7 @@
       "id": "crimson-dervish",
       "name": "Crimson Dervish",
       "source": "https://wiki.warframe.com/w/Crimson_Dervish",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword",
       "combos": [
         {
@@ -1604,7 +1604,7 @@
       "id": "crossing-snakes",
       "name": "Crossing Snakes",
       "source": "https://wiki.warframe.com/w/Crossing_Snakes",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-swords",
       "combos": [
         {
@@ -1685,7 +1685,7 @@
       "id": "crushing-ruin",
       "name": "Crushing Ruin",
       "source": "https://wiki.warframe.com/w/Crushing_Ruin",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "hammer",
       "combos": [
         {
@@ -1800,7 +1800,7 @@
       "id": "cyclone-kraken",
       "name": "Cyclone Kraken",
       "source": "https://wiki.warframe.com/w/Cyclone_Kraken",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "machete",
       "combos": [
         {
@@ -1932,7 +1932,7 @@
       "id": "decisive-judgement",
       "name": "Decisive Judgement",
       "source": "https://wiki.warframe.com/w/Decisive_Judgement",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "nikana",
       "combos": [
         {
@@ -2019,7 +2019,7 @@
       "id": "defiled-snapdragon",
       "name": "Defiled Snapdragon",
       "source": "https://wiki.warframe.com/w/Defiled_Snapdragon",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "blade-and-whip",
       "combos": [
         {
@@ -2137,7 +2137,7 @@
       "id": "eleventh-storm",
       "name": "Eleventh Storm",
       "source": "https://wiki.warframe.com/w/Eleventh_Storm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword-and-shield",
       "combos": [
         {
@@ -2240,7 +2240,7 @@
       "id": "exalted-blade",
       "name": "Exalted Blade",
       "source": "https://wiki.warframe.com/w/Exalted_Blade",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "exalted-blade",
       "combos": [
         {
@@ -2381,7 +2381,7 @@
       "id": "final-harbinger",
       "name": "Final Harbinger",
       "source": "https://wiki.warframe.com/w/Final_Harbinger",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword-and-shield",
       "combos": [
         {
@@ -2517,7 +2517,7 @@
       "id": "flailing-branch",
       "name": "Flailing Branch",
       "source": "https://wiki.warframe.com/w/Flailing_Branch",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "staff",
       "combos": [
         {
@@ -2627,7 +2627,7 @@
       "id": "four-riders",
       "name": "Four Riders",
       "source": "https://wiki.warframe.com/w/Four_Riders",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "claws",
       "combos": [
         {
@@ -2744,7 +2744,7 @@
       "id": "fracturing-wind",
       "name": "Fracturing Wind",
       "source": "https://wiki.warframe.com/w/Fracturing_Wind",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "fist",
       "combos": [
         {
@@ -2841,7 +2841,7 @@
       "id": "gaias-tragedy",
       "name": "Gaia's Tragedy",
       "source": "https://wiki.warframe.com/w/Gaia's_Tragedy",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "fist",
       "combos": [
         {
@@ -2969,7 +2969,7 @@
       "id": "galeforce-dawn",
       "name": "Galeforce Dawn",
       "source": "https://wiki.warframe.com/w/Galeforce_Dawn",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "heavy-scythe",
       "combos": [
         {
@@ -3092,7 +3092,7 @@
       "id": "gemini-cross",
       "name": "Gemini Cross",
       "source": "https://wiki.warframe.com/w/Gemini_Cross",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "tonfa",
       "combos": [
         {
@@ -3212,7 +3212,7 @@
       "id": "gleaming-talon",
       "name": "Gleaming Talon",
       "source": "https://wiki.warframe.com/w/Gleaming_Talon",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "glaive",
       "combos": [
         {
@@ -3307,7 +3307,7 @@
       "id": "gnashing-payara",
       "name": "Gnashing Payara",
       "source": "https://wiki.warframe.com/w/Gnashing_Payara",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-daggers",
       "combos": [
         {
@@ -3403,7 +3403,7 @@
       "id": "grim-fury",
       "name": "Grim Fury",
       "source": "https://wiki.warframe.com/w/Grim_Fury",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sparring",
       "combos": [
         {
@@ -3512,7 +3512,7 @@
       "id": "harrowing-spire",
       "name": "Harrowing Spire",
       "source": "https://wiki.warframe.com/w/Harrowing_Spire",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "bayonet",
       "combos": [
         {
@@ -3632,7 +3632,7 @@
       "id": "high-noon",
       "name": "High Noon",
       "source": "https://wiki.warframe.com/w/High_Noon",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "gunblade",
       "combos": [
         {
@@ -3788,7 +3788,7 @@
       "id": "homing-fang",
       "name": "Homing Fang",
       "source": "https://wiki.warframe.com/w/Homing_Fang",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dagger",
       "combos": [
         {
@@ -3891,7 +3891,7 @@
       "id": "hysteria",
       "name": "Hysteria",
       "source": "https://wiki.warframe.com/w/Hysteria",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "valkyr-talons",
       "combos": [
         {
@@ -4009,7 +4009,7 @@
       "id": "iron-phoenix",
       "name": "Iron Phoenix",
       "source": "https://wiki.warframe.com/w/Iron_Phoenix",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword",
       "combos": [
         {
@@ -4119,7 +4119,7 @@
       "id": "korumm",
       "name": "Korumm",
       "source": "https://wiki.warframe.com/w/Korumm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "polearm",
       "weapon": "korumm",
       "combos": [
@@ -4163,7 +4163,7 @@
       "id": "malicious-raptor",
       "name": "Malicious Raptor",
       "source": "https://wiki.warframe.com/w/Malicious_Raptor",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "claws",
       "combos": [
         {
@@ -4313,7 +4313,7 @@
       "id": "mountains-edge",
       "name": "Mountain's Edge",
       "source": "https://wiki.warframe.com/w/Mountain's_Edge",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-nikanas",
       "combos": [
         {
@@ -4364,7 +4364,7 @@
       "id": "nepheri",
       "name": "Nepheri",
       "source": "https://wiki.warframe.com/w/Nepheri",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-daggers",
       "weapon": "nepheri",
       "combos": [
@@ -4401,7 +4401,7 @@
       "id": "pointed-wind",
       "name": "Pointed Wind",
       "source": "https://wiki.warframe.com/w/Pointed_Wind",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dagger",
       "combos": [
         {
@@ -4490,7 +4490,7 @@
       "id": "primal-fury",
       "name": "Primal Fury",
       "source": "https://wiki.warframe.com/w/Primal_Fury",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "iron-staff",
       "combos": [
         {
@@ -4626,7 +4626,7 @@
       "id": "ravenous-wraith",
       "name": "Ravenous Wraith",
       "source": "https://wiki.warframe.com/w/Ravenous_Wraith",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "shadow-claws",
       "combos": [
         {
@@ -4752,7 +4752,7 @@
       "id": "reaping-spiral",
       "name": "Reaping Spiral",
       "source": "https://wiki.warframe.com/w/Reaping_Spiral",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "scythe",
       "combos": [
         {
@@ -4872,7 +4872,7 @@
       "id": "rending-crane",
       "name": "Rending Crane",
       "source": "https://wiki.warframe.com/w/Rending_Crane",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "heavy-blade",
       "combos": [
         {
@@ -4973,7 +4973,7 @@
       "id": "seismic-palm",
       "name": "Seismic Palm",
       "source": "https://wiki.warframe.com/w/Seismic_Palm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "fist",
       "combos": [
         {
@@ -5072,7 +5072,7 @@
       "id": "serene-storm",
       "name": "Serene Storm",
       "source": "https://wiki.warframe.com/w/Serene_Storm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "desert-wind",
       "combos": [
         {
@@ -5322,7 +5322,7 @@
       "id": "shattering-storm",
       "name": "Shattering Storm",
       "source": "https://wiki.warframe.com/w/Shattering_Storm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "hammer",
       "combos": [
         {
@@ -5452,7 +5452,7 @@
       "id": "shimmering-blight",
       "name": "Shimmering Blight",
       "source": "https://wiki.warframe.com/w/Shimmering_Blight",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "polearm",
       "combos": [
         {
@@ -5528,7 +5528,7 @@
       "id": "sinking-talon",
       "name": "Sinking Talon",
       "source": "https://wiki.warframe.com/w/Sinking_Talon",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-daggers",
       "combos": [
         {
@@ -5615,7 +5615,7 @@
       "id": "slicing-feathers",
       "name": "Slicing Feathers",
       "source": "https://wiki.warframe.com/w/Slicing_Feathers",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "warfan",
       "combos": [
         {
@@ -5709,7 +5709,7 @@
       "id": "sovereign-outcast",
       "name": "Sovereign Outcast",
       "source": "https://wiki.warframe.com/w/Sovereign_Outcast",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "tonfa",
       "combos": [
         {
@@ -5817,7 +5817,7 @@
       "id": "spinning-needle",
       "name": "Spinning Needle",
       "source": "https://wiki.warframe.com/w/Spinning_Needle",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-daggers",
       "combos": [
         {
@@ -5914,7 +5914,7 @@
       "id": "stalking-fan",
       "name": "Stalking Fan",
       "source": "https://wiki.warframe.com/w/Stalking_Fan",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "scythe",
       "combos": [
         {
@@ -6033,7 +6033,7 @@
       "id": "stinging-thorn",
       "name": "Stinging Thorn",
       "source": "https://wiki.warframe.com/w/Stinging_Thorn",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dagger",
       "combos": [
         {
@@ -6164,7 +6164,7 @@
       "id": "sundering-weave",
       "name": "Sundering Weave",
       "source": "https://wiki.warframe.com/w/Sundering_Weave",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "machete",
       "combos": [
         {
@@ -6268,7 +6268,7 @@
       "id": "swirling-tiger",
       "name": "Swirling Tiger",
       "source": "https://wiki.warframe.com/w/Swirling_Tiger",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "dual-swords",
       "combos": [
         {
@@ -6368,7 +6368,7 @@
       "id": "swooping-falcon",
       "name": "Swooping Falcon",
       "source": "https://wiki.warframe.com/w/Swooping_Falcon",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword",
       "combos": [
         {
@@ -6473,7 +6473,7 @@
       "id": "tempo-royale",
       "name": "Tempo Royale",
       "source": "https://wiki.warframe.com/w/Tempo_Royale",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "heavy-blade",
       "combos": [
         {
@@ -6582,7 +6582,7 @@
       "id": "tranquil-cleave",
       "name": "Tranquil Cleave",
       "source": "https://wiki.warframe.com/w/Tranquil_Cleave",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "nikana",
       "combos": [
         {
@@ -6687,7 +6687,7 @@
       "id": "twirling-spire",
       "name": "Twirling Spire",
       "source": "https://wiki.warframe.com/w/Twirling_Spire",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "polearm",
       "combos": [
         {
@@ -6781,7 +6781,7 @@
       "id": "vengeful-revenant",
       "name": "Vengeful Revenant",
       "source": "https://wiki.warframe.com/w/Vengeful_Revenant",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "sword",
       "combos": [
         {
@@ -6905,7 +6905,7 @@
       "id": "verdilac",
       "name": "Verdilac",
       "source": "https://wiki.warframe.com/w/Verdilac",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "whip",
       "weapon": "verdilac",
       "combos": [
@@ -6944,7 +6944,7 @@
       "id": "vermillion-storm",
       "name": "Vermillion Storm",
       "source": "https://wiki.warframe.com/w/Vermillion_Storm",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "claws",
       "combos": [
         {
@@ -7082,7 +7082,7 @@
       "id": "votive-onslaught",
       "name": "Votive Onslaught",
       "source": "https://wiki.warframe.com/w/Votive_Onslaught",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "warfan",
       "combos": [
         {
@@ -7188,7 +7188,7 @@
       "id": "vulpine-mask",
       "name": "Vulpine Mask",
       "source": "https://wiki.warframe.com/w/Vulpine_Mask",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "rapier",
       "combos": [
         {
@@ -7317,7 +7317,7 @@
       "id": "wise-razor",
       "name": "Wise Razor",
       "source": "https://wiki.warframe.com/w/Wise_Razor",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "class": "two-handed-nikana",
       "combos": [
         {

@@ -8,10 +8,10 @@ import { isTable, listAt, stringAt } from './read';
 /**
  * A fix to the wiki's own data, in its own words, set before the importer reads it (ABA-252): for
  * what the wiki leaves out or has wrong, with the reason it is right. Each stays only until the
- * wiki has it (`staleCorrections`).
+ * wiki has it (`staleCorrections`). A mod's are in `mods.json`, from its own page (ABA-491).
  */
-const correctionSchema = z.strictObject({
-  /** The wiki's entry: "Burston Prime". */
+export const correctionSchema = z.strictObject({
+  /** The wiki's entry: "Burston Prime", "Heavy Trauma". */
   entry: z.string().min(1),
   /** One of its attacks, by its `AttackName`. Absent: the entry itself. */
   attack: z.string().min(1).optional(),

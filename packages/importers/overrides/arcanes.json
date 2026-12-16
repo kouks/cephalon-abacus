@@ -1071,6 +1071,26 @@
     {
       "module": "secondary-irradiate",
       "reason": "Its 180% of the hit goes to the other enemies within 7 m, not the enemy hit (the wiki's page): a fight has one enemy (ABA-306)."
+    },
+    {
+      "module": "melee-scourge",
+      "reason": "Its 7 random statuses on 15% of melee hits while the combo is under 5x need a hook: no rule picks statuses at random (ABA-491)."
+    },
+    {
+      "module": "primary-darkshot",
+      "reason": "Its +300% critical chance needs the player invisible while damaging Overguard, which no switch says (ABA-491)."
+    },
+    {
+      "module": "secondary-dauntless",
+      "reason": "It spends the player's own Overguard for base damage, which the engine doesn't model (ABA-491)."
+    },
+    {
+      "module": "secondary-targe",
+      "reason": "No effect on damage: shields for the wearer."
+    },
+    {
+      "module": "shotgun-chipflip",
+      "reason": "Its bonuses turn on how many pellets of a shot hit a weak point, which a fight doesn't count (ABA-491)."
     }
   ]
 }

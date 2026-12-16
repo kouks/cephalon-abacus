@@ -8,8 +8,13 @@ import { importRivens, rivensFile } from './importRivens';
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 
+/** The version the library was written at, which its import must give again. */
+const { gameVersion } = JSON.parse(read('packages/data/library/rivens.json')) as {
+  gameVersion: string;
+};
+
 const source = read('packages/importers/wiki/rivenMods.wiki');
-const options = { source, gameVersion: '44.1.4.1' };
+const options = { source, gameVersion };
 
 describe('the library’s riven stats (ABA-342)', () => {
   it('are what data:rivens writes from the page at its pinned revision', () => {
@@ -33,10 +38,21 @@ describe('the library’s riven stats (ABA-342)', () => {
     expect(kinds.get('critDamage')).toEqual([...guns, 'melee']);
   });
 
+  it('read b as the page says: rank 8 ÷ 90, a percentage ÷ 9000, the curses negative (ABA-491)', () => {
+    const coefficients = new Map(
+      importRivens(options).traits.map(({ id, coefficients }) => [id, coefficients]),
+    );
+    expect(coefficients.get('impact')).toMatchObject({ rifle: 0.02, melee: 0.02 });
+    expect(coefficients.get('corpus')).toMatchObject({ rifle: 0.005 });
+    expect(coefficients.get('comboDuration')).toEqual({ melee: 0.09 });
+    expect(coefficients.get('recoil')).toMatchObject({ rifle: -0.01 });
+    expect(coefficients.get('ammoEfficiency')).toMatchObject({ rifle: -0.005 });
+  });
+
   it('note a row whose Effect no stat has, or that sits in the other table', () => {
     const changed = source
-      .replace('\n| [[Multishot]]\n', '\n| [[Luck]]\n')
-      .replace('\n| [[Zoom]]\n', '\n| [[Ammo Efficiency]]\n');
+      .replace('left" | [[Multishot]]\n', 'left" | [[Luck]]\n')
+      .replace('left" | [[Zoom]]\n', 'left" | [[Ammo Efficiency]]\n');
     expect(importRivens({ ...options, source: changed }).notes).toEqual([
       'Luck: no stat has this Effect',
       'Ammo Efficiency: ammoEfficiency in the other table',
@@ -44,7 +60,7 @@ describe('the library’s riven stats (ABA-342)', () => {
   });
 
   it('throws where the page has no table of coefficients, or other columns', () => {
-    const renamed = source.replace('Spliced attribute base', 'Spliced base');
+    const renamed = source.replace('Traits and their base values', 'Traits');
     expect(() => importRivens({ ...options, source: renamed })).toThrow(/has no table/);
     const columns = source.replaceAll('!! Archgun !!', '!! Arch-gun !!');
     expect(() => importRivens({ ...options, source: columns })).toThrow(/columns/);

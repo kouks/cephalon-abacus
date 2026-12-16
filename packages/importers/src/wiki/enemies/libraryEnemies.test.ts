@@ -14,6 +14,11 @@ import { enemyOverridesFileSchema, importEnemies } from './importEnemies';
 const root = path.resolve(import.meta.dirname, '../../../../..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 
+/** The version the library was written at, which its import must give again. */
+const { gameVersion } = JSON.parse(read('packages/data/library/enemies/grineer.json')) as {
+  gameVersion: string;
+};
+
 const library = readdirSync(path.join(root, 'packages/data/library/enemies')).flatMap(
   (file) =>
     (
@@ -34,7 +39,7 @@ describe('the wiki’s enemies, imported (ABA-162)', () => {
   const imported = importEnemies({
     sources,
     bodyParts,
-    gameVersion: '44.1.4.1',
+    gameVersion,
     overrides,
     additions,
   });
@@ -81,7 +86,7 @@ describe('the library’s enemy files (ABA-163)', () => {
     bodyParts: read('packages/importers/wiki/enemyBodyParts.wiki'),
     overrides,
     additions,
-    gameVersion: '44.1.4.1',
+    gameVersion,
   };
 
   it('writes every file as the library has it, and no other', () => {

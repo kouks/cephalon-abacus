@@ -85,7 +85,7 @@ export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
  * moved four times on 10 Dec 2026, so a newer one comes in as a change of its own: set it, then
  * `pnpm data:wiki` and `pnpm data:update`.
  */
-export const RIVEN_REVISION = 2828752;
+export const RIVEN_REVISION = 2831449;
 
 export type SavedModule =
   | 'primary'

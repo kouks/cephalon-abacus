@@ -361,6 +361,58 @@
           }
         ]
       }
+    },
+    {
+      "module": "auger-strike",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "module": "bore",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "module": "breach-loader",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "module": "piercing-caliber",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.8
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
@@ -391,6 +443,281 @@
     {
       "module": "sensate-strike",
       "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
+    }
+  ],
+  "corrections": [
+    {
+      "entry": "Heavy Trauma",
+      "fields": {
+        "Description": "+150% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Jagged Edge",
+      "fields": {
+        "Description": "+150% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Sundering Strike",
+      "fields": {
+        "Description": "+150% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Collision Force",
+      "fields": {
+        "Description": "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Melee Damage"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 120% to 180%\"; \"Now increases base damage, up to 60%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Buzz Kill",
+      "fields": {
+        "Description": "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 120% to 180%\"; \"Now increases Status Duration, up to 45%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Auger Strike",
+      "fields": {
+        "Description": "+180% <DT_PUNCTURE_COLOR>Puncture\r\n+1 Maximum <DT_PUNCTURE_COLOR>Puncture Stacks"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 120% to 180%\"; \"Now increases maximum Puncture stacks by 1\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Primed Heavy Trauma",
+      "fields": {
+        "Description": "+275% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 165% to 275%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Rending Strike",
+      "fields": {
+        "Description": "+90% <DT_SLASH_COLOR>Slash\r\n+110% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 80% to 110%\"; \"Increased Slash Damage from 60% to 90%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Concussion Rounds",
+      "fields": {
+        "Description": "+150% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "No Return",
+      "fields": {
+        "Description": "+150% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Razor Shot",
+      "fields": {
+        "Description": "+150% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Pummel",
+      "fields": {
+        "Description": "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 120% to 180%\"; \"Now increases base damage, up to 60%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Maim",
+      "fields": {
+        "Description": "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 120% to 180%\"; \"Now increases Status Duration, up to 45%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Bore",
+      "fields": {
+        "Description": "+180% <DT_PUNCTURE_COLOR>Puncture\r\n+1 Maximum <DT_PUNCTURE_COLOR>Puncture Stacks"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 120% to 180%\"; \"Now increases maximum Puncture stacks by 1\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Rupture",
+      "fields": {
+        "Description": "+150% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Piercing Hit",
+      "fields": {
+        "Description": "+150% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Sawtooth Clip",
+      "fields": {
+        "Description": "+150% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Crash Course",
+      "fields": {
+        "Description": "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 120% to 180%\"; \"Now increases base damage, up to 60%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Fanged Fusillade",
+      "fields": {
+        "Description": "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 120% to 180%\"; \"Now increases Status Duration, up to 45%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Piercing Caliber",
+      "fields": {
+        "Description": "+180% <DT_PUNCTURE_COLOR>Puncture\r\n+1 Maximum <DT_PUNCTURE_COLOR>Puncture Stacks"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 120% to 180%\"; \"Now increases maximum Puncture stacks by 1\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Disruptor",
+      "fields": {
+        "Description": "+150% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Flechette",
+      "fields": {
+        "Description": "+150% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Shredder",
+      "fields": {
+        "Description": "+150% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 90% to 150%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Full Contact",
+      "fields": {
+        "Description": "+180% <DT_IMPACT_COLOR>Impact\r\n+60% Damage"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Impact Damage from 120% to 180%\"; \"Now increases base damage, up to 60%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Sweeping Serration",
+      "fields": {
+        "Description": "+180% <DT_SLASH_COLOR>Slash\r\n+45% Status Duration"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Slash Damage from 120% to 180%\"; \"Now increases Status Duration, up to 45%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Breach Loader",
+      "fields": {
+        "Description": "+180% <DT_PUNCTURE_COLOR>Puncture\r\n+1 Maximum <DT_PUNCTURE_COLOR>Puncture Stacks"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 120% to 180%\"; \"Now increases maximum Puncture stacks by 1\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Accelerated Blast",
+      "fields": {
+        "Description": "+60% Fire Rate\r\n+90% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "Its page's Update 45 history: \"Increased Puncture Damage from 60% to 90%\". Module:Mods/data still has the old text (ABA-491)."
+    },
+    {
+      "entry": "Flawed Heavy Trauma",
+      "fields": {
+        "Description": "+100% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "Heavy Trauma's page gives its Flawed version +100% at rank 3, where Module:Mods/data still has +60% (ABA-491)."
+    },
+    {
+      "entry": "Flawed Jagged Edge",
+      "fields": {
+        "Description": "+100% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Jagged Edge from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Sundering Strike",
+      "fields": {
+        "Description": "+100% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Sundering Strike from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Concussion Rounds",
+      "fields": {
+        "Description": "+53.33% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Concussion Rounds from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed No Return",
+      "fields": {
+        "Description": "+33.33% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and No Return from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Razor Shot",
+      "fields": {
+        "Description": "+50% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Razor Shot from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Piercing Hit",
+      "fields": {
+        "Description": "+20% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Piercing Hit from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Rupture",
+      "fields": {
+        "Description": "+20% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Rupture from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Sawtooth Clip",
+      "fields": {
+        "Description": "+16.67% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Sawtooth Clip from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Disruptor",
+      "fields": {
+        "Description": "+20% <DT_IMPACT_COLOR>Impact"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Disruptor from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Flechette",
+      "fields": {
+        "Description": "+20% <DT_PUNCTURE_COLOR>Puncture"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Flechette from 90% to 150% on its own (Pavel, ABA-491)."
+    },
+    {
+      "entry": "Flawed Shredder",
+      "fields": {
+        "Description": "+20% <DT_SLASH_COLOR>Slash"
+      },
+      "reason": "No page gives its Update 45 value: it is ×5/3, as Flawed Heavy Trauma went from +60% to +100% on Heavy Trauma's page, and Shredder from 90% to 150% on its own (Pavel, ABA-491)."
     }
   ]
 }

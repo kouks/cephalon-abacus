@@ -467,6 +467,20 @@
           }
         }
       ]
+    },
+    {
+      "weapon": "dabormu",
+      "reason": "The data module gives it no Family, which says the weapons a riven fits; it has no variants, so it is a family of its own (ABA-491).",
+      "fields": {
+        "family": "dabormu"
+      }
+    },
+    {
+      "weapon": "rain-shine",
+      "reason": "The data module gives it no Family, which says the weapons a riven fits; it has no variants, so it is a family of its own (ABA-491).",
+      "fields": {
+        "family": "rain-shine"
+      }
     }
   ]
 }

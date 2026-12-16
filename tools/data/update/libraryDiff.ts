@@ -62,17 +62,24 @@ const joinedPath = (path: string, key: string) =>
 const leavesOf = (value: unknown, path: string, leaves: Map<string, string>) => {
   const opened = openedOf(value);
   if (opened === undefined) return leaves.set(path, JSON.stringify(value));
-  for (const [key, child] of Object.entries(opened)) {
-    if (path !== '' || !STAMPED.has(key)) leavesOf(child, joinedPath(path, key), leaves);
-  }
+  for (const [key, child] of Object.entries(opened)) leavesOf(child, joinedPath(path, key), leaves);
   return leaves;
+};
+
+/** A value without its stamps at any depth: an Incarnon evolution's is no news either (ABA-491). */
+const unstamped = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(unstamped);
+  if (!isItem(value)) return value;
+  const kept = Object.entries(value).filter(([key]) => !STAMPED.has(key));
+  return Object.fromEntries(kept.map(([key, child]) => [key, unstamped(child)]));
 };
 
 const ABSENT = '(none)';
 
 /** The fields of an item that changed, in the order of its paths. */
 export const fieldChanges = (before: Item, after: Item): FieldChange[] => {
-  const [old, now] = [leavesOf(before, '', new Map()), leavesOf(after, '', new Map())];
+  const old = leavesOf(unstamped(before), '', new Map());
+  const now = leavesOf(unstamped(after), '', new Map());
   const paths = [...new Set([...old.keys(), ...now.keys()])].sort();
   return paths
     .map((path) => ({ path, before: old.get(path) ?? ABSENT, after: now.get(path) ?? ABSENT }))

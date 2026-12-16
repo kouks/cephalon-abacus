@@ -14,6 +14,26 @@
     }
   ],
   "notes": "The tables held these values as predictions, for a Charger at level 200. In semi-auto.",
+  "modules": [
+    {
+      "id": "sawtooth-clip-44-1-4-1",
+      "name": "Sawtooth Clip",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponSlashDamageMod",
+      "source": "https://wiki.warframe.com/w/Sawtooth_Clip",
+      "gameVersion": "44.1.4.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["+90% Slash"],
+      "compat": {
+        "slots": ["primary"],
+        "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
+      },
+      "effects": [{ "bucket": "damage.ips.slash", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    }
+  ],
   "tolerance": {
     "hits": 0.5
   },
@@ -37,7 +57,7 @@
               "moduleId": "hellfire"
             },
             {
-              "moduleId": "sawtooth-clip"
+              "moduleId": "sawtooth-clip-44-1-4-1"
             }
           ],
           "conditionals": {
@@ -86,7 +106,7 @@
               "moduleId": "hellfire"
             },
             {
-              "moduleId": "sawtooth-clip"
+              "moduleId": "sawtooth-clip-44-1-4-1"
             }
           ],
           "conditionals": {
