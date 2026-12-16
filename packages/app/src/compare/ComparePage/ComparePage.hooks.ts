@@ -10,6 +10,7 @@ import { fightProgress } from '@/results/fightProgress';
 import { FIGHT_WAIT } from '@/shell/answers';
 import type { Builds } from '@/shell/builds';
 import { baselineOf, comparedOf } from '@/shell/compared';
+import { shownComparing, shownComparisonName } from '@/shell/comparisons';
 import { sharedWritesOf } from '@/shell/sharedWrites';
 
 import {
@@ -26,7 +27,7 @@ import type { ComparePageProps } from './ComparePage';
 
 /** The compared builds and their scenarios: the same list while they are, as the engine asks go by it. */
 const useEntries = (state: Builds, library: Library) => {
-  const now = comparedOf(state).map(({ build }) => ({
+  const now = comparedOf(shownComparing(state)).map(({ build }) => ({
     id: build.id,
     scenario: comparedScenarioOf(state.shared, build.build, library),
   }));
@@ -115,7 +116,7 @@ export const useComparePage = ({
   const fights = useFights(entries, { comparing, engine, wait: fightWait ?? FIGHT_WAIT });
   const asks = useMemo(() => medianAsks(entries, fights.fought), [entries, fights.fought]);
   const runs = useAsked<FightReply>(comparing.sampleRun, asks);
-  const compared = comparedOf(state);
+  const compared = comparedOf(shownComparing(state));
   const view = comparedViewOf({
     ...{ state, library, compared, entries, evaluated, gained, runs },
     fought: fights.fought,
@@ -127,8 +128,8 @@ export const useComparePage = ({
     reply: evaluated.get(entries[0]?.id ?? '')?.reply,
     isFightOutOfDate: fights.isOutOfDate,
     progress: fights.progress,
-    baseline: baselineOf(state)?.build.id ?? '',
-    menu: { builds: state.builds, compared: compared.map(({ build }) => build.id) },
+    title: `${shownComparisonName(state)} – Cephalon Abacus`,
+    baseline: baselineOf(shownComparing(state))?.build.id ?? '',
     handleRerun: fights.handleRerun,
     ...sharedWritesOf(state, onChange, firstWeapon(entries, library)),
     ...compareActionsOf(state, onChange),

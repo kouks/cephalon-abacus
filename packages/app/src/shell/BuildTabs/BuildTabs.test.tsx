@@ -11,20 +11,24 @@ const BUILDS = [
   { id: 'b', name: 'Laetum', label: 'Heat' },
 ];
 
-const renderTabs = (builds = BUILDS) => {
+const COMPARISONS = [{ id: 'c3', label: 'Heat', builds: ['a', 'b'] }];
+
+const renderTabs = (builds = BUILDS, comparisons = COMPARISONS) => {
   const handlers = {
     onSelect: vi.fn(),
     onAdd: vi.fn(),
+    onCompare: vi.fn(),
     onDuplicate: vi.fn(),
     onChangeWeapon: vi.fn(),
+    onChangeCompared: vi.fn(),
     onRename: vi.fn(),
     onRemove: vi.fn(),
   };
   render(
     <BuildTabs
       builds={builds}
+      comparisons={comparisons}
       selected="a"
-      compared={2}
       weapons={[...library.weapons.values()]}
       {...handlers}
     />,
@@ -43,7 +47,7 @@ it('marks the build on screen, and opens another by keyboard', async () => {
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'B · Laetum · Heat' }));
   await userEvent.keyboard('{Enter}');
   expect(onSelect).toHaveBeenCalledWith('b');
-  expect(screen.getByRole('button', { name: 'Compare 2' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'A · Compare · Heat' })).toBeTruthy();
 });
 
 it('labels a build from its menu, by keyboard', async () => {
@@ -85,7 +89,7 @@ it('asks before removing a build', async () => {
 });
 
 it('keeps the last build, and adds one for the weapon picked, by keyboard', async () => {
-  const { onAdd } = renderTabs([{ id: 'a', name: 'Felarx' }]);
+  const { onAdd } = renderTabs([{ id: 'a', name: 'Felarx' }], []);
   await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Felarx' }));
   expect(screen.queryByRole('menuitem', { name: 'Remove' })).toBeNull();
   await userEvent.keyboard('{Escape}');
@@ -129,9 +133,58 @@ it('opens a build’s menu by a right-click on its tab, as its chevron does (ABA
   expect(screen.getByRole('menu')).toBeTruthy();
 });
 
-it('leaves a right-click on Compare to the browser, as it has no menu', () => {
+it('leaves a right-click on the add buttons to the browser, as they have no menu', () => {
   renderTabs();
-  expect(fireEvent.contextMenu(screen.getByRole('button', { name: 'Compare 2' }))).toBe(true);
+  expect(fireEvent.contextMenu(screen.getByRole('button', { name: 'Compare' }))).toBe(true);
   expect(screen.queryByRole('menu')).toBeNull();
   expect(fireEvent.contextMenu(screen.getByRole('button', { name: 'A · Felarx' }))).toBe(false);
+});
+
+it('adds a comparison of the builds picked (ABA-486)', async () => {
+  const { onCompare } = renderTabs();
+  await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+  expect(screen.getByRole('dialog', { name: 'Add comparison' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('checkbox', { name: 'B · Laetum · Heat' }));
+  await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+  expect(onCompare).toHaveBeenCalledWith(['a', 'b']);
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('opens a comparison, and changes its builds from its menu (ABA-486)', async () => {
+  const { onSelect, onChangeCompared } = renderTabs([...BUILDS, { id: 'd', name: 'Soma' }]);
+  await userEvent.click(screen.getByRole('button', { name: 'A · Compare · Heat' }));
+  expect(onSelect).toHaveBeenCalledWith('c3');
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Compare · Heat' }));
+  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+    'Rename',
+    'Change builds',
+    'Duplicate',
+    'Remove',
+  ]);
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Change builds' }));
+  expect(
+    screen.getByRole<HTMLInputElement>('checkbox', { name: 'B · Laetum · Heat' }).checked,
+  ).toBe(true);
+  await userEvent.click(screen.getByRole('checkbox', { name: 'C · Soma' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+  expect(onChangeCompared).toHaveBeenCalledWith('c3', ['a', 'b', 'd']);
+});
+
+it('renames and removes a comparison, its builds left (ABA-486)', async () => {
+  const { onRename, onRemove } = renderTabs();
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Compare · Heat' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Rename' }));
+  const label = screen.getByRole('textbox', { name: 'Label' });
+  expect(label).toHaveProperty('value', 'Heat');
+  await userEvent.clear(label);
+  await userEvent.click(screen.getByRole('button', { name: 'Rename' }));
+  expect(onRename).toHaveBeenCalledWith('c3', '');
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for A · Compare · Heat' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Remove' }));
+  expect(
+    screen.getByText("A · Compare · Heat goes. Its builds stay. This can't be undone."),
+  ).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Remove comparison' }));
+  expect(onRemove).toHaveBeenCalledWith('c3');
 });

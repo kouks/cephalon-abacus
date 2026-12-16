@@ -8,8 +8,8 @@ import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { fightProgress } from '@/results/fightProgress';
 
 import { screenActionsOf, shownName, tabsOf } from '../buildActions';
-import { COMPARE } from '../buildTabs';
 import { type Build, type Builds, shownBuild } from '../builds';
+import { isComparison } from '../comparisons';
 import { checkedIn } from '../checkedBuilds';
 import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
@@ -115,7 +115,7 @@ const useScenario = (state: Builds, build: Build['build'], library: Library | un
   const scenario = useMemo(() => scenarioOf(shared, build, library), [shared, build, library]);
   const live: Asking = { scenario, tab: selected };
   const [held, setHeld] = useState(live);
-  if (selected === COMPARE) return held;
+  if (isComparison(state, selected)) return held;
   if (held.scenario !== scenario || held.tab !== selected) setHeld(live);
   return live;
 };
@@ -128,7 +128,7 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
   useEffect(() => keepBuilds(state, dropped), [state, dropped]);
   const shown = shownBuild(state);
   const asking = useScenario(state, shown.build, library);
-  const isComparing = state.selected === COMPARE;
+  const isComparing = isComparison(state, state.selected);
   const run = useRun(engine, asking, { wait: fightWait, isPaused: isComparing });
   const [isManaging, setManaging] = useState(false);
   return {

@@ -1,4 +1,4 @@
-import { array, int, literal, object, record, string, union } from 'zod';
+import { array, int, literal, object, record, string, union, type output } from 'zod';
 
 import { polaritySchema } from '@abacus/data/schema/module';
 import { moduleInstanceSchema, scenarioSchema } from '@abacus/data/schema/scenario';
@@ -7,9 +7,9 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { browserStorage } from '@/sample/stored';
 import { showToast } from '@/ui/toasts';
 
-import { COMPARE } from './buildTabs';
 import { type Builds, buildsOn, DEFAULT_BUILDS } from './builds';
-import { keptCompared, MOST_COMPARED } from './compared';
+import { MOST_COMPARED } from './compared';
+import { keptComparisons } from './keptComparisons';
 
 /** Where the browser keeps the build screen, by version: a new shape gets a new key. */
 export const BUILDS_KEY = 'abacus.builds.v1';
@@ -32,21 +32,29 @@ const buildSchema = object({
   buffs: array(moduleInstanceSchema).exactOptional(),
 });
 
-/** The build screen's state as the browser keeps it, and as a link carries it. */
+const comparedSchema = object({
+  colours: record(
+    string(),
+    int()
+      .min(0)
+      .max(MOST_COMPARED - 1),
+  ),
+  baseline: string().exactOptional(),
+});
+
+/**
+ * The build screen's state as the browser keeps it, and as a link carries it: its comparisons
+ * (ABA-486), or from before them the one Compare tab's builds.
+ */
 export const buildsSchema = object({
   builds: array(buildSchema).min(1),
   selected: string(),
   nextId: int().positive(),
   shared: scenario.omit({ build: true }),
-  compared: object({
-    colours: record(
-      string(),
-      int()
-        .min(0)
-        .max(MOST_COMPARED - 1),
-    ),
-    baseline: string().exactOptional(),
-  }).exactOptional(),
+  comparisons: array(
+    object({ id: string(), label: string().exactOptional(), compared: comparedSchema }),
+  ).exactOptional(),
+  compared: comparedSchema.exactOptional(),
 });
 
 const parsed = (text: string): unknown => {
@@ -58,20 +66,24 @@ const parsed = (text: string): unknown => {
 };
 
 /**
- * What was kept, its build on screen one it has, its next id one no build has yet, and its
- * compared builds ones it has.
+ * What was kept, its next id one no build or comparison has yet, its comparisons of builds it has,
+ * and its tab on screen one it has.
  */
-const settled = ({ builds, shared, ...state }: Builds): Builds => {
+const settled = ({ builds, shared, ...state }: output<typeof buildsSchema>): Builds => {
   const ids = builds.map(({ id }) => id);
-  const selected = state.selected === COMPARE || ids.includes(state.selected);
-  const nextId = Math.max(state.nextId, ...ids.map((id) => Number(id) + 1).filter(Number.isFinite));
-  const compared = keptCompared({ builds, ...state });
+  const numbers = [...ids, ...(state.comparisons ?? []).map(({ id }) => id.slice(1))];
+  const nextId = Math.max(
+    state.nextId,
+    ...numbers.map((id) => Number(id) + 1).filter(Number.isFinite),
+  );
+  const kept = keptComparisons({ ...state, builds, nextId });
+  const tabs = [...ids, ...kept.comparisons.map(({ id }) => id)];
   return {
     builds,
     shared,
-    selected: selected ? state.selected : (ids[0] ?? ''),
-    nextId,
-    ...(compared !== undefined && { compared }),
+    selected: tabs.includes(kept.selected) ? kept.selected : (ids[0] ?? ''),
+    nextId: kept.nextId,
+    ...(kept.comparisons.length > 0 && { comparisons: kept.comparisons }),
   };
 };
 

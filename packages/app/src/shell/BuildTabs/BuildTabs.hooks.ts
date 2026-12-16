@@ -1,139 +1,66 @@
 import { type MouseEvent, useState } from 'react';
 
-import { actionItems, type BuildTab, COMPARE, tabLabel } from '../buildTabs';
+import {
+  actionItems,
+  COMPARISON_ACTIONS,
+  comparisonLabel,
+  type ComparisonTab,
+  tabLabel,
+} from '../buildTabs';
+import { actionOf, dialogsOf, type Open, type Tab } from '../tabDialogs';
 import type { BuildTabsProps } from './BuildTabs';
 
-type Renaming = { readonly id: string; readonly name: string };
-
-/** For a new build, or the build of this id. */
-type Picking = { readonly id?: string };
-
-/** The weapon dialog: a weapon picked adds a build of it, or moves a build to it, and closes it. */
-const useWeapon = ({ onAdd, onChangeWeapon }: BuildTabsProps) => {
-  const [picking, setPicking] = useState<Picking>();
-  return {
-    start: setPicking,
-    open: () => {
-      setPicking({});
-    },
-    title: picking?.id === undefined ? 'Add build' : 'Change weapon',
-    dialog: {
-      isOpen: picking !== undefined,
-      onOpenChange: (isOpen: boolean) => {
-        if (!isOpen) setPicking(undefined);
-      },
-    },
-    handleWeapon: (weaponId: string) => {
-      if (picking?.id === undefined) onAdd(weaponId);
-      else onChangeWeapon(picking.id, weaponId);
-      setPicking(undefined);
-    },
-  };
-};
-
-/** The label dialog: the label after the weapon's name, which an empty one clears. */
-const useRename = ({ onRename }: BuildTabsProps) => {
-  const [renaming, setRenaming] = useState<Renaming>();
-  const handleRename = () => {
-    if (renaming === undefined) return;
-    onRename(renaming.id, renaming.name);
-    setRenaming(undefined);
-  };
-  return {
-    start: setRenaming,
-    dialog: {
-      isOpen: renaming !== undefined,
-      onOpenChange: (isOpen: boolean) => {
-        if (!isOpen) setRenaming(undefined);
-      },
-    },
-    field: {
-      value: renaming?.name ?? '',
-      onChange: (next: string) => {
-        if (renaming !== undefined) setRenaming({ ...renaming, name: next });
-      },
-    },
-    confirm: { onPress: handleRename },
-  };
-};
-
-const useRemove = ({ onRemove }: BuildTabsProps) => {
-  const [removing, setRemoving] = useState<{ readonly id: string; readonly label: string }>();
-  return {
-    start: setRemoving,
-    dialog: {
-      isOpen: removing !== undefined,
-      onOpenChange: (isOpen: boolean) => {
-        if (!isOpen) setRemoving(undefined);
-      },
-      onConfirm: () => {
-        if (removing !== undefined) onRemove(removing.id);
-        setRemoving(undefined);
-      },
-      text: `${removing?.label ?? ''} and its mods and conditions go. This can't be undone.`,
-    },
-  };
-};
-
-type Starts = {
-  readonly add: ReturnType<typeof useWeapon>;
-  readonly rename: ReturnType<typeof useRename>;
-  readonly remove: ReturnType<typeof useRemove>;
-};
-
 /**
- * Each build's menu of actions, open by its chevron or a right-click on its tab (ABA-477), which
+ * Each tab's menu of actions, open by its chevron or a right-click on its tab (ABA-477), which
  * Shift+F10 and the Menu key fire on a focused tab too.
  */
-const useMenus = ({ builds, onDuplicate }: BuildTabsProps, { add, rename, remove }: Starts) => {
+const useMenus = (props: BuildTabsProps, act: ReturnType<typeof actionOf>) => {
   const [open, setOpen] = useState<string>();
-  return (build: BuildTab, label: string) => ({
+  return (tab: Tab, label: string, ticked: readonly string[] = []) => ({
     actions: {
-      isOpen: open === build.id,
+      isOpen: open === tab.id,
       onOpenChange: (isOpen: boolean) => {
-        setOpen(isOpen ? build.id : undefined);
+        setOpen(isOpen ? tab.id : undefined);
       },
       trigger: {
         icon: 'chevronDown' as const,
         label: `Actions for ${label}`,
         variant: 'ghost' as const,
       },
-      items: actionItems(builds.length),
-      onAction: (action: string) => {
-        if (action === 'rename') rename.start({ id: build.id, name: build.label ?? '' });
-        if (action === 'weapon') add.start({ id: build.id });
-        if (action === 'duplicate') onDuplicate(build.id);
-        if (action === 'remove') remove.start({ id: build.id, label });
-      },
+      items: tab.kind === 'build' ? actionItems(props.builds.length) : COMPARISON_ACTIONS,
+      onAction: act(tab, label, ticked),
     },
     handleContextMenu: (event: MouseEvent) => {
       event.preventDefault();
-      setOpen(build.id);
+      setOpen(tab.id);
     },
   });
 };
 
-/** The tabs, each build's menu of actions, and the weapon, label and remove dialogs they open. */
+/** The builds' and comparisons' tabs, each one's menu of actions, and the dialogs they open. */
 export const useBuildTabs = (props: BuildTabsProps) => {
-  const { builds, selected, compared, onSelect } = props;
-  const add = useWeapon(props);
-  const rename = useRename(props);
-  const remove = useRemove(props);
-  const menuOf = useMenus(props, { add, rename, remove });
+  const { builds, comparisons, selected, onSelect } = props;
+  const [open, setOpen] = useState<Open>();
+  const menuOf = useMenus(props, actionOf(setOpen, props.onDuplicate));
   const tabOf = (id: string) => ({ isCurrent: selected === id, onPress: () => onSelect(id) });
-  const compare = { id: COMPARE, label: `Compare ${String(compared)}`, tab: tabOf(COMPARE) };
+  const buildItems = builds.map((build, index) => {
+    const label = tabLabel(build, index);
+    const tab = { ...build, kind: 'build' as const };
+    return { id: build.id, label, tab: tabOf(build.id), ...menuOf(tab, label) };
+  });
+  const comparisonItems = comparisons.map((comparison: ComparisonTab, index) => {
+    const label = comparisonLabel(comparison, index);
+    const tab = { ...comparison, kind: 'comparison' as const };
+    const menu = menuOf(tab, label, comparison.builds);
+    return { id: comparison.id, label, tab: tabOf(comparison.id), ...menu };
+  });
   return {
-    items: [
-      ...builds.map((build, index) => {
-        const label = tabLabel(build, index);
-        return { id: build.id, label, tab: tabOf(build.id), ...menuOf(build, label) };
-      }),
-      ...(builds.length > 1
-        ? [{ ...compare, actions: undefined, handleContextMenu: undefined }]
-        : []),
-    ],
-    add: { open: add.open, title: add.title, dialog: add.dialog, handleWeapon: add.handleWeapon },
-    rename: { dialog: rename.dialog, field: rename.field, confirm: rename.confirm },
-    remove: remove.dialog,
+    items: [...buildItems, ...comparisonItems],
+    choices: builds.map((build, index) => ({ id: build.id, label: tabLabel(build, index) })),
+    handleAdd: () => {
+      setOpen({ dialog: 'weapon' });
+    },
+    handleCompare: builds.length > 1 ? () => setOpen({ dialog: 'picks', ticked: [] }) : undefined,
+    ...dialogsOf(open, setOpen, props),
   };
 };

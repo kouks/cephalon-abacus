@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { comparedTabs, sixCompared } from '@/testing/comparison';
+import { sixCompared } from '@/testing/comparison';
 
 import { CompareSheet, type CompareSheetProps } from './CompareSheet';
 
@@ -10,7 +10,6 @@ const three = sixCompared.slice(0, 3);
 
 const props = (overrides: Partial<CompareSheetProps> = {}): CompareSheetProps => ({
   builds: three,
-  menu: { builds: comparedTabs, compared: ['1', '2', '3'], onToggle: vi.fn() },
   baseline: '1',
   onBaseline: vi.fn(),
   onOpen: vi.fn(),

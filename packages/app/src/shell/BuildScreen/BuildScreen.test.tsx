@@ -1,5 +1,4 @@
-import type { Scenario } from '@abacus/data/schema/scenario';
-import { scenarioSchema } from '@abacus/data/schema/scenario';
+import { type Scenario, scenarioSchema } from '@abacus/data/schema/scenario';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
@@ -150,13 +149,12 @@ it('waits for Run in Monte Carlo once the tab’s fight is in, a new tab’s alo
   await waitFor(() => expect(sent('simulate').at(-1)?.mode).toBe('expected'));
 });
 
-it('adds a build of the weapon picked, which shares the target and run settings, and offers Compare', async () => {
+it('adds a build of the weapon picked, which shares the target and run settings, and a comparison', async () => {
   // A tab's first fight is at once (ABA-480), a change's waits, as in expected value, past Compare.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
   try {
     const { sent } = renderScreen({ fightWait: 60_000 });
     await userEvent.click(await screen.findByRole('radio', { name: 'Expected value' }));
-    expect(document.title).toBe('Felarx – Cephalon Abacus');
     await userEvent.click(screen.getByRole('button', { name: 'Build' }));
     await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
     await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
@@ -167,10 +165,12 @@ it('adds a build of the weapon picked, which shares the target and run settings,
     expect(sent('evaluate').at(-1)?.mode).toBe('expected');
     await waitFor(() => expect(sent('simulate').at(-1)?.build.weaponId).toBe('braton'));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Steel Path', checked: true }));
-    await userEvent.click(screen.getByRole('button', { name: 'Compare 2' }));
-    expect(document.title).toBe('Compare – Cephalon Abacus');
-    // On Compare, the screen asks the engine nothing of its own, which would replace the
-    // comparison's: not the fight it had waiting, which the comparison's fakes never reach.
+    await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'B · Braton' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    expect(document.title).toBe('A · Compare – Cephalon Abacus');
+    // A comparison's screen asks nothing of its own, not even the fight it had waiting.
     vi.advanceTimersByTime(60_000);
     expect(sent('simulate').filter(({ build }) => build.weaponId === 'braton')).toHaveLength(1);
     const asked = sent('evaluate').length;

@@ -17,11 +17,13 @@ const meta = {
           { id: 'a', name: 'Felarx' },
           { id: 'b', name: 'Laetum' },
         ]}
+        comparisons={[{ id: 'c3', builds: ['a', 'b'] }]}
         selected="a"
-        compared={2}
         weapons={[]}
         onSelect={fn()}
         onAdd={fn()}
+        onCompare={fn()}
+        onChangeCompared={fn()}
         onDuplicate={fn()}
         onChangeWeapon={fn()}
         onRename={fn()}
@@ -33,5 +35,5 @@ const meta = {
 
 export default meta;
 
-/** The name, two builds, the game version, Rivens and Share. */
+/** The name, two builds and a comparison of them, the game version, Rivens and Share. */
 export const WithBuilds: StoryObj<typeof meta> = {};

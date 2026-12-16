@@ -6,6 +6,7 @@ import type { Engine } from '@/engine/connectEngine';
 import { browserStorage } from '@/sample/stored';
 import { tabsOf } from '@/shell/buildActions';
 import { type Builds, shownBuild } from '@/shell/builds';
+import { addComparison } from '@/shell/comparisons';
 import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
 import { rivenManagerOf } from '@/shell/rivenManager';
 import { shareBuilds } from '@/shell/sharing';
@@ -52,8 +53,8 @@ const pointsOf = (version: string) => [
 
 /**
  * The builds the browser kept, if any: their tabs, each opening the build screen on it, Add, which
- * picks a weapon as the call does, the other actions kept as the build screen keeps them, Share,
- * and the riven manager, a riven deleted there taken off them too.
+ * picks a weapon as the call does, a new comparison, opened, the other actions kept as the build
+ * screen keeps them, Share, and the riven manager, a riven deleted there taken off them too.
  */
 const useKept = (library: Library | undefined, { engine, onStart, onOpen }: LandingPageProps) => {
   const [kept, setKept] = useState(() => loadBuilds(browserStorage()));
@@ -72,6 +73,10 @@ const useKept = (library: Library | undefined, { engine, onStart, onOpen }: Land
       selected: '',
       onSelect: (selected: string) => {
         saveBuilds(browserStorage(), { ...kept, selected });
+        onOpen();
+      },
+      onCompare: (ids: readonly string[]) => {
+        saveBuilds(browserStorage(), addComparison(kept, ids));
         onOpen();
       },
       onAdd: (weaponId: string) => {

@@ -5,7 +5,7 @@ import { library, weaponOf } from '@/testing/library';
 
 import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
-import { comparedOf, withBaseline } from './compared';
+import { addComparison, withShownBaseline } from './comparisons';
 import { BUILDS_KEY, loadBuilds, saveBuilds, startingBuilds } from './savedBuilds';
 
 const braton = weaponOf('braton');
@@ -55,8 +55,6 @@ describe('the builds the browser keeps', () => {
   it('shows a build it has, and numbers a new one after them all', () => {
     const odd = { ...two, selected: '9', nextId: 1 };
     expect(loadBuilds(kept(JSON.stringify(odd)))).toMatchObject({ selected: '1', nextId: 3 });
-    const comparing = { ...two, selected: COMPARE };
-    expect(loadBuilds(kept(JSON.stringify(comparing)))?.selected).toBe(COMPARE);
   });
 
   it('starts on a bare Felarx, on what it kept, and on a weapon picked after what it kept', () => {
@@ -78,17 +76,28 @@ describe('the builds the browser keeps', () => {
     expect(() => saveBuilds(full, two)).not.toThrow();
   });
 
-  it('keeps the builds compared and the baseline, and compares the first six of older state', () => {
+  it('keeps the comparisons, on screen, and numbers a new one after them all (ABA-486)', () => {
     const storage = memoryStorage();
-    const picked = withBaseline(two, '2');
+    const picked = withShownBaseline(addComparison(two, ['1', '2']), '2');
     saveBuilds(storage, picked);
-    expect(loadBuilds(storage)?.compared).toEqual({ colours: { 1: 0, 2: 1 }, baseline: '2' });
-    const { compared, ...before } = picked;
-    expect(compared).toBeDefined();
-    const older = loadBuilds(kept(JSON.stringify(before)));
-    expect(older?.compared).toBeUndefined();
-    expect(older === undefined ? [] : comparedOf(older).map(({ colour }) => colour)).toEqual([
-      0, 1,
-    ]);
+    expect(loadBuilds(storage)).toEqual(picked);
+    expect(loadBuilds(kept(JSON.stringify({ ...picked, nextId: 1 })))?.nextId).toBe(4);
+  });
+
+  it('opens state kept before ABA-486 with its one Compare as a comparison', () => {
+    const compared = { colours: { 1: 0, 2: 1 }, baseline: '2' };
+    const onCompare = { ...two, selected: COMPARE, compared };
+    expect(loadBuilds(kept(JSON.stringify(onCompare)))).toEqual({
+      ...two,
+      selected: 'c3',
+      nextId: 4,
+      comparisons: [{ id: 'c3', compared }],
+    });
+    const elsewhere = loadBuilds(kept(JSON.stringify({ ...two, compared })));
+    expect(elsewhere).toMatchObject({ selected: '2', comparisons: [{ id: 'c3', compared }] });
+    const firstSix = loadBuilds(kept(JSON.stringify({ ...two, selected: COMPARE })));
+    expect(firstSix?.comparisons).toEqual([{ id: 'c3', compared: { colours: { 1: 0, 2: 1 } } }]);
+    const alone = loadBuilds(kept(JSON.stringify({ ...DEFAULT_BUILDS, selected: COMPARE })));
+    expect(alone).toEqual(DEFAULT_BUILDS);
   });
 });

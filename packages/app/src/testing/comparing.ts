@@ -1,6 +1,8 @@
-import { COMPARE } from '@/shell/buildTabs';
 import { addBuild, DEFAULT_BUILDS, labelBuild } from '@/shell/builds';
-import { withBaseline, withCompared } from '@/shell/compared';
+import { must } from '@abacus/data/assert';
+
+import { addComparison, shownComparison, withShownBaseline } from '@/shell/comparisons';
+import { comparedOnly } from '@/shell/linkFormat';
 
 import { weaponOf } from './library';
 
@@ -10,8 +12,8 @@ const three = labelBuild(
   'Viral',
 );
 
-/** A Felarx, a Braton and a Soma Prime on Compare: the Felarx not compared, the Soma the baseline. */
-export const comparing = {
-  ...withBaseline(withCompared(three, '1', false), '3'),
-  selected: COMPARE,
-};
+/** A Felarx, a Braton and a Soma Prime, on a comparison of the Braton and the Soma, the Soma the baseline. */
+export const comparing = withShownBaseline(addComparison(three, ['2', '3']), '3');
+
+/** What a link carries of it: the Braton and the Soma, numbered from 1. */
+export const comparingCarried = comparedOnly(comparing, must(shownComparison(comparing), 'it'));

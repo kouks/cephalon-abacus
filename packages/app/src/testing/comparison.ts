@@ -6,7 +6,8 @@ import type { FightBuild } from '@/compare/fightRows';
 import { evaluateNow, simulateNow } from '@/engine/evaluateNow';
 import { gainsOf } from '@/engine/handleRequest';
 import { type Build, type Builds, DEFAULT_BUILDS } from '@/shell/builds';
-import { type BuildTab, COMPARE, letterOf } from '@/shell/buildTabs';
+import { letterOf } from '@/shell/buildTabs';
+import { comparing } from '@/shell/compared';
 
 import { felarxFight } from './fight';
 import { library } from './library';
@@ -94,27 +95,21 @@ export const sixCompared: readonly SheetBuild[] = SIX_PICKS.map((pick, index) =>
   index === 5 ? failedColumn(pick, index) : comparedColumn(pick, index),
 );
 
-/** Every build on the tabs: those six, and two more. */
-export const comparedTabs: readonly BuildTab[] = [
-  ...sixCompared.map(({ id, weapon, label }) => ({
-    id,
-    name: weapon,
-    ...(label !== undefined && { label }),
-  })),
-  { id: '7', name: 'Felarx', label: 'Spare' },
-  { id: '8', name: 'Kuva Bramma' },
-];
-
 /** The screen's state on the Compare tab, comparing these builds at the fixtures' Heavy Gunner. */
-export const comparedState = (picks: readonly Pick[], mode: Scenario['mode']): Builds => ({
-  builds: picks.map(buildOf),
-  selected: COMPARE,
-  nextId: picks.length + 1,
-  shared: {
-    ...DEFAULT_BUILDS.shared,
-    enemy: compareFight.enemy,
-    aim: compareFight.aim,
-    mode,
-    runs: 20,
-  },
-});
+export const comparedState = (picks: readonly Pick[], mode: Scenario['mode']): Builds => {
+  const builds = picks.map(buildOf);
+  const id = `c${String(picks.length + 1)}`;
+  return {
+    builds,
+    selected: id,
+    nextId: picks.length + 2,
+    shared: {
+      ...DEFAULT_BUILDS.shared,
+      enemy: compareFight.enemy,
+      aim: compareFight.aim,
+      mode,
+      runs: 20,
+    },
+    comparisons: [{ id, compared: comparing(builds.map((build) => build.id)) }],
+  };
+};

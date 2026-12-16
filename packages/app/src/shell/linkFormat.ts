@@ -5,7 +5,8 @@ import type { Graph } from '@/sample/layout';
 import { COMPARE } from './buildTabs';
 import { type Build, type Builds, shownBuild, withSlots } from './builds';
 import { changesFrom, withChanges } from './changes';
-import { comparedOf, renumbered } from './compared';
+import { type Comparison, comparedOf, renumbered } from './compared';
+import { comparingIn, shownComparison } from './comparisons';
 
 /**
  * What format 2 leaves out (ABA-403): the app's defaults as they were when it was made, a bare
@@ -45,22 +46,26 @@ export const shownOnly = (builds: Builds): Builds => ({
   shared: builds.shared,
 });
 
-/** On Compare, the builds compared alone, numbered from 1, as a link carries them (ABA-417). */
-export const comparedOnly = (builds: Builds): Builds => {
-  const all = comparedOf(builds).map(({ build }) => build);
+/** On a comparison, the builds it compares alone, numbered from 1, as a link carries them (ABA-417). */
+export const comparedOnly = (builds: Builds, comparison: Comparison): Builds => {
+  const view = comparingIn(builds, comparison);
+  const all = comparedOf(view).map(({ build }) => build);
   const ids = new Map(all.map(({ id }, index) => [id, String(index + 1)]));
+  const id = `c${String(all.length + 1)}`;
   return {
     builds: all.map((build, index) => ({ ...build, id: String(index + 1) })),
-    selected: COMPARE,
-    nextId: all.length + 1,
+    selected: id,
+    nextId: all.length + 2,
     shared: builds.shared,
-    compared: renumbered(builds, ids),
+    comparisons: [{ id, compared: renumbered(view, ids) }],
   };
 };
 
-/** What a link carries: the build on screen, or on Compare the builds compared. */
-export const sharedOf = (builds: Builds): Builds =>
-  builds.selected === COMPARE ? comparedOnly(builds) : shownOnly(builds);
+/** What a link carries: the build on screen, or on a comparison the builds it compares. */
+export const sharedOf = (builds: Builds): Builds => {
+  const shown = shownComparison(builds);
+  return shown === undefined ? shownOnly(builds) : comparedOnly(builds, shown);
+};
 
 /** A build's modules left out where its slots, Warframe and buffs give them again. */
 const leanBuild = (build: Build): Build => {
@@ -74,24 +79,25 @@ export const rebuilt = (build: Build): Build =>
   build.build.modules.length === 0 ? withSlots(build, build.slots) : build;
 
 /**
- * The build on screen, or on Compare the builds compared and which, then the target and run
- * settings and the graphs, each as it changes the base.
+ * The build on screen, or on a comparison the builds it compares and which, as format 2 has the
+ * one Compare tab's, then the target and run settings and the graphs, each as it changes the base.
  */
 export const formatTwoOf = (builds: Builds, graphs: readonly Graph[]) => {
   const rest = {
     shared: changesFrom(builds.shared, BASE.shared),
     graphs: changesFrom(graphs, BASE.graphs),
   };
-  if (builds.selected !== COMPARE) {
+  const shown = shownComparison(builds);
+  if (shown === undefined) {
     const build = changesFrom(leanBuild({ ...shownBuild(builds), id: '1' }), BASE.build);
     return { format: 2, build, ...rest };
   }
-  const compared = comparedOnly(builds);
+  const compared = comparedOnly(builds, shown);
   return {
     format: 2,
     selected: COMPARE,
     builds: compared.builds.map((build) => changesFrom(leanBuild(build), BASE.build) ?? {}),
-    compared: compared.compared,
+    compared: compared.comparisons?.[0]?.compared,
     ...rest,
   };
 };

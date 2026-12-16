@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import { hidden } from '@/ui/Control.css';
 
-import type { BuildsMenuProps } from '../BuildsMenu/BuildsMenu';
 import type { SheetBuild } from '../columns';
 import { SheetGroup } from '../SheetGroup/SheetGroup';
 import { SheetHead } from '../SheetHead/SheetHead';
@@ -12,8 +11,6 @@ import { useCompareSheet } from './CompareSheet.hooks';
 export type CompareSheetProps = {
   /** The compared builds, in tab order. */
   readonly builds: readonly SheetBuild[];
-  /** Every build, for the menu that picks those compared. */
-  readonly menu: BuildsMenuProps;
   readonly baseline: string;
   readonly onBaseline: (id: string) => void;
   /** Opens a build's tab. */
@@ -58,7 +55,7 @@ export const CompareSheet = (props: CompareSheetProps) => {
               <col key={id} />
             ))}
           </colgroup>
-          <SheetHead heads={view.heads} menu={props.menu} differing={view.differing} />
+          <SheetHead heads={view.heads} differing={view.differing} />
           <tbody>
             {view.results.map(({ label, cells }) => (
               <tr key={label}>

@@ -5,20 +5,21 @@ import { besideOwn, renamedIn, usedIn } from '@/user/carried';
 import { keepUserFiles } from '@/user/keepUserFiles';
 import { loadUserFiles } from '@/user/userFiles';
 
-import { COMPARE } from './buildTabs';
 import type { Builds } from './builds';
 import { comparedOf } from './compared';
+import { comparingIn, shownComparison } from './comparisons';
 import { buildsIn, loadBuilds, saveBuilds } from './savedBuilds';
 import { sharedOf } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, type Link } from './shareLink';
 
 type Kept = Pick<Storage, 'getItem' | 'setItem'> | undefined;
 
-/** What a link holds, as its toast says: the build on screen, or on Compare the builds compared. */
-const heldIn = (builds: Builds) =>
-  builds.selected === COMPARE
-    ? `the ${String(comparedOf(builds).length)} compared builds, their rivens`
-    : 'the build on screen, its rivens';
+/** What a link holds, as its toast says: the build on screen, or on a comparison its builds. */
+const heldIn = (builds: Builds) => {
+  const shown = shownComparison(builds);
+  if (shown === undefined) return 'the build on screen, its rivens';
+  return `the ${String(comparedOf(comparingIn(builds, shown)).length)} compared builds, their rivens`;
+};
 
 /**
  * Copies a link to the build on screen, or on Compare the builds compared (ABA-417), the rivens and

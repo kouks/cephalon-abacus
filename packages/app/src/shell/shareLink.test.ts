@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_GRAPHS } from '@/sample/layout';
-import { comparing } from '@/testing/comparing';
+import { comparing, comparingCarried } from '@/testing/comparing';
 import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
-import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, labelBuild, withSlots } from './builds';
-import { comparedOnly, formatTwoOf, shownOnly } from './linkFormat';
+import { formatTwoOf, shownOnly } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, linkOf } from './shareLink';
 
 /** A Felarx and a labelled Braton, the Braton on screen, in expected value. */
@@ -76,10 +75,10 @@ describe('a share link', () => {
     expect((await linkOf(await hashOf(modded, DEFAULT_GRAPHS)))?.builds).toEqual(modded);
   });
 
-  it('carries on Compare the builds compared, and opens on them, compared as they were (ABA-417)', async () => {
+  it('carries on a comparison its builds, and opens on them, compared as they were (ABA-417)', async () => {
     const link = await linkOf(await hashOf(comparing, GRAPHS));
-    expect(link?.builds).toEqual(comparedOnly(comparing));
-    expect(link?.builds.selected).toBe(COMPARE);
+    expect(link?.builds).toEqual(comparingCarried);
+    expect(link?.builds.selected).toBe('c3');
   });
 
   it('opens a link made before format 2, every build in it (ABA-403)', async () => {
@@ -124,19 +123,22 @@ describe('a link’s builds beside those kept', () => {
     expect(opened).toMatchObject({ selected: '5', nextId: 6, shared: two.shared });
   });
 
-  it('are compared, numbered on, where it opens on Compare, the baseline with them (ABA-417)', () => {
-    const opened = besideKept({ ...DEFAULT_BUILDS, nextId: 4 }, comparedOnly(comparing));
+  it('are compared, numbered on, where it opens on a comparison, the baseline with them (ABA-417)', () => {
+    const opened = besideKept({ ...DEFAULT_BUILDS, nextId: 4 }, comparingCarried);
     expect(opened.builds.map(({ id }) => id)).toEqual(['1', '4', '5']);
     expect(opened).toMatchObject({
-      selected: COMPARE,
-      nextId: 6,
-      compared: { colours: { 4: 1, 5: 2 }, baseline: '5' },
+      selected: 'c6',
+      nextId: 7,
+      comparisons: [{ id: 'c6', compared: { colours: { 4: 0, 5: 1 }, baseline: '5' } }],
     });
-    expect(besideKept(DEFAULT_BUILDS, two)).not.toHaveProperty('compared');
+    expect(besideKept(DEFAULT_BUILDS, two)).not.toHaveProperty('comparisons');
   });
 
-  it('compare them all where it compared, and are the link’s alone with none kept', () => {
-    expect(besideKept(DEFAULT_BUILDS, { ...two, selected: COMPARE }).selected).toBe(COMPARE);
+  it('keeps the comparisons kept, after which a link’s come (ABA-486), and is the link’s alone with none kept', () => {
+    const opened = besideKept(comparing, comparingCarried);
+    expect(opened.comparisons?.map(({ id }) => id)).toEqual(['c4', 'c7']);
+    expect(opened.selected).toBe('c7');
+    expect(besideKept(comparing, two).comparisons).toEqual(comparing.comparisons);
     expect(besideKept(undefined, two)).toBe(two);
   });
 });

@@ -15,6 +15,16 @@ import {
 } from './builds';
 import { tabLabel } from './buildTabs';
 import { comparedOf } from './compared';
+import {
+  addComparison,
+  comparingIn,
+  comparisonsOf,
+  duplicateComparison,
+  isComparison,
+  labelComparison,
+  removeComparison,
+  withComparedBuilds,
+} from './comparisons';
 import { sharedWritesOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
 
@@ -24,15 +34,23 @@ export const shownName = (state: Builds) => {
   return tabLabel(shown, Math.max(state.builds.indexOf(shown), 0));
 };
 
-/** The build tabs' props: the builds, the one on screen, and each action on them. */
+/** The comparisons as their tabs name them, each with the builds it compares. */
+const comparisonTabsOf = (state: Builds) =>
+  comparisonsOf(state).map((comparison) => ({
+    id: comparison.id,
+    ...(comparison.label !== undefined && { label: comparison.label }),
+    builds: comparedOf(comparingIn(state, comparison)).map(({ build }) => build.id),
+  }));
+
+/** The tabs' props: the builds and comparisons, the one on screen, and each action on them. */
 export const tabsOf = (
   state: Builds,
   setState: (next: Builds) => void,
   library: Library | undefined,
 ) => ({
   builds: state.builds,
+  comparisons: comparisonTabsOf(state),
   selected: state.selected,
-  compared: comparedOf(state).length,
   weapons: library === undefined ? [] : [...library.weapons.values()],
   onSelect: (selected: string) => {
     setState({ ...state, selected });
@@ -47,14 +65,22 @@ export const tabsOf = (
     if (weapon === undefined || library === undefined || build === undefined) return;
     setState(withShown(state, withWeapon(build, weapon, library)));
   },
+  onCompare: (ids: readonly string[]) => {
+    setState(addComparison(state, ids));
+  },
+  onChangeCompared: (id: string, ids: readonly string[]) => {
+    setState(withComparedBuilds(state, id, ids));
+  },
   onDuplicate: (id: string) => {
-    setState(duplicateBuild(state, id));
+    setState(isComparison(state, id) ? duplicateComparison(state, id) : duplicateBuild(state, id));
   },
   onRename: (id: string, label: string) => {
-    setState(labelBuild(state, id, label));
+    setState(
+      isComparison(state, id) ? labelComparison(state, id, label) : labelBuild(state, id, label),
+    );
   },
   onRemove: (id: string) => {
-    setState(removeBuild(state, id));
+    setState(isComparison(state, id) ? removeComparison(state, id) : removeBuild(state, id));
   },
 });
 

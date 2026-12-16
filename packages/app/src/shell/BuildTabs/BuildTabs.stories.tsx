@@ -4,63 +4,62 @@ import { fn } from 'storybook/test';
 
 import { library } from '@/testing/library';
 
-import type { BuildTab } from '../buildTabs';
-import { BuildTabs } from './BuildTabs';
+import type { BuildTab, ComparisonTab } from '../buildTabs';
+import { BuildTabs, type BuildTabsProps } from './BuildTabs';
+
+/** Opening, adding and labelling done on the story's own state; the other actions are logged. */
+const Stateful = (args: BuildTabsProps) => {
+  const [builds, setBuilds] = useState<readonly BuildTab[]>(args.builds);
+  const [comparisons, setComparisons] = useState<readonly ComparisonTab[]>(args.comparisons);
+  const [selected, setSelected] = useState(args.selected);
+  const relabel = <T extends { readonly id: string }>(
+    all: readonly T[],
+    id: string,
+    label: string,
+  ) => all.map((each) => (each.id === id ? { ...each, label } : each));
+  return (
+    <BuildTabs
+      {...args}
+      builds={builds}
+      comparisons={comparisons}
+      selected={selected}
+      onSelect={setSelected}
+      onAdd={(weaponId) => {
+        const id = String(Date.now());
+        setBuilds([...builds, { id, name: library.weapons.get(weaponId)?.name ?? weaponId }]);
+        setSelected(id);
+      }}
+      onCompare={(ids) => {
+        const id = `c${String(Date.now())}`;
+        setComparisons([...comparisons, { id, builds: ids }]);
+        setSelected(id);
+      }}
+      onRename={(id, label) => {
+        setBuilds(relabel(builds, id, label));
+        setComparisons(relabel(comparisons, id, label));
+      }}
+    />
+  );
+};
 
 const meta = {
   title: 'Shell/BuildTabs',
   component: BuildTabs,
   args: {
     builds: [{ id: 'a', name: 'Felarx' }],
+    comparisons: [],
     selected: 'a',
-    compared: 1,
     weapons: [...library.weapons.values()],
     onSelect: fn(),
     onAdd: fn(),
+    onCompare: fn(),
     onDuplicate: fn(),
     onChangeWeapon: fn(),
+    onChangeCompared: fn(),
     onRename: fn(),
     onRemove: fn(),
   },
-  render: (args) => {
-    const Stateful = () => {
-      const [builds, setBuilds] = useState<readonly BuildTab[]>(args.builds);
-      const [selected, setSelected] = useState(args.selected);
-      const add = (build: BuildTab) => {
-        const id = String(Date.now());
-        setBuilds([...builds, { ...build, id }]);
-        setSelected(id);
-      };
-      return (
-        <BuildTabs
-          builds={builds}
-          selected={selected}
-          compared={Math.min(builds.length, 6)}
-          weapons={args.weapons}
-          onSelect={setSelected}
-          onAdd={(weaponId) => {
-            add({ id: '', name: library.weapons.get(weaponId)?.name ?? weaponId });
-          }}
-          onDuplicate={(id) => {
-            const build = builds.find((each) => each.id === id);
-            if (build !== undefined) add(build);
-          }}
-          onChangeWeapon={(id, weaponId) => {
-            const name = library.weapons.get(weaponId)?.name ?? weaponId;
-            setBuilds(builds.map((build) => (build.id === id ? { ...build, name } : build)));
-          }}
-          onRename={(id, label) => {
-            setBuilds(builds.map((build) => (build.id === id ? { ...build, label } : build)));
-          }}
-          onRemove={(id) => {
-            setBuilds(builds.filter((build) => build.id !== id));
-            setSelected(builds.find((build) => build.id !== id)?.id ?? '');
-          }}
-        />
-      );
-    };
-    return <Stateful />;
-  },
+  render: (args) => <Stateful {...args} />,
 } satisfies Meta<typeof BuildTabs>;
 
 export default meta;
@@ -70,7 +69,7 @@ type Story = StoryObj<typeof meta>;
 /** One build: it can't be removed, and there is nothing to compare. */
 export const OneBuild: Story = {};
 
-/** Three builds and Compare, open on the comparison: the second is labelled. */
+/** Three builds and two comparisons, open on the first: the second build and comparison labelled. */
 export const Comparing: Story = {
   args: {
     builds: [
@@ -78,8 +77,11 @@ export const Comparing: Story = {
       { id: 'b', name: 'Felarx', label: 'Heat' },
       { id: 'c', name: 'Laetum' },
     ],
-    selected: 'compare',
-    compared: 3,
+    comparisons: [
+      { id: 'c4', builds: ['a', 'b', 'c'] },
+      { id: 'c5', label: 'Felarx', builds: ['a', 'b'] },
+    ],
+    selected: 'c4',
   },
   // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
   parameters: { damageMarks: false },
