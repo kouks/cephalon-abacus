@@ -55,12 +55,15 @@ const meta = {
     builds: [{ id: 'a', name: 'Felarx' }],
     comparisons: [],
     selected: 'a',
+    archived: [],
     weapons: [...library.weapons.values()],
     onSelect: fn(),
     onAdd: fn(),
     onCompare: fn(),
     onDuplicate: fn(),
     onMove: fn(),
+    onArchive: fn(),
+    onRestore: fn(),
     onChangeWeapon: fn(),
     onChangeCompared: fn(),
     onRename: fn(),
@@ -91,5 +94,17 @@ export const Comparing: Story = {
     selected: 'c4',
   },
   // A build's label is the player's own words, left as typed: no damage marks (ABA-292).
+  parameters: { damageMarks: false },
+};
+
+/** A build and a comparison archived (ABA-490): the archive at the nav's end lists them. */
+export const WithArchive: Story = {
+  args: { ...Comparing.args, archived: ['c', 'c5'] },
+  parameters: { damageMarks: false },
+};
+
+/** The archived build opened from the archive: its tab shows, marked so, while it is on screen. */
+export const ArchivedOpen: Story = {
+  args: { ...WithArchive.args, selected: 'c' },
   parameters: { damageMarks: false },
 };

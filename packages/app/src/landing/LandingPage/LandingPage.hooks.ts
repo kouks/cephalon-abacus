@@ -4,6 +4,7 @@ import type { Library } from '@abacus/data/load/library';
 
 import type { Engine } from '@/engine/connectEngine';
 import { browserStorage } from '@/sample/stored';
+import { shownBuilds } from '@/shell/archive';
 import { tabsOf } from '@/shell/buildActions';
 import { type Builds, shownBuild } from '@/shell/builds';
 import { loadBuilds, saveBuilds } from '@/shell/savedBuilds';
@@ -78,6 +79,8 @@ const useKept = (library: Library | undefined, { engine, onOpen }: LandingPagePr
       onAdd: opening.onAdd,
       onCompare: opening.onCompare,
     },
+    // A new build's tab comes after those shown.
+    place: shownBuilds(kept).length,
     handleShare: () => void shareBuilds(kept),
     rivens: { isOpen: isManaging, onOpenChange: setManaging },
     manager: library && rivenManagerOf(library, engine, { state: kept, setState: keep }),
@@ -102,8 +105,7 @@ export const useLandingPage = (props: LandingPageProps) => {
     call: kept === undefined ? 'Create your first build' : 'Create a build',
     weapons: library === undefined ? [] : [...library.weapons.values()],
     dialog: {
-      // After the builds kept, if any.
-      place: kept?.tabs.builds.length ?? 0,
+      place: kept?.place ?? 0,
       isOpen: isPicking,
       onOpenChange: setPicking,
       onPick: (weaponId: string, label: string) => {

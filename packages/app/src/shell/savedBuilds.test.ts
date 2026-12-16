@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { memoryStorage } from '@/testing/storage';
 import { library, weaponOf } from '@/testing/library';
 
+import { archiveTab } from './archive';
 import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
 import { addComparison, withShownBaseline } from './comparisons';
@@ -99,5 +100,20 @@ describe('the builds the browser keeps', () => {
     expect(firstSix?.comparisons).toEqual([{ id: 'c3', compared: { colours: { 1: 0, 2: 1 } } }]);
     const alone = loadBuilds(kept(JSON.stringify({ ...DEFAULT_BUILDS, selected: COMPARE })));
     expect(alone).toEqual(DEFAULT_BUILDS);
+  });
+
+  it('keeps what is archived after the others, of tabs it has, a build left shown (ABA-490)', () => {
+    const archived = archiveTab(addComparison(two, ['1', '2']), '1');
+    const storage = memoryStorage();
+    saveBuilds(storage, archived);
+    expect(loadBuilds(storage)).toEqual(archived);
+    const stale = { ...two, archived: ['1', '9'] };
+    expect(loadBuilds(kept(JSON.stringify(stale)))).toMatchObject({
+      builds: [{ id: '2' }, { id: '1' }],
+      archived: ['1'],
+    });
+    const every = loadBuilds(kept(JSON.stringify({ ...two, archived: ['1', '2'] })));
+    expect(every).toMatchObject({ builds: [{ id: '1' }, { id: '2' }], archived: ['2'] });
+    expect(loadBuilds(kept(JSON.stringify({ ...two, archived: [] })))).toEqual(two);
   });
 });

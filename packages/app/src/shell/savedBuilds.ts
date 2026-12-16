@@ -7,6 +7,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { browserStorage } from '@/sample/stored';
 import { showToast } from '@/ui/toasts';
 
+import { ordered } from './archive';
 import { type Builds, buildsOn, DEFAULT_BUILDS, labelBuild } from './builds';
 import { MOST_COMPARED } from './compared';
 import { keptComparisons } from './keptComparisons';
@@ -55,7 +56,18 @@ export const buildsSchema = object({
     object({ id: string(), label: string().exactOptional(), compared: comparedSchema }),
   ).exactOptional(),
   compared: comparedSchema.exactOptional(),
+  archived: array(string()).exactOptional(),
 });
+
+/** The archived ids of tabs there are, a build left shown where every build was (ABA-490). */
+const keptArchive = (
+  archived: readonly string[],
+  builds: readonly string[],
+  tabs: readonly string[],
+) => {
+  const there = archived.filter((id) => tabs.includes(id));
+  return builds.some((id) => !there.includes(id)) ? there : there.filter((id) => id !== builds[0]);
+};
 
 const parsed = (text: string): unknown => {
   try {
@@ -78,12 +90,14 @@ const settled = ({ builds, shared, ...state }: output<typeof buildsSchema>): Bui
   );
   const kept = keptComparisons({ ...state, builds, nextId });
   const tabs = [...ids, ...kept.comparisons.map(({ id }) => id)];
+  const archived = keptArchive(state.archived ?? [], ids, tabs);
   return {
-    builds,
+    builds: ordered(builds, archived),
     shared,
     selected: tabs.includes(kept.selected) ? kept.selected : (ids[0] ?? ''),
     nextId: kept.nextId,
-    ...(kept.comparisons.length > 0 && { comparisons: kept.comparisons }),
+    ...(kept.comparisons.length > 0 && { comparisons: ordered(kept.comparisons, archived) }),
+    ...(archived.length > 0 && { archived }),
   };
 };
 

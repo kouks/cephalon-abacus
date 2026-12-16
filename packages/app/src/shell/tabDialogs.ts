@@ -15,6 +15,7 @@ type Handlers = Pick<
   BuildTabsProps,
   | 'builds'
   | 'comparisons'
+  | 'archived'
   | 'onAdd'
   | 'onChangeWeapon'
   | 'onCompare'
@@ -22,6 +23,10 @@ type Handlers = Pick<
   | 'onRename'
   | 'onRemove'
 >;
+
+/** How many of a kind's tabs show: a new one comes after them, before those archived. */
+const shownOf = (list: readonly { readonly id: string }[], { archived }: Handlers) =>
+  list.filter(({ id }) => !archived.includes(id)).length;
 
 const openOf = (isOpen: boolean, set: Set) => ({
   isOpen,
@@ -33,7 +38,7 @@ const openOf = (isOpen: boolean, set: Set) => ({
 /** The weapon dialog: a weapon picked adds a build after the others (ABA-488), or moves a build. */
 const weaponOf = (open: Open | undefined, set: Set, handlers: Handlers) => {
   const id = open?.dialog === 'weapon' ? open.id : undefined;
-  const added = { title: 'Add build', place: handlers.builds.length };
+  const added = { title: 'Add build', place: shownOf(handlers.builds, handlers) };
   return {
     ...openOf(open?.dialog === 'weapon', set),
     ...(id === undefined ? added : { title: 'Change weapon' }),
@@ -52,7 +57,7 @@ const picksOf = (open: Open | undefined, set: Set, handlers: Handlers) => {
   const added = {
     title: 'Add comparison',
     confirmLabel: 'Compare',
-    place: handlers.comparisons.length,
+    place: shownOf(handlers.comparisons, handlers),
   };
   return {
     ...openOf(picks !== undefined, set),

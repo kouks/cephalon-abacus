@@ -7,6 +7,7 @@ import type { Graph } from '@/sample/layout';
 import { graphsIn } from '@/sample/stored';
 import { envelopesOf, filesIn } from '@/user/userFiles';
 
+import { archivedOf, ordered } from './archive';
 import type { Builds } from './builds';
 import { renumbered } from './compared';
 import { comparingIn, comparisonsOf } from './comparisons';
@@ -126,9 +127,11 @@ export const besideKept = (kept: Builds | undefined, carried: Builds): Builds =>
     id: `c${String(nextId + index)}`,
     compared: renumbered(comparingIn(carried, each), ids),
   }));
-  const all = [...comparisonsOf(kept), ...comparisons];
+  const all = ordered([...comparisonsOf(kept), ...comparisons], archivedOf(kept));
   return {
-    builds: [...kept.builds, ...builds],
+    // The player's archive stays theirs; a link carries none (ABA-490).
+    builds: ordered([...kept.builds, ...builds], archivedOf(kept)),
+    ...(kept.archived !== undefined && { archived: kept.archived }),
     selected: selectedOf(carried, { builds, comparisons }),
     nextId: nextId + comparisons.length,
     shared: carried.shared,

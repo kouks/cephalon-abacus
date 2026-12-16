@@ -5,6 +5,7 @@ import { comparing, comparingCarried } from '@/testing/comparing';
 import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
+import { archiveTab } from './archive';
 import { addBuild, DEFAULT_BUILDS, labelBuild, withSlots } from './builds';
 import { formatTwoOf, shownOnly } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, linkOf } from './shareLink';
@@ -140,5 +141,13 @@ describe('a link’s builds beside those kept', () => {
     expect(opened.selected).toBe('c7');
     expect(besideKept(comparing, two).comparisons).toEqual(comparing.comparisons);
     expect(besideKept(undefined, two)).toBe(two);
+  });
+
+  it('keeps the player’s archive, a link’s builds and comparison shown before it (ABA-490)', () => {
+    const archived = archiveTab(archiveTab(comparing, '1'), 'c4');
+    const opened = besideKept(archived, comparingCarried);
+    expect(opened.builds.map(({ id }) => id)).toEqual(['2', '3', '5', '6', '1']);
+    expect(opened.comparisons?.map(({ id }) => id)).toEqual(['c7', 'c4']);
+    expect(opened.archived).toEqual(['1', 'c4']);
   });
 });

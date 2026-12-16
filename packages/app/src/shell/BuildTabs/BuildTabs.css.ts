@@ -42,6 +42,9 @@ export const comparisons = style([
   },
 ]);
 
+/** The archive's button, at the nav's end (ABA-490). */
+export const archive = style({ marginInlineStart: 'auto' });
+
 export const list = style({
   display: 'flex',
   flexWrap: 'wrap',

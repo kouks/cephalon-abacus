@@ -4,6 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { fittingOn, type Layout, modulesOf } from '@/mods/layout';
 
+import { archivedOf, ordered } from './archive';
 import type { BuildTab } from './buildTabs';
 import type { Comparison } from './compared';
 import { leavingAll } from './comparisons';
@@ -31,6 +32,7 @@ export type Builds = {
   readonly shared: Omit<Scenario, 'build'>;
   /** Each its own tab, after the builds' (ABA-486). */
   readonly comparisons?: readonly Comparison[];
+  readonly archived?: readonly string[];
 };
 
 /** A bare build of a weapon. */
@@ -67,7 +69,7 @@ export const shownBuild = ({ builds, selected }: Builds): Build =>
 
 const withBuild = (state: Builds, build: Omit<Build, 'id'>): Builds => {
   const id = String(state.nextId);
-  const builds = [...state.builds, { ...build, id }];
+  const builds = ordered([...state.builds, { ...build, id }], archivedOf(state));
   return { ...state, builds, selected: id, nextId: state.nextId + 1 };
 };
 
