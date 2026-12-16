@@ -1,0 +1,369 @@
+{
+  "id": "T-101",
+  "question": "An Akarius build's rockets as Cascadia Flare stacks",
+  "bible": "§13",
+  "gameVersion": "45.0.3",
+  "reports": [
+    {
+      "on": "2026-12-16",
+      "words": "Phase | Impact: number, colour, Cascadia's count | Detonation: number, colour, Cascadia's count\n-- | -- | --\n1 no arcane | 3982 yellow, 3982 yellow heat proc, | 29803 yellow, 7094 white\n1 starting at 0 stacks | 3982 yellow, 983 white | 7094 white heat proc (+1 stack), 30920 yellow\n2 starting at 0 stacks | 4131 yellow heat proc (+1 stack), 948 white heat proc (+1 stack) | 32028 yellow, 7360 white\n\nWeapon used: Akarius prime.\nArsenal: cc: 51.7%, cd: 4.2x, sc: 34%, impact: 217.6, heat: 359, total: 576.6\nNote: I did not equip the multishot mods, it's way easier to test the damage without them"
+    },
+    {
+      "on": "2026-12-16",
+      "words": "it is possible that the 2 readings are swapped. I didn't do those calculations myself."
+    },
+    {
+      "on": "2026-12-16",
+      "words": "oh - the factor is a damage blessing I got, can you add that to the conditions for both the tests and the fixtures?"
+    }
+  ],
+  "notes": "Read by Pavel in https://github.com/kouks/cephalon-abacus/issues/271, on the live game that day, which he didn't write: Hotfix 45.0.3, out on 15 Dec by the wiki. Simulacrum, AI paused, Steel Path off, body shots at a level 200 Infested Runner about 8 m away. A rank 30 Akarius Prime with Hornet Strike, Primed Pistol Gambit, Primed Target Cracker and Primed Heated Charge at max rank, without the sheet's Barrel Diffusion and Lethal Torrent, and Cascadia Flare at rank 5 in the rows that have it. He had a Damage Blessing from a relay on: +25%, added to the faction bonus, x1.25 against Infested with no Bane mod. Without it, every number was 25% over the wiki's. The arsenal agrees with the wiki: 68 impact x 3.2 = 217.6, heat 217.6 x 1.65 = 359, critical chance 18% x 2.87 = 51.7%, critical multiplier 2 x 2.1 = 4.2x, status 34%. Cascadia Flare adds to Hornet Strike, as the engine assumed: a stack takes the impact and the detonation x(3.2 + 0.12) / 3.2 = 1.0375, 3,982 to 4,131, 7,094 to 7,360 and 29,803 to 30,920, where multiplying would give x1.12. The white impacts are read the other way round from the table, 948 with no stacks and 983 with one, as only that fits (948 = 3,982 / 4.2), and Pavel says they may be swapped. The yellow detonation of 32,028 is left out: two stacks give 32,038.1, and nothing in the hit is rounded.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Impact, no arcane",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3982
+        }
+      }
+    },
+    {
+      "name": "Detonation, no arcane",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7094,
+          "yellow": 29803
+        },
+        "hitsOf": "rocket-detonation"
+      }
+    },
+    {
+      "name": "Impact, Cascadia Flare with no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            },
+            {
+              "moduleId": "cascadia-flare",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "cascadia-flare",
+                "trigger": "onStatus:heat",
+                "state": {
+                  "stacks": 0
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 948,
+          "yellow": 3982
+        }
+      }
+    },
+    {
+      "name": "Detonation, Cascadia Flare with no stacks",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            },
+            {
+              "moduleId": "cascadia-flare",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "cascadia-flare",
+                "trigger": "onStatus:heat",
+                "state": {
+                  "stacks": 0
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7094
+        },
+        "hitsOf": "rocket-detonation"
+      }
+    },
+    {
+      "name": "Impact, one stack",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            },
+            {
+              "moduleId": "cascadia-flare",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "cascadia-flare",
+                "trigger": "onStatus:heat",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 983,
+          "yellow": 4131
+        }
+      }
+    },
+    {
+      "name": "Detonation, one stack",
+      "scenario": {
+        "build": {
+          "weaponId": "akarius-prime",
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "primed-heated-charge"
+            },
+            {
+              "moduleId": "damage-blessing"
+            },
+            {
+              "moduleId": "cascadia-flare",
+              "rank": 5
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "cascadia-flare",
+                "trigger": "onStatus:heat",
+                "state": {
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 7360,
+          "yellow": 30920
+        },
+        "hitsOf": "rocket-detonation"
+      }
+    }
+  ]
+}
