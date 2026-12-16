@@ -111,7 +111,7 @@ export const resolveHit = (built: BuiltAttack, at: At): HitResult => {
   const rolled = reachesTarget(chain) ? rollProcs(built, at, roller) : [];
   const { procs, extra, hooked } = withHookProcs(built, rolled, {
     roller,
-    weakPoint: isWeakPoint,
+    weakPoint: at.part.bodyParts.includes('weakPoint'),
   });
   const dots = dotsOf(built, { procs, extra, crit, chain, met, target: at.target });
   const traced = { ...built, hooks: [...built.hooks, ...hooked] };
