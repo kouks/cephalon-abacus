@@ -6,6 +6,7 @@ import type { Engine } from '@/engine/connectEngine';
 import type { UserReply } from '@/engine/protocol';
 import { browserStorage } from '@/sample/stored';
 
+import { withRivenIds } from './rivenIds';
 import { filesIn, mergedFiles, saveUserFiles } from './userFiles';
 
 /** What went wrong loading the user's files, if anything. */
@@ -24,7 +25,10 @@ export const keepUserFiles = async (
   return reply;
 };
 
-/** An export's items added to the user's, each replacing one of its id; or why not. */
+/**
+ * An export's items added to the user's, each replacing one of its id, an old export's rivens under
+ * the ids their stats make (ABA-509); or why not.
+ */
 export const importUserFiles = async (
   engine: Pick<Engine, 'userFiles'>,
   library: Library,
@@ -32,5 +36,5 @@ export const importUserFiles = async (
 ): Promise<UserReply> => {
   const files = filesIn(text);
   if (typeof files === 'string') return { status: 'invalid', errors: [files] };
-  return keepUserFiles(engine, mergedFiles(userFilesOf(library), files));
+  return keepUserFiles(engine, mergedFiles(userFilesOf(library), withRivenIds(files).files));
 };

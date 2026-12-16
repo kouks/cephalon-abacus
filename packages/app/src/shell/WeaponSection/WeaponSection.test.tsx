@@ -181,11 +181,13 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
   }
   await userEvent.click(within(dialog).getByRole('button', { name: 'Save and equip' }));
   await waitFor(() => {
-    expect(lastSlots(onChange)?.['0']).toEqual({ moduleId: 'user:felarx-saticron', rank: 8 });
+    expect(lastSlots(onChange)?.['0']).toEqual({
+      moduleId: expect.stringMatching(/^user:riven-/) as unknown,
+      rank: 8,
+    });
   });
-  expect((await engine.library()).modules.get('user:felarx-saticron')?.name).toBe(
-    'Felarx Saticron',
-  );
+  const id = lastSlots(onChange)?.['0']?.moduleId ?? '';
+  expect((await engine.library()).modules.get(id)?.name).toBe('Felarx Saticron');
   expect(screen.queryByRole('dialog', { name: 'Add riven' })).toBeNull();
 });
 

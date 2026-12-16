@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { expect, it } from 'vitest';
 
+import { rivenIdOf } from '@abacus/data/riven/rivenId';
+
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { browserStorage, loadGraphs } from '@/sample/stored';
 import { makeEngineNow } from '@/testing/engine';
@@ -63,7 +65,7 @@ const withModule = ({ builds, ...rest }: Builds, moduleId: string): Builds => ({
   ),
 });
 
-it('keeps a riven of the player’s id with other stats under a new id, its build on it (ABA-286)', async () => {
+it('keeps a riven of the player’s id with other stats under the id its stats make, its build on it (ABA-286, ABA-509)', async () => {
   const theirs = { ...felarxRiven, description: ['+90% Critical Chance'] };
   saveUserFiles(browserStorage(), [userModules(felarxRiven)]);
   saveBuilds(browserStorage(), labelBuild(DEFAULT_BUILDS, '1', 'Mine'));
@@ -71,7 +73,7 @@ it('keeps a riven of the player’s id with other stats under a new id, its buil
   const link = withModule(labelBuild(DEFAULT_BUILDS, '1', 'Theirs'), felarxRiven.id);
   open(await hashOf(link, GRAPHS, [userModules(theirs)]), engine);
   expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
-  const renamed = `${felarxRiven.id}-2`;
+  const renamed = rivenIdOf(theirs);
   const kept = loadBuilds(browserStorage())?.builds.at(-1)?.build.modules;
   expect(kept?.map(({ moduleId }) => moduleId)).toContain(renamed);
   const modules = (await engine.library()).modules;

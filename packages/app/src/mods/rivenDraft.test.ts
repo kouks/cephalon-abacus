@@ -33,7 +33,7 @@ it('makes a riven at max rank for the weapon, named by its rolls after the weapo
   const riven = made(draft);
   if (!riven.ok) throw new Error(riven.problems.join('\n'));
   expect(riven.module).toMatchObject({
-    id: 'user:soma-critacon',
+    id: expect.stringMatching(/^user:riven-[0-9a-f]{8}$/) as unknown,
     name: 'Soma Critacon',
     compat: { slots: ['primary'], classes: ['rifle'] },
     drain: 10,

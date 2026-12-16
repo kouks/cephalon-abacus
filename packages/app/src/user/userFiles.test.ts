@@ -80,10 +80,10 @@ describe('an import', () => {
 describe('a riven saved or deleted (ABA-352)', () => {
   const other = { ...felarxRiven, id: 'user:other', name: 'Other' };
 
-  it('is added to the user’s mods, or replaces the one of its id', () => {
+  it('is added to the user’s mods, or keeps the one of its id: the same riven (ABA-509)', () => {
     expect(itemsOf(withModule([], felarxRiven)).map(({ id }) => id)).toEqual([felarxRiven.id]);
-    const renamed = withModule([userModules(felarxRiven, other)], { ...other, name: 'Renamed' });
-    expect(itemsOf(renamed).map(({ name }) => name)).toEqual(['Felarx Critatis', 'Renamed']);
+    const kept = [userModules(felarxRiven, other)];
+    expect(withModule(kept, { ...other, name: 'Renamed' })).toBe(kept);
   });
 
   it('goes from its file, and a file left with nothing goes too', () => {

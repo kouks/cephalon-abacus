@@ -37,7 +37,6 @@ const load = (...files: readonly LibraryFile[]) => {
 const felarx = must(load().weapons.get('felarx'), 'Felarx');
 /** T-90's riven as the game shows it (ABA-170). */
 const made = rivenOf({
-  id: 'user:felarx-eni-toxican',
   name: riven.name,
   gameVersion: riven.gameVersion,
   slot: 'primary',
@@ -77,7 +76,7 @@ describe("a user's weapon and riven (ABA-169, ABA-170)", () => {
 
   it('are named by their user: ids in the trace', () => {
     const traced = JSON.stringify(evaluate(userScenario, userLibrary).byAttack[0]);
-    expect(traced).toContain('"user:felarx-eni-toxican"');
+    expect(traced).toContain(JSON.stringify(mine.id));
   });
 
   it('export and load again as they were', () => {

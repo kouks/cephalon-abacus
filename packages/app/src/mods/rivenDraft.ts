@@ -110,7 +110,6 @@ export const slugOf = (name: string) =>
     .replaceAll(/^-|-$/g, '');
 
 const inputOf = (draft: RivenDraft, weapon: Weapon, name: string): RivenInput => ({
-  id: `user:${slugOf(name)}`,
   name,
   gameVersion: weapon.gameVersion,
   slot: weapon.slot,

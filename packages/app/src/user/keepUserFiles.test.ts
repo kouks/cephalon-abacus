@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { rivenIdOf } from '@abacus/data/riven/rivenId';
+
 import { makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
@@ -35,15 +37,16 @@ describe('keeping the user’s items (ABA-351)', () => {
 });
 
 describe('importing an export', () => {
-  it('adds its items to the user’s', async () => {
+  it('adds its items to the user’s, an old export’s rivens under the ids their stats make (ABA-509)', async () => {
     const engine = makeEngineNow();
     await keepUserFiles(engine, [userModules(felarxRiven)]);
-    const other = { ...felarxRiven, id: 'user:other', name: 'Other' };
+    const other = { ...felarxRiven, id: 'user:other', description: ['+90% Critical Chance'] };
     const text = exportOf([userModules(other)]);
     const reply = await importUserFiles(engine, await engine.library(), text);
     expect(reply.status).toBe('loaded');
     const { modules } = await engine.library();
-    expect([modules.has('user:felarx-critatis'), modules.has('user:other')]).toEqual([true, true]);
+    expect([modules.has(felarxRiven.id), modules.has(rivenIdOf(other))]).toEqual([true, true]);
+    expect(modules.has('user:other')).toBe(false);
   });
 
   it('says why a file isn’t an export, and keeps nothing', async () => {
