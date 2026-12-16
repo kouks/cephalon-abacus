@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { library, weaponOf } from '@/testing/library';
-import { felarxRiven } from '@/testing/userRiven';
 
 import { RivenDialog, type RivenDialogProps } from './RivenDialog';
 
@@ -11,12 +10,10 @@ const dialog = (props: Partial<RivenDialogProps> = {}) => {
   const all: RivenDialogProps = {
     weapon: weaponOf('felarx'),
     traits: library.rivens,
-    rivens: [felarxRiven],
     isOpen: true,
     onOpenChange: vi.fn(),
     onSave: vi.fn(() => Promise.resolve([])),
-    onImport: vi.fn(() => Promise.resolve([])),
-    exported: vi.fn(() => '{}'),
+    onAllRivens: vi.fn(),
     readText: vi.fn(() => Promise.resolve('')),
     ...props,
   };
@@ -65,25 +62,14 @@ it('stays open and says at its foot what went wrong where saving does', async ()
   expect(onOpenChange).not.toHaveBeenCalled();
 });
 
-it('lists the user’s rivens to look at, each reached by the keyboard, with nothing to press', () => {
-  dialog();
-  const yours = screen.getByRole('grid', { name: 'Your rivens' });
-  expect(within(yours).getByRole('row', { name: 'Felarx Critatis' })).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Equip' })).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
-});
-
-it('imports a file of items, and says why it can’t', async () => {
-  const onImport = vi.fn(() => Promise.resolve(['Not JSON: Unexpected token']));
-  dialog({ rivens: [], onImport });
-  expect(screen.getByText('None for the Felarx yet')).toBeTruthy();
-  const input = document.querySelector<HTMLInputElement>('input[accept="application/json"]');
-  if (input === null) throw new Error('No file input');
-  await userEvent.upload(input, new File(['not json'], 'items.json', { type: 'application/json' }));
-  expect(onImport).toHaveBeenCalledWith('not json');
-  expect(
-    await within(screen.getByRole('alert')).findByText('Not JSON: Unexpected token'),
-  ).toBeTruthy();
+it('closes as Cancel does and opens the riven manager on All rivens, with no rail (ABA-494)', async () => {
+  const { onSave, onOpenChange, onAllRivens } = dialog();
+  expect(screen.queryByRole('grid')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Export' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'All rivens' }));
+  expect(onOpenChange).toHaveBeenCalledWith(false);
+  expect(onAllRivens).toHaveBeenCalledOnce();
+  expect(onSave).not.toHaveBeenCalled();
 });
 
 it('fills the form from a screenshot, its negative too, with no note (ABA-110, ABA-370)', async () => {

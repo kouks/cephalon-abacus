@@ -2,9 +2,6 @@ import { useState } from 'react';
 
 import { rivenKindOf } from '@abacus/data/riven/rivenReading';
 
-import { download } from '@/user/download';
-import { EXPORT_NAME } from '@/user/userFiles';
-
 import { draftReadingOf, EMPTY_DRAFT, type RivenDraft, rivenOfDraft } from '../rivenDraft';
 import { saveOf } from '../rivenFields';
 import { draftOfRead, rivenStatsIn } from '../rivenText';
@@ -28,7 +25,6 @@ const useDraft = (props: RivenDialogProps) => {
     errors,
     shotError,
     setShotError,
-    setErrors,
     handleOpenChange,
     handleDraft: setDraft,
     save: saveOf(made),
@@ -70,10 +66,10 @@ const useScreenshot = ({ readText, weapon, traits }: RivenDialogProps, into: Int
 
 /**
  * The riven as typed, what went wrong last, and what each button does: saving closes the dialog,
- * unless it went wrong. A screenshot fills the form.
+ * unless it went wrong, and All rivens closes it as Cancel does. A screenshot fills the form.
  */
 export const useRivenDialog = (props: RivenDialogProps) => {
-  const { setErrors, setShotError, ...draft } = useDraft(props);
+  const { setShotError, ...draft } = useDraft(props);
   const screenshot = useScreenshot(props, { handleDraft: draft.handleDraft, setShotError });
   return {
     ...draft,
@@ -81,11 +77,9 @@ export const useRivenDialog = (props: RivenDialogProps) => {
     handleCancel: () => {
       draft.handleOpenChange(false);
     },
-    handleExport: () => {
-      download(props.exported(), EXPORT_NAME);
-    },
-    handleImport: (files: FileList | null) => {
-      void files?.[0]?.text().then(props.onImport).then(setErrors);
+    handleAllRivens: () => {
+      draft.handleOpenChange(false);
+      props.onAllRivens();
     },
   };
 };

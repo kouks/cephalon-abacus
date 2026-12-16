@@ -6,7 +6,7 @@ import type { LibraryFile } from '@abacus/data/load/readItems';
 import type { Engine } from '@/engine/connectEngine';
 import { libraryFiles } from '@/engine/libraryFiles';
 import { userLibraryOf } from '@/engine/userLibrary';
-import { library as builtIn, weaponOf } from '@/testing/library';
+import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { rivenDialogOf } from './rivenDialog';
@@ -25,7 +25,8 @@ const dialogOf = ({ library = loaded(), putOn = () => true }: Options = {}) => {
       Promise.resolve(userLibraryOf(libraryFiles, files)),
     ),
   };
-  const options = { library, engine, weapon: weaponOf('felarx'), putOn: vi.fn(putOn) };
+  const rivens = { onOpenChange: vi.fn() };
+  const options = { library, engine, weapon: weaponOf('felarx'), putOn: vi.fn(putOn), rivens };
   return { ...options, dialog: rivenDialogOf(options) };
 };
 
@@ -39,12 +40,7 @@ const keptIds = ({
     (JSON.parse(text) as { items: { id: string }[] }).items.map(({ id }) => id),
   );
 
-describe('the riven dialog’s rivens (ABA-352)', () => {
-  it('are the user’s that fit the weapon', () => {
-    expect(dialogOf().dialog.rivens.map(({ id }) => id)).toEqual(['user:felarx-critatis']);
-    expect(dialogOf({ library: builtIn }).dialog.rivens).toEqual([]);
-  });
-
+describe('the riven dialog (ABA-352)', () => {
   it('keeps a riven saved beside the others, then puts it on, or says no slot is free', async () => {
     const other = { ...felarxRiven, id: 'user:felarx-other', name: 'Felarx Other' };
     const saved = dialogOf();
@@ -55,8 +51,9 @@ describe('the riven dialog’s rivens (ABA-352)', () => {
     expect(await full.dialog.onSave(other)).toEqual(['Saved, but no slot is free to equip it']);
   });
 
-  it('says why an import is refused', async () => {
-    const [error] = await dialogOf().dialog.onImport('[]');
-    expect(error).toBe('Not an export of items: it is no object of files');
+  it('opens the riven manager on All rivens (ABA-494)', () => {
+    const { dialog, rivens } = dialogOf();
+    dialog.onAllRivens();
+    expect(rivens.onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
   });
 });

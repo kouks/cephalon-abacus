@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { userEvent } from 'storybook/test';
+import { fn, userEvent } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
@@ -44,6 +44,7 @@ const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: bo
       attacks={result.byAttack}
       gains={gains}
       onChange={setBuild}
+      rivens={{ onOpenChange: fn() }}
       {...(isStale === true && { isStale })}
     />
   );

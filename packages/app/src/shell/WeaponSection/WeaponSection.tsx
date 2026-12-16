@@ -35,6 +35,8 @@ export type WeaponSectionProps = {
   /** Whether the stats and gains are for an older scenario, while the engine works on this one. */
   readonly isStale?: boolean;
   readonly onChange: (build: Build) => void;
+  /** The riven manager's, which Add riven's All rivens opens (ABA-494). */
+  readonly rivens: { readonly onOpenChange: (isOpen: boolean) => void };
 };
 
 type Section = ReturnType<typeof useWeaponSection>;
