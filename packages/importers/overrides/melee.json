@@ -431,6 +431,14 @@
           }
         }
       ]
+    },
+    {
+      "weapon": "argo-vel",
+      "reason": "Its glaive and the glaive's AoE are its heavy attack, but \"does not factor Melee Combo multiplier\" (Condition Overload's page, Pavel, ABA-471).",
+      "attacks": {
+        "heavy": { "flags": ["canHeadshot", "canCrit", "heavy", "noCombo"] },
+        "heavy-attack-glaive-aoe": { "flags": ["isAoE", "canCrit", "heavy", "noCombo"] }
+      }
     }
   ]
 }

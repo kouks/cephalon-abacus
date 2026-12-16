@@ -13,9 +13,19 @@ const SAME_AS: Readonly<Record<string, string>> = {
   'uncharged attack': 'uncharged shot',
   'main-fire': 'normal attack',
   'alternate fire': 'alt-fire',
+  'heavy attack projectile': 'heavy attack',
+  'heavy attack 1 daggers': 'heavy attack',
+  'heavy attack 2 daggers': 'second heavy attack',
+  'heavy attack wave 1': 'heavy attack',
+  'heavy attack wave 2': 'second heavy attack',
+  'thrown glaive': 'heavy attack',
 };
 
-const nameOf = (attack: Fields) => String(attack['name']).toLowerCase();
+/** Its name, a heavy attack's later hit by its first's (Stropha's second shot, ABA-471). */
+const nameOf = (attack: Fields) =>
+  String(attack['name'])
+    .toLowerCase()
+    .replace(/ (second|third|fourth|fifth|sixth) hit$/, '');
 
 const isAoE = (attack: Fields) =>
   Array.isArray(attack['flags']) && attack['flags'].includes('isAoE');

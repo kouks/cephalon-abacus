@@ -4,6 +4,7 @@ import { HEAVY_HITS, HEAVY_PROCS, SECOND_HEAVY_HITS } from './heavyTables';
 import type { LuaTable } from './lua';
 import type { MeleeContext } from './meleeAttacks';
 import { numberAt } from './read';
+import { thrownHeaviesOf } from './thrownHeavy';
 
 type Fields = Readonly<Record<string, unknown>>;
 
@@ -86,10 +87,12 @@ const firstProcsOf = (weaponClass: string, notes: Classed['notes']) => () => {
 
 /**
  * Its heavy attacks: the first, and the second, which follows it and a slide does too (ABA-396),
- * where its class has one. A gunblade's fire its gun (`heavyBaseOf`).
+ * where its class has one. A gunblade's fire its gun (`heavyBaseOf`), and some throw (ABA-471).
  */
 export const heavyOf = (gun: LuaTable, normal: Fields, context: Classed): readonly Fields[] => {
   if (!numberAt(gun, 'HeavyAttack')) return [];
+  const thrown = thrownHeaviesOf(gun, context);
+  if (thrown !== undefined) return thrown;
   const { weaponClass = '', notes } = context;
   const base = heavyBaseOf(normal, context);
   const hits = SECOND_HEAVY_HITS[weaponClass];
