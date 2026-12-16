@@ -346,6 +346,180 @@
           }
         ]
       }
+    },
+    {
+      "enemy": "clem-overguarded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with Overguard: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 0,
+        "baseArmor": 2700,
+        "baseOverguard": 240,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-shielded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with shields: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 250000,
+        "baseArmor": 2700,
+        "baseOverguard": 0,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-shielded-overguarded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with shields and Overguard: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 250000,
+        "baseArmor": 2700,
+        "baseOverguard": 240,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-armorless-overguarded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with Overguard, without armor: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 0,
+        "baseArmor": 0,
+        "baseOverguard": 240,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-armorless-shielded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with shields, without armor: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 250000,
+        "baseArmor": 0,
+        "baseOverguard": 0,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
+    },
+    {
+      "enemy": "clem-armorless-shielded-overguarded",
+      "from": "hollow-thrax-centurion-duviri",
+      "reason": "Clem with shields and Overguard, without armor: the switches in the target dialog's Clem column move between the eight (ABA-500). Clem's layers are ours, as Clem is: decided with Pavel (16 Dec 2026), shields of 250,000, about 1.0 billion at level 9,999 on the Steel Path, and Overguard of 240, about 252 million at level 9,999. Every other field is Clem's.",
+      "fields": {
+        "name": "Clem",
+        "uniqueName": null,
+        "source": "https://github.com/kouks/cephalon-abacus/blob/main/packages/importers/overrides/enemies.json",
+        "faction": "neutral",
+        "scalingProfile": "unaffiliated",
+        "baseLevel": 1,
+        "baseHealth": 1000000,
+        "baseShield": 250000,
+        "baseArmor": 0,
+        "baseOverguard": 240,
+        "bodyParts": [
+          {
+            "id": "body",
+            "multiplier": 1
+          },
+          {
+            "id": "head",
+            "multiplier": 3,
+            "countsAs": ["head", "weakPoint"],
+            "headcrit": 2
+          }
+        ]
+      }
     }
   ]
 }
