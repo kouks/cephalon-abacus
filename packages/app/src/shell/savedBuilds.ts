@@ -7,7 +7,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { browserStorage } from '@/sample/stored';
 import { showToast } from '@/ui/toasts';
 
-import { type Builds, buildsOn, DEFAULT_BUILDS } from './builds';
+import { type Builds, buildsOn, DEFAULT_BUILDS, labelBuild } from './builds';
 import { MOST_COMPARED } from './compared';
 import { keptComparisons } from './keptComparisons';
 
@@ -106,16 +106,22 @@ export const saveBuilds = (storage: Pick<Storage, 'setItem'> | undefined, state:
   }
 };
 
+/** The weapon the landing page picked for a new build, and the name typed for it (ABA-488). */
+export type Started = Pick<Weapon, 'id' | 'name'> & { readonly label?: string };
+
 /**
  * What the build screen starts with: the builds the browser kept, a bare Felarx without them, and
- * a new build after them on a weapon the landing page picked.
+ * a new build after them on a weapon the landing page picked, labelled as typed.
  */
 export const startingBuilds = (
-  weapon: Pick<Weapon, 'id' | 'name'> | undefined,
+  weapon: Started | undefined,
   storage: Pick<Storage, 'getItem'> | undefined = browserStorage(),
 ): Builds => {
   const kept = loadBuilds(storage);
-  return weapon === undefined ? (kept ?? DEFAULT_BUILDS) : buildsOn(weapon, kept);
+  if (weapon === undefined) return kept ?? DEFAULT_BUILDS;
+  const started = buildsOn(weapon, kept);
+  const label = weapon.label?.trim() ?? '';
+  return label === '' ? started : labelBuild(started, started.selected, label);
 };
 
 /** Keeps the builds, and says what of them the library lacked, where it lacked anything. */

@@ -6,7 +6,7 @@ import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { Menu } from '@/ui/Menu/Menu';
 import { TextField } from '@/ui/TextField/TextField';
-import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
+import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
 import type { BuildTab, ComparisonTab } from '../buildTabs';
 import * as styles from './BuildTabs.css';
@@ -68,14 +68,7 @@ const Dialogs = ({
   readonly weapons: readonly Weapon[];
 }) => (
   <>
-    <Dialog
-      title={tabs.weapon.title}
-      isOpen={tabs.weapon.isOpen}
-      onOpenChange={tabs.weapon.onOpenChange}
-    >
-      {tabs.weapon.name !== undefined && <TextField label="Name" {...tabs.weapon.name} />}
-      <WeaponPicker weapons={weapons} onChange={tabs.weapon.handleWeapon} />
-    </Dialog>
+    <WeaponDialog weapons={weapons} {...tabs.weapon} />
     <ComparisonDialog builds={tabs.choices} {...tabs.picks} />
     <Dialog
       title={tabs.rename.title}

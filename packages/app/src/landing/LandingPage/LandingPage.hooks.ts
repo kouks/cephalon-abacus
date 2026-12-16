@@ -101,15 +101,20 @@ export const useLandingPage = (props: LandingPageProps) => {
     kept,
     call: kept === undefined ? 'Create your first build' : 'Create a build',
     weapons: library === undefined ? [] : [...library.weapons.values()],
-    dialog: { isOpen: isPicking, onOpenChange: setPicking },
+    dialog: {
+      // After the builds kept, if any.
+      place: kept?.tabs.builds.length ?? 0,
+      isOpen: isPicking,
+      onOpenChange: setPicking,
+      onPick: (weaponId: string, label: string) => {
+        const weapon = library?.weapons.get(weaponId);
+        if (weapon === undefined) return;
+        setPicking(false);
+        onStart(weapon, label);
+      },
+    },
     handleStart: () => {
       setPicking(true);
-    },
-    handleWeapon: (weaponId: string) => {
-      const weapon = library?.weapons.get(weaponId);
-      if (weapon === undefined) return;
-      setPicking(false);
-      onStart(weapon);
     },
   };
 };

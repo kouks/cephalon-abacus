@@ -14,7 +14,6 @@ const meta = {
       { id: '2', label: 'B · Felarx · Heat', name: 'Felarx · Heat' },
       { id: '3', label: 'C · Laetum', name: 'Laetum' },
     ],
-    hasName: true,
     ticked: [],
     isOpen: true,
     onOpenChange: fn(),
@@ -28,10 +27,25 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A new comparison: nothing ticked, so Compare waits for two builds, and the name follows the ticks. */
-export const NewComparison: Story = {};
+/** A new comparison, every build ticked as it opens: the name follows the ticks, the header too. */
+export const NewComparison: Story = { args: { place: 0, ticked: ['1', '2', '3'] } };
+
+/** Six ticked of seven: the seventh waits. */
+export const SixTicked: Story = {
+  args: {
+    place: 1,
+    builds: ['Felarx', 'Felarx · Heat', 'Laetum', 'Soma', 'Braton', 'Torid', 'Phenmor'].map(
+      (name, index) => ({
+        id: String(index + 1),
+        label: `${String.fromCharCode(65 + index)} · ${name}`,
+        name,
+      }),
+    ),
+    ticked: ['1', '2', '3', '4', '5', '6'],
+  },
+};
 
 /** A comparison's builds, changed from its menu: those it compares are ticked. */
 export const ChangeBuilds: Story = {
-  args: { title: 'Change builds', confirmLabel: 'Save', hasName: false, ticked: ['1', '3'] },
+  args: { title: 'Change builds', confirmLabel: 'Save', ticked: ['1', '3'] },
 };

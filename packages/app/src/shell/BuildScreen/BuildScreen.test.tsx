@@ -140,6 +140,7 @@ it('waits for Run in Monte Carlo once the tab’s fight is in, a new tab’s alo
   await userEvent.click(screen.getByRole('button', { name: 'Build' }));
   await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
   await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Add build' }));
   expect(screen.getByText('Working out the damage')).toBeTruthy();
   await waitFor(() => expect(sent('simulate').at(-1)?.build.weaponId).toBe('braton'));
   await userEvent.click(screen.getByRole('button', { name: 'A · Felarx' }));
@@ -158,16 +159,14 @@ it('adds a build of the weapon picked, which shares the target and run settings,
     await userEvent.click(screen.getByRole('button', { name: 'Build' }));
     await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
     await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
-    const tab = screen.getByRole('button', { name: 'B · Braton' });
-    expect(tab.getAttribute('aria-current')).toBe('page');
+    await userEvent.click(screen.getByRole('button', { name: 'Add build' }));
+    expect(screen.getByRole('button', { name: 'B · Braton', current: 'page' })).toBeTruthy();
     expect(document.title).toBe('Braton – Cephalon Abacus');
     expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
     expect(sent('evaluate').at(-1)?.mode).toBe('expected');
     await waitFor(() => expect(sent('simulate').at(-1)?.build.weaponId).toBe('braton'));
     await userEvent.click(screen.getByRole('checkbox', { name: 'Steel Path', checked: true }));
     await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
-    await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
-    await userEvent.click(screen.getByRole('checkbox', { name: 'B · Braton' }));
     await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
     expect(document.title).toBe('A · Compare · Felarx vs Braton – Cephalon Abacus');
     // A comparison's screen asks nothing of its own, not even the fight it had waiting.
@@ -233,6 +232,7 @@ it('changes the weapon from its tab, dropping the mods that don’t fit it', asy
   await userEvent.click(screen.getByRole('menuitem', { name: 'Change weapon' }));
   await userEvent.type(screen.getByRole('combobox', { name: 'Weapon' }), 'braton');
   await userEvent.click(screen.getByRole('option', { name: 'Braton' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Change weapon' }));
   expect(sent('evaluate').at(-1)?.build).toMatchObject({ weaponId: 'braton', modules: [] });
   expect(screen.getByRole('button', { name: 'A · Braton' })).toBeTruthy();
 });

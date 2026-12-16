@@ -16,6 +16,8 @@ export type CheckboxProps = FieldProps & {
   readonly lead?: string;
   /** What it is, at the row's end, muted, part of its name: a buff's "2x damage taken". */
   readonly detail?: string;
+  /** Its description and why it is disabled for screen readers alone, where its group says them. */
+  readonly areNotesHidden?: boolean;
 };
 
 /** One thing on or off among others: a buff, a condition. */
@@ -45,7 +47,7 @@ export const Checkbox = (props: CheckboxProps) => {
         )}
       </CheckboxButton>
       <span className={styles.notes}>
-        <FieldNotes {...props} />
+        <FieldNotes {...props} isHidden={props.areNotesHidden === true} />
       </span>
     </CheckboxField>
   );

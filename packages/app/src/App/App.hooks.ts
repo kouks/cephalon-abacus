@@ -1,20 +1,22 @@
 import { useEffect } from 'react';
 import { useHref, useLocation, useNavigate } from 'react-router';
 
+import { object, string } from 'zod';
+
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-type Picked = Pick<Weapon, 'id' | 'name'>;
+import type { Started } from '@/shell/savedBuilds';
 
-/** The weapon the landing page picked, as the history entry keeps it: checked, as a reload brings it back. */
-const pickedIn = (state: unknown): Picked | undefined =>
-  typeof state === 'object' &&
-  state !== null &&
-  'id' in state &&
-  'name' in state &&
-  typeof state.id === 'string' &&
-  typeof state.name === 'string'
-    ? { id: state.id, name: state.name }
-    : undefined;
+const pickedSchema = object({ id: string(), name: string(), label: string().exactOptional() });
+
+/**
+ * The weapon the landing page picked, and the name typed (ABA-488), as the history entry keeps
+ * them: checked, as a reload brings them back.
+ */
+const pickedIn = (state: unknown): Started | undefined => {
+  const picked = pickedSchema.safeParse(state);
+  return picked.success ? picked.data : undefined;
+};
 
 /** A scheme, as an absolute URL starts: `https:`, `mailto:`. */
 const ABSOLUTE = /^[a-z][a-z\d+.-]*:/i;
@@ -41,6 +43,7 @@ export const useApp = () => {
     navigate: (path: string) => void navigate(path),
     useHref: useRoutedHref,
     weapon,
-    handleStart: ({ id, name }: Weapon) => void navigate('/build', { state: { id, name } }),
+    handleStart: ({ id, name }: Weapon, label: string) =>
+      void navigate('/build', { state: { id, name, label } }),
   };
 };

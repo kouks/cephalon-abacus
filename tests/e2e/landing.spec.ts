@@ -22,10 +22,11 @@ test('the landing page shows a real shot and its runs, and axe finds nothing on 
 test('its call picks a weapon, and the build screen starts on it', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Create your first build' }).first().click();
-  const dialog = page.getByRole('dialog', { name: 'Pick a weapon' });
+  const dialog = page.getByRole('dialog', { name: 'Add build' });
   await dialog.getByRole('combobox', { name: 'Weapon' }).fill('laetum');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
+  await dialog.getByRole('button', { name: 'Add build' }).click();
   await expect(page).toHaveURL(/\/build$/);
   await expect(page.getByRole('button', { name: 'A · Laetum', exact: true })).toBeVisible();
   await page.reload();

@@ -48,14 +48,17 @@ it('compares two builds or more, in tab order, as they were ticked', async () =>
   expect(onConfirm).toHaveBeenCalledWith(['1', '3'], '');
 });
 
-it('compares six builds at most', async () => {
-  const { onConfirm } = renderDialog({ ticked: ['1', '2', '3', '4', '5', '6', '7'] });
+it('compares six builds at most: with six ticked, the rest wait', async () => {
+  const { onConfirm } = renderDialog({ ticked: ['1', '2', '3', '4', '5', '6'] });
+  const torid = screen.getByRole('checkbox', { name: 'G · Torid' });
+  expect(torid).toHaveProperty('disabled', true);
+  expect(screen.getAllByText('Six builds at most')).toHaveLength(2);
+  await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
+  expect(torid).toHaveProperty('disabled', false);
+  expect(screen.queryByText('Six builds at most')).toBeNull();
+  await userEvent.click(torid);
   await userEvent.click(confirm());
-  expect(onConfirm).not.toHaveBeenCalled();
-  expect(screen.getByText('Six builds at most')).toBeTruthy();
-  await userEvent.click(screen.getByRole('checkbox', { name: 'G · Torid' }));
-  await userEvent.click(confirm());
-  expect(onConfirm).toHaveBeenCalledWith(['1', '2', '3', '4', '5', '6'], '');
+  expect(onConfirm).toHaveBeenCalledWith(['2', '3', '4', '5', '6', '7'], '');
 });
 
 it('opens again on the builds ticked, whatever was ticked before it closed', async () => {
@@ -71,12 +74,14 @@ it('opens again on the builds ticked, whatever was ticked before it closed', asy
 });
 
 it('names a new comparison after its builds until a name is typed (ABA-488)', async () => {
-  const { onConfirm } = renderDialog({ hasName: true });
+  const { onConfirm } = renderDialog({ place: 1 });
   const name = screen.getByRole('textbox', { name: 'Name' });
   expect(name).toHaveProperty('value', '');
+  expect(screen.getByText('B · Compare')).toBeTruthy();
   await userEvent.click(screen.getByRole('checkbox', { name: 'C · Laetum' }));
   await userEvent.click(screen.getByRole('checkbox', { name: 'B · Felarx · Heat' }));
   expect(name).toHaveProperty('value', 'Felarx · Heat vs Laetum');
+  expect(screen.getByText('B · Compare · Felarx · Heat vs Laetum')).toBeTruthy();
   await userEvent.clear(name);
   await userEvent.click(screen.getByRole('checkbox', { name: 'A · Felarx' }));
   expect(name).toHaveProperty('value', '');

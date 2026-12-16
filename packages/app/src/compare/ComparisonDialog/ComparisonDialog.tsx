@@ -1,9 +1,11 @@
 import { Button } from '@/ui/Button/Button';
 import { Checkbox } from '@/ui/Checkbox/Checkbox';
+import * as control from '@/ui/Control.css';
 import { Dialog } from '@/ui/Dialog/Dialog';
 import { defined } from '@/ui/props';
 import { TextField } from '@/ui/TextField/TextField';
 
+import * as styles from './ComparisonDialog.css';
 import { useComparisonDialog } from './ComparisonDialog.hooks';
 
 export type ComparisonDialogProps = {
@@ -17,8 +19,11 @@ export type ComparisonDialogProps = {
     readonly label: string;
     readonly name: string;
   }[];
-  /** Whether it names the comparison: a new one is, from its builds (ABA-488). */
-  readonly hasName?: boolean;
+  /**
+   * A new comparison's place among the comparisons, from 0: a new one is named, after its builds
+   * (ABA-488), and the header reads as its tab will. Rename names one there is.
+   */
+  readonly place?: number;
   /** The builds ticked as it opens. */
   readonly ticked: readonly string[];
   readonly isOpen: boolean;
@@ -27,7 +32,10 @@ export type ComparisonDialogProps = {
   readonly onConfirm: (ids: readonly string[], name: string) => void;
 };
 
-/** Which builds a comparison compares (ABA-486): two at least and six at most, ticked. */
+/**
+ * Which builds a comparison compares (ABA-486), two at least, ticked in two columns: with six
+ * ticked, the rest wait. Its name after them.
+ */
 export const ComparisonDialog = (props: ComparisonDialogProps) => {
   const dialog = useComparisonDialog(props);
   return (
@@ -35,6 +43,7 @@ export const ComparisonDialog = (props: ComparisonDialogProps) => {
       title={props.title}
       isOpen={props.isOpen}
       onOpenChange={props.onOpenChange}
+      {...defined({ detail: dialog.detail })}
       actions={
         <Button
           variant="primary"
@@ -45,10 +54,20 @@ export const ComparisonDialog = (props: ComparisonDialogProps) => {
         </Button>
       }
     >
-      {dialog.name !== undefined && <TextField label="Name" {...dialog.name} />}
-      {dialog.boxes.map((box) => (
-        <Checkbox key={box.id} {...box} />
-      ))}
+      <div className={styles.fields}>
+        <div role="group" aria-labelledby={dialog.groupId} className={styles.group}>
+          <span id={dialog.groupId} className={control.label}>
+            Builds
+          </span>
+          <div className={styles.boxes}>
+            {dialog.boxes.map((box) => (
+              <Checkbox key={box.id} areNotesHidden {...box} />
+            ))}
+          </div>
+          {dialog.isFull && <span className={control.description}>{dialog.fullReason}</span>}
+        </div>
+        {dialog.name !== undefined && <TextField label="Name" {...dialog.name} />}
+      </div>
     </Dialog>
   );
 };

@@ -6,9 +6,8 @@ import { BuildTabs } from '@/shell/BuildTabs/BuildTabs';
 import { Footer } from '@/shell/Footer/Footer';
 import { TopBar } from '@/shell/TopBar/TopBar';
 import { Button } from '@/ui/Button/Button';
-import { Dialog } from '@/ui/Dialog/Dialog';
 import { Loading } from '@/ui/Loading/Loading';
-import { WeaponPicker } from '@/weapons/WeaponPicker/WeaponPicker';
+import { WeaponDialog } from '@/weapons/WeaponDialog/WeaponDialog';
 
 import { Features } from '../Features/Features';
 import { LandingHeader } from '../LandingHeader/LandingHeader';
@@ -20,8 +19,8 @@ import { useLandingPage } from './LandingPage.hooks';
 
 export type LandingPageProps = {
   readonly engine: Engine;
-  /** The weapon picked for a new build. */
-  readonly onStart: (weapon: Weapon) => void;
+  /** The weapon picked for a new build, and the name typed for it. */
+  readonly onStart: (weapon: Weapon, label: string) => void;
   /** The build screen, on the builds kept, the one picked on screen. */
   readonly onOpen: () => void;
 };
@@ -140,9 +139,7 @@ export const LandingPage = (props: LandingPageProps) => {
         </main>
       )}
       <Footer />
-      <Dialog title="Pick a weapon" {...page.dialog}>
-        <WeaponPicker weapons={page.weapons} onChange={page.handleWeapon} />
-      </Dialog>
+      <WeaponDialog title="Add build" weapons={page.weapons} {...page.dialog} />
     </div>
   );
 };

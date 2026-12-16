@@ -1,5 +1,4 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { ComparePage } from '@/compare/ComparePage/ComparePage';
 import type { Engine } from '@/engine/connectEngine';
@@ -18,6 +17,7 @@ import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
 import { Footer } from '../Footer/Footer';
 import { rivenManagerOf } from '../rivenManager';
 import { RunSection } from '../RunSection/RunSection';
+import type { Started } from '../savedBuilds';
 import { TopBar } from '../TopBar/TopBar';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
@@ -28,7 +28,7 @@ export type BuildScreenProps = {
   /** How long a change waits, in ms, before its fight runs: 2 s. Tests pass less. */
   readonly fightWait?: number;
   /** The weapon the first build is of, picked on the landing page: a bare Felarx without one. */
-  readonly weapon?: Pick<Weapon, 'id' | 'name'>;
+  readonly weapon?: Started;
 };
 
 type Screen = ReturnType<typeof useBuildScreen>;
