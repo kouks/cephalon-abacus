@@ -15,8 +15,9 @@ const without = (switches: Statuses, key: string): Statuses =>
 
 /**
  * The switches once a moment's triggers counted toward their resets (BIBLE §13): one with
- * `resetAfter` loses all its stacks once `resetOn` has been met that many times since it last did,
- * and counts again from what is over. Secondary Enervate's 6 big crits.
+ * `resetOn` loses all its stacks once it has been met `resetAfter` times since it last did, once
+ * where that is absent, and counts again from what is over: Secondary Enervate's 6 big crits,
+ * Hata-Satya's reload.
  * shortcut: in expected value they go all at once when the expected count gets there.
  */
 export const resetBy = (
@@ -25,8 +26,8 @@ export const resetBy = (
   met: Met,
 ): Counting =>
   conditionals.filter(isEarning).reduce((sofar, { key, stacking }) => {
-    const { resetOn, resetAfter } = stacking;
-    if (resetOn === undefined || resetAfter === undefined) return sofar;
+    const { resetOn, resetAfter = 1 } = stacking;
+    if (resetOn === undefined) return sofar;
     const count = (sofar.resets.get(key) ?? 0) + (met.get(resetOn) ?? 0);
     const isReset = count >= resetAfter;
     return {

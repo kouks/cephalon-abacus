@@ -39,6 +39,7 @@ const defaultsOf = (modules: readonly Module[], player: Player): Player => {
     player.maxEnergy ??
     Math.max(mostOf(modules, 'maxEnergy'), mostOf(modules, 'energy'), player.energy ?? 0);
   return {
+    health: mostOf(modules, 'health'),
     armor: mostOf(modules, 'armor'),
     shields: mostOf(modules, 'shields'),
     energy: maxEnergy,

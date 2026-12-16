@@ -6,11 +6,12 @@ import { amountOf, wordFor } from '@/buffs/buffs';
 import { formatBonus, formatShare, formatStat } from '@/format/numbers';
 
 /** The player's stats a value can read, in the order their fields come (BIBLE §13). */
-export const STATS = ['armor', 'shields', 'overshields', 'energy', 'maxEnergy'] as const;
+export const STATS = ['health', 'armor', 'shields', 'overshields', 'energy', 'maxEnergy'] as const;
 
 export type Stat = (typeof STATS)[number];
 
 export const STAT_NAMES: Readonly<Record<Stat, string>> = {
+  health: 'health',
   armor: 'armor',
   shields: 'shields',
   overshields: 'overshields',

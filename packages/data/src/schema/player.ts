@@ -4,7 +4,7 @@ import { nonNegative, object, slugSchema } from './primitives';
 
 /** The player's Warframe as the fight finds it, which some bonuses scale with (BIBLE §13). */
 export const playerSchema = object({
-  /** Kept for the modules that will read it: none in the library does yet (ABA-356). */
+  /** Dreadful Killshot's and Necrophagic Vigor's, which scale with it (ABA-523). */
   health: nonNegative.exactOptional(),
   armor: nonNegative.exactOptional(),
   shields: nonNegative.exactOptional(),

@@ -17,8 +17,8 @@ export const bucketNameSchema = z
 
 /**
  * What a value can scale with. `comboTier` is the combo multiplier minus 1; `stacksOf:<type>` the
- * stacks of the status that type procs on the enemy the hit meets (Secondary Shiver's Cold); `armor`
- * to `maxEnergy` the build's `player` (Primary Bulwark's armor).
+ * stacks of the status that type procs on the enemy the hit meets (Secondary Shiver's Cold); `health`
+ * to `maxEnergy` the build's `player` (Primary Bulwark's armor, Dreadful Killshot's health).
  */
 const variableSchema = z.union([
   z.enum([
@@ -26,6 +26,7 @@ const variableSchema = z.union([
     'statusType',
     'comboTier',
     'abilityStrength',
+    'health',
     'armor',
     'shields',
     'overshields',

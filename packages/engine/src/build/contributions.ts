@@ -23,7 +23,7 @@ export type Variables = {
   readonly comboTier: number;
   /** The stacks of the status each damage type procs, on the enemy the hit meets. Absent: none. */
   readonly stacksOf?: ReadonlyMap<string, number>;
-  /** The player's armor, shields and energy. Absent: none. */
+  /** The player's health, armor, shields and energy. Absent: none. */
   readonly player?: Player;
   /** The attack's own, once a first build of it has them. Absent: none. */
   readonly attack?: AttackVariables;
@@ -35,6 +35,7 @@ const isScaling = (name: Variable): name is Scaling =>
   name !== 'stack' && name !== 'abilityStrength';
 
 const PLAYER: ReadonlySet<string> = new Set([
+  'health',
   'armor',
   'shields',
   'overshields',
