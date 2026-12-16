@@ -362,7 +362,7 @@
       "compat": { "slots": ["primary"], "families": ["vulkar"] },
       "effects": [
         {
-          "bucket": "damage.base",
+          "bucket": "damage.multiplier.aiming",
           "op": "STACKING_MULTIPLY",
           "value": 0.6,
           "condition": { "trigger": "whileAiming", "target": "self" }

@@ -11,11 +11,13 @@ type Setup = {
   readonly weaponId: string;
   readonly modules?: readonly string[];
   readonly head?: number;
+  readonly aiming?: boolean;
 };
 
 /** A rank 30 weapon's first attack at a level 1 Lancer, on its body unless aimed at its head. */
-const attackOf = ({ weaponId, modules = [], head = 0 }: Setup) => {
-  const build = { ...scenario.build, weaponId, modules: modules.map((moduleId) => ({ moduleId })) };
+const attackOf = ({ weaponId, modules = [], head = 0, aiming = false }: Setup) => {
+  const instances = modules.map((moduleId) => ({ moduleId }));
+  const build = { ...scenario.build, weaponId, modules: instances, aiming };
   const enemy = { ...scenario.enemy, id: 'lancer', level: 1 };
   const aim = { head, body: 1 - head };
   return must(
@@ -36,6 +38,23 @@ describe('Meticulous Aim: +105% headshot damage, -45% body shot damage (its page
       damageOf({ weaponId: 'vulkar', head });
     expect(ratio(0)).toBeCloseTo(0.55, 9);
     expect(ratio(1)).toBeCloseTo(2.05, 9);
+  });
+});
+
+describe('Lasting Purity: +60% damage while aiming, a multiplier of its own (its page, ABA-522)', () => {
+  it('multiplies Serration’s, where adding would give 3.25 ÷ 2.65', () => {
+    const modules = ['serration'];
+    const ratio =
+      damageOf({ weaponId: 'vulkar', modules: [...modules, 'lasting-purity'], aiming: true }) /
+      damageOf({ weaponId: 'vulkar', modules, aiming: true });
+    expect(ratio).toBeCloseTo(1.6, 9);
+  });
+
+  it('gives nothing without aiming', () => {
+    const ratio =
+      damageOf({ weaponId: 'vulkar', modules: ['lasting-purity'] }) /
+      damageOf({ weaponId: 'vulkar' });
+    expect(ratio).toBeCloseTo(1, 9);
   });
 });
 

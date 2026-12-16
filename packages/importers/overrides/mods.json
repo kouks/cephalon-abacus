@@ -638,8 +638,17 @@
     },
     {
       "module": "lasting-purity",
-      "reason": "Its +1 'Purity' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its damage while aiming is in.",
-      "fields": {}
+      "reason": "Its +60% damage while aiming \"stacks multiplicatively with base damage mods, elemental mods and headshot damage bonus\" (its page): a multiplier of its own. Its +1 'Purity' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "damage.multiplier.aiming",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6,
+            "condition": { "trigger": "whileAiming", "target": "self" }
+          }
+        ]
+      }
     },
     {
       "module": "stinging-truth",
