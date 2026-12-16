@@ -13,7 +13,14 @@ const scenario = { ...felarxFight, runs: 200 };
 const meta = {
   title: 'Shell/Analysis',
   component: Analysis,
-  args: { engine: engineNow, library, scenario, fight: felarxRuns, fightScenario: scenario },
+  args: {
+    engine: engineNow,
+    library,
+    scenario,
+    tab: '1',
+    fight: felarxRuns,
+    fightScenario: scenario,
+  },
   render: (args) => <Analysis {...args} storage={memoryStorage()} />,
 } satisfies Meta<typeof Analysis>;
 

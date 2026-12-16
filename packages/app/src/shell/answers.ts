@@ -1,4 +1,5 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Dispatch, SetStateAction } from 'react';
 
 import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { defined } from '@/ui/props';
@@ -8,6 +9,19 @@ import { type Gains, gainsOf } from './modSlots';
 
 /** A reply with the scenario it answers, so one for an older scenario is known as such. */
 export type Answer<T> = { readonly scenario: Scenario; readonly reply: T };
+
+/** Each build tab's latest answer, so one tab's never stands in for another's (ABA-480). */
+export type ByTab<T> = ReadonlyMap<string, Answer<T>>;
+
+/** A scenario asked of the engine, and the tab whose answers keep its answer. */
+export type Asking = { readonly scenario: Scenario; readonly tab: string };
+
+/** Keeps a reply as its tab's latest answer: none, if a newer ask replaced it, keeps nothing. */
+export const keepAnswer =
+  <T>(set: Dispatch<SetStateAction<ByTab<T>>>, { scenario, tab }: Asking) =>
+  (reply: T | undefined) => {
+    if (reply !== undefined) set((all) => new Map(all).set(tab, { scenario, reply }));
+  };
 
 type Answers = {
   readonly evaluated: Answer<Reply> | undefined;

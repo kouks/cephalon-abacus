@@ -14,6 +14,8 @@ export type AnalysisProps = {
   readonly engine: Engine;
   readonly library: Library;
   readonly scenario: Scenario;
+  /** The build's tab, whose sample run is kept: another tab's never stands in for it (ABA-480). */
+  readonly tab: string;
   /** The fight's runs; absent while the first is worked out. */
   readonly fight?: SimulationResult;
   /** The scenario the fight is of. */

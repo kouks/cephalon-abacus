@@ -39,6 +39,7 @@ const Runs = ({ screen, library, engine }: Of) => (
     engine={engine}
     library={library}
     scenario={screen.scenario}
+    tab={screen.shown.id}
     isStale={screen.run.isStale}
     isOutOfDate={screen.run.isFightOutOfDate}
     {...defined({ fight: screen.run.fight, fightScenario: screen.run.fightScenario })}
