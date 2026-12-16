@@ -17,6 +17,7 @@ export const BUILDS_KEY = 'abacus.builds.v1';
 
 const scenario = scenarioSchema.unwrap();
 const slotsSchema = record(string(), moduleInstanceSchema);
+const optional = moduleInstanceSchema.exactOptional();
 
 const buildSchema = object({
   id: string(),
@@ -25,11 +26,7 @@ const buildSchema = object({
   build: scenario.shape.build,
   slots: slotsSchema,
   polarities: record(string(), union([polaritySchema, literal('none')])).exactOptional(),
-  warframe: object({
-    aura: moduleInstanceSchema.exactOptional(),
-    arcane1: moduleInstanceSchema.exactOptional(),
-    arcane2: moduleInstanceSchema.exactOptional(),
-  }).exactOptional(),
+  warframe: object({ aura: optional, arcane1: optional, arcane2: optional }).exactOptional(),
   pieces: array(moduleInstanceSchema).exactOptional(),
   buffs: array(moduleInstanceSchema).exactOptional(),
 });
