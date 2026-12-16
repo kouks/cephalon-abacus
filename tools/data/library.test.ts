@@ -166,6 +166,7 @@ describe('buckets.json', () => {
         "heavy.windUp | STACKING_MULTIPLY | stats |  |  | ",
         "combo.initial | ADD | combo |  |  | ",
         "combo.duration | ADD | combo |  |  | ",
+        "armor.shatter | ADD | stats |  |  | ",
         "combo.onStatus | ADD | combo |  | any | ",
         "combo.chance | ADD | combo |  |  | ",
         "tennokai.enabled | ADD | combo |  |  | ",

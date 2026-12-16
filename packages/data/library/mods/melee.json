@@ -1384,6 +1384,21 @@
       ]
     },
     {
+      "id": "shattering-impact",
+      "name": "Shattering Impact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeArmorShatterMod",
+      "source": "https://wiki.warframe.com/w/Shattering_Impact",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "common",
+      "drain": 4,
+      "polarity": "vazarin",
+      "description": ["Impact Damage reduces enemy Armor by 6."],
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "armor.shatter", "op": "ADD", "value": 6 }]
+    },
+    {
       "id": "shocking-touch",
       "name": "Shocking Touch",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponElectricityDamageMod",

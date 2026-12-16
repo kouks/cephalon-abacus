@@ -39,6 +39,10 @@ export type Defence = {
   readonly parts?: PartsLeft;
   /** What it takes less of, besides armor (T-93). Absent: none. */
   readonly reduction?: number;
+  /** The armor its level scales from: an Eximus's own base, or its kind's. Absent: none. */
+  readonly baseArmor?: number;
+  /** The base armor hits took off for good in a fight (ABA-507). Absent: none. */
+  readonly shattered?: number;
 };
 
 /** Armor at which the square root ends, at 90% (BIBLE §10). */
@@ -93,8 +97,15 @@ const ORDER: readonly Layer[] = ['overguard', 'shield', 'health'];
 export const layerLeft = (left: LayersLeft): Layer =>
   ORDER.find((entry) => entry !== 'health' && left[entry] > 0) ?? 'health';
 
+/** The armor its level scales from: an Eximus's own base, or its kind's. */
+const baseArmorOf = (armor: EnemyStat | undefined) => {
+  const term = armor?.terms.find(({ name }) => name === 'eximusBase') ?? armor?.terms[0];
+  return term === undefined || term.value <= 0 ? {} : { baseArmor: term.value };
+};
+
 /** What armor would be over the cap, with its fraction, and how the game keeps it whole, where any applies. */
 const armorExtras = (armor: EnemyStat | undefined, armorRounding: Rounding | undefined) => ({
+  ...baseArmorOf(armor),
   ...(armor?.uncapped === undefined ? {} : { uncappedArmor: armor.uncapped }),
   ...(armor?.fraction === undefined ? {} : { armorWithFraction: armor.fraction }),
   ...(armorRounding === undefined ? {} : { armorRounding }),

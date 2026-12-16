@@ -11,6 +11,9 @@ import type { Defence } from './defence';
  */
 export const STRIPS = 'enemy.armor';
 
+/** Base armor a hit takes off for good: Shattering Impact's (its page, ABA-507). */
+export const SHATTER = 'armor.shatter';
+
 /** The armor a hit meets, and the strips that took it down. */
 export type ArmorMet = { readonly value: number; readonly strips: readonly Contribution[] };
 
@@ -26,17 +29,41 @@ const strippedFrom = (defence: Defence, { assumptions }: Read): number => {
   return assumptions.armorCappedBeforeStrips ? within : (uncappedArmor ?? within);
 };
 
+const isShattered = ({ shattered = 0, baseArmor = 0 }: Defence) => shattered > 0 && baseArmor > 0;
+
+/**
+ * Armor with base armor taken off for good: as armor scales from its base, the same hits strip it at
+ * any level, and it comes before the strips (Shattering Impact's page). Base first, so 30 less 24
+ * leaves 6 and not a hair under.
+ */
+const shatteredFrom = (armor: number, defence: Defence): number => {
+  const { shattered = 0, baseArmor = 0 } = defence;
+  return isShattered(defence) ? Math.max(0, ((baseArmor - shattered) * armor) / baseArmor) : armor;
+};
+
+/** The modules that take base armor off, which the trace names among the strips. */
+const shatterers = ({ totals }: Read) => totals.get(SHATTER)?.contributions ?? [];
+
+/** The armor after base armor taken off and the strips, whole, never below 0. */
+const strippedTo = (defence: Defence, read: Read): number => {
+  const total = read.totals.get(STRIPS);
+  const from = shatteredFrom(strippedFrom(defence, read), defence);
+  const stripped = total === undefined ? from : aggregate(total, from);
+  return Math.max(toWhole(stripped, defence.armorRounding), 0);
+};
+
 /**
  * The armor after the strips the attack sees, kept whole as the game keeps it: rounded down once,
  * after them (T-48, T-54). It can go below the least of 200, never below 0.
  */
 export const armorMet = (defence: Defence, read: Read): ArmorMet => {
-  const { armor, uncappedArmor, armorRounding } = defence;
-  const total = read.totals.get(STRIPS);
-  if (total === undefined || total.contributions.length === 0) return { value: armor, strips: [] };
+  const { armor, uncappedArmor } = defence;
+  const shattered = isShattered(defence);
+  const own = read.totals.get(STRIPS)?.contributions ?? [];
+  const strips = [...own, ...(shattered ? shatterers(read) : [])];
+  if (strips.length === 0 && !shattered) return { value: armor, strips };
+  const stripped = strippedTo(defence, read);
   const isCappedFirst = read.assumptions.armorCappedBeforeStrips;
-  const from = strippedFrom(defence, read);
-  const stripped = Math.max(toWhole(aggregate(total, from), armorRounding), 0);
   const value = isCappedFirst || uncappedArmor === undefined ? stripped : Math.min(stripped, armor);
-  return { value, strips: total.contributions };
+  return { value, strips };
 };

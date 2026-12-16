@@ -607,6 +607,16 @@
       "confidence": "W"
     },
     {
+      "id": "armor.shatter",
+      "name": "Base armor a hit takes off for good",
+      "source": "https://wiki.warframe.com/w/Shattering_Impact",
+      "gameVersion": "44.1.4.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "combo.onStatus",
       "name": "Chance a status's damage adds to the combo, by status",
       "source": "https://wiki.warframe.com/w/Relentless_Combination",

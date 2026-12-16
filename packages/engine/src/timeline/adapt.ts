@@ -1,15 +1,22 @@
 import type { DamageType } from '@abacus/data/schema/damageType';
 
+import { aggregate } from '@/build/aggregate';
+import type { BuiltAttack } from '@/build/buildAttack';
 import type { Adapting } from '@/resolve/adaptation';
 import type { Defence } from '@/resolve/defence';
+import { reachesTarget } from '@/resolve/factors/rangeFactor';
+import { SHATTER } from '@/resolve/strips';
+import type { HitTrace } from '@/trace/hitTrace';
 
 import type { EnemyState } from './enemyState';
 
-/** The defence with the types the enemy resists now, as the fight has it. */
-export const facingNow = (defence: Defence, { adaptation }: EnemyState): Defence =>
-  defence.adaptation === undefined || adaptation === undefined
-    ? defence
-    : { ...defence, adaptation: { ...defence.adaptation, adapted: adaptation.adapted } };
+/** The defence with the types the enemy resists now and the base armor it lost, as the fight has it. */
+export const facingNow = (defence: Defence, { adaptation, shattered }: EnemyState): Defence => {
+  const met = shattered === undefined ? defence : { ...defence, shattered };
+  return defence.adaptation === undefined || adaptation === undefined
+    ? met
+    : { ...met, adaptation: { ...defence.adaptation, adapted: adaptation.adapted } };
+};
 
 type Landed = {
   readonly hit: { readonly perType: ReadonlyMap<DamageType, number> };
@@ -59,4 +66,28 @@ export const adaptedAfter = (
     .slice(0, due)
     .map(([type]) => type);
   return { ...state, adaptation: { adapted: [...sofar.adapted, ...next], tally: new Map() } };
+};
+
+type Shattering = {
+  readonly amount: number;
+  readonly built: Pick<BuiltAttack, 'totals' | 'composition'>;
+  readonly hit: { readonly trace: Pick<HitTrace, 'factors' | 'extraOf'> };
+};
+
+/**
+ * The base armor a hit takes off for good (Shattering Impact's page, ABA-507): where its attack has
+ * any Impact, with no proc needed, if it gets to the enemy. An extra hit takes none.
+ * shortcut: Melee Duplicate's copy, which doubles it on base crits, is an extra hit, so it adds none.
+ */
+const shatterOf = ({ amount, built, hit }: Shattering): number => {
+  const total = built.totals.get(SHATTER);
+  if (total === undefined || hit.trace.extraOf !== undefined) return 0;
+  const hasImpact = (built.composition.types.get('impact')?.quantized ?? 0) > 0;
+  return hasImpact && reachesTarget(hit.trace.factors) ? amount * aggregate(total, 0) : 0;
+};
+
+/** The enemy after hits: the base armor they took off adds to what it lost before. */
+export const shatteredBy = (state: EnemyState, hits: readonly Shattering[]): EnemyState => {
+  const added = hits.reduce((sum, hit) => sum + shatterOf(hit), 0);
+  return added > 0 ? { ...state, shattered: (state.shattered ?? 0) + added } : state;
 };
