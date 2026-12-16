@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 import type { Trigger } from '@abacus/data/schema/condition';
 import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditionals';
+import { NEVER_MET } from '@abacus/data/schema/neverMet';
 import type { HitTrace } from '@abacus/engine';
 
 /** One of a build's conditionals, as the engine lists it in a hit's trace (BIBLE §13). */
@@ -33,6 +34,12 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onAbilityCast: 'on ability cast',
   onOwnShieldBreak: 'when your shields break',
   onWeaponSwap: 'on swapping to it',
+  onSecondaryWeakPointKill: 'on secondary weak point kill',
+  onEnergyPickup: 'on energy pickup',
+  onHealthPickup: 'on health pickup',
+  onTransference: 'on melee transference',
+  onTauronStrike: 'on Tauron Strike',
+  onOperatorKill: 'on Operator or Tauron Strike kill',
   whileOvershields: 'while you have overshields',
   whileEnergyAt90: 'while your energy is 90% or more',
   whileBuffingAllies: 'while buffing allies',
@@ -40,6 +47,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileLifted: 'while the enemy is lifted',
   whileOpenToMercy: 'while the enemy is open to a mercy kill',
   whileThroughShields: 'through shields',
+  whileSliding: 'while sliding or aim gliding',
   whileAiming: 'while aiming',
   whileFirstInMagazine: 'on the first shot of a magazine',
   whileLastInMagazine: 'on the last shot of a magazine',
@@ -54,6 +62,10 @@ const STACK_NOUNS: Partial<Readonly<Record<Named, string>>> = {
   onWeaponSwap: 'combo multipliers spent',
   onCompanionHit: 'companion hits',
   whileThroughShields: 'shields',
+  onEnergyPickup: 'energy orbs',
+  onHealthPickup: 'health orbs',
+  onTauronStrike: 'enemies hit',
+  onOperatorKill: 'kills',
 };
 
 /** "casts" for a trigger whose stacks are casts; none where they are only stacks. */
@@ -66,29 +78,6 @@ export const triggerWords = (trigger: Trigger) =>
   trigger.startsWith('onStatus:')
     ? `on ${capitalized(trigger.slice('onStatus:'.length))} status`
     : TRIGGER_WORDS[trigger as Named];
-
-/** Triggers a fight with one weapon at one enemy never meets: their stacks stay as set. */
-const NEVER_MET: ReadonlySet<Trigger> = new Set([
-  'onDamaged',
-  'onMeleeKill',
-  'onTennokaiKill',
-  'onPrimaryKill',
-  'onCompanionHit',
-  'onWallLatch',
-  'onFinisherKill',
-  'onRoll',
-  'onAbilityCast',
-  'onOwnShieldBreak',
-  'onWeaponSwap',
-  'whileOvershields',
-  'whileEnergyAt90',
-  'whileBuffingAllies',
-  'whileInvisible',
-  'whileLifted',
-  'whileOpenToMercy',
-  'whileThroughShields',
-  'whileOutsideField',
-]);
 
 export const isNeverMet = (trigger: Trigger) => NEVER_MET.has(trigger);
 

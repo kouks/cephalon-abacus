@@ -53,6 +53,7 @@ export const buckets = libraryFile(
     ...['punchThrough', 'range', 'projectileSpeed', 'aoeRadius'],
   ].map((id) => stat(id, { scope: {} })),
   stat('ammoEfficiency', { scope: {}, op: 'ADD', max: 0.75 }),
+  stat('ammoCost', { scope: {}, op: 'MULTIPLY' }),
   stat('holsterReload', { scope: {}, op: 'ADD' }),
   ...['combo.initial', 'combo.duration', 'combo.chance', 'tennokai.enabled'].map((id) =>
     stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),

@@ -1,7 +1,10 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import type { BucketTotals } from '@/build/totalBuckets';
+
 import type { ModdedStat } from './moddedStat';
+import { modStat, totalIn, whereAny } from './moddedStat';
 
 /** A stat no bonus changes. */
 const unmodded = (value: number): ModdedStat => ({ base: value, value, totals: [] });
@@ -31,3 +34,17 @@ export const formAmmo = ({ incarnon }: Weapon, attack: Attack, ammo: Ammo): Ammo
 /** Ammo Efficiency, which an Incarnon form's rounds don't take. */
 export const formEfficiency = (attack: Attack, efficiency: ModdedStat): ModdedStat =>
   isForm(attack) ? unmodded(0) : efficiency;
+
+/**
+ * Ammo efficiency: its bucket's, at most 75%, then what spends no ammo at all makes the rest free,
+ * past the cap: Arcane Pistoleer's infinite ammo, a whole 100% (ABA-451).
+ */
+export const modEfficiency = (totals: BucketTotals): ModdedStat => {
+  const efficiency = modStat(totals, 0, ['ammoEfficiency']);
+  const cost = totalIn(totals, 'ammoCost');
+  return {
+    ...efficiency,
+    value: 1 - (1 - efficiency.value) * modStat(totals, 1, ['ammoCost']).value,
+    totals: [...efficiency.totals, ...whereAny(cost)],
+  };
+};

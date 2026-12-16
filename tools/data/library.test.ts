@@ -160,6 +160,7 @@ describe('buckets.json', () => {
         "ammoMax | STACKING_MULTIPLY | stats |  |  | ",
         "holsterReload | ADD | stats |  |  | ",
         "ammoEfficiency | ADD | stats |  |  | 0.75",
+        "ammoCost | MULTIPLY | stats |  |  | ",
         "weakPoint.damage | ADD | hit | direct 1 |  | ",
         "headshot.damage | STACKING_MULTIPLY | hit | direct 1, proc 2 |  | ",
         "heavy.efficiency | ADD | combo |  |  | 0.9",

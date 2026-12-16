@@ -1,6 +1,27 @@
 {
   "overrides": [
     {
+      "module": "akimbo-slip-shot",
+      "reason": "Its text isn't an `On …:` header. Its page: while sliding or aim gliding, which the scenario says, +65% ammo efficiency with Dual Pistols, under the 75% cap.",
+      "fields": {
+        "compat": {
+          "slots": ["secondary"],
+          "classes": ["dual-pistol"]
+        },
+        "effects": [
+          {
+            "bucket": "ammoEfficiency",
+            "op": "ADD",
+            "value": 0.65,
+            "condition": {
+              "trigger": "whileSliding",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "arcane-acceleration",
       "reason": "Bows don't double its fire rate (the wiki's Arcane Acceleration page).",
       "fields": {
@@ -167,6 +188,48 @@
       }
     },
     {
+      "module": "arcane-pistoleer",
+      "reason": "Infinite ammo isn't ammo efficiency, which stops at 75%: a shot spends none (`ammoCost`). Its page: a weak point kill with the secondary gives it, 60% of the time, for 12 s, and since Hotfix 44.1.3 it reaches primaries and archguns too, where the kill is the secondary's, a switch. A kill while it lasts doesn't renew it, which the engine doesn't follow: its stacks renew.",
+      "fields": {
+        "compat": {
+          "slots": ["primary", "secondary", "archgun"]
+        },
+        "effects": [
+          {
+            "bucket": "ammoCost",
+            "op": "MULTIPLY",
+            "value": -1,
+            "condition": {
+              "trigger": "onWeakPointKill",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "chance": 0.6,
+                "decay": "all",
+                "duration": 12
+              }
+            },
+            "filter": {
+              "attackTags": ["secondary"]
+            }
+          },
+          {
+            "bucket": "ammoCost",
+            "op": "MULTIPLY",
+            "value": -1,
+            "condition": {
+              "trigger": "onSecondaryWeakPointKill",
+              "target": "self"
+            },
+            "filter": {
+              "attackTags": ["primary", "archgun"]
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "arcane-primary-charger",
       "reason": "Its text names the weapon inside the stat (\"Primary Weapon Damage\"), which no rule reads.",
       "fields": {
@@ -191,6 +254,53 @@
             },
             "filter": {
               "attackTags": ["primary"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "module": "arcane-thermodynamic",
+      "reason": "Its text names no weapon (\"Weapon Cold Damage\"). Its page: +24% Cold a stack for each energy orb and +24% Heat for each health orb, up to 10 stacks each, each stack for 20 s on its own, on every weapon; neither combines with the weapon's elements. A fight picks up no orbs, so the stacks are what the scenario sets.",
+      "fields": {
+        "compat": {
+          "slots": ["primary", "secondary", "melee"]
+        },
+        "effects": [
+          {
+            "bucket": "damage.elementNoCombine.cold",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.24,
+            "condition": {
+              "trigger": "onEnergyPickup",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "one",
+                "duration": 20
+              }
+            },
+            "filter": {
+              "attackTags": ["primary", "secondary", "melee"]
+            }
+          },
+          {
+            "bucket": "damage.elementNoCombine.heat",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.24,
+            "condition": {
+              "trigger": "onHealthPickup",
+              "target": "self",
+              "stacks": {
+                "max": 10,
+                "perTrigger": 1,
+                "decay": "one",
+                "duration": 20
+              }
+            },
+            "filter": {
+              "attackTags": ["primary", "secondary", "melee"]
             }
           }
         ]
@@ -949,10 +1059,6 @@
   ],
   "leftOut": [
     {
-      "module": "akimbo-slip-shot",
-      "reason": "No effect on damage: ammo efficiency while sliding or aim gliding."
-    },
-    {
       "module": "arcane-bellicose",
       "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
     },
@@ -967,10 +1073,6 @@
     {
       "module": "arcane-impetus",
       "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
-    },
-    {
-      "module": "arcane-pistoleer",
-      "reason": "Infinite ammo for 12 s on a pistol weak point kill, which the engine can't give: ammo efficiency stops at 75%."
     },
     {
       "module": "arcane-power-ramp",
@@ -1091,6 +1193,22 @@
     {
       "module": "shotgun-chipflip",
       "reason": "Its bonuses turn on how many pellets of a shot hit a weak point, which a fight doesn't count (ABA-491)."
+    },
+    {
+      "module": "magus-aggress",
+      "reason": "An Operator arcane, which a player wears beside the Warframe's two: the library has it as a buff (`buffs/operator.json`)."
+    },
+    {
+      "module": "zid-an-asheir",
+      "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
+    },
+    {
+      "module": "zid-an-haras",
+      "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
+    },
+    {
+      "module": "zid-an-uskos",
+      "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
     }
   ]
 }

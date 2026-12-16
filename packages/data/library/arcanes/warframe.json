@@ -236,6 +236,38 @@
       ]
     },
     {
+      "id": "arcane-pistoleer",
+      "name": "Arcane Pistoleer",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot",
+      "source": "https://wiki.warframe.com/w/Arcane_Pistoleer",
+      "gameVersion": "45.0.3",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": ["On Pistol Weak Point Kill:", "60% chance for Infinite Ammo for 12s"],
+      "compat": { "slots": ["primary", "secondary", "archgun"] },
+      "effects": [
+        {
+          "bucket": "ammoCost",
+          "op": "MULTIPLY",
+          "value": -1,
+          "condition": {
+            "trigger": "onWeakPointKill",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "chance": 0.6, "decay": "all", "duration": 12 }
+          },
+          "filter": { "attackTags": ["secondary"] }
+        },
+        {
+          "bucket": "ammoCost",
+          "op": "MULTIPLY",
+          "value": -1,
+          "condition": { "trigger": "onSecondaryWeakPointKill", "target": "self" },
+          "filter": { "attackTags": ["primary", "archgun"] }
+        }
+      ]
+    },
+    {
       "id": "arcane-precision",
       "name": "Arcane Precision",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
@@ -382,6 +414,46 @@
             "stacks": { "max": 1, "perTrigger": 1, "chance": 0.15, "decay": "all", "duration": 12 }
           },
           "filter": { "attackTags": ["shotgun"] }
+        }
+      ]
+    },
+    {
+      "id": "arcane-thermodynamic",
+      "name": "Arcane Thermodynamic",
+      "source": "https://wiki.warframe.com/w/Arcane_Thermodynamic",
+      "gameVersion": "45.0.3",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Energy Pickup:",
+        "+24% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:",
+        "+24% Weapon Heat Damage. Stacks up to 10x. for 20s"
+      ],
+      "compat": { "slots": ["primary", "secondary", "melee"] },
+      "effects": [
+        {
+          "bucket": "damage.elementNoCombine.cold",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.24,
+          "condition": {
+            "trigger": "onEnergyPickup",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "one", "duration": 20 }
+          },
+          "filter": { "attackTags": ["primary", "secondary", "melee"] }
+        },
+        {
+          "bucket": "damage.elementNoCombine.heat",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.24,
+          "condition": {
+            "trigger": "onHealthPickup",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "one", "duration": 20 }
+          },
+          "filter": { "attackTags": ["primary", "secondary", "melee"] }
         }
       ]
     },

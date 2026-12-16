@@ -1,5 +1,6 @@
 import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Condition, Trigger } from '@abacus/data/schema/condition';
+import { NEVER_MET } from '@abacus/data/schema/neverMet';
 
 import type { Collected, CollectedEffect, Conditional, Source, Switched, Warning } from './types';
 
@@ -16,8 +17,12 @@ const startingStacks = (state: ConditionalState, max: number) => {
 
 type Found = { readonly source: Source; readonly condition: Condition };
 
-/** Stacks a trigger resets: only a fight builds them, as Secondary Enervate's (Pavel, ABA-412). */
-const isEmptyAtStart = ({ stacks }: Condition) => stacks?.resetOn !== undefined;
+/**
+ * Stacks a trigger resets, on something the fight meets: only a fight builds them, as Secondary
+ * Enervate's (Pavel, ABA-412). Those the scenario sets start as set: Magus Aggress's.
+ */
+const isEmptyAtStart = ({ trigger, stacks }: Condition) =>
+  stacks?.resetOn !== undefined && !NEVER_MET.has(trigger);
 
 type Setting = { readonly settings: Conditionals; readonly isAiming: boolean };
 

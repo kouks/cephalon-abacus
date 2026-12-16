@@ -1,5 +1,6 @@
 import { must } from '@abacus/data/assert';
 import type { Trigger } from '@abacus/data/schema/condition';
+import { NEVER_MET } from '@abacus/data/schema/neverMet';
 
 import type { Stacks } from '@/build/contributions';
 import type { Conditional } from '@/build/types';
@@ -13,29 +14,11 @@ import { addStack, NO_STATUSES, stacksAt } from './statuses';
  * never meets: they stay as the scenario sets them.
  */
 const HELD: ReadonlySet<Trigger> = new Set([
+  ...NEVER_MET,
   'whileAiming',
   'whileFirstInMagazine',
   'whileLastInMagazine',
   'incarnonFormActive',
-  'onDamaged',
-  'onMeleeKill',
-  'onTennokaiKill',
-  'onPrimaryKill',
-  'onCompanionHit',
-  'onWallLatch',
-  'onFinisherKill',
-  'onRoll',
-  'onAbilityCast',
-  'onOwnShieldBreak',
-  'onWeaponSwap',
-  'whileOvershields',
-  'whileEnergyAt90',
-  'whileBuffingAllies',
-  'whileInvisible',
-  'whileLifted',
-  'whileOpenToMercy',
-  'whileThroughShields',
-  'whileOutsideField',
 ]);
 
 /** How many times each trigger was met at a moment: a share in expected value. */
@@ -48,13 +31,15 @@ export type InFight = Conditional & { readonly earnsInFight?: true };
 
 /**
  * A conditional that earns and loses stacks in a fight: one with stacks, on something that happens,
- * that the fight meets though it holds it otherwise, or that a shot spends (Secondary Surge's).
+ * that the fight meets though it holds it otherwise, or that a shot spends (Secondary Surge's) or
+ * attacks reset (Magus Aggress's 4).
  */
 export const isEarning = (conditional: InFight): conditional is Earning =>
   conditional.stacking !== undefined &&
   (conditional.earnsInFight === true ||
     !HELD.has(conditional.trigger) ||
-    conditional.stacking.decay === 'spent');
+    conditional.stacking.decay === 'spent' ||
+    conditional.stacking.resetOn !== undefined);
 
 /**
  * Its stacks join as statuses' do (BIBLE §13): with `decay: 'one'` each has its own timer and the
