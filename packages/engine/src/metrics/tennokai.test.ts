@@ -50,7 +50,7 @@ const setupOf = ({ heavy = [HEAVY], effects = [ENABLED, MERIT], build = {}, ...r
   modules: [mod('build', effects)],
   build,
   scenario: { duration: rest.duration ?? 20 },
-  assumptions: { heavyKeepsWholeCount: false, tennokaiOneAtATime: rest.oneAtATime ?? true },
+  assumptions: { heavyKeepsWholeCount: false, tennokaiOneAtATime: rest.oneAtATime ?? false },
 });
 
 const isHeavy = ({ factors }: HitTrace) => factors.some(({ name }) => name === 'combo');
@@ -111,12 +111,12 @@ describe('Tennokai in a fight (BIBLE §12)', () => {
     expect(tennokai).toBeCloseTo(1.6 * (own ?? 0), 9);
   });
 
-  it('opens none while one is up, if `tennokaiOneAtATime` (T-132)', () => {
+  it('counts the swings in one toward the next (T-132), and none with `tennokaiOneAtATime`', () => {
     // Each 3 swings, a 2 s window: the 18th swing's is up at the heavy attack only where it opens.
     const build = { heavyAt: 2 };
     const effects = [ENABLED, add('tennokai.every', 3, { op: 'ADD' })];
-    expect(heaviesOf({ effects, build, duration: 12.2 })).toEqual([10.5]);
-    expect(heaviesOf({ effects, build, duration: 12.2, oneAtATime: false })).toEqual([10.5, 12]);
+    expect(heaviesOf({ effects, build, duration: 12.2 })).toEqual([10.5, 12]);
+    expect(heaviesOf({ effects, build, duration: 12.2, oneAtATime: true })).toEqual([10.5]);
   });
 });
 
@@ -133,13 +133,15 @@ describe('Tennokai on the fight’s timeline (ABA-430)', () => {
     ]);
   });
 
-  it('runs one out after its 2 s where no heavy attack takes it', () => {
+  it('runs one out after its 2 s where no heavy attack takes it, and goes on counting (T-132)', () => {
+    // Its 3 swings count, so the 4th, as it runs out, opens the next: T-132's 3 swings, 1 hit left.
     expect(stepsOf({ build: { heavyAt: 2 }, duration: 7.2 })).toEqual([
       { t: 0, value: 0 },
       { t: 1.5, value: 1 },
       { t: 3.5, value: 0 },
-      { t: 5, value: 1 },
-      { t: 7, value: 0 },
+      { t: 3.5, value: 1 },
+      { t: 5.5, value: 0 },
+      { t: 5.5, value: 1 },
     ]);
   });
 
