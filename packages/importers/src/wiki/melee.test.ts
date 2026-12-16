@@ -141,14 +141,14 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     expect(attacks[2]).not.toHaveProperty('forcedProcs');
   });
 
-  it('fires a gunblade’s gun on a heavy attack, each hit a share of one pellet (ABA-395)', () => {
+  it('fires a gunblade’s gun on a heavy attack and its combos’ ranged hits (ABA-395, ABA-470)', () => {
     const gun = `{ AttackName = "Ranged Attack", Damage = { Blast = 80 }, Multishot = 10,
       ShotType = "Hit-Scan", CritChance = 0.24, CritMultiplier = 2.2, StatusChance = 0.09,
       FireRate = 1, PunchThrough = 1, ChargeTime = 0.39, ForcedProcs = { "Impact" },
       Falloff = { StartRange = 10, EndRange = 30, Reduction = 0.9375 } },
     { AttackName = "Spectral Dagger"`;
     const gunblade = weaponOf('Gunblade').replace('{ AttackName = "Spectral Dagger"', gun);
-    const { attacks, notes } = meleeFrom(gunblade);
+    const { weapon, attacks } = meleeFrom(gunblade);
     expect(attacks[1]).toMatchObject({
       damage: { blast: 320 },
       multishot: 10,
@@ -166,7 +166,13 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
       'heavy',
       'heavy-second-hit',
     ]);
-    expect(notes).toContain('leftOut.Ranged Attack.Attacks: "no rule"');
+    // The gun itself, a shot of all its pellets that only a combo's ranged hit fires.
+    expect(weapon['melee']).toMatchObject({ ranged: 'ranged-attack' });
+    expect(attacks.find(({ id }) => id === 'ranged-attack')).toMatchObject({
+      damage: { blast: 80 },
+      multishot: 10,
+      inCombo: true,
+    });
     expect(meleeFrom(weaponOf('Gunblade')).notes).toContain('Heavy Attack.Ranged Attack: "none"');
   });
 

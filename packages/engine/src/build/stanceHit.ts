@@ -42,9 +42,9 @@ const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
  * A stance hit as an attack (BIBLE §12): the firing mode's, for a slam the weapon's slam attack at
  * the weapon's damage, "the area-of-effect component of the melee slam attack" (the wiki's
  * Module:Stances/data), which T-79 read at 300 Impact or less on Gram Prime at 1x, and for a ranged
- * hit the weapon's wave. It lands as many times as the stance says, with the attack's forced procs
- * and its own, and sets off nothing: what the firing mode sets off, Exalted Blade's wave, is the
- * stance's other hits.
+ * hit the weapon's wave or a gunblade's shot (ABA-470). It lands as many times as the stance says,
+ * with the attack's forced procs and its own, and sets off nothing: what the firing mode sets off,
+ * Exalted Blade's wave, is the stance's other hits.
  */
 export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): Attack => {
   const base = baseOf(attack, hit, weapon);

@@ -24054,6 +24054,7 @@
         "followThrough": 0.5,
         "stanceClass": "gunblade",
         "slam": "slam",
+        "ranged": "ranged-attack",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -24143,6 +24144,27 @@
           "flags": ["canHeadshot", "canCrit"]
         },
         {
+          "id": "ranged-attack",
+          "name": "Ranged Attack",
+          "damage": { "blast": 30 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 10,
+          "critChance": 0.1,
+          "critMultiplier": 1.8,
+          "statusChance": 0.066,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 0.39,
+          "afterCharge": "none",
+          "falloff": { "start": 10, "end": 20, "minPct": 0.1667 },
+          "punchThrough": 1,
+          "range": 300,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "inCombo": true,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
           "id": "slam",
           "name": "Slam Attack",
           "damage": { "impact": 360 },
@@ -24195,6 +24217,7 @@
         "followThrough": 0.5,
         "stanceClass": "gunblade",
         "slam": "slam",
+        "ranged": "ranged-attack",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -24281,6 +24304,27 @@
           "fireRate": 0.917,
           "ammoCost": 0,
           "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "ranged-attack",
+          "name": "Ranged Attack",
+          "damage": { "blast": 80 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 10,
+          "critChance": 0.24,
+          "critMultiplier": 2.2,
+          "statusChance": 0.09,
+          "fireRate": 0.917,
+          "ammoCost": 0,
+          "chargeTime": 0.39,
+          "afterCharge": "none",
+          "falloff": { "start": 10, "end": 30, "minPct": 0.0625 },
+          "punchThrough": 1,
+          "range": 300,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -25202,6 +25246,7 @@
         "followThrough": 0.5,
         "stanceClass": "gunblade",
         "slam": "slam",
+        "ranged": "ranged-attack",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -25285,6 +25330,25 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "ranged-attack",
+          "name": "Ranged Attack",
+          "damage": { "impact": 3.5, "puncture": 10.5, "slash": 21 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 5,
+          "critChance": 0.14,
+          "critMultiplier": 2,
+          "statusChance": 0.28,
+          "fireRate": 3.33,
+          "ammoCost": 0,
+          "chargeTime": 0.319,
+          "afterCharge": "none",
+          "falloff": { "start": 20, "end": 40, "minPct": 0.1429 },
+          "range": 300,
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -27845,6 +27909,7 @@
         "followThrough": 0.5,
         "stanceClass": "gunblade",
         "slam": "slam",
+        "ranged": "ranged-attack",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -27931,6 +27996,26 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "ranged-attack",
+          "name": "Ranged Attack",
+          "damage": { "impact": 700 },
+          "trigger": "charge",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.3,
+          "critMultiplier": 2.4,
+          "statusChance": 0.14,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 0.39,
+          "afterCharge": "none",
+          "falloff": { "start": 6, "end": 12, "minPct": 0.0143 },
+          "range": 17,
+          "projectileSpeed": 120,
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
@@ -30980,6 +31065,7 @@
         "followThrough": 0.5,
         "stanceClass": "gunblade",
         "slam": "slam",
+        "ranged": "ranged-attack",
         "secondHeavy": "second-heavy"
       },
       "attacks": [
@@ -31066,6 +31152,26 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 2,
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "ranged-attack",
+          "name": "Ranged Attack",
+          "damage": { "impact": 8.97, "puncture": 10.35, "slash": 49.68 },
+          "trigger": "charge",
+          "shotType": "hitscan",
+          "multishot": 9,
+          "critChance": 0.19,
+          "critMultiplier": 1.7,
+          "statusChance": 0.1033,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "chargeTime": 0.39,
+          "afterCharge": "none",
+          "falloff": { "start": 24, "end": 49, "minPct": 0.0435 },
+          "punchThrough": 1.3,
+          "range": 300,
+          "inCombo": true,
           "flags": ["canHeadshot", "canCrit"]
         },
         {
