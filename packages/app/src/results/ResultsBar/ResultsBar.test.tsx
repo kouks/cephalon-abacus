@@ -74,3 +74,17 @@ it('waits for Run on every metric while the fight is of an older build', () => {
   expect(screen.getAllByText('Waits for Run')).toHaveLength(3);
   expect(screen.getAllByText('—')).toHaveLength(3);
 });
+
+it('leaves each metric’s strip and note out while folded on scroll (ABA-476)', () => {
+  const drawn = resultsOf({ ...lancerFight, mode: 'montecarlo', runs: 20 });
+  const strips = /the middle 80% of 20 runs$/;
+  const { rerender } = render(
+    <ResultsBar {...drawn} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />,
+  );
+  expect(screen.getAllByRole('button', { name: strips }).length).toBeGreaterThan(0);
+  expect(screen.getByText(/% kill/)).toBeTruthy();
+  rerender(<ResultsBar {...drawn} isFolded onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />);
+  expect(screen.queryAllByRole('button', { name: strips })).toEqual([]);
+  expect(screen.queryByText(/% kill/)).toBeNull();
+  expect(screen.getByText('Time to kill')).toBeTruthy();
+});

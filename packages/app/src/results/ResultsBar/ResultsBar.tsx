@@ -15,6 +15,8 @@ export type ResultsBarProps = {
   readonly onShowWarnings: () => void;
   /** Opens what is left out, and what is assumed (ABA-287). */
   readonly onShowLeftOut: () => void;
+  /** Stuck to the top on scroll: each metric without its strip and note (ABA-476). */
+  readonly isFolded?: boolean;
 };
 
 const NoticeButton = ({ words, onPress }: { words: string | undefined; onPress: () => void }) =>
@@ -34,7 +36,7 @@ export const ResultsBar = (props: ResultsBarProps) => {
     <div className={styles.bar}>
       <dl className={styles.metrics}>
         {metrics.map((metric) => (
-          <HeadlineMetric key={metric.label} {...metric} />
+          <HeadlineMetric key={metric.label} {...metric} isFolded={props.isFolded === true} />
         ))}
       </dl>
       {[warnings, leftOut, assumed].some((words) => words !== undefined) && (
