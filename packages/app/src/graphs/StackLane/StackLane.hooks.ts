@@ -1,5 +1,8 @@
+import { useCallback, useState } from 'react';
+
 import { formatShare, formatStat } from '@/format/numbers';
 
+import { procMarksOf, procTextOf } from '../procMarks';
 import type { StackLaneProps } from './StackLane';
 
 /** Room under the marks: the steps reach 70% of the lane's height at their most. */
@@ -33,8 +36,26 @@ const pathsOf = (
   return { line: `M ${steps}`, area: `M ${String(x(first.t))} 100 L ${steps} V 100 Z` };
 };
 
+/** The lane's width in pixels, measured as it changes; jsdom has no ResizeObserver, so tests keep 0. */
+const useWidth = () => {
+  const [width, setWidth] = useState(0);
+  // A stable ref, so React doesn't observe the lane again on every render.
+  const ref = useCallback((element: HTMLDivElement | null) => {
+    if (element === null || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(([entry]) => {
+      setWidth(entry?.contentRect.width ?? 0);
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+  return { ref, width };
+};
+
 /** Its steps, counts, proc marks and uptime in the window, and the lane in words. */
 export const useStackLane = (props: StackLaneProps) => {
+  const { ref, width } = useWidth();
   const { label, most, procs, start = 0, end } = props;
   const length = end - start;
   const x = (t: number) => (length > 0 ? ((t - start) / length) * 100 : 0);
@@ -44,6 +65,7 @@ export const useStackLane = (props: StackLaneProps) => {
   const upTime = up.reduce((sum, { t, until }) => sum + until - t, 0);
   const shown = procs.filter(({ t }) => t >= start && t <= end);
   return {
+    ref,
     start,
     ...pathsOf(stretches, x, y),
     uptime: formatShare(length > 0 ? upTime / length : 0),
@@ -55,9 +77,9 @@ export const useStackLane = (props: StackLaneProps) => {
         text: formatStat(value),
         style: { left: `${String((x(t) + x(until)) / 2)}%`, top: `${String(y(value))}%` },
       })),
-    procs: shown.map(({ t, count }) => ({
+    procs: procMarksOf(shown, { x, width }).map(({ t, count }) => ({
       key: String(t),
-      text: count === 1 ? '' : formatStat(count),
+      text: procTextOf(count),
       style: { left: `${String(x(t))}%` },
     })),
   };
