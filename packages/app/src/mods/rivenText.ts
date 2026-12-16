@@ -7,6 +7,7 @@
  */
 import { RIVEN_LABELS } from '@abacus/data/riven/rivenLines';
 import type { RivenStatId } from '@abacus/data/riven/rivenStats';
+import type { Module } from '@abacus/data/schema/module';
 
 import { closest } from '@/ocr/closest';
 
@@ -76,3 +77,9 @@ export const draftOfRead = (stats: readonly Read[], side: Side): RivenDraft => {
   const negative = stats.find(isNegative);
   return negative === undefined ? { positives } : { positives, negative };
 };
+
+/** A kept riven as the form takes it, to edit (ABA-510): its stats read off its lines, its polarity. */
+export const draftOfKept = (riven: Module, side: Side): RivenDraft => ({
+  ...draftOfRead(rivenStatsIn((riven.description ?? []).join('\n')), side),
+  ...(riven.polarity === undefined ? {} : { polarity: riven.polarity }),
+});

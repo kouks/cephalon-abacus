@@ -80,7 +80,7 @@ describe('the riven dialog (ABA-352)', () => {
 
   it('opens the riven manager on All rivens (ABA-494)', () => {
     const { dialog, rivens } = dialogOf();
-    dialog.onAllRivens();
+    dialog.onAllRivens?.();
     expect(rivens.onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
   });
 });

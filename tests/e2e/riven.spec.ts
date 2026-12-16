@@ -75,7 +75,8 @@ test('a riven deleted in the manager comes off its build, and no toast says it w
   const slot = page.getByRole('button', { name: 'Slot 1: Felarx Saticron, rank 8' });
   await expect(slot).toBeVisible();
   const manager = await openManager(page);
-  await manager.getByRole('button', { name: 'Delete Felarx Saticron' }).click();
+  await manager.getByRole('button', { name: 'Actions for Felarx Saticron' }).click();
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
   const question = page.getByRole('alertdialog', { name: 'Delete Felarx Saticron?' });
   await expect(question).toContainText("It comes off 1 build: A · Felarx. This can't be undone.");
   await question.getByRole('button', { name: 'Delete riven' }).click();

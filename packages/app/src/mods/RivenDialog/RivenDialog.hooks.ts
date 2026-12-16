@@ -1,20 +1,34 @@
-import { useState } from 'react';
+import { type Dispatch, type SetStateAction, useState } from 'react';
 
 import { rivenKindOf } from '@abacus/data/riven/rivenReading';
 
+import { onBuildsText } from '../keptRivens';
 import { draftReadingOf, EMPTY_DRAFT, type RivenDraft, rivenOfDraft } from '../rivenDraft';
 import { saveOf } from '../rivenFields';
-import { draftOfRead, rivenStatsIn } from '../rivenText';
+import { draftOfKept, draftOfRead, rivenStatsIn } from '../rivenText';
 import type { RivenDialogProps } from './RivenDialog';
 
-/** The riven as typed, saving it, and what went wrong last: it opens on an empty form. */
+/** What it opens on: an empty form, or the riven edited's. */
+const startOf = ({ editing, weapon, traits }: RivenDialogProps) =>
+  editing === undefined
+    ? EMPTY_DRAFT
+    : draftOfKept(editing.riven, { kind: rivenKindOf(weapon), traits });
+
+/** What it says it does: adds a riven, kept in this browser, or edits one, on the builds named. */
+const wordsOf = ({ editing }: RivenDialogProps) =>
+  editing === undefined
+    ? { title: 'Add riven', detail: 'Kept in this browser', save: 'Save and equip' }
+    : { title: 'Edit riven', detail: onBuildsText(editing.builds), save: 'Save riven' };
+
+/** The riven as typed, saving it, and what went wrong last: it opens on its form as it started. */
 const useDraft = (props: RivenDialogProps) => {
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [start] = useState(() => startOf(props));
+  const [draft, setDraft] = useState(start);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [shotError, setShotError] = useState<string>();
   const handleOpenChange = (isOpen: boolean) => {
     setErrors([]);
-    setDraft(EMPTY_DRAFT);
+    setDraft(start);
     setShotError(undefined);
     props.onOpenChange(isOpen);
   };
@@ -39,17 +53,18 @@ const useDraft = (props: RivenDialogProps) => {
 };
 
 type Into = {
-  readonly handleDraft: (draft: RivenDraft) => void;
+  readonly handleDraft: Dispatch<SetStateAction<RivenDraft>>;
   readonly setShotError: (error: string | undefined) => void;
 };
 
-/** A screenshot of a riven read into the form (ABA-110), or why it can't be. */
+/** A screenshot of a riven read into the form (ABA-110), its polarity left, or why it can't be. */
 const useScreenshot = ({ readText, weapon, traits }: RivenDialogProps, into: Into) => {
   const [isReading, setReading] = useState(false);
   const read = async (image: Blob) => {
     const stats = rivenStatsIn(await readText(image));
     if (stats.length === 0) return 'No riven stats in it: is it a riven’s card?';
-    into.handleDraft(draftOfRead(stats, { kind: rivenKindOf(weapon), traits }));
+    const filled = draftOfRead(stats, { kind: rivenKindOf(weapon), traits });
+    into.handleDraft(({ polarity }) => ({ ...filled, polarity }));
     return undefined;
   };
   const handleImage = (image: Blob) => {
@@ -74,12 +89,13 @@ export const useRivenDialog = (props: RivenDialogProps) => {
   return {
     ...draft,
     ...screenshot,
+    words: wordsOf(props),
     handleCancel: () => {
       draft.handleOpenChange(false);
     },
     handleAllRivens: () => {
       draft.handleOpenChange(false);
-      props.onAllRivens();
+      props.onAllRivens?.();
     },
   };
 };

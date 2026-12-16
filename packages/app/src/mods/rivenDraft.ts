@@ -98,16 +98,11 @@ export const draftReadingOf = (draft: RivenDraft, weapon: Weapon, traits: Traits
 };
 
 // shortcut: drops " Prime" alone; a Wraith or Vandal keeps its word in the riven's name.
-/** The riven's name, as the game gives it: its weapon's, then its rolls'. */
-const nameOf = (weapon: Weapon, rolled: string) =>
-  `${weapon.name.replace(/ Prime$/, '')} ${rolled}`;
+/** Its weapon's name as a riven's starts with it: Felarx Prime's is Felarx. */
+export const rivenWeaponName = (weapon: Weapon) => weapon.name.replace(/ Prime$/, '');
 
-/** A name as an id's slug: "My Lancer" is my-lancer. */
-export const slugOf = (name: string) =>
-  name
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, '-')
-    .replaceAll(/^-|-$/g, '');
+/** The riven's name, as the game gives it: its weapon's, then its rolls'. */
+const nameOf = (weapon: Weapon, rolled: string) => `${rivenWeaponName(weapon)} ${rolled}`;
 
 const inputOf = (draft: RivenDraft, weapon: Weapon, name: string): RivenInput => ({
   name,
