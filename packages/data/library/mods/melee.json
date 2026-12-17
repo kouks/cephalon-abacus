@@ -1607,6 +1607,20 @@
       ]
     },
     {
+      "id": "sensate-strike",
+      "name": "Sensate Strike",
+      "source": "https://wiki.warframe.com/w/Sensate_Strike",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+90% Tau Damage"],
+      "compat": { "slots": ["melee"] },
+      "effects": [{ "bucket": "damage.element.tau", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
       "id": "shattering-impact",
       "name": "Shattering Impact",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeArmorShatterMod",

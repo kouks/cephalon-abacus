@@ -18,6 +18,9 @@ export const PROCS: Readonly<Partial<Record<DamageType, string>>> = {
   viral: 'virus',
   void: 'bullet-attractor',
   tau: 'status-vulnerability',
+  bind: 'bind',
+  marrow: 'marrow',
+  rend: 'rend',
 };
 
 type Made = { readonly duration?: number; readonly stacking: object } & Readonly<
@@ -122,6 +125,9 @@ export const STATUS_ITEMS = [
     stacking: capped(10),
     effects: [effect('enemy.status', 'STACKING_MULTIPLY', [0.1, 0.1])],
   }),
+  status('bind', { duration: 8, stacking: capped(10) }),
+  status('marrow', { duration: 8, stacking: capped(8) }),
+  status('rend', { duration: 8, stacking: capped(10) }),
   status('microwave', { stacking: INDEPENDENT }),
   status('lifted', { duration: 1, perComboTier: 1, stacking: capped(1) }),
 ];

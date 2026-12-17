@@ -97,7 +97,8 @@
         "gas",
         "magnetic",
         "radiation",
-        "viral"
+        "viral",
+        "tau"
       ]
     },
     {
@@ -800,6 +801,9 @@
         "viral",
         "void",
         "tau",
+        "bind",
+        "marrow",
+        "rend",
         "true",
         "cinematic",
         "finisher",

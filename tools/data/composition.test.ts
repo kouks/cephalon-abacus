@@ -98,3 +98,15 @@ describe('the seed weapons', () => {
     `);
   });
 });
+
+describe('Tau beside a physical mod (ABA-101)', () => {
+  it('makes Bind of a Braton’s modded Impact and Sensate Rounds’ Tau, which procs Bind', () => {
+    const { types, procStatuses } = compose('braton', 'normal', ['crash-course', 'sensate-rounds']);
+    expect([...types.keys()]).toEqual(['puncture', 'slash', 'bind']);
+    expect(types.get('bind')?.effects.map(({ source }) => source.name)).toEqual([
+      'Crash Course',
+      'Sensate Rounds',
+    ]);
+    expect(procStatuses.get('bind')).toBe('bind');
+  });
+});

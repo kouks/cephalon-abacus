@@ -45,7 +45,7 @@ describe('the reference files', () => {
     const result = loadLibrary(referenceFiles);
     if (!result.ok) throw new Error(result.errors.map(formatError).join('\n'));
     const { damageTypes: rules, buckets, factions, scaling } = result.library;
-    expect([rules.size, buckets.size, factions.size, scaling.size]).toEqual([20, 2, 1, 3]);
+    expect([rules.size, buckets.size, factions.size, scaling.size]).toEqual([23, 2, 1, 3]);
   });
 
   it.each(['damageTypes.json', 'buckets.json', 'factions.json', 'scaling.json', 'statuses.json'])(
@@ -70,6 +70,18 @@ describe('damage types', () => {
     expect(errorsOf(withFiles(types(...PRIMARIES, BLAST, viral)))).toEqual([]);
   });
 
+  it('accept a combined type of a physical type and a special one', () => {
+    const bind = { id: 'bind', group: 'combined', combinesFrom: ['impact', 'tau'] };
+    expect(errorsOf(withFiles(types({ id: 'impact', group: 'physical' }, bind)))).toEqual([]);
+  });
+
+  it('refuse a combined type of two elements', () => {
+    const bind = { id: 'bind', group: 'combined', combinesFrom: ['heat', 'tau'] };
+    expect(errorsOf(withFiles(types(...PRIMARIES, bind)))).toEqual([
+      'damageTypes.json: items[15].combinesFrom: heat + tau is not a physical and a special type',
+    ]);
+  });
+
   it('are all there', () => {
     const some = damageTypes.filter(({ id }) => id !== 'tau' && id !== 'void');
     expect(errorsOf(withFiles(libraryFile('damageTypes.json', ...some)))).toEqual([
@@ -81,13 +93,17 @@ describe('damage types', () => {
   it('are there once', () => {
     const [first] = damageTypes;
     expect(errorsOf(withFiles(libraryFile('damageTypes.json', ...damageTypes, first)))).toEqual([
-      'damageTypes.json: items[20].id: The id "impact" is already used by damageTypes.json: items[0]',
+      'damageTypes.json: items[23].id: The id "impact" is already used by damageTypes.json: items[0]',
     ]);
   });
 
   it.each([
-    ['a secondary without a pair', { id: 'blast', group: 'secondary' }, 'Secondaries, and'],
-    ['a pair on a primary', { id: 'blast', combinesFrom: ['heat', 'cold'] }, 'Secondaries, and'],
+    ['a secondary without a pair', { id: 'blast', group: 'secondary' }, 'Secondaries and combined'],
+    [
+      'a pair on a primary',
+      { id: 'blast', combinesFrom: ['heat', 'cold'] },
+      'Secondaries and combined',
+    ],
     ['the same type twice', { ...BLAST, combinesFrom: ['heat', 'heat'] }, 'two different types'],
     ['three types', { ...BLAST, combinesFrom: ['heat', 'cold', 'toxin'] }, 'Too big'],
     ['an unknown layer', { id: 'blast', layers: { armor: 1 } }, 'Unrecognized key: "armor"'],

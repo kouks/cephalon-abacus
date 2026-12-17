@@ -292,6 +292,42 @@
       "confidence": "W"
     },
     {
+      "id": "bind",
+      "name": "Bind",
+      "source": "https://wiki.warframe.com/w/Damage/Bind_Damage",
+      "gameVersion": "45.0.3",
+      "duration": 8,
+      "stacking": {
+        "kind": "capped",
+        "most": 10
+      },
+      "confidence": "W?"
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "source": "https://wiki.warframe.com/w/Damage/Marrow_Damage",
+      "gameVersion": "45.0.3",
+      "duration": 8,
+      "stacking": {
+        "kind": "capped",
+        "most": 8
+      },
+      "confidence": "W?"
+    },
+    {
+      "id": "rend",
+      "name": "Rend",
+      "source": "https://wiki.warframe.com/w/Damage/Rend_Damage",
+      "gameVersion": "45.0.3",
+      "duration": 8,
+      "stacking": {
+        "kind": "capped",
+        "most": 10
+      },
+      "confidence": "W?"
+    },
+    {
       "id": "microwave",
       "name": "Microwave",
       "source": "https://wiki.warframe.com/w/Microwave",

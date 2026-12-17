@@ -1,6 +1,6 @@
 import type { LuaTable } from '../lua';
 import type { Notes } from '../read';
-import { field, listAt, lookup, numberAt, slugOf, stringAt } from '../read';
+import { field, internalNameAt, listAt, lookup, numberAt, slugOf, stringAt } from '../read';
 
 import { readDescription } from './lines';
 import { modPolarityOf } from '../polarity';
@@ -102,7 +102,7 @@ export const modOf = (mod: LuaTable, context: ModContext) => {
   return {
     id: slugOf(name),
     name,
-    ...field('uniqueName', stringAt(mod, 'InternalName')),
+    ...field('uniqueName', internalNameAt(mod)),
     source: sourceOf(mod, name),
     gameVersion,
     kind: type?.kind ?? 'mod',

@@ -27,16 +27,21 @@ const slotsOf = ({ elementOrder, modules }: Scenario['build']): readonly string[
   ...new Set([...elementOrder, ...modules.map(({ moduleId }) => moduleId)]),
 ];
 
-/** Elemental bonuses in the build's order. What is not in a slot comes after what is. */
-const bonusSources = (weapon: Weapon, { build, library, contributions }: Context) => {
+/** Where a bonus's source sits: its mod slot. What is not in a slot comes after what is. */
+const placerOf = (weapon: Weapon, { build, library }: Context) => {
   const slots = slotsOf(build);
-  const placeOf = (sourceId: string) => {
+  return (sourceId: string) => {
     if (sourceId === weapon.id) return { origin: 'innate' } as const;
     const slot = slots.indexOf(sourceId);
     const origin = library.modules.get(sourceId)?.kind === 'riven' ? 'riven' : 'mod';
     return { origin, slotIndex: slot === -1 ? slots.length : slot } as const;
   };
-  return contributions.flatMap((contribution): readonly ElementSource[] => {
+};
+
+/** Elemental bonuses in the build's order. */
+const bonusSources = (weapon: Weapon, context: Context) => {
+  const placeOf = placerOf(weapon, context);
+  return context.contributions.flatMap((contribution): readonly ElementSource[] => {
     const { bucket, source, value } = contribution;
     const entry = { ratio: value, name: source.name, contribution };
     const element = combiningElement(bucket);
@@ -60,4 +65,17 @@ export const elementSources = (
       return { origin, element: type, ratio, name: weapon.name };
     });
   return [...bonusSources(weapon, context), ...own];
+};
+
+/** Physical bonuses in the build's order, as elemental ones: which Tau pairs with (BIBLE §6). */
+export const physicalSources = (weapon: Weapon, context: Context): readonly ElementSource[] => {
+  const placeOf = placerOf(weapon, context);
+  return context.contributions.flatMap((contribution): readonly ElementSource[] => {
+    const { bucket, source, value } = contribution;
+    const type = memberOf('damage.ips', bucket);
+    if (type === undefined || value === 0) return [];
+    return [
+      { ...placeOf(source.id), ratio: value, name: source.name, contribution, element: type },
+    ];
+  });
 };

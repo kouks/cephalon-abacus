@@ -1460,34 +1460,6 @@
   ],
   "leftOut": [
     {
-      "module": "sensate-barrel",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-claws",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-edge",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-rounds",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-shell",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-shot",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
-      "module": "sensate-strike",
-      "reason": "Kept out until the wiki settles it (ABA-238): it says +90% Tau for every Sensate mod and gives none an internal name, while the patch notes give Sensate Edge and Barrel +120%. Tau's combined types are ABA-101's."
-    },
-    {
       "module": "exalted-blade",
       "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
     },

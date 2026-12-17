@@ -30,6 +30,12 @@ export const stringAt = (table: LuaTable, key: string): string | undefined => {
   return typeof value === 'string' ? value : undefined;
 };
 
+/** An entry's `InternalName`, absent where it is missing or empty: new items have none yet. */
+export const internalNameAt = (table: LuaTable): string | undefined => {
+  const name = stringAt(table, 'InternalName');
+  return name === '' ? undefined : name;
+};
+
 /** A field's words as a slug, absent where it is missing or blank. */
 export const slugAt = (table: LuaTable, key: string): string | undefined => {
   const slug = slugOf(stringAt(table, key) ?? '');

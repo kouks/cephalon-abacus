@@ -19,8 +19,8 @@ const accepts = (schema: { safeParse: (value: unknown) => { success: boolean } }
   schema.safeParse(value).success;
 
 describe('damage types', () => {
-  it('are the 20 the wiki lists', () => {
-    expect(new Set(DAMAGE_TYPES).size).toBe(20);
+  it('are the 23 the wiki lists', () => {
+    expect(new Set(DAMAGE_TYPES).size).toBe(23);
   });
 });
 

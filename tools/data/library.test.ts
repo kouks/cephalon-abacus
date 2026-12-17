@@ -15,10 +15,18 @@ const describeMap = (map: object) =>
 describe('damageTypes.json', () => {
   const rules = [...damageTypes.values()];
 
-  it('has the 20 types in their groups', () => {
+  it('has the 23 types in their groups', () => {
     const groups = rules.map(({ group }) => group);
     const count = (name: string) => groups.filter((group) => group === name).length;
-    expect(['physical', 'primary', 'secondary', 'special'].map(count)).toEqual([3, 4, 6, 7]);
+    const counts = ['physical', 'primary', 'secondary', 'special', 'combined'].map(count);
+    expect(counts).toEqual([3, 4, 6, 7, 3]);
+  });
+
+  it('pairs Tau with each physical type (the wiki’s Tau Damage page)', () => {
+    const pairs = rules
+      .filter(({ group }) => group === 'combined')
+      .map(({ id, combinesFrom = [] }) => `${combinesFrom.join(' + ')} = ${id}`);
+    expect(pairs).toEqual(['impact + tau = bind', 'puncture + tau = marrow', 'slash + tau = rend']);
   });
 
   it('makes every secondary from two primaries, and every pair of primaries once', () => {
@@ -57,7 +65,7 @@ describe('damageTypes.json', () => {
     const without = rules.filter(({ proc }) => proc === undefined).map(({ id }) => id);
     expect(without).toEqual(['true', 'cinematic', 'finisher', 'shield-drain', 'energy-drain']);
     const procs = rules.flatMap(({ proc = [] }) => proc);
-    expect(new Set(procs).size).toBe(15);
+    expect(new Set(procs).size).toBe(18);
   });
 });
 
@@ -84,7 +92,7 @@ describe('factions.json', () => {
         "zariman (-): void 1.5",
         "anarchs (-): impact 1.5, electricity 1.5, radiation 0.5",
         "stalker (-): ",
-        "thrax-spectral (-): impact 0, puncture 0, slash 0, heat 0, cold 0, electricity 0, toxin 0, blast 0, corrosive 0, gas 0, magnetic 0, radiation 0, viral 0, void 10, tau 0, true 0, cinematic 0, finisher 0, shield-drain 0, energy-drain 0",
+        "thrax-spectral (-): impact 0, puncture 0, slash 0, heat 0, cold 0, electricity 0, toxin 0, blast 0, corrosive 0, gas 0, magnetic 0, radiation 0, viral 0, void 10, tau 0, bind 0, marrow 0, rend 0, true 0, cinematic 0, finisher 0, shield-drain 0, energy-drain 0",
         "neutral (-): ",
       ]
     `);
@@ -126,7 +134,7 @@ describe('buckets.json', () => {
         "damage.conditionOverload | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1, extraHit 1 |  | ",
         "damage.ips | STACKING_MULTIPLY | composition | direct 1, aoe 1 | impact,puncture,slash | ",
         "damage.ipsFromBase | STACKING_MULTIPLY | composition | direct 1, aoe 1 |  | ",
-        "damage.element | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral | ",
+        "damage.element | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral,tau | ",
         "damage.elementNoCombine | STACKING_MULTIPLY | composition | direct 1, proc 1, aoe 1 | heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral | ",
         "damage.faction | STACKING_MULTIPLY | hit | direct 1, proc 2, extraHit 2, aoe 1 | factionModGroup | ",
         "damage.multiplier | STACKING_MULTIPLY | composition | direct 1, proc 1, extraHit 1, aoe 1 | any | ",
@@ -183,7 +191,7 @@ describe('buckets.json', () => {
         "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
         "projectileSpeed | STACKING_MULTIPLY | stats |  |  | ",
         "enemy | MULTIPLY | target |  | armor,damage,health,shield,shield-capacity,status | ",
-        "enemy.damageByType | MULTIPLY | target |  | impact,puncture,slash,heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral,void,tau,true,cinematic,finisher,shield-drain,energy-drain | ",
+        "enemy.damageByType | MULTIPLY | target |  | impact,puncture,slash,heat,cold,electricity,toxin,blast,corrosive,gas,magnetic,radiation,viral,void,tau,bind,marrow,rend,true,cinematic,finisher,shield-drain,energy-drain | ",
       ]
     `);
   });
@@ -203,10 +211,10 @@ describe('buckets.json', () => {
 });
 
 describe('every item', () => {
-  it('was checked against the version its file targets', () => {
-    const versions = [...damageTypes.values(), ...buckets.values(), ...factions.values()].map(
-      ({ gameVersion }) => gameVersion,
-    );
-    expect(new Set(versions)).toEqual(new Set(['44.1.4.1']));
+  it('was checked against the version its file targets, or Update 45 for its new types', () => {
+    const newer = [...damageTypes.values(), ...buckets.values(), ...factions.values()]
+      .filter(({ gameVersion }) => gameVersion !== '44.1.4.1')
+      .map(({ id, gameVersion }) => `${id} ${gameVersion}`);
+    expect(newer).toEqual(['bind 45.0.3', 'marrow 45.0.3', 'rend 45.0.3']);
   });
 });

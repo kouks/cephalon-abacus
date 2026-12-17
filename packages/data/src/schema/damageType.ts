@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { positive } from './primitives';
 
-/** The 20 damage types (BIBLE §6). Their rules are data: see damageTypes.json. */
+/** The 23 damage types (BIBLE §6). Their rules are data: see damageTypes.json. */
 export const DAMAGE_TYPES = [
   'impact',
   'puncture',
@@ -19,6 +19,9 @@ export const DAMAGE_TYPES = [
   'viral',
   'void',
   'tau',
+  'bind',
+  'marrow',
+  'rend',
   'true',
   'cinematic',
   'finisher',

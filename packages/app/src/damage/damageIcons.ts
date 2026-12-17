@@ -1,3 +1,4 @@
+import bind from './icons/bind.png';
 import blast from './icons/blast.png';
 import cold from './icons/cold.png';
 import corrosive from './icons/corrosive.png';
@@ -6,8 +7,10 @@ import gas from './icons/gas.png';
 import heat from './icons/heat.png';
 import impact from './icons/impact.png';
 import magnetic from './icons/magnetic.png';
+import marrow from './icons/marrow.png';
 import puncture from './icons/puncture.png';
 import radiation from './icons/radiation.png';
+import rend from './icons/rend.png';
 import slash from './icons/slash.png';
 import tau from './icons/tau.png';
 import toxin from './icons/toxin.png';
@@ -36,6 +39,9 @@ export const DAMAGE_ICONS: Readonly<Record<string, string>> = {
   viral,
   void: voidDamage,
   tau,
+  bind,
+  marrow,
+  rend,
   true: trueDamage,
 };
 

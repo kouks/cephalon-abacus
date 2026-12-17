@@ -12,8 +12,9 @@ import type { BucketTotals } from '@/build/totalBuckets';
 import type { Contribution } from '@/build/types';
 
 import { baseDamage, progenitorOf } from './baseDamage';
-import { elementSources } from './elementSources';
+import { elementSources, physicalSources } from './elementSources';
 import { modBase } from './modBase';
+import { pairPhysical } from './pairPhysical';
 import { physicalShares } from './physicalShares';
 import { quantize } from './quantize';
 
@@ -97,7 +98,11 @@ export const composeDamage = (weapon: Weapon, attack: Attack, context: Context):
     context.library.damageTypes,
   );
 
-  const shares = [...physicalTypes(physical), ...elements.map(elementalType)];
+  const shares = pairPhysical(
+    [...physicalTypes(physical), ...elements.map(elementalType)],
+    physicalSources(weapon, context),
+    context.library.damageTypes,
+  );
   const types = new Map(
     shares.map(({ type, ratio, effects }) => {
       const quantized = quantize(ratio);
