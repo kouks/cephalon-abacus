@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Header,
   type Key,
@@ -28,6 +29,8 @@ export type OptionListProps = {
    * to the next step on its right.
    */
   readonly variant?: 'tick' | 'step';
+  /** What it shows with no options: a search that found none. */
+  readonly emptyState?: ReactNode;
 };
 
 const MARKS = { tick: 'check', step: 'chevronRight' } as const;
@@ -47,8 +50,17 @@ const selectionOf = ({ selected, onSelect }: OptionListProps) =>
 
 type ItemProps = { readonly option: Option; readonly variant: keyof typeof MARKS };
 
+/** Its name and its value, where its label isn't all it is. */
+const nameOf = ({ name, detail }: Option) =>
+  name === undefined ? undefined : [name, ...(detail === undefined ? [] : [detail])].join(', ');
+
 const Item = ({ option, variant }: ItemProps) => (
-  <ListBoxItem id={option.id} textValue={option.label} className={styles.items[variant]}>
+  <ListBoxItem
+    id={option.id}
+    textValue={option.name ?? option.label}
+    className={`${styles.items[variant]} ${option.isMuted === true ? styles.muted : ''}`}
+    {...defined({ 'aria-label': nameOf(option) })}
+  >
     {({ isSelected }) => (
       <>
         <span className={styles.mark}>{isSelected && <Icon name={MARKS[variant]} />}</span>
@@ -61,6 +73,7 @@ const Item = ({ option, variant }: ItemProps) => (
           <DamageText>{option.label}</DamageText>
         </span>
         {option.badge !== undefined && <span className={styles.badge}>{option.badge}</span>}
+        {option.detail !== undefined && <span className={styles.detail}>{option.detail}</span>}
       </>
     )}
   </ListBoxItem>
@@ -71,13 +84,14 @@ const Item = ({ option, variant }: ItemProps) => (
  * one that adds what is pressed, or one that keeps a choice.
  */
 export const OptionList = (props: OptionListProps) => {
-  const { options, label, onAction, variant = 'tick' } = props;
+  const { options, label, onAction, variant = 'tick', emptyState } = props;
   return (
     <ListBox
       className={styles.list}
       {...defined({
         'aria-label': label,
         onAction: onAction === undefined ? undefined : (key: Key) => onAction(String(key)),
+        renderEmptyState: emptyState === undefined ? undefined : () => emptyState,
       })}
       {...selectionOf(props)}
     >

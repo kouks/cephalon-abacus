@@ -11,6 +11,8 @@ export type SearchFieldProps = FieldProps & {
   readonly value?: string;
   readonly onChange?: (value: string) => void;
   readonly placeholder?: string;
+  /** Focused as it shows: a list's search, as its popover opens. */
+  readonly autoFocus?: boolean;
 };
 
 /**
@@ -18,12 +20,12 @@ export type SearchFieldProps = FieldProps & {
  * everyone else. Escape clears it.
  */
 export const SearchField = (props: SearchFieldProps) => {
-  const { label, value, onChange, placeholder } = props;
+  const { label, value, onChange, placeholder, autoFocus } = props;
   return (
     <AriaSearchField
       className={`${control.field} ${styles.root}`}
       {...fieldStateOf(props)}
-      {...defined({ value, onChange })}
+      {...defined({ value, onChange, autoFocus })}
     >
       <Label className={control.hidden}>{label}</Label>
       <Group className={control.box}>

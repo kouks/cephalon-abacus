@@ -7,6 +7,7 @@ import { withWarframe } from './builds';
 import { DEFAULT_BUILDS } from './builds';
 import {
   emptied,
+  MOD_SLOTS,
   type WarframeLayout,
   warframeModulesOf,
   warframeOptionsOf,
@@ -75,13 +76,11 @@ it('reaches the weapon: Arcane Arachne adds damage, and Corrosive Projection str
 
 const VIOLET = { moduleId: 'tauforged-violet-shard-primary-electricity' };
 
-it('lists every shard for each shard slot, the shards in the others too, as shards repeat', () => {
-  const options = warframeOptionsOf('shard2', { shard1: VIOLET }, library).map(({ id }) => id);
-  expect(options).toHaveLength(1 + 28);
-  expect(options).toContain(VIOLET.moduleId);
-  expect(warframeOptionsOf('aura', { shard1: VIOLET }, library)).not.toContainEqual(
-    expect.objectContaining({ id: VIOLET.moduleId }),
-  );
+it('lists no shard for the aura or an arcane: the shards have a picker of their own', () => {
+  for (const slot of MOD_SLOTS) {
+    const options = warframeOptionsOf(slot, { shard1: VIOLET }, library);
+    expect(options.map(({ id }) => id)).not.toContain(VIOLET.moduleId);
+  }
 });
 
 it('counts its shards in the summary, after the aura and arcanes, and they reach the weapon', () => {

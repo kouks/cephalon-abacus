@@ -12,6 +12,12 @@ export type Option = {
   readonly section?: string;
   /** More words a ComboBox finds it by, unseen: a weapon's classes. */
   readonly keywords?: string;
+  /** What screen readers call it, where its label leaves out what its section says: a shard's. */
+  readonly name?: string;
+  /** Its value, at the end of its row: a shard's "+37.5%". */
+  readonly detail?: string;
+  /** Muted: a shard whose bonus reaches no weapon. */
+  readonly isMuted?: boolean;
 };
 
 export type OptionSection<T = Option> = { readonly name?: string; readonly options: readonly T[] };
