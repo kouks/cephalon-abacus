@@ -8,6 +8,7 @@ import { spentBy } from './spent';
 import { NO_STATUSES } from './statuses';
 import { earned, stacksNow, switchesStart } from './switches';
 import { metAt } from './triggers';
+import { roundsLeft } from './weaponCycle';
 
 /** The setup firing another mode: none of the one before's combo, sniper combo, swings or hooks. */
 const firing = ({ switching, incarnon, fight, enemy }: Setup, armed: Armed): Setup => ({
@@ -43,6 +44,13 @@ export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
   }
   return switching === undefined ? setup : { ...setup, ...switching.armedAt(stacks) };
 };
+
+/**
+ * The rounds the gun's own magazine has left at a time (ABA-549): none in an Incarnon form, whose
+ * rounds are its gauge (ABA-478).
+ */
+export const roundsNow = (setup: Setup, state: Fighting, at: number) =>
+  isInForm(state, at) ? undefined : roundsLeft(armedNow(setup, state, at).cycle, state.cycle);
 
 const NO_RESETS: ReadonlyMap<string, number> = new Map();
 

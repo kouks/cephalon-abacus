@@ -218,3 +218,31 @@ describe('what each step of a fight dealt (BIBLE §9, ABA-184)', () => {
     expect((yellow ?? 0) / (white ?? 1)).toBeCloseTo(2, 2);
   });
 });
+
+describe('a gun’s magazine over the fight (ABA-549)', () => {
+  const roundsOf = (attack: object, modules: readonly { readonly id: string }[] = []) =>
+    simulateBuild({ attacks: [{ ...RIFLE, ...attack }], modules, scenario: { duration: 8 } })
+      .timeline.magazine;
+
+  it('falls a round a shot, is empty through its reload, then full again', () => {
+    const steps = must(roundsOf({}), 'A magazine of 45');
+    expect(steps.slice(0, 4).map(({ value }) => value)).toEqual([45, 44, 43, 42]);
+    const empty = steps.findIndex(({ value }) => value === 0);
+    expect(steps[empty]?.t).toBeCloseTo(44 / 8, 9);
+    // The reload starts after the last shot's delay and takes 2 s.
+    expect(steps[empty + 1]?.t).toBeCloseTo(45 / 8 + 2, 9);
+    expect(steps[empty + 1]?.value).toBe(45);
+  });
+
+  it('falls by each shot’s rounds, and less with ammo efficiency', () => {
+    const two = must(roundsOf({ ammoCost: 2 }), 'Two rounds a shot');
+    expect(two.slice(0, 3).map(({ value }) => value)).toEqual([45, 43, 41]);
+    const efficient = mod('efficient', [add('ammoEfficiency', 0.5, { op: 'ADD' })]);
+    const half = must(roundsOf({}, [efficient]), 'Half a round a shot');
+    expect(half.slice(0, 3).map(({ value }) => value)).toEqual([45, 44.5, 44]);
+  });
+
+  it('is absent where shots cost nothing', () => {
+    expect(roundsOf({ ammoCost: 0 })).toBeUndefined();
+  });
+});

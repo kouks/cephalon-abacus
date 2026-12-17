@@ -14,7 +14,9 @@ const READS = {
     incarnon?.full === undefined ? undefined : incarnon.charge / incarnon.full,
 } as const;
 
-type LineId = 'health' | 'shield' | 'overguard' | 'combo' | 'tennokai' | keyof typeof READS;
+type Timed = 'combo' | 'tennokai' | 'magazine';
+
+type LineId = 'health' | 'shield' | 'overguard' | Timed | keyof typeof READS;
 
 const COLORS: Record<LineId, string> = {
   health: theme.color.feedback.danger,
@@ -22,6 +24,7 @@ const COLORS: Record<LineId, string> = {
   overguard: theme.color.status['tesla-chain'],
   armor: theme.color.feedback.warning,
   gauge: theme.color.accent.text,
+  magazine: theme.color.feedback.success,
   combo: theme.color.text.secondary,
   tennokai: theme.color.accent.base,
 };
@@ -38,12 +41,15 @@ export const tracedOf = ({ trace }: SimulationResult, read: (hit: Hit) => number
       : [{ t: hit.t, value }];
   });
 
+const isTimed = (id: LineId): id is Timed =>
+  id === 'combo' || id === 'tennokai' || id === 'magazine';
+
 /**
- * A layer's, the combo counter's and Tennokai's steps, as the run's timeline has them (ABA-375,
- * ABA-430); else what its hits carry.
+ * A layer's, the combo counter's, Tennokai's and the magazine's steps, as the run's timeline has
+ * them (ABA-375, ABA-430, ABA-549); else what its hits carry.
  */
 const pointsOf = (fight: SimulationResult, id: LineId): readonly Step[] => {
-  if (id === 'combo' || id === 'tennokai') return fight.timeline[id] ?? [];
+  if (isTimed(id)) return fight.timeline[id] ?? [];
   return id === 'health' || id === 'shield' || id === 'overguard'
     ? fight.timeline.layers[id]
     : tracedOf(fight, READS[id]);

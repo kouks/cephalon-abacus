@@ -42,6 +42,8 @@ export type Timeline = {
    * (ABA-430). Absent: the fight plays none, as it does only with a heavy attack to take one.
    */
   readonly tennokai?: readonly Step[];
+  /** A gun's magazine, in rounds, as its counter shows them (ABA-549). Absent: none to show. */
+  readonly magazine?: readonly Step[];
   readonly events: readonly FightEvent[];
   /** What each step of the fight dealt, by crit tier, damage type and status. */
   readonly dealt: DamageSteps;
@@ -133,6 +135,9 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
     layers: layersOf(fought.layers),
     ...(fought.combo === undefined ? {} : { combo: comboSteps(fought.combo, lasted) }),
     ...(fought.tennokai === undefined ? {} : { tennokai: windowSteps(fought.tennokai, lasted) }),
+    ...(fought.magazine && {
+      magazine: fought.magazine.map(({ at, rounds }) => ({ t: at, value: rounds })),
+    }),
     events: eventsOf(fought, lasted),
     dealt: dealtOf(fought, lasted),
   };

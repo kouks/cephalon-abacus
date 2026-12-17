@@ -9,7 +9,7 @@ import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
 import { landed, onExplosion } from './landing';
 import { isTicking, onTicking } from './onTicks';
-import { armedNow, switched, switchingStart } from './onSwitches';
+import { armedNow, roundsNow, switched, switchingStart } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
 import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
 import { type Handler, runUntil } from './run';
@@ -138,6 +138,7 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const { recorded, recording } = recorderOf(state, {
     initial: setup.combo?.rules.initial,
     tennokai: setup.rotation?.tennokai !== undefined,
+    rounds: (now, at) => roundsNow(context, now, at),
   });
   const handle = recording(switched(context, handlerOf(context)));
   const end = runUntil({ state, events: [...start.next, ...switching.next] }, handle, until);
