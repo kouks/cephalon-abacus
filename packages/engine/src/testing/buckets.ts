@@ -63,6 +63,7 @@ export const buckets = libraryFile(
     stat(id, { scope: {}, op: 'ADD', stage: 'combo' }),
   ),
   stat('combo.onStatus', { scope: {}, op: 'ADD', stage: 'combo', members: 'any' }),
+  stat('status.most', { scope: {}, op: 'ADD', stage: 'target', members: 'any' }),
   stat('armor.shatter', { scope: {}, op: 'ADD' }),
   stat('tennokai.chance', { scope: {}, stage: 'combo' }),
   stat('tennokai.windUp', { scope: {} }),

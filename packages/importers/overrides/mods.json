@@ -368,52 +368,76 @@
     },
     {
       "module": "auger-strike",
-      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which the importer can't read: Weakened's most, +1 at every rank, as its page ranks only the Puncture bonus and a stack is whole (ABA-492).",
       "fields": {
         "effects": [
           {
             "bucket": "damage.ips.puncture",
             "op": "STACKING_MULTIPLY",
             "value": 1.8
+          },
+          {
+            "bucket": "status.most.weakened",
+            "op": "ADD",
+            "value": 1,
+            "perRank": [1, 1, 1, 1, 1, 1]
           }
         ]
       }
     },
     {
       "module": "bore",
-      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which the importer can't read: Weakened's most, +1 at every rank, as its page ranks only the Puncture bonus and a stack is whole (ABA-492).",
       "fields": {
         "effects": [
           {
             "bucket": "damage.ips.puncture",
             "op": "STACKING_MULTIPLY",
             "value": 1.8
+          },
+          {
+            "bucket": "status.most.weakened",
+            "op": "ADD",
+            "value": 1,
+            "perRank": [1, 1, 1, 1, 1, 1]
           }
         ]
       }
     },
     {
       "module": "breach-loader",
-      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which the importer can't read: Weakened's most, +1 at every rank, as its page ranks only the Puncture bonus and a stack is whole (ABA-492).",
       "fields": {
         "effects": [
           {
             "bucket": "damage.ips.puncture",
             "op": "STACKING_MULTIPLY",
             "value": 1.8
+          },
+          {
+            "bucket": "status.most.weakened",
+            "op": "ADD",
+            "value": 1,
+            "perRank": [1, 1, 1, 1, 1, 1]
           }
         ]
       }
     },
     {
       "module": "piercing-caliber",
-      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which nothing in the engine can raise yet (ABA-492): only its Puncture bonus is in.",
+      "reason": "Its page gives it +1 most Puncture stacks since Update 45, which the importer can't read: Weakened's most, +1 at every rank, as its page ranks only the Puncture bonus and a stack is whole (ABA-492).",
       "fields": {
         "effects": [
           {
             "bucket": "damage.ips.puncture",
             "op": "STACKING_MULTIPLY",
             "value": 1.8
+          },
+          {
+            "bucket": "status.most.weakened",
+            "op": "ADD",
+            "value": 1,
+            "perRank": [1, 1, 1, 1, 1, 1]
           }
         ]
       }

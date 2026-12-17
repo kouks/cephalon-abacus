@@ -1195,7 +1195,10 @@
         "slots": ["primary"],
         "classes": ["rifle", "bow", "crossbow", "launcher", "sniper", "speargun"]
       },
-      "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.8 }]
+      "effects": [
+        { "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.8 },
+        { "bucket": "status.most.weakened", "op": "ADD", "value": 1, "perRank": [1, 1, 1, 1, 1, 1] }
+      ]
     },
     {
       "id": "piercing-hit",

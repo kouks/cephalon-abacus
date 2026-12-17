@@ -17,7 +17,8 @@ import type { Arming } from './arming';
 import { armedAtStacks, armedOf } from './arming';
 import { enemyOf } from './enemyOf';
 import { incarnonSetupOf, outOfForm } from './incarnonSetup';
-import { enemyCaps, startingOf } from './enemyStatuses';
+import { enemyCaps } from './enemyCaps';
+import { startingOf } from './enemyStatuses';
 import { swungOf, timedCombo } from './comboOf';
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
@@ -94,7 +95,7 @@ export const setupOf = (
     defence: { ...defence, gated: false },
     most: fullOf(stats),
     library,
-    enemy: enemyCaps(scenario, library),
+    enemy: enemyCaps(scenario, given),
     roller,
   };
   const fresh = {
@@ -116,6 +117,6 @@ export const setupOf = (
     ...(switching === undefined ? {} : { switching }),
     ...(incarnon === undefined ? {} : { incarnon }),
     fight,
-    enemy: { ...fresh, ...startingOf(scenario, library, fresh) },
+    enemy: { ...fresh, ...startingOf(scenario, given, fresh) },
   };
 };

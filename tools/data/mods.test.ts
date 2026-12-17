@@ -278,3 +278,16 @@ describe('exclusive groups', () => {
     ]);
   });
 });
+
+const weakenedStack = (id: string) =>
+  must(library.modules.get(id), id).effects.find(({ bucket }) => bucket === 'status.most.weakened');
+
+describe('the +180% Puncture mods (ABA-492)', () => {
+  it('add a Weakened stack at every rank, as their pages say', () => {
+    const ids = ['auger-strike', 'bore', 'breach-loader', 'piercing-caliber'];
+    const stacks = ids.map(weakenedStack);
+    expect(stacks.map((effect) => [effect?.value, effect?.perRank])).toEqual(
+      ids.map(() => [1, [1, 1, 1, 1, 1, 1]]),
+    );
+  });
+});

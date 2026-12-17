@@ -158,6 +158,7 @@ describe('buckets.json', () => {
         "status.chanceFlat | ADD | stats | direct 1, aoe 1 |  | ",
         "status.duration | STACKING_MULTIPLY | stats | proc 1 |  | ",
         "status.damage | STACKING_MULTIPLY | proc | proc 1 |  | ",
+        "status.most | ADD | target |  | any | ",
         "base.multishot | ADD | stats | direct 1, aoe 1 |  | ",
         "multishot | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "fireRate | STACKING_MULTIPLY | stats |  |  | ",
@@ -211,10 +212,10 @@ describe('buckets.json', () => {
 });
 
 describe('every item', () => {
-  it('was checked against the version its file targets, or Update 45 for its new types', () => {
+  it('was checked against the version its file targets, or Update 45 for what it brought', () => {
     const newer = [...damageTypes.values(), ...buckets.values(), ...factions.values()]
       .filter(({ gameVersion }) => gameVersion !== '44.1.4.1')
       .map(({ id, gameVersion }) => `${id} ${gameVersion}`);
-    expect(newer).toEqual(['bind 45.0.3', 'marrow 45.0.3', 'rend 45.0.3']);
+    expect(newer).toEqual(['bind 45.0.3', 'marrow 45.0.3', 'rend 45.0.3', 'status.most 45.0.3']);
   });
 });

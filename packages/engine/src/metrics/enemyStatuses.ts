@@ -2,7 +2,6 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Warning } from '@/build/types';
-import type { Defence } from '@/resolve/defence';
 import type { Taken } from '@/resolve/taken';
 import { takenOfStacks } from '@/timeline/enemyState';
 import type { EnemyState } from '@/timeline/enemyState';
@@ -11,6 +10,9 @@ import { rampedUp } from '@/timeline/ramp';
 import { addStack, NO_STATUSES } from '@/timeline/statuses';
 import type { Capped } from '@/timeline/statusRules';
 import { statusRuleOf } from '@/timeline/statusRules';
+
+import type { Caps } from './enemyCaps';
+import { enemyCaps, withOverguard } from './enemyCaps';
 
 type OnEnemy = {
   /** Each status's stacks, at no more than the enemy takes. */
@@ -30,15 +32,10 @@ export const mostOf = (status: string, library: Library, enemy: Capped) => {
  * it takes: under its caps, and Cold's 4 while it has Overguard left.
  */
 export const enemyStatuses = (
-  { id, statuses = {} }: Scenario['enemy'],
+  { statuses = {} }: Scenario['enemy'],
   library: Library,
-  { left }: Pick<Defence, 'left'>,
+  enemy: Capped,
 ): OnEnemy => {
-  const statusCaps = library.enemies.get(id)?.statusCaps;
-  const enemy = {
-    ...(statusCaps === undefined ? {} : { statusCaps }),
-    hasOverguard: left.overguard > 0,
-  };
   const entries = Object.entries(statuses);
   const known = entries
     .filter(([status]) => library.statuses.has(status))
@@ -54,6 +51,18 @@ export const enemyStatuses = (
   const stacks = known.map(({ status, stacks, most }) => [status, Math.min(stacks, most)] as const);
   return { stacks, taken: takenOfStacks(stacks, library), warnings };
 };
+
+/** The statuses the scenario puts on the enemy, under its caps and what the build adds to them. */
+export const statedStatuses = (
+  scenario: Scenario,
+  loadout: Caps,
+  enemy: Pick<EnemyState, 'left'>,
+) =>
+  enemyStatuses(
+    scenario.enemy,
+    loadout.library,
+    withOverguard(enemyCaps(scenario, loadout), enemy),
+  );
 
 /** How many status types the scenario puts on the enemy, with its statuses and its DoT stacks (BIBLE §5). */
 export const statusTypesOf = (
@@ -72,11 +81,12 @@ export const statusTypesOf = (
  */
 export const startingStatuses = (
   scenario: Scenario,
-  library: Library,
+  loadout: Caps,
   enemy: EnemyState,
 ): Statuses => {
-  const capped = enemyCaps(scenario, library);
-  return enemyStatuses(scenario.enemy, library, enemy).stacks.reduce(
+  const { library } = loadout;
+  const capped = enemyCaps(scenario, loadout);
+  return statedStatuses(scenario, loadout, enemy).stacks.reduce(
     (statuses, [status, amount]) =>
       addStack(
         statuses,
@@ -88,12 +98,7 @@ export const startingStatuses = (
 };
 
 /** The statuses the scenario puts on the enemy, and their ramps, which are all the way up (BIBLE §8). */
-export const startingOf = (scenario: Scenario, library: Library, enemy: EnemyState) => {
-  const statuses = startingStatuses(scenario, library, enemy);
-  return { statuses, ramps: rampedUp(statuses, library) };
-};
-
-export const enemyCaps = ({ enemy }: Scenario, library: Library): Capped => {
-  const statusCaps = library.enemies.get(enemy.id)?.statusCaps;
-  return statusCaps === undefined ? {} : { statusCaps };
+export const startingOf = (scenario: Scenario, loadout: Caps, enemy: EnemyState) => {
+  const statuses = startingStatuses(scenario, loadout, enemy);
+  return { statuses, ramps: rampedUp(statuses, loadout.library) };
 };

@@ -26,7 +26,7 @@ import {
 import { effectiveHealth } from './effectiveHealth';
 import { enemyOf } from './enemyOf';
 import { dotsOnEnemy } from './stackBuilds';
-import { enemyStatuses, statusTypesOf } from './enemyStatuses';
+import { statedStatuses, statusTypesOf } from './enemyStatuses';
 import { firingModes } from './firingModes';
 import type { Rotation } from './rotation';
 import { rotationOf } from './rotation';
@@ -67,9 +67,9 @@ const fightOf = (scenario: Scenario, loadout: Loadout, assumptions: Partial<Assu
   const { enemy, aim, distance } = scenario;
   const { library, collected } = loadout;
   const { target, stats, defence } = enemyOf(enemy, library, collected);
-  const onEnemy = enemyStatuses(enemy, library, defence);
+  const onEnemy = statedStatuses(scenario, loadout, defence);
   const { dots, warnings } = dotsOnEnemy(scenario, { library, assumptions, defence });
-  const breaking = breakingOf(scenario, library, { target, defence, stats });
+  const breaking = breakingOf(scenario, loadout, { target, defence, stats });
   const statusTypes = statusTypesOf(onEnemy.stacks, enemy, library);
   const fight = {
     ...{ target, defence, aim, distance, taken: onEnemy.taken, statusTypes, dots },

@@ -31,6 +31,19 @@ describe('a status’s rule', () => {
     expect(statusRuleOf('virus', library, { hasOverguard: true })).not.toHaveProperty('cap');
   });
 
+  it('adds the build’s more to a capped status’s most, under the enemy’s caps (ABA-492)', () => {
+    const more = new Map([
+      ['freeze', 1],
+      ['bleed', 1],
+    ]);
+    expect(statusRuleOf('freeze', library, { more }).stacking).toEqual({
+      kind: 'capped',
+      most: 11,
+    });
+    expect(statusRuleOf('freeze', library, { more, statusCaps: { cold: 4 } }).cap).toBe(4);
+    expect(statusRuleOf('bleed', library, { more }).stacking).toEqual({ kind: 'independent' });
+  });
+
   it('is an error for a status the library lacks', () => {
     expect(() => statusRuleOf('nowhere', library)).toThrow('No status "nowhere"');
   });
