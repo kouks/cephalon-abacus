@@ -69,7 +69,7 @@ export const breakingOf = (
 const resultOf = (built: BuiltAttack, broke: Break, { state, fight }: Breaking): BreakResult => {
   const { seed, hit } = breakHitOf(state, broke, { built, fight });
   const { procTotals, assumptions } = built;
-  const seeded = procSeedOf(seed, { built, fight });
+  const seeded = procSeedOf(seed, { built, fight }, broke.dot);
   const attacker = attackerSide(broke.dot, seeded, {
     procTotals,
     assumptions,

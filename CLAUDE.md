@@ -101,7 +101,7 @@ packages/
     src/testing/    made-up items for tests
     src/assert.ts   the shared assert module
     library/        damageTypes.json, buckets.json, factions.json, scaling.json, statuses.json, rivens.json,
-                    weapons/, mods/, arcanes/, buffs/, debuffs/, enemies/, stances/, sets/
+                    weapons/, mods/, arcanes/, buffs/, debuffs/, shards/, enemies/, stances/, sets/
     CHANGELOG/      one file per game version, written by data:update
   engine/
     src/build/      effects, buckets, modded stats, element combiner, damage composition
@@ -119,7 +119,7 @@ packages/
   app/              Vite + React; src/engine/ is the Worker and its bridge, src/user/ the user's items, src/ocr/ the screenshot reader, src/format/ the
                     formatting module, src/debug/ what the debug page is made of, src/theme/ the theme,
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
-                    and the game's drain rules, src/damage/ DE's damage type marks and the text
+                    and the game's drain rules, src/shards/ the Archon Shard card, src/damage/ DE's damage type marks and the text
                     that shows them, src/weapons/ the weapon components, src/landing/ the landing page,
                     src/compare/ the Compare tab, src/testing/ the library for stories and tests,
                     .storybook/ Storybook's config

@@ -1,4 +1,5 @@
 import { rarities } from './rarities';
+import { shards } from './shards';
 
 /**
  * The dark theme's colours: the reference design's "spin 1 - sharper" (ABA-175). A light theme is
@@ -94,6 +95,9 @@ export const dark = {
   },
 };
 
-export type Palette = typeof dark & { readonly rarity: typeof rarities };
+export type Palette = typeof dark & {
+  readonly rarity: typeof rarities;
+  readonly shard: typeof shards;
+};
 
-export const DARK: Palette = { ...dark, rarity: rarities };
+export const DARK: Palette = { ...dark, rarity: rarities, shard: shards };

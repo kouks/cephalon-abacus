@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { conditionSchema } from './condition';
 import { damageTypeSchema } from './damageType';
 import { list, nonNegative, object, positive, slugSchema } from './primitives';
+import { shardColourSchema } from './shard';
 import { slotSchema, weaponClassSchema } from './weaponClass';
 
 export const opSchema = z.enum(['STACKING_MULTIPLY', 'MULTIPLY', 'ADD', 'OVERRIDE']);
@@ -43,6 +44,7 @@ const variableSchema = z.union([
   z.templateLiteral(['stacksOf:', damageTypeSchema]),
   /** The type's share of the modded damage, times the modded status chance: Melee Doughty. */
   z.templateLiteral(['statusChanceOf:', damageTypeSchema]),
+  z.templateLiteral(['shardsOf:', shardColourSchema]),
 ]);
 
 /**

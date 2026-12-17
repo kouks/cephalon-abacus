@@ -27,13 +27,17 @@ const slotsOf = ({ elementOrder, modules }: Scenario['build']): readonly string[
   ...new Set([...elementOrder, ...modules.map(({ moduleId }) => moduleId)]),
 ];
 
-/** Where a bonus's source sits: its mod slot. What is not in a slot comes after what is. */
+/**
+ * Where a bonus's source sits: its mod slot. What is not in a slot comes after what is. A Violet
+ * Archon Shard's Electricity places as the weapon's own would (its page).
+ */
 const placerOf = (weapon: Weapon, { build, library }: Context) => {
   const slots = slotsOf(build);
   return (sourceId: string) => {
-    if (sourceId === weapon.id) return { origin: 'innate' } as const;
+    const kind = library.modules.get(sourceId)?.kind;
+    if (sourceId === weapon.id || kind === 'shard') return { origin: 'innate' } as const;
     const slot = slots.indexOf(sourceId);
-    const origin = library.modules.get(sourceId)?.kind === 'riven' ? 'riven' : 'mod';
+    const origin = kind === 'riven' ? 'riven' : 'mod';
     return { origin, slotIndex: slot === -1 ? slots.length : slot } as const;
   };
 };

@@ -20,6 +20,8 @@ import { vulnerabilityFactors } from '@/resolve/factors/typeFactors';
 import type { Target } from '@/resolve/target';
 import type { Factor } from '@/trace/hitTrace';
 
+import { statusDamageFactor } from './statusDamage';
+
 /** What a tick reads: the build's bonuses for procs, the hit's totals with what the enemy takes, and the enemy. */
 export type TickContext = {
   readonly procTotals: BucketTotals;
@@ -36,11 +38,6 @@ const elementFactor = (procTotals: BucketTotals, { elements }: DotRule): Factor 
   if (first === undefined) return factor('element', 1);
   const bonus = joinTotals(first, ...rest);
   return factor('element', aggregate(bonus, 1), effectsOf([bonus]));
-};
-
-export const statusDamageFactor = (procTotals: BucketTotals): Factor => {
-  const total = memberTotal(procTotals, 'status.damage');
-  return factor('statusDamage', aggregate(total, 1), total.contributions);
 };
 
 type Seeding = {
@@ -70,7 +67,7 @@ export const attackerSide = (
   seed: number,
   context: Pick<TickContext, 'procTotals' | 'target' | 'assumptions'>,
 ): readonly Factor[] => {
-  const statusDamage = statusDamageFactor(context.procTotals);
+  const statusDamage = statusDamageFactor(context.procTotals, dot);
   return [
     seedFactor(seed, { dot, statusDamage: statusDamage.value, assumptions: context.assumptions }),
     factor('coefficient', dot.coefficient),
@@ -120,7 +117,7 @@ export const bonusesOf = (
   factionFactor(procTotals, target).value *
   headshotFactor(procTotals).value *
   bodyshotFactor(procTotals).value *
-  statusDamageFactor(procTotals).value;
+  statusDamageFactor(procTotals, dot).value;
 
 /** In binary32, step by step, as the game works the attacker's side (the wiki's Damage/Calculation page). */
 export const f32Product = (factors: readonly Factor[]): number =>

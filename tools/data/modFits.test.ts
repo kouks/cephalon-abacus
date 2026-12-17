@@ -2,8 +2,8 @@ import { expect, it } from 'vitest';
 
 import { realLibrary as library } from './realAttack.ts';
 
-/** Arcanes, buffs, debuffs and mission modifiers have tests of their own. */
-const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission']);
+/** Arcanes, buffs, debuffs, mission modifiers and shards have tests of their own. */
+const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission', 'shard']);
 const mods = [...library.modules.values()].filter(({ kind }) => !OTHERS.has(kind));
 
 it('fit one kind of weapon each, all of them for an aura, the warframe, or an augment’s weapons', () => {

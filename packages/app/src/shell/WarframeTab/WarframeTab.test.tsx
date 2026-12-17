@@ -109,3 +109,28 @@ it('wears a set’s pieces by its stepper, after the aura and arcanes (ABA-531)'
   expect(next?.pieces).toEqual([{ moduleId: 'vigilante-pursuit' }]);
   expect(next?.build.modules).toEqual([arachne, { moduleId: 'vigilante-pursuit' }]);
 });
+
+it('puts a shard in a slot, and the same shard in another, as shards repeat', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const violet = { moduleId: 'tauforged-violet-shard-primary-electricity', rank: 0 };
+  const onChange = renderTab({ ...felarx, warframe: { shard1: violet } });
+  expect(screen.getByText('+45%')).toBeTruthy();
+  expect(screen.getByText('Primary Electricity Damage')).toBeTruthy();
+  expect(screen.getAllByText('No shard')).toHaveLength(4);
+  await userEvent.click(screen.getByRole('button', { name: /Shard 2/ }));
+  await userEvent.click(
+    screen.getByRole('option', { name: 'Tauforged Violet: Primary Electricity Damage' }),
+  );
+  expect(onChange.mock.lastCall?.[0].warframe).toEqual({ shard1: violet, shard2: violet });
+});
+
+it('takes a shard off by a right-click', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const emerald = { moduleId: 'emerald-shard-toxin-status-damage', rank: 0 };
+  const onChange = renderTab({ ...felarx, warframe: { shard3: emerald } });
+  await userEvent.pointer({
+    keys: '[MouseRight]',
+    target: screen.getByText('Toxin Status Damage'),
+  });
+  expect(onChange.mock.lastCall?.[0].warframe).toEqual({});
+});

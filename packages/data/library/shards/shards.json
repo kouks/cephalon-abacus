@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "45.0.3",
+  "source": "https://wiki.warframe.com/w/Archon_Shard",
+  "items": [
+    {
+      "id": "crimson-shard-melee-critical-damage",
+      "name": "Crimson: Melee Critical Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+25% Melee Critical Damage"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson"
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.25,
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crimson-shard-primary-status-chance",
+      "name": "Crimson: Primary Status Chance",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+25% Primary Status Chance"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson"
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.25,
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crimson-shard-secondary-critical-chance",
+      "name": "Crimson: Secondary Critical Chance",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+25% Secondary Critical Chance"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson"
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.25,
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crimson-shard-other",
+      "name": "Crimson: Ability Strength or Duration",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Ability Strength or Ability Duration"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson"
+      },
+      "effects": []
+    },
+    {
+      "id": "amber-shard-other",
+      "name": "Amber: Any Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Casting Speed, Parkour, Orbs or Energy on Spawn"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "amber"
+      },
+      "effects": []
+    },
+    {
+      "id": "azure-shard-other",
+      "name": "Azure: Any Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health, Shields, Energy, Armor or Health Regeneration"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "azure"
+      },
+      "effects": []
+    },
+    {
+      "id": "emerald-shard-toxin-status-damage",
+      "name": "Emerald: Toxin Status Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+30% Toxin Status Damage"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald"
+      },
+      "effects": [
+        {
+          "bucket": "status.damageOf.poison",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "id": "emerald-shard-corrosion-max-stacks",
+      "name": "Emerald: Corrosion Max Stacks",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+2 Corrosion Max Stacks"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald"
+      },
+      "effects": [
+        {
+          "bucket": "status.most.corrosion",
+          "op": "ADD",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "emerald-shard-other",
+      "name": "Emerald: Toxin Health or Corrosion Ability Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health on Toxin, or Ability Damage on Corrosion"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald"
+      },
+      "effects": []
+    },
+    {
+      "id": "topaz-shard-heat-kill-critical-chance",
+      "name": "Topaz: Secondary Critical Chance on Heat Kills",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": [
+        "+50% Secondary Critical Chance on Heat Kills",
+        "+1% for each kill of an enemy with Heat"
+      ],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "topaz"
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.01,
+          "condition": {
+            "trigger": "onHeatKill",
+            "target": "self",
+            "stacks": {
+              "max": 50,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          },
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "topaz-shard-other",
+      "name": "Topaz: Blast or Radiation Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health or Shields on Blast Kills, or Ability Damage on Radiation"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "topaz"
+      },
+      "effects": []
+    },
+    {
+      "id": "violet-shard-primary-electricity",
+      "name": "Violet: Primary Electricity Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": [
+        "+30% Primary Electricity Damage",
+        "+10% more for each Crimson, Azure or Violet shard"
+      ],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet"
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.3,
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.1,
+            "times": ["shardsOf:crimson"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.1,
+            "times": ["shardsOf:azure"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.1,
+            "times": ["shardsOf:violet"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "violet-shard-melee-critical-damage",
+      "name": "Violet: Melee Critical Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+25% Melee Critical Damage", "Doubled with over 500 max energy"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet"
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.25,
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.25,
+            "times": ["maxEnergy"],
+            "over": 500,
+            "per": 1,
+            "max": 0.25
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "violet-shard-other",
+      "name": "Violet: Electricity Ability Damage or Orbs",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Ability Damage on Electricity, or Orb Conversion"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet"
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-crimson-shard-melee-critical-damage",
+      "name": "Tauforged Crimson: Melee Critical Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+37.5% Melee Critical Damage"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.375,
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-crimson-shard-primary-status-chance",
+      "name": "Tauforged Crimson: Primary Status Chance",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+37.5% Primary Status Chance"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.375,
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-crimson-shard-secondary-critical-chance",
+      "name": "Tauforged Crimson: Secondary Critical Chance",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+37.5% Secondary Critical Chance"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.375,
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-crimson-shard-other",
+      "name": "Tauforged Crimson: Ability Strength or Duration",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Ability Strength or Ability Duration"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "crimson",
+        "tauforged": true
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-amber-shard-other",
+      "name": "Tauforged Amber: Any Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Casting Speed, Parkour, Orbs or Energy on Spawn"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "amber",
+        "tauforged": true
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-azure-shard-other",
+      "name": "Tauforged Azure: Any Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health, Shields, Energy, Armor or Health Regeneration"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "azure",
+        "tauforged": true
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-emerald-shard-toxin-status-damage",
+      "name": "Tauforged Emerald: Toxin Status Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+45% Toxin Status Damage"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "status.damageOf.poison",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.45
+        }
+      ]
+    },
+    {
+      "id": "tauforged-emerald-shard-corrosion-max-stacks",
+      "name": "Tauforged Emerald: Corrosion Max Stacks",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+3 Corrosion Max Stacks"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "status.most.corrosion",
+          "op": "ADD",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "tauforged-emerald-shard-other",
+      "name": "Tauforged Emerald: Toxin Health or Corrosion Ability Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health on Toxin, or Ability Damage on Corrosion"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "emerald",
+        "tauforged": true
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-topaz-shard-heat-kill-critical-chance",
+      "name": "Tauforged Topaz: Secondary Critical Chance on Heat Kills",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": [
+        "+75% Secondary Critical Chance on Heat Kills",
+        "+1.5% for each kill of an enemy with Heat"
+      ],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "topaz",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.015,
+          "condition": {
+            "trigger": "onHeatKill",
+            "target": "self",
+            "stacks": {
+              "max": 50,
+              "perTrigger": 1,
+              "decay": "all"
+            }
+          },
+          "filter": {
+            "attackTags": ["secondary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-topaz-shard-other",
+      "name": "Tauforged Topaz: Blast or Radiation Bonus",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Health or Shields on Blast Kills, or Ability Damage on Radiation"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "topaz",
+        "tauforged": true
+      },
+      "effects": []
+    },
+    {
+      "id": "tauforged-violet-shard-primary-electricity",
+      "name": "Tauforged Violet: Primary Electricity Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": [
+        "+45% Primary Electricity Damage",
+        "+15% more for each Crimson, Azure or Violet shard"
+      ],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.45,
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.15,
+            "times": ["shardsOf:crimson"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.15,
+            "times": ["shardsOf:azure"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        },
+        {
+          "bucket": "damage.element.electricity",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.15,
+            "times": ["shardsOf:violet"]
+          },
+          "filter": {
+            "attackTags": ["primary"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-violet-shard-melee-critical-damage",
+      "name": "Tauforged Violet: Melee Critical Damage",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["+37.5% Melee Critical Damage", "Doubled with over 500 max energy"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet",
+        "tauforged": true
+      },
+      "effects": [
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.375,
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.375,
+            "times": ["maxEnergy"],
+            "over": 500,
+            "per": 1,
+            "max": 0.375
+          },
+          "filter": {
+            "attackTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauforged-violet-shard-other",
+      "name": "Tauforged Violet: Electricity Ability Damage or Orbs",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "kind": "shard",
+      "description": ["Ability Damage on Electricity, or Orb Conversion"],
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "shard": {
+        "colour": "violet",
+        "tauforged": true
+      },
+      "effects": []
+    }
+  ]
+}

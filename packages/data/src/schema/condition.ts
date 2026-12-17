@@ -56,6 +56,8 @@ const namedTriggerSchema = z.enum([
   'onOperatorKill',
   /** A hit by the weapon's alternate fire, while another attack is the one fired: Exposing Harpoon. */
   'onAltFireHit',
+  /** A kill of an enemy with Heat on it: the Topaz Archon Shard. */
+  'onHeatKill',
   'whileOvershields',
   /** While the player has 90% of their energy or more: Primary Overcharge. */
   'whileEnergyAt90',

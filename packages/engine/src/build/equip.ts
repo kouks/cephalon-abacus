@@ -27,8 +27,9 @@ const shareAt = ({ rank }: Module, at: number) => {
   return must(rank.perRank[at], 'The schema requires a share per rank');
 };
 
+/** A module the build has already, but for an Archon Shard: five of one are a build (its page). */
 const findConflict = (module: Module, kept: readonly Equipped[]): Warning | undefined => {
-  if (kept.some(({ module: other }) => other.id === module.id)) {
+  if (module.kind !== 'shard' && kept.some(({ module: other }) => other.id === module.id)) {
     return { code: 'duplicateModule', moduleId: module.id };
   }
   const { exclusiveGroup } = module;

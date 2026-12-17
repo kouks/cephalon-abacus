@@ -423,6 +423,19 @@
       "confidence": "W"
     },
     {
+      "id": "status.damageOf",
+      "name": "Status damage of one status, by status",
+      "source": "https://wiki.warframe.com/w/Archon_Shard",
+      "gameVersion": "45.0.3",
+      "op": "STACKING_MULTIPLY",
+      "scope": {
+        "proc": 1
+      },
+      "stage": "proc",
+      "confidence": "W",
+      "members": "any"
+    },
+    {
       "id": "status.most",
       "name": "Most stacks of a status an enemy carries, by status",
       "source": "https://wiki.warframe.com/w/Bore",

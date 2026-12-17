@@ -14,6 +14,7 @@ import {
   positive,
   slugSchema,
 } from './primitives';
+import { shardSchema } from './shard';
 import { compatTagSchema, slotSchema, weaponClassSchema } from './weaponClass';
 
 const rankSchema = object({
@@ -92,6 +93,8 @@ export const moduleSchema = object({
   compat: compatSchema,
   /** Modules of one group exclude each other, e.g. Serration and Amalgam Serration. */
   exclusiveGroup: slugSchema.exactOptional(),
+  /** An Archon Shard's colour, and whether it is Tauforged. */
+  shard: shardSchema.exactOptional(),
   /** The mod set it is a piece of (sets/). */
   set: slugSchema.exactOptional(),
   effects: list(effectSchema),

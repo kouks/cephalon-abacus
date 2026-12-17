@@ -4,7 +4,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import type { DotRule } from '@/build/dotRules';
 
 import { layerLeft } from '@/resolve/defence';
-import { statusDamageFactor } from '@/resolve/dot/tick';
+import { statusDamageFactor } from '@/resolve/dot/statusDamage';
 import { tickOnLayers } from '@/resolve/dot/tickOnLayers';
 import { factor } from '@/resolve/factors/factor';
 import { factionFactor } from '@/resolve/factors/bonusFactors';
@@ -45,7 +45,7 @@ const hitFactors = ({ onBreak, dot, layer, stacks }: Break, { built, fight }: Br
     Math.round(onBreak.tickPerStack * stacks * fight.most[layer]) / dot.coefficient,
   ),
   factionFactor(built.totals, fight.target),
-  statusDamageFactor(built.procTotals),
+  statusDamageFactor(built.procTotals, dot),
 ];
 
 /**
@@ -54,11 +54,11 @@ const hitFactors = ({ onBreak, dot, layer, stacks }: Break, { built, fight }: Br
  * tick (T-55). So the seed is the hit itself; with statusDamageOnTheOne, which puts status damage on
  * the +1, the hit + 1 ÷ status damage − 1. And 1 less without a +1 of its own (breakProcHasOne).
  */
-export const procSeedOf = (hit: number, { built }: Breaking) => {
+export const procSeedOf = (hit: number, { built }: Breaking, dot: DotRule) => {
   const { breakProcHasOne, statusDamageOnTheOne } = built.assumptions;
   const own = breakProcHasOne ? 0 : 1;
   if (!statusDamageOnTheOne) return hit - own;
-  const statusDamage = statusDamageFactor(built.procTotals).value;
+  const statusDamage = statusDamageFactor(built.procTotals, dot).value;
   return hit + 1 / statusDamage - 1 - own;
 };
 
@@ -92,7 +92,10 @@ const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed 
   const { share, dot, onBreak } = broke;
   const duration = dot.duration * built.stats.statusDuration.value;
   const added = { status: onBreak.proc, at: state.at, amount: share, duration };
-  const stack = { ...added, dot: { seed: procSeedOf(seed, breaking), built, since: state.at } };
+  const stack = {
+    ...added,
+    dot: { seed: procSeedOf(seed, breaking, dot), built, since: state.at },
+  };
   const rule = statusRuleOf(onBreak.proc, fight.library, fight.enemy);
   const statuses = addStack(state.statuses, stack, rule);
   const landing = { library: fight.library, assumptions: built.assumptions };

@@ -11,13 +11,13 @@ import { ordered } from './archive';
 import { type Builds, buildsOn, DEFAULT_BUILDS, labelBuild } from './builds';
 import { MOST_COMPARED } from './compared';
 import { keptComparisons } from './keptComparisons';
+import { warframeSchema } from './warframe';
 
 /** Where the browser keeps the build screen, by version: a new shape gets a new key. */
 export const BUILDS_KEY = 'abacus.builds.v1';
 
 const scenario = scenarioSchema.unwrap();
 const slotsSchema = record(string(), moduleInstanceSchema);
-const optional = moduleInstanceSchema.exactOptional();
 
 const buildSchema = object({
   id: string(),
@@ -26,7 +26,7 @@ const buildSchema = object({
   build: scenario.shape.build,
   slots: slotsSchema,
   polarities: record(string(), union([polaritySchema, literal('none')])).exactOptional(),
-  warframe: object({ aura: optional, arcane1: optional, arcane2: optional }).exactOptional(),
+  warframe: warframeSchema.exactOptional(),
   pieces: array(moduleInstanceSchema).exactOptional(),
   buffs: array(moduleInstanceSchema).exactOptional(),
 });

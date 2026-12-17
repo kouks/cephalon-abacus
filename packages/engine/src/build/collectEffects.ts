@@ -3,7 +3,7 @@ import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { collect, NONE } from './collect';
+import { collect, NONE, shardsIn } from './collect';
 import { checkElements } from './composition/checkElements';
 import { findWeapon, withEvolutions } from './incarnon';
 import { collectInflicts } from './inflicts';
@@ -53,17 +53,18 @@ const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
   effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
 /**
- * The modules' effects, with their sets' boosts, then the sets' bonuses × the pieces that count
- * (BIBLE §13).
+ * The modules' effects, with their sets' boosts and the shards they count, then the sets' bonuses ×
+ * the pieces that count (BIBLE §13).
  */
 const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => {
   const worn = setsWorn(equipped, sets);
+  const shards = shardsIn(equipped.map(({ module }) => module));
   return [
     ...equipped.flatMap((each) =>
       collect(
         each.module,
         each.module.effects.filter(({ fromRank = 0 }) => each.rank >= fromRank),
-        { ...each, boost: boostOf(each.module, worn) },
+        { ...each, boost: boostOf(each.module, worn), shards },
       ),
     ),
     ...worn.flatMap(({ set, count }) => collect(set, set.effects, { share: count, strength: 1 })),

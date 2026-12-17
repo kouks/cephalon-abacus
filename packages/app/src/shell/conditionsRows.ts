@@ -8,7 +8,7 @@ import { defined } from '@/ui/props';
 
 import type { Build } from './builds';
 import { type ConditionalsTab, countedOf } from './conditionsSummary';
-import { WARFRAME_SLOTS, type WarframeLayout } from './warframe';
+import { isShardSlot, WARFRAME_SLOTS, type WarframeLayout, type WarframeSlot } from './warframe';
 
 /** A line of a band cell's tooltip: what it is, what sets it off, and what it is at. */
 export type TipRow = { readonly name: string; readonly detail?: string; readonly state?: string };
@@ -16,12 +16,17 @@ export type TipRow = { readonly name: string; readonly detail?: string; readonly
 const nameOf = (library: Library, moduleId: string) =>
   library.modules.get(moduleId)?.name ?? moduleId;
 
-/** The aura and the arcanes, in slot order. */
+const detailOf = (slot: WarframeSlot) => {
+  if (isShardSlot(slot)) return 'shard';
+  return slot === 'aura' ? 'aura' : 'arcane';
+};
+
+/** The aura, the arcanes and the shards, in slot order. */
 export const warframeRowsOf = (warframe: WarframeLayout, library: Library): readonly TipRow[] =>
   WARFRAME_SLOTS.flatMap((slot) => {
     const moduleId = warframe[slot]?.moduleId;
     if (moduleId === undefined) return [];
-    return [{ name: nameOf(library, moduleId), detail: slot === 'aura' ? 'aura' : 'arcane' }];
+    return [{ name: nameOf(library, moduleId), detail: detailOf(slot) }];
   });
 
 /** "On" or "Off" for a switch, "2 of 4" for one with stacks. */
