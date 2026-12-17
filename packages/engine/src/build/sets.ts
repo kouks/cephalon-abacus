@@ -1,5 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 import type { ModSet } from '@abacus/data/schema/modSet';
+import type { Module } from '@abacus/data/schema/module';
 
 import type { Equipped } from './equip';
 
@@ -16,4 +17,14 @@ export const setsWorn = (equipped: readonly Equipped[], sets: Library['sets']): 
     const set = sets.get(id);
     return set === undefined ? [] : [{ set, count: Math.min(count, set.pieces) }];
   });
+};
+
+/**
+ * What a module's set multiplies its effects by: 1 + the set's `boost` once all its pieces count, else
+ * 1 (ABA-514, T-133).
+ */
+export const boostOf = ({ set: id }: Module, worn: readonly Worn[]) => {
+  const found = worn.find(({ set }) => set.id === id);
+  if (found === undefined || found.count < found.set.pieces) return 1;
+  return 1 + (found.set.boost ?? 0);
 };

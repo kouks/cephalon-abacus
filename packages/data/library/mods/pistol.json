@@ -1629,6 +1629,7 @@
         ]
       },
       "exclusiveGroup": "gunslinger",
+      "set": "kinbound",
       "effects": [
         { "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 1.32 },
         { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }
@@ -1659,6 +1660,7 @@
         ]
       },
       "exclusiveGroup": "hornet-strike",
+      "set": "kinbound",
       "effects": [
         { "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 2.2 },
         { "bucket": "damage.faction.sentient", "op": "STACKING_MULTIPLY", "value": 0.33 }

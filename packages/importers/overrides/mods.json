@@ -1847,6 +1847,20 @@
         "Type": "Pistol"
       },
       "reason": "The wiki's data types it `{Pistol}`, a typo: Sure Shot's page gives it and its Flawed one as Pistol mods (ABA-524)."
+    },
+    {
+      "entry": "Kinbound Hornet Strike",
+      "fields": {
+        "Set": "Kinbound Set"
+      },
+      "reason": "The Kinbound Set in Module:Mods/data has 2 pieces, and the Set Mods page names them, but neither mod's entry has its Set field (ABA-514)."
+    },
+    {
+      "entry": "Kinbound Gunslinger",
+      "fields": {
+        "Set": "Kinbound Set"
+      },
+      "reason": "The Kinbound Set in Module:Mods/data has 2 pieces, and the Set Mods page names them, but neither mod's entry has its Set field (ABA-514)."
     }
   ]
 }

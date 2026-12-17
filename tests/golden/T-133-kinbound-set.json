@@ -1,0 +1,154 @@
+{
+  "id": "T-133",
+  "question": "How much more do Sentients take with both mods of a set that raises its pieces' values by 25%, the Sacrificial or the Kinbound Set?",
+  "bible": "§13",
+  "gameVersion": "45.0.4",
+  "reports": [
+    {
+      "on": "2026-12-16",
+      "words": "Battalyst, lvl 100, no SP, vazarin. Made sure to never hit the adaptation threshold.\nsingle mod. 1.33x dmg to sentients, 220% base damage - 75 non crit, 195 slash tick\nboth mods, 1.7x dmg to sentients, 275% base dmg - 121 non crit, 429 slash tick\n\nmagnus prime with Kinbound mods (new in tau update). No other mods or arcanes. No frame buffs."
+    },
+    {
+      "on": "2026-12-17",
+      "words": "tested with normal magnus (same base damage and composition)\n\nI can confirm the setup.\n\nPhase 1, no mods: white hit 21, Slash tick of a white hit 35."
+    },
+    {
+      "on": "2026-12-17",
+      "words": "the ratio is the most important. The test setup might have been off the first time around, but relative numbers are correct (the x1.825)"
+    }
+  ],
+  "notes": "Read in https://github.com/kouks/cephalon-abacus/issues/599 with the Kinbound mods, which the Set Mods page says work as the Sacrificial ones do: with both equipped, each one's values are 25% higher. Magnus Prime at the body of a fresh level 100 Battalyst, Steel Path off, white hits and the Slash ticks of white hits; Kinbound Hornet Strike alone, then with Kinbound Gunslinger, both at rank 10; then Magnus, which has Magnus Prime's damage, with no mods. Pavel tests on the live game, 45.0.4 or later when he read it; he didn't name it. Each mod's x1.33 to Sentients becomes +41.25% with the set, and the two add: x1.825, where the wiki's tables give x1.65 and the card in the game shows 1.7x. The Slash ticks, which take the faction bonus twice and skip armor, give it: 195 and 429. The white hits with the mods, 75 and 121, are 18% under what a level 100 Battalyst takes (91.4 and 146.9), as its armor at level 115 or so would give, while the hit with no mods, read again on a level 100 one, is 21 as the engine gives. Pavel says the first setup may have been off and the ratio of the two is right: 121 / 75 is 1.61, as the engine's is. So those two hits are left out of the cases.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "No mods",
+      "scenario": {
+        "build": {
+          "weaponId": "magnus",
+          "attackId": "normal",
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "battalyst",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 21
+        },
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 35
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kinbound Hornet Strike alone",
+      "scenario": {
+        "build": {
+          "weaponId": "magnus-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "kinbound-hornet-strike",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "battalyst",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 195
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kinbound Hornet Strike and Kinbound Gunslinger",
+      "scenario": {
+        "build": {
+          "weaponId": "magnus-prime",
+          "attackId": "normal",
+          "modules": [
+            {
+              "moduleId": "kinbound-hornet-strike",
+              "rank": 10
+            },
+            {
+              "moduleId": "kinbound-gunslinger",
+              "rank": 10
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": []
+        },
+        "enemy": {
+          "id": "battalyst",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 5,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "ticks": [
+          {
+            "status": "bleed",
+            "of": "white",
+            "shown": 429
+          }
+        ]
+      }
+    }
+  ]
+}
