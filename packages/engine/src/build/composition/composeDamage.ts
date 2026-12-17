@@ -9,7 +9,8 @@ import { combineElements } from '@/build/elements/combineElements';
 import type { FinalElement } from '@/build/elements/types';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
-import type { Contribution } from '@/build/types';
+import { convertedShares } from '@/build/converts';
+import type { Contribution, Conversion } from '@/build/types';
 
 import { baseDamage, progenitorOf } from './baseDamage';
 import { elementSources, physicalSources } from './elementSources';
@@ -52,6 +53,8 @@ type Context = {
   readonly contributions: readonly Contribution[];
   readonly totals: BucketTotals;
   readonly assumptions: Assumptions;
+  /** What modules convert after the mods: Reactive Storm's Impact (ABA-544). Absent: none. */
+  readonly converts?: readonly Conversion[];
 };
 
 const physicalTypes = (physical: ByType<ModdedStat>) =>
@@ -98,11 +101,12 @@ export const composeDamage = (weapon: Weapon, attack: Attack, context: Context):
     context.library.damageTypes,
   );
 
-  const shares = pairPhysical(
+  const paired = pairPhysical(
     [...physicalTypes(physical), ...elements.map(elementalType)],
     physicalSources(weapon, context),
     context.library.damageTypes,
   );
+  const shares = convertedShares(paired, context.converts ?? []);
   const types = new Map(
     shares.map(({ type, ratio, effects }) => {
       const quantized = quantize(ratio);

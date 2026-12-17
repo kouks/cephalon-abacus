@@ -576,8 +576,8 @@
       ]
     },
     {
-      "id": "chromatic-blade",
-      "name": "Chromatic Blade (its status chance)",
+      "id": "chromatic-blade-heat",
+      "name": "Chromatic Blade (Heat)",
       "source": "https://wiki.warframe.com/w/Chromatic_Blade",
       "gameVersion": "45.0.3",
       "kind": "buff",
@@ -597,11 +597,111 @@
             "exceptTags": ["slam"]
           }
         }
-      ]
+      ],
+      "converts": {
+        "from": ["impact", "puncture", "slash"],
+        "to": "heat",
+        "at": "base",
+        "filter": { "exceptTags": ["slam"] }
+      },
+      "exclusiveGroup": "chromatic-blade"
+    },
+    {
+      "id": "chromatic-blade-cold",
+      "name": "Chromatic Blade (Cold)",
+      "source": "https://wiki.warframe.com/w/Chromatic_Blade",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["exalted-blade"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 3.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["slam"]
+          }
+        }
+      ],
+      "converts": {
+        "from": ["impact", "puncture", "slash"],
+        "to": "cold",
+        "at": "base",
+        "filter": { "exceptTags": ["slam"] }
+      },
+      "exclusiveGroup": "chromatic-blade"
+    },
+    {
+      "id": "chromatic-blade-electricity",
+      "name": "Chromatic Blade (Electricity)",
+      "source": "https://wiki.warframe.com/w/Chromatic_Blade",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["exalted-blade"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 3.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["slam"]
+          }
+        }
+      ],
+      "converts": {
+        "from": ["impact", "puncture", "slash"],
+        "to": "electricity",
+        "at": "base",
+        "filter": { "exceptTags": ["slam"] }
+      },
+      "exclusiveGroup": "chromatic-blade"
+    },
+    {
+      "id": "chromatic-blade-toxin",
+      "name": "Chromatic Blade (Toxin)",
+      "source": "https://wiki.warframe.com/w/Chromatic_Blade",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "families": ["exalted-blade"]
+      },
+      "effects": [
+        {
+          "bucket": "status.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 3.0,
+            "times": ["abilityStrength"]
+          },
+          "filter": {
+            "exceptTags": ["slam"]
+          }
+        }
+      ],
+      "converts": {
+        "from": ["impact", "puncture", "slash"],
+        "to": "toxin",
+        "at": "base",
+        "filter": { "exceptTags": ["slam"] }
+      },
+      "exclusiveGroup": "chromatic-blade"
     },
     {
       "id": "reactive-storm",
-      "name": "Reactive Storm (its status chance)",
+      "name": "Reactive Storm",
       "source": "https://wiki.warframe.com/w/Reactive_Storm",
       "gameVersion": "45.0.3",
       "kind": "buff",
@@ -618,7 +718,27 @@
             "times": ["abilityStrength"]
           }
         }
-      ]
+      ],
+      "converts": {
+        "from": ["impact"],
+        "to": {
+          "infested": "heat",
+          "anarchs": "electricity",
+          "narmer": "toxin",
+          "grineer": "corrosive",
+          "kuva-grineer": "corrosive",
+          "zariman": "corrosive",
+          "scaldra": "corrosive",
+          "corpus": "magnetic",
+          "corpus-amalgam": "magnetic",
+          "techrot": "magnetic",
+          "orokin": "viral",
+          "sentient": "radiation",
+          "murmur": "radiation",
+          "infested-deimos": "gas"
+        },
+        "at": "modded"
+      }
     },
     {
       "id": "elusive-retribution",

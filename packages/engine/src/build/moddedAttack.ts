@@ -2,6 +2,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 
 import { readsAttack, withAttack } from './attackVariables';
 import { composeDamage } from './composition/composeDamage';
+import { convertsAt } from './converts';
 import type { Moment } from './contributions';
 import type { Loadout } from './loadout';
 import { reloadCaster } from './reloadByCast';
@@ -31,7 +32,8 @@ const modOnce = (loadout: Loadout, attack: Attack, { selection, moment }: At) =>
   const holster = build.holsterReload === true;
   const cast = reloadCaster(loadout) !== undefined;
   const stats = attackStats(weapon, attack, { totals, procTotals, assumptions, holster, cast });
-  const context = { build, library, contributions, totals, assumptions };
+  const converts = convertsAt(collected.converts, 'modded', selection.attackTags);
+  const context = { build, library, contributions, totals, assumptions, converts };
   return { moment, totals, procTotals, stats, composition: composeDamage(weapon, attack, context) };
 };
 

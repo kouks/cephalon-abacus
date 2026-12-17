@@ -53,7 +53,7 @@ type Fitted = Pick<Weapon, 'class' | 'ammo' | 'slot'>;
 type Making = { readonly weapon: Fitted; readonly tags: ReadonlySet<string> };
 
 /** Its filter lets the attack's tags in, as an effect's does (`selectEffects`). */
-const isLetIn = (
+export const isLetIn = (
   { attackTags, exceptTags = [] }: NonNullable<SpawnInstance['filter']>,
   tags: ReadonlySet<string>,
 ) => (attackTags?.some((tag) => tags.has(tag)) ?? true) && !exceptTags.some((tag) => tags.has(tag));

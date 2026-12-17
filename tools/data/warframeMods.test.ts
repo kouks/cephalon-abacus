@@ -88,7 +88,7 @@ describe('Warframe mods and augments on a stat (their pages, ABA-530)', () => {
     { id: 'blazing-glory-rapid', on: 'glory', read: fireRate, gain: 3.5 },
     { id: 'airburst-rounds', on: 'lex', read: base, gain: 6 },
     { id: 'airburst-rounds', on: 'glory', read: base, gain: 6 },
-    { id: 'chromatic-blade', on: 'exalted-blade', read: statusChance, gain: 4 },
+    { id: 'chromatic-blade-heat', on: 'exalted-blade', read: statusChance, gain: 4 },
     { id: 'reactive-storm', on: 'desert-wind', read: statusChance, gain: 3.5 },
     { id: 'razorwing-blitz', on: 'dex-pixia', read: fireRate, gain: 2 },
     { id: 'razorwing-blitz', on: 'diwata', read: fireRate, gain: 2 },
@@ -99,8 +99,9 @@ describe('Warframe mods and augments on a stat (their pages, ABA-530)', () => {
   });
 
   it('Chromatic Blade leaves Exalted Blade’s slam as it was', () => {
-    const slam = { weaponId: 'exalted-blade', modules: ['chromatic-blade'], attackId: 'slam' };
+    const slam = { weaponId: 'exalted-blade', modules: ['chromatic-blade-heat'], attackId: 'slam' };
     expect(gain(statusChance, slam)).toBeCloseTo(1, 9);
+    expect(shareOf(slam, 'impact')).toBeCloseTo(1, 2);
   });
 
   it('Razorwing Blitz: +25% a cast, 4 at most, x strength', () => {
@@ -164,6 +165,52 @@ describe('Valence Formation and Blazing Glory force their status (their pages, A
     const setup = { weaponId: on, modules: [id] };
     expect(procsOf(setup).get(status)).toBeGreaterThanOrEqual(1);
     expect(total(setup)).toBeCloseTo(total({ weaponId: on }) + 1, 9);
+  });
+});
+
+describe('Chromatic Blade and Reactive Storm change the damage type (their pages, ABA-544)', () => {
+  const blade = (...modules: string[]) => ({ weaponId: 'exalted-blade', modules });
+  const wind = (enemyId: string, ...modules: string[]) => ({
+    weaponId: 'desert-wind',
+    modules: ['reactive-storm', ...modules],
+    enemyId,
+  });
+
+  it('Chromatic Blade: Exalted Blade’s physical damage is the colour’s, which physical mods miss', () => {
+    expect(shareOf(blade('chromatic-blade-toxin'), 'toxin')).toBeCloseTo(1, 2);
+    expect(shareOf(blade('chromatic-blade-toxin', 'heavy-trauma'), 'toxin')).toBeCloseTo(1, 2);
+    expect(shareOf(blade('chromatic-blade-toxin', 'heavy-trauma'), 'impact')).toBe(0);
+  });
+
+  it('Chromatic Blade: its element combines with a modded one, Heat and North Wind’s Cold as Blast', () => {
+    const setup = blade('chromatic-blade-heat', 'north-wind');
+    expect(shareOf(setup, 'blast')).toBeCloseTo(1.9, 1);
+    expect(shareOf(setup, 'heat') + shareOf(setup, 'cold')).toBe(0);
+  });
+
+  it('Reactive Storm: Desert Wind’s Impact is a Lancer’s weakness, Corrosive, Impact mods and all', () => {
+    const plain = shareOf(wind('arid-lancer'), 'corrosive');
+    expect(plain).toBeGreaterThan(0);
+    expect(shareOf(wind('arid-lancer'), 'impact')).toBe(0);
+    expect(shareOf(wind('arid-lancer', 'heavy-trauma'), 'corrosive') / plain).toBeCloseTo(2.5, 2);
+  });
+
+  it('Reactive Storm: its Corrosive doesn’t combine with a modded element', () => {
+    const setup = wind('arid-lancer', 'north-wind');
+    expect(shareOf(setup, 'corrosive')).toBeGreaterThan(0);
+    expect(shareOf(setup, 'cold')).toBeGreaterThan(0);
+  });
+
+  it('Reactive Storm: Impact stays Impact on a faction with no weakness its page names', () => {
+    expect(shareOf(wind('neutral-dummy'), 'impact')).toBeCloseTo(1, 2);
+  });
+
+  it('Reactive Storm’s table names the library’s factions alone', () => {
+    const { converts } = must(library.modules.get('reactive-storm'), 'Reactive Storm');
+    const table = must(converts, 'its conversion').to;
+    const factions = typeof table === 'string' ? [] : Object.keys(table);
+    expect(factions.filter((id) => !library.factions.has(id))).toEqual([]);
+    expect(factions).toHaveLength(14);
   });
 });
 
