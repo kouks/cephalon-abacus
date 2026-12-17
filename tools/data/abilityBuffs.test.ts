@@ -41,6 +41,7 @@ const fireRate = (setup: Setup) => stats(setup).fireRate.value;
 const reloadSpeed = (setup: Setup) => 1 / must(stats(setup).reloadTime, 'A reload').value;
 const critChance = (setup: Setup) => hitOf(setup).crit.chance.value;
 const critMultiplier = (setup: Setup) => stats(setup).critMultiplier.value;
+const multishot = (setup: Setup) => stats(setup).multishot.value;
 const base = (setup: Setup) =>
   hitOf(setup).trace.factors.find(({ name }) => name === 'base')?.value ?? 0;
 
@@ -112,10 +113,20 @@ describe('ability buffs on crits and multishot (ABA-347)', () => {
   });
 
   it('Metronome: Opera +30% multishot added to Split Chamber, Forte +30% melee damage', () => {
-    const multishot = (setup: Setup) => stats(setup).multishot.value;
     const both = multishot({ modules: ['split-chamber', 'metronome'] });
     expect(both / multishot({})).toBeCloseTo(1 + 0.9 + 0.3, 9);
     expect(gain(base, { weaponId: gram, modules: ['metronome'] })).toBeCloseTo(1.3, 9);
+  });
+
+  it('Blood Gambit: +75% multishot × strength beside Split Chamber, at most +200%; Corecracker x2', () => {
+    const both = multishot({ modules: ['split-chamber', 'blood-gambit'], abilityStrength: 1.3 });
+    expect(both / multishot({ abilityStrength: 1.3 })).toBeCloseTo(1 + 0.9 + 0.75 * 1.3, 9);
+    const gambit = { modules: ['blood-gambit'] };
+    expect(gain(multishot, { ...gambit, abilityStrength: 2.67 })).toBeCloseTo(3, 9);
+    const corecracker = { ...gambit, weaponId: 'corecracker' };
+    expect(gain(multishot, { ...corecracker, abilityStrength: 1.3 })).toBeCloseTo(1 + 1.5 * 1.3, 9);
+    expect(gain(multishot, { ...corecracker, abilityStrength: 2.67 })).toBeCloseTo(5, 9);
+    expect(gain(multishot, { ...gambit, weaponId: gram })).toBeCloseTo(1, 12);
   });
 });
 
