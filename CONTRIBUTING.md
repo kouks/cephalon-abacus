@@ -1,5 +1,9 @@
 # Contributing
 
+## Bugs and ideas
+
+Report a bug with the [Bug report form](https://github.com/kouks/cephalon-abacus/issues/new?template=bug-report.yml), which the app's Report a bug opens, with a share link to the build and a screenshot or video if you can. Ask for something new with the [Feature request form](https://github.com/kouks/cephalon-abacus/issues/new?template=feature-request.yml).
+
 ## In-game readings
 
 The engine is checked against the game. Each reading from the game is replayed as a golden fixture in `tests/golden/` on every pull request. Where the wiki is silent or unclear, the engine names its guess as an assumption until a reading settles it. Readings are the most useful help you can give, and they need no code.

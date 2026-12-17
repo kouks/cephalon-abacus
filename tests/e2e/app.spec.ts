@@ -91,8 +91,15 @@ test('a target is picked by keyboard alone, and axe finds nothing on its dialog'
   await expect(page.getByText('Arid Lancer · level 1', { exact: true })).toBeVisible();
 });
 
-test('axe finds nothing on the build screen', async ({ page }) => {
+test('axe finds nothing on the build screen, whose top bar has Report a bug', async ({ page }) => {
   await page.goto('/build');
+  const report = page.getByRole('link', { name: 'Report a bug' });
+  await expect(report).toBeVisible();
+  await expect(report).toHaveAttribute(
+    'href',
+    'https://github.com/kouks/cephalon-abacus/issues/new?template=bug-report.yml',
+  );
+  await expect(report).toHaveAttribute('target', '_blank');
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-aria-components';
 
 import { Button } from '@/ui/Button/Button';
+import { LinkButton } from '@/ui/LinkButton/LinkButton';
 import { Logo } from '@/ui/Logo/Logo';
 
 import * as styles from './TopBar.css';
@@ -19,7 +20,12 @@ export type TopBarProps = {
   readonly isTitle?: boolean;
 };
 
-/** The app's name, a link home, its builds, the game version it is for, Rivens and Share. */
+const BUG_REPORT = 'https://github.com/kouks/cephalon-abacus/issues/new?template=bug-report.yml';
+
+/**
+ * The app's name, a link home, its builds, the game version it is for, Report a bug, Rivens and
+ * Share.
+ */
 export const TopBar = (props: TopBarProps) => {
   const { version, Name, handleRivens } = useTopBar(props);
   return (
@@ -33,6 +39,9 @@ export const TopBar = (props: TopBarProps) => {
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>
+        <LinkButton variant="ghost" href={BUG_REPORT} target="_blank">
+          Report a bug
+        </LinkButton>
         <Button variant="ghost" onPress={handleRivens}>
           Rivens
         </Button>
