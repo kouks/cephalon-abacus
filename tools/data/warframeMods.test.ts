@@ -150,6 +150,20 @@ describe('the elemental augments: damage that never combines (their pages, ABA-5
   });
 });
 
+describe('Nourish, an ability that adds an element (its page, ABA-553)', () => {
+  it('gives +75% Viral × strength, subsumed +45%', () => {
+    expect(shareOf({ modules: ['nourish'], abilityStrength: 1.3 }, 'viral')).toBeCloseTo(0.975, 1);
+    const subsumed = { modules: ['nourish-subsumed'], abilityStrength: 1.3 };
+    expect(shareOf(subsumed, 'viral')).toBeCloseTo(0.585, 1);
+  });
+
+  it('adds its Viral to the Viral a Cold and a Toxin mod make', () => {
+    const mods = ['cryo-rounds', 'infected-clip'];
+    expect(shareOf({ modules: mods }, 'viral')).toBeCloseTo(1.8, 1);
+    expect(shareOf({ modules: [...mods, 'nourish'] }, 'viral')).toBeCloseTo(2.55, 1);
+  });
+});
+
 describe('the pages’ worked examples (ABA-530)', () => {
   it('Thrall Pact: 100 x (1 + 0.25 x 1.3 x 4 + 1.65) = 395', () => {
     const stacks = { sourceId: 'thrall-pact', trigger: 'onAbilityCast', stacks: 4 };
