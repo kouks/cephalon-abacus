@@ -44,10 +44,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Roar at the player's 245% strength. */
+/** Roar at the player's 245% strength, locked until Override is on. */
 export const PlayersStrength: Story = {};
 
-/** Roar at another strength than the player's: a squadmate's 300%. */
+/** Roar overridden at another strength than the player's: a squadmate's 300%. */
 export const OtherStrength: Story = { args: { abilityStrength: 3 } };
 
 /** Damage Blessing doesn't scale, so it has no strength. */
