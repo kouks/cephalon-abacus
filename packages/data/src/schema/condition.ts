@@ -58,6 +58,8 @@ const namedTriggerSchema = z.enum([
   'onAltFireHit',
   /** A kill of an enemy with Heat on it: the Topaz Archon Shard. */
   'onHeatKill',
+  /** Each 3,000 Overguard the player gains: Arcane Truculence's Viral wave (ABA-518). */
+  'onOverguardGained',
   'whileOvershields',
   /** While the player has 90% of their energy or more: Primary Overcharge. */
   'whileEnergyAt90',

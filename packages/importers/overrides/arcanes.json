@@ -307,6 +307,27 @@
       }
     },
     {
+      "module": "arcane-truculence",
+      "reason": "Its text isn't an `On …:` header. Its page: a 30 m wave that puts 10 Viral stacks on the enemies it reaches, at each 3,000 Overguard the player gains, a switch a fight never meets. Its page doesn't say how long they last, nor whether the wave deals damage: they stay all fight, the larger of them and the scenario's own, and the wave deals none (Pavel, ABA-518).",
+      "fields": {
+        "compat": {
+          "slots": ["primary", "secondary", "melee"]
+        },
+        "effects": [
+          {
+            "bucket": "status.held.virus",
+            "op": "ADD",
+            "value": 10,
+            "perRank": [1, 1, 1, 1, 1, 1],
+            "condition": {
+              "trigger": "onOverguardGained",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    {
       "module": "cascadia-accuracy",
       "reason": "Its critical chance is on weak point hits alone, which is Pistol Acuity's bucket: the wiki's page says it is additive to Pistol Gambit and Pistol Acuity. A roll is the player's, so its switch sets it (ABA-305).",
       "fields": {

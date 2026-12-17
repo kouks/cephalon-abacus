@@ -23,10 +23,13 @@ const attackOf = (weaponId: string, modules: readonly string[] = []) => {
   return must(metrics.byAttack[0], 'An attack');
 };
 
-const baseOf = (weaponId: string, modules: readonly string[] = []) => {
+const factorOf = (name: string, weaponId: string, modules: readonly string[] = []) => {
   const hit = must(attackOf(weaponId, modules).shots[0]?.shot.hits[0], 'A hit').hit;
-  return hit.trace.factors.find(({ name }) => name === 'base')?.value ?? 0;
+  return hit.trace.factors.find((factor) => factor.name === name)?.value ?? 0;
 };
+
+const baseOf = (weaponId: string, modules: readonly string[] = []) =>
+  factorOf('base', weaponId, modules);
 
 const statsOf = (weaponId: string, modules: readonly string[] = []) =>
   attackOf(weaponId, modules).stats;
@@ -65,5 +68,10 @@ describe('the Warframe arcanes that buff weapons (ABA-344)', () => {
     const modded = multiplier(['vital-sense']);
     expect(modded / multiplier([])).toBeCloseTo(2.2, 9);
     expect(multiplier(['vital-sense', 'arcane-crepuscular'])).toBeCloseTo(modded + 3, 9);
+  });
+
+  it('Arcane Truculence: 10 Viral stacks on the enemy all fight, so ×4.25 on its health (ABA-518)', () => {
+    expect(factorOf('amplifier', 'braton')).toBeCloseTo(1, 12);
+    expect(factorOf('amplifier', 'braton', ['arcane-truculence'])).toBeCloseTo(1 + 1 + 9 * 0.25, 9);
   });
 });

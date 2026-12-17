@@ -458,6 +458,29 @@
       ]
     },
     {
+      "id": "arcane-truculence",
+      "name": "Arcane Truculence",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadialViralAttackOnOverguardGain",
+      "source": "https://wiki.warframe.com/w/Arcane_Truculence",
+      "gameVersion": "45.0.3",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "When gaining 3,000 or more Overguard threshold, release a 30m Radial Attack that applies max Viral Status stacks."
+      ],
+      "compat": { "slots": ["primary", "secondary", "melee"] },
+      "effects": [
+        {
+          "bucket": "status.held.virus",
+          "op": "ADD",
+          "value": 10,
+          "condition": { "trigger": "onOverguardGained", "target": "self" },
+          "perRank": [1, 1, 1, 1, 1, 1]
+        }
+      ]
+    },
+    {
       "id": "arcane-velocity",
       "name": "Arcane Velocity",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",

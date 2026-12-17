@@ -160,6 +160,7 @@ describe('buckets.json', () => {
         "status.damage | STACKING_MULTIPLY | proc | proc 1 |  | ",
         "status.damageOf | STACKING_MULTIPLY | proc | proc 1 | any | ",
         "status.most | ADD | target |  | any | ",
+        "status.held | ADD | target |  | any | ",
         "base.multishot | ADD | stats | direct 1, aoe 1 |  | ",
         "multishot | STACKING_MULTIPLY | stats | direct 1, aoe 1 |  | ",
         "fireRate | STACKING_MULTIPLY | stats |  |  | ",
@@ -223,6 +224,7 @@ describe('every item', () => {
       'rend 45.0.3',
       'status.damageOf 45.0.3',
       'status.most 45.0.3',
+      'status.held 45.0.3',
     ]);
   });
 });

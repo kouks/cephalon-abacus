@@ -447,6 +447,17 @@
       "members": "any"
     },
     {
+      "id": "status.held",
+      "name": "Stacks of a status the build keeps on the enemy all fight, by status",
+      "source": "https://wiki.warframe.com/w/Arcane_Truculence",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "target",
+      "confidence": "W",
+      "members": "any"
+    },
+    {
       "id": "base.multishot",
       "name": "Base multishot added",
       "source": "https://wiki.warframe.com/w/Incarnon",
