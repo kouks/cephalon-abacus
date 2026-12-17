@@ -27,7 +27,10 @@ export const inflictedBy = (
   });
 
 /** What an attack's procs bring of the build: the stacks modules inflict and the hooks that add procs. */
-export const procsOf = ({ inflicts, procHooks }: Pick<Collected, 'inflicts' | 'procHooks'>) => ({
+export const procsOf = (
+  { inflicts, procHooks }: Pick<Collected, 'inflicts' | 'procHooks'>,
+  attackTags: ReadonlySet<string>,
+) => ({
   inflicts,
-  ...(procHooks === undefined ? {} : { procHooks }),
+  ...(procHooks === undefined ? {} : { procHooks: { ...procHooks, attackTags } }),
 });

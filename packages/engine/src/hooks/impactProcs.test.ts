@@ -13,6 +13,7 @@ const context = (change: object = {}) => ({
   pellets: 1,
   fireRate: 8,
   weakPoint: false,
+  attackTags: new Set<string>(),
   share: 1,
   assumptions: DEFAULT_ASSUMPTIONS,
   ...change,

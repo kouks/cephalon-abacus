@@ -97,7 +97,7 @@ export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}):
     rates: attackRates(weapon, attack, stats),
     composition,
     spawns: spawnsOf(loadout.collected.spawns, library, { weapon, tags: selection.attackTags }),
-    ...procsOf(loadout.collected),
+    ...procsOf(loadout.collected, selection.attackTags),
     hooks: patched,
     ...(combo === undefined ? {} : { combo: moment.variables.comboTier + 1 }),
     ...sniperOf(sniper, stats.multishot.value),

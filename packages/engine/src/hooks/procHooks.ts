@@ -9,6 +9,8 @@ export type ProcHooks = {
   readonly basesOf: ReadonlyMap<string, readonly string[]>;
   /** Each hook's module's rank, as a share of its most: 1 for the weapon's own. */
   readonly shares: ReadonlyMap<string, number>;
+  /** The attack's tags, which `buildAttack` adds: Archon Vitality reads `POWER_WEAPON`. */
+  readonly attackTags?: ReadonlySet<string>;
 };
 
 /** Each combined status's base statuses, from the damage types its type combines (BIBLE §6). */

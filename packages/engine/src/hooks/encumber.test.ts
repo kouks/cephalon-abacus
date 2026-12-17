@@ -12,6 +12,7 @@ const context = (pellets: number) => ({
   pellets,
   fireRate: 1,
   weakPoint: false,
+  attackTags: new Set<string>(),
   share: 1,
   assumptions: DEFAULT_ASSUMPTIONS,
 });
