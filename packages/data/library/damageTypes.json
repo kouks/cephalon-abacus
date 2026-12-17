@@ -219,6 +219,51 @@
       "bypassArmor": false
     },
     {
+      "id": "bind",
+      "name": "Bind",
+      "source": "https://wiki.warframe.com/w/Damage/Bind_Damage",
+      "gameVersion": "45.0.3",
+      "group": "combined",
+      "combinesFrom": ["impact", "tau"],
+      "proc": "bind",
+      "layers": {
+        "overguard": 1,
+        "shield": 1,
+        "health": 1
+      },
+      "bypassArmor": false
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "source": "https://wiki.warframe.com/w/Damage/Marrow_Damage",
+      "gameVersion": "45.0.3",
+      "group": "combined",
+      "combinesFrom": ["puncture", "tau"],
+      "proc": "marrow",
+      "layers": {
+        "overguard": 1,
+        "shield": 1,
+        "health": 1
+      },
+      "bypassArmor": false
+    },
+    {
+      "id": "rend",
+      "name": "Rend",
+      "source": "https://wiki.warframe.com/w/Damage/Rend_Damage",
+      "gameVersion": "45.0.3",
+      "group": "combined",
+      "combinesFrom": ["slash", "tau"],
+      "proc": "rend",
+      "layers": {
+        "overguard": 1,
+        "shield": 1,
+        "health": 1
+      },
+      "bypassArmor": false
+    },
+    {
       "id": "true",
       "name": "True",
       "source": "https://wiki.warframe.com/w/Damage/True_Damage",

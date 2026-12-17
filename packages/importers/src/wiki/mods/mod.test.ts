@@ -34,6 +34,18 @@ describe('a wiki mod, as our module (ABA-159)', () => {
     expect(notes).toEqual([]);
   });
 
+  it('reads Tau as an element, and an empty internal name as none (ABA-101)', () => {
+    const { mod, notes } = modFrom(`{
+      Name = "Sensate Rounds", Type = "Rifle", MaxRank = 5, InternalName = "",
+      Description = "+90% <DT_SENTIENT_COLOR>Tau Damage",
+    }`);
+    expect(mod).not.toHaveProperty('uniqueName');
+    expect(mod.effects).toEqual([
+      { bucket: 'damage.element.tau', op: 'STACKING_MULTIPLY', value: 0.9 },
+    ]);
+    expect(notes).toEqual([]);
+  });
+
   it('maps its fields, and names its group after the shortest mod it excludes', () => {
     const { mod } = modFrom(`{
       Name = "Primed Hell's Chamber", Type = "Shotgun", MaxRank = 10, Set = "Hunter Set",

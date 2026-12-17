@@ -75,6 +75,8 @@ export const PERCENT_STATS: Readonly<Record<string, Stat>> = {
   },
   'Status Chance per Combo Multiplier': { bucket: 'status.chanceCombo', times: 'comboTier' },
   ...byName(ELEMENTS, 'damage.element'),
+  // Tau adds to base damage as an element does (the wiki's Tau Damage page, ABA-101).
+  'Tau Damage': { bucket: 'damage.element.tau' },
   ...byName(PHYSICAL, 'damage.ips'),
 };
 

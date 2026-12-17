@@ -9,7 +9,7 @@ import type { Located } from './readItems';
 
 const pairOf = ({ combinesFrom }: DamageTypeRule) => [...(combinesFrom ?? [])].sort().join(' + ');
 
-/** The first type each pair of primaries makes. */
+/** The first type each pair makes. */
 const makersOf = (located: readonly Located<DamageTypeRule>[]) => {
   const makers = new Map<string, DamageType>();
   for (const { item } of located) {
@@ -18,7 +18,24 @@ const makersOf = (located: readonly Located<DamageTypeRule>[]) => {
   return makers;
 };
 
-/** Every damage type has a rule, and each secondary has two primaries to itself. */
+type Groups = ReadonlyMap<DamageType, DamageTypeRule['group']>;
+
+/** A secondary's parts are primaries; a combined type's are a physical type and a special one. */
+const partsWrong = ({ group, combinesFrom }: DamageTypeRule, groups: Groups) => {
+  const parts: readonly DamageType[] = combinesFrom ?? [];
+  if (group !== 'combined') {
+    return parts
+      .filter((part) => groups.get(part) !== 'primary')
+      .map((part) => `"${part}" is not a primary`);
+  }
+  const kinds = parts.map((part) => groups.get(part)).sort();
+  const pair = parts.join(' + ');
+  return kinds.join() === 'physical,special'
+    ? []
+    : [`${pair} is not a physical and a special type`];
+};
+
+/** Every damage type has a rule, and each secondary or combined type has its two to itself. */
 export const checkDamageTypes = (
   located: readonly Located<DamageTypeRule>[],
 ): readonly LibraryError[] => {
@@ -30,13 +47,10 @@ export const checkDamageTypes = (
   );
   const wrong = located.flatMap(({ item, file, index }) => {
     const path = ['items', index, 'combinesFrom'];
-    const parts = item.combinesFrom ?? [];
     const maker = makers.get(pairOf(item));
     return [
-      ...parts
-        .filter((part) => groups.get(part) !== 'primary')
-        .map((part) => errorAt(file, path, `"${part}" is not a primary`)),
-      ...(parts.length === 0 || maker === item.id
+      ...partsWrong(item, groups).map((message) => errorAt(file, path, message)),
+      ...(item.combinesFrom === undefined || maker === item.id
         ? []
         : [errorAt(file, path, `${pairOf(item)} already makes "${String(maker)}"`)]),
     ];

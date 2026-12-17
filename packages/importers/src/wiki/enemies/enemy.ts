@@ -1,6 +1,15 @@
 import type { LuaTable } from '../lua';
 import type { Notes } from '../read';
-import { field, listAt, lookup, numberAt, slugOf, stringAt, tableAt } from '../read';
+import {
+  field,
+  internalNameAt,
+  listAt,
+  lookup,
+  numberAt,
+  slugOf,
+  stringAt,
+  tableAt,
+} from '../read';
 
 import type { TablePart, TableRow } from './bodyParts';
 import {
@@ -81,9 +90,6 @@ const statsOf = (stats: LuaTable) => ({
   baseOverguard: numberAt(stats, 'Overguard') ?? 0,
 });
 
-/** Many entries have an empty `InternalName`: none. */
-const nonEmpty = (text: string | undefined) => (text === '' ? undefined : text);
-
 /** Shields on an enemy whose curves don't grow them (Mutalist Alad V): a note. */
 const noteShields = (profile: string | undefined, stats: LuaTable, notes: Notes) => {
   if (profile === undefined || !UNSHIELDED.has(profile)) return;
@@ -105,7 +111,7 @@ export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
   return {
     id: slugOf(context.key),
     name,
-    ...field('uniqueName', nonEmpty(stringAt(general, 'InternalName'))),
+    ...field('uniqueName', internalNameAt(general)),
     source: `https://wiki.warframe.com/w/${link}`,
     gameVersion,
     ...field('faction', faction),

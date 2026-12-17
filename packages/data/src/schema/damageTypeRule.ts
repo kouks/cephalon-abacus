@@ -22,18 +22,23 @@ const pairSchema = z
 export const damageTypeRuleSchema = object({
   ...itemShape,
   id: damageTypeSchema,
-  group: z.enum(['physical', 'primary', 'secondary', 'special']),
-  /** The two primaries a secondary combines from. */
+  /** `combined`: a physical type paired with Tau, as Bind is with Impact (BIBLE §6). */
+  group: z.enum(['physical', 'primary', 'secondary', 'special', 'combined']),
+  /** The two types it combines from: two primaries for a secondary, Impact and Tau for Bind. */
   combinesFrom: pairSchema.exactOptional(),
   /** The status effect it procs. Absent: none. */
   proc: slugSchema.exactOptional(),
   /** The layers it damages, each with a multiplier. A layer that is absent is skipped. */
   layers: z.partialRecord(layerSchema, positive).readonly(),
   bypassArmor: z.boolean(),
-}).refine(({ group, combinesFrom }) => (group === 'secondary') === (combinesFrom !== undefined), {
-  path: ['combinesFrom'],
-  error: 'Secondaries, and only they, combine from two primaries',
-});
+}).refine(
+  ({ group, combinesFrom }) =>
+    (group === 'secondary' || group === 'combined') === (combinesFrom !== undefined),
+  {
+    path: ['combinesFrom'],
+    error: 'Secondaries and combined types, and only they, combine from two types',
+  },
+);
 
 export type Layer = z.infer<typeof layerSchema>;
 export type DamageTypeRule = z.infer<typeof damageTypeRuleSchema>;

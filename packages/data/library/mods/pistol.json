@@ -2670,6 +2670,31 @@
       "locks": ["fireRate"]
     },
     {
+      "id": "sensate-shot",
+      "name": "Sensate Shot",
+      "source": "https://wiki.warframe.com/w/Sensate_Shot",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+90% Tau Damage"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "effects": [{ "bucket": "damage.element.tau", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
       "id": "sharpened-bullets",
       "name": "Sharpened Bullets",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/CritDamageWhileAimingPistolMod",

@@ -1384,6 +1384,20 @@
       ]
     },
     {
+      "id": "sensate-shell",
+      "name": "Sensate Shell",
+      "source": "https://wiki.warframe.com/w/Sensate_Shell",
+      "gameVersion": "45.0.3",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 6,
+      "polarity": "naramon",
+      "description": ["+90% Tau Damage"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [{ "bucket": "damage.element.tau", "op": "STACKING_MULTIPLY", "value": 0.9 }]
+    },
+    {
       "id": "shell-compression",
       "name": "Shell Compression",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponAmmoMaxMod",
