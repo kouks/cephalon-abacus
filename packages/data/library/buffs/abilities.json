@@ -610,6 +610,43 @@
       ]
     },
     {
+      "id": "blood-gambit",
+      "name": "Blood Gambit",
+      "source": "https://wiki.warframe.com/w/Blood_Gambit",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary"]
+      },
+      "effects": [
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"],
+            "max": 2
+          },
+          "filter": {
+            "attackTags": ["primary", "secondary"]
+          }
+        },
+        {
+          "bucket": "multishot",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"],
+            "max": 2
+          },
+          "filter": {
+            "attackTags": ["POWER_WEAPON"],
+            "exceptTags": ["melee"]
+          }
+        }
+      ]
+    },
+    {
       "id": "biting-frost",
       "name": "Biting Frost (on frozen enemies)",
       "source": "https://wiki.warframe.com/w/Biting_Frost",
