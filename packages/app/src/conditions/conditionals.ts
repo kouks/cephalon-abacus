@@ -42,6 +42,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onOperatorKill: 'on Operator or Tauron Strike kill',
   onAltFireHit: 'on alternate fire hit',
   onHeatKill: 'on kill of an enemy with Heat',
+  onOverguardGained: 'on gaining 3,000 Overguard',
   whileOvershields: 'while you have overshields',
   whileEnergyAt90: 'while your energy is 90% or more',
   whileBuffingAllies: 'while buffing allies',

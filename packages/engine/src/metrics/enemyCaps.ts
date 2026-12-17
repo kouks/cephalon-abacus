@@ -10,18 +10,22 @@ import type { Capped } from '@/timeline/statusRules';
 /** What the enemy's caps are worked out from: the library, and the build's modules. */
 export type Caps = Pick<Loadout, 'library' | 'collected'>;
 
-const MORE = 'status.most.';
-
 /** The enemy carries one set of statuses for every attack, so no attack's tags pick what raises it. */
 const EVERY_ATTACK: Selection = { scope: 'direct', attackTags: new Set() };
 
-/** The stacks the build adds to each status's most: Bore's +1 Weakened (BIBLE §8, ABA-492). */
-const moreOf = ({ collected, library }: Caps): ReadonlyMap<string, number> =>
+/** The build's total for each status, of the buckets a status each under a prefix. */
+const byStatus = ({ collected, library }: Caps, prefix: string): ReadonlyMap<string, number> =>
   new Map(
     [...totalBuckets(collected, library, { selection: EVERY_ATTACK })]
-      .filter(([bucket, total]) => bucket.startsWith(MORE) && total.contributions.length > 0)
-      .map(([bucket, total]) => [bucket.slice(MORE.length), aggregate(total, 0)]),
+      .filter(([bucket, total]) => bucket.startsWith(prefix) && total.contributions.length > 0)
+      .map(([bucket, total]) => [bucket.slice(prefix.length), aggregate(total, 0)]),
   );
+
+/** The stacks the build adds to each status's most: Bore's +1 Weakened (BIBLE §8, ABA-492). */
+const moreOf = (caps: Caps) => byStatus(caps, 'status.most.');
+
+/** The stacks of each status the build keeps on the enemy all fight: Truculence's Viral (ABA-518). */
+export const heldOf = (caps: Caps) => byStatus(caps, 'status.held.');
 
 /** The enemy's own caps, and the stacks the build adds to a status's most. */
 export const enemyCaps = ({ enemy }: Scenario, loadout: Caps): Capped => {

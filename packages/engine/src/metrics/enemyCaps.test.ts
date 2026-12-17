@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { add, mod } from '@/testing/build';
+import { add, mod, when } from '@/testing/build';
 import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 
 /** Puncture alone, so every hit procs Weakened. */
@@ -40,5 +40,45 @@ describe('a module that raises a status’s most (BIBLE §8, ABA-492)', () => {
       { code: 'statusAboveMost', status: 'weakened', stacks: 6, most: 5 },
     ]);
     expect(above([BORE])).toEqual([]);
+  });
+});
+
+/** Arcane Truculence's 10 Viral stacks, behind its switch (its wiki page). */
+const TRUCULENCE = mod('truculence', [
+  add('status.held.virus', 10, { op: 'ADD', ...when('onOverguardGained') }),
+]);
+
+/** Shots that proc nothing, so what Viral the enemy has is the build's or the scenario's. */
+const PLAIN = attackOf('normal', { statusChance: 0 });
+
+const viralOn = (scenario: object, { held = true, on = true } = {}) => {
+  const { timeline } = simulateBuild({
+    attacks: [PLAIN],
+    modules: held ? [TRUCULENCE] : [],
+    build: { conditionals: { all: on ? 'on' : 'off', overrides: [] } },
+    scenario: { duration: 2, ...scenario },
+  });
+  const steps = timeline.statuses.find(({ status }) => status === 'virus')?.steps ?? [];
+  return [...new Set(steps.map(({ value }) => value))];
+};
+
+describe('a module that keeps a status on the enemy all fight (BIBLE §8, ABA-518)', () => {
+  const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
+
+  it.each([
+    ['expected value', {}],
+    ['a fight', { mode: 'montecarlo', seed: 3, runs: 1, run: 0 }],
+  ])('puts Truculence’s 10 Viral on it with its switch on, in %s', (_, scenario) => {
+    expect(viralOn(scenario)).toEqual([10]);
+  });
+
+  it('puts none with its switch off', () => {
+    expect(viralOn({}, { on: false })).toEqual([]);
+  });
+
+  it('keeps the larger of its stacks and the scenario’s', () => {
+    const scenario = { enemy: { ...enemy, statuses: { virus: 4 } } };
+    expect(viralOn(scenario, { held: false })).toEqual([4]);
+    expect(viralOn(scenario)).toEqual([10]);
   });
 });

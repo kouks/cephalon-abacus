@@ -12,7 +12,7 @@ import type { Capped } from '@/timeline/statusRules';
 import { statusRuleOf } from '@/timeline/statusRules';
 
 import type { Caps } from './enemyCaps';
-import { enemyCaps, withOverguard } from './enemyCaps';
+import { enemyCaps, heldOf, withOverguard } from './enemyCaps';
 
 type OnEnemy = {
   /** Each status's stacks, at no more than the enemy takes. */
@@ -52,14 +52,29 @@ export const enemyStatuses = (
   return { stacks, taken: takenOfStacks(stacks, library), warnings };
 };
 
-/** The statuses the scenario puts on the enemy, under its caps and what the build adds to them. */
+/** The scenario's statuses on the enemy and those the build keeps there, the larger of each (ABA-518). */
+const withHeld = (enemy: Scenario['enemy'], held: ReadonlyMap<string, number>) => {
+  if (held.size === 0) return enemy;
+  const { statuses: given = {} } = enemy;
+  const all = new Set([...Object.keys(given), ...held.keys()]);
+  const most = (status: string) => Math.max(given[status] ?? 0, held.get(status) ?? 0);
+  return {
+    ...enemy,
+    statuses: Object.fromEntries([...all].map((status) => [status, most(status)])),
+  };
+};
+
+/**
+ * The statuses on the enemy, the scenario's and those the build keeps there, under its caps and what
+ * the build adds to them.
+ */
 export const statedStatuses = (
   scenario: Scenario,
   loadout: Caps,
   enemy: Pick<EnemyState, 'left'>,
 ) =>
   enemyStatuses(
-    scenario.enemy,
+    withHeld(scenario.enemy, heldOf(loadout)),
     loadout.library,
     withOverguard(enemyCaps(scenario, loadout), enemy),
   );
