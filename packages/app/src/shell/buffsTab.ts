@@ -5,7 +5,7 @@ import type { Module } from '@abacus/data/schema/module';
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
 import type { HitTrace } from '@abacus/engine';
 
-import { choosesElement, DEFAULT_ELEMENT, reloadsByCast } from '@/buffs/buffs';
+import { choosesElement, DEFAULT_ELEMENT, reloadsByCast, weaponTagsOf } from '@/buffs/buffs';
 import { patchedBuild } from '@/combat/combat';
 import { type Switched, stackNoun, startingStacks, withStacks } from '@/conditions/conditionals';
 import { defined } from '@/ui/props';
@@ -14,6 +14,9 @@ import { type Build, withBuffs } from './builds';
 import type { ConditionsSectionProps } from './ConditionsSection/ConditionsSection';
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
+
+const weaponOf = ({ library, build }: ConditionsSectionProps) =>
+  must(library.weapons.get(build.build.weaponId), 'The build’s weapon is in the library');
 
 /** The stacks a buff starts with, where it has a conditional: Vicious Bond's companion hits. */
 const stacksOf = ({ build, onChange }: ConditionsSectionProps, switched: Switched | undefined) => {
@@ -77,11 +80,13 @@ export const chipsOf = (props: ConditionsSectionProps, hit: HitTrace | undefined
   const replace = (buff: ModuleInstance, next: ModuleInstance) => {
     write(buffs.map((each) => (each === buff ? next : each)));
   };
+  const tags = weaponTagsOf(weaponOf(props));
   return buffs.map((buff) => {
     const module = must(library.modules.get(buff.moduleId), 'A buff is in the library');
     return {
       key: buff.moduleId,
       module,
+      tags,
       ...defined({
         abilityStrength: buff.abilityStrength,
         element: buff.element,
@@ -120,13 +125,11 @@ const isExclusive = (library: Library, a: string, b: string) => {
 export const pickerOf = (props: ConditionsSectionProps) => {
   const { library, build, onChange } = props;
   const buffs = build.buffs ?? [];
-  const weapon = must(
-    library.weapons.get(build.build.weaponId),
-    'The build’s weapon is in the library',
-  );
+  const weapon = weaponOf(props);
   return {
     modules: [...library.modules.values()],
     slot: weapon.slot,
+    tags: weaponTagsOf(weapon),
     added: buffs.map(({ moduleId }) => moduleId),
     onChange: (moduleId: string, isAdded: boolean) => {
       const others = buffs.filter(

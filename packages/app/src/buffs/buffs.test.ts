@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleOf } from '@/testing/library';
+import { moduleOf, weaponOf } from '@/testing/library';
 
-import { givesOf, isWarframeArcane, scalesWithStrength } from './buffs';
+import { givesOf, isWarframeArcane, scalesWithStrength, weaponTagsOf } from './buffs';
 
 describe('isWarframeArcane', () => {
   it('tells a Warframe arcane from a weapon arcane', () => {
@@ -35,7 +35,7 @@ describe('givesOf', () => {
   it('says an extra hit by its type', () => {
     expect(givesOf(moduleOf('toxic-lash'), 1)).toBe('+30% as Toxin');
     expect(givesOf(moduleOf('resupply'), 2)).toBe('+50% as an element');
-    expect(givesOf(moduleOf('resupply'), 2, 'viral')).toBe('+50% as Viral');
+    expect(givesOf(moduleOf('resupply'), 2, { element: 'viral' })).toBe('+50% as Viral');
   });
 });
 
@@ -48,5 +48,21 @@ describe('givesOf, on the enemy', () => {
     expect(givesOf(moduleOf('seeking-shuriken'), 1)).toBe('-70% armor');
     expect(givesOf(moduleOf('polarize'), 1)).toBe('-400 armor');
     expect(givesOf(moduleOf('vicious-bond'), 1)).toBe('-15% armor a hit');
+  });
+});
+
+describe('givesOf, on a weapon', () => {
+  const on = (id: string) => ({ tags: weaponTagsOf(weaponOf(id)) });
+
+  it('caps each value and adds those that reach the weapon: Blood Gambit on Corecracker', () => {
+    const gambit = moduleOf('blood-gambit');
+    expect(givesOf(gambit, 3.29, on('braton'))).toBe('+200% multishot');
+    expect(givesOf(gambit, 3.29, on('corecracker'))).toBe('+400% multishot');
+    expect(givesOf(gambit, 1, on('corecracker'))).toBe('+150% multishot');
+  });
+
+  it('says what reaches the weapon: Metronome’s melee damage on a sword', () => {
+    expect(givesOf(moduleOf('metronome'), 1, on('braton'))).toBe('+30% multishot');
+    expect(givesOf(moduleOf('metronome'), 1, on('gram-prime'))).toBe('+30% damage');
   });
 });

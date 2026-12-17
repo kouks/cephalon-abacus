@@ -32,7 +32,7 @@ export const useBuffChip = (props: BuffChipProps) => {
   const element = elementOf(props);
   const scales = scalesWithStrength(module);
   return {
-    gives: givesOf(module, strength, props.element),
+    gives: givesOf(module, strength, { element: props.element, tags: props.tags }),
     element,
     hasControls:
       scales || element !== undefined || props.stacks !== undefined || props.reload !== undefined,

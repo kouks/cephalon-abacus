@@ -14,6 +14,8 @@ export type BuffPickerProps = {
   readonly modules: readonly Module[];
   /** The build's weapon's: it lists only what reaches it. */
   readonly slot: Slot;
+  /** Its tags (`weaponTagsOf`): what a buff gives is what reaches it. */
+  readonly tags?: ReadonlySet<string>;
   /** The ids of those in the fight: ticked. */
   readonly added: readonly string[];
   /** One ticked, to add it after the others, or unticked, to take it out. */

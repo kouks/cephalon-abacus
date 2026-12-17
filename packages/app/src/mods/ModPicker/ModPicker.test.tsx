@@ -44,6 +44,12 @@ const picker = (filter?: ModFilter) => {
   return Object.assign(onPick, { onEquip });
 };
 
+/** Pasted, not typed: each key re-renders every mod, which took CI past its 5 s under coverage. */
+const searchFor = async (text: string) => {
+  await userEvent.clear(screen.getByRole('searchbox', { name: 'Search mods' }));
+  await userEvent.paste(text);
+};
+
 it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
   const onPick = picker();
   await userEvent.tab();
@@ -60,14 +66,14 @@ it('finds a mod and picks it at its max rank, by keyboard alone', async () => {
 
 it('picks a mod at its max rank by a click', async () => {
   const onPick = picker();
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
+  await searchFor('split chamber');
   await userEvent.click(screen.getByRole('row', { name: /^Split Chamber/ }));
   expect(onPick).toHaveBeenCalledWith('split-chamber', 5);
 });
 
 it('leaves out what the build has on, and says what that excludes', async () => {
   picker();
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'serration');
+  await searchFor('serration');
   const rows = screen.getAllByRole('row').map((row) => row.textContent);
   expect(rows).toHaveLength(3);
   expect(rows.every((row) => row.includes("Can't go with Serration"))).toBe(true);
@@ -75,7 +81,7 @@ it('leaves out what the build has on, and says what that excludes', async () => 
 
 it('says so when nothing matches', async () => {
   picker();
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'zzz');
+  await searchFor('zzz');
   expect(screen.getAllByText('Nothing fits')).toHaveLength(1);
   // The search shows what was typed; the message doesn't quote it.
   expect(screen.getByText(/^No mods for [\w ]+ match\.$/)).toBeTruthy();
@@ -83,11 +89,9 @@ it('says so when nothing matches', async () => {
 
 it('lists exilus mods with the rest, and no arcanes, which have a dialog of their own', async () => {
   picker();
-  const search = screen.getByRole('searchbox', { name: 'Search mods' });
-  await userEvent.type(search, 'ammo drum');
+  await searchFor('ammo drum');
   expect(screen.getByRole('row', { name: /^Ammo Drum/ })).toBeTruthy();
-  await userEvent.clear(search);
-  await userEvent.type(search, 'merciless');
+  await searchFor('merciless');
   expect(screen.queryByRole('row', { name: /Merciless/ })).toBeNull();
   expect(screen.getByText('Nothing fits')).toBeTruthy();
 });
@@ -110,7 +114,7 @@ it('shows damage or exilus mods alone, and both once the chosen one is pressed a
 
 it('puts a right-clicked mod in the first free slot, at its max rank', async () => {
   const { onEquip } = picker();
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'split chamber');
+  await searchFor('split chamber');
   await userEvent.pointer({
     keys: '[MouseRight]',
     target: screen.getByRole('row', { name: /^Split Chamber/ }),
@@ -132,7 +136,7 @@ const names = () => screen.getAllByRole('row').map((row) => row.textContent);
 
 it('finds a combined element by its parts', async () => {
   picker();
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search mods' }), 'toxin');
+  await searchFor('toxin');
   expect(names().some((name) => name.includes('Malignant Force'))).toBe(true);
 });
 

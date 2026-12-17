@@ -24,8 +24,8 @@ const railOf = (listed: readonly Module[], added: readonly string[]) => {
 };
 
 /** A buff's checkbox, saying what it gives at 100% strength; "or" before the second of a choice. */
-const boxOf = ({ added, onChange }: BuffPickerProps, module: Module, index: number) => {
-  const gives = givesOf(module, 1);
+const boxOf = ({ added, tags, onChange }: BuffPickerProps, module: Module, index: number) => {
+  const gives = givesOf(module, 1, { tags });
   return {
     id: module.id,
     label: module.name,
