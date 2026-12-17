@@ -276,6 +276,48 @@
       ]
     },
     {
+      "id": "nourish",
+      "name": "Nourish",
+      "source": "https://wiki.warframe.com/w/Nourish",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "exclusiveGroup": "nourish",
+      "effects": [
+        {
+          "bucket": "damage.element.viral",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.75,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nourish-subsumed",
+      "name": "Nourish (subsumed)",
+      "source": "https://wiki.warframe.com/w/Nourish",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted", "companion"]
+      },
+      "exclusiveGroup": "nourish",
+      "effects": [
+        {
+          "bucket": "damage.element.viral",
+          "op": "STACKING_MULTIPLY",
+          "value": {
+            "value": 0.45,
+            "times": ["abilityStrength"]
+          }
+        }
+      ]
+    },
+    {
       "id": "redline",
       "name": "Redline (at full battery)",
       "source": "https://wiki.warframe.com/w/Redline",
