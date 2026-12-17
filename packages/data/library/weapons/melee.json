@@ -40,7 +40,14 @@
                   "With Armor Over 450: +70% Heavy Attack Efficiency."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 150 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 150 },
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": { "value": 0.7, "times": ["armor"], "over": 450, "per": 1, "max": 0.7 }
+                  }
+                ]
               },
               {
                 "id": "ack-brunt-shieldmaidens-rush",
@@ -500,7 +507,15 @@
                   "With Overshields: +80% Heavy Attack Efficiency."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -2861,7 +2876,19 @@
                   "On Primary Kill: +1 Initial Combo. Stacks up to 100x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  {
+                    "bucket": "combo.initial",
+                    "op": "ADD",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onPrimaryKill",
+                      "target": "self",
+                      "stacks": { "max": 100, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "ceramic-dagger-breachers-opportunity",
@@ -2874,7 +2901,19 @@
                   "On Shield Break: Increase Base Damage by +80 for 8s."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 120 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 120 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 80,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2928,7 +2967,14 @@
                   "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 2,
+                    "condition": { "trigger": "onWeaponSwap", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "ceramic-dagger-absolute-dominion",
@@ -5810,7 +5856,19 @@
                   "On Heavy Attack Kill: +100% Heavy Attack Wind Up Speed for 8s"
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "heavy.windUp",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onHeavyAttackKill",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "destreza-piercing-stature",
@@ -5823,7 +5881,19 @@
                   "On Puncture Status Effect: Gain +20% Status Chance for 6 seconds. Stacks 5x"
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onStatus:puncture",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -6046,7 +6116,19 @@
                   "On Heavy Attack Kill: +100% Heavy Attack Wind Up Speed for 8s"
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
+                  {
+                    "bucket": "heavy.windUp",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onHeavyAttackKill",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "destreza-piercing-stature",
@@ -6059,7 +6141,19 @@
                   "On Puncture Status Effect: Gain +20% Status Chance for 6 seconds. Stacks 5x"
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onStatus:puncture",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -7387,7 +7481,19 @@
                   "On striking target with final move of Neutral Combo: +30% Attack Speed for 33s."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 90 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 90 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onComboFinalHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 33 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -14013,7 +14119,15 @@
                   "With Dread and Despair equipped: +30 Initial Combo."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "combo.initial",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "whileStalkerSet", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -15087,7 +15201,19 @@
                   "On Airborne Melee Kill: +50% Melee Damage for 10s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onMeleeKill",
+                      "requires": ["whileAirborne"],
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "innodem-protracted-execution",
@@ -15112,7 +15238,18 @@
                 "kind": "evolution",
                 "description": ["On Finisher: +40% Heavy Attack Efficiency for 40s"],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onFinisher",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 40 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "innodem-stunning-brutality",
@@ -20992,7 +21129,19 @@
                   "On Equip: +30% Attack Speed for 4s."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 80 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "nami-solo-masters-flourish",
@@ -22393,7 +22542,19 @@
                   "On Critical Hit: +8% Status Damage for 10s. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 60 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 60 },
+                  {
+                    "bucket": "status.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.08,
+                    "condition": {
+                      "trigger": "onCrit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -22665,7 +22826,19 @@
                   "On Critical Hit: +6% Status Damage for 10s. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "status.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.06,
+                    "condition": {
+                      "trigger": "onCrit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -24282,7 +24455,18 @@
                 "kind": "evolution",
                 "description": ["On Slide Kill: +50% Heavy Attack Efficiency for 30s"],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onSlideKill",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 30 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "praedos-kinetic-harmony",
@@ -25424,7 +25608,15 @@
                   "With Overshields: +80% Heavy Attack Efficiency."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "skana-wartime-nerve",
@@ -29753,7 +29945,14 @@
                   "With Armor Over 450: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": { "value": 40, "times": ["armor"], "over": 450, "per": 1, "max": 40 }
+                  }
+                ]
               }
             ]
           },
@@ -29805,7 +30004,18 @@
                   "On Killing Enemy With 3+ Cold Stacks: +15 Initial Combo for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "combo.initial",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onColdKill",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sibear-absolute-valor",
@@ -29827,7 +30037,14 @@
                   "On First Attack With Primary Equipped: Increase Base Critical Damage Multiplier by +2x."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 2,
+                    "condition": { "trigger": "onWeaponSwap", "target": "self" }
+                  }
+                ]
               }
             ]
           }
@@ -30366,7 +30583,15 @@
                   "With Overshields: +80% Heavy Attack Efficiency."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "skana-wartime-nerve",
@@ -30606,7 +30831,15 @@
                   "With Overshields: +80% Heavy Attack Efficiency."
                 ],
                 "compat": { "slots": ["melee"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "skana-wartime-nerve",
@@ -33231,7 +33464,18 @@
                 "kind": "evolution",
                 "description": ["On Weapon Status Effect: +0.1 Range for 8 seconds. Stacks 20x"],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "range",
+                    "op": "ADD",
+                    "value": 0.1,
+                    "condition": {
+                      "trigger": "onStatus",
+                      "target": "self",
+                      "stacks": { "max": 20, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "thalys-whirling-flurry",

@@ -4,6 +4,8 @@ import type { Conditionals, ConditionalState } from '@abacus/data/schema/conditi
 import { NEVER_MET } from '@abacus/data/schema/neverMet';
 import type { HitTrace } from '@abacus/engine';
 
+import { EVOLUTION_WORDS } from './evolutionWords';
+
 /** One of a build's conditionals, as the engine lists it in a hit's trace (BIBLE §13). */
 export type Switched = NonNullable<HitTrace['switches']>[number];
 
@@ -60,6 +62,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileLastInMagazine: 'on the last shot of a magazine',
   whileOutsideField: 'shot from outside its field',
   incarnonFormActive: 'in Incarnon form',
+  ...EVOLUTION_WORDS,
 };
 
 /** What a stack counts, where a trigger's stacks are something the player counts (ABA-328). */

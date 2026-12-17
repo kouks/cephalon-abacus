@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { damageTypeSchema } from './damageType';
+import { EVOLUTION_TRIGGERS } from './evolutionTriggers';
 import { list, object, positive, positiveInt } from './primitives';
 
 /**
@@ -100,6 +101,7 @@ const namedTriggerSchema = z.enum([
    */
   'whileOutsideField',
   'incarnonFormActive',
+  ...EVOLUTION_TRIGGERS,
 ]);
 
 export const triggerSchema = z.union(

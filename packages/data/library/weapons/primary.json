@@ -1292,7 +1292,15 @@
                   "On Reload From Empty: Increase Base Damage by +14."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 14,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boar-fortress-salvo",
@@ -1305,7 +1313,14 @@
                   "With Armor Over 450: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 16 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 4, "times": ["armor"], "over": 450, "per": 1, "max": 4 }
+                  }
+                ]
               }
             ]
           },
@@ -1320,7 +1335,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boar-mercenary-chamber",
@@ -1474,7 +1496,15 @@
                   "On Reload From Empty: Increase Base Damage by +14."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 14,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boar-fortress-salvo",
@@ -1487,7 +1517,14 @@
                   "With Armor Over 450: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 16 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 4, "times": ["armor"], "over": 450, "per": 1, "max": 4 }
+                  }
+                ]
               }
             ]
           },
@@ -1502,7 +1539,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boar-mercenary-chamber",
@@ -1659,7 +1703,15 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 18 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 18 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -1672,7 +1724,19 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -1822,7 +1886,15 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 4 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -1835,7 +1907,19 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 0 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 0 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2001,7 +2085,21 @@
                   "With Channeled Ability active: Increase Base Damage by +30. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-munitions-grit",
@@ -2014,7 +2112,10 @@
                   "Multishot consumes ammo directly from Capacity and does +60% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 14 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 14 },
+                  { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.2 }
+                ]
               }
             ]
           },
@@ -2082,7 +2183,14 @@
                   "With Critical Chance Below 50%: Increase Base Critical Damage Multiplier by +3.4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3.4,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-survivors-edge",
@@ -2186,7 +2294,21 @@
                   "With Channeled Ability active: Increase Base Damage by +38. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 4 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 38,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-munitions-grit",
@@ -2199,7 +2321,10 @@
                   "Multishot consumes ammo directly from Capacity and does +54% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 2 },
+                  { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.2 }
+                ]
               }
             ]
           },
@@ -2267,7 +2392,14 @@
                   "With Critical Chance Below 50%: Increase Base Critical Damage Multiplier by +3.0x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-survivors-edge",
@@ -2372,7 +2504,21 @@
                   "With Channeled Ability active: Increase Base Damage by +34. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 34,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-munitions-grit",
@@ -2385,7 +2531,10 @@
                   "Multishot consumes ammo directly from Capacity and does +58% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 8 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 8 },
+                  { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.2 }
+                ]
               }
             ]
           },
@@ -2453,7 +2602,14 @@
                   "With Critical Chance Below 50%: Increase Base Critical Damage Multiplier by +3.0x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-survivors-edge",
@@ -2641,7 +2797,14 @@
                   "With Armor Over 450: +2 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 42 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 2, "times": ["armor"], "over": 450, "per": 1, "max": 2 }
+                  }
+                ]
               }
             ]
           },
@@ -2666,7 +2829,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "burston-kinetic-battle",
@@ -2691,7 +2861,23 @@
                 "kind": "evolution",
                 "description": ["On Full Burst Hit: +20% Damage, resets on Reload."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "resetOn": "onReload"
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "burston-absolute-valor",
@@ -2821,7 +3007,14 @@
                   "With Armor Over 450: +2 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 42 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 42 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 2, "times": ["armor"], "over": 450, "per": 1, "max": 2 }
+                  }
+                ]
               }
             ]
           },
@@ -2846,7 +3039,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "burston-kinetic-battle",
@@ -2871,7 +3071,23 @@
                 "kind": "evolution",
                 "description": ["On Full Burst Hit: +20% Damage, resets on Reload."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "resetOn": "onReload"
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "burston-absolute-valor",
@@ -3886,7 +4102,19 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 8 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 8 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "dera-paragon-essence",
@@ -3899,7 +4127,19 @@
                   "On Status Effect: +5% Fire Rate for 5s. Stacks up to 6x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onStatus",
+                      "target": "self",
+                      "stacks": { "max": 6, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4051,7 +4291,19 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "dera-paragon-essence",
@@ -4064,7 +4316,19 @@
                   "On Status Effect: +5% Fire Rate for 5s. Stacks up to 6x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 4 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onStatus",
+                      "target": "self",
+                      "stacks": { "max": 6, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4218,7 +4482,19 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 15 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onWeakPointHit",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -4231,7 +4507,19 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 15 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4256,7 +4544,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +60% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "sybaris-marksmans-hand",
@@ -4301,7 +4596,23 @@
                 "kind": "evolution",
                 "description": ["On Full Burst Hit: +20% Damage, resets on Reload"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "resetOn": "onReload"
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-survivors-edge",
@@ -4456,7 +4767,31 @@
                   "With Hate and Despair Equipped: Hits increase Base Damage by +10 and Fire Rate by +10%, stacks up to 5x. Resets on missed shot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 10,
+                    "condition": {
+                      "trigger": "onHit",
+                      "requires": ["whileStalkerSet"],
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.1,
+                    "condition": {
+                      "trigger": "onHit",
+                      "requires": ["whileStalkerSet"],
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4979,7 +5314,18 @@
                 "kind": "evolution",
                 "description": ["On Punch Through 3 enemies: +70% Ammo Efficiency for 20s"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.7,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "felarx-agile-executor",
@@ -5327,7 +5673,15 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -5340,7 +5694,19 @@
                   "On Shield Break: Increase Base Damage by +13 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 13,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -5357,7 +5723,18 @@
                   "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "gorgon-rapid-reinforcement",
@@ -5508,7 +5885,15 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 5 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -5521,7 +5906,19 @@
                   "On Shield Break: Increase Base Damage by +8 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 5 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 8,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -5538,7 +5935,18 @@
                   "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "gorgon-rapid-reinforcement",
@@ -7080,7 +7488,19 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 48 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 48 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onStatus:puncture",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "latron-swift-punishment",
@@ -7093,7 +7513,15 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 48 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 48 },
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.3, "times": ["statusType"] },
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -7259,7 +7687,19 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onStatus:puncture",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "latron-swift-punishment",
@@ -7272,7 +7712,15 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.3, "times": ["statusType"] },
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -7436,7 +7884,19 @@
                   "On Puncture Status Effect: +25% Multishot for 8s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onStatus:puncture",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "latron-swift-punishment",
@@ -7449,7 +7909,15 @@
                   "With Sprint Speed 1.2 or Higher: +30% Direct Damage per Status Type affecting the target."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "damage.conditionOverload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.3, "times": ["statusType"] },
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -7805,7 +8273,15 @@
                   "With Channeled Ability active: +70% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 77 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 77 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.7,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "miter-plentiful-mayhem",
@@ -7845,7 +8321,14 @@
                 "kind": "evolution",
                 "description": ["On Reload from Empty: +100% Reload Speed"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "miter-mercenary-chamber",
@@ -8003,7 +8486,21 @@
                   "With Channeled Ability active: Increase Base Damage by +22. +50% Ammo Efficiency"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 28 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 22,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-munitions-grit",
@@ -8016,7 +8513,10 @@
                   "Multishot consumes ammo directly from Capacity and does +48% Damage. +20% Multishot."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  { "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 0.2 }
+                ]
               }
             ]
           },
@@ -8084,7 +8584,14 @@
                   "With Critical Chance Below 50%: Increase Base Critical Damage Multiplier by +3.3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3.3,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "braton-survivors-edge",
@@ -8175,7 +8682,15 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "paris-guardians-might",
@@ -8188,7 +8703,15 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 40,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -8203,7 +8726,18 @@
                 "kind": "evolution",
                 "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "paris-markmans-focus",
@@ -8263,7 +8797,18 @@
                 "kind": "evolution",
                 "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -8371,7 +8916,15 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 68 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 68 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -8384,7 +8937,19 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 68 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 68 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -9348,7 +9913,15 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "paris-guardians-might",
@@ -9361,7 +9934,15 @@
                   "With Overshields: Increase Base Damage by +52."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 52,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -9376,7 +9957,18 @@
                 "kind": "evolution",
                 "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "paris-markmans-focus",
@@ -9436,7 +10028,18 @@
                 "kind": "evolution",
                 "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -9531,7 +10134,15 @@
                   "With Sprint Speed 1.2 or Higher: +80% Fire Rate."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.8,
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "paris-guardians-might",
@@ -9544,7 +10155,15 @@
                   "With Overshields: Increase Base Damage by +74."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 74,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -9559,7 +10178,18 @@
                 "kind": "evolution",
                 "description": ["On Punch Through Hit: +40% Fire Rate for 6s."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "paris-markmans-focus",
@@ -9619,7 +10249,18 @@
                 "kind": "evolution",
                 "description": ["On Hit: Increase Base Damage by +15 for 3s. Stacks up to 4x."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -10146,7 +10787,18 @@
                 "kind": "evolution",
                 "description": ["On Reload from Empty: +100% Reload Speed for 6 seconds"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "phenmor-executioners-fortune",
@@ -10229,7 +10881,14 @@
                   "Enemies suffering from fewer than 3 Status Effects will receive: +100% Critical Damage"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "crit.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "whileFewStatuses", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "phenmor-lingering-judgement",
@@ -10241,7 +10900,18 @@
                   "On 2 headshots within 2 seconds: +50% Headshot damage for 8 seconds."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "headshot.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -10330,7 +11000,15 @@
                   "With Channeled Ability Active: +3 Punch Through, +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 5 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "gorgon-hoplite-virtue",
@@ -10343,7 +11021,19 @@
                   "On Shield Break: Increase Base Damage by +8 for 8s."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 5 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 5 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 8,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -10360,7 +11050,18 @@
                   "On Reload From Empty: Increase Base Magazine Capacity by +15. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 15,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "gorgon-rapid-reinforcement",
@@ -11657,7 +12358,14 @@
                   "With Armor Over 450: +4 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 4, "times": ["armor"], "over": 450, "per": 1, "max": 4 }
+                  }
+                ]
               },
               {
                 "id": "soma-fortifying-bloodshed",
@@ -11722,7 +12430,18 @@
                   "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 6,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "soma-fatal-affliction",
@@ -11822,7 +12541,14 @@
                   "With Armor Over 450: +4 Punch Through."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": { "value": 4, "times": ["armor"], "over": 450, "per": 1, "max": 4 }
+                  }
+                ]
               },
               {
                 "id": "soma-fortifying-bloodshed",
@@ -11887,7 +12613,18 @@
                   "On Reload From Empty: Increase Base Damage by +6. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 6,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "soma-fatal-affliction",
@@ -12301,7 +13038,15 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 54 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 54 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -12314,7 +13059,19 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 54 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 54 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -12502,7 +13259,15 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 2 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -12515,7 +13280,19 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 2 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -12704,7 +13481,15 @@
                   "With Channeled Ability Active: +4 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "strun-blazing-barrel",
@@ -12717,7 +13502,19 @@
                   "On Firing: +0.05 Base Multishot. Stacks up to 5x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -12955,7 +13752,19 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onWeakPointHit",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -12968,7 +13777,19 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -12993,7 +13814,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +60% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "sybaris-marksmans-hand",
@@ -13038,7 +13866,23 @@
                 "kind": "evolution",
                 "description": ["On Full Burst Hit: +20% Damage, resets on Reload"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "resetOn": "onReload"
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-survivors-edge",
@@ -13128,7 +13972,19 @@
                   "On Consecutive Weakpoint Hits: Increase Base Damage by +5. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 15 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onWeakPointHit",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-blazing-barrel",
@@ -13141,7 +13997,19 @@
                   "On Firing: +5% Multishot. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 15 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 15 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -13166,7 +14034,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +60% Reload Speed."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "sybaris-marksmans-hand",
@@ -13211,7 +14086,23 @@
                 "kind": "evolution",
                 "description": ["On Full Burst Hit: +20% Damage, resets on Reload"],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "decay": "stepped",
+                        "resetOn": "onReload"
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "sybaris-survivors-edge",
@@ -13363,7 +14254,15 @@
                   "With Channeled Ability active: Punch Through +4 and +40% Accuracy."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 4 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 4 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 4,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "boltor-crimson-overture",
@@ -13376,7 +14275,19 @@
                   "On Kill: +25% Ammo Efficiency for 5s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 0 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 0 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.25,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 5 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -14602,7 +15513,15 @@
                   "With Channeled Ability Active: +2 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 100 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 100 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 2,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "vectis-lone-enforcer",
@@ -14834,7 +15753,15 @@
                   "With Channeled Ability Active: +2 Punch Through"
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 200 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 200 },
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 2,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "vectis-lone-enforcer",

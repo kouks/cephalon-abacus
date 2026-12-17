@@ -201,8 +201,8 @@ describe('triggers a fight’s own hits meet (ABA-32)', () => {
     expect(stacksOf({ trace }).at(-1)).toEqual([0.5, 1]);
   });
 
-  it('earns once a reload ends', () => {
-    const module = buffOn('onReload', 1, { duration: 20 });
+  it.each(['onReload', 'onReloadFromEmpty'])('earns %s once a reload ends (ABA-484)', (trigger) => {
+    const module = buffOn(trigger, 1, { duration: 20 });
     const result = fightWith({ module, attack: {}, scenario: { duration: 5 } });
     const reloading = simulateBuild({
       modules: [module],

@@ -899,7 +899,15 @@
                   "With Overshields: Increase Base Damage by +50."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 50,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "angstrum-paladin-virtue",
@@ -912,7 +920,20 @@
                   "With Energy Max Over 700: Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 75 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 75 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": {
+                      "value": 0.5,
+                      "times": ["maxEnergy"],
+                      "over": 700,
+                      "per": 1,
+                      "max": 0.5
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -1246,7 +1267,14 @@
                   "With Energy Max over 700: Increase Base Critical Damage Multiplier by +1x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": { "value": 1, "times": ["maxEnergy"], "over": 700, "per": 1, "max": 1 }
+                  }
+                ]
               },
               {
                 "id": "atomos-hoplite-virtue",
@@ -1259,7 +1287,19 @@
                   "On Shield Break: Increase Base Damage by +30 for 8s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -1296,7 +1336,18 @@
                   "On Reload From Empty: Increase Base Magazine Capacity by +5. Stacks up to 7x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 7, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -1582,7 +1633,19 @@
                   "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.075,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "ballistica-prolific-perforation",
@@ -1595,7 +1658,19 @@
                   "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 8, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -1792,7 +1867,19 @@
                   "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 3 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 3 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.075,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "ballistica-prolific-perforation",
@@ -1805,7 +1892,19 @@
                   "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 3 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 3 },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 8, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2061,7 +2160,15 @@
                   "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 36 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 36 },
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "bronco-infused-shots",
@@ -2074,7 +2181,19 @@
                   "On 50 Energy Spent: Increase Base Damage by +10 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 10,
+                    "condition": {
+                      "trigger": "onAbilityCast",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2218,7 +2337,15 @@
                   "With Sprint Speed 1.2 or Higher: +60% Projectile Speed."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "projectileSpeed",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "condition": { "trigger": "whileSprintFast", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "bronco-infused-shots",
@@ -2231,7 +2358,19 @@
                   "On 50 Energy Spent: Increase Base Damage by +9 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 16 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 16 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 9,
+                    "condition": {
+                      "trigger": "onAbilityCast",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2525,7 +2664,19 @@
                   "On Shield/Overguard break: x3 Critical Damage for 6s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "crit.damageFinal",
+                    "op": "MULTIPLY",
+                    "value": 2,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "cestra-fortress-salvo",
@@ -2538,7 +2689,14 @@
                   "With Armor Over 450: +80% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": { "value": 0.8, "times": ["armor"], "over": 450, "per": 1, "max": 0.8 }
+                  }
+                ]
               }
             ]
           },
@@ -3057,7 +3215,14 @@
                   "+30% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.3,
+                    "condition": { "trigger": "whileStalkerSet", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -3442,7 +3607,19 @@
                   "On Ability Cast: +5% Multishot. Stacks up to 20x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onAbilityCast",
+                      "target": "self",
+                      "stacks": { "max": 20, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -3457,7 +3634,14 @@
                 "kind": "evolution",
                 "description": ["On Reload from Empty: +100% Reload Speed."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "dual-toxocyst-evolved-autoloader",
@@ -3467,7 +3651,7 @@
                 "kind": "evolution",
                 "description": ["+50% Magazine Reloaded/s when holstered."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [{ "bucket": "holsterReload", "op": "ADD", "value": 0.5 }]
               },
               {
                 "id": "dual-toxocyst-marksmans-hand",
@@ -3502,7 +3686,18 @@
                 "kind": "evolution",
                 "description": ["On Headshot: +70% Toxin for 3s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.element.toxin",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.7,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "dual-toxocyst-ripper-rounds",
@@ -3512,7 +3707,18 @@
                 "kind": "evolution",
                 "description": ["On Kill: +3 Punch Through for 7s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 7 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -3874,7 +4080,15 @@
                   "With Overshields: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 28 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "furis-stormburst",
@@ -3887,7 +4101,20 @@
                   "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 28 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 28 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onHit",
+                      "requires": ["whileEnemyElectrified"],
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -3937,7 +4164,18 @@
                 "kind": "evolution",
                 "description": ["On Headshot: +5% Fire Rate for 2s. Stacks up to 10x."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "furis-prelude-of-might",
@@ -3949,7 +4187,14 @@
                   "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "furis-elemental-balance",
@@ -4096,7 +4341,15 @@
                   "With Channeled Ability Active: +25% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "gammacor-infused-shots",
@@ -4109,7 +4362,19 @@
                   "On 50 Energy Spent: Increase Base Damage by +5 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onAbilityCast",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4905,7 +5170,15 @@
                   "With Channeled Ability active: +100% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 80 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -4961,7 +5234,28 @@
                   "Increase Base Critical Damage Multiplier by +1.4x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 1.4,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "kunai-accelerating-volley",
@@ -4971,7 +5265,18 @@
                 "kind": "evolution",
                 "description": ["On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 0.5 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "kunai-survivors-edge",
@@ -5526,7 +5831,15 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 40 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 40,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "lato-reified-bane",
@@ -5539,7 +5852,15 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -5564,7 +5885,24 @@
                 "kind": "evolution",
                 "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "chance": 0.2,
+                        "decay": "stepped",
+                        "duration": 6
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-exact-penance",
@@ -5609,7 +5947,28 @@
                   "Increase Base Critical Damage Multiplier by +3.2x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3.2,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-carnage-reign",
@@ -5697,7 +6056,15 @@
                   "With Overshields: Increase Base Damage by +34."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 2 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 34,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "lato-reified-bane",
@@ -5710,7 +6077,15 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +24."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 2 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 2 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 24,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -5735,7 +6110,24 @@
                 "kind": "evolution",
                 "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "chance": 0.2,
+                        "decay": "stepped",
+                        "duration": 6
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-exact-penance",
@@ -5780,7 +6172,28 @@
                   "Increase Base Critical Damage Multiplier by +2.3x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 2.3,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-carnage-reign",
@@ -5869,7 +6282,15 @@
                   "With Overshields: Increase Base Damage by +40."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 22 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 22 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 40,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "lato-reified-bane",
@@ -5882,7 +6303,15 @@
                   "On Reload from Empty Magazine: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 12 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 12 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -5907,7 +6336,24 @@
                 "kind": "evolution",
                 "description": ["On Headshot: 20% chance for +50% Ammo Efficiency for 6s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.5,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": {
+                        "max": 1,
+                        "perTrigger": 1,
+                        "chance": 0.2,
+                        "decay": "stepped",
+                        "duration": 6
+                      }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-exact-penance",
@@ -5952,7 +6398,28 @@
                   "Increase Base Critical Damage Multiplier by +2.6x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.38,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 2.6,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lato-carnage-reign",
@@ -6040,7 +6507,19 @@
                   "On Shield Break: Increase Base Damage by +80 for 8 seconds."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 80 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 80,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lex-trusty-sidearm",
@@ -6053,7 +6532,15 @@
                   "With Channeled Ability active: +60% Ammo Efficiency."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 80 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 80 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.6,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -6090,7 +6577,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -6105,7 +6599,18 @@
                 "kind": "evolution",
                 "description": ["On Equip: +100% Headshot Damage for 4s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "headshot.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lex-elemental-balance",
@@ -6207,7 +6712,19 @@
                   "On Shield Break: Increase Base Damage by +80 for 8 seconds."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 80,
+                    "condition": {
+                      "trigger": "onShieldBreak",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lex-trusty-sidearm",
@@ -6220,7 +6737,15 @@
                   "With Channeled Ability active: +60% Ammo Efficiency."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 20 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 20 },
+                  {
+                    "bucket": "ammoEfficiency",
+                    "op": "ADD",
+                    "value": 0.6,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -6257,7 +6782,14 @@
                 "kind": "evolution",
                 "description": ["On Reload From Empty: +100% Reload Speed."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "reload",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "onReloadFromEmpty", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -6272,7 +6804,18 @@
                 "kind": "evolution",
                 "description": ["On Equip: +100% Headshot Damage for 4s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "headshot.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "lex-elemental-balance",
@@ -6496,7 +7039,15 @@
                   "With Overshields: Increase Base Damage by +30."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 34 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 34 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 30,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "furis-stormburst",
@@ -6509,7 +7060,20 @@
                   "On hitting enemies affected by Electricity Status: +0.4 Multishot for 2s. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 34 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 34 },
+                  {
+                    "bucket": "base.multishot",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": {
+                      "trigger": "onHit",
+                      "requires": ["whileEnemyElectrified"],
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -6559,7 +7123,18 @@
                 "kind": "evolution",
                 "description": ["On Headshot: +5% Fire Rate for 2s. Stacks up to 10x."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.05,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "furis-prelude-of-might",
@@ -6571,7 +7146,14 @@
                   "With Critical Chance below 40%: Increase Base Critical Damage Multiplier by +3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 3,
+                    "condition": { "trigger": "whileLowCritChance", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "furis-elemental-balance",
@@ -6667,7 +7249,15 @@
                   "With Channeled Ability active: +100% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 70 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 70 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               }
             ]
           },
@@ -6723,7 +7313,28 @@
                   "Increase Base Critical Damage Multiplier by +1x for 4s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.42,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "kunai-accelerating-volley",
@@ -6733,7 +7344,18 @@
                 "kind": "evolution",
                 "description": ["On Fire: +20% Fire Rate for 0.5s. Stacks up to 5x."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.2,
+                    "condition": {
+                      "trigger": "onHit",
+                      "target": "self",
+                      "stacks": { "max": 5, "perTrigger": 1, "decay": "stepped", "duration": 0.5 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "kunai-survivors-edge",
@@ -7018,7 +7640,18 @@
                 "kind": "evolution",
                 "description": ["On Kill: +2.5 Punch Through for 20s"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "punchThrough",
+                    "op": "ADD",
+                    "value": 2.5,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "onos-incarnon-efficiency",
@@ -7060,7 +7693,18 @@
                   "On Consecutive Weakpoint Hits: +30% Headshot Damage. Stacks up to 4x"
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "headshot.damage",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onWeakPointHit",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "onos-impalers-ferocity",
@@ -7070,7 +7714,18 @@
                 "kind": "evolution",
                 "description": ["On Punch Through Hit: +200% Damage for 10s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "damage.base",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 2,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "onos-devastation-cascade",
@@ -7329,7 +7984,15 @@
                   "With Overshields: Increase Base Damage by +50."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 50 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 50,
+                    "condition": { "trigger": "whileOvershields", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "angstrum-paladin-virtue",
@@ -7342,7 +8005,20 @@
                   "With Energy Max Over 700: Increase Base Critical Damage Multiplier by +0.5x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 75 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 75 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": {
+                      "value": 0.5,
+                      "times": ["maxEnergy"],
+                      "over": 700,
+                      "per": 1,
+                      "max": 0.5
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -7685,7 +8361,19 @@
                   "On Headshot: +7.5% Fire Rate for 4s. Stacks up to 10x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.075,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 4 }
+                    }
+                  }
+                ]
               },
               {
                 "id": "ballistica-prolific-perforation",
@@ -7698,7 +8386,19 @@
                   "On Punch Through Hit: +10% Critical Chance for 3s. Stacks up to 8x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "crit.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.1,
+                    "condition": {
+                      "trigger": "onPunchThroughHit",
+                      "target": "self",
+                      "stacks": { "max": 8, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -8888,7 +9588,15 @@
                   "With Channeled Ability Active: +25% Multishot."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 10 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 10 },
+                  {
+                    "bucket": "multishot",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.25,
+                    "condition": { "trigger": "whileChanneling", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "gammacor-infused-shots",
@@ -8901,7 +9609,19 @@
                   "On 50 Energy Spent: Increase Base Damage by +5 for 10s. Stacks up to 4x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 6 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 6 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 5,
+                    "condition": {
+                      "trigger": "onAbilityCast",
+                      "target": "self",
+                      "stacks": { "max": 4, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -9650,7 +10370,21 @@
                   "Increase Base Magazine Capacity by +14."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 66 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 66 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 40,
+                    "condition": { "trigger": "whileNoPrimary", "target": "self" }
+                  },
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 14,
+                    "condition": { "trigger": "whileNoPrimary", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "vasto-deathtrap-trigger",
@@ -9665,7 +10399,29 @@
                   "Increase Base Critical Damage Multiplier by +2.2x for 3s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 66 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 66 },
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 2.2,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -9741,7 +10497,18 @@
                 "kind": "evolution",
                 "description": ["On Headshot: Infinite Ammo for 2s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoCost",
+                    "op": "MULTIPLY",
+                    "value": -1,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -9818,7 +10585,21 @@
                   "Increase Base Magazine Capacity by +14."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 40,
+                    "condition": { "trigger": "whileNoPrimary", "target": "self" }
+                  },
+                  {
+                    "bucket": "base.magazine",
+                    "op": "ADD",
+                    "value": 14,
+                    "condition": { "trigger": "whileNoPrimary", "target": "self" }
+                  }
+                ]
               },
               {
                 "id": "vasto-deathtrap-trigger",
@@ -9833,7 +10614,29 @@
                   "Increase Base Critical Damage Multiplier by +0.8x for 3s."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 24 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 24 },
+                  {
+                    "bucket": "base.critChance",
+                    "op": "ADD",
+                    "value": 0.3,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 0.8,
+                    "condition": {
+                      "trigger": "onWeaponSwap",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 3 }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -9909,7 +10712,18 @@
                 "kind": "evolution",
                 "description": ["On Headshot: Infinite Ammo for 2s."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "ammoCost",
+                    "op": "MULTIPLY",
+                    "value": -1,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 2 }
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -10284,7 +11098,19 @@
                   "On Burst Headshots: Increase Base Damage by +20. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 76 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 76 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 20,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "zylok-maulers-magazine",
@@ -10297,7 +11123,19 @@
                   "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 76 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 76 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -10471,7 +11309,19 @@
                   "On Burst Headshots: Increase Base Damage by +20. Stacks up to 3x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "base.damage",
+                    "op": "ADD",
+                    "value": 20,
+                    "condition": {
+                      "trigger": "onHeadshot",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               },
               {
                 "id": "zylok-maulers-magazine",
@@ -10484,7 +11334,19 @@
                   "On Reload From Empty: Increase Base Critical Damage Multiplier by +1x. Stacks up to 2x."
                 ],
                 "compat": { "slots": ["secondary"] },
-                "effects": [{ "bucket": "base.damage", "op": "ADD", "value": 30 }]
+                "effects": [
+                  { "bucket": "base.damage", "op": "ADD", "value": 30 },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 1,
+                    "condition": {
+                      "trigger": "onReloadFromEmpty",
+                      "target": "self",
+                      "stacks": { "max": 2, "perTrigger": 1, "decay": "stepped" }
+                    }
+                  }
+                ]
               }
             ]
           },

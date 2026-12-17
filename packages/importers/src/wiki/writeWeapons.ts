@@ -12,7 +12,7 @@ import { format, resolveConfig } from 'prettier';
 
 import { catalogOf } from './conditionOverload/catalog';
 import { correctionsFileSchema } from './corrections';
-import { evolutionPagesIn } from './evolutions/evolutions';
+import { evolutionPagesIn, evolutionsLeftOut } from './evolutions/evolutions';
 import { WIKI_MODULES } from './modules';
 import { overridesFileSchema } from './overrides';
 import { weaponModules } from './weaponFiles';
@@ -44,6 +44,7 @@ const modules = Object.fromEntries(
   ),
 ) as Record<(typeof WIKI_MODULES)[number], string>;
 
+const evolutions = evolutionPagesIn((file) => readFileSync(path.join(root, file), 'utf8'));
 const imported = weaponModules({
   modules,
   overrides: { guns: await overridesIn('weapons.json'), melee: await overridesIn('melee.json') },
@@ -51,7 +52,7 @@ const imported = weaponModules({
     JSON.parse(await read('packages/importers/overrides/wikiCorrections.json')),
   ).corrections,
   conditionOverload: catalogOf(await read('packages/importers/wiki/conditionOverload.wiki')),
-  evolutions: evolutionPagesIn((file) => readFileSync(path.join(root, file), 'utf8')),
+  evolutions,
   procs,
   gameVersion,
 });
@@ -64,3 +65,5 @@ for (const name of WIKI_MODULES) {
   console.log(`Wrote ${String(file.items.length)} weapons to weapons/${name}.json`);
   for (const line of leftOut) console.log(`  ${line}`);
 }
+console.log('Left out of the Incarnon evolutions:');
+for (const line of evolutionsLeftOut(evolutions)) console.log(`  ${line}`);

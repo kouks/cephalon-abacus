@@ -234,7 +234,19 @@
                   "compat": {
                     "slots": ["melee"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "damage.base",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5,
+                      "condition": {
+                        "trigger": "onMeleeKill",
+                        "requires": ["whileAirborne"],
+                        "target": "self",
+                        "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 10 }
+                      }
+                    }
+                  ]
                 },
                 {
                   "id": "innodem-protracted-execution",
@@ -263,7 +275,18 @@
                   "compat": {
                     "slots": ["melee"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "heavy.efficiency",
+                      "op": "ADD",
+                      "value": 0.4,
+                      "condition": {
+                        "trigger": "onFinisher",
+                        "target": "self",
+                        "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 40 }
+                      }
+                    }
+                  ]
                 },
                 {
                   "id": "innodem-stunning-brutality",

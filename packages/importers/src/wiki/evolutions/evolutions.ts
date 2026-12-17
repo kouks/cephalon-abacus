@@ -1,7 +1,8 @@
 import { EVOLUTION_PAGES } from '../modules';
 import type { Mapped } from '../overrides';
 import { slugOf } from '../read';
-import { FORM, effectsOf } from './rules';
+import { effectsOf, readLines } from './lines';
+import { FORM } from './rules';
 import type { EvolutionChoice, EvolutionTable } from './table';
 import { evolutionTableOf, linesFor } from './table';
 
@@ -99,3 +100,13 @@ export const withListedEvolutions = (
   const evolutions = tiersOf(context, gameVersion);
   return { ...weapon, incarnon: { ...incarnon, evolutions }, ...formBonusesOf(context) };
 };
+
+/** What `data:weapons` says it left out of the pages' evolutions, a sentence a line (ABA-484). */
+export const evolutionsLeftOut = (pages: readonly EvolutionPage[]): readonly string[] =>
+  pages.flatMap(({ key, table }) =>
+    table.choices.flatMap((choice) =>
+      readLines(linesFor(choice, 0)).leftOut.map(
+        ({ text, reason }) => `${key}-${slugOf(choice.name)}: ${text} (${reason})`,
+      ),
+    ),
+  );

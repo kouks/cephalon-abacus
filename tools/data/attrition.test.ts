@@ -89,7 +89,11 @@ describe('Overwhelming Attrition (BIBLE §14, ABA-153)', () => {
         weaponId: 'laetum',
         modules: [],
         evolutions: [OVERWHELMING],
-        conditionals: { all: state, overrides: [] },
+        // An evolution's switch starts off whatever `all` says, so it is set by hand (ABA-484).
+        conditionals: {
+          all: 'off',
+          overrides: [{ sourceId: OVERWHELMING, trigger: 'onPlainHit', state }],
+        },
       },
       ...change,
     });

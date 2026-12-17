@@ -115,11 +115,11 @@ export const collectEffects = (
   ];
   const locking = equipped.map(({ module }) => module);
   const free = applyLocks(all, locking);
-  const switches = findConditionals(
-    free.effects,
-    build.conditionals,
-    (build.aiming ?? false) !== false,
-  );
+  const switches = findConditionals(free.effects, {
+    settings: build.conditionals,
+    isAiming: (build.aiming ?? false) !== false,
+    offAtStart: new Set(locking.filter(({ kind }) => kind === 'evolution').map(({ id }) => id)),
+  });
   const spawned = collectSpawns(equipped);
   return {
     effects: free.effects,
