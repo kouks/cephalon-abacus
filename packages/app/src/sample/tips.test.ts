@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
 
-import { GUN_WORDS } from '@/format/attackWords';
-import { felarx } from '@/testing/fight';
-import { library } from '@/testing/library';
+import { GUN_WORDS, attackWordsOf } from '@/format/attackWords';
+import { felarx, gram } from '@/testing/fight';
+import { library, weaponOf } from '@/testing/library';
 import { felarxExpected } from '@/testing/runs';
 
 import { barsOf } from './bars';
+import type { SeriesId } from './layout';
 import { shotsOf } from './shots';
 
 const { fight } = felarx;
@@ -63,5 +64,27 @@ describe('what a bar’s tooltip says', () => {
     const tiers = firstTip(felarxExpected).tip?.rows.filter(({ key }) => key.startsWith('tier-'));
     expect(tiers?.length).toBeGreaterThan(0);
     expect(tiers?.every(({ detail }) => detail === undefined)).toBe(true);
+  });
+});
+
+describe('the graph’s lines in a bar’s tooltip (ABA-423)', () => {
+  const words = attackWordsOf(weaponOf('gram'));
+  const tippedBars = (series: readonly SeriesId[]) =>
+    barsOf(gram.fight, { series, library, words }).filter(({ tip }) => tip !== undefined);
+
+  it('gives the combo counter as each bar starts', () => {
+    const [first, , third] = tippedBars(['crits', 'combo']);
+    expect(first?.tip?.notes.at(-1)).toEqual({
+      key: 'combo',
+      label: 'Combo counter',
+      value: '1 hit · 1x',
+    });
+    expect(third?.t).toBeCloseTo(2.5);
+    expect(third?.tip?.notes.at(-1)?.value).toBe('3 hits · 1x');
+  });
+
+  it('lists only the lines the graph turns on', () => {
+    const [first] = tippedBars(['crits']);
+    expect(first?.tip?.notes.map(({ key }) => key)).toEqual(['inflicts']);
   });
 });
