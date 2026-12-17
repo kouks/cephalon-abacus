@@ -48,6 +48,7 @@ export const buckets = libraryFile(
   stat('status.chance', { scope: { direct: 1 } }),
   stat('status.chanceCombo', { scope: { direct: 1, aoe: 1 } }),
   { ...bucket, id: 'status.damage', scope: { proc: 1 }, stage: 'proc' },
+  { ...bucket, id: 'status.damageOf', scope: { proc: 1 }, stage: 'proc', members: 'any' },
   stat('status.duration', { scope: { proc: 1 } }),
   ...[
     ...['fireRate', 'fireRate.undoubled', 'status.chanceFlat', 'magazine', 'ammoMax', 'reload'],

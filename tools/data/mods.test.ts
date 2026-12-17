@@ -12,8 +12,8 @@ import { collectEffects } from '#engine/build/collectEffects.ts';
 import { realAttack, realLibrary as library } from './realAttack.ts';
 import { SEED_MODS } from './seedModules.ts';
 
-/** Arcanes, buffs, debuffs and mission modifiers have tests of their own. */
-const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission']);
+/** Arcanes, buffs, debuffs, mission modifiers and shards have tests of their own. */
+const OTHERS = new Set(['arcane', 'buff', 'enemyDebuff', 'mission', 'shard']);
 const mods = [...library.modules.values()].filter(({ kind }) => !OTHERS.has(kind));
 const seeds = SEED_MODS.map((id) => must(library.modules.get(id), `No seed mod "${id}"`));
 

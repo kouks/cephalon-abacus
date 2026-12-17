@@ -1,19 +1,32 @@
+import { literal, partialRecord } from 'zod';
+
 import type { Library } from '@abacus/data/load/library';
 import type { Module } from '@abacus/data/schema/module';
-import type { ModuleInstance } from '@abacus/data/schema/scenario';
+import { type ModuleInstance, moduleInstanceSchema } from '@abacus/data/schema/scenario';
 
 import { isWarframeArcane } from '@/buffs/buffs';
 import type { Option } from '@/ui/options';
 
 import { piecesSummaryOf } from './setPieces';
 
-/** The Warframe's slots a weapon build has: its aura and two arcanes. Archon Shards come later. */
-export const WARFRAME_SLOTS = ['aura', 'arcane1', 'arcane2'] as const;
+/** Its five Archon Shards' slots (ABA-230). */
+export const SHARD_SLOTS = ['shard1', 'shard2', 'shard3', 'shard4', 'shard5'] as const;
+
+/** The Warframe's slots a weapon build has: its aura, two arcanes and five Archon Shards. */
+export const WARFRAME_SLOTS = ['aura', 'arcane1', 'arcane2', ...SHARD_SLOTS] as const;
 
 export type WarframeSlot = (typeof WARFRAME_SLOTS)[number];
 
+type ShardSlot = (typeof SHARD_SLOTS)[number];
+
+export const isShardSlot = (slot: WarframeSlot): slot is ShardSlot =>
+  (SHARD_SLOTS as readonly string[]).includes(slot);
+
 /** What is in each of the Warframe's slots. */
 export type WarframeLayout = Readonly<Partial<Record<WarframeSlot, ModuleInstance>>>;
+
+/** A saved build's Warframe. */
+export const warframeSchema = partialRecord(literal([...WARFRAME_SLOTS]), moduleInstanceSchema);
 
 export const NONE = 'none';
 
@@ -25,39 +38,45 @@ export const emptied = (warframe: WarframeLayout, slot: WarframeSlot): WarframeL
 export const warframeModulesOf = (warframe: WarframeLayout): readonly ModuleInstance[] =>
   WARFRAME_SLOTS.flatMap((slot) => warframe[slot] ?? []);
 
-const FITS: Readonly<Record<WarframeSlot, (module: Module) => boolean>> = {
-  aura: (module) => module.kind === 'aura',
-  arcane1: isWarframeArcane,
-  arcane2: isWarframeArcane,
+const fits = (slot: WarframeSlot, module: Module) => {
+  if (isShardSlot(slot)) return module.kind === 'shard';
+  return slot === 'aura' ? module.kind === 'aura' : isWarframeArcane(module);
 };
 
-/** What a slot can take, by name, after None: not what the other slots have. */
+/** What a slot can take, by name, after None: not what the other slots have, but for a shard. */
 export const warframeOptionsOf = (
   slot: WarframeSlot,
   warframe: WarframeLayout,
   library: Library,
 ): readonly Option[] => {
-  const taken = WARFRAME_SLOTS.filter((other) => other !== slot).map(
-    (other) => warframe[other]?.moduleId,
-  );
+  const others = isShardSlot(slot) ? [] : WARFRAME_SLOTS.filter((other) => other !== slot);
+  const taken = others.map((other) => warframe[other]?.moduleId);
   const modules = [...library.modules.values()]
-    .filter((module) => FITS[slot](module) && !taken.includes(module.id))
+    .filter((module) => fits(slot, module) && !taken.includes(module.id))
     .sort((a, b) => a.name.localeCompare(b.name));
   return [{ id: NONE, label: 'None' }, ...modules.map(({ id, name }) => ({ id, label: name }))];
 };
 
+/** "5 shards", or none for none. */
+const shardsSummaryOf = (warframe: WarframeLayout) => {
+  const count = SHARD_SLOTS.filter((slot) => warframe[slot] !== undefined).length;
+  if (count === 0) return [];
+  return [count === 1 ? '1 shard' : `${String(count)} shards`];
+};
+
 /**
- * What the band says: "Corrosive Projection · Arcane Tempo · Vigilante Set ×2", or "No aura or
- * arcanes".
+ * What the band says: "Corrosive Projection · Arcane Tempo · 5 shards · Vigilante Set ×2", or "No
+ * aura, arcanes or shards".
  */
 export const warframeSummaryOf = (
   warframe: WarframeLayout,
   library: Library,
   pieces: readonly ModuleInstance[] = [],
 ) => {
-  const names = warframeModulesOf(warframe).map(
-    ({ moduleId }) => library.modules.get(moduleId)?.name ?? moduleId,
-  );
-  const all = [...names, ...piecesSummaryOf(pieces, library)];
-  return all.length === 0 ? 'No aura or arcanes' : all.join(' · ');
+  const names = WARFRAME_SLOTS.filter((slot) => !isShardSlot(slot)).flatMap((slot) => {
+    const moduleId = warframe[slot]?.moduleId;
+    return moduleId === undefined ? [] : [library.modules.get(moduleId)?.name ?? moduleId];
+  });
+  const all = [...names, ...shardsSummaryOf(warframe), ...piecesSummaryOf(pieces, library)];
+  return all.length === 0 ? 'No aura, arcanes or shards' : all.join(' · ');
 };

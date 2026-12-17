@@ -48,7 +48,7 @@ it('sums up each tab in the band', () => {
   renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const band = screen.getByRole('region', { name: 'Fight conditions' });
   expect(within(band).getByRole('button', { name: /^Warframe/ }).textContent).toContain(
-    'No aura or arcanes',
+    'No aura, arcanes or shards',
   );
   expect(within(band).getByRole('button', { name: /^Combat and effort/ }).textContent).toContain(
     'Not aiming · Body shots at 10 m',
@@ -77,7 +77,7 @@ it('lists every item of a tab with its state, on keyboard focus of its line', as
       .getAllByRole('listitem')
       .map((line) => line.textContent);
   };
-  expect(await lines(1)).toEqual(['No aura or arcanes']);
+  expect(await lines(1)).toEqual(['No aura, arcanes or shards']);
   expect(await lines(2)).toContain('Galvanized Savvy on kill2 of 2');
   expect(await lines(1)).toEqual(['Roar100% strength']);
 });

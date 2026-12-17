@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 
 import { ModCard } from '@/mods/ModCard/ModCard';
+import { ShardCard } from '@/shards/ShardCard/ShardCard';
 import { ruled } from '@/ui/Band.css';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Panel } from '@/ui/Panel/Panel';
@@ -39,23 +40,43 @@ const SlotColumn = (slot: Slot) => {
   );
 };
 
+/** A shard's slot: its Select, and its crystal and bonus under it, emptied by a right-click too. */
+const ShardColumn = ({ label, options, value, equipped, onChange, ...slot }: Slot) => (
+  <div className={styles.slot}>
+    <Select label={label} options={options} value={value} onChange={onChange} />
+    <div onContextMenu={equipped === undefined ? undefined : slot.handleContextMenu}>
+      <ShardCard mod={equipped?.mod} emptyLabel={slot.emptyLabel} />
+    </div>
+  </div>
+);
+
 /**
  * The fight conditions' Warframe tab (ABA-356): its aura and two Warframe arcanes, picked by name,
- * each card with its rank and gain under its slot's Select, emptied by a right-click or None; and
- * beside them its stats, plain fields, which the modules that read them scale with, and how many
- * pieces it wears of each set whose bonus reaches the weapon (ABA-531).
+ * each card with its rank and gain under its slot's Select, emptied by a right-click or None; its
+ * five Archon Shards the same way, each a crystal with its bonus (ABA-230); and beside them its
+ * stats, plain fields, which the modules that read them scale with, and how many pieces it wears of
+ * each set whose bonus reaches the weapon (ABA-531).
  */
 export const WarframeTab = (props: WarframeTabProps) => {
   const tab = useWarframeTab(props);
   return (
     <div className={`${ruled} ${styles.columns}`}>
-      <Panel variant="part" title="Aura and arcanes">
-        <div className={styles.slots}>
-          {tab.slots.map((slot) => (
-            <SlotColumn key={slot.slot} {...slot} />
-          ))}
-        </div>
-      </Panel>
+      <div>
+        <Panel variant="part" title="Aura and arcanes">
+          <div className={styles.slots}>
+            {tab.slots.map((slot) => (
+              <SlotColumn key={slot.slot} {...slot} />
+            ))}
+          </div>
+        </Panel>
+        <Panel variant="part" title="Archon Shards">
+          <div className={styles.shards}>
+            {tab.shards.map((slot) => (
+              <ShardColumn key={slot.slot} {...slot} />
+            ))}
+          </div>
+        </Panel>
+      </div>
       <div className={styles.stats}>
         <Panel variant="part" title="Stats">
           <div className={styles.fields}>

@@ -6,19 +6,31 @@ import { warframeStatsOf } from '@/conditions/warframeStats';
 
 import { withPieces, withWarframe } from '../builds';
 import { warframeSetsOf, wearing, wornOf } from '../setPieces';
-import { emptied, NONE, WARFRAME_SLOTS, type WarframeSlot, warframeOptionsOf } from '../warframe';
+import {
+  emptied,
+  isShardSlot,
+  NONE,
+  SHARD_SLOTS,
+  WARFRAME_SLOTS,
+  type WarframeSlot,
+  warframeOptionsOf,
+} from '../warframe';
 import type { WarframeTabProps } from './WarframeTab';
 
 const LABELS: Readonly<Record<WarframeSlot, string>> = {
   aura: 'Aura',
   arcane1: 'Arcane 1',
   arcane2: 'Arcane 2',
+  shard1: 'Shard 1',
+  shard2: 'Shard 2',
+  shard3: 'Shard 3',
+  shard4: 'Shard 4',
+  shard5: 'Shard 5',
 };
 
-const EMPTY: Readonly<Record<WarframeSlot, string>> = {
-  aura: 'No aura',
-  arcane1: 'No arcane',
-  arcane2: 'No arcane',
+const emptyOf = (slot: WarframeSlot) => {
+  if (isShardSlot(slot)) return 'No shard';
+  return slot === 'aura' ? 'No aura' : 'No arcane';
 };
 
 /** The module in a slot at its rank, with what it adds where that is known. */
@@ -46,7 +58,20 @@ const setsOf = ({ library, build, onChange }: WarframeTabProps) => {
   }));
 };
 
-/** Each slot: its options, its module at its rank, and its changes; the sets; the stats' fields. */
+/** The stats' fields, which write into the build. */
+const statsOf = ({ library, build, onChange }: WarframeTabProps) =>
+  warframeStatsOf({
+    library,
+    build: build.build,
+    onChange: (next) => {
+      onChange({ ...build, build: next });
+    },
+  });
+
+/**
+ * Each slot, the shards apart: its options, its module at its rank, and its changes; the sets; the
+ * stats' fields.
+ */
 export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabProps) => {
   const warframe = build.warframe ?? {};
   const put = (slot: WarframeSlot, moduleId: string, rank: number) => {
@@ -58,7 +83,7 @@ export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabP
     return {
       slot,
       label: LABELS[slot],
-      emptyLabel: EMPTY[slot],
+      emptyLabel: emptyOf(slot),
       options: warframeOptionsOf(slot, warframe, library),
       value: mod?.id ?? NONE,
       equipped,
@@ -76,14 +101,9 @@ export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabP
     };
   };
   return {
-    slots: WARFRAME_SLOTS.map(slotOf),
+    slots: WARFRAME_SLOTS.filter((slot) => !isShardSlot(slot)).map(slotOf),
+    shards: SHARD_SLOTS.map(slotOf),
     sets: setsOf({ library, build, gains, onChange }),
-    stats: warframeStatsOf({
-      library,
-      build: build.build,
-      onChange: (next) => {
-        onChange({ ...build, build: next });
-      },
-    }),
+    stats: statsOf({ library, build, gains, onChange }),
   };
 };

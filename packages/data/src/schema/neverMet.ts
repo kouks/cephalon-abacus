@@ -23,6 +23,7 @@ export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
   'onTauronStrike',
   'onOperatorKill',
   'onAltFireHit',
+  'onHeatKill',
   'whileOvershields',
   'whileEnergyAt90',
   'whileBuffingAllies',

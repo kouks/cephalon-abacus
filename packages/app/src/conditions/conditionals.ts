@@ -41,6 +41,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onTauronStrike: 'on Tauron Strike',
   onOperatorKill: 'on Operator or Tauron Strike kill',
   onAltFireHit: 'on alternate fire hit',
+  onHeatKill: 'on kill of an enemy with Heat',
   whileOvershields: 'while you have overshields',
   whileEnergyAt90: 'while your energy is 90% or more',
   whileBuffingAllies: 'while buffing allies',
@@ -71,6 +72,7 @@ const STACK_NOUNS: Partial<Readonly<Record<Named, string>>> = {
   onHealthPickup: 'health orbs',
   onTauronStrike: 'enemies hit',
   onOperatorKill: 'kills',
+  onHeatKill: 'kills',
 };
 
 /** "casts" for a trigger whose stacks are casts; none where they are only stacks. */

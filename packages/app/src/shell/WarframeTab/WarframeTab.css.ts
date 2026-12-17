@@ -6,7 +6,7 @@ import { theme } from '@/theme/Theme.css';
 
 const PHONE = 'screen and (max-width: 40rem)';
 
-/** The aura and arcanes, then the stats in a column of their own, a rule between; stacked on a phone. */
+/** The aura, arcanes and shards, then the stats in a column of their own, a rule between; stacked on a phone. */
 export const columns = style({
   flex: 1,
   display: 'grid',
@@ -22,6 +22,15 @@ export const slots = style({
   gap: theme.space[3],
   '@media': { [PHONE]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' } },
 });
+
+/** Five shards side by side, three a row on a phone. */
+export const shards = style([
+  slots,
+  {
+    gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+    '@media': { [PHONE]: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } },
+  },
+]);
 
 export const slot = style({
   minWidth: 0,

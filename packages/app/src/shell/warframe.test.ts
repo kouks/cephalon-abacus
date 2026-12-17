@@ -58,7 +58,7 @@ it('sums itself up, and writes its modules in slot order', () => {
     'Corrosive Projection · Arcane Arachne · Arcane Avenger',
   );
   expect(warframeSummaryOf({ arcane1: ARACHNE }, library)).toBe('Arcane Arachne');
-  expect(warframeSummaryOf({}, library)).toBe('No aura or arcanes');
+  expect(warframeSummaryOf({}, library)).toBe('No aura, arcanes or shards');
   const vigor = { moduleId: 'vigilante-vigor' };
   expect(warframeSummaryOf({ arcane1: ARACHNE }, library, [vigor])).toBe(
     'Arcane Arachne · Vigilante Set ×1',
@@ -71,4 +71,22 @@ it('reaches the weapon: Arcane Arachne adds damage, and Corrosive Projection str
   expect(burstWith({ arcane1: ARACHNE })).toBeGreaterThan(burstWith({}));
   const armored = 'aerial-commander';
   expect(burstWith({ aura: CORROSIVE }, armored)).toBeGreaterThan(burstWith({}, armored));
+});
+
+const VIOLET = { moduleId: 'tauforged-violet-shard-primary-electricity' };
+
+it('lists every shard for each shard slot, the shards in the others too, as shards repeat', () => {
+  const options = warframeOptionsOf('shard2', { shard1: VIOLET }, library).map(({ id }) => id);
+  expect(options).toHaveLength(1 + 28);
+  expect(options).toContain(VIOLET.moduleId);
+  expect(warframeOptionsOf('aura', { shard1: VIOLET }, library)).not.toContainEqual(
+    expect.objectContaining({ id: VIOLET.moduleId }),
+  );
+});
+
+it('counts its shards in the summary, after the aura and arcanes, and they reach the weapon', () => {
+  const warframe = { shard1: VIOLET, shard3: VIOLET, arcane1: ARACHNE };
+  expect(warframeSummaryOf(warframe, library)).toBe('Arcane Arachne · 2 shards');
+  expect(warframeSummaryOf({ shard5: VIOLET }, library)).toBe('1 shard');
+  expect(burstWith({ shard1: VIOLET })).toBeGreaterThan(burstWith({}));
 });
