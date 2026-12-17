@@ -104,7 +104,7 @@ describe('an exalted weapon and ability strength (BIBLE §13, ABA-123)', () => {
     expect(strong.perShot).toBeCloseTo(1.5 * plain.perShot, 9);
     const base = strong.trace[0]?.factors.find(({ name }) => name === 'base');
     expect(base?.effects.map(({ source, op, value }) => [source.id, op, value])).toEqual([
-      ['exalted-umbra-blade', 'MULTIPLY', expect.closeTo(0.5, 12)],
+      ['exalted-umbra-blade', 'STACKING_MULTIPLY', expect.closeTo(0.5, 12)],
     ]);
   });
 });

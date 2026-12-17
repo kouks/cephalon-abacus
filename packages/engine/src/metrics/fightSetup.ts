@@ -48,10 +48,15 @@ type Armable = {
   readonly castsToReload: boolean;
 };
 
+/** Some switch earns stacks, or the casts at the cast rate add combo: Surging Dash's (ABA-543). */
+const isSwitching = (conditionals: readonly Conditional[], loadout: Loadout, castRate: number) =>
+  conditionals.some((each) => isEarning(each) || isPerShot(each)) ||
+  (castRate > 0 && (loadout.combo?.onCast ?? 0) > 0);
+
 const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload }: Armable) => {
   const { killRate = 0, castRate = 0 } = scenario;
   const conditionals = castingIn(loadout.collected.conditionals, castRate > 0 || castsToReload);
-  if (!conditionals.some((each) => isEarning(each) || isPerShot(each))) return undefined;
+  if (!isSwitching(conditionals, loadout, castRate)) return undefined;
   const switching: Switching = {
     conditionals,
     armedAt: armedAtStacks(loadout, arming),

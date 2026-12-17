@@ -30,11 +30,15 @@ const ownMultipliers = (totals: BucketTotals) =>
     .filter(([bucket, total]) => bucket.startsWith(OWN) && total.contributions.length > 0)
     .map(([, total]) => total);
 
+/** The multipliers of its own, times each other: 1 where there are none. */
+export const ownProduct = (totals: BucketTotals) =>
+  ownMultipliers(totals).reduce((product, total) => product * aggregate(total, 1), 1);
+
 /** The modded base, times each multiplier of its own, which the trace shows beside its bonuses. */
 const withOwn = (modded: ModdedStat, totals: BucketTotals): ModdedStat => {
   const own = ownMultipliers(totals);
   if (own.length === 0) return modded;
-  const value = own.reduce((product, total) => product * aggregate(total, 1), modded.value);
+  const value = modded.value * ownProduct(totals);
   return { ...modded, value: Math.max(value, 0), totals: [...modded.totals, ...own] };
 };
 

@@ -182,6 +182,7 @@ describe('buckets.json', () => {
         "combo.duration | ADD | combo |  |  | ",
         "armor.shatter | ADD | stats |  |  | ",
         "combo.onStatus | ADD | combo |  | any | ",
+        "combo.onCast | ADD | combo |  |  | ",
         "combo.chance | ADD | combo |  |  | ",
         "tennokai.enabled | ADD | combo |  |  | ",
         "tennokai.chance | STACKING_MULTIPLY | combo |  |  | ",
@@ -225,6 +226,7 @@ describe('every item', () => {
       'status.damageOf 45.0.3',
       'status.most 45.0.3',
       'status.held 45.0.3',
+      'combo.onCast 45.0.3',
     ]);
   });
 });

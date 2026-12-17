@@ -925,6 +925,73 @@
       },
       "effects": [],
       "hooks": ["mod.archon-vitality"]
+    },
+    {
+      "id": "blood-forge",
+      "name": "Blood Forge",
+      "source": "https://wiki.warframe.com/w/Blood_Forge",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "archgun"]
+      },
+      "effects": [],
+      "reloadsByCast": true
+    },
+    {
+      "id": "accumulating-whipclaw",
+      "name": "Accumulating Whipclaw",
+      "source": "https://wiki.warframe.com/w/Accumulating_Whipclaw",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"],
+        "weapons": ["whipclaw", "whipclaw-prime"]
+      },
+      "effects": [
+        {
+          "bucket": "damage.multiplier.exalted",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.35, "times": ["stack"] },
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 10, "perTrigger": 1, "decay": "stepped", "duration": 14 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "surging-dash",
+      "name": "Surging Dash (per enemy Slash Dash hits)",
+      "source": "https://wiki.warframe.com/w/Surging_Dash",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["melee"]
+      },
+      "effects": [
+        {
+          "bucket": "combo.onCast",
+          "op": "ADD",
+          "value": { "value": 1, "times": ["stack", "abilityStrength"], "per": 0.125 },
+          "condition": {
+            "trigger": "perEnemyAffected",
+            "target": "self",
+            "stacks": { "max": 20, "perTrigger": 1, "decay": "all" }
+          }
+        },
+        {
+          "bucket": "combo.onCast",
+          "op": "ADD",
+          "value": { "value": 1, "times": ["stack"] },
+          "condition": {
+            "trigger": "perEnemyAffected",
+            "target": "self",
+            "stacks": { "max": 20, "perTrigger": 1, "decay": "all" }
+          }
+        }
+      ]
     }
   ]
 }

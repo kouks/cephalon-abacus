@@ -59,9 +59,8 @@ export const ELEMENT_OPTIONS = CHOSEN_ELEMENTS.map((id) => ({ id, label: typeNam
 export const choosesElement = (module: Module) =>
   (module.spawns ?? []).some(({ damageType }) => damageType === 'chosen');
 
-/** A reload clears its extra hit, so the player can reload by casting it instead: Resupply. */
-export const reloadsByCast = (module: Module) =>
-  (module.spawns ?? []).some(({ clearedByReload }) => clearedByReload === true);
+/** The player can reload by casting it instead: Resupply, Blood Forge. */
+export const reloadsByCast = (module: Module) => module.reloadsByCast === true;
 
 /**
  * "crit chance", "damage taken", "Cold taken" for what one type of damage does to the enemy, or

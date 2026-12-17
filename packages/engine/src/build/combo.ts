@@ -47,6 +47,8 @@ export type Combo = {
   readonly tennokai?: Tennokai;
   /** Each status whose damage adds a hit, by its chance a time: Relentless Combination's Bleed. */
   readonly onStatus?: ReadonlyMap<string, number>;
+  /** The hits each ability cast adds: Surging Dash's (ABA-543). Absent: none. */
+  readonly onCast?: number;
 };
 
 /**
@@ -129,6 +131,7 @@ export const comboOf = (
   const initial = modded('combo.initial', 0);
   const tennokai = tennokaiOf(modded);
   const onStatus = onStatusOf(totals);
+  const onCast = modded('combo.onCast', 0);
   return {
     count: Math.max(build.combo ?? 0, initial),
     initial,
@@ -138,5 +141,6 @@ export const comboOf = (
     most: melee.comboMost ?? MOST,
     ...(tennokai === undefined ? {} : { tennokai }),
     ...(onStatus.size === 0 ? {} : { onStatus }),
+    ...(onCast > 0 ? { onCast } : {}),
   };
 };

@@ -71,6 +71,7 @@
         "slots": ["primary", "secondary"]
       },
       "effects": [],
+      "reloadsByCast": true,
       "spawns": [
         {
           "id": "resupply",

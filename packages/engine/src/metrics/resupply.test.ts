@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { weapon } from '@abacus/data/testing/fixtures';
 
-import { mod } from '@/testing/build';
+import { add, mod } from '@/testing/build';
 import { attackOf, measureBuild, simulateBuild } from '@/testing/metrics';
 import type { HitTrace } from '@/trace/hitTrace';
 
@@ -21,6 +21,7 @@ const RESUPPLY = mod('resupply', [], {
       notOnBatteries: true,
     },
   ],
+  reloadsByCast: true,
 });
 
 /** 100 Impact a hit, no crits, no procs of its own: 8 shots/s, 45 rounds, 2 s to reload. */
@@ -121,7 +122,7 @@ describe('reloading by casting Resupply (ABA-388)', () => {
     },
   );
 
-  it('changes nothing without a module a reload clears', () => {
+  it('changes nothing without a module cast to reload', () => {
     const plain = (build: object) => simulateBuild(fightOf('expected', build, [])).timeline.events;
     expect(plain({ reloadByCast: true })).toEqual(plain({}));
     expect(plain({ reloadByCast: true })).toContainEqual({
@@ -129,5 +130,47 @@ describe('reloading by casting Resupply (ABA-388)', () => {
       t: reloadAt,
       until: reloadAt + 2,
     });
+  });
+});
+
+describe('a cast in place of a reload isn’t a reload (Blood Forge’s page, ABA-543)', () => {
+  /** Blood Forge: cast in place of the reload, with no extra hit. */
+  const FORGE = mod('blood-forge', [], { reloadsByCast: true });
+  const stacking = (trigger: string, more: object = {}) => ({
+    condition: {
+      trigger,
+      target: 'self',
+      stacks: { max: 500, perTrigger: 1, decay: 'all', ...more },
+    },
+  });
+  /** +1% crit chance a hit, all gone on a reload, as Hata-Satya's. */
+  const RESETS = mod('resets', [
+    add('crit.chance', 0.01, stacking('onHit', { resetOn: 'onReload' })),
+  ]);
+  /** +1 a reload, as Clip Delegation's stacks come from its reloads. */
+  const EARNS = mod('earns', [add('damage.base', 1, stacking('onReload'))]);
+
+  /** The stacks each switch was at on the fight's last hit. */
+  const lastStacks = (reloadByCast: boolean) => {
+    const modules = [FORGE, RESETS, EARNS];
+    const build = { modules: modules.map(({ id }) => ({ moduleId: id })), reloadByCast };
+    const { trace } = simulateBuild({
+      attacks: [PLAIN],
+      modules,
+      build,
+      scenario: { duration: 9 },
+    });
+    const switches = trace.at(-1)?.switches ?? [];
+    return Object.fromEntries(switches.map(({ source, stacks }) => [source.id, stacks]));
+  };
+
+  it('keeps the stacks a reload resets, and earns none a reload gives', () => {
+    expect(lastStacks(true)).toEqual({ resets: 71, earns: 0 });
+  });
+
+  it('reloads as before without the flag', () => {
+    const { resets, earns } = lastStacks(false);
+    expect(resets).toBeLessThan(45);
+    expect(earns).toBe(1);
   });
 });

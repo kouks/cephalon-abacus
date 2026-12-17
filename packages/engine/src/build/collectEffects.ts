@@ -12,6 +12,7 @@ import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
+import { castersOf } from './reloadByCast';
 import { boostOf, setsWorn } from './sets';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Warning } from './types';
@@ -22,14 +23,17 @@ import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 type Exalting = Pick<Assumptions, 'exaltedScalesWithStrength'>;
 type Assumed = Exalting & Pick<Assumptions, 'outsideFieldTriples'>;
 
-/** An exalted weapon deals × its warframe's ability strength, if `exaltedScalesWithStrength` (T-82). */
+/**
+ * An exalted weapon deals × its warframe's ability strength, if `exaltedScalesWithStrength` (T-82):
+ * a multiplier of its own, which Accumulating Whipclaw's stacks add to (its page, ABA-543).
+ */
 const exaltedOf = (
   { scalesWithAbilityStrength }: Weapon,
   strength: number,
   { exaltedScalesWithStrength }: Exalting,
 ): readonly Effect[] =>
   scalesWithAbilityStrength === true && exaltedScalesWithStrength
-    ? [{ bucket: 'damage.base', op: 'MULTIPLY', value: strength - 1 }]
+    ? [{ bucket: 'damage.multiplier.exalted', op: 'STACKING_MULTIPLY', value: strength - 1 }]
     : [];
 
 /**
@@ -120,6 +124,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
+    reloadCasters: castersOf(equipped),
     ...procsBrought(equipped, weapon, library),
     converts: collectConverts(equipped, enemy, library),
     conditionals: switches.conditionals,
