@@ -170,15 +170,12 @@ it('says what a buff gives the weapon, at its cap: Blood Gambit on Corecracker',
   expect(within(dialog).getByText('+150% multishot')).toBeTruthy();
 });
 
-it("sets a buff's strength and removes it", async () => {
+it("overrides a buff's strength and removes it", async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const dialog = await openAt('Buffs and debuffs');
   const inFight = within(dialog).getByRole('region', { name: 'In the fight' });
-  await userEvent.type(
-    within(inFight).getByRole('textbox', { name: "Caster's strength" }),
-    '{Control>}a{/Control}300{Enter}',
-  );
-  expect(last(handleChange).build.modules.at(-1)).toEqual({ moduleId: 'roar', abilityStrength: 3 });
+  await userEvent.click(within(inFight).getByRole('switch', { name: 'Override' }));
+  expect(last(handleChange).build.modules.at(-1)).toEqual({ moduleId: 'roar', abilityStrength: 1 });
   await userEvent.click(screen.getByRole('button', { name: 'Remove Roar' }));
   expect(last(handleChange).build.modules).toEqual([{ moduleId: 'galvanized-savvy' }]);
 });
@@ -210,12 +207,9 @@ it("keeps Resupply's element through a strength", async () => {
     withBuffs(felarx, [{ moduleId: 'resupply', element: 'viral' }]),
   );
   const dialog = await openAt('Buffs and debuffs');
-  await userEvent.type(
-    within(dialog).getByRole('textbox', { name: "Caster's strength" }),
-    '{Control>}a{/Control}300{Enter}',
-  );
+  await userEvent.click(within(dialog).getByRole('switch', { name: 'Override' }));
   expect(last(handleChange).buffs).toEqual([
-    { moduleId: 'resupply', element: 'viral', abilityStrength: 3 },
+    { moduleId: 'resupply', element: 'viral', abilityStrength: 1 },
   ]);
 });
 

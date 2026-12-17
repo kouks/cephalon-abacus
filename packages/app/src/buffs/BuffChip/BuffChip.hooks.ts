@@ -23,11 +23,40 @@ const elementOf = ({ module, element, onElementChange }: BuffChipProps) =>
     : undefined;
 
 /**
- * What it gives at the strength it is at, of the element picked, and that strength's field where it
- * scales, and the element's where its caster picks one.
+ * The strength's field, locked at the player's until Override is on, which starts it at the
+ * player's. Switching Override off, or clearing the field, goes back to the player's.
+ */
+const strengthOf = ({ abilityStrength, playerStrength, onStrengthChange }: BuffChipProps) => ({
+  field: {
+    label: "Caster's strength",
+    unit: 'percent' as const,
+    value: abilityStrength ?? playerStrength,
+    minValue: 0.01,
+    step: 0.01,
+    ...(abilityStrength === undefined && {
+      disabledReason: "Your Warframe's, until overridden",
+      areNotesHidden: true,
+    }),
+    // A cleared field is NaN: back to the player's.
+    onChange: (value: number) => {
+      onStrengthChange(Number.isNaN(value) ? undefined : value);
+    },
+  },
+  override: {
+    label: 'Override',
+    isSelected: abilityStrength !== undefined,
+    onChange: (isOn: boolean) => {
+      onStrengthChange(isOn ? playerStrength : undefined);
+    },
+  },
+});
+
+/**
+ * What it gives at the strength it is at, of the element picked, and that strength's field and
+ * Override where it scales, and the element's where its caster picks one.
  */
 export const useBuffChip = (props: BuffChipProps) => {
-  const { module, abilityStrength, playerStrength, onStrengthChange } = props;
+  const { module, abilityStrength, playerStrength } = props;
   const strength = abilityStrength ?? playerStrength;
   const element = elementOf(props);
   const scales = scalesWithStrength(module);
@@ -37,18 +66,6 @@ export const useBuffChip = (props: BuffChipProps) => {
     hasControls:
       scales || element !== undefined || props.stacks !== undefined || props.reload !== undefined,
     removeLabel: `Remove ${module.name}`,
-    strength: scales
-      ? {
-          label: "Caster's strength",
-          unit: 'percent' as const,
-          value: strength,
-          minValue: 0.01,
-          step: 0.01,
-          // A cleared field is NaN: back to the player's.
-          onChange: (value: number) => {
-            onStrengthChange(Number.isNaN(value) ? undefined : value);
-          },
-        }
-      : undefined,
+    strength: scales ? strengthOf(props) : undefined,
   };
 };

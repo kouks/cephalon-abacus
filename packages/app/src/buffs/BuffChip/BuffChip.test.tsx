@@ -24,27 +24,42 @@ const renderChip = (id: string, abilityStrength?: number) => {
   return { handleStrength, handleRemove, handleElement };
 };
 
-it('says what a buff gives at the player strength', () => {
+it('says what a buff gives at the player strength, locked until overridden', () => {
   renderChip('roar');
   expect(screen.getByText('+100% faction damage')).toBeTruthy();
   const field = screen.getByRole<HTMLInputElement>('textbox', { name: "Caster's strength" });
   expect(field.value).toBe('200%');
+  expect(field.disabled).toBe(true);
+  expect(screen.getByRole<HTMLInputElement>('switch', { name: 'Override' }).checked).toBe(false);
 });
 
-it('takes a squadmate strength by keyboard', async () => {
+it('starts an override at the player strength, by keyboard', async () => {
   const { handleStrength } = renderChip('roar');
+  await userEvent.tab();
+  await userEvent.tab();
+  expect(document.activeElement).toBe(screen.getByRole('switch', { name: 'Override' }));
+  await userEvent.keyboard(' ');
+  expect(handleStrength).toHaveBeenLastCalledWith(2);
+});
+
+it('takes a squadmate strength by keyboard, once overridden', async () => {
+  const { handleStrength } = renderChip('roar', 2);
+  expect(screen.getByRole<HTMLInputElement>('switch', { name: 'Override' }).checked).toBe(true);
   const field = screen.getByRole('textbox', { name: "Caster's strength" });
   await userEvent.clear(field);
   await userEvent.type(field, '300{Enter}');
   expect(handleStrength).toHaveBeenLastCalledWith(3);
 });
 
-it('goes back to the player strength once cleared', async () => {
+it('goes back to the player strength once cleared or switched off', async () => {
   const { handleStrength } = renderChip('roar', 3);
   expect(screen.getByText('+150% faction damage')).toBeTruthy();
   const field = screen.getByRole('textbox', { name: "Caster's strength" });
   await userEvent.clear(field);
   await userEvent.tab();
+  expect(handleStrength).toHaveBeenLastCalledWith(undefined);
+  handleStrength.mockClear();
+  await userEvent.click(screen.getByRole('switch', { name: 'Override' }));
   expect(handleStrength).toHaveBeenLastCalledWith(undefined);
 });
 
@@ -96,5 +111,5 @@ it('reloads by casting Resupply, and takes it back by keyboard', async () => {
 
 it('has no reload switch where a reload clears nothing', () => {
   renderChip('toxic-lash');
-  expect(screen.queryByRole('switch')).toBeNull();
+  expect(screen.queryByRole('switch', { name: /^Reload/ })).toBeNull();
 });

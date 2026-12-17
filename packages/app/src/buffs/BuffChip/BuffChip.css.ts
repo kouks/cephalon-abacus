@@ -34,3 +34,11 @@ export const controls = style({
 });
 
 export const field = style({ width: '9rem' });
+
+/** Override, level with the strength's box under its label. */
+export const override = style({
+  alignSelf: 'flex-end',
+  display: 'flex',
+  alignItems: 'center',
+  minHeight: theme.control.md,
+});
