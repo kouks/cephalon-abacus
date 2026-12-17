@@ -4,6 +4,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 
 import { afflictions } from './afflictions';
+import { archonVitality } from './archonVitality';
 import { hunterMunitions } from './critProcs';
 import { debilitate } from './debilitate';
 import { encumber } from './encumber';
@@ -28,6 +29,8 @@ export type ProcContext = {
   readonly fireRate: number;
   /** Whether the hit is on a weak point. */
   readonly weakPoint: boolean;
+  /** The attack's tags, its weapon's among them: `POWER_WEAPON` for an exalted weapon's. */
+  readonly attackTags: ReadonlySet<string>;
   /** The hook's module's rank, as a share of its most: 1 at max rank, and for the weapon's own. */
   readonly share: number;
   readonly assumptions: Assumptions;
@@ -70,4 +73,5 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['mod.magnetic-welt', { addProcs: onImpact('disrupt') }],
   ['mod.point-attraction', { addProcs: pointAttraction }],
   ['mod.hunter-munitions', { addCritProcs: hunterMunitions }],
+  ['mod.archon-vitality', { addProcs: archonVitality }],
 ]);

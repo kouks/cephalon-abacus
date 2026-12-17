@@ -50,7 +50,11 @@ const addedBy = (
   { roller, weakPoint, crit }: Rolled,
 ) => {
   const { procHooks, stacks = new Map<string, number>(), assumptions, stats } = built;
-  const { ids = [], basesOf = new Map<string, readonly string[]>() } = procHooks ?? {};
+  const {
+    ids = [],
+    basesOf = new Map<string, readonly string[]>(),
+    attackTags = new Set<string>(),
+  } = procHooks ?? {};
   const pellets = stats.multishot.value;
   const context = {
     stacks,
@@ -58,6 +62,7 @@ const addedBy = (
     pellets,
     fireRate: stats.fireRate.value,
     weakPoint,
+    attackTags,
     assumptions,
   };
   const shareOf = (id: string) => procHooks?.shares.get(id) ?? 1;

@@ -782,6 +782,18 @@
           "value": 1.0
         }
       ]
+    },
+    {
+      "id": "archon-vitality",
+      "name": "Archon Vitality (an exalted weapon's Heat procs twice)",
+      "source": "https://wiki.warframe.com/w/Archon_Vitality",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee"]
+      },
+      "effects": [],
+      "hooks": ["mod.archon-vitality"]
     }
   ]
 }

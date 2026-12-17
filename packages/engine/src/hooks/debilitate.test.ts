@@ -29,6 +29,7 @@ const context = (stacks: number, assumptions = DEFAULT_ASSUMPTIONS) => ({
   pellets: 1,
   fireRate: 1,
   weakPoint: false,
+  attackTags: new Set<string>(),
   share: 1,
   assumptions,
 });
