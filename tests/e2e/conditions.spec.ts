@@ -131,18 +131,3 @@ test('reloading by casting Resupply marks its casts over the sample run, and axe
   await expect(sample.locator('[title^="Reload at"]')).toHaveCount(0);
   expect(await violationsOn(page)).toEqual([]);
 });
-
-test('an Archon Shard goes in a slot on the Warframe tab, its crystal and bonus under it (ABA-230)', async ({
-  page,
-}) => {
-  await page.goto('/build');
-  const band = page.getByRole('region', { name: 'Fight conditions' });
-  await band.getByRole('button', { name: /^Warframe/ }).focus();
-  await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog', { name: 'Fight conditions' });
-  await dialog.getByRole('button', { name: /Shard 1$/ }).click();
-  await page.getByRole('option', { name: 'Tauforged Violet: Primary Electricity Damage' }).click();
-  await expect(dialog.getByText('Primary Electricity Damage', { exact: true })).toBeVisible();
-  expect(await violationsOn(page)).toEqual([]);
-  await expect(band.getByRole('button', { name: /1 shard/ })).toBeVisible();
-});

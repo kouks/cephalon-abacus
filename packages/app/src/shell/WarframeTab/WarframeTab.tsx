@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 
 import { ModCard } from '@/mods/ModCard/ModCard';
 import { ShardCard } from '@/shards/ShardCard/ShardCard';
+import { ShardPicker } from '@/shards/ShardPicker/ShardPicker';
 import { ruled } from '@/ui/Band.css';
 import { NumberField } from '@/ui/NumberField/NumberField';
 import { Panel } from '@/ui/Panel/Panel';
@@ -21,7 +22,11 @@ export type WarframeTabProps = {
   readonly onChange: (build: Build) => void;
 };
 
-type Slot = ReturnType<typeof useWarframeTab>['slots'][number];
+type Tab = ReturnType<typeof useWarframeTab>;
+
+type Slot = Tab['slots'][number];
+
+type ShardSlot = Tab['shards'][number];
 
 const SlotColumn = (slot: Slot) => {
   const { label, options, value, equipped, onChange, onRankChange } = slot;
@@ -40,10 +45,18 @@ const SlotColumn = (slot: Slot) => {
   );
 };
 
-/** A shard's slot: its Select, and its crystal and bonus under it, emptied by a right-click too. */
-const ShardColumn = ({ label, options, value, equipped, onChange, ...slot }: Slot) => (
+/** A shard's slot: its picker, and its crystal and bonus under it, emptied by a right-click too. */
+const ShardColumn = ({
+  label,
+  shards,
+  value,
+  strength,
+  equipped,
+  onChange,
+  ...slot
+}: ShardSlot) => (
   <div className={styles.slot}>
-    <Select label={label} options={options} value={value} onChange={onChange} />
+    <ShardPicker {...{ label, shards, value, strength, onChange }} />
     <div onContextMenu={equipped === undefined ? undefined : slot.handleContextMenu}>
       <ShardCard mod={equipped?.mod} emptyLabel={slot.emptyLabel} />
     </div>
@@ -53,7 +66,8 @@ const ShardColumn = ({ label, options, value, equipped, onChange, ...slot }: Slo
 /**
  * The fight conditions' Warframe tab (ABA-356): its aura and two Warframe arcanes, picked by name,
  * each card with its rank and gain under its slot's Select, emptied by a right-click or None; its
- * five Archon Shards the same way, each a crystal with its bonus (ABA-230); and beside them its
+ * five Archon Shards the same way, each picked from a list by colour (ABA-555), a crystal with its
+ * bonus under it (ABA-230); and beside them its
  * stats, plain fields, which the modules that read them scale with, and how many pieces it wears of
  * each set whose bonus reaches the weapon (ABA-531).
  */

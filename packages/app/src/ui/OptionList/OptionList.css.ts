@@ -101,6 +101,12 @@ export const icon = style({ display: 'flex' });
 
 export const label = style({ flex: 1 });
 
+/** A row that matters less, out of the way until hovered or focused: a shard with no weapon bonus. */
+export const muted = style({ color: theme.color.text.muted });
+
+/** Its value, at the end of its row. */
+export const detail = style({ flex: 'none', fontVariantNumeric: 'tabular-nums' });
+
 export const badge = style({
   padding: `0 ${theme.space[1]}`,
   border: `1px solid ${theme.color.line.strong}`,

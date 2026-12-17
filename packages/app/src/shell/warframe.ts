@@ -12,8 +12,11 @@ import { piecesSummaryOf } from './setPieces';
 /** Its five Archon Shards' slots (ABA-230). */
 export const SHARD_SLOTS = ['shard1', 'shard2', 'shard3', 'shard4', 'shard5'] as const;
 
+/** The aura's slot and the arcanes': a shard's is ShardPicker's (ABA-555). */
+export const MOD_SLOTS = ['aura', 'arcane1', 'arcane2'] as const;
+
 /** The Warframe's slots a weapon build has: its aura, two arcanes and five Archon Shards. */
-export const WARFRAME_SLOTS = ['aura', 'arcane1', 'arcane2', ...SHARD_SLOTS] as const;
+export const WARFRAME_SLOTS = [...MOD_SLOTS, ...SHARD_SLOTS] as const;
 
 export type WarframeSlot = (typeof WARFRAME_SLOTS)[number];
 
@@ -38,19 +41,20 @@ export const emptied = (warframe: WarframeLayout, slot: WarframeSlot): WarframeL
 export const warframeModulesOf = (warframe: WarframeLayout): readonly ModuleInstance[] =>
   WARFRAME_SLOTS.flatMap((slot) => warframe[slot] ?? []);
 
-const fits = (slot: WarframeSlot, module: Module) => {
-  if (isShardSlot(slot)) return module.kind === 'shard';
-  return slot === 'aura' ? module.kind === 'aura' : isWarframeArcane(module);
-};
+export type ModSlot = (typeof MOD_SLOTS)[number];
 
-/** What a slot can take, by name, after None: not what the other slots have, but for a shard. */
+const fits = (slot: ModSlot, module: Module) =>
+  slot === 'aura' ? module.kind === 'aura' : isWarframeArcane(module);
+
+/** What a slot can take, by name, after None: not what the other slots have. */
 export const warframeOptionsOf = (
-  slot: WarframeSlot,
+  slot: ModSlot,
   warframe: WarframeLayout,
   library: Library,
 ): readonly Option[] => {
-  const others = isShardSlot(slot) ? [] : WARFRAME_SLOTS.filter((other) => other !== slot);
-  const taken = others.map((other) => warframe[other]?.moduleId);
+  const taken = WARFRAME_SLOTS.filter((other) => other !== slot).map(
+    (other) => warframe[other]?.moduleId,
+  );
   const modules = [...library.modules.values()]
     .filter((module) => fits(slot, module) && !taken.includes(module.id))
     .sort((a, b) => a.name.localeCompare(b.name));

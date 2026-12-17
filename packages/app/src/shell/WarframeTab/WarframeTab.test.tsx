@@ -117,11 +117,32 @@ it('puts a shard in a slot, and the same shard in another, as shards repeat', as
   expect(screen.getByText('+45%')).toBeTruthy();
   expect(screen.getByText('Primary Electricity Damage')).toBeTruthy();
   expect(screen.getAllByText('No shard')).toHaveLength(4);
+  expect(
+    screen.getByRole('button', { name: /^Tauforged Violet: Primary .* Shard 1$/ }),
+  ).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: /Shard 2/ }));
   await userEvent.click(
-    screen.getByRole('option', { name: 'Tauforged Violet: Primary Electricity Damage' }),
+    screen.getByRole('option', { name: 'Tauforged Violet: Primary Electricity Damage, +45%' }),
   );
   expect(onChange.mock.lastCall?.[0].warframe).toEqual({ shard1: violet, shard2: violet });
+});
+
+it("opens an empty slot's list on another slot's strength, or on Tauforged", async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const crimson = { moduleId: 'crimson-shard-primary-status-chance', rank: 0 };
+  renderTab({ ...felarx, warframe: { shard4: crimson } });
+  await userEvent.click(screen.getByRole('button', { name: /Shard 1/ }));
+  expect(screen.getByRole('radio', { name: 'Normal' }).getAttribute('aria-checked')).toBe('true');
+  expect(screen.queryByRole('option', { name: /^Tauforged/ })).toBeNull();
+});
+
+it('takes a shard off by None', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  const emerald = { moduleId: 'emerald-shard-toxin-status-damage', rank: 0 };
+  const onChange = renderTab({ ...felarx, warframe: { shard3: emerald } });
+  await userEvent.click(screen.getByRole('button', { name: /Shard 3/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'None' }));
+  expect(onChange.mock.lastCall?.[0].warframe).toEqual({});
 });
 
 it('takes a shard off by a right-click', async () => {
