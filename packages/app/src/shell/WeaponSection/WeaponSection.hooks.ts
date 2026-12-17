@@ -119,7 +119,8 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
   const dialogs = useDialogs();
   const { target, next, ...picker } = useTarget(props, dialogs.handleArcaneOpen);
   const polarities = build.polarities ?? {};
-  const options = { weapon, layout: build.slots, polarities, library, gains };
+  const modules = build.build.modules;
+  const options = { weapon, layout: build.slots, polarities, library, gains, modules };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   const attackId = build.build.attackId ?? attacks?.[0]?.attackId ?? '';
   const handlers = handlersOf(props, target);

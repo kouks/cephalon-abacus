@@ -1,5 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Polarity } from '@abacus/data/schema/module';
+import type { Module, Polarity } from '@abacus/data/schema/module';
+import type { ModuleInstance } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { formatBonus } from '@/format/numbers';
@@ -37,6 +38,8 @@ export type SlotOptions = {
   readonly polarities: SlotPolarities;
   readonly library: Library;
   readonly gains: Gains;
+  /** Every module the build sends the engine, of which a set's pieces are counted. */
+  readonly modules: readonly ModuleInstance[];
 };
 
 /** The polarity a slot comes with on the weapon. */
@@ -57,13 +60,28 @@ export const formaOf = (slots: readonly SlotId[], weapon: Weapon, polarities: Sl
   slots.filter((slot) => polarityOf(slot, weapon, polarities) !== ownPolarityOf(slot, weapon))
     .length;
 
-/** The module in a slot at its rank, with what it adds where that is known. */
-const equippedIn = (slot: SlotId, { layout, library, gains }: SlotOptions) => {
-  const instance = inSlot(layout, slot);
-  const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
+/** The mod's set, with the pieces of it the build wears, as the engine counts them, and its boost. */
+const setOf = (mod: Module, { library, modules }: SlotOptions) => {
+  const set = mod.set === undefined ? undefined : library.sets.get(mod.set);
+  if (set === undefined) return undefined;
+  const worn = modules.filter(({ moduleId }) => library.modules.get(moduleId)?.set === set.id);
+  const { pieces, boost } = set;
+  return { equipped: Math.min(worn.length, pieces), pieces, ...(boost !== undefined && { boost }) };
+};
+
+/** The module in a slot at its rank, with what it adds where that is known, and its set. */
+const equippedIn = (slot: SlotId, options: SlotOptions) => {
+  const instance = inSlot(options.layout, slot);
+  const mod = instance === undefined ? undefined : options.library.modules.get(instance.moduleId);
   if (instance === undefined || mod === undefined) return undefined;
-  const gain = gains.get(mod.id);
-  return { mod, rank: instance.rank ?? 0, ...(gain === undefined ? {} : { gain }) };
+  const gain = options.gains.get(mod.id);
+  const set = setOf(mod, options);
+  return {
+    mod,
+    rank: instance.rank ?? 0,
+    ...(gain === undefined ? {} : { gain }),
+    ...(set === undefined ? {} : { set }),
+  };
 };
 
 /** A slot as the grid shows it: the weapon's polarity there, and its mod at its rank and gain. */

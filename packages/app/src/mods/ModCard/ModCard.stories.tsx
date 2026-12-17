@@ -49,6 +49,22 @@ export const SetPiece: Story = {
   args: { mod: moduleOf('vigilante-supplies'), set: { equipped: 2, pieces: 6 }, gain: '±0%' },
 };
 
+/** Sacrificial Pressure alone, then with Sacrificial Steel: the set makes its numbers 25% higher. */
+export const SetBoost: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16 }}>
+      <ModCard
+        mod={moduleOf('sacrificial-pressure')}
+        set={{ equipped: 1, pieces: 2, boost: 0.25 }}
+      />
+      <ModCard
+        mod={moduleOf('sacrificial-pressure')}
+        set={{ equipped: 2, pieces: 2, boost: 0.25 }}
+      />
+    </div>
+  ),
+};
+
 /** An arcane has no drain. */
 export const Arcane: Story = { args: { mod: moduleOf('primary-merciless') } };
 

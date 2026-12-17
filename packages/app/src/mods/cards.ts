@@ -26,10 +26,20 @@ export const FIT_NOTES: Readonly<Record<Fit, string>> = {
 export const shownDrain = (mod: Module, rank: number, inSlot: number | undefined) =>
   mod.drain === undefined ? undefined : (inSlot ?? drainAt(mod, rank));
 
+/** A mod's set: how many pieces it has and the build wears, and its boost to them (ABA-514). */
+export type SetWorn = {
+  readonly equipped: number;
+  readonly pieces: number;
+  /** How much stronger each piece's values are with all of them worn: 0.25. Absent: none. */
+  readonly boost?: number;
+};
+
+/** What a set multiplies its pieces' values by: 1 + its boost once all of them are worn. */
+export const setBoostOf = (set: SetWorn | undefined) =>
+  set?.boost !== undefined && set.equipped >= set.pieces ? 1 + set.boost : 1;
+
 /** A set's marks, a piece each, those equipped filled. */
-export const setMarksOf = (
-  set: { readonly equipped: number; readonly pieces: number } | undefined,
-) =>
+export const setMarksOf = (set: SetWorn | undefined) =>
   set === undefined
     ? { setDots: [], setLabel: undefined }
     : {
