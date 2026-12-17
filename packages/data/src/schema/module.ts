@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { attackTriggerSchema } from './attack';
+import { attackTriggerSchema, forcedProcSchema } from './attack';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
 import { checkSharedStacks } from './sharedStacks';
@@ -108,6 +108,11 @@ export const moduleSchema = object({
   inflicts: list(
     object({ onProc: slugSchema, status: slugSchema, count: positive }),
   ).exactOptional(),
+  /**
+   * Statuses it forces on every hit of the attacks it reaches, beside their own procs (BIBLE §8):
+   * Valence Formation's element (ABA-545).
+   */
+  forcedProcs: list(forcedProcSchema).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
   /**
    * A mission modifier's enemies, by their flags: Entropic Eximus's own reduction is an Eximus's,

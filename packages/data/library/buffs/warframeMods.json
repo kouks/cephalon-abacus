@@ -243,6 +243,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "ignite", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -261,6 +262,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "freeze", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -279,6 +281,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "tesla-chain", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -297,6 +300,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "poison", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -315,6 +319,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "detonate", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -333,6 +338,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "corrosion", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -351,6 +357,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "gas-cloud", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -369,6 +376,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "disrupt", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -387,6 +395,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "confusion", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -405,6 +414,7 @@
           "value": 2.0
         }
       ],
+      "forcedProcs": [{ "status": "virus", "count": 1 }],
       "exclusiveGroup": "valence-formation"
     },
     {
@@ -654,6 +664,7 @@
           "value": 2.5
         }
       ],
+      "forcedProcs": [{ "status": "ignite", "count": 1 }],
       "exclusiveGroup": "blazing-glory"
     },
     {
