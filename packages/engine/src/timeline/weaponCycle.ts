@@ -57,6 +57,16 @@ const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next 
   };
 };
 
+/**
+ * The rounds left, as the magazine's counter shows them (ABA-549): the share of its shots left, of
+ * its rounds, so a shot that costs more rounds takes more, and ammo efficiency less. None where the
+ * weapon has no magazine, or its shots cost nothing.
+ */
+export const roundsLeft = ({ rounds, magazine }: Cycle, { left }: CycleState) =>
+  rounds === undefined || !Number.isFinite(magazine)
+    ? undefined
+    : Math.min(rounds, (rounds * left) / magazine);
+
 /** The events of the weapon cycle. */
 export type CycleEvent = Extract<TimelineEvent, { kind: 'fire' | 'reloadStart' | 'reloadEnd' }>;
 

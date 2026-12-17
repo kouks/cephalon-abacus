@@ -1,16 +1,18 @@
 import { counterWords } from '@/engine/multipliers';
 import type { AttackWords } from '@/format/attackWords';
-import { formatCompact, formatShare, formatShort } from '@/format/numbers';
+import { formatCompact, formatShare, formatShort, formatStat } from '@/format/numbers';
 
 import type { Line } from './lines';
 
 /**
  * Health, shields, Overguard and armor are whole numbers, shortened from a million; the gauge is a
  * share of full (ABA-478); the combo counter is in hits, with its multiplier (ABA-385); a Tennokai
- * opportunity is up or not.
+ * opportunity is up or not; the magazine is in rounds of full.
  */
-export const lineWords = ({ id }: Line, value: number, { comboMost }: AttackWords) => {
+export const lineWords = ({ id, most }: Line, value: number, { comboMost }: AttackWords) => {
   if (id === 'combo') return counterWords(value, comboMost);
+  // Its rounds of the full magazine, as the counter shows them: 23 / 60 (ABA-549).
+  if (id === 'magazine') return `${formatStat(value)} / ${formatStat(most)}`;
   if (id === 'tennokai') return value > 0 ? 'Up' : 'None';
   return id === 'gauge' ? formatShare(value) : formatShort(value);
 };

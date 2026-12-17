@@ -8,6 +8,7 @@ export const SERIES = {
   overguard: { label: 'Overguard', kind: 'line' },
   armor: { label: 'Armor', kind: 'line' },
   gauge: { label: 'Incarnon gauge', kind: 'line' },
+  magazine: { label: 'Magazine', kind: 'line' },
   combo: { label: 'Combo counter', kind: 'line' },
   tennokai: { label: 'Tennokai opportunity', kind: 'line' },
 } as const;
