@@ -11,7 +11,7 @@ import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
-import { setsWorn } from './sets';
+import { boostOf, setsWorn } from './sets';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
@@ -52,19 +52,23 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
 const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
   effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
-/** The modules' effects, then their sets' bonuses, × the pieces that count (BIBLE §13). */
-const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => [
-  ...equipped.flatMap((each) =>
-    collect(
-      each.module,
-      each.module.effects.filter(({ fromRank = 0 }) => each.rank >= fromRank),
-      each,
+/**
+ * The modules' effects, with their sets' boosts, then the sets' bonuses × the pieces that count
+ * (BIBLE §13).
+ */
+const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => {
+  const worn = setsWorn(equipped, sets);
+  return [
+    ...equipped.flatMap((each) =>
+      collect(
+        each.module,
+        each.module.effects.filter(({ fromRank = 0 }) => each.rank >= fromRank),
+        { ...each, boost: boostOf(each.module, worn) },
+      ),
     ),
-  ),
-  ...setsWorn(equipped, sets).flatMap(({ set, count }) =>
-    collect(set, set.effects, { share: count, strength: 1 }),
-  ),
-];
+    ...worn.flatMap(({ set, count }) => collect(set, set.effects, { share: count, strength: 1 })),
+  ];
+};
 
 /** Status stacks modules inflict, and the hooks that add procs, theirs or the weapon's (BIBLE §14). */
 const procsBrought = (equipped: readonly Equipped[], weapon: Weapon, library: Library) => ({

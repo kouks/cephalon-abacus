@@ -44,9 +44,19 @@
       "id": "sacrificial",
       "name": "Sacrificial Set",
       "source": "https://wiki.warframe.com/w/Sacrificial_Set",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "pieces": 2,
-      "effects": []
+      "effects": [],
+      "boost": 0.25
+    },
+    {
+      "id": "kinbound",
+      "name": "Kinbound Set",
+      "source": "https://wiki.warframe.com/w/Set_Mods#Kinbound_Mod_Set",
+      "gameVersion": "45.0.3",
+      "pieces": 2,
+      "effects": [],
+      "boost": 0.25
     },
     {
       "id": "umbral",
