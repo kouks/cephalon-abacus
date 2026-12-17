@@ -150,6 +150,23 @@ describe('the elemental augments: damage that never combines (their pages, ABA-5
   });
 });
 
+describe('Valence Formation and Blazing Glory force their status (their pages, ABA-545)', () => {
+  const procsOf = (setup: Setup) =>
+    new Map(hitOf(setup).trace.procs.map(({ status, count }) => [status, count]));
+  const total = (setup: Setup) => [...procsOf(setup).values()].reduce((sum, n) => sum + n, 0);
+  const VALENCE = ['heat', 'cold', 'electricity', 'toxin', 'blast', 'corrosive', 'gas']
+    .concat(['magnetic', 'radiation', 'viral'])
+    .map((type) => ({ id: `valence-formation-${type}`, on: 'braton', type }));
+  const rows = [...VALENCE, { id: 'blazing-glory', on: 'gram-prime', type: 'heat' }];
+
+  it.each(rows)('$id: one $type status on each hit, beside its own', ({ id, on, type }) => {
+    const status = must(library.damageTypes.get(type as DamageType)?.proc, type);
+    const setup = { weaponId: on, modules: [id] };
+    expect(procsOf(setup).get(status)).toBeGreaterThanOrEqual(1);
+    expect(total(setup)).toBeCloseTo(total({ weaponId: on }) + 1, 9);
+  });
+});
+
 describe('Nourish, an ability that adds an element (its page, ABA-553)', () => {
   it('gives +75% Viral × strength, subsumed +45%', () => {
     expect(shareOf({ modules: ['nourish'], abilityStrength: 1.3 }, 'viral')).toBeCloseTo(0.975, 1);

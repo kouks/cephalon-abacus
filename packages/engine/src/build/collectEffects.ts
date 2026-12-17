@@ -6,7 +6,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import { collect, NONE, shardsIn } from './collect';
 import { checkElements } from './composition/checkElements';
 import { findWeapon, withEvolutions } from './incarnon';
-import { collectInflicts } from './inflicts';
+import { procsBrought } from './inflicts';
 import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
@@ -16,7 +16,6 @@ import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
 import { unknownHooks } from '@/hooks/patchAttack';
-import { procHooksOf } from '@/hooks/procHooks';
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
 
 type Exalting = Pick<Assumptions, 'exaltedScalesWithStrength'>;
@@ -70,20 +69,6 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => {
     ...worn.flatMap(({ set, count }) => collect(set, set.effects, { share: count, strength: 1 })),
   ];
 };
-
-/** Status stacks modules inflict, and the hooks that add procs, theirs or the weapon's (BIBLE §14). */
-const procsBrought = (equipped: readonly Equipped[], weapon: Weapon, library: Library) => ({
-  inflicts: collectInflicts(equipped),
-  ...procHooksOf(
-    new Map([
-      ...(weapon.perkHooks ?? []).map((id) => [id, 1] as const),
-      ...equipped.flatMap(({ module, share }) =>
-        (module.hooks ?? []).map((id) => [id, share] as const),
-      ),
-    ]),
-    library,
-  ),
-});
 
 type Checked = {
   readonly weapon: Weapon;

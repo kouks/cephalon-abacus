@@ -45,11 +45,13 @@ const stanceProcs = ({ combos }: Stance): readonly Named[] =>
 const weaponProcs = ({ attacks }: Weapon): readonly Named[] =>
   attacks.flatMap(({ forcedProcs }, at) => forcedIn(forcedProcs, ['attacks', at]));
 
-const moduleProcs = ({ inflicts = [] }: Module): readonly Named[] =>
-  inflicts.flatMap(({ onProc, status }, at) => [
+const moduleProcs = ({ inflicts = [], forcedProcs }: Module): readonly Named[] => [
+  ...forcedIn(forcedProcs, []),
+  ...inflicts.flatMap(({ onProc, status }, at) => [
     [['inflicts', at, 'onProc'], onProc] as const,
     [['inflicts', at, 'status'], status] as const,
-  ]);
+  ]),
+];
 
 /** Every status that attacks, stance hits and modules always inflict is in statuses.json. */
 const checkForced = <Item>(

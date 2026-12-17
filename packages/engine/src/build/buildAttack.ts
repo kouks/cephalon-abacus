@@ -26,7 +26,7 @@ import type { AttackRates } from './stats/attackRates';
 import { attackRates } from './stats/attackRates';
 import type { AttackStats } from './stats/attackStats';
 import type { BucketTotals } from './totalBuckets';
-import type { Inflict, Switched } from './types';
+import type { ForcedProc, Inflict, Switched } from './types';
 
 /** An attack with the build applied: all that a hit reads of the weapon and its modules. */
 export type BuiltAttack = {
@@ -78,10 +78,19 @@ const hooksAt = ({ perkHooks = [] }: Loadout['weapon'], { shot }: Where) => ({
   context: shot === undefined ? {} : { shot },
 });
 
+/** The attack with the statuses modules force on every hit, after its own (BIBLE §8, ABA-545). */
+const withForced = (attack: Attack, forced: readonly ForcedProc[]): Attack =>
+  forced.length === 0
+    ? attack
+    : { ...attack, forcedProcs: [...(attack.forcedProcs ?? []), ...forced] };
+
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}): BuiltAttack => {
   const { build, library, weapon, collected, combo, sniper, stance, assumptions } = loadout;
-  const { attack, patched } = patchAttack(given, hooksAt(weapon, where));
+  const { attack, patched } = patchAttack(
+    withForced(given, collected.forcedProcs),
+    hooksAt(weapon, where),
+  );
   const { bodyParts = [], moment: start = momentOf(collected, combo, build.player) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const modded = moddedAttack(loadout, attack, { selection, moment: start });

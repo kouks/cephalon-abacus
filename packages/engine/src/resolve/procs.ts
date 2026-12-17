@@ -22,13 +22,14 @@ export const receivedChance = (
   return assumptions.tauChanceMultiplied ? chance * (1 + vulnerability) : chance + vulnerability;
 };
 
-/** The statuses an attack inflicts whatever its chance, on a target within their reach. */
-const forcedAt = ({ attack }: BuiltAttack, distance: number): ReadonlyMap<string, number> =>
-  new Map(
-    (attack.forcedProcs ?? [])
-      .filter(({ within }) => within === undefined || distance <= within)
-      .map(({ status, count }) => [status, count]),
-  );
+/**
+ * The statuses an attack inflicts whatever its chance, on a target within their reach, a map each,
+ * so that two of one status add up: its own and a module's (ABA-545).
+ */
+const forcedAt = ({ attack }: BuiltAttack, distance: number) =>
+  (attack.forcedProcs ?? [])
+    .filter(({ within }) => within === undefined || distance <= within)
+    .map(({ status, count }): ReadonlyMap<string, number> => new Map([[status, count]]));
 
 /** Picked types, as the statuses they proc. */
 const statusesOf = (
@@ -64,5 +65,5 @@ export const rollProcs = (
   const own = built.stats.statusChance.value * (mergesMultishot(built.attack) ? multishot : 1);
   const chance = receivedChance(own, vulnerability, built.assumptions);
   const rolled = roller.pick(built.composition.procWeights, roller.count(chance));
-  return merged(forcedAt(built, distance), statusesOf(rolled, built));
+  return merged(...forcedAt(built, distance), statusesOf(rolled, built));
 };

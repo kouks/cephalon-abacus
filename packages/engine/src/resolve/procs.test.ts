@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_ASSUMPTIONS } from '@/assumptions';
-import { makeLibrary } from '@/testing/build';
+import { makeLibrary, mod } from '@/testing/build';
 import { hit } from '@/testing/hit';
 import { takenOfStacks } from '@/timeline/enemyState';
 
@@ -68,6 +68,21 @@ describe('forced procs', () => {
     const reach = { ...forced, forcedProcs: [{ status: 'confusion', count: 1, within: 14 }] };
     expect(procsOf(reach, { distance: 14 })).toEqual({ confusion: 1 });
     expect(procsOf(reach, { distance: 15 })).toEqual({});
+  });
+});
+
+describe('a module’s forced status (ABA-545)', () => {
+  const forcing = mod('valence-formation-heat', [], {
+    forcedProcs: [{ status: 'ignite', count: 1 }],
+  });
+
+  it('comes on every hit, beside its rolled procs and the attack’s own forced ones', () => {
+    expect(procsOf({ ...IMPACT, statusChance: 0.5 }, { modules: [forcing] })).toEqual({
+      ignite: 1,
+      knockback: 0.5,
+    });
+    const own = { ...IMPACT, statusChance: 0, forcedProcs: [{ status: 'ignite', count: 1 }] };
+    expect(procsOf(own, { modules: [forcing] })).toEqual({ ignite: 2 });
   });
 });
 
