@@ -72,7 +72,7 @@ const valueSchema = z.union([z.number(), exprSchema], {
  */
 export const bodyPartSchema = z.enum(['head', 'weakPoint', 'body']);
 
-const TAGS = {
+export const TAGS = {
   attackTags: list(z.string().min(1)).exactOptional(),
   /** Tags it leaves out, of those `attackTags` lets in: Arcane Acceleration's shotguns. */
   exceptTags: list(z.string().min(1)).exactOptional(),

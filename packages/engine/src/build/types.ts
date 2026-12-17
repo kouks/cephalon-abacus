@@ -1,6 +1,7 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Condition, Trigger } from '@abacus/data/schema/condition';
+import type { Convert } from '@abacus/data/schema/convert';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Effect, Expr, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 import type { ProcHooks } from '@/hooks/procHooks';
@@ -61,6 +62,12 @@ export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
   readonly source: Source;
 };
 
+/** Damage a module turns into an element, the element known (BIBLE §6, ABA-544). */
+export type Conversion = Omit<Convert, 'to'> & {
+  readonly to: DamageType;
+  readonly source: Source;
+};
+
 /** Everything a build's modules bring, before stacks, filters and sums. */
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
@@ -69,6 +76,8 @@ export type Collected = {
   readonly inflicts: readonly Inflict[];
   /** Statuses modules force on every hit they reach, beside its own (BIBLE §8, ABA-545). */
   readonly forcedProcs: readonly ForcedProc[];
+  /** Damage modules turn into an element on the attacks they reach (BIBLE §6, ABA-544). */
+  readonly converts: readonly Conversion[];
   /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */
   readonly procHooks?: ProcHooks;
   readonly conditionals: readonly Conditional[];

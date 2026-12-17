@@ -5,6 +5,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { collect, NONE, shardsIn } from './collect';
 import { checkElements } from './composition/checkElements';
+import { collectConverts } from './converts';
 import { findWeapon, withEvolutions } from './incarnon';
 import { procsBrought } from './inflicts';
 import { findConditionals } from './conditionals';
@@ -108,10 +109,8 @@ export const collectEffects = (
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
     ...moduleEffectsOf(equipped, library).filter((effect) => isKept(effect, assumptions)),
   ];
-  const free = applyLocks(
-    all,
-    equipped.map(({ module }) => module),
-  );
+  const locking = equipped.map(({ module }) => module);
+  const free = applyLocks(all, locking);
   const switches = findConditionals(
     free.effects,
     build.conditionals,
@@ -122,6 +121,7 @@ export const collectEffects = (
     effects: free.effects,
     spawns: spawned.spawns,
     ...procsBrought(equipped, weapon, library),
+    converts: collectConverts(equipped, enemy, library),
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,

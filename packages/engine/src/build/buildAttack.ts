@@ -9,6 +9,7 @@ import { patchAttack } from '@/hooks/patchAttack';
 
 import type { Composition } from './composition/composeDamage';
 import { momentOf } from './moment';
+import { convertedBase, convertsAt } from './converts';
 import { switchesAt } from './conditionals';
 import type { Moment } from './contributions';
 import type { DotRule } from './dotRules';
@@ -84,13 +85,16 @@ const withForced = (attack: Attack, forced: readonly ForcedProc[]): Attack =>
     ? attack
     : { ...attack, forcedProcs: [...(attack.forcedProcs ?? []), ...forced] };
 
+/** The attack as the modules change it before any mod: what they convert, and force (ABA-544). */
+const withModules = ({ weapon, collected }: Loadout, given: Attack): Attack => {
+  const base = convertsAt(collected.converts, 'base', selectionOf(weapon, given).attackTags);
+  return withForced(convertedBase(given, base), collected.forcedProcs);
+};
+
 /** Phase A (BIBLE §3): everything about an attack that doesn't depend on its target. */
 export const buildAttack = (loadout: Loadout, given: Attack, where: Where = {}): BuiltAttack => {
   const { build, library, weapon, collected, combo, sniper, stance, assumptions } = loadout;
-  const { attack, patched } = patchAttack(
-    withForced(given, collected.forcedProcs),
-    hooksAt(weapon, where),
-  );
+  const { attack, patched } = patchAttack(withModules(loadout, given), hooksAt(weapon, where));
   const { bodyParts = [], moment: start = momentOf(collected, combo, build.player) } = where;
   const selection = { ...selectionOf(weapon, attack), bodyParts: new Set(bodyParts) };
   const modded = moddedAttack(loadout, attack, { selection, moment: start });

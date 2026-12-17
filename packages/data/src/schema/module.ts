@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { attackTriggerSchema, forcedProcSchema } from './attack';
+import { convertSchema } from './convert';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
 import { checkSharedStacks } from './sharedStacks';
@@ -113,6 +114,8 @@ export const moduleSchema = object({
    * Valence Formation's element (ABA-545).
    */
   forcedProcs: list(forcedProcSchema).exactOptional(),
+  /** Damage it turns into an element on the attacks it reaches: Chromatic Blade's (ABA-544). */
+  converts: convertSchema.exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
   /**
    * A mission modifier's enemies, by their flags: Entropic Eximus's own reduction is an Eximus's,
