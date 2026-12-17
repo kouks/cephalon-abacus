@@ -97,8 +97,9 @@ test('axe finds nothing on the build screen, whose top bar has Report a bug', as
   await expect(report).toBeVisible();
   await expect(report).toHaveAttribute(
     'href',
-    'https://github.com/kouks/cephalon-abacus/issues/new',
+    'https://github.com/kouks/cephalon-abacus/issues/new?template=bug-report.yml',
   );
+  await expect(report).toHaveAttribute('target', '_blank');
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   await expect(page.getByRole('heading', { name: '200 runs' })).toBeVisible();

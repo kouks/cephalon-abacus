@@ -11,3 +11,14 @@ it('is a link, reached with Tab', async () => {
   expect(document.activeElement).toBe(link);
   expect(link.getAttribute('href')).toBe('#compare');
 });
+
+it('opens a new tab with no referrer, where asked', () => {
+  render(
+    <LinkButton href="https://example.com" target="_blank">
+      Report a bug
+    </LinkButton>,
+  );
+  const link = screen.getByRole('link', { name: 'Report a bug' });
+  expect(link.getAttribute('target')).toBe('_blank');
+  expect(link.getAttribute('rel')).toBe('noreferrer');
+});

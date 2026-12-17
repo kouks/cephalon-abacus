@@ -128,7 +128,7 @@ tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), 
 tools/              architecture test, ESLint config test, git checks, library checks, data:update (data/update/)
 eslint/             ESLint config modules, composed by eslint.config.ts
 docs/data-updates.md   refreshing the library for a new game version
-.github/            workflows, Dependabot, the shared setup action
+.github/            workflows, Dependabot, the shared setup action, the issue forms
 ```
 
 ### Layering

@@ -20,7 +20,7 @@ export type TopBarProps = {
   readonly isTitle?: boolean;
 };
 
-const NEW_ISSUE = 'https://github.com/kouks/cephalon-abacus/issues/new';
+const BUG_REPORT = 'https://github.com/kouks/cephalon-abacus/issues/new?template=bug-report.yml';
 
 /**
  * The app's name, a link home, its builds, the game version it is for, Report a bug, Rivens and
@@ -39,7 +39,7 @@ export const TopBar = (props: TopBarProps) => {
       <div className={styles.tabs}>{props.children}</div>
       <div className={styles.end}>
         <span className={styles.version}>{version}</span>
-        <LinkButton variant="ghost" href={NEW_ISSUE}>
+        <LinkButton variant="ghost" href={BUG_REPORT} target="_blank">
           Report a bug
         </LinkButton>
         <Button variant="ghost" onPress={handleRivens}>
