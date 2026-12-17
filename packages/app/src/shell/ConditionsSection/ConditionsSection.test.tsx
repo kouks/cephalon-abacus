@@ -161,6 +161,15 @@ it("sets Electric Shield's shields on its chip, 6 to start", async () => {
   ]);
 });
 
+it('says what a buff gives the weapon, at its cap: Blood Gambit on Corecracker', async () => {
+  const corecracker = { ...felarx, build: { ...felarx.build, weaponId: 'corecracker' } };
+  renderSection(withBuffs(corecracker, [{ moduleId: 'blood-gambit', abilityStrength: 3.29 }]));
+  const dialog = await openAt('Buffs and debuffs');
+  const inFight = within(dialog).getByRole('region', { name: 'In the fight' });
+  expect(within(inFight).getByText('+400% multishot')).toBeTruthy();
+  expect(within(dialog).getByText('+150% multishot')).toBeTruthy();
+});
+
 it("sets a buff's strength and removes it", async () => {
   const { handleChange } = renderSection(withBuffs(felarx, [{ moduleId: 'roar' }]));
   const dialog = await openAt('Buffs and debuffs');

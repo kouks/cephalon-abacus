@@ -2,6 +2,7 @@ import type { Trigger } from '@abacus/data/schema/condition';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Module } from '@abacus/data/schema/module';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { formatBonus, formatFlat, formatMultiplier } from '@/format/numbers';
 
@@ -93,21 +94,55 @@ const perStack = ({ value, condition }: Effect) => {
   return ` ${word ?? 'a stack'}`;
 };
 
+/** An effect's value at its caster's strength, at most its cap: Blood Gambit's +200% multishot. */
+const valueAt = ({ value }: Effect, strength: number) => {
+  if (typeof value === 'number') return value;
+  const at = value.value * (value.times.includes('abilityStrength') ? strength : 1);
+  return Math.min(at, value.max ?? Infinity);
+};
+
+const saying = (effect: Effect, value: number) =>
+  `${amountOf(effect, value)} ${wordFor(effect.bucket) ?? 'damage'}${perStack(effect)}`;
+
 /** What one effect gives at its caster's strength: "+45% damage", "2.5x damage", "-15% armor a hit". */
-export const effectGives = (effect: Effect, strength: number) => {
-  const at = scales(effect) ? strength : 1;
-  const value = (typeof effect.value === 'number' ? effect.value : effect.value.value) * at;
-  return `${amountOf(effect, value)} ${wordFor(effect.bucket) ?? 'damage'}${perStack(effect)}`;
+export const effectGives = (effect: Effect, strength: number) =>
+  saying(effect, valueAt(effect, strength));
+
+/** A weapon's tags that effects' filters read: its slot, classes and compat tags. */
+export const weaponTagsOf = (weapon: Weapon): ReadonlySet<string> =>
+  new Set([weapon.slot, ...weapon.class, ...(weapon.compatTags ?? [])]);
+
+const reaches = ({ filter }: Effect, tags: ReadonlySet<string>) =>
+  (filter?.attackTags?.some((tag) => tags.has(tag)) ?? true) &&
+  !(filter?.exceptTags ?? []).some((tag) => tags.has(tag));
+
+/** Its first effect that reaches these tags, with those adding to it on its bucket, or its first. */
+const effectsGive = (effects: readonly Effect[], strength: number, tags?: ReadonlySet<string>) => {
+  const reaching = effects.filter((effect) => tags !== undefined && reaches(effect, tags));
+  const [first] = reaching.length > 0 ? reaching : effects;
+  if (first === undefined) return undefined;
+  const adds = first.op === 'STACKING_MULTIPLY' || first.op === 'ADD';
+  const addsTo = ({ bucket, op }: Effect) => adds && bucket === first.bucket && op === first.op;
+  const same = reaching.filter(addsTo);
+  const all = same.length > 0 ? same : [first];
+  return saying(
+    first,
+    all.reduce((sum, effect) => sum + valueAt(effect, strength), 0),
+  );
+};
+
+type GivesAt = {
+  readonly element?: DamageType | undefined;
+  readonly tags?: ReadonlySet<string> | undefined;
 };
 
 /**
- * What it gives at max rank and its caster's strength, said by its first effect, or its first
- * extra hit, of the element picked where its caster picks one: "+122.5% faction damage", "12.25x
- * damage", "+30% as Toxin".
+ * What it gives at max rank and strength, by its effects that reach a weapon of these tags
+ * (`weaponTagsOf`), or its first extra hit, of the element picked: "+122.5% faction damage".
  */
-export const givesOf = (module: Module, strength: number, element?: DamageType): string => {
-  const [effect] = module.effects;
-  if (effect !== undefined) return effectGives(effect, strength);
+export const givesOf = (module: Module, strength: number, { element, tags }: GivesAt = {}) => {
+  const effects = effectsGive(module.effects, strength, tags);
+  if (effects !== undefined) return effects;
   const [spawn] = module.spawns ?? [];
   if (spawn === undefined) return '';
   const pct = spawn.pct * (spawn.scalesWithAbilityStrength === true ? strength : 1);

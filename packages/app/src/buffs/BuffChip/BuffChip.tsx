@@ -13,6 +13,8 @@ import { useBuffChip } from './BuffChip.hooks';
 
 export type BuffChipProps = {
   readonly module: Module;
+  /** The weapon's tags (`weaponTagsOf`): what it gives is what reaches the weapon. */
+  readonly tags?: ReadonlySet<string>;
   /** Its caster's ability strength, where not the player's: a squadmate's buff (BIBLE §13). */
   readonly abilityStrength?: number;
   /** The player's, which it takes without one of its own. */
