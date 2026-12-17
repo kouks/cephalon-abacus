@@ -1,4 +1,5 @@
 import { countAt } from './combo';
+import type { TimelineEvent } from './events';
 import type { Context, Fighting } from './fighting';
 import { statusHits } from './statusHits';
 import type { ProcTick } from './ticking';
@@ -21,3 +22,25 @@ export const tickedCombo = (
     combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
   };
 };
+
+/**
+ * The counter after an ability cast: the hits a cast adds (Surging Dash's, ABA-543), which get the
+ * combo count chance too (its page: True Punishment counts them).
+ */
+const castCombo = (
+  { combo: setup, fight }: Context,
+  { combo }: Fighting,
+  at: number,
+): { readonly combo?: NonNullable<Fighting['combo']> } => {
+  const onCast = setup?.rules.onCast ?? 0;
+  if (setup === undefined || combo === undefined || onCast === 0) return {};
+  const { rules } = setup;
+  const hits = onCast + fight.roller.count(onCast * rules.chance);
+  return {
+    combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
+  };
+};
+
+/** A kill elsewhere or a cast: a cast adds its hits to the counter. */
+export const onMark = (context: Context, state: Fighting, { kind, at }: TimelineEvent): Fighting =>
+  kind === 'cast' ? { ...state, ...castCombo(context, state, at) } : state;

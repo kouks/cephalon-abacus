@@ -115,12 +115,19 @@ type Reading = {
   readonly roller: Roller;
   /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
   readonly weakPoint: number;
+  /** The build casts a module in place of each reload, which isn't one (Blood Forge's page). */
+  readonly castsToReload?: boolean;
 };
+
+/** The end of a reload, but one a cast took the place of (ABA-543). */
+const reloadMet = ({ kind }: TimelineEvent, { castsToReload }: Reading) =>
+  kind === 'reloadEnd' && castsToReload !== true ? [['onReload', 1] as const] : [];
 
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
- * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload; a
+ * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload
+ * but one a cast took the place of; a
  * cast; and a kill elsewhere, on a weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
@@ -129,7 +136,7 @@ export const metAt = ({ event, before, after, hits }: Happened, reading: Reading
     ['onNormalMeleeHit', normalMeleeHit({ event, hits })],
     ...shotHits({ event, hits }),
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
-    ...(event.kind === 'reloadEnd' ? [['onReload', 1] as const] : []),
+    ...reloadMet(event, reading),
     ...(event.kind === 'cast' ? [['onAbilityCast', 1] as const] : []),
     ...(event.kind === 'kill'
       ? [

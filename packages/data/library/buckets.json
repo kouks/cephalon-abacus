@@ -688,6 +688,16 @@
       "members": "any"
     },
     {
+      "id": "combo.onCast",
+      "name": "Hits each ability cast adds to the combo",
+      "source": "https://wiki.warframe.com/w/Surging_Dash",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "combo",
+      "confidence": "W"
+    },
+    {
       "id": "combo.chance",
       "name": "Additional combo count chance",
       "source": "https://wiki.warframe.com/w/Melee_Combo",

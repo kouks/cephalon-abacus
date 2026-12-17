@@ -116,6 +116,8 @@ export const moduleSchema = object({
   forcedProcs: list(forcedProcSchema).exactOptional(),
   /** Damage it turns into an element on the attacks it reaches: Chromatic Blade's (ABA-544). */
   converts: convertSchema.exactOptional(),
+  /** The player casts it in place of a reload, where the build says so: Resupply, Blood Forge. */
+  reloadsByCast: z.literal(true).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),
   /**
    * A mission modifier's enemies, by their flags: Entropic Eximus's own reduction is an Eximus's,

@@ -74,3 +74,40 @@ describe('Relentless Combination (its page, ABA-506)', () => {
     ]);
   });
 });
+
+/** Surging Dash at one enemy and 100% strength: its 8 hits and Slash Dash's own (its page). */
+const SURGING = mod('surging-dash', [add('combo.onCast', 9, { op: 'ADD' })]);
+
+/** One hit at the start, which procs nothing. */
+const PLAIN = attackOf('normal', { damage: { impact: 100 }, statusChance: 0, fireRate: 0.1 });
+
+const castsOf = (castRate: number, modules: readonly { readonly id: string }[] = [SURGING]) =>
+  simulateBuild({
+    attacks: [PLAIN],
+    weaponChange: { melee: MELEE },
+    modules,
+    scenario: { duration: 7, castRate },
+  }).timeline.combo?.map(({ t, value }) => [t, value]);
+
+describe('Surging Dash (its page, ABA-543)', () => {
+  it('adds its hits at each cast, at the cast rate, each starting the timer again', () => {
+    expect(castsOf(0.5)).toEqual([
+      [0, 1],
+      [2, 10],
+      [4, 19],
+      [6, 28],
+    ]);
+  });
+
+  it('adds none without a cast rate', () => {
+    expect(castsOf(0)).toEqual([
+      [0, 1],
+      [5, 0],
+    ]);
+  });
+
+  it('gives each of its hits the combo count chance too, as True Punishment’s', () => {
+    const punishment = mod('true-punishment', [add('combo.chance', 0.5, { op: 'ADD' })]);
+    expect(castsOf(0.5, [SURGING, punishment])?.[1]).toEqual([2, 1.5 + 9 * 1.5]);
+  });
+});

@@ -86,6 +86,7 @@ describe('ability casts at the scenario’s cast rate (ABA-341)', () => {
           ...{ critRule: 'never', factionRule: 'again', clearedByReload: true },
         },
       ],
+      reloadsByCast: true,
     });
     const { trace } = simulateBuild({
       modules: [onCast('all'), resupply],

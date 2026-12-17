@@ -95,7 +95,8 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
       after: handled.state.enemy,
       hits: context.hits.slice(from),
     };
-    const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint });
+    const castsToReload = context.castReload !== undefined;
+    const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint, castsToReload });
     const before = spentBy(switching.conditionals, handled.state.switches ?? NO_STATUSES, happened);
     const earnt = earned(switching.conditionals, before, {
       met,

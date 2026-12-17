@@ -3,7 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Assumptions } from '@/assumptions';
 import { aggregate } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
-import { basedDamage, overloadShare } from '@/build/composition/modBase';
+import { basedDamage, overloadShare, ownProduct } from '@/build/composition/modBase';
 import { totalIn } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
@@ -29,7 +29,7 @@ const shareAt = (
 /**
  * Where Condition Overload's bonuses add to the damage mods, falloff leaves their part of the base
  * alone (the wiki's Condition Overload (Mechanic) page, BIBLE §5): of the share it takes away, only
- * the part the other mods made goes.
+ * the part the other mods made goes, times the multipliers of their own (ABA-543).
  */
 const sparingOverload = (share: number, built: BuiltAttack): number => {
   const { attack, composition, totals, assumptions } = built;
@@ -38,9 +38,8 @@ const sparingOverload = (share: number, built: BuiltAttack): number => {
   if (!assumptions.gunCOSkipsFalloff || !isAdded || value === 0) {
     return share;
   }
-  return (
-    1 - ((1 - share) * aggregate(totalIn(totals, 'damage.base'), basedDamage(base, totals))) / value
-  );
+  const others = aggregate(totalIn(totals, 'damage.base'), basedDamage(base, totals));
+  return 1 - ((1 - share) * others * ownProduct(totals)) / value;
 };
 
 /** What is left of the damage at a distance. Projectile speed stretches it (BIBLE §11). */

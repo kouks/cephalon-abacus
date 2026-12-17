@@ -13,6 +13,7 @@ import { armedNow, roundsNow, switched, switchingStart } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
 import { sniperAfter, sniperStart, sniperStrikes } from './sniper';
 import { type Handler, runUntil } from './run';
+import { onMark } from './statusCombo';
 import { afterReload } from './strikes';
 import { reloading } from './reloading';
 import { firstTurn, meleeAfter, swingNow } from './rotation';
@@ -85,7 +86,7 @@ const handlerOf =
   (context: Context): Handler<Fighting> =>
   (state, event) => {
     if (isTicking(event)) return onTicking(context, state, event);
-    if (isMark(event)) return { state, next: [] };
+    if (isMark(event)) return { state: onMark(context, state, event), next: [] };
     if (isShot(event)) return onShot(context, state, event);
     switch (event.kind) {
       case 'incarnonSwap':

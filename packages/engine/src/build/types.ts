@@ -78,6 +78,8 @@ export type Collected = {
   readonly forcedProcs: readonly ForcedProc[];
   /** Damage modules turn into an element on the attacks they reach (BIBLE §6, ABA-544). */
   readonly converts: readonly Conversion[];
+  /** The modules the player can cast in place of a reload (ABA-388, ABA-543). */
+  readonly reloadCasters: readonly Source[];
   /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */
   readonly procHooks?: ProcHooks;
   readonly conditionals: readonly Conditional[];
