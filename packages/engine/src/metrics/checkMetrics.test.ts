@@ -244,10 +244,9 @@ describe('the metrics warn of statuses on the enemy', () => {
       modifiers: [],
       statuses: { freeze: 6 },
     };
-    const left = (overguard: number) => ({ left: { overguard, shield: 0, health: 100 } });
-    expect(enemyStatuses(cold, library, left(50)).warnings).toEqual([
+    expect(enemyStatuses(cold, library, { hasOverguard: true }).warnings).toEqual([
       { code: 'statusAboveMost', status: 'freeze', stacks: 6, most: 4 },
     ]);
-    expect(enemyStatuses(cold, library, left(0)).warnings).toEqual([]);
+    expect(enemyStatuses(cold, library, { hasOverguard: false }).warnings).toEqual([]);
   });
 });

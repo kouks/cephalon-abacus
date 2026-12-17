@@ -1,7 +1,7 @@
-import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { BuiltAttack } from '@/build/buildAttack';
+import type { Loadout } from '@/build/loadout';
 import type { EnemyStats } from '@/enemy/scaleEnemy';
 import type { LayersLeft } from '@/resolve/applyHit';
 import type { Defence } from '@/resolve/defence';
@@ -20,7 +20,8 @@ import type { EnemyState } from '@/timeline/enemyState';
 import { takenFrom } from '@/timeline/enemyState';
 import type { Fight } from '@/timeline/pellet';
 
-import { enemyCaps, startingOf } from './enemyStatuses';
+import { enemyCaps } from './enemyCaps';
+import { startingOf } from './enemyStatuses';
 
 /** What a layer's break gives with a status on the enemy that gives a proc for it (T-49). */
 export type BreakResult = Pick<Break, 'layer' | 'status'> & {
@@ -50,14 +51,15 @@ type Enemy = {
 /** The enemy whose layers the scenario says just broke, or none if it says none did. */
 export const breakingOf = (
   scenario: Scenario,
-  library: Library,
+  loadout: Pick<Loadout, 'library' | 'collected'>,
   { target, defence, stats }: Enemy,
 ): Breaking | undefined => {
   const { broken = [] } = scenario.enemy;
   if (broken.length === 0) return undefined;
+  const { library } = loadout;
   const fresh = { at: 0, left: defence.left, statuses: new Map() };
-  const state = { ...fresh, ...startingOf(scenario, library, fresh) };
-  const enemy = enemyCaps(scenario, library);
+  const state = { ...fresh, ...startingOf(scenario, loadout, fresh) };
+  const enemy = enemyCaps(scenario, loadout);
   const fight = { target, defence, most: fullOf(stats), library, enemy, roller: EXPECTED_ROLLER };
   const of = (layer: keyof Broken) => (broken.includes(layer) ? 1 : 0);
   return { state, fight, broken: { overguard: of('overguard'), shield: of('shield') } };
