@@ -10,20 +10,21 @@ import { realLibrary as library } from './realAttack.ts';
 type Setup = {
   readonly weaponId: string;
   readonly evolution: string;
-  /** The evolution's switch set by hand. Absent: off, as every other. */
+  /** The evolution's switch set on by hand. Absent: as every switch starts, which is on. */
   readonly on?: string;
+  readonly all?: 'on' | 'off';
   readonly player?: object;
 };
 
 /** The weapon's normal attack on a level 1 neutral dummy's body, with one evolution. */
-const normalOf = ({ weaponId, evolution, on, player }: Setup) => {
+const normalOf = ({ weaponId, evolution, on, player, all = 'on' }: Setup) => {
   const overrides = on === undefined ? [] : [{ sourceId: evolution, trigger: on, state: 'on' }];
   const build = {
     ...scenario.build,
     weaponId,
     modules: [],
     evolutions: [evolution],
-    conditionals: { all: 'off', overrides },
+    conditionals: { all, overrides },
     ...(player === undefined ? {} : { player }),
   };
   const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
@@ -41,11 +42,27 @@ const baseOf = (attack: ReturnType<typeof normalOf>) =>
 describe('an evolution’s conditional lines (BIBLE §14, ABA-484)', () => {
   const reverie = { weaponId: 'braton', evolution: 'braton-daring-reverie' };
 
-  it('are a switch, off as the others are: Daring Reverie gives its +24 base damage alone', () => {
-    const off = normalOf(reverie);
-    expect(baseOf(off)).toBe(24 + 24);
-    expect(off.stats.ammoEfficiency.value).toBe(0);
-  });
+  it.each(['on', 'off'] as const)(
+    'are a switch that starts off with every other %s: Daring Reverie gives its +24 alone',
+    (all) => {
+      const off = normalOf({ ...reverie, all });
+      expect(baseOf(off)).toBe(24 + 24);
+      expect(off.stats.ammoEfficiency.value).toBe(0);
+    },
+  );
+
+  it.each([
+    ['on', 1.2],
+    ['off', 0.6],
+  ] as const)(
+    'but a line in the form follows the form, every switch %s: Obex’s +%f',
+    (all, added) => {
+      const obex = (evolution: string) =>
+        normalOf({ weaponId: 'obex', evolution, all }).stats.critMultiplier.value;
+      const coefficient = obex('obex-critical-coefficient') - obex('obex-armored-finisher');
+      expect(coefficient).toBeCloseTo(added, 2);
+    },
+  );
 
   it('give the rest once their switch is on: +30 base damage and +50% ammo efficiency', () => {
     const on = normalOf({ ...reverie, on: 'whileChanneling' });

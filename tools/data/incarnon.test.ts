@@ -64,7 +64,10 @@ describe('an Incarnon form (BIBLE §14, ABA-145)', () => {
   });
 
   it('keeps a perk off the form’s attacks where it says: Reaper’s Plenty on the normal one alone', () => {
-    const result = laetum(['laetum-reapers-plenty'], 'on');
+    const overrides = [{ sourceId: 'laetum-reapers-plenty', trigger: 'onHeadshot', state: 'on' }];
+    const result = laetum(['laetum-reapers-plenty'], 'off', {
+      conditionals: { all: 'off', overrides },
+    });
     expect(modeOf(result, 'normal').stats.ammoEfficiency.value).toBeCloseTo(0.4, 9);
     expect(modeOf(result, 'incarnon-form').stats.ammoEfficiency.value).toBe(0);
   });

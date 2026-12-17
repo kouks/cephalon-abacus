@@ -17,40 +17,47 @@ const startingStacks = (state: ConditionalState, max: number) => {
 
 type Found = { readonly source: Source; readonly condition: Condition };
 
+/** How the build sets its switches, and the modules whose switches start off (its evolutions). */
+export type Setting = {
+  readonly settings: Conditionals;
+  readonly isAiming: boolean;
+  readonly offAtStart: ReadonlySet<string>;
+};
+
 /**
  * Stacks a trigger resets, on something the fight meets: only a fight builds them, as Secondary
- * Enervate's (Pavel, ABA-412). Those the scenario sets start as set: Magus Aggress's.
+ * Enervate's (Pavel, ABA-412). Those the scenario sets start as set: Magus Aggress's. An Incarnon
+ * evolution's start off too, as a build may take one for its other lines alone (Pavel, ABA-484),
+ * but for the form's own, which the form's switch sets.
  */
-const isEmptyAtStart = ({ trigger, stacks }: Condition) =>
-  stacks?.resetOn !== undefined && !NEVER_MET.has(trigger);
-
-type Setting = { readonly settings: Conditionals; readonly isAiming: boolean };
+const isEmptyAtStart = ({ source, condition: { trigger, stacks } }: Found, setting: Setting) =>
+  (stacks?.resetOn !== undefined && !NEVER_MET.has(trigger)) ||
+  (setting.offAtStart.has(source.id) && trigger !== 'incarnonFormActive');
 
 /**
  * How a switch is set: aiming sets `whileAiming`, and the rest are as set by hand, else as `all`,
  * but those whose stacks only a fight builds start at none.
  */
-const stateOf = (
-  { source, condition }: Found,
-  { settings, isAiming }: Setting,
-): ConditionalState => {
+const stateOf = (found: Found, setting: Setting): ConditionalState => {
+  const { source, condition } = found;
+  const { settings, isAiming } = setting;
   const { trigger } = condition;
   if (trigger === 'whileAiming') return isAiming ? 'on' : 'off';
   const override = settings.overrides.find(
     (entry) => entry.sourceId === source.id && entry.trigger === trigger,
   );
-  return override?.state ?? (isEmptyAtStart(condition) ? 'off' : settings.all);
+  return override?.state ?? (isEmptyAtStart(found, setting) ? 'off' : settings.all);
 };
 
-const switchOne = (found: Found, settings: Conditionals, isAiming: boolean): Conditional => {
+const switchOne = (found: Found, setting: Setting): Conditional => {
   const { source, condition } = found;
   const { trigger } = condition;
-  const state = stateOf(found, { settings, isAiming });
+  const state = stateOf(found, setting);
   const maxStacks = condition.stacks?.max ?? 1;
   const key = conditionalKey(source.id, trigger);
   const stacks = startingStacks(state, maxStacks);
   const stacking = condition.stacks === undefined ? {} : { stacking: condition.stacks };
-  const empty = isEmptyAtStart(condition) ? { startsEmpty: true } : {};
+  const empty = isEmptyAtStart(found, setting) ? { startsEmpty: true } : {};
   return { key, source, trigger, state, maxStacks, stacks, ...stacking, ...empty };
 };
 
@@ -87,20 +94,16 @@ const requiredSwitches = (effect: CollectedEffect): readonly Found[] =>
   );
 
 /** Every switch in the build, as it is set, with `whileAiming` on while the build aims. */
-export const findConditionals = (
-  effects: readonly CollectedEffect[],
-  settings: Conditionals,
-  isAiming: boolean,
-) => {
+export const findConditionals = (effects: readonly CollectedEffect[], setting: Setting) => {
   const found = new Map<string, Conditional>();
   for (const entry of [...effects.flatMap(ownSwitch), ...effects.flatMap(requiredSwitches)]) {
-    const conditional = switchOne(entry, settings, isAiming);
+    const conditional = switchOne(entry, setting);
     if (!found.has(conditional.key)) found.set(conditional.key, conditional);
   }
   const conditionals = [...found.values()];
   return {
     conditionals,
-    warnings: [...warnStacks(conditionals), ...warnUnused(conditionals, settings)],
+    warnings: [...warnStacks(conditionals), ...warnUnused(conditionals, setting.settings)],
   };
 };
 

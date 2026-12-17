@@ -46,7 +46,7 @@ export type Conditional = {
   readonly stacks: number;
   /** How it earns and loses stacks in a fight. Absent: it stays as set. */
   readonly stacking?: NonNullable<Condition['stacks']>;
-  /** Its stacks start at none whatever `all` says: a fight builds them (ABA-412). */
+  /** Its stacks start at none whatever `all` says: a fight builds them (ABA-412), or it is an evolution's (ABA-484). */
   readonly startsEmpty?: boolean;
 };
 
