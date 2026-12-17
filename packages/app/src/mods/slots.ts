@@ -1,12 +1,14 @@
 import type { Module, Polarity } from '@abacus/data/schema/module';
 
+import type { SetWorn } from './cards';
+
 /** A module in a slot, at its rank. */
 export type Equipped = {
   readonly mod: Module;
   readonly rank: number;
   /** What it adds to burst DPS, formatted. */
   readonly gain?: string;
-  readonly set?: { readonly equipped: number; readonly pieces: number };
+  readonly set?: SetWorn;
 };
 
 export type SlotState = {

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { DamageText } from '@/damage/DamageText/DamageText';
 import * as control from '@/ui/Control.css';
 
+import type { SetWorn } from '../cards';
 import type { Fit } from '../drain';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
 import { RankStep } from '../RankStep/RankStep';
@@ -20,8 +21,8 @@ export type ModCardProps = {
   readonly drain?: number;
   /** How its slot's polarity met its own. */
   readonly fit?: Fit;
-  /** Its set's pieces, and how many are equipped. */
-  readonly set?: { readonly equipped: number; readonly pieces: number };
+  /** Its set's pieces, how many are equipped, and the set's boost, which its numbers show. */
+  readonly set?: SetWorn;
   /** What it adds to burst DPS, formatted: "+12.4%". */
   readonly gain?: string;
   /**

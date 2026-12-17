@@ -2,7 +2,8 @@ import { assignInlineVars, setElementVars } from '@vanilla-extract/dynamic';
 import { type PointerEvent, useId } from 'react';
 
 import * as frame from '../CardFrame.css';
-import { FIT_NOTES, marksOf, materialOf, setMarksOf, shownDrain } from '../cards';
+import { FIT_NOTES, marksOf, materialOf, setBoostOf, setMarksOf, shownDrain } from '../cards';
+import { linesAt } from '../cardLines';
 import { tiltAt } from '../tilt';
 import type { ModCardProps } from './ModCard';
 
@@ -32,8 +33,8 @@ const handleLean = (event: PointerEvent<HTMLElement>) => {
 };
 
 /**
- * Its material, the drain to show and what its slot did to it, its pips and set marks, and how it
- * leans toward the pointer.
+ * Its material, the drain to show and what its slot did to it, its text's numbers at its rank and
+ * set, its pips and set marks, and how it leans toward the pointer.
  */
 export const useModCard = (props: ModCardProps) => {
   const { mod, rank, drain, fit = 'neutral', set } = props;
@@ -48,7 +49,7 @@ export const useModCard = (props: ModCardProps) => {
     drain: shownDrain(mod, at, drain),
     fit,
     drainNote: FIT_NOTES[fit],
-    lines: mod.description ?? [],
+    lines: linesAt(mod, at, setBoostOf(set)),
     isLong: (mod.description ?? []).join(' ').length > LONG,
     rank: at,
     most,
