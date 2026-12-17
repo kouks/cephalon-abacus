@@ -444,7 +444,18 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "ammoEfficiency",
+                      "op": "ADD",
+                      "value": 0.7,
+                      "condition": {
+                        "trigger": "onPunchThroughHit",
+                        "target": "self",
+                        "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 20 }
+                      }
+                    }
+                  ]
                 },
                 {
                   "id": "felarx-agile-executor",
@@ -557,7 +568,18 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "reload",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 1,
+                      "condition": {
+                        "trigger": "onReloadFromEmpty",
+                        "target": "self",
+                        "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 6 }
+                      }
+                    }
+                  ]
                 },
                 {
                   "id": "phenmor-executioners-fortune",
@@ -680,7 +702,14 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "crit.damage",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 1,
+                      "condition": { "trigger": "whileFewStatuses", "target": "self" }
+                    }
+                  ]
                 },
                 {
                   "id": "phenmor-lingering-judgement",
@@ -694,7 +723,18 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [
+                    {
+                      "bucket": "headshot.damage",
+                      "op": "STACKING_MULTIPLY",
+                      "value": 0.5,
+                      "condition": {
+                        "trigger": "onHeadshot",
+                        "target": "self",
+                        "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
+                      }
+                    }
+                  ]
                 }
               ]
             }

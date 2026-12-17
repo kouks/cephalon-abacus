@@ -1,4 +1,5 @@
 import type { Trigger } from './condition';
+import { EVOLUTION_SWITCHES } from './evolutionTriggers';
 
 /**
  * Triggers a fight with one weapon at one enemy never meets, as what the player does or has besides
@@ -38,4 +39,5 @@ export const NEVER_MET: ReadonlySet<Trigger> = new Set<Trigger>([
   'whileEximus',
   'perEnemyAffected',
   'whileOutsideField',
+  ...EVOLUTION_SWITCHES,
 ]);

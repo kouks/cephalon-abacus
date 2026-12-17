@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { slugOf } from '../read';
 import type { EvolutionPage } from './evolutions';
 import { evolutionPagesIn, withListedEvolutions } from './evolutions';
-import { effectsOf } from './rules';
+import { effectsOf } from './lines';
 import { linesFor } from './table';
 
 const root = path.resolve(import.meta.dirname, '../../../../..');
@@ -90,7 +90,7 @@ describe('an evolution’s effects (ABA-260)', () => {
     expect(effectsOf([text])).toEqual([{ bucket, op: 'ADD', value }]);
   });
 
-  it('stops at a line that sets a condition', () => {
+  it('leaves out the lines under a condition it has no rule for (ABA-484)', () => {
     expect(effectsOf(['+25% Fire Rate', 'On Reload:', '+30% Multishot'])).toEqual([
       { bucket: 'fireRate', op: 'STACKING_MULTIPLY', value: 0.25 },
     ]);

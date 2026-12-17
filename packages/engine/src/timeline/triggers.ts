@@ -119,16 +119,18 @@ type Reading = {
   readonly castsToReload?: boolean;
 };
 
-/** The end of a reload, but one a cast took the place of (ABA-543). */
+/** A reload's end, not a cast's (ABA-543), and from empty, as every fight's is (ABA-484). */
 const reloadMet = ({ kind }: TimelineEvent, { castsToReload }: Reading) =>
-  kind === 'reloadEnd' && castsToReload !== true ? [['onReload', 1] as const] : [];
+  kind === 'reloadEnd' && castsToReload !== true
+    ? [['onReload', 1] as const, ['onReloadFromEmpty', 1] as const]
+    : [];
 
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
- * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or a tick; the end of a reload
- * but one a cast took the place of; a
- * cast; and a kill elsewhere, on a weak point as often as the shots aim at one.
+ * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or
+ * a tick; the end of a reload but one a cast took the place of; a cast; and a kill elsewhere, on a
+ * weak point as often as the shots aim at one.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
   tally([

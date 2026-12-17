@@ -19,15 +19,21 @@ const base = (bucket: string, per = 100, filter?: Fields) =>
 const flat = (bucket: string) => by(bucket, { op: 'ADD' });
 
 export const FORM = { attackTags: ['incarnon'] };
-/** A line's words, its number as `#`: "+20", "-10" or "0.4". */
+/** A line's words, its number as `#`: "+20", "-10" or "0.4", in any case ("Headshot damage"). */
 const said = (words: string) =>
-  new RegExp(`^${words.replace('#', String.raw`([+-]?\d+(?:\.\d+)?)`)}\\.?$`);
+  new RegExp(`^${words.replace('#', String.raw`([+-]?\d+(?:\.\d+)?)`)}\\.?$`, 'i');
+
+/** An element's bonus: Neurotoxin's "+70% Toxin" (ABA-484). */
+const ELEMENTS = ['Heat', 'Cold', 'Electricity', 'Toxin'].map(
+  (element) => [said(`#% ${element}`), by(`damage.element.${element.toLowerCase()}`)] as const,
+);
 
 const DOUBLED_CRIT_MULTIPLIER = String.raw`Increase Base Critical Damage Multiplier by #x\. Effect doubles in Incarnon Form`;
 
 /**
- * The lines a bucket says exactly, unconditional; the rest are the description alone. A base stat
- * set "to" a value, or by a share of another, or for a while, has no rule (ABA-277).
+ * The sentences a bucket says exactly, once their condition, seconds and stacks are read
+ * (`lines.ts`); the rest are the description alone. A base stat set "to" a value, or by a share of
+ * another, has no rule (ABA-277).
  */
 const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
   [said('#% Reload Speed'), by('reload')],
@@ -80,19 +86,27 @@ const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
       value: { value: value / 100, times: ['statusType'] },
     }),
   ],
+  // What the conditional lines say (ABA-484).
+  [said('#% Ammo Efficiency'), by('ammoEfficiency', { op: 'ADD' })],
+  [said('# Punch Through'), by('punchThrough', { op: 'ADD', per: 1 })],
+  [said('Punch Through #'), by('punchThrough', { op: 'ADD', per: 1 })],
+  [said('#% Damage'), by('damage.base')],
+  [said('#% Critical Damage'), by('crit.damage')],
+  [
+    said('x# Critical Damage'),
+    (value) => ({ bucket: 'crit.damageFinal', op: 'MULTIPLY', value: value - 1 }),
+  ],
+  [said('#% Status Damage'), by('status.damage')],
+  [said('# Multishot'), base('multishot', 1)],
+  [said('Fire Rate by #%'), by('fireRate')],
+  // As Arcane Pistoleer's: a shot spends no ammo.
+  [/^Infinite Ammo\.?$/i, () => ({ bucket: 'ammoCost', op: 'MULTIPLY', value: -1 })],
+  ...ELEMENTS,
 ];
 
-/** Only melee pages say it, and a melee weapon is always equipped while it swings. */
-const MELEE_EQUIPPED = /^With Melee Weapon Equipped: /;
-
-const effectOf = (text: string): readonly Fields[] =>
+/** The effects of a line or a sentence, each rule's that reads it whole: none where none does. */
+export const statEffects = (text: string): readonly Fields[] =>
   RULES.flatMap(([rule, effect]) => {
-    const found = rule.exec(text.replace(MELEE_EQUIPPED, ''))?.[1];
-    return found === undefined ? [] : [effect(Number(found))];
+    const found = rule.exec(text);
+    return found === null ? [] : [effect(Number(found[1] ?? 0))];
   });
-
-/** Each line's effect, up to one that ends in a condition ("With Dread and Hate equipped:"). */
-export const effectsOf = (lines: readonly string[]): readonly Fields[] => {
-  const until = lines.findIndex((line) => line.endsWith(':'));
-  return lines.slice(0, until < 0 ? lines.length : until).flatMap(effectOf);
-};
