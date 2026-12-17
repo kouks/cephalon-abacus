@@ -36,3 +36,10 @@ export const ByCritTier: Story = {};
 
 /** One bar picked. */
 export const Picked: Story = { args: { selected: bars[6]?.id ?? '' } };
+
+/** The Damage graph's bars, whose tooltips give the enemy's health as each bar starts (ABA-423). */
+export const WithLine: Story = {
+  args: {
+    bars: barsOf(felarx.fight, { series: ['crits', 'health'], library, words: GUN_WORDS }),
+  },
+};

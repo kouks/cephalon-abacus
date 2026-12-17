@@ -5,7 +5,10 @@ import { type AttackWords, capitalised, counted } from '@/format/attackWords';
 import { formatShort, formatStat } from '@/format/numbers';
 import type { Bar, BarTip } from '@/graphs/series';
 
+import type { SeriesId } from './layout';
+import { type Line, linesOf, valueAt } from './lines';
 import { pelletsIn, type Shot, shotsOf } from './shots';
+import { lineWords } from './table';
 
 type Hit = SimulationResult['trace'][number];
 type Tick = SimulationResult['ticks'][number];
@@ -58,12 +61,28 @@ const inflictedOf = (hits: readonly Hit[], library: Library) => {
     .join(', ');
 };
 
-/** What each bar's tooltip says: its stretch, its shots, each part's damage, and what it inflicted. */
-export const tipsOf = (
-  { trace, ticks }: SimulationResult,
-  { library, words }: { readonly library: Library; readonly words: AttackWords },
-) => {
+/** Each line the graph draws, at its value as the bar starts: "Combo counter 143 · 8x" (ABA-423). */
+const lineNotesOf = (lines: readonly Line[], t: number, words: AttackWords) =>
+  lines.map((line) => ({
+    key: line.id,
+    label: line.label,
+    value: lineWords(line, valueAt(line.points, t), words),
+  }));
+
+type Of = {
+  readonly series: readonly SeriesId[];
+  readonly library: Library;
+  readonly words: AttackWords;
+};
+
+/**
+ * What each bar's tooltip says: its stretch, its shots, each part's damage, what it inflicted, and
+ * the graph's lines as it starts.
+ */
+export const tipsOf = (fight: SimulationResult, { series, library, words }: Of) => {
+  const { trace, ticks } = fight;
   const shots = shotsOf(trace);
+  const lines = linesOf(fight, series);
   return (stretch: Stretch, segments: readonly Segment[]): BarTip | undefined => {
     if (segments.length === 0) return undefined;
     const fired = shots.filter(({ t }) => isIn(t, stretch));
@@ -86,7 +105,10 @@ export const tipsOf = (
           ...(detail !== undefined && { detail }),
         };
       }),
-      notes: inflicted === '' ? [] : [{ key: 'inflicts', label: 'Inflicts', value: inflicted }],
+      notes: [
+        ...(inflicted === '' ? [] : [{ key: 'inflicts', label: 'Inflicts', value: inflicted }]),
+        ...lineNotesOf(lines, stretch.t, words),
+      ],
       ...(heading !== undefined && { hint: `Click the bar for its ${words.pellet}s` }),
     };
   };
