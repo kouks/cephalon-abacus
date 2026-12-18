@@ -3,6 +3,7 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { ComboState } from './combo';
 import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
+import { targetNow } from './foes';
 import type { Handler } from './run';
 import type { Statuses } from './statuses';
 import { NO_STATUSES } from './statuses';
@@ -27,10 +28,8 @@ export type RoundsAt = { readonly at: number; readonly rounds: number };
 export type Window = { readonly at: number; readonly until: number };
 
 /** The events a timeline marks that the fight's state doesn't keep. */
-export type Happened = Extract<
-  TimelineEvent,
-  { kind: 'reloadStart' | 'reloadEnd' | 'kill' | 'cast' }
->;
+export type Happened = Extract<TimelineEvent, { kind: HappenedKind }>;
+type HappenedKind = 'reloadStart' | 'reloadEnd' | 'kill' | 'cast';
 
 /** What changed over a fight, each time it did (BIBLE §9). */
 export type Recorded = {
@@ -48,10 +47,10 @@ export type Recorded = {
   readonly magazine?: readonly RoundsAt[];
 };
 
-const keptOf = ({ enemy, switches = NO_STATUSES }: Fighting, at: number): Kept => ({
+const keptOf = (state: Fighting, at: number): Kept => ({
   at,
-  statuses: enemy.statuses,
-  switches,
+  statuses: targetNow(state).statuses,
+  switches: state.switches ?? NO_STATUSES,
 });
 
 const HAPPENED: ReadonlySet<TimelineEvent['kind']> = new Set([
@@ -115,7 +114,7 @@ type Options = {
  */
 export const recorderOf = (start: Fighting, { initial, tennokai, rounds }: Options) => {
   const kept = [keptOf(start, 0)];
-  const layers = [{ at: 0, left: start.enemy.left }];
+  const layers = [{ at: 0, left: targetNow(start).left }];
   const happened: Happened[] = [];
   const combos: ComboAt[] = [];
   const windows: Window[] = [];
@@ -127,7 +126,7 @@ export const recorderOf = (start: Fighting, { initial, tennokai, rounds }: Optio
     (state, event) => {
       const handled = handle(state, event);
       keepKept(kept, { state: handled.state, at: event.at });
-      const { left } = handled.state.enemy;
+      const { left } = targetNow(handled.state);
       if (!sameLeft(layers.at(-1)?.left ?? left, left)) layers.push({ at: event.at, left });
       if (isHappened(event)) happened.push(event);
       keepCombo(combos, handled.state, event.at);

@@ -5,7 +5,7 @@ import type { Dealt } from '@/resolve/shown';
 import type { Target } from '@/resolve/target';
 
 import type { EnemyState } from './enemyState';
-import type { TimelineEvent } from './events';
+import type { EnemyDeath } from './events';
 
 /** The defence with what the enemy's parts have left now, as the fight has it. */
 export const partsNow = (defence: Defence, { parts }: EnemyState): Defence =>
@@ -54,7 +54,7 @@ export const selfDestructOf = (
   before: PartsLeft | undefined,
   after: PartsLeft | undefined,
   { target, at }: { readonly target: Target; readonly at: number },
-): readonly TimelineEvent[] =>
+): readonly EnemyDeath[] =>
   [...target.parts.values()].flatMap(({ id, selfDestruct }) =>
     selfDestruct !== undefined && !isBroken(before?.get(id)) && isBroken(after?.get(id))
       ? [{ kind: 'enemyDeath', at: at + selfDestruct } as const]

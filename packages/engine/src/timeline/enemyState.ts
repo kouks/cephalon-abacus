@@ -6,7 +6,7 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { PartsLeft } from '@/resolve/parts';
 import type { Taken } from '@/resolve/taken';
 
-import type { TimelineEvent } from './events';
+import type { EnemyDeath } from './events';
 import type { Gate } from './gate';
 import type { Ramps } from './ramp';
 import { rampedValue } from './ramp';
@@ -115,5 +115,5 @@ export const takenFrom = (
   });
 
 /** The enemy dies at the moment its health is gone. */
-export const deathOf = ({ left }: EnemyState, at: number): readonly TimelineEvent[] =>
+export const deathOf = ({ left }: EnemyState, at: number): readonly EnemyDeath[] =>
   left.health <= 0 ? [{ kind: 'enemyDeath', at }] : [];

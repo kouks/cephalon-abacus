@@ -47,7 +47,7 @@ describe('Shield Disruption: the enemy loses 18% of its shield capacity (ABA-363
       const loadout = makeLoadout(parsed, library);
       const { id: attackId } = must(loadout.weapon.attacks[0], 'The Braton fires');
       const setting = { loadout, attackId, roller: EXPECTED_ROLLER };
-      return setupOf(parsed, setting).fight.most.shield;
+      return must(setupOf(parsed, setting).foes[0], 'A fight has its enemy').fight.most.shield;
     };
     expect(fullShield(['shield-disruption'])).toBe(
       statsOf('crewman', ['shield-disruption']).shield.value,

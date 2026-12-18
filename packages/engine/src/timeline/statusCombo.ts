@@ -10,13 +10,13 @@ import type { ProcTick } from './ticking';
  * combo, ticks on its own.
  */
 export const tickedCombo = (
-  { combo: setup, fight }: Context,
+  { combo: setup, roller }: Context,
   { combo }: Fighting,
   { at, proc }: ProcTick,
 ): { readonly combo?: NonNullable<Fighting['combo']> } => {
   if (setup === undefined || combo === undefined) return {};
   const { rules } = setup;
-  const hits = statusHits(rules, [{ status: proc.dot.status, count: proc.share }], fight.roller);
+  const hits = statusHits(rules, [{ status: proc.dot.status, count: proc.share }], roller);
   if (hits === 0) return {};
   return {
     combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
@@ -28,14 +28,14 @@ export const tickedCombo = (
  * combo count chance too (its page: True Punishment counts them).
  */
 const castCombo = (
-  { combo: setup, fight }: Context,
+  { combo: setup, roller }: Context,
   { combo }: Fighting,
   at: number,
 ): { readonly combo?: NonNullable<Fighting['combo']> } => {
   const onCast = setup?.rules.onCast ?? 0;
   if (setup === undefined || combo === undefined || onCast === 0) return {};
   const { rules } = setup;
-  const hits = onCast + fight.roller.count(onCast * rules.chance);
+  const hits = onCast + roller.count(onCast * rules.chance);
   return {
     combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
   };

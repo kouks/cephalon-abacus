@@ -1,8 +1,10 @@
 import { assertNever } from '@abacus/data/assert';
 
-import type { TimelineEvent } from './events';
+import type { Placed, TimelineEvent } from './events';
+import { placedOn } from './events';
 import { deathOf } from './enemyState';
 import type { Context, Fighting } from './fighting';
+import { foeNow, foeOf, withFoe } from './foes';
 import type { FuseEnd } from './fuse';
 import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
@@ -15,58 +17,66 @@ import { firstTicks, nextTick } from './ticking';
 const without = (pulsing: Pulsing, status: string): Pulsing =>
   new Set([...pulsing].filter((each) => each !== status));
 
+type Landing = { readonly at: number; readonly proc: Ticking; readonly enemy: number };
+
 /**
- * A tick against the enemy as it is at a time, and what follows: the pulses of any stacks it gave the
+ * A tick against its enemy as it is at a time, and what follows: the pulses of any stacks it gave the
  * enemy, as a break gives Magnetic's Electricity (BIBLE §8).
  */
-const landed = (context: Context, state: Fighting, { at, proc }: { at: number; proc: Ticking }) => {
-  const after = landTick({ ...state.enemy, at }, proc, context.fight);
+const landed = (context: Context, state: Fighting, { at, proc, enemy }: Landing) => {
+  const { fight } = foeOf(context, enemy);
+  const after = landTick({ ...foeNow(state, enemy).enemy, at }, proc, fight);
   context.ticks.push(...after.ticks);
   return after.state;
 };
 
 /** A proc's tick, and its next tick (BIBLE §8). */
-export const onTick = (context: Context, state: Fighting, { at, proc }: ProcTick) => {
-  const enemy = landed(context, state, { at, proc });
-  const started = pulsesStarted(enemy, state.pulsing);
+export const onTick = (context: Context, state: Fighting, event: Placed<ProcTick>) => {
+  const { at, proc, enemy: index } = event;
+  const enemy = landed(context, state, { at, proc, enemy: index });
+  const started = pulsesStarted(enemy, foeNow(state, index).pulsing);
   const combo = tickedCombo(context, state, { kind: 'procTick', at, proc });
   return {
-    state: { ...state, enemy, pulsing: started.pulsing, ...combo },
-    next: [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next],
+    state: { ...withFoe(state, index, { enemy, pulsing: started.pulsing }), ...combo },
+    next: placedOn(index, [...deathOf(enemy, at), ...nextTick(proc, proc.later), ...started.next]),
   };
 };
 
 /** A stack's fuse running out: it goes off, unless it went off early with the others (BIBLE §8). */
-export const onFuse = (context: Context, state: Fighting, event: FuseEnd) => {
-  const { at } = event;
-  const after = onFuseEnd({ ...state.enemy, at }, event, context.fight);
+export const onFuse = (context: Context, state: Fighting, event: Placed<FuseEnd>) => {
+  const { at, enemy } = event;
+  const { fight } = foeOf(context, enemy);
+  const now = foeNow(state, enemy);
+  const after = onFuseEnd({ ...now.enemy, at }, event, fight);
   context.ticks.push(...after.ticks);
   context.hits.push(...after.hits.map((hit) => ({ ...hit, at })));
-  const ticks = after.hits.flatMap((hit) => firstTicks(hit, { at, target: context.fight.target }));
-  const started = pulsesStarted(after.state, state.pulsing);
+  const ticks = after.hits.flatMap((hit) => firstTicks(hit, { at, target: fight.target }));
+  const started = pulsesStarted(after.state, now.pulsing);
   return {
-    state: { ...state, enemy: after.state, pulsing: started.pulsing },
-    next: [...deathOf(after.state, at), ...ticks, ...started.next],
+    state: withFoe(state, enemy, { enemy: after.state, pulsing: started.pulsing }),
+    next: placedOn(enemy, [...deathOf(after.state, at), ...ticks, ...started.next]),
   };
 };
 
 /** A status's pulse, and its next one if a stack lasts past it (T-51). */
-export const onPulse = (context: Context, state: Fighting, { at, status }: PulseTick) => {
-  const pulse = pulseAt({ ...state.enemy, at }, status, context.fight.target);
+export const onPulse = (context: Context, state: Fighting, event: Placed<PulseTick>) => {
+  const { at, status, enemy: index } = event;
+  const now = foeNow(state, index);
+  const pulse = pulseAt({ ...now.enemy, at }, status, foeOf(context, index).fight.target);
   if (pulse === undefined) {
-    return { state: { ...state, pulsing: without(state.pulsing, status) }, next: [] };
+    return { state: withFoe(state, index, { pulsing: without(now.pulsing, status) }), next: [] };
   }
-  const enemy = landed(context, state, { at, proc: pulse });
+  const enemy = landed(context, state, { at, proc: pulse, enemy: index });
   const next = nextPulse(enemy, status);
-  const stopped = next.length > 0 ? state.pulsing : without(state.pulsing, status);
+  const stopped = next.length > 0 ? now.pulsing : without(now.pulsing, status);
   const started = pulsesStarted(enemy, stopped);
   return {
-    state: { ...state, enemy, pulsing: started.pulsing },
-    next: [...deathOf(enemy, at), ...next, ...started.next],
+    state: withFoe(state, index, { enemy, pulsing: started.pulsing }),
+    next: placedOn(index, [...deathOf(enemy, at), ...next, ...started.next]),
   };
 };
 
-type OverTime = ProcTick | PulseTick | FuseEnd;
+type OverTime = Placed<ProcTick> | Placed<PulseTick> | Placed<FuseEnd>;
 
 const TICKING: ReadonlySet<TimelineEvent['kind']> = new Set(['procTick', 'pulseTick', 'fuseEnd']);
 

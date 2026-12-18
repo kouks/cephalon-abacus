@@ -8,6 +8,7 @@ import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
 import { stateOf } from '@/timeline/enemyState';
+import type { Foe } from '@/timeline/foe';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
 import { isPerShot } from '@/timeline/firstShot';
@@ -84,23 +85,16 @@ const armingOf = (build: Scenario['build'], loadout: Loadout, base: Arming): Arm
 
 type Setting = { readonly loadout: Loadout; readonly attackId: string; readonly roller: Roller };
 
-/** The scenario's firing mode against its enemy, as a fight starts (BIBLE §9). */
-export const setupOf = (
-  scenario: Scenario,
-  { loadout: given, attackId, roller }: Setting,
-): Setup => {
-  const { library, weapon } = given;
-  const attack = must(
-    weapon.attacks.find(({ id }) => id === attackId),
-    'The metrics name one of its attacks',
-  );
-  const { target, defence, stats } = enemyOf(scenario.enemy, library, given.collected);
+/** The scenario's enemy, a group of one at its distance, as a fight starts (BIBLE §18). */
+const aloneOf = (scenario: Scenario, { loadout, roller }: Omit<Setting, 'attackId'>): Foe => {
+  const { library } = loadout;
+  const { target, defence, stats } = enemyOf(scenario.enemy, library, loadout.collected);
   const fight = {
     target,
     defence: { ...defence, gated: false },
     most: fullOf(stats),
     library,
-    enemy: enemyCaps(scenario, given),
+    enemy: enemyCaps(scenario, loadout),
     roller,
   };
   const fresh = {
@@ -108,6 +102,22 @@ export const setupOf = (
     ...windowOf(defence),
     ...(defence.parts === undefined ? {} : { parts: defence.parts }),
   };
+  const start = { ...fresh, ...startingOf(scenario, loadout, fresh) };
+  return { fight, start, place: { x: 0, y: scenario.distance } };
+};
+
+/** The scenario's firing mode against its enemy, as a fight starts (BIBLE §9). */
+export const setupOf = (
+  scenario: Scenario,
+  { loadout: given, attackId, roller }: Setting,
+): Setup => {
+  const { weapon } = given;
+  const attack = must(
+    weapon.attacks.find(({ id }) => id === attackId),
+    'The metrics name one of its attacks',
+  );
+  const foe = aloneOf(scenario, { loadout: given, roller });
+  const { target } = foe.fight;
   const aimed = { target, aim: scenario.aim, distance: scenario.distance };
   const arming = armingOf(scenario.build, given, { attack, aimed });
   const loadout = outOfForm(scenario.build, given, arming);
@@ -121,7 +131,7 @@ export const setupOf = (
     ...(castReload === undefined ? {} : { castReload }),
     ...(switching === undefined ? {} : { switching }),
     ...(incarnon === undefined ? {} : { incarnon }),
-    fight,
-    enemy: { ...fresh, ...startingOf(scenario, given, fresh) },
+    foes: [foe],
+    roller,
   };
 };

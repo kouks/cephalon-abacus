@@ -122,7 +122,7 @@ export const onSwap = (context: Context, state: Fighting, at: number): Handled =
   const swap = armedNow(context, { ...state, incarnon: FORM }, at).cycle.reload;
   const incarnon = { charge: 0, isForm: toForm };
   const { cycle } = armedNow(context, { ...state, incarnon }, at);
-  const start = loaded(cycle, at + swap, context.fight.roller);
+  const start = loaded(cycle, at + swap, context.roller);
   context.swaps.push({ at, until: at + swap, toForm });
   return { state: { ...state, incarnon, cycle: start.state }, next: start.next };
 };
