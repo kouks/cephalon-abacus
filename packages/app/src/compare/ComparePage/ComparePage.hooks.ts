@@ -17,9 +17,13 @@ import {
   type ById,
   type Entry,
   fightsDue,
+  firstWeapon,
   isSameList,
+  KEPT,
+  type Kept,
   medianAsks,
   comparedScenarioOf,
+  unanswered,
   withAnswers,
 } from '../comparedAnswers';
 import { compareActionsOf, comparedViewOf } from '../comparedView';
@@ -37,28 +41,32 @@ const useEntries = (state: Builds, library: Library) => {
   return now;
 };
 
-/** Each answer of a list, kept by the build it is for, asked again as the list changes. */
+/** Answers in state, and kept with the engine as they change, so they outlive the page (`KEPT`). */
+const useKept = <T extends Reply | GainsReply | FightReply>(kept: Kept<T>, engine: Engine) => {
+  const [answers, setAnswers] = useState<ById<T>>(() => kept.get(engine) ?? new Map());
+  useEffect(() => void kept.set(engine, answers), [kept, engine, answers]);
+  return [answers, setAnswers] as const;
+};
+
+/** Each answer of a list, by the build it is for, asked for those not answered to their scenario. */
 const useAsked = <T extends Reply | GainsReply | FightReply>(
   ask: (scenarios: readonly Scenario[]) => Promise<readonly T[] | undefined>,
   asks: readonly Entry[],
+  { engine, kept }: { readonly engine: Engine; readonly kept: Kept<T> },
 ) => {
-  const [answers, setAnswers] = useState<ById<T>>(new Map());
+  const [answers, setAnswers] = useKept(kept, engine);
   useEffect(() => {
-    if (asks.length === 0) return;
-    void ask(asks.map(({ scenario }) => scenario)).then((replies) => {
-      if (replies !== undefined) setAnswers((kept) => withAnswers(kept, asks, replies));
+    // The answers in, as `useKept` keeps them before this runs.
+    const due = unanswered(asks, kept.get(engine));
+    if (due.length === 0) return;
+    void ask(due.map(({ scenario }) => scenario)).then((replies) => {
+      if (replies !== undefined) setAnswers((before) => withAnswers(before, due, replies));
     });
-  }, [ask, asks]);
+  }, [ask, asks, kept, engine, setAnswers]);
   return answers;
 };
 
 type Fighting = { readonly comparing: Comparing; readonly engine: Engine; readonly wait: number };
-
-/**
- * The fights in, kept with the engine they came from: the page is gone while a build tab is shown,
- * and one changed there is out of date on coming back, not a first fight (ABA-561).
- */
-const foughtBefore = new WeakMap<Engine, ById<FightReply>>();
 
 /**
  * The compared builds' fights, as the build screen's are: after `wait` as a scenario changes, at
@@ -66,10 +74,8 @@ const foughtBefore = new WeakMap<Engine, ById<FightReply>>();
  * every one. Their progress counts the runs of all of them, on the first one's scenario.
  */
 const useFights = (entries: readonly Entry[], { comparing, engine, wait }: Fighting) => {
-  const [fought, setFought] = useState<ById<FightReply>>(
-    () => foughtBefore.get(engine) ?? new Map(),
-  );
-  useEffect(() => void foughtBefore.set(engine, fought), [engine, fought]);
+  // Kept, so one changed in its tab is out of date on coming back, not a first fight (ABA-561).
+  const [fought, setFought] = useKept(KEPT.fought, engine);
   const [progress] = useState(fightProgress);
   const [asked, setAsked] = useState({ scenarios: [] as readonly Scenario[], count: 0 });
   const plan = useMemo(() => {
@@ -99,16 +105,12 @@ const useFights = (entries: readonly Entry[], { comparing, engine, wait }: Fight
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [comparing, entries, plan, asked.count, wait, progress]);
+  }, [comparing, entries, plan, asked.count, wait, progress, setFought]);
   const handleRerun = () => {
     setAsked({ scenarios: entries.map(({ scenario }) => scenario), count: asked.count + 1 });
   };
   return { fought, progress, isOutOfDate: plan.isOutOfDate, handleRerun };
 };
-
-/** The first build's weapon: the target and run show its scenario, so its aim is the one they write. */
-const firstWeapon = (entries: readonly Entry[], library: Library) =>
-  library.weapons.get(entries[0]?.scenario.build.weaponId ?? '');
 
 /** The Compare tab: the compared builds, what the engine said of each, and what changes them. */
 export const useComparePage = ({
@@ -120,11 +122,11 @@ export const useComparePage = ({
 }: ComparePageProps) => {
   const comparing = useMemo(() => comparingOn(engine), [engine]);
   const entries = useEntries(state, library);
-  const evaluated = useAsked<Reply>(comparing.evaluate, entries);
-  const gained = useAsked<GainsReply>(comparing.gains, entries);
+  const evaluated = useAsked(comparing.evaluate, entries, { engine, kept: KEPT.evaluated });
+  const gained = useAsked(comparing.gains, entries, { engine, kept: KEPT.gained });
   const fights = useFights(entries, { comparing, engine, wait: fightWait ?? FIGHT_WAIT });
   const asks = useMemo(() => medianAsks(entries, fights.fought), [entries, fights.fought]);
-  const runs = useAsked<FightReply>(comparing.sampleRun, asks);
+  const runs = useAsked(comparing.sampleRun, asks, { engine, kept: KEPT.runs });
   const compared = comparedOf(shownComparing(state));
   const view = comparedViewOf({
     ...{ state, library, compared, entries, evaluated, gained, runs },

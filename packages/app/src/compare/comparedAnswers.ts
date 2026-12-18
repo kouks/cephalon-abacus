@@ -2,7 +2,8 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
-import type { FightReply } from '@/engine/protocol';
+import type { Engine } from '@/engine/connectEngine';
+import type { FightReply, GainsReply, Reply } from '@/engine/protocol';
 import { type Answer, fightPlanOf } from '@/shell/answers';
 import type { Builds } from '@/shell/builds';
 import { scenarioOf } from '@/shell/sharedWrites';
@@ -35,6 +36,24 @@ export const comparedScenarioOf = (
   byBuild.set(build, { library, scenario });
   return scenario;
 };
+
+/** One kind of answer the Compare page has in, by build, kept with the engine it came from. */
+export type Kept<T> = WeakMap<Engine, ById<T>>;
+
+/**
+ * What the Compare page has in, kept with the engine as well as in its state: the page is gone
+ * while a build tab is shown, and coming back it asks only for what changed there (ABA-561, ABA-580).
+ */
+export const KEPT = {
+  evaluated: new WeakMap<Engine, ById<Reply>>(),
+  gained: new WeakMap<Engine, ById<GainsReply>>(),
+  fought: new WeakMap<Engine, ById<FightReply>>(),
+  runs: new WeakMap<Engine, ById<FightReply>>(),
+};
+
+/** The entries whose answer isn't to their scenario now, or who have none: those to ask for. */
+export const unanswered = <T>(entries: readonly Entry[], answers: ById<T> | undefined) =>
+  entries.filter(({ id, scenario }) => answers?.get(id)?.scenario !== scenario);
 
 /** The answers kept, with these, each to its entry's scenario. */
 export const withAnswers = <T>(
@@ -92,6 +111,10 @@ export const medianOf = (answer: Answer<FightReply> | undefined): Scenario | und
     ? undefined
     : { ...answer.scenario, run: median };
 };
+
+/** The first build's weapon: the target and run show its scenario, so its aim is the one they write. */
+export const firstWeapon = (entries: readonly Entry[], library: Library) =>
+  library.weapons.get(entries[0]?.scenario.build.weaponId ?? '');
 
 /** Whether two lists are of the same builds in the same scenarios. */
 export const isSameList = (a: readonly Entry[], b: readonly Entry[]) =>

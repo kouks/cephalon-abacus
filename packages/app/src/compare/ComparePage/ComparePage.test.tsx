@@ -2,6 +2,8 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Scenario } from '@abacus/data/schema/scenario';
+
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
 import type { Builds } from '@/shell/builds';
@@ -17,8 +19,11 @@ vi.setConfig({ testTimeout: 20_000 });
 
 const three = comparedState(SIX_PICKS.slice(0, 3), 'expected');
 
-/** Gains are fights (ABA-462), seconds of them on this thread on CI's runner, and none here reads them. */
-const engineHere: Engine = { ...engineNow, gains: () => Promise.resolve(undefined) };
+/**
+ * An engine of its own, as the page keeps its answers with it (ABA-580). Gains are fights (ABA-462),
+ * seconds of them on this thread on CI's runner, and no test here but the last reads them.
+ */
+const engineHere = (): Engine => ({ ...engineNow, gains: () => Promise.resolve(undefined) });
 
 const renderPage = (engine: Engine, state: Builds = three) => {
   const onChange = vi.fn<(next: Builds) => void>();
@@ -36,7 +41,7 @@ const renderPage = (engine: Engine, state: Builds = three) => {
 
 describe('ComparePage', () => {
   it('works out and fights every build compared, and titles the page', async () => {
-    renderPage(engineHere);
+    renderPage(engineHere());
     expect(document.title).toBe('A · Compare – Cephalon Abacus');
     screen.getByRole('button', { name: 'Open C · Felarx · Coat' });
     const health = await screen.findByRole('img', {
@@ -51,7 +56,7 @@ describe('ComparePage', () => {
   });
 
   it('changes the baseline and opens a build, nothing else', async () => {
-    const { onChange } = renderPage(engineHere);
+    const { onChange } = renderPage(engineHere());
     await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
     expect(onChange.mock.lastCall?.[0].comparisons?.[0]?.compared.baseline).toBe('2');
     await userEvent.click(screen.getByRole('button', { name: 'Open C · Felarx · Coat' }));
@@ -64,7 +69,7 @@ describe('ComparePage', () => {
       onProgress?.(20, 20);
       return Promise.resolve(fought);
     });
-    const engine = { ...engineHere, simulate, sampleRun: () => Promise.resolve(fought) };
+    const engine = { ...engineHere(), simulate, sampleRun: () => Promise.resolve(fought) };
     renderPage(engine, comparedState(SIX_PICKS.slice(0, 3), 'montecarlo'));
     await waitFor(() => expect(simulate).toHaveBeenCalledTimes(3));
     const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });
@@ -77,7 +82,7 @@ describe('ComparePage', () => {
   it('keeps its fights while a build tab is shown: one changed there waits for Run (ABA-561)', async () => {
     const fought: FightReply = { status: 'simulated', result: felarx.fight };
     const simulate = vi.fn<Engine['simulate']>(() => Promise.resolve(fought));
-    const engine = { ...engineHere, simulate, sampleRun: () => Promise.resolve(fought) };
+    const engine = { ...engineHere(), simulate, sampleRun: () => Promise.resolve(fought) };
     const two = comparedState(SIX_PICKS.slice(0, 2), 'montecarlo');
     const page = render(
       <ComparePage
@@ -101,5 +106,40 @@ describe('ComparePage', () => {
     expect(simulate).toHaveBeenCalledTimes(2);
     await userEvent.click(screen.getByRole('button', { name: 'Run' }));
     await waitFor(() => expect(simulate).toHaveBeenCalledTimes(4));
+  });
+
+  it('asks again only for a build changed while a build tab was shown (ABA-580)', async () => {
+    const gained = (scenario: unknown) =>
+      Promise.resolve({
+        status: 'gained',
+        dps: 200,
+        without: (scenario as Scenario).build.modules.map(() => 100),
+      } as const);
+    const gains = vi.fn<Engine['gains']>(gained);
+    const evaluate = vi.fn<Engine['evaluate']>((scenario) => engineNow.evaluate(scenario));
+    const engine = { ...engineHere(), gains, evaluate };
+    const two = comparedState(SIX_PICKS.slice(0, 2), 'expected');
+    const page = render(
+      <ComparePage
+        engine={engine}
+        library={library}
+        state={two}
+        onChange={vi.fn()}
+        fightWait={0}
+      />,
+    );
+    await waitFor(() => expect(gains).toHaveBeenCalledTimes(2));
+    await screen.findAllByText('+100%');
+    page.unmount();
+    // B loses its mods in its own tab, while the Compare page isn't there.
+    const builds = two.builds.map((build, index) =>
+      index === 1 ? { ...build, slots: {}, build: { ...build.build, modules: [] } } : build,
+    );
+    renderPage(engine, { ...two, builds });
+    // A's gains show at once, from before; B alone is asked again.
+    expect(screen.getAllByText('+100%')).not.toHaveLength(0);
+    await waitFor(() => expect(gains).toHaveBeenCalledTimes(3));
+    expect(gains.mock.lastCall?.[0]).toMatchObject({ build: { modules: [] } });
+    expect(evaluate).toHaveBeenCalledTimes(3);
   });
 });
