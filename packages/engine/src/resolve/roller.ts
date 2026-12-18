@@ -10,6 +10,8 @@ export type Roller = {
     weights: ReadonlyMap<Key, number>,
     times: number,
   ) => ReadonlyMap<Key, number>;
+  /** A draw in [0, 1), for what is neither: a group's layout (BIBLE §18). Absent: expected value. */
+  readonly draw?: () => number;
 };
 
 const totalOf = (weights: ReadonlyMap<unknown, number>) =>
@@ -41,6 +43,7 @@ const landOn = <Key>(weights: ReadonlyMap<Key, number>, draw: number): Key | und
 
 /** One random outcome at a time, from draws in [0, 1). ABA-27 gives it a seeded source. */
 export const drawingRoller = (draw: () => number): Roller => ({
+  draw,
   count: (chance) => {
     const whole = Math.floor(Math.max(chance, 0));
     return whole + (draw() < Math.max(chance, 0) - whole ? 1 : 0);

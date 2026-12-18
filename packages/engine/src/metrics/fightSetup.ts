@@ -1,4 +1,5 @@
 import { must } from '@abacus/data/assert';
+import { roleOf } from '@abacus/data/schema/enemy';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Loadout } from '@/build/loadout';
@@ -55,7 +56,9 @@ const isSwitching = (conditionals: readonly Conditional[], loadout: Loadout, cas
   (castRate > 0 && (loadout.combo?.onCast ?? 0) > 0);
 
 const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload }: Armable) => {
-  const { killRate = 0, castRate = 0 } = scenario;
+  const { castRate = 0 } = scenario;
+  // A group's own kills meet on-kill triggers in place of the kill rate (BIBLE §18).
+  const killRate = scenario.group === undefined ? (scenario.killRate ?? 0) : 0;
   const conditionals = castingIn(loadout.collected.conditionals, castRate > 0 || castsToReload);
   if (!isSwitching(conditionals, loadout, castRate)) return undefined;
   const switching: Switching = {
@@ -83,7 +86,11 @@ const armingOf = (build: Scenario['build'], loadout: Loadout, base: Arming): Arm
   };
 };
 
-type Setting = { readonly loadout: Loadout; readonly attackId: string; readonly roller: Roller };
+export type Setting = {
+  readonly loadout: Loadout;
+  readonly attackId: string;
+  readonly roller: Roller;
+};
 
 /** The scenario's enemy, a group of one at its distance, as a fight starts (BIBLE §18). */
 const aloneOf = (scenario: Scenario, { loadout, roller }: Omit<Setting, 'attackId'>): Foe => {
@@ -103,7 +110,9 @@ const aloneOf = (scenario: Scenario, { loadout, roller }: Omit<Setting, 'attackI
     ...(defence.parts === undefined ? {} : { parts: defence.parts }),
   };
   const start = { ...fresh, ...startingOf(scenario, loadout, fresh) };
-  return { fight, start, place: { x: 0, y: scenario.distance } };
+  // A built-in target, as the neutral dummy, is one of the rest.
+  const role = roleOf(library.enemies.get(scenario.enemy.id) ?? {});
+  return { fight, start, place: { x: 0, y: scenario.distance }, role };
 };
 
 /** The scenario's firing mode against its enemy, as a fight starts (BIBLE §9). */

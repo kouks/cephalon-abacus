@@ -72,7 +72,10 @@ export const scenarioSchema = object({
   runs: positiveInt.exactOptional(),
   /** The one run to fight, from 0, with every hit and tick traced and no spread (BIBLE §9). */
   run: nonNegativeInt.exactOptional(),
-  /** Kills a second elsewhere, which on-kill conditionals count, as this enemy dies once (BIBLE §13). */
+  /**
+   * Kills a second elsewhere, which on-kill conditionals count, as this enemy dies once (BIBLE §13).
+   * A group's own kills take its place (BIBLE §18).
+   */
   killRate: nonNegative.exactOptional(),
   /** Ability casts a second, which on-cast conditionals count (BIBLE §13). Absent: none. */
   castRate: nonNegative.exactOptional(),

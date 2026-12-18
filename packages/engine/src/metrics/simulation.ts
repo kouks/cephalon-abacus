@@ -7,12 +7,12 @@ import { makeLoadout } from '@/build/loadout';
 import type { Roller } from '@/resolve/roller';
 import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
 import { seededDraws, seedsFrom } from '@/resolve/seeded';
-import { fightUntil } from '@/timeline/fight';
+import { fightGroup } from '@/timeline/fight';
 
 import { buildMetrics } from './buildMetrics';
 import type { Totals } from './fightBody';
 import { bodyOf, totalsOf } from './fightBody';
-import { setupOf } from './fightSetup';
+import { setupsOf } from './groupSetup';
 import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
 import { DEFAULT_RUNS, DEFAULT_SEED, mergedRuns, runsIn } from './runs';
 import type { Spread } from './spread';
@@ -41,10 +41,10 @@ const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<As
   const loadout = makeLoadout(scenario, library, assumptions);
   const tracing = { duration: scenario.duration, isFull: scenario.run !== undefined };
   const fightWith: Fighting = (roller, isShown) => {
-    const setup = setupOf(scenario, { loadout, attackId, roller });
-    const fought = fightUntil(setup, scenario.duration);
+    const setups = setupsOf(scenario, { loadout, attackId, roller });
+    const fought = fightGroup(setups, scenario.duration);
     const body = bodyOf(fought, tracing);
-    const of = { lasted: body.lasted, conditionals: setup.switching?.conditionals ?? [] };
+    const of = { lasted: body.lasted, conditionals: setups[0]?.switching?.conditionals ?? [] };
     const timeline = isShown ? { timeline: timelineOf(fought, of) } : {};
     return { body, tally: tallyOf(fought, of), ...timeline };
   };
@@ -100,6 +100,6 @@ export const expectedTotals = (
 ): Totals => {
   const { attackId } = buildMetrics(scenario, library, assumptions);
   const loadout = makeLoadout(scenario, library, assumptions);
-  const setup = setupOf(scenario, { loadout, attackId, roller: EXPECTED_ROLLER });
-  return totalsOf(fightUntil(setup, scenario.duration), scenario.duration);
+  const setups = setupsOf(scenario, { loadout, attackId, roller: EXPECTED_ROLLER });
+  return totalsOf(fightGroup(setups, scenario.duration), scenario.duration);
 };

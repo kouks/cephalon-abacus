@@ -34,7 +34,10 @@ export type TimelineEvent =
   | { readonly kind: 'reloadEnd'; readonly at: number }
   /** An Incarnon gun swaps to its form, or back, which takes as long as a reload (BIBLE §14). */
   | { readonly kind: 'incarnonSwap'; readonly at: number }
-  /** An enemy dies elsewhere in the fight, at the scenario's kill rate (BIBLE §13). */
+  /**
+   * An enemy dies elsewhere in the fight, at the scenario's kill rate (BIBLE §13), or, in a group,
+   * one of its enemies dies (BIBLE §18).
+   */
   | { readonly kind: 'kill'; readonly at: number }
   /**
    * The player casts an ability: a module's, Resupply in place of a reload (ABA-388), or, without a
