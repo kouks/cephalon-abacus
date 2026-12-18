@@ -20,19 +20,19 @@ const scenarios = new WeakMap<Builds['shared'], WeakMap<Scenario['build'], Made>
 
 /**
  * A build's scenario as the build screen makes it (`scenarioOf`), the same object while its build,
- * the shared settings and the library are, as the engine's answers are matched to the scenario they
- * answer, and a fight kept from the build's own tab is found.
+ * the comparison's settings and the library are, as the engine's answers are matched to the scenario
+ * they answer, and a fight kept from the build's own tab is found.
  */
 export const comparedScenarioOf = (
-  shared: Builds['shared'],
+  settings: Builds['shared'],
   build: Scenario['build'],
   library: Library,
 ): Scenario => {
-  const byBuild = scenarios.get(shared) ?? new WeakMap<Scenario['build'], Made>();
-  scenarios.set(shared, byBuild);
+  const byBuild = scenarios.get(settings) ?? new WeakMap<Scenario['build'], Made>();
+  scenarios.set(settings, byBuild);
   const made = byBuild.get(build);
   if (made?.library === library) return made.scenario;
-  const scenario = scenarioOf(shared, build, library);
+  const scenario = scenarioOf(settings, build, library);
   byBuild.set(build, { library, scenario });
   return scenario;
 };

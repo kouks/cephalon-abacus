@@ -8,6 +8,7 @@ import type { BuildTab } from './buildTabs';
 import type { Comparison } from './compared';
 import { leavingAll } from './comparisons';
 import type { SlotPolarities } from './modSlots';
+import type { Target } from './targets';
 import { type WarframeLayout, warframeModulesOf } from './warframe';
 
 /** A build on its tab, its mods by slot, which write its modules, and its slots' Forma. */
@@ -21,6 +22,8 @@ export type Build = BuildTab & {
   readonly pieces?: readonly ModuleInstance[];
   /** The buffs and debuffs in its fight, whose modules follow the Warframe's. */
   readonly buffs?: readonly ModuleInstance[];
+  /** What it fights, where it has its own: the shared target where it hasn't (ABA-585). */
+  readonly target?: Target;
 };
 
 /** The screen's state: the builds, their comparisons, the one on screen, and what they share. */
@@ -30,6 +33,7 @@ export type Builds = {
   readonly selected: string;
   /** The next id: a build's, or a comparison's after a "c". */
   readonly nextId: number;
+  /** The run settings, and the target of a tab without its own (ABA-585). */
   readonly shared: Omit<Scenario, 'build'>;
   /** Each its own tab, after the builds' (ABA-486). */
   readonly comparisons?: readonly Comparison[];
@@ -136,6 +140,9 @@ export const withShown = (state: Builds, next: Build): Builds => ({
   builds: state.builds.map((build) => (build.id === next.id ? next : build)),
 });
 
-/** The state with a scenario's settings: the build on screen's, and the target and run's. */
-export const withCombat = (state: Builds, { build, ...shared }: Scenario): Builds =>
-  withShown({ ...state, shared }, { ...shownBuild(state), build });
+/** The state with a scenario's build, the build on screen's, and its settings: the target's aside. */
+export const withCombat = (state: Builds, { build, ...settings }: Scenario): Builds => {
+  const { enemy, aim, distance } = state.shared;
+  const shared = { ...settings, enemy, aim, distance };
+  return withShown({ ...state, shared }, { ...shownBuild(state), build });
+};

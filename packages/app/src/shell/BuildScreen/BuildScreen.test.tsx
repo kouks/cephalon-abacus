@@ -150,7 +150,7 @@ it('waits for Run in Monte Carlo once the tab’s fight is in, a new tab’s alo
   await waitFor(() => expect(sent('simulate').at(-1)?.mode).toBe('expected'));
 });
 
-it('adds a build of the weapon picked, which shares the target and run settings, and a comparison', async () => {
+it('adds a build of the weapon picked, which shares the run settings, and a comparison', async () => {
   // A tab's first fight is at once (ABA-480), a change's waits, as in expected value, past Compare.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
   try {

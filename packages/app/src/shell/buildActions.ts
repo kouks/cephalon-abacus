@@ -26,7 +26,7 @@ import {
   withComparedBuilds,
 } from './comparisons';
 import { archivedOf, archiveTab, openTab, restoreTab } from './archive';
-import { sharedWritesOf } from './sharedWrites';
+import { sharedWritesOf, withTargetOf } from './sharedWrites';
 import { shareBuilds } from './sharing';
 import { moveTab } from './tabOrder';
 
@@ -88,7 +88,8 @@ export const tabsOf = (
   },
   onAdd: (weaponId: string, label: string) => {
     const weapon = library?.weapons.get(weaponId);
-    if (weapon !== undefined) setState(named(addBuild(state, weapon), label, labelBuild));
+    if (weapon === undefined) return;
+    setState(named(withTargetOf(state, addBuild(state, weapon)), label, labelBuild));
   },
   onChangeWeapon: (id: string, weaponId: string) => {
     const weapon = library?.weapons.get(weaponId);
@@ -97,7 +98,7 @@ export const tabsOf = (
     setState(withShown(state, withWeapon(build, weapon, library)));
   },
   onCompare: (ids: readonly string[], label: string) => {
-    setState(named(addComparison(state, ids), label, labelComparison));
+    setState(named(withTargetOf(state, addComparison(state, ids)), label, labelComparison));
   },
   onChangeCompared: (id: string, ids: readonly string[]) => {
     setState(withComparedBuilds(state, id, ids));

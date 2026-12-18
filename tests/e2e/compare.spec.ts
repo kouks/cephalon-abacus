@@ -68,3 +68,27 @@ test('compares two builds side by side, and opens one from its head (ABA-108)', 
   await sheet.getByRole('button', { name: 'Open B · Braton' }).click();
   await expect(page).toHaveTitle('Braton – Cephalon Abacus');
 });
+
+test('keeps each tab’s target its own, a comparison’s too (ABA-585)', async ({ page }) => {
+  await page.goto('/build');
+  await expect(page.getByText('DoT DPS').first()).toBeVisible();
+  await addBraton(page);
+  const steelPath = page.getByRole('checkbox', { name: 'Steel Path' });
+  // Its input is hidden, as React Aria draws its own: a key, as the conditions spec does.
+  const toggle = async () => {
+    await steelPath.focus();
+    await page.keyboard.press('Space');
+  };
+  await toggle();
+  await expect(steelPath).not.toBeChecked();
+  await page.getByRole('button', { name: 'A · Felarx', exact: true }).click();
+  await expect(steelPath).toBeChecked();
+  // A comparison added on the Braton's tab starts with its target, then changes its own alone.
+  await page.getByRole('button', { name: 'B · Braton', exact: true }).click();
+  await addComparison(page);
+  await expect(steelPath).not.toBeChecked();
+  await toggle();
+  await expect(steelPath).toBeChecked();
+  await page.getByRole('button', { name: 'B · Braton', exact: true }).click();
+  await expect(steelPath).not.toBeChecked();
+});

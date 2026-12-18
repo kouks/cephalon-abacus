@@ -97,14 +97,6 @@ export const attacksOf = (
     ? reply.result.byAttack
     : undefined;
 
-/** The shared settings with the target the dialog set: the enemy, where the shots go, and how far. */
-export const withTarget = (shared: Builds['shared'], { enemy, aim, distance }: Scenario) => ({
-  ...shared,
-  enemy,
-  aim,
-  distance,
-});
-
 /** The run settings the controls wrote, which every build shares: the fight's length too (ABA-382). */
 export const withRun = (shared: Builds['shared'], { mode, duration, runs, seed }: Scenario) => ({
   ...shared,

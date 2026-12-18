@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import { must } from '@abacus/data/assert';
+
 import { library, weaponOf } from '@/testing/library';
 
 import { addBuild, type Builds, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
 import { checkedIn } from './checkedBuilds';
+import { targetOf } from './targets';
 
 const SERRATION = { moduleId: 'serration', rank: 10 };
 const GONE = { moduleId: 'primed-nothing' };
@@ -38,12 +41,8 @@ describe('builds checked against the library', () => {
     expect(braton.pieces).toEqual([vigor]);
     expect(braton.buffs).toEqual([{ moduleId: 'roar' }]);
     expect(braton.build.modules).toEqual([SERRATION, vigor, { moduleId: 'roar' }]);
-    expect(dropped).toEqual([
-      'primed-nothing',
-      'primed-nothing',
-      'primed-nothing',
-      'primed-nothing',
-    ]);
+    // Each id once, however many places lacked it.
+    expect(dropped).toEqual(['primed-nothing']);
   });
 
   it('lose a build on a weapon it lacks, and show the first where that one was on screen', () => {
@@ -93,6 +92,28 @@ describe('builds checked against the library', () => {
       library,
     );
     expect(state.shared.enemy).toEqual(DEFAULT_BUILDS.shared.enemy);
+    expect(dropped).toEqual(['gone']);
+  });
+
+  it('fight the default enemy where a tab’s own is gone, a build’s or a comparison’s (ABA-585)', () => {
+    const { enemy } = DEFAULT_BUILDS.shared;
+    const target = { ...targetOf(DEFAULT_BUILDS.shared), enemy: { ...enemy, id: 'gone' } };
+    const lancer = { ...target, enemy: { ...enemy, id: 'lancer' } };
+    const added = addBuild(DEFAULT_BUILDS, weaponOf('braton'));
+    const state = {
+      ...added,
+      comparisons: [{ id: 'c3', compared: { colours: { 1: 0, 2: 1 } }, target }],
+      builds: [
+        { ...must(added.builds[0], 'Felarx'), target: lancer },
+        { ...shownBuild(added), target },
+      ],
+    };
+    const { state: checked, dropped } = checkedIn(state, library);
+    expect(checked.builds.map((build) => build.target?.enemy.id)).toEqual([
+      'lancer',
+      'clem-armorless',
+    ]);
+    expect(checked.comparisons?.[0]?.target?.enemy).toEqual(DEFAULT_BUILDS.shared.enemy);
     expect(dropped).toEqual(['gone']);
   });
 });

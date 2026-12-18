@@ -34,7 +34,12 @@ export const shownComparisonName = (state: Builds) => {
   return comparisonLabel(comparisons[index] ?? {}, Math.max(index, 0));
 };
 
-const changed = (state: Builds, id: string, change: (comparison: Comparison) => Comparison) => ({
+/** The state with one comparison changed. */
+export const changed = (
+  state: Builds,
+  id: string,
+  change: (comparison: Comparison) => Comparison,
+): Builds => ({
   ...state,
   comparisons: comparisonsOf(state).map((each) => (each.id === id ? change(each) : each)),
 });

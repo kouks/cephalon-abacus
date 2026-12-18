@@ -1,3 +1,5 @@
+import type { Target } from './targets';
+
 /** The most builds compared at once: one for each build colour (ABA-405). */
 export const MOST_COMPARED = 6;
 
@@ -13,11 +15,15 @@ export type Compared = {
   readonly baseline?: string;
 };
 
-/** A comparison on its tab (ABA-486): the builds it compares, and the label the player gave it. */
+/**
+ * A comparison on its tab (ABA-486): the builds it compares, the label the player gave it, and the
+ * target every build it compares fights, where it has its own (ABA-585).
+ */
 export type Comparison = {
   readonly id: string;
   readonly label?: string;
   readonly compared: Compared;
+  readonly target?: Target;
 };
 
 type Comparing = {

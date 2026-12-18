@@ -143,6 +143,14 @@ describe('a link’s builds beside those kept', () => {
     expect(besideKept(undefined, two)).toBe(two);
   });
 
+  it('give its tabs the link’s target, the player’s tabs keeping theirs (ABA-585)', () => {
+    const lancer = { ...comparingCarried.shared, distance: 30, mode: 'expected' } as const;
+    const opened = besideKept(DEFAULT_BUILDS, { ...comparingCarried, shared: lancer });
+    expect(opened.builds.map(({ target }) => target?.distance)).toEqual([undefined, 30, 30]);
+    expect(opened.comparisons?.[0]?.target?.distance).toBe(30);
+    expect(opened.shared).toEqual({ ...lancer, distance: DEFAULT_BUILDS.shared.distance });
+  });
+
   it('keeps the player’s archive, a link’s builds and comparison shown before it (ABA-490)', () => {
     const archived = archiveTab(archiveTab(comparing, '1'), 'c4');
     const opened = besideKept(archived, comparingCarried);
