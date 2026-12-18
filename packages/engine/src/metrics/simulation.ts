@@ -7,12 +7,14 @@ import { makeLoadout } from '@/build/loadout';
 import type { Roller } from '@/resolve/roller';
 import { drawingRoller, EXPECTED_ROLLER } from '@/resolve/roller';
 import { seededDraws, seedsFrom } from '@/resolve/seeded';
-import { fightGroup } from '@/timeline/fight';
+import { type Fought, fightGroup } from '@/timeline/fight';
 
 import { buildMetrics } from './buildMetrics';
 import type { Totals } from './fightBody';
 import { bodyOf, totalsOf } from './fightBody';
+import type { Showing } from './groupEnemies';
 import { setupsOf } from './groupSetup';
+import { groupTimelineOf } from './groupTimeline';
 import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
 import { DEFAULT_RUNS, DEFAULT_SEED, mergedRuns, runsIn } from './runs';
 import type { Spread } from './spread';
@@ -34,6 +36,12 @@ export type SimulationOptions = {
   readonly onProgress?: Progress | undefined;
 };
 
+/** What changed over the fight shown, and a group's enemies (BIBLE §18). */
+const shownOf = (fought: Fought, of: Parameters<typeof timelineOf>[1], showing: Showing) => ({
+  ...timelineOf(fought, of),
+  ...(fought.group && { group: groupTimelineOf(fought, fought.group, showing) }),
+});
+
 /** What every run of the scenario is of, and how to fight one with a roller. */
 const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<Assumptions>) => {
   const { attackId, layer, enemy, warnings } = buildMetrics(scenario, library, assumptions);
@@ -45,7 +53,8 @@ const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<As
     const fought = fightGroup(setups, scenario.duration);
     const body = bodyOf(fought, tracing);
     const of = { lasted: body.lasted, conditionals: setups[0]?.switching?.conditionals ?? [] };
-    const timeline = isShown ? { timeline: timelineOf(fought, of) } : {};
+    const showing = { lasted: body.lasted, library, scenario };
+    const timeline = isShown ? { timeline: shownOf(fought, of, showing) } : {};
     return { body, tally: tallyOf(fought, of), ...timeline };
   };
   return { head, fightWith };

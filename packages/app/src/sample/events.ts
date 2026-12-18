@@ -31,6 +31,8 @@ export const eventsOf = (fight: SimulationResult): readonly FightEvent[] =>
         const label = event.source && `${event.source.name} cast`;
         return [{ kind: 'cast', t: event.t, ...(label !== undefined && { label }) }];
       }
+      // A group's targets wait for its own screens (BIBLE §18).
+      if (event.kind === 'target') return [];
       if (event.kind === 'swap') {
         return [{ kind: 'swap', t: event.t, ...(event.until > event.t && { until: event.until }) }];
       }

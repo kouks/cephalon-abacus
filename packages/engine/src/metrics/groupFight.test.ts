@@ -1,39 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { enemy } from '@abacus/data/testing/fixtures';
-
 import { GALVANIZED_CHAMBER } from '@/testing/build';
-import { attackOf, fightOf, simulateBuild } from '@/testing/metrics';
+import {
+  AT_LEVEL_1,
+  fightGroupOf as fight,
+  type GroupFight as Fight,
+  groupOf,
+  groupSetupOf,
+} from '@/testing/group';
+import { fightOf } from '@/testing/metrics';
 
 import { expectedTotals } from './simulation';
-
-/** The test rifle with no procs, 8 shots a second. */
-const RIFLE = attackOf('normal', { statusChance: 0 });
-
-const GRUNT = { ...enemy, id: 'grunt', name: 'Grunt', baseHealth: 400 };
-const BRUTE = { ...enemy, id: 'brute', name: 'Brute', baseHealth: 1000, role: 'heavy' };
-const CHIEF = { ...enemy, id: 'chief', name: 'Chief', baseHealth: 200, role: 'eximus' };
-
-const AT_LEVEL_1 = { level: 1, steelPath: false, modifiers: [] };
-const VALUE = { rule: 'value' };
-
-type Fight = { readonly scenario?: object; readonly modules?: readonly { readonly id: string }[] };
-
-const setupOf = ({ scenario = {}, modules = [] }: Fight) => ({
-  attacks: [RIFLE],
-  modules,
-  enemies: [GRUNT, BRUTE, CHIEF],
-  scenario: { enemy: { id: 'grunt', ...AT_LEVEL_1 }, duration: 10, runs: 1, ...scenario },
-});
-
-const fight = (of: Fight) => simulateBuild(setupOf(of));
-
-/** A group of these enemies, a metre apart, 10 m away. */
-const groupOf = (ids: readonly string[], change: object = {}) => ({
-  placed: ids.map((id, index) => ({ id, x: index, y: 10 })),
-  targeting: VALUE,
-  ...change,
-});
 
 const alone = (id: string, scenario: object = {}, modules: Fight['modules'] = []) =>
   fight({ scenario: { ...scenario, enemy: { id, ...AT_LEVEL_1 } }, modules }).timeToKill ?? 0;
@@ -101,7 +78,9 @@ describe('kills in a group fight (BIBLE §18)', () => {
 describe('the expected fight’s totals of a group (ABA-517, BIBLE §18)', () => {
   it('are the simulation’s, whatever the mode', () => {
     const group = groupOf(['grunt', 'brute']);
-    const { scenario, library } = fightOf(setupOf({ scenario: { group, mode: 'montecarlo' } }));
+    const { scenario, library } = fightOf(
+      groupSetupOf({ scenario: { group, mode: 'montecarlo' } }),
+    );
     const { timeToKill, lasted, direct, dot } = fight({ scenario: { group } });
     expect(expectedTotals(scenario, library)).toEqual({ timeToKill, lasted, direct, dot });
   });

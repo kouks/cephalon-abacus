@@ -3,16 +3,17 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 
 import type { Conditional, Source } from '@/build/types';
 import type { Fought } from '@/timeline/fight';
-import type { Kept, LeftAt, Window } from '@/timeline/record';
+import type { Kept, Window } from '@/timeline/record';
 import type { Statuses } from '@/timeline/statuses';
 
 import { comboSteps } from './comboSteps';
 import { type DamageSteps, dealtOf } from './dealt';
 import { eventsOf, type FightEvent } from './fightEvents';
+import type { GroupTimeline } from './groupTimeline';
+import { layersOf, type Step, stepped } from './steps';
 import { type Earned, earnedOf, type StackLife, stackLivesOf } from './stackLives';
 
-/** A value from a time on, until the next step: in expected value, an expected one. */
-export type Step = { readonly t: number; readonly value: number };
+export type { Step } from './steps';
 
 /** What changed over one fight, each from the time it did (BIBLE §9, ABA-184). */
 export type Timeline = {
@@ -47,11 +48,8 @@ export type Timeline = {
   readonly events: readonly FightEvent[];
   /** What each step of the fight dealt, by crit tier, damage type and status. */
   readonly dealt: DamageSteps;
-};
-
-/** Adds a step where the value changed. Times only grow, as zero-long stretches are skipped. */
-const stepped = (steps: Step[], t: number, value: number) => {
-  if (steps.at(-1)?.value !== value) steps.push({ t, value });
+  /** A group fight's enemies and their kinds, and the group over time (BIBLE §18). Absent: one enemy. */
+  readonly group?: GroupTimeline;
 };
 
 type Reading = {
@@ -95,18 +93,6 @@ const windowSteps = (windows: readonly Window[], lasted: number) => {
   }
   return steps;
 };
-
-const layerSteps = (layers: readonly LeftAt[], layer: Layer) => {
-  const steps: Step[] = [];
-  for (const { at, left } of layers) stepped(steps, at, left[layer]);
-  return steps;
-};
-
-const layersOf = (layers: readonly LeftAt[]) => ({
-  overguard: layerSteps(layers, 'overguard'),
-  shield: layerSteps(layers, 'shield'),
-  health: layerSteps(layers, 'health'),
-});
 
 type Of = { readonly lasted: number; readonly conditionals: readonly Conditional[] };
 

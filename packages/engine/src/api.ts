@@ -70,11 +70,14 @@ export type { DamageSteps } from '@/metrics/dealt';
 export type { Earned, StackLife } from '@/metrics/stackLives';
 export type { FightEvent } from '@/metrics/fightEvents';
 export type { Step, Timeline } from '@/metrics/timeline';
+export type { GroupEnemy, GroupKind, GroupTimeline } from '@/metrics/groupTimeline';
+export type { Blow } from '@/timeline/groupRecord';
 export type { Run, Spread } from '@/metrics/spread';
 export type { DamageSource, Summary, UpThing } from '@/metrics/summary';
 
 /**
- * A fight over time against one enemy, until it dies or the scenario's duration is up (BIBLE §9).
+ * A fight over time against one enemy, or the scenario's group, until all die or the scenario's
+ * duration is up (BIBLE §9, §18).
  * In Monte Carlo, `onProgress` hears after each run. Throws if there is no such weapon or enemy.
  */
 export const simulate = (
