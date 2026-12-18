@@ -20,6 +20,12 @@ export type FuseEnd = {
 
 type Fused = Stack & { readonly dot: StackDot };
 
+/**
+ * Stacks of a status that went off together, at their most or as their enemy died: they burst on the
+ * enemies around it (BIBLE §8, §18).
+ */
+export type Burst = { readonly status: string; readonly stacks: readonly Fused[] };
+
 type Landed = {
   readonly state: EnemyState;
   readonly ticks: readonly TickTrace[];
@@ -84,21 +90,35 @@ export const onFuseEnd = (state: EnemyState, { status, dot }: FuseEnd, fight: Fi
     : goOff(state, { gone: [stack], status }, fight);
 };
 
+type AtMost = Landed & { readonly bursts: readonly Burst[] };
+
+const liveOf = (state: EnemyState, status: string) =>
+  fusedOf(state, status).filter(({ endsAt }) => endsAt > state.at);
+
 /**
  * The stacks of each status that goes off, all at once once they reach its most: Blast's 10 (the
- * wiki's Blast page). In expected value, once its stacks add up to that many.
+ * wiki's Blast page). In expected value, once its stacks add up to that many. Each such goes off on
+ * the enemy, and bursts on those around it.
  */
-export const atTheirMost = (state: EnemyState, fight: Fight): Landed =>
-  [...state.statuses.keys()].reduce<Landed>(
+export const atTheirMost = (state: EnemyState, fight: Fight): AtMost =>
+  [...state.statuses.keys()].reduce<AtMost>(
     (sofar, status) => {
-      const live = fusedOf(sofar.state, status).filter(({ endsAt }) => endsAt > sofar.state.at);
+      const live = liveOf(sofar.state, status);
       const [first] = live;
       const most = first === undefined ? undefined : fuseOf(first, status)?.goesOffAt;
       const stacks = live.reduce((sum, { amount }) => sum + amount, 0);
       if (most === undefined || stacks < most - MOMENT) return sofar;
       const off = goOff(sofar.state, { gone: live, status }, fight);
       const hits = [...sofar.hits, ...off.hits];
-      return { state: off.state, ticks: [...sofar.ticks, ...off.ticks], hits };
+      const bursts = [...sofar.bursts, { status, stacks: live }];
+      return { state: off.state, ticks: [...sofar.ticks, ...off.ticks], hits, bursts };
     },
-    { state, ticks: [], hits: [] },
+    { state, ticks: [], hits: [], bursts: [] },
   );
+
+/** The stacks of each status that goes off still on an enemy: what bursts as it dies (the wiki's Blast page). */
+export const burstsOf = (state: EnemyState): readonly Burst[] =>
+  [...state.statuses.keys()].flatMap((status) => {
+    const stacks = liveOf(state, status);
+    return stacks.length === 0 ? [] : [{ status, stacks }];
+  });

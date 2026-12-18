@@ -42,6 +42,7 @@ const blowOf = (event: TimelineEvent): Blow => {
   if (event.kind === 'procTick') return { kind: 'tick', status: event.proc.dot.status };
   if (event.kind === 'pulseTick' || event.kind === 'fuseEnd')
     return { kind: 'tick', status: event.status };
+  if (event.kind === 'burst') return { kind: 'tick', status: event.burst.status };
   return { kind: 'hit' };
 };
 
