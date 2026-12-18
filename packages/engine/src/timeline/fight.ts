@@ -2,9 +2,10 @@ import { assertNever } from '@abacus/data/assert';
 
 import type { TickTrace } from '@/trace/hitTrace';
 
-import { isMark, isShot, type Shot, type TimelineEvent } from './events';
+import { isMark, isShot, placedOn, type Shot, type TimelineEvent } from './events';
 import { explosionsOf, strikingNow } from './explosion';
 import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
+import { clearedAt, foeNow, foeOf, onDeath } from './foes';
 import { rampAt } from './beam';
 import { comboStart, strikesNow } from './combo';
 import { landed, onExplosion } from './landing';
@@ -32,23 +33,24 @@ const shotStrikes = (armed: Setup, state: Fighting, at: number) =>
   armed.strikes;
 
 /**
- * A shot against the enemy as it is then: stacks that have ended by then do nothing (BIBLE §3). Its
- * delayed explosions go off later, at the stats it fired at (ABA-412).
+ * A shot against the target as it is then: stacks that have ended by then do nothing (BIBLE §3). Its
+ * delayed explosions go off later, on the same enemy, at the stats it fired at (ABA-412).
  */
 const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { at, weight } = event;
-  const before = { ...state.enemy, at };
+  const { target } = state;
+  const before = { ...foeNow(state, target).enemy, at };
   const armed = armedNow(context, state, at);
   const beam = armed.strikes[0]?.built.attack.beam;
   const ramp = beam === undefined ? {} : { ramp: rampAt(beam, state.beam, at) };
   const now = shotStrikes(armed, state, at);
   const strikes = state.reloaded === true ? afterReload(now) : now;
   const shot = { strikes: strikingNow(strikes), weight, ...ramp };
-  const pulled = pullTrigger(before, shot, context.fight);
-  const { roller } = context.fight;
+  const pulled = pullTrigger(before, shot, foeOf(context, target).fight);
+  const { roller } = context;
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
   const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
-  const after = landed(context, state, { before, pulled, at });
+  const after = landed(context, state, { before, pulled, at, enemy: target });
   const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
   return {
     state: {
@@ -61,7 +63,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
     next: [
       ...after.next,
       ...cycled.next,
-      ...explosionsOf(strikes, { at, weight, pellets: pulled.pellets }),
+      ...placedOn(target, explosionsOf(strikes, { at, weight, pellets: pulled.pellets })),
     ],
   };
 };
@@ -76,7 +78,7 @@ const onShot = (context: Context, state: Fighting, event: Shot) => {
 
 const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
   const { cycle, thrown } = armedNow(context, state, event.at);
-  const cycled = advance(cycle, { state: state.cycle, event }, context.fight.roller);
+  const cycled = advance(cycle, { state: state.cycle, event }, context.roller);
   const handled = { state: { ...state, cycle: cycled.state }, next: cycled.next };
   const throwing = { at: event.at, thrown };
   return event.kind === 'reloadStart' ? reloading(context.castReload, handled, throwing) : handled;
@@ -95,7 +97,7 @@ const handlerOf =
       case 'reloadEnd':
         return onCycle(context, state, event);
       case 'enemyDeath':
-        return { state: { ...state, diedAt: event.at }, next: [], isOver: true };
+        return onDeath(state, event);
       default:
         return assertNever(event);
     }
@@ -120,7 +122,7 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const swaps: Swap[] = [];
   const combo = setup.combo === undefined ? undefined : comboStart(setup.combo.rules);
   const { cycle, ...turn } = firstTurn(setup, combo);
-  const start = loaded(cycle, 0, setup.fight.roller);
+  const start = loaded(cycle, 0, setup.roller);
   const melee = {
     ...(combo === undefined ? {} : { combo }),
     ...(setup.swings === undefined ? {} : { swing: 0 }),
@@ -130,9 +132,9 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   const switching = switchingStart(setup);
   const context = { ...setup, hits, ticks, swaps };
   const state: Fighting = {
-    enemy: setup.enemy,
+    foes: setup.foes.map(({ start: enemy }) => ({ enemy, pulsing: new Set<string>() })),
+    target: 0,
     cycle: start.state,
-    pulsing: new Set<string>(),
     ...melee,
     ...switching.state,
   };
@@ -143,6 +145,6 @@ export const fightUntil = (setup: Setup, until: number): Fought => {
   });
   const handle = recording(switched(context, handlerOf(context)));
   const end = runUntil({ state, events: [...start.next, ...switching.next] }, handle, until);
-  const died = end.diedAt === undefined ? {} : { diedAt: end.diedAt };
-  return { hits, ticks, swaps, ...recorded, ...died };
+  const died = clearedAt(end.foes);
+  return { hits, ticks, swaps, ...recorded, ...(died === undefined ? {} : { diedAt: died }) };
 };

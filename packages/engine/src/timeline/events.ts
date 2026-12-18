@@ -5,6 +5,23 @@ import type { FuseEnd } from './fuse';
 import type { PulseTick } from './pulse';
 import type { ProcTick } from './ticking';
 
+/** Its health is gone: nothing else happens to it, and the fight ends once every enemy's is. */
+export type EnemyDeath = { readonly kind: 'enemyDeath'; readonly at: number };
+
+/**
+ * What happens to one enemy of the fight: an explosion a shot set off going off (ABA-412), a DoT
+ * proc's tick, the pulse of a status whose stacks tick together, a stack's fuse running out, and its
+ * death.
+ */
+export type OnOne = Explosion | ProcTick | PulseTick | FuseEnd | EnemyDeath;
+
+/** What happens to one enemy, and which: its place among the fight's enemies (BIBLE §18). */
+export type Placed<Event extends OnOne = OnOne> = Event & { readonly enemy: number };
+
+/** What happens to an enemy, said of the one it happens to. */
+export const placedOn = (enemy: number, events: readonly OnOne[]): readonly Placed[] =>
+  events.map((event) => ({ ...event, enemy }));
+
 /**
  * What happens at a moment of a fight, in simulated seconds (BIBLE §9). Each ticket that needs a
  * new kind adds it here, with its place in `RANK`.
@@ -12,14 +29,7 @@ import type { ProcTick } from './ticking';
 export type TimelineEvent =
   /** The trigger fires a shot: 1, or in expected value a share of the last of a magazine. */
   | { readonly kind: 'fire'; readonly at: number; readonly weight: number }
-  /** An explosion a shot set off goes off, a while after it (ABA-412). */
-  | Explosion
-  /** A DoT proc ticks, and its next tick, if it has one, comes after. */
-  | ProcTick
-  /** The stacks of a status that tick together tick on the enemy's pulse, a second on from the last. */
-  | PulseTick
-  /** A stack of a status that goes off, as Blast's do, goes off as it ends, if it hasn't yet. */
-  | FuseEnd
+  | Placed
   | { readonly kind: 'reloadStart'; readonly at: number }
   | { readonly kind: 'reloadEnd'; readonly at: number }
   /** An Incarnon gun swaps to its form, or back, which takes as long as a reload (BIBLE §14). */
@@ -30,9 +40,7 @@ export type TimelineEvent =
    * The player casts an ability: a module's, Resupply in place of a reload (ABA-388), or, without a
    * source, one at the scenario's cast rate (ABA-341).
    */
-  | { readonly kind: 'cast'; readonly at: number; readonly source?: Source }
-  /** Its health is gone: the fight ends, and nothing else at that moment happens. */
-  | { readonly kind: 'enemyDeath'; readonly at: number };
+  | { readonly kind: 'cast'; readonly at: number; readonly source?: Source };
 
 export type EventKind = TimelineEvent['kind'];
 
@@ -43,7 +51,7 @@ export const isMark = (
   event.kind === 'kill' || event.kind === 'cast';
 
 /** A shot that fires, or an explosion one set off going off. */
-export type Shot = Extract<TimelineEvent, { kind: 'fire' | 'explosion' }>;
+export type Shot = Extract<TimelineEvent, { kind: 'fire' }> | Placed<Explosion>;
 
 export const isShot = (event: TimelineEvent): event is Shot =>
   event.kind === 'fire' || event.kind === 'explosion';

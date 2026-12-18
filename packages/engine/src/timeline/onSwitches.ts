@@ -1,6 +1,7 @@
 import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
+import { enemyOf, foeNow, foeOf } from './foes';
 import { isFirstInMagazine, isLastInMagazine, withShotIn } from './firstShot';
 import type { Handler } from './run';
 import { resetBy } from './resets';
@@ -11,10 +12,10 @@ import { metAt } from './triggers';
 import { roundsLeft } from './weaponCycle';
 
 /** The setup firing another mode: none of the one before's combo, sniper combo, swings or hooks. */
-const firing = ({ switching, incarnon, fight, enemy }: Setup, armed: Armed): Setup => ({
+const firing = ({ switching, incarnon, foes, roller }: Setup, armed: Armed): Setup => ({
   ...armed,
-  fight,
-  enemy,
+  foes,
+  roller,
   ...(switching === undefined ? {} : { switching }),
   ...(incarnon === undefined ? {} : { incarnon }),
 });
@@ -84,24 +85,26 @@ const nextOf = (event: TimelineEvent, { killEvery, castEvery }: Switching) => {
  * the next at its rate.
  */
 export const switched = (context: Context, handle: Handler<Fighting>): Handler<Fighting> => {
-  const { switching, fight } = context;
+  const { switching, roller } = context;
   if (switching === undefined) return handle;
   return (state, event) => {
     const from = context.hits.length;
     const handled = handle(state, event);
+    const enemy = enemyOf(event, state);
     const happened = {
       event,
-      before: state.enemy,
-      after: handled.state.enemy,
+      before: foeNow(state, enemy).enemy,
+      after: foeNow(handled.state, enemy).enemy,
       hits: context.hits.slice(from),
     };
     const castsToReload = context.castReload !== undefined;
+    const { fight } = foeOf(context, enemy);
     const met = metAt(happened, { ...fight, weakPoint: switching.weakPoint, castsToReload });
     const before = spentBy(switching.conditionals, handled.state.switches ?? NO_STATUSES, happened);
     const earnt = earned(switching.conditionals, before, {
       met,
       at: event.at,
-      roller: fight.roller,
+      roller,
     });
     const counting = { switches: earnt, resets: handled.state.resets ?? NO_RESETS };
     const { switches, resets } = resetBy(switching.conditionals, counting, met);

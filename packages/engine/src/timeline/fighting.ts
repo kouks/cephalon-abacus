@@ -2,15 +2,15 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
 import type { Conditional, Source } from '@/build/types';
+import type { Roller } from '@/resolve/roller';
 import type { TickTrace } from '@/trace/hitTrace';
 
 import type { BeamRamp } from './beam';
 import type { ComboSetup, ComboState } from './combo';
 import type { Cycle } from './cycle';
-import type { EnemyState } from './enemyState';
-import type { Fight, PelletHit } from './pellet';
+import type { Foe, FoeNow } from './foe';
+import type { PelletHit } from './pellet';
 import type { Strike } from './strikes';
-import type { Pulsing } from './pulse';
 import type { RotationSetup } from './rotationSetup';
 import type { SniperSetup, SniperState } from './sniper';
 import type { Statuses } from './statuses';
@@ -18,13 +18,14 @@ import type { Opportunity } from './tennokai';
 import type { CycleState } from './weaponCycle';
 
 /**
- * A fight as it stands: the enemy, where the weapon is in its cycle, the statuses whose stacks tick
- * on a running pulse, and when the enemy died.
+ * A fight as it stands: each of its enemies, the one the weapon fires at, and where the weapon is in
+ * its cycle (BIBLE §18).
  */
 export type Fighting = {
-  readonly enemy: EnemyState;
+  readonly foes: readonly FoeNow[];
+  /** The enemy the weapon fires at, by its place among them. */
+  readonly target: number;
   readonly cycle: CycleState;
-  readonly pulsing: Pulsing;
   /** How far a beam had ramped up at its last shot. Absent: no beam, or none fired yet. */
   readonly beam?: BeamRamp;
   /** The weapon has reloaded, which clears some extra hits (Resupply). Absent: not yet. */
@@ -54,7 +55,6 @@ export type Fighting = {
     readonly isForm: boolean;
     readonly until?: number;
   };
-  readonly diedAt?: number;
 };
 
 /** One pellet's hit on one part, and when it landed. */
@@ -87,7 +87,7 @@ export type IncarnonSetup = {
   readonly armedAt: (stacks: Stacks) => Armed;
 };
 
-/** One firing mode against one enemy: how it fires, what each shot strikes, and the enemy. */
+/** One firing mode against a fight's enemies: how it fires, what each shot strikes, and the enemies. */
 export type Setup = {
   readonly cycle: Cycle;
   readonly strikes: readonly Strike[];
@@ -118,8 +118,9 @@ export type Setup = {
   readonly incarnon?: IncarnonSetup;
   /** The module cast in place of each reload, whose extra hits then stay (ABA-388). Absent: none. */
   readonly castReload?: Source;
-  readonly fight: Fight;
-  readonly enemy: EnemyState;
+  readonly foes: readonly Foe[];
+  /** Every random choice of the fight's: the one its enemies' fights share. */
+  readonly roller: Roller;
 };
 
 /** The handlers' own: the setup, and the hits and ticks as they land. */
