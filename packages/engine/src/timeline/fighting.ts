@@ -2,6 +2,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
 import type { Conditional, Source } from '@/build/types';
+import type { Targeting } from '@/group/targeting';
 import type { Roller } from '@/resolve/roller';
 import type { TickTrace } from '@/trace/hitTrace';
 
@@ -25,6 +26,8 @@ export type Fighting = {
   readonly foes: readonly FoeNow[];
   /** The enemy the weapon fires at, by its place among them. */
   readonly target: number;
+  /** When the weapon can fire again, at its next target (BIBLE §18). Absent: it can. */
+  readonly readyAt?: number;
   readonly cycle: CycleState;
   /** How far a beam had ramped up at its last shot. Absent: no beam, or none fired yet. */
   readonly beam?: BeamRamp;
@@ -121,6 +124,8 @@ export type Setup = {
   readonly foes: readonly Foe[];
   /** Every random choice of the fight's: the one its enemies' fights share. */
   readonly roller: Roller;
+  /** How a fight against a group takes its next target (BIBLE §18). Absent: one enemy. */
+  readonly group?: { readonly targeting: Targeting; readonly retarget: number };
 };
 
 /** The handlers' own: the setup, and the hits and ticks as they land. */

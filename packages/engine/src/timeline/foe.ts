@@ -1,3 +1,5 @@
+import type { Role } from '@abacus/data/schema/enemy';
+
 import type { Point } from '@/group/formations';
 
 import type { EnemyState } from './enemyState';
@@ -10,6 +12,8 @@ export type Foe = {
   readonly start: EnemyState;
   /** Where it stands, in metres: the player at the origin, facing along y. */
   readonly place: Point;
+  /** What value targeting makes of it (BIBLE §18). */
+  readonly role: Role;
 };
 
 /** One enemy of a fight as it stands: its state, the statuses whose stacks tick on a running pulse, and when it died. */
