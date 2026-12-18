@@ -27,7 +27,8 @@
           "promotes": true,
           "health": { "amount": 200, "grows": false }
         }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "scaldra-jaeger-eximus",
@@ -53,7 +54,8 @@
           "health": { "amount": 200, "grows": false }
         }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "scaldra-flayer",
@@ -71,7 +73,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "scaldra-flayer-eximus",
@@ -89,7 +92,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "scaldra-eradicator",
@@ -107,7 +111,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "scaldra-eradicator-eximus",
@@ -125,7 +130,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     }
   ]
 }

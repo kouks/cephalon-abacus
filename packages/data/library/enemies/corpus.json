@@ -21,7 +21,8 @@
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "amalgam-alkonost",
@@ -39,7 +40,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-alkonost-eximus",
@@ -57,7 +59,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "amalgam-heqet",
@@ -76,7 +79,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "backpack", "multiplier": 2, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-heqet-eximus",
@@ -95,7 +99,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "backpack", "multiplier": 2, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "amalgam-kucumatz",
@@ -113,7 +118,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-kucumatz-eximus",
@@ -131,7 +137,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "amalgam-moa",
@@ -151,7 +158,8 @@
         { "id": "connector", "multiplier": 0.5 },
         { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-moa-eximus",
@@ -171,7 +179,8 @@
         { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "amalgam-osprey",
@@ -189,7 +198,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-osprey-eximus",
@@ -207,7 +217,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "amalgam-phase-moa",
@@ -227,7 +238,8 @@
         { "id": "connector", "multiplier": 0.5 },
         { "id": "sentient-gun", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-satyr",
@@ -246,7 +258,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "standing-left-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "aloft-right-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "amalgam-satyr-eximus",
@@ -265,7 +278,8 @@
         { "id": "standing-left-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "aloft-right-leg", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "ambulas",
@@ -287,7 +301,8 @@
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "anti-moa",
@@ -306,7 +321,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "rear", "multiplier": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anti-moa-eximus",
@@ -325,7 +341,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "rear", "multiplier": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "armaments-director",
@@ -343,7 +360,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "attack-drone",
@@ -361,7 +379,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "attack-drone-eximus",
@@ -379,7 +398,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "aurax-atloc-raknoid",
@@ -398,6 +418,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "legs", "multiplier": 3.5 }
       ],
+      "role": "fodder",
       "damageReduction": 0.7
     },
     {
@@ -413,7 +434,8 @@
       "baseShield": 4000,
       "baseArmor": 200,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "coolant-raknoid",
@@ -431,7 +453,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "coolant-tank", "multiplier": 2.25, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corpus-tech",
@@ -449,7 +472,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "corpus-tech-eximus",
@@ -467,7 +491,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "crewman",
@@ -490,7 +515,8 @@
           "countsAs": ["head", "weakPoint"],
           "health": { "amount": 100, "grows": false }
         }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "crewman-eximus",
@@ -513,7 +539,8 @@
           "health": { "amount": 100, "grows": false }
         }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "demolisher-anti-moa",
@@ -533,7 +560,8 @@
         { "id": "disc", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "fusion-moa",
@@ -552,7 +580,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "fusion-moa-eximus",
@@ -571,7 +600,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "hyena-ln2",
@@ -591,7 +621,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "isolator-bursa",
@@ -612,7 +643,8 @@
         { "id": "riot-shield", "multiplier": 0 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "back-console", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "jackal",
@@ -632,7 +664,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "juno-disc-moa",
@@ -651,7 +684,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "juno-disc-moa-eximus",
@@ -670,7 +704,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "juno-glaxion-moa",
@@ -690,7 +725,8 @@
         { "id": "gun", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "juno-glaxion-moa-eximus",
@@ -710,7 +746,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "kyta-raknoid",
@@ -728,7 +765,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "laser-turret", "multiplier": 2.25, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "leech-osprey",
@@ -746,7 +784,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "leech-osprey-eximus",
@@ -764,7 +803,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "lynx",
@@ -784,7 +824,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "machinist",
@@ -802,7 +843,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "moa",
@@ -822,7 +864,8 @@
         { "id": "gun", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "moa-eximus",
@@ -842,7 +885,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "nemes",
@@ -857,7 +901,8 @@
       "baseShield": 150,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "railgun-moa",
@@ -877,7 +922,8 @@
         { "id": "gun", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "railgun-moa-eximus",
@@ -897,7 +943,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "raptor-rx",
@@ -912,7 +959,8 @@
       "baseShield": 2500,
       "baseArmor": 50,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "ratel",
@@ -927,7 +975,8 @@
       "baseShield": 30,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "razorback",
@@ -944,7 +993,8 @@
       "baseOverguard": 0,
       "bodyParts": [{ "id": "body", "multiplier": 1 }],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "scavenger-drone",
@@ -962,7 +1012,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "scavenger-drone-eximus",
@@ -980,7 +1031,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "scrofa-decoy-moa",
@@ -1000,7 +1052,8 @@
         { "id": "torso", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "rear", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "scrofa-laser-moa",
@@ -1015,7 +1068,8 @@
       "baseShield": 120,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "senta-turret-corpus",
@@ -1030,7 +1084,8 @@
       "baseShield": 0,
       "baseArmor": 100,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "senta-turret-orb-vallis",
@@ -1045,7 +1100,8 @@
       "baseShield": 100,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "shockwave-moa",
@@ -1065,7 +1121,8 @@
         { "id": "gun", "multiplier": 0.5 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "shockwave-moa-eximus",
@@ -1085,7 +1142,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 3, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "spectralyst",
@@ -1103,7 +1161,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-basilisk",
@@ -1118,7 +1177,8 @@
       "baseShield": 175,
       "baseArmor": 50,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "taro-crewship",
@@ -1142,7 +1202,8 @@
           "headcrit": 2
         },
         { "id": "lower-engines", "multiplier": 5, "countsAs": ["weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-engineer",
@@ -1160,7 +1221,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-gox",
@@ -1175,7 +1237,8 @@
       "baseShield": 650,
       "baseArmor": 200,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "taro-harpi",
@@ -1190,7 +1253,8 @@
       "baseShield": 100,
       "baseArmor": 50,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "taro-numon",
@@ -1208,7 +1272,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-pilot",
@@ -1226,7 +1291,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-vambac",
@@ -1244,7 +1310,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "taro-zerca",
@@ -1262,7 +1329,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-jailer",
@@ -1280,7 +1348,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-manker",
@@ -1298,7 +1367,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-manker-eximus",
@@ -1316,7 +1386,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "terra-overtaker",
@@ -1334,7 +1405,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-overtaker-eximus",
@@ -1352,7 +1424,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "terra-provisor",
@@ -1370,7 +1443,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-provisor-eximus",
@@ -1388,7 +1462,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "terra-raptor-sx",
@@ -1406,7 +1481,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-trencher",
@@ -1424,7 +1500,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "terra-trencher-eximus",
@@ -1442,7 +1519,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "the-sergeant",
@@ -1462,7 +1540,8 @@
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "vapos-bioengineer",
@@ -1480,7 +1559,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "zanuka",
@@ -1498,7 +1578,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "heavy"
     }
   ]
 }

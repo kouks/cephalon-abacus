@@ -80,6 +80,12 @@ const partsSchema = list(enemyPartSchema)
 /** What sets an enemy apart: a boss, an Eximus, a cap on a trigger pull's damage. */
 export const enemyFlagSchema = z.enum(['boss', 'eximus', 'hasAttenuation']);
 
+/**
+ * What a fight against a group makes of an enemy (BIBLE §18): an Eximus, a heavy or special unit (a
+ * boss among them), or the rest.
+ */
+export const ROLES = ['eximus', 'heavy', 'fodder'] as const;
+
 export const enemySchema = object({
   ...itemShape,
   faction: slugSchema,
@@ -94,6 +100,8 @@ export const enemySchema = object({
   /** The most stacks of a status it takes: 4 of Cold on bosses. Absent: the status' own cap. */
   statusCaps: z.partialRecord(damageTypeSchema, positiveInt).readonly().exactOptional(),
   flags: list(enemyFlagSchema).exactOptional(),
+  /** Absent: an Eximus where it is flagged one, and otherwise the rest (`roleOf`). */
+  role: z.enum(ROLES).exactOptional(),
   attenuation: attenuationSchema.exactOptional(),
   adaptation: adaptationSchema.exactOptional(),
   /** What it takes less of, besides armor: the Summulyst's innate 30% is 0.3 (BIBLE §10, T-93). */
@@ -106,6 +114,11 @@ export type Adaptation = z.infer<typeof adaptationSchema>;
 export type Attenuation = z.infer<typeof attenuationSchema>;
 export type EnemyPart = z.infer<typeof enemyPartSchema>;
 export type Enemy = z.infer<typeof enemySchema>;
+export type Role = (typeof ROLES)[number];
+
+/** Its role: its own, or an Eximus where it is flagged one, and otherwise the rest. */
+export const roleOf = ({ role, flags = [] }: Pick<Enemy, 'role' | 'flags'>): Role =>
+  role ?? (flags.includes('eximus') ? 'eximus' : 'fodder');
 
 /** An enemy's stats at its base level. */
 export const baseOf = (enemy: Enemy): Readonly<Record<ScaledStat, number>> => ({

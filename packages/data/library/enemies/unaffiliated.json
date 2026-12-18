@@ -20,7 +20,8 @@
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "hollow-thrax-centurion-duviri",
@@ -34,7 +35,8 @@
       "baseShield": 0,
       "baseArmor": 200,
       "baseOverguard": 15,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "hollow-thrax-centurion-lua",
@@ -48,7 +50,8 @@
       "baseShield": 0,
       "baseArmor": 200,
       "baseOverguard": 15,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "hollow-thrax-legatus-duviri",
@@ -62,7 +65,8 @@
       "baseShield": 0,
       "baseArmor": 200,
       "baseOverguard": 10,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "hollow-thrax-legatus-lua",
@@ -76,7 +80,8 @@
       "baseShield": 0,
       "baseArmor": 200,
       "baseOverguard": 10,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "thrax-centurion",
@@ -93,7 +98,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "thrax-legatus",
@@ -110,7 +116,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "void-angel",
@@ -129,7 +136,8 @@
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "thrax-centurion-spectral",
@@ -146,7 +154,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "thrax-legatus-spectral",
@@ -163,7 +172,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "clem",
@@ -180,7 +190,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-armorless",
@@ -197,7 +208,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-overguarded",
@@ -214,7 +226,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-shielded",
@@ -231,7 +244,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-shielded-overguarded",
@@ -248,7 +262,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-armorless-overguarded",
@@ -265,7 +280,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-armorless-shielded",
@@ -282,7 +298,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "clem-armorless-shielded-overguarded",
@@ -299,7 +316,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     }
   ]
 }

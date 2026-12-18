@@ -20,6 +20,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -49,6 +50,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -78,6 +80,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -108,6 +111,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -134,6 +138,7 @@
       "baseArmor": 0,
       "baseOverguard": 0,
       "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -163,6 +168,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -190,6 +196,7 @@
       "baseArmor": 150,
       "baseOverguard": 0,
       "bodyParts": [{ "id": "body", "multiplier": 0 }],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -219,6 +226,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -249,6 +257,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],
@@ -279,6 +288,7 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
+      "role": "fodder",
       "adaptation": {
         "gates": [0.25, 0.45, 0.65, 0.8],
         "resistances": [0.9, 0.8, 0.75, 0.7],

@@ -19,7 +19,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anarch-capsarii",
@@ -37,7 +38,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anarch-gladius",
@@ -55,7 +57,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anarch-grineer-lancer",
@@ -73,7 +76,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anarch-grineer-trapper",
@@ -91,7 +95,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "anarch-libritor",
@@ -109,7 +114,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     }
   ]
 }

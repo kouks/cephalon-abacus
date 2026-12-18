@@ -54,6 +54,9 @@ export const BOSS_TYPES: ReadonlySet<string> = new Set([
   'Secret Boss',
 ]);
 
+/** Its `Type`s that make it a heavy or special unit for value targeting (BIBLE §18), with bosses. */
+export const HEAVY_TYPE = /heavy|assas?sin/i;
+
 /**
  * The factions whose heads all take the critical headshot bonus, by the Enemy Body Parts page's
  * text (Grineer and Scaldra); others it gives as "most" or "much", which needs a person.

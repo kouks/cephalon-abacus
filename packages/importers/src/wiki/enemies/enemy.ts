@@ -16,6 +16,7 @@ import {
   ADAPTATION,
   BOSS_TYPES,
   FACTIONS,
+  HEAVY_TYPE,
   HEADCRIT_FACTIONS,
   PROFILES,
   UNSHIELDED,
@@ -76,10 +77,12 @@ const factionWordOf = (general: LuaTable) => {
     : override;
 };
 
-const bossOf = (general: LuaTable) =>
-  BOSS_TYPES.has(stringAt(general, 'Type') ?? '')
-    ? { statusCaps: { cold: 4 }, flags: ['boss'] }
-    : {};
+/** A boss's Cold cap and flag, and its role (BIBLE §18): a boss or a heavy, or one of the rest. */
+const typeOf = (general: LuaTable) => {
+  const type = stringAt(general, 'Type') ?? '';
+  if (BOSS_TYPES.has(type)) return { statusCaps: { cold: 4 }, flags: ['boss'], role: 'heavy' };
+  return { role: HEAVY_TYPE.test(type) ? 'heavy' : 'fodder' };
+};
 
 /** Its stats at its base level: a layer it doesn't list it hasn't. */
 const statsOf = (stats: LuaTable) => ({
@@ -119,7 +122,7 @@ export const enemyOf = (entry: LuaTable, context: EnemyContext) => {
     ...statsOf(stats),
     bodyParts: partsOf({ name, stats, ...field('faction', faction) }, context),
     ...field('damageReduction', rowOf(name, context.table)?.reduction),
-    ...bossOf(general),
+    ...typeOf(general),
     ...(faction === 'sentient' ? { adaptation: ADAPTATION } : {}),
   };
 };

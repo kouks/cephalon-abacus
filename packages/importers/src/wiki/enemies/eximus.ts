@@ -28,5 +28,6 @@ export const eximusOf = (
     baseArmor: numberAt(stats, 'EximusArmor') ?? base.baseArmor,
     baseOverguard: numberAt(stats, 'EximusOverguard') ?? EXIMUS_OVERGUARD,
     flags: [...(base.flags ?? []), 'eximus'],
+    role: 'eximus',
   };
 };
