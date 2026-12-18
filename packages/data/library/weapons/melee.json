@@ -10065,6 +10065,8 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "falloff": { "start": 0, "end": 75, "minPct": 0 },
+          "punchThrough": 40,
+          "rangePerEnemy": 15,
           "range": 40,
           "stanceWithin": 5.5,
           "projectileSpeed": 15,
@@ -10084,6 +10086,7 @@
           "ammoCost": 0,
           "chargeTime": 0.6,
           "afterCharge": "fireDelay",
+          "punchThrough": 40,
           "range": 40,
           "projectileSpeed": 15,
           "flags": ["canHeadshot", "canCrit", "heavy"]
@@ -10117,6 +10120,8 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "falloff": { "start": 0, "end": 75, "minPct": 0 },
+          "punchThrough": 40,
+          "rangePerEnemy": 15,
           "range": 40,
           "projectileSpeed": 15,
           "flags": ["canHeadshot", "canCrit"]

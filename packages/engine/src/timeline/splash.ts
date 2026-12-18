@@ -1,15 +1,13 @@
 import type { Point } from '@/group/formations';
 import { blastRadius } from '@/resolve/factors/landingFactor';
-import { bodyOf } from '@/resolve/target';
 
-import type { Placed, TimelineEvent } from './events';
+import type { Placed } from './events';
 import type { Explosion } from './explosion';
 import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf } from './foes';
-import { landed } from './landing';
 import type { Fight } from './pellet';
+import { type Handled, type Pull, onBody, pulledOn } from './reached';
 import type { Strike } from './strikes';
-import { type Pulled, pullTrigger } from './trigger';
 
 /** Where an explosion goes off: at the target, or as far short of it, toward the player, as it misses by. */
 const centreOf = ({ x, y }: Point, missBy = 0): Point => {
@@ -18,59 +16,20 @@ const centreOf = ({ x, y }: Point, missBy = 0): Point => {
   return { x: x * share, y: y * share };
 };
 
-const isBurst = ({ built }: Strike) => built.attack.aoe !== undefined;
+/** An attack that explodes: it bursts on what it hits, and goes through none (BIBLE §18). */
+export const isBurst = ({ built }: Strike) => built.attack.aoe !== undefined;
 
 /** An explosion as it reaches another enemy: on its body, as far from where it went off as it stands. */
-const reaching = (strike: Strike, { target }: Fight, missBy: number): Strike => ({
-  ...strike,
-  parts: [{ part: bodyOf(target), share: 1, built: strike.built }],
+const reaching = (strike: Strike, fight: Fight, missBy: number): Strike => ({
+  ...onBody(strike, fight),
   missBy,
 });
-
-/**
- * A pull's strikes against its enemy, when, how much of a shot, its first pellet's number, and when
- * its shot was fired, where it went off later.
- */
-type Burst = {
-  readonly strikes: readonly Strike[];
-  readonly at: number;
-  readonly weight: number;
-  readonly firstPellet?: number;
-  readonly firedAt?: number;
-  readonly enemy: number;
-};
-
-type Handled = { readonly state: Fighting; readonly next: readonly TimelineEvent[] };
-
-/** A delayed explosion's hits, each with when its shot was fired (ABA-412). */
-const fired = (pulled: Pulled, firedAt?: number): Pulled =>
-  firedAt === undefined
-    ? pulled
-    : {
-        ...pulled,
-        hits: pulled.hits.map((hit) => ({
-          ...hit,
-          hit: { ...hit.hit, trace: { ...hit.hit.trace, firedAt } },
-        })),
-      };
-
-/** A pull's strikes landing on its enemy as it is then. */
-const pulledOn = (context: Context, { state, next }: Handled, pull: Burst & Quiet): Handled => {
-  const { strikes, at, weight, firstPellet, firedAt, enemy, isQuiet = false } = pull;
-  const before = { ...foeNow(state, enemy).enemy, at };
-  const shot = { strikes, weight, ...(firstPellet === undefined ? {} : { firstPellet }) };
-  const pulled = fired(pullTrigger(before, shot, foeOf(context, enemy).fight), firedAt);
-  const after = landed(context, state, { before, pulled, at, enemy, isQuiet });
-  return { state: after.state, next: [...next, ...after.next] };
-};
-
-type Quiet = { readonly isQuiet?: boolean };
 
 /**
  * A pull's explosions reaching every other enemy alive within their radius of where they went off,
  * each at its own falloff, as a hit of its own on its own state (BIBLE §18, ABA-568).
  */
-export const splashed = (context: Context, handled: Handled, burst: Burst): Handled => {
+export const splashed = (context: Context, handled: Handled, burst: Pull): Handled => {
   const bursts = burst.strikes.filter(isBurst);
   if (bursts.length === 0) return handled;
   const centre = centreOf(foeOf(context, burst.enemy).place, bursts[0]?.missBy);
