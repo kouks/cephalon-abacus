@@ -6,8 +6,10 @@ import type { SetWorn } from './cards';
 export type Equipped = {
   readonly mod: Module;
   readonly rank: number;
-  /** What it adds to burst DPS, formatted. */
+  /** What it adds to the expected fight's DPS, formatted (ABA-462). */
   readonly gain?: string;
+  /** Its build's gains are being fought. */
+  readonly isGainPending?: boolean;
   readonly set?: SetWorn;
 };
 

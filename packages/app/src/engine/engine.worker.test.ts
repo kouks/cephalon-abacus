@@ -3,11 +3,14 @@ import '@vitest/web-worker';
 import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
+import { scenarioSchema } from '@abacus/data/schema/scenario';
 import { scenario } from '@abacus/data/testing/fixtures';
+import { fightDps } from '@abacus/engine';
 
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { connectEngine } from './connectEngine';
+import { dpsOf } from './gains';
 
 /** One Worker, its fights in batches on it alone: the polyfill can't start several at once. */
 const engine = connectEngine(
@@ -55,12 +58,13 @@ describe('the engine in a Web Worker', () => {
     expect(library.enemies.get('lancer')?.name).toBe('Lancer');
   });
 
-  it('gives the burst DPS, and without each module, as the build without it evaluates', async () => {
-    const full = await evaluated(braton);
-    const bare = await evaluated({ ...braton, build: { ...braton.build, modules: [] } });
-    const reply = await engine.gains(braton);
-    expect(reply).toEqual({ status: 'gained', burst: full.burstDps, bursts: [bare.burstDps] });
-    expect(bare.burstDps).toBeLessThan(full.burstDps);
+  it('gives the expected fight’s DPS, and without each module, as the build without it fights', async () => {
+    const library = await engine.library();
+    const dpsIn = (input: unknown) => dpsOf(fightDps(scenarioSchema.parse(input), library));
+    const full = must(dpsIn(braton), 'The dummy lasts the fight');
+    const bare = must(dpsIn({ ...braton, build: { ...braton.build, modules: [] } }), 'Nor bare');
+    expect(await engine.gains(braton)).toEqual({ status: 'gained', dps: full, without: [bare] });
+    expect(bare).toBeLessThan(full);
     expect(await engine.gains({})).toMatchObject({ status: 'invalid' });
   });
 

@@ -45,6 +45,12 @@ export const OtherPolarity: Story = { args: { drain: 18, fit: 'mismatched' } };
 
 export const WithGain: Story = { args: { gain: '+12.4%' } };
 
+/** Its build's gains being fought again: the pill fades out and in, or is dimmed where motion is reduced. */
+export const GainPending: Story = { args: { gain: '+12.4%', isGainPending: true } };
+
+/** New to a build whose gains are being fought: "…" until its gain is in. */
+export const GainComing: Story = { args: { isGainPending: true } };
+
 export const SetPiece: Story = {
   args: { mod: moduleOf('vigilante-supplies'), set: { equipped: 2, pieces: 6 }, gain: '±0%' },
 };

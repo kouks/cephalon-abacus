@@ -22,7 +22,7 @@ it('keeps the latest answers, marked out of date while they are to an older scen
     fight: undefined,
     fightScenario: newer,
     isFightStale: false,
-    gains: new Map(),
+    gains: { byId: new Map(), isPending: true },
   });
   expect(answersTo(older, answers)).toMatchObject({
     isStale: false,
@@ -36,7 +36,7 @@ it('keeps the run settings the controls wrote, the fight’s length too, and not
   expect(shared).toEqual({ ...DEFAULT_BUILDS.shared, mode: 'expected', duration: 99, seed: 2 });
 });
 
-it('says what each module adds to burst DPS, from the gains answer alone', () => {
+it('says what each module adds to the fight’s DPS, from the gains answer alone', () => {
   const build = {
     ...newer.build,
     modules: [{ moduleId: 'serration' }, { moduleId: 'split-chamber' }],
@@ -45,9 +45,18 @@ it('says what each module adds to burst DPS, from the gains answer alone', () =>
   const answers = {
     evaluated: undefined,
     fought: undefined,
-    gained: { scenario, reply: { status: 'gained', burst: 300, bursts: [100, 0] } as const },
+    gained: { scenario, reply: { status: 'gained', dps: 300, without: [100, 0] } as const },
   };
-  expect(answersTo(newer, answers).gains).toEqual(new Map([['serration', '+200%']]));
+  expect(answersTo(newer, answers).gains.byId).toEqual(new Map([['serration', '+200%']]));
+  expect(answersTo(scenario, answers).gains.isPending).toBe(false);
+  // A fight over at 0 s has no DPS, so no gain: the build's, or the one without the module.
+  const none = (dps: number | undefined, without: readonly (number | undefined)[]) =>
+    answersTo(scenario, {
+      ...answers,
+      gained: { scenario, reply: { status: 'gained', dps, without } },
+    }).gains.byId;
+  expect(none(undefined, [100, 100])).toEqual(new Map());
+  expect(none(300, [undefined, 100])).toEqual(new Map([['split-chamber', '+200%']]));
 });
 
 it('fights every change in expected value, but waits for Run in Monte Carlo once a fight is in', () => {

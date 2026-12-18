@@ -26,7 +26,7 @@ const meta = {
   args: {
     library,
     build: felarx,
-    gains: new Map([['arcane-arachne', '+25%']]),
+    gains: { byId: new Map([['arcane-arachne', '+25%']]) },
     onChange: fn(),
   },
   render: (args) => {

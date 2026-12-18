@@ -2,10 +2,12 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
-import { evaluate, simulate, simulateRuns } from '@abacus/engine';
+import { evaluate, fightDps, simulate, simulateRuns } from '@abacus/engine';
 
 import { catalogOf } from './catalog';
+import { gainScenarios, gainsFrom } from './gains';
 import type {
+  DpsReply,
   FightReply,
   GainsReply,
   LibraryRequest,
@@ -34,24 +36,19 @@ const answer = <Answer>(
   }
 };
 
-/** The scenario without its module at `index`. */
-const without = (scenario: Scenario, index: number): Scenario => ({
-  ...scenario,
-  build: {
-    ...scenario.build,
-    modules: scenario.build.modules.filter((_module, at) => at !== index),
-  },
+const fought = (scenario: Scenario, library: Library): DpsReply => ({
+  status: 'fought',
+  totals: fightDps(scenario, library),
 });
 
-/** Burst DPS without each of the build's modules: what each adds is the build's over this. */
+/**
+ * The gains of a build, every fight in turn on this thread: what the pool fights side by side
+ * (`engine.gains`), for tests and stories.
+ */
 export const gainsOf = (scenario: unknown, library: Library): GainsReply =>
-  answer(scenario, (checked) => ({
-    status: 'gained',
-    burst: evaluate(checked, library).burstDps,
-    bursts: checked.build.modules.map(
-      (_module, index) => evaluate(without(checked, index), library).burstDps,
-    ),
-  }));
+  answer(scenario, (checked) =>
+    gainsFrom(gainScenarios(checked).map((each) => fought(each, library))),
+  );
 
 /** A request's response. A fight tells `onProgress` how its Monte Carlo runs go first. */
 export const handleRequest = (
@@ -62,7 +59,9 @@ export const handleRequest = (
   const { kind, id } = request;
   if (kind === 'catalog') return { kind, id, catalog: catalogOf(library) };
   if (kind === 'library') return { kind, id, library };
-  if (kind === 'gains') return { kind, id, reply: gainsOf(request.scenario, library) };
+  if (kind === 'dps') {
+    return { kind, id, reply: answer(request.scenario, (checked) => fought(checked, library)) };
+  }
   if (kind === 'runs') {
     const { from, to } = request;
     const reply: RunsReply = answer(request.scenario, (checked) => ({

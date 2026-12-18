@@ -29,16 +29,16 @@ type Answers = {
   readonly gained: Answer<GainsReply> | undefined;
 };
 
-const NO_GAINS: Gains = new Map();
+const NO_GAINS: Gains['byId'] = new Map();
 
-/** What each of the build's modules adds to its burst DPS, as the scenario it answers had them. */
-const gainsIn = (gained?: Answer<GainsReply>): Gains => {
+/** What each of the build's modules adds to its fight's DPS, as the scenario it answers had them. */
+const gainsIn = (gained?: Answer<GainsReply>): Gains['byId'] => {
   if (gained?.reply.status !== 'gained') return NO_GAINS;
-  const { burst, bursts } = gained.reply;
+  const { dps, without } = gained.reply;
   return gainsOf(
     gained.scenario.build.modules.map(({ moduleId }) => moduleId),
-    burst,
-    bursts,
+    dps,
+    without,
   );
 };
 
@@ -59,7 +59,7 @@ export const answersTo = (scenario: Scenario, answers: Answers) => {
     /** The scenario the fight is of, which the sample run fights again for one run. */
     fightScenario: fought?.scenario,
     isFightStale: isOlder(fought, scenario),
-    gains: gainsIn(gained),
+    gains: { byId: gainsIn(gained), isPending: gained?.scenario !== scenario },
   };
 };
 

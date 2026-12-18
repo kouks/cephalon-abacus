@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { AA, contrast, luminance, over } from './contrast';
 import { DARK } from './palette';
+import { PENDING_FADE } from './tokens';
 
 const { surface, text, accent, feedback, line, crit, status, build, rarity } = DARK;
 
@@ -10,6 +11,22 @@ type Pair = { readonly what: string; readonly fore: string; readonly back: strin
 const on = (fores: Record<string, string>, backs: Record<string, string>, prefix: string) =>
   Object.entries(fores).flatMap(([f, fore]) =>
     Object.entries(backs).map(([b, back]) => ({ what: `${prefix}.${f} on ${b}`, fore, back })),
+  );
+
+/** A colour faded to `PENDING_FADE` over what is under it, as a gain being worked out is. */
+const faded = (hex: string, under: string) => {
+  const rgb = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+  return over(`rgba(${rgb.join(',')},${String(PENDING_FADE)})`, under);
+};
+
+/** A mod card's gain pill, its words and all, faded over the card while its gains are fought. */
+const pendingOn = (name: string, r: (typeof rarity)[keyof typeof rarity]) =>
+  Object.entries({ from: r.from, to: r.to }).flatMap(([card, back]) =>
+    on(
+      { sub: faded(r.sub, back), gain: faded(r.gain, back) },
+      { [card]: faded(over(r.chip, back), back) },
+      `${name} pending`,
+    ),
   );
 
 const grounds = { ground: surface.ground, panel: surface.panel };
@@ -47,6 +64,7 @@ const TEXT: readonly Pair[] = [
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
   ),
+  ...Object.entries(rarity).flatMap(([name, r]) => pendingOn(name, r)),
   // A raised drain sits on its chip, which darkens or lightens the card under it.
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ loss: r.loss }, { from: over(r.chip, r.from), to: over(r.chip, r.to) }, `${name} chip`),

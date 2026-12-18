@@ -48,6 +48,7 @@ export const comparedViewOf = (of: Of) => {
         gains: of.gained.get(id)?.reply,
         fight: foughtOf(of.fought.get(id)),
       }),
+      isGainPending: of.gained.get(id)?.scenario !== scenario,
       isFightOutOfDate,
     };
     return columnOf(entry, answers, { scenario, library });

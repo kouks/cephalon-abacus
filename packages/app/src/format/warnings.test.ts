@@ -1,7 +1,7 @@
 import type { Warning } from '@abacus/engine';
 import { describe, expect, it } from 'vitest';
 
-import { isLeftOut, sentenceOf } from './warnings';
+import { isLeftOut, listedWarnings, sentenceOf } from './warnings';
 
 /** One of each code; the table of sentences is exhaustive by its type. */
 const WARNINGS: readonly Warning[] = [
@@ -88,5 +88,16 @@ describe('warnings', () => {
 
   it('tells what is left out from what is wrong with the build', () => {
     expect(WARNINGS.filter(isLeftOut)).toHaveLength(8);
+  });
+
+  it('lists only what the fight leaves out too, of what the per-shot maths does', () => {
+    const tennokai = { code: 'leftOut', attackId: 'normal', what: 'tennokaiHeavies' } as const;
+    const { problems, leftOut } = listedWarnings([...WARNINGS, tennokai]);
+    expect(leftOut.map((warning) => warning.code === 'leftOut' && warning.what)).toEqual([
+      'statusMultiplier',
+      false,
+    ]);
+    expect(leftOut[1]).toMatchObject({ code: 'enemyLeftOut' });
+    expect(problems).toEqual(WARNINGS.filter((warning) => !isLeftOut(warning)));
   });
 });

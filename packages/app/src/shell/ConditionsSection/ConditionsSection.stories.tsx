@@ -29,7 +29,7 @@ const meta = {
     build: felarx,
     buildName: 'A · Felarx',
     scenario: { ...DEFAULT_BUILDS.shared, build: felarx.build },
-    gains: new Map(),
+    gains: { byId: new Map() },
     onChange: fn(),
     onScenarioChange: fn(),
     onTargetChange: fn(),

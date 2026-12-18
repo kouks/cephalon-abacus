@@ -36,3 +36,9 @@ export const tokens = {
   focus: { width: '2px', offset: '2px' },
   motion: { fast: '160ms', slow: '300ms', ease: 'cubic-bezier(0.23, 1, 0.32, 1)' },
 };
+
+/**
+ * How far a number being worked out fades (ABA-462): out to this opacity and back, text and all, as
+ * far as it stays readable on every mod card's material (`contrast.test.ts`).
+ */
+export const PENDING_FADE = 0.75;

@@ -22,7 +22,7 @@ const section = (build = BARE) => {
       engine={engineNow}
       build={build}
       buildName="A · Felarx"
-      gains={new Map()}
+      gains={{ byId: new Map() }}
       onChange={onChange}
       rivens={{ onOpenChange: vi.fn() }}
     />,
@@ -45,7 +45,7 @@ const Kept = ({ onChange }: { readonly onChange: (build: Build) => void }) => {
       engine={engineNow}
       build={build}
       buildName="A · Felarx"
-      gains={new Map()}
+      gains={{ byId: new Map() }}
       onChange={handleChange}
       rivens={{ onOpenChange: vi.fn() }}
     />
@@ -163,7 +163,7 @@ it('adds a riven from its dialog: the engine keeps it, and it goes in the first 
       engine={engine}
       build={BARE}
       buildName="A · Felarx"
-      gains={new Map()}
+      gains={{ byId: new Map() }}
       onChange={onChange}
       rivens={{ onOpenChange: vi.fn() }}
     />,
@@ -209,7 +209,7 @@ const withStats = (weaponId: string, patch: Partial<Build['build']> = {}) => {
       build={build}
       buildName="A · Felarx"
       attacks={evaluateNow(scenario, library).byAttack}
-      gains={new Map()}
+      gains={{ byId: new Map() }}
       onChange={onChange}
       rivens={{ onOpenChange: vi.fn() }}
     />,

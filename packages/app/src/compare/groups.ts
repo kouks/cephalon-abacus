@@ -6,8 +6,18 @@ import type { SheetBuild } from './columns';
 
 const NONE = '—';
 
-/** A cell of a group's row: its words, and for a share of the damage, its bar. */
-export type GroupCell = { readonly text: string; readonly share?: number };
+/**
+ * A cell of a group's row: its words, for a share of the damage its bar, and whether it is being
+ * worked out, as a mod's gain is while its build's gains are fought (ABA-462).
+ */
+export type GroupCell = {
+  readonly text: string;
+  readonly share?: number;
+  readonly isPending?: boolean;
+};
+
+/** A gain being worked out where there is none yet: "—" is a mod the build hasn't. */
+const WORKING = '…';
 
 export type GroupRow = {
   readonly id: string;
@@ -76,9 +86,11 @@ const modsOf = (builds: readonly SheetBuild[]): readonly GroupRow[] => {
     builds.filter(({ mods }) => mods.some((m) => m.name === name)).length;
   const sorted = names.sort((a, b) => countOf(b) - countOf(a) || a.localeCompare(b));
   return sorted.map((name) => {
-    const cells = builds.map(({ mods }) => {
+    const cells = builds.map(({ mods, isGainPending }) => {
       const mod = mods.find((each) => each.name === name);
-      return { text: mod === undefined ? NONE : (mod.gain ?? '') };
+      if (mod === undefined) return { text: NONE };
+      const isPending = isGainPending === true;
+      return { text: mod.gain ?? (isPending ? WORKING : ''), ...(isPending && { isPending }) };
     });
     return { id: name, label: name, cells, isSame: countOf(name) === builds.length };
   });
@@ -100,7 +112,7 @@ export const groupsOf = (builds: readonly SheetBuild[]): readonly Group[] => [
 
 /** What a group says beside its title, and the rows it shows, all of them or those that differ. */
 export const shownOf = ({ id, rows }: Group, isOnlyDiffering: boolean) => {
-  const lead = id === 'mods' ? ['What each adds to burst DPS'] : [];
+  const lead = id === 'mods' ? ['What each adds to DPS'] : [];
   const same = rows.filter((row) => row.isSame).length;
   if (!isOnlyDiffering || id === 'sources' || same === 0) {
     return { note: lead.join(''), rows };

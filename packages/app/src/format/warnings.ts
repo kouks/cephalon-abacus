@@ -91,6 +91,26 @@ const SENTENCES: Sentences = {
 export const sentenceOf = (warning: Warning, name: NameOf = (id) => id): string =>
   (SENTENCES[warning.code] as (w: Warning, n: NameOf) => string)(warning, name);
 
+type LeftOut = Extract<Warning, { code: 'leftOut' }>['what'];
+
+/**
+ * What the per-shot maths leaves out but the fight counts. Every number on screen comes from the fight
+ * now the gains do (ABA-462), so the screen doesn't list these: they'd read as wrong beside it.
+ */
+const FOUGHT: ReadonlySet<LeftOut> = new Set([
+  ...['mergedStacks', 'detonationExtras', 'beamRamp', 'spoolUp'],
+  ...['incarnonCharge', 'incarnonSwaps', 'tennokaiHeavies'],
+] as const);
+
 /** Whether a warning is about something the engine leaves out, rather than the build. */
 export const isLeftOut = ({ code }: Warning): boolean =>
   code === 'leftOut' || code === 'enemyLeftOut';
+
+/**
+ * An evaluation's warnings the screen lists, all but what only the per-shot maths leaves out: what
+ * is wrong with the build, and what the numbers leave out.
+ */
+export const listedWarnings = (warnings: readonly Warning[]) => {
+  const shown = warnings.filter((w) => w.code !== 'leftOut' || !FOUGHT.has(w.what));
+  return { problems: shown.filter((w) => !isLeftOut(w)), leftOut: shown.filter(isLeftOut) };
+};

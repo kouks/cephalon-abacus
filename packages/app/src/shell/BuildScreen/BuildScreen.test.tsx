@@ -182,16 +182,15 @@ it('adds a build of the weapon picked, which shares the target and run settings,
   }
 });
 
-it('lists what the numbers leave out as sentences: the swaps to the Incarnon form (ABA-420)', async () => {
-  renderScreen();
+it('leaves out of the notices what the fight counts: the swaps to the Incarnon form (ABA-462)', async () => {
+  const { sent } = renderScreen();
   await screen.findByText('DoT DPS');
-  expect(screen.queryByRole('button', { name: /left out$/ })).toBeNull();
   await userEvent.click(screen.getByRole('button', { name: /^Combat and effort/ }));
   await userEvent.click(screen.getByRole('switch', { name: 'Swap to Incarnon form' }));
   await userEvent.keyboard('{Escape}');
-  await userEvent.click(await screen.findByRole('button', { name: 'Show 1 left out' }));
-  const dialog = await screen.findByRole('dialog', { name: 'Left out of the numbers' });
-  expect(dialog.textContent).toContain('numbers leave out the swaps to the Incarnon form');
+  await waitFor(() => expect(sent('evaluate').at(-1)?.build.incarnonForm).toBe(true));
+  await act(() => Promise.resolve()); // Its evaluation in, which leaves the swaps out (ABA-420).
+  expect(screen.queryByRole('button', { name: /left out$/ })).toBeNull();
 });
 
 it('equips mods by hand into the build its JSON would be, number for number', async () => {
@@ -218,7 +217,7 @@ it('equips mods by hand into the build its JSON would be, number for number', as
   const slot = await screen.findByRole('button', { name: 'Slot 1: Point Blank, rank 5' });
   await waitFor(() => {
     // The slot's button lies over its card, which shows the gain.
-    expect(slot.parentElement?.textContent).toMatch(/Burst DPS\+\d/);
+    expect(slot.parentElement?.textContent).toMatch(/DPS\+\d/);
   });
 });
 

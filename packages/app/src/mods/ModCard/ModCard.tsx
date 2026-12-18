@@ -23,8 +23,10 @@ export type ModCardProps = {
   readonly fit?: Fit;
   /** Its set's pieces, how many are equipped, and the set's boost, which its numbers show. */
   readonly set?: SetWorn;
-  /** What it adds to burst DPS, formatted: "+12.4%". */
+  /** What it adds to the expected fight's DPS, formatted: "+12.4%" (ABA-462). */
   readonly gain?: string;
+  /** Its build's gains are being fought: the gain fades out and in, "…" where it has none yet. */
+  readonly isGainPending?: boolean;
   /**
    * Collapsed to its name, drain, gain and rank, as the game lists mods, and whole on hover or focus,
    * over its neighbours. A phone, which can't hover, shows it whole.
@@ -72,15 +74,16 @@ const Marks = ({
   </span>
 );
 
-const Gain = ({ gain }: { readonly gain: string }) => (
-  <span className={styles.gain}>
-    <span className={styles.gainLabel}>Burst DPS</span>
-    <span className={styles.gainValue}>
-      {gain}
-      <span className={control.hidden}> vs without it</span>
+const Gain = ({ gain, card }: { readonly gain: string | undefined; readonly card: Card }) =>
+  card.gainClass === undefined ? null : (
+    <span className={card.gainClass}>
+      <span className={styles.gainLabel}>DPS</span>
+      <span className={styles.gainValue}>
+        {gain ?? <span aria-hidden>…</span>}
+        <span className={control.hidden}>{card.gainNote}</span>
+      </span>
     </span>
-  </span>
-);
+  );
 
 /**
  * A mod as the game shows it: its material, name, drain and polarity in the corner, its text,
@@ -123,7 +126,7 @@ export const ModCard = (props: ModCardProps) => {
         </span>
         <span className={styles.spacer} />
         <Description {...card} />
-        {props.gain !== undefined && <Gain gain={props.gain} />}
+        <Gain gain={props.gain} card={card} />
         <Marks marks={card.pips} label={card.rankLabel} size="pip" />
         {props.press}
         {props.onRankChange !== undefined && (

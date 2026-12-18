@@ -23,3 +23,15 @@ it('shows Sacrificial Pressure 25% stronger with Sacrificial Steel (ABA-514)', (
   expect(screen.getByText('+137.5% Melee Damage')).toBeTruthy();
   expect(screen.getByText('x1.41 Damage to Sentients')).toBeTruthy();
 });
+
+it('says what it adds to DPS, and fades it while its build’s gains are fought (ABA-462)', () => {
+  const { rerender } = render(<ModCard mod={moduleOf('serration')} gain="+12.4%" />);
+  expect(screen.getByText(/vs without it$/).textContent).toBe(' vs without it');
+  rerender(<ModCard mod={moduleOf('serration')} gain="+12.4%" isGainPending />);
+  screen.getByText('+12.4%', { exact: false });
+  screen.getByText(', being worked out again', { exact: false });
+  rerender(<ModCard mod={moduleOf('serration')} isGainPending />);
+  screen.getByText('being worked out');
+  rerender(<ModCard mod={moduleOf('serration')} />);
+  expect(screen.queryByText('DPS')).toBeNull();
+});

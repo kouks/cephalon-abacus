@@ -47,7 +47,7 @@ describe('CompareSheet', () => {
     render(<CompareSheet {...props()} />);
     screen.getByText('The same on every build');
     expect(screen.queryByRole('rowheader', { name: 'Warframe' })).toBeNull();
-    screen.getByText('What each adds to burst DPS · 3 on every build');
+    screen.getByText('What each adds to DPS · 3 on every build');
     screen.getByRole('rowheader', { name: 'Primed Ravage' });
     await userEvent.click(screen.getByRole('switch', { name: 'Only what differs' }));
     screen.getByRole('rowheader', { name: 'Warframe' });

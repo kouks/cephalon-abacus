@@ -7,19 +7,26 @@ import { formatBonus } from '@/format/numbers';
 import { inSlot, type Layout } from '@/mods/layout';
 import type { SlotId, SlotState } from '@/mods/slots';
 
-/** Each module's gain in words, by its id: the build's burst DPS over the build's without it. */
-export type Gains = ReadonlyMap<string, string>;
+/**
+ * Each module's gain in words, by its id: the expected fight's DPS over its DPS without it; and
+ * whether the build's gains are being fought, those by id an older build's, if any (ABA-462).
+ */
+export type Gains = { readonly byId: ReadonlyMap<string, string>; readonly isPending?: boolean };
 
-/** "+165%" for each of the build's modules, from its burst DPS and that without each in turn. */
+/**
+ * "+165%" for each of the build's modules, from the fight's DPS and its DPS without each in turn
+ * (ABA-462): none where a fight has no DPS, as one over at 0 s.
+ */
 export const gainsOf = (
   moduleIds: readonly string[],
-  burst: number,
-  without: readonly number[],
-): Gains =>
+  dps: number | undefined,
+  without: readonly (number | undefined)[],
+): ReadonlyMap<string, string> =>
   new Map(
     moduleIds.flatMap((id, index) => {
       const less = without[index];
-      return less === undefined || less <= 0 ? [] : [[id, formatBonus(burst / less - 1)]];
+      if (dps === undefined || less === undefined || less <= 0) return [];
+      return [[id, formatBonus(dps / less - 1)]];
     }),
   );
 
@@ -74,12 +81,13 @@ const equippedIn = (slot: SlotId, options: SlotOptions) => {
   const instance = inSlot(options.layout, slot);
   const mod = instance === undefined ? undefined : options.library.modules.get(instance.moduleId);
   if (instance === undefined || mod === undefined) return undefined;
-  const gain = options.gains.get(mod.id);
+  const gain = options.gains.byId.get(mod.id);
   const set = setOf(mod, options);
   return {
     mod,
     rank: instance.rank ?? 0,
     ...(gain === undefined ? {} : { gain }),
+    ...(options.gains.isPending === true && { isGainPending: true }),
     ...(set === undefined ? {} : { set }),
   };
 };

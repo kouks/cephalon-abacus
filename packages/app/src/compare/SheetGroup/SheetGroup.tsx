@@ -1,5 +1,6 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
 import { Button } from '@/ui/Button/Button';
+import { pending } from '@/ui/Pending.css';
 
 import type { useCompareSheet } from '../CompareSheet/CompareSheet.hooks';
 import * as styles from './SheetGroup.css';
@@ -52,7 +53,7 @@ const Row = ({ row, view }: RowProps) => (
     {row.cells.map((cell, index) => (
       <td
         key={view.heads[index]?.id ?? index}
-        className={row.isPart ? `${styles.value} ${styles.part}` : styles.value}
+        className={`${styles.value} ${row.isPart ? styles.part : ''} ${cell.isPending ? pending : ''}`}
       >
         {cell.share !== undefined && row.swatch !== undefined ? (
           <Share cell={cell} swatch={row.swatch} view={view} />
