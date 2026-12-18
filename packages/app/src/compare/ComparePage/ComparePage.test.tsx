@@ -73,4 +73,33 @@ describe('ComparePage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Run again' }));
     await waitFor(() => expect(simulate).toHaveBeenCalledTimes(6));
   });
+
+  it('keeps its fights while a build tab is shown: one changed there waits for Run (ABA-561)', async () => {
+    const fought: FightReply = { status: 'simulated', result: felarx.fight };
+    const simulate = vi.fn<Engine['simulate']>(() => Promise.resolve(fought));
+    const engine = { ...engineHere, simulate, sampleRun: () => Promise.resolve(fought) };
+    const two = comparedState(SIX_PICKS.slice(0, 2), 'montecarlo');
+    const page = render(
+      <ComparePage
+        engine={engine}
+        library={library}
+        state={two}
+        onChange={vi.fn()}
+        fightWait={0}
+      />,
+    );
+    await waitFor(() => expect(simulate).toHaveBeenCalledTimes(2));
+    await screen.findByRole('button', { name: 'Run again' });
+    page.unmount();
+    // B loses a mod in its own tab, while the Compare page isn't there.
+    const builds = two.builds.map((build, index) =>
+      index === 1 ? { ...build, build: { ...build.build, modules: [] } } : build,
+    );
+    renderPage(engine, { ...two, builds });
+    expect(await screen.findAllByText('Out of date')).not.toHaveLength(0);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(simulate).toHaveBeenCalledTimes(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Run' }));
+    await waitFor(() => expect(simulate).toHaveBeenCalledTimes(4));
+  });
 });
