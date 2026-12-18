@@ -55,12 +55,21 @@ const useAsked = <T extends Reply | GainsReply | FightReply>(
 type Fighting = { readonly comparing: Comparing; readonly engine: Engine; readonly wait: number };
 
 /**
+ * The fights in, kept with the engine they came from: the page is gone while a build tab is shown,
+ * and one changed there is out of date on coming back, not a first fight (ABA-561).
+ */
+const foughtBefore = new WeakMap<Engine, ById<FightReply>>();
+
+/**
  * The compared builds' fights, as the build screen's are: after `wait` as a scenario changes, at
  * once the first time and where the engine kept them; in Monte Carlo on Run alone, which fights
  * every one. Their progress counts the runs of all of them, on the first one's scenario.
  */
 const useFights = (entries: readonly Entry[], { comparing, engine, wait }: Fighting) => {
-  const [fought, setFought] = useState<ById<FightReply>>(new Map());
+  const [fought, setFought] = useState<ById<FightReply>>(
+    () => foughtBefore.get(engine) ?? new Map(),
+  );
+  useEffect(() => void foughtBefore.set(engine, fought), [engine, fought]);
   const [progress] = useState(fightProgress);
   const [asked, setAsked] = useState({ scenarios: [] as readonly Scenario[], count: 0 });
   const plan = useMemo(() => {
