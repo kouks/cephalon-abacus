@@ -16,7 +16,8 @@ const stacksOn = (status: string, { assumptions }: ProcContext) =>
  * Melee Afflictions at max rank (BIBLE §13, ABA-306): a melee hit that knocks the enemy down, ragdolls
  * or lifts it adds 6 stacks of each status on it, as the hit finds it. In expected value, as likely
  * as the hit flings it, and each status as likely as it is there.
- * shortcut: the added stacks deal as the hit's own procs would; its page doesn't say what they deal.
+ * shortcut: the added stacks deal as the hit's own procs would, where the game seeds a heavy slam's
+ * from two other hits that come with it, which the engine lacks (T-119); ABA-560 models them.
  */
 export const afflictions = (
   context: ProcContext,
