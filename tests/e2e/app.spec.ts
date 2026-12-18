@@ -56,7 +56,7 @@ test('a mod is equipped by keyboard alone, and the build runs again with it', as
   const slot = page.getByRole('button', { name: 'Slot 1: Primed Point Blank, rank 10' });
   await expect(slot).toBeVisible();
   // The slot's button lies over its card, which shows the gain.
-  await expect(slot.locator('..')).toContainText(/Burst DPS\+\d/);
+  await expect(slot.locator('..')).toContainText(/DPS\+\d/);
 });
 
 test('a target is picked by keyboard alone, and axe finds nothing on its dialog', async ({

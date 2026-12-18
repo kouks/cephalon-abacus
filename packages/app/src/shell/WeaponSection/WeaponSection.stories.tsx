@@ -5,7 +5,7 @@ import { fn, userEvent } from 'storybook/test';
 import { must } from '@abacus/data/assert';
 
 import { evaluateNow } from '@/engine/evaluateNow';
-import { gainsOf as burstsWithout } from '@/engine/handleRequest';
+import { gainsOf } from '@/engine/handleRequest';
 import { engineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 
@@ -32,7 +32,7 @@ const Live = ({ start, isStale }: { readonly start: Build; readonly isStale?: bo
   const result = evaluateNow(scenario, library);
   const { gains } = answersTo(scenario, {
     evaluated: { scenario, reply: { status: 'evaluated', result } },
-    gained: { scenario, reply: burstsWithout(scenario, library) },
+    gained: { scenario, reply: gainsOf(scenario, library) },
     fought: undefined,
   });
   return (
@@ -60,7 +60,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Felarx with four mods and an arcane, each with what it adds to burst DPS. */
+/** Felarx with four mods and an arcane, each with what it adds to the expected fight's DPS. */
 export const Modded: Story = {};
 
 /** A bare Felarx: every slot empty, the picker filling the first. */

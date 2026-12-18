@@ -27,7 +27,7 @@ const renderSection = (build: Build = felarx) => {
       buildName="A · Felarx"
       scenario={scenario}
       attacks={evaluateNow(scenario, library).byAttack}
-      gains={new Map()}
+      gains={{ byId: new Map() }}
       onChange={handleChange}
       onScenarioChange={handleScenario}
       onTargetChange={handleScenario}

@@ -1,6 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 import type { LibraryFile } from '@abacus/data/load/readItems';
-import type { Result, RunsResult, SimulationResult } from '@abacus/engine';
+import type { Result, RunsResult, SimulationResult, Totals } from '@abacus/engine';
 
 export type Named = { readonly id: string; readonly name: string };
 
@@ -29,9 +29,19 @@ export type FightReply =
 /** A range of a Monte Carlo fight's runs, for the pool to merge (ABA-323), or a problem. */
 export type RunsReply = { readonly status: 'ran'; readonly part: RunsResult } | Problem;
 
-/** The build's burst DPS, and without each of its modules, in the order the build lists them. */
+/** An expected-value fight for its DPS alone (`fightDps`, ABA-462), or a problem. */
+export type DpsReply = { readonly status: 'fought'; readonly totals: Totals } | Problem;
+
+/**
+ * The expected-value fight's DPS of the build, and without each of its modules, in the order the
+ * build lists them (ABA-462). Absent where a fight was over at 0 s, a kill with the first shot.
+ */
 export type GainsReply =
-  | { readonly status: 'gained'; readonly burst: number; readonly bursts: readonly number[] }
+  | {
+      readonly status: 'gained';
+      readonly dps: number | undefined;
+      readonly without: readonly (number | undefined)[];
+    }
   | Problem;
 
 /** The library with the user's items (ABA-351), or why it can't take them: `loadLibrary`'s errors. */
@@ -44,7 +54,7 @@ export type LibraryRequest =
   | { readonly kind: 'catalog'; readonly id: number }
   | { readonly kind: 'library'; readonly id: number }
   | {
-      readonly kind: 'evaluate' | 'simulate' | 'gains';
+      readonly kind: 'evaluate' | 'simulate' | 'dps';
       readonly id: number;
       readonly scenario: unknown;
     }
@@ -67,7 +77,7 @@ export type Response =
   | { readonly kind: 'library'; readonly id: number; readonly library: Library }
   | { readonly kind: 'evaluate'; readonly id: number; readonly reply: Reply }
   | { readonly kind: 'simulate'; readonly id: number; readonly reply: FightReply }
-  | { readonly kind: 'gains'; readonly id: number; readonly reply: GainsReply }
+  | { readonly kind: 'dps'; readonly id: number; readonly reply: DpsReply }
   | { readonly kind: 'runs'; readonly id: number; readonly reply: RunsReply }
   | { readonly kind: 'user'; readonly id: number; readonly reply: UserReply }
   /** How many of a fight's Monte Carlo runs are done, before its reply. */

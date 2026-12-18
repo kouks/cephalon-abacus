@@ -5,7 +5,7 @@ import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 import { assumedRows } from '@/engine/assumptions';
 import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
-import { isLeftOut } from '@/format/warnings';
+import { listedWarnings } from '@/format/warnings';
 
 /** What a headline metric shows: its value, and how it may have come out over many runs. */
 export type Metric = {
@@ -86,9 +86,9 @@ export const assumedIn = (result: Result, fight?: SimulationResult) =>
 
 /** How many warnings a result has, apart from what it leaves out, and open assumptions it read. */
 export const noticeCounts = (result: Result, fight?: SimulationResult) => {
-  const leftOut = result.warnings.filter(isLeftOut).length;
+  const { problems, leftOut } = listedWarnings(result.warnings);
   const assumed = assumedIn(result, fight).filter((row) => row.isOpen).length;
-  return { warnings: result.warnings.length - leftOut, leftOut, assumed };
+  return { warnings: problems.length, leftOut: leftOut.length, assumed };
 };
 
 const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;

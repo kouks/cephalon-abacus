@@ -9,11 +9,14 @@ import { ResultsBar } from './ResultsBar';
 
 const { result, fight } = resultsOf(lancerFight);
 
+/** What the fight leaves out too, so the bar counts it (ABA-462). */
+const stance = { code: 'leftOut', attackId: 'normal', what: 'statusMultiplier' } as const;
+
 it('shows each metric and opens what is left out by keyboard', async () => {
   const handleShowLeftOut = vi.fn();
   render(
     <ResultsBar
-      result={result}
+      result={{ ...result, warnings: [...result.warnings, stance] }}
       fight={fight}
       onShowWarnings={vi.fn()}
       onShowLeftOut={handleShowLeftOut}
@@ -47,6 +50,9 @@ it('shows no assumed button where every rule read is confirmed', () => {
     <ResultsBar result={result} fight={fight} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />,
   );
   expect(screen.queryByRole('button', { name: /assumed/ })).toBeNull();
+  // Its spool-up: the per-shot maths leaves it out, the fight counts it.
+  expect(result.warnings.map((warning) => warning.code)).toContain('leftOut');
+  expect(screen.queryByRole('button', { name: /left out/ })).toBeNull();
 });
 
 it('shows where the middle 80% of the runs came out, in full on keyboard focus', async () => {

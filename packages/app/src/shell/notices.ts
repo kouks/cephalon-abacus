@@ -3,7 +3,7 @@ import type { SimulationResult } from '@abacus/engine';
 
 import type { Reply } from '@/engine/protocol';
 import { namesIn } from '@/format/names';
-import { isLeftOut } from '@/format/warnings';
+import { listedWarnings } from '@/format/warnings';
 import { assumedIn } from '@/results/results';
 
 /** The build's problems, or what the numbers leave out. */
@@ -24,7 +24,7 @@ const listed = ({ reply, fight, isLeftOutShown }: Listed) => {
   if (reply?.status !== 'evaluated') return { warnings: [], assumed: [] };
   const { result } = reply;
   return {
-    warnings: result.warnings.filter((warning) => isLeftOut(warning) === isLeftOutShown),
+    warnings: listedWarnings(result.warnings)[isLeftOutShown ? 'leftOut' : 'problems'],
     assumed: isLeftOutShown ? assumedIn(result, fight) : [],
   };
 };

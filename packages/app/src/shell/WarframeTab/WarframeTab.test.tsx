@@ -14,7 +14,9 @@ const felarx = DEFAULT_BUILDS.builds[0];
 const renderTab = (build: Build | undefined = felarx) => {
   const onChange = vi.fn<(build: Build) => void>();
   if (build === undefined) throw new Error('No default build');
-  render(<WarframeTab library={library} build={build} gains={new Map()} onChange={onChange} />);
+  render(
+    <WarframeTab library={library} build={build} gains={{ byId: new Map() }} onChange={onChange} />,
+  );
   return onChange;
 };
 

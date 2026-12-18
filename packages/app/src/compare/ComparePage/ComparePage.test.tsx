@@ -17,6 +17,9 @@ vi.setConfig({ testTimeout: 20_000 });
 
 const three = comparedState(SIX_PICKS.slice(0, 3), 'expected');
 
+/** Gains are fights (ABA-462), seconds of them on this thread on CI's runner, and none here reads them. */
+const engineHere: Engine = { ...engineNow, gains: () => Promise.resolve(undefined) };
+
 const renderPage = (engine: Engine, state: Builds = three) => {
   const onChange = vi.fn<(next: Builds) => void>();
   render(
@@ -33,7 +36,7 @@ const renderPage = (engine: Engine, state: Builds = three) => {
 
 describe('ComparePage', () => {
   it('works out and fights every build compared, and titles the page', async () => {
-    renderPage(engineNow);
+    renderPage(engineHere);
     expect(document.title).toBe('A · Compare – Cephalon Abacus');
     screen.getByRole('button', { name: 'Open C · Felarx · Coat' });
     const health = await screen.findByRole('img', {
@@ -48,7 +51,7 @@ describe('ComparePage', () => {
   });
 
   it('changes the baseline and opens a build, nothing else', async () => {
-    const { onChange } = renderPage(engineNow);
+    const { onChange } = renderPage(engineHere);
     await userEvent.click(screen.getByRole('radio', { name: 'Baseline: B · Felarx · Crit' }));
     expect(onChange.mock.lastCall?.[0].comparisons?.[0]?.compared.baseline).toBe('2');
     await userEvent.click(screen.getByRole('button', { name: 'Open C · Felarx · Coat' }));
@@ -61,7 +64,7 @@ describe('ComparePage', () => {
       onProgress?.(20, 20);
       return Promise.resolve(fought);
     });
-    const engine = { ...engineNow, simulate, sampleRun: () => Promise.resolve(fought) };
+    const engine = { ...engineHere, simulate, sampleRun: () => Promise.resolve(fought) };
     renderPage(engine, comparedState(SIX_PICKS.slice(0, 3), 'montecarlo'));
     await waitFor(() => expect(simulate).toHaveBeenCalledTimes(3));
     const progress = await screen.findByRole('progressbar', { name: 'Monte Carlo runs' });

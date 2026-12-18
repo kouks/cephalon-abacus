@@ -42,8 +42,9 @@ const equippedOf = (
 ) => {
   const mod = instance === undefined ? undefined : library.modules.get(instance.moduleId);
   if (instance === undefined || mod === undefined) return undefined;
-  const gain = gains.get(mod.id);
-  return { mod, rank: instance.rank ?? 0, ...(gain !== undefined && { gain }) };
+  const gain = gains.byId.get(mod.id);
+  const isGainPending = gains.isPending === true;
+  return { mod, rank: instance.rank ?? 0, ...(gain !== undefined && { gain }), isGainPending };
 };
 
 /** A stepper for each set the Warframe can wear pieces of, up to its pieces (ABA-531). */

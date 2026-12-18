@@ -38,8 +38,10 @@ export type SheetBuild = {
   readonly sources?: readonly Share[];
   /** The weapon card's rows for the firing mode it fires. */
   readonly stats?: readonly StatRow[];
-  /** Each mod in its slots, and what it adds to burst DPS once that is known: "+41%". */
+  /** Each mod in its slots, and what it adds to the expected fight's DPS once known: "+41%". */
   readonly mods: readonly { readonly name: string; readonly gain?: string }[];
+  /** Its gains are being fought: those shown, if any, an older build's (ABA-462). */
+  readonly isGainPending?: true;
   /** The line the build screen shows for each tab of the fight conditions. */
   readonly conditions: Readonly<Record<ConditionsTab, string>>;
 };
@@ -48,6 +50,8 @@ export type SheetBuild = {
 export type ColumnAnswers = {
   readonly reply?: Reply;
   readonly gains?: GainsReply;
+  /** Its gains of this scenario aren't in yet (ABA-462). */
+  readonly isGainPending?: boolean;
   readonly fight?: SimulationResult;
   /** Its fight is of older settings, and none is coming until Run. */
   readonly isFightOutOfDate?: boolean;
@@ -73,7 +77,7 @@ const statsOf = (result: Result, { scenario, library }: On) => {
 
 const modsOf = (build: Build, gains: GainsReply | undefined, library: Library) => {
   const ids = build.build.modules.map(({ moduleId }) => moduleId);
-  const gained = gains?.status === 'gained' ? gainsOf(ids, gains.burst, gains.bursts) : undefined;
+  const gained = gains?.status === 'gained' ? gainsOf(ids, gains.dps, gains.without) : undefined;
   return Object.values(build.slots).flatMap((mod) => {
     if (mod === undefined) return [];
     const gain = gained?.get(mod.moduleId);
@@ -133,6 +137,7 @@ export const columnOf = (
     ...answeredOf(answers, on),
     ...(fight !== undefined && { sources: sourceSharesOf(fight.summary, on.library) }),
     mods: modsOf(build, answers.gains, on.library),
+    ...(answers.isGainPending === true && { isGainPending: true as const }),
     conditions: conditionsOf(build, reply?.status === 'evaluated' ? reply.result : undefined, on),
   };
 };

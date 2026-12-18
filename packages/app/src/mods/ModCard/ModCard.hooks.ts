@@ -1,11 +1,15 @@
 import { assignInlineVars, setElementVars } from '@vanilla-extract/dynamic';
 import { type PointerEvent, useId } from 'react';
 
+import { pending } from '@/ui/Pending.css';
+
 import * as frame from '../CardFrame.css';
 import { FIT_NOTES, marksOf, materialOf, setBoostOf, setMarksOf, shownDrain } from '../cards';
 import { linesAt } from '../cardLines';
 import { tiltAt } from '../tilt';
+
 import type { ModCardProps } from './ModCard';
+import * as styles from './ModCard.css';
 
 /** Characters of description past which it is set a size down. */
 const LONG = 90;
@@ -32,6 +36,18 @@ const handleLean = (event: PointerEvent<HTMLElement>) => {
   });
 };
 
+/** The gain pill's class, fading while its build's gains are fought (ABA-462); none with none coming. */
+const gainClassOf = ({ gain, isGainPending }: ModCardProps) => {
+  if (isGainPending === true) return `${styles.gain} ${pending}`;
+  return gain === undefined ? undefined : styles.gain;
+};
+
+/** What a screen reader hears after the gain, or in place of it while there is none (ABA-462). */
+const gainNoteOf = ({ gain, isGainPending }: ModCardProps) => {
+  if (gain === undefined) return 'being worked out';
+  return isGainPending === true ? ' vs without it, being worked out again' : ' vs without it';
+};
+
 /**
  * Its material, the drain to show and what its slot did to it, its text's numbers at its rank and
  * set, its pips and set marks, and how it leans toward the pointer.
@@ -49,6 +65,8 @@ export const useModCard = (props: ModCardProps) => {
     drain: shownDrain(mod, at, drain),
     fit,
     drainNote: FIT_NOTES[fit],
+    gainClass: gainClassOf(props),
+    gainNote: gainNoteOf(props),
     lines: linesAt(mod, at, setBoostOf(set)),
     isLong: (mod.description ?? []).join(' ').length > LONG,
     rank: at,

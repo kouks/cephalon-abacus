@@ -22,7 +22,7 @@ it("counts a Forma for each slot whose polarity isn't the weapon's own", () => {
 it("gives a slot's mod its set, with the pieces the whole build wears and the set's boost", () => {
   const steel = { moduleId: 'sacrificial-steel', rank: 10 };
   const pressure = { moduleId: 'sacrificial-pressure', rank: 10 };
-  const options = { weapon: weaponOf('gram'), polarities: {}, library, gains: new Map() };
+  const options = { weapon: weaponOf('gram'), polarities: {}, library, gains: { byId: new Map() } };
   const alone = slotStateOf(0, { ...options, layout: { 0: steel }, modules: [steel] });
   const both = slotStateOf(0, { ...options, layout: { 0: steel }, modules: [steel, pressure] });
   expect(alone.equipped?.set).toEqual({ equipped: 1, pieces: 2, boost: 0.25 });

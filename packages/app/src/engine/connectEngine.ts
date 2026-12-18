@@ -6,6 +6,7 @@ import { DEFAULT_RUNS } from '@abacus/engine';
 
 import type { Fighter } from './fightPool';
 import { fightPool } from './fightPool';
+import { gainsOn } from './gainsOn';
 import { keptFights } from './keptFights';
 import { latestOnly } from './latestOnly';
 import { libraryOf, poolOf } from './libraryOf';
@@ -33,7 +34,10 @@ export type Engine = {
   readonly userFiles: (files: readonly LibraryFile[]) => Promise<UserReply>;
   /** Undefined if a newer scenario came along first. */
   readonly evaluate: (scenario: unknown) => Promise<Reply | undefined>;
-  /** Burst DPS without each of the build's modules. Undefined if a newer scenario came along. */
+  /**
+   * The expected-value fight's DPS, and without each of the build's modules, fought side by side on
+   * the pool (ABA-462). Undefined if a newer scenario came along.
+   */
   readonly gains: (scenario: unknown) => Promise<GainsReply | undefined>;
   /** A fight over time, telling `onProgress` how its runs go. Undefined if a newer one came along. */
   readonly simulate: (scenario: unknown, onProgress?: Progress) => Promise<FightReply | undefined>;
@@ -54,16 +58,6 @@ const evaluateFrom =
       return failed(error);
     }
   };
-
-const gainsFrom = (send: Send) => async (scenario: unknown) => {
-  try {
-    const response = await send({ kind: 'gains', scenario });
-    if (response.kind !== 'gains') throw unexpected(response);
-    return response.reply;
-  } catch (error) {
-    return failed(error);
-  }
-};
 
 type Fight = { readonly scenario: unknown; readonly onProgress?: Progress | undefined };
 
@@ -136,7 +130,7 @@ export const connectEngine = (port: Port<Response, Request>, pool?: Ports): Engi
     catalog,
     ...library,
     evaluate: latestOnly(evaluateFrom(send)),
-    gains: latestOnly(gainsFrom(send)),
+    gains: gainsOn(() => workers.sends()),
     simulate: fights.fight,
     sampleRun: (scenario) => runs.fight(scenario),
     keptFight: fights.kept,
