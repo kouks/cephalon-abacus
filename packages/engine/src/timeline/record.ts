@@ -97,7 +97,7 @@ const keepKept = (kept: Kept[], { state, at }: Moment) => {
   if (last?.statuses !== now.statuses || last.switches !== now.switches) kept.push(now);
 };
 
-const sameLeft = (one: LayersLeft, other: LayersLeft) =>
+export const sameLeft = (one: LayersLeft, other: LayersLeft) =>
   one.health === other.health && one.shield === other.shield && one.overguard === other.overguard;
 
 type Options = {

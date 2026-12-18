@@ -8,6 +8,8 @@ import type { Pulsing } from './pulse';
 
 /** One enemy of a fight as it starts: what hits on it meet, its state, and where it stands. */
 export type Foe = {
+  /** Its kind: the library's id. */
+  readonly id: string;
   readonly fight: Fight;
   readonly start: EnemyState;
   /** Where it stands, in metres: the player at the origin, facing along y. */
