@@ -67,8 +67,9 @@ export const convertedShares = (
     const joined = sofar.filter(({ type }) => isFrom(convert, type) || type === convert.to);
     const ratio = joined.reduce((sum, share) => sum + share.ratio, 0);
     const effects = joined.flatMap((share) => share.effects);
+    const parts = joined.flatMap((share) => share.parts);
     return [
       ...sofar.filter((share) => !joined.includes(share)),
-      { type: convert.to, ratio, effects },
+      { type: convert.to, ratio, effects, parts },
     ];
   }, shares);

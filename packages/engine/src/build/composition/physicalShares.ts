@@ -4,6 +4,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 import { aggregate } from '@/build/aggregate';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import { memberTotal, totalIn } from '@/build/stats/moddedStat';
+import { bucketSteps, floored } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import type { BaseDamage } from './baseDamage';
@@ -25,7 +26,8 @@ const modded = ({ total, parts }: BaseDamage, { library, totals }: Context): Sha
   return new Map(
     [...shares].map(([type, base]) => {
       const bonus = memberTotal(totals, `damage.ips.${type}`);
-      return [type, { base, value: Math.max(aggregate(bonus, base), 0), totals: [bonus] }];
+      const steps = floored(bucketSteps(bonus, base), base);
+      return [type, { base, value: Math.max(aggregate(bonus, base), 0), totals: [bonus], steps }];
     }),
   );
 };
@@ -40,10 +42,20 @@ const spread = (shares: Shares, totals: BucketTotals): Shares => {
   const share = aggregate(fromBase, 1) - 1;
   const physical = [...shares.values()].reduce((sum, { value }) => sum + value, 0);
   if (share === 0 || physical === 0) return shares;
+  // Each type takes the share by its own: its part of the share is its part of the physical types.
+  const parts = fromBase.contributions.map((contribution) => ({
+    value: contribution.value / physical,
+    contribution,
+    scaled: { by: 1 / physical, why: 'spread' as const },
+  }));
   return new Map(
     [...shares].map(([type, stat]) => {
       const value = stat.value * (1 + share / physical);
-      return [type, { ...stat, value, totals: [...stat.totals, fromBase] }];
+      const spread = { how: 'stack' as const, from: stat.value, value, parts };
+      return [
+        type,
+        { ...stat, value, totals: [...stat.totals, fromBase], steps: [...stat.steps, spread] },
+      ];
     }),
   );
 };

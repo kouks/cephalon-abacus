@@ -4,6 +4,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { Assumptions } from '@/assumptions';
 import type { BucketTotal } from '@/build/aggregate';
 import { aggregate } from '@/build/aggregate';
+import { bucketSteps, floored } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import type { ModdedStat } from './moddedStat';
@@ -33,12 +34,14 @@ export const fireRateTotal = (
     ...total,
     stacking: total.stacking * scale + undoubled.stacking,
     contributions: [...total.contributions, ...undoubled.contributions],
+    ...(scale !== 1 && { scaled: { bucket: total.bucket, by: scale, why: 'bow' as const } }),
   };
 };
 
 export const modFireRate = ({ trigger, fireRate }: Attack, total: BucketTotal): ModdedStat => {
   const base = trigger === 'semi' ? Math.min(fireRate, SEMI_AUTO_CAP) : fireRate;
-  return { base, value: Math.max(aggregate(total, base), 0), totals: [total] };
+  const steps = floored(bucketSteps(total, base), base);
+  return { base, value: Math.max(aggregate(total, base), 0), totals: [total], steps };
 };
 
 export const modChargeTime = (chargeTime: number, total: BucketTotal): ModdedStat =>

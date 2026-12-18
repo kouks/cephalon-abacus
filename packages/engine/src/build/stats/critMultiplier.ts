@@ -3,6 +3,8 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { Assumptions } from '@/assumptions';
 import type { BucketTotal } from '@/build/aggregate';
 import { aggregate } from '@/build/aggregate';
+import type { StatStep } from '@/build/steps';
+import { bucketSteps, endOf, floored, partIn } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import { canCrit } from './critChance';
@@ -46,6 +48,37 @@ const withHeadcrit = ({ base, modded, flat, headcrit }: Terms, assumptions: Assu
   return aggregate(flat, modded) * headcrit;
 };
 
+/** The headcrit's step where it multiplies, as `withHeadcrit` takes it. */
+const headcritStep = (from: number, value: number): readonly StatStep[] =>
+  from === value ? [] : [{ how: 'headcrit', from, value, parts: [] }];
+
+/** `withHeadcrit`'s steps from the modded multiplier: the headcrit and the flat bonuses, in its order. */
+const headcritSteps = (terms: Terms, assumptions: Assumptions): readonly StatStep[] => {
+  const { base, modded, flat, headcrit } = terms;
+  if (!assumptions.headcritScalesModded || !assumptions.headcritScalesFlat) {
+    const before = assumptions.headcritScalesModded
+      ? modded * headcrit
+      : modded + base * (headcrit - 1);
+    return [...headcritStep(modded, before), ...bucketSteps(flat, before)];
+  }
+  const steps = bucketSteps(flat, modded);
+  const end = endOf(steps, modded);
+  return [...steps, ...headcritStep(end, end * headcrit)];
+};
+
+/** Base bonuses (an evolution's) join the base before it is quantized: one step to that base. */
+const addedStep = (attack: Attack, added: BucketTotal, based: number): readonly StatStep[] =>
+  added.contributions.length === 0
+    ? []
+    : [
+        {
+          how: 'add',
+          from: baseOf(attack),
+          value: based,
+          parts: added.contributions.map(partIn(added)),
+        },
+      ];
+
 /** (quantized (base + base bonuses) × (1 + relative) + flat) × headcrit × final (BIBLE §7). */
 export const modCritMultiplier = (
   attack: Attack,
@@ -57,10 +90,16 @@ export const modCritMultiplier = (
   const flat = totalIn(totals, 'crit.damageFlat');
   const final = totalIn(totals, 'crit.damageFinal');
   const terms = { base: based, modded: aggregate(relative, based), flat, headcrit };
+  const steps = [
+    ...addedStep(attack, added, based),
+    ...bucketSteps(relative, based),
+    ...headcritSteps(terms, assumptions),
+  ];
   return {
     base: baseOf(attack),
     value: Math.max(aggregate(final, withHeadcrit(terms, assumptions)), 0),
     totals: [...whereAny(added), relative, flat, final],
+    steps: floored([...steps, ...bucketSteps(final, endOf(steps, based))], based),
     headcrit,
   };
 };

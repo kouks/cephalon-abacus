@@ -3,7 +3,9 @@ import type { Attack } from '@abacus/data/schema/attack';
 import { aggregate, totalOf } from '@/build/aggregate';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import { totalIn, whereAny } from '@/build/stats/moddedStat';
+import { bucketSteps, chainSteps, floored, partIn } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
+import type { Contribution } from '@/build/types';
 
 /**
  * The share of Condition Overload's bonuses an attack adds to the others: the wiki's page lists
@@ -39,7 +41,15 @@ const withOwn = (modded: ModdedStat, totals: BucketTotals): ModdedStat => {
   const own = ownMultipliers(totals);
   if (own.length === 0) return modded;
   const value = modded.value * ownProduct(totals);
-  return { ...modded, value: Math.max(value, 0), totals: [...modded.totals, ...own] };
+  // shortcut: one step of every own multiplier, times each; a bucket with two would add them first.
+  const parts = own.flatMap((total) => total.contributions.map(partIn(total)));
+  const each = { how: 'each' as const, from: modded.value, value, parts };
+  return {
+    ...modded,
+    value: Math.max(value, 0),
+    totals: [...modded.totals, ...own],
+    steps: floored([...modded.steps, each], modded.value),
+  };
 };
 
 /**
@@ -54,17 +64,32 @@ const bonusedBase = (base: number, totals: BucketTotals, attack: Attack): Modded
   const bonus = totalIn(totals, 'damage.base');
   const overload = totalIn(totals, 'damage.conditionOverload');
   if (attack.gunCOMode === 'multiplicative') {
-    const value = aggregate(bonus, start) * aggregate(overload, 1);
-    return { base, value: Math.max(value, 0), totals: [...whereAny(based), bonus, overload] };
+    const bonused = aggregate(bonus, start);
+    const value = bonused * aggregate(overload, 1);
+    const times = bucketSteps(overload, 1).flatMap(({ parts }) => parts);
+    const steps = [
+      ...chainSteps([based, bonus], base),
+      ...(times.length === 0
+        ? []
+        : [{ how: 'stack' as const, from: bonused, value, parts: times }]),
+    ];
+    const totals = [...whereAny(based), bonus, overload];
+    return { base, value: Math.max(value, 0), totals, steps: floored(steps, base) };
   }
   const share = overloadShare(attack) * (start === 0 ? 0 : base / start);
   const taken = share === 0 ? [] : overload.contributions;
   const added = taken.map((each) => ({ ...each, value: each.value * share }));
   const joined = totalOf(bonus.bucket, [...bonus.contributions, ...added], bonus);
+  const partOf = (contribution: Contribution) =>
+    added.includes(contribution)
+      ? { value: contribution.value, contribution, scaled: { by: share, why: 'overload' as const } }
+      : { value: contribution.value, contribution };
+  const steps = [...bucketSteps(based, base), ...bucketSteps(joined, start, partOf)];
   return {
     base,
     value: Math.max(aggregate(joined, start), 0),
     totals: [...whereAny(based), joined],
+    steps: floored(steps, base),
   };
 };
 

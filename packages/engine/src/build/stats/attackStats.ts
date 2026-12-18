@@ -3,18 +3,19 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
 import type { BucketTotal } from '@/build/aggregate';
-import { aggregate, joinTotals } from '@/build/aggregate';
+import { aggregate } from '@/build/aggregate';
 import { isHeavy, isTennokai } from '@/build/combo';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import { modCritChance } from './critChance';
+import { modStatusChance } from './statusChance';
 import type { CritMultiplier } from './critMultiplier';
 import { modCritMultiplier } from './critMultiplier';
 import { formAmmo, formEfficiency, modEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
 import { castAmmo, holsterAmmo, modHolster } from './holster';
 import type { ModdedStat } from './moddedStat';
-import { basedOn, modStat, modTime, totalIn, whereAny } from './moddedStat';
+import { basedOn, modStat, modTime, totalIn } from './moddedStat';
 
 /** An attack's stats with the build applied (BIBLE §3, step 3). Status is still raw. */
 export type AttackStats = {
@@ -69,7 +70,13 @@ const modMagazine = (base: number, totals: BucketTotals): ModdedStat => {
   const magazine = modStat(totals, base, basedOn(totals, 'magazine'));
   const based = aggregate(totalIn(totals, 'base.magazine'), base);
   const inGame = Math.fround(based * Math.fround(magazine.value / based));
-  return { ...magazine, value: Math.max(Math.round(inGame), 1) };
+  const value = Math.max(Math.round(inGame), 1);
+  const rounded = { how: 'round' as const, from: magazine.value, value, parts: [] };
+  return {
+    ...magazine,
+    value,
+    steps: [...magazine.steps, ...(value === magazine.value ? [] : [rounded])],
+  };
 };
 
 const modAmmo = ({ ammo }: Weapon, totals: BucketTotals) => {
@@ -104,16 +111,6 @@ const modTiming = (attack: Attack, weapon: Weapon, { totals, assumptions }: Buil
       : { chargeTime: chargeOf(attack, chargeTime, { total, totals }) }),
     ...(burstDelay === undefined ? {} : { burstDelay: modBurstDelay(burstDelay, total) }),
   };
-};
-
-/** (base + base bonuses) × (1 + relative + per combo tier) + flat, as crit chance (Weeping Wounds). */
-const modStatusChance = (base: number, totals: BucketTotals): ModdedStat => {
-  const added = totalIn(totals, 'base.statusChance');
-  const relative = totalIn(totals, 'status.chance');
-  const combo = totalIn(totals, 'status.chanceCombo');
-  const flat = totalIn(totals, 'status.chanceFlat');
-  const value = aggregate(flat, aggregate(joinTotals(relative, combo), aggregate(added, base)));
-  return { base, value, totals: [...whereAny(added), relative, combo, flat] };
 };
 
 /** The bucket totals of the attack, and the rules to read them by. */

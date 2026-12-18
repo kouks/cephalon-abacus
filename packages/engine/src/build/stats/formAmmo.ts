@@ -1,13 +1,11 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { bucketSteps } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import type { ModdedStat } from './moddedStat';
-import { modStat, totalIn, whereAny } from './moddedStat';
-
-/** A stat no bonus changes. */
-const unmodded = (value: number): ModdedStat => ({ base: value, value, totals: [] });
+import { modStat, totalIn, unmodded, whereAny } from './moddedStat';
 
 /** An Incarnon form's attack (BIBLE §14). */
 export const isForm = ({ flags = [] }: Attack): boolean => flags.includes('incarnon');
@@ -42,9 +40,18 @@ export const formEfficiency = (attack: Attack, efficiency: ModdedStat): ModdedSt
 export const modEfficiency = (totals: BucketTotals): ModdedStat => {
   const efficiency = modStat(totals, 0, ['ammoEfficiency']);
   const cost = totalIn(totals, 'ammoCost');
+  const spent = modStat(totals, 1, ['ammoCost']).value;
+  const value = 1 - (1 - efficiency.value) * spent;
+  const parts = bucketSteps(cost, 1).flatMap((step) => step.parts);
   return {
     ...efficiency,
-    value: 1 - (1 - efficiency.value) * modStat(totals, 1, ['ammoCost']).value,
+    value,
     totals: [...efficiency.totals, ...whereAny(cost)],
+    steps: [
+      ...efficiency.steps,
+      ...(parts.length === 0
+        ? []
+        : [{ how: 'cost' as const, from: efficiency.value, value, parts, by: spent }]),
+    ],
   };
 };

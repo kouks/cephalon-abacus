@@ -92,7 +92,12 @@ describe('reloading by casting Resupply (ABA-388)', () => {
   it('takes no reload time, so sustained DPS is burst DPS, and the card reads 2 s → 0', () => {
     const cast = measureBuild(fightOf('expected', { reloadByCast: true }));
     expect(cast.sustainedDps).toBeCloseTo(cast.burstDps, 9);
-    expect(cast.byAttack[0]?.stats.reloadTime).toEqual({ base: 2, value: 0, totals: [] });
+    expect(cast.byAttack[0]?.stats.reloadTime).toEqual({
+      base: 2,
+      value: 0,
+      totals: [],
+      steps: [{ how: 'cast', from: 2, value: 0, parts: [] }],
+    });
     const reloads = measureBuild(fightOf('expected', {}));
     expect(reloads.sustainedDps).toBeLessThan(reloads.burstDps);
   });

@@ -3,6 +3,7 @@ import type { DamageType } from '@abacus/data/schema/damageType';
 
 import { placeElements } from '@/build/elements/placeElements';
 import type { ElementSource } from '@/build/elements/types';
+import type { StepPart } from '@/build/steps';
 import type { Contribution } from '@/build/types';
 
 /** One damage type's share of base damage, and the bonuses behind it. */
@@ -10,6 +11,8 @@ export type Share = {
   readonly type: DamageType;
   readonly ratio: number;
   readonly effects: readonly Contribution[];
+  /** What its ratio is made of: its own share and each bonus, as the type's steps list them. */
+  readonly parts: readonly StepPart[];
 };
 
 type DamageTypes = Library['damageTypes'];
@@ -54,6 +57,7 @@ export const pairPhysical = (
   if (pair === undefined) return shares;
   const { own, partner, type } = pair;
   const ratio = own.ratio + partner.ratio;
-  const combined = { type, ratio, effects: [...own.effects, ...partner.effects] };
+  const effects = [...own.effects, ...partner.effects];
+  const combined = { type, ratio, effects, parts: [...own.parts, ...partner.parts] };
   return [...shares.filter((share) => share !== own && share !== partner), combined];
 };
