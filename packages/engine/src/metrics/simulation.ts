@@ -16,7 +16,7 @@ import type { Showing } from './groupEnemies';
 import { setupsOf } from './groupSetup';
 import { groupTimelineOf } from './groupTimeline';
 import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
-import { DEFAULT_RUNS, DEFAULT_SEED, mergedRuns, runsIn } from './runs';
+import { DEFAULT_SEED, mergedRuns, runsIn, runsOf } from './runs';
 import type { Spread } from './spread';
 import type { Summary } from './summary';
 import { summaryOf } from './summary';
@@ -68,10 +68,12 @@ const alone = ({ head, fightWith }: ReturnType<typeof fighterOf>, roller: Roller
 };
 
 /** The Monte Carlo run the scenario names, from its own seed. */
-const namedRoller = ({ seed = DEFAULT_SEED, runs = DEFAULT_RUNS, run }: Scenario) =>
-  drawingRoller(
-    seededDraws(must(seedsFrom(seed, runs)[run ?? 0], `No run ${String(run)} of ${String(runs)}`)),
-  );
+const namedRoller = (scenario: Scenario) => {
+  const { seed = DEFAULT_SEED, run } = scenario;
+  const runs = runsOf(scenario);
+  const drawn = must(seedsFrom(seed, runs)[run ?? 0], `No run ${String(run)} of ${String(runs)}`);
+  return drawingRoller(seededDraws(drawn));
+};
 
 /**
  * A build's firing mode against the scenario's enemy, from a full magazine until it dies or the
@@ -87,7 +89,7 @@ export const simulation = (
   const fighter = fighterOf(scenario, library, assumptions);
   if (scenario.mode !== 'montecarlo') return alone(fighter, EXPECTED_ROLLER);
   if (scenario.run !== undefined) return alone(fighter, namedRoller(scenario));
-  const range = { from: 0, to: scenario.runs ?? DEFAULT_RUNS, onProgress };
+  const range = { from: 0, to: runsOf(scenario), onProgress };
   return mergedRuns([runsIn(scenario, fighter, range)]);
 };
 

@@ -19,6 +19,16 @@ import type { Timeline } from './timeline';
 export const DEFAULT_RUNS = 200;
 export const DEFAULT_SEED = 1;
 
+/**
+ * A group fight's runs where the scenario doesn't say: a tenth, as a run against 40 enemies took 4
+ * to 21 times one against an enemy that lasts the fight, 9 times as a rule (ABA-575, BIBLE §18).
+ */
+export const GROUP_RUNS = 20;
+
+/** The runs a Monte Carlo fight takes: the scenario's, or the default for one enemy or a group. */
+export const runsOf = ({ runs, group }: Pick<Scenario, 'runs' | 'group'>) =>
+  runs ?? (group === undefined ? DEFAULT_RUNS : GROUP_RUNS);
+
 /** Told how many of a Monte Carlo fight's runs are done, of how many, after each. */
 export type Progress = (done: number, total: number) => void;
 
@@ -64,7 +74,8 @@ export const runsIn = (
   { head, fightWith }: Fighter,
   range: Range,
 ): RunsPart => {
-  const { seed = DEFAULT_SEED, runs = DEFAULT_RUNS } = scenario;
+  const { seed = DEFAULT_SEED } = scenario;
+  const runs = runsOf(scenario);
   const { from, to, onProgress } = range;
   invariant(0 <= from && from < to && to <= runs, `No runs ${String(from)} to ${String(to)}`);
   const fights = seedsFrom(seed, runs)
