@@ -1,6 +1,5 @@
 import type { TimelineEvent } from './events';
-import type { Queue } from './queue';
-import { dequeue, EMPTY_QUEUE, enqueue } from './queue';
+import { pop, push, queueOf } from './queue';
 
 /** What an event does: the state after it, the events it brings about, and whether the run ends. */
 export type Handler<State> = (
@@ -20,13 +19,13 @@ type Start<State> = { readonly state: State; readonly events: readonly TimelineE
  */
 export const runUntil = <State>(start: Start<State>, handle: Handler<State>, until: number) => {
   let { state } = start;
-  let queue: Queue = enqueue(EMPTY_QUEUE, start.events);
+  const queue = queueOf(start.events);
   for (;;) {
-    const { event, rest } = dequeue(queue);
+    const event = pop(queue);
     if (event === undefined || event.at >= until) return state;
     const handled = handle(state, event);
     if (handled.isOver === true) return handled.state;
     state = handled.state;
-    queue = enqueue(rest, handled.next);
+    push(queue, handled.next);
   }
 };

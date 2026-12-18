@@ -15,7 +15,7 @@ import { facingNow } from './adapt';
 import type { EnemyState } from './enemyState';
 import { takenFrom } from './enemyState';
 import type { Broken } from './broken';
-import { leftAfter } from './broken';
+import { isAnyBroken, leftAfter } from './broken';
 import type { Fight } from './pellet';
 import { rampsAfter } from './ramp';
 import { addStack, stacksAt } from './statuses';
@@ -117,13 +117,13 @@ const landBreak = (state: EnemyState, broke: Break, breaking: Breaking): Landed 
   };
 };
 
-/** The breaks the statuses on the enemy give, with as many of their stacks as it has now. */
+/** The breaks the statuses on the enemy give, with as many of their stacks as it has now, if any. */
 export const breaksOf = (
   state: EnemyState,
   broken: Broken,
   { built, fight }: Breaking,
 ): readonly Break[] =>
-  [...state.statuses.keys()].flatMap((status) => {
+  (isAnyBroken(broken) ? [...state.statuses.keys()] : []).flatMap((status) => {
     const onBreak = fight.library.statuses.get(status)?.onBreak;
     const dot = onBreak === undefined ? undefined : built.dots.get(onBreak.proc);
     const stacks = stacksAt(state.statuses, status, state.at);

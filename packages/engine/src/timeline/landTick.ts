@@ -25,6 +25,31 @@ const traceOf = (proc: Ticking, { at, share, onLayers }: Traced): TickTrace => {
 
 type Where = { readonly built: BuiltAttack; readonly defence: Defence; readonly weight: number };
 
+/** What `takenFrom` reads: the statuses, their ramps, the time, and the library. */
+type Seen = Pick<EnemyState, 'statuses' | 'at'> & {
+  readonly ramps: EnemyState['ramps'];
+  readonly library: Fight['library'];
+};
+
+/**
+ * Each attack as its last tick met the enemy, and what it saw. The ticks of a moment mostly see the
+ * enemy as one another do, so each attack meets it once (ABA-517).
+ */
+const lastMet = new WeakMap<BuiltAttack, Seen & { readonly built: BuiltAttack }>();
+
+const isSeen = (seen: Seen, { statuses, ramps, at, library }: Seen) =>
+  seen.statuses === statuses && seen.ramps === ramps && seen.at === at && seen.library === library;
+
+/** The proc's attack, with what the statuses on the enemy add to it now. */
+const metBy = (state: EnemyState, proc: Ticking, library: Fight['library']): BuiltAttack => {
+  const seen = { statuses: state.statuses, ramps: state.ramps, at: state.at, library };
+  const last = lastMet.get(proc.built);
+  if (last !== undefined && isSeen(last, seen)) return last.built;
+  const built = withTaken(proc.built, takenFrom(state, library));
+  lastMet.set(proc.built, { ...seen, built });
+  return built;
+};
+
 /** The tick where it finds the enemy one way: what it shows, what is left, and what it broke. */
 const landedOn = (state: EnemyState, proc: Ticking, where: Where & { readonly fight: Fight }) => {
   const { built, defence, weight, fight } = where;
@@ -42,7 +67,7 @@ const landedOn = (state: EnemyState, proc: Ticking, where: Where & { readonly fi
  * reaches health (T-49); in expected value, as likely as the window is open.
  */
 export const landTick = (state: EnemyState, proc: Ticking, fight: Fight) => {
-  const built = withTaken(proc.built, takenFrom(state, fight.library));
+  const built = metBy(state, proc, fight.library);
   const landed = branchesOf(state, fight.defence).map(({ defence, weight }) =>
     landedOn(state, proc, { built, defence, weight, fight }),
   );
