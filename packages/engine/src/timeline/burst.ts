@@ -1,14 +1,12 @@
 import type { Target } from '@/resolve/target';
 
-import { deathOf } from './enemyState';
+import { aroundOf, tickedOn } from './around';
 import type { EnemyDeath, Placed } from './events';
 import { placedOn } from './events';
 import type { Context, Fighting } from './fighting';
-import { foeNow, foeOf, onDeath, withFoe } from './foes';
+import { foeNow, foeOf, onDeath } from './foes';
 import { type Burst, burstsOf } from './fuse';
-import { landTick } from './landTick';
-import { recordOn } from './onRecord';
-import { oneTickOf, pulsesStarted } from './pulse';
+import { oneTickOf } from './pulse';
 import type { Handled } from './reached';
 import type { Ticking } from './ticking';
 
@@ -22,20 +20,6 @@ const burstTick = ({ status, stacks }: Burst, target: Target): Ticking | undefin
 
 const reachOf = ({ status, stacks }: Burst) =>
   stacks[0]?.dot.built.dots.get(status)?.fuse?.reach ?? 0;
-
-type Ticked = { readonly at: number; readonly proc: Ticking; readonly enemy: number };
-
-/** A tick on an enemy as it is then, and what follows: its death, and the pulses it started. */
-const tickedOn = (context: Context, { state, next }: Handled, { at, proc, enemy }: Ticked) => {
-  const now = foeNow(state, enemy);
-  const after = landTick({ ...now.enemy, at }, proc, foeOf(context, enemy).fight);
-  recordOn(context, enemy, { ticks: after.ticks });
-  const started = pulsesStarted(after.state, now.pulsing);
-  return {
-    state: withFoe(state, enemy, { enemy: after.state, pulsing: started.pulsing }),
-    next: [...next, ...placedOn(enemy, [...deathOf(after.state, at), ...started.next])],
-  };
-};
 
 /** Stacks that went off together on an enemy bursting on those around it (BIBLE §8, §18). */
 export type Bursts = { readonly kind: 'burst'; readonly at: number; readonly burst: Burst };
@@ -51,13 +35,9 @@ export const burstsAt = (context: Context, bursts: readonly Burst[], at: number)
  */
 export const onBurst = (context: Context, state: Fighting, event: Placed<Bursts>): Handled => {
   const { enemy: from, burst, at } = event;
-  const centre = foeOf(context, from).place;
-  return state.foes.reduce<Handled>(
-    (sofar, { diedAt }, enemy) => {
-      if (enemy === from || diedAt !== undefined) return sofar;
-      const { place, fight } = foeOf(context, enemy);
-      if (Math.hypot(place.x - centre.x, place.y - centre.y) > reachOf(burst)) return sofar;
-      const proc = burstTick(burst, fight.target);
+  return aroundOf(context, state, { from, reach: reachOf(burst) }).reduce<Handled>(
+    (sofar, enemy) => {
+      const proc = burstTick(burst, foeOf(context, enemy).fight.target);
       return proc === undefined ? sofar : tickedOn(context, sofar, { at, proc, enemy });
     },
     { state, next: [] },

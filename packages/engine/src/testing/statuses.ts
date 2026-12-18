@@ -105,7 +105,12 @@ export const STATUS_ITEMS = [
   status('gas-cloud', {
     duration: 6,
     stacking: capped(10),
-    dot: { ...ticks(0.5, 0, 'gas'), reach: 3, ticksTogether: true },
+    dot: {
+      ...ticks(0.5, 0, 'gas'),
+      reach: 3,
+      grows: { perStack: 0.3, upTo: 6 },
+      ticksTogether: true,
+    },
   }),
   status('disrupt', {
     duration: 6,
