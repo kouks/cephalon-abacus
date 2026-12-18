@@ -32,10 +32,11 @@ export const holsterAmmo = (
 ): Ammo => {
   const reload = ammo.reloadTime;
   if (reload === undefined || !refills(weapon, attack, holster)) return ammo;
-  return {
-    ...ammo,
-    reloadTime: { base: reload.value, value: 1 / holster.value, totals: holster.totals },
-  };
+  const own = holster.base > 0 ? [{ value: holster.base, origin: 'innate' as const }] : [];
+  const parts = [...own, ...holster.steps.flatMap((step) => step.parts)];
+  const value = 1 / holster.value;
+  const steps = [{ how: 'invert' as const, from: holster.value, value, parts }];
+  return { ...ammo, reloadTime: { base: reload.value, value, totals: holster.totals, steps } };
 };
 
 /**
@@ -45,5 +46,6 @@ export const holsterAmmo = (
 export const castAmmo = (attack: Attack, ammo: Ammo): Ammo => {
   const reload = ammo.reloadTime;
   if (reload === undefined || isForm(attack)) return ammo;
-  return { ...ammo, reloadTime: { base: reload.value, value: 0, totals: [] } };
+  const steps = [{ how: 'cast' as const, from: reload.value, value: 0, parts: [] }];
+  return { ...ammo, reloadTime: { base: reload.value, value: 0, totals: [], steps } };
 };

@@ -8,6 +8,7 @@ import type { Assumptions } from '@/assumptions';
 import { combineElements } from '@/build/elements/combineElements';
 import type { FinalElement } from '@/build/elements/types';
 import type { ModdedStat } from '@/build/stats/moddedStat';
+import type { StatStep, StepPart } from '@/build/steps';
 import type { BucketTotals } from '@/build/totalBuckets';
 import { convertedShares } from '@/build/converts';
 import type { Contribution, Conversion } from '@/build/types';
@@ -18,6 +19,7 @@ import { modBase } from './modBase';
 import { pairPhysical } from './pairPhysical';
 import { physicalShares } from './physicalShares';
 import { quantize } from './quantize';
+import { damageOf, elementalType, physicalTypes, typeSteps } from './typeSteps';
 
 /** One damage type of a hit, as shares of total base damage and as damage. */
 export type TypeDamage = {
@@ -28,6 +30,10 @@ export type TypeDamage = {
   readonly damage: number;
   /** The physical or elemental bonuses behind it. */
   readonly effects: readonly Contribution[];
+  /** What its ratio is made of: its own share and each bonus. */
+  readonly parts: readonly StepPart[];
+  /** From its own amount to its unquantized damage, as the arsenal shows it (ABA-582). */
+  readonly steps: readonly StatStep[];
 };
 
 type ByType<Value> = ReadonlyMap<DamageType, Value>;
@@ -36,6 +42,8 @@ type ByType<Value> = ReadonlyMap<DamageType, Value>;
 export type Composition = {
   /** Total base damage × (1 + damage.base). Statuses scale with this, unquantized. */
   readonly moddedBase: ModdedStat;
+  /** The modded base times every type's share: the damage the arsenal totals (ABA-582). */
+  readonly damage: ModdedStat;
   readonly types: ByType<TypeDamage>;
   /** Each physical type's share of base damage, and its bonuses. */
   readonly physical: ByType<ModdedStat>;
@@ -55,16 +63,6 @@ type Context = {
   readonly assumptions: Assumptions;
   /** What modules convert after the mods: Reactive Storm's Impact (ABA-544). Absent: none. */
   readonly converts?: readonly Conversion[];
-};
-
-const physicalTypes = (physical: ByType<ModdedStat>) =>
-  [...physical].map(([type, { value, totals }]) => {
-    return { type, ratio: value, effects: totals.flatMap(({ contributions }) => contributions) };
-  });
-
-const elementalType = ({ element, ratio, parts }: FinalElement) => {
-  const sources = parts.flatMap((part) => part.sources);
-  return { type: element, ratio, effects: sources.flatMap((source) => source.contribution ?? []) };
 };
 
 /** The status each type procs. A type that procs none is out of the pool, as an immune one is. */
@@ -108,14 +106,20 @@ export const composeDamage = (weapon: Weapon, attack: Attack, context: Context):
   );
   const shares = convertedShares(paired, context.converts ?? []);
   const types = new Map(
-    shares.map(({ type, ratio, effects }) => {
+    shares.map((share) => {
+      const { type, ratio, effects, parts } = share;
       const quantized = quantize(ratio);
-      return [type, { ratio, quantized, damage: quantized * moddedBase.value, effects }];
+      const steps = typeSteps(share, physical, moddedBase);
+      return [
+        type,
+        { ratio, quantized, damage: quantized * moddedBase.value, effects, parts, steps },
+      ];
     }),
   );
   const procStatuses = statusesOf(types, context.library);
   const procWeights = weigh(types, procStatuses, context.assumptions);
-  return { moddedBase, types, physical, elements, procWeights, procStatuses };
+  const damage = damageOf(moddedBase, { types, physical, elements });
+  return { moddedBase, damage, types, physical, elements, procWeights, procStatuses };
 };
 
 /** The composition with its modded base from these totals: what status types on the target add (BIBLE §5). */
@@ -125,11 +129,13 @@ export const rebased = (
   attack: Attack,
 ): Composition => {
   const moddedBase = modBase(composition.moddedBase.base, totals, attack);
+  const { physical } = composition;
   const types = new Map(
-    [...composition.types].map(([type, entry]) => [
-      type,
-      { ...entry, damage: entry.quantized * moddedBase.value },
-    ]),
+    [...composition.types].map(([type, entry]) => {
+      const steps = typeSteps({ type, ...entry }, physical, moddedBase);
+      return [type, { ...entry, damage: entry.quantized * moddedBase.value, steps }];
+    }),
   );
-  return { ...composition, moddedBase, types };
+  const damage = damageOf(moddedBase, { ...composition, types });
+  return { ...composition, moddedBase, damage, types };
 };

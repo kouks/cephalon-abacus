@@ -53,7 +53,12 @@ describe('crit chance', () => {
 
   it('stays at zero for an attack that can’t crit, whatever is added', () => {
     const { chance: none } = measureCrit({ effects: [flat(0.45)], attack: { flags: [] } });
-    expect(none).toEqual({ base: 0.2, value: 0, totals: [] });
+    expect(none).toEqual({
+      base: 0.2,
+      value: 0,
+      totals: [],
+      steps: [{ how: 'set', from: 0.2, value: 0, parts: [] }],
+    });
   });
 });
 

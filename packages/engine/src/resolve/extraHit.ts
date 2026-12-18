@@ -1,6 +1,7 @@
 import { totalOf } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
 import type { Spawn } from '@/build/spawns';
+import { unmodded } from '@/build/stats/moddedStat';
 import type { BucketTotals } from '@/build/totalBuckets';
 import type { Factor, FactorName, HitTrace } from '@/trace/hitTrace';
 
@@ -97,8 +98,11 @@ export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: numbe
     // The weapon hit has the stance's multipliers in it already.
     stance: undefined,
     composition: {
-      moddedBase: { base, value: base, totals: [] },
-      types: new Map([[type, { ratio: 1, quantized: 1, damage: base, effects: [] }]]),
+      moddedBase: unmodded(base),
+      damage: unmodded(base),
+      types: new Map([
+        [type, { ratio: 1, quantized: 1, damage: base, effects: [], parts: [], steps: [] }],
+      ]),
       physical: new Map(),
       elements: [],
       procWeights: new Map(rolls ? [[type, 1]] : []),

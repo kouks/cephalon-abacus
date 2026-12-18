@@ -37,6 +37,7 @@ describe('a conversion after the mods (Reactive Storm’s, ABA-544)', () => {
     type,
     ratio,
     effects: [{ source: { id: effect, name: effect }, bucket: 'b', op: 'ADD', value: 1 }],
+    parts: [{ value: ratio, type }],
   });
 
   it('turns the type’s share, mods and all, into its element, joined with the element’s own', () => {
@@ -51,6 +52,10 @@ describe('a conversion after the mods (Reactive Storm’s, ABA-544)', () => {
       ['corrosive', 3],
     ]);
     expect(converted[1]?.effects.map(({ source: { id } }) => id)).toEqual(['heavy-trauma', 'mod']);
+    expect(converted[1]?.parts).toEqual([
+      { value: 2.5, type: 'impact' },
+      { value: 0.5, type: 'corrosive' },
+    ]);
   });
 
   it('leaves shares with none of its types as they are', () => {
