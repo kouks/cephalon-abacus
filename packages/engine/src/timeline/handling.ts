@@ -6,7 +6,8 @@ import type { Context, Fighting, Setup } from './fighting';
 import { foeNow, foeOf, onDeath } from './foes';
 import { rampAt } from './beam';
 import { strikesNow } from './combo';
-import { landed, onExplosion } from './landing';
+import { landed } from './landing';
+import { onExplosion, splashed } from './splash';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow } from './onSwitches';
 import { afterShot, onSwap } from './incarnon';
@@ -47,7 +48,8 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const { roller } = context;
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
   const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
-  const after = landed(context, state, { before, pulled, at, enemy: target });
+  const hit = landed(context, state, { before, pulled, at, enemy: target });
+  const after = splashed(context, hit, { strikes: shot.strikes, at, weight, enemy: target });
   const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
   return {
     state: {

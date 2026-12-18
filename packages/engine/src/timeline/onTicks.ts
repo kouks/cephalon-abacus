@@ -8,6 +8,7 @@ import { foeNow, foeOf, withFoe } from './foes';
 import type { FuseEnd } from './fuse';
 import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
+import { recordOn } from './onRecord';
 import type { Pulsing, PulseTick } from './pulse';
 import { nextPulse, pulseAt, pulsesStarted } from './pulse';
 import { tickedCombo } from './statusCombo';
@@ -26,7 +27,7 @@ type Landing = { readonly at: number; readonly proc: Ticking; readonly enemy: nu
 const landed = (context: Context, state: Fighting, { at, proc, enemy }: Landing) => {
   const { fight } = foeOf(context, enemy);
   const after = landTick({ ...foeNow(state, enemy).enemy, at }, proc, fight);
-  context.ticks.push(...after.ticks);
+  recordOn(context, enemy, { ticks: after.ticks });
   return after.state;
 };
 
@@ -48,8 +49,7 @@ export const onFuse = (context: Context, state: Fighting, event: Placed<FuseEnd>
   const { fight } = foeOf(context, enemy);
   const now = foeNow(state, enemy);
   const after = onFuseEnd({ ...now.enemy, at }, event, fight);
-  context.ticks.push(...after.ticks);
-  context.hits.push(...after.hits.map((hit) => ({ ...hit, at })));
+  recordOn(context, enemy, { hits: after.hits.map((hit) => ({ ...hit, at })), ticks: after.ticks });
   const ticks = after.hits.flatMap((hit) => firstTicks(hit, { at, target: fight.target }));
   const started = pulsesStarted(after.state, now.pulsing);
   return {

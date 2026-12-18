@@ -75,7 +75,8 @@ const startOf = (setup: Setup): Fighting => ({
 
 describe('an enemy of a group, not the target (BIBLE §18)', () => {
   const [setup] = setupsAgainst(PAIR);
-  const context = { ...must(setup, 'A setup'), hits: [], ticks: [], swaps: [] };
+  const landed = { hits: [], ticks: [], hitsOn: [], ticksOn: [] };
+  const context = { ...must(setup, 'A setup'), ...landed, swaps: [] };
   const handle = handlerOf(context);
 
   it('is at its own distance, and so meets its own falloff', () => {
