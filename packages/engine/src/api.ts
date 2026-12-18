@@ -13,7 +13,12 @@ import { comboMultiplier } from '@/build/combo';
 import { sniperMultiplier } from '@/build/sniperCombo';
 import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Range, RunsPart } from '@/metrics/runs';
-import { DEFAULT_RUNS as RUNS, mergedRuns } from '@/metrics/runs';
+import {
+  GROUP_RUNS as GROUP,
+  DEFAULT_RUNS as RUNS,
+  mergedRuns,
+  runsOf as runsFor,
+} from '@/metrics/runs';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
 import { expectedTotals, simulation, simulationRuns } from '@/metrics/simulation';
 import type { Totals } from '@/metrics/fightBody';
@@ -103,8 +108,14 @@ export const fightDps = (
   { assumptions = {} }: Options = {},
 ): Totals => expectedTotals(scenario, library, { assumptions });
 
-/** How many times Monte Carlo fights when the scenario doesn't say. */
+/** How many times Monte Carlo fights when the scenario doesn't say: fewer against a group (ABA-575). */
 export const DEFAULT_RUNS = RUNS;
+
+/** How many times Monte Carlo fights a group when the scenario doesn't say (ABA-575). */
+export const GROUP_RUNS = GROUP;
+
+/** The runs a Monte Carlo fight takes: the scenario's, or the default for one enemy or a group. */
+export const runsOf = (scenario: Pick<Scenario, 'runs' | 'group'>) => runsFor(scenario);
 
 /** A range of a Monte Carlo fight's runs, which `mergeRuns` puts together (ABA-324). Plain data, as Result is. */
 export type RunsResult = RunsPart & Assumed;

@@ -1,6 +1,6 @@
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
-import { DEFAULT_RUNS } from '@abacus/engine';
+import { runsOf as runsFor } from '@abacus/engine';
 
 import type { Engine } from './connectEngine';
 
@@ -30,13 +30,16 @@ const inTurn = <Answer>(ask: Ask<Answer>) => {
 };
 
 /** What of a scenario says how many runs its fight has, the rest of it let by. */
-const runsSchema = scenarioSchema.unwrap().pick({ mode: true, runs: true, run: true }).loose();
+const runsSchema = scenarioSchema
+  .unwrap()
+  .pick({ mode: true, runs: true, run: true, group: true })
+  .loose();
 
 /** How many runs a fight of the scenario counts in its progress: one where it isn't Monte Carlo. */
 const runsOf = (scenario: unknown) => {
   const parsed = runsSchema.safeParse(scenario);
   if (!parsed.success || parsed.data.mode !== 'montecarlo') return 1;
-  return parsed.data.run === undefined ? (parsed.data.runs ?? DEFAULT_RUNS) : 1;
+  return parsed.data.run === undefined ? runsFor(parsed.data) : 1;
 };
 
 const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);

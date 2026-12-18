@@ -2,7 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { LibraryFile } from '@abacus/data/load/readItems';
 import { scenarioSchema } from '@abacus/data/schema/scenario';
 import type { Progress } from '@abacus/engine';
-import { DEFAULT_RUNS } from '@abacus/engine';
+import { runsOf } from '@abacus/engine';
 
 import type { Fighter } from './fightPool';
 import { fightPool } from './fightPool';
@@ -92,8 +92,8 @@ const FEW_RUNS = 50;
 const batchedRuns = (scenario: unknown) => {
   const parsed = scenarioSchema.safeParse(scenario);
   if (!parsed.success) return undefined;
-  const { mode, run, runs = DEFAULT_RUNS } = parsed.data;
-  return mode === 'montecarlo' && run === undefined ? runs : undefined;
+  const { mode, run } = parsed.data;
+  return mode === 'montecarlo' && run === undefined ? runsOf(parsed.data) : undefined;
 };
 
 type Ports = () => readonly Port<Response, Request>[];
