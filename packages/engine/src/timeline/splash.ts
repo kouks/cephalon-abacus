@@ -1,4 +1,3 @@
-import type { Point } from '@/group/formations';
 import { blastRadius } from '@/resolve/factors/landingFactor';
 
 import type { Placed } from './events';
@@ -6,15 +5,8 @@ import type { Explosion } from './explosion';
 import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf } from './foes';
 import type { Fight } from './pellet';
-import { type Handled, type Pull, onBody, pulledOn } from './reached';
+import { type Handled, type Pull, onBody, pulledOn, shortOf } from './reached';
 import type { Strike } from './strikes';
-
-/** Where an explosion goes off: at the target, or as far short of it, toward the player, as it misses by. */
-const centreOf = ({ x, y }: Point, missBy = 0): Point => {
-  const away = Math.hypot(x, y);
-  const share = away > 0 ? Math.max(away - missBy, 0) / away : 0;
-  return { x: x * share, y: y * share };
-};
 
 /** An attack that explodes: it bursts on what it hits, and goes through none (BIBLE §18). */
 export const isBurst = ({ built }: Strike) => built.attack.aoe !== undefined;
@@ -32,7 +24,8 @@ const reaching = (strike: Strike, fight: Fight, missBy: number): Strike => ({
 export const splashed = (context: Context, handled: Handled, burst: Pull): Handled => {
   const bursts = burst.strikes.filter(isBurst);
   if (bursts.length === 0) return handled;
-  const centre = centreOf(foeOf(context, burst.enemy).place, bursts[0]?.missBy);
+  // Where it goes off: at the target, or as far short of it, toward the player, as it misses by.
+  const centre = shortOf(foeOf(context, burst.enemy).place, bursts[0]?.missBy ?? 0);
   return handled.state.foes.reduce((sofar, { diedAt }, enemy) => {
     if (enemy === burst.enemy || diedAt !== undefined) return sofar;
     const { fight, place } = foeOf(context, enemy);

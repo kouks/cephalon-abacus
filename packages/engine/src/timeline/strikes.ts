@@ -23,6 +23,8 @@ export type Strike = {
   readonly reach?: ModdedStat | undefined;
   /** Metres from the target that the shot lands. Absent: it hits. */
   readonly missBy?: number | undefined;
+  /** The share follow-through leaves a swing on an enemy after its target. Absent: all of it. */
+  readonly followThrough?: number | undefined;
 };
 
 export type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Target };

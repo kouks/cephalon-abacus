@@ -7,7 +7,9 @@ import { foeNow, foeOf, onDeath } from './foes';
 import { rampAt } from './beam';
 import { strikesNow } from './combo';
 import { landed } from './landing';
+import { cleaved, type Swing } from './cleave';
 import { pierced } from './pierce';
+import type { Handled } from './reached';
 import { onExplosion, splashed } from './splash';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow } from './onSwitches';
@@ -23,6 +25,10 @@ import type { CycleEvent } from './weaponCycle';
 import { advance } from './weaponCycle';
 
 type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
+
+/** What a shot reaches past its target: its explosions, punch-through and a swing's (BIBLE §18). */
+const beyondTarget = (context: Context, handled: Handled, swing: Swing) =>
+  cleaved(context, pierced(context, splashed(context, handled, swing), swing), swing);
 
 /** What a shot strikes: a stance's swing, a combo's or sniper combo's count, or its hooks' shot. */
 const shotStrikes = (armed: Setup, state: Fighting, at: number) =>
@@ -47,11 +53,13 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const shot = { strikes: strikingNow(strikes), weight, ...ramp };
   const pulled = pullTrigger(before, shot, foeOf(context, target).fight);
   const { roller } = context;
-  const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
-  const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
+  const from = context.hits.length + pulled.hits.length;
   const hit = landed(context, state, { before, pulled, at, enemy: target });
-  const pull = { strikes: shot.strikes, at, weight, enemy: target, ...ramp };
-  const after = pierced(context, splashed(context, hit, pull), pull);
+  const pull = { strikes: shot.strikes, at, weight, enemy: target, ...ramp, melee: armed.melee };
+  const after = beyondTarget(context, hit, pull);
+  const others = context.hits.slice(from);
+  const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller, others });
+  const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
   const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
   return {
     state: {

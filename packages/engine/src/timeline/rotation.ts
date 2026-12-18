@@ -6,6 +6,7 @@ import { isInForm } from './fighting';
 import { turnsOn } from './incarnon';
 import type { RotationSetup } from './rotationSetup';
 import { swingAfter, swingCycle } from './stance';
+import type { PelletHit } from './pellet';
 import type { Opportunity } from './tennokai';
 import { heavyNextOf, opportunityAfter } from './tennokai';
 
@@ -75,7 +76,8 @@ const turnOf = (setup: Setup, combo: ComboState | undefined, turning: From): Tur
 export const firstTurn = (setup: Setup, combo: ComboState | undefined): Turn =>
   turnOf(setup, combo, { from: setup.cycle, at: 0 });
 
-type Hits = Parameters<typeof comboAfter>[2];
+/** A shot's hits on its target, and on the others it reached, which add to the combo too (ABA-570). */
+type Hits = Parameters<typeof comboAfter>[2] & { readonly others?: readonly PelletHit[] };
 
 /** Whether the melee form is on as the next attack starts: on already, or turned on by this shot. */
 const inFormAt = (setup: Setup, state: Fighting, { hits, next }: { hits: Hits; next: number }) => {
@@ -93,7 +95,8 @@ const openedBy = (setup: Setup, state: Fighting, hits: Hits) =>
 
 /** The counter after a shot, and the cycle it goes on by, with the attack it turns to. */
 export const meleeAfter = (setup: Setup, state: Fighting, hits: Hits) => {
-  const after = comboAfter(swingNow(setup, state), state.combo, hits);
+  const each = { ...hits, hits: [...hits.hits, ...(hits.others ?? [])] };
+  const after = comboAfter(swingNow(setup, state), state.combo, each);
   const opened = openedBy(setup, state, hits);
   const from = heavyOf(setup.rotation, state)?.cycle ?? swingCycle(setup, state);
   const at = hits.at + from.delay;

@@ -62,7 +62,7 @@ export type Fighting = {
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
 export type Armed = Pick<
   Setup,
-  'cycle' | 'strikes' | 'thrown' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked'
+  'cycle' | 'strikes' | 'thrown' | 'combo' | 'sniper' | 'swings' | 'rotation' | 'hooked' | 'melee'
 >;
 
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
@@ -109,6 +109,8 @@ export type Setup = {
     /** Each swing's seconds before the next, at the weapon's attack speed. */
     readonly delays: readonly number[];
   };
+  /** A melee weapon's range and follow-through, by which its swings reach others (BIBLE §18). */
+  readonly melee?: NonNullable<Weapon['melee']>;
   /** A melee rotation: its swings are the firing mode's, until its heavy attack. Absent: none. */
   readonly rotation?: RotationSetup;
   /** Conditionals that earn stacks in a fight. Absent: the build has none. */
