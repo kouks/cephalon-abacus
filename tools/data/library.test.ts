@@ -193,6 +193,8 @@ describe('buckets.json', () => {
         "aoeRadius | STACKING_MULTIPLY | stats |  |  | ",
         "aoeRadiusFlat | ADD | stats |  |  | ",
         "bounces | ADD | stats |  |  | ",
+        "statusSpread | ADD | stats |  |  | ",
+        "statusSpreadRadius | ADD | stats |  |  | ",
         "punchThrough | ADD | stats |  |  | ",
         "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
         "projectileSpeed | STACKING_MULTIPLY | stats |  |  | ",
@@ -231,6 +233,8 @@ describe('every item', () => {
       'combo.onCast 45.0.3',
       'aoeRadiusFlat 45.0.3',
       'bounces 45.0.3',
+      'statusSpread 45.0.3',
+      'statusSpreadRadius 45.0.3',
     ]);
   });
 });

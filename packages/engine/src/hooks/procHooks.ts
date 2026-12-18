@@ -3,7 +3,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { Hook } from './registry';
 import { HOOKS } from './registry';
 
-/** The hooks a build names that add procs to its hits, and what they read (BIBLE §14). */
+/** The hooks a build names that add procs to its hits or spread them, and what they read (BIBLE §14). */
 export type ProcHooks = {
   readonly ids: readonly string[];
   readonly basesOf: ReadonlyMap<string, readonly string[]>;
@@ -22,8 +22,8 @@ const basesOf = ({ damageTypes }: Library): ReadonlyMap<string, readonly string[
     }),
   );
 
-const addsProcs = (hook: Hook | undefined) =>
-  hook?.addProcs !== undefined || hook?.addCritProcs !== undefined;
+const actsOnHits = (hook: Hook | undefined) =>
+  hook?.addProcs !== undefined || hook?.addCritProcs !== undefined || hook?.spreadHit !== undefined;
 
 /**
  * The hooks named that add procs, if any (Primary Debilitate's), by their module's rank share, with
@@ -33,7 +33,7 @@ export const procHooksOf = (
   shares: ReadonlyMap<string, number>,
   library: Library,
 ): { readonly procHooks?: ProcHooks } => {
-  const adding = [...shares.keys()].filter((id) => addsProcs(HOOKS.get(id)));
+  const adding = [...shares.keys()].filter((id) => actsOnHits(HOOKS.get(id)));
   return adding.length === 0
     ? {}
     : { procHooks: { ids: adding, basesOf: basesOf(library), shares } };

@@ -9,6 +9,7 @@ import { hunterMunitions } from './critProcs';
 import { debilitate } from './debilitate';
 import { encumber } from './encumber';
 import { onImpact, pointAttraction } from './impactProcs';
+import { irradiate } from './irradiate';
 import { kohmSpool } from './kohmSpool';
 
 /** What a hook reads of where an attack is fired. */
@@ -47,6 +48,15 @@ export type AddedProcs = {
   readonly onExtraHit?: true;
 };
 
+/** What a hook that spreads a hit reads: the stacks on the enemy hit, and its module's rank share. */
+export type SpreadContext = Pick<ProcContext, 'stacks' | 'share'>;
+
+/**
+ * A hit spreading to the other enemies within `reach` metres, at `share` of it, as likely as
+ * `likely`: a share in expected value (BIBLE §18).
+ */
+export type SpreadHit = { readonly share: number; readonly reach: number; readonly likely: number };
+
 /** What a hook whose procs come on a crit alone reads besides: what the build's other hooks added. */
 export type CritContext = ProcContext & { readonly added: ReadonlyMap<string, number> };
 
@@ -54,12 +64,14 @@ export type CritContext = ProcContext & { readonly added: ReadonlyMap<string, nu
  * A mechanic effects can't express (BIBLE §14). It reads a context and returns changes, never
  * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's, and
  * `addProcs` the procs a hit adds to those it rolled, and `addCritProcs` those it adds if it crits,
- * after the others', as likely as it crits and of its crit tiers alone.
+ * after the others', as likely as it crits and of its crit tiers alone. `spreadHit` gives what of a
+ * shot's hits reach the other enemies around its target, in a group fight.
  */
 export type Hook = {
   readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack;
   readonly addProcs?: (context: ProcContext, procs: readonly Proc[]) => readonly AddedProcs[];
   readonly addCritProcs?: (context: CritContext, procs: readonly Proc[]) => readonly AddedProcs[];
+  readonly spreadHit?: (context: SpreadContext) => SpreadHit | undefined;
 };
 
 /** Every hook, by the id weapons and modules name it by. */
@@ -74,4 +86,5 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['mod.point-attraction', { addProcs: pointAttraction }],
   ['mod.hunter-munitions', { addCritProcs: hunterMunitions }],
   ['mod.archon-vitality', { addProcs: archonVitality }],
+  ['arcane.secondary-irradiate', { spreadHit: irradiate }],
 ]);
