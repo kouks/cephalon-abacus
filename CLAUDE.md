@@ -106,6 +106,7 @@ packages/
   engine/
     src/build/      effects, buckets, modded stats, element combiner, damage composition
     src/enemy/      an enemy's stats at its level
+    src/group/      a group's layout: formation presets, and the kinds dealt over them
     src/resolve/    rollers, crits, the hit resolver, health layers, extra hits
     src/metrics/    per shot, DPS and lifetime damage, and the same of DoT, in closed form
     src/timeline/   event queue, enemy state, statuses and DoTs, weapon cycle, combo

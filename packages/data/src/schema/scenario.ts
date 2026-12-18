@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { buildSchema, moduleInstanceSchema } from './build';
 import { damageTypeSchema } from './damageType';
 import { breakableSchema, layerSchema } from './damageTypeRule';
+import { groupSchema } from './group';
 import {
   itemIdSchema,
   list,
@@ -75,6 +76,8 @@ export const scenarioSchema = object({
   killRate: nonNegative.exactOptional(),
   /** Ability casts a second, which on-cast conditionals count (BIBLE §13). Absent: none. */
   castRate: nonNegative.exactOptional(),
+  /** Enemies to fight one after another, at the enemy's level (BIBLE §18). Absent: the enemy alone. */
+  group: groupSchema.exactOptional(),
 });
 
 export type Scenario = z.infer<typeof scenarioSchema>;
