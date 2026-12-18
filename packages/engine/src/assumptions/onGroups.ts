@@ -11,4 +11,12 @@ export const ON_GROUPS = {
     test: 'T-135',
     bible: '§18',
   },
+  /** If not: 0.6 m, the most the wiki's Butcher example allows (three torsos over 1.2 m). */
+  bodyThickness: {
+    words: 'An enemy’s body takes 0.5 m of a shot’s punch-through.',
+    default: true,
+    settled: false,
+    test: 'T-136',
+    bible: '§18',
+  },
 } as const satisfies Readonly<Record<string, Assumption>>;

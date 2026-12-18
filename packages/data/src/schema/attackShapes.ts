@@ -1,0 +1,43 @@
+import { z } from 'zod';
+
+import { nonNegative, object, positive, positiveInt } from './primitives';
+
+/** A spooling trigger's climb to its full fire rate. */
+export const spoolSchema = object({
+  shotsToMax: positiveInt,
+  /** Share of the full fire rate on the first shot. Absent until someone measures it. */
+  startRate: positive.exactOptional(),
+  /** What each shot adds to that share, up to all of it (the wiki's Soma Prime: 30%, T-59). */
+  perShot: positive.exactOptional(),
+});
+
+/** Metres, and the share of the damage that is left at the end. */
+export const falloffSchema = object({
+  start: nonNegative,
+  end: positive,
+  minPct: nonNegative.max(1),
+}).refine(({ start, end }) => start < end, 'Falloff ends further away than it starts');
+
+/** Shares of the damage at the centre and left at the radius; losRequired absent where unknown. */
+export const aoeSchema = object({
+  radius: positive,
+  centerPct: positive,
+  edgePct: nonNegative,
+  losRequired: z.boolean().exactOptional(),
+  /**
+   * How it falls to its edge. Absent: as a power, as guns' explosions do (T-28 to T-35). `linear`:
+   * in a straight line, as slams do (the wiki's Melee page, T-79).
+   */
+  curve: z.literal('linear').exactOptional(),
+}).refine(
+  ({ centerPct, edgePct }) => edgePct <= centerPct,
+  'An explosion is no stronger at its radius than in its centre',
+);
+
+export const beamSchema = object({
+  rampStartPct: positive,
+  rampTime: positive,
+  decayDelay: nonNegative,
+  decayTime: nonNegative,
+  chain: object({ targets: positiveInt, range: positive }).exactOptional(),
+});

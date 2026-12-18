@@ -7,6 +7,7 @@ import { foeNow, foeOf, onDeath } from './foes';
 import { rampAt } from './beam';
 import { strikesNow } from './combo';
 import { landed } from './landing';
+import { pierced } from './pierce';
 import { onExplosion, splashed } from './splash';
 import { isTicking, onTicking } from './onTicks';
 import { armedNow } from './onSwitches';
@@ -49,7 +50,8 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller });
   const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
   const hit = landed(context, state, { before, pulled, at, enemy: target });
-  const after = splashed(context, hit, { strikes: shot.strikes, at, weight, enemy: target });
+  const pull = { strikes: shot.strikes, at, weight, enemy: target, ...ramp };
+  const after = pierced(context, splashed(context, hit, pull), pull);
   const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
   return {
     state: {

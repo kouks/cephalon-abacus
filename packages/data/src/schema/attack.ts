@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { attackFlagSchema } from './attackFlag';
+import { aoeSchema, beamSchema, falloffSchema, spoolSchema } from './attackShapes';
 import { damageMapSchema } from './damageType';
 import { list, nonNegative, object, positive, positiveInt, slugSchema } from './primitives';
 
@@ -16,45 +17,6 @@ export const attackTriggerSchema = z.enum([
 ]);
 
 const shotTypeSchema = z.enum(['hitscan', 'projectile', 'aoe', 'continuous']);
-
-const spoolSchema = object({
-  shotsToMax: positiveInt,
-  /** Share of the full fire rate on the first shot. Absent until someone measures it. */
-  startRate: positive.exactOptional(),
-  /** What each shot adds to that share, up to all of it (the wiki's Soma Prime: 30%, T-59). */
-  perShot: positive.exactOptional(),
-});
-
-/** Metres, and the share of the damage that is left at the end. */
-const falloffSchema = object({
-  start: nonNegative,
-  end: positive,
-  minPct: nonNegative.max(1),
-}).refine(({ start, end }) => start < end, 'Falloff ends further away than it starts');
-
-/** Shares of the damage at the centre and left at the radius; losRequired absent where unknown. */
-const aoeSchema = object({
-  radius: positive,
-  centerPct: positive,
-  edgePct: nonNegative,
-  losRequired: z.boolean().exactOptional(),
-  /**
-   * How it falls to its edge. Absent: as a power, as guns' explosions do (T-28 to T-35). `linear`:
-   * in a straight line, as slams do (the wiki's Melee page, T-79).
-   */
-  curve: z.literal('linear').exactOptional(),
-}).refine(
-  ({ centerPct, edgePct }) => edgePct <= centerPct,
-  'An explosion is no stronger at its radius than in its centre',
-);
-
-const beamSchema = object({
-  rampStartPct: positive,
-  rampTime: positive,
-  decayDelay: nonNegative,
-  decayTime: nonNegative,
-  chain: object({ targets: positiveInt, range: positive }).exactOptional(),
-});
 
 /**
  * A status the attack always inflicts, whatever its status chance, by its id in statuses.json:
@@ -79,6 +41,11 @@ const optionalShape = {
   aoe: aoeSchema.exactOptional(),
   beam: beamSchema.exactOptional(),
   punchThrough: nonNegative.exactOptional(),
+  /**
+   * Metres of its range and falloff each enemy it punches through takes: Exalted Blade's waves' 15 m,
+   * 0.5 s of their flight and 20% of their damage (its wiki page, ABA-569).
+   */
+  rangePerEnemy: positive.exactOptional(),
   /** The combo points each hit adds, 1 if absent: its multiplier in a stance table (T-64). */
   comboPoints: nonNegative.exactOptional(),
   range: positive.exactOptional(),

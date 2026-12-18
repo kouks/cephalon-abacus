@@ -28,7 +28,7 @@
     },
     {
       "weapon": "exalted-umbra-blade",
-      "reason": "Its normal and slide attacks set off an energy wave of their damage, falling off to nothing over 75 m at 15 m/s, whose stance multiplier counts for its first 5.5 m alone, and its heavy attack is a wave too (T-86, ABA-94). The weapon data has no waves.",
+      "reason": "Its normal and slide attacks set off an energy wave of their damage, falling off to nothing over 75 m at 15 m/s, whose stance multiplier counts for its first 5.5 m alone, and its heavy attack is a wave too (T-86, ABA-94). The weapon data has no waves. Waves punch through enemies to their range, 40 m on the Punch Through page; each enemy a normal or slide wave hits takes 0.5 s of its flight, 15 m, and 20% of its damage, which heavy waves don't lose (the Exalted Blade page, ABA-569).",
       "fields": {
         "melee": {
           "ranged": "wave"
@@ -44,7 +44,8 @@
         "heavy": {
           "shotType": "projectile",
           "range": 40,
-          "projectileSpeed": 15
+          "projectileSpeed": 15,
+          "punchThrough": 40
         }
       },
       "addAttacks": [
@@ -62,6 +63,8 @@
             "shotType": "projectile",
             "range": 40,
             "projectileSpeed": 15,
+            "punchThrough": 40,
+            "rangePerEnemy": 15,
             "multishot": 1,
             "critChance": 0.15,
             "critMultiplier": 2,
@@ -91,6 +94,8 @@
             "shotType": "projectile",
             "range": 40,
             "projectileSpeed": 15,
+            "punchThrough": 40,
+            "rangePerEnemy": 15,
             "multishot": 1,
             "critChance": 0.15,
             "critMultiplier": 2,
