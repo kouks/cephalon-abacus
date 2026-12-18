@@ -6,8 +6,9 @@ import { library, weaponOf } from '@/testing/library';
 import { archiveTab } from './archive';
 import { COMPARE } from './buildTabs';
 import { addBuild, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
-import { addComparison, withShownBaseline } from './comparisons';
+import { addComparison, comparisonsOf, withShownBaseline } from './comparisons';
 import { BUILDS_KEY, loadBuilds, saveBuilds, startingBuilds } from './savedBuilds';
+import { targetOf } from './targets';
 
 const braton = weaponOf('braton');
 
@@ -33,6 +34,19 @@ describe('the builds the browser keeps', () => {
     saveBuilds(storage, two);
     expect(loadBuilds(storage)).toEqual(two);
     expect(library.weapons.has(two.builds[1]?.build.weaponId ?? '')).toBe(true);
+  });
+
+  it('keeps each tab’s own target, a build’s and a comparison’s (ABA-585)', () => {
+    const storage = memoryStorage();
+    const { enemy } = DEFAULT_BUILDS.shared;
+    const own = { ...targetOf(DEFAULT_BUILDS.shared), enemy: { ...enemy, level: 50 } };
+    const compared = addComparison(withShown(two, { ...shownBuild(two), target: own }), ['1', '2']);
+    const state = {
+      ...compared,
+      comparisons: comparisonsOf(compared).map((each) => ({ ...each, target: own })),
+    };
+    saveBuilds(storage, state);
+    expect(loadBuilds(storage)).toEqual(state);
   });
 
   it('keeps a Kuva weapon’s Valence bonus', () => {

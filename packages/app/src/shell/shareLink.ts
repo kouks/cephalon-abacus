@@ -13,6 +13,7 @@ import { renumbered } from './compared';
 import { comparingIn, comparisonsOf } from './comparisons';
 import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
 import { buildsIn } from './savedBuilds';
+import { targetOf } from './targets';
 
 /** The engine's API version, which a link records. Typed by the engine's: a new one won't build here. */
 export const API_VERSION: Result['apiVersion'] = 5;
@@ -114,15 +115,21 @@ const selectedOf = (carried: Builds, renumbered: Pick<Builds, 'builds' | 'compar
 
 /**
  * A link's builds after the kept ones, numbered on from them so none of the player's is lost, its
- * comparison after the kept ones too (ABA-417, ABA-486), its tab on screen, and its target and run
- * settings.
+ * comparison after the kept ones too (ABA-417, ABA-486), its tab on screen, its run settings, and
+ * its target as its tabs' own, the player's tabs keeping theirs (ABA-585).
  */
 export const besideKept = (kept: Builds | undefined, carried: Builds): Builds => {
   if (kept === undefined) return carried;
   const ids = new Map(carried.builds.map(({ id }, index) => [id, String(kept.nextId + index)]));
-  const builds = carried.builds.map((build) => ({ ...build, id: ids.get(build.id) ?? build.id }));
+  const target = targetOf(carried.shared);
+  const builds = carried.builds.map((build) => ({
+    target,
+    ...build,
+    id: ids.get(build.id) ?? build.id,
+  }));
   const nextId = kept.nextId + builds.length;
   const comparisons = comparisonsOf(carried).map((each, index) => ({
+    target,
     ...each,
     id: `c${String(nextId + index)}`,
     compared: renumbered(comparingIn(carried, each), ids),
@@ -134,7 +141,7 @@ export const besideKept = (kept: Builds | undefined, carried: Builds): Builds =>
     ...(kept.archived !== undefined && { archived: kept.archived }),
     selected: selectedOf(carried, { builds, comparisons }),
     nextId: nextId + comparisons.length,
-    shared: carried.shared,
+    shared: { ...carried.shared, ...targetOf(kept.shared) },
     ...(all.length > 0 && { comparisons: all }),
   };
 };

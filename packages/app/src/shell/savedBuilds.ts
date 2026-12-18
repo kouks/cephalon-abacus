@@ -18,11 +18,15 @@ export const BUILDS_KEY = 'abacus.builds.v1';
 
 const scenario = scenarioSchema.unwrap();
 const slotsSchema = record(string(), moduleInstanceSchema);
-
-const buildSchema = object({
+/** What a build and a comparison both have: an id, a label, and a target of its own (ABA-585). */
+const tabSchema = object({
   id: string(),
-  name: string(),
   label: string().exactOptional(),
+  target: scenario.pick({ enemy: true, aim: true, distance: true }).exactOptional(),
+});
+
+const buildSchema = tabSchema.extend({
+  name: string(),
   build: scenario.shape.build,
   slots: slotsSchema,
   polarities: record(string(), union([polaritySchema, literal('none')])).exactOptional(),
@@ -50,9 +54,7 @@ export const buildsSchema = object({
   selected: string(),
   nextId: int().positive(),
   shared: scenario.omit({ build: true }),
-  comparisons: array(
-    object({ id: string(), label: string().exactOptional(), compared: comparedSchema }),
-  ).exactOptional(),
+  comparisons: array(tabSchema.extend({ compared: comparedSchema })).exactOptional(),
   compared: comparedSchema.exactOptional(),
   archived: array(string()).exactOptional(),
 });

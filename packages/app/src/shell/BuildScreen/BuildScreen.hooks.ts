@@ -15,7 +15,7 @@ import { noticesOf, type Shown } from '../notices';
 import { keepBuilds, startingBuilds } from '../savedBuilds';
 import type { Asking, ByTab } from '../answers';
 import { answersTo, attacksOf, FIGHT_WAIT, fightPlanOf, keepAnswer } from '../answers';
-import { scenarioOf } from '../sharedWrites';
+import { scenarioOf, settingsOf } from '../sharedWrites';
 import type { BuildScreenProps } from './BuildScreen';
 
 const useLibrary = (engine: Engine) => {
@@ -110,24 +110,24 @@ const useNotices = (run: ReturnType<typeof useRun>, library: Library | undefined
  * The scenario of the build shown, the same object until it changes, and its tab: held on Compare,
  * its fights paused there, as the screen's asks would replace the comparison's (ABA-408).
  */
-const useScenario = (state: Builds, build: Build['build'], library: Library | undefined) => {
-  const { shared, selected } = state;
-  const scenario = useMemo(() => scenarioOf(shared, build, library), [shared, build, library]);
-  const live: Asking = { scenario, tab: selected };
+const useScenario = (state: Builds, { build, target }: Build, library: Library | undefined) => {
+  const settings = settingsOf(state.shared, target);
+  const scenario = useMemo(() => scenarioOf(settings, build, library), [settings, build, library]);
+  const live: Asking = { scenario, tab: state.selected };
   const [held, setHeld] = useState(live);
-  if (isComparison(state, selected)) return held;
-  if (held.scenario !== scenario || held.tab !== selected) setHeld(live);
+  if (isComparison(state, state.selected)) return held;
+  if (held.scenario !== scenario || held.tab !== state.selected) setHeld(live);
   return live;
 };
 
-/** The builds, their shared target and run settings, and what the engine makes of the one shown. */
+/** The builds, each with its target, their run settings, and what the engine makes of the one shown. */
 export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) => {
   const [kept, setState] = useState(() => startingBuilds(weapon));
   const library = useLibrary(engine);
   const { state, dropped } = useMemo(() => checkedIn(kept, library), [kept, library]);
   useEffect(() => keepBuilds(state, dropped), [state, dropped]);
   const shown = shownBuild(state);
-  const asking = useScenario(state, shown.build, library);
+  const asking = useScenario(state, shown, library);
   const isComparing = isComparison(state, state.selected);
   const run = useRun(engine, asking, { wait: fightWait, isPaused: isComparing });
   const [isManaging, setManaging] = useState(false);

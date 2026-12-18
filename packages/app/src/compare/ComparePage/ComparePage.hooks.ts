@@ -11,7 +11,7 @@ import { FIGHT_WAIT } from '@/shell/answers';
 import type { Builds } from '@/shell/builds';
 import { baselineOf, comparedOf } from '@/shell/compared';
 import { shownComparing, shownComparisonName } from '@/shell/comparisons';
-import { sharedWritesOf } from '@/shell/sharedWrites';
+import { sharedWritesOf, shownSettingsOf } from '@/shell/sharedWrites';
 
 import {
   type ById,
@@ -31,9 +31,10 @@ import type { ComparePageProps } from './ComparePage';
 
 /** The compared builds and their scenarios: the same list while they are, as the engine asks go by it. */
 const useEntries = (state: Builds, library: Library) => {
+  const settings = shownSettingsOf(state);
   const now = comparedOf(shownComparing(state)).map(({ build }) => ({
     id: build.id,
-    scenario: comparedScenarioOf(state.shared, build.build, library),
+    scenario: comparedScenarioOf(settings, build.build, library),
   }));
   const [entries, setEntries] = useState(now);
   if (isSameList(entries, now)) return entries;

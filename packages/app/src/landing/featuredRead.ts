@@ -12,7 +12,7 @@ import { metricsOf, targetWords } from '@/results/results';
 import type { Build } from '@/shell/builds';
 import { checkedIn } from '@/shell/checkedBuilds';
 import { type Link, linkOf } from '@/shell/shareLink';
-import { scenarioOf } from '@/shell/sharedWrites';
+import { scenarioOf, settingsOf } from '@/shell/sharedWrites';
 
 import type { FeaturedBuild } from './featuredBuilds';
 
@@ -59,7 +59,8 @@ export const featuredFightOf = async (link: string, index: number): Promise<Feat
   const library = libraryOf(read);
   if (typeof library === 'string') throw fail(library);
   const build = must(read.builds.builds[0], 'A featured link carries one build');
-  return { hash, build, scenario: scenarioOf(read.builds.shared, build.build, library), library };
+  const settings = settingsOf(read.builds.shared, build.target);
+  return { hash, build, scenario: scenarioOf(settings, build.build, library), library };
 };
 
 /** A slot's mod as its tile shows it, or null where it is empty. */

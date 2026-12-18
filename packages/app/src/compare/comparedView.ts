@@ -5,6 +5,7 @@ import { openTab } from '@/shell/archive';
 import type { Build, Builds } from '@/shell/builds';
 import type { comparedOf } from '@/shell/compared';
 import { withShownBaseline } from '@/shell/comparisons';
+import { shownSettingsOf } from '@/shell/sharedWrites';
 import { defined } from '@/ui/props';
 
 import { columnOf } from './columns';
@@ -41,7 +42,10 @@ export const comparedViewOf = (of: Of) => {
   const { state, library, compared, entries, isFightOutOfDate } = of;
   const columns = compared.map((entry, index) => {
     const { id } = entry.build;
-    const scenario = entries[index]?.scenario ?? { ...state.shared, build: entry.build.build };
+    const scenario = entries[index]?.scenario ?? {
+      ...shownSettingsOf(state),
+      build: entry.build.build,
+    };
     const answers = {
       ...defined({
         reply: of.evaluated.get(id)?.reply,

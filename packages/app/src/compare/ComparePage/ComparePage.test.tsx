@@ -7,6 +7,8 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Engine } from '@/engine/connectEngine';
 import type { FightReply } from '@/engine/protocol';
 import type { Builds } from '@/shell/builds';
+import { comparisonsOf } from '@/shell/comparisons';
+import { targetOf } from '@/shell/targets';
 import { comparedState, SIX_PICKS } from '@/testing/comparison';
 import { engineNow } from '@/testing/engine';
 import { felarx } from '@/testing/fight';
@@ -61,6 +63,27 @@ describe('ComparePage', () => {
     expect(onChange.mock.lastCall?.[0].comparisons?.[0]?.compared.baseline).toBe('2');
     await userEvent.click(screen.getByRole('button', { name: 'Open C · Felarx · Coat' }));
     expect(onChange.mock.lastCall?.[0].selected).toBe('3');
+  });
+
+  it('fights every build against its own target, which it changes alone (ABA-585)', async () => {
+    const evaluate = vi.fn<Engine['evaluate']>((scenario) => engineNow.evaluate(scenario));
+    const target = { ...targetOf(three.shared), distance: 30 };
+    const own = { ...target, distance: 5 };
+    const builds = three.builds.map((build, index) =>
+      index === 0 ? { ...build, target: own } : build,
+    );
+    const comparisons = comparisonsOf(three).map((each) => ({ ...each, target }));
+    const { onChange } = renderPage(
+      { ...engineHere(), evaluate },
+      { ...three, builds, comparisons },
+    );
+    await waitFor(() => expect(evaluate).toHaveBeenCalledTimes(3));
+    const distances = evaluate.mock.calls.map(([scenario]) => (scenario as Scenario).distance);
+    expect(distances).toEqual([30, 30, 30]);
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Steel Path' }));
+    const next = onChange.mock.lastCall?.[0];
+    expect(next?.comparisons?.[0]?.target?.enemy.steelPath).toBe(!target.enemy.steelPath);
+    expect(next?.builds).toBe(builds);
   });
 
   it('fights every build again on Run again, counting the runs of all of them', async () => {

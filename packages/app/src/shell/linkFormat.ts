@@ -7,6 +7,8 @@ import { type Build, type Builds, shownBuild, withSlots } from './builds';
 import { changesFrom, withChanges } from './changes';
 import { type Comparison, comparedOf, renumbered } from './compared';
 import { comparingIn, shownComparison } from './comparisons';
+import { settingsOf } from './sharedWrites';
+import { targetOf } from './targets';
 
 /**
  * What format 2 leaves out (ABA-403): the app's defaults as they were when it was made, a bare
@@ -38,25 +40,32 @@ const BASE = {
   ],
 } as const;
 
-/** The build on screen alone, as a link carries it: Pavel's call (ABA-400). */
-export const shownOnly = (builds: Builds): Builds => ({
-  builds: [{ ...shownBuild(builds), id: '1' }],
-  selected: '1',
-  nextId: 2,
-  shared: builds.shared,
-});
+/** The build on screen alone, as a link carries it (ABA-400), its target as the shared one. */
+export const shownOnly = (builds: Builds): Builds => {
+  const { target, ...build } = shownBuild(builds);
+  return {
+    builds: [{ ...build, id: '1' }],
+    selected: '1',
+    nextId: 2,
+    shared: settingsOf(builds.shared, target),
+  };
+};
 
-/** On a comparison, the builds it compares alone, numbered from 1, as a link carries them (ABA-417). */
+/**
+ * On a comparison, the builds it compares alone, numbered from 1, as a link carries them (ABA-417),
+ * its target as the shared one; a build without its own keeps the one it fought, where they differ.
+ */
 export const comparedOnly = (builds: Builds, comparison: Comparison): Builds => {
   const view = comparingIn(builds, comparison);
   const all = comparedOf(view).map(({ build }) => build);
   const ids = new Map(all.map(({ id }, index) => [id, String(index + 1)]));
   const id = `c${String(all.length + 1)}`;
+  const fought = comparison.target === undefined ? {} : { target: targetOf(builds.shared) };
   return {
-    builds: all.map((build, index) => ({ ...build, id: String(index + 1) })),
+    builds: all.map((build, index) => ({ ...fought, ...build, id: String(index + 1) })),
     selected: id,
     nextId: all.length + 2,
-    shared: builds.shared,
+    shared: settingsOf(builds.shared, comparison.target),
     comparisons: [{ id, compared: renumbered(view, ids) }],
   };
 };
@@ -83,21 +92,21 @@ export const rebuilt = (build: Build): Build =>
  * one Compare tab's, then the target and run settings and the graphs, each as it changes the base.
  */
 export const formatTwoOf = (builds: Builds, graphs: readonly Graph[]) => {
+  const carried = sharedOf(builds);
   const rest = {
-    shared: changesFrom(builds.shared, BASE.shared),
+    shared: changesFrom(carried.shared, BASE.shared),
     graphs: changesFrom(graphs, BASE.graphs),
   };
-  const shown = shownComparison(builds);
-  if (shown === undefined) {
-    const build = changesFrom(leanBuild({ ...shownBuild(builds), id: '1' }), BASE.build);
+  const comparison = carried.comparisons?.[0];
+  if (comparison === undefined) {
+    const build = changesFrom(leanBuild(shownBuild(carried)), BASE.build);
     return { format: 2, build, ...rest };
   }
-  const compared = comparedOnly(builds, shown);
   return {
     format: 2,
     selected: COMPARE,
-    builds: compared.builds.map((build) => changesFrom(leanBuild(build), BASE.build) ?? {}),
-    compared: compared.comparisons?.[0]?.compared,
+    builds: carried.builds.map((build) => changesFrom(leanBuild(build), BASE.build) ?? {}),
+    compared: comparison.compared,
     ...rest,
   };
 };
