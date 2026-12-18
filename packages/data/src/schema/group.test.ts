@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { scenario } from '@/testing/fixtures';
 
+import { roleOf } from './enemy';
+
 import { scenarioSchema } from './scenario';
 
 const value = { rule: 'value' };
@@ -40,5 +42,13 @@ describe('a scenario with a group', () => {
     ['places and a preset', { ...formed, placed: [{ id: 'lancer', x: 0, y: 12 }] }, false],
   ])('%s', (_name, group, isValid) => {
     expect(scenarioSchema.safeParse({ ...scenario, group }).success).toBe(isValid);
+  });
+});
+
+describe('an enemy’s role', () => {
+  it('counts an enemy with no role an Eximus where it is flagged one, and otherwise the rest', () => {
+    expect(roleOf({})).toBe('fodder');
+    expect(roleOf({ flags: ['eximus'] })).toBe('eximus');
+    expect(roleOf({ flags: ['eximus'], role: 'heavy' })).toBe('heavy');
   });
 });

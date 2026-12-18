@@ -5,12 +5,12 @@ import { notesFor } from '../read';
 
 import { enemyOf } from './enemy';
 
-const entryOf = (faction: string, multis: readonly string[]) => ({
-  General: { Name: 'Somebody', Faction: faction, Type: 'Ranged' },
+const entryOf = (faction: string, multis: readonly string[], type = 'Ranged') => ({
+  General: { Name: 'Somebody', Faction: faction, Type: type },
   Stats: { Health: 100, BaseLevel: 1, Multis: multis },
 });
 
-const read = (faction: string, multis: readonly string[]) => {
+const read = (faction: string, multis: readonly string[], type?: string) => {
   const notes: Note[] = [];
   const context = {
     notes: notesFor('Somebody', notes),
@@ -18,7 +18,7 @@ const read = (faction: string, multis: readonly string[]) => {
     table: new Map(),
     key: 'Somebody',
   };
-  return { enemy: enemyOf(entryOf(faction, multis), context), notes };
+  return { enemy: enemyOf(entryOf(faction, multis, type), context), notes };
 };
 
 describe('an enemy the parts table doesn’t list (ABA-162)', () => {
@@ -41,5 +41,18 @@ describe('an enemy the parts table doesn’t list (ABA-162)', () => {
   it('says so where its Multis name another part, or none', () => {
     expect(read('Grineer', ['Gun: 0.5x']).notes).toHaveLength(1);
     expect(read('Grineer', []).notes).toHaveLength(1);
+  });
+});
+
+describe('an enemy’s role (ABA-564)', () => {
+  it.each([
+    ['Ranged', 'fodder'],
+    ['Heavy Ranged', 'heavy'],
+    ['Heavy', 'heavy'],
+    ['Assasin', 'heavy'],
+    ['Field Boss', 'heavy'],
+    ['', 'fodder'],
+  ])('is %j’s', (type, role) => {
+    expect(read('Grineer', ['Head: 3.0x'], type).enemy.role).toBe(role);
   });
 });

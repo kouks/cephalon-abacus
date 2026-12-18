@@ -21,7 +21,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     },
     {
       "id": "malice",
@@ -41,7 +42,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     },
     {
       "id": "mania",
@@ -61,7 +63,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     },
     {
       "id": "misery",
@@ -81,7 +84,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     },
     {
       "id": "torment",
@@ -101,7 +105,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     },
     {
       "id": "violence",
@@ -121,7 +126,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss", "hasAttenuation"]
+      "flags": ["boss", "hasAttenuation"],
+      "role": "heavy"
     }
   ]
 }

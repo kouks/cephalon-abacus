@@ -1,9 +1,13 @@
 import { z } from 'zod';
 
+import type { Role } from './enemy';
 import { itemIdSchema, nonNegative, object, positive, positiveInt } from './primitives';
 
 /** The formation presets a group stands in (BIBLE §18). The engine lays each out. */
 export const FORMATIONS = ['hallway', 'single-file', 'spread', 'packs', 'huddle'] as const;
+
+/** Value targeting's order of the roles (BIBLE §18): Eximus first, then heavies, then the rest. */
+export const VALUE_ORDER: readonly Role[] = ['eximus', 'heavy', 'fodder'];
 
 /** The most enemies a group holds. */
 export const MOST_IN_GROUP = 40;

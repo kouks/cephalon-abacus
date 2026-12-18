@@ -19,7 +19,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "gruzzling-eximus",
@@ -37,7 +38,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "face", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "hurling-fragment",
@@ -52,7 +54,8 @@
       "baseShield": 0,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "rogue-arcocanid",
@@ -70,7 +73,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "rogue-arcocanid-eximus",
@@ -88,7 +92,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1.5, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "rogue-culverin",
@@ -113,7 +118,8 @@
           "promotes": true,
           "health": { "amount": 4, "grows": true, "count": 2, "selfDestruct": 3 }
         }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "rogue-culverin-eximus",
@@ -138,7 +144,8 @@
           "health": { "amount": 4, "grows": true, "count": 2, "selfDestruct": 3 }
         }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "rupturing-fragment",
@@ -153,7 +160,8 @@
       "baseShield": 0,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "shuffling-fragment",
@@ -168,7 +176,8 @@
       "baseShield": 0,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "fodder"
     },
     {
       "id": "shuffling-fragment-eximus",
@@ -183,7 +192,8 @@
       "baseArmor": 0,
       "baseOverguard": 12,
       "bodyParts": [{ "id": "body", "multiplier": 1 }],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "the-anatomizer",
@@ -198,7 +208,8 @@
       "baseShield": 0,
       "baseArmor": 0,
       "baseOverguard": 0,
-      "bodyParts": [{ "id": "body", "multiplier": 1 }]
+      "bodyParts": [{ "id": "body", "multiplier": 1 }],
+      "role": "heavy"
     },
     {
       "id": "the-anatomizer-eximus",
@@ -213,7 +224,8 @@
       "baseArmor": 0,
       "baseOverguard": 12,
       "bodyParts": [{ "id": "body", "multiplier": 1 }],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "the-severed-warden",
@@ -231,7 +243,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 0 },
         { "id": "arms", "multiplier": 1, "countsAs": ["weakPoint"] }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "the-severed-warden-eximus",
@@ -249,7 +262,8 @@
         { "id": "body", "multiplier": 0 },
         { "id": "arms", "multiplier": 1, "countsAs": ["weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "the-unseeing-herald",
@@ -267,7 +281,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "orb-inside-mouth", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "the-unseeing-herald-eximus",
@@ -285,7 +300,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "orb-inside-mouth", "multiplier": 2, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     }
   ]
 }

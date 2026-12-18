@@ -260,6 +260,118 @@
           }
         ]
       }
+    },
+    {
+      "enemy": "napalm",
+      "reason": "Role: a heavy, as the wiki's Napalm page and its Kuva and Tusk variants' Type say; its own entry gives none.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "nightwatch-bombard",
+      "reason": "Role: a heavy, as every other Bombard's Type says; its entry gives Ranged.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "kuva-guardian",
+      "reason": "Role: a special unit, immune but to its weapon's window (its page), as BIBLE §18's heavies; its Type gives Melee.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "demolisher-kuva-guardian",
+      "reason": "Role: a Demolisher, Disruption's special unit (its page), as BIBLE §18's heavies; its Type gives none.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "demolisher-thrasher",
+      "reason": "Role: a Demolisher, Disruption's special unit (its page), as BIBLE §18's heavies; its Type gives Melee.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "demolisher-expired",
+      "reason": "Role: a Demolisher, Disruption's special unit (its page), as BIBLE §18's heavies; its Type gives none.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "demolisher-anti-moa",
+      "reason": "Role: a Demolisher, Disruption's special unit (its page), as BIBLE §18's heavies; its Type gives none.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "brood-mother",
+      "reason": "Role: a special unit that spawns Maggots (its page), as BIBLE §18's heavies; its Type gives none.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "drahk-master",
+      "reason": "Role: a special unit that summons Drahks (its page, Support / Summoner), as BIBLE §18's heavies.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "corrupted-drahk-master",
+      "reason": "Role: a special unit that summons Drahks (its page, Support / Summoner), as BIBLE §18's heavies.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "kuva-drahk-master",
+      "reason": "Role: a special unit that summons Drahks (its page, Support / Summoner), as BIBLE §18's heavies.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "the-severed-warden",
+      "reason": "Role: one of the Murmur's special units (its page), as BIBLE §18's heavies; its Type gives Support.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "the-unseeing-herald",
+      "reason": "Role: one of the Murmur's special units (its page), as BIBLE §18's heavies; its Type gives Support.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "thrax-centurion",
+      "reason": "Role: an elite Thrax (its page), as BIBLE §18's heavies; its Type gives Melee.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "thrax-legatus",
+      "reason": "Role: an elite Thrax (its page), as BIBLE §18's heavies; its Type gives Ranged.",
+      "fields": {
+        "role": "heavy"
+      }
+    },
+    {
+      "enemy": "zanuka",
+      "reason": "Role: Alad V's hunter, as the Zanuka Hunter's Type (Assassin) says, as BIBLE §18's heavies.",
+      "fields": {
+        "role": "heavy"
+      }
     }
   ],
   "additions": [

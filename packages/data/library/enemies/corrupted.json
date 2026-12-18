@@ -19,7 +19,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "corrupted-bombard-eximus",
@@ -37,7 +38,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "corrupted-butcher",
@@ -55,7 +57,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corrupted-butcher-eximus",
@@ -73,7 +76,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "corrupted-crewman",
@@ -91,7 +95,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corrupted-crewman-eximus",
@@ -109,7 +114,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"] }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "corrupted-drahk",
@@ -127,7 +133,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1.875, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corrupted-drahk-master",
@@ -145,7 +152,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "corrupted-heavy-gunner",
@@ -163,7 +171,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "heavy"
     },
     {
       "id": "corrupted-heavy-gunner-eximus",
@@ -181,7 +190,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "corrupted-jackal",
@@ -201,7 +211,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] }
       ],
       "statusCaps": { "cold": 4 },
-      "flags": ["boss"]
+      "flags": ["boss"],
+      "role": "heavy"
     },
     {
       "id": "corrupted-lancer",
@@ -219,7 +230,8 @@
       "bodyParts": [
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corrupted-lancer-eximus",
@@ -237,7 +249,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 3, "countsAs": ["head", "weakPoint"], "headcrit": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     },
     {
       "id": "corrupted-moa",
@@ -256,7 +269,8 @@
         { "id": "body", "multiplier": 1 },
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2 }
-      ]
+      ],
+      "role": "fodder"
     },
     {
       "id": "corrupted-moa-eximus",
@@ -275,7 +289,8 @@
         { "id": "head", "multiplier": 1, "countsAs": ["head", "weakPoint"] },
         { "id": "fanny-pack", "multiplier": 2 }
       ],
-      "flags": ["eximus"]
+      "flags": ["eximus"],
+      "role": "eximus"
     }
   ]
 }

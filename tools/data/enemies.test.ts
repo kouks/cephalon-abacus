@@ -204,3 +204,27 @@ describe('the enemies at levels 50 and 150', () => {
     expect(rounded(statsAt('charger-eximus', 150, true))).toEqual([3262854, 0, 0, 281865]);
   });
 });
+
+describe('each enemy’s role (ABA-564, BIBLE §18)', () => {
+  const all = [...library.enemies.values()];
+
+  it('is set on every enemy of the library, an Eximus’s and a boss’s by its flag', () => {
+    expect(all.filter(({ role }) => role === undefined).map(({ id }) => id)).toEqual([]);
+    const isEximus = all.filter(({ flags = [] }) => flags.includes('eximus'));
+    expect(isEximus.every(({ role }) => role === 'eximus')).toBe(true);
+    expect(all.filter(({ role }) => role === 'eximus')).toHaveLength(isEximus.length);
+    const bosses = all.filter(({ flags = [] }) => flags.includes('boss'));
+    expect(bosses.every(({ role }) => role === 'heavy')).toBe(true);
+  });
+
+  it('makes heavy and special units heavies, and leaves the rest', () => {
+    const roleOf = (id: string) => must(library.enemies.get(id), `No ${id}`).role;
+    const heavies = ['heavy-gunner', 'bombard', 'napalm', 'ancient-healer', 'toxic-ancient'];
+    expect(heavies.map(roleOf)).toEqual(heavies.map(() => 'heavy'));
+    const special = ['demolisher-thrasher', 'kuva-guardian', 'drahk-master', 'brood-mother'];
+    expect(special.map(roleOf)).toEqual(special.map(() => 'heavy'));
+    const rest = ['lancer', 'butcher', 'crewman', 'charger', 'battalyst', 'corrupted-lancer'];
+    expect(rest.map(roleOf)).toEqual(rest.map(() => 'fodder'));
+    expect(roleOf('heavy-gunner-eximus')).toBe('eximus');
+  });
+});
