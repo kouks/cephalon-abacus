@@ -38,27 +38,55 @@ const ticksAt = (stack: Pick<OnPulse, 'dot' | 'endsAt'>, status: string, at: num
  * The stacks of a status that tick on a pulse at a time: those of a status whose stacks tick
  * together, with a seed, that last to it. Blast's carry a seed too, but go off on their own.
  */
+const isOnPulse = (stack: Stack, status: string, at: number): stack is OnPulse => {
+  const { dot, endsAt, amount } = stack;
+  if (dot === undefined || amount <= 0) return false;
+  return ruleOf({ dot }, status)?.ticksTogether === true && ticksAt({ dot, endsAt }, status, at);
+};
+
 const onPulseAt = ({ statuses }: EnemyState, status: string, at: number): readonly OnPulse[] =>
-  (statuses.get(status) ?? []).filter((stack): stack is OnPulse => {
-    const { dot, endsAt, amount } = stack;
-    if (dot === undefined || amount <= 0) return false;
-    return ruleOf({ dot }, status)?.ticksTogether === true && ticksAt({ dot, endsAt }, status, at);
-  });
+  (statuses.get(status) ?? []).filter((stack) => isOnPulse(stack, status, at));
 
 type Started = { readonly pulsing: Pulsing; readonly next: readonly PulseTick[] };
+
+/**
+ * When a list's stacks with a seed landed. Lists never change, and a fight asks after every event,
+ * most of them ticks that land none, so each list is read once (ABA-517).
+ */
+const landings = new WeakMap<readonly Stack[], ReadonlySet<number>>();
+
+const landingsOf = (stacks: readonly Stack[]): ReadonlySet<number> => {
+  const known = landings.get(stacks);
+  if (known !== undefined) return known;
+  const times = new Set(stacks.flatMap(({ dot }) => (dot === undefined ? [] : [dot.since])));
+  landings.set(stacks, times);
+  return times;
+};
+
+/** The first of a status's stacks on the pulse that lands at the state's time, without a list of them. */
+const landingAt = ({ statuses, at }: EnemyState, status: string): OnPulse | undefined => {
+  const stacks = statuses.get(status) ?? [];
+  if (!landingsOf(stacks).has(at)) return undefined;
+  return stacks.find(
+    (stack): stack is OnPulse => stack.dot?.since === at && isOnPulse(stack, status, at),
+  );
+};
 
 /**
  * The pulses a moment starts: of each status a stack of which lands then, and no pulse runs. The
  * first stack ticks at once, or after its status's delay; a stack that comes while the pulse runs
  * waits for its next pulse. The stacks left when a pulse stops have ticked their last, and start none.
+ * A fight asks after every event, so a status whose pulse runs isn't looked into (ABA-517).
  */
 export const pulsesStarted = (state: EnemyState, pulsing: Pulsing): Started => {
   const next = [...state.statuses.keys()].flatMap((status): readonly PulseTick[] => {
-    const landing = onPulseAt(state, status, state.at).find(({ dot }) => dot.since === state.at);
+    if (pulsing.has(status)) return [];
+    const landing = landingAt(state, status);
     const rule = landing === undefined ? undefined : ruleOf(landing, status);
-    if (rule === undefined || pulsing.has(status)) return [];
+    if (rule === undefined) return [];
     return [{ kind: 'pulseTick', at: state.at + rule.delay, status }];
   });
+  if (next.length === 0) return { pulsing, next };
   return { pulsing: new Set([...pulsing, ...next.map(({ status }) => status)]), next };
 };
 

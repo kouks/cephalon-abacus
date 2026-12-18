@@ -60,6 +60,16 @@ describe('a tick on the enemy as it is when the tick lands (BIBLE §8)', () => {
     expect(valueOf(after.factors, 'amplifier')).toBe(1);
   });
 
+  it('meets the statuses each tick of a moment finds, of one attack as of any (ABA-517)', () => {
+    const { fight, state } = enemyWith({});
+    const { statuses } = enemyWith({}, { virus: 2 }).state;
+    const proc = procOf();
+    const plain = land(at(state, 2), proc, fight).tick;
+    const amplified = land(at({ ...state, statuses }, 2), proc, fight).tick;
+    const amplifiers = [plain, amplified].map(({ factors }) => valueOf(factors, 'amplifier'));
+    expect(amplifiers).toEqual([1, 2.25]);
+  });
+
   it('meets Magnetic on shields, which a bleed wears down and a poison skips', () => {
     const { fight, state } = enemyWith({ shield: 200 }, { disrupt: 1, virus: 1 });
     const bleed = land(at(state, 1), procOf(), fight);

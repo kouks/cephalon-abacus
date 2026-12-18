@@ -10,7 +10,8 @@ import { seededDraws, seedsFrom } from '@/resolve/seeded';
 import { fightUntil } from '@/timeline/fight';
 
 import { buildMetrics } from './buildMetrics';
-import { bodyOf } from './fightBody';
+import type { Totals } from './fightBody';
+import { bodyOf, totalsOf } from './fightBody';
 import { setupOf } from './fightSetup';
 import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
 import { DEFAULT_RUNS, DEFAULT_SEED, mergedRuns, runsIn } from './runs';
@@ -87,3 +88,18 @@ export const simulationRuns = (
   library: Library,
   { assumptions = {}, ...range }: Omit<SimulationOptions, 'onProgress'> & Range,
 ): RunsPart => runsIn(scenario, fighterOf(scenario, library, assumptions), range);
+
+/**
+ * An expected-value fight's totals alone, whatever the scenario's mode: `simulation`'s, without the
+ * timeline, summary or traces, which take a share of its time. What gains need (ABA-517).
+ */
+export const expectedTotals = (
+  scenario: Scenario,
+  library: Library,
+  { assumptions = {} }: Pick<SimulationOptions, 'assumptions'> = {},
+): Totals => {
+  const { attackId } = buildMetrics(scenario, library, assumptions);
+  const loadout = makeLoadout(scenario, library, assumptions);
+  const setup = setupOf(scenario, { loadout, attackId, roller: EXPECTED_ROLLER });
+  return totalsOf(fightUntil(setup, scenario.duration), scenario.duration);
+};

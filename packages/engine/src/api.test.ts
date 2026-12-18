@@ -11,9 +11,9 @@ import {
   mod,
   SERRATION,
 } from '@/testing/build';
-import { attackOf } from '@/testing/metrics';
+import { attackOf, fightOf } from '@/testing/metrics';
 
-import { API_VERSION, evaluate, simulate } from './api';
+import { API_VERSION, evaluate, fightDps, simulate } from './api';
 
 const modules = [SERRATION, GALVANIZED_CHAMBER];
 const library = makeLibrary(modules);
@@ -201,5 +201,35 @@ describe('simulate', () => {
     expect(() => simulate({ ...short, build }, library)).toThrow('No weapon "nothing"');
     const enemy = { ...short.enemy, id: 'nobody' };
     expect(() => simulate({ ...short, enemy }, library)).toThrow('No enemy "nobody"');
+  });
+});
+
+describe('fightDps (ABA-517)', () => {
+  const slashing = attackOf('normal', { damage: { slash: 200 }, statusChance: 1 });
+  const shielded = { ...enemy, id: 'shielded', baseShield: 400, baseHealth: 2000 };
+  const onShielded = { enemy: { id: 'shielded', level: 1, steelPath: false, modifiers: [] } };
+  const fights = [
+    ['a dummy that lives through it', {}],
+    ['procs, and their ticks', { attacks: [slashing] }],
+    ['shields, and a kill', { attacks: [slashing], enemies: [shielded], scenario: onShielded }],
+    ['a Monte Carlo scenario, in expected value', { scenario: { mode: 'montecarlo', runs: 4 } }],
+  ] as const;
+
+  const both = (setup: (typeof fights)[number][1]) => {
+    const { scenario, library: built } = fightOf(setup);
+    const { direct, dot, lasted, timeToKill } = simulate({ ...scenario, mode: 'expected' }, built);
+    const totals = { direct, dot, lasted, ...(timeToKill === undefined ? {} : { timeToKill }) };
+    return { totals, alone: fightDps(scenario, built) };
+  };
+
+  it.each(fights)('deals and lasts what simulate’s fight does: %s', (_, setup) => {
+    const { totals, alone } = both(setup);
+    expect(alone).toStrictEqual(totals);
+  });
+
+  it('has fights with ticks and a kill among them', () => {
+    const { totals } = both(fights[2][1]);
+    expect(totals.dot).toBeGreaterThan(0);
+    expect(totals.timeToKill).toBeLessThan(20);
   });
 });

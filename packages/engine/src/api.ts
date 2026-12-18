@@ -15,7 +15,8 @@ import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Range, RunsPart } from '@/metrics/runs';
 import { DEFAULT_RUNS as RUNS, mergedRuns } from '@/metrics/runs';
 import type { Simulation, SimulationOptions } from '@/metrics/simulation';
-import { simulation, simulationRuns } from '@/metrics/simulation';
+import { expectedTotals, simulation, simulationRuns } from '@/metrics/simulation';
+import type { Totals } from '@/metrics/fightBody';
 
 export type { Assumption, AssumptionName, Assumptions } from '@/assumptions';
 export type { Contribution, Warning } from '@/build/types';
@@ -85,6 +86,19 @@ export const simulate = (
   const fought = simulation(scenario, library, { assumptions: all, onProgress });
   return { apiVersion: API_VERSION, ...fought, assumed: read() };
 };
+
+export type { Totals } from '@/metrics/fightBody';
+
+/**
+ * What an expected-value fight deals and how long it lasts, whatever the scenario's mode: `simulate`'s
+ * direct, DoT, lasted and time to kill, without the timeline, summary or traces, in a share of the
+ * time. Gains fight the build once for each module (ABA-517). Throws as `simulate` does.
+ */
+export const fightDps = (
+  scenario: Scenario,
+  library: Library,
+  { assumptions = {} }: Options = {},
+): Totals => expectedTotals(scenario, library, { assumptions });
 
 /** How many times Monte Carlo fights when the scenario doesn't say. */
 export const DEFAULT_RUNS = RUNS;

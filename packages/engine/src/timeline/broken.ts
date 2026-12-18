@@ -10,6 +10,9 @@ export type Broken = { readonly overguard: number; readonly shield: number };
 
 export const NOTHING_BROKEN: Broken = { overguard: 0, shield: 0 };
 
+/** Whether a layer is likely to have broken at all: most hits and ticks break none (ABA-517). */
+export const isAnyBroken = ({ overguard, shield }: Broken) => overguard > 0 || shield > 0;
+
 /** How much of a hit or tick breaks a layer: the share of its outcomes that leave none of what was. */
 const brokenShare = (layer: Layer, before: LayersLeft, outcomes: Outcomes) =>
   before[layer] <= 0

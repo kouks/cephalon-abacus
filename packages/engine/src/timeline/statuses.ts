@@ -49,21 +49,35 @@ export type Added = {
 
 export const NO_STATUSES: Statuses = new Map();
 
-const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
-
 const liveAt = (stacks: readonly Stack[], at: number) => stacks.filter(({ endsAt }) => endsAt > at);
 
 /** How likely some of these stacks are there: 1 − Π(1 − share), with a share of at most 1. */
 export const presenceOf = (stacks: readonly Pick<Stack, 'amount'>[]): number =>
   1 - stacks.reduce((none, { amount }) => none * (1 - Math.min(amount, 1)), 1);
 
-/** How many status types are on the enemy at a time, each as likely as some of its stacks are there. */
-export const statusTypesAt = (statuses: Statuses, at: number): number =>
-  sum([...statuses.values()].map((stacks) => presenceOf(liveAt(stacks, at))));
+/**
+ * How likely some of the stacks live at a time are there: `presenceOf` their live ones, in one pass.
+ * A fight asks this for every tick, so it builds no arrays (ABA-517).
+ */
+const livePresence = (stacks: readonly Stack[], at: number): number => {
+  let none = 1;
+  for (const { endsAt, amount } of stacks) if (endsAt > at) none *= 1 - Math.min(amount, 1);
+  return 1 - none;
+};
 
-/** How many stacks of a status are live at a time: a share in expected value. */
-export const stacksAt = (statuses: Statuses, status: string, at: number): number =>
-  sum(liveAt(statuses.get(status) ?? [], at).map(({ amount }) => amount));
+/** How many status types are on the enemy at a time, each as likely as some of its stacks are there. */
+export const statusTypesAt = (statuses: Statuses, at: number): number => {
+  let types = 0;
+  for (const stacks of statuses.values()) types += livePresence(stacks, at);
+  return types;
+};
+
+/** How many stacks of a status are live at a time: a share in expected value. Added up in order. */
+export const stacksAt = (statuses: Statuses, status: string, at: number): number => {
+  let live = 0;
+  for (const { endsAt, amount } of statuses.get(status) ?? []) if (endsAt > at) live += amount;
+  return live;
+};
 
 /** Each status's live stacks at a time: shares in expected value. */
 export const stacksOn = (statuses: Statuses, at: number): ReadonlyMap<string, number> =>
@@ -72,9 +86,15 @@ export const stacksOn = (statuses: Statuses, at: number): ReadonlyMap<string, nu
 const mostOf = ({ stacking, cap = Number.POSITIVE_INFINITY }: StatusRule) =>
   Math.min(stacking.kind === 'capped' ? stacking.most : Number.POSITIVE_INFINITY, cap);
 
-/** The newest stacks up to the most: the oldest go first, however long they have left. */
+/**
+ * The newest stacks up to the most: the oldest go first, however long they have left. Most adds go
+ * over no most, and keep the list as it is (ABA-517).
+ */
 const keepNewest = (stacks: readonly Stack[], most: number): readonly Stack[] => {
-  let excess = sum(stacks.map(({ amount }) => amount)) - most;
+  let total = 0;
+  for (const { amount } of stacks) total += amount;
+  let excess = total - most;
+  if (excess <= 0) return stacks;
   return stacks.flatMap((stack) => {
     if (excess <= 0) return [stack];
     const cut = Math.min(stack.amount, excess);

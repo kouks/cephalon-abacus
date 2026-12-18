@@ -32,17 +32,25 @@ const tracedOf = ({ hit, amount }: Fought['hits'][number]) =>
 /** Every trace, or as many as are kept. */
 type Tracing = { readonly duration: number; readonly isFull: boolean };
 
+/** What a fight dealt, and how long it lasted: all its DPS is worked out from. */
+export type Totals = Pick<Body, 'timeToKill' | 'lasted' | 'direct' | 'dot'>;
+
+/** What a fight dealt, until the enemy died or the duration was up. */
+export const totalsOf = ({ hits, ticks, diedAt }: Fought, duration: number): Totals => ({
+  ...(diedAt === undefined ? {} : { timeToKill: diedAt }),
+  lasted: diedAt ?? duration,
+  direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
+  dot: ticks.reduce((sum, tick) => sum + tickDamageOf(tick), 0),
+});
+
 /** What one fight did, until the enemy died or the duration was up. */
 export const bodyOf = (fought: Fought, { duration, isFull }: Tracing): Body => {
-  const { hits, ticks, swaps, diedAt } = fought;
-  const lasted = diedAt ?? duration;
+  const { hits, ticks, swaps } = fought;
+  const totals = totalsOf(fought, duration);
   const kept = <Trace>(traces: readonly Trace[]) => (isFull ? traces : sampleTraces(traces));
   return {
-    ...(diedAt === undefined ? {} : { timeToKill: diedAt }),
-    lasted,
-    direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
-    dot: ticks.reduce((sum, tick) => sum + tickDamageOf(tick), 0),
-    series: seriesOf(fought, lasted),
+    ...totals,
+    series: seriesOf(fought, totals.lasted),
     trace: kept(hits.map(tracedOf)),
     ticks: kept(ticks),
     ...(swaps.length === 0 ? {} : { swaps }),
