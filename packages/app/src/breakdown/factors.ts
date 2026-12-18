@@ -68,7 +68,7 @@ export const nameOfFactor = (own: readonly Factor[]) => {
 };
 
 /** A damage type's name from its id: "Cold". */
-const typeName = (type: string) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`;
+export const typeName = (type: string) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`;
 
 /** The type a debuff makes the enemy take more of, where it is one: " Cold" for Hakchum's. */
 const typeTaken = (bucket: string) => {
@@ -97,12 +97,17 @@ const READ_WORDS: Readonly<Record<Kind, (amount: number, type: string) => string
 
 const isKind = (kind: string): kind is Kind => kind in READ_WORDS;
 
-/** ", from 10 Cold stacks on the target". */
-const readFrom = ({ read }: Contribution) => {
+/** "from 10 Cold stacks on the target": what a value that scales read, if it does. */
+export const readOf = ({ read }: Contribution) => {
   const [kind = '', type = ''] = read?.what.split(':') ?? [];
   return read === undefined || !isKind(kind)
-    ? ''
-    : `, from ${READ_WORDS[kind](read.amount, typeName(type))}`;
+    ? undefined
+    : `from ${READ_WORDS[kind](read.amount, typeName(type))}`;
+};
+
+const readFrom = (effect: Contribution) => {
+  const words = readOf(effect);
+  return words === undefined ? '' : `, ${words}`;
 };
 
 /**

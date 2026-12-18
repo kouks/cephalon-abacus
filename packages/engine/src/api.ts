@@ -20,6 +20,7 @@ import type { Totals } from '@/metrics/fightBody';
 
 export type { Assumption, AssumptionName, Assumptions } from '@/assumptions';
 export type { Contribution, Warning } from '@/build/types';
+export type { StatStep, StepPart } from '@/build/steps';
 export type { EnemyStat, EnemyStats, ScalingTerm } from '@/enemy/scaleEnemy';
 export type { AttackMetrics } from '@/metrics/attackMetrics';
 export type { BurstFactor } from '@/metrics/burstFactors';

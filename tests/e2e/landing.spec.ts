@@ -29,6 +29,27 @@ test('a featured build’s card opens the build screen on its build (ABA-497)', 
   await expect(page.getByRole('button', { name: `A · ${name ?? ''}`, exact: true })).toBeVisible();
 });
 
+test('a stat a featured build changes opens its sums beside it, and axe finds nothing (ABA-583)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('region', { name: 'Featured builds' }).getByRole('link').first().click();
+  const damage = page
+    .getByRole('button', { name: /^Damage: .* → .*, where it comes from$/ })
+    .first();
+  // A mouse moves over the page before it reaches the button, which tells React Aria it's a mouse.
+  await page.mouse.move(5, 5);
+  await damage.hover();
+  const sums = page.getByRole('tooltip');
+  await expect(sums).toContainText('Base');
+  const value = await damage.locator('strong').textContent();
+  await expect(sums.locator('span').last()).toHaveText(value ?? '');
+  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(sums).toBeHidden();
+});
+
 test('its call picks a weapon, and the build screen starts on it', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Create your first build' }).first().click();

@@ -37,7 +37,7 @@ it('lists each stat as base and modded, and which mods changed', () => {
   const attack = somaWith(['serration']);
   if (attack === undefined) throw new Error('Soma Prime has no attack');
   const rows = statRowsOf(attack);
-  expect(rows.find(({ label }) => label === 'Damage')).toEqual({
+  expect(rows.find(({ label }) => label === 'Damage')).toMatchObject({
     label: 'Damage',
     base: '12',
     value: '31.8',

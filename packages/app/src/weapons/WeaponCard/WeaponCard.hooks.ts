@@ -2,14 +2,13 @@ import type { AttackMetrics } from '@abacus/engine';
 
 import type { Option } from '@/ui/options';
 
-import { withBonusDamage } from '../valence';
+import { ownDamageOf } from '../valence';
 import { attackRowsOf } from '../weaponText';
 import type { WeaponCardProps } from './WeaponCard';
 
 /** A firing mode's stats, its damage by type under its damage. */
 const sectionOf = ({ weapon, progenitor }: WeaponCardProps, attack: AttackMetrics) => {
-  const own = weapon.attacks.find(({ id }) => id === attack.attackId)?.damage ?? {};
-  const damage = withBonusDamage(own, progenitor);
+  const damage = ownDamageOf(weapon, attack.attackId, progenitor);
   return {
     id: attack.attackId,
     name: attack.name,

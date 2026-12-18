@@ -46,3 +46,9 @@ export const withBonusDamage = (
   const { element, pct } = progenitor;
   return { ...damage, [element]: (damage[element] ?? 0) + pct * own };
 };
+
+/** A firing mode's own damage by type, an Incarnon form's too, with the bonus: what its rows start from. */
+export const ownDamageOf = (weapon: Weapon, attackId: string, progenitor?: Progenitor) => {
+  const attacks = [...weapon.attacks, ...(weapon.incarnon?.attacks ?? [])];
+  return withBonusDamage(attacks.find(({ id }) => id === attackId)?.damage ?? {}, progenitor);
+};

@@ -17,7 +17,7 @@ import {
 import { gainsOf } from '@/shell/modSlots';
 import { sourceSharesOf } from '@/shell/runsSummary';
 import { warframeSummaryOf } from '@/shell/warframe';
-import { withBonusDamage } from '@/weapons/valence';
+import { ownDamageOf } from '@/weapons/valence';
 import { attackRowsOf, type StatRow } from '@/weapons/weaponText';
 
 /** A compared build as the sheet shows it (ABA-407): what is known of it so far. */
@@ -70,8 +70,8 @@ const statsOf = (result: Result, { scenario, library }: On) => {
   const weapon = library.weapons.get(scenario.build.weaponId);
   const attack = result.byAttack.find(({ attackId }) => attackId === result.attackId);
   if (weapon === undefined || attack === undefined) return undefined;
-  const own = weapon.attacks.find(({ id }) => id === attack.attackId)?.damage ?? {};
-  const damage = withBonusDamage(own, scenario.build.progenitor ?? weapon.progenitor);
+  const progenitor = scenario.build.progenitor ?? weapon.progenitor;
+  const damage = ownDamageOf(weapon, attack.attackId, progenitor);
   return attackRowsOf(attack, damage, weapon.melee !== undefined);
 };
 
