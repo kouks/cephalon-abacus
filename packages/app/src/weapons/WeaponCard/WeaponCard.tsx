@@ -6,9 +6,9 @@ import type { AttackMetrics } from '@abacus/engine';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
 import { subhead } from '@/ui/Band.css';
-import * as control from '@/ui/Control.css';
 import { Select } from '@/ui/Select/Select';
 
+import { StatValue } from '../StatValue/StatValue';
 import type { StatRow } from '../weaponText';
 import * as styles from './WeaponCard.css';
 import { useWeaponCard } from './WeaponCard.hooks';
@@ -27,19 +27,6 @@ export type WeaponCardProps = {
   readonly children?: ReactNode;
 };
 
-/** A stat the build changes reads base → modded; one it doesn't, its value alone. */
-const Value = ({ base, value, isChanged }: StatRow) =>
-  isChanged ? (
-    <>
-      {base}
-      <span aria-hidden="true"> → </span>
-      <span className={control.hidden}>, modded </span>
-      <strong className={styles.modded}>{value}</strong>
-    </>
-  ) : (
-    value
-  );
-
 const Stats = ({ rows }: { readonly rows: readonly StatRow[] }) => (
   <dl className={styles.stats}>
     {rows.map((row) => (
@@ -48,7 +35,7 @@ const Stats = ({ rows }: { readonly rows: readonly StatRow[] }) => (
           <DamageText>{row.label}</DamageText>
         </dt>
         <dd className={styles.value}>
-          <Value {...row} />
+          <StatValue row={row} />
         </dd>
       </div>
     ))}

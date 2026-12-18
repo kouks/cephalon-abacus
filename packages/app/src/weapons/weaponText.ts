@@ -2,23 +2,19 @@ import type { Attack } from '@abacus/data/schema/attack';
 import { USER_PREFIX } from '@abacus/data/schema/primitives';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import { slotSchema } from '@abacus/data/schema/weaponClass';
-import type { AttackMetrics } from '@abacus/engine';
+import type { AttackMetrics, StatStep } from '@abacus/engine';
 
 import { isHolstered } from '@/conditions/holster';
 import { formatDamage, formatRate, formatSeconds, formatShare, formatStat } from '@/format/numbers';
 import { formatUnit } from '@/format/units';
 import type { Option } from '@/ui/options';
 
-type Stat = { readonly base: number; readonly value: number };
+import { type SumBlock, sumsOf, type Units } from './statSums';
 
-/**
- * Damage as the arsenal totals it: every type after mods, elements and Impact, Puncture and Slash
- * mods too, the sum of the type rows under it; base, the weapon's own.
- */
-const totalDamageOf = ({ composition }: AttackMetrics): Stat => {
-  const { base, value } = composition.moddedBase;
-  const shares = [...composition.types.values()].reduce((sum, { ratio }) => sum + ratio, 0);
-  return { base, value: shares * value };
+type Stat = {
+  readonly base: number;
+  readonly value: number;
+  readonly steps: readonly StatStep[];
 };
 
 /** A stat as the card lists it: base → modded. */
@@ -29,14 +25,27 @@ export type StatRow = {
   readonly isChanged: boolean;
   /** A damage type, a part of the damage above it. */
   readonly isPart?: boolean;
+  /** Where a changed stat's value comes from, base first (ABA-583). */
+  readonly sums?: readonly SumBlock[];
+};
+
+/** A stat's row, and its sums where the build changes it. */
+const rowOf = (label: string, stat: Stat, units: Units): StatRow => {
+  const [base, value] = [units.format(stat.base), units.format(stat.value)];
+  const isChanged = base !== value;
+  const hasSums = isChanged && stat.steps.length > 0;
+  return { label, base, value, isChanged, ...(hasSums && { sums: sumsOf(stat.steps, units) }) };
 };
 
 const STATS: readonly (readonly [
   string,
   (attack: AttackMetrics) => Stat | undefined,
   (value: number) => string,
+  // A magazine's whole rounds, but its sums in tenths: 45 × (1 + 30%) is 58.5 before rounding.
+  ((value: number) => string)?,
 ])[] = [
-  ['Damage', totalDamageOf, formatStat],
+  // Damage as the arsenal totals it: every type after its bonuses, the sum of the type rows under it.
+  ['Damage', ({ composition }) => composition.damage, formatStat],
   ['Critical chance', ({ stats }) => stats.critChance, formatShare],
   [
     'Critical multiplier',
@@ -46,7 +55,7 @@ const STATS: readonly (readonly [
   ['Status chance', ({ stats }) => stats.statusChance, formatShare],
   ['Multishot', ({ stats }) => stats.multishot, formatStat],
   ['Fire rate', ({ stats }) => stats.fireRate, formatRate],
-  ['Magazine', ({ stats }) => stats.magazine, formatDamage],
+  ['Magazine', ({ stats }) => stats.magazine, formatDamage, formatStat],
   ['Reload', ({ stats }) => (isHolstered(stats) ? undefined : stats.reloadTime), formatSeconds],
   // The reload it replaces → holstered until the magazine is full (BIBLE §9).
   [
@@ -72,11 +81,10 @@ const labelOf = (label: string, isMelee: boolean) =>
 
 /** Each stat the attack has, base and modded, as the arsenal shows them; a melee weapon's in its words. */
 export const statRowsOf = (attack: AttackMetrics, isMelee = false): readonly StatRow[] =>
-  STATS.flatMap(([gunLabel, statOf, format]) => {
+  STATS.flatMap(([gunLabel, statOf, format, between = format]) => {
     const [label, stat] = [labelOf(gunLabel, isMelee), statOf(attack)];
     if (label === undefined || stat === undefined) return [];
-    const [base, value] = [format(stat.base), format(stat.value)];
-    return [{ label, base, value, isChanged: base !== value }];
+    return [rowOf(label, stat, { format, between })];
   });
 
 /**
@@ -87,9 +95,10 @@ export const typeRowsOf = (attack: AttackMetrics, damage: Attack['damage']): rea
   const total = attack.composition.moddedBase.value;
   return [...attack.composition.types]
     .filter(([, { ratio }]) => ratio > 0)
-    .map(([type, { ratio }]) => {
-      const [base, value] = [formatStat(damage[type] ?? 0), formatStat(ratio * total)];
-      return { label: wordsOf(type), base, value, isChanged: base !== value, isPart: true };
+    .map(([type, { ratio, steps }]) => {
+      const stat = { base: damage[type] ?? 0, value: ratio * total, steps };
+      const units = { format: formatStat, between: formatStat };
+      return { ...rowOf(wordsOf(type), stat, units), isPart: true };
     });
 };
 

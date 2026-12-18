@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { fn } from 'storybook/test';
+import { fn, userEvent, within } from 'storybook/test';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { library, weaponOf } from '@/testing/library';
@@ -94,4 +94,12 @@ export const Melee: Story = { args: cardOf('gram-prime', ['pressure-point', 'org
 /** Toxin and cold combine: Felarx deals Impact, Puncture and Slash, and Viral. */
 export const Elements: Story = {
   args: cardOf('felarx', ['contagious-spread', 'chilling-grasp']),
+};
+
+/** Where Damage comes from, open beside its row: its modded base, then each element (ABA-583). */
+export const Sums: Story = {
+  args: cardOf('felarx', ['serration', 'contagious-spread', 'chilling-grasp', 'point-strike']),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /^Damage: / }));
+  },
 };
