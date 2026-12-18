@@ -1,3 +1,4 @@
+import type { Point } from '@/group/formations';
 import { bodyOf } from '@/resolve/target';
 
 import type { TimelineEvent } from './events';
@@ -7,6 +8,13 @@ import { landed } from './landing';
 import type { Fight } from './pellet';
 import type { Strike } from './strikes';
 import { type Pulled, pullTrigger } from './trigger';
+
+/** A point `metres` short of another, toward the player at the origin. */
+export const shortOf = ({ x, y }: Point, metres: number): Point => {
+  const away = Math.hypot(x, y);
+  const share = away > 0 ? Math.max(away - metres, 0) / away : 0;
+  return { x: x * share, y: y * share };
+};
 
 /** A strike as it reaches another enemy than its target: on its body (BIBLE §18). */
 export const onBody = (strike: Strike, { target }: Fight): Strike => ({

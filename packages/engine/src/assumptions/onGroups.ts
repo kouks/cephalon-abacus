@@ -19,4 +19,12 @@ export const ON_GROUPS = {
     test: 'T-136',
     bible: '§18',
   },
+  /** If not: all around the player, a whole circle. */
+  swingArc: {
+    words: 'A melee swing reaches the enemies in its range in front of the player, a half circle.',
+    default: true,
+    settled: false,
+    test: 'T-137',
+    bible: '§18',
+  },
 } as const satisfies Readonly<Record<string, Assumption>>;

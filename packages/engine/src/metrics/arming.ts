@@ -45,6 +45,7 @@ export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
     ...(sniper === undefined ? {} : { sniper }),
     ...(hooked === undefined ? {} : { hooked }),
     ...(rotation === undefined ? {} : { rotation }),
+    ...(loadout.weapon.melee === undefined ? {} : { melee: loadout.weapon.melee }),
     ...swinging,
   };
 };

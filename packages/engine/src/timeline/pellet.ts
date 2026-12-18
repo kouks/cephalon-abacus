@@ -83,11 +83,11 @@ const landedOn = (state: EnemyState, strike: Strike, struck: Struck & Meeting): 
   const taken = takenFrom({ ...state, statuses: meets }, fight.library);
   const statusTypes = statusTypesAt(meets, state.at);
   const parts = partsPicked(roller, strike.parts, weight);
-  const { distance, reach, missBy } = strike;
+  const { distance, reach, missBy, followThrough } = strike;
   const outcomes = [...parts].map(([{ part, built: forPart }, amount]) => {
     const built = metEnemy(forPart, { taken, statusTypes, stacks: stacksOn(meets, state.at) });
     const { ramp, multishot } = struck;
-    const at = { target, part, distance, reach, missBy, ramp, multishot };
+    const at = { target, part, distance, reach, missBy, ramp, multishot, followThrough };
     const all = dealtOnLayers(built, at, defence);
     const tiers = roller.pick(new Map(all.map((tier) => [tier, tier.chance])), amount);
     const resolved = resolveHit(built, { ...at, defence, roller, crit: critDrawn(tiers) });

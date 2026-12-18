@@ -5,43 +5,9 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Contribution, Inflicted, Source, Switched } from '@/build/types';
 import type { Patched } from '@/hooks/patchAttack';
 
-/** The direct-damage chain's links (BIBLE §3), a DoT tick's (§8) and burst DPS's (§15); a final multiplier has its own. */
-export type FactorName =
-  | 'base'
-  | 'share'
-  | 'faction'
-  | `final.${string}`
-  | 'crit'
-  | 'attrition'
-  | 'bodyPart'
-  | 'range'
-  | 'falloff'
-  | 'ramp'
-  | 'multishot'
-  | 'combo'
-  | 'sniperCombo'
-  | 'stance'
-  | 'landing'
-  | 'radialFalloff'
-  | 'vulnerability'
-  | 'layer'
-  | 'armor'
-  | 'amplifier'
-  | 'overguard'
-  | 'reduction'
-  | 'least'
-  | 'gate'
-  | 'attenuation'
-  | 'adaptation'
-  | 'hitCap'
-  | 'seed'
-  | 'onBreak'
-  | 'coefficient'
-  | 'element'
-  | 'headshot'
-  | 'statusDamage'
-  | 'extraHits'
-  | 'fireRate';
+import type { FactorName } from './factorName';
+
+export type { FactorName } from './factorName';
 
 /** One multiplier of a hit, or of burst DPS. */
 export type Factor = {
