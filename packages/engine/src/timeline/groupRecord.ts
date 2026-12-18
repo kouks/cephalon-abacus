@@ -5,7 +5,7 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
 import type { FoeNow } from './foe';
-import { enemyOf } from './foes';
+import type { Landed as Landing } from './onRecord';
 import { type LeftAt, sameLeft } from './record';
 import type { Handler } from './run';
 import type { Statuses } from './statuses';
@@ -67,25 +67,20 @@ const kept = (foe: FoeRecord, event: TimelineEvent, { before, now, isTarget }: C
   }
 };
 
-type Landed = { readonly hits: readonly unknown[]; readonly ticks: readonly unknown[] };
+type Landed = Pick<Landing, 'hitsOn' | 'ticksOn'>;
 
-/** A group fight's record from its start, tagging each hit and tick as it lands with the event's enemy. */
-export const groupRecorderOf = (start: Fighting, landed: Landed) => {
+/** A group fight's record from its start, with the enemy each hit and tick landed on. */
+export const groupRecorderOf = (start: Fighting, { hitsOn, ticksOn }: Landed) => {
   const foes: FoeRecord[] = start.foes.map(({ enemy }) => ({
     layers: [{ at: 0, left: enemy.left }],
     statuses: [{ at: 0, statuses: enemy.statuses }],
     taken: { hit: 0, tick: 0, splash: 0 },
   }));
   const targets: Targeted[] = [{ at: 0, target: start.target, readyAt: 0 }];
-  const hitsOn: number[] = [];
-  const ticksOn: number[] = [];
   const recording =
     (handle: Handler<Fighting>): Handler<Fighting> =>
     (state, event) => {
       const handled = handle(state, event);
-      const enemy = enemyOf(event, state);
-      while (hitsOn.length < landed.hits.length) hitsOn.push(enemy);
-      while (ticksOn.length < landed.ticks.length) ticksOn.push(enemy);
       handled.state.foes.forEach((now, index) => {
         const before = must(state.foes[index], 'The enemy was in the fight');
         const isTarget = index === state.target;

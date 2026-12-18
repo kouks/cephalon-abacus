@@ -27,12 +27,13 @@ export type Fought = Recorded & {
 };
 
 /**
- * What waits: an event on an enemy that has died does nothing, and a shot before the weapon is ready
- * again, at its next target, fires once it is (BIBLE §18).
+ * What waits: an event on an enemy that has died does nothing, but an explosion, which goes off on
+ * the others, and a shot before the weapon is ready again, at its next target, fires once it is
+ * (BIBLE §18).
  */
 const held = (state: Fighting, event: TimelineEvent) => {
-  if ('enemy' in event && foeNow(state, event.enemy).diedAt !== undefined)
-    return { state, next: [] };
+  const isGone = 'enemy' in event && foeNow(state, event.enemy).diedAt !== undefined;
+  if (isGone && event.kind !== 'explosion') return { state, next: [] };
   const { readyAt = 0 } = state;
   return event.kind === 'fire' && readyAt > event.at
     ? { state, next: [{ ...event, at: readyAt }] }
@@ -75,7 +76,8 @@ export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
   const hits: TimedHit[] = [];
   const ticks: TickTrace[] = [];
   const swaps: Swap[] = [];
-  const contexts = setups.map((setup) => ({ ...setup, hits, ticks, swaps }));
+  const landedOn = { hits, ticks, hitsOn: [] as number[], ticksOn: [] as number[] };
+  const contexts = setups.map((setup) => ({ ...setup, ...landedOn, swaps }));
   const first = must(contexts[0], 'A fight has an enemy');
   const target = firstTarget(first);
   const setup = must(contexts[target], 'A fight has its target');
@@ -85,7 +87,7 @@ export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
     tennokai: setup.rotation?.tennokai !== undefined,
     rounds: (now, at) => roundsNow(must(contexts[now.target], 'Its target'), now, at),
   });
-  const grouped = groupRecorderOf(start.state, { hits, ticks });
+  const grouped = groupRecorderOf(start.state, landedOn);
   const handled = byTarget(contexts);
   const handle = recording(first.group === undefined ? handled : grouped.recording(handled));
   const died = clearedAt(runUntil(start, handle, until).foes);

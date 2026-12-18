@@ -4,13 +4,12 @@ import type { Stacks } from '@/build/contributions';
 import type { Conditional, Source } from '@/build/types';
 import type { Targeting } from '@/group/targeting';
 import type { Roller } from '@/resolve/roller';
-import type { TickTrace } from '@/trace/hitTrace';
 
 import type { BeamRamp } from './beam';
 import type { ComboSetup, ComboState } from './combo';
 import type { Cycle } from './cycle';
 import type { Foe, FoeNow } from './foe';
-import type { PelletHit } from './pellet';
+import type { Landed } from './onRecord';
 import type { Strike } from './strikes';
 import type { RotationSetup } from './rotationSetup';
 import type { SniperSetup, SniperState } from './sniper';
@@ -59,9 +58,6 @@ export type Fighting = {
     readonly until?: number;
   };
 };
-
-/** One pellet's hit on one part, and when it landed. */
-export type TimedHit = PelletHit & { readonly at: number };
 
 /** How the firing mode fires and what each shot strikes: at the stacks of the build's switches. */
 export type Armed = Pick<
@@ -128,13 +124,14 @@ export type Setup = {
   readonly group?: { readonly targeting: Targeting; readonly retarget: number };
 };
 
-/** The handlers' own: the setup, and the hits and ticks as they land. */
-export type Context = Setup & {
-  readonly hits: TimedHit[];
-  readonly ticks: TickTrace[];
-  /** When an Incarnon gun swapped, and whether to its form. */
-  readonly swaps: Swap[];
-};
+export type { TimedHit } from './onRecord';
+
+/** The handlers' own: the setup, and the hits and ticks as they land, each with its enemy. */
+export type Context = Setup &
+  Landed & {
+    /** When an Incarnon gun swapped, and whether to its form. */
+    readonly swaps: Swap[];
+  };
 
 /**
  * A swap to the Incarnon form or back (BIBLE §14): when it started and ended, a gun's as long as the

@@ -95,7 +95,7 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
       event,
       before: foeNow(state, enemy).enemy,
       after: foeNow(handled.state, enemy).enemy,
-      hits: context.hits.slice(from),
+      hits: context.hits.slice(from).filter(({ quiet }) => quiet !== true),
     };
     const castsToReload = context.castReload !== undefined;
     const { fight } = foeOf(context, enemy);
