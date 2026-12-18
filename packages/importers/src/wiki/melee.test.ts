@@ -260,7 +260,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     });
   });
 
-  it('links a throw’s bounce explosion, which none sets off without Volatile Rebound (ABA-442)', () => {
+  it('links a throw’s bounce explosion, which none sets off without Volatile Rebound, and bounces it 3 times', () => {
     const explosion = (name: string) => `{ AttackName = "${name}", Damage = { Blast = 190 },
       CritChance = 0.1, CritMultiplier = 2, StatusChance = 0.2, FireRate = 1, ShotType = "AoE",
       Falloff = { StartRange = 0, EndRange = 4.8, Reduction = 0.4 } },`;
@@ -273,6 +273,7 @@ describe('a wiki melee weapon, as our weapon (ABA-156)', () => {
     const { attacks } = meleeFrom(glaive);
     const byId = new Map(attacks.map((attack) => [attack['id'], attack]));
     expect(byId.get('throw')).toMatchObject({
+      bounces: 3,
       linkedAttacks: ['throw-bounce-explosion', 'throw-recall-explosion'],
     });
     expect(byId.get('throw-bounce-explosion')).toMatchObject({

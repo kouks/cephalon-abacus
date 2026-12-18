@@ -778,6 +778,26 @@
       "confidence": "W"
     },
     {
+      "id": "aoeRadiusFlat",
+      "name": "Blast radius, in metres",
+      "source": "https://wiki.warframe.com/w/Volatile_Quick_Return",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
+      "id": "bounces",
+      "name": "Bounces",
+      "source": "https://wiki.warframe.com/w/Glaive",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "punchThrough",
       "name": "Punch through",
       "source": "https://wiki.warframe.com/w/Punch_Through",

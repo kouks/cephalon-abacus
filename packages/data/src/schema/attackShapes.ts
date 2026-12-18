@@ -39,5 +39,15 @@ export const beamSchema = object({
   rampTime: positive,
   decayDelay: nonNegative,
   decayTime: nonNegative,
-  chain: object({ targets: positiveInt, range: positive }).exactOptional(),
+  /**
+   * The enemies its beam chains to past its target, within `range` metres of the target, or of the
+   * one before where it `hops`, each at `share` of the beam's damage, or of the one before's
+   * (BIBLE §18).
+   */
+  chain: object({
+    targets: positiveInt,
+    range: positive,
+    share: positive,
+    hops: z.literal(true).exactOptional(),
+  }).exactOptional(),
 });

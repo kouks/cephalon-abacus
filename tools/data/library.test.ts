@@ -191,6 +191,8 @@ describe('buckets.json', () => {
         "tennokai.windUp | STACKING_MULTIPLY | stats |  |  | ",
         "range | ADD | stats |  |  | ",
         "aoeRadius | STACKING_MULTIPLY | stats |  |  | ",
+        "aoeRadiusFlat | ADD | stats |  |  | ",
+        "bounces | ADD | stats |  |  | ",
         "punchThrough | ADD | stats |  |  | ",
         "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
         "projectileSpeed | STACKING_MULTIPLY | stats |  |  | ",
@@ -227,6 +229,8 @@ describe('every item', () => {
       'status.most 45.0.3',
       'status.held 45.0.3',
       'combo.onCast 45.0.3',
+      'aoeRadiusFlat 45.0.3',
+      'bounces 45.0.3',
     ]);
   });
 });

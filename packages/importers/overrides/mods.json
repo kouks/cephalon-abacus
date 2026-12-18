@@ -336,7 +336,7 @@
     },
     {
       "module": "volatile-rebound",
-      "reason": "Its +100% chance to explode on bounce sets off a glaive's bounce explosion, 25%, 50%, 75% and 100% of the time by rank, as its page says (ABA-442): the explosion's multishot, which is 0 without it. That it disables punch through changes nothing, as a fight has one enemy.",
+      "reason": "Its +100% chance to explode on bounce sets off a glaive's bounce explosion, 25%, 50%, 75% and 100% of the time by rank, as its page says (ABA-442): the explosion's multishot, which is 0 without it. It disables punch through as any shot that explodes does in a group fight, bursting on what it hits (BIBLE §18).",
       "fields": {
         "effects": [
           {
@@ -352,13 +352,26 @@
     },
     {
       "module": "volatile-quick-return",
-      "reason": "Its chance to explode on bounce is Volatile Rebound's (ABA-442). Its -4 bounces and +3 m blast radius change nothing, as a fight has one enemy and the explosion goes off on it, nor does punch through.",
+      "reason": "Its chance to explode on bounce is Volatile Rebound's (ABA-442). Its -4 bounces leave a throw its target alone, and its +3 m adds to the bounce explosion's radius after the mods that multiply it, as Hotfix 29.5.3 changed it from +100% (its page, BIBLE §18).",
       "fields": {
         "effects": [
           {
             "bucket": "multishot",
             "op": "OVERRIDE",
             "value": 1,
+            "filter": {
+              "attackTags": ["bounce"]
+            }
+          },
+          {
+            "bucket": "bounces",
+            "op": "ADD",
+            "value": -4
+          },
+          {
+            "bucket": "aoeRadiusFlat",
+            "op": "ADD",
+            "value": 3,
             "filter": {
               "attackTags": ["bounce"]
             }

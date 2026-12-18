@@ -79,11 +79,12 @@ const slamOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => 
   flags: heavy ? ['isAoE', 'canCrit', 'heavy', 'slam'] : ['isAoE', 'canCrit', 'slam'],
 });
 
-/** A glaive's throw: 4 combo points (T-64), and it sets off its explosions (BIBLE §12). */
+/** A glaive's throw: 4 combo points (T-64), its explosions, and 3 bounces (BIBLE §12, §18). */
 const throwOf = (attack: LuaTable, context: MeleeContext) => {
   const id = idOf(attack);
   const explosion = new RegExp(`^${id}-(bounce|recall)-explosion$`);
   const linked = context.siblings.map(idOf).filter((each) => explosion.test(each));
+  const bounces = linked.some((each) => each.endsWith('-bounce-explosion')) ? 3 : undefined;
   const punchThrough = numberAt(attack, 'PunchThrough');
   return {
     ...named(attack, id, context),
@@ -92,15 +93,13 @@ const throwOf = (attack: LuaTable, context: MeleeContext) => {
     ...field('projectileSpeed', numberAt(attack, 'ShotSpeed')),
     ...(punchThrough ? { punchThrough } : {}),
     comboPoints: 4,
+    ...field('bounces', bounces),
     ...(linked.length > 0 ? { linkedAttacks: linked } : {}),
     flags: ['canHeadshot', 'canCrit'],
   };
 };
 
-/**
- * A throw's recall explosion, the glaive's heavy attack (BIBLE §12, ABA-88), or its bounce
- * explosion, which none sets off but at Volatile Rebound's chance (ABA-442).
- */
+/** A throw's recall explosion, its heavy attack (ABA-88), or its bounce explosion (ABA-442). */
 export const explosionOf = (heavy: boolean) => (attack: LuaTable, context: MeleeContext) => ({
   ...named(attack, idOf(attack), context),
   shotType: 'aoe',

@@ -8,6 +8,7 @@ import type { BuiltAttack } from '@/build/buildAttack';
 import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Roller } from '@/resolve/roller';
 import type { AimedPart, Target } from '@/resolve/target';
+import type { Factor } from '@/trace/hitTrace';
 import { partsHit } from '@/resolve/target';
 
 /** A part aimed at, with the attack built for what it counts as: some bonuses need a weak point. */
@@ -23,8 +24,11 @@ export type Strike = {
   readonly reach?: ModdedStat | undefined;
   /** Metres from the target that the shot lands. Absent: it hits. */
   readonly missBy?: number | undefined;
-  /** The share follow-through leaves a swing on an enemy after its target. Absent: all of it. */
-  readonly followThrough?: number | undefined;
+  /**
+   * How much of it reaches an enemy past its target: follow-through's share of a swing, or a beam
+   * chain's (BIBLE §18). Absent: all of it.
+   */
+  readonly passed?: Factor | undefined;
 };
 
 export type Aimed = Pick<Scenario, 'aim' | 'distance'> & { readonly target: Target };

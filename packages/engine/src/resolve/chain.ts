@@ -34,8 +34,11 @@ export type Landing = {
   readonly ramp?: number | undefined;
   /** How many pellets a merged hit sums (BIBLE §6). Absent: one. */
   readonly multishot?: number | undefined;
-  /** What follow-through leaves a swing on an enemy after its target (BIBLE §18). Absent: all. */
-  readonly followThrough?: number | undefined;
+  /**
+   * How much of it reaches an enemy past its target: follow-through's share of a swing, or a beam
+   * chain's (BIBLE §18). Absent: all of it.
+   */
+  readonly passed?: Factor | undefined;
 };
 
 const critFactors = ({ chance, multiplier, raised, boosted, critOnly, expected }: HitCrit) => [
@@ -58,9 +61,8 @@ const comboFactors = (built: BuiltAttack) =>
 const sniperFactors = ({ sniperCombo }: BuiltAttack) =>
   sniperCombo === undefined ? [] : [factor('sniperCombo', sniperCombo)];
 
-/** What follow-through leaves a swing on an enemy after its target (BIBLE §18). */
-const followFactors = (followThrough: number | undefined) =>
-  followThrough === undefined ? [] : [factor('followThrough', followThrough)];
+/** How much of a hit reaches an enemy past its target, where it is less than all (BIBLE §18). */
+const passedFactors = (passed: Factor | undefined) => (passed === undefined ? [] : [passed]);
 
 /** The direct-damage chain, in the order of BIBLE §3, up to the least of 1 that armor leaves. */
 export const chainOf = (
@@ -73,7 +75,7 @@ export const chainOf = (
     missBy = 0,
     ramp = 1,
     multishot = 1,
-    followThrough,
+    passed,
   }: Landing,
   { crit, met }: { readonly crit: HitCrit; readonly met: Met | undefined },
 ): readonly Factor[] => [
@@ -89,7 +91,7 @@ export const chainOf = (
   falloffFactor(built, distance),
   ...(built.attack.beam === undefined ? [] : [factor('ramp', ramp)]),
   ...(mergesMultishot(built.attack) ? [factor('multishot', multishot)] : []),
-  ...followFactors(followThrough),
+  ...passedFactors(passed),
   landingFactor(built, missBy),
   radialFalloffFactor(built, missBy),
   ...vulnerabilityFactors(built.composition.types.keys(), target, met),

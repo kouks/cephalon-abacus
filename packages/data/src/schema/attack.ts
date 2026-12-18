@@ -46,6 +46,11 @@ const optionalShape = {
    * 0.5 s of their flight and 20% of their damage (its wiki page, ABA-569).
    */
   rangePerEnemy: positive.exactOptional(),
+  /**
+   * The enemies a throw hits, its first among them, before it comes back: a glaive's three bounces
+   * (the wiki's Glaive page, BIBLE §18).
+   */
+  bounces: positiveInt.exactOptional(),
   /** The combo points each hit adds, 1 if absent: its multiplier in a stance table (T-64). */
   comboPoints: nonNegative.exactOptional(),
   range: positive.exactOptional(),

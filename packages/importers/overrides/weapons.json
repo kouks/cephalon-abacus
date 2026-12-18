@@ -61,7 +61,7 @@
     },
     {
       "weapon": "amprex",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, its chain the wiki's page on the weapon, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60).",
+      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: \"the closest enemy within 10 meters of the initial target. From there it will chain again, up to a maximum of 3 chains in total\", at 50%, 25% and 12.5% (BIBLE §18).",
       "attacks": {
         "normal": {
           "shotType": "continuous",
@@ -72,7 +72,9 @@
             "decayTime": 2,
             "chain": {
               "targets": 3,
-              "range": 10
+              "range": 10,
+              "share": 0.5,
+              "hops": true
             }
           },
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
@@ -81,7 +83,7 @@
     },
     {
       "weapon": "kuva-nukor",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, its chain the wiki's page on the weapon, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60).",
+      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: \"up to 2 enemies within 9 meters of the main target. Each chain beam does 50% of the main beam's damage\" (BIBLE §18).",
       "attacks": {
         "normal": {
           "shotType": "continuous",
@@ -92,7 +94,8 @@
             "decayTime": 2,
             "chain": {
               "targets": 2,
-              "range": 9
+              "range": 9,
+              "share": 0.5
             }
           },
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
