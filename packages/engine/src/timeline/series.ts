@@ -3,11 +3,11 @@ import type { TickTrace } from '@/trace/hitTrace';
 
 import type { TimedHit } from './fighting';
 
-/** What the series reads of a hit: when it landed, how much of a pellet it is, and its total. */
-type Landed = Pick<TimedHit, 'at' | 'amount'> & { readonly hit: Pick<HitResult, 'total'> };
+/** What the series reads of a hit: when it landed, how much of a pellet it is, its total, and its overkill. */
+type Landed = Pick<TimedHit, 'at' | 'amount' | 'kept'> & { readonly hit: Pick<HitResult, 'total'> };
 
-/** What it reads of a tick: when it landed, how much of a proc it is, and a whole proc's tick. */
-type Ticked = Pick<TickTrace, 't' | 'share' | 'damage'>;
+/** What it reads of a tick: when it landed, how much of a proc it is, a whole proc's tick, and its overkill. */
+type Ticked = Pick<TickTrace, 't' | 'share' | 'damage' | 'kept'>;
 
 /** Damage over time: what each step of the fight dealt, from its start, direct and DoT apart. */
 export type Series = {
@@ -26,11 +26,16 @@ const SLACK = 1e-9;
 /** The step a hit lands in. The last step has the moment the fight ends, and the hit that ended it. */
 const stepOf = (at: number, steps: number) => Math.min(Math.floor(at / STEP + SLACK), steps - 1);
 
-/** What a hit deals: as much of a pellet as it is, times one pellet's damage, as `evaluate` counts. */
-export const damageOf = ({ amount, hit }: Omit<Landed, 'at'>): number => amount * hit.total;
+/**
+ * What a hit deals: as much of a pellet as it is, times one pellet's damage, as `evaluate` counts; in a
+ * group, as much of it as its enemy's layers lost (BIBLE §18).
+ */
+export const damageOf = ({ amount, hit, kept = 1 }: Omit<Landed, 'at'>): number =>
+  amount * hit.total * kept;
 
-/** What a tick deals: as much of a proc as it is, times a whole proc's tick. */
-export const tickDamageOf = ({ share, damage }: Omit<Ticked, 't'>): number => share * damage;
+/** What a tick deals: as much of a proc as it is, times a whole proc's tick, its overkill out as a hit's. */
+export const tickDamageOf = ({ share, damage, kept = 1 }: Omit<Ticked, 't'>): number =>
+  share * damage * kept;
 
 /** How many steps a fight that lasted this long has: at least one. */
 export const stepCountOf = (lasted: number) => Math.max(Math.ceil(lasted / STEP - SLACK), 1);

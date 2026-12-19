@@ -30,12 +30,12 @@ const leftOf = (foes: readonly FoeRecord[]): readonly Step[] => {
   const changes = foes
     .flatMap(({ layers }, index) => layers.slice(1).map(({ at, left }) => ({ at, index, left })))
     .sort((one, other) => one.at - other.at);
-  let value = totals.reduce((sum, total) => sum + total, 0);
-  const steps: Step[] = [{ t: 0, value }];
+  // Added up anew each time: a running sum's rounding would end a cleared group a hair off 0.
+  const all = () => totals.reduce((sum, total) => sum + total, 0);
+  const steps: Step[] = [{ t: 0, value: all() }];
   for (const { at, index, left } of changes) {
-    value += totalOf(left) - (totals[index] ?? 0);
     totals[index] = totalOf(left);
-    stepped(steps, at, value);
+    stepped(steps, at, all());
   }
   return steps;
 };

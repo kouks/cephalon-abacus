@@ -7,6 +7,8 @@ export type TimedHit = PelletHit & {
   readonly at: number;
   /** It meets no trigger: an explosion's on another enemy, where it meets them once (BIBLE §18). */
   readonly quiet?: true;
+  /** In a group, how much of it its enemy's layers lost: the rest is overkill (BIBLE §18). Absent: all. */
+  readonly kept?: number;
 };
 
 /** The hits and ticks as they land, and the enemy each landed on, by its place among them. */
