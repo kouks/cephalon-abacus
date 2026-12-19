@@ -12,6 +12,9 @@ export const head = style({
   selectors: { '&:last-child': { borderBottom: 'none' } },
 });
 
+/** "200 runs" on one line, however long the words beside it. */
+export const title = style({ flex: 'none' });
+
 export const loading = style({ padding: `${theme.space[4]} ${theme.space[5]}` });
 
 /** The runs, then three tables, a rule between each; two a row, then one, as the screen narrows. */

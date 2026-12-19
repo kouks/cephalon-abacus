@@ -74,7 +74,7 @@ const Head = ({ section, isOutOfDate }: { section: Section; isOutOfDate: boolean
       isExpanded={section.isOpen}
       onPress={section.handleToggle}
     />
-    <h2 id={section.headingId} className={heading}>
+    <h2 id={section.headingId} className={`${heading} ${styles.title}`}>
       {section.title}
     </h2>
     {section.summary !== undefined && <span className={summary}>{section.summary}</span>}

@@ -9,6 +9,7 @@ import { wordsOf } from '@/format/names';
 import type { FightReply } from '@/engine/protocol';
 
 import { type ByTab, keepAnswer } from '../answers';
+import { sizeOf } from '../groupRuns';
 import { pickerOf, pickWordsOf, runName } from '../runPicks';
 import type { AnalysisProps } from './Analysis';
 
@@ -57,12 +58,13 @@ const headOf = (
   run: number | undefined,
   pick: (run: number) => void,
 ) => {
-  const spread = fight?.spread;
-  if (spread === undefined || run === undefined) return { title: 'Expected fight over time' };
+  if (fight?.spread === undefined || run === undefined)
+    return { title: 'Expected fight over time' };
+  const { spread } = fight;
   return {
     title: runName(run),
     pick: pickWordsOf(spread, run),
-    picker: pickerOf(spread, run, pick),
+    picker: pickerOf(spread, { run, size: sizeOf(fight), onPick: pick }),
   };
 };
 

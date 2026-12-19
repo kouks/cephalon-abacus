@@ -7,12 +7,14 @@ import type { Share } from '@/graphs/series';
 import { tierOf } from '@/graphs/tiers';
 import { theme } from '@/theme/Theme.css';
 
-type Fight = Pick<SimulationResult, 'spread' | 'timeToKill' | 'lasted' | 'direct' | 'dot'>;
+import { clearedWords, type GroupEnd } from './groupRuns';
+
+type Fight = GroupEnd & Pick<SimulationResult, 'lasted' | 'direct' | 'dot'>;
 
 const STATUS_COLORS: ReadonlyMap<string, string> = new Map(Object.entries(theme.color.status));
 
 /** "200 runs", or the one fight in expected value. */
-export const titleOf = ({ spread }: Fight): string =>
+export const titleOf = ({ spread }: Pick<Fight, 'spread'>): string =>
   spread === undefined ? 'Expected fight' : `${formatDamage(spread.runs)} runs`;
 
 /** How many runs killed, short: "None killed", "All killed", "70% killed". */
@@ -21,9 +23,10 @@ const killedOf = ({ killed }: Spread) => {
   return killed === 1 ? 'All killed' : `${formatShare(killed)} killed`;
 };
 
-/** How many runs killed, and how long the rest fought, or how the one fight ended. */
+/** How many runs killed, or cleared a group, and how the rest ended, or how the one fight did. */
 export const killedWords = (fight: Fight, duration: number): string => {
-  const { spread, timeToKill } = fight;
+  const { spread, timeToKill, timeline } = fight;
+  if (timeline.group !== undefined) return clearedWords(fight, timeline.group, duration);
   const length = formatSeconds(duration);
   if (spread === undefined) {
     return timeToKill === undefined
@@ -45,6 +48,7 @@ type RunValues = {
 /** What a histogram of the runs counts, by its unit. */
 export const HISTOGRAM_LABELS = {
   seconds: 'Runs by time to kill, fastest first',
+  group: 'Runs by time to clear, fastest first',
   dps: 'Runs by DPS, best first',
 } as const;
 
@@ -75,7 +79,9 @@ export const foldedWords = (fight: Fight, duration: number): string => {
   const marks = quantileWordsOf(values, unit).map(
     ({ label, words }) => `${label.toLowerCase()} ${words}`,
   );
-  return [killedOf(spread), ...marks].join(' · ');
+  const { group } = fight.timeline;
+  const ended = group === undefined ? killedOf(spread) : clearedWords(fight, group, duration);
+  return [ended, ...marks].join(' · ');
 };
 
 const sourceWords = (what: DamageSource, library: Library) => {

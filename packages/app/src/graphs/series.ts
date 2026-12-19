@@ -40,6 +40,8 @@ export type Bar = {
     readonly color: string;
     /** Hatched, so DoT stands apart from direct hits by more than colour. */
     readonly isHatched?: boolean;
+    /** Outlined alone, for what stands apart from the other bars: runs that never cleared. */
+    readonly isOutlined?: boolean;
   }[];
 };
 

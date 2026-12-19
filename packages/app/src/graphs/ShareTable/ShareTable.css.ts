@@ -31,7 +31,12 @@ export const head = style({
   fontWeight: theme.weight.medium,
 });
 
-export const name = style({ ...CELL, fontWeight: theme.weight.regular });
+/** A long name breaks before the table runs past its part. */
+export const name = style({
+  ...CELL,
+  whiteSpace: 'normal',
+  fontWeight: theme.weight.regular,
+});
 
 /** The run picked, the last column where there is one, is dimmer than all runs'. */
 export const value = style({
@@ -49,6 +54,13 @@ export const swatch = style({
   height: theme.space[2],
   marginInlineEnd: theme.space[2],
   borderRadius: theme.radius.sm,
+});
+
+/** An enemy's role, in the swatch's place. */
+export const role = style({
+  display: 'inline-block',
+  marginInlineEnd: theme.space[2],
+  verticalAlign: '-1px',
 });
 
 export const bar = style({

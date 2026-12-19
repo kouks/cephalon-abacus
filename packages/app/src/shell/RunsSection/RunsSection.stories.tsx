@@ -2,6 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn, userEvent, within } from 'storybook/test';
 
 import { felarxFight } from '@/testing/fight';
+import {
+  groupExpected,
+  groupExpectedFight,
+  groupMedianRun,
+  groupRuns,
+  groupRunsFight,
+} from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import {
   clemFight,
@@ -45,6 +52,16 @@ export const NoneKilled: Story = {
 /** The same fight in expected value: single numbers, and one column a table. */
 export const ExpectedValue: Story = {
   args: { scenario: { ...felarxFight, mode: 'expected' }, fight: felarxExpected },
+};
+
+/** A battle group four runs of ten cleared: the rest one outlined bar, and its kinds' kills. */
+export const Group: Story = {
+  args: { scenario: groupRunsFight, fight: groupRuns, runFight: groupMedianRun },
+};
+
+/** The same group in expected value. */
+export const GroupExpected: Story = {
+  args: { scenario: groupExpectedFight, fight: groupExpected },
 };
 
 /** A run picked, waiting to be fought again: a dash in its column until it is. */

@@ -22,6 +22,18 @@ export const picked = style([
   { color: theme.color.accent.text, fontSize: theme.size.sm, lineHeight: '16px' },
 ]);
 
+/** The runs apart, named over their bar at the plot's end. */
+export const rest = style({
+  position: 'absolute',
+  top: 0,
+  insetInlineEnd: 0,
+  color: theme.color.text.muted,
+  fontSize: theme.size.sm,
+  lineHeight: '16px',
+});
+
+export const restPicked = style([rest, { color: theme.color.accent.text }]);
+
 export const plot = style({
   position: 'relative',
   height: '6rem',
@@ -40,12 +52,16 @@ export const mark = style({
 const ROW = { display: 'flex', justifyContent: 'space-between', gap: theme.space[2] } as const;
 const IN_ROW = { position: 'static', transform: 'none', whiteSpace: 'normal' } as const;
 
-/** Each under its mark, or a row of three where the marks are too close or the plot too narrow. */
+/**
+ * Each under its mark, or a row of three where the marks are too close or the plot too narrow: short
+ * of the runs apart, 3 of the plot's 27 bars, which no mark counts.
+ */
 export const quantiles = style({
   position: 'relative',
   minHeight: '3rem',
+  boxSizing: 'border-box',
   margin: `${theme.space[2]} 0 0`,
-  selectors: { '&[data-crowded]': ROW },
+  selectors: { '&[data-crowded]': ROW, '&[data-rest]': { paddingInlineEnd: '11%' } },
   '@media': { [NARROW]: ROW },
 });
 

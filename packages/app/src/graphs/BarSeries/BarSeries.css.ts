@@ -38,6 +38,12 @@ export const hatched = style([
   { background: `repeating-linear-gradient(135deg, ${segmentColor} 0 2px, transparent 2px 5px)` },
 ]);
 
+/** Runs apart from the others: an outline of its colour. */
+export const outlined = style([
+  segment,
+  { background: 'none', boxShadow: `inset 0 0 0 1px ${segmentColor}` },
+]);
+
 /** The slider's thumb, over the bar it's on: outlined once picked, so it shows by shape too. */
 export const thumb = style([focusRing, { top: 0, bottom: 0, minWidth: '2px' }]);
 

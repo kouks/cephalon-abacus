@@ -16,7 +16,7 @@ const spread = (killed: number, each: readonly Each[] = []) => ({
   picks: { fastest: 0, median: 0, slowest: 0 },
 });
 
-const fight = { lasted: 60, direct: 1, dot: 0 };
+const fight = { lasted: 60, direct: 1, dot: 0, timeline: {} };
 
 it('says how many runs killed, and how many lived through the fight', () => {
   expect(killedWords({ ...fight, spread: spread(1) }, 60)).toBe('All killed');
