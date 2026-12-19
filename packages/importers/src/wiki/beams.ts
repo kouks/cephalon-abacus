@@ -27,6 +27,12 @@ const RAMP_STARTS: Readonly<Record<string, number>> = {
   'Tenet Quanta': 0.3,
 };
 
+/**
+ * Beams whose multishot mods scale one beam less: "Instead of scaling off of an innate value of 7.0,
+ * they scale off of a value of 6.0" (the Phage's page, T-138), "shared with the Phantasma".
+ */
+const ONE_UNMULTIPLIED: readonly string[] = ['Phage', 'Phantasma', 'Phantasma Prime'];
+
 type Attack = {
   readonly trigger: string | undefined;
   readonly shotType: string | undefined;
@@ -44,7 +50,13 @@ export const asBeam = <Mapped extends Attack>(attack: Mapped, weapon: string) =>
   return {
     ...attack,
     shotType: 'continuous',
-    beam: { rampStartPct, rampTime: 0.6, decayDelay: 0.8, decayTime: 2 },
+    beam: {
+      rampStartPct,
+      rampTime: 0.6,
+      decayDelay: 0.8,
+      decayTime: 2,
+      ...(ONE_UNMULTIPLIED.includes(weapon) && { unmultiplied: 1 }),
+    },
     flags: [...attack.flags, 'mergeMultishotHits'],
   };
 };

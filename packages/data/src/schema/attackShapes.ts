@@ -39,6 +39,8 @@ export const beamSchema = object({
   rampTime: positive,
   decayDelay: nonNegative,
   decayTime: nonNegative,
+  /** How many of its beams multishot bonuses don't multiply: one of the Phage's 7 (T-138). */
+  unmultiplied: positiveInt.exactOptional(),
   /**
    * Metres around its target that the beam strikes too, in full but for its multishot, where it goes
    * through no one: the Torid's form (BIBLE §18).

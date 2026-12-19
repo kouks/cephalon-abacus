@@ -146,7 +146,9 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     const beam = { rampStartPct: 0.2, rampTime: 0.6, decayDelay: 0.8, decayTime: 2 };
     const flags = ['canHeadshot', 'canCrit', 'mergeMultishotHits'];
     expect(held('Synapse', 'Hit-Scan')).toMatchObject({ shotType: 'continuous', beam, flags });
+    expect(held('Synapse', 'Hit-Scan')).not.toHaveProperty('beam.unmultiplied');
     expect(held('Phage', 'Hit-Scan')).toHaveProperty('beam.rampStartPct', 0.7);
+    expect(held('Phage', 'Hit-Scan')).toHaveProperty('beam.unmultiplied', 1);
     expect(held('Lizzie', 'Projectile')).not.toHaveProperty('beam');
   });
 

@@ -103,6 +103,17 @@ it('says a bow counts its fire rate bonuses twice', () => {
   expect(block?.sum).toBe('1/s × (1 + 180%)');
 });
 
+it('says how much of a multishot bonus the Phage’s beams take', () => {
+  const [block] = sumsOf(rowsOf('phage', ['hells-chamber']), 'Multishot') ?? [];
+  expect(block?.rows[1]).toEqual({
+    name: "Hell's Chamber",
+    note: '85.7% of +120%',
+    amount: '+102.9%',
+  });
+  expect(block?.sum).toBe('7 × (1 + 102.9%)');
+  expect(block?.result).toBe('14.2');
+});
+
 it('reads a magazine in tenths, then in whole rounds: 45 × 1.3 is 58', () => {
   expect(sumsOf(rowsOf('braton', ['magazine-warp']), 'Magazine')?.slice(1)).toEqual([
     { rows: [], sum: '58.5, in whole rounds', result: '58' },

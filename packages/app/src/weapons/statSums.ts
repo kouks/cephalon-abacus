@@ -26,6 +26,7 @@ const ofIt = ({ by }: Scaled, value: number) => `${formatShare(by)} of ${formatB
 /** What a part counted other than itself says. */
 const SCALED: Readonly<Record<Scaled['why'], (scaled: Scaled, value: number) => string>> = {
   bow: () => 'twice, on a bow',
+  beams: ofIt,
   overload: ofIt,
   share: ofIt,
   spread: () => 'spread over the physical types',

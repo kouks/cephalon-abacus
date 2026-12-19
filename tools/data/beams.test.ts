@@ -67,4 +67,13 @@ describe('a beam ramps up and merges its multishot (ABA-587)', () => {
     expect(from(0.2)).toContain('glaxion normal');
     expect(from(0.3)).toContain('glaxion-vandal normal');
   });
+
+  it('has one beam that multishot leaves alone on the Phage and Phantasmas (T-138)', () => {
+    const some = ATTACKS.filter(({ attack }) => attack.beam?.unmultiplied !== undefined);
+    expect(some.map(({ name, attack }) => [name, attack.multishot])).toEqual([
+      ['phage normal', 7],
+      ['phantasma beam', 6],
+      ['phantasma-prime beam', 6],
+    ]);
+  });
 });

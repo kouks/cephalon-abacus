@@ -27,11 +27,15 @@ export type StepHow =
   | 'cast';
 
 /**
- * Why a part adds other than its module's value: a bow counts its fire rate bonuses twice;
+ * Why a part adds other than its module's value: a bow counts its fire rate bonuses twice; the
+ * Phage's multishot bonuses multiply all its beams but one;
  * Condition Overload adds a share of its own; a physical bonus adds its type's share of it; Phoenix
  * Talons spreads over the physical types.
  */
-export type Scaled = { readonly by: number; readonly why: 'bow' | 'overload' | 'share' | 'spread' };
+export type Scaled = {
+  readonly by: number;
+  readonly why: 'bow' | 'beams' | 'overload' | 'share' | 'spread';
+};
 
 /** One thing a step applies, and what it adds as the step applies it. */
 export type StepPart = {

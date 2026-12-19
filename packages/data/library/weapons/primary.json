@@ -10505,7 +10505,13 @@
           "statusChance": 0.155,
           "fireRate": 12,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.7, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.7,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "unmultiplied": 1
+          },
           "range": 25,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -10538,7 +10544,13 @@
           "statusChance": 0.222,
           "fireRate": 12,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.15, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.15,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "unmultiplied": 1
+          },
           "range": 20,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
@@ -10645,7 +10657,13 @@
           "statusChance": 0.222,
           "fireRate": 12,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.15, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.15,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "unmultiplied": 1
+          },
           "range": 25,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
