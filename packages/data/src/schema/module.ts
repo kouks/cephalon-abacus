@@ -104,10 +104,16 @@ export const moduleSchema = object({
   spawns: list(spawnInstanceSchema).exactOptional(),
   /**
    * Status stacks it puts on the enemy for each proc of a status the weapon inflicts (BIBLE §13):
-   * Secondary Cryogenic's 3 Cold (freeze) for each Puncture (weakened). Scaled by rank.
+   * Secondary Cryogenic's 3 Cold (freeze) for each Puncture (weakened). Scaled by rank. `reach`:
+   * the metres around that enemy within which every other enemy gets them too, Cryogenic's 15 (§18).
    */
   inflicts: list(
-    object({ onProc: slugSchema, status: slugSchema, count: positive }),
+    object({
+      onProc: slugSchema,
+      status: slugSchema,
+      count: positive,
+      reach: positive.exactOptional(),
+    }),
   ).exactOptional(),
   /**
    * Statuses it forces on every hit of the attacks it reaches, beside their own procs (BIBLE §8):

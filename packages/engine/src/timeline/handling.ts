@@ -11,6 +11,7 @@ import { onDying } from './burst';
 import { cleaved, type Swing } from './cleave';
 import { bounced, chained } from './jumps';
 import { pierced } from './pierce';
+import { spreadHits } from './spreadHit';
 import type { Handled } from './reached';
 import { onExplosion, splashed } from './splash';
 import { isTicking, onTicking } from './onTicks';
@@ -32,9 +33,9 @@ type Reacher = (context: Context, handled: Handled, swing: Swing) => Handled;
 
 /**
  * What a shot reaches past its target, in order: its explosions, punch-through, a swing's, a beam's
- * chain and a throw's bounces (BIBLE §18).
+ * chain, a throw's bounces and what hooks spread of its hits (BIBLE §18).
  */
-const REACHERS: readonly Reacher[] = [splashed, pierced, cleaved, chained, bounced];
+const REACHERS: readonly Reacher[] = [splashed, pierced, cleaved, chained, bounced, spreadHits];
 
 const beyondTarget = (context: Context, handled: Handled, swing: Swing) =>
   REACHERS.reduce((sofar, reacher) => reacher(context, sofar, swing), handled);

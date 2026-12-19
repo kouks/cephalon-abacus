@@ -172,7 +172,7 @@
       "description": ["On Puncture: Apply 3 Cold stacks on targets within 15m."],
       "compat": { "slots": ["secondary"] },
       "effects": [],
-      "inflicts": [{ "onProc": "weakened", "status": "freeze", "count": 3 }]
+      "inflicts": [{ "onProc": "weakened", "status": "freeze", "count": 3, "reach": 15 }]
     },
     {
       "id": "secondary-deadhead",
@@ -291,6 +291,22 @@
       ],
       "compat": { "slots": ["secondary"] },
       "effects": [{ "bucket": "damage.overguard", "op": "MULTIPLY", "value": 7 }]
+    },
+    {
+      "id": "secondary-irradiate",
+      "name": "Secondary Irradiate",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+      "source": "https://wiki.warframe.com/w/Secondary_Irradiate",
+      "gameVersion": "45.0.3",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On hitting enemies afflicted by 10 stacks of Radiation: Deal 180% of the hit damage to enemies within 7m."
+      ],
+      "compat": { "slots": ["secondary"] },
+      "effects": [],
+      "hooks": ["arcane.secondary-irradiate"]
     },
     {
       "id": "secondary-kinship",

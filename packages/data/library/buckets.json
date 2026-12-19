@@ -798,6 +798,26 @@
       "confidence": "W"
     },
     {
+      "id": "statusSpread",
+      "name": "Share of a hit's elemental statuses that reach the enemies around it",
+      "source": "https://wiki.warframe.com/w/Melee_Influence",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
+      "id": "statusSpreadRadius",
+      "name": "Metres a hit's elemental statuses reach, where they do",
+      "source": "https://wiki.warframe.com/w/Melee_Influence",
+      "gameVersion": "45.0.3",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "punchThrough",
       "name": "Punch through",
       "source": "https://wiki.warframe.com/w/Punch_Through",

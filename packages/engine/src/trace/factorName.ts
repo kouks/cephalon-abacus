@@ -16,6 +16,7 @@ export type FactorName =
   | 'stance'
   | 'followThrough'
   | 'chain'
+  | 'spread'
   | 'landing'
   | 'radialFalloff'
   | 'vulnerability'

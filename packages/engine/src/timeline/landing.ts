@@ -6,6 +6,7 @@ import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf, withFoe } from './foes';
 import { fusesLit } from './fuse';
 import { selfDestructOf } from './parts';
+import { statusesSpread } from './statusSpread';
 import { recordOn } from './onRecord';
 import { pulsesStarted } from './pulse';
 import { firstTicks } from './ticking';
@@ -24,7 +25,8 @@ type Landing = {
 /**
  * A pull's hits and ticks on the fight's record, and what follows from the enemy they left (BIBLE
  * §8, §11): their procs' ticks, the pulses and fuses of its statuses, and its death, now or once a
- * part they broke blows up. Stacks that went off at their most burst on the enemies around (§18).
+ * part they broke blows up. Stacks that went off at their most burst on the enemies around, and the
+ * statuses that spread reach them (§18).
  */
 export const landed = (context: Context, state: Fighting, landing: Landing) => {
   const { before, pulled, at, enemy } = landing;
@@ -33,7 +35,7 @@ export const landed = (context: Context, state: Fighting, landing: Landing) => {
   recordOn(context, enemy, { hits, ticks: pulled.ticks });
   const { target } = foeOf(context, enemy).fight;
   const started = pulsesStarted(pulled.state, foeNow(state, enemy).pulsing);
-  return {
+  const own = {
     state: withFoe(state, enemy, { enemy: pulled.state, pulsing: started.pulsing }),
     next: placedOn(enemy, [
       ...deathOf(pulled.state, at),
@@ -44,4 +46,5 @@ export const landed = (context: Context, state: Fighting, landing: Landing) => {
       ...burstsAt(context, pulled.bursts, at),
     ]),
   };
+  return statusesSpread(context, own, { from: enemy, hits: pulled.hits, at });
 };

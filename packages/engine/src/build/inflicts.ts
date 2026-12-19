@@ -10,11 +10,12 @@ import type { Collected, Inflict, Inflicted } from './types';
 /** What the equipped modules inflict, at their rank: Secondary Cryogenic's 3 Cold a Puncture. */
 export const collectInflicts = (equipped: readonly Equipped[]): readonly Inflict[] =>
   equipped.flatMap(({ module, share }) =>
-    (module.inflicts ?? []).map(({ onProc, status, count }) => ({
+    (module.inflicts ?? []).map(({ onProc, status, count, reach }) => ({
       onProc,
       status,
       count: count * share,
       source: { id: module.id, name: module.name },
+      ...(reach === undefined ? {} : { reach }),
     })),
   );
 
@@ -42,11 +43,11 @@ export const inflictedBy = (
   procs: readonly Proc[],
   inflicts: readonly Inflict[],
 ): readonly Inflicted[] =>
-  inflicts.flatMap(({ onProc, status, count, source }) => {
+  inflicts.flatMap(({ onProc, count, ...inflicted }) => {
     const procced = procs
       .filter((proc) => proc.status === onProc)
       .reduce((sum, proc) => sum + proc.count, 0);
-    return procced === 0 ? [] : [{ status, count: procced * count, source }];
+    return procced === 0 ? [] : [{ ...inflicted, count: procced * count }];
   });
 
 /** What an attack's procs bring of the build: the stacks modules inflict and the hooks that add procs. */

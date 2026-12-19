@@ -196,12 +196,13 @@ describe('Secondary Cryogenic (BIBLE §13, ABA-129)', () => {
     hit.factors.find(({ name }) => name === 'crit')?.value ?? Number.NaN;
   const CRYOGENIC = id('secondary-cryogenic');
 
-  it('inflicts 3 Cold for each Puncture proc, which crit the next shot harder', () => {
+  it('inflicts 3 Cold for each Puncture proc, on all within 15 m, which crit the next shot harder', () => {
     const [first, second] = traceOf(CRYOGENIC);
     const punctures = first?.procs.find(({ status }) => status === 'weakened')?.count ?? 0;
     const source = { id: 'secondary-cryogenic', name: 'Secondary Cryogenic' };
     expect(punctures).toBeGreaterThan(0);
-    expect(first?.inflicted).toEqual([{ status: 'freeze', count: 3 * punctures, source }]);
+    const freeze = { status: 'freeze', count: 3 * punctures, source, reach: 15 };
+    expect(first?.inflicted).toEqual([freeze]);
     const plain = must(traceOf([])[1], 'A second hit');
     expect(critOf(must(second, 'A second hit'))).toBeGreaterThan(critOf(plain));
   });

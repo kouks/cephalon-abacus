@@ -3,7 +3,7 @@ import type { Attack } from '@abacus/data/schema/attack';
 import type { BucketTotals } from '@/build/totalBuckets';
 
 import type { ModdedStat } from './moddedStat';
-import { modStat } from './moddedStat';
+import { modStat, totalIn, whereAny } from './moddedStat';
 
 /** An attack's reach with the build applied: stats it may not have, absent where it hasn't. */
 export type Geometry = {
@@ -13,6 +13,10 @@ export type Geometry = {
   readonly aoeRadius?: ModdedStat;
   /** The enemies a throw hits before it comes back (BIBLE §18). */
   readonly bounces?: ModdedStat;
+  /** The share of its hits' elemental statuses that reach the enemies around: Melee Influence's. */
+  readonly statusSpread?: ModdedStat;
+  /** The metres they reach (BIBLE §18). */
+  readonly statusSpreadRadius?: ModdedStat;
 };
 
 /** A projectile with a range flies for a fixed time, so only speed takes it further (BIBLE §11). */
@@ -22,11 +26,14 @@ const rangeBucket = ({ shotType }: Attack) =>
 /** Stats the attack may not have: absent stays absent. */
 export const modGeometry = (attack: Attack, totals: BucketTotals): Geometry => {
   const { range, projectileSpeed, aoe, bounces } = attack;
+  const spreads = whereAny(totalIn(totals, 'statusSpread')).length > 0 ? 0 : undefined;
   const stats = [
     ['range', range, [rangeBucket(attack)]],
     ['projectileSpeed', projectileSpeed, ['projectileSpeed']],
     ['aoeRadius', aoe?.radius, ['aoeRadius', 'aoeRadiusFlat']],
     ['bounces', bounces, ['bounces']],
+    ['statusSpread', spreads, ['statusSpread']],
+    ['statusSpreadRadius', spreads, ['statusSpreadRadius']],
   ] as const;
   return Object.fromEntries(
     stats.flatMap(([stat, base, buckets]) =>

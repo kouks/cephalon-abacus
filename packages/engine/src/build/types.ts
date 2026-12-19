@@ -19,6 +19,8 @@ export type Inflicted = {
   readonly status: string;
   readonly count: number;
   readonly source: Source;
+  /** Metres around the enemy within which every other enemy gets them too (BIBLE §18). */
+  readonly reach?: number;
 };
 
 /** Stacks a module inflicts for each proc of `onProc` the weapon inflicts, at its rank (BIBLE §13). */
