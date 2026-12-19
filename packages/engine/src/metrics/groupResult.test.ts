@@ -129,6 +129,14 @@ describe.each(MODES)('a group fight’s enemies, in %s (BIBLE §18)', (mode) => 
   });
 });
 
+it('ends a cleared group’s health at 0, whatever its DoT’s shares round to (ABA-603)', () => {
+  const bleeder = attackOf('normal', { damage: { slash: 20 }, statusChance: 0.3, fireRate: 3 });
+  const group = groupOf(['chief', 'grunt', 'brute', 'grunt']);
+  const { timeline, died } = fight({ attacks: [bleeder], scenario: { group, duration: 900 } });
+  expect(died).toBe(4);
+  expect(must(timeline.group, 'Its group').left.at(-1)?.value).toBe(0);
+});
+
 describe('a group over time (BIBLE §18)', () => {
   const result = fight({ scenario: { group: groupOf(['chief', 'grunt', 'grunt']) } });
   const { left, alive, target, enemies } = groupOf_(result);
