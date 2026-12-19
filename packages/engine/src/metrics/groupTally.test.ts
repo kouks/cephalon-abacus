@@ -100,7 +100,7 @@ it('has no time to kill for an enemy that dies before the weapon is ready to fir
   const died = (diedAt: number) =>
     killTimeOf(
       {
-        foes: [{ layers: [], statuses: [], taken: { hit: 0, tick: 0, splash: 0 }, diedAt }],
+        foes: [{ layers: [], statuses: [], taken: { asTarget: 0, splash: 0 }, diedAt }],
         targets: [{ at: 1, target: 0, readyAt: 1.5 }],
         hitsOn: [],
         ticksOn: [],

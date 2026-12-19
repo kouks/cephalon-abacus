@@ -16,15 +16,15 @@ const PAIR = groupOf(['chief', 'grunt']);
 const bled = (scenario: object = {}) =>
   fight({ attacks: [BLEEDER], scenario: { group: PAIR, duration: 30, ...scenario } });
 
+const sumOf = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0);
+
 const groupOf_ = (result: ReturnType<typeof fight>) =>
   must(result.timeline.group, 'A group fight has its group');
 
 describe.each(MODES)('a group fight’s headline, in %s (BIBLE §18)', (mode) => {
   it('counts the damage its enemies took, overkill out, over the time to clear', () => {
     const result = fight({ scenario: { mode, group: PAIR } });
-    const dealt = [...result.series.direct, ...result.series.dot];
     expect(result.direct + result.dot).toBeCloseTo(600, 6);
-    expect(dealt.reduce((sum, value) => sum + value, 0)).toBeGreaterThan(600);
     expect(result).toMatchObject({ died: 2, dot: 0 });
   });
 
@@ -33,6 +33,29 @@ describe.each(MODES)('a group fight’s headline, in %s (BIBLE §18)', (mode) =>
     expect(direct + dot).toBeCloseTo(600, 6);
     expect(dot).toBeGreaterThan(0);
     expect(timeToKill).toBeDefined();
+  });
+
+  it('adds up to its damage over time, and by tier, type, status and source (ABA-603)', () => {
+    // The rifle's last hits are overkill, and the bleeder's last ticks.
+    for (const result of [fight({ scenario: { mode, group: PAIR } }), bled({ mode })]) {
+      const { direct, dot, series, timeline, summary } = result;
+      const { tiers, types, ticks } = timeline.dealt;
+      const all = (parts: readonly { readonly values: readonly number[] }[]) =>
+        sumOf(parts.flatMap(({ values }) => values));
+      for (const each of [sumOf(series.direct), all(tiers), all(types)])
+        expect(each).toBeCloseTo(direct, 6);
+      for (const each of [sumOf(series.dot), all(ticks)]) expect(each).toBeCloseTo(dot, 6);
+      const shared = summary.sources.find(({ kind }) => kind === 'direct')?.share;
+      expect(shared).toBeCloseTo(direct / (direct + dot), 6);
+    }
+  });
+
+  it('has hits as the game shows them, each with how much of it landed (ABA-603)', () => {
+    const { trace, direct } = fight({ scenario: { mode, group: PAIR } });
+    const full = trace.map(({ perType, share = 1 }) => share * sumOf([...perType.values()]));
+    expect(sumOf(full)).toBeGreaterThan(600);
+    expect(sumOf(full.map((damage, at) => damage * (trace[at]?.kept ?? 1)))).toBeCloseTo(direct, 6);
+    expect(trace[0]).not.toHaveProperty('kept');
   });
 
   it('says how many died, where not all did, over the whole fight', () => {
@@ -86,11 +109,10 @@ describe.each(MODES)('a group fight’s enemies, in %s (BIBLE §18)', (mode) => 
     expect(shot?.killedBy).toEqual({ kind: 'hit' });
   });
 
-  it('each have their health over time, and what each step dealt them', () => {
+  it('each have their health over time, and what each step took of it', () => {
     expect(chief.layers.health[0]).toEqual({ t: 0, value: 200 });
     expect(chief.layers.health.at(-1)).toEqual({ t: chief.diedAt, value: 0 });
-    const dealt = [...grunt.dealt.direct, ...grunt.dealt.dot];
-    expect(dealt.reduce((sum, value) => sum + value, 0)).toBeGreaterThanOrEqual(400);
+    expect(sumOf([...grunt.dealt.direct, ...grunt.dealt.dot])).toBeCloseTo(400, 6);
   });
 
   it('each have their damage sources and their statuses’ uptime', () => {
