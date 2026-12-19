@@ -60,7 +60,7 @@ it('changes the radius, and goes back to value', async () => {
   expect(written()?.group?.targeting).toEqual({ rule: 'value' });
 });
 
-it('offers the modifiers every kind can carry, then the statuses, and no broken layers', async () => {
+it('offers the modifiers one of its kinds can carry, then the statuses, and no broken layers', async () => {
   renderSetup();
   expect(screen.queryByRole('checkbox')).toBeNull();
   const [modifier, status] = screen.getAllByRole('button', {
@@ -69,6 +69,7 @@ it('offers the modifiers every kind can carry, then the statuses, and no broken 
   expect(status?.textContent).toBe('Pick a status');
   await userEvent.click(modifier ?? document.body);
   expect(screen.getAllByRole('option').map(({ textContent }) => textContent)).toEqual([
+    'Entropic Eximus',
     "Guardian Eximus's ward",
     'Bold Venture',
   ]);

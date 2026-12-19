@@ -1,3 +1,4 @@
+import { carries } from '@abacus/data/load/carries';
 import type { Library } from '@abacus/data/load/library';
 import type { Formed, RosterEntry } from '@abacus/data/schema/group';
 import type { Module } from '@abacus/data/schema/module';
@@ -9,7 +10,6 @@ import { formatShare } from '@/format/numbers';
 import { defined } from '@/ui/props';
 
 import type { EnemyContext } from './enemyFields';
-import { carries } from './carries';
 import { isClem } from './target';
 
 /** A battle group being set up: a draft, whose roster may not add up yet (`problemsOf`). */
@@ -36,15 +36,15 @@ const STARTING_LEVEL = 165;
 export const formedIn = ({ group }: Pick<Scenario, 'group'>): Formed | undefined =>
   group !== undefined && 'formation' in group ? group : undefined;
 
-/** Whether every enemy fought can carry a modifier, as the engine gives it to each (ABA-595). */
-export const allCarry = (scenario: Scenario, modifier: Module, library: Library) => {
+/** Whether an enemy fought can carry a modifier: in a group, only those that can have it (ABA-595). */
+export const anyCarries = (scenario: Scenario, modifier: Module, library: Library) => {
   const kinds = formedIn(scenario)?.roster ?? [scenario.enemy];
-  return kinds.every(({ id }) => carries(library.enemies.get(id), modifier));
+  return kinds.some(({ id }) => carries(library.enemies.get(id), modifier));
 };
 
 /**
  * The scenario against this group: its enemy becomes the roster's first kind, with the level, Steel
- * Path and statuses they all share, and the modifiers all can carry. What was one enemy's alone goes.
+ * Path and statuses they all share, and the modifiers one of them can carry. What was one enemy's alone goes.
  */
 export const withGroup = (scenario: Scenario, group: Formed, library: Library): Scenario => {
   const { level, steelPath, statuses, modifiers } = scenario.enemy;
@@ -57,7 +57,7 @@ export const withGroup = (scenario: Scenario, group: Formed, library: Library): 
   });
   const carried = modifiers.filter(({ moduleId }) => {
     const modifier = library.modules.get(moduleId);
-    return modifier === undefined || allCarry(next, modifier, library);
+    return modifier === undefined || anyCarries(next, modifier, library);
   });
   return { ...next, enemy: { ...next.enemy, modifiers: carried } };
 };

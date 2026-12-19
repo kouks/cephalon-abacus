@@ -1,5 +1,7 @@
+import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { makeLoadout } from '@/build/loadout';
 import type { Member } from '@/group/layout';
 import { layoutOf } from '@/group/layout';
 import type { Setup } from '@/timeline/fighting';
@@ -12,14 +14,21 @@ import { setupOf } from './fightSetup';
 export const RETARGET = 0.5;
 
 /**
- * A group's enemy as the scenario's own: of its kind, at its level, Steel Path and modifiers, with
- * its statuses, and at its distance, or beside it for a melee weapon, which moves to each target
- * (BIBLE §18).
+ * The scenario against one kind of its group: at its level, Steel Path, statuses and modifiers, of
+ * which each kind has what it can carry (BIBLE §18).
  */
-const memberOf = (scenario: Scenario, { id, x, y }: Member, isMelee: boolean): Scenario => {
+export const againstKind = (scenario: Scenario, id: string): Scenario => {
   const { level, steelPath, modifiers, statuses = {} } = scenario.enemy;
-  const distance = isMelee ? scenario.distance : Math.hypot(x, y);
-  return { ...scenario, enemy: { id, level, steelPath, modifiers, statuses }, distance };
+  return { ...scenario, enemy: { id, level, steelPath, modifiers, statuses } };
+};
+
+/** The weapon against each kind of the group, with the modifiers the kind can carry (ABA-595). */
+const loadoutsOf = (scenario: Scenario, { loadout }: Setting, members: readonly Member[]) => {
+  const { library, assumptions } = loadout;
+  const kinds = new Set(members.map(({ id }) => id));
+  return new Map(
+    [...kinds].map((id) => [id, makeLoadout(againstKind(scenario, id), library, assumptions)]),
+  );
 };
 
 /**
@@ -33,9 +42,13 @@ export const setupsOf = (scenario: Scenario, setting: Setting): readonly Setup[]
   if (group === undefined) return [setupOf(scenario, setting)];
   const members = layoutOf(group, { distance: scenario.distance, draw: setting.roller.draw });
   const isMelee = setting.loadout.weapon.melee !== undefined;
-  const alone = members.map((member) => {
-    const setup = setupOf(memberOf(scenario, member, isMelee), setting);
-    return { setup, foe: { ...foeOf(setup, 0), place: { x: member.x, y: member.y } } };
+  const loadouts = loadoutsOf(scenario, setting, members);
+  const alone = members.map(({ id, x, y }) => {
+    const loadout = must(loadouts.get(id), 'Each kind has its loadout');
+    // A melee weapon moves to each target.
+    const distance = isMelee ? scenario.distance : Math.hypot(x, y);
+    const setup = setupOf({ ...againstKind(scenario, id), distance }, { ...setting, loadout });
+    return { setup, foe: { ...foeOf(setup, 0), place: { x, y } } };
   });
   const foes = alone.map(({ foe }) => foe);
   const rules = { targeting: group.targeting, retarget: group.retarget ?? RETARGET };

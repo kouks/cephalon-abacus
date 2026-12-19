@@ -6,7 +6,7 @@ import { withEnemy } from '@/combat/combat';
 import { numberOrNone } from '@/combat/combatFields';
 
 import { modifierWords } from './modifiers';
-import { allCarry } from './group';
+import { anyCarries } from './group';
 
 export type EnemyContext = {
   readonly scenario: Scenario;
@@ -118,7 +118,7 @@ export const modifierFields = ({ scenario, library, onChange }: EnemyContext) =>
       placeholder: 'Pick a modifier',
       value: null,
       options: missions
-        .filter((mission) => !added.has(mission.id) && allCarry(scenario, mission, library))
+        .filter((mission) => !added.has(mission.id) && anyCarries(scenario, mission, library))
         .map(({ id, name }) => ({ id, label: name })),
       onChange: (id: string) =>
         onChange(withEnemy(scenario, { modifiers: [...modifiers, { moduleId: id }] })),
