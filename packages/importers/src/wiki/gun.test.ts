@@ -138,6 +138,20 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
     expect(timings).toEqual(['charge 0.4', 'charge 0.4', 'semi undefined', 'semi undefined']);
   });
 
+  it('maps a held hitscan attack to a beam, with its page’s ramp, and no held projectile (ABA-587)', () => {
+    const held = (name: string, shotType: string) =>
+      gunFrom(`{ Name = "${name}", Trigger = "Held", Attacks = {
+        { AttackName = "Normal Attack", AmmoCost = 0.5, ShotType = "${shotType}" } } }`).gun
+        .attacks[0];
+    const beam = { rampStartPct: 0.2, rampTime: 0.6, decayDelay: 0.8, decayTime: 2 };
+    const flags = ['canHeadshot', 'canCrit', 'mergeMultishotHits'];
+    expect(held('Synapse', 'Hit-Scan')).toMatchObject({ shotType: 'continuous', beam, flags });
+    expect(held('Synapse', 'Hit-Scan')).not.toHaveProperty('beam.unmultiplied');
+    expect(held('Phage', 'Hit-Scan')).toHaveProperty('beam.rampStartPct', 0.7);
+    expect(held('Phage', 'Hit-Scan')).toHaveProperty('beam.unmultiplied', 1);
+    expect(held('Lizzie', 'Projectile')).not.toHaveProperty('beam');
+  });
+
   it('maps its Incarnon form apart, charged on weak point hits (ABA-157)', () => {
     const { gun } = gunFrom(LAUNCHER);
     expect(gun.attacks.map(({ id }) => id)).toEqual(['normal', 'grenade-detonation']);

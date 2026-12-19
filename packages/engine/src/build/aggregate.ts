@@ -18,7 +18,7 @@ export type BucketTotal = {
   readonly max?: number;
   readonly contributions: readonly Contribution[];
   /** What a bucket's contributions count as in it, where not themselves: a bow's fire rate twice. */
-  readonly scaled?: { readonly bucket: string; readonly by: number; readonly why: 'bow' };
+  readonly scaled?: { readonly bucket: string; readonly by: number; readonly why: 'bow' | 'beams' };
 };
 
 /** Sums the contributions to one bucket by op (BIBLE §5). */

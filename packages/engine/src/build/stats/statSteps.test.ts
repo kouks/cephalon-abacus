@@ -25,6 +25,23 @@ describe("each stat's steps end at its value (ABA-582)", () => {
     expect(multishot.steps[0]?.parts[0]?.contribution?.source.id).toBe('build');
   });
 
+  it('multishot: of 7 beams, all but one times its bonuses, and says so (T-138)', () => {
+    const beam = {
+      rampStartPct: 0.7,
+      rampTime: 0.6,
+      decayDelay: 0.8,
+      decayTime: 2,
+      unmultiplied: 1,
+    };
+    const { multishot } = measure({
+      effects: [add('multishot', 1.2)],
+      attack: { multishot: 7, beam },
+    }).stats;
+    expect(read(multishot)).toEqual([['stack', 7, 14.2]]);
+    expect(multishot.value).toBeCloseTo(14.2);
+    expect(multishot.steps[0]?.parts[0]).toMatchObject({ scaled: { by: 6 / 7, why: 'beams' } });
+  });
+
   it('crit chance: relative, then flat', () => {
     const { critChance } = measure({
       effects: [add('crit.chance', 2), add('crit.chanceFlat', 0.45, { op: 'ADD' })],

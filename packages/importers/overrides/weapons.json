@@ -61,147 +61,105 @@
     },
     {
       "weapon": "amprex",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: \"the closest enemy within 10 meters of the initial target. From there it will chain again, up to a maximum of 3 chains in total\", at 50%, 25% and 12.5% (BIBLE §18).",
+      "reason": "A beam whose chain the data module doesn't have. It is its page's: \"the closest enemy within 10 meters of the initial target. From there it will chain again, up to a maximum of 3 chains in total\", at 50%, 25% and 12.5% (BIBLE §18).",
       "attacks": {
         "normal": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.3,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": {
               "targets": 3,
               "range": 10,
               "share": 0.5,
               "hops": true
             }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "kuva-nukor",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is T-59's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: \"up to 2 enemies within 9 meters of the main target. Each chain beam does 50% of the main beam's damage\" (BIBLE §18).",
+      "reason": "A beam whose chain the data module doesn't have. It is its page's: \"up to 2 enemies within 9 meters of the main target. Each chain beam does 50% of the main beam's damage\" (BIBLE §18).",
       "attacks": {
         "normal": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.3,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": {
               "targets": 2,
               "range": 9,
               "share": 0.5
             }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
+      "weapon": "convectrix",
+      "reason": "Its alt fire ramps up from 80% of its damage, where its primary fire starts at 60% (its page, ABA-587).",
+      "attacks": { "alt-fire": { "beam": { "rampStartPct": 0.8 } } }
+    },
+    {
       "weapon": "atomos",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is its page's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: \"up to 3 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\" (BIBLE §18, ABA-154).",
+      "reason": "A beam whose chain the data module doesn't have. It is its page's: \"up to 3 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\" (BIBLE §18, ABA-154).",
       "attacks": {
         "normal": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.35,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 3, "range": 7, "share": 0.75, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "tenet-glaxion",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is its page's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: up to 3 within 8 m of each other, each at 50% of the one before (BIBLE §18, ABA-154).",
+      "reason": "A beam whose chain the data module doesn't have. It is its page's: up to 3 within 8 m of each other, each at 50% of the one before (BIBLE §18, ABA-154).",
       "attacks": {
         "normal": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.2,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 3, "range": 8, "share": 0.5, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "tenet-cycron",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp is its page's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: up to 2 within 7 m of the initial target, each at 60% of the main beam (BIBLE §18, ABA-154).",
+      "reason": "A beam whose chain the data module doesn't have. It is its page's: up to 2 within 7 m of the initial target, each at 60% of the main beam (BIBLE §18, ABA-154).",
       "attacks": {
         "normal": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.3,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 2, "range": 7, "share": 0.6 }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "basmu",
-      "reason": "A beam, which the data module gives as hit-scan, with no ramp or chain: its ramp and its 9 m are its page's, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its chain is its page's: up to 5 within 7 m, each at 50% of the one before, \"up to a maximum of 5 chains in total\". Both its beams land on the target (BIBLE §18, ABA-154).",
+      "reason": "A beam whose 0.5 s ramp, 9 m and chain are its page's, as the data module doesn't have them: up to 5 within 7 m, each at 50% of the one before, \"up to a maximum of 5 chains in total\". Both its beams land on the target (BIBLE §18, ABA-154).",
       "attacks": {
         "held": {
-          "shotType": "continuous",
           "range": 9,
           "beam": {
-            "rampStartPct": 0.2,
             "rampTime": 0.5,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 5, "range": 7, "share": 0.5, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "boar",
-      "reason": "Its form is a beam, which the data module gives as hit-scan, with no ramp or chain: its page gives no ramp, so it has the Continuous Weapon page's 20% over 0.6 s, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
+      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
       "attacks": {
         "incarnon-form": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.2,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
     {
       "weapon": "boar-prime",
-      "reason": "Its form is a beam, which the data module gives as hit-scan, with no ramp or chain: its page gives no ramp, so it has the Continuous Weapon page's 20% over 0.6 s, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
+      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
       "attacks": {
         "incarnon-form": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.2,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },
@@ -1125,19 +1083,13 @@
     },
     {
       "weapon": "torid",
-      "reason": "Its form is a beam, which the data module gives as hit-scan, with no ramp, radius or chain: its page gives no ramp, so it has the Continuous Weapon page's 20% over 0.6 s, and a beam's multishot merges into one hit (the wiki's Multishot page, T-60). Its page has a 2.3 m damage radius that multishot and Punch Through mods don't reach, and a chain \"to up to 5 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\", from each enemy in that radius (BIBLE §18, ABA-154).",
+      "reason": "Its form is a beam whose radius and chain the data module doesn't have. Its page has a 2.3 m damage radius that multishot and Punch Through mods don't reach, and a chain \"to up to 5 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\", from each enemy in that radius (BIBLE §18, ABA-154).",
       "attacks": {
         "incarnon-form": {
-          "shotType": "continuous",
           "beam": {
-            "rampStartPct": 0.2,
-            "rampTime": 0.6,
-            "decayDelay": 0.8,
-            "decayTime": 2,
             "radius": 2.3,
             "chain": { "targets": 5, "range": 7, "share": 0.75, "hops": true }
-          },
-          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
+          }
         }
       }
     },

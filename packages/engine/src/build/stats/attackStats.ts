@@ -17,6 +17,7 @@ import { type Geometry, modGeometry } from './geometry';
 import { castAmmo, holsterAmmo, modHolster } from './holster';
 import type { ModdedStat } from './moddedStat';
 import { basedOn, modStat, modTime, totalIn } from './moddedStat';
+import { modMultishot } from './multishot';
 
 /** An attack's stats with the build applied (BIBLE §3, step 3). Status is still raw. */
 export type AttackStats = Geometry & {
@@ -114,7 +115,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     critMultiplier: modCritMultiplier(attack, build),
     statusChance: modStatusChance(attack.statusChance, totals),
     statusDuration: modStat(build.procTotals, 1, ['status.duration']),
-    multishot: modStat(totals, attack.multishot, basedOn(totals, 'multishot')),
+    multishot: modMultishot(attack, totals),
     punchThrough: modStat(totals, attack.punchThrough ?? 0, ['punchThrough']),
     ammoEfficiency: formEfficiency(attack, modEfficiency(totals)),
     ...modTiming(attack, weapon, build),
