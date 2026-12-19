@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest';
 
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GROUP } from '@/testing/group';
 import { scenarioOf } from '@/testing/scenario';
 import { switchesOf } from '@/testing/switches';
 
@@ -32,6 +33,13 @@ it('writes the scenario’s kill rate, and none for 0', () => {
   expect(onChange.mock.lastCall?.[0].killRate).toBe(2);
   killRate?.onChange(0);
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('killRate');
+});
+
+it('is off for a battle group, whose own kills count (ABA-593)', () => {
+  const group = { ...scenario, group: GROUP };
+  const { killRate } = killRateOf({ switches: onKill, scenario: group, onChange: vi.fn() });
+  expect(killRate).toMatchObject({ disabledReason: 'A group’s own kills count' });
+  expect(killRateOf({ switches: [], scenario: group, onChange: vi.fn() })).toEqual({});
 });
 
 const onCast = switchesOf({ weaponId: 'felarx', moduleIds: ['fractalized-reset'] });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { scenarioOf } from '@/testing/scenario';
 
@@ -34,6 +35,14 @@ describe('the picks', () => {
     const lancer = withPicked(armored, { kind: 'enemy', enemy: 'lancer' }, library);
     expect(lancer.enemy.id).toBe('lancer');
     expect(withPicked(lancer, { kind: 'clem' }, library).enemy.id).toBe('clem-armorless');
+  });
+
+  it('take a battle group off, though the enemy stays the same (ABA-593)', () => {
+    const group = { ...on('lancer', 60), group: GROUP };
+    const lancer = withPicked(group, { kind: 'enemy', enemy: 'lancer' }, library);
+    expect(lancer).not.toHaveProperty('group');
+    expect(lancer.enemy).toEqual(group.enemy);
+    expect(withPicked(group, { kind: 'enemy' }, library)).toBe(group);
   });
 
   it('leave Clem out of the factions, as it is a kind of its own', () => {

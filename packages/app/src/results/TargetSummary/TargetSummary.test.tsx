@@ -3,6 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
 
@@ -33,6 +34,13 @@ it('changes the target from its name, by keyboard', async () => {
   expect(name.textContent).toBe('Lancer · level 60');
   await userEvent.keyboard('{Enter}');
   expect(handleChange).toHaveBeenCalledOnce();
+});
+
+it('names a battle group, with no one enemy’s stats (ABA-593)', () => {
+  renderSummary({ ...lancerFight, group: GROUP }, true);
+  const name = 'Change target, 18 enemies · Hallway · level 60';
+  expect(screen.getByRole('button', { name })).toBeTruthy();
+  expect(screen.queryByText('EHP')).toBeNull();
 });
 
 it('turns Steel Path on by keyboard, and leaves the rest of the target as it was', async () => {

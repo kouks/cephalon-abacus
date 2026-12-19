@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { must } from '@abacus/data/assert';
+import type { Formed } from '@abacus/data/schema/group';
 
+import { GROUP } from '@/testing/group';
 import { library, weaponOf } from '@/testing/library';
 
 import { addBuild, type Builds, DEFAULT_BUILDS, shownBuild, withShown, withSlots } from './builds';
@@ -92,6 +94,22 @@ describe('builds checked against the library', () => {
       library,
     );
     expect(state.shared.enemy).toEqual(DEFAULT_BUILDS.shared.enemy);
+    expect(dropped).toEqual(['gone']);
+  });
+
+  it('lose a battle group with an enemy it lacks, and fight the enemy under it (ABA-593)', () => {
+    const { shared } = DEFAULT_BUILDS;
+    const fighting = (roster: Formed['roster']) => {
+      const target = { ...targetOf(shared), group: { ...GROUP, roster } };
+      return withShown(DEFAULT_BUILDS, { ...shownBuild(DEFAULT_BUILDS), target });
+    };
+    const whole = fighting(GROUP.roster);
+    expect(checkedIn(whole, library).state).toBe(whole);
+    const { state, dropped } = checkedIn(
+      fighting([...GROUP.roster, { id: 'gone', share: 1 }]),
+      library,
+    );
+    expect(shownBuild(state).target).toEqual(targetOf(shared));
     expect(dropped).toEqual(['gone']);
   });
 

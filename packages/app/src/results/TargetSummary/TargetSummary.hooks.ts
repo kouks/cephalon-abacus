@@ -1,4 +1,5 @@
-import { enemyStateWords, enemyStatsOf, targetWords } from '../results';
+import { enemyStatsOf } from '../results';
+import { enemyStateWords, targetWords } from '../targetWords';
 import type { TargetSummaryProps } from './TargetSummary';
 
 /** "Lancer · level 165", which changes it, Steel Path as a checkbox, and what is on it: "Viral 10". */
@@ -17,6 +18,7 @@ export const useTargetSummary = (props: TargetSummaryProps) => {
       onTargetChange({ ...scenario, enemy: { ...enemy, steelPath } });
     },
     onEnemy: enemyStateWords(enemy, statusName).join(' · '),
-    stats: enemyStatsOf(props.enemy, props.effectiveHealth),
+    // A battle group has no one enemy's stats (ABA-593).
+    stats: scenario.group === undefined ? enemyStatsOf(props.enemy, props.effectiveHealth) : [],
   };
 };

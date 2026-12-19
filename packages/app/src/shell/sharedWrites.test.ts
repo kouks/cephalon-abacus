@@ -3,12 +3,19 @@ import { expect, it, vi } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GROUP } from '@/testing/group';
 import { library, weaponOf } from '@/testing/library';
 import { scenarioOf as testScenarioOf } from '@/testing/scenario';
 
 import { addBuild, type Builds, DEFAULT_BUILDS, shownBuild } from './builds';
 import { addComparison, comparisonsOf } from './comparisons';
-import { scenarioOf, settingsOf, sharedWritesOf, withTargetOf } from './sharedWrites';
+import {
+  scenarioOf,
+  settingsOf,
+  sharedWritesOf,
+  shownSettingsOf,
+  withTargetOf,
+} from './sharedWrites';
 
 const shared = { ...DEFAULT_BUILDS.shared, aim: { head: 0.5, body: 0.5, missBy: 2 } };
 const buildOf = (weaponId: string, build: Partial<Scenario['build']> = {}) =>
@@ -93,6 +100,16 @@ it('starts a new tab with the target of the tab on screen, if it has its own (AB
   const compared = withTargetOf(lancer, addComparison(lancer, ['1', '2']));
   expect(comparisonsOf(compared)[0]?.target?.enemy).toEqual(LANCER);
   expect(withTargetOf(two, addBuild(two, weaponOf('kohm'))).builds[2]).not.toHaveProperty('target');
+});
+
+it('fights a battle group in its own tab alone, until one enemy is picked (ABA-593)', () => {
+  const next = targeted(two, { enemy: LANCER, group: GROUP });
+  expect(shownSettingsOf(next).group).toEqual(GROUP);
+  expect(next.builds[0]).not.toHaveProperty('target');
+  // Opened from a link, where the shared settings hold it.
+  const opened = { ...two, shared: { ...two.shared, group: GROUP } };
+  expect(shownSettingsOf(opened).group).toEqual(GROUP);
+  expect(shownSettingsOf(targeted(opened, { enemy: LANCER }))).not.toHaveProperty('group');
 });
 
 it('makes a tab’s settings once, of the shared ones and its target, and the shared ones without', () => {

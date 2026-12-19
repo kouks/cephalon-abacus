@@ -53,8 +53,17 @@ const fieldOf = (rate: Rate, { switches, scenario, onChange }: RateOptions) => {
   };
 };
 
-/** Kills elsewhere, which earn on-kill stacks in a fight; none where nothing counts them. */
-export const killRateOf = (options: RateOptions) => defined({ killRate: fieldOf(KILLS, options) });
+/**
+ * Kills elsewhere, which earn on-kill stacks in a fight; none where nothing counts them, and off for
+ * a battle group, whose fight the engine gives no others (ABA-593).
+ */
+export const killRateOf = (options: RateOptions) => {
+  const field = fieldOf(KILLS, options);
+  if (field === undefined || options.scenario.group === undefined) {
+    return defined({ killRate: field });
+  }
+  return { killRate: { ...field, disabledReason: 'A group’s own kills count' } };
+};
 
 /** Ability casts, which earn on-cast stacks in a fight; none where nothing counts them. */
 export const castRateOf = (options: RateOptions) => defined({ castRate: fieldOf(CASTS, options) });

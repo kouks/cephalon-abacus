@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { GROUP } from '@/testing/group';
 import { memoryStorage } from '@/testing/storage';
 import { library, weaponOf } from '@/testing/library';
 
@@ -39,7 +40,11 @@ describe('the builds the browser keeps', () => {
   it('keeps each tab’s own target, a build’s and a comparison’s (ABA-585)', () => {
     const storage = memoryStorage();
     const { enemy } = DEFAULT_BUILDS.shared;
-    const own = { ...targetOf(DEFAULT_BUILDS.shared), enemy: { ...enemy, level: 50 } };
+    const own = {
+      ...targetOf(DEFAULT_BUILDS.shared),
+      enemy: { ...enemy, level: 50 },
+      group: GROUP,
+    };
     const compared = addComparison(withShown(two, { ...shownBuild(two), target: own }), ['1', '2']);
     const state = {
       ...compared,

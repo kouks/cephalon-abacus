@@ -22,7 +22,7 @@ const slotsSchema = record(string(), moduleInstanceSchema);
 const tabSchema = object({
   id: string(),
   label: string().exactOptional(),
-  target: scenario.pick({ enemy: true, aim: true, distance: true }).exactOptional(),
+  target: scenario.pick({ enemy: true, aim: true, distance: true, group: true }).exactOptional(),
 });
 
 const buildSchema = tabSchema.extend({

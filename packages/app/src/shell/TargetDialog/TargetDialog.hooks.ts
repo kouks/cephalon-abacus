@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { enemyStateWords, targetWords } from '@/results/results';
+import { enemyStateWords, targetWords } from '@/results/targetWords';
 import { clemRows, countsAsField, layerFields } from '@/target/clem';
 import { pickedOf, picksOf, withPicked } from '@/target/picks';
 import type { TargetPicks } from '@/target/target';
