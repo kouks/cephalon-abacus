@@ -1401,15 +1401,22 @@
           "name": "Normal Attack",
           "damage": { "heat": 29 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.15,
           "critMultiplier": 1.7,
           "statusChance": 0.21,
           "fireRate": 8,
           "ammoCost": 1,
+          "beam": {
+            "rampStartPct": 0.35,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": { "targets": 3, "range": 7, "share": 0.75, "hops": true }
+          },
           "range": 15,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -9834,16 +9841,23 @@
           "name": "Normal Attack",
           "damage": { "heat": 22 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.2,
           "critMultiplier": 1.8,
           "statusChance": 0.4,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": {
+            "rampStartPct": 0.3,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": { "targets": 2, "range": 7, "share": 0.6 }
+          },
           "punchThrough": 1,
           "range": 28,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
