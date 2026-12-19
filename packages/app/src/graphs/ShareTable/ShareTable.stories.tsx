@@ -43,3 +43,21 @@ export const OneColumn: Story = {
     bar: [],
   },
 };
+
+/** A group's kinds, each with its role's mark in place of a swatch. */
+export const ByKind: Story = {
+  args: {
+    label: 'Kills by kind',
+    columns: ['Kind', 'Killed', 'Time to kill', 'Run 62'],
+    rows: [
+      {
+        id: 'eximus',
+        label: 'Kuva Heavy Gunner Eximus',
+        role: 'eximus',
+        values: ['2 of 2', '6.6 s', '6.5 s'],
+      },
+      { id: 'lancer', label: 'Kuva Lancer', role: 'fodder', values: ['6.8 of 7', '0.6 s', '—'] },
+    ],
+    bar: [],
+  },
+};

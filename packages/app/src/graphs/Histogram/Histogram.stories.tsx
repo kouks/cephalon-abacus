@@ -39,3 +39,8 @@ export const ByDps: Story = {
 
 /** Ten bins in place of twenty-four. */
 export const FewerBins: Story = { args: { bins: 10 } };
+
+/** Four runs that never cleared a group, outlined apart from the rest. */
+export const NotCleared: Story = {
+  args: { rest: { label: '4 not cleared', count: 4, onSelect: fn() } },
+};

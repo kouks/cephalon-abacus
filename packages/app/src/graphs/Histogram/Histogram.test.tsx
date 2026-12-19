@@ -68,3 +68,18 @@ it('names the run picked over its bar', () => {
   );
   expect(screen.getByText('Run 3')).toBeTruthy();
 });
+
+it('sets runs with no value apart as one bar, the last, which picks one of them (ABA-598)', async () => {
+  const handleRest = vi.fn();
+  const handleSelect = vi.fn();
+  const rest = { label: '4 not cleared', count: 4, onSelect: handleRest };
+  const props = { label: 'Runs', values: TIMES, unit: 'seconds', onSelect: handleSelect } as const;
+  const { rerender } = render(<Histogram {...props} rest={rest} />);
+  expect(screen.getByText('4 not cleared')).toBeTruthy();
+  await userEvent.tab();
+  await userEvent.keyboard('{End}');
+  expect(handleRest).toHaveBeenCalledOnce();
+  expect(handleSelect).not.toHaveBeenCalled();
+  rerender(<Histogram {...props} rest={{ ...rest, isSelected: true }} selectedLabel="Run 9" />);
+  expect(screen.getByText('Run 9 · 4 not cleared')).toBeTruthy();
+});

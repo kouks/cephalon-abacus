@@ -2,6 +2,7 @@ import type { SimulationResult } from '@abacus/engine';
 
 import { formatShare, formatStat } from '@/format/numbers';
 
+import { deathsIn } from './deaths';
 import type { Metric } from './metric';
 
 /** A battle group is cleared, as one enemy is killed (ABA-577). */
@@ -27,10 +28,9 @@ const livedThrough = (fight: SimulationResult): Omit<Metric, 'label'> => {
     return { unit: 'seconds', note };
   }
   const { enemies } = timeline.group;
-  const dead = enemies.filter(({ diedAt }) => diedAt !== undefined).length;
   return {
     unit: 'killed',
-    value: spread?.died?.median ?? dead,
+    value: spread?.died?.median ?? deathsIn(timeline.group),
     of: enemies.length,
     note: notClearedNote(fight),
     ...spreadIn(fight, spread?.died ?? {}),
