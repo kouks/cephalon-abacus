@@ -3,6 +3,7 @@ import type { Enemy } from '@abacus/data/schema/enemy';
 import type { Module } from '@abacus/data/schema/module';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { withScenario } from '@/combat/combat';
 import { defined } from '@/ui/props';
 
 import { CLEM_ARMORLESS, isClem, type TargetPicks } from './target';
@@ -44,7 +45,7 @@ export const carries = (enemy: Enemy | undefined, { enemies }: Module) => {
 /**
  * The scenario against another enemy. Its statuses and the modifiers it can carry stay, and its
  * Steel Path but to or from Clem; what was the old one's goes: its layers and parts as they were,
- * its adaptations and DoTs, the faction it counted as, and the part the head's share hit.
+ * its adaptations and DoTs, the faction it counted as, the part the head's share hit, and a battle group.
  */
 export const withEnemy = (scenario: Scenario, id: string, library: Library): Scenario => {
   const { statuses } = scenario.enemy;
@@ -53,8 +54,8 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
     return modifier === undefined || carries(library.enemies.get(id), modifier);
   });
   const { head, body, missBy } = scenario.aim;
-  return {
-    ...scenario,
+  return withScenario(scenario, {
+    group: undefined,
     enemy: {
       id,
       level: levelOf(id, scenario, library),
@@ -63,12 +64,13 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
       ...defined({ statuses }),
     },
     aim: { head, body, ...defined({ missBy }) },
-  };
+  });
 };
 
 /** The draft against the enemy the picks name, once they name another: Clem again keeps its armor. */
 export const withPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
   const id = pickedOf(picks);
-  if (id === undefined || id === draft.enemy.id) return draft;
-  return isClem(id) && isClem(draft.enemy.id) ? draft : withEnemy(draft, id, library);
+  if (id === undefined) return draft;
+  const isSame = id === draft.enemy.id || (isClem(id) && isClem(draft.enemy.id));
+  return isSame && draft.group === undefined ? draft : withEnemy(draft, id, library);
 };

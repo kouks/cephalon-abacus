@@ -9,7 +9,7 @@ import { startingStance } from '@/melee/meleeWrites';
 import { withRun } from './answers';
 import { type Builds, shownBuild, withCombat, withShown } from './builds';
 import { changed, shownComparison } from './comparisons';
-import { type Target, targetOf } from './targets';
+import { type Target, targetOf, withTarget } from './targets';
 
 type Settings = Builds['shared'];
 
@@ -40,7 +40,7 @@ export const settingsOf = (shared: Settings, target: Target | undefined): Settin
   if (target === undefined) return shared;
   const byTarget = merged.get(shared) ?? new WeakMap<Target, Settings>();
   merged.set(shared, byTarget);
-  const settings = byTarget.get(target) ?? { ...shared, ...target };
+  const settings = byTarget.get(target) ?? withTarget(shared, target);
   byTarget.set(target, settings);
   return settings;
 };

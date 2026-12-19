@@ -4,12 +4,12 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { withScenario } from '@/combat/combat';
 import { numberOrNone } from '@/combat/combatFields';
+import { runsIn } from '@/engine/runs';
 
 import { doneOf, fightProgress, type FightProgress } from '../fightProgress';
 import type { RunControlsProps } from './RunControls';
 
-/** The engine's own default: 200 runs from seed 1 (`metrics/simulation.ts`). */
-const RUNS = 200;
+/** The engine's own default (`metrics/simulation.ts`). */
 const SEED = 1;
 const EXPECTED = 'Expected value runs the fight once, the same each time.';
 
@@ -54,7 +54,7 @@ const progressOf = (
 export const useRunControls = ({ scenario, onChange, progress = NO_FIGHT }: RunControlsProps) => {
   const current = useSyncExternalStore(progress.subscribe, progress.get);
   const isExpected = scenario.mode === 'expected';
-  const runs = scenario.runs ?? RUNS;
+  const runs = runsIn(scenario);
   return {
     strategy: {
       label: 'Strategy',

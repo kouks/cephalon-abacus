@@ -27,8 +27,12 @@ const withAim = (scenario: Scenario, weakPoint: string | undefined, missBy: numb
   return withScenario(scenario, { aim });
 };
 
-/** Which part the head's share hits, where the enemy has one besides its body and its head. */
+/**
+ * Which part the head's share hits, where the enemy has one besides its body and its head: no part
+ * is all of a battle group's.
+ */
 const partField = ({ scenario, library, onChange }: EnemyContext) => {
+  if (scenario.group !== undefined) return undefined;
   const enemy = library.enemies.get(scenario.enemy.id);
   const head = headOf(enemy);
   const parts = (enemy?.bodyParts ?? []).map(({ id }) => id);

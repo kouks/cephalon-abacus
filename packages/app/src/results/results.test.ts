@@ -3,12 +3,14 @@ import { expect, it } from 'vitest';
 
 import { simulateNow } from '@/engine/evaluateNow';
 import { formatDamage } from '@/format/numbers';
+import { GROUP } from '@/testing/group';
 import { felarxFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
 import { scenarioOf } from '@/testing/scenario';
 
-import { enemyStateWords, enemyStatsOf, metricsOf, targetWords } from './results';
+import { enemyStatsOf, metricsOf } from './results';
+import { enemyStateWords, targetWords } from './targetWords';
 
 const { result, fight } = resultsOf(lancerFight);
 const ttk = (simulation?: SimulationResult) => metricsOf({ fight: simulation }).at(-1);
@@ -67,6 +69,13 @@ it('shows a dash and why on every metric before the fight, and while it waits fo
   expect(
     metricsOf({ fight, isFightOutOfDate: true }).map(({ value, note }) => [value, note]),
   ).toEqual(Array(3).fill([undefined, 'Waits for Run']));
+});
+
+it('names a battle group by its size and formation (ABA-593)', () => {
+  const scenario = { ...lancerFight, group: GROUP };
+  expect(targetWords(scenario, library)).toBe('18 enemies · Hallway · level 60');
+  const placed = { placed: [{ id: 'lancer', x: 0, y: 10 }], targeting: GROUP.targeting };
+  expect(targetWords({ ...scenario, group: placed }, library)).toBe('1 enemy · level 60');
 });
 
 it('names the target after the faction it counts as, where that is not its own', () => {

@@ -3,6 +3,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { GROUP } from '@/testing/group';
 import { lancerFight } from '@/testing/results';
 
 import { fightProgress } from '../fightProgress';
@@ -34,6 +35,15 @@ it('leaves out runs and seed in expected value, and says why', () => {
   expect(screen.queryByRole('textbox', { name: 'Runs' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Run again' })).toBeNull();
   expect(screen.getByText('Expected value runs the fight once, the same each time.')).toBeTruthy();
+});
+
+it('shows how many runs a fight takes unless it says: fewer against a battle group', () => {
+  const shown = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Runs' }).value;
+  renderControls({ ...lancerFight, mode: 'montecarlo' });
+  expect(shown()).toBe('200');
+  cleanup();
+  renderControls({ ...lancerFight, mode: 'montecarlo', group: GROUP });
+  expect(shown()).toBe('20');
 });
 
 it('sets the runs, and shows how many are done', async () => {

@@ -13,7 +13,7 @@ import { renumbered } from './compared';
 import { comparingIn, comparisonsOf } from './comparisons';
 import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
 import { buildsIn } from './savedBuilds';
-import { targetOf } from './targets';
+import { targetOf, withTarget } from './targets';
 
 /** The engine's API version, which a link records. Typed by the engine's: a new one won't build here. */
 export const API_VERSION: Result['apiVersion'] = 5;
@@ -141,7 +141,7 @@ export const besideKept = (kept: Builds | undefined, carried: Builds): Builds =>
     ...(kept.archived !== undefined && { archived: kept.archived }),
     selected: selectedOf(carried, { builds, comparisons }),
     nextId: nextId + comparisons.length,
-    shared: { ...carried.shared, ...targetOf(kept.shared) },
+    shared: withTarget(carried.shared, targetOf(kept.shared)),
     ...(all.length > 0 && { comparisons: all }),
   };
 };

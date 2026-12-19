@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
+import { must } from '@abacus/data/assert';
+
 import { DEFAULT_GRAPHS } from '@/sample/layout';
+import { GROUP } from '@/testing/group';
 import { comparing, comparingCarried } from '@/testing/comparing';
 import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { archiveTab } from './archive';
-import { addBuild, DEFAULT_BUILDS, labelBuild, withSlots } from './builds';
+import { addBuild, DEFAULT_BUILDS, labelBuild, shownBuild, withShown, withSlots } from './builds';
 import { formatTwoOf, shownOnly } from './linkFormat';
 import { API_VERSION, besideKept, hashOf, linkOf } from './shareLink';
+import { targetOf } from './targets';
 
 /** A Felarx and a labelled Braton, the Braton on screen, in expected value. */
 const two = labelBuild(
@@ -80,6 +84,16 @@ describe('a share link', () => {
     const link = await linkOf(await hashOf(comparing, GRAPHS));
     expect(link?.builds).toEqual(comparingCarried);
     expect(link?.builds.selected).toBe('c3');
+  });
+
+  it('carries a tab’s battle group (ABA-593)', async () => {
+    const target = { ...targetOf(two.shared), group: GROUP };
+    const grouped = withShown(two, { ...shownBuild(two), target });
+    const link = await linkOf(await hashOf(grouped, GRAPHS));
+    expect(link?.builds.shared.group).toEqual(GROUP);
+    const opened = besideKept(DEFAULT_BUILDS, must(link, 'The link').builds);
+    expect(shownBuild(opened).target?.group).toEqual(GROUP);
+    expect(opened.shared).not.toHaveProperty('group');
   });
 
   it('opens a link made before format 2, every build in it (ABA-403)', async () => {

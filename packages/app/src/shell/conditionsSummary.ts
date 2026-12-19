@@ -69,6 +69,10 @@ export type ConditionalsTab = {
 export const countedOf = (switches: readonly Switched[]) =>
   switches.filter(({ trigger }) => trigger !== 'whileAiming');
 
+/** The kills elsewhere that count: a battle group's fight has its own alone (ABA-593). */
+export const killRateIn = ({ killRate, group }: Scenario) =>
+  group === undefined ? killRate : undefined;
+
 /**
  * "2 of 3 on · Reloads while holstered · 1.5 kills/s · 0.2 casts/s": the conditionals that start
  * with stacks, but those aiming sets, which aren't set there, reloading by holstering where it is on,
@@ -80,7 +84,8 @@ export const conditionalsSummaryOf = (
 ) => {
   const counted = countedOf(switches);
   const on = counted.filter((each) => startingStacks(each, scenario.build.conditionals, false) > 0);
-  const kills = scenario.killRate === undefined ? [] : [`${formatStat(scenario.killRate)} kills/s`];
+  const killRate = killRateIn(scenario);
+  const kills = killRate === undefined ? [] : [`${formatStat(killRate)} kills/s`];
   const casts = scenario.castRate === undefined ? [] : [`${formatStat(scenario.castRate)} casts/s`];
   const holstered = holster?.stacks === 1 ? ['Reloads while holstered'] : [];
   const count = `${String(on.length)} of ${String(counted.length)} on`;

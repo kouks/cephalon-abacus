@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
@@ -73,6 +74,11 @@ describe('conditionalsSummaryOf', () => {
     expect(conditionalsSummaryOf({ switches: [] }, scenarioOf({}, { killRate: 1.5 }))).toBe(
       'None in the build · 1.5 kills/s',
     );
+  });
+
+  it('leaves the kills elsewhere out for a battle group, as its fight does (ABA-593)', () => {
+    const scenario = scenarioOf({}, { killRate: 1.5, group: GROUP });
+    expect(conditionalsSummaryOf({ switches: [] }, scenario)).toBe('None in the build');
   });
 
   it('names the casts where any are set (ABA-341)', () => {

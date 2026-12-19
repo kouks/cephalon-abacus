@@ -1,9 +1,6 @@
-import type { Library } from '@abacus/data/load/library';
-import type { Scenario } from '@abacus/data/schema/scenario';
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
 import { assumedRows } from '@/engine/assumptions';
-import { wordsOf } from '@/format/names';
 import { formatDamage, formatShare, formatStat } from '@/format/numbers';
 import { listedWarnings } from '@/format/warnings';
 
@@ -90,33 +87,6 @@ export const noticeCounts = (result: Result, fight?: SimulationResult) => {
   const assumed = assumedIn(result, fight).filter((row) => row.isOpen).length;
   return { warnings: problems.length, leftOut: leftOut.length, assumed };
 };
-
-const capitalised = (text: string) => `${text[0]?.toUpperCase() ?? ''}${text.slice(1)}`;
-
-/** Its name, after the faction it counts as where that isn't its own: "Grineer Clem" (ABA-318). */
-const enemyName = ({ id, faction }: Scenario['enemy'], library: Library) => {
-  const data = library.enemies.get(id);
-  const name = data?.name ?? wordsOf(id);
-  if (faction === undefined || faction === data?.faction) return name;
-  return `${library.factions.get(faction)?.name ?? wordsOf(faction)} ${name}`;
-};
-
-/** The target in words: "Lancer · level 165 · Steel Path". */
-export const targetWords = ({ enemy }: Scenario, library: Library) =>
-  [
-    enemyName(enemy, library),
-    `level ${formatStat(enemy.level)}`,
-    ...(enemy.steelPath ? ['Steel Path'] : []),
-  ].join(' · ');
-
-/** What is on the enemy as the fight starts, in words: "Virus 10", "Shields broken". */
-export const enemyStateWords = (
-  { statuses = {}, broken = [] }: Scenario['enemy'],
-  statusName: (id: string) => string,
-): readonly string[] => [
-  ...Object.entries(statuses).map(([id, stacks]) => `${statusName(id)} ${formatStat(stacks)}`),
-  ...broken.map((layer) => `${capitalised(layer)} broken`),
-];
 
 const STAT_NAMES = [
   ['health', 'Health'],

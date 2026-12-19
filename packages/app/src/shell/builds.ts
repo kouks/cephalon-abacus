@@ -8,7 +8,7 @@ import type { BuildTab } from './buildTabs';
 import type { Comparison } from './compared';
 import { leavingAll } from './comparisons';
 import type { SlotPolarities } from './modSlots';
-import type { Target } from './targets';
+import { type Target, targetOf, withTarget } from './targets';
 import { type WarframeLayout, warframeModulesOf } from './warframe';
 
 /** A build on its tab, its mods by slot, which write its modules, and its slots' Forma. */
@@ -142,7 +142,6 @@ export const withShown = (state: Builds, next: Build): Builds => ({
 
 /** The state with a scenario's build, the build on screen's, and its settings: the target's aside. */
 export const withCombat = (state: Builds, { build, ...settings }: Scenario): Builds => {
-  const { enemy, aim, distance } = state.shared;
-  const shared = { ...settings, enemy, aim, distance };
+  const shared = withTarget(settings, targetOf(state.shared));
   return withShown({ ...state, shared }, { ...shownBuild(state), build });
 };

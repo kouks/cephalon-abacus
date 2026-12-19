@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { switchesOf } from '@/testing/switches';
 
@@ -56,6 +57,8 @@ describe('conditionalsRowsOf', () => {
       { name: 'Kills elsewhere', state: '0.5 /s' },
       { name: 'Casts', state: '0.2 /s' },
     ]);
+    const group = { ...rates, group: GROUP };
+    expect(conditionalsRowsOf({ switches: [] }, group).map(({ name }) => name)).toEqual(['Casts']);
   });
 });
 

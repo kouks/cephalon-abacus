@@ -6,7 +6,7 @@ import type { Layout } from '@/mods/layout';
 import { type Build, type Builds, DEFAULT_BUILDS, withSlots } from './builds';
 import { archivedOf } from './archive';
 import { comparisonsOf, isComparison } from './comparisons';
-import type { Target } from './targets';
+import { type Target, targetOf, withTarget } from './targets';
 import type { WarframeLayout } from './warframe';
 
 /** The builds as they were, or without what the library lacks, and what that was, by id. */
@@ -40,11 +40,25 @@ const knownOf = (list: readonly ModuleInstance[] = [], library: Library) => {
   };
 };
 
-/** A target, its enemy the default one where the library lacks it, and that one's id. */
-const checkedTarget = <T extends Target>(target: T, library: Library) =>
-  library.enemies.has(target.enemy.id)
-    ? { target, gone: NOTHING }
-    : { target: { ...target, enemy: DEFAULT_BUILDS.shared.enemy }, gone: [target.enemy.id] };
+const kindsIn = (group: Target['group']) => {
+  if (group === undefined) return [];
+  return ('placed' in group ? group.placed : group.roster).map(({ id }) => id);
+};
+
+/**
+ * A target, and the ids of the enemies the library lacks: its enemy the default one where it is one
+ * of them, and its battle group gone where any of its kinds is (ABA-593).
+ */
+const checkedTarget = (
+  target: Target,
+  library: Library,
+): { readonly target: Target; readonly gone: readonly string[] } => {
+  const { enemy, aim, distance, group } = target;
+  const gone = [enemy.id, ...kindsIn(group)].filter((id) => !library.enemies.has(id));
+  if (gone.length === 0) return { target, gone: NOTHING };
+  const known = gone.includes(enemy.id) ? DEFAULT_BUILDS.shared.enemy : enemy;
+  return { target: { enemy: known, aim, distance }, gone };
+};
 
 /** A tab with its own target checked (ABA-585): itself where it lacks nothing. */
 const checkedTab = <T extends { readonly target?: Target }>(tab: T, library: Library) => {
@@ -105,7 +119,7 @@ export const checkedIn = (state: Builds, library: Library | undefined): Checked 
   if (library === undefined) return { state, dropped: NOTHING };
   const { builds, gone } = checkedBuilds(state, library);
   const comparisons = comparisonsOf(state).map((each) => checkedTab(each, library));
-  const { target: shared, gone: enemyGone } = checkedTarget(state.shared, library);
+  const { target, gone: enemyGone } = checkedTarget(targetOf(state.shared), library);
   const dropped = [
     ...new Set([...gone, ...comparisons.flatMap((each) => each.gone), ...enemyGone]),
   ];
@@ -119,7 +133,7 @@ export const checkedIn = (state: Builds, library: Library | undefined): Checked 
       builds: kept,
       ...shelf,
       selected: selectedIn(state, kept, archived),
-      shared,
+      shared: withTarget(state.shared, target),
       ...(state.comparisons !== undefined && { comparisons: comparisons.map(({ tab }) => tab) }),
     },
     dropped,
