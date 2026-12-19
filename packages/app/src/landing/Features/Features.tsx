@@ -29,7 +29,7 @@ export const Features = (props: FeaturesProps) => {
         picture={<GroupTable name="Large room · Grineer · level 150" rows={group} />}
       >
         {counts.enemies} enemies at any level, on the Steel Path or off it. Health, shields and
-        armor scale as they do in game, and battle groups of several enemies at once come next.
+        armor scale as they do in game. A battle group puts up to 40 of them in one fight.
       </Feature>
       <Feature title="Simulated fights" picture={<RunsShowcase spread={props.spread} />}>
         A fight empties the magazine, reloads, stacks statuses and ticks their damage, second by

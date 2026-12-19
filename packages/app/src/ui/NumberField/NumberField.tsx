@@ -24,7 +24,14 @@ export type NumberFieldProps = FieldProps & {
   readonly isLabelHidden?: boolean;
   /** Its description and error for screen readers alone, where what is beside it shows them. */
   readonly areNotesHidden?: boolean;
+  /** What an empty field shows, muted: a count that a share beside it comes to. */
+  readonly placeholder?: string;
+  /** Small enough for a table's cell. */
+  readonly isCompact?: boolean;
 };
+
+const boxClassOf = ({ isCompact }: NumberFieldProps) =>
+  `${control.box} ${isCompact === true ? styles.compact : styles.box}`;
 
 const labelClassOf = ({ isLabelInside, isLabelHidden }: NumberFieldProps) => {
   if (isLabelHidden === true) return control.hidden;
@@ -50,9 +57,12 @@ export const NumberField = (props: NumberFieldProps) => {
       {...defined({ value, defaultValue, onChange, minValue, maxValue, step })}
     >
       {props.isLabelInside !== true && labelOf}
-      <Group className={`${control.box} ${styles.box}`}>
+      <Group className={boxClassOf(props)}>
         {props.isLabelInside === true && labelOf}
-        <Input className={`${control.input} ${styles.input}`} />
+        <Input
+          className={`${control.input} ${styles.input}`}
+          {...defined({ placeholder: props.placeholder })}
+        />
         {suffix !== undefined && (
           <span className={control.suffix} aria-hidden="true">
             {suffix}

@@ -40,3 +40,17 @@ it('opens on Down with every option', async () => {
   await userEvent.keyboard('{ArrowDown}');
   expect(screen.getAllByRole('option')).toHaveLength(3);
 });
+
+it('shuts and empties once it has picked where its value stays null, as where each pick adds', async () => {
+  const handleChange = vi.fn();
+  render(<ComboBox label="Weapon" options={OPTIONS} value={null} onChange={handleChange} />);
+  const input = screen.getByRole<HTMLInputElement>('combobox');
+  for (const id of ['hek', 'hek']) {
+    await userEvent.type(input, id);
+    await userEvent.click(screen.getByRole('option'));
+    expect(handleChange).toHaveBeenLastCalledWith(id);
+    expect(input.value).toBe('');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  }
+  expect(handleChange).toHaveBeenCalledTimes(2);
+});

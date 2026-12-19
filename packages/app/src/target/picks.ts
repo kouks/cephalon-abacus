@@ -1,18 +1,20 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Enemy } from '@abacus/data/schema/enemy';
-import type { Module } from '@abacus/data/schema/module';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { withScenario } from '@/combat/combat';
 import { defined } from '@/ui/props';
 
+import { carries } from './carries';
+import { formedIn, withStartingGroup } from './group';
 import { CLEM_ARMORLESS, isClem, type TargetPicks } from './target';
 
 /** Clem's level when picked, where it rarely dies (ABA-186). */
 const CLEM_LEVEL = 9999;
 
-/** What the dialog's columns show picked for the scenario's enemy: nothing for the neutral dummy. */
-export const picksOf = ({ id }: Scenario['enemy'], { enemies }: Library): TargetPicks => {
+/** What the dialog's columns show picked for the scenario's target: nothing for the neutral dummy. */
+export const picksOf = (scenario: Scenario, { enemies }: Library): TargetPicks => {
+  if (formedIn(scenario) !== undefined) return { kind: 'group' };
+  const { id } = scenario.enemy;
   if (isClem(id)) return { kind: 'clem' };
   const enemy = enemies.get(id);
   return enemy === undefined ? {} : { kind: 'enemy', faction: enemy.faction, enemy: id };
@@ -34,12 +36,6 @@ const levelOf = (id: string, { enemy }: Scenario, { enemies }: Library) => {
 const steelPathOf = (id: string, { enemy }: Scenario) => {
   if (isClem(id) === isClem(enemy.id)) return enemy.steelPath;
   return isClem(id);
-};
-
-/** Whether an enemy can carry a mission modifier, by the flags the modifier asks for (ABA-246). */
-export const carries = (enemy: Enemy | undefined, { enemies }: Module) => {
-  const has = (flag: NonNullable<Enemy['flags']>[number]) => enemy?.flags?.includes(flag) === true;
-  return (enemies?.with ?? []).every(has) && !(enemies?.without ?? []).some(has);
 };
 
 /**
@@ -67,8 +63,12 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
   });
 };
 
-/** The draft against the enemy the picks name, once they name another: Clem again keeps its armor. */
+/**
+ * The draft against the enemy the picks name, once they name another, or a battle group: Clem again
+ * keeps its armor.
+ */
 export const withPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
+  if (picks.kind === 'group') return withStartingGroup(draft, library);
   const id = pickedOf(picks);
   if (id === undefined) return draft;
   const isSame = id === draft.enemy.id || (isClem(id) && isClem(draft.enemy.id));

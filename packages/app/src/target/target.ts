@@ -47,7 +47,6 @@ export const TARGET_KINDS = [
     id: 'group',
     name: 'Battle group',
     description: 'Several enemies at once.',
-    disabledReason: 'Coming later: fights against several enemies at once',
   },
   {
     id: 'custom',

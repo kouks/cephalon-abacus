@@ -41,6 +41,17 @@ export const Invalid: Story = { args: { errorMessage: 'Levels go up to 9,999' } 
 
 export const Disabled: Story = { args: { disabledReason: 'Clem is always level 9,999' } };
 
+/** In a table's cell, its label its name alone, empty and showing what it would come to. */
+export const Compact: Story = {
+  args: {
+    label: 'Count of Lancer',
+    defaultValue: NaN,
+    placeholder: '11',
+    isCompact: true,
+    isLabelHidden: true,
+  },
+};
+
 /** Its label in the box, to sit on one line with buttons of the same height. */
 export const LabelInside: Story = {
   args: { label: 'Runs', defaultValue: 200, isLabelInside: true },

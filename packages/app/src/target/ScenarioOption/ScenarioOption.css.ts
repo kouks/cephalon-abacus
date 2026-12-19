@@ -28,6 +28,16 @@ export const option = style([
   },
 ]);
 
+/** Its picture draws in this colour: lit on the chosen row. */
+export const picture = style({
+  display: 'flex',
+  flex: 'none',
+  marginInlineEnd: theme.space[1],
+  color: theme.color.text.muted,
+});
+
+globalStyle(`${option}[data-selected] ${picture}`, { color: theme.color.text.primary });
+
 export const words = style({
   display: 'flex',
   flexDirection: 'column',

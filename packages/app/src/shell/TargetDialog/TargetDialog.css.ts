@@ -52,4 +52,15 @@ export const summary = style({
   color: theme.color.text.secondary,
 });
 
+/** What stops a battle group from fighting, in the summary's place. */
+export const toFix = style([
+  summary,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    color: theme.color.feedback.danger,
+  },
+]);
+
 export const name = style({ color: theme.color.text.primary, fontWeight: theme.weight.semibold });

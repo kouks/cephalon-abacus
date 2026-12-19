@@ -91,7 +91,7 @@ export const countsOf = ({ weapons, modules, enemies }: Library) => ({
   enemies: enemies.size,
 });
 
-/** The battle group the landing page shows, as the target dialog will offer it once the engine fights several. */
+/** The battle group the landing page shows. */
 export const GROUP = [
   { id: 'elite-lancer', count: 8 },
   { id: 'heavy-gunner', count: 4 },

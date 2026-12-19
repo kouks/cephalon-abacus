@@ -14,9 +14,9 @@ export type TargetColumnsProps = {
   readonly library: Library;
   readonly picks: TargetPicks;
   readonly onChange: (picks: TargetPicks) => void;
-  /** Columns after its own, for the kind picked: Clem's stats. */
+  /** Columns after its own, for the kind picked: Clem's stats, a battle group's formation and roster. */
   readonly more?: StepColumnsProps['columns'];
-  /** The last step, beside the others: the enemy's setup, once the target is picked. */
+  /** The last step, beside the others: the enemy's or the group's setup, once the target is picked. */
   readonly setup?: ReactNode;
 };
 
@@ -48,7 +48,10 @@ export const TargetColumns = (props: TargetColumnsProps) => {
   return (
     <StepColumns
       columns={[kindColumn, ...listColumns, ...(props.more ?? [])]}
-      aside={{ title: 'Enemy setup', content: props.setup }}
+      aside={{
+        title: props.picks.kind === 'group' ? 'Group setup' : 'Enemy setup',
+        content: props.setup,
+      }}
     />
   );
 };
