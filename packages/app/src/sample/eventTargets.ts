@@ -16,11 +16,14 @@ export const leftAt = ({ layers }: Pick<GroupEnemy, 'layers'>, t: number) => {
   return full === 0 ? 0 : all.reduce((sum, steps) => sum + stacksAt(steps, t), 0) / full;
 };
 
-/** "a hit", or a status's tick: "an Ignite tick". */
-export const blowWords = ({ killedBy }: GroupEnemy, library: Library) => {
-  if (killedBy?.kind !== 'tick') return 'a hit';
-  const name = nameOf(library, killedBy.status);
-  return `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} tick`;
+/** "hit", or a status's tick: "Ignite tick". */
+export const blowOf = ({ killedBy }: GroupEnemy, library: Library) =>
+  killedBy?.kind === 'tick' ? `${nameOf(library, killedBy.status)} tick` : 'hit';
+
+/** The same with its article: "a hit", "an Ignite tick". */
+export const blowWords = (enemy: GroupEnemy, library: Library) => {
+  const blow = blowOf(enemy, library);
+  return `${/^[AEIOU]/.test(blow) ? 'an' : 'a'} ${blow}`;
 };
 
 /** An enemy of the group, its name, and when it became the target or died. */

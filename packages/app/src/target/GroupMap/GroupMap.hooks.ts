@@ -4,37 +4,39 @@ import { enemiesOf } from '@/results/targetWords';
 import { makeUpOf } from '../roles';
 import type { GroupMapProps } from './GroupMap';
 
-/** The picture's units: its size, where the player stands, and where the scale runs. */
-const WIDTH = 318;
-const HEIGHT = 170;
+/**
+ * The picture's units: its size, the last place a mark has, the row the player stands on, and where
+ * the scale runs. A run's is larger, with room for a number beside its last mark.
+ */
+const SMALL = { width: 318, height: 170, end: 306, middle: 72, axis: 144 };
+const LARGE = { width: 626, height: 250, end: 600, middle: 112, axis: 224 };
 const LEFT = 26;
-const MIDDLE = 72;
-const AXIS = 144;
 /** What a mark takes beyond its place. */
 const MARGIN = 12;
 const TICKS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 const MOST_TICKS = 7;
 
+type Size = typeof SMALL;
 type Places = GroupMapProps['layout']['enemies'];
 
 /** Units to a metre, the same both ways: as many as fit the farthest and the widest. */
-const scaleOf = (enemies: Places) => {
+const scaleOf = (enemies: Places, { end, middle }: Size) => {
   const farthest = Math.max(1, ...enemies.map(({ y }) => y));
   const widest = Math.max(1, ...enemies.map(({ x }) => Math.abs(x)));
-  return Math.min((WIDTH - LEFT - MARGIN) / farthest, (MIDDLE - MARGIN) / widest);
+  return Math.min((end - LEFT) / farthest, (middle - MARGIN) / widest);
 };
 
 /** The scale's line, and a label at each round distance: 0, 5 m, 10 m. */
-const axisOf = (scale: number) => {
-  const metres = (WIDTH - LEFT - MARGIN) / scale;
+const axisOf = (scale: number, { end, axis }: Size) => {
+  const metres = (end - LEFT) / scale;
   const step = TICKS.find((each) => metres / each < MOST_TICKS) ?? metres;
   const ticks = Array.from({ length: Math.floor(metres / step) + 1 }, (_, index) => {
     const at = index * step;
     return { x: LEFT + at * scale, label: at === 0 ? '0' : `${formatStat(at)} m` };
   });
-  const marks = ticks.map(({ x }) => `M${String(x)} ${String(AXIS)}v4`).join('');
-  const line = `M${String(LEFT)} ${String(AXIS)}H${String(WIDTH - MARGIN)}${marks}`;
-  return { line, ticks, labelsAt: AXIS + 17 };
+  const marks = ticks.map(({ x }) => `M${String(x)} ${String(axis)}v4`).join('');
+  const line = `M${String(LEFT)} ${String(axis)}H${String(end)}${marks}`;
+  return { line, ticks, labelsAt: axis + 17 };
 };
 
 /** "18 enemies from above, 10 to 22.5 m ahead of you. The first target is 12.5 m away." */
@@ -46,32 +48,46 @@ const wordsOf = ({ enemies, first }: GroupMapProps['layout']) => {
   return `${enemiesOf(enemies.length)} from above, ${range ?? ''} m ahead of you. ${target}`;
 };
 
+/** What the marks are: a run's ring is on the one picked, where one is. */
+const legendOf = ({ layout, run }: GroupMapProps) => ({
+  makeUp: makeUpOf(layout),
+  ring: run === undefined ? 'First target' : run.picked === undefined ? undefined : 'Picked',
+  hasHollow: run?.enemies.some(({ isHollow }) => isHollow) === true,
+  note: run && 'Numbered in the order they died',
+});
+
 /** The engine's places, the player at the origin facing along y, turned so that ahead is right. */
-export const useGroupMap = ({ layout, radius }: GroupMapProps) => {
+export const useGroupMap = (props: GroupMapProps) => {
+  const { layout, radius, run } = props;
   const { enemies, first } = layout;
-  const scale = scaleOf(enemies);
+  const box = run === undefined ? SMALL : LARGE;
+  const scale = scaleOf(enemies, box);
   const placed = enemies.map(({ x, y, role }) => ({
     role,
     cx: LEFT + y * scale,
-    cy: MIDDLE + x * scale,
+    cy: box.middle + x * scale,
   }));
   // Smaller where a metre is few units, so neighbours stay apart.
   const size = Math.min(1, Math.max(0.5, scale / 7));
-  const target = placed[first];
+  const ringed = run === undefined ? first : run.picked;
+  const target = ringed === undefined ? undefined : placed[ringed];
   return {
     words: wordsOf(layout),
     box: {
-      viewBox: `0 0 ${String(WIDTH)} ${String(HEIGHT)}`,
-      player: `translate(${String(LEFT)} ${String(MIDDLE)})`,
+      viewBox: `0 0 ${String(box.width)} ${String(box.height)}`,
+      player: `translate(${String(LEFT)} ${String(box.middle)})`,
     },
-    axis: axisOf(scale),
+    axis: axisOf(scale, box),
     marks: placed.map(({ role, cx, cy }, id) => ({
       id,
       role,
-      transform: `translate(${String(cx)} ${String(cy)}) scale(${String(size)})`,
+      place: `translate(${String(cx)} ${String(cy)})`,
+      size: `scale(${String(size)})`,
+      ...run?.enemies[id],
+      onPress: run && (() => run.onPick(id)),
     })),
-    first: { cx: target?.cx ?? 0, cy: target?.cy ?? 0 },
+    ring: target && { cx: target.cx, cy: target.cy },
     radius: radius === undefined ? undefined : radius * scale,
-    makeUp: makeUpOf(layout),
+    legend: legendOf(props),
   };
 };

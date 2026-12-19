@@ -159,3 +159,12 @@ it('has graphs of its own for a group’s run, and keeps them apart from one ene
   renderRun(storage, groupMedianRun);
   expect(graphTitles().at(-1)).toBe('Target’s health');
 });
+
+it('has a tab of a group’s enemies, and none of one enemy (ABA-601)', async () => {
+  const { unmount } = renderRun(memoryStorage(), groupMedianRun);
+  await userEvent.click(screen.getByRole('tab', { name: 'Enemies 18' }));
+  expect(screen.getByRole('table', { name: 'By kind' })).toBeTruthy();
+  unmount();
+  renderRun(memoryStorage());
+  expect(screen.queryByRole('tab', { name: /^Enemies/ })).toBeNull();
+});

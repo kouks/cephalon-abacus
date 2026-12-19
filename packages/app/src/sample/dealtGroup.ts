@@ -45,7 +45,7 @@ export const byReached = ({ fight, range }: Dealt): readonly Line[] => {
 };
 
 /** Eximus, then the heavy, then the rest, by kind, the nearest first: "Kuva Lancer 1", "Kuva Lancer 2". */
-const inOrder = (one: Foe, other: Foe) =>
+export const inOrder = (one: Pick<Foe, 'role' | 'name'>, other: Pick<Foe, 'role' | 'name'>) =>
   VALUE_ORDER.indexOf(one.role) - VALUE_ORDER.indexOf(other.role) ||
   one.name.localeCompare(other.name, 'en', { numeric: true });
 

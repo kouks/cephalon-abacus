@@ -6,6 +6,19 @@ import { focusRing, TOUCH } from '@/ui/Control.css';
 /** A long table scrolls inside its panel, its headers staying on top. */
 export const scroll = style({ maxHeight: '24rem', overflow: 'auto' });
 
+/** One that shows every row scrolls sideways alone. */
+export const wide = style({ overflowX: 'auto' });
+
+/** A bar of a cell's parts. */
+export const bar = style({
+  display: 'flex',
+  gap: '2px',
+  minWidth: '8rem',
+  height: '0.625rem',
+  borderRadius: theme.radius.sm,
+  overflow: 'hidden',
+});
+
 export const table = style({ width: '100%', borderCollapse: 'collapse', fontSize: theme.size.sm });
 
 export const cell = style([
