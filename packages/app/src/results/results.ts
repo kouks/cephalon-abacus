@@ -1,19 +1,11 @@
 import type { EnemyStats, Result, SimulationResult } from '@abacus/engine';
 
 import { assumedRows } from '@/engine/assumptions';
-import { formatDamage, formatShare, formatStat } from '@/format/numbers';
+import { formatDamage } from '@/format/numbers';
 import { listedWarnings } from '@/format/warnings';
 
-/** What a headline metric shows: its value, and how it may have come out over many runs. */
-export type Metric = {
-  readonly label: string;
-  /** Absent: not known yet. */
-  readonly value?: number;
-  readonly unit: 'damage' | 'seconds';
-  /** Where the middle 80% of a Monte Carlo fight's runs came out, and how many runs there were. */
-  readonly spread?: { readonly p10: number; readonly p90: number; readonly runs: number };
-  readonly note?: string;
-};
+import { killLabel, killTimeOf } from './killTime';
+import type { Metric } from './metric';
 
 const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);
 
@@ -34,47 +26,32 @@ const dotDpsOf = ({ dot, lasted, spread, summary }: SimulationResult) => {
   return (ticks * total('damage')) / total('lasted');
 };
 
-const ttkOf = ({ spread, timeToKill, lasted }: SimulationResult): Metric => {
-  const label = 'Time to kill';
-  if (spread === undefined) {
-    return timeToKill === undefined
-      ? { label, unit: 'seconds', note: `Lives ${formatStat(lasted)} s` }
-      : { label, unit: 'seconds', value: timeToKill };
-  }
-  const { median, p10, p90 } = spread.timeToKill;
-  const note = `${formatShare(spread.killed)} kill`;
-  if (median === undefined) return { label, unit: 'seconds', note };
-  return {
-    label,
-    unit: 'seconds',
-    value: median,
-    note,
-    ...(p10 !== undefined && p90 !== undefined && { spread: { p10, p90, runs: spread.runs } }),
-  };
-};
-
-const UNITS = [
-  ['DPS', 'damage'],
-  ['DoT DPS', 'damage'],
-  ['Time to kill', 'seconds'],
-] as const;
-
 /** Each metric with a dash, and why. */
-const noted = (note: string): readonly Metric[] =>
-  UNITS.map(([label, unit]) => ({ label, unit, note }));
+const noted = (note: string, isGroup: boolean): readonly Metric[] => [
+  { label: 'DPS', unit: 'damage', note },
+  { label: 'DoT DPS', unit: 'damage', note },
+  { label: killLabel(isGroup), unit: 'seconds', note },
+];
 
-/** The build's headline, from its fight: DPS, DoT DPS and time to kill (ABA-297). */
+/** The build's headline, from its fight: DPS, DoT DPS and the time to kill, or clear a battle group (ABA-297). */
 export const metricsOf = ({
   fight,
   isFightOutOfDate = false,
+  isGroup = false,
 }: {
   readonly fight?: SimulationResult | undefined;
   readonly isFightOutOfDate?: boolean | undefined;
+  /** The target is a battle group, which a fight says itself. */
+  readonly isGroup?: boolean | undefined;
 }): readonly Metric[] => {
   // A Monte Carlo fight of an older build shows nothing of it until Run fights this one (ABA-321).
-  if (isFightOutOfDate) return noted('Waits for Run');
-  if (fight === undefined) return noted('Not fought yet');
-  return [dpsOf(fight), { label: 'DoT DPS', unit: 'damage', value: dotDpsOf(fight) }, ttkOf(fight)];
+  if (isFightOutOfDate) return noted('Waits for Run', isGroup);
+  if (fight === undefined) return noted('Not fought yet', isGroup);
+  return [
+    dpsOf(fight),
+    { label: 'DoT DPS', unit: 'damage', value: dotDpsOf(fight) },
+    killTimeOf(fight),
+  ];
 };
 
 /** What the build and its fight rest on that no test has settled (ABA-287). */

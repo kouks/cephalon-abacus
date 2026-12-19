@@ -7,11 +7,14 @@ export type KillStripProps = {
   readonly builds: readonly FightBuild[];
   /** The fight's length: where the time axis ends. */
   readonly end: number;
+  /** The builds fight a battle group, whose health is all its enemies' and which is cleared (ABA-577). */
+  readonly isGroup?: boolean;
 };
 
 /**
- * Each build's time to kill in a lane: in Monte Carlo a rod over the middle 80% of its runs and a
- * bead at the median, in expected value a bead alone, and None killed where it never did.
+ * Each build's time to kill, or to clear a battle group, in a lane: in Monte Carlo a rod over the
+ * middle 80% of its runs and a bead at the median, in expected value a bead alone, and None killed
+ * where it never did.
  */
 export const KillStrip = (props: KillStripProps) => {
   const strip = useKillStrip(props);
@@ -27,7 +30,7 @@ export const KillStrip = (props: KillStripProps) => {
           </span>
           {mark.rod && <span className={styles.rod} style={mark.rod} />}
           {mark.bead && <span className={`${marker} ${styles.bead}`} style={mark.bead} />}
-          {!mark.rod && !mark.bead && <span className={styles.none}>None killed</span>}
+          {!mark.rod && !mark.bead && <span className={styles.none}>{strip.none}</span>}
         </span>
       ))}
     </div>

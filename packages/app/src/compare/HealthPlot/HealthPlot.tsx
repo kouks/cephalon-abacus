@@ -11,6 +11,8 @@ export type HealthPlotProps = {
   readonly end: number;
   /** Each line is a build's median run, not its one fight. */
   readonly isMonteCarlo: boolean;
+  /** The builds fight a battle group, whose health is all its enemies' and which is cleared (ABA-577). */
+  readonly isGroup?: boolean;
   /** Its lines are of older fights, while the engine fights the new ones. */
   readonly isUpdating?: boolean;
 };

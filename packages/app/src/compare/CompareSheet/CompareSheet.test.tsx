@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+import { groupColumns } from '@/testing/comparedGroup';
 import { sixCompared } from '@/testing/comparison';
 
 import { CompareSheet, type CompareSheetProps } from './CompareSheet';
@@ -69,5 +70,21 @@ describe('CompareSheet', () => {
     expect(kills[3]?.textContent).toMatch(/^—.*0% kill$/);
     expect(kills[5]?.textContent).toBe('—');
     screen.getByText('The engine failed');
+  });
+
+  it('compares the time to clear a battle group, and the time to kill each kind (ABA-577)', async () => {
+    render(<CompareSheet {...props({ builds: groupColumns })} />);
+    const [clears, lives] = cellsOf('Time to clear').map(({ textContent }) => textContent);
+    expect(clears).toMatch(/^[\d.]+ s[\d.]+–[\d.]+ s · 100% cleared$/);
+    // One cleared it and one didn't, so there is no change to say.
+    expect(lives).toMatch(/^\d+ of 18 killed\d+–\d+ · None cleared in 15 s$/);
+    const fold = screen.getByRole('button', { name: 'Time to kill by kind' });
+    screen.getByText('The median, as the target');
+    const names = ['Heavy Gunner Eximus', 'Bombard', 'Lancer'];
+    const kinds = screen.getAllByRole('rowheader').map(({ textContent }) => textContent);
+    expect(kinds.filter((name) => names.includes(name))).toEqual(names);
+    expect(cellsOf('Lancer')[0]?.textContent).toMatch(/^[\d.]+ s$/);
+    await userEvent.click(fold);
+    expect(screen.queryByRole('rowheader', { name: 'Lancer' })).toBeNull();
   });
 });

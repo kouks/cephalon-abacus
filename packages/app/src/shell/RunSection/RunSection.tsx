@@ -103,6 +103,7 @@ const Results = ({
           onShowWarnings={props.onShowWarnings}
           onShowLeftOut={props.onShowLeftOut}
           isFolded={isFolded}
+          isGroup={props.scenario.group !== undefined}
           {...defined({ fight: props.fight, isFightOutOfDate: props.isFightOutOfDate })}
         />
       )}

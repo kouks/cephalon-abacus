@@ -31,7 +31,7 @@ export type GroupRow = {
   readonly isSame: boolean;
 };
 
-export type GroupId = 'sources' | 'weapon' | 'mods' | 'conditions';
+export type GroupId = 'kinds' | 'sources' | 'weapon' | 'mods' | 'conditions';
 
 export type Group = {
   readonly id: GroupId;
@@ -53,6 +53,14 @@ const merged = (lists: readonly (readonly string[])[]) =>
       }, all),
     [],
   );
+
+/** A battle group's kinds, in its roster's order: every build fights the same ones. */
+const kindsOf = (builds: readonly SheetBuild[]): readonly GroupRow[] =>
+  (builds.find(({ kinds }) => kinds !== undefined)?.kinds ?? []).map(({ id, name }) => {
+    const timeOf = ({ kinds }: SheetBuild) => kinds?.find((kind) => kind.id === id)?.time;
+    const cells = builds.map((build) => ({ text: timeOf(build) ?? NONE }));
+    return { id, label: name, cells, isSame: false };
+  });
 
 const sourcesOf = (builds: readonly SheetBuild[]): readonly GroupRow[] => {
   const all = builds.flatMap(({ sources = [] }) => sources);
@@ -102,17 +110,30 @@ const conditionsOf = (builds: readonly SheetBuild[]): readonly GroupRow[] =>
     return { id, label, cells, isSame: isSame(cells) };
   });
 
+/** A battle group's times by kind, where the builds fought one. */
+const kindGroups = (builds: readonly SheetBuild[]): readonly Group[] => {
+  const rows = kindsOf(builds);
+  return rows.length === 0 ? [] : [{ id: 'kinds', title: 'Time to kill by kind', rows }];
+};
+
 /** The groups under the fight, each a row per thing that may differ between the builds. */
 export const groupsOf = (builds: readonly SheetBuild[]): readonly Group[] => [
+  ...kindGroups(builds),
   { id: 'sources', title: 'Damage by source', rows: sourcesOf(builds) },
   { id: 'weapon', title: 'Weapon', rows: weaponOf(builds) },
   { id: 'mods', title: 'Mods', rows: modsOf(builds) },
   { id: 'conditions', title: 'Fight conditions', rows: conditionsOf(builds) },
 ];
 
+/** What a group's numbers are, beside its title. */
+const LEADS: Partial<Record<GroupId, string>> = {
+  kinds: 'The median, as the target',
+  mods: 'What each adds to DPS',
+};
+
 /** What a group says beside its title, and the rows it shows, all of them or those that differ. */
 export const shownOf = ({ id, rows }: Group, isOnlyDiffering: boolean) => {
-  const lead = id === 'mods' ? ['What each adds to DPS'] : [];
+  const lead = LEADS[id] === undefined ? [] : [LEADS[id]];
   const same = rows.filter((row) => row.isSame).length;
   if (!isOnlyDiffering || id === 'sources' || same === 0) {
     return { note: lead.join(''), rows };

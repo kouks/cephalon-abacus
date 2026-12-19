@@ -47,21 +47,22 @@ test('a target is picked by keyboard alone, and axe finds nothing on its dialog'
   await expect(page.getByText('Arid Lancer · level 1', { exact: true })).toBeVisible();
 });
 
-test('a battle group is picked, refused until it adds up, fought, and opens from its link', async ({
-  context,
-  page,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/build');
-  const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
-  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
+/** Opens the target dialog on a battle group, by its keys: a radio itself is hidden under its row. */
+const pickGroup = async (page: Page) => {
   await page.getByRole('button', { name: 'Change target' }).click();
   const dialog = page.getByRole('dialog', { name: 'Change target' });
-  // By its keys: the radio itself is hidden under its row.
   await dialog.getByRole('radio', { name: /^Clem/ }).focus();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await expect(dialog.getByRole('radio', { name: /^Battle group/ })).toBeChecked();
+  return dialog;
+};
+
+test('a battle group is refused until it adds up, and axe finds nothing on it', async ({
+  page,
+}) => {
+  await page.goto('/build');
+  const dialog = await pickGroup(page);
   await expect(dialog.getByRole('img', { name: /^18 enemies from above/ })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   const butchers = dialog.getByRole('textbox', { name: 'Share of Kuva Butcher' });
@@ -75,11 +76,27 @@ test('a battle group is picked, refused until it adds up, fought, and opens from
   await butchers.press('Enter');
   await use.click();
   await expect(dialog).toBeHidden();
+});
+
+test('a battle group is fought, its time to clear shown, and its link opens it again', async ({
+  context,
+  page,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/build');
+  const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
+  await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
+  const dialog = await pickGroup(page);
+  await dialog.getByRole('button', { name: 'Use this target' }).click();
   const target = '18 enemies · Hallway · level 165';
   await expect(page.getByText(target, { exact: true })).toBeVisible();
   // A fight is in, so the new one waits for Run (ABA-300).
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(runs).toHaveAttribute('aria-valuenow', '20', RUNS_DONE);
+  const results = page.getByRole('region', { name: 'Target and run' });
+  await expect(results.getByText('Time to clear')).toBeVisible();
+  await expect(results.getByText(/^\d+ of 18 killed$/)).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByText('Link copied')).toBeVisible();
   // The e2e project has no DOM types: the page reads its clipboard by the expression's text.

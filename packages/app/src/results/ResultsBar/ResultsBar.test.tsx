@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { formatDamage } from '@/format/numbers';
+import { groupFight } from '@/testing/groupFight';
 import { lancerFight, magnetizeFight, resultsOf } from '@/testing/results';
 
 import { ResultsBar } from './ResultsBar';
@@ -93,4 +94,17 @@ it('leaves each metric’s strip and note out while folded on scroll (ABA-476)',
   expect(screen.queryAllByRole('button', { name: strips })).toEqual([]);
   expect(screen.queryByText(/% kill/)).toBeNull();
   expect(screen.getByText('Time to kill')).toBeTruthy();
+});
+
+it('shows how many of a battle group died where most runs didn’t clear it (ABA-577)', async () => {
+  const drawn = resultsOf({ ...groupFight, duration: 10 });
+  render(<ResultsBar {...drawn} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />);
+  const cell = screen.getByText('Time to clear').parentElement;
+  expect(cell?.textContent).toMatch(/^Time to clear15 of 18 killed2 to 18.*40% cleared$/);
+  // Past the strip of the DPS.
+  await userEvent.tab();
+  await userEvent.tab();
+  expect((await screen.findByRole('tooltip')).textContent).toBe(
+    'The middle 80% of 10 runs2 to 18 killed',
+  );
 });

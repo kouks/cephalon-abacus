@@ -51,13 +51,19 @@ export const formatShort = (value: number): string =>
 /** 2.7B, 58K: a graph's scale, where a whole number won't fit. */
 export const formatCompact = (value: number): string => compact.format(value);
 
-const IN_FULL = { damage: formatDamage, seconds: formatSeconds };
+const IN_FULL = {
+  damage: formatDamage,
+  seconds: formatSeconds,
+  killed: (died: number, of = 0) => `${whole.format(died)} of ${whole.format(of)} killed`,
+};
 
-/** A headline metric's value in full, as the results band shows it: "6,204,115", "1.42 s", or a dash. */
+/** A headline metric's value in full, as the results band shows it: "6,204,115", "1.42 s", "6 of 18 killed", or a dash. */
 export const formatMetric = ({
   unit,
   value,
+  of,
 }: {
   readonly unit: keyof typeof IN_FULL;
   readonly value?: number | undefined;
-}): string => (value === undefined ? '—' : IN_FULL[unit](value));
+  readonly of?: number | undefined;
+}): string => (value === undefined ? '—' : IN_FULL[unit](value, of));

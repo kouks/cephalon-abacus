@@ -1,24 +1,21 @@
 import type { Library } from '@abacus/data/load/library';
-import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Result, SimulationResult } from '@abacus/engine';
 
-import { holsterRowOf } from '@/conditions/holster';
 import type { GainsReply, Problem, Reply } from '@/engine/protocol';
 import type { Share } from '@/graphs/series';
-import { metricsOf, type Metric } from '@/results/results';
+import type { Metric } from '@/results/metric';
+import { metricsOf } from '@/results/results';
 import type { Build } from '@/shell/builds';
 import { letterOf } from '@/shell/buildTabs';
-import {
-  buffsSummaryOf,
-  combatSummaryOf,
-  type ConditionsTab,
-  conditionalsSummaryOf,
-} from '@/shell/conditionsSummary';
+import type { ConditionsTab } from '@/shell/conditionsSummary';
 import { gainsOf } from '@/shell/modSlots';
 import { sourceSharesOf } from '@/shell/runsSummary';
-import { warframeSummaryOf } from '@/shell/warframe';
+import { defined } from '@/ui/props';
 import { ownDamageOf } from '@/weapons/valence';
 import { attackRowsOf, type StatRow } from '@/weapons/weaponText';
+
+import { conditionsOf, type On } from './columnConditions';
+import { type KindTime, kindTimesOf } from './kinds';
 
 /** A compared build as the sheet shows it (ABA-407): what is known of it so far. */
 export type SheetBuild = {
@@ -36,6 +33,8 @@ export type SheetBuild = {
   readonly problem?: { readonly title: string; readonly detail: string };
   /** Damage by source, from its fight. */
   readonly sources?: readonly Share[];
+  /** Each kind's time to kill, where its fight was against a battle group. */
+  readonly kinds?: readonly KindTime[];
   /** The weapon card's rows for the firing mode it fires. */
   readonly stats?: readonly StatRow[];
   /** Each mod in its slots, and what it adds to the expected fight's DPS once known: "+41%". */
@@ -58,8 +57,6 @@ export type ColumnAnswers = {
 };
 
 type Compared = { readonly build: Build; readonly index: number; readonly colour: number };
-
-type On = { readonly scenario: Scenario; readonly library: Library };
 
 const problemOf = (problem: Problem) =>
   problem.status === 'invalid'
@@ -86,37 +83,13 @@ const modsOf = (build: Build, gains: GainsReply | undefined, library: Library) =
   });
 };
 
-/** Whether it reloads by holstering, which the Conditionals line says where it does. */
-const holsterOf = (result: Result | undefined, weaponName: string | undefined) => {
-  const stats = result?.byAttack[0]?.stats;
-  if (stats === undefined || weaponName === undefined) return {};
-  const holster = holsterRowOf({ stats, weaponName, onChange: () => undefined });
-  return holster === undefined ? {} : { holster };
-};
-
-/** The switches of the first hit, which the Conditionals line counts, as the build screen does. */
-const switchesOf = (result: Result | undefined) =>
-  result?.byAttack[0]?.shots[0]?.shot.hits[0]?.hit.trace.switches ?? [];
-
-/** Each tab's line, as the build screen's ConditionsSection words it. */
-const conditionsOf = (build: Build, result: Result | undefined, { scenario, library }: On) => {
-  const weapon = library.weapons.get(scenario.build.weaponId);
-  const switches = switchesOf(result);
-  return {
-    warframe: warframeSummaryOf(build.warframe ?? {}, library, build.pieces),
-    combat: weapon === undefined ? '' : combatSummaryOf(scenario, weapon),
-    conditionals: conditionalsSummaryOf({ switches, ...holsterOf(result, weapon?.name) }, scenario),
-    buffs: buffsSummaryOf(build, library),
-  };
-};
-
 /** What the engine's answers show: the headline and the weapon's rows, or why there are none. */
 const answeredOf = ({ reply, fight, isFightOutOfDate = false }: ColumnAnswers, on: On) => {
   if (reply === undefined) return {};
   if (reply.status !== 'evaluated') return { problem: problemOf(reply) };
   const stats = statsOf(reply.result, on);
   return {
-    metrics: metricsOf({ fight, isFightOutOfDate }),
+    metrics: metricsOf({ fight, isFightOutOfDate, isGroup: on.scenario.group !== undefined }),
     ...(stats !== undefined && { stats }),
   };
 };
@@ -135,7 +108,10 @@ export const columnOf = (
     ...(build.label !== undefined && build.label !== '' && { label: build.label }),
     colour,
     ...answeredOf(answers, on),
-    ...(fight !== undefined && { sources: sourceSharesOf(fight.summary, on.library) }),
+    ...(fight !== undefined && {
+      sources: sourceSharesOf(fight.summary, on.library),
+      ...defined({ kinds: kindTimesOf(fight, on) }),
+    }),
     mods: modsOf(build, answers.gains, on.library),
     ...(answers.isGainPending === true && { isGainPending: true as const }),
     conditions: conditionsOf(build, reply?.status === 'evaluated' ? reply.result : undefined, on),

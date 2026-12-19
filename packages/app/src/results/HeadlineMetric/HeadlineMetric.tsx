@@ -4,20 +4,13 @@ import { Button } from 'react-aria-components';
 import { hidden } from '@/ui/Control.css';
 import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
+import type { Metric } from '../metric';
 import * as styles from './HeadlineMetric.css';
 import { useHeadlineMetric } from './HeadlineMetric.hooks';
 
-export type HeadlineMetricProps = {
-  readonly label: string;
-  /** Absent: not known yet, shown as a dash. */
-  readonly value?: number;
-  readonly unit: 'damage' | 'seconds';
-  /** Where the middle 80% of the Monte Carlo runs came out, the value their median. */
-  readonly spread?: { readonly p10: number; readonly p90: number; readonly runs: number };
+export type HeadlineMetricProps = Metric & {
   /** In a comparison: the change against the baseline, a fraction, and the baseline's name. */
   readonly change?: { readonly by: number; readonly baseline: string };
-  /** On the strip's line, after it: "98% kill", "Waits for Run". */
-  readonly note?: string;
   /** Folded, as the results are once stuck on scroll: no strip or note (ABA-476). */
   readonly isFolded?: boolean;
 };

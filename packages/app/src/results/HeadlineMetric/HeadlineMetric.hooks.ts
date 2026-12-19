@@ -4,7 +4,11 @@ import { formatBonus, formatDamage, formatMetric, formatShort, formatStat } from
 
 import type { HeadlineMetricProps } from './HeadlineMetric';
 
-const SHORT = { damage: formatShort, seconds: (seconds: number) => `${formatStat(seconds)} s` };
+const SHORT = {
+  damage: formatShort,
+  seconds: (seconds: number) => `${formatStat(seconds)} s`,
+  killed: formatDamage,
+};
 
 /** The strip of a Monte Carlo metric: its ends, where its median falls between them, and its words. */
 const stripOf = ({ unit, value, spread }: HeadlineMetricProps) => {
@@ -17,7 +21,10 @@ const stripOf = ({ unit, value, spread }: HeadlineMetricProps) => {
     high,
     at: `${String(((value - p10) / (p90 - p10)) * 100)}%`,
     title,
-    range: `${formatMetric({ unit, value: p10 })} to ${formatMetric({ unit, value: p90 })}`,
+    range:
+      unit === 'killed'
+        ? `${low} to ${high} killed`
+        : `${formatMetric({ unit, value: p10 })} to ${formatMetric({ unit, value: p90 })}`,
     // After the ends, for screen readers alone: its name is what it shows, as voice control needs.
     heard: `, ${title.toLowerCase()}`,
   };

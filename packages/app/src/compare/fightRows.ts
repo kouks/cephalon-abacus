@@ -3,6 +3,8 @@ import type { SimulationResult, Spread, Step } from '@abacus/engine';
 import { formatCompact, formatDamage, formatSeconds, formatStat } from '@/format/numbers';
 import { placeIn, ticksOf } from '@/graphs/time';
 
+import { fightWordsOf } from './fightWords';
+
 /** A compared build's fight, as the graphs draw it (ABA-408). */
 export type FightBuild = {
   readonly id: string;
@@ -35,16 +37,23 @@ const endOf = (run: SimulationResult, points: readonly Step[]) => ({
   value: run.timeToKill === undefined ? (points.at(-1)?.value ?? 0) : 0,
 });
 
+/** A battle group's health is all its enemies' left, as they go: their shields and Overguard too. */
+const pointsOf = ({ group, layers }: SimulationResult['timeline']) => group?.left ?? layers.health;
+
 const endWords = ({ letter }: FightBuild, run: SimulationResult, left: number) =>
   run.timeToKill === undefined
     ? `${letter} leaves it ${formatDamage(left)} health after ${formatSeconds(run.lasted)}`
-    : `${letter} kills at ${formatSeconds(run.timeToKill)}`;
+    : `${letter} ${fightWordsOf(run.timeline.group !== undefined).kills} at ${formatSeconds(run.timeToKill)}`;
 
 /** Each build's health line, the health at the top, its ticks, and the plot's words. */
-export const healthOf = (builds: readonly FightBuild[], isMonteCarlo: boolean) => {
+export const healthOf = (
+  builds: readonly FightBuild[],
+  isMonteCarlo: boolean,
+  words = fightWordsOf(),
+) => {
   const lines = builds.flatMap((build) => {
     if (build.run === undefined) return [];
-    const points = build.run.timeline.layers.health;
+    const points = pointsOf(build.run.timeline);
     const end = endOf(build.run, points);
     return [{ ...build, points, end, words: endWords(build, build.run, end.value) }];
   });
@@ -54,7 +63,7 @@ export const healthOf = (builds: readonly FightBuild[], isMonteCarlo: boolean) =
     lines,
     most,
     ticks: ticksOf(most, HEALTH_STEPS).map((value) => ({ value, label: formatCompact(value) })),
-    label: `The enemy’s health over ${over}: ${lines.map(({ words }) => words).join(', ')}.`,
+    label: `${words.theHealth} over ${over}: ${lines.map(({ words }) => words).join(', ')}.`,
   };
 };
 
@@ -93,8 +102,11 @@ const secondsOr = (t: number | undefined, end: number) =>
   t === undefined ? `past ${formatSeconds(end)}` : formatSeconds(t);
 
 /** A build's rod from its 10th to its 90th percentile and its bead at the median, in Monte Carlo. */
-const spreadMark = ({ letter, spread }: FightBuild, end: number): KillMark => {
-  if (spread === undefined || spread.killed === 0) return { words: `${letter}: none killed` };
+const spreadMark = (
+  { letter, spread }: FightBuild,
+  { end, none }: { readonly end: number; readonly none: string },
+): KillMark => {
+  if (spread === undefined || spread.killed === 0) return { words: `${letter}: ${none}` };
   const { p10, median, p90 } = spread.timeToKill;
   const most = `most runs ${secondsOr(p10, end)} to ${secondsOr(p90, end)}`;
   return {
@@ -105,18 +117,22 @@ const spreadMark = ({ letter, spread }: FightBuild, end: number): KillMark => {
 };
 
 /** In expected value, the one fight's time to kill: a bead alone. */
-const fightMark = ({ letter, run }: FightBuild): KillMark =>
+const fightMark = ({ letter, run }: FightBuild, none: string): KillMark =>
   run?.timeToKill === undefined
-    ? { words: `${letter}: none killed` }
+    ? { words: `${letter}: ${none}` }
     : { bead: run.timeToKill, words: `${letter}: ${formatSeconds(run.timeToKill)}` };
 
 /** Each build's time to kill on the strip, and the strip's words. */
-export const killsOf = (builds: readonly FightBuild[], end: number) => {
+export const killsOf = (
+  builds: readonly FightBuild[],
+  end: number,
+  { time, none } = fightWordsOf(),
+) => {
   const runs = builds.find(({ spread }) => spread !== undefined)?.spread?.runs;
   const marks = builds.map((build) => ({
     ...build,
-    ...(runs === undefined ? fightMark(build) : spreadMark(build, end)),
+    ...(runs === undefined ? fightMark(build, none) : spreadMark(build, { end, none })),
   }));
-  const over = runs === undefined ? 'Time to kill.' : `Time to kill over ${String(runs)} runs.`;
+  const over = runs === undefined ? `${time}.` : `${time} over ${String(runs)} runs.`;
   return { marks, label: [over, ...marks.map(({ words }) => `${words}.`)].join(' ') };
 };

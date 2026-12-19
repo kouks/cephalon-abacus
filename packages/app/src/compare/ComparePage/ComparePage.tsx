@@ -57,6 +57,7 @@ export const ComparePage = (props: ComparePageProps) => {
           <CompareFight
             builds={page.fights}
             end={page.scenario?.duration ?? 0}
+            isGroup={page.scenario?.group !== undefined}
             isStale={page.isFightStale}
             isOutOfDate={page.isFightOutOfDate}
           />
