@@ -39,6 +39,7 @@ export const useEventsView = (props: EventsViewProps) => {
     words: wordsOf(props),
     table: {
       label: 'Events in the window',
+      hasFoes: fight.timeline.group !== undefined,
       rows: log.rows.filter((row) => kinds.includes(row.kind)),
       total: { label: 'Direct damage in the window', value: log.direct },
     },

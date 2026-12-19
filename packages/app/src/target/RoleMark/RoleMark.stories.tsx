@@ -17,3 +17,6 @@ export const Eximus: Story = {};
 export const Heavy: Story = { args: { role: 'heavy' } };
 
 export const Other: Story = { args: { role: 'fodder' } };
+
+/** An enemy that was never the target. */
+export const Hollow: Story = { args: { role: 'fodder', isHollow: true } };

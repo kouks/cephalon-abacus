@@ -5,6 +5,7 @@ import { type AttackWords, capitalised, counted } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
+import { firedAt, type Foe, foesOf } from './foes';
 import { stacksAt } from './reading';
 import { pelletsOf } from './shot';
 import { byPellet, dealtBy, pelletsIn, type Shot } from './shots';
@@ -12,7 +13,8 @@ import { byPellet, dealtBy, pelletsIn, type Shot } from './shots';
 const EPSILON = 1e-9;
 
 /** A kind of row the Events view shows or hides: a DoT's ticks a kind each. */
-export type LogKind = 'shots' | 'statuses' | 'buffs' | 'weapon' | 'casts' | `ticks:${string}`;
+export type LogKind =
+  'targets' | 'shots' | 'statuses' | 'buffs' | 'weapon' | 'casts' | `ticks:${string}`;
 
 /** A row of the run's events: when, what, what it did, the stacks it changed, and its damage. */
 export type LogRow = {
@@ -23,6 +25,8 @@ export type LogRow = {
   readonly order: number;
   readonly time: string;
   readonly label: string;
+  /** The enemy of a battle group it happened to, or a shot was fired at (ABA-599). */
+  readonly foe?: Foe;
   readonly what: string;
   /** A square a pellet, in its crit tier's colour, where the run drew them. */
   readonly tiers?: readonly string[];
@@ -56,15 +60,15 @@ export const changeAt = (steps: readonly Step[], t: number) => ({
   after: stacksAt(steps, t),
 });
 
-/** "Bleed 1 → 2", for each status a moment changed, or for the one asked about. */
-export const changesAt = ({ fight, library }: Context, t: number, only?: string) =>
-  fight.timeline.statuses.flatMap(({ status, steps }) => {
-    if (only !== undefined && status !== only) return [];
+type Statuses = SimulationResult['timeline']['statuses'];
+
+/** "Bleed 1 → 2", for each of an enemy's statuses a moment changed. */
+export const changesAt = (statuses: Statuses, t: number, library: Library) =>
+  statuses.flatMap(({ status, steps }) => {
     const { before, after } = changeAt(steps, t);
-    const name = library.statuses.get(status)?.name ?? status;
     return Math.abs(after - before) < 1e-6
       ? []
-      : [`${name} ${formatStat(before)} → ${formatStat(after)}`];
+      : [`${nameOf(library, status)} ${formatStat(before)} → ${formatStat(after)}`];
   });
 
 /** "8 white · 1 yellow", or in expected value its pellets: "9 pellets". */
@@ -107,13 +111,26 @@ const pelletRows = (shot: Shot, { library, words }: Context, parent: string): re
   }));
 };
 
+/** Whom a shot at a moment is fired at, where it is one of a group, and the statuses on them. */
+const targetsOf = ({ fight: { timeline }, library }: Context) => {
+  const { group, statuses } = timeline;
+  if (group === undefined) return () => ({ statuses, foe: undefined });
+  const foes = foesOf(group, library);
+  return (t: number) => {
+    const at = firedAt(group, t) ?? 0;
+    return { statuses: group.enemies[at]?.statuses ?? [], foe: foes[at] };
+  };
+};
+
 /** Each shot: its pellets by crit tier, the stacks it changed, its damage, and its pellets to open. */
-export const shotRows = (shots: readonly Shot[], context: Context): readonly LogRow[] =>
-  shots.map((shot) => {
+export const shotRows = (shots: readonly Shot[], context: Context): readonly LogRow[] => {
+  const targetAt = targetsOf(context);
+  return shots.map((shot) => {
     const id = `shot-${String(shot.number)}`;
     const pellets = byPellet(shot.hits);
     const isDrawn = shot.hits.every(({ critTier }) => critTier !== undefined);
-    const changes = changesAt(context, shot.t);
+    const { foe, statuses } = targetAt(shot.t);
+    const changes = changesAt(statuses, shot.t, context.library);
     return {
       id,
       kind: 'shots',
@@ -121,6 +138,7 @@ export const shotRows = (shots: readonly Shot[], context: Context): readonly Log
       order: 1,
       time: formatSeconds(shot.t),
       label: `${capitalised(context.words.shot)} ${String(shot.number)}`,
+      ...(foe && { foe }),
       what: tiersWords(pellets, shot, context.words),
       ...(isDrawn && { tiers: pellets.map(([first]) => tierOf(first?.critTier ?? 0).color) }),
       stacks: changes.length > 0 ? changes : ['No status'],
@@ -128,3 +146,4 @@ export const shotRows = (shots: readonly Shot[], context: Context): readonly Log
       children: pelletRows(shot, context, id),
     };
   });
+};

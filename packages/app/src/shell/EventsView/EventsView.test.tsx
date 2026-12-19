@@ -8,22 +8,24 @@ import { must } from '@abacus/data/assert';
 import { GUN_WORDS } from '@/format/attackWords';
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { felarxMedianRun as fight } from '@/testing/runs';
 
 import { EventsView } from './EventsView';
 
 const log = logOf({ fight, library, words: GUN_WORDS });
+const groupLog = logOf({ fight: groupMedianRun, library, words: GUN_WORDS });
 
 /** The view with its kinds kept, as the sample run keeps them. */
-const Events = () => {
+const Events = ({ run = fight, shown = log }) => {
   const [kinds, setKinds] = useState<readonly LogKind[]>(DEFAULT_LOG_KINDS);
   return (
     <EventsView
       words={GUN_WORDS}
-      fight={fight}
+      fight={run}
       library={library}
-      log={log}
+      log={shown}
       onWindow={vi.fn()}
       shown={[]}
       kinds={kinds}
@@ -72,4 +74,16 @@ it('opens a shot to its pellets, each with its crit tier, damage by type and wha
   expect(first?.textContent).toContain(pellets[0]?.what ?? 'none');
   await userEvent.click(button);
   expect(bodyRows()).toHaveLength(before);
+});
+
+it('names the enemy of a group’s kills in a column of its own, behind its toggle (ABA-599)', async () => {
+  const { unmount } = render(<Events />);
+  expect(within(table()).queryByRole('columnheader', { name: 'Enemy' })).toBeNull();
+  unmount();
+  render(<Events run={groupMedianRun} shown={groupLog} />);
+  expect(within(table()).getByRole('columnheader', { name: 'Enemy' })).toBeTruthy();
+  const kills = within(table()).getAllByRole('row', { name: /Kill/ });
+  expect(kills[0]?.textContent).toMatch(/Kill(Heavy Gunner Eximus|Bombard|Lancer) \d+By a hit/);
+  await userEvent.click(screen.getByRole('button', { name: /^Targets and kills \d+$/ }));
+  expect(within(table()).queryByRole('row', { name: /Kill/ })).toBeNull();
 });

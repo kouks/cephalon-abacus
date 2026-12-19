@@ -1,5 +1,6 @@
-import { useId, useState } from 'react';
+import { createElement, useId, useState } from 'react';
 
+import type { Library } from '@abacus/data/load/library';
 import type { SimulationResult } from '@abacus/engine';
 
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
@@ -15,6 +16,8 @@ import { DEFAULT_GROUPS, type Group } from '@/sample/timelineLanes';
 import { eventLogOf, timelineOf } from '@/sample/views';
 import { windowOf, windowsOf, windowWordsOf } from '@/sample/windows';
 import { runSummaryOf } from '@/sample/words';
+import { RoleMark } from '@/target/RoleMark/RoleMark';
+import { defined } from '@/ui/props';
 
 import type { SampleRunSectionProps } from './SampleRunSection';
 
@@ -50,10 +53,13 @@ const usePicks = (fight: SimulationResult | undefined) => {
 type Picks = ReturnType<typeof usePicks>;
 
 /** The window's Select, its numbers, and what goes back to the whole run. */
-const windowBarOf = (fight: SimulationResult, { window, onWindow }: Picks) => {
-  const windows = windowsOf(fight, window);
+const windowBarOf = (fight: SimulationResult, library: Library, { window, onWindow }: Picks) => {
+  const windows = windowsOf(fight, library, window);
   return {
-    options: windows.map(({ id, label }) => ({ id, label })),
+    options: windows.map(({ id, label, section, detail, foe }) => ({
+      ...{ id, label },
+      ...defined({ section, detail, icon: foe && createElement(RoleMark, foe) }),
+    })),
     value: windowOf(windows, window).id,
     onChange: (id: string) => onWindow(windows.find((each) => each.id === id)?.range),
     words: windowWordsOf(fight, window),
@@ -86,7 +92,7 @@ export const useSampleRunSection = (props: SampleRunSectionProps) => {
     headingId,
     summary: runSummaryOf(fight, pick),
     body: {
-      window: windowBarOf(fight, picks),
+      window: windowBarOf(fight, library, picks),
       graphs: {
         count: shownOf(layout.graphs, availableOf(fight)).length,
         view: {
