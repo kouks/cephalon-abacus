@@ -1,6 +1,8 @@
+import { type GroupSummary, groupSummaryOf } from './groupTally';
 import type { DamageSource, Sums, Tally, UpThing } from './tally';
 import { sumInto } from './tally';
 
+export type { GroupSummary } from './groupTally';
 export type { DamageSource, UpThing } from './tally';
 
 /**
@@ -16,6 +18,8 @@ export type Summary = {
    * stacks on average while up, the longest up first. In expected value, as likely as it was up.
    */
   readonly uptime: readonly (UpThing & { readonly share: number; readonly stacks: number })[];
+  /** A group's kinds, and what the target and the others took (BIBLE §18). Absent: one enemy. */
+  readonly group?: GroupSummary;
 };
 
 const pooled = <What>(all: readonly Sums<What>[]): Sums<What> => {
@@ -38,6 +42,7 @@ const sharesOf = <What>(sums: Sums<What>) => {
 export const summaryOf = (tallies: readonly Tally[]): Summary => {
   const lasted = tallies.reduce((sum, tally) => sum + tally.lasted, 0);
   const stacks = pooled(tallies.map((tally) => tally.stacks));
+  const groups = tallies.flatMap(({ group }) => group ?? []);
   const up = [...pooled(tallies.map((tally) => tally.up))].filter(([, { value }]) => value > 0);
   return {
     sources: sharesOf(pooled(tallies.map((tally) => tally.sources)))
@@ -53,5 +58,6 @@ export const summaryOf = (tallies: readonly Tally[]): Summary => {
         stacks: (stacks.get(key)?.value ?? 0) / value,
       }))
       .sort((one, other) => other.share - one.share),
+    ...(groups.length > 0 && { group: groupSummaryOf(groups) }),
   };
 };

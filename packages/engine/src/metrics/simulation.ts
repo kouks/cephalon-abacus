@@ -14,6 +14,7 @@ import type { Totals } from './fightBody';
 import { bodyOf, totalsOf } from './fightBody';
 import type { Showing } from './groupEnemies';
 import { setupsOf } from './groupSetup';
+import { groupTallyOf } from './groupTally';
 import { groupTimelineOf } from './groupTimeline';
 import type { Fighting, Head, Progress, Range, RunsPart, Shown } from './runs';
 import { DEFAULT_SEED, mergedRuns, runsIn, runsOf } from './runs';
@@ -55,7 +56,8 @@ const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<As
     const of = { lasted: body.lasted, conditionals: setups[0]?.switching?.conditionals ?? [] };
     const showing = { lasted: body.lasted, library, scenario, assumptions };
     const timeline = isShown ? { timeline: shownOf(fought, of, showing) } : {};
-    return { body, tally: tallyOf(fought, of), ...timeline };
+    const group = fought.group && { group: groupTallyOf(fought.group) };
+    return { body, tally: { ...tallyOf(fought, of), ...group }, ...timeline };
   };
   return { head, fightWith };
 };

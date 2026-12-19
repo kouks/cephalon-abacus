@@ -8,13 +8,14 @@ import type { Assumptions } from '@/assumptions';
 import type { Point } from '@/group/formations';
 import type { Fought } from '@/timeline/fight';
 import type { Foe } from '@/timeline/foe';
-import type { Blow, FoeRecord, GroupRecord, Targeted } from '@/timeline/groupRecord';
+import type { Blow, FoeRecord, GroupRecord } from '@/timeline/groupRecord';
 import type { Series } from '@/timeline/series';
 import { seriesOf } from '@/timeline/series';
 import { NO_STATUSES } from '@/timeline/statuses';
 
 import { buildMetrics } from './buildMetrics';
 import { againstKind } from './groupSetup';
+import { killTimeOf, type Reached, reachedOf, type Recorded } from './groupTally';
 import { layersOf, type Step } from './steps';
 import type { Summary } from './summary';
 import { summaryOf } from './summary';
@@ -40,7 +41,7 @@ export type GroupEnemy = {
    */
   readonly timeToKill?: number;
   /** What its layers lost, overkill out: while it was the target, and while another was. */
-  readonly taken: { readonly asTarget: number; readonly splash: number };
+  readonly taken: Reached;
   /** Absent: it lived through the fight. */
   readonly killedBy?: Blow;
   /** What each of its layers had left. */
@@ -84,12 +85,6 @@ const healthsOf = (start: readonly Foe[], { scenario, library, assumptions }: Sh
   );
 };
 
-/** Seconds from the weapon being ready to fire at it to its death, where it died after. */
-const killTime = (targeted: Targeted | undefined, diedAt: number | undefined) => {
-  if (targeted === undefined || diedAt === undefined || diedAt < targeted.readyAt) return {};
-  return { timeToKill: diedAt - targeted.readyAt };
-};
-
 /** When it became the target and died, the time to kill it between, and what killed it. */
 const timesOf = (group: GroupRecord, { record, index }: Of) => {
   const targeted = group.targets.find(({ target }) => target === index);
@@ -97,7 +92,7 @@ const timesOf = (group: GroupRecord, { record, index }: Of) => {
   return {
     ...(targeted && { targetedAt: targeted.at }),
     ...(diedAt !== undefined && { diedAt }),
-    ...killTime(targeted, diedAt),
+    ...killTimeOf(group, index),
     ...(killedBy && { killedBy }),
   };
 };
@@ -105,7 +100,7 @@ const timesOf = (group: GroupRecord, { record, index }: Of) => {
 /** Each enemy of a group fight, as it went (BIBLE §18). */
 export const groupEnemiesOf = (
   fought: Fought,
-  group: GroupRecord & { readonly start: readonly Foe[] },
+  group: Recorded,
   showing: Showing,
 ): readonly GroupEnemy[] => {
   const healths = healthsOf(group.start, showing);
@@ -113,12 +108,11 @@ export const groupEnemiesOf = (
     const record = must(group.foes[index], 'Each enemy has its record');
     const landed = landedOn(fought, group, index);
     const life = record.diedAt ?? showing.lasted;
-    const { hit, tick, splash } = record.taken;
     return {
       ...{ id: foe.id, role: foe.role, level: showing.scenario.enemy.level, place: foe.place },
       ...healths.get(foe.id),
       ...timesOf(group, { foe, record, index }),
-      taken: { asTarget: hit + tick - splash, splash },
+      taken: reachedOf(record.taken),
       layers: layersOf(record.layers),
       dealt: seriesOf(landed, showing.lasted),
       summary: summaryOf([tallyOf(landed, { lasted: life, conditionals: [] })]),
