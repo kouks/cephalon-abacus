@@ -6,12 +6,13 @@ import { GUN_WORDS } from '@/format/attackWords';
 import { formatStat } from '@/format/numbers';
 import { STORAGE_KEY } from '@/sample/stored';
 import { felarx } from '@/testing/fight';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { memoryStorage } from '@/testing/storage';
 
 import { SampleRunSection } from './SampleRunSection';
 
-const renderRun = (storage = memoryStorage()) => {
+const renderRun = (storage = memoryStorage(), fight = felarx.fight) => {
   const view = render(
     <SampleRunSection
       words={GUN_WORDS}
@@ -19,7 +20,7 @@ const renderRun = (storage = memoryStorage()) => {
       weapon="Felarx"
       title="Run 1"
       pick="Median"
-      fight={felarx.fight}
+      fight={fight}
       storage={storage}
     />,
   );
@@ -120,6 +121,17 @@ it('picks a window by the overview’s edges or the Select, and goes back to the
   await userEvent.click(screen.getByRole('option', { name: 'Incarnon form 1' }));
   expect(screen.getByRole('button', { name: /^Incarnon form 1/ })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Whole run' })).toBeTruthy();
+});
+
+it('picks a target’s stretch of a group’s run as the window, by its name (ABA-599)', async () => {
+  renderRun(memoryStorage(), groupMedianRun);
+  await userEvent.click(screen.getByRole('button', { name: /^Whole run/ }));
+  const targets = within(screen.getByRole('group', { name: 'Targets' }));
+  await userEvent.click(targets.getByRole('option', { name: /^Bombard 1/ }));
+  expect(screen.getByRole('button', { name: /^Bombard 1/ })).toBeTruthy();
+  await userEvent.click(screen.getByRole('tab', { name: /^Events/ }));
+  const events = within(screen.getByRole('table', { name: 'Events in the window' }));
+  expect(events.getByRole('row', { name: /Kill Bombard 1 By a hit/ })).toBeTruthy();
 });
 
 it('waits for its run', () => {

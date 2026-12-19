@@ -33,6 +33,12 @@ const EPSILON = 1e-9;
 
 export const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
+/** The end of the step a moment is in: a window to there has what the moment dealt. */
+export const stepEnd = (t: number, { lasted, timeline }: SimulationResult) => {
+  const { step } = timeline.dealt;
+  return Math.min((Math.floor(t / step + EPSILON) + 1) * step, lasted);
+};
+
 /** Whether a moment's step starts in the range; one at the run's very end is in its last step, as the engine has it. */
 export const inSteps = (
   t: number,
