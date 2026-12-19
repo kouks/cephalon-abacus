@@ -7,6 +7,7 @@ import { theme } from '@/theme/Theme.css';
 
 import { type Dealt, inSteps, type Line, sum } from './dealtIn';
 import { typeColor } from './bars';
+import { byEnemy, byReached } from './dealtGroup';
 import { tickLines } from './dealtTicks';
 import { dealtBy } from './shots';
 
@@ -14,12 +15,14 @@ type Hit = SimulationResult['trace'][number];
 
 type Base = Pick<Line, 'id' | 'label' | 'color'>;
 
-const typeRead = (type: DamageType) => (hit: Hit) =>
-  (hit.share ?? 1) * (hit.perType.get(type) ?? 0);
+/** A hit's damage, of one type where given; in a group, as much of it as landed, its overkill out. */
+const readOf = (type?: DamageType) => (hit: Hit) =>
+  (hit.kept ?? 1) *
+  (type === undefined ? dealtBy(hit) : (hit.share ?? 1) * (hit.perType.get(type) ?? 0));
 
 /** Hits' damage, of one type where given, how many dealt any, the most one dealt, and how many crit. */
 const hitLine = (base: Base, hits: readonly Hit[], type?: DamageType): Line => {
-  const read = type === undefined ? dealtBy : typeRead(type);
+  const read = readOf(type);
   const landed = hits.filter((hit) => read(hit) > 0);
   const count = sum(landed.map(({ share = 1 }) => share));
   const isDrawn = landed.some(({ critTier }) => critTier !== undefined);
@@ -87,6 +90,12 @@ const byType = (dealt: Dealt): readonly Line[] => [
   ...tickLines(dealt),
 ];
 
-export const SPLITS = { source: bySource, tier: byTier, type: byType } as const;
+export const SPLITS = {
+  source: bySource,
+  tier: byTier,
+  type: byType,
+  enemy: byEnemy,
+  reached: byReached,
+} as const;
 
 export type Split = keyof typeof SPLITS;

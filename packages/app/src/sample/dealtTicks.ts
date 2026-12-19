@@ -23,9 +23,9 @@ export const tickLines = ({ fight, library, range, ticks }: Dealt): readonly Lin
     const children = own.map((tick, index) => ({
       id: `${status}-${String(index)}`,
       label: `At ${formatStat(tick.t)} s`,
-      amount: tick.share * tick.damage,
+      amount: tick.share * tick.damage * (tick.kept ?? 1),
       hits: tick.share,
-      most: tick.damage,
+      most: tick.damage * (tick.kept ?? 1),
     }));
     return {
       id: `ticks:${status}`,
@@ -33,7 +33,7 @@ export const tickLines = ({ fight, library, range, ticks }: Dealt): readonly Lin
       color: statusColor(status),
       amount: sum(children.map(({ amount }) => amount)),
       hits: sum(own.map(({ share }) => share)),
-      most: Math.max(0, ...own.map(({ damage }) => damage)),
+      most: Math.max(0, ...children.map(({ most }) => most)),
       uptime: uptimeIn(steps, range, fight.lasted),
       children,
     };

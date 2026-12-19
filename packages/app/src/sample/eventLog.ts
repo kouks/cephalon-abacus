@@ -30,7 +30,7 @@ const tickRows = ({ fight, library }: Context, range: Range) =>
     }),
   );
 
-/** Every event in the window, in order, and the direct damage it dealt. */
+/** Every event in the window, in order, and the direct damage it dealt, a group's overkill out. */
 export const logOf = (context: Context, window?: Range) => {
   const { fight, library } = context;
   const range = window ?? { from: 0, until: fight.lasted };
@@ -45,7 +45,8 @@ export const logOf = (context: Context, window?: Range) => {
     ...tickRows(context, range),
     ...targetRows(context, range),
   ].sort((one, other) => one.t - other.t || one.order - other.order);
-  const direct = dealtIn(fight, library, range).hits.reduce((sum, hit) => sum + dealtBy(hit), 0);
+  const { hits } = dealtIn(fight, library, range);
+  const direct = hits.reduce((sum, hit) => sum + dealtBy(hit) * (hit.kept ?? 1), 0);
   return { rows, direct: formatShort(direct) };
 };
 

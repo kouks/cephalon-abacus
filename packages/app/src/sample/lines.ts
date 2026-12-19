@@ -6,20 +6,15 @@ import { SERIES, type SeriesId } from './layout';
 
 type Hit = SimulationResult['trace'][number];
 
-/** What each line reads of a hit, where the run's state doesn't step it. */
-const READS = {
-  armor: (hit: Hit) => hit.armor,
-  // A gun's gauge as a share of full: filling, full at the swap, then the form's rounds (ABA-478).
-  gauge: ({ incarnon }: Hit) =>
-    incarnon?.full === undefined ? undefined : incarnon.charge / incarnon.full,
-} as const;
-
-type Timed = 'combo' | 'tennokai' | 'magazine';
-
-type LineId = 'health' | 'shield' | 'overguard' | Timed | keyof typeof READS;
+type LineId = {
+  [Id in SeriesId]: (typeof SERIES)[Id]['kind'] extends 'line' ? Id : never;
+}[SeriesId];
 
 const COLORS: Record<LineId, string> = {
   health: theme.color.feedback.danger,
+  group: theme.color.feedback.danger,
+  target: theme.color.feedback.danger,
+  alive: theme.color.text.secondary,
   shield: theme.color.accent.base,
   overguard: theme.color.status['tesla-chain'],
   armor: theme.color.feedback.warning,
@@ -41,18 +36,26 @@ export const tracedOf = ({ trace }: SimulationResult, read: (hit: Hit) => number
       : [{ t: hit.t, value }];
   });
 
-const isTimed = (id: LineId): id is Timed =>
-  id === 'combo' || id === 'tennokai' || id === 'magazine';
+/** A gun's gauge as a share of full: filling, full at the swap, then the form's rounds (ABA-478). */
+const gaugeOf = ({ incarnon }: Hit) =>
+  incarnon?.full === undefined ? undefined : incarnon.charge / incarnon.full;
 
 /**
- * A layer's, the combo counter's, Tennokai's and the magazine's steps, as the run's timeline has
- * them (ABA-375, ABA-430, ABA-549); else what its hits carry.
+ * Each line's steps, as the run's timeline has them (ABA-375, ABA-430, ABA-549), or what its hits
+ * carry. In a group its layers are its target's (ABA-600).
  */
-const pointsOf = (fight: SimulationResult, id: LineId): readonly Step[] => {
-  if (isTimed(id)) return fight.timeline[id] ?? [];
-  return id === 'health' || id === 'shield' || id === 'overguard'
-    ? fight.timeline.layers[id]
-    : tracedOf(fight, READS[id]);
+const POINTS: Record<LineId, (fight: SimulationResult) => readonly Step[] | undefined> = {
+  health: ({ timeline }) => timeline.layers.health,
+  target: ({ timeline }) => timeline.layers.health,
+  shield: ({ timeline }) => timeline.layers.shield,
+  overguard: ({ timeline }) => timeline.layers.overguard,
+  group: ({ timeline }) => timeline.group?.left,
+  alive: ({ timeline }) => timeline.group?.alive,
+  combo: ({ timeline }) => timeline.combo,
+  tennokai: ({ timeline }) => timeline.tennokai,
+  magazine: ({ timeline }) => timeline.magazine,
+  armor: (fight) => tracedOf(fight, ({ armor }) => armor),
+  gauge: (fight) => tracedOf(fight, gaugeOf),
 };
 
 /** A line of a graph: its points, the value at the top of its plot, and how it looks. */
@@ -68,7 +71,7 @@ export type Line = {
 /** The graph's lines, each to its own scale, every other one dashed. */
 export const linesOf = (fight: SimulationResult, series: readonly SeriesId[]): readonly Line[] =>
   series.filter(isLine).flatMap((id, index) => {
-    const points = pointsOf(fight, id);
+    const points = POINTS[id](fight) ?? [];
     const top = Math.max(0, ...points.map(({ value }) => value));
     if (top <= 0) return [];
     // The gauge's top is full, however far it got.

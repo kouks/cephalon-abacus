@@ -18,6 +18,7 @@ const wordsOf = ({ log, kinds, window }: EventsViewProps) => {
 /** The overview, a toggle for each kind with its count, and the rows of the kinds shown. */
 export const useEventsView = (props: EventsViewProps) => {
   const { fight, library, log, window, onWindow, kinds, onToggleKind } = props;
+  const isGroup = fight.timeline.group !== undefined;
   return {
     overview: {
       fight,
@@ -39,9 +40,12 @@ export const useEventsView = (props: EventsViewProps) => {
     words: wordsOf(props),
     table: {
       label: 'Events in the window',
-      hasFoes: fight.timeline.group !== undefined,
+      hasFoes: isGroup,
       rows: log.rows.filter((row) => kinds.includes(row.kind)),
-      total: { label: 'Direct damage in the window', value: log.direct },
+      total: {
+        label: `Direct damage in the window${isGroup ? ', overkill left out' : ''}`,
+        value: log.direct,
+      },
     },
   };
 };

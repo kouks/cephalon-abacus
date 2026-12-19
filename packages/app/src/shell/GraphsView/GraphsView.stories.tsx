@@ -5,9 +5,10 @@ import { fn } from 'storybook/test';
 import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
-import { DEFAULT_GRAPHS, type Graph, TEMPLATES } from '@/sample/layout';
+import { DEFAULT_GRAPHS, DEFAULT_GROUP_GRAPHS, type Graph, TEMPLATES } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
 import { felarx, gram } from '@/testing/fight';
+import { groupExpected, groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { clemMedianRun, felarxExpected } from '@/testing/runs';
 
@@ -100,4 +101,14 @@ export const Combo: Story = {
     words: MELEE_WORDS,
     graphs: TEMPLATES.filter(({ id }) => id === 'combo' || id === 'damage'),
   },
+};
+
+/** A battle group: its kills and targets, what the target and the others took, and how many live (ABA-600). */
+export const Group: Story = {
+  args: { fight: groupMedianRun, graphs: DEFAULT_GROUP_GRAPHS },
+};
+
+/** A group in expected value, cleared: a flag where its last enemy dies. */
+export const GroupCleared: Story = {
+  args: { fight: groupExpected, graphs: DEFAULT_GROUP_GRAPHS },
 };

@@ -87,8 +87,12 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   const runs = page.getByRole('progressbar', { name: 'Monte Carlo runs' });
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   const dialog = await pickGroup(page);
+  // So low that the gun kills some, for their marks.
+  const level = dialog.getByRole('textbox', { name: 'Level' });
+  await level.fill('1');
+  await level.press('Enter');
   await dialog.getByRole('button', { name: 'Use this target' }).click();
-  const target = '18 enemies · Hallway · level 165';
+  const target = '18 enemies · Hallway · level 1';
   await expect(page.getByText(target, { exact: true })).toBeVisible();
   // A fight is in, so the new one waits for Run (ABA-300).
   await page.getByRole('button', { name: 'Run', exact: true }).click();
@@ -97,6 +101,8 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   await expect(results.getByText('Time to clear')).toBeVisible();
   await expect(results.getByText(/^\d+ of 18 killed$/)).toBeVisible();
   await expect(page.getByRole('table', { name: 'Kills by kind' })).toBeVisible();
+  await page.getByRole('radio', { name: 'Target and splash' }).click();
+  await page.getByRole('slider', { name: 'Kills' }).focus();
   expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('tab', { name: /^Events/ }).click();
   const events = page.getByRole('table', { name: 'Events in the window' });

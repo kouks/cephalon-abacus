@@ -3,6 +3,8 @@ import type { SimulationResult } from '@abacus/engine';
 
 import type { Range } from '@/graphs/time';
 
+import type { Foe } from './foes';
+
 type Hit = SimulationResult['trace'][number];
 type Tick = SimulationResult['ticks'][number];
 
@@ -17,6 +19,10 @@ export type Line = {
   readonly most?: number;
   readonly crit?: number;
   readonly uptime?: number;
+  /** How many of a group's enemies it reached. */
+  readonly enemies?: number;
+  /** The enemy of a group it is, marked by its role. */
+  readonly foe?: Pick<Foe, 'role' | 'isHollow'>;
   readonly children?: readonly Line[];
 };
 

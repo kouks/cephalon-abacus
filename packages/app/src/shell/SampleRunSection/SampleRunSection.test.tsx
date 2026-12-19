@@ -147,3 +147,15 @@ it('waits for its run', () => {
   expect(screen.getByRole('heading', { name: 'Run 1' })).toBeTruthy();
   expect(screen.getByText('Running the sample run')).toBeTruthy();
 });
+
+it('has graphs of its own for a group’s run, and keeps them apart from one enemy’s (ABA-600)', async () => {
+  const { storage, unmount } = renderRun(memoryStorage(), groupMedianRun);
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status', 'Enemies alive']);
+  await userEvent.click(screen.getByRole('button', { name: 'Target’s health', pressed: false }));
+  unmount();
+  const one = renderRun(storage);
+  expect(graphTitles()).toEqual(['Damage', 'DoT by status']);
+  one.unmount();
+  renderRun(storage, groupMedianRun);
+  expect(graphTitles().at(-1)).toBe('Target’s health');
+});

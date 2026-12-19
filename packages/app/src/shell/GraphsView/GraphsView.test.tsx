@@ -7,9 +7,10 @@ import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import * as bars from '@/graphs/BarSeries/BarSeries.css';
-import { DEFAULT_GRAPHS, TEMPLATES } from '@/sample/layout';
+import { DEFAULT_GRAPHS, DEFAULT_GROUP_GRAPHS, TEMPLATES } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
 import { felarx, gram } from '@/testing/fight';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 
 import { GraphsView } from './GraphsView';
@@ -78,6 +79,33 @@ it('splits what it dealt by source, crit tier and damage type', async () => {
   await userEvent.click(screen.getByRole('radio', { name: 'By damage type' }));
   expect(first()).toBe('Damage type');
   expect(within(table()).getByRole('rowheader', { name: 'Impact' })).toBeTruthy();
+});
+
+it('draws a group’s targets, and splits what it dealt by enemy and by whom it reached (ABA-600)', async () => {
+  render(
+    <GraphsView
+      words={GUN_WORDS}
+      fight={groupMedianRun}
+      library={library}
+      onWindow={vi.fn()}
+      graphs={DEFAULT_GROUP_GRAPHS}
+      onGraphs={vi.fn()}
+      shown={['fallen']}
+      onToggleKind={vi.fn()}
+      onPick={vi.fn()}
+    />,
+  );
+  expect(screen.getByRole('img', { name: 'Targets: 11 targeted · 7 died of splash' })).toBeTruthy();
+  expect(screen.getByRole('slider', { name: 'Kills' })).toBeTruthy();
+  const legend = screen.getByRole('list', { name: 'Damage in the window' });
+  expect(legend.textContent).toMatch(/^The target.*Splash.*Group’s health/);
+  const heads = () => screen.getAllByRole('columnheader').map(({ textContent }) => textContent);
+  await userEvent.click(screen.getByRole('radio', { name: 'By enemy' }));
+  expect(heads()).toEqual(['Enemy', 'Amount', 'DPS']);
+  expect(screen.getByRole('rowheader', { name: 'Heavy Gunner Eximus 1' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('radio', { name: 'Target and splash' }));
+  expect(heads()).toEqual(['Reached', 'Amount', 'Enemies', 'DPS']);
+  expect(screen.getAllByRole('rowheader', { name: 'Direct hits' })).toHaveLength(2);
 });
 
 it('draws a melee run’s combo counter, its legend in hits and its multiplier (ABA-385)', () => {

@@ -6,6 +6,7 @@ import { expect, it, vi } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS } from '@/format/attackWords';
+import { formatShort } from '@/format/numbers';
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
 import { groupMedianRun } from '@/testing/groupRuns';
@@ -81,6 +82,9 @@ it('names the enemy of a group’s kills in a column of its own, behind its togg
   expect(within(table()).queryByRole('columnheader', { name: 'Enemy' })).toBeNull();
   unmount();
   render(<Events run={groupMedianRun} shown={groupLog} />);
+  // The hits' damage is as the game shows it, so the total says it leaves overkill out (ABA-600).
+  const total = screen.getByRole('rowheader', { name: /overkill left out$/ }).closest('tr');
+  expect(total?.textContent).toContain(formatShort(groupMedianRun.direct));
   expect(within(table()).getByRole('columnheader', { name: 'Enemy' })).toBeTruthy();
   const kills = within(table()).getAllByRole('row', { name: /Kill/ });
   expect(kills[0]?.textContent).toMatch(/Kill(Heavy Gunner Eximus|Bombard|Lancer) \d+By a hit/);

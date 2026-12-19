@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
-import type { FightEvent } from '../events';
+import type { EventKind, FightEvent } from '../events';
 import { EventStrip } from './EventStrip';
 
 const EVENTS: readonly FightEvent[] = [
@@ -39,6 +39,27 @@ it('marks the kinds shown in the window, a band with its name and length', () =>
   expect(document.querySelector('[title="Reload at 2 s"]')).toBeNull();
   expect(document.querySelector('[title="Enemy dies at 8.4 s"]')).toBeNull();
   expect(document.querySelector('[title="Reload at 6 s"]')).not.toBeNull();
+});
+
+it('counts a group’s kills and marks them on a line of their own, until they are turned off (ABA-600)', () => {
+  const fallen: readonly FightEvent[] = [
+    { kind: 'reload', t: 2, until: 3.4 },
+    { kind: 'fallen', t: 5 },
+    { kind: 'fallen', t: 8 },
+    { kind: 'cleared', t: 8 },
+  ];
+  const tip = { title: 'Killed at 5 s', heading: 'Lancer 1', rows: [], notes: [] };
+  const kills = [{ id: 'one', t: 5, role: 'fodder', isHollow: true, count: 1, tip }] as const;
+  const strip = (shown: readonly EventKind[]) => (
+    <EventStrip events={fallen} kills={kills} end={10} shown={shown} onToggle={vi.fn()} />
+  );
+  const { rerender } = render(strip(['reload', 'fallen', 'cleared']));
+  expect(screen.getByText('1 reload · 2 kills')).toBeTruthy();
+  expect(screen.getByRole('slider', { name: 'Kills' })).toBeTruthy();
+  expect(document.querySelector('[title="The group is cleared at 8 s"]')?.textContent).toBe('⚑');
+  expect(screen.queryByText('●')).toBeNull();
+  rerender(strip(['reload', 'cleared']));
+  expect(screen.queryByRole('slider', { name: 'Kills' })).toBeNull();
 });
 
 it('draws an Incarnon swap as a band with its length, the form after it, and a melee swap as a glyph (ABA-401)', () => {

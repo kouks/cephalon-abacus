@@ -20,6 +20,13 @@ export const summary = style({
   whiteSpace: 'nowrap',
 });
 
+export const line = style({ position: 'absolute', inset: 0 });
+
+/** The events over a group's kills, so that neither covers the other. */
+export const upper = style([line, { bottom: '50%' }]);
+
+export const lower = style([line, { top: '50%' }]);
+
 const mark = style({
   position: 'absolute',
   top: 0,

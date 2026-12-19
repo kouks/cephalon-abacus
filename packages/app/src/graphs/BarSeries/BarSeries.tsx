@@ -1,7 +1,7 @@
 import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
-import type { Bar, BarTip } from '../series';
-import { ShortNumber } from '../ShortNumber/ShortNumber';
+import { PlotTip } from '../PlotTip/PlotTip';
+import type { Bar } from '../series';
 import * as styles from './BarSeries.css';
 import { useBarSeries } from './BarSeries.hooks';
 
@@ -17,39 +17,6 @@ export type BarSeriesProps = {
   /** Without it, the bars are a picture alone: the overview's. */
   readonly onSelect?: (id: string) => void;
 };
-
-/** What the bar under the pointer did, beside it, for the eye: the slider describes the picked one. */
-const Tooltip = ({ tip, style }: { readonly tip: BarTip; readonly style: object }) => (
-  <div className={styles.tip} style={style} aria-hidden>
-    <span className={styles.tipTitle}>{tip.title}</span>
-    {tip.heading !== undefined && <strong>{tip.heading}</strong>}
-    <dl className={styles.tipRows}>
-      {tip.rows.map(({ key, label, detail, value, color }) => (
-        <div key={key} className={styles.tipRow}>
-          <dt>
-            {color !== undefined && (
-              <span className={styles.tipSwatch} style={{ background: color }} />
-            )}
-            {label}
-            {detail !== undefined && <span className={styles.tipDetail}> {detail}</span>}
-          </dt>
-          <dd>
-            <ShortNumber>{value}</ShortNumber>
-          </dd>
-        </div>
-      ))}
-      {tip.notes.map(({ key, label, value }) => (
-        <div key={key} className={`${styles.tipRow} ${styles.tipNote}`}>
-          <dt>{label}</dt>
-          <dd>
-            <ShortNumber>{value}</ShortNumber>
-          </dd>
-        </div>
-      ))}
-    </dl>
-    {tip.hint !== undefined && <span className={styles.tipDetail}>{tip.hint}</span>}
-  </div>
-);
 
 /**
  * Bars over time, each stacked by its parts (crit tiers, DoT), and one to pick: a click picks the
@@ -81,7 +48,7 @@ export const BarSeries = (props: BarSeriesProps) => {
           {description.text}
         </span>
       )}
-      {tooltip !== undefined && <Tooltip {...tooltip} />}
+      {tooltip !== undefined && <PlotTip {...tooltip} />}
     </div>
   );
 };

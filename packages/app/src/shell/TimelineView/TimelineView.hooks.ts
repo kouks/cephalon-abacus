@@ -1,8 +1,11 @@
 import { marksOf } from '@/graphs/events';
 import { eventsOf } from '@/sample/events';
 import { shownIn } from '@/sample/graphView';
+import { killsOf } from '@/sample/kills';
 import { readingAt } from '@/sample/reading';
 import { countOf, GROUPS, rowsShown, shownLanes } from '@/sample/timelineLanes';
+
+import { defined } from '@/ui/props';
 
 import type { TimelineViewProps } from './TimelineView';
 
@@ -35,7 +38,10 @@ export const useTimelineView = (props: TimelineViewProps) => {
   return {
     overview: { fight, library, onWindow, marks, ...(window && { window }) },
     toggles: togglesOf(props),
-    lane: { events, start, end, shown, onToggle: props.onToggleKind },
+    lane: {
+      ...{ events, start, end, shown, onToggle: props.onToggleKind },
+      ...defined({ kills: killsOf(fight, library) }),
+    },
     cursor:
       rowsShown(props.lanes, groups) === 0
         ? undefined

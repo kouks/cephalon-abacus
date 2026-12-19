@@ -54,17 +54,9 @@ const sliderOf = (bars: readonly Bar[], on: Bar | undefined) => ({
   formatOptions: { style: 'unit', unit: 'second', maximumFractionDigits: 2 } as const,
 });
 
-/** The tooltip of the bar under the pointer, toward the plot's middle so it stays inside it. */
-const tooltipOf = (bar: Bar | undefined, scale: Scale) => {
-  if (bar?.tip === undefined) return undefined;
-  const middle = (bar.t + bar.until) / 2;
-  const isRight = (middle - scale.start) / (scale.end - scale.start) > 0.5;
-  const at = leftOf(middle - scale.start, scale.end - scale.start);
-  return {
-    tip: bar.tip,
-    style: isRight ? { right: `calc(100% - ${at} + 8px)` } : { left: `calc(${at} + 8px)` },
-  };
-};
+/** The tooltip of the bar under the pointer, beside its middle. */
+const tooltipOf = (bar: Bar | undefined, scale: Scale) =>
+  bar?.tip && { tip: bar.tip, t: (bar.t + bar.until) / 2, ...scale };
 
 /** The slider's thumb over the bar it is on, outlined once that is picked. */
 const thumbOf = (on: Bar | undefined, isPicked: boolean, scale: Scale) => ({
