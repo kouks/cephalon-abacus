@@ -4,13 +4,13 @@ import type { BodyPart } from '@abacus/data/schema/effect';
 
 import { isHeavy } from '@/build/combo';
 
-import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { HitResult } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
 
 import type { EnemyState } from './enemyState';
 import { isShot, type TimelineEvent } from './events';
 import { gateShare } from './gate';
+import { amountOf, anyOf, isOwn } from './ownHits';
 import type { PelletHit } from './pellet';
 import type { Met } from './switches';
 
@@ -52,10 +52,6 @@ const hitCounts = (
   ];
 };
 
-/** A hit of the weapon's own that gets to the enemy: the extra hits a module makes meet none. */
-export const isOwn = ({ hit }: PelletHit) =>
-  hit.trace.extraOf === undefined && reachesTarget(hit.trace.factors);
-
 /** A melee weapon's hit of an attack that isn't heavy or a slam (Melee Animosity's page). */
 const isNormalMelee = ({ built }: PelletHit) =>
   built.combo !== undefined &&
@@ -64,11 +60,9 @@ const isNormalMelee = ({ built }: PelletHit) =>
 
 /** A shot that's a normal melee attack meets `onNormalMeleeHit` once, however many hits it makes. */
 const normalMeleeHit = ({ event, hits }: Pick<Happened, 'event' | 'hits'>) =>
-  event.kind === 'fire' && hits.filter(isOwn).some(isNormalMelee) ? event.weight : 0;
+  event.kind === 'fire' ? anyOf(hits.filter(isOwn).filter(isNormalMelee), event.weight) : 0;
 
 const isProjectile = ({ built }: PelletHit) => built.attack.shotType === 'projectile';
-
-const amountOf = (hits: readonly PelletHit[]) => hits.reduce((sum, { amount }) => sum + amount, 0);
 
 /**
  * A shot meets `onHit` once, a projectile's pellets once each (Secondary Enervate's page), and
@@ -80,7 +74,10 @@ const shotHits = ({ event, hits }: Pick<Happened, 'event' | 'hits'>): Counts => 
   const own = hits.filter(isOwn);
   if (!isShot(event) || own.length === 0) return [];
   const projectiles = amountOf(own.filter(isProjectile));
-  const others = own.some((hit) => !isProjectile(hit)) ? event.weight : 0;
+  const others = anyOf(
+    own.filter((hit) => !isProjectile(hit)),
+    event.weight,
+  );
   const big = own.reduce((sum, { hit, amount }) => sum + amount * tierShare(hit, 2), 0);
   return [
     ['onHit', projectiles + others],

@@ -975,7 +975,7 @@
     },
     {
       "module": "secondary-irradiate",
-      "reason": "On a hit on an enemy with 10 Radiation stacks, 180% of the hit to the other enemies within 7 m (the wiki's page): the hook does it, in a group fight (BIBLE §14, §18).",
+      "reason": "On a hit on an enemy with 10 Radiation stacks, 180% of the hit to the other enemies within 7 m (the wiki's page): the hook does it, in a group fight (BIBLE §14, §18). Only the hits on the target spread, not those that reach the others [shortcut].",
       "fields": {
         "effects": [],
         "hooks": ["arcane.secondary-irradiate"]

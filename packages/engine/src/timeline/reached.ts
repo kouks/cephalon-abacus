@@ -6,7 +6,7 @@ import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf } from './foes';
 import { landed } from './landing';
 import type { Fight } from './pellet';
-import type { Strike } from './strikes';
+import { landingsOf, type Strike } from './strikes';
 import { type Pulled, pullTrigger } from './trigger';
 
 /** A point `metres` short of another, toward the player at the origin. */
@@ -16,10 +16,10 @@ export const shortOf = ({ x, y }: Point, metres: number): Point => {
   return { x: x * share, y: y * share };
 };
 
-/** A strike as it reaches another enemy than its target: on its body (BIBLE §18). */
+/** What hits of a strike as it reaches another enemy than its target: on its body (BIBLE §18). */
 export const onBody = (strike: Strike, { target }: Fight): Strike => ({
   ...strike,
-  parts: [{ part: bodyOf(target), share: 1, built: strike.built }],
+  parts: [{ part: bodyOf(target), share: landingsOf(strike).get(0) ?? 0, built: strike.built }],
 });
 
 /**

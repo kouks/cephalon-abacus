@@ -8,6 +8,7 @@ import type { Conditional } from '@/build/types';
 import type { Defence } from '@/resolve/defence';
 import { fullOf } from '@/resolve/defence';
 import type { Roller } from '@/resolve/roller';
+import type { AimedPart } from '@/resolve/target';
 import { stateOf } from '@/timeline/enemyState';
 import type { Foe } from '@/timeline/foe';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
@@ -27,11 +28,14 @@ import { swungOf, timedCombo } from './comboOf';
 const windowOf = ({ gated }: Defence) =>
   gated === true ? { gate: { until: GATE_WINDOW, share: 1 } } : {};
 
-/** How much of the shots hits a weak point: what a kill elsewhere is on as well. */
-const weakPointOf = ({ strikes: [shot] }: Armed) =>
-  (shot?.parts ?? [])
-    .filter(({ part }) => part.bodyParts.includes('weakPoint'))
-    .reduce((sum, { share }) => sum + share, 0);
+const shareOf = (parts: readonly AimedPart[]) => parts.reduce((sum, { share }) => sum + share, 0);
+
+/** How much of the shots that hit does so on a weak point: what a kill elsewhere is on as well. */
+const weakPointOf = ({ strikes: [shot] }: Armed) => {
+  const hit = (shot?.parts ?? []).filter(({ missBy = 0 }) => missBy === 0);
+  const onWeak = hit.filter(({ part }) => part.bodyParts.includes('weakPoint'));
+  return onWeak.length === 0 ? 0 : shareOf(onWeak) / shareOf(hit);
+};
 
 /** With casts in the fight, on-cast conditionals earn stacks from them, not stay as set (ABA-341). */
 const castingIn = (conditionals: readonly Conditional[], isCasting: boolean): readonly InFight[] =>

@@ -1,6 +1,5 @@
 import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
-import type { Attack } from '@abacus/data/schema/attack';
 import type { BodyPart } from '@abacus/data/schema/effect';
 import type { EnemyPart } from '@abacus/data/schema/enemy';
 import type { Faction } from '@abacus/data/schema/faction';
@@ -79,7 +78,12 @@ export const findTarget = (
 
 export const bodyOf = ({ parts }: Target): TargetPart => parts.get('body') ?? BODY;
 
-export type AimedPart = { readonly part: TargetPart; readonly share: number };
+/** A part hit, how often, and how far off the target that much of the shots lands. Absent: it hits. */
+export type AimedPart = {
+  readonly part: TargetPart;
+  readonly share: number;
+  readonly missBy?: number | undefined;
+};
 
 /** Where the head's share lands when the aim names no part: the head, or what counts as one (a Charger's mouth). */
 const headOf = ({ parts }: Target) =>
@@ -98,29 +102,3 @@ export const aimAt = (
     },
     { part: bodyOf(target), share: body },
   ].filter(({ share }) => share > 0);
-
-/** A direct hit that can't headshot lands on the body, but where aimed at a head it takes headshot bonuses (T-92). */
-const unaimed = (target: Target, { part, share }: AimedPart): AimedPart => ({
-  part: part.bodyParts.includes('head')
-    ? { ...bodyOf(target), bodyParts: ['head'] }
-    : bodyOf(target),
-  share,
-});
-
-type Aiming = { readonly aim: Scenario['aim']; readonly target: Target };
-
-/** The parts an attack hits: AoE that can't headshot hits the body, wherever it is aimed. */
-const partsAimed = ({ flags = [] }: Attack, { aim, target }: Aiming): readonly AimedPart[] => {
-  if (flags.includes('canHeadshot')) return aimAt(aim, target);
-  if (flags.includes('isAoE')) return [{ part: bodyOf(target), share: 1 }];
-  return aimAt(aim, target).map((aimed) => unaimed(target, aimed));
-};
-
-/**
- * The parts an attack hits, and how often: one that only a headshot sets off goes off as often as
- * the aim's head share, and its shares add up to that (Zymos's explosion, ABA-458).
- */
-export const partsHit = (attack: Attack, aiming: Aiming): readonly AimedPart[] =>
-  attack.onHeadshot === true
-    ? partsAimed(attack, aiming).map((part) => ({ ...part, share: part.share * aiming.aim.head }))
-    : partsAimed(attack, aiming);

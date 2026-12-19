@@ -31,13 +31,17 @@ export const bothBroken = (first: Broken, second: Broken): Broken => ({
   shield: Math.min(first.shield + second.shield, 1),
 });
 
+/** Below this, the outcomes are all of a hit: their shares may never add up to exactly 1. */
+const WHOLE = 1e-9;
+
 /**
  * What is left after a pellet or a tick: its outcomes mixed by share, and the rest of it unhit. A
  * share past 1 is several at once, as the tick of a stack of two procs, so less than none is unhit
  * (ABA-355); nothing goes below none. The neutral dummy's endless health stays endless.
  */
 export const leftAfter = (left: LayersLeft, outcomes: Outcomes): LayersLeft => {
-  const unhit = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
+  const rest = 1 - outcomes.reduce((sum, [share]) => sum + share, 0);
+  const unhit = Math.abs(rest) < WHOLE ? 0 : rest;
   const mix = (layer: keyof LayersLeft) => {
     const before = left[layer];
     if (!Number.isFinite(before)) return before;

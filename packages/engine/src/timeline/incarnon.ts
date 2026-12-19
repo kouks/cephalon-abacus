@@ -1,3 +1,4 @@
+import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { HitTrace } from '@/trace/hitTrace';
 
 import type { TimelineEvent } from './events';
@@ -84,7 +85,10 @@ const expired = (context: Context, before: Fighting, at: number) => {
 export const turnsOn =
   (combo: number) =>
   ({ hit, built, amount }: PelletHit) =>
-    amount > 0 && built.attack.flags?.includes('heavy') === true && (hit.trace.combo ?? 1) >= combo;
+    amount > 0 &&
+    reachesTarget(hit.trace.factors) &&
+    built.attack.flags?.includes('heavy') === true &&
+    (hit.trace.combo ?? 1) >= combo;
 
 /**
  * After a swing of an Incarnon melee weapon (BIBLE §14): a heavy attack at its combo multiplier or
