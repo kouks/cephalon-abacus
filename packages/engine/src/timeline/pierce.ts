@@ -6,7 +6,7 @@ import type { Fight } from './pellet';
 import { type Handled, type Pull, inReach, onBody, pulledOn } from './reached';
 import { lockedOn } from './beamLocks';
 import { withinBeam } from './beamRadius';
-import { isBurst } from './splash';
+import { burstsOnHit } from './splash';
 import type { Strike } from './strikes';
 
 /** Metres of punch-through an enemy's body takes: 0.5, or 0.6 without the rule (BIBLE §18). */
@@ -52,7 +52,7 @@ const goingOn = (
 
 /** The pulls a shot's strikes go on to behind the target, nearest first, while punch-through lasts. */
 const goneThrough = (context: Context, handled: Handled, pull: Pull): readonly Pull[] =>
-  pull.strikes.some(isBurst)
+  burstsOnHit(pull.strikes)
     ? []
     : lineBehind(context, handled, pull.enemy).flatMap((behind, index) => {
         const passed = index + 1;

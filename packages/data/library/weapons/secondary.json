@@ -1148,6 +1148,7 @@
           "burstCount": "magazine",
           "burstDelay": 0.08333333333333333,
           "punchThrough": 2,
+          "throughBodies": "all",
           "range": 13,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -1198,6 +1199,7 @@
           "burstCount": "magazine",
           "burstDelay": 0.08333333333333333,
           "punchThrough": 2,
+          "throughBodies": "all",
           "range": 16,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -1619,6 +1621,7 @@
             "ammoCost": 1,
             "chargeTime": 0.4,
             "afterCharge": "fireDelay",
+            "throughBodies": "all",
             "range": 80,
             "projectileSpeed": 80,
             "flags": ["canHeadshot", "canCrit"]
@@ -1852,6 +1855,7 @@
             "ammoCost": 1,
             "chargeTime": 0.4,
             "afterCharge": "fireDelay",
+            "throughBodies": "all",
             "range": 80,
             "projectileSpeed": 80,
             "gunCOMode": "multiplicative",
@@ -3112,6 +3116,7 @@
           "burstCount": "magazine",
           "burstDelay": 0.08,
           "punchThrough": 0.5,
+          "throughBodies": "all",
           "projectileSpeed": 60,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -6519,6 +6524,7 @@
             "fireRate": 0.67,
             "ammoCost": 1,
             "punchThrough": 1.4,
+            "throughBodies": "all",
             "projectileSpeed": 120,
             "flags": ["canHeadshot", "canCrit"]
           }
@@ -6721,6 +6727,7 @@
             "ammoCost": 1,
             "falloff": { "start": 10, "end": 18, "minPct": 0.6667 },
             "punchThrough": 1.4,
+            "throughBodies": "all",
             "range": 28,
             "projectileSpeed": 110,
             "forcedProcs": [{ "status": "knockback", "count": 1 }],
@@ -8375,6 +8382,7 @@
             "ammoCost": 1,
             "chargeTime": 0.4,
             "afterCharge": "fireDelay",
+            "throughBodies": "all",
             "range": 80,
             "projectileSpeed": 80,
             "flags": ["canHeadshot", "canCrit"]

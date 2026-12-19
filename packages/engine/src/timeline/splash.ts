@@ -17,6 +17,18 @@ import { landingsOf, type Strike } from './strikes';
 export const isBurst = ({ built }: Strike) =>
   built.attack.aoe !== undefined && built.stats.multishot.value > 0;
 
+const isThrow = ({ built }: Strike) => built.attack.bounces !== undefined;
+
+const isBounce = ({ built }: Strike) => built.attack.flags?.includes('bounce') === true;
+
+/**
+ * Whether a pull's explosion goes off on the first enemy it meets, so it goes through none. Of a
+ * throw's only its bounce explosion does, as the Volatile mods' "disables punch through" says: its
+ * recall explosion goes off where the player calls it back (BIBLE §18, ABA-596).
+ */
+export const burstsOnHit = (strikes: readonly Strike[]): boolean =>
+  strikes.filter(isBurst).some((burst) => isBounce(burst) || !strikes.some(isThrow));
+
 /**
  * An explosion as it reaches another enemy: on its body, as far from where it went off as it stands,
  * which is at the target, or as far short of it, toward the player, as a shot misses by.
