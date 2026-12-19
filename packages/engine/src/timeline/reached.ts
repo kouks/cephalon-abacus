@@ -1,4 +1,5 @@
 import type { Point } from '@/group/formations';
+import { isInRange } from '@/resolve/factors/rangeFactor';
 import { bodyOf } from '@/resolve/target';
 
 import type { TimelineEvent } from './events';
@@ -21,6 +22,10 @@ export const onBody = (strike: Strike, { target }: Fight): Strike => ({
   ...strike,
   parts: [{ part: bodyOf(target), share: landingsOf(strike).get(0) ?? 0, built: strike.built }],
 });
+
+/** Whether a strike gets as far as its enemy stands. */
+export const inReach = ({ built, distance, reach }: Strike) =>
+  isInRange(reach ?? built.stats.range, distance);
 
 /**
  * A pull's strikes against its enemy, when, how much of a shot, its first pellet's number, and when

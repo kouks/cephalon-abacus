@@ -3,8 +3,9 @@ import { BODY } from '@/group/formations';
 import type { Context } from './fighting';
 import { foeOf } from './foes';
 import type { Fight } from './pellet';
-import { type Handled, type Pull, onBody, pulledOn } from './reached';
-import { beamRadiusOf, withinBeam } from './beamRadius';
+import { type Handled, type Pull, inReach, onBody, pulledOn } from './reached';
+import { lockedOn } from './beamLocks';
+import { withinBeam } from './beamRadius';
 import { isBurst } from './splash';
 import type { Strike } from './strikes';
 
@@ -13,6 +14,8 @@ const thicknessOf = ({ built }: Strike) => (built.assumptions.bodyThickness ? BO
 
 /** How many enemies behind its target a strike goes on to: one for each body it passes. */
 const passesOf = (strike: Strike) => {
+  const { throughBodies } = strike.built.attack;
+  if (throughBodies !== undefined) return throughBodies === 'all' ? Infinity : 0;
   const metres = strike.built.stats.punchThrough.value;
   return metres > 0 ? Math.floor(metres / thicknessOf(strike) + 1e-9) : 0;
 };
@@ -60,14 +63,26 @@ const goneThrough = (context: Context, handled: Handled, pull: Pull): readonly P
         return strikes.length === 0 ? [] : [{ ...pull, strikes, enemy: behind.enemy }];
       });
 
+/** Those a shot goes through its enemy to, and those within a beam's radius of the last it hits. */
+const hitsPast = (context: Context, handled: Handled, pull: Pull): readonly Pull[] => {
+  const through = goneThrough(context, handled, pull);
+  const hit = [pull, ...through.filter(({ strikes }) => strikes.some(inReach))];
+  return [...through, ...withinBeam(context, handled, hit)];
+};
+
 /**
- * What a shot hits past its target, each a pull of its own: those it goes through to, or those
- * within a beam's radius, which goes through no one (BIBLE §18).
+ * What a shot hits past its target, each a pull of its own: those it goes through to, those within a
+ * beam's radius, and the enemies it sends beams of their own at, with what each of those hits past
+ * its own (BIBLE §18).
  */
-export const hitsBeyond = (context: Context, handled: Handled, pull: Pull): readonly Pull[] =>
-  beamRadiusOf(pull) === undefined
-    ? goneThrough(context, handled, pull)
-    : withinBeam(context, handled, pull);
+export const hitsBeyond = (context: Context, handled: Handled, pull: Pull): readonly Pull[] => {
+  const behind = () => lineBehind(context, handled, pull.enemy).map(({ enemy }) => enemy);
+  const locked = lockedOn(context, handled, { pull, behind });
+  return [
+    ...hitsPast(context, handled, pull),
+    ...locked.flatMap((beam) => [beam, ...hitsPast(context, handled, beam)]),
+  ];
+};
 
 /**
  * A pull's shots going on through the target to the enemies behind it on its line, nearest first,

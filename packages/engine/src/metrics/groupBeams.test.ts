@@ -9,6 +9,7 @@ import { attackOf, simulateBuild } from '@/testing/metrics';
 type Place = readonly [x: number, y: number];
 
 const DOUBLE = mod('double', [add('multishot', 1)]);
+const WIDE = mod('wide', [add('aoeRadius', 0.5)]);
 
 type Beaming = {
   /** The brutes' places, the target's first. */
@@ -79,10 +80,66 @@ describe.each(['expected', 'montecarlo'])('a beam’s sets of chains, in %s (BIB
     expectShares({ at, beam, modules: [DOUBLE] }, [2.5, 2, 0.75]);
   });
 
-  it('strikes all in its radius at any punch-through, and goes through none', () => {
+  it('strikes all in its radius, and goes through none at any punch-through: the Torid’s form', () => {
     const at: Place[] = [TARGET, [2, 10], [0, 12.4]];
     const change = { punchThrough: 5 };
-    expectShares({ at, beam: { radius: 2.3 }, change }, [1, 1, 0]);
+    const none = { ...change, throughBodies: 'none' };
+    expectShares({ at, beam: { radius: 2.3 }, change: none }, [1, 1, 0]);
     expectShares({ at, change }, [1, 0, 1]);
+  });
+
+  it('goes through every body in its range at no punch-through: the Phantasma', () => {
+    const at: Place[] = [TARGET, BEHIND, [0, 13], [0, 14.5], BESIDE];
+    const change = { throughBodies: 'all', range: 14 };
+    expectShares({ at, change }, [1, 1, 1, 0, 0]);
+  });
+
+  it('bursts around the last enemy it hits, once on each: the Glaxion Vandal', () => {
+    const at: Place[] = [TARGET, BEHIND, [1, 13], [-2, 10]];
+    const beam = { radius: 2 };
+    const modules = [DOUBLE];
+    // Alone at the target, 2 m reach the one behind it and the one beside it, at one beam of the two.
+    expectShares({ at, beam, modules }, [2, 1, 0, 1]);
+    // Through the target, they are the one behind it's: the beam's two there, one past it.
+    expectShares({ at, beam, modules, change: { punchThrough: 0.5 } }, [2, 2, 1, 0]);
+    // A beam that doesn't get to the one behind still bursts on the target.
+    const short = { punchThrough: 0.5, range: 11 };
+    expectShares({ at, beam, modules, change: short }, [2, 1, 0, 1]);
+  });
+
+  it('bursts as wide as radius mods make it', () => {
+    const at: Place[] = [TARGET, [2.9, 10]];
+    expectShares({ at, beam: { radius: 2 } }, [1, 0]);
+    expectShares({ at, beam: { radius: 2 }, modules: [WIDE] }, [1, 1]);
+  });
+});
+
+describe.each(['expected', 'montecarlo'])('a beam for each enemy near its aim, in %s', (mode) => {
+  const [tick = 0] = takenOf({ at: [TARGET], mode });
+  const beam = { locksOn: { targets: 2, angle: 10 } };
+  const sharesOf = (beaming: Omit<Beaming, 'mode'>) =>
+    takenOf({ beam, ...beaming, mode }).map((taken) => Math.round((taken / tick) * 1e6) / 1e6);
+
+  it('goes to the two nearest it, within its angle: the Boar’s form (ABA-588)', () => {
+    expect(sharesOf({ at: [TARGET, [1, 10], [-1.5, 10], [2.5, 10]] })).toEqual([1, 1, 1, 0]);
+    expect(sharesOf({ at: [TARGET, [1.5, 10], [-1, 10], [0.5, 10]] })).toEqual([1, 0, 1, 1]);
+    expect(sharesOf({ at: [TARGET, [1, 10], [2.5, 10]] })).toEqual([1, 1, 0]);
+  });
+
+  it('is one beam at one enemy, and reaches none past its range or behind its target', () => {
+    expect(sharesOf({ at: [TARGET] })).toEqual([1]);
+    expect(sharesOf({ at: [TARGET, BEHIND, [1, 12]], change: { range: 11 } })).toEqual([1, 0, 0]);
+    expect(sharesOf({ at: [TARGET, BEHIND] })).toEqual([1, 0]);
+    const far: Place[] = [TARGET, [0.5, 12], [1, 10], [-1, 10]];
+    expect(sharesOf({ at: far, change: { range: 11 } })).toEqual([1, 0, 1, 1]);
+  });
+
+  it('goes through its enemy and chains from it as the first does', () => {
+    const at: Place[] = [TARGET, [1, 10], [1.2, 12]];
+    const one = { locksOn: { targets: 1, angle: 10 } };
+    expect(sharesOf({ at, beam: one })).toEqual([1, 1, 0]);
+    expect(sharesOf({ at, beam: one, change: { punchThrough: 0.5 } })).toEqual([1, 1, 1]);
+    const chain = { targets: 1, range: 1.2, share: 0.5 };
+    expect(sharesOf({ at: [TARGET, [1, 10]], beam: { ...beam, chain } })).toEqual([1.5, 1.5]);
   });
 });

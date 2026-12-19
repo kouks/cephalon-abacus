@@ -42,6 +42,11 @@ const optionalShape = {
   beam: beamSchema.exactOptional(),
   punchThrough: nonNegative.exactOptional(),
   /**
+   * The enemies it goes through whatever its punch-through: `all`, the wiki's Infinite Body Punch
+   * Through (the Ignis), or `none`, where mods do nothing (the Torid's form, BIBLE §18).
+   */
+  throughBodies: z.enum(['all', 'none']).exactOptional(),
+  /**
    * Metres of its range and falloff each enemy it punches through takes: Exalted Blade's waves' 15 m,
    * 0.5 s of their flight and 20% of their damage (its wiki page, ABA-569).
    */

@@ -96,6 +96,51 @@
       "attacks": { "alt-fire": { "beam": { "rampStartPct": 0.8 } } }
     },
     {
+      "weapon": "ignis",
+      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does, and \"Innate Infinite Body Punch Through\", which no mod changes (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "throughBodies": "all", "beam": { "radius": 3 } } }
+    },
+    {
+      "weapon": "ignis-wraith",
+      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does, and \"Innate Infinite Body Punch Through\", which no mod changes (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "throughBodies": "all", "beam": { "radius": 3 } } }
+    },
+    {
+      "weapon": "lizzie",
+      "reason": "Its page: a \"spherical blast radius of 4 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "beam": { "radius": 4 } } }
+    },
+    {
+      "weapon": "glaxion-vandal",
+      "reason": "Its page: \"a spherical radius of 2 meters\" at the beam's \"final point of contact\", with no falloff, which multishot doesn't reach and Firestorm does (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "beam": { "radius": 2 } } }
+    },
+    {
+      "weapon": "embolist",
+      "reason": "Its page: a \"spherical blast radius of 1 meter\" at \"the zone of impact\", which multishot doesn't reach and Fulmination does, and \"Punch Through can be slotted but has no effect\" (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "throughBodies": "none", "beam": { "radius": 1 } } }
+    },
+    {
+      "weapon": "catabolyst",
+      "reason": "Its page: a \"spherical blast radius of 0.7 meters\" at \"the zone of impact\", which multishot doesn't reach and Fulmination does (BIBLE §18, ABA-588).",
+      "attacks": { "primary": { "beam": { "radius": 0.7 } } }
+    },
+    {
+      "weapon": "coda-catabolyst",
+      "reason": "Its page: a \"spherical blast radius of 0.7 meters\" at \"the zone of impact\", which multishot doesn't reach and Fulmination does (BIBLE §18, ABA-588).",
+      "attacks": { "primary": { "beam": { "radius": 0.7 } } }
+    },
+    {
+      "weapon": "phantasma",
+      "reason": "Its beams have \"Innate Infinite Body Punch Through\" (its page, BIBLE §18, ABA-588).",
+      "attacks": { "beam": { "throughBodies": "all" } }
+    },
+    {
+      "weapon": "phantasma-prime",
+      "reason": "Its beams have \"Innate Infinite Body Punch Through\" (its page, BIBLE §18, ABA-588).",
+      "attacks": { "beam": { "throughBodies": "all" } }
+    },
+    {
       "weapon": "atomos",
       "reason": "A beam whose chain the data module doesn't have. It is its page's: \"up to 3 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\" (BIBLE §18, ABA-154).",
       "attacks": {
@@ -143,10 +188,11 @@
     },
     {
       "weapon": "boar",
-      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
+      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). It fires \"up to 3 beams that automatically target enemies within 10° of the reticle\", so two more enemies near its aim take one of their own; the data module has 1, which is all a lone enemy takes (ABA-588).",
       "attacks": {
         "incarnon-form": {
           "beam": {
+            "locksOn": { "targets": 2, "angle": 10 },
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
           }
         }
@@ -154,10 +200,11 @@
     },
     {
       "weapon": "boar-prime",
-      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). The page has it fire up to 3 beams, each at an enemy of its own; the data module has 1, and the other two are left out.",
+      "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). It fires \"up to 3 beams that automatically target enemies within 10° of the reticle\", so two more enemies near its aim take one of their own; the data module has 1, which is all a lone enemy takes (ABA-588).",
       "attacks": {
         "incarnon-form": {
           "beam": {
+            "locksOn": { "targets": 2, "angle": 10 },
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
           }
         }
@@ -1086,6 +1133,7 @@
       "reason": "Its form is a beam whose radius and chain the data module doesn't have. Its page has a 2.3 m damage radius that multishot and Punch Through mods don't reach, and a chain \"to up to 5 nearby enemies within 7 meters of each other, with each chain doing 75% of the previous chain's damage\", from each enemy in that radius (BIBLE §18, ABA-154).",
       "attacks": {
         "incarnon-form": {
+          "throughBodies": "none",
           "beam": {
             "radius": 2.3,
             "chain": { "targets": 5, "range": 7, "share": 0.75, "hops": true }
