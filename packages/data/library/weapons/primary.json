@@ -3790,16 +3790,17 @@
           "name": "Normal Attack",
           "damage": { "corrosive": 26 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.4,
           "critMultiplier": 2.7,
           "statusChance": 0.15,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 1.2,
           "range": 32,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -3823,32 +3824,34 @@
           "name": "Normal Attack",
           "damage": { "impact": 1.2, "puncture": 1.2, "slash": 9.6 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.16,
           "critMultiplier": 2.4,
           "statusChance": 0.45,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.6, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.6,
           "range": 30,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "alt-fire",
           "name": "Alt-Fire",
           "damage": { "impact": 0.9, "puncture": 0.9, "slash": 7.2 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.16,
           "critMultiplier": 2.4,
           "statusChance": 0.45,
           "fireRate": 16,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.8, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.6,
           "range": 30,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -5004,15 +5007,16 @@
           "name": "Primary",
           "damage": { "corrosive": 20, "puncture": 8 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.16,
           "critMultiplier": 1.8,
           "statusChance": 0.32,
           "fireRate": 12,
           "ammoCost": 1,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 36,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "alt-fire",
@@ -5458,16 +5462,17 @@
           "name": "Normal Attack",
           "damage": { "puncture": 4.84, "slash": 17.16 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.1,
           "critMultiplier": 2,
           "statusChance": 0.24,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.25, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.5,
           "range": 30,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -5588,15 +5593,16 @@
           "name": "Normal Attack",
           "damage": { "cold": 26 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.08,
           "critMultiplier": 2,
           "statusChance": 0.34,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 24,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -5619,15 +5625,16 @@
           "name": "Normal Attack",
           "damage": { "cold": 29 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.14,
           "critMultiplier": 2,
           "statusChance": 0.38,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 28,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -6419,15 +6426,16 @@
           "name": "Normal Attack",
           "damage": { "heat": 33 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.11,
           "critMultiplier": 2,
           "statusChance": 0.27,
           "fireRate": 8,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.35, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 20,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -6450,15 +6458,16 @@
           "name": "Normal Attack",
           "damage": { "heat": 35 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.17,
           "critMultiplier": 2.5,
           "statusChance": 0.29,
           "fireRate": 8,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.35, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 27,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -8139,15 +8148,16 @@
           "name": "Normal Attack",
           "damage": { "heat": 85 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.35,
           "critMultiplier": 2.3,
           "statusChance": 0.35,
           "fireRate": 8,
           "ammoCost": 1,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 10,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "viral-wave",
@@ -9775,15 +9785,16 @@
           "name": "Alt-Fire",
           "damage": { "impact": 10, "puncture": 10, "slash": 80 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.25,
           "critMultiplier": 2,
           "statusChance": 0.35,
           "fireRate": 2,
           "ammoCost": 1,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 6,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -9838,15 +9849,16 @@
           "name": "Alt-Fire",
           "damage": { "slash": 100 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.26,
           "critMultiplier": 2,
           "statusChance": 0.38,
           "fireRate": 2,
           "ammoCost": 1,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 6,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -10486,15 +10498,16 @@
           "name": "Normal Attack",
           "damage": { "viral": 5 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 7,
           "critChance": 0.19,
           "critMultiplier": 2,
           "statusChance": 0.155,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.7, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 25,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -10518,15 +10531,16 @@
           "name": "Beam",
           "damage": { "impact": 5, "radiation": 10 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 6,
           "critChance": 0.03,
           "critMultiplier": 1.5,
           "statusChance": 0.222,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.15, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 20,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "plasma-bomb-impact",
@@ -10624,15 +10638,16 @@
           "name": "Beam",
           "damage": { "impact": 5, "radiation": 10 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 6,
           "critChance": 0.11,
           "critMultiplier": 1.9,
           "statusChance": 0.222,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.15, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 25,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "plasma-bomb-impact",
@@ -11461,15 +11476,16 @@
           "name": "Beam",
           "damage": { "electricity": 10 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.16,
           "critMultiplier": 2.2,
           "statusChance": 0.24,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 50,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "cube-shot-by-player",
@@ -11508,15 +11524,16 @@
           "name": "Beam",
           "damage": { "electricity": 13 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.22,
           "critMultiplier": 2.4,
           "statusChance": 0.45,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 50,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "cube-shot-by-player",
@@ -14183,15 +14200,16 @@
           "name": "Normal Attack",
           "damage": { "corrosive": 20 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.39,
           "critMultiplier": 2.7,
           "statusChance": 0.13,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 27,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -14650,15 +14668,16 @@
           "name": "Beam",
           "damage": { "electricity": 18 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.31,
           "critMultiplier": 2.5,
           "statusChance": 0.26,
           "fireRate": 10,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 50,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "cube-shot-by-player",

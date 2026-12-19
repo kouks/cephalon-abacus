@@ -1,5 +1,6 @@
 import type { WeaponClass } from '@abacus/data/schema/weaponClass';
 
+import { asBeam } from './beams';
 import type { LuaTable } from './lua';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
@@ -96,12 +97,15 @@ const attacksOf = (gun: LuaTable, { notes, procs }: GunContext, weaponClass?: We
     noMagazine: numberAt(gun, 'Magazine') === 0,
     siblings: all,
   };
+  const name = stringAt(gun, 'Name') ?? '';
   const form = all.filter((attack) => isFormAttack(attack, all));
   // The form's notes apart, as a form left out takes them with it (weaponFiles, ABA-252).
   const formNotes: Notes = { add: (key, value) => notes.add(`Incarnon.${key}`, value) };
   const mapped = (attacks: readonly LuaTable[], into: Notes, isForm = false) => {
     const afterCharge = afterChargeOf(gun, weaponClass === 'bow' && !isForm);
-    return attacks.map((attack) => gunAttackOf(attack, { ...context, notes: into, afterCharge }));
+    return attacks.map((attack) =>
+      asBeam(gunAttackOf(attack, { ...context, notes: into, afterCharge }), name),
+    );
   };
   return {
     attacks: mapped(

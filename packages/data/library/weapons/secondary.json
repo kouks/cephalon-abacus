@@ -2578,7 +2578,7 @@
           "name": "Primary",
           "damage": { "corrosive": 53 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.11,
           "critMultiplier": 2.9,
@@ -2586,9 +2586,10 @@
           "fireRate": 12,
           "ammoCost": 0.5,
           "falloff": { "start": 9, "end": 19, "minPct": 0.0189 },
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.9,
           "range": 19,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "reload-from-empty-impact",
@@ -2826,7 +2827,7 @@
           "name": "Primary",
           "damage": { "corrosive": 56 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.11,
           "critMultiplier": 2.9,
@@ -2834,9 +2835,10 @@
           "fireRate": 12,
           "ammoCost": 0.5,
           "falloff": { "start": 9, "end": 19, "minPct": 0.0189 },
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.9,
           "range": 19,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
         {
           "id": "reload-from-empty-impact",
@@ -3124,16 +3126,17 @@
           "name": "Normal Attack",
           "damage": { "puncture": 8, "radiation": 10, "slash": 5 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.12,
           "critMultiplier": 1.8,
           "statusChance": 0.3,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 1,
           "range": 24,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -3836,15 +3839,16 @@
           "name": "Normal Attack",
           "damage": { "toxin": 35 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.03,
           "critMultiplier": 1.5,
           "statusChance": 0.41,
           "fireRate": 8,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.45, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 9,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -4058,7 +4062,7 @@
             "name": "Incarnon Form",
             "damage": { "heat": 100 },
             "trigger": "held",
-            "shotType": "hitscan",
+            "shotType": "continuous",
             "multishot": 1,
             "critChance": 0.26,
             "critMultiplier": 3.4,
@@ -4066,9 +4070,10 @@
             "fireRate": 12,
             "ammoCost": 1,
             "falloff": { "start": 10, "end": 16, "minPct": 0.52 },
+            "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
             "range": 16,
             "gunCOMode": { "partial": 1 },
-            "flags": ["canHeadshot", "canCrit"]
+            "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }
         ],
         "charge": { "source": "weakPointHit", "perHit": 14, "max": 280 },
@@ -4476,15 +4481,16 @@
           "name": "Normal Attack",
           "damage": { "magnetic": 16 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.08,
           "critMultiplier": 1.8,
           "statusChance": 0.2,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.25, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 25,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -7018,7 +7024,7 @@
             "name": "Incarnon Form",
             "damage": { "heat": 60 },
             "trigger": "held",
-            "shotType": "hitscan",
+            "shotType": "continuous",
             "multishot": 1,
             "critChance": 0.2,
             "critMultiplier": 3,
@@ -7026,8 +7032,9 @@
             "fireRate": 12,
             "ammoCost": 1,
             "falloff": { "start": 10, "end": 16, "minPct": 0.7833 },
+            "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
             "range": 16,
-            "flags": ["canHeadshot", "canCrit"]
+            "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }
         ],
         "charge": { "source": "weakPointHit", "perHit": 14, "max": 280 },
@@ -7452,15 +7459,16 @@
           "name": "Normal Attack",
           "damage": { "radiation": 22 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.03,
           "critMultiplier": 4,
           "statusChance": 0.29,
           "fireRate": 10,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 25,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -7483,15 +7491,16 @@
           "name": "Normal Attack",
           "damage": { "puncture": 1, "radiation": 10 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.16,
           "critMultiplier": 1.8,
           "statusChance": 0.24,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 20,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -9308,16 +9317,17 @@
           "name": "Normal Attack",
           "damage": { "puncture": 7.56, "slash": 10.44 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.14,
           "critMultiplier": 2,
           "statusChance": 0.22,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.25, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.5,
           "range": 18,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -9340,16 +9350,17 @@
           "name": "Normal Attack",
           "damage": { "puncture": 9.24, "slash": 12.76 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.2,
           "critMultiplier": 2,
           "statusChance": 0.28,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.25, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "punchThrough": 0.5,
           "range": 22,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -9723,15 +9734,16 @@
           "name": "Normal Attack",
           "damage": { "magnetic": 21 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.2,
           "critMultiplier": 2,
           "statusChance": 0.28,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
           "range": 40,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
