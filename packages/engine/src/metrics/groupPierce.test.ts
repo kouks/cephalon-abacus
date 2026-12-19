@@ -85,6 +85,14 @@ describe.each(['expected', 'montecarlo'])(
       expect(takenOf(shoot({ attacks: [shell, blast], scenario })).slice(1)).toEqual([0, 0, 0, 0]);
     });
 
+    it('goes through with an explosion that never goes off: a glaive’s, without Volatile Rebound', () => {
+      const shell = { ...GRENADE, statusChance: 0, punchThrough: 1 };
+      const idle = { ...BLAST, statusChance: 0, multishot: 0 };
+      const [target = 0, ...rest] = takenOf(shoot({ attacks: [shell, idle], scenario }));
+      expect(target).toBeGreaterThan(0);
+      expect(rest).toEqual([target, target, 0, 0]);
+    });
+
     it('clears single file faster than the same build without it', () => {
       const long = { mode, duration: 30 };
       const { timeToKill = 0 } = shoot({ attacks: piercing(1), scenario: long });

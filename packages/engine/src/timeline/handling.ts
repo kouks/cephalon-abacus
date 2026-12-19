@@ -9,6 +9,7 @@ import { strikesNow } from './combo';
 import { landed } from './landing';
 import { onDying } from './burst';
 import { cleaved, type Swing } from './cleave';
+import { bounced, chained } from './jumps';
 import { pierced } from './pierce';
 import type { Handled } from './reached';
 import { onExplosion, splashed } from './splash';
@@ -27,9 +28,16 @@ import { advance } from './weaponCycle';
 
 type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 
-/** What a shot reaches past its target: its explosions, punch-through and a swing's (BIBLE §18). */
+type Reacher = (context: Context, handled: Handled, swing: Swing) => Handled;
+
+/**
+ * What a shot reaches past its target, in order: its explosions, punch-through, a swing's, a beam's
+ * chain and a throw's bounces (BIBLE §18).
+ */
+const REACHERS: readonly Reacher[] = [splashed, pierced, cleaved, chained, bounced];
+
 const beyondTarget = (context: Context, handled: Handled, swing: Swing) =>
-  cleaved(context, pierced(context, splashed(context, handled, swing), swing), swing);
+  REACHERS.reduce((sofar, reacher) => reacher(context, sofar, swing), handled);
 
 /** What a shot strikes: a stance's swing, a combo's or sniper combo's count, or its hooks' shot. */
 const shotStrikes = (armed: Setup, state: Fighting, at: number) =>

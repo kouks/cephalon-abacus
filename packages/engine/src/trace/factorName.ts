@@ -15,6 +15,7 @@ export type FactorName =
   | 'sniperCombo'
   | 'stance'
   | 'followThrough'
+  | 'chain'
   | 'landing'
   | 'radialFalloff'
   | 'vulnerability'

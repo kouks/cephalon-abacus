@@ -1927,6 +1927,13 @@
           "op": "OVERRIDE",
           "value": 1,
           "filter": { "attackTags": ["bounce"] }
+        },
+        { "bucket": "bounces", "op": "ADD", "value": -4 },
+        {
+          "bucket": "aoeRadiusFlat",
+          "op": "ADD",
+          "value": 3,
+          "filter": { "attackTags": ["bounce"] }
         }
       ]
     },

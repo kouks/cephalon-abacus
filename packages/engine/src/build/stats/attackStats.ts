@@ -13,12 +13,13 @@ import type { CritMultiplier } from './critMultiplier';
 import { modCritMultiplier } from './critMultiplier';
 import { formAmmo, formEfficiency, modEfficiency } from './formAmmo';
 import { fireRateTotal, modBurstDelay, modChargeTime, modFireRate } from './fireRate';
+import { type Geometry, modGeometry } from './geometry';
 import { castAmmo, holsterAmmo, modHolster } from './holster';
 import type { ModdedStat } from './moddedStat';
 import { basedOn, modStat, modTime, totalIn } from './moddedStat';
 
 /** An attack's stats with the build applied (BIBLE §3, step 3). Status is still raw. */
-export type AttackStats = {
+export type AttackStats = Geometry & {
   readonly critChance: ModdedStat;
   readonly critMultiplier: CritMultiplier;
   readonly statusChance: ModdedStat;
@@ -29,33 +30,11 @@ export type AttackStats = {
   readonly ammoEfficiency: ModdedStat;
   readonly chargeTime?: ModdedStat;
   readonly burstDelay?: ModdedStat;
-  readonly range?: ModdedStat;
-  readonly projectileSpeed?: ModdedStat;
-  readonly aoeRadius?: ModdedStat;
   readonly magazine?: ModdedStat;
   readonly maxAmmo?: ModdedStat;
   readonly reloadTime?: ModdedStat;
   /** The share of the magazine reloaded a second while holstered. */
   readonly holsterReload: ModdedStat;
-};
-
-/** A projectile with a range flies for a fixed time, so only speed takes it further (BIBLE §11). */
-const rangeBucket = ({ shotType }: Attack) =>
-  shotType === 'projectile' ? 'projectileSpeed' : 'range';
-
-/** Stats the attack may not have: absent stays absent. */
-const modGeometry = (attack: Attack, totals: BucketTotals) => {
-  const { range, projectileSpeed, aoe } = attack;
-  const stats = [
-    ['range', range, rangeBucket(attack)],
-    ['projectileSpeed', projectileSpeed, 'projectileSpeed'],
-    ['aoeRadius', aoe?.radius, 'aoeRadius'],
-  ] as const;
-  return Object.fromEntries(
-    stats.flatMap(([stat, base, bucket]) =>
-      base === undefined ? [] : [[stat, modStat(totals, base, [bucket])]],
-    ),
-  );
 };
 
 /** What emptying the magazine costs, before reload speed. */

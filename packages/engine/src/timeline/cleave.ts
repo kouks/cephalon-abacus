@@ -1,6 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { modStat } from '@/build/stats/moddedStat';
+import { factor } from '@/resolve/factors/factor';
 
 import type { Context } from './fighting';
 import { foeOf } from './foes';
@@ -72,7 +73,7 @@ export const cleaved = (context: Context, handled: Handled, swing: Swing): Handl
     const { fight } = foeOf(context, enemy);
     const strikes = swings.map((strike) => ({
       ...onBody(strike, fight),
-      followThrough: shareAfter(strike, followThrough, index + 1),
+      passed: factor('followThrough', shareAfter(strike, followThrough, index + 1)),
     }));
     return pulledOn(context, sofar, { ...swing, strikes, enemy });
   }, handled);

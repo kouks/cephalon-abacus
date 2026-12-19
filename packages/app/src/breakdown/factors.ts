@@ -29,6 +29,7 @@ const FACTOR_WORDS: Readonly<Record<Exclude<Factor['name'], Final>, string>> = {
   sniperCombo: 'Sniper combo',
   stance: 'Stance',
   followThrough: 'Follow-through',
+  chain: 'Chain',
   landing: 'Landing',
   radialFalloff: 'Blast falloff',
   vulnerability: 'Weakness',

@@ -8,8 +8,12 @@ import type { Fight } from './pellet';
 import { type Handled, type Pull, onBody, pulledOn, shortOf } from './reached';
 import type { Strike } from './strikes';
 
-/** An attack that explodes: it bursts on what it hits, and goes through none (BIBLE §18). */
-export const isBurst = ({ built }: Strike) => built.attack.aoe !== undefined;
+/**
+ * An attack that explodes: it bursts on what it hits, and goes through none (BIBLE §18). Not one that
+ * never goes off: a glaive's bounce explosion without Volatile Rebound, at a multishot of 0.
+ */
+export const isBurst = ({ built }: Strike) =>
+  built.attack.aoe !== undefined && built.stats.multishot.value > 0;
 
 /** An explosion as it reaches another enemy: on its body, as far from where it went off as it stands. */
 const reaching = (strike: Strike, fight: Fight, missBy: number): Strike => ({

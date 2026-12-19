@@ -95,6 +95,19 @@ describe('attack stats', () => {
     expect([range, projectileSpeed, aoeRadius].map((stat) => stat?.value)).toEqual([27, 105, 6]);
   });
 
+  it('add metres to a radius after what multiplies it: Volatile Quick Return’s 3 m', () => {
+    const effects = [add('aoeRadius', 0.5), add('aoeRadiusFlat', 3, { op: 'ADD' })];
+    const attack = { shotType: 'aoe', aoe: AOE };
+    expect(measure({ effects, attack }).stats.aoeRadius?.value).toBe(4 * 1.5 + 3);
+  });
+
+  it('count a throw’s bounces, and add to them: Volatile Quick Return’s -4', () => {
+    const effects = [add('bounces', -4, { op: 'ADD' })];
+    expect(measure({ attack: { bounces: 3 } }).stats.bounces?.value).toBe(3);
+    expect(measure({ effects, attack: { bounces: 3 } }).stats.bounces?.value).toBe(-1);
+    expect(measure({ effects }).stats.bounces).toBeUndefined();
+  });
+
   it('take a projectile further by its speed, and not by a range bonus', () => {
     const effects = [add('projectileSpeed', 0.4), add('range', 12, { op: 'ADD' })];
     const { range } = measure({ effects, attack: { range: 30, shotType: 'projectile' } }).stats;
