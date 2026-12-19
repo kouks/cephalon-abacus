@@ -62,8 +62,8 @@ const placedGroupSchema = object({
 });
 
 /**
- * Enemies fought one after another (BIBLE §18): each at the scenario's enemy's level, Steel Path and
- * modifiers, with its own faction, layers and parts.
+ * Enemies fought one after another (BIBLE §18): each at the scenario's enemy's level, Steel Path,
+ * modifiers and statuses, with its own faction, layers and parts.
  */
 export const groupSchema = z.union([formedSchema, placedGroupSchema]);
 

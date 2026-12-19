@@ -1,15 +1,16 @@
 import type { Library } from '@abacus/data/load/library';
 
 import { aroundOf } from './around';
+import type { EnemyState } from './enemyState';
 import { placedOn } from './events';
 import type { Context } from './fighting';
-import { foeNow, foeOf, withFoe } from './foes';
-import { fusesLit } from './fuse';
-import type { PelletHit } from './pellet';
+import { foeNow, foeOf } from './foes';
+import { atTheirMost } from './fuse';
+import type { Fight, PelletHit } from './pellet';
 import { procsAdded } from './procsAdded';
-import { pulsesStarted } from './pulse';
 import { rampsAfter } from './ramp';
 import type { Handled } from './reached';
+import { type Landing, settled } from './settled';
 import { firstTicks } from './ticking';
 
 /** A status of an elemental damage type: Heat's, or a combined one's such as Viral's. */
@@ -54,26 +55,37 @@ const reachingOf = (hit: PelletHit, away: number, library: Library): readonly Pe
 
 type Spread = { readonly enemy: number; readonly hits: readonly PelletHit[]; readonly at: number };
 
-/** Statuses landing on an enemy with no hit of their own: their ticks, pulses, fuses and ramps. */
-const spreadOn = (context: Context, { state, next }: Handled, { enemy, hits, at }: Spread) => {
-  const now = foeNow(state, enemy);
-  const { fight } = foeOf(context, enemy);
-  const before = { ...now.enemy, at };
-  const [first] = hits;
-  if (first === undefined) return { state, next };
-  const statuses = procsAdded(
-    before,
-    { hits, scale: first.built.stats.statusDuration.value },
-    fight,
+/**
+ * Statuses landing on an enemy one hit's at a time, as a pull's do: stacks they bring to their most
+ * go off there at once, and those after them start anew (BIBLE §8).
+ */
+const spreadIn = (before: EnemyState, hits: readonly PelletHit[], fight: Fight) =>
+  hits.reduce<Landing['pulled']>(
+    (sofar, hit) => {
+      const { stats, assumptions } = hit.built;
+      const landed = { hits: [hit], scale: stats.statusDuration.value };
+      const statuses = procsAdded(sofar.state, landed, fight);
+      const ramps = rampsAfter(sofar.state, statuses, { ...fight, assumptions });
+      const off = atTheirMost({ ...sofar.state, statuses, ramps }, fight);
+      return {
+        state: off.state,
+        hits: [...sofar.hits, ...off.hits],
+        ticks: [...sofar.ticks, ...off.ticks],
+        bursts: [...sofar.bursts, ...off.bursts],
+      };
+    },
+    { state: before, hits: [], ticks: [], bursts: [] },
   );
-  const landing = { ...fight, assumptions: first.built.assumptions };
-  const after = { ...before, statuses, ramps: rampsAfter(before, statuses, landing) };
-  const started = pulsesStarted(after, now.pulsing);
+
+/** Statuses landing on an enemy with no hit of their own, and what follows: their first ticks too. */
+const spreadOn = (context: Context, { state, next }: Handled, { enemy, hits, at }: Spread) => {
+  if (hits.length === 0) return { state, next };
+  const { fight } = foeOf(context, enemy);
+  const before = { ...foeNow(state, enemy).enemy, at };
+  const pulled = spreadIn(before, hits, fight);
+  const after = settled(context, state, { before, pulled, at, enemy });
   const ticks = hits.flatMap((hit) => firstTicks(hit, { at, target: fight.target }));
-  return {
-    state: withFoe(state, enemy, { enemy: after, pulsing: started.pulsing }),
-    next: [...next, ...placedOn(enemy, [...ticks, ...started.next, ...fusesLit(after)])],
-  };
+  return { state: after.state, next: [...next, ...after.next, ...placedOn(enemy, ticks)] };
 };
 
 type Spreading = {
@@ -85,8 +97,7 @@ type Spreading = {
 /**
  * A pull's statuses that reach the other enemies around the one it hit (BIBLE §18): Melee
  * Influence's elemental statuses within 20 m, and Secondary Cryogenic's Cold within 15 m. They land
- * as the hit's own would, their DoTs seeded by it, on no hit of their own, so stacks they bring to
- * their most go off on their fuse, not at once [shortcut].
+ * as the hit's own would, their DoTs seeded by it, on no hit of their own.
  */
 export const statusesSpread = (context: Context, handled: Handled, spreading: Spreading) => {
   const { from, hits, at } = spreading;

@@ -113,6 +113,7 @@ describe('statuses.json', () => {
               dot.scaledBy === undefined ? 'no element' : `raised by ${dot.scaledBy}`,
               dot.reach === undefined ? 'one target' : `${dot.reach} m`,
               dot.ticksTogether === true ? 'stacks together' : 'each on its own',
+              ...(dot.lingers === true ? ['outlives its enemy'] : []),
               ...(dot.fuse === undefined
                 ? []
                 : [
@@ -128,7 +129,7 @@ describe('statuses.json', () => {
         "tesla-chain | 0.5 of the seed | from 0 s | as electricity | raised by electricity | 3 m | stacks together",
         "poison | 0.5 of the seed | from 1 s | as toxin | raised by toxin | one target | each on its own",
         "detonate | 0.3 of the seed | from 0 s | as blast | no element | one target | each on its own | goes off once, all at 10, 3 of the seed to others in 5 m",
-        "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m | stacks together",
+        "gas-cloud | 0.5 of the seed | from 0 s | as gas | raised by gas | 3 m | stacks together | outlives its enemy",
       ]
     `);
   });

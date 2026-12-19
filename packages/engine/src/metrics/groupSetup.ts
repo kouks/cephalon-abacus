@@ -12,13 +12,14 @@ import { setupOf } from './fightSetup';
 export const RETARGET = 0.5;
 
 /**
- * A group's enemy as the scenario's own: of its kind, at its level, Steel Path and modifiers, and at
- * its distance, or beside it for a melee weapon, which moves to each target (BIBLE §18).
+ * A group's enemy as the scenario's own: of its kind, at its level, Steel Path and modifiers, with
+ * its statuses, and at its distance, or beside it for a melee weapon, which moves to each target
+ * (BIBLE §18).
  */
 const memberOf = (scenario: Scenario, { id, x, y }: Member, isMelee: boolean): Scenario => {
-  const { level, steelPath, modifiers } = scenario.enemy;
+  const { level, steelPath, modifiers, statuses = {} } = scenario.enemy;
   const distance = isMelee ? scenario.distance : Math.hypot(x, y);
-  return { ...scenario, enemy: { id, level, steelPath, modifiers }, distance };
+  return { ...scenario, enemy: { id, level, steelPath, modifiers, statuses }, distance };
 };
 
 /**
