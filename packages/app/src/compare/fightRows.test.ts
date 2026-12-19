@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { fiveFights, threeExpected } from '@/testing/comparedFights';
+import { groupFights } from '@/testing/comparedGroup';
 
 import { endLabelsOf, healthOf, killsOf, timeTicksOf } from './fightRows';
 
@@ -22,6 +23,15 @@ describe('healthOf', () => {
   it('says each build’s fight in expected value', () => {
     expect(healthOf(threeExpected, false).label).toMatch(/over each build’s fight: A kills at/);
   });
+});
+
+it('draws a battle group’s health as every enemy’s added up, not the target’s (ABA-577)', () => {
+  const { most, lines } = healthOf(groupFights, true);
+  const { group, layers } = must(groupFights[1]?.run, 'B fought').timeline;
+  const { left } = must(group, 'It fought a group');
+  expect(most).toBe(left[0]?.value);
+  expect(most).toBeGreaterThan(must(layers.health[0], 'It has health').value);
+  expect(lines[1]?.end).toEqual({ t: 15, value: left.at(-1)?.value });
 });
 
 describe('endLabelsOf', () => {

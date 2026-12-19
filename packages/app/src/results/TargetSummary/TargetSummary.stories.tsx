@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 
 import { must } from '@abacus/data/assert';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
 
@@ -37,4 +38,9 @@ export const WithStats: Story = {
     scenario: steelPath,
     enemy: must(resultsOf(steelPath).result.enemy, 'A Lancer has stats'),
   },
+};
+
+/** A battle group: its formation's picture, its make-up and its effective health. */
+export const BattleGroup: Story = {
+  args: { ...WithStats.args, scenario: { ...steelPath, group: GROUP } },
 };

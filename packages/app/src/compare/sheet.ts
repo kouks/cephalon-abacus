@@ -1,11 +1,5 @@
-import {
-  formatBonus,
-  formatDamage,
-  formatSeconds,
-  formatShort,
-  formatStat,
-} from '@/format/numbers';
-import type { Metric } from '@/results/results';
+import { formatBonus, formatMetric, formatShort, formatStat } from '@/format/numbers';
+import type { Metric } from '@/results/metric';
 
 import type { SheetBuild } from './columns';
 
@@ -18,13 +12,6 @@ export type ResultCell = {
   readonly note?: string;
 };
 
-const NONE = '—';
-
-const valueOf = ({ value, unit }: Metric) => {
-  if (value === undefined) return NONE;
-  return unit === 'damage' ? formatDamage(value) : formatSeconds(value);
-};
-
 const directionOf = (gain: number): Direction => {
   if (gain > 0) return 'better';
   return gain < 0 ? 'worse' : 'same';
@@ -32,10 +19,18 @@ const directionOf = (gain: number): Direction => {
 
 /** The change in words, "+18%", and whether it helps: a shorter time to kill does. */
 const changeOf = (metric: Metric, base: Metric | undefined) => {
-  if (metric.value === undefined || base?.value === undefined || base.value === 0) return {};
+  if (metric.value === undefined || !base?.value) return {};
+  // A build that cleared the group and one that didn't have nothing to compare.
+  if (metric.unit !== base.unit) return {};
   const by = metric.value / base.value - 1;
   const direction = directionOf(metric.unit === 'seconds' ? -by : by);
   return { change: { text: formatBonus(by), direction } };
+};
+
+const RANGES: Readonly<Record<Metric['unit'], (p10: number, p90: number) => string>> = {
+  damage: (p10, p90) => `${formatShort(p10)}–${formatShort(p90)}`,
+  seconds: (p10, p90) => `${formatStat(p10)}–${formatStat(p90)} s`,
+  killed: (p10, p90) => `${formatStat(p10)}–${formatStat(p90)}`,
 };
 
 /**
@@ -44,10 +39,7 @@ const changeOf = (metric: Metric, base: Metric | undefined) => {
  */
 const noteOf = ({ spread, unit, note }: Metric) => {
   if (spread === undefined) return note === undefined ? {} : { note };
-  const range =
-    unit === 'damage'
-      ? `${formatShort(spread.p10)}–${formatShort(spread.p90)}`
-      : `${formatStat(spread.p10)}–${formatStat(spread.p90)} s`;
+  const range = RANGES[unit](spread.p10, spread.p90);
   return { note: note === undefined ? range : `${range} · ${note}` };
 };
 
@@ -59,9 +51,9 @@ export const resultRowsOf = (builds: readonly SheetBuild[], baseline: string) =>
     label,
     cells: builds.map(({ id, metrics }): ResultCell => {
       const metric = metrics?.[index];
-      if (metric === undefined) return { value: NONE };
+      if (metric === undefined) return { value: '—' };
       return {
-        value: valueOf(metric),
+        value: formatMetric(metric),
         ...(id !== baseline && changeOf(metric, base?.[index])),
         ...noteOf(metric),
       };

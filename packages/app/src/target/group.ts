@@ -36,6 +36,15 @@ const STARTING_LEVEL = 165;
 export const formedIn = ({ group }: Pick<Scenario, 'group'>): Formed | undefined =>
   group !== undefined && 'formation' in group ? group : undefined;
 
+/** A fight's kinds as its roster lists them: the engine has them in the order they stand. */
+export const inRosterOrder = <T extends { readonly id: string }>(
+  kinds: readonly T[],
+  scenario: Scenario,
+): readonly T[] => {
+  const order = formedIn(scenario)?.roster.map(({ id }) => id) ?? [];
+  return kinds.toSorted((one, other) => order.indexOf(one.id) - order.indexOf(other.id));
+};
+
 /** Whether an enemy fought can carry a modifier: in a group, only those that can have it (ABA-595). */
 export const anyCarries = (scenario: Scenario, modifier: Module, library: Library) => {
   const kinds = formedIn(scenario)?.roster ?? [scenario.enemy];
