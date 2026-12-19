@@ -100,11 +100,11 @@ it('shows how many of a battle group died where most runs didn’t clear it (ABA
   const drawn = resultsOf({ ...groupFight, duration: 10 });
   render(<ResultsBar {...drawn} onShowWarnings={vi.fn()} onShowLeftOut={vi.fn()} />);
   const cell = screen.getByText('Time to clear').parentElement;
-  expect(cell?.textContent).toMatch(/^Time to clear15 of 18 killed2 to 18.*40% cleared$/);
+  expect(cell?.textContent).toMatch(/^Time to clear17 of 18 killed16 to 18.*40% cleared$/);
   // Past the strip of the DPS.
   await userEvent.tab();
   await userEvent.tab();
   expect((await screen.findByRole('tooltip')).textContent).toBe(
-    'The middle 80% of 10 runs2 to 18 killed',
+    'The middle 80% of 10 runs16 to 18 killed',
   );
 });

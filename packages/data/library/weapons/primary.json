@@ -366,6 +366,7 @@
           "fireRate": 4.33,
           "ammoCost": 1,
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 60,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -432,6 +433,7 @@
           "fireRate": 5.33,
           "ammoCost": 1,
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 60,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -603,6 +605,7 @@
           "ammoCost": 1,
           "falloff": { "start": 10, "end": 20, "minPct": 0.3333 },
           "throughBodies": "all",
+          "width": 3,
           "range": 30,
           "projectileSpeed": 60,
           "forcedProcs": [{ "status": "knockback", "count": 1, "within": 14 }],
@@ -3563,6 +3566,7 @@
           "chargeTime": 1.05,
           "afterCharge": "reload",
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 50,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -3598,6 +3602,7 @@
           "ammoCost": 1,
           "falloff": { "start": 35, "end": 60, "minPct": 0.3255 },
           "throughBodies": "all",
+          "width": 2,
           "range": 49.6,
           "projectileSpeed": 62,
           "gunCOMode": "multiplicative",
@@ -4766,6 +4771,7 @@
             "chargeTime": 0.6,
             "afterCharge": "fireDelay",
             "throughBodies": "all",
+            "width": 2,
             "projectileSpeed": 90,
             "gunCOMode": "multiplicative",
             "flags": ["canHeadshot", "canCrit"]
@@ -5530,6 +5536,7 @@
           "ammoCost": 10,
           "falloff": { "start": 10, "end": 20, "minPct": 0.3334 },
           "throughBodies": "all",
+          "width": 1,
           "range": 20,
           "projectileSpeed": 100,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
@@ -5582,6 +5589,7 @@
           "ammoCost": 10,
           "falloff": { "start": 12, "end": 24, "minPct": 0.3334 },
           "throughBodies": "all",
+          "width": 1,
           "range": 20,
           "projectileSpeed": 120,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],
@@ -6462,6 +6470,7 @@
             "radius": 3
           },
           "throughBodies": "all",
+          "width": 0.15,
           "range": 20,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -6501,6 +6510,7 @@
             "radius": 3
           },
           "throughBodies": "all",
+          "width": 0.15,
           "range": 27,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -8474,6 +8484,7 @@
           "statusChance": 0.2,
           "fireRate": 2.5,
           "ammoCost": 1,
+          "width": 0.4,
           "projectileSpeed": 60,
           "flags": ["canHeadshot", "canCrit"]
         },
@@ -8492,6 +8503,7 @@
           "chargeTime": 0.75,
           "afterCharge": "fireDelay",
           "punchThrough": 2.5,
+          "width": 0.4,
           "projectileSpeed": 100,
           "gunCOMode": { "partial": 0.4 },
           "flags": ["canHeadshot", "canCrit"]
@@ -8738,6 +8750,7 @@
             "chargeTime": 0.8,
             "afterCharge": "fireDelay",
             "throughBodies": "all",
+            "width": 2,
             "projectileSpeed": 85,
             "flags": ["canHeadshot", "canCrit"]
           }
@@ -9417,6 +9430,7 @@
           "chargeTime": 1,
           "afterCharge": "reload",
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 70,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -9436,6 +9450,7 @@
           "chargeTime": 0.7,
           "afterCharge": "reload",
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 70,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -9562,6 +9577,7 @@
           "afterCharge": "reload",
           "punchThrough": 2,
           "throughBodies": "all",
+          "width": 2,
           "projectileSpeed": 85,
           "gunCOMode": "multiplicative",
           "flags": ["canHeadshot", "canCrit"]
@@ -9974,6 +9990,7 @@
             "chargeTime": 0.8,
             "afterCharge": "fireDelay",
             "throughBodies": "all",
+            "width": 2,
             "projectileSpeed": 85,
             "gunCOMode": "multiplicative",
             "flags": ["canHeadshot", "canCrit"]
@@ -10196,6 +10213,7 @@
             "chargeTime": 0.8,
             "afterCharge": "fireDelay",
             "throughBodies": "all",
+            "width": 2,
             "projectileSpeed": 85,
             "gunCOMode": "multiplicative",
             "flags": ["canHeadshot", "canCrit"]
@@ -12951,6 +12969,7 @@
           "ammoCost": 1,
           "falloff": { "start": 8, "end": 16, "minPct": 0.03125 },
           "throughBodies": "all",
+          "width": 2,
           "range": 12,
           "projectileSpeed": 20,
           "gunCOMode": "multiplicative",
@@ -12987,6 +13006,7 @@
           "ammoCost": 1,
           "falloff": { "start": 8, "end": 24, "minPct": 0.375 },
           "throughBodies": "all",
+          "width": 2,
           "range": 12,
           "projectileSpeed": 20,
           "gunCOMode": "multiplicative",
@@ -14535,6 +14555,7 @@
           "ammoCost": 1,
           "falloff": { "start": 18, "end": 36, "minPct": 0.5 },
           "throughBodies": "all",
+          "width": 4.4,
           "range": 44.4,
           "projectileSpeed": 120,
           "forcedProcs": [{ "status": "knockback", "count": 1 }],

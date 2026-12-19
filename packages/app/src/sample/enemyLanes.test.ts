@@ -15,7 +15,7 @@ const group = must(groupMedianRun.timeline.group, 'It fought a group');
 const lanes = must(enemyLanesOf(groupMedianRun, library), 'It fought a group');
 const valuesAt = (t: number) => groupRowsAt(lanes, t).map(({ value }) => value);
 
-/** The second Eximus: two stacks of Bleed land on it at 0.83 s, and it dies at 1.17 s. */
+/** The second Eximus: stacks of Bleed land on it at 0.5 s and 1.17 s, and it dies at 5.53 s. */
 const eximus = group.enemies.findIndex(
   ({ targetedAt, diedAt = 0 }) => targetedAt === 0 && diedAt > 0,
 );
@@ -33,7 +33,7 @@ describe('a battle group on the timeline (ABA-602)', () => {
 
   it('has the target’s stretches on its own row alone, one after another', () => {
     const stretches = lanes.rows.flatMap((row) => row.stretches).toSorted((a, b) => a.t - b.t);
-    expect(stretches).toHaveLength(11);
+    expect(stretches).toHaveLength(9);
     stretches.slice(1).forEach(({ t }, index) => {
       expect(t).toBeGreaterThanOrEqual(stretches[index]?.until ?? Infinity);
     });
@@ -44,15 +44,15 @@ describe('a battle group on the timeline (ABA-602)', () => {
     expect(groupRowsAt(lanes, 3).map(({ label }) => label)).toEqual([
       ...['Target', 'Its health left', 'Enemies alive'],
     ]);
-    expect(valuesAt(3)).toEqual(['Bombard 3', '100%', '13 of 18']);
-    expect(valuesAt(10)).toEqual(['Lancer 11', '87.3%', '1 of 18']);
+    expect(valuesAt(3)).toEqual(['Heavy Gunner Eximus 2', '68.6%', '15 of 18']);
+    expect(valuesAt(10)).toEqual(['Lancer 11', '75.8%', '1 of 18']);
   });
 
   it('shows the target’s statuses, a rule where it changes, or those of the enemy pinned', () => {
     const on = must(statusesOnOf(groupMedianRun, library, undefined), 'It fought a group');
     expect(on.value).toBe('target');
     expect(on.options[0]).toEqual({ id: 'target', label: 'The target' });
-    expect(on.changes).toHaveLength(10);
+    expect(on.changes).toHaveLength(8);
     expect(pinnedBy(on.value)).toBeUndefined();
     const pinned = must(statusesOnOf(groupMedianRun, library, eximus), 'It fought a group');
     expect(pinned.changes).toEqual([]);
@@ -67,9 +67,9 @@ describe('a battle group on the timeline (ABA-602)', () => {
       lanesWith(eximus).debuffs.find(({ key }) => key === 'bleed'),
       'It bled',
     );
-    expect(stacksAt(bleed.steps, 1)).toBe(2);
-    expect(stacksAt(bleed.steps, 2)).toBe(0);
-    expect(bleed.detail).toBe('2 procs · average 2');
+    expect(stacksAt(bleed.steps, 2)).toBe(2);
+    expect(stacksAt(bleed.steps, 6)).toBe(0);
+    expect(bleed.detail).toBe('2 procs · average 1.9');
     expect(lanesWith().debuffs.map(({ key }) => key)).toEqual(
       groupMedianRun.timeline.statuses.map(({ status }) => status),
     );

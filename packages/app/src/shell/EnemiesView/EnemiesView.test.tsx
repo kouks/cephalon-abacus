@@ -40,8 +40,8 @@ it('picks an enemy in the map and the table, by a press on its row or on its mar
 it('adds its kinds up, and says it is of the whole run where the others show a window', () => {
   const { rerender } = render(<EnemiesView enemies={of(groupMedianRun)} />);
   const kinds = within(screen.getByRole('table', { name: 'By kind' }));
-  expect(kinds.getByRole('row', { name: /^Total/ }).textContent).toBe('Total17 of 181118,4667,243');
-  expect(screen.getByText('In the order they died · 11 targeted · 7 died of splash')).toBeTruthy();
+  expect(kinds.getByRole('row', { name: /^Total/ }).textContent).toBe('Total17 of 18914,65311,157');
+  expect(screen.getByText('In the order they died · 9 targeted · 9 died of splash')).toBeTruthy();
   rerender(<EnemiesView enemies={of(groupMedianRun)} hasWindow />);
   expect(screen.getByText(/^The whole run · In the order they died/)).toBeTruthy();
 });
@@ -56,5 +56,5 @@ it('sorts the enemies by any column, those without a value last', async () => {
   await userEvent.click(every().getByRole('columnheader', { name: /Time to kill/ }));
   expect(names().at(-1)).toBe('Lancer 11');
   await userEvent.click(every().getByRole('columnheader', { name: /Distance/ }));
-  expect(names()[0]).toBe('Bombard 1');
+  expect(names()[0]).toBe('Lancer 1');
 });

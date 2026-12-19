@@ -11,6 +11,8 @@ export const groupFight: Scenario = {
   ...felarxFight,
   enemy: { id: 'heavy-gunner-eximus', level: 20, steelPath: false, modifiers: [] },
   group: GROUP,
+  // 4 of its 10 runs clear it in 10 s; the median one leaves one enemy standing.
+  seed: 423,
   duration: 15,
   runs: 10,
 };

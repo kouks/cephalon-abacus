@@ -81,16 +81,16 @@ it('has a dash for what an enemy never was, and says what killed it', () => {
     Object.values(rows.at(index)?.cells ?? {}).map(({ text }) => text);
   // Never the target, so neither targeted nor timed.
   expect(told(4)).toEqual([
-    ...['5', 'Lancer 1', '12 m', '—', '2.17 s'],
-    ...['—', '', '—', '871', 'Hit'],
+    ...['5', 'Bombard 4', '28 m', '—', '5.53 s'],
+    ...['—', '', '—', '1,907', 'Hit'],
   ]);
   // It lived.
   expect(told(-1)).toEqual([
-    ...['—', 'Lancer 11', '29.6 m', '9.53 s', '—'],
-    ...['—', '', '—', '111', '—'],
+    ...['—', 'Lancer 11', '27.7 m', '9.53 s', '—'],
+    ...['—', '', '—', '211', '—'],
   ]);
   expect(kinds.rows[2]?.values.slice(0, 2)).toEqual(['10 of 11', '5']);
-  expect(words).toBe('11 targeted · 7 died of splash');
+  expect(words).toBe('9 targeted · 9 died of splash');
 });
 
 it('is of a group alone', () => {

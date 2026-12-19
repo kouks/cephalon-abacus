@@ -115,7 +115,7 @@ it('draws a battle group’s enemies, reads its target, and pins one enemy’s s
   const { rerender } = render(view());
   expect(screen.getByRole('button', { name: 'Enemies 18', pressed: true })).toBeTruthy();
   expect(
-    screen.getByRole('img', { name: 'Lancer 3: never the target, died at 6.2 s' }),
+    screen.getByRole('img', { name: 'Lancer 1: never the target, died at 6.2 s' }),
   ).toBeTruthy();
   expect(screen.getByText('A rule where the target changes')).toBeTruthy();
   const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Time' });
