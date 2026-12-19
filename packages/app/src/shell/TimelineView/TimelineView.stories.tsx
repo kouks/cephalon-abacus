@@ -10,6 +10,7 @@ import { EVENT_KINDS, type EventKind } from '@/graphs/events';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_GROUPS, type Group, lanesOf } from '@/sample/timelineLanes';
 import { felarxFight, gram } from '@/testing/fight';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -32,13 +33,15 @@ type Args = {
 const Timeline = ({ fight, groups: initial = DEFAULT_GROUPS, words, weapon }: Args) => {
   const [window, setWindow] = useState<Range>();
   const [groups, setGroups] = useState(initial);
+  const [pinned, setPinned] = useState<number>();
   const [shown, setShown] = useState(Object.keys(EVENT_KINDS) as EventKind[]);
   return (
     <TimelineView
       words={words}
       fight={fight}
       library={library}
-      lanes={lanesOf(fight, library, { weapon, window, words })}
+      lanes={lanesOf(fight, library, { weapon, window, words, pinned })}
+      onPin={setPinned}
       {...(window && { window })}
       onWindow={setWindow}
       shown={shown}
@@ -96,6 +99,9 @@ export const Melee: Story = {
     lanes: lanesOf(gram.fight, library, { weapon: 'Gram Prime', words: MELEE_WORDS }),
   },
 };
+
+/** A battle group: a row for each enemy, and the statuses on its target, or on the enemy pinned (ABA-602). */
+export const BattleGroup: Story = { args: { fight: groupMedianRun } };
 
 /** Every group off. */
 export const NoRows: Story = { args: { groups: [] } };

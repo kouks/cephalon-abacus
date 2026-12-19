@@ -37,10 +37,15 @@ const sharedOf = ({ fight, library, words, window, onWindow, marked }: Shared) =
 
 /** The timeline's lanes in the window, and how many rows its groups on show. */
 export const timelineOf = (
-  context: Shared & { readonly weapon: string; readonly groups: Toggled<Group> },
+  context: Shared & {
+    readonly weapon: string;
+    readonly groups: Toggled<Group>;
+    readonly pinned: number | undefined;
+    readonly onPin: (enemy: number | undefined) => void;
+  },
 ) => {
-  const { fight, library, words, weapon, window, marked, groups } = context;
-  const lanes = lanesOf(fight, library, { weapon, window, words });
+  const { fight, library, words, weapon, window, pinned, marked, groups } = context;
+  const lanes = lanesOf(fight, library, { weapon, window, words, pinned });
   return {
     count: rowsShown(lanes, groups.on),
     view: {
@@ -49,6 +54,7 @@ export const timelineOf = (
       onToggleKind: marked.toggle,
       groups: groups.on,
       onToggleGroup: groups.toggle,
+      onPin: context.onPin,
     },
   };
 };

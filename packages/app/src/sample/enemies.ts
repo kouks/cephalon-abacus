@@ -10,8 +10,7 @@ import type { GroupMapProps } from '@/target/GroupMap/GroupMap';
 import { inOrder } from './dealtGroup';
 import { sum } from './dealtIn';
 import { blowOf } from './eventTargets';
-import { type Foe, foesOf } from './foes';
-import { deadOf, targetLaneOf } from './kills';
+import { type Ended, endedOf, targetLaneOf } from './kills';
 import { REACHED } from './reached';
 
 /** No value: an enemy that lived, or was never the target. Last, where a column sorts by it. */
@@ -42,8 +41,6 @@ const barOf = ({ taken }: GroupEnemy) => {
   );
 };
 
-type Ended = { readonly enemy: GroupEnemy; readonly foe: Foe; readonly order: number | undefined };
-
 const rowOf = ({ enemy, foe, order }: Ended, library: Library): TableRow => {
   const { taken, diedAt, targetedAt, timeToKill } = enemy;
   const { role, isHollow } = foe;
@@ -64,17 +61,6 @@ const rowOf = ({ enemy, foe, order }: Ended, library: Library): TableRow => {
     },
   };
 };
-
-/** Everyone in the order they died, then those that lived. */
-const endedOf = (group: GroupTimeline, library: Library): readonly Ended[] => [
-  ...deadOf(group, library).map((dead, index) => ({ ...dead, order: index + 1 })),
-  ...foesOf(group, library).flatMap((foe) => {
-    const enemy = group.enemies[foe.index];
-    return enemy === undefined || enemy.diedAt !== undefined
-      ? []
-      : [{ enemy, foe, order: undefined }];
-  }),
-];
 
 const of = (some: number, all: number) => `${String(some)} of ${String(all)}`;
 

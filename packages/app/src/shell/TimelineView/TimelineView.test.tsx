@@ -6,6 +6,7 @@ import { GUN_WORDS, MELEE_WORDS } from '@/format/attackWords';
 import { readingAt } from '@/sample/reading';
 import { DEFAULT_GROUPS, lanesOf, shownLanes } from '@/sample/timelineLanes';
 import { gram } from '@/testing/fight';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { felarxMedianRun as fight } from '@/testing/runs';
 
@@ -93,4 +94,45 @@ it('draws a melee weapon’s combo counter under its lane, read in hits and its 
   const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Time' });
   act(() => slider.focus());
   expect(described(slider)).toMatch(/Combo counter: 1 hit · 1x$/);
+});
+
+it('draws a battle group’s enemies, reads its target, and pins one enemy’s statuses (ABA-602)', async () => {
+  const onPin = vi.fn<(enemy: number | undefined) => void>();
+  const view = (pinned?: number) => (
+    <TimelineView
+      words={GUN_WORDS}
+      fight={groupMedianRun}
+      library={library}
+      lanes={lanesOf(groupMedianRun, library, { weapon: 'Felarx', words: GUN_WORDS, pinned })}
+      onWindow={vi.fn()}
+      shown={[]}
+      onToggleKind={vi.fn()}
+      groups={DEFAULT_GROUPS}
+      onToggleGroup={vi.fn()}
+      onPin={onPin}
+    />
+  );
+  const { rerender } = render(view());
+  expect(screen.getByRole('button', { name: 'Enemies 18', pressed: true })).toBeTruthy();
+  expect(
+    screen.getByRole('img', { name: 'Lancer 3: never the target, died at 6.2 s' }),
+  ).toBeTruthy();
+  expect(screen.getByText('A rule where the target changes')).toBeTruthy();
+  const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Time' });
+  act(() => slider.focus());
+  expect(described(slider)).toContain('Enemies alive: 17 of 18');
+  await userEvent.click(screen.getByRole('button', { name: /Debuffs on/ }));
+  await userEvent.click(screen.getByRole('option', { name: 'Heavy Gunner Eximus 2' }));
+  const pinned = onPin.mock.lastCall?.[0];
+  rerender(view(pinned));
+  expect(screen.getByRole('button', { name: /Debuffs on/ }).textContent).toContain(
+    'Heavy Gunner Eximus 2',
+  );
+  expect(screen.queryByText('A rule where the target changes')).toBeNull();
+});
+
+it('has no toggle for enemies where the run has one', () => {
+  renderView();
+  expect(screen.queryByRole('button', { name: /^Enemies/ })).toBeNull();
+  expect(screen.queryByRole('button', { name: /Debuffs on/ })).toBeNull();
 });

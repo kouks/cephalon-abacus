@@ -35,7 +35,7 @@ const togetherOf = (dead: readonly Dead[], library: Library) => ({
 });
 
 /** The group's dead, in the order they died, the target before those its shot also killed. */
-export const deadOf = (group: GroupTimeline, library: Library): readonly Dead[] => {
+const deadOf = (group: GroupTimeline, library: Library): readonly Dead[] => {
   const foes = foesOf(group, library);
   return group.enemies
     .flatMap((enemy, index) => {
@@ -47,6 +47,24 @@ export const deadOf = (group: GroupTimeline, library: Library): readonly Dead[] 
         one.diedAt - other.diedAt || Number(one.foe.isHollow) - Number(other.foe.isHollow),
     );
 };
+
+/** An enemy as the run left it, and its place in the order they died, where it did. */
+export type Ended = {
+  readonly enemy: GroupEnemy;
+  readonly foe: Foe;
+  readonly order: number | undefined;
+};
+
+/** Everyone in the order they died, then those that lived. */
+export const endedOf = (group: GroupTimeline, library: Library): readonly Ended[] => [
+  ...deadOf(group, library).map((dead, index) => ({ ...dead, order: index + 1 })),
+  ...foesOf(group, library).flatMap((foe) => {
+    const enemy = group.enemies[foe.index];
+    return enemy === undefined || enemy.diedAt !== undefined
+      ? []
+      : [{ enemy, foe, order: undefined }];
+  }),
+];
 
 /** Each moment enemies of the group died at, with who, what of, and whether as the target (ABA-600). */
 export const killsOf = (

@@ -5,6 +5,7 @@ import { formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
 import { statusColor } from './bars';
+import { statusesOf } from './enemyLanes';
 import { upIn } from './lanes';
 
 const EPSILON = 1e-9;
@@ -34,10 +35,16 @@ const mostOf = (status: string, steps: readonly Step[], library: Library) => {
     : Math.max(1, ...steps.map(({ value }) => value));
 };
 
-/** Each status on the enemy: its stacks as steps, a mark where a proc lands, and its procs and average stacks in the range. */
-export const debuffLanesOf = (fight: SimulationResult, library: Library, window?: Range) => {
+type Showing = { readonly window?: Range | undefined; readonly pinned?: number | undefined };
+
+/** Each status on the enemy, on a group's target or on the one pinned: its stacks as steps, a mark where a proc lands, and its procs and average stacks in the range. */
+export const debuffLanesOf = (
+  fight: SimulationResult,
+  library: Library,
+  { window, pinned }: Showing = {},
+) => {
   const range = window ?? { from: 0, until: fight.lasted };
-  const { statuses, stacks } = fight.timeline;
+  const { statuses, stacks } = statusesOf(fight, pinned);
   return statuses.map(({ status, steps }) => {
     const procs = procsIn(
       stacks.filter((life) => life.status === status),

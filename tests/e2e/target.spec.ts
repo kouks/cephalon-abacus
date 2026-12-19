@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 /** What the app must meet on every screen (CLAUDE.md, Accessibility). */
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -78,6 +78,13 @@ test('a battle group is refused until it adds up, and axe finds nothing on it', 
   await expect(dialog).toBeHidden();
 });
 
+/** Opens one of the run's views, which shows this, and axe finds nothing on it. */
+const scanTab = async (page: Page, name: string | RegExp, shows: Locator) => {
+  await page.getByRole('tab', { name }).click();
+  await expect(shows).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+};
+
 test('a battle group is fought, its time to clear shown, and its link opens it again', async ({
   context,
   page,
@@ -88,9 +95,8 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   await expect(runs).toHaveAttribute('aria-valuenow', '200', RUNS_DONE);
   const dialog = await pickGroup(page);
   // So low that the gun kills some, for their marks.
-  const level = dialog.getByRole('textbox', { name: 'Level' });
-  await level.fill('1');
-  await level.press('Enter');
+  await dialog.getByRole('textbox', { name: 'Level' }).fill('1');
+  await page.keyboard.press('Enter');
   await dialog.getByRole('button', { name: 'Use this target' }).click();
   const target = '18 enemies · Hallway · level 1';
   await expect(page.getByText(target, { exact: true })).toBeVisible();
@@ -104,12 +110,13 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   await page.getByRole('radio', { name: 'Target and splash' }).click();
   await page.getByRole('slider', { name: 'Kills' }).focus();
   expect(await violationsOn(page)).toEqual([]);
-  await page.getByRole('tab', { name: /^Events/ }).click();
+  await scanTab(page, /^Timeline/, page.getByRole('img', { name: /^Lancer 1: / }));
   const events = page.getByRole('table', { name: 'Events in the window' });
-  await expect(events.getByRole('row', { name: /New target/ }).first()).toBeVisible();
-  expect(await violationsOn(page)).toEqual([]);
-  await page.getByRole('tab', { name: 'Enemies 18' }).click();
-  await page.getByRole('row', { name: 'Kuva Lancer 1', exact: true }).click();
+  await scanTab(page, /^Events/, events.getByRole('row', { name: /New target/ }).first());
+  const lancer = page.getByRole('row', { name: 'Kuva Lancer 1', exact: true });
+  await scanTab(page, 'Enemies 18', lancer);
+  await lancer.click();
+  await expect(page.getByText('Picked', { exact: true })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByText('Link copied')).toBeVisible();

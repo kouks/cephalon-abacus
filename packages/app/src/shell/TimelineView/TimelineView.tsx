@@ -34,6 +34,8 @@ export type TimelineViewProps = {
   /** The groups of rows on. */
   readonly groups: readonly Group[];
   readonly onToggleGroup: (group: Group, isOn: boolean) => void;
+  /** Shows the statuses of one enemy of a battle group, or of whoever is the target. */
+  readonly onPin?: (enemy: number | undefined) => void;
 };
 
 type View = ReturnType<typeof useTimelineView>;

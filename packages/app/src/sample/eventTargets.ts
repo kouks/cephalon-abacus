@@ -7,7 +7,7 @@ import type { Range } from '@/graphs/time';
 import { inSteps } from './dealtIn';
 import { type Context, type LogRow, nameOf, row } from './eventRows';
 import { type Foe, foesOf } from './foes';
-import { stacksAt } from './reading';
+import { stacksAt } from './lines';
 
 /** The share of an enemy's layers left once a moment is over, of what it started with: a shot may land at 0 s. */
 export const leftAt = ({ layers }: Pick<GroupEnemy, 'layers'>, t: number) => {

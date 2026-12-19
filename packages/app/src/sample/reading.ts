@@ -1,19 +1,22 @@
-import type { Step } from '@abacus/engine';
-
 import { counterWords } from '@/engine/multipliers';
 import { counted } from '@/format/attackWords';
 import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 
 import type { debuffLanesOf } from './debuffLanes';
 import type { buffLanesOf, weaponLaneOf } from './lanes';
-import { type Line, valueAt } from './lines';
+import { type enemyLanesOf, groupRowsAt, type statusesOnOf } from './enemyLanes';
+import { type Line, stacksAt, valueAt } from './lines';
 
 const EPSILON = 1e-9;
 
 /** The lanes shown, each group's absent where it is off. */
 export type Lanes = {
   readonly weapon?: ReturnType<typeof weaponLaneOf>;
+  /** A battle group's, each from its start until it died (ABA-602). */
+  readonly enemies?: NonNullable<ReturnType<typeof enemyLanesOf>>;
   readonly buffs?: ReturnType<typeof buffLanesOf>;
+  /** Whose statuses the debuffs are, of a battle group: its target's, or one enemy's (ABA-602). */
+  readonly statusesOn?: NonNullable<ReturnType<typeof statusesOnOf>>;
   readonly debuffs?: ReturnType<typeof debuffLanesOf>;
   readonly layers?: readonly Line[];
   /** A melee weapon's combo counter, with the weapon (ABA-385). */
@@ -24,10 +27,6 @@ export type Lanes = {
 
 const isIn = (t: number, { t: from, until }: { t: number; until: number }) =>
   t >= from - EPSILON && t < until - EPSILON;
-
-/** Stacks at a moment: none before the first. */
-export const stacksAt = (steps: readonly Step[], t: number) =>
-  steps.findLast((step) => step.t <= t + EPSILON)?.value ?? 0;
 
 const stacksWords = (value: number) => `${formatStat(value)} ${value === 1 ? 'stack' : 'stacks'}`;
 
@@ -75,13 +74,14 @@ const weaponRows = ({ weapon, combo, tennokai }: Lanes, t: number) => [
     : []),
 ];
 
-/** Every lane at a moment: what the weapon was doing, each buff's and status's stacks, each layer's left. */
+/** Every lane at a moment: what the weapon was doing, who a group's target was, each buff's and status's stacks, each layer's left. */
 export const readingAt = (lanes: Lanes, t: number) => {
   const { buffs = [], debuffs = [], layers = [] } = lanes;
   return {
     title: `At ${formatSeconds(t)}`,
     sections: [
       { id: 'weapon', rows: weaponRows(lanes, t) },
+      { id: 'enemies', rows: lanes.enemies ? groupRowsAt(lanes.enemies, t) : [] },
       {
         id: 'buffs',
         rows: buffs.map(({ key, label, most, steps }) => {

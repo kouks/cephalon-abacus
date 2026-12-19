@@ -54,7 +54,9 @@ const POINTS: Record<LineId, (fight: SimulationResult) => readonly Step[] | unde
   combo: ({ timeline }) => timeline.combo,
   tennokai: ({ timeline }) => timeline.tennokai,
   magazine: ({ timeline }) => timeline.magazine,
-  armor: (fight) => tracedOf(fight, ({ armor }) => armor),
+  // A group's hits land on enemies each with an armor of its own, and don't say which.
+  armor: (fight) =>
+    fight.timeline.group === undefined ? tracedOf(fight, ({ armor }) => armor) : undefined,
   gauge: (fight) => tracedOf(fight, gaugeOf),
 };
 
@@ -83,3 +85,7 @@ export const linesOf = (fight: SimulationResult, series: readonly SeriesId[]): r
 /** The value a line has at a moment: its last point at or before it. */
 export const valueAt = (points: readonly Step[], t: number) =>
   points.findLast((point) => point.t <= t)?.value ?? points[0]?.value ?? 0;
+
+/** Stacks at a moment: none before the first. */
+export const stacksAt = (steps: readonly Step[], t: number) =>
+  steps.findLast((step) => step.t <= t + 1e-9)?.value ?? 0;
