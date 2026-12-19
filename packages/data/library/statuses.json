@@ -187,7 +187,7 @@
       "id": "gas-cloud",
       "name": "Gas Cloud",
       "source": "https://wiki.warframe.com/w/Damage/Gas_Damage",
-      "gameVersion": "44.1.4.1",
+      "gameVersion": "45.0.3",
       "duration": 6,
       "stacking": {
         "kind": "capped",
@@ -199,6 +199,10 @@
         "dealsAs": "gas",
         "scaledBy": "gas",
         "reach": 3,
+        "grows": {
+          "perStack": 0.3,
+          "upTo": 6
+        },
         "ticksTogether": true
       },
       "confidence": "W"

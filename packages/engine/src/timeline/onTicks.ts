@@ -12,6 +12,7 @@ import { landTick } from './landTick';
 import { recordOn } from './onRecord';
 import type { Pulsing, PulseTick } from './pulse';
 import { nextPulse, pulseAt, pulsesStarted } from './pulse';
+import { pulsedAround } from './spread';
 import { tickedCombo } from './statusCombo';
 import type { ProcTick, Ticking } from './ticking';
 import { firstTicks, nextTick } from './ticking';
@@ -59,11 +60,15 @@ export const onFuse = (context: Context, state: Fighting, event: Placed<FuseEnd>
   };
 };
 
-/** A status's pulse, and its next one if a stack lasts past it (T-51). */
+/**
+ * A status's pulse, and its next one if a stack lasts past it (T-51), on its enemy and on the others
+ * within its reach (BIBLE §18).
+ */
 export const onPulse = (context: Context, state: Fighting, event: Placed<PulseTick>) => {
   const { at, status, enemy: index } = event;
   const now = foeNow(state, index);
-  const pulse = pulseAt({ ...now.enemy, at }, status, foeOf(context, index).fight.target);
+  const host = { ...now.enemy, at };
+  const pulse = pulseAt(host, status, foeOf(context, index).fight.target);
   if (pulse === undefined) {
     return { state: withFoe(state, index, { pulsing: without(now.pulsing, status) }), next: [] };
   }
@@ -71,10 +76,11 @@ export const onPulse = (context: Context, state: Fighting, event: Placed<PulseTi
   const next = nextPulse(enemy, status);
   const stopped = next.length > 0 ? now.pulsing : without(now.pulsing, status);
   const started = pulsesStarted(enemy, stopped);
-  return {
+  const handled = {
     state: withFoe(state, index, { enemy, pulsing: started.pulsing }),
     next: placedOn(index, [...deathOf(enemy, at), ...next, ...started.next]),
   };
+  return pulsedAround(context, handled, { from: index, pulse, host });
 };
 
 type OverTime = Placed<ProcTick> | Placed<PulseTick> | Placed<FuseEnd> | Placed<Bursts>;
