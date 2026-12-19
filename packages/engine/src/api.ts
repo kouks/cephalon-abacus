@@ -86,7 +86,7 @@ export type { Step, Timeline } from '@/metrics/timeline';
 export type { GroupEnemy, GroupKind, GroupTimeline } from '@/metrics/groupTimeline';
 export type { Blow } from '@/timeline/groupRecord';
 export type { Run, Spread } from '@/metrics/spread';
-export type { DamageSource, Summary, UpThing } from '@/metrics/summary';
+export type { DamageSource, GroupSummary, Summary, UpThing } from '@/metrics/summary';
 
 /**
  * A fight over time against one enemy, or the scenario's group, until all die or the scenario's
