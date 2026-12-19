@@ -14,7 +14,7 @@ import { seriesOf } from '@/timeline/series';
 
 import { buildMetrics } from './buildMetrics';
 import { againstKind } from './groupSetup';
-import { killTimeOf, type Reached, reachedOf, type Recorded } from './groupTally';
+import { killTimeOf, type Reached, type Recorded } from './groupTally';
 import { keptOn, type StackLife, stackLivesOf } from './stackLives';
 import { type StatusSteps, statusStepsOf } from './stackSteps';
 import { layersOf, type Step } from './steps';
@@ -114,7 +114,7 @@ export const groupEnemiesOf = (
       ...{ id: foe.id, role: foe.role, level: showing.scenario.enemy.level, place: foe.place },
       ...healths.get(foe.id),
       ...timesOf(group, { record, index }),
-      taken: reachedOf(record.taken),
+      taken: record.taken,
       statuses: statusStepsOf(landed.kept, life),
       stacks: stackLivesOf(landed.kept, life),
       layers: layersOf(record.layers),

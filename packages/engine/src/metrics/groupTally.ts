@@ -1,5 +1,5 @@
 import type { Foe } from '@/timeline/foe';
-import type { GroupRecord, Taken } from '@/timeline/groupRecord';
+import type { GroupRecord } from '@/timeline/groupRecord';
 
 /** A group fight's record, with its enemies as they started. */
 export type Recorded = GroupRecord & { readonly start: readonly Foe[] };
@@ -29,12 +29,6 @@ export type GroupTally = {
   readonly taken: Reached;
 };
 
-/** What an enemy's layers lost while it was the target, and while another was. */
-export const reachedOf = ({ hit, tick, splash }: Taken): Reached => ({
-  asTarget: hit + tick - splash,
-  splash,
-});
-
 /**
  * Seconds from the weapon being ready to fire at an enemy, the retarget time after it became the
  * target, to its death. Absent: it died before, or not as the target.
@@ -57,7 +51,7 @@ export const groupTallyOf = (group: Recorded): GroupTally => ({
     hasDied: group.foes[index]?.diedAt !== undefined,
     ...killTimeOf(group, index),
   })),
-  taken: sumOf(group.foes.map(({ taken }) => reachedOf(taken))),
+  taken: sumOf(group.foes.map(({ taken }) => taken)),
 });
 
 /** The nearest-rank median, as the spread's. */

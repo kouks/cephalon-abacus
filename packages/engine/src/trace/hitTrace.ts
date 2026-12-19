@@ -36,6 +36,8 @@ export type HitTrace = {
    * fractional multishot, or a branch of the shield gate (BIBLE §9). Absent: all of it.
    */
   readonly share?: number;
+  /** In a group, how much of it its enemy's layers lost: the rest is overkill (BIBLE §18). Absent: all. */
+  readonly kept?: number;
   readonly layer: Layer;
   /** The armor on the enemy's health, after strips. Absent on the neutral dummy. */
   readonly armor?: number;
@@ -112,5 +114,7 @@ export type TickTrace = {
   readonly factors: readonly Factor[];
   /** The tick when it happens, not rounded. */
   readonly damage: number;
+  /** In a group, how much of it its enemy's layers lost, as a hit's. Absent: all. */
+  readonly kept?: number;
   readonly layer: Layer;
 };

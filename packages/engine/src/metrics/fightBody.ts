@@ -1,6 +1,5 @@
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import type { Fought } from '@/timeline/fight';
-import type { GroupRecord } from '@/timeline/groupRecord';
 import type { Swap } from '@/timeline/fighting';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
@@ -28,22 +27,15 @@ export type Body = {
   readonly died?: number;
 };
 
-/**
- * A group's damage is what its enemies' layers lost, so overkill is out, and its direct and DoT
- * damage what hits and ticks took (BIBLE §18).
- */
-const groupDealt = ({ foes }: GroupRecord) => ({
-  direct: foes.reduce((sum, { taken }) => sum + taken.hit, 0),
-  dot: foes.reduce((sum, { taken }) => sum + taken.tick, 0),
-});
-
-const diedOf = ({ foes }: GroupRecord) => ({
+const diedOf = ({ foes }: NonNullable<Fought['group']>) => ({
   died: foes.filter(({ diedAt }) => diedAt !== undefined).length,
 });
 
-/** A hit's trace, with how much of a hit it is where that is less than all of one. */
-const tracedOf = ({ hit, amount }: Fought['hits'][number]) =>
-  amount === 1 ? hit.trace : { ...hit.trace, share: amount };
+/** A hit's trace, with how much of a hit it is, and how much of it landed, where that is less than all. */
+const tracedOf = ({ hit, amount, kept }: Fought['hits'][number]) =>
+  amount === 1 && kept === undefined
+    ? hit.trace
+    : { ...hit.trace, ...(amount !== 1 && { share: amount }), ...(kept !== undefined && { kept }) };
 
 /** Every trace, or as many as are kept. */
 type Tracing = { readonly duration: number; readonly isFull: boolean };
@@ -52,15 +44,11 @@ type Tracing = { readonly duration: number; readonly isFull: boolean };
 export type Totals = Pick<Body, 'timeToKill' | 'lasted' | 'direct' | 'dot'>;
 
 /** What a fight dealt, until the enemy died, or every enemy of a group, or the duration was up. */
-export const totalsOf = ({ hits, ticks, diedAt, group }: Fought, duration: number): Totals => ({
+export const totalsOf = ({ hits, ticks, diedAt }: Fought, duration: number): Totals => ({
   ...(diedAt === undefined ? {} : { timeToKill: diedAt }),
   lasted: diedAt ?? duration,
-  ...(group === undefined
-    ? {
-        direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
-        dot: ticks.reduce((sum, tick) => sum + tickDamageOf(tick), 0),
-      }
-    : groupDealt(group)),
+  direct: hits.reduce((sum, hit) => sum + damageOf(hit), 0),
+  dot: ticks.reduce((sum, tick) => sum + tickDamageOf(tick), 0),
 });
 
 /** What one fight did, until the enemy died or the duration was up. */
