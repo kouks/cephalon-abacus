@@ -97,13 +97,13 @@
     },
     {
       "weapon": "ignis",
-      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does, and \"Innate Infinite Body Punch Through\", which no mod changes (BIBLE §18, ABA-588).",
-      "attacks": { "normal": { "throughBodies": "all", "beam": { "radius": 3 } } }
+      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "beam": { "radius": 3 } } }
     },
     {
       "weapon": "ignis-wraith",
-      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does, and \"Innate Infinite Body Punch Through\", which no mod changes (BIBLE §18, ABA-588).",
-      "attacks": { "normal": { "throughBodies": "all", "beam": { "radius": 3 } } }
+      "reason": "Its page: a \"spherical blast radius of 3 meters\" at \"the zone of impact\", with no falloff, which multishot doesn't reach and Firestorm does (BIBLE §18, ABA-588).",
+      "attacks": { "normal": { "beam": { "radius": 3 } } }
     },
     {
       "weapon": "lizzie",
@@ -131,14 +131,29 @@
       "attacks": { "primary": { "beam": { "radius": 0.7 } } }
     },
     {
-      "weapon": "phantasma",
-      "reason": "Its beams have \"Innate Infinite Body Punch Through\" (its page, BIBLE §18, ABA-588).",
-      "attacks": { "beam": { "throughBodies": "all" } }
+      "weapon": "fulmin",
+      "reason": "The data module has no range for it, and it goes through every body in it. Its page: \"Limited range of 20 meters\" (BIBLE §18, ABA-596).",
+      "attacks": { "semi-auto-mode": { "range": 20 } }
     },
     {
-      "weapon": "phantasma-prime",
-      "reason": "Its beams have \"Innate Infinite Body Punch Through\" (its page, BIBLE §18, ABA-588).",
-      "attacks": { "beam": { "throughBodies": "all" } }
+      "weapon": "fulmin-prime",
+      "reason": "The data module has no range for it, and it goes through every body in it. Its page: \"Limited range of 20 meters\" (BIBLE §18, ABA-596).",
+      "attacks": { "semi-auto-mode": { "range": 20 } }
+    },
+    {
+      "weapon": "quellor",
+      "reason": "The data module has no range for it, and it goes through every body in it. Its page: a shot that \"travels up to 26 meters\" (BIBLE §18, ABA-596).",
+      "attacks": { "alt-fire": { "range": 26 } }
+    },
+    {
+      "weapon": "steflos",
+      "reason": "The data module has no range for it, and it goes through every body in it. Its page: \"Limited base range of 12 meters\" (BIBLE §18, ABA-596).",
+      "attacks": { "normal": { "range": 12 } }
+    },
+    {
+      "weapon": "steflos-prime",
+      "reason": "The data module has no range for it, and it goes through every body in it. Its page: \"Limited base range of 12 meters\" (BIBLE §18, ABA-596).",
+      "attacks": { "normal": { "range": 12 } }
     },
     {
       "weapon": "atomos",

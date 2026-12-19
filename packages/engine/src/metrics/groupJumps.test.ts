@@ -6,15 +6,20 @@ import { add, mod } from '@/testing/build';
 import { groupSetupOf } from '@/testing/group';
 import { attackOf, simulateBuild } from '@/testing/metrics';
 
-/** Brutes in a row 10 m away, the first the target, apart along x. */
-const groupAt = (xs: readonly number[]) => ({
-  placed: xs.map((x) => ({ id: 'brute', x, y: 10 })),
+/** How far along x, 10 m away, or both. */
+type Place = number | readonly [x: number, y: number];
+
+/** Brutes in a row 10 m away, the first the target, apart along x, or each where it says. */
+const groupAt = (xs: readonly Place[]) => ({
+  placed: xs
+    .map((at) => (typeof at === 'number' ? [at, 10] : at))
+    .map(([x, y]) => ({ id: 'brute', x, y })),
   targeting: { rule: 'value' },
 });
 
 type Fight = {
   readonly attacks: readonly object[];
-  readonly xs: readonly number[];
+  readonly xs: readonly Place[];
   readonly mode: string;
   readonly modules?: readonly { readonly id: string }[];
 };
@@ -90,6 +95,19 @@ describe.each(['expected', 'montecarlo'])(
       const quick = mod('quick', [add('bounces', -4, { op: 'ADD' })]);
       const shares = sharesOf({ attacks: [THROW, BOOM], xs: [0, 3], mode, modules: [quick] });
       expect(shares).toEqual([1, 0]);
+    });
+
+    it('goes through every enemy on its line and bounces to others, unless it bursts (ABA-596)', () => {
+      const through = { ...THROW, throughBodies: 'all', linkedAttacks: ['boom', 'recall'] };
+      const recall = { ...BOOM, id: 'recall', multishot: 1, flags: ['isAoE'] };
+      const attacks = [through, BOOM, recall];
+      const xs: readonly Place[] = [0, [0, 12], [0, 14], [0, 16], 3, 6, 9];
+      const reached = (modules: Fight['modules'] = []) =>
+        fightOf({ attacks, xs, mode, modules }).map(({ asTarget, splash }) =>
+          asTarget + splash > 0 ? 1 : 0,
+        );
+      expect(reached()).toEqual([1, 1, 1, 1, 1, 1, 0]);
+      expect(reached([REBOUND])).toEqual([1, 1, 1, 0, 0, 0, 0]);
     });
 
     it('sets its bounce explosion off on each enemy it bounces on', () => {

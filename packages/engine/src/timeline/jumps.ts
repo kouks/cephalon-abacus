@@ -27,6 +27,8 @@ type Jumping = {
   readonly range: number;
   /** Each from the one before, or all from the first. */
   readonly hops: boolean;
+  /** Those it has reached already. */
+  readonly past?: readonly number[];
 };
 
 /**
@@ -34,10 +36,14 @@ type Jumping = {
  * its range of the one before, or of the first where it doesn't hop (BIBLE §18).
  */
 export const jumpsOf = (context: Context, state: Fighting, jumping: Jumping): readonly number[] => {
-  const { from, count, range, hops } = jumping;
+  const { from, count, range, hops, past = [] } = jumping;
   return Array.from({ length: count }).reduce<readonly number[]>((reached) => {
     const last = hops ? (reached.at(-1) ?? from) : from;
-    const next = nearestTo(context, state, { from: last, range, past: [from, ...reached] });
+    const next = nearestTo(context, state, {
+      from: last,
+      range,
+      past: [from, ...past, ...reached],
+    });
     return next === undefined ? reached : [...reached, next];
   }, []);
 };
@@ -83,8 +89,9 @@ const onBounce = (strike: Strike) =>
  * A throw bouncing on past its target (BIBLE §18): its bounces count every enemy it hits, the first
  * among them, as the wiki's Glaive page has the first bounce off the first enemy, so a glaive's 3 hit
  * its target and two more, and Volatile Quick Return's -4 its target alone. Each is the nearest
- * alive not yet hit within the throw's range of the one before, and takes the throw as a hit of its
- * own on its body, with its bounce explosion, which reaches the enemies around it.
+ * alive not yet hit within the throw's range of the one before, nor gone through (ABA-596), and takes
+ * the throw as a hit of its own on its body, with its bounce explosion, which reaches the enemies
+ * around it.
  */
 export const bounced = (context: Context, handled: Handled, pull: Pull): Handled => {
   const throws = pull.strikes.filter((strike) => bouncesOf(strike) !== undefined);
@@ -92,7 +99,8 @@ export const bounced = (context: Context, handled: Handled, pull: Pull): Handled
   if (first === undefined) return handled;
   const count = Math.max(Math.round(bouncesOf(first) ?? 1), 1) - 1;
   const range = first.built.stats.range?.value ?? 0;
-  const jumping = { from: pull.enemy, count, range, hops: true };
+  const past = hitsBeyond(context, handled, pull).map(({ enemy }) => enemy);
+  const jumping = { from: pull.enemy, count, range, hops: true, past };
   const bouncing = pull.strikes.filter(onBounce);
   return jumpsOf(context, handled.state, jumping).reduce((sofar, enemy) => {
     const { fight } = foeOf(context, enemy);
