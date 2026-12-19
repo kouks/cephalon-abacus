@@ -11,11 +11,12 @@ import type { Foe } from '@/timeline/foe';
 import type { Blow, FoeRecord, GroupRecord } from '@/timeline/groupRecord';
 import type { Series } from '@/timeline/series';
 import { seriesOf } from '@/timeline/series';
-import { NO_STATUSES } from '@/timeline/statuses';
 
 import { buildMetrics } from './buildMetrics';
 import { againstKind } from './groupSetup';
 import { killTimeOf, type Reached, reachedOf, type Recorded } from './groupTally';
+import { keptOn, type StackLife, stackLivesOf } from './stackLives';
+import { type StatusSteps, statusStepsOf } from './stackSteps';
 import { layersOf, type Step } from './steps';
 import type { Summary } from './summary';
 import { summaryOf } from './summary';
@@ -44,6 +45,10 @@ export type GroupEnemy = {
   readonly taken: Reached;
   /** Absent: it lived through the fight. */
   readonly killedBy?: Blow;
+  /** Each status's stacks on it, over its life, as the timeline has the target's (ABA-591). */
+  readonly statuses: readonly StatusSteps[];
+  /** Each stack of a status on it, from when it landed until it ended, or the enemy died (ABA-591). */
+  readonly stacks: readonly StackLife[];
   /** What each of its layers had left. */
   readonly layers: Readonly<Record<Layer, readonly Step[]>>;
   /** What each step of the fight dealt it, direct and DoT. */
@@ -60,18 +65,15 @@ export type Showing = {
   readonly assumptions: Partial<Assumptions>;
 };
 
-type Of = { readonly foe: Foe; readonly record: FoeRecord; readonly index: number };
+/** One enemy of the fight: its record, and its place among them. */
+type Of = { readonly record: FoeRecord; readonly index: number };
 
 /** The hits and ticks that landed on the enemy, with its statuses as its own record. */
-const landedOn = (fought: Fought, group: GroupRecord, index: number): Fought => ({
+const landedOn = (fought: Fought, group: GroupRecord, { record, index }: Of) => ({
   ...fought,
   hits: fought.hits.filter((_, each) => group.hitsOn[each] === index),
   ticks: fought.ticks.filter((_, each) => group.ticksOn[each] === index),
-  kept: must(group.foes[index], 'Each enemy has its record').statuses.map(({ at, statuses }) => ({
-    at,
-    statuses,
-    switches: NO_STATUSES,
-  })),
+  kept: keptOn(record),
 });
 
 /** What kills each kind from full, as a fight against it alone has it, hit or not (ABA-595). */
@@ -106,13 +108,15 @@ export const groupEnemiesOf = (
   const healths = healthsOf(group.start, showing);
   return group.start.map((foe, index) => {
     const record = must(group.foes[index], 'Each enemy has its record');
-    const landed = landedOn(fought, group, index);
     const life = record.diedAt ?? showing.lasted;
+    const landed = landedOn(fought, group, { record, index });
     return {
       ...{ id: foe.id, role: foe.role, level: showing.scenario.enemy.level, place: foe.place },
       ...healths.get(foe.id),
-      ...timesOf(group, { foe, record, index }),
+      ...timesOf(group, { record, index }),
       taken: reachedOf(record.taken),
+      statuses: statusStepsOf(landed.kept, life),
+      stacks: stackLivesOf(landed.kept, life),
       layers: layersOf(record.layers),
       dealt: seriesOf(landed, showing.lasted),
       summary: summaryOf([tallyOf(landed, { lasted: life, conditionals: [] })]),
