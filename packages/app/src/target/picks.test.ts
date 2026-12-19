@@ -12,14 +12,15 @@ const on = (id: string, level = 1) => ({ ...base, enemy: { ...base.enemy, id, le
 
 describe('the picks', () => {
   it('are the scenario’s enemy: Clem, an enemy by its faction, or none for the dummy', () => {
-    expect(picksOf(on('clem').enemy, library)).toEqual({ kind: 'clem' });
-    expect(picksOf(on('clem-armorless').enemy, library)).toEqual({ kind: 'clem' });
-    expect(picksOf(on('lancer').enemy, library)).toEqual({
+    expect(picksOf(on('clem'), library)).toEqual({ kind: 'clem' });
+    expect(picksOf(on('clem-armorless'), library)).toEqual({ kind: 'clem' });
+    expect(picksOf(on('lancer'), library)).toEqual({
       kind: 'enemy',
       faction: 'grineer',
       enemy: 'lancer',
     });
-    expect(picksOf(on('neutral-dummy').enemy, library)).toEqual({});
+    expect(picksOf(on('neutral-dummy'), library)).toEqual({});
+    expect(picksOf({ ...on('lancer'), group: GROUP }, library)).toEqual({ kind: 'group' });
   });
 
   it('name an enemy once one is picked', () => {

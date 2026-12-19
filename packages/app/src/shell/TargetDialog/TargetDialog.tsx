@@ -3,9 +3,14 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
 import { EnemyFields } from '@/target/EnemyFields/EnemyFields';
+import { FormationColumn } from '@/target/FormationColumn/FormationColumn';
+import { GroupSetup } from '@/target/GroupSetup/GroupSetup';
+import { RosterColumn } from '@/target/RosterColumn/RosterColumn';
 import { TargetColumns } from '@/target/TargetColumns/TargetColumns';
 import { Button } from '@/ui/Button/Button';
 import { Dialog } from '@/ui/Dialog/Dialog';
+import { Icon } from '@/ui/Icon/Icon';
+import { defined } from '@/ui/props';
 import { Select } from '@/ui/Select/Select';
 import { Switch } from '@/ui/Switch/Switch';
 
@@ -54,19 +59,45 @@ const Summary = ({ parts: [name, ...rest] }: { readonly parts: readonly string[]
   </p>
 );
 
+/** The steps after the kind: Clem's stats, or a battle group's formation and roster. */
+const stepsOf = ({ clem, group }: Target) => {
+  if (clem !== undefined) {
+    return [{ id: 'clem', title: 'Stats', content: <ClemColumn {...clem} /> }];
+  }
+  if (group === undefined) return [];
+  const { context, formation, roster, problems } = group;
+  return [
+    {
+      id: 'formation',
+      title: 'Formation',
+      pick: formation,
+      content: <FormationColumn {...context} />,
+    },
+    {
+      id: 'roster',
+      title: 'Roster',
+      ...defined({ pick: roster }),
+      content: <RosterColumn {...context} problems={problems} />,
+    },
+  ];
+};
+
+/** The last step: the enemy as the fight starts, or the battle group and its map. */
+const Setup = ({ group, setup }: Target) => {
+  if (group !== undefined) {
+    return <GroupSetup {...group.context} {...defined({ layout: group.layout })} />;
+  }
+  return setup && <EnemyFields {...setup} />;
+};
+
 /**
- * What the build fights, as a walk of steps side by side: Clem and its stats, or one enemy by
- * faction and name (a battle group and an enemy of the player's own to come), then the enemy as the
- * fight starts. Use this target sets them; Cancel leaves the
- * scenario as it was. Where the shots go is the fight conditions' (ABA-254).
+ * What the build fights, as a walk of steps side by side: Clem and its stats, one enemy by faction
+ * and name, or a battle group by formation and roster (an enemy of the player's own is to come),
+ * then the target as the fight starts. Use this target sets them; Cancel leaves the scenario as it
+ * was. Where the shots go is the fight conditions' (ABA-254).
  */
 export const TargetDialog = (props: TargetDialogProps) => {
   const target = useTargetDialog(props);
-  const clem = target.clem && {
-    id: 'clem',
-    title: 'Stats',
-    content: <ClemColumn {...target.clem} />,
-  };
   return (
     <Dialog
       title="Change target"
@@ -76,7 +107,14 @@ export const TargetDialog = (props: TargetDialogProps) => {
       onOpenChange={props.onOpenChange}
       actions={
         <>
-          <Summary parts={target.summary} />
+          {target.toFix === undefined ? (
+            <Summary parts={target.summary} />
+          ) : (
+            <p className={styles.toFix}>
+              <Icon name="warning" />
+              {target.toFix}
+            </p>
+          )}
           <Button variant="secondary" onPress={target.handleCancel}>
             Cancel
           </Button>
@@ -88,8 +126,8 @@ export const TargetDialog = (props: TargetDialogProps) => {
     >
       <TargetColumns
         {...target.columns}
-        more={clem === undefined ? [] : [clem]}
-        setup={target.setup && <EnemyFields {...target.setup} />}
+        more={stepsOf(target)}
+        {...(target.setup !== undefined && { setup: <Setup {...target} /> })}
       />
     </Dialog>
   );

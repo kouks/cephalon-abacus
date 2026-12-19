@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup } from 'react-aria-components';
 
+import { library } from '@/testing/library';
+
+import { FormationPicture } from '../FormationPicture/FormationPicture';
 import { TARGET_KINDS } from '../target';
 import { kinds } from '../TargetColumns/TargetColumns.css';
 import { ScenarioOption } from './ScenarioOption';
@@ -29,11 +32,16 @@ export const Clem: Story = {};
 /** One enemy. */
 export const OneEnemy: Story = { args: enemy };
 
-/** Battle groups wait, and say so. */
+/** A battle group. */
 export const BattleGroup: Story = { args: group };
 
-/** A custom enemy. */
+/** A custom enemy waits, and says so. */
 export const Custom: Story = { args: custom };
+
+/** With a picture before its name, as a formation has. */
+export const WithPicture: Story = {
+  args: { ...group, picture: <FormationPicture formation="packs" library={library} /> },
+};
 
 /** All four as the target dialog's first column has them: Clem chosen. */
 export const Group: Story = {

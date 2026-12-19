@@ -15,14 +15,13 @@ export type GroupTableProps = {
   }[];
 };
 
-/** A battle group: its preset, the enemies in it and how many of each, and that it is still to come. */
+/** A battle group: its preset, the enemies in it and how many of each. */
 export const GroupTable = (props: GroupTableProps) => {
   const { makeUp, total } = useGroupTable(props);
   return (
     <div className={styles.group}>
       <div className={styles.head}>
         <DensityPreset name={props.name} makeUp={makeUp} layout="spread" />
-        <span className={styles.badge}>Coming next</span>
       </div>
       <table className={ruled} aria-label="The enemies in the battle group">
         <thead>

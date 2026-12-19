@@ -41,9 +41,9 @@ it('opens each column as the one before is picked, and moves between them by arr
   expect(focused()?.textContent).toContain('Grineer');
 });
 
-it('says why a battle group cannot be picked', () => {
+it('says why a custom enemy cannot be picked', () => {
   render(<Walk />);
-  const group = screen.getByRole<HTMLInputElement>('radio', { name: /^Battle group/ });
-  expect(group.disabled).toBe(true);
-  expect(screen.getByText('Coming later: fights against several enemies at once')).toBeTruthy();
+  const custom = screen.getByRole<HTMLInputElement>('radio', { name: /^Custom enemy/ });
+  expect(custom.disabled).toBe(true);
+  expect(screen.getByText('Coming next: saving enemies of your own')).toBeTruthy();
 });

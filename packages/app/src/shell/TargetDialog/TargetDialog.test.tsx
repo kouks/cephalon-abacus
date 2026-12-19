@@ -6,6 +6,7 @@ import { must } from '@abacus/data/assert';
 import { type Scenario, scenarioSchema } from '@abacus/data/schema/scenario';
 
 import { evaluateNow } from '@/engine/evaluateNow';
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, shownBuild } from '../builds';
@@ -88,11 +89,9 @@ it('leaves the scenario as it was on Cancel', async () => {
   expect(handleOpenChange).toHaveBeenCalledWith(false);
 });
 
-it('offers battle groups and custom enemies, and says why not yet', () => {
+it('offers custom enemies, and says why not yet', () => {
   renderDialog();
-  for (const name of [/^Battle group/, /^Custom enemy/]) {
-    expect(screen.getByRole('radio', { name })).toHaveProperty('disabled', true);
-  }
+  expect(screen.getByRole('radio', { name: /^Custom enemy/ })).toHaveProperty('disabled', true);
 });
 
 it('starts Clem without armor, and puts it on and off again by its switch', async () => {
@@ -131,4 +130,40 @@ it('puts shields and Overguard on and off by their switches, each changing only 
   await userEvent.click(screen.getByRole('switch', { name: /^Shields/ }));
   expect(await use()).toBe('clem-overguarded');
   expect(screen.getByRole('switch', { name: /^Overguard/ })).toHaveProperty('checked', true);
+});
+
+it('picks a battle group that can be fought at once, and sums it up (ABA-594)', async () => {
+  const { handleChange } = renderDialog();
+  await userEvent.click(screen.getByRole('radio', { name: /^Battle group/ }));
+  const summary = '18 enemies · Hallway · 2 Eximus · 5 heavy · 11 others · level 165';
+  expect(screen.getByText('18 enemies', { selector: 'p span' }).parentElement?.textContent).toBe(
+    summary,
+  );
+  await userEvent.click(screen.getByRole('radio', { name: /^Packs/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  const { group, enemy } = used(handleChange);
+  expect(group).toMatchObject({ formation: 'packs', count: 18 });
+  expect(enemy).toMatchObject({ id: 'kuva-heavy-gunner-eximus', level: 165, steelPath: false });
+});
+
+it('can’t use a group that doesn’t add up, and says how much to fix in place of its map', async () => {
+  renderDialog({ ...clem, group: { ...GROUP, roster: [{ id: 'lancer', count: 4 }] } });
+  expect(screen.getByRole('radio', { name: /^Battle group/ })).toHaveProperty('checked', true);
+  expect(screen.getByText('1 thing to fix before this group can fight')).toBeTruthy();
+  expect(screen.getByText('No layout until the group adds up')).toBeTruthy();
+  expect(screen.queryByRole('img')).toBeNull();
+  const use = () => screen.getByRole('button', { name: 'Use this target' });
+  expect(use().getAttribute('aria-disabled')).toBe('true');
+  const enemies = screen.getByRole('textbox', { name: 'Enemies' });
+  await userEvent.clear(enemies);
+  await userEvent.type(enemies, '4{Enter}');
+  expect(screen.getByRole('img', { name: /^4 enemies from above/ })).toBeTruthy();
+  expect(use().getAttribute('aria-disabled')).toBeNull();
+});
+
+it('goes from a battle group back to one enemy', async () => {
+  const { handleChange } = renderDialog({ ...clem, group: GROUP });
+  await userEvent.click(screen.getByRole('radio', { name: /^Clem/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  expect(used(handleChange)).not.toHaveProperty('group');
 });

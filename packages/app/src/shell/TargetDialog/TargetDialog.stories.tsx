@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, shownBuild } from '../builds';
@@ -34,6 +35,24 @@ export const OneEnemy: Story = {
         statuses: { virus: 4 },
       },
       aim: { head: 0.6, body: 0.4, missBy: 0 },
+    },
+  },
+};
+
+const level = { level: 165, steelPath: false };
+
+/** A battle group of 18 in a hallway. */
+export const BattleGroup: Story = {
+  args: { scenario: { ...scenario, enemy: { ...scenario.enemy, ...level }, group: GROUP } },
+};
+
+/** A battle group that doesn't add up: what to fix in the footer, and nothing to use yet. */
+export const GroupToFix: Story = {
+  args: {
+    scenario: {
+      ...scenario,
+      enemy: { ...scenario.enemy, ...level },
+      group: { ...GROUP, roster: [{ id: 'lancer', share: 0.7 }] },
     },
   },
 };
