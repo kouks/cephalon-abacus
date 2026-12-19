@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Slider, SliderThumb, SliderTrack } from 'react-aria-components';
 
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { RoleMark, type RoleMarkProps } from '@/target/RoleMark/RoleMark';
 
 import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './TimeCursor.css';
@@ -18,6 +19,8 @@ type Reading = {
       readonly label: string;
       readonly value: string;
       readonly color?: string;
+      /** The enemy its value names, by its role's mark. */
+      readonly foe?: RoleMarkProps;
     }[];
   }[];
 };
@@ -37,11 +40,16 @@ const Tip = ({ reading, style }: { readonly reading: Reading; readonly style: ob
     <strong>{reading.title}</strong>
     {reading.sections.map(({ id, rows }) => (
       <dl key={id} className={styles.section}>
-        {rows.map(({ key, label, value, color }) => (
+        {rows.map(({ key, label, value, color, foe }) => (
           <div key={key} className={styles.row}>
             <dt>
               {color !== undefined && (
                 <span className={styles.swatch} style={{ background: color }} />
+              )}
+              {foe !== undefined && (
+                <span className={styles.role}>
+                  <RoleMark {...foe} />
+                </span>
               )}
               <DamageText>{label}</DamageText>
             </dt>

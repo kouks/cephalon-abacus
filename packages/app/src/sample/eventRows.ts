@@ -6,7 +6,7 @@ import { formatShort, formatSeconds, formatStat } from '@/format/numbers';
 import { tierOf } from '@/graphs/tiers';
 
 import { firedAt, type Foe, foesOf } from './foes';
-import { stacksAt } from './reading';
+import { stacksAt } from './lines';
 import { pelletsOf } from './shot';
 import { byPellet, dealtBy, pelletsIn, type Shot } from './shots';
 

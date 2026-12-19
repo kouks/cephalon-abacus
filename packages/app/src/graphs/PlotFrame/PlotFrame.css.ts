@@ -40,6 +40,8 @@ const HEIGHTS = {
   strips: '36px',
   /** A timeline's lane: the weapon's magazines, a layer's line. */
   lane: '28px',
+  /** One of a group's enemies, many to a stack and so no rule under each. */
+  enemy: '20px',
   /** A status's stacks as steps, with its procs over them. */
   steps: '56px',
   axis: '1.4em',
@@ -51,7 +53,9 @@ export const plot = styleVariants(HEIGHTS, (height, size) => [
   plotBase,
   // A graph's plot grows with a legend taller than it, so its scales stay on it (ABA-474).
   size === 'tall' ? { minHeight: height } : { height },
-  size === 'axis' ? {} : { borderBottom: `1px solid ${theme.color.line.strong}` },
+  size === 'axis' || size === 'enemy'
+    ? {}
+    : { borderBottom: `1px solid ${theme.color.line.strong}` },
   size === 'row' ? { background: theme.color.surface.raised } : {},
 ]);
 

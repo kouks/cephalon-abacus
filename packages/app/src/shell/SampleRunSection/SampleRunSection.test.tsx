@@ -168,3 +168,14 @@ it('has a tab of a group’s enemies, and none of one enemy (ABA-601)', async ()
   renderRun(memoryStorage());
   expect(screen.queryByRole('tab', { name: /^Enemies/ })).toBeNull();
 });
+
+it('keeps the enemy whose statuses are pinned while another view is open (ABA-602)', async () => {
+  renderRun(memoryStorage(), groupMedianRun);
+  const pin = () => screen.getByRole('button', { name: /Debuffs on/ });
+  await userEvent.click(screen.getByRole('tab', { name: /^Timeline/ }));
+  await userEvent.click(pin());
+  await userEvent.click(screen.getByRole('option', { name: 'Lancer 11' }));
+  await userEvent.click(screen.getByRole('tab', { name: /^Graphs/ }));
+  await userEvent.click(screen.getByRole('tab', { name: /^Timeline/ }));
+  expect(pin().textContent).toContain('Lancer 11');
+});

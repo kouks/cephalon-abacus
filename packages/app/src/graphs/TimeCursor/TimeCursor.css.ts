@@ -80,3 +80,10 @@ export const swatch = style({
   marginInlineEnd: theme.space[1],
   borderRadius: theme.radius.sm,
 });
+
+/** An enemy's role, in the swatch's place. */
+export const role = style({
+  display: 'inline-block',
+  marginInlineEnd: theme.space[1],
+  verticalAlign: '-1px',
+});

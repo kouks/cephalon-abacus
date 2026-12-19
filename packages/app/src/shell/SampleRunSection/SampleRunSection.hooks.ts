@@ -40,17 +40,20 @@ const useGraphs = (storage: SampleRunSectionProps['storage'], against: Against) 
   };
 };
 
-/** The window, and the bar and shot picked, kept for the run they were picked on: another run starts without. */
+/** The window, the bar and shot picked, and the enemy whose statuses are pinned, kept for the run they were picked on: another run starts without. */
 type ForRun<T> = { readonly fight: SimulationResult | undefined; readonly value: T | undefined };
 
 const usePicks = (fight: SimulationResult | undefined) => {
   const [window, setWindow] = useState<ForRun<Range>>({ fight, value: undefined });
   const [picked, setPicked] = useState<ForRun<Picked>>({ fight, value: undefined });
+  const [pinned, setPinned] = useState<ForRun<number>>({ fight, value: undefined });
   return {
     window: window.fight === fight ? window.value : undefined,
     picked: picked.fight === fight ? picked.value : undefined,
+    pinned: pinned.fight === fight ? pinned.value : undefined,
     onWindow: (value: Range | undefined) => setWindow({ fight, value }),
     onPick: (value: Picked | undefined) => setPicked({ fight, value }),
+    onPin: (value: number | undefined) => setPinned({ fight, value }),
   };
 };
 

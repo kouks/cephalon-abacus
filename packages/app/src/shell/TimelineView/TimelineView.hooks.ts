@@ -13,9 +13,9 @@ import type { TimelineViewProps } from './TimelineView';
 const emptyOf = (lanes: TimelineViewProps['lanes'], { id, empty }: (typeof GROUPS)[number]) =>
   id === 'weapon' ? `The run fired no ${lanes.weapon.shot}` : empty;
 
-/** A toggle for each group, its count but the weapon's, and why it is off where it has no rows. */
+/** A toggle for each group, a battle group's enemies among them, its count but the weapon's, and why it is off where it has no rows. */
 const togglesOf = ({ lanes, groups, onToggleGroup }: TimelineViewProps) =>
-  GROUPS.map((group) => {
+  GROUPS.filter(({ id }) => id !== 'enemies' || lanes.enemies !== undefined).map((group) => {
     const { id, label } = group;
     const count = countOf(lanes, id);
     return {
@@ -46,7 +46,7 @@ export const useTimelineView = (props: TimelineViewProps) => {
       rowsShown(props.lanes, groups) === 0
         ? undefined
         : { start, end, readingAt: (t: number) => readingAt(lanes, t) },
-    lanes: { lanes, start, end, marks },
+    lanes: { lanes, start, end, marks, ...defined({ onPin: props.onPin }) },
     axis: { start, end },
   };
 };
