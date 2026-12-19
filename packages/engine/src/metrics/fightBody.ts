@@ -79,8 +79,9 @@ export const bodyOf = (fought: Fought, { duration, isFull }: Tracing): Body => {
 };
 
 /** One run, as the spread counts it. */
-export const runOf = ({ direct, dot, lasted, timeToKill }: Body): Run => ({
+export const runOf = ({ direct, dot, lasted, timeToKill, died }: Body): Run => ({
   damage: direct + dot,
   lasted,
   ...(timeToKill === undefined ? {} : { timeToKill }),
+  ...(died === undefined ? {} : { died }),
 });

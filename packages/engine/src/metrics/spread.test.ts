@@ -36,6 +36,16 @@ describe('the spread of a Monte Carlo fight (BIBLE §9)', () => {
     expect(picks).toEqual({ fastest: 1, median: 3, slowest: 2 });
   });
 
+  it('counts a group’s dead in each run, and picks by them before the damage (ABA-589)', () => {
+    const runs = [6, 3, 5].map((died, index) => ({ damage: 100 * (index + 1), lasted: 10, died }));
+    const { died, picks, each } = spreadOf(runs, { seed: 1 });
+    expect(died).toEqual({ mean: 14 / 3, p10: 3, median: 5, p90: 6 });
+    expect(picks).toEqual({ fastest: 0, median: 2, slowest: 1 });
+    expect(each.map((run) => run.died)).toEqual([6, 3, 5]);
+    const alone = spreadOf(runsOf([1, undefined]), { seed: 1 });
+    expect(alone).not.toHaveProperty('died');
+  });
+
   it('picks among runs the enemy lived through by the damage they dealt, the most first', () => {
     expect(spreadOf(runsOf([undefined, undefined]), { seed: 1 }).picks).toEqual({
       fastest: 1,
