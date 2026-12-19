@@ -19,11 +19,13 @@ export type Spread = {
    * every run killed, and so is a quantile that falls on such a run.
    */
   readonly timeToKill: Partial<Quantiles>;
+  /** How many of a group's enemies died (BIBLE §18). Absent: one enemy. */
+  readonly died?: Quantiles;
   /** Each run as it came out, in the order of their seeds. */
   readonly each: readonly Run[];
   /**
    * The fastest run, the median one and the slowest, by their index: by time to kill, and where the
-   * enemy lived, by the damage dealt, the most first.
+   * enemy lived, by how many of a group died, then by the damage dealt, the most first.
    */
   readonly picks: { readonly fastest: number; readonly median: number; readonly slowest: number };
 };
@@ -33,6 +35,8 @@ export type Run = {
   readonly damage: number;
   readonly lasted: number;
   readonly timeToKill?: number;
+  /** How many of a group's enemies died (BIBLE §18). Absent: one enemy. */
+  readonly died?: number;
 };
 
 const NEVER = Number.POSITIVE_INFINITY;
@@ -47,13 +51,18 @@ const quantilesOf = (values: readonly number[]): Quantiles => {
   return { mean, p10: rank(sorted, 0.1), median: rank(sorted, 0.5), p90: rank(sorted, 0.9) };
 };
 
-/** The runs' indices, fastest first: by time to kill, then by damage, the most first. */
+/** The runs' indices, fastest first: by time to kill, then by deaths and by damage, the most first. */
 const fastestFirst = (runs: readonly Run[]) => {
-  const kills = runs.map(({ timeToKill }) => timeToKill ?? NEVER);
-  const damage = runs.map((run) => run.damage);
-  const by = (one: number, other: number) =>
-    (kills[one] ?? NEVER) - (kills[other] ?? NEVER) || (damage[other] ?? 0) - (damage[one] ?? 0);
-  return runs.map((_, index) => index).sort(by);
+  type Ranked = { readonly run: Run; readonly index: number };
+  // Never less never isn't a number, so two runs that never killed go on to their deaths.
+  const by = ({ run: one }: Ranked, { run: other }: Ranked) =>
+    (one.timeToKill ?? NEVER) - (other.timeToKill ?? NEVER) ||
+    (other.died ?? 0) - (one.died ?? 0) ||
+    other.damage - one.damage;
+  return runs
+    .map((run, index) => ({ run, index }))
+    .sort(by)
+    .map(({ index }) => index);
 };
 
 const picksOf = (runs: readonly Run[]) => {
@@ -73,12 +82,14 @@ type Of = { readonly seed: number };
 
 export const spreadOf = (runs: readonly Run[], { seed }: Of): Spread => {
   const kills = runs.map(({ timeToKill }) => timeToKill ?? NEVER);
+  const deaths = runs.flatMap(({ died }) => died ?? []);
   return {
     runs: runs.length,
     seed,
     killed: kills.filter(Number.isFinite).length / runs.length,
     dps: quantilesOf(runs.map(({ damage, lasted }) => damage / lasted)),
     timeToKill: finiteOnly(quantilesOf(kills)),
+    ...(deaths.length > 0 && { died: quantilesOf(deaths) }),
     each: runs,
     picks: picksOf(runs),
   };

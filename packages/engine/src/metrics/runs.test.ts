@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { mergeRuns, simulate, simulateRuns } from '@/api';
+import { AT_LEVEL_1, groupOf, groupSetupOf } from '@/testing/group';
 import { attackOf, fightOf } from '@/testing/metrics';
 
 const RUNS = 6;
@@ -51,7 +52,22 @@ const MELEE = {
   build: { stance: { id: 'test-stance', combo: 'neutral' } },
 };
 
-const BUILDS = { shotgun: SHOTGUN, beam: BEAM, 'melee with a stance': MELEE };
+/** A rifle that crits now and then for a lot, so more of a group die in some runs than in others. */
+const LUCKY = { critChance: 0.2, critMultiplier: 6, statusChance: 0.3, flags: ['canCrit'] };
+const GROUP = {
+  ...groupSetupOf({ attacks: [attackOf('normal', LUCKY)] }),
+  scenario: {
+    enemy: { id: 'grunt', ...AT_LEVEL_1 },
+    group: groupOf(['grunt', 'brute', 'chief', 'grunt', 'grunt', 'brute'], { retarget: 0.1 }),
+  },
+};
+
+const BUILDS = {
+  shotgun: { ...SHOTGUN, scenario: {} },
+  beam: { ...BEAM, scenario: {} },
+  'melee with a stance': { ...MELEE, scenario: {} },
+  'rifle against a group': GROUP,
+};
 
 /** The runs in ranges of `size`, the last one short. */
 const rangesOf = (size: number) =>
@@ -67,12 +83,18 @@ const partsOf = ({ scenario, library }: Fight, size: number) =>
 
 describe('a Monte Carlo fight in ranges of its runs (ABA-324)', () => {
   describe.each(Object.entries(BUILDS))('of a %s', (_, build) => {
-    const fight = fightOf({ ...build, scenario: montecarlo });
+    const fight = fightOf({ ...build, scenario: { ...montecarlo, ...build.scenario } });
     const whole = simulate(fight.scenario, fight.library);
 
     it.each([1, 2, 4, RUNS])('merges ranges of %i runs, in any order, into the whole', (size) => {
       expect(mergeRuns(partsOf(fight, size).toReversed())).toEqual(whole);
     });
+  });
+
+  it('is of runs that differ, in how many of the group died too', () => {
+    const fight = fightOf({ ...GROUP, scenario: { ...montecarlo, ...GROUP.scenario } });
+    const each = simulate(fight.scenario, fight.library).spread?.each ?? [];
+    expect(new Set(each.map(({ died }) => died)).size).toBeGreaterThan(1);
   });
 
   const { scenario, library } = fightOf({ ...SHOTGUN, scenario: montecarlo });
