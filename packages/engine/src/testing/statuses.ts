@@ -109,6 +109,7 @@ export const STATUS_ITEMS = [
       ...ticks(0.5, 0, 'gas'),
       reach: 3,
       grows: { perStack: 0.3, upTo: 6 },
+      lingers: true,
       ticksTogether: true,
     },
   }),

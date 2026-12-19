@@ -77,6 +77,11 @@ const dotSchema = object({
   /** How its reach grows with each stack after the first, and its most: Gas's cloud's. */
   grows: object({ perStack: positive, upTo: positive }).exactOptional(),
   /**
+   * Its pulse outlives its enemy: it goes on ticking on those around for as long as its stacks had
+   * left on average (Gas's cloud, Update 27.3). Absent: it ends with its enemy.
+   */
+  lingers: z.literal(true).exactOptional(),
+  /**
    * Its stacks on an enemy tick together, a second apart on one pulse, as one number with one +1:
    * Gas and Electricity (T-51). Absent: each stack ticks on its own.
    */

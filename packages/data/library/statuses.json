@@ -203,6 +203,7 @@
           "perStack": 0.3,
           "upTo": 6
         },
+        "lingers": true,
         "ticksTogether": true
       },
       "confidence": "W"

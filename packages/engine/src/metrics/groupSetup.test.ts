@@ -12,11 +12,13 @@ import { procOf } from '@/testing/tick';
 import type { TimelineEvent } from '@/timeline/events';
 import type { Fighting, Setup } from '@/timeline/fighting';
 import { handlerOf } from '@/timeline/handling';
+import { stacksOn } from '@/timeline/statuses';
 import { loaded } from '@/timeline/weaponCycle';
 
 import { RETARGET, setupsOf } from './groupSetup';
 
 const GRUNT = { ...enemy, id: 'grunt', name: 'Grunt', baseHealth: 400 };
+const BOSS = { ...GRUNT, id: 'boss', name: 'Boss', statusCaps: { cold: 4 } };
 
 const FORMED = {
   formation: 'spread',
@@ -26,10 +28,16 @@ const FORMED = {
 };
 
 /** The fight's setups against this group, at a level 1 grunt's stats, 10 m away. */
-const setupsAgainst = (group: object, roller: Roller = EXPECTED_ROLLER) => {
+const setupsAgainst = (
+  group: object,
+  { roller = EXPECTED_ROLLER, statuses = {} }: { roller?: Roller; statuses?: object } = {},
+) => {
   const { scenario, library } = fightOf({
-    enemies: [GRUNT],
-    scenario: { enemy: { id: 'grunt', level: 1, steelPath: false, modifiers: [] }, group },
+    enemies: [GRUNT, BOSS],
+    scenario: {
+      enemy: { id: 'grunt', level: 1, steelPath: false, modifiers: [], statuses },
+      group,
+    },
   });
   const loadout = makeLoadout(scenario, library);
   return setupsOf(scenario, { loadout, attackId: 'normal', roller });
@@ -51,7 +59,8 @@ describe('a group fight’s setups (BIBLE §18)', () => {
 
   it('lay the group out nominally in expected value, and from each run’s draws otherwise', () => {
     expect(placesOf(setupsAgainst(FORMED))).toEqual(placesOf(setupsAgainst(FORMED)));
-    const run = (seed: number) => placesOf(setupsAgainst(FORMED, drawingRoller(seededDraws(seed))));
+    const run = (seed: number) =>
+      placesOf(setupsAgainst(FORMED, { roller: drawingRoller(seededDraws(seed)) }));
     expect(run(1)).toEqual(run(1));
     expect(run(1)).not.toEqual(run(2));
     expect(run(1)).not.toEqual(placesOf(setupsAgainst(FORMED)));
@@ -65,6 +74,18 @@ const PAIR = {
   ],
   targeting: { rule: 'value' },
 };
+
+it('each enemy of a group starts with the scenario’s statuses, under its own caps (ABA-586)', () => {
+  const placed = [...PAIR.placed, { id: 'boss', x: 0, y: 50 }];
+  const statuses = { virus: 3, freeze: 6 };
+  const [setup] = setupsAgainst({ ...PAIR, placed }, { statuses });
+  const starts = must(setup, 'A setup').foes.map(({ start }) => stacksOn(start.statuses, 0));
+  expect(starts.map((stacks) => Object.fromEntries(stacks))).toEqual([
+    statuses,
+    statuses,
+    { virus: 3, freeze: 4 },
+  ]);
+});
 
 /** The fight as it starts, at its first target. */
 const startOf = (setup: Setup): Fighting => ({

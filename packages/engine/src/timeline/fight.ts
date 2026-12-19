@@ -26,14 +26,16 @@ export type Fought = Recorded & {
   readonly group?: GroupRecord & { readonly start: readonly Foe[] };
 };
 
+/** What reaches the others though its enemy has died: an explosion, a burst, and a cloud's pulse. */
+const OUTLIVING: ReadonlySet<TimelineEvent['kind']> = new Set(['explosion', 'burst', 'pulseTick']);
+
 /**
- * What waits: an event on an enemy that has died does nothing, but an explosion and a burst, which
- * reach the others, and a shot before the weapon is ready again, at its next target, fires once it is
- * (BIBLE §18).
+ * What waits: an event on an enemy that has died does nothing, but what outlives it, and a shot before
+ * the weapon is ready again, at its next target, fires once it is (BIBLE §18).
  */
 const held = (state: Fighting, event: TimelineEvent) => {
   const isGone = 'enemy' in event && foeNow(state, event.enemy).diedAt !== undefined;
-  if (isGone && event.kind !== 'explosion' && event.kind !== 'burst') return { state, next: [] };
+  if (isGone && !OUTLIVING.has(event.kind)) return { state, next: [] };
   const { readyAt = 0 } = state;
   return event.kind === 'fire' && readyAt > event.at
     ? { state, next: [{ ...event, at: readyAt }] }
