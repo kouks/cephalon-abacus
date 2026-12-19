@@ -5,7 +5,7 @@ import { afterBreaks } from './breakProcs';
 import type { Broken } from './broken';
 import { bothBroken, NOTHING_BROKEN } from './broken';
 import type { EnemyState } from './enemyState';
-import { atTheirMost } from './fuse';
+import { atTheirMost, type Burst } from './fuse';
 import type { Fight, PelletHit } from './pellet';
 import type { Strike } from './strikes';
 import { strikePellet } from './pellet';
@@ -41,6 +41,8 @@ export type Pulled = {
   readonly ticks: readonly TickTrace[];
   /** The number the next pellet would have. */
   readonly pellets: number;
+  /** The stacks that went off at their most, to burst on the enemies around (BIBLE §18). */
+  readonly bursts: readonly Burst[];
 };
 
 type Pulling = Pulled & { readonly broken: Broken };
@@ -71,15 +73,23 @@ export const pullTrigger = (state: EnemyState, shot: Shot, fight: Fight): Pulled
           ticks: [...before.ticks, ...off.ticks],
           pellets: before.pellets + 1,
           broken: bothBroken(before.broken, next.broken),
+          bursts: [...before.bursts, ...off.bursts],
         };
       }, sofar),
-    { state, hits: [], ticks: [], pellets: shot.firstPellet ?? 0, broken: NOTHING_BROKEN },
+    {
+      state,
+      hits: [],
+      ticks: [],
+      pellets: shot.firstPellet ?? 0,
+      broken: NOTHING_BROKEN,
+      bursts: [],
+    },
   );
   const [first] = strikes;
   const after =
     first === undefined
       ? { state: pulled.state, ticks: [] }
       : afterBreaks(pulled.state, pulled.broken, { built: first.built, fight });
-  const { hits, pellets } = pulled;
-  return { state: after.state, hits, ticks: [...pulled.ticks, ...after.ticks], pellets };
+  const { hits, pellets, bursts } = pulled;
+  return { state: after.state, hits, ticks: [...pulled.ticks, ...after.ticks], pellets, bursts };
 };

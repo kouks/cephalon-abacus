@@ -3,10 +3,11 @@ import { assertNever } from '@abacus/data/assert';
 import { isMark, isShot, placedOn, type Shot, type TimelineEvent } from './events';
 import { explosionsOf, strikingNow } from './explosion';
 import type { Context, Fighting, Setup } from './fighting';
-import { foeNow, foeOf, onDeath } from './foes';
+import { foeNow, foeOf } from './foes';
 import { rampAt } from './beam';
 import { strikesNow } from './combo';
 import { landed } from './landing';
+import { onDying } from './burst';
 import { cleaved, type Swing } from './cleave';
 import { pierced } from './pierce';
 import type { Handled } from './reached';
@@ -107,7 +108,7 @@ export const handlerOf =
       case 'reloadEnd':
         return onCycle(context, state, event);
       case 'enemyDeath':
-        return onDeath(context, state, event);
+        return onDying(context, state, event);
       default:
         return assertNever(event);
     }

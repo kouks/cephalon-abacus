@@ -18,7 +18,8 @@ export type PulseTick = {
 /** The statuses whose pulse is running, with its next pulse to come. */
 export type Pulsing = ReadonlySet<string>;
 
-type OnPulse = Stack & { readonly dot: StackDot };
+/** A stack with a seed, as a pulse or a burst adds it in. */
+export type OnPulse = Stack & { readonly dot: StackDot };
 
 /** Seconds within which two moments are one: a pulse's times add up a second at a time. */
 const MOMENT = 1e-9;
@@ -96,17 +97,18 @@ type Pulsed = { readonly dot: DotRule; readonly first: OnPulse; readonly target:
 const seedIn = (stack: OnPulse, { dot, first, target }: Pulsed) =>
   stack.dot.seed * joinRatio(stack.dot.built, first.dot.built, { dot, target });
 
+/** Stacks of a status as one tick of this rule against a target (BIBLE §8). */
+export type Together = { readonly dot: DotRule; readonly target: Target };
+
 /**
- * A status's pulse at the state's time, as one tick (BIBLE §8, T-51): its stacks' seeds added up in
- * binary32, and one +1. In expected value, stacks are shares: the tick happens as likely as the
- * pulse has a stack, with the seeds it then has. It takes the bonuses of its first stack, as Heat's
- * merged instance does, and each stack's seed comes in with its own status damage.
+ * Stacks as one tick: their seeds added up in binary32, as a pulse or a burst has them. In expected
+ * value, stacks are shares: the tick happens as likely as some stack is there, with the seeds it
+ * then has. It takes the bonuses of its first stack, as Heat's merged instance does, and each
+ * stack's seed comes in with its own status damage.
  */
-export const pulseAt = (state: EnemyState, status: string, target: Target): Ticking | undefined => {
-  const stacks = onPulseAt(state, status, state.at);
+export const oneTickOf = (stacks: readonly OnPulse[], { dot, target }: Together) => {
   const [first] = stacks;
-  const dot = first === undefined ? undefined : ruleOf(first, status);
-  if (first === undefined || dot === undefined) return undefined;
+  if (first === undefined) return undefined;
   const share = presenceOf(stacks);
   const traced = stacks.map((stack) => ({
     share: stack.amount,
@@ -117,7 +119,16 @@ export const pulseAt = (state: EnemyState, status: string, target: Target): Tick
   const { built } = first.dot;
   const { procTotals, assumptions } = built;
   const attacker = attackerSide(dot, seed, { procTotals, assumptions, target });
-  return { dot, built, seed, share, stacks: traced, attacker, later: [] };
+  const ticking: Ticking = { dot, built, seed, share, stacks: traced, attacker, later: [] };
+  return ticking;
+};
+
+/** A status's pulse at the state's time, as one tick of its stacks, with one +1 (BIBLE §8, T-51). */
+export const pulseAt = (state: EnemyState, status: string, target: Target): Ticking | undefined => {
+  const stacks = onPulseAt(state, status, state.at);
+  const [first] = stacks;
+  const dot = first === undefined ? undefined : ruleOf(first, status);
+  return dot === undefined ? undefined : oneTickOf(stacks, { dot, target });
 };
 
 /** The status's next pulse, a second on, if a stack lasts to it. If none does, the pulse stops. */

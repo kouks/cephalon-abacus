@@ -1,3 +1,4 @@
+import { burstsAt } from './burst';
 import type { EnemyState } from './enemyState';
 import { placedOn } from './events';
 import { deathOf } from './enemyState';
@@ -23,7 +24,7 @@ type Landing = {
 /**
  * A pull's hits and ticks on the fight's record, and what follows from the enemy they left (BIBLE
  * §8, §11): their procs' ticks, the pulses and fuses of its statuses, and its death, now or once a
- * part they broke blows up.
+ * part they broke blows up. Stacks that went off at their most burst on the enemies around (§18).
  */
 export const landed = (context: Context, state: Fighting, landing: Landing) => {
   const { before, pulled, at, enemy } = landing;
@@ -40,6 +41,7 @@ export const landed = (context: Context, state: Fighting, landing: Landing) => {
       ...pulled.hits.flatMap((hit) => firstTicks(hit, { at, target })),
       ...started.next,
       ...fusesLit(pulled.state),
+      ...burstsAt(context, pulled.bursts, at),
     ]),
   };
 };
