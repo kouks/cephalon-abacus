@@ -1,5 +1,8 @@
+import { must } from '@abacus/data/assert';
+
+import type { FoeRecord, GroupRecord } from '@/timeline/groupRecord';
 import type { Kept } from '@/timeline/record';
-import type { Stack } from '@/timeline/statuses';
+import { NO_STATUSES, type Stack } from '@/timeline/statuses';
 
 import type { StackLife } from './lifeTracking';
 import { atMoment, livesTo, tracking } from './lifeTracking';
@@ -46,3 +49,20 @@ export const stackLivesOf = (kept: readonly Kept[], lasted: number): readonly St
   for (const moment of kept) atMoment(tracked, moment);
   return livesTo(tracked, lasted);
 };
+
+/** An enemy of a group's statuses each time they changed: none once it has died. */
+export const keptOn = (foe: FoeRecord): readonly Kept[] =>
+  foe.statuses.map(({ at, statuses }) => ({ at, statuses, switches: NO_STATUSES }));
+
+/**
+ * The stacks on a group's target (BIBLE §18): each target's own while it was the target, so one that
+ * landed on it before counts from when it became the target.
+ */
+export const targetLivesOf = ({ foes, targets }: GroupRecord, lasted: number) =>
+  targets.flatMap(({ at, target }, index): readonly StackLife[] => {
+    const until = targets[index + 1]?.at ?? lasted;
+    const foe = must(foes[target], 'Each target has its record');
+    return stackLivesOf(keptOn(foe), until)
+      .filter((life) => life.until > at || life.t >= at)
+      .map((life) => ({ ...life, t: Math.max(life.t, at) }));
+  });
