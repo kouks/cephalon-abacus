@@ -9,7 +9,7 @@ import { availableOf } from '@/sample/available';
 import { shownOf } from '@/sample/controls';
 import type { Graph } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
-import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
+import { type Against, browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
 import { DEFAULT_LOG_KINDS } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
 import { DEFAULT_GROUPS, type Group } from '@/sample/timelineLanes';
@@ -23,15 +23,18 @@ import type { SampleRunSectionProps } from './SampleRunSection';
 
 const ALL_KINDS = Object.keys(EVENT_KINDS) as EventKind[];
 
-/** The graphs, kept in the browser as they change. */
-const useGraphs = (storage: SampleRunSectionProps['storage']) => {
+/** The graphs of a fight against one enemy, or of one against a group, kept in the browser as they change. */
+const useGraphs = (storage: SampleRunSectionProps['storage'], against: Against) => {
   const kept = storage ?? browserStorage();
-  const [graphs, setGraphs] = useState(() => loadGraphs(kept));
+  const [graphs, setGraphs] = useState(() => ({
+    one: loadGraphs(kept),
+    group: loadGraphs(kept, 'group'),
+  }));
   return {
-    graphs,
+    graphs: graphs[against],
     change: (next: readonly Graph[]) => {
-      setGraphs(next);
-      saveGraphs(kept, next);
+      setGraphs({ ...graphs, [against]: next });
+      saveGraphs(kept, next, against);
     },
   };
 };
@@ -80,7 +83,7 @@ const useToggled = <T extends string>(initial: readonly T[]) => {
 /** The run's views, the window they share, the graphs as laid out, the timeline's groups, and the events shown. */
 export const useSampleRunSection = (props: SampleRunSectionProps) => {
   const { fight, library, pick, storage } = props;
-  const layout = useGraphs(storage);
+  const layout = useGraphs(storage, fight?.timeline.group === undefined ? 'one' : 'group');
   const picks = usePicks(fight);
   const marked = useToggled<EventKind>(ALL_KINDS);
   const groups = useToggled<Group>(DEFAULT_GROUPS);

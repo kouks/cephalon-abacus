@@ -10,6 +10,7 @@ import type { Range } from '@/graphs/time';
 import { theme } from '@/theme/Theme.css';
 
 import type { SeriesId } from './layout';
+import { reachedParts } from './reached';
 import { tipsOf } from './tips';
 
 const STATUS_COLORS = new Map(Object.entries(theme.color.status));
@@ -48,8 +49,8 @@ export type Of = {
   readonly window?: Range | undefined;
 };
 
-const partsOf = ({ timeline }: SimulationResult, { series, library }: Of): readonly Part[] => {
-  const { tiers, types, ticks } = timeline.dealt;
+const partsOf = (fight: SimulationResult, { series, library }: Of): readonly Part[] => {
+  const { tiers, types, ticks } = fight.timeline.dealt;
   const has = (id: SeriesId) => series.includes(id);
   return [
     ...(has('crits') ? tiers : []).map(({ tier, values }) => ({
@@ -63,6 +64,7 @@ const partsOf = ({ timeline }: SimulationResult, { series, library }: Of): reado
       color: typeColor(type, library),
       values,
     })),
+    ...(has('reached') ? reachedParts(fight) : []),
     ...(has('dot') ? ticks : []).map(({ status, values }) => ({
       key: status,
       label: library.statuses.get(status)?.name ?? status,

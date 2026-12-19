@@ -1,4 +1,4 @@
-import { missingOf } from './available';
+import { missingOf, offeredIn } from './available';
 import {
   CUSTOM,
   type Graph,
@@ -7,8 +7,8 @@ import {
   SERIES,
   SERIES_IDS,
   type SeriesId,
-  TEMPLATES,
   templatesFor,
+  templatesOf,
   withChanged,
   withGraph,
   withSeries,
@@ -51,7 +51,9 @@ export const graphRowOf = (graph: Graph, index: number, { graphs, change, has }:
 
 /** A toggle for each template the run has a series of, and each graph the player put together. */
 export const togglesOf = ({ graphs, change, has }: Layout) => {
-  const custom = graphs.filter(({ id }) => !TEMPLATES.some((template) => template.id === id));
+  const custom = graphs.filter(
+    ({ id }) => !templatesOf(has).some((template) => template.id === id),
+  );
   return [...templatesFor(has), ...custom].map((template) => {
     const graph = graphs.find(({ id }) => id === template.id);
     return {
@@ -96,7 +98,7 @@ export const dialogOf = (
     },
     title: kept.title,
     onTitle: (title: string) => setDraft({ ...kept, title }),
-    series: SERIES_IDS.map((id) => ({
+    series: offeredIn(layout.has).map((id) => ({
       id,
       label: SERIES[id].label,
       isSelected: kept.series.includes(id),

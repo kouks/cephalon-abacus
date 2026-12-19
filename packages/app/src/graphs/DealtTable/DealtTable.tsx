@@ -1,13 +1,15 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { FoeName, type FoeNameProps } from '@/target/FoeName/FoeName';
 import { Button } from '@/ui/Button/Button';
 
 import { useDealtTable } from './DealtTable.hooks';
 import { ShortNumber } from '../ShortNumber/ShortNumber';
 import * as styles from './DealtTable.css';
 
-type Cells = Readonly<
-  Record<'share' | 'amount' | 'hits' | 'average' | 'most' | 'crit' | 'uptime' | 'dps', string>
->;
+/** A column after the amount's. */
+type Column = 'hits' | 'average' | 'most' | 'crit' | 'uptime' | 'enemies' | 'dps';
+
+type Cells = Readonly<Record<'share' | 'amount' | Column, string>>;
 
 type Row = {
   readonly id: string;
@@ -15,6 +17,8 @@ type Row = {
   /** Its bar's colour, and its swatch's where its name has no mark. */
   readonly color: string;
   readonly hasSwatch: boolean;
+  /** The enemy of a group it is, marked by its role. */
+  readonly foe?: Omit<FoeNameProps, 'name'>;
   /** Its share of the whole, for its bar. */
   readonly fraction: number;
   readonly cells: Cells;
@@ -26,6 +30,8 @@ export type DealtTableProps = {
   readonly label: string;
   /** The rows' header: "Source", "Crit tier", "Damage type". */
   readonly first: string;
+  /** The columns after the amount: all but a group's enemies unless it says. */
+  readonly columns?: readonly Column[];
   readonly rows: readonly Row[];
   readonly total: Pick<Cells, 'share' | 'amount' | 'dps'>;
   /** The rows open from the start: Direct hits, to their damage types. */
@@ -53,7 +59,9 @@ type Table = ReturnType<typeof useDealtTable>;
 type Line = Table['lines'][number];
 
 const Name = ({ row, isExpanded, handleToggle }: Line) => {
-  const name = (
+  const name = row.foe ? (
+    <FoeName {...row.foe} name={row.label} />
+  ) : (
     <span>
       <DamageText>{row.label}</DamageText>
     </span>

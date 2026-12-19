@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
+import { felarx } from '@/testing/fight';
+import { groupMedianRun } from '@/testing/groupRuns';
+
+import { availableOf, offeredIn } from './available';
 import {
   CUSTOM,
   DEFAULT_GRAPHS,
+  DEFAULT_GROUP_GRAPHS,
   type Graph,
   movedDown,
   movedUp,
@@ -41,6 +46,7 @@ describe('the sample run’s layout', () => {
     expect(withSeries(['crits', 'health'], 'types', true)).toEqual(['health', 'types']);
     expect(withSeries(['types', 'dot'], 'crits', true)).toEqual(['dot', 'crits']);
     expect(withSeries(['crits', 'health'], 'health', false)).toEqual(['crits']);
+    expect(withSeries(['reached', 'group'], 'crits', true)).toEqual(['group', 'crits']);
   });
 
   it('offers the templates that draw what the run has', () => {
@@ -51,5 +57,21 @@ describe('the sample run’s layout', () => {
       'layers',
     ]);
     expect(ids(templatesFor(['dot']))).toEqual(['dot']);
+  });
+
+  it('has graphs of its own for a battle group, and offers neither fight the other’s series (ABA-600)', () => {
+    const [one, group] = [availableOf(felarx.fight), availableOf(groupMedianRun)];
+    expect(ids(DEFAULT_GROUP_GRAPHS)).toEqual(['damage', 'dot', 'alive']);
+    expect(DEFAULT_GROUP_GRAPHS[0]?.series).toEqual(['reached', 'group']);
+    expect(ids(templatesFor(group))).toEqual(expect.arrayContaining(['alive', 'target', 'layers']));
+    expect(ids(templatesFor(one))).not.toContain('alive');
+    for (const id of ['reached', 'group', 'target', 'alive'] as const) {
+      expect([one.includes(id), offeredIn(one).includes(id)]).toEqual([false, false]);
+      expect([group.includes(id), offeredIn(group).includes(id)]).toEqual([true, true]);
+    }
+    for (const id of ['health', 'armor'] as const) {
+      expect(offeredIn(one)).toContain(id);
+      expect([group.includes(id), offeredIn(group).includes(id)]).toEqual([false, false]);
+    }
   });
 });

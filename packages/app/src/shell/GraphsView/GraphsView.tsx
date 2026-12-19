@@ -10,6 +10,7 @@ import { EventStrip } from '@/graphs/EventStrip/EventStrip';
 import { GraphDialog } from '@/graphs/GraphDialog/GraphDialog';
 import { GraphRow } from '@/graphs/GraphRow/GraphRow';
 import { LineSeries } from '@/graphs/LineSeries/LineSeries';
+import { TargetLane } from '@/graphs/TargetLane/TargetLane';
 import type { Range } from '@/graphs/time';
 import { TimeAxis } from '@/graphs/TimeAxis/TimeAxis';
 import type { Graph } from '@/sample/layout';
@@ -85,16 +86,18 @@ const Dealt = ({ dealt }: Pick<View, 'dealt'>) => (
 
 /**
  * The run as graphs on one time axis: the whole run in small to pick a window, the graphs to turn
- * on, the events lane, each graph in the window, a shot opened from a bar under its graph, and the
- * axis; and what the window dealt.
+ * on, the events lane, a group's targets, each graph in the window, a shot opened from a bar under
+ * its graph, and the axis; and what the window dealt.
  */
 export const GraphsView = (props: GraphsViewProps) => {
-  const { overview, toggles, onCustom, lane, graphs, axis, dealt, dialog } = useGraphsView(props);
+  const { overview, toggles, onCustom, lane, targets, graphs, axis, dealt, dialog } =
+    useGraphsView(props);
   return (
     <div className={styles.view}>
       <RunOverview {...overview} />
       <Toggles toggles={toggles} onCustom={onCustom} />
       <EventStrip {...lane} />
+      {targets !== undefined && <TargetLane {...targets} />}
       {graphs.length === 0 && <p className={styles.note}>No graphs: turn one on.</p>}
       {graphs.flatMap(({ key, row, bars, lines, panel }) => [
         <GraphRow key={key} {...row}>

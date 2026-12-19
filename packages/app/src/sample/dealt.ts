@@ -7,6 +7,7 @@ import { damagePartsOf } from '@/damage/damageIcons';
 import type { DealtTableProps } from '@/graphs/DealtTable/DealtTable';
 import type { Range } from '@/graphs/time';
 import { theme } from '@/theme/Theme.css';
+import { defined } from '@/ui/props';
 
 import { type Dealt, dealtIn, type Line, sum } from './dealtIn';
 import { type Split, SPLITS } from './dealtLines';
@@ -19,6 +20,14 @@ const FIRST: Readonly<Record<Split, string>> = {
   source: 'Source',
   tier: 'Crit tier',
   type: 'Damage type',
+  enemy: 'Enemy',
+  reached: 'Reached',
+};
+
+/** The columns of a split that counts no hits: what a group's enemies took is known by step alone. */
+const COLUMNS: Partial<Record<Split, DealtTableProps['columns']>> = {
+  enemy: ['dps'],
+  reached: ['enemies', 'dps'],
 };
 
 /** "In 9 to 12 s · 5 shots · 45 pellets", or "The whole run · …"; a melee weapon's swings and hits. */
@@ -43,7 +52,20 @@ type Of = {
   readonly words: AttackWords;
 };
 
-/** What the window dealt, split by source, crit tier or damage type: a row each, its parts under it, and the total. */
+/** What a line counts beside its damage. */
+const countsOf = (line: Line) => {
+  const hits = line.hits !== undefined && line.hits > 0 ? line.hits : undefined;
+  return {
+    hits: or(hits, formatStat),
+    average: or(hits && line.amount / hits, formatShort),
+    most: or(line.most, formatShort),
+    crit: or(line.crit, formatShare),
+    uptime: or(line.uptime, formatShare),
+    enemies: or(line.enemies, formatStat),
+  };
+};
+
+/** What the window dealt, split by source, crit tier, damage type, enemy or whom it reached: a row each, its parts under it, and the total. */
 export const dealtTableOf = (fight: SimulationResult, library: Library, of: Of) => {
   const dealt = dealtIn(fight, library, of.window);
   const lines = SPLITS[of.split](dealt).filter(({ amount }) => amount > 0);
@@ -52,7 +74,6 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, of: Of) 
   const dps = (amount: number) => formatShort(seconds > 0 ? amount / seconds : 0);
   const rowOf = (line: Line): DealtRow => {
     const fraction = total > 0 ? line.amount / total : 0;
-    const hits = line.hits !== undefined && line.hits > 0 ? line.hits : undefined;
     return {
       id: line.id,
       label: line.label,
@@ -62,19 +83,16 @@ export const dealtTableOf = (fight: SimulationResult, library: Library, of: Of) 
       cells: {
         share: formatShare(fraction),
         amount: formatShort(line.amount),
-        hits: or(hits, formatStat),
-        average: or(hits && line.amount / hits, formatShort),
-        most: or(line.most, formatShort),
-        crit: or(line.crit, formatShare),
-        uptime: or(line.uptime, formatShare),
+        ...countsOf(line),
         dps: dps(line.amount),
       },
-      ...(line.children !== undefined && { children: line.children.map(rowOf) }),
+      ...defined({ foe: line.foe, children: line.children?.map(rowOf) }),
     };
   };
   return {
     words: wordsOf(dealt, of),
     first: FIRST[of.split],
+    ...defined({ columns: COLUMNS[of.split] }),
     rows: lines.map(rowOf),
     total: { share: formatShare(total > 0 ? 1 : 0), amount: formatShort(total), dps: dps(total) },
   };

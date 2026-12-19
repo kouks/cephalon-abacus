@@ -7,9 +7,12 @@ import { binOf } from '@/sample/bars';
 import { type Draft, dialogOf, graphRowOf, shownOf, togglesOf } from '@/sample/controls';
 import { eventsOf } from '@/sample/events';
 import { graphViewOf, shownIn } from '@/sample/graphView';
+import { killsOf, targetLaneOf } from '@/sample/kills';
 import { dealtTableOf } from '@/sample/dealt';
 import type { Split } from '@/sample/dealtLines';
 import { picksOf } from '@/sample/picks';
+
+import { defined } from '@/ui/props';
 
 import type { GraphsViewProps } from './GraphsView';
 
@@ -19,11 +22,21 @@ const SPLIT_OPTIONS = [
   { id: 'type', label: 'By damage type' },
 ] as const;
 
-/** What the window dealt, split by source, crit tier or damage type, direct hits open to start. */
+const GROUP_OPTIONS = [
+  ...SPLIT_OPTIONS,
+  { id: 'enemy', label: 'By enemy' },
+  { id: 'reached', label: 'Target and splash' },
+] as const;
+
+/** Open from the start: direct hits, and the target and splash. */
+const EXPANDED = ['direct', 'asTarget', 'splash'];
+
+/** What the window dealt, split by source, crit tier or damage type, or in a group by whom it reached. */
 const useDealt = ({ fight, library, words: attack, window }: GraphsViewProps) => {
   const [split, setSplit] = useState<Split>('source');
   const headingId = useId();
-  const { words, first, rows, total } = dealtTableOf(fight, library, {
+  const options = fight.timeline.group === undefined ? SPLIT_OPTIONS : GROUP_OPTIONS;
+  const { words, ...table } = dealtTableOf(fight, library, {
     window,
     split,
     words: attack,
@@ -33,12 +46,11 @@ const useDealt = ({ fight, library, words: attack, window }: GraphsViewProps) =>
     words,
     split: {
       label: 'Split the damage',
-      options: SPLIT_OPTIONS,
+      options,
       value: split,
-      onChange: (id: string) =>
-        setSplit(SPLIT_OPTIONS.find((option) => option.id === id)?.id ?? split),
+      onChange: (id: string) => setSplit(options.find((option) => option.id === id)?.id ?? split),
     },
-    table: { label: 'What it dealt', first, rows, total, defaultExpanded: ['direct'] },
+    table: { label: 'What it dealt', ...table, defaultExpanded: EXPANDED },
   };
 };
 
@@ -52,11 +64,16 @@ export const useGraphsView = (props: GraphsViewProps) => {
   const { start, end } = shownIn(window, fight.lasted);
   const pickFor = picksOf({ fight, library, words, window, picked, onPick });
   const dealt = useDealt(props);
+  const targets = targetLaneOf(fight, library);
   return {
     overview: { fight, library, onWindow: props.onWindow, marks, ...(window && { window }) },
     toggles: togglesOf(layout),
     onCustom: () => setDraft({ title: 'Custom', series: [] }),
-    lane: { events, start, end, shown: props.shown, onToggle: props.onToggleKind },
+    lane: {
+      ...{ events, start, end, shown: props.shown, onToggle: props.onToggleKind },
+      ...defined({ kills: killsOf(fight, library) }),
+    },
+    targets: targets && { ...targets, start, end, marks },
     graphs: shownOf(graphs, layout.has).map((graph) => {
       const { selected, onSelect, panel } = pickFor(graph.id);
       const context = { fight, library, words, marks, window, selected, onSelect };
