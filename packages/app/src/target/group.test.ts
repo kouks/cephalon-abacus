@@ -43,12 +43,12 @@ describe('a scenario against a battle group', () => {
     expect(aim).toEqual({ head: 0.5, body: 0.5 });
   });
 
-  it('keeps only the modifiers every kind can carry', () => {
+  it('keeps only the modifiers one of its kinds can carry', () => {
     const modifiers = [{ moduleId: 'entropic-eximus' }, { moduleId: 'bold-venture' }];
     const before = on('heavy-gunner-eximus', { modifiers });
-    const eximus = { ...GROUP, roster: [{ id: 'heavy-gunner-eximus', share: 1 }] };
-    expect(withGroup(before, eximus, library).enemy.modifiers).toEqual(modifiers);
-    expect(withGroup(before, GROUP, library).enemy.modifiers).toEqual([modifiers[1]]);
+    expect(withGroup(before, GROUP, library).enemy.modifiers).toEqual(modifiers);
+    const lancers = { ...GROUP, roster: [{ id: 'lancer', share: 1 }] };
+    expect(withGroup(before, lancers, library).enemy.modifiers).toEqual([modifiers[1]]);
   });
 });
 

@@ -4,7 +4,7 @@ import type { Layer } from '@abacus/data/schema/damageTypeRule';
 import type { Role } from '@abacus/data/schema/enemy';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
-import { enemyStats } from '@/enemy/scaleEnemy';
+import type { Assumptions } from '@/assumptions';
 import type { Point } from '@/group/formations';
 import type { Fought } from '@/timeline/fight';
 import type { Foe } from '@/timeline/foe';
@@ -13,7 +13,8 @@ import type { Series } from '@/timeline/series';
 import { seriesOf } from '@/timeline/series';
 import { NO_STATUSES } from '@/timeline/statuses';
 
-import { effectiveHealth } from './effectiveHealth';
+import { buildMetrics } from './buildMetrics';
+import { againstKind } from './groupSetup';
 import { layersOf, type Step } from './steps';
 import type { Summary } from './summary';
 import { summaryOf } from './summary';
@@ -50,11 +51,12 @@ export type GroupEnemy = {
   readonly summary: Summary;
 };
 
-/** What the enemy shown is of: the fight's length, the library and the scenario. */
+/** What the enemies shown are of: the fight's length, the library, the scenario and its assumptions. */
 export type Showing = {
   readonly lasted: number;
   readonly library: Library;
   readonly scenario: Scenario;
+  readonly assumptions: Partial<Assumptions>;
 };
 
 type Of = { readonly foe: Foe; readonly record: FoeRecord; readonly index: number };
@@ -71,10 +73,15 @@ const landedOn = (fought: Fought, group: GroupRecord, index: number): Fought => 
   })),
 });
 
-const healthOf = (landed: Fought, { foe, showing }: { foe: Foe; showing: Showing }) => {
-  const stats = enemyStats({ ...showing.scenario.enemy, id: foe.id }, showing.library);
-  const first = landed.hits[0]?.hit.trace;
-  return stats && { effectiveHealth: effectiveHealth(stats, first === undefined ? [] : [first]) };
+/** What kills each kind from full, as a fight against it alone has it, hit or not (ABA-595). */
+const healthsOf = (start: readonly Foe[], { scenario, library, assumptions }: Showing) => {
+  const kinds = new Set(start.map(({ id }) => id));
+  return new Map(
+    [...kinds].map((id) => {
+      const { effectiveHealth } = buildMetrics(againstKind(scenario, id), library, assumptions);
+      return [id, effectiveHealth === undefined ? {} : { effectiveHealth }];
+    }),
+  );
 };
 
 /** Seconds from the weapon being ready to fire at it to its death, where it died after. */
@@ -100,15 +107,16 @@ export const groupEnemiesOf = (
   fought: Fought,
   group: GroupRecord & { readonly start: readonly Foe[] },
   showing: Showing,
-): readonly GroupEnemy[] =>
-  group.start.map((foe, index) => {
+): readonly GroupEnemy[] => {
+  const healths = healthsOf(group.start, showing);
+  return group.start.map((foe, index) => {
     const record = must(group.foes[index], 'Each enemy has its record');
     const landed = landedOn(fought, group, index);
     const life = record.diedAt ?? showing.lasted;
     const { hit, tick, splash } = record.taken;
     return {
       ...{ id: foe.id, role: foe.role, level: showing.scenario.enemy.level, place: foe.place },
-      ...healthOf(landed, { foe, showing }),
+      ...healths.get(foe.id),
       ...timesOf(group, { foe, record, index }),
       taken: { asTarget: hit + tick - splash, splash },
       layers: layersOf(record.layers),
@@ -116,3 +124,4 @@ export const groupEnemiesOf = (
       summary: summaryOf([tallyOf(landed, { lasted: life, conditionals: [] })]),
     };
   });
+};

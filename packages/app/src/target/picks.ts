@@ -1,10 +1,10 @@
+import { carriedBy } from '@abacus/data/load/carries';
 import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import { withScenario } from '@/combat/combat';
 import { defined } from '@/ui/props';
 
-import { carries } from './carries';
 import { formedIn, withStartingGroup } from './group';
 import { CLEM_ARMORLESS, isClem, type TargetPicks } from './target';
 
@@ -45,10 +45,7 @@ const steelPathOf = (id: string, { enemy }: Scenario) => {
  */
 export const withEnemy = (scenario: Scenario, id: string, library: Library): Scenario => {
   const { statuses } = scenario.enemy;
-  const modifiers = scenario.enemy.modifiers.filter(({ moduleId }) => {
-    const modifier = library.modules.get(moduleId);
-    return modifier === undefined || carries(library.enemies.get(id), modifier);
-  });
+  const modifiers = carriedBy({ id, modifiers: scenario.enemy.modifiers }, library);
   const { head, body, missBy } = scenario.aim;
   return withScenario(scenario, {
     group: undefined,
