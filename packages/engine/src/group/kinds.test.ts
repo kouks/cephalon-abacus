@@ -44,6 +44,14 @@ describe('how many of each kind', () => {
     ).toEqual({ a: 3, b: 1 });
   });
 
+  it('leaves the shares none where the counts pass the group', () => {
+    const roster = [
+      { id: 'a', count: 5 },
+      { id: 'b', share: 1 },
+    ];
+    expect(counted(roster, 3)).toEqual({ a: 5, b: 0 });
+  });
+
   it('adds up the same kind named twice', () => {
     expect(
       counted(
