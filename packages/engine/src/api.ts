@@ -11,6 +11,8 @@ import {
 import type { BuildMetrics } from '@/metrics/buildMetrics';
 import { comboMultiplier } from '@/build/combo';
 import { sniperMultiplier } from '@/build/sniperCombo';
+import { groupLayout as layoutShown } from '@/group/groupLayout';
+import { countsOf } from '@/group/kinds';
 import { buildMetrics } from '@/metrics/buildMetrics';
 import type { Range, RunsPart } from '@/metrics/runs';
 import {
@@ -71,6 +73,11 @@ export const comboMultiplierAt = (hits: number, most?: number): number =>
 export const sniperMultiplierAt = (hits: number, minHits: number): number =>
   sniperMultiplier(hits, minHits);
 
+/** A group before it fights, for display (BIBLE §18): its layout and first target, and a roster's counts. */
+export const groupLayout = layoutShown;
+export const groupCounts = countsOf;
+
+export type { GroupLayout } from '@/group/groupLayout';
 export type { Progress } from '@/metrics/runs';
 export type { DamageSteps } from '@/metrics/dealt';
 export type { Earned, StackLife } from '@/metrics/stackLives';

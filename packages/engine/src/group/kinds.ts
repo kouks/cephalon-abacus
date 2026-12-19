@@ -2,14 +2,15 @@ import type { RosterEntry } from '@abacus/data/schema/group';
 
 /**
  * How many of each kind a group of `count` holds (BIBLE §18): the counts first, and what they leave
- * shared out by share, by largest remainder, the earlier on a tie.
+ * shared out by share, by largest remainder, the earlier on a tie. Counts past the group, as a roster
+ * still being written may have, leave the shares none.
  */
 export const countsOf = (roster: readonly RosterEntry[], count: number): Map<string, number> => {
   const counts = new Map<string, number>();
   const add = (id: string, more: number) => counts.set(id, (counts.get(id) ?? 0) + more);
   const shared = roster.flatMap((each) => ('share' in each ? [each] : []));
   for (const each of roster) if ('count' in each) add(each.id, each.count);
-  const left = count - [...counts.values()].reduce((sum, each) => sum + each, 0);
+  const left = Math.max(0, count - [...counts.values()].reduce((sum, each) => sum + each, 0));
   const total = shared.reduce((sum, { share }) => sum + share, 0);
   const exact = shared.map(({ id, share }) => ({ id, exact: (left * share) / total }));
   for (const { id, exact: each } of exact) add(id, Math.floor(each));
