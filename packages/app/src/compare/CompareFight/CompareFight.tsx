@@ -11,6 +11,8 @@ export type CompareFightProps = {
   readonly builds: readonly FightBuild[];
   /** The fight's length: where the time axis ends. */
   readonly end: number;
+  /** The builds fight a battle group, whose health is all its enemies' and which is cleared (ABA-577). */
+  readonly isGroup?: boolean;
   /** The fights are of older scenarios, while the engine fights these. */
   readonly isStale?: boolean;
   /** The fights are of older builds, and none is coming until Run (Monte Carlo, ABA-300). */
@@ -22,7 +24,7 @@ type View = ReturnType<typeof useCompareFight>;
 /** The health graph's rail: its title, what it shows, Out of date, and which line is whose. */
 const HealthRail = ({ view }: { readonly view: View }) => (
   <td className={styles.rail}>
-    <h3 className={styles.title}>Enemy health</h3>
+    <h3 className={styles.title}>{view.words.health}</h3>
     {view.isMonteCarlo && <span className={styles.subtitle}>Each build’s median run</span>}
     {view.isOutOfDate && <span className={`${warningTag} ${styles.narrowOnly}`}>Out of date</span>}
     <ul className={styles.legend}>
@@ -36,7 +38,7 @@ const HealthRail = ({ view }: { readonly view: View }) => (
   </td>
 );
 
-/** The sheet's fight: the enemy's health, each build's time to kill, and their one time axis. */
+/** The sheet's fight: the enemy's or the battle group's health, each build's time to kill it, and their one time axis. */
 export const CompareFight = (props: CompareFightProps) => {
   const view = useCompareFight(props);
   return (
@@ -49,7 +51,7 @@ export const CompareFight = (props: CompareFightProps) => {
       </tr>
       <tr>
         <td className={styles.rail}>
-          <h3 className={styles.title}>Time to kill</h3>
+          <h3 className={styles.title}>{view.words.time}</h3>
           {view.isMonteCarlo && (
             <span className={styles.subtitle}>
               The middle 80% of each build’s runs, and the median
@@ -57,7 +59,7 @@ export const CompareFight = (props: CompareFightProps) => {
           )}
         </td>
         <td colSpan={view.span} className={styles.plotCell}>
-          <KillStrip builds={props.builds} end={props.end} />
+          <KillStrip {...props} />
         </td>
       </tr>
       <tr aria-hidden>

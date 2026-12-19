@@ -1,10 +1,11 @@
 import { buildColour, buildPaint } from '../buildColours';
 import { endLabelsOf, healthOf, timeAt, timeTicksOf } from '../fightRows';
+import { fightWordsOf } from '../fightWords';
 import type { HealthPlotProps } from './HealthPlot';
 
 /** Each build's line on the plot, the dot where it ends, its letter, and the health's ticks. */
-export const useHealthPlot = ({ builds, end, isMonteCarlo }: HealthPlotProps) => {
-  const health = healthOf(builds, isMonteCarlo);
+export const useHealthPlot = ({ builds, end, isMonteCarlo, isGroup }: HealthPlotProps) => {
+  const health = healthOf(builds, isMonteCarlo, fightWordsOf(isGroup));
   const x = timeAt(end);
   const y = (value: number) => `${(100 - (value / (health.most || 1)) * 100).toFixed(4)}%`;
   const at = ({ t, value }: { readonly t: number; readonly value: number }) => ({

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { groupFights } from '@/testing/comparedGroup';
 import { fiveFights, threeExpected } from '@/testing/comparedFights';
 
 import { CompareFight, type CompareFightProps } from './CompareFight';
@@ -45,5 +46,18 @@ describe('CompareFight', () => {
     );
     expect(screen.queryByText('Out of date')).toBeNull();
     expect(document.querySelector('tbody[aria-busy="true"]')).not.toBeNull();
+  });
+
+  it('draws a battle group’s health, and its time to clear (ABA-577)', () => {
+    renderFight({ builds: groupFights, end: 15, isGroup: true });
+    screen.getByRole('heading', { name: 'Group health' });
+    screen.getByRole('heading', { name: 'Time to clear' });
+    screen.getByRole('img', {
+      name: /^The group’s health over each build’s median run: A clears at [\d.]+ s, B leaves it [\d,]+ health after 15 s\.$/,
+    });
+    screen.getByRole('img', {
+      name: /^Time to clear over 10 runs\. A: median .* B: none cleared\.$/,
+    });
+    screen.getByText('None cleared');
   });
 });

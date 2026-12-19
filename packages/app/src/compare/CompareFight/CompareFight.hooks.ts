@@ -1,5 +1,6 @@
 import { buildPaint } from '../buildColours';
 import { timeTicksOf } from '../fightRows';
+import { fightWordsOf } from '../fightWords';
 import type { CompareFightProps } from './CompareFight';
 
 /** The first tick starts at its time, the last ends at it, the rest centre on it. */
@@ -9,9 +10,11 @@ const shiftOf = (index: number, count: number) => {
 };
 
 /** Whether the fights are Monte Carlo, the health's legend, and the time axis under both graphs. */
-export const useCompareFight = ({ builds, end, isStale, isOutOfDate }: CompareFightProps) => {
+export const useCompareFight = (props: CompareFightProps) => {
+  const { builds, end, isStale, isOutOfDate, isGroup } = props;
   const ticks = timeTicksOf(end);
   return {
+    words: fightWordsOf(isGroup),
     span: builds.length,
     isMonteCarlo: builds.some(({ spread }) => spread !== undefined),
     isOutOfDate: isOutOfDate === true,

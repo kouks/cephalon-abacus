@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { groupColumns, groupFights } from '@/testing/comparedGroup';
 import { fiveFights, threeExpected, twoAlike } from '@/testing/comparedFights';
 import { sixCompared } from '@/testing/comparison';
 
@@ -9,7 +10,7 @@ import { CompareFight, type CompareFightProps } from './CompareFight';
 
 /** The fight's rows in the sheet, as the Compare tab shows them, its groups and all. */
 const InSheet = (props: CompareFightProps) => {
-  const builds = sixCompared.slice(0, props.builds.length);
+  const builds = props.isGroup === true ? groupColumns : sixCompared.slice(0, props.builds.length);
   return (
     <CompareSheet
       builds={builds}
@@ -46,3 +47,6 @@ export const OutOfDate: Story = { args: { isOutOfDate: true } };
 
 /** The fights of older settings, kept while the new ones are fought. */
 export const Updating: Story = { args: { isStale: true } };
+
+/** Two builds at a battle group: one clears it, and one doesn't. */
+export const BattleGroup: Story = { args: { builds: groupFights, end: 15, isGroup: true } };

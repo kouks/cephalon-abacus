@@ -25,6 +25,11 @@ globalStyle(`${metrics} > :first-child`, {
   background: theme.color.surface.raised,
 });
 
+// Two a row on a phone, where the third has the row it is alone on: "6 of 18 killed" fits one line.
+globalStyle(`${metrics} > :last-child`, {
+  '@media': { '(max-width: 32rem)': { gridColumn: '1 / -1' } },
+});
+
 export const notices = style({
   display: 'flex',
   flexWrap: 'wrap',

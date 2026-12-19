@@ -3,6 +3,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
+import { countsIn, healthOfKind } from '@/engine/groups';
+import { formatDamage } from '@/format/numbers';
 import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { lancerFight, resultsOf } from '@/testing/results';
@@ -36,10 +38,20 @@ it('changes the target from its name, by keyboard', async () => {
   expect(handleChange).toHaveBeenCalledOnce();
 });
 
-it('names a battle group, with no one enemy’s stats (ABA-593)', () => {
-  renderSummary({ ...lancerFight, group: GROUP }, true);
+it('names a battle group, with its make-up and effective health for stats (ABA-577)', () => {
+  const scenario = { ...lancerFight, group: GROUP };
+  renderSummary(scenario, true);
   const name = 'Change target, 18 enemies · Hallway · level 60';
   expect(screen.getByRole('button', { name })).toBeTruthy();
+  const health = [...countsIn(GROUP.roster, 18)].reduce(
+    (sum, [id, count]) => sum + count * (healthOfKind(scenario, id, library) ?? 0),
+    0,
+  );
+  expect(screen.getByLabelText('The group at its level').textContent).toBe(
+    `Eximus2Heavy5Others11EHP${formatDamage(health)}`,
+  );
+  cleanup();
+  renderSummary(scenario);
   expect(screen.queryByText('EHP')).toBeNull();
 });
 

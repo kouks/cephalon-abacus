@@ -12,6 +12,8 @@ export type ResultsBarProps = {
   readonly fight?: SimulationResult;
   /** The fight is of an older build, and none is coming until Run (Monte Carlo, ABA-300). */
   readonly isFightOutOfDate?: boolean;
+  /** The target is a battle group: its time to clear, before a fight says so. */
+  readonly isGroup?: boolean;
   readonly onShowWarnings: () => void;
   /** Opens what is left out, and what is assumed (ABA-287). */
   readonly onShowLeftOut: () => void;
@@ -27,8 +29,8 @@ const NoticeButton = ({ words, onPress }: { words: string | undefined; onPress: 
   );
 
 /**
- * A build's headline from its fight: DPS, DoT DPS and time to kill, what it warns of, and the open
- * assumptions it rests on.
+ * A build's headline from its fight: DPS, DoT DPS and the time to kill, or to clear a battle group,
+ * what it warns of, and the open assumptions it rests on.
  */
 export const ResultsBar = (props: ResultsBarProps) => {
   const { metrics, warnings, leftOut, assumed } = useResultsBar(props);

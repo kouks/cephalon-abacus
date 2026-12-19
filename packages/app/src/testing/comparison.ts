@@ -46,9 +46,9 @@ const fightOf = (scenario: Scenario) => {
 };
 
 /** A compared build's column, from the engine's real answers, its colour its place. */
-export const comparedColumn = (pick: Pick, index: number): SheetBuild => {
+export const comparedColumn = (pick: Pick, index: number, against = compareFight): SheetBuild => {
   const build = buildOf(pick, index);
-  const scenario: Scenario = { ...compareFight, build: build.build };
+  const scenario: Scenario = { ...against, build: build.build };
   const answers = {
     reply: { status: 'evaluated', result: evaluateNow(scenario, library) } as const,
     gains: gainsOf(scenario, library),
@@ -66,9 +66,13 @@ export const failedColumn = (pick: Pick, index: number): SheetBuild => {
 };
 
 /** A compared build's fight as the graphs draw it: in Monte Carlo, its median run in full. */
-export const comparedFight = (pick: Pick, index: number, mode: Scenario['mode']): FightBuild => {
+export const comparedFight = (
+  pick: Pick,
+  index: number,
+  against: Partial<Scenario>,
+): FightBuild => {
   const build = buildOf(pick, index);
-  const scenario: Scenario = { ...compareFight, mode, build: build.build };
+  const scenario: Scenario = { ...compareFight, ...against, build: build.build };
   const fight = fightOf(scenario);
   const median = fight.spread?.picks.median;
   const run = median === undefined ? fight : simulateNow({ ...scenario, run: median }, library);
