@@ -3,6 +3,8 @@ import type { Fought } from '@/timeline/fight';
 import { damageOf, tickDamageOf } from '@/timeline/series';
 import { uptimesOf } from '@/timeline/uptime';
 
+import type { GroupTally } from './groupTally';
+
 /** What dealt damage: the weapon's own hits, a module's extra hits, or a status's ticks. */
 export type DamageSource =
   | { readonly kind: 'direct' }
@@ -27,6 +29,8 @@ export type Tally = {
   readonly tiers: Sums<number>;
   readonly up: Sums<UpThing>;
   readonly stacks: Sums<UpThing>;
+  /** A group fight's enemies, and what they took (BIBLE §18). Absent: one enemy. */
+  readonly group?: GroupTally;
 };
 
 type Summing<What> = Map<string, { readonly what: What; readonly value: number }>;
