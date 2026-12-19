@@ -40,6 +40,11 @@ export const beamSchema = object({
   decayDelay: nonNegative,
   decayTime: nonNegative,
   /**
+   * Metres around its target that the beam strikes too, in full but for its multishot, where it goes
+   * through no one: the Torid's form (BIBLE §18).
+   */
+  radius: positive.exactOptional(),
+  /**
    * The enemies its beam chains to past its target, within `range` metres of the target, or of the
    * one before where it `hops`, each at `share` of the beam's damage, or of the one before's
    * (BIBLE §18).

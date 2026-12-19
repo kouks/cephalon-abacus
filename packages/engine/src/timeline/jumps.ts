@@ -2,6 +2,7 @@ import { factor } from '@/resolve/factors/factor';
 
 import type { Context, Fighting } from './fighting';
 import { foeOf } from './foes';
+import { hitsBeyond } from './pierce';
 import { type Handled, type Pull, onBody, pulledOn } from './reached';
 import { splashed } from './splash';
 import type { Strike } from './strikes';
@@ -41,13 +42,11 @@ export const jumpsOf = (context: Context, state: Fighting, jumping: Jumping): re
   }, []);
 };
 
-/**
- * A beam's chain past its target (BIBLE §18): the Amprex's 3 hops, each the nearest within 10 m of
- * the one before at half its damage, the Kuva Nukor's 2 within 9 m of the target at half the beam's
- * (their wiki pages). Each is a hit of its own on its body, with the chain's share as a factor.
- */
-export const chained = (context: Context, handled: Handled, pull: Pull): Handled => {
-  const chain = pull.strikes[0]?.built.attack.beam?.chain;
+const chainOf = ({ strikes }: Pull) => strikes[0]?.built.attack.beam?.chain;
+
+/** One set of chains, from an enemy the beam itself hit. */
+const chainedFrom = (context: Context, handled: Handled, pull: Pull): Handled => {
+  const chain = chainOf(pull);
   if (chain === undefined) return handled;
   const hops = chain.hops === true;
   const jumping = { from: pull.enemy, count: chain.targets, range: chain.range, hops };
@@ -58,6 +57,21 @@ export const chained = (context: Context, handled: Handled, pull: Pull): Handled
     return pulledOn(context, sofar, { ...pull, strikes, enemy });
   }, handled);
 };
+
+/**
+ * A beam's chains past its target (BIBLE §18): the Amprex's 3 hops, each the nearest within 10 m of
+ * the one before at half its damage, the Kuva Nukor's 2 within 9 m of the target at half the beam's
+ * (their wiki pages). Each is a hit of its own on its body, with the chain's share as a factor.
+ * Every enemy the beam itself hits, through the target or within its radius, starts a set of its
+ * own, which "can deal damage to the first target, and vice versa" (the same pages, ABA-154).
+ */
+export const chained = (context: Context, handled: Handled, pull: Pull): Handled =>
+  chainOf(pull) === undefined
+    ? handled
+    : [pull, ...hitsBeyond(context, handled, pull)].reduce(
+        (sofar, hit) => chainedFrom(context, sofar, hit),
+        handled,
+      );
 
 const bouncesOf = ({ built }: Strike) => built.stats.bounces?.value;
 

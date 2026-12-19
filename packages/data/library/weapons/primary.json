@@ -1100,14 +1100,22 @@
           "name": "Held",
           "damage": { "electricity": 12 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 2,
           "critChance": 0.02,
           "critMultiplier": 4.8,
           "statusChance": 0.3,
           "fireRate": 12,
           "ammoCost": 1,
-          "flags": ["canHeadshot", "canCrit"]
+          "beam": {
+            "rampStartPct": 0.2,
+            "rampTime": 0.5,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": { "targets": 5, "range": 7, "share": 0.5, "hops": true }
+          },
+          "range": 9,
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -1265,15 +1273,22 @@
             "name": "Incarnon Form",
             "damage": { "heat": 20 },
             "trigger": "held",
-            "shotType": "hitscan",
+            "shotType": "continuous",
             "multishot": 1,
             "critChance": 0.18,
             "critMultiplier": 1.8,
             "statusChance": 0.2,
             "fireRate": 7.5,
             "ammoCost": 1,
+            "beam": {
+              "rampStartPct": 0.2,
+              "rampTime": 0.6,
+              "decayDelay": 0.8,
+              "decayTime": 2,
+              "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
+            },
             "range": 20,
-            "flags": ["canHeadshot", "canCrit"]
+            "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }
         ],
         "charge": { "source": "weakPointHit", "perHit": 3, "max": 150 },
@@ -1469,15 +1484,22 @@
             "name": "Incarnon Form",
             "damage": { "heat": 30 },
             "trigger": "held",
-            "shotType": "hitscan",
+            "shotType": "continuous",
             "multishot": 1,
             "critChance": 0.2,
             "critMultiplier": 2.2,
             "statusChance": 0.24,
             "fireRate": 8,
             "ammoCost": 1,
+            "beam": {
+              "rampStartPct": 0.2,
+              "rampTime": 0.6,
+              "decayDelay": 0.8,
+              "decayTime": 2,
+              "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
+            },
             "range": 20,
-            "flags": ["canHeadshot", "canCrit"]
+            "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }
         ],
         "charge": { "source": "weakPointHit", "perHit": 3, "max": 150 },
@@ -14588,15 +14610,22 @@
           "name": "Normal Attack",
           "damage": { "cold": 34 },
           "trigger": "held",
-          "shotType": "hitscan",
+          "shotType": "continuous",
           "multishot": 1,
           "critChance": 0.2,
           "critMultiplier": 2.2,
           "statusChance": 0.4,
           "fireRate": 12,
           "ammoCost": 0.5,
+          "beam": {
+            "rampStartPct": 0.2,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "chain": { "targets": 3, "range": 8, "share": 0.5, "hops": true }
+          },
           "range": 30,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
       ]
     },
@@ -15106,16 +15135,24 @@
             "id": "incarnon-form",
             "name": "Incarnon Form",
             "damage": { "toxin": 51 },
-            "trigger": "auto",
-            "shotType": "hitscan",
+            "trigger": "held",
+            "shotType": "continuous",
             "multishot": 1,
             "critChance": 0.29,
             "critMultiplier": 3.1,
             "statusChance": 0.39,
             "fireRate": 8,
             "ammoCost": 1,
+            "beam": {
+              "rampStartPct": 0.2,
+              "rampTime": 0.6,
+              "decayDelay": 0.8,
+              "decayTime": 2,
+              "radius": 2.3,
+              "chain": { "targets": 5, "range": 7, "share": 0.75, "hops": true }
+            },
             "range": 37,
-            "flags": ["canHeadshot", "canCrit"]
+            "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }
         ],
         "charge": { "source": "directHit", "perHit": 34, "max": 170 },
