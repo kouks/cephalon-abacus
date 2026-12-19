@@ -95,7 +95,7 @@ it('draws a group’s targets, and splits what it dealt by enemy and by whom it 
       onPick={vi.fn()}
     />,
   );
-  expect(screen.getByRole('img', { name: 'Targets: 11 targeted · 7 died of splash' })).toBeTruthy();
+  expect(screen.getByRole('img', { name: 'Targets: 9 targeted · 9 died of splash' })).toBeTruthy();
   expect(screen.getByRole('slider', { name: 'Kills' })).toBeTruthy();
   const legend = screen.getByRole('list', { name: 'Damage in the window' });
   expect(legend.textContent).toMatch(/^The target.*Splash.*Group’s health/);

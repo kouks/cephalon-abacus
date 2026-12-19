@@ -30,12 +30,12 @@ it('gives how many the median run killed where most runs didn’t clear', () => 
   expect(some).toEqual({
     label: 'Time to clear',
     unit: 'killed',
-    value: 15,
+    value: 17,
     of: 18,
     note: '40% cleared',
-    spread: { p10: 2, p90: 18, runs: 10 },
+    spread: { p10: 16, p90: 18, runs: 10 },
   });
-  expect(formatMetric(some)).toBe('15 of 18 killed');
+  expect(formatMetric(some)).toBe('17 of 18 killed');
   expect(killTimeOf(fought({ duration: 5 }))).toMatchObject({
     unit: 'killed',
     note: 'None cleared in 5 s',

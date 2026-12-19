@@ -1149,6 +1149,7 @@
           "burstDelay": 0.08333333333333333,
           "punchThrough": 2,
           "throughBodies": "all",
+          "width": 2,
           "range": 13,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -1200,6 +1201,7 @@
           "burstDelay": 0.08333333333333333,
           "punchThrough": 2,
           "throughBodies": "all",
+          "width": 2,
           "range": 16,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -6525,6 +6527,7 @@
             "ammoCost": 1,
             "punchThrough": 1.4,
             "throughBodies": "all",
+            "width": 2,
             "projectileSpeed": 120,
             "flags": ["canHeadshot", "canCrit"]
           }
@@ -6728,6 +6731,7 @@
             "falloff": { "start": 10, "end": 18, "minPct": 0.6667 },
             "punchThrough": 1.4,
             "throughBodies": "all",
+            "width": 2,
             "range": 28,
             "projectileSpeed": 110,
             "forcedProcs": [{ "status": "knockback", "count": 1 }],

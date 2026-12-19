@@ -127,11 +127,11 @@ it('picks a target’s stretch of a group’s run as the window, by its name (AB
   renderRun(memoryStorage(), groupMedianRun);
   await userEvent.click(screen.getByRole('button', { name: /^Whole run/ }));
   const targets = within(screen.getByRole('group', { name: 'Targets' }));
-  await userEvent.click(targets.getByRole('option', { name: /^Bombard 1/ }));
-  expect(screen.getByRole('button', { name: /^Bombard 1/ })).toBeTruthy();
+  await userEvent.click(targets.getByRole('option', { name: /^Bombard 2/ }));
+  expect(screen.getByRole('button', { name: /^Bombard 2/ })).toBeTruthy();
   await userEvent.click(screen.getByRole('tab', { name: /^Events/ }));
   const events = within(screen.getByRole('table', { name: 'Events in the window' }));
-  expect(events.getByRole('row', { name: /Kill Bombard 1 By a hit/ })).toBeTruthy();
+  expect(events.getByRole('row', { name: /Kill Bombard 2 By a hit/ })).toBeTruthy();
 });
 
 it('waits for its run', () => {
