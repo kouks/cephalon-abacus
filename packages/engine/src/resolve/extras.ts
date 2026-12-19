@@ -9,6 +9,7 @@ import {
   extraTraceOf,
   landingOf,
   procsOf,
+  spawnsOf,
   weaponHitOf,
   yellowShareOf,
 } from './extraHit';
@@ -38,7 +39,7 @@ type Made = {
  */
 export const extrasOf = (built: BuiltAttack, { hit, at, defence }: Made): readonly Extra[] => {
   const weaponHit = weaponHitOf(hit.trace.factors);
-  const made = built.spawns.filter(
+  const made = spawnsOf(built, hit).filter(
     ({ onProc }) => onProc === undefined || procsOf(hit, onProc) > 0,
   );
   return made.map((spawn) => {

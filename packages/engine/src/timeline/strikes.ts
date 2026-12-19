@@ -9,7 +9,8 @@ import type { ModdedStat } from '@/build/stats/moddedStat';
 import type { Roller } from '@/resolve/roller';
 import type { AimedPart, Target } from '@/resolve/target';
 import type { Factor } from '@/trace/hitTrace';
-import { partsHit } from '@/resolve/target';
+import { blastRadius } from '@/resolve/factors/landingFactor';
+import { partsHit } from '@/resolve/partsHit';
 
 /** A part aimed at, with the attack built for what it counts as: some bonuses need a weak point. */
 export type StruckPart = AimedPart & { readonly built: BuiltAttack };
@@ -22,8 +23,6 @@ export type Strike = {
   readonly distance: number;
   /** How far the shot goes that sets this attack off. Absent: the attack is the shot. */
   readonly reach?: ModdedStat | undefined;
-  /** Metres from the target that the shot lands. Absent: it hits. */
-  readonly missBy?: number | undefined;
   /**
    * How much of it reaches an enemy past its target: follow-through's share of a swing, or a beam
    * chain's (BIBLE §18). Absent: all of it.
@@ -43,7 +42,7 @@ export const strikesOf = (
   aimed: Aimed & { readonly shot?: number },
 ): readonly Strike[] => {
   const reach = buildAttack(loadout, attack).stats.range;
-  const { distance, aim, shot } = aimed;
+  const { distance, shot } = aimed;
   const at = shot === undefined ? {} : { shot };
   return withLinked(attack, loadout.weapon).map((fired) => ({
     built: buildAttack(loadout, fired, at),
@@ -53,8 +52,14 @@ export const strikesOf = (
     })),
     distance,
     reach,
-    missBy: aim.missBy,
   }));
+};
+
+/** How much of a strike lands how many metres off its target: at 0, what hits it (BIBLE §18). */
+export const landingsOf = ({ parts }: Strike): ReadonlyMap<number, number> => {
+  const shares = new Map<number, number>();
+  for (const { share, missBy = 0 } of parts) shares.set(missBy, (shares.get(missBy) ?? 0) + share);
+  return shares;
 };
 
 /** Below this, the parts' shares add up to 1, as an aim's do. */
@@ -72,6 +77,15 @@ export const partsPicked = (roller: Roller, parts: readonly StruckPart[], weight
   return new Map(
     picked.flatMap(([part, amount]) => (part === undefined ? [] : [[part, amount] as const])),
   );
+};
+
+/** How much of a pellet, as picked, lands where it deals damage: all of it, but for what misses. */
+export const landedShare = (picked: ReadonlyMap<StruckPart, number>, weight: number) => {
+  const reaching = [...picked].filter(
+    ([{ missBy = 0, built }]) => missBy <= blastRadius(built.stats),
+  );
+  const landed = reaching.reduce((sum, [, amount]) => sum + amount, 0) / weight;
+  return 1 - landed < WHOLE ? 1 : landed;
 };
 
 const uncleared = (built: BuiltAttack): BuiltAttack => ({

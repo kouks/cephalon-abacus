@@ -1,12 +1,14 @@
+import type { Point } from '@/group/formations';
 import { blastRadius } from '@/resolve/factors/landingFactor';
+import { bodyOf } from '@/resolve/target';
 
 import type { Placed } from './events';
 import type { Explosion } from './explosion';
 import type { Context, Fighting } from './fighting';
+import type { Foe } from './foe';
 import { foeNow, foeOf } from './foes';
-import type { Fight } from './pellet';
-import { type Handled, type Pull, onBody, pulledOn, shortOf } from './reached';
-import type { Strike } from './strikes';
+import { type Handled, type Pull, pulledOn, shortOf } from './reached';
+import { landingsOf, type Strike } from './strikes';
 
 /**
  * An attack that explodes: it bursts on what it hits, and goes through none (BIBLE §18). Not one that
@@ -15,10 +17,20 @@ import type { Strike } from './strikes';
 export const isBurst = ({ built }: Strike) =>
   built.attack.aoe !== undefined && built.stats.multishot.value > 0;
 
-/** An explosion as it reaches another enemy: on its body, as far from where it went off as it stands. */
-const reaching = (strike: Strike, fight: Fight, missBy: number): Strike => ({
-  ...onBody(strike, fight),
-  missBy,
+/**
+ * An explosion as it reaches another enemy: on its body, as far from where it went off as it stands,
+ * which is at the target, or as far short of it, toward the player, as a shot misses by.
+ */
+const reaching = (strike: Strike, { fight, place }: Foe, target: Point): Strike => ({
+  ...strike,
+  parts: [...landingsOf(strike)].flatMap(([short, share]) => {
+    if (!Number.isFinite(short)) return [];
+    const centre = shortOf(target, short);
+    const missBy = Math.hypot(place.x - centre.x, place.y - centre.y);
+    const { built } = strike;
+    const part = bodyOf(fight.target);
+    return missBy <= blastRadius(built.stats) ? [{ part, share, missBy, built }] : [];
+  }),
 });
 
 /**
@@ -28,16 +40,15 @@ const reaching = (strike: Strike, fight: Fight, missBy: number): Strike => ({
 export const splashed = (context: Context, handled: Handled, burst: Pull): Handled => {
   const bursts = burst.strikes.filter(isBurst);
   if (bursts.length === 0) return handled;
-  // Where it goes off: at the target, or as far short of it, toward the player, as it misses by.
-  const centre = shortOf(foeOf(context, burst.enemy).place, bursts[0]?.missBy ?? 0);
+  const { place } = foeOf(context, burst.enemy);
   return handled.state.foes.reduce((sofar, { diedAt }, enemy) => {
     if (enemy === burst.enemy || diedAt !== undefined) return sofar;
-    const { fight, place } = foeOf(context, enemy);
-    const away = Math.hypot(place.x - centre.x, place.y - centre.y);
-    const within = bursts.filter(({ built }) => away <= blastRadius(built.stats));
-    if (within.length === 0) return sofar;
-    const strikes = within.map((strike) => reaching(strike, fight, away));
-    const isQuiet = !within.some(({ built }) => built.assumptions.explosionHitsEach);
+    const foe = foeOf(context, enemy);
+    const strikes = bursts
+      .map((strike) => reaching(strike, foe, place))
+      .filter(({ parts }) => parts.length > 0);
+    if (strikes.length === 0) return sofar;
+    const isQuiet = !strikes.some(({ built }) => built.assumptions.explosionHitsEach);
     return pulledOn(context, sofar, { ...burst, strikes, enemy, isQuiet });
   }, handled);
 };

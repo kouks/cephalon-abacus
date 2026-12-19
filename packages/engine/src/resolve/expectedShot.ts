@@ -17,10 +17,10 @@ import { pulsesOf } from './dot/pulsesOf';
 
 import type { HitResult } from './resolveHit';
 import { countsPicked, mergesMultishot } from './merged';
+import { partsHit } from './partsHit';
 import { resolveHit } from './resolveHit';
 import { EXPECTED_ROLLER } from './roller';
 import type { Target } from './target';
-import { partsHit } from './target';
 
 /** One shot on average: its pellets, and where they land. */
 export type ExpectedShot = {
@@ -77,14 +77,14 @@ const addUp = (hits: ExpectedShot['hits'], pellets: number) => {
 };
 
 export const expectedShot = (shot: Shot): ExpectedShot => {
-  const { target, distance, reach, aim, buildFor, defence, dots = [] } = shot;
+  const { target, distance, reach, buildFor, defence, dots = [] } = shot;
   const built = buildFor([]);
   const { stats } = built;
   const pellets = mergesMultishot(built.attack) ? 1 : Math.max(stats.multishot.value, 0);
   const counts = [...countsPicked(built, EXPECTED_ROLLER, 1)];
-  const hits = partsHit(built.attack, shot).flatMap(({ part, share }) =>
+  const hits = partsHit(built.attack, shot).flatMap(({ part, share, missBy }) =>
     counts.map(([multishot, likely]) => {
-      const at = { target, part, distance, reach, missBy: aim.missBy, multishot };
+      const at = { target, part, distance, reach, missBy, multishot };
       const built = buildFor(part.bodyParts);
       const dealt = defence === undefined ? [] : dealtOnLayers(built, at, defence);
       const hit = resolveHit(built, { ...at, defence });

@@ -39,6 +39,11 @@ export type Landing = {
    * chain's (BIBLE §18). Absent: all of it.
    */
   readonly passed?: Factor | undefined;
+  /**
+   * How much of it lands in expected value: it wears the enemy's layers down by as much of itself,
+   * and shows all of it (BIBLE §18). Absent: all of it.
+   */
+  readonly landed?: number | undefined;
 };
 
 const critFactors = ({ chance, multiplier, raised, boosted, critOnly, expected }: HitCrit) => [

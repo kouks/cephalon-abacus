@@ -5,7 +5,7 @@ import type { PelletHit } from './pellet';
 import type { Statuses } from './statuses';
 import { isEarning } from './switches';
 import type { Happened } from './triggers';
-import { isOwn } from './triggers';
+import { isOwn } from './ownHits';
 
 /** Whether a hit's attack counted a switch's stacks: one of its contributions is the switch's. */
 const counted =

@@ -6,6 +6,7 @@ import type { BucketTotals } from '@/build/totalBuckets';
 import type { Factor, FactorName, HitTrace } from '@/trace/hitTrace';
 
 import type { Landing } from './chain';
+import { reachesTarget } from './factors/rangeFactor';
 import type { HitResult } from './resolveHit';
 
 /** The target's side of a hit, and its crit: what the weapon hit's damage leaves out. */
@@ -116,16 +117,27 @@ export const extraAttackOf = (built: BuiltAttack, spawn: Spawn, weaponHit: numbe
  * Where an extra hit lands: on the hit's target and part, with nothing on the weapon's side the hit
  * has counted already (its range, falloff, ramp, pellets and body part).
  */
-export const extraLanding = ({ target, part }: Pick<Landing, 'target' | 'part'>): Landing => ({
+export const extraLanding = ({
+  target,
+  part,
+  landed,
+}: Pick<Landing, 'target' | 'part' | 'landed'>): Landing => ({
   target,
   part: { ...part, multiplier: 1 },
   distance: 0,
   missBy: 0,
+  landed,
 });
 
 /** Where a spawn's extra hit lands: a copy of the hit where the hit did, with all it counted. */
 export const landingOf = ({ damageType }: Spawn, at: Landing): Landing =>
   damageType === 'weapon' ? at : extraLanding(at);
+
+/** The extra hits a hit can make: none where it doesn't get to the target. */
+export const spawnsOf = (
+  { spawns }: Pick<BuiltAttack, 'spawns'>,
+  { trace }: Pick<HitResult, 'trace'>,
+): readonly Spawn[] => (reachesTarget(trace.factors) ? spawns : []);
 
 /** How likely a hit is to be a yellow crit, the only kind Melee Duplicate copies (the wiki, T-67). */
 export const yellowShareOf = ({ tiers }: Pick<HitResult, 'tiers'>): number =>

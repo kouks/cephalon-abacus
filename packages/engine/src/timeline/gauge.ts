@@ -3,13 +3,14 @@ import { aggregate } from '@/build/aggregate';
 import { totalIn } from '@/build/stats/moddedStat';
 
 import type { IncarnonSetup, TimedHit } from './fighting';
+import { isOwn } from './ownHits';
 
 /**
  * Whether a hit fills the gauge: a pellet on a weak point, or any direct hit, as the weapon says.
- * Extra hits and explosions don't (the wiki's Laetum page).
+ * Extra hits and explosions don't (the wiki's Laetum page), nor does one that misses.
  */
-const isDirect = ({ hit, built }: TimedHit) =>
-  hit.trace.extraOf === undefined && built.attack.flags?.includes('isAoE') !== true;
+const isDirect = (hit: TimedHit) =>
+  isOwn(hit) && hit.built.attack.flags?.includes('isAoE') !== true;
 
 export type Gauge = Extract<IncarnonSetup['charge'], { readonly perHit: number }>;
 

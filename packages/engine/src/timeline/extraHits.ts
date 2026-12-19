@@ -6,7 +6,14 @@ import { isSameTier } from '@/resolve/crit/critTiers';
 import type { TierDealt } from '@/resolve/dealtOnLayers';
 import { dealtOnLayers } from '@/resolve/dealtOnLayers';
 import type { Defence } from '@/resolve/defence';
-import { extraAttackOf, extraTraceOf, landingOf, procsOf, weaponHitOf } from '@/resolve/extraHit';
+import {
+  extraAttackOf,
+  extraTraceOf,
+  landingOf,
+  procsOf,
+  spawnsOf,
+  weaponHitOf,
+} from '@/resolve/extraHit';
 import type { HitResult } from '@/resolve/resolveHit';
 import { resolveHit } from '@/resolve/resolveHit';
 import type { Roller } from '@/resolve/roller';
@@ -108,7 +115,7 @@ const landOne = (sofar: Landed, spawn: Spawn, { branch, making, weaponHit }: Spa
  */
 export const extrasLanded = (branch: Branch, making: Making): Landed => {
   const weaponHit = weaponHitOf(making.hit.trace.factors);
-  return making.built.spawns.reduce<Landed>(
+  return spawnsOf(making.built, making.hit).reduce<Landed>(
     (sofar, spawn) => landOne(sofar, spawn, { branch, making, weaponHit }),
     { share: branch.share, left: branch.tier.left, hits: [] },
   );

@@ -138,12 +138,13 @@ export const checkDetonations = (
         .map(({ attackId }) => ({ code: 'leftOut', attackId, what: 'detonationExtras' }) as const)
     : [];
 
-/** The firing modes that land beside the target, and set off nothing that gets to it. */
+/** The firing modes whose every shot lands beside the target, and nothing of it gets there. */
 export const checkLanding = (
   byAttack: readonly AttackMetrics[],
-  { missBy = 0 }: Scenario['aim'],
+  { miss = 1, missBy = 0 }: Scenario['aim'],
 ): readonly Warning[] =>
   byAttack.flatMap(({ attackId, shots }) => {
     const radius = Math.max(...shots.map(({ shot }) => blastRadius(shot.stats)));
-    return missBy <= radius ? [] : [{ code: 'missesTarget', attackId, missBy, radius } as const];
+    const isOff = miss === 1 && missBy > radius;
+    return isOff ? [{ code: 'missesTarget', attackId, missBy, radius } as const] : [];
   });

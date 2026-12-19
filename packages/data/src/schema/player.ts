@@ -25,6 +25,11 @@ export const aimSchema = object({
   weakPoint: slugSchema.exactOptional(),
   /** Metres from the target's body that the shot lands: only an explosion gets to it. Absent: it hits. */
   missBy: nonNegative.exactOptional(),
+  /**
+   * The share of shots that miss: they hit no one, and their explosions go off `missBy` metres off, or
+   * reach no one without it. Absent: none miss, or every one where `missBy` is set (BIBLE §18).
+   */
+  miss: nonNegative.max(1).exactOptional(),
 }).refine(({ head, body }) => Math.abs(head + body - 1) < TOLERANCE, 'head and body add up to 1');
 
 export type Player = z.infer<typeof playerSchema>;
