@@ -19,6 +19,13 @@ const placeOf = (t: number, until: number, { start, end }: Scale) => ({
   width: widthOf(t - start, until - start, end - start),
 });
 
+type Drawn = Record<'isHatched' | 'isOutlined', boolean | undefined>;
+
+const segmentClass = ({ isHatched, isOutlined }: Drawn) => {
+  if (isOutlined === true) return styles.outlined;
+  return isHatched === true ? styles.hatched : styles.segment;
+};
+
 const barStyles = (bars: readonly Bar[], scale: Scale) => {
   const most = Math.max(0, ...bars.map(({ segments }) => totalOf(segments)));
   return bars.map(({ id, t, until, segments }) => {
@@ -26,9 +33,9 @@ const barStyles = (bars: readonly Bar[], scale: Scale) => {
     return {
       id,
       style: { ...placeOf(t, until, scale), height: heightOf(total, most) },
-      segments: segments.map(({ key, value, color, isHatched = false }) => ({
+      segments: segments.map(({ key, value, color, isHatched, isOutlined }) => ({
         key,
-        isHatched,
+        className: segmentClass({ isHatched, isOutlined }),
         style: {
           height: heightOf(value, total),
           ...assignInlineVars({ [styles.segmentColor]: color }),

@@ -64,11 +64,7 @@ export const BarSeries = (props: BarSeriesProps) => {
         {bars.map((bar) => (
           <span key={bar.id} className={styles.bar} style={bar.style}>
             {bar.segments.map((segment) => (
-              <span
-                key={segment.key}
-                className={segment.isHatched ? styles.hatched : styles.segment}
-                style={segment.style}
-              />
+              <span key={segment.key} className={segment.className} style={segment.style} />
             ))}
           </span>
         ))}

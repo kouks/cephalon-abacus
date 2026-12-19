@@ -1,11 +1,14 @@
 import type { Library } from '@abacus/data/load/library';
+import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Spread, Summary } from '@abacus/engine';
 
 import { formatShare, formatStat } from '@/format/numbers';
 import type { Share } from '@/graphs/series';
 import type { ShareTableProps } from '@/graphs/ShareTable/ShareTable';
 import { damageCell, secondsCell } from '@/graphs/table';
+import { killLabel } from '@/results/killTime';
 
+import { groupTablesOf } from './groupTables';
 import { runName } from './runPicks';
 import { critSharesOf, sourceSharesOf } from './runsSummary';
 
@@ -75,18 +78,36 @@ const uptimeOf = ({ uptime }: Summary, library: Library, run: Run): ShareTablePr
   })),
 });
 
-/** Damage by source, hits by crit tier and uptime, over all runs and in the run picked. */
-export const tablesOf = (all: Summary, library: Library, run: Run): readonly ShareTableProps[] => {
+type On = { readonly scenario: Scenario; readonly library: Library };
+
+const sourcesOf = (all: Summary, library: Library, run: Run): ShareTableProps => {
   const sources = sourceSharesOf(all, library);
+  return {
+    label: 'Damage by source',
+    columns: columnsOf('Source', run),
+    rows: shareRowsOf(sources, run, (summary) => sourceSharesOf(summary, library)),
+    hasRun: run !== undefined,
+    bar: sources,
+  };
+};
+
+/**
+ * Damage by source, hits by crit tier and uptime, over all runs and in the run picked; for a battle
+ * group what the target and the others took, and each kind's kills, in place of the last two.
+ */
+export const tablesOf = (all: Summary, run: Run, on: On): readonly ShareTableProps[] => {
+  const { library } = on;
+  const sources = sourcesOf(all, library, run);
+  if (all.group !== undefined) {
+    const group = run?.summary?.group;
+    return [
+      sources,
+      ...groupTablesOf(all.group, run && { name: run.name, ...(group && { group }) }, on),
+    ];
+  }
   const crits = critSharesOf(all);
   return [
-    {
-      label: 'Damage by source',
-      columns: columnsOf('Source', run),
-      rows: shareRowsOf(sources, run, (summary) => sourceSharesOf(summary, library)),
-      hasRun: run !== undefined,
-      bar: sources,
-    },
+    sources,
     {
       label: 'Hits by crit tier',
       columns: columnsOf('Tier', run),
@@ -98,24 +119,26 @@ export const tablesOf = (all: Summary, library: Library, run: Run): readonly Sha
   ];
 };
 
-/** Every run as a row: its DPS, damage and time to kill, the first column its name. */
-export const runsTableOf = ({ each }: Spread) => ({
+/** Every run as a row: its DPS, damage and time to kill, or a group's dead and time to clear. */
+export const runsTableOf = ({ each }: Spread, size?: number) => ({
   label: 'Runs',
   columns: [
     { id: 'run', label: 'Run', isRowHeader: true },
     { id: 'dps', label: 'DPS', isNumeric: true },
     { id: 'damage', label: 'Damage', isNumeric: true },
-    { id: 'kill', label: 'Time to kill', isNumeric: true },
+    ...(size === undefined ? [] : [{ id: 'died', label: 'Killed', isNumeric: true }]),
+    { id: 'kill', label: killLabel(size !== undefined), isNumeric: true },
   ],
-  rows: each.map(({ damage, lasted, timeToKill }, run) => ({
+  rows: each.map(({ damage, lasted, timeToKill, died = 0 }, run) => ({
     id: String(run),
     cells: {
       run: { text: runName(run), sortBy: run },
       dps: damageCell(damage / lasted),
       damage: damageCell(damage),
+      died: { text: `${String(died)} of ${String(size)}`, sortBy: died },
       kill:
         timeToKill === undefined
-          ? { text: 'Lived', sortBy: Number.POSITIVE_INFINITY }
+          ? { text: size === undefined ? 'Lived' : 'Not cleared', sortBy: Number.POSITIVE_INFINITY }
           : secondsCell(timeToKill),
     },
   })),

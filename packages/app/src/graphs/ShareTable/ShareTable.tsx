@@ -1,18 +1,25 @@
+import type { Role } from '@abacus/data/schema/enemy';
+
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { RoleMark } from '@/target/RoleMark/RoleMark';
+import { defined } from '@/ui/props';
 
 import type { Share } from '../series';
 import * as styles from './ShareTable.css';
+
+type Row = ShareTableProps['rows'][number];
 
 export type ShareTableProps = {
   /** What the table is, for screen readers, as the part it sits in titles it: "Damage by source". */
   readonly label: string;
   /** The rows' header, then each value's: "Source", "All runs", "Run 57". */
   readonly columns: readonly string[];
-  /** What each row is, a swatch of its colour where its name has no mark, and a value a column. */
+  /** What each row is, a swatch of its colour or an enemy's role where its name has no mark, and a value a column. */
   readonly rows: readonly {
     readonly id: string;
     readonly label: string;
     readonly color?: string;
+    readonly role?: Role;
     readonly values: readonly string[];
   }[];
   /** Whether the last column is the run picked, beside all runs, and so dimmer. */
@@ -20,6 +27,21 @@ export type ShareTableProps = {
   /** The parts of the whole as one bar under it, for the eye, as the table says as much. */
   readonly bar?: readonly Share[];
 };
+
+/** A row's name, after its swatch or role; a status's carries its mark. */
+const Name = ({ label, color, role }: Pick<Row, 'label' | 'color' | 'role'>) => (
+  <th scope="row" className={styles.name}>
+    {color !== undefined && (
+      <span className={styles.swatch} style={{ background: color }} aria-hidden />
+    )}
+    {role !== undefined && (
+      <span className={styles.role}>
+        <RoleMark role={role} />
+      </span>
+    )}
+    <DamageText>{label}</DamageText>
+  </th>
+);
 
 /**
  * Parts of a whole as a table, a value a column, the run picked dimmer beside all runs, and a bar of
@@ -38,14 +60,9 @@ export const ShareTable = ({ label, columns, rows, hasRun, bar = [] }: ShareTabl
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ id, label: name, color, values }) => (
+        {rows.map(({ id, label: name, color, role, values }) => (
           <tr key={id}>
-            <th scope="row" className={styles.name}>
-              {color !== undefined && (
-                <span className={styles.swatch} style={{ background: color }} aria-hidden />
-              )}
-              <DamageText>{name}</DamageText>
-            </th>
+            <Name label={name} {...defined({ color, role })} />
             {values.map((value, index) => (
               <td key={columns[index + 1] ?? index} className={styles.value}>
                 {value}

@@ -96,6 +96,7 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   const results = page.getByRole('region', { name: 'Target and run' });
   await expect(results.getByText('Time to clear')).toBeVisible();
   await expect(results.getByText(/^\d+ of 18 killed$/)).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Kills by kind' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByText('Link copied')).toBeVisible();

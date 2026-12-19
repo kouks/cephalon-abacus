@@ -1,40 +1,7 @@
-import { formatShort, formatSeconds } from '@/format/numbers';
-import { theme } from '@/theme/Theme.css';
-
-import { binsOf, quantileWordsOf, type RunBin, runOf, runValueWords } from '../runs';
-import type { Bar } from '../series';
+import { binsOf, quantileWordsOf, runOf, runValueWords } from '../runs';
+import { placeOf, REST, runBarsOf } from '../runBars';
 import { leftOf } from '../time';
 import type { HistogramProps } from './Histogram';
-
-type Unit = HistogramProps['unit'];
-
-/** Where a value sits along the plot: the best on the left, so DPS runs from its most. */
-const placeOf = (unit: Unit, value: number) => (unit === 'dps' ? -value : value);
-
-const stretchOf = (unit: Unit, { from, until }: RunBin) =>
-  unit === 'dps'
-    ? `${formatShort(-until)} to ${formatShort(-from)} DPS`
-    : `${formatSeconds(from)} to ${formatSeconds(until)}`;
-
-const barOf =
-  (unit: Unit, picked: number) =>
-  (bin: RunBin, index: number): Bar => {
-    const count = bin.runs.length;
-    const runs = `${String(count)} ${count === 1 ? 'run' : 'runs'}`;
-    return {
-      id: String(index),
-      t: bin.from,
-      until: bin.until,
-      label: `${runs} ${unit === 'dps' ? 'at' : 'killed in'} ${stretchOf(unit, bin)}`,
-      segments: [
-        {
-          key: 'runs',
-          value: count,
-          color: index === picked ? theme.color.accent.base : theme.color.text.muted,
-        },
-      ],
-    };
-  };
 
 type Axis = { readonly start: number; readonly end: number };
 
@@ -66,33 +33,59 @@ const isCrowded = (places: readonly number[], { start, end }: Axis) =>
       index > 0 && Math.abs(place - (places[index - 1] ?? place)) < ROOM * (end - start),
   );
 
-/** The name over the picked run's bar, centred on it. */
-const pickedOf = (bin: RunBin | undefined, label: string | undefined, axis: Axis) =>
-  bin === undefined || label === undefined
-    ? undefined
-    : { label, style: centredOn((bin.from + bin.until) / 2, axis) };
+/** The name over the picked run's bar, centred on it, clear of the rest's name at the end. */
+const pickedOf = (
+  { selectedLabel, rest }: HistogramProps,
+  middle: number | undefined,
+  axis: Axis,
+) => {
+  if (middle === undefined || selectedLabel === undefined) return undefined;
+  const { left } = centredOn(middle, axis);
+  return {
+    label: selectedLabel,
+    style: { left: rest === undefined ? left : `min(${left}, calc(100% - 8.5rem))` },
+  };
+};
+
+/** What the runs apart are called over their bar, the run picked named with them where it is one. */
+const restOf = ({ rest, selectedLabel }: HistogramProps) => {
+  if (rest === undefined) return undefined;
+  const isPicked = rest.isSelected === true && selectedLabel !== undefined;
+  return { label: isPicked ? `${selectedLabel} · ${rest.label}` : rest.label, isPicked };
+};
+
+/** Which bar the run picked is in: a bin's, the rest's, or none. */
+const pickedBar = ({ rest }: HistogramProps, bin: number) => {
+  if (rest?.isSelected === true) return REST;
+  return bin === -1 ? undefined : String(bin);
+};
 
 /** The runs binned, a bar for each bin with runs in it, where the marks fall and the pick. */
 export const useHistogram = (props: HistogramProps) => {
-  const { label, values, unit, bins: count = 24, selected, selectedLabel, onSelect } = props;
+  const { label, values, unit, bins: count = 24, selected, rest, onSelect } = props;
   const places = values.map((value) => placeOf(unit, value));
   const bins = binsOf(places, count);
-  const axis = { start: bins[0]?.from ?? 0, end: bins.at(-1)?.until ?? 1 };
-  const picked = bins.findIndex(({ runs }) => selected !== undefined && runs.includes(selected));
+  const at = bins.findIndex(({ runs }) => selected !== undefined && runs.includes(selected));
+  const picked = pickedBar(props, at);
+  const { bars, end } = runBarsOf(bins, { unit, picked, rest });
+  const axis = { start: bins[0]?.from ?? 0, end };
+  const bin = bins[at];
   const quantiles = quantilesOf(props, axis);
   return {
     series: {
       label,
-      bars: bins.map(barOf(unit, picked)).filter((_, index) => (bins[index]?.runs.length ?? 0) > 0),
+      bars,
       ...axis,
-      ...(picked === -1 ? {} : { selected: String(picked) }),
+      ...(picked !== undefined && { selected: picked }),
       onSelect: (id: string) => {
-        const bin = bins[Number(id)];
-        const run = bin && runOf(bin, places);
+        if (id === REST) rest?.onSelect();
+        const chosen = bins[Number(id)];
+        const run = chosen && runOf(chosen, places);
         if (run !== undefined) onSelect(run);
       },
     },
-    picked: pickedOf(bins[picked], selectedLabel, axis),
+    picked: pickedOf(props, bin && (bin.from + bin.until) / 2, axis),
+    rest: restOf(props),
     marks: quantiles.map(({ key, place }) => ({
       key,
       style: { left: leftOf(place - axis.start, axis.end - axis.start) },
