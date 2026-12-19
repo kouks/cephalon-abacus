@@ -98,6 +98,10 @@ test('a battle group is fought, its time to clear shown, and its link opens it a
   await expect(results.getByText(/^\d+ of 18 killed$/)).toBeVisible();
   await expect(page.getByRole('table', { name: 'Kills by kind' })).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
+  await page.getByRole('tab', { name: /^Events/ }).click();
+  const events = page.getByRole('table', { name: 'Events in the window' });
+  await expect(events.getByRole('row', { name: /New target/ }).first()).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByText('Link copied')).toBeVisible();
   // The e2e project has no DOM types: the page reads its clipboard by the expression's text.

@@ -5,6 +5,7 @@ import { formatStat } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
 import { changesAt, type Context, nameOf, row } from './eventRows';
+import { type Foe, foesOf } from './foes';
 import type { Shot } from './shots';
 
 const EPSILON = 1e-9;
@@ -38,12 +39,27 @@ const fromWords = (
   return `From ${shot} ${numbers[0] ?? ''}${which}`;
 };
 
+/** Whose stacks they are: the one enemy's, until the run's end, or one of a group's, until it died. */
+type Holder = Pick<SimulationResult['timeline'], 'stacks' | 'statuses'> & {
+  readonly lived: number;
+  readonly foe?: Foe;
+};
+
+const holdersOf = ({ fight, library }: Context): readonly Holder[] => {
+  const { timeline, lasted } = fight;
+  const { group } = timeline;
+  if (group === undefined) return [{ ...timeline, lived: lasted }];
+  return foesOf(group, library).map((foe) => {
+    const { stacks = [], statuses = [], diedAt = lasted } = group.enemies[foe.index] ?? {};
+    return { foe, stacks, statuses, lived: diedAt };
+  });
+};
+
 /** The stack lives that ran out in the range, those of a status at one moment together. */
-const endingsIn = (fight: SimulationResult, range: Range) => {
+const endingsIn = ({ stacks, lived }: Holder, range: Range) => {
   const groups = new Map<string, Life[]>();
-  for (const life of fight.timeline.stacks) {
-    if (life.until < range.from || life.until >= Math.min(range.until, fight.lasted - EPSILON))
-      continue;
+  for (const life of stacks) {
+    if (life.until < range.from || life.until >= Math.min(range.until, lived - EPSILON)) continue;
     const key = `${life.status}@${life.until.toFixed(6)}`;
     groups.set(key, [...(groups.get(key) ?? []), life]);
   }
@@ -61,21 +77,31 @@ const endWords = (name: string, lives: readonly Life[]) => {
   return { label, amount: '' };
 };
 
+type Ending = Context & { readonly holder: Holder; readonly shots: readonly Shot[] };
+
+/** A status's stacks that ran out at one moment, and the shots and pellets they came from. */
+const endingRow = (lives: readonly Life[], { library, words, holder, shots }: Ending) => {
+  const [first] = lives;
+  if (first === undefined) return [];
+  const { foe, statuses } = holder;
+  const { label, amount } = endWords(nameOf(library, first.status), lives);
+  const own = statuses.filter(({ status }) => status === first.status);
+  return [
+    row({
+      id: `stacks-${first.status}-${String(first.until)}-${String(foe?.index ?? '')}`,
+      kind: 'statuses',
+      t: first.until,
+      order: 3,
+      label,
+      ...(foe && { foe }),
+      what: `${fromWords(lives, shots, words)}${amount}`,
+      stacks: changesAt(own, first.until, library),
+    }),
+  ];
+};
+
 /** Each status's stacks that ran out in the range, with the shots and pellets they came from. */
 export const statusRows = (context: Context, range: Range, shots: readonly Shot[]) =>
-  endingsIn(context.fight, range).flatMap((lives) => {
-    const [first] = lives;
-    if (first === undefined) return [];
-    const { label, amount } = endWords(nameOf(context.library, first.status), lives);
-    return [
-      row({
-        id: `stacks-${first.status}-${String(first.until)}`,
-        kind: 'statuses',
-        t: first.until,
-        order: 3,
-        label,
-        what: `${fromWords(lives, shots, context.words)}${amount}`,
-        stacks: changesAt(context, first.until, first.status),
-      }),
-    ];
-  });
+  holdersOf(context).flatMap((holder) =>
+    endingsIn(holder, range).flatMap((lives) => endingRow(lives, { ...context, holder, shots })),
+  );

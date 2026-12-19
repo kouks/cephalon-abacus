@@ -3,7 +3,7 @@ import { globalStyle, style, styleVariants } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 
 import { box, TOUCH } from '../Control.css';
-import { label, mark } from '../OptionList/OptionList.css';
+import { detail, label, mark } from '../OptionList/OptionList.css';
 
 export const root = style({});
 
@@ -23,10 +23,13 @@ const triggerBase = style([
   },
 ]);
 
+const small = style({});
+
 export const trigger = styleVariants({
   md: [triggerBase],
   sm: [
     triggerBase,
+    small,
     {
       height: theme.control.sm,
       minWidth: '9.25rem',
@@ -50,3 +53,6 @@ export const value = style({
 globalStyle(`${value} > ${mark}`, { display: 'none' });
 
 globalStyle(`${value} > ${label}`, { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' });
+
+/** The run's window says its length beside it, so a small one shows no value of the option picked. */
+globalStyle(`${small} ${detail}`, { display: 'none' });

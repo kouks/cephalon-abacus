@@ -1,4 +1,5 @@
 import { DamageText } from '@/damage/DamageText/DamageText';
+import { FoeName, type FoeNameProps } from '@/target/FoeName/FoeName';
 import { Button } from '@/ui/Button/Button';
 
 import { scroll, table } from '../DealtTable/DealtTable.css';
@@ -11,6 +12,8 @@ type Row = {
   /** "9.71 s"; a part leaves it empty. */
   readonly time: string;
   readonly label: string;
+  /** The enemy of a battle group it happened to (ABA-599). */
+  readonly foe?: FoeNameProps;
   readonly what: string;
   /** A square a pellet, in its crit tier's colour. */
   readonly tiers?: readonly string[];
@@ -24,6 +27,8 @@ export type EventTableProps = {
   /** What the table is, for screen readers. */
   readonly label: string;
   readonly rows: readonly Row[];
+  /** Whether it has a column for each row's enemy: a battle group's does. */
+  readonly hasFoes?: boolean;
   /** What the window's hits dealt, under the rows. */
   readonly total: { readonly label: string; readonly value: string };
 };
@@ -32,7 +37,10 @@ type Line = ReturnType<typeof useEventTable>['lines'][number];
 
 const Name = ({ row, isExpanded, handleToggle }: Line) =>
   handleToggle === undefined ? (
-    <DamageText>{row.label}</DamageText>
+    // In a span of its own, as a flex box drops the space after a status's mark and name.
+    <span>
+      <DamageText>{row.label}</DamageText>
+    </span>
   ) : (
     <Button
       variant="ghost"
@@ -44,7 +52,7 @@ const Name = ({ row, isExpanded, handleToggle }: Line) =>
     </Button>
   );
 
-const Body = ({ line }: { readonly line: Line }) => (
+const Body = ({ line, hasFoes }: { readonly line: Line; readonly hasFoes: boolean }) => (
   <tr data-depth={line.depth}>
     <td className={styles.time}>{line.row.time}</td>
     <th scope="row" className={styles.name}>
@@ -52,6 +60,9 @@ const Body = ({ line }: { readonly line: Line }) => (
         <Name {...line} />
       </span>
     </th>
+    {hasFoes && (
+      <td className={styles.cell}>{line.row.foe ? <FoeName {...line.row.foe} /> : '–'}</td>
+    )}
     <td className={styles.cell}>
       <span className={styles.what}>
         {line.row.tiers && (
@@ -124,7 +135,7 @@ export const EventTable = (props: EventTableProps) => {
             </tr>
           )}
           {lines.map((line) => (
-            <Body key={line.row.id} line={line} />
+            <Body key={line.row.id} line={line} hasFoes={props.hasFoes === true} />
           ))}
         </tbody>
         <Foot total={props.total} span={columns.length - 1} />

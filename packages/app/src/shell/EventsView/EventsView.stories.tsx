@@ -8,6 +8,7 @@ import { GUN_WORDS } from '@/format/attackWords';
 import type { Range } from '@/graphs/time';
 import { DEFAULT_LOG_KINDS, logOf } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
+import { groupMedianRun } from '@/testing/groupRuns';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun } from '@/testing/runs';
 
@@ -75,3 +76,6 @@ export const EveryKind: Story = {
 
 /** The same fight in expected value: pellets and stacks as likely as each. */
 export const ExpectedValue: Story = { args: { fight: felarxExpected } };
+
+/** A battle group's run: each new target and kill by its enemy's name. */
+export const Group: Story = { args: { fight: groupMedianRun } };
