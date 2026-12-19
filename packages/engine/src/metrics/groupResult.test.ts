@@ -51,6 +51,14 @@ describe('a group fight’s spread (BIBLE §18)', () => {
     const short = fight({ scenario: { ...scenario, duration: 0.2 } });
     expect(short.spread?.killed).toBe(0);
   });
+
+  it('has how many died in each run, every one where it cleared (ABA-589)', () => {
+    const scenario = { mode: 'montecarlo', runs: 3, group: PAIR };
+    const diedIn = (duration: number) => fight({ scenario: { ...scenario, duration } }).spread;
+    expect(diedIn(10)?.each.map(({ died }) => died)).toEqual([2, 2, 2]);
+    expect(diedIn(10)?.died).toEqual({ mean: 2, p10: 2, median: 2, p90: 2 });
+    expect(diedIn(0.5)?.each.map(({ died }) => died)).toEqual([1, 1, 1]);
+  });
 });
 
 describe.each(MODES)('a group fight’s enemies, in %s (BIBLE §18)', (mode) => {
@@ -138,6 +146,9 @@ describe('a fight against one enemy (BIBLE §18)', () => {
     const result = fight({});
     expect(result.timeline.group).toBeUndefined();
     expect(result).not.toHaveProperty('died');
+    const { spread } = fight({ scenario: { mode: 'montecarlo' } });
+    expect(spread).not.toHaveProperty('died');
+    expect(spread?.each[0]).not.toHaveProperty('died');
     expect(result.timeline.events.some(({ kind }) => kind === 'target')).toBe(false);
   });
 });
