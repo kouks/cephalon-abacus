@@ -1,3 +1,4 @@
+import { carriedBy } from '@abacus/data/load/carries';
 import type { Library } from '@abacus/data/load/library';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
@@ -75,6 +76,13 @@ const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => {
   ];
 };
 
+/** The build's modules, and the mission's modifiers that its enemy can carry (ABA-595). */
+const equippedIn = ({ build, enemy }: Scenario, library: Library, weapon: Weapon) => {
+  const { modules, instances } = withEvolutions(build, weapon, library);
+  const strength = build.abilityStrength ?? 1;
+  return equip([...instances, ...carriedBy(enemy, library)], { modules, strength });
+};
+
 type Checked = {
   readonly weapon: Weapon;
   readonly equipped: readonly Equipped[];
@@ -99,14 +107,14 @@ const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Check
  * conditionals.
  */
 export const collectEffects = (
-  { build, enemy }: Scenario,
+  scenario: Scenario,
   library: Library,
   assumptions: Assumed = DEFAULT_ASSUMPTIONS,
 ): Collected => {
+  const { build, enemy } = scenario;
   const weapon = findWeapon(library, build.weaponId);
   const strength = build.abilityStrength ?? 1;
-  const { modules, instances } = withEvolutions(build, weapon, library);
-  const { equipped, warnings } = equip([...instances, ...enemy.modifiers], { modules, strength });
+  const { equipped, warnings } = equippedIn(scenario, library, weapon);
   const zoom = zoomOf(build, weapon);
   const all = [
     ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], { share: 1, strength }),

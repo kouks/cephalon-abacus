@@ -53,7 +53,7 @@ const fighterOf = (scenario: Scenario, library: Library, assumptions: Partial<As
     const fought = fightGroup(setups, scenario.duration);
     const body = bodyOf(fought, tracing);
     const of = { lasted: body.lasted, conditionals: setups[0]?.switching?.conditionals ?? [] };
-    const showing = { lasted: body.lasted, library, scenario };
+    const showing = { lasted: body.lasted, library, scenario, assumptions };
     const timeline = isShown ? { timeline: shownOf(fought, of, showing) } : {};
     return { body, tally: tallyOf(fought, of), ...timeline };
   };

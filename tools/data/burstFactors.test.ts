@@ -36,7 +36,7 @@ const evaluateOn = (weapon: Weapon, build: object = {}) => {
       ...scenario,
       build: { ...scenario.build, weaponId: weapon.id, modules, ...build },
       enemy: {
-        id: 'lancer',
+        id: 'lancer-eximus',
         level: 60,
         steelPath: false,
         modifiers: [{ moduleId: 'entropic-eximus' }],

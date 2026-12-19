@@ -12,10 +12,17 @@ type Setup = {
   readonly modules?: readonly object[];
   readonly modifiers?: readonly object[];
   readonly abilityStrength?: number;
+  readonly enemyId?: string;
 };
 
-/** A rank 30 weapon, a Braton unless named, at the body of a level 1 Lancer. */
-const metricsOf = ({ weaponId = 'braton', modules = [], modifiers = [], abilityStrength }: Setup) =>
+/** A rank 30 weapon, a Braton unless named, at the body of a level 1 Lancer, or an Eximus one. */
+const metricsOf = ({
+  weaponId = 'braton',
+  modules = [],
+  modifiers = [],
+  abilityStrength,
+  enemyId = 'lancer',
+}: Setup) =>
   buildMetrics(
     scenarioSchema.parse({
       ...scenario,
@@ -25,7 +32,7 @@ const metricsOf = ({ weaponId = 'braton', modules = [], modifiers = [], abilityS
         modules,
         ...(abilityStrength === undefined ? {} : { abilityStrength }),
       },
-      enemy: { ...scenario.enemy, id: 'lancer', level: 1, modifiers },
+      enemy: { ...scenario.enemy, id: enemyId, level: 1, modifiers },
       aim: { head: 0, body: 1 },
     }),
     library,
@@ -35,7 +42,7 @@ const hitOf = (setup: Setup) =>
   must(metricsOf(setup).byAttack[0]?.shots[0]?.shot.hits[0], 'A hit').hit;
 
 const ratio = (setup: Setup) =>
-  metricsOf(setup).perShot / metricsOf({ weaponId: setup.weaponId ?? 'braton' }).perShot;
+  metricsOf(setup).perShot / metricsOf({ ...setup, modules: [], modifiers: [] }).perShot;
 const factorOf = (setup: Setup, name: string) =>
   hitOf(setup).trace.factors.find((factor) => factor.name === name)?.value;
 const bleedOf = (setup: Setup) =>
@@ -45,6 +52,9 @@ const bleedOf = (setup: Setup) =>
   );
 
 const id = (moduleId: string, more: object = {}) => [{ moduleId, ...more }];
+
+/** On an Eximus, the only enemy that carries it. */
+const ENTROPIC = { enemyId: 'lancer-eximus', modifiers: id('entropic-eximus') };
 
 describe('Sonar (BIBLE §13, ABA-125)', () => {
   it('multiplies a hit by 5 × strength, a final factor of its own', () => {
@@ -65,18 +75,22 @@ describe('Sonar (BIBLE §13, ABA-125)', () => {
 
 describe('What the enemy takes, from Eximus units and missions (BIBLE §10, ABA-125)', () => {
   it('an Entropic Eximus takes 90% less from primary and secondary weapons', () => {
-    expect(factorOf({ modifiers: id('entropic-eximus') }, 'reduction')).toBeCloseTo(0.1, 12);
-    expect(ratio({ weaponId: 'lex', modifiers: id('entropic-eximus') })).toBeCloseTo(0.1, 9);
+    expect(factorOf(ENTROPIC, 'reduction')).toBeCloseTo(0.1, 12);
+    expect(ratio({ ...ENTROPIC, weaponId: 'lex' })).toBeCloseTo(0.1, 9);
+  });
+
+  it('and no less on an enemy that isn’t an Eximus (ABA-595)', () => {
+    expect(ratio({ ...ENTROPIC, enemyId: 'lancer' })).toBe(1);
   });
 
   it('and all of it from melee', () => {
-    const melee = { weaponId: 'gram-prime', modifiers: id('entropic-eximus') };
+    const melee = { ...ENTROPIC, weaponId: 'gram-prime' };
     expect(factorOf(melee, 'reduction')).toBe(1);
     expect(ratio(melee)).toBeCloseTo(1, 12);
   });
 
   it("an Entropic Eximus's reduction reaches the DoTs of the weapons it reduces", () => {
-    const tick = bleedOf({ modifiers: id('entropic-eximus') });
+    const tick = bleedOf(ENTROPIC);
     expect(tick.factors.find(({ name }) => name === 'reduction')?.value).toBeCloseTo(0.1, 12);
   });
 
