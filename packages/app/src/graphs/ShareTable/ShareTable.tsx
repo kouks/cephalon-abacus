@@ -22,6 +22,8 @@ export type ShareTableProps = {
     readonly role?: Role;
     readonly values: readonly string[];
   }[];
+  /** Every row's all told, a value a column, under them. */
+  readonly total?: readonly string[];
   /** Whether the last column is the run picked, beside all runs, and so dimmer. */
   readonly hasRun?: boolean;
   /** The parts of the whole as one bar under it, for the eye, as the table says as much. */
@@ -43,11 +45,26 @@ const Name = ({ label, color, role }: Pick<Row, 'label' | 'color' | 'role'>) => 
   </th>
 );
 
+const Total = ({ columns, total }: Required<Pick<ShareTableProps, 'columns' | 'total'>>) => (
+  <tfoot>
+    <tr>
+      <th scope="row" className={`${styles.name} ${styles.total}`}>
+        Total
+      </th>
+      {total.map((value, index) => (
+        <td key={columns[index + 1] ?? index} className={`${styles.value} ${styles.total}`}>
+          {value}
+        </td>
+      ))}
+    </tr>
+  </tfoot>
+);
+
 /**
  * Parts of a whole as a table, a value a column, the run picked dimmer beside all runs, and a bar of
  * the shares under it. A status's name carries its mark, as DamageText does.
  */
-export const ShareTable = ({ label, columns, rows, hasRun, bar = [] }: ShareTableProps) => (
+export const ShareTable = ({ label, columns, rows, total, hasRun, bar = [] }: ShareTableProps) => (
   <div className={styles.root}>
     <table className={styles.table} aria-label={label} data-run={hasRun === true ? '' : undefined}>
       <thead>
@@ -71,6 +88,7 @@ export const ShareTable = ({ label, columns, rows, hasRun, bar = [] }: ShareTabl
           </tr>
         ))}
       </tbody>
+      {total !== undefined && <Total columns={columns} total={total} />}
     </table>
     {bar.length > 0 && (
       <div className={styles.bar} aria-hidden>

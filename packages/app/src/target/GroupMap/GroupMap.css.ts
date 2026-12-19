@@ -2,9 +2,9 @@ import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-import { roles } from '../RoleMark/RoleMark.css';
+import { hollow, roles } from '../RoleMark/RoleMark.css';
 
-export { roles };
+export { hollow, roles };
 
 export const map = style({
   display: 'flex',
@@ -28,8 +28,18 @@ export const tick = style({ fill: theme.color.text.muted, fontSize: theme.size.x
 
 export const player = style({ fill: theme.color.accent.base });
 
-/** The first target's. */
-export const ring = style({ fill: 'none', stroke: theme.color.accent.base, strokeWidth: 1.5 });
+/** The first target's, or the one picked's: what is in it still takes the press. */
+export const ring = style({
+  fill: 'none',
+  stroke: theme.color.accent.base,
+  strokeWidth: 1.5,
+  pointerEvents: 'none',
+});
+
+/** A mark of a run's map, and how far around it a press still picks it: 24px. */
+export const pickable = style({ cursor: 'pointer' });
+
+export const reach = style({ fill: 'transparent' });
 
 export const radius = style([ring, { strokeWidth: 1, strokeDasharray: '3 3' }]);
 
@@ -43,6 +53,8 @@ export const legend = style({
   color: theme.color.text.secondary,
   fontSize: theme.size.sm,
 });
+
+export const note = style({ color: theme.color.text.muted });
 
 export const entry = style({ display: 'flex', alignItems: 'center', gap: '6px' });
 

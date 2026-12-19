@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
 
 import { layoutIn } from '@/engine/groups';
 import { GROUP } from '@/testing/group';
@@ -38,4 +39,32 @@ it('draws what is ahead to the right by its scale, and density’s radius around
   // 5 m, a quarter of the way to the target.
   expect(radius?.[2]).toBeCloseTo(((ring?.[0] ?? 0) - Number(labels[0]?.[1])) / 4, 6);
   expect(radius?.slice(0, 2)).toEqual(ring?.slice(0, 2));
+});
+
+it('numbers a run’s enemies in the order they died, rings the one picked, and picks by a press (ABA-601)', async () => {
+  const layout = layoutIn({ ...GROUP, count: 2 }, 10, library);
+  const handlePick = vi.fn<(index: number) => void>();
+  const enemies = [{ order: 1, isHollow: true }, { isHollow: false }];
+  const map = (picked?: number) => (
+    <GroupMap
+      layout={layout}
+      run={{ enemies, onPick: handlePick, ...(picked !== undefined && { picked }) }}
+    />
+  );
+  const { container, rerender } = render(map());
+  const legend = () =>
+    within(screen.getByRole('list', { name: 'On the map' }))
+      .getAllByRole('listitem')
+      .map(({ textContent }) => textContent)
+      .slice(-2);
+  expect(legend()).toEqual(['Never the target', 'Numbered in the order they died']);
+  await userEvent.click(screen.getByText('1'));
+  expect(handlePick).toHaveBeenLastCalledWith(0);
+  rerender(map(1));
+  expect(legend()).toEqual(['Picked', 'Numbered in the order they died']);
+  const ring = circles(container).find(([, , radius]) => radius === 9.5);
+  const marks = [...container.querySelectorAll('[role="img"] g')];
+  expect(marks[1]?.getAttribute('transform')).toBe(
+    `translate(${String(ring?.[0])} ${String(ring?.[1])})`,
+  );
 });

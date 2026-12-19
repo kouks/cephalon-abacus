@@ -9,12 +9,21 @@ export type GroupMapProps = {
   readonly layout: GroupLayout;
   /** Density targeting's radius in metres, drawn around the first target. */
   readonly radius?: number;
+  /** A run that was fought there, on a larger map: how each enemy ended, and the one picked (ABA-601). */
+  readonly run?: {
+    /** Each enemy's place in the order they died, absent where it lived, and whether it was never the target. */
+    readonly enemies: readonly { readonly order?: number; readonly isHollow: boolean }[];
+    readonly picked?: number;
+    readonly onPick: (index: number) => void;
+  };
 };
 
 const PLAYER = 'M-6 -6L5 0L-6 6Z';
 
+type Map = ReturnType<typeof useGroupMap>;
+
 /** What each mark is, and how many enemies have it. */
-const Legend = ({ makeUp }: Pick<ReturnType<typeof useGroupMap>, 'makeUp'>) => (
+const Legend = ({ makeUp, ring, hasHollow, note }: Map['legend']) => (
   <ul aria-label="On the map" className={styles.legend}>
     <li className={styles.entry}>
       <svg className={styles.key} viewBox="-7 -7 14 14" aria-hidden="true">
@@ -28,21 +37,55 @@ const Legend = ({ makeUp }: Pick<ReturnType<typeof useGroupMap>, 'makeUp'>) => (
         {entry}
       </li>
     ))}
-    <li className={styles.entry}>
-      <svg className={styles.key} viewBox="-7 -7 14 14" aria-hidden="true">
-        <circle className={styles.ring} r="5.5" />
-      </svg>
-      First target
-    </li>
+    {hasHollow && (
+      <li className={styles.entry}>
+        <RoleMark role="fodder" isHollow />
+        Never the target
+      </li>
+    )}
+    {ring !== undefined && (
+      <li className={styles.entry}>
+        <svg className={styles.key} viewBox="-7 -7 14 14" aria-hidden="true">
+          <circle className={styles.ring} r="5.5" />
+        </svg>
+        {ring}
+      </li>
+    )}
+    {note !== undefined && <li className={styles.note}>{note}</li>}
   </ul>
+);
+
+/** An enemy's mark, with its number where it has one; a press picks it, as its row does by keyboard. */
+const Mark = ({
+  place,
+  size,
+  role,
+  isHollow,
+  order,
+  onPress,
+}: Omit<Map['marks'][number], 'id'>) => (
+  <g transform={place} {...(onPress && { className: styles.pickable, onClick: onPress })}>
+    {onPress !== undefined && <circle className={styles.reach} r="12" />}
+    <path
+      className={`${styles.roles[role]} ${isHollow ? styles.hollow : ''}`}
+      d={ROLE_PATHS[role]}
+      transform={size}
+    />
+    {order !== undefined && (
+      <text className={styles.tick} x="9" y="-5">
+        {order}
+      </text>
+    )}
+  </g>
 );
 
 /**
  * A battle group from above as its fight starts: the player on the left, how far off to the right
- * over a scale in metres, each enemy its role's mark, and a ring on the first target.
+ * over a scale in metres, each enemy its role's mark, and a ring on the first target. Of a run, each
+ * is numbered in the order they died, hollow where it was never the target, the ring on the one picked.
  */
 export const GroupMap = (props: GroupMapProps) => {
-  const { words, box, axis, marks, first, radius, makeUp } = useGroupMap(props);
+  const { words, box, axis, marks, ring, radius, legend } = useGroupMap(props);
   return (
     <figure className={styles.map}>
       <svg role="img" aria-label={words} className={styles.picture} viewBox={box.viewBox}>
@@ -53,18 +96,13 @@ export const GroupMap = (props: GroupMapProps) => {
           </text>
         ))}
         <path className={styles.player} d={PLAYER} transform={box.player} />
-        {marks.map(({ id, role, transform }) => (
-          <path
-            key={id}
-            className={styles.roles[role]}
-            d={ROLE_PATHS[role]}
-            transform={transform}
-          />
+        {marks.map(({ id, ...mark }) => (
+          <Mark key={id} {...mark} />
         ))}
-        {radius !== undefined && <circle className={styles.radius} {...first} r={radius} />}
-        <circle className={styles.ring} {...first} r="9.5" />
+        {radius !== undefined && <circle className={styles.radius} {...ring} r={radius} />}
+        {ring !== undefined && <circle className={styles.ring} {...ring} r="9.5" />}
       </svg>
-      <Legend makeUp={makeUp} />
+      <Legend {...legend} />
     </figure>
   );
 };

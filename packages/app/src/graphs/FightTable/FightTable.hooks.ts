@@ -6,10 +6,12 @@ import type { FightTableProps } from './FightTable';
 import * as styles from './FightTable.css';
 
 /** The rows in the order picked, first column first, and the one picked. */
-export const useFightTable = ({ label, columns, rows, selected, onSelect }: FightTableProps) => {
+export const useFightTable = (props: FightTableProps) => {
+  const { label, columns, rows, selected, onSelect, hasEveryRow = false } = props;
   const [sort, setSort] = useState<Sort>({ column: columns[0]?.id ?? '', direction: 'ascending' });
   const classOf = (isNumeric = false) => (isNumeric ? styles.number : styles.cell);
   return {
+    scroll: hasEveryRow ? styles.wide : styles.scroll,
     table: {
       'aria-label': label,
       selectionMode: onSelect === undefined ? ('none' as const) : ('single' as const),
@@ -33,8 +35,9 @@ export const useFightTable = ({ label, columns, rows, selected, onSelect }: Figh
     rows: sortRows(rows, sort).map(({ id, cells }) => ({
       id,
       cells: columns.map((column) => ({
+        text: '',
+        ...cells[column.id],
         id: column.id,
-        text: cells[column.id]?.text ?? '',
         className: classOf(column.isNumeric),
         isNumeric: column.isNumeric === true,
       })),

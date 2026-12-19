@@ -10,6 +10,7 @@ import { shownOf } from '@/sample/controls';
 import type { Graph } from '@/sample/layout';
 import type { Picked } from '@/sample/picks';
 import { type Against, browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
+import { enemiesOf } from '@/sample/enemies';
 import { DEFAULT_LOG_KINDS } from '@/sample/eventLog';
 import type { LogKind } from '@/sample/eventRows';
 import { DEFAULT_GROUPS, type Group } from '@/sample/timelineLanes';
@@ -70,6 +71,21 @@ const windowBarOf = (fight: SimulationResult, library: Library, { window, onWind
   };
 };
 
+/** A group's enemies as the run left them. In expected value there is one layout, so it isn't a run's own. */
+const enemiesViewOf = (
+  { library, title, pick }: SampleRunSectionProps,
+  fight: SimulationResult,
+  { window }: Picks,
+) => {
+  const enemies = enemiesOf(fight, library);
+  return (
+    enemies && {
+      count: enemies.rows.length,
+      view: { enemies, hasWindow: window !== undefined, ...(pick !== undefined && { run: title }) },
+    }
+  );
+};
+
 /** A list of what is on, and a toggle that turns one on or off. */
 const useToggled = <T extends string>(initial: readonly T[]) => {
   const [on, setOn] = useState(initial);
@@ -114,6 +130,7 @@ export const useSampleRunSection = (props: SampleRunSectionProps) => {
       },
       timeline: timelineOf({ ...props, fight, ...picks, marked, groups }),
       events: eventLogOf({ ...props, fight, ...picks, marked, kinds }),
+      enemies: enemiesViewOf(props, fight, picks),
     },
   };
 };

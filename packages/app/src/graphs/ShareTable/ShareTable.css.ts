@@ -48,6 +48,9 @@ export const value = style({
   },
 });
 
+/** The total's cells, over the cells' own. */
+export const total = style({ borderBottom: 0, fontWeight: theme.weight.semibold });
+
 export const swatch = style({
   display: 'inline-block',
   width: theme.space[2],

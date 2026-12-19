@@ -12,6 +12,7 @@ import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { Select } from '@/ui/Select/Select';
 import { Tabs } from '@/ui/Tabs/Tabs';
 
+import { EnemiesView } from '../EnemiesView/EnemiesView';
 import { EventsView } from '../EventsView/EventsView';
 import { GraphsView } from '../GraphsView/GraphsView';
 import { TimelineView } from '../TimelineView/TimelineView';
@@ -79,6 +80,30 @@ const Scroll = ({ view }: { readonly view: ReactNode }) => (
   <div className={styles.scroll}>{view}</div>
 );
 
+/** The run's views, a group's enemies the last of them. */
+const tabsOf = ({ graphs, timeline, events, enemies }: Body) => [
+  {
+    ...{ id: 'graphs', label: 'Graphs', count: graphs.count },
+    content: <Scroll view={<GraphsView {...graphs.view} />} />,
+  },
+  {
+    ...{ id: 'timeline', label: 'Timeline', count: timeline.count },
+    content: <Scroll view={<TimelineView {...timeline.view} />} />,
+  },
+  {
+    ...{ id: 'events', label: 'Events', count: events.count },
+    content: <Scroll view={<EventsView {...events.view} />} />,
+  },
+  ...(enemies === undefined
+    ? []
+    : [
+        {
+          ...{ id: 'enemies', label: 'Enemies', count: enemies.count },
+          content: <Scroll view={<EnemiesView {...enemies.view} />} />,
+        },
+      ]),
+];
+
 type HeaderProps = Pick<SampleRunSectionProps, 'title' | 'picker'> & {
   readonly section: Omit<Section, 'body'>;
 };
@@ -98,7 +123,7 @@ const Header = ({ title, picker, section }: HeaderProps) => (
   </header>
 );
 
-/** One run of the fight, in full, in views that share a window: graphs, a timeline and its events. */
+/** One run of the fight, in full, in views that share a window: graphs, a timeline, its events and a group's enemies. */
 export const SampleRunSection = (props: SampleRunSectionProps) => {
   const { body, ...section } = useSampleRunSection(props);
   return (
@@ -111,26 +136,7 @@ export const SampleRunSection = (props: SampleRunSectionProps) => {
           <Tabs
             label="Views of the run"
             actions={<WindowBar {...body.window} />}
-            tabs={[
-              {
-                id: 'graphs',
-                label: 'Graphs',
-                count: body.graphs.count,
-                content: <Scroll view={<GraphsView {...body.graphs.view} />} />,
-              },
-              {
-                id: 'timeline',
-                label: 'Timeline',
-                count: body.timeline.count,
-                content: <Scroll view={<TimelineView {...body.timeline.view} />} />,
-              },
-              {
-                id: 'events',
-                label: 'Events',
-                count: body.events.count,
-                content: <Scroll view={<EventsView {...body.events.view} />} />,
-              },
-            ]}
+            tabs={tabsOf(body)}
           />
         </div>
       )}

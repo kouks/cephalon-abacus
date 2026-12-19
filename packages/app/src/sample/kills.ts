@@ -35,7 +35,7 @@ const togetherOf = (dead: readonly Dead[], library: Library) => ({
 });
 
 /** The group's dead, in the order they died, the target before those its shot also killed. */
-const deadOf = (group: GroupTimeline, library: Library): readonly Dead[] => {
+export const deadOf = (group: GroupTimeline, library: Library): readonly Dead[] => {
   const foes = foesOf(group, library);
   return group.enemies
     .flatMap((enemy, index) => {

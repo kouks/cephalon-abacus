@@ -1,4 +1,7 @@
 import { formatShort, formatSeconds, formatShare } from '@/format/numbers';
+import type { RoleMarkProps } from '@/target/RoleMark/RoleMark';
+
+import type { Share } from './series';
 
 /** A column of a table of the fight: numbers sit right, and one column names each row. */
 export type TableColumn = {
@@ -9,7 +12,14 @@ export type TableColumn = {
 };
 
 /** A cell as shown, and what it sorts by: a number where it shows one. */
-export type TableCell = { readonly text: string; readonly sortBy: number | string };
+export type TableCell = {
+  readonly text: string;
+  readonly sortBy: number | string;
+  /** The enemy of a group it names, marked by its role (ABA-601). */
+  readonly foe?: RoleMarkProps;
+  /** Parts of a whole as a bar, for the eye: the cells beside it say as much. */
+  readonly bar?: readonly Share[];
+};
 
 export type TableRow = {
   readonly id: string;
