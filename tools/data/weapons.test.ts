@@ -220,10 +220,10 @@ describe('the seed weapons', () => {
         "Glaive Prime, Slam Attack: aoe {ammoCost:0,aoe:{radius:5,centerPct:1,edgePct:0.5,curve:linear},comboPoints:2,forcedProcs:[{status:knockback,count:1}],flags:[isAoE,canCrit,slam]}",
         "Glaive Prime, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:6,centerPct:1,edgePct:0.7,curve:linear},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy,slam]}",
         "Exalted Umbra Blade, Normal Attack: hitscan {ammoCost:0,linkedAttacks:[wave],flags:[canHeadshot,canCrit]}",
-        "Exalted Umbra Blade, Energy Wave: projectile {ammoCost:0,falloff:{start:0,end:75,minPct:0},punchThrough:40,rangePerEnemy:15,range:40,stanceWithin:5.5,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
-        "Exalted Umbra Blade, Heavy Attack: projectile {ammoCost:0,chargeTime:0.6,afterCharge:fireDelay,punchThrough:40,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit,heavy]}",
+        "Exalted Umbra Blade, Energy Wave: projectile {ammoCost:0,falloff:{start:0,end:75,minPct:0},punchThrough:40,width:3,rangePerEnemy:15,range:40,stanceWithin:5.5,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
+        "Exalted Umbra Blade, Heavy Attack: projectile {ammoCost:0,chargeTime:0.6,afterCharge:fireDelay,punchThrough:40,width:10,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit,heavy]}",
         "Exalted Umbra Blade, Slide Attack: hitscan {ammoCost:0,comboPoints:2,linkedAttacks:[slide-wave],flags:[canHeadshot,canCrit,slide]}",
-        "Exalted Umbra Blade, Slide Energy Wave: projectile {ammoCost:0,falloff:{start:0,end:75,minPct:0},punchThrough:40,rangePerEnemy:15,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
+        "Exalted Umbra Blade, Slide Energy Wave: projectile {ammoCost:0,falloff:{start:0,end:75,minPct:0},punchThrough:40,width:3,rangePerEnemy:15,range:40,projectileSpeed:15,flags:[canHeadshot,canCrit]}",
         "Exalted Umbra Blade, Slam Attack: aoe {ammoCost:0,aoe:{radius:7,centerPct:1,edgePct:0.5,curve:linear},comboPoints:2,forcedProcs:[{status:ragdoll,count:1}],flags:[isAoE,canCrit,slam]}",
         "Exalted Umbra Blade, Heavy Slam Attack: aoe {ammoCost:0,aoe:{radius:8,centerPct:1,edgePct:0.7,curve:linear},forcedProcs:[{status:lifted,count:1}],flags:[isAoE,canCrit,heavy,slam]}",
       ]

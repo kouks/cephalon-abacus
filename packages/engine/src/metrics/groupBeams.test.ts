@@ -130,6 +130,7 @@ describe.each(['expected', 'montecarlo'])('a beam for each enemy near its aim, i
     expect(sharesOf({ at: [TARGET] })).toEqual([1]);
     expect(sharesOf({ at: [TARGET, BEHIND, [1, 12]], change: { range: 11 } })).toEqual([1, 0, 0]);
     expect(sharesOf({ at: [TARGET, BEHIND] })).toEqual([1, 0]);
+    expect(sharesOf({ at: [TARGET, [1, 11.5]] })).toEqual([1, 1]);
     const far: Place[] = [TARGET, [0.5, 12], [1, 10], [-1, 10]];
     expect(sharesOf({ at: far, change: { range: 11 } })).toEqual([1, 0, 1, 1]);
   });
