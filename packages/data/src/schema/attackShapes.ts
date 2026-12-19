@@ -42,10 +42,15 @@ export const beamSchema = object({
   /** How many of its beams multishot bonuses don't multiply: one of the Phage's 7 (T-138). */
   unmultiplied: positiveInt.exactOptional(),
   /**
-   * Metres around its target that the beam strikes too, in full but for its multishot, where it goes
-   * through no one: the Torid's form (BIBLE §18).
+   * Metres around the last enemy it hits that the beam strikes too, in full but for the build's
+   * multishot: a flamethrower's blast, the Torid's form (BIBLE §18).
    */
   radius: positive.exactOptional(),
+  /**
+   * How many more enemies it sends a beam of their own at, the nearest its aim and within `angle`
+   * degrees of it: the Boar's form (BIBLE §18).
+   */
+  locksOn: object({ targets: positiveInt, angle: positive }).exactOptional(),
   /**
    * The enemies its beam chains to past its target, within `range` metres of the target, or of the
    * one before where it `hops`, each at `share` of the beam's damage, or of the one before's

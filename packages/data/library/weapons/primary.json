@@ -1285,6 +1285,7 @@
               "rampTime": 0.6,
               "decayDelay": 0.8,
               "decayTime": 2,
+              "locksOn": { "targets": 2, "angle": 10 },
               "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
             },
             "range": 20,
@@ -1496,6 +1497,7 @@
               "rampTime": 0.6,
               "decayDelay": 0.8,
               "decayTime": 2,
+              "locksOn": { "targets": 2, "angle": 10 },
               "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
             },
             "range": 20,
@@ -5632,7 +5634,13 @@
           "statusChance": 0.38,
           "fireRate": 12,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.3, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.3,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "radius": 2
+          },
           "range": 28,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -6433,7 +6441,14 @@
           "statusChance": 0.27,
           "fireRate": 8,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.35, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.35,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "radius": 3
+          },
+          "throughBodies": "all",
           "range": 20,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -6465,7 +6480,14 @@
           "statusChance": 0.29,
           "fireRate": 8,
           "ammoCost": 0.5,
-          "beam": { "rampStartPct": 0.35, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.35,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "radius": 3
+          },
+          "throughBodies": "all",
           "range": 27,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         }
@@ -8155,7 +8177,13 @@
           "statusChance": 0.35,
           "fireRate": 8,
           "ammoCost": 1,
-          "beam": { "rampStartPct": 0.2, "rampTime": 0.6, "decayDelay": 0.8, "decayTime": 2 },
+          "beam": {
+            "rampStartPct": 0.2,
+            "rampTime": 0.6,
+            "decayDelay": 0.8,
+            "decayTime": 2,
+            "radius": 4
+          },
           "range": 10,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
@@ -10551,6 +10579,7 @@
             "decayTime": 2,
             "unmultiplied": 1
           },
+          "throughBodies": "all",
           "range": 20,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
@@ -10664,6 +10693,7 @@
             "decayTime": 2,
             "unmultiplied": 1
           },
+          "throughBodies": "all",
           "range": 25,
           "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
         },
@@ -15188,6 +15218,7 @@
               "radius": 2.3,
               "chain": { "targets": 5, "range": 7, "share": 0.75, "hops": true }
             },
+            "throughBodies": "none",
             "range": 37,
             "flags": ["canHeadshot", "canCrit", "mergeMultishotHits"]
           }

@@ -77,3 +77,33 @@ describe('a beam ramps up and merges its multishot (ABA-587)', () => {
     ]);
   });
 });
+
+describe('what a beam reaches past its target (BIBLE §18, ABA-588)', () => {
+  it('is what the wiki’s pages give each', () => {
+    const reach = ATTACKS.flatMap(({ name, attack: { beam, throughBodies } }) => {
+      const { radius, locksOn } = beam ?? {};
+      const given = [
+        ...(radius === undefined ? [] : [`${String(radius)} m wide`]),
+        ...(throughBodies === undefined ? [] : [`through ${throughBodies}`]),
+        ...(locksOn === undefined
+          ? []
+          : [`${String(locksOn.targets)} more in ${String(locksOn.angle)}°`]),
+      ];
+      return given.length === 0 ? [] : [`${name}: ${given.join(', ')}`];
+    });
+    expect(reach.sort()).toEqual([
+      'boar incarnon-form: 2 more in 10°',
+      'boar-prime incarnon-form: 2 more in 10°',
+      'catabolyst primary: 0.7 m wide',
+      'coda-catabolyst primary: 0.7 m wide',
+      'embolist normal: 1 m wide, through none',
+      'glaxion-vandal normal: 2 m wide',
+      'ignis normal: 3 m wide, through all',
+      'ignis-wraith normal: 3 m wide, through all',
+      'lizzie normal: 4 m wide',
+      'phantasma beam: through all',
+      'phantasma-prime beam: through all',
+      'torid incarnon-form: 2.3 m wide, through none',
+    ]);
+  });
+});
