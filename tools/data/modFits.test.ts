@@ -17,6 +17,7 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
   expect([...new Set(compat)].sort()).toEqual([
     'melee : any',
     'melee : any family',
+    'melee : dagger',
     'melee : glaive',
     'primary : any',
     'primary : any BEAM',

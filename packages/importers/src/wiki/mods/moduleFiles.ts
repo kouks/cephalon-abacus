@@ -5,9 +5,9 @@ import { luaModule } from '../lua';
 import type { LuaTable } from '../lua';
 import { wikiPage } from '../modules';
 import type { Note } from '../read';
-import { stringAt, tablesIn } from '../read';
+import { slugOf, stringAt, tablesIn } from '../read';
 
-import type { LeftOutModule, ModImport, ModOverride } from './importMods';
+import type { LeftOutModules, ModImport, ModOverride } from './importMods';
 import { importArcanes, importMods } from './importMods';
 import type { AugmentTargets } from './modTypes';
 import { FILES } from './modTypes';
@@ -22,7 +22,7 @@ export type ModuleSources = {
   readonly modules: Readonly<Record<Folder, string>>;
   readonly overrides: Readonly<Record<Folder, readonly ModOverride[]>>;
   /** Modules a person keeps out, each with its reason. Absent: none. */
-  readonly leftOut?: Readonly<Partial<Record<Folder, readonly LeftOutModule[]>>>;
+  readonly leftOut?: Readonly<Partial<Record<Folder, readonly LeftOutModules[]>>>;
   /** Fixes to the wiki's entries (ABA-491). Absent: none. */
   readonly corrections?: Readonly<Partial<Record<Folder, readonly Correction[]>>>;
   /** The library's sets (`sets/`): a piece of another waits for it. */
@@ -50,17 +50,20 @@ type Judged = {
   readonly reviewed: ReadonlySet<string>;
 };
 
-/** One with notes is out, kept out by a person for a reason or not (ABA-291); one without maps. */
 /**
  * Conclave mods that PvE takes too: the holster reload mods, since Update 17.9 (the wiki's Tactical
  * Reload page: "usable in both PvE and Conclave").
  */
 const IN_PVE: ReadonlySet<string> = new Set(['Tactical Reload', 'Lock and Load', 'Eject Magazine']);
 
-const fromNotes = (module: Module, { notes, reviewed }: Judged): Outcome => {
-  if (!notes.some((note) => note.weapon === module.name)) return 'mapped';
-  return reviewed.has(module.id) ? 'reviewed' : 'notes';
-};
+/** One that is out: kept out by a person for a reason, or else waiting for one (ABA-291). */
+const outOr = ({ id }: Module, { reviewed }: Judged, waiting: 'notes' | 'warframe'): Outcome =>
+  reviewed.has(id) ? 'reviewed' : waiting;
+
+const fromNotes = (module: Module, judged: Judged): Outcome =>
+  judged.notes.some((note) => note.weapon === module.name)
+    ? outOr(module, judged, 'notes')
+    : 'mapped';
 
 /**
  * Whether a module goes in the library (ABA-161): one that maps in full, or whose notes a person has
@@ -71,7 +74,8 @@ const outcomeOf = (module: Module, judged: Judged, sets: ReadonlySet<string>): O
   const { entry, overridden } = judged;
   if (entry['Conclave'] === true && !IN_PVE.has(module.name)) return 'pvp';
   if (module.set !== undefined && !sets.has(module.set)) return 'noSet';
-  if (module.set === undefined && module.compat.slots.includes('warframe')) return 'warframe';
+  if (module.set === undefined && module.compat.slots.includes('warframe'))
+    return outOr(module, judged, 'warframe');
   return overridden.has(module.id) ? 'overridden' : fromNotes(module, judged);
 };
 
@@ -96,7 +100,7 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
   const fixed = tablesIn(table).map(([key, entry]) => corrected(key, entry, options.corrections));
   const entries = new Map(fixed.map((entry) => [stringAt(entry, 'Name'), entry]));
   const overridden = new Set(options.overrides.map((override) => override.module));
-  const reviewed = new Set((sources.leftOut?.[folder] ?? []).map(({ module }) => module));
+  const reviewed = new Set((sources.leftOut?.[folder] ?? []).flatMap(({ modules }) => modules));
   const failed = new Set(
     notes.filter(({ field }) => field.startsWith('schema.')).map(({ weapon }) => weapon),
   );
@@ -108,7 +112,8 @@ export const judged = (folder: Folder, sources: ModuleSources) => {
       outcome: outcomeOf(module, { entry, notes, overridden, reviewed }, sources.sets),
     };
   });
-  return { each, failed: failed.size };
+  // Those a person has read among them aren't waiting: a Warframe's augment has no file here.
+  return { each, failed: [...failed].filter((name) => !reviewed.has(slugOf(name))).length };
 };
 
 /** `library/<folder>/<file>.json` for each file, in the wiki's order. */

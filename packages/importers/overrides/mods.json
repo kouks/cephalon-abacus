@@ -728,7 +728,9 @@
     {
       "module": "amanata-pressure",
       "reason": "Its random status on heavy attacks from a combo of 8x is a hook's (`mod.amanata-pressure`, ABA-526), one a hit, heavy slams' too since Hotfix 44.1.4: never Void or Tau (its page).",
-      "fields": { "hooks": ["mod.amanata-pressure"] }
+      "fields": {
+        "hooks": ["mod.amanata-pressure"]
+      }
     },
     {
       "module": "higasa-serration",
@@ -1626,27 +1628,352 @@
           }
         ]
       }
+    },
+    {
+      "module": "covert-lethality",
+      "reason": "It fits single daggers alone (its page), where the data says any melee weapon. Its +100% finisher damage is left out, as the engine has no finisher attack (Pavel, ABA-433): only its initial combo is in.",
+      "fields": {
+        "compat": {
+          "classes": ["dagger"]
+        },
+        "effects": [
+          {
+            "bucket": "combo.initial",
+            "op": "ADD",
+            "value": 16
+          }
+        ]
+      }
+    },
+    {
+      "module": "aero-periphery",
+      "reason": "No effect on damage (-50% zoom while aim gliding), but it counts toward its set (Pavel, ABA-433).",
+      "fields": {
+        "effects": []
+      }
+    },
+    {
+      "module": "motus-impact",
+      "reason": "No effect on damage in a fight, which has no aerial attacks (+2 m of their range), but it counts toward its set (Pavel, ABA-433).",
+      "fields": {
+        "effects": []
+      }
+    },
+    {
+      "module": "tek-gravity",
+      "reason": "No effect on damage (slams pull enemies in), but it counts toward its set (Pavel, ABA-433).",
+      "fields": {
+        "effects": []
+      }
+    },
+    {
+      "module": "amalgam-barrel-diffusion",
+      "reason": "The game gives 109.5% multishot, which the text rounds to 110% (its page). Its dodge speed is the Warframe's.",
+      "fields": {
+        "exclusiveGroup": "barrel-diffusion",
+        "effects": [
+          {
+            "bucket": "multishot",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.095
+          }
+        ]
+      }
+    },
+    {
+      "module": "amalgam-shotgun-barrage",
+      "reason": "Its revive speed has no effect on damage. Only its fire rate is in.",
+      "fields": {
+        "exclusiveGroup": "shotgun-barrage",
+        "effects": [
+          {
+            "bucket": "fireRate",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "module": "entropy-spike",
+      "reason": "A 20% chance a bolt explodes for 250 Blast on the target, as Thunderbolt's arrows do: no base damage or elemental mod raises it but faction mods do, so faction counts once, and it can't crit or inflict a status (its page). Its +1 'Entropy' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525). It is exclusive to the Bolto (its page).",
+      "fields": {
+        "effects": [],
+        "spawns": [
+          {
+            "id": "entropy-spike",
+            "pct": 1,
+            "damageType": "blast",
+            "flat": 250,
+            "chance": 0.2,
+            "filter": {
+              "attackTags": ["projectile"]
+            },
+            "procRule": "never",
+            "critRule": "never",
+            "factionRule": "once"
+          }
+        ]
+      }
     }
   ],
   "leftOut": [
     {
-      "module": "exalted-blade",
-      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+      "modules": [
+        "intensify",
+        "flawed-intensify",
+        "blind-rage",
+        "transient-fortitude",
+        "power-drift",
+        "overextended",
+        "archon-intensify",
+        "energy-conversion",
+        "precision-intensify",
+        "growing-power",
+        "power-donation",
+        "velox-conclusion",
+        "vome-invocation",
+        "warriors-rest",
+        "controlled-slide",
+        "anchored-glide",
+        "the-relentless-lost"
+      ],
+      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
     },
     {
-      "module": "hysteria",
-      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+      "modules": [
+        "aerial-ace",
+        "cautious-shot",
+        "dispatch-overdrive",
+        "healing-return",
+        "life-strike",
+        "sharpshooter",
+        "guided-ordnance",
+        "narrow-barrel",
+        "targeting-subsystem",
+        "hush",
+        "silent-battery",
+        "suppress",
+        "energizing-shot",
+        "mending-shot",
+        "rhythm-guard",
+        "fass-canticle",
+        "khra-canticle",
+        "netra-invocation",
+        "ris-invocation",
+        "xata-invocation"
+      ],
+      "reason": "No effect on damage: health, energy, noise, accuracy or handling."
     },
     {
-      "module": "primal-fury",
-      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+      "modules": [
+        "aerodynamic",
+        "brief-respite",
+        "combat-discipline",
+        "dreamers-bond",
+        "emp-aura",
+        "enemy-radar",
+        "energy-siphon",
+        "loot-detector",
+        "physique",
+        "rejuvenation",
+        "sentient-training",
+        "shepherd",
+        "sprint-boost",
+        "stand-united",
+        "toxin-resistance",
+        "summoners-wrath"
+      ],
+      "reason": "An aura with no effect on damage."
     },
     {
-      "module": "ravenous-wraith",
-      "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
+      "modules": [
+        "adaptation",
+        "agility-drift",
+        "antitoxin",
+        "archon-continuity",
+        "archon-flow",
+        "archon-stretch",
+        "armored-agility",
+        "aviator",
+        "battering-maneuver",
+        "catalyzing-shields",
+        "constitution",
+        "continuity",
+        "cunning-drift",
+        "diamond-skin",
+        "endurance-drift",
+        "enemy-sense",
+        "energy-nexus",
+        "equilibrium",
+        "equilibrium-pinnacle-pack",
+        "evasive-recovery",
+        "fast-deflection",
+        "firewalker",
+        "flame-repellent",
+        "flawed-antitoxin",
+        "flawed-continuity",
+        "flawed-diamond-skin",
+        "flawed-enemy-sense",
+        "flawed-equilibrium",
+        "flawed-fast-deflection",
+        "flawed-flame-repellent",
+        "flawed-flow",
+        "flawed-heavy-impact",
+        "flawed-insulation",
+        "flawed-lightning-rod",
+        "flawed-maglev",
+        "flawed-quick-thinking",
+        "flawed-redirection",
+        "flawed-reflection",
+        "flawed-rush",
+        "flawed-steel-fiber",
+        "flawed-streamline",
+        "flawed-stretch",
+        "flawed-thiefs-wit",
+        "flawed-vitality",
+        "fleeting-expertise",
+        "flow",
+        "fortitude",
+        "handspring",
+        "health-conversion",
+        "heavy-impact",
+        "ice-spring",
+        "insulation",
+        "kavats-grace",
+        "lightning-dash",
+        "lightning-rod",
+        "maglev",
+        "master-thief",
+        "mobilize",
+        "narrow-minded",
+        "natural-talent",
+        "pain-threshold",
+        "patagium",
+        "peculiar-audience",
+        "peculiar-bloom",
+        "peculiar-end",
+        "peculiar-growth",
+        "piercing-step",
+        "preparation",
+        "primed-continuity",
+        "primed-flow",
+        "primed-redirection",
+        "primed-sure-footed",
+        "primed-vigor",
+        "quick-thinking",
+        "rage",
+        "rapid-resilience",
+        "redirection",
+        "reflection",
+        "regenerating-vitality",
+        "rending-turn",
+        "retribution",
+        "rolling-guard",
+        "rush",
+        "shock-absorbers",
+        "speed-drift",
+        "stealth-drift",
+        "steel-fiber",
+        "streamline",
+        "streamlined-form",
+        "stretch",
+        "sure-footed",
+        "thiefs-wit",
+        "toxic-flight",
+        "undying-will",
+        "vigor",
+        "vitality",
+        "warm-coat"
+      ],
+      "reason": "A Warframe mod with no effect on a weapon's damage: survival, movement, energy or loot."
     },
     {
-      "module": "serene-storm",
+      "modules": [
+        "finishing-touch",
+        "savage-silence",
+        "radiant-finish",
+        "fatal-teleport",
+        "hunters-bonesaw",
+        "parry",
+        "flawed-parry"
+      ],
+      "reason": "It raises finishers or parries, and the engine has no finisher attack."
+    },
+    {
+      "modules": [
+        "guardian-derision",
+        "reflex-guard",
+        "focused-defense",
+        "electromagnetic-shielding",
+        "avenging-truth"
+      ],
+      "reason": "It comes from blocking or being hit, and a fight has no enemy attacks."
+    },
+    {
+      "modules": [
+        "pistol-ammo-mutation",
+        "primed-pistol-ammo-mutation",
+        "rifle-scavenger",
+        "pistol-scavenger",
+        "shotgun-scavenger",
+        "sniper-scavenger"
+      ],
+      "reason": "It is about ammo pickups, and a fight has none."
+    },
+    {
+      "modules": [
+        "melee-riven-mod",
+        "pistol-riven-mod",
+        "rifle-riven-mod",
+        "shotgun-riven-mod",
+        "zaw-riven-mod",
+        "kitgun-riven-mod"
+      ],
+      "reason": "A Riven's placeholder: a Riven comes from its stats (`rivenOf`)."
+    },
+    {
+      "modules": ["provoked", "flawed-provoked"],
+      "reason": "Damage while the Warframe is bleeding out, which a fight never has."
+    },
+    {
+      "modules": ["gale-kick"],
+      "reason": "It raises jump kicks, which the weapon data has no attack for."
+    },
+    {
+      "modules": ["hall-of-malevolence"],
+      "reason": "It raises the damage of Mirage's clones, which the library doesn't have."
+    },
+    {
+      "modules": ["piercing-navigator"],
+      "reason": "It raises a projectile that Ivara steers with Navigator, which a fight doesn't do."
+    },
+    {
+      "modules": ["kumihimo-loading"],
+      "reason": "It loads the dice of Koumei's Kumihimo, an ability, not a weapon."
+    },
+    {
+      "modules": ["adhesive-blast"],
+      "reason": "Its grenades stick to surfaces, which changes nothing about a hit."
+    },
+    {
+      "modules": ["corroding-barrage"],
+      "reason": "Archived: Viral Tempest replaced it in Update 34."
+    },
+    {
+      "modules": ["viral-tempest"],
+      "reason": "Viral on the enemy, which the fight's own Viral stacks set."
+    },
+    {
+      "modules": ["winds-of-purity", "disarming-purity", "neutralizing-justice"],
+      "reason": "Nothing but its Syndicate's radial effect reaches damage, and the engine has none yet (ABA-525)."
+    },
+    {
+      "modules": ["archon-vitality", "coaction-drift", "vigorous-swap"],
+      "reason": "The library has it as a buff (`buffs/warframeMods.json`)."
+    },
+    {
+      "modules": ["exalted-blade", "hysteria", "primal-fury", "ravenous-wraith", "serene-storm"],
       "reason": "A stance of an exalted weapon, which the library has with its combos (`stances/`, ABA-447)."
     }
   ],

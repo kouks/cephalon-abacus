@@ -23,8 +23,11 @@ const modOverrideSchema = z.strictObject({
   fields: z.record(z.string(), z.unknown()),
 });
 
-/** A module a person has looked at and keeps out, and why: one that needs a hook (ABA-291). */
-const leftOutSchema = z.strictObject({ module: z.string().min(1), reason: z.string().min(1) });
+/** Modules a person has looked at and keeps out, all for one reason (ABA-291, ABA-533). */
+const leftOutSchema = z.strictObject({
+  modules: z.array(z.string().min(1)).min(1),
+  reason: z.string().min(1),
+});
 
 export const modOverridesFileSchema = z.strictObject({
   overrides: z.array(modOverrideSchema),
@@ -33,7 +36,7 @@ export const modOverridesFileSchema = z.strictObject({
   corrections: z.array(correctionSchema).default([]),
 });
 
-export type LeftOutModule = z.infer<typeof leftOutSchema>;
+export type LeftOutModules = z.infer<typeof leftOutSchema>;
 
 export type ModOverride = z.infer<typeof modOverrideSchema>;
 

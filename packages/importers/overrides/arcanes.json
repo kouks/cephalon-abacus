@@ -1173,135 +1173,152 @@
   ],
   "leftOut": [
     {
-      "module": "arcane-bellicose",
+      "modules": [
+        "arcane-expertise",
+        "arcane-bellicose",
+        "arcane-camisado",
+        "arcane-ice-storm",
+        "arcane-impetus",
+        "arcane-power-ramp",
+        "molt-augmented",
+        "molt-vigor"
+      ],
       "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
     },
     {
-      "module": "arcane-camisado",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+      "modules": [
+        "arcane-aegis",
+        "arcane-agility",
+        "arcane-barricade",
+        "arcane-barrier",
+        "arcane-battery",
+        "arcane-blessing",
+        "arcane-bodyguard",
+        "arcane-circumvent",
+        "arcane-concentration",
+        "arcane-consequence",
+        "arcane-deflection",
+        "arcane-double-back",
+        "arcane-energize",
+        "arcane-eruption",
+        "arcane-escapist",
+        "arcane-excision",
+        "arcane-glacier",
+        "arcane-grace",
+        "arcane-guardian",
+        "arcane-healing",
+        "arcane-ice",
+        "arcane-intention",
+        "arcane-investment",
+        "arcane-nullifier",
+        "arcane-persistence",
+        "arcane-phantasm",
+        "arcane-pulse",
+        "arcane-rapport",
+        "arcane-reaper",
+        "arcane-resistance",
+        "arcane-sculptor",
+        "arcane-steadfast",
+        "arcane-tanker",
+        "arcane-transposition",
+        "arcane-trickery",
+        "arcane-ultimatum",
+        "arcane-universal-fallout",
+        "arcane-victory",
+        "arcane-warmth",
+        "molt-efficiency",
+        "molt-reconstruct",
+        "theorem-infection"
+      ],
+      "reason": "A Warframe arcane with no effect on a weapon's damage: survival, movement, energy or abilities."
     },
     {
-      "module": "arcane-ice-storm",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+      "modules": [
+        "emergence-dissipate",
+        "emergence-renewed",
+        "emergence-savior",
+        "magus-anomaly",
+        "magus-cadence",
+        "magus-cloud",
+        "magus-drive",
+        "magus-elevate",
+        "magus-firewall",
+        "magus-glitch",
+        "magus-husk",
+        "magus-lockdown",
+        "magus-melt",
+        "magus-nourish",
+        "magus-overload",
+        "magus-phase",
+        "magus-repair",
+        "magus-replenish",
+        "magus-revert",
+        "magus-vigor",
+        "zid-an-osbok",
+        "zid-an-sek-eel"
+      ],
+      "reason": "An Operator or Tektolyst arcane with no effect on a weapon's damage."
     },
     {
-      "module": "arcane-impetus",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
+      "modules": ["magus-accelerant", "magus-destruct"],
+      "reason": "The library has it as a debuff (`debuffs/vulnerability.json`)."
     },
     {
-      "module": "arcane-power-ramp",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
-    },
-    {
-      "module": "exodia-brave",
+      "modules": [
+        "exodia-brave",
+        "exodia-contagion",
+        "exodia-epidemic",
+        "exodia-force",
+        "exodia-hunt",
+        "exodia-might",
+        "exodia-triumph",
+        "exodia-valor"
+      ],
       "reason": "A Zaw arcane, and the library has no Zaws."
     },
     {
-      "module": "exodia-contagion",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-epidemic",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-force",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-hunt",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-might",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-triumph",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "exodia-valor",
-      "reason": "A Zaw arcane, and the library has no Zaws."
-    },
-    {
-      "module": "melee-fortification",
+      "modules": ["melee-fortification"],
       "reason": "No effect on damage: armor for the wearer."
     },
     {
-      "module": "melee-vortex",
+      "modules": ["melee-vortex"],
       "reason": "No effect on damage: it pulls enemies in."
     },
     {
-      "module": "molt-augmented",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
-    },
-    {
-      "module": "molt-vigor",
-      "reason": "Raises ability strength, not a weapon stat: the build's own ability strength covers it."
-    },
-    {
-      "module": "pax-bolt",
+      "modules": [
+        "pax-bolt",
+        "pax-charge",
+        "pax-seeker",
+        "pax-soar",
+        "residual-boils",
+        "residual-malodor",
+        "residual-shock",
+        "residual-viremia"
+      ],
       "reason": "A Kitgun arcane, and the library has no Kitguns."
     },
     {
-      "module": "pax-charge",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "pax-seeker",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "pax-soar",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "primary-exhilarate",
+      "modules": ["primary-exhilarate"],
       "reason": "No effect on damage: energy regeneration."
     },
     {
-      "module": "primary-obstruct",
+      "modules": ["primary-obstruct"],
       "reason": "No effect on damage: it jams enemy weapons."
     },
     {
-      "module": "residual-boils",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "residual-malodor",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "residual-shock",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "residual-viremia",
-      "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "secondary-dauntless",
+      "modules": ["secondary-dauntless"],
       "reason": "It spends the player's own Overguard for base damage, which the engine doesn't model (ABA-491)."
     },
     {
-      "module": "secondary-targe",
+      "modules": ["secondary-targe"],
       "reason": "No effect on damage: shields for the wearer."
     },
     {
-      "module": "magus-aggress",
+      "modules": ["magus-aggress"],
       "reason": "An Operator arcane, which a player wears beside the Warframe's two: the library has it as a buff (`buffs/operator.json`)."
     },
     {
-      "module": "zid-an-asheir",
-      "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
-    },
-    {
-      "module": "zid-an-haras",
-      "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
-    },
-    {
-      "module": "zid-an-uskos",
+      "modules": ["zid-an-asheir", "zid-an-haras", "zid-an-uskos"],
       "reason": "A Tektolyst Artifact, which a player wears beside the Warframe's two arcanes: the library has it as a buff (`buffs/operator.json`)."
     }
   ]

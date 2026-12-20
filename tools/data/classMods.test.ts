@@ -139,6 +139,22 @@ describe('Thunderbolt and Concealed Explosives: a chance of 250 Blast a projecti
     expect(explosives(['hornet-strike', 'heated-charge'])).toBeCloseTo(0.8 * 250, 9);
     expect(explosives(['barrel-diffusion'])).toBeCloseTo(2.2 * 0.8 * 250, 9);
   });
+
+  it('adds 20% of 250 to a Bolto’s bolt with Entropy Spike (its page, ABA-533)', () => {
+    expect(boltOf('bolto', 'entropy-spike')).toBeCloseTo(0.2 * 250, 9);
+  });
+});
+
+describe('the Amalgam mods that are the plain mod with less (their pages, ABA-533)', () => {
+  it('Barrel Diffusion: +109.5% multishot, which its text rounds', () => {
+    const lex = { weaponId: 'lex', modules: ['amalgam-barrel-diffusion'] };
+    expect(ratioOf(lex, multishot)).toBeCloseTo(2.095, 9);
+  });
+
+  it('Shotgun Barrage: +85% fire rate', () => {
+    const hek = { weaponId: 'hek', modules: ['amalgam-shotgun-barrage'] };
+    expect(ratioOf(hek, fireRate)).toBeCloseTo(1.85, 9);
+  });
 });
 
 describe('the Amalgam mods’ buffs, another weapon’s (their pages, ABA-541)', () => {

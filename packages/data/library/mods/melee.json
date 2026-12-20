@@ -277,6 +277,21 @@
       ]
     },
     {
+      "id": "covert-lethality",
+      "name": "Covert Lethality",
+      "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeStealthLethalMod",
+      "source": "https://wiki.warframe.com/w/Covert_Lethality",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": ["+16 Initial Combo", "+100% Finisher Damage"],
+      "compat": { "slots": ["melee"], "classes": ["dagger"] },
+      "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 16 }]
+    },
+    {
       "id": "disciplines-merit",
       "name": "Discipline's Merit",
       "uniqueName": "/Lotus/Upgrades/EmpoweredHeavyMelee/CertainStrike",
@@ -1177,6 +1192,22 @@
       "effects": [{ "bucket": "damage.element.heat", "op": "STACKING_MULTIPLY", "value": 0.9 }]
     },
     {
+      "id": "motus-impact",
+      "name": "Motus Impact",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModC",
+      "source": "https://wiki.warframe.com/w/Motus_Impact",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["Increase range of aerial melee attacks by +2m."],
+      "compat": { "slots": ["melee"] },
+      "set": "motus",
+      "effects": []
+    },
+    {
       "id": "north-wind",
       "name": "North Wind",
       "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFreezeDamageMod",
@@ -1793,6 +1824,22 @@
       "description": ["+150% Puncture"],
       "compat": { "slots": ["melee"] },
       "effects": [{ "bucket": "damage.ips.puncture", "op": "STACKING_MULTIPLY", "value": 1.5 }]
+    },
+    {
+      "id": "tek-gravity",
+      "name": "Tek Gravity",
+      "uniqueName": "/Lotus/Upgrades/Mods/Sets/Tek/MeleeTekGravityMod",
+      "source": "https://wiki.warframe.com/w/Tek_Gravity",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["Slam Attacks in the Marked Zone pull all enemies within 20m."],
+      "compat": { "slots": ["melee"] },
+      "set": "tek",
+      "effects": []
     },
     {
       "id": "true-punishment",

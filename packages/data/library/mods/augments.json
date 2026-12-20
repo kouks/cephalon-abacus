@@ -506,6 +506,34 @@
       "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 1.4 }]
     },
     {
+      "id": "entropy-spike",
+      "name": "Entropy Spike",
+      "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/BoltoMod",
+      "source": "https://wiki.warframe.com/w/Entropy_Spike",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["+20% Chance to Explode (Use with Caution)", "+1 'Entropy'"],
+      "compat": { "slots": ["secondary"], "families": ["bolto"] },
+      "effects": [],
+      "spawns": [
+        {
+          "id": "entropy-spike",
+          "pct": 1,
+          "damageType": "blast",
+          "flat": 250,
+          "chance": 0.2,
+          "filter": { "attackTags": ["projectile"] },
+          "procRule": "never",
+          "critRule": "never",
+          "factionRule": "once"
+        }
+      ]
+    },
+    {
       "id": "eroding-blight",
       "name": "Eroding Blight",
       "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/EmbolistMod",

@@ -59,6 +59,7 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
     JSON.parse(read(`packages/importers/overrides/${folder}.json`)),
   );
   const { overrides, corrections } = file;
+  const reviewed = file.leftOut.flatMap(({ modules }) => modules);
   const source = read(`packages/importers/wiki/${folder}.lua`);
   const imported = importer({ source, gameVersion, overrides, corrections, augments: weapons });
 
@@ -95,9 +96,17 @@ describe.each(SETS)('the wiki’s $title, imported', ({ folder, key, importer, l
     expect(imported.modules.length).toBeGreaterThan(least);
   });
 
-  it('keeps a module out for its reason only while it has notes the wiki gives it (ABA-291)', () => {
-    const noted = new Set(imported.notes.map(({ weapon }) => slugOf(weapon)));
-    expect(file.leftOut.filter(({ module }) => !noted.has(module))).toEqual([]);
+  it('keeps a module out for its reason only while it has notes the wiki gives it, or is a Warframe’s (ABA-291)', () => {
+    const noted = imported.notes.map(({ weapon }) => slugOf(weapon));
+    const ofWarframes = imported.modules.filter(({ compat }) => compat.slots.includes('warframe'));
+    const outside = new Set([...noted, ...ofWarframes.map(({ id }) => id)]);
+    expect(reviewed.filter((id) => !outside.has(id))).toEqual([]);
+  });
+
+  it('keeps a module out for one reason, and never one an override brings in (ABA-533)', () => {
+    const brought = new Set(overrides.map(({ module }) => module));
+    expect(reviewed.filter((id, index) => reviewed.indexOf(id) !== index)).toEqual([]);
+    expect(reviewed.filter((id) => brought.has(id))).toEqual([]);
   });
 
   it('has no override for an entry the wiki doesn’t have', () => {
@@ -120,6 +129,7 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
       arcanes: read('packages/importers/wiki/arcanes.lua'),
     },
     overrides: { mods: mods.overrides, arcanes: arcanes.overrides },
+    leftOut: { mods: mods.leftOut, arcanes: arcanes.leftOut },
     corrections: { mods: mods.corrections, arcanes: arcanes.corrections },
     sets: new Set(sets.items.map(({ id }) => id)),
     weapons,
@@ -137,13 +147,21 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
     ['blind-shot', 'pvp'],
     ['tactical-reload', 'mapped'],
     ['augur-message', 'mapped'],
-    ['vitality', 'warframe'],
+    ['vitality', 'reviewed'],
+    ['finishing-touch', 'reviewed'],
+    ['acid-shells', 'notes'],
     ['vigilante-pursuit', 'mapped'],
     ['primary-acuity', 'overridden'],
   ])('judges %s %s', (id, outcome) => {
     expect(judged('mods', sources).each.find(({ module }) => module.id === id)?.outcome).toBe(
       outcome,
     );
+  });
+
+  it('has no Warframe mod outside a set that nobody has read (ABA-533)', () => {
+    const { each } = judged('mods', sources);
+    const unread = each.filter(({ outcome }) => outcome === 'warframe');
+    expect(unread.map(({ module }) => module.id)).toEqual([]);
   });
 
   it('leaves out a piece of a set the library lacks', () => {

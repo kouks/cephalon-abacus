@@ -33,6 +33,34 @@
       ]
     },
     {
+      "id": "amalgam-barrel-diffusion",
+      "name": "Amalgam Barrel Diffusion",
+      "uniqueName": "/Lotus/Upgrades/Mods/DualSource/Pistol/MultishotDodgeMod",
+      "source": "https://wiki.warframe.com/w/Amalgam_Barrel_Diffusion",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "amalgam",
+      "drain": 10,
+      "polarity": "madurai",
+      "description": ["+110% Multishot", "+60% Dodge Speed"],
+      "compat": {
+        "slots": ["secondary"],
+        "classes": [
+          "pistol",
+          "dual-pistol",
+          "shotgun-sidearm",
+          "dual-shotgun",
+          "thrown",
+          "crossbow",
+          "tome"
+        ]
+      },
+      "exclusiveGroup": "barrel-diffusion",
+      "effects": [{ "bucket": "multishot", "op": "STACKING_MULTIPLY", "value": 1.095 }]
+    },
+    {
       "id": "anemic-agility",
       "name": "Anemic Agility",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedFireRateDamagePistol",

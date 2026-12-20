@@ -1,7 +1,7 @@
 /**
  * `pnpm data:modules --game-version <v>`: writes `library/mods/` and `library/arcanes/` from the
  * wiki's modules in `packages/importers/wiki/` and the overrides (ABA-161), and says what it left
- * out and why: each module a person keeps out, with its reason (ABA-291). Only this writes those files.
+ * out and why: the modules a person keeps out, by reason (ABA-291). Only this writes those files.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -62,11 +62,11 @@ const sources: ModuleSources = {
 const REASONS = {
   mapped: 'mapped in full',
   overridden: 'with overrides',
-  reviewed: 'left out: reviewed, each for its reason below',
+  reviewed: 'left out: reviewed, for the reasons below',
   notes: 'left out: notes with no override',
   pvp: 'left out: Conclave (PvP) only',
   noSet: 'left out: a set the library lacks',
-  warframe: 'left out: a Warframe mod outside a set',
+  warframe: 'left out: a Warframe mod outside a set, not reviewed',
 } as const;
 
 for (const folder of FOLDERS) {
@@ -82,5 +82,6 @@ for (const folder of FOLDERS) {
     const count = each.filter((one) => one.outcome === outcome).length;
     console.log(`${folder}: ${reason} ${String(count)}`);
   }
-  for (const { module, reason } of files[folder].leftOut) console.log(`  ${module}: ${reason}`);
+  for (const { modules, reason } of files[folder].leftOut)
+    console.log(`  ${reason} ${modules.join(', ')}`);
 }
