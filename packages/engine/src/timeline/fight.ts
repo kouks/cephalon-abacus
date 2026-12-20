@@ -15,7 +15,7 @@ import { type GroupRecord, groupRecorderOf } from './groupRecord';
 import { firstTurn } from './rotation';
 import { type Handler, runUntil } from './run';
 import { sniperStart } from './sniper';
-import { loaded } from './weaponCycle';
+import { firstShotEnds, loaded } from './weaponCycle';
 
 /** How a fight went: its hits and ticks, what changed over it, and its end. */
 export type Fought = Recorded & {
@@ -24,6 +24,8 @@ export type Fought = Recorded & {
   readonly swaps: readonly Swap[];
   readonly refilled: readonly Refilled[];
   readonly diedAt?: number;
+  /** When the first shot let the weapon go: a fight lasts at least until then (ABA-643). */
+  readonly firstShotEnds: number;
   /** A group fight's enemies as it started, and its record (BIBLE §18). Absent: one enemy. */
   readonly group?: GroupRecord & { readonly start: readonly Foe[] };
 };
@@ -67,7 +69,7 @@ const startOf = (setup: Context, target: number) => {
     ...turn,
     ...switching.state,
   };
-  return { state, events: [...start.next, ...switching.next] };
+  return { state, events: [...start.next, ...switching.next], ends: firstShotEnds(cycle) };
 };
 
 /**
@@ -102,6 +104,7 @@ export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
     ...marks,
     ...recorded,
     ...group,
+    firstShotEnds: start.ends,
     ...(died !== undefined && { diedAt: died }),
   };
 };

@@ -6,6 +6,7 @@ import type { Setup } from '@/testing/stats';
 import { measure } from '@/testing/stats';
 
 import { cycleOf } from './cycle';
+import { firstShotEnds } from './weaponCycle';
 
 const CHARGE = { trigger: 'charge', fireRate: 2, chargeTime: 0.5 };
 const BURST = { trigger: 'burst', fireRate: 5, burstCount: 3, burstDelay: 0.061 };
@@ -13,6 +14,9 @@ const THROW = { flags: ['canHeadshot', 'canCrit', 'reloadsAfter'] };
 const HIDES = {
   ammo: { magazine: 2, reloadStyle: 'magazine', reloadTime: 1, reloadHidesDelay: true },
 };
+
+const SPOOL = { shotsToMax: 2, startRate: 0.5, perShot: 0.25 };
+const ONE_HIDDEN = { ammo: { ...HIDES.ammo, magazine: 1 } };
 
 const cycleFor = (setup: Setup) => {
   const { weapon, ...built } = measure(setup);
@@ -81,5 +85,18 @@ describe('a firing mode’s cycle', () => {
     const { effectiveFireRate, shootingProportion } = built.rates;
     const events = scheduleOf(cycleOf(weapon, built), 300);
     expect(shotsPerSecond(events)).toBeCloseTo(effectiveFireRate * shootingProportion, 9);
+  });
+
+  it.each([
+    ['the fire delay, auto', {}, 0.125],
+    ['the charge and the fire delay', { attack: { ...CHARGE, afterCharge: 'fireDelay' } }, 1],
+    ['the charge and a reload', { attack: { ...CHARGE, afterCharge: 'reload' } }, 2.5],
+    ['the burst delay', { attack: BURST }, 0.061],
+    ['the delay at its spool-up’s rate', { attack: { spool: SPOOL } }, 1 / 6],
+    ['the fire delay and a reload, a throw', { attack: THROW }, 2.125],
+    ['the fire delay, where a reload would hide it', { weaponChange: HIDES }, 0.125],
+    ['a reload hiding the delay, a magazine of one', { weaponChange: ONE_HIDDEN }, 1],
+  ])('lets the weapon go after its first shot with %s (ABA-643)', (_name, setup, at) => {
+    expect(firstShotEnds(cycleFor(setup))).toBeCloseTo(at, 12);
   });
 });

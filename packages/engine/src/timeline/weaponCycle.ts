@@ -74,6 +74,18 @@ const afterShot = (cycle: Cycle, { at, weight }: Fire, state: CycleState): Next 
 };
 
 /**
+ * When a magazine's first shot lets the weapon go (ABA-643): after its charge and the wait for the
+ * next shot, or the reload, where the magazine holds that one shot.
+ */
+export const firstShotEnds = (cycle: Cycle): number => {
+  const state = { left: cycle.magazine, fired: 0, shots: 0 };
+  const shot = shotFrom(cycle, 0, state);
+  const [next] = afterShot(cycle, shot, state).next;
+  if (next?.kind === 'fire') return next.at - next.weight * cycle.charge;
+  return (next?.at ?? shot.at) + cycle.reload;
+};
+
+/**
  * The rounds left, as the magazine's counter shows them (ABA-549): the share of its shots left, of
  * its rounds, so a shot that costs more rounds takes more, and ammo efficiency less. None where the
  * weapon has no magazine, or its shots cost nothing.
