@@ -71,6 +71,8 @@ export type CollectedSpawn = Omit<SpawnInstance, 'damageType'> & {
 export type Conversion = Omit<Convert, 'to'> & {
   readonly to: DamageType;
   readonly source: Source;
+  /** The conditional that has to be on, by its key: an Incarnon form's (ABA-485). Absent: none. */
+  readonly during?: string;
 };
 
 /** Rounds a module puts back in the magazine on a trigger (BIBLE §14, ABA-559). */

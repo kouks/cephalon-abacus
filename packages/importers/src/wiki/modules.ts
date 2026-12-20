@@ -69,7 +69,7 @@ const GENESIS = [
 
 /**
  * The pages that list an Incarnon weapon's evolutions (ABA-260), by the file each is saved as:
- * each Genesis's, and the Onos's, Praedos's and Thalys's own (ABA-483).
+ * each Genesis's, and the Onos's, Praedos's, Ruvox's and Thalys's own (ABA-483, ABA-485).
  */
 export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
   ...Object.fromEntries(
@@ -77,6 +77,7 @@ export const EVOLUTION_PAGES: Readonly<Record<string, string>> = {
   ),
   onos: 'Onos',
   praedos: 'Praedos',
+  ruvox: 'Ruvox',
   thalys: 'Thalys',
 };
 

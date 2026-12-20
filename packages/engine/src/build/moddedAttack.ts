@@ -32,7 +32,10 @@ const modOnce = (loadout: Loadout, attack: Attack, { selection, moment }: At) =>
   const holster = build.holsterReload === true;
   const cast = reloadCaster(loadout) !== undefined;
   const stats = attackStats(weapon, attack, { totals, procTotals, assumptions, holster, cast });
-  const converts = convertsAt(collected.converts, 'modded', selection.attackTags);
+  const converts = convertsAt(collected.converts, 'modded', {
+    tags: selection.attackTags,
+    stacks: moment.stacks,
+  });
   const context = { build, library, contributions, totals, assumptions, converts };
   return { moment, totals, procTotals, stats, composition: composeDamage(weapon, attack, context) };
 };

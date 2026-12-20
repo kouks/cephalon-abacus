@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { attackSchema } from './attack';
+import { convertSchema } from './convert';
 import { checkAttacks } from './weaponAttacks';
 import { effectSchema } from './effect';
 import { moduleSchema, polaritySchema } from './module';
@@ -94,6 +95,8 @@ const incarnonSchema = object({
   attacks: z.array(attackSchema).readonly(),
   charge: chargeSchema,
   evolutions: list(object({ tier: positiveInt, choices: z.array(moduleSchema).min(1).readonly() })),
+  /** What the form turns the weapon's damage into: Ruvox's Impact into Puncture (ABA-485). */
+  converts: convertSchema.exactOptional(),
 }).refine(({ attacks, charge }) => attacks.length > 0 || charge.source === 'heavyAtCombo', {
   error: "A gun's form fires an attack of its own",
   path: ['attacks'],

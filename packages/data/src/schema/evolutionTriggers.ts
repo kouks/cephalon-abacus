@@ -31,6 +31,8 @@ export const EVOLUTION_TRIGGERS = [
   'whileFewStatuses',
   /** Against an enemy with Electricity on it: Stormburst. */
   'whileEnemyElectrified',
+  /** With enemies on the spikes of Ruvox's heavy slam in its form: Vulnerability Serum (ABA-485). */
+  'whileImpaled',
 ] as const;
 
 export type EvolutionTrigger = (typeof EVOLUTION_TRIGGERS)[number];

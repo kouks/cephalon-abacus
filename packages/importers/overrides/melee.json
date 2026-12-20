@@ -700,6 +700,19 @@
           }
         }
       ]
+    },
+    {
+      "weapon": "ruvox",
+      "reason": "Its form converts 100% of its Impact damage to Puncture (its page, ABA-485), which the evolutions table says in words no bucket has. Before its mods, as the arsenal shows its damage as Puncture in the form, so Puncture mods raise it and Impact mods don't: the page doesn't say which.",
+      "fields": {
+        "incarnon": {
+          "converts": {
+            "from": ["impact"],
+            "to": "puncture",
+            "at": "base"
+          }
+        }
+      }
     }
   ]
 }

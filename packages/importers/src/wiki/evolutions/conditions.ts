@@ -76,7 +76,7 @@ export const REASONS: readonly (readonly [RegExp, string])[] = [
   [/instantly reload/i, 'reloads the guns, which waits for a fight with more than one weapon'],
   [/ammo restored|replenish/i, 'fills the ammo pool, which a fight never runs out of'],
   [
-    /accuracy|recoil|health per second|heal regen|overshield|parkour|stun|parry|blocking|follow through/i,
+    /movement speed|mid-air jumps|accuracy|recoil|health per second|heal regen|overshield|parkour|stun|parry|blocking|follow through/i,
     'no effect on damage',
   ],
 ];
