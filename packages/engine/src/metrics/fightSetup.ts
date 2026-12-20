@@ -14,7 +14,7 @@ import type { Foe } from '@/timeline/foe';
 import type { Armed, Setup, Switching } from '@/timeline/fighting';
 import { GATE_WINDOW } from '@/timeline/gate';
 import { isPerShot } from '@/timeline/firstShot';
-import { type InFight, isEarning } from '@/timeline/switches';
+import { isEarning } from '@/timeline/switches';
 
 import type { Arming } from './arming';
 import { armedAtStacks, armedOf } from './arming';
@@ -23,6 +23,7 @@ import { incarnonSetupOf, outOfForm } from './incarnonSetup';
 import { enemyCaps } from './enemyCaps';
 import { startingOf } from './enemyStatuses';
 import { swungOf, timedCombo } from './comboOf';
+import { metInFight } from './metInFight';
 
 /** The shield gate's window, open from the start if the scenario says shields just broke (T-49). */
 const windowOf = ({ gated }: Defence) =>
@@ -36,14 +37,6 @@ const weakPointOf = ({ strikes: [shot] }: Armed) => {
   const onWeak = hit.filter(({ part }) => part.bodyParts.includes('weakPoint'));
   return onWeak.length === 0 ? 0 : shareOf(onWeak) / shareOf(hit);
 };
-
-/** With casts in the fight, on-cast conditionals earn stacks from them, not stay as set (ABA-341). */
-const castingIn = (conditionals: readonly Conditional[], isCasting: boolean): readonly InFight[] =>
-  isCasting
-    ? conditionals.map((each) =>
-        each.trigger === 'onAbilityCast' ? { ...each, earnsInFight: true as const } : each,
-      )
-    : conditionals;
 
 /** The firing mode built at each stack count of the build's switches, if some earn stacks. */
 type Armable = {
@@ -63,12 +56,15 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
   const { castRate = 0 } = scenario;
   // A group's own kills meet on-kill triggers in place of the kill rate (BIBLE §18).
   const killRate = scenario.group === undefined ? (scenario.killRate ?? 0) : 0;
-  const conditionals = castingIn(loadout.collected.conditionals, castRate > 0 || castsToReload);
+  const isMelee = loadout.weapon.melee !== undefined;
+  const fought = { isMelee, castsToReload };
+  const conditionals = metInFight(loadout.collected.conditionals, scenario, fought);
   if (!isSwitching(conditionals, loadout, castRate)) return undefined;
   const switching: Switching = {
     conditionals,
     armedAt: armedAtStacks(loadout, arming),
     weakPoint: weakPointOf(armed),
+    isMelee,
   };
   return {
     ...switching,

@@ -1,3 +1,4 @@
+import type { Trigger } from '@abacus/data/schema/condition';
 import type { Conditionals } from '@abacus/data/schema/conditionals';
 
 import { defined } from '@/ui/props';
@@ -23,19 +24,24 @@ type IsSpent = NonNullable<ConditionalListProps['isSpent']>;
 type Noting = {
   readonly isSpent: IsSpent;
   readonly buffIds: readonly string[];
-  /** Whether the fight casts abilities at a rate, which meets on-cast triggers (ABA-341). */
-  readonly isCasting: boolean;
+  /** The triggers held otherwise that the fight meets: casts at a rate, a melee weapon's kills. */
+  readonly met: readonly Trigger[];
   /** What spends the stacks: a shot, or a melee weapon's swing (ABA-384). */
   readonly shot: string;
 };
 
-const notesOf = (switched: Switched, { isSpent, buffIds, isCasting, shot }: Noting) => {
+const notesOf = (switched: Switched, { isSpent, buffIds, met, shot }: Noting) => {
   if (switched.trigger === 'whileAiming') return { setBy: AIMING };
   if (buffIds.includes(switched.source.id)) return { setBy: CHIP };
-  const isMet = isCasting && switched.trigger === 'onAbilityCast';
-  if (isMet || !isNeverMet(switched.trigger)) return {};
+  if (met.includes(switched.trigger) || !isNeverMet(switched.trigger)) return {};
   return { note: isSpent(switched) ? `the next ${shot} spends them` : NEVER_MET };
 };
+
+/** The triggers the fight meets though it holds them otherwise (ABA-341, ABA-608). */
+const metIn = ({ castRate, hasMeleeKills }: ConditionalListProps): readonly Trigger[] => [
+  ...((castRate?.value ?? 0) > 0 ? (['onAbilityCast'] as const) : []),
+  ...(hasMeleeKills === true ? (['onMeleeKill'] as const) : []),
+];
 
 /** The stats a module reads, on its row. */
 const readerParts = (reader: PlayerReader | undefined) =>
@@ -69,7 +75,7 @@ const rowsOf = (props: ConditionalListProps, switches: readonly Switched[]) => {
   const noting = {
     isSpent,
     buffIds: props.buffIds ?? [],
-    isCasting: (props.castRate?.value ?? 0) > 0,
+    met: metIn(props),
     shot: props.shot ?? 'shot',
   };
   const readerOf = (id: string) => readers.find(({ moduleId }) => moduleId === id);

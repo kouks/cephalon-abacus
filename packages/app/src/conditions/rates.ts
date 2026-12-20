@@ -22,6 +22,9 @@ const KILLS: Rate = {
   meets: new Set(['onKill', 'onWeakPointKill']),
 };
 
+/** A melee weapon's kills are melee kills too (ABA-608). */
+const MELEE_KILLS: Rate = { ...KILLS, meets: new Set([...KILLS.meets, 'onMeleeKill']) };
+
 /** Ability casts: what the engine's `cast` event meets (ABA-341). */
 const CASTS: Rate = {
   field: 'castRate',
@@ -33,6 +36,8 @@ const CASTS: Rate = {
 type RateOptions = {
   readonly switches: readonly Switched[];
   readonly scenario: Scenario;
+  /** The weapon is melee, so the fight's kills are melee kills (ABA-608). */
+  readonly isMelee?: boolean;
   readonly onChange: (scenario: Scenario) => void;
 };
 
@@ -58,12 +63,23 @@ const fieldOf = (rate: Rate, { switches, scenario, onChange }: RateOptions) => {
  * a battle group, whose fight the engine gives no others (ABA-593).
  */
 export const killRateOf = (options: RateOptions) => {
-  const field = fieldOf(KILLS, options);
+  const field = fieldOf(options.isMelee === true ? MELEE_KILLS : KILLS, options);
   if (field === undefined || options.scenario.group === undefined) {
     return defined({ killRate: field });
   }
   return { killRate: { ...field, disabledReason: 'A group’s own kills count' } };
 };
 
+/** Whether the fight's kills, a group's own or elsewhere, earn on-melee-kill stacks (ABA-608). */
+export const hasMeleeKills = ({ group, killRate = 0 }: Scenario, isMelee: boolean) =>
+  isMelee && (group !== undefined || killRate > 0);
+
 /** Ability casts, which earn on-cast stacks in a fight; none where nothing counts them. */
 export const castRateOf = (options: RateOptions) => defined({ castRate: fieldOf(CASTS, options) });
+
+/** The list's rates: kills elsewhere and casts, and whether the kills are melee kills. */
+export const ratesOf = (options: RateOptions) => ({
+  ...killRateOf(options),
+  ...castRateOf(options),
+  hasMeleeKills: hasMeleeKills(options.scenario, options.isMelee === true),
+});

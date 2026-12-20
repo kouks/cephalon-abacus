@@ -22,6 +22,8 @@ export type ConditionalListProps = {
   readonly killRate?: NumberFieldProps;
   /** Ability casts, which earn on-cast stacks in a fight (`castRateOf`). Absent: none earn any. */
   readonly castRate?: NumberFieldProps;
+  /** Whether the fight's kills earn on-melee-kill stacks (`hasMeleeKills`). Absent: they don't. */
+  readonly hasMeleeKills?: boolean;
   /** A note for each module that counts a status on the target, which is set there (`statusNotesOf`). */
   readonly statusNotes?: readonly { readonly key: string; readonly text: string }[];
   /** Opens the target, where its statuses are set. */

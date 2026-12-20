@@ -156,3 +156,19 @@ it('earns on-cast stacks at the Casts rate, under the rows, no longer kept all f
   await userEvent.keyboard('{ArrowUp}');
   expect(handleCasts).toHaveBeenLastCalledWith(0.3);
 });
+
+it('keeps on-melee-kill stacks all fight only where no melee kills earn them (ABA-608)', () => {
+  const listed = (hasMeleeKills: boolean) => (
+    <ConditionalList
+      switches={switchesOf({ weaponId: 'okina-prime', moduleIds: ['berserker-fury'] })}
+      conditionals={{ all: 'off', overrides: [] }}
+      isAiming={false}
+      onChange={vi.fn()}
+      hasMeleeKills={hasMeleeKills}
+    />
+  );
+  const { rerender } = render(listed(false));
+  expect(screen.getByText('kept all fight')).toBeTruthy();
+  rerender(listed(true));
+  expect(screen.queryByText('kept all fight')).toBeNull();
+});

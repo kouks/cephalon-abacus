@@ -112,6 +112,8 @@ type Reading = {
   readonly roller: Roller;
   /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
   readonly weakPoint: number;
+  /** A melee weapon's kills are melee kills too (ABA-608). */
+  readonly isMelee: boolean;
   /** The build casts a module in place of each reload, which isn't one (Blood Forge's page). */
   readonly castsToReload?: boolean;
 };
@@ -122,12 +124,18 @@ const reloadMet = ({ kind }: TimelineEvent, { castsToReload }: Reading) =>
     ? [['onReload', 1] as const, ['onReloadFromEmpty', 1] as const]
     : [];
 
+const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, isMelee }: Reading): Counts => {
+  if (kind !== 'kill') return [];
+  const onWeakPoint = ['onWeakPointKill', roller.count(weakPoint)] as const;
+  return [['onKill', 1], onWeakPoint, ['onMeleeKill', isMelee ? 1 : 0]];
+};
+
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
  * that hits; a shot that hits, and one with a big crit; a break of the enemy's shields, by a hit or
- * a tick; the end of a reload but one a cast took the place of; a cast; and a kill elsewhere, on a
- * weak point as often as the shots aim at one.
+ * a tick; the end of a reload but one a cast took the place of; a cast; and a kill, on a weak point
+ * as often as the shots aim at one, and a melee one with a melee weapon.
  */
 export const metAt = ({ event, before, after, hits }: Happened, reading: Reading): Met =>
   tally([
@@ -137,10 +145,5 @@ export const metAt = ({ event, before, after, hits }: Happened, reading: Reading
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...reloadMet(event, reading),
     ...(event.kind === 'cast' ? [['onAbilityCast', 1] as const] : []),
-    ...(event.kind === 'kill'
-      ? [
-          ['onKill', 1] as const,
-          ['onWeakPointKill', reading.roller.count(reading.weakPoint)] as const,
-        ]
-      : []),
+    ...killMet(event, reading),
   ]);
