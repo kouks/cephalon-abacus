@@ -912,7 +912,7 @@
     },
     {
       "module": "secondary-enervate",
-      "reason": "+10% critical chance a hit, flat, added after mods, a shot of hitscan pellets one hit and each pellet of a projectile its own, all gone after 6 big crits (orange or higher), however many come in one shot (the wiki's page). It has no cap (Pavel, ABA-412): 200 (+2000%) is past what a fight builds. Its stacks start at none, as only a fight builds them.",
+      "reason": "+10% critical chance a hit, flat, added after mods. Hits that land together count once, a shot's pellets and the explosions that go off with them, and so does a Blast stack whose fuse runs out, but no other status's tick (Pavel, ABA-609). All gone after 6 big crits (orange or higher), however many land together (the wiki's page). It has no cap (Pavel, ABA-412): 200 (+2000%) is past what a fight builds. Its stacks start at none, as only a fight builds them.",
       "fields": {
         "effects": [
           {
@@ -920,7 +920,7 @@
             "op": "ADD",
             "value": 0.1,
             "condition": {
-              "trigger": "onHit",
+              "trigger": "onHitTogether",
               "target": "self",
               "stacks": {
                 "max": 200,

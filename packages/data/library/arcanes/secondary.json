@@ -263,7 +263,7 @@
           "op": "ADD",
           "value": 0.1,
           "condition": {
-            "trigger": "onHit",
+            "trigger": "onHitTogether",
             "target": "self",
             "stacks": {
               "max": 200,

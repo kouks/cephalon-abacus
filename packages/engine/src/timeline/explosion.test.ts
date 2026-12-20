@@ -10,7 +10,7 @@ const ENERVATE = mod('secondary-enervate', [
   add('crit.chanceFlat', 0.1, {
     op: 'ADD',
     condition: {
-      trigger: 'onHit',
+      trigger: 'onHitTogether',
       target: 'self',
       stacks: { max: 30, perTrigger: 1, decay: 'all', resetOn: 'onBigCrit', resetAfter: 6 },
     },
@@ -61,7 +61,7 @@ describe('a delayed explosion (ABA-412)', () => {
   it('counts as a hit when it goes off: Secondary Enervate gains its stack then', () => {
     expect(grenades.slice(0, 6).map(stacksOf)).toEqual([0, 1, 2, 4, 6, 8]);
     const together = new Map(fight({}).map((hit) => [hit.t, stacksOf(hit)]));
-    expect([...together.values()].slice(0, 6)).toEqual([0, 2, 4, 6, 8, 10]);
+    expect([...together.values()].slice(0, 6)).toEqual([0, 1, 2, 3, 4, 5]);
   });
 
   it('goes off with its shot without a delay', () => {

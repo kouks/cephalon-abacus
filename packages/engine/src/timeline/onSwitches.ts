@@ -2,6 +2,7 @@ import type { TimelineEvent } from './events';
 import type { Armed, Context, Fighting, Setup, Switching } from './fighting';
 import { isInForm } from './fighting';
 import { enemyOf, foeNow, foeOf } from './foes';
+import { fuseHits } from './fuseHits';
 import { isFirstInMagazine, isLastInMagazine, withShotIn } from './firstShot';
 import type { Handler } from './run';
 import { resetBy } from './resets';
@@ -95,7 +96,11 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
       event,
       before: foeNow(state, enemy).enemy,
       after: foeNow(handled.state, enemy).enemy,
-      hits: context.hits.slice(from).filter(({ quiet }) => quiet !== true),
+      hits: context.hits
+        .slice(from)
+        .map((hit, each) => ({ ...hit, enemy: context.hitsOn[from + each] ?? enemy }))
+        .filter(({ quiet }) => quiet !== true),
+      fuses: fuseHits(event, state, handled.state),
     };
     const castsToReload = context.castReload !== undefined;
     const { fight } = foeOf(context, enemy);
