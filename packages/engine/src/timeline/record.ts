@@ -1,6 +1,6 @@
 import type { LayersLeft } from '@/resolve/applyHit';
 
-import type { ComboState } from './combo';
+import type { ComboState } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
 import { targetNow } from './foes';

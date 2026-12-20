@@ -75,8 +75,9 @@ export const asTennokai = (heavy: Attack): Attack => ({
 export const comboMultiplier = (count: number, most = MOST): number =>
   Math.min(1 + Math.floor(count / HITS_PER_TIER), most);
 
-/** The count a multiplier starts at: 120 for 7x. */
-export const comboCount = (multiplier: number): number => HITS_PER_TIER * (multiplier - 1);
+/** The count a multiplier starts at: 120 for 7x, and no more than the most's, where it stops. */
+export const comboCount = (multiplier: number, most = multiplier): number =>
+  HITS_PER_TIER * (Math.min(multiplier, most) - 1);
 
 export type Equipped = {
   readonly weapon: Weapon;
@@ -128,17 +129,18 @@ export const comboOf = (
   if (melee === undefined) return undefined;
   const totals = totalsOf({ weapon, collected, library });
   const modded = moddedIn(totals);
-  const initial = modded('combo.initial', 0);
+  const most = melee.comboMost ?? MOST;
+  const initial = Math.min(modded('combo.initial', 0), comboCount(most));
   const tennokai = tennokaiOf(modded);
   const onStatus = onStatusOf(totals);
   const onCast = modded('combo.onCast', 0);
   return {
-    count: Math.max(build.combo ?? 0, initial),
+    count: Math.min(Math.max(build.combo ?? 0, initial), comboCount(most)),
     initial,
     duration: Math.max(modded('combo.duration', secondsOf(melee.comboDuration)), SHORTEST),
     chance: modded('combo.chance', 0),
     efficiency: modded('heavy.efficiency', 0),
-    most: melee.comboMost ?? MOST,
+    most,
     ...(tennokai === undefined ? {} : { tennokai }),
     ...(onStatus.size === 0 ? {} : { onStatus }),
     ...(onCast > 0 ? { onCast } : {}),

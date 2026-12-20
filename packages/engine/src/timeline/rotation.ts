@@ -1,5 +1,6 @@
-import type { ComboState } from './combo';
-import { comboAfter, countAt } from './combo';
+import type { ComboState } from './comboCount';
+import { comboAfter } from './combo';
+import { countAt } from './comboCount';
 import type { Cycle } from './cycle';
 import type { Fighting, Setup } from './fighting';
 import { isInForm } from './fighting';

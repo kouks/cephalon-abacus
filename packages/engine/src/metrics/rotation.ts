@@ -74,10 +74,11 @@ const steadyOf = (heavyAt: number, { swing, heavies, stance, ...setting }: Rotat
   const whole = loadout.assumptions.heavyKeepsWholeCount;
   // shortcut: the initial combo is all back by the next swing (40 a second over the heavy attack's
   // delay; Corrupt Charge's 30 takes 0.75 s), as a fight has it; work the regrowth out if one isn't.
+  const full = comboCount(combo.most);
   const keep = (count: number) =>
-    Math.max(keptCount(combo.efficiency * (count + own), whole), combo.initial);
+    Math.max(keptCount(combo.efficiency * Math.min(count + own, full), whole), combo.initial);
   const restarts = loadout.assumptions.heavyRestartsCombo;
-  const climb = { from: combo.initial, to: comboCount(heavyAt), points, restarts };
+  const climb = { from: combo.initial, to: comboCount(heavyAt, combo.most), points, restarts };
   const counts = steadyCounts(keep, climb, combo.most);
   const climbed = counts.swings.map((each) =>
     stepOf(setting, must(swings[each.swing], 'Its swing'), each),

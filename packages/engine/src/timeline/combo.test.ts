@@ -62,6 +62,16 @@ describe('a melee weapon’s combo in a fight (BIBLE §12)', () => {
     expect(combos).toEqual([7, 2, 2, 2]);
   });
 
+  it('stops at 220 hits, where the multiplier is at its most (ABA-422)', () => {
+    const { timeline } = simulateBuild({
+      attacks: [attackOf('normal', { fireRate: 10 })],
+      weaponChange: { melee: MELEE },
+      build: { combo: 218 },
+      scenario: { duration: 0.45 },
+    });
+    expect(timeline.combo?.map(({ value }) => value)).toEqual([219, 220]);
+  });
+
   it('gains nothing from hits that miss', () => {
     const attack = { range: 2 };
     expect(combosOf({ rate: 10, duration: 0.35, combo: 19, attack })).toEqual([1, 2, 2, 2]);

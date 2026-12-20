@@ -62,6 +62,13 @@ describe('a heavy attack in a fight (the wiki’s Melee Combo)', () => {
     expect(heavies).toEqual([9, 4, 2]);
   });
 
+  it('keeps its share of 220 at most, where the counter stops: 400 at 50% keeps 110 (ABA-422)', () => {
+    const setup = { every: 0.2, duration: 0.35, combo: 400, efficiency: 0.5 };
+    expect(heaviesOf(setup)).toEqual([12, 6]);
+    expect(heaviesOf({ ...setup, melee: { comboMost: 13 } })).toEqual([13, 7]);
+    expect(heaviesOf({ ...setup, combo: 0, initial: 400 })).toEqual([12, 6]);
+  });
+
   it('keeps no more than 90%', () => {
     const heavies = heaviesOf({ every: 0.2, duration: 0.75, combo: 120, efficiency: 1.2 });
     expect(heavies).toEqual([7, 6, 5, 5]);

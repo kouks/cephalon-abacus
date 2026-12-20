@@ -1,4 +1,4 @@
-import { countAt } from './combo';
+import { withPoints } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Context, Fighting } from './fighting';
 import { statusHits } from './statusHits';
@@ -16,11 +16,8 @@ export const tickedCombo = (
 ): { readonly combo?: NonNullable<Fighting['combo']> } => {
   if (setup === undefined || combo === undefined) return {};
   const { rules } = setup;
-  const hits = statusHits(rules, [{ status: proc.dot.status, count: proc.share }], roller);
-  if (hits === 0) return {};
-  return {
-    combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
-  };
+  const points = statusHits(rules, [{ status: proc.dot.status, count: proc.share }], roller);
+  return points === 0 ? {} : { combo: withPoints(combo, { at, points }, rules) };
 };
 
 /**
@@ -35,10 +32,8 @@ const castCombo = (
   const onCast = setup?.rules.onCast ?? 0;
   if (setup === undefined || combo === undefined || onCast === 0) return {};
   const { rules } = setup;
-  const hits = onCast + roller.count(onCast * rules.chance);
-  return {
-    combo: { count: countAt(combo, { at }, rules) + hits, since: at, until: at + rules.duration },
-  };
+  const points = onCast + roller.count(onCast * rules.chance);
+  return { combo: withPoints(combo, { at, points }, rules) };
 };
 
 /** A kill elsewhere or a cast: a cast adds its hits to the counter. */
