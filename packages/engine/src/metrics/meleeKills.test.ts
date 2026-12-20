@@ -82,9 +82,10 @@ describe('on-melee-kill stacks (ABA-608)', () => {
     expect([...heldAt(fought)]).toEqual([0, 1, 2]);
   });
 
-  it('stay as set in a melee fight with no kills to earn them', () => {
-    expect(heldAt(fightWith({ state: 'on' }))).toEqual(new Set([2]));
-    expect(heldAt(fightWith({}))).toEqual(new Set([0]));
+  it('run out in a melee fight with no kills to earn them, as on-kill ones do (ABA-424)', () => {
+    const scenario = { enemy: { id: 'brute', ...AT_LEVEL_1 } };
+    expect([...heldAt(fightWith({ scenario, state: 'on' }))]).toEqual([2, 0]);
+    expect([...heldAt(fightWith({ scenario }))]).toEqual([0]);
   });
 
   it('stay as set for a gun, whose kills are no melee kills', () => {

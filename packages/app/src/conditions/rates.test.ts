@@ -6,7 +6,7 @@ import { GROUP } from '@/testing/group';
 import { scenarioOf } from '@/testing/scenario';
 import { switchesOf } from '@/testing/switches';
 
-import { castRateOf, hasMeleeKills, killRateOf } from './rates';
+import { castRateOf, killRateOf } from './rates';
 
 const scenario = scenarioOf({ weaponId: 'felarx' });
 const onKill = switchesOf({ weaponId: 'felarx', moduleIds: ['galvanized-savvy'] });
@@ -48,17 +48,6 @@ it('is there for a melee weapon’s on-melee-kill conditional, but not for a gun
   const melee = killRateOf({ switches: fury, scenario, isMelee: true, onChange });
   expect(melee.killRate?.label).toBe('Kills elsewhere');
   expect(killRateOf({ switches: fury, scenario, isMelee: false, onChange })).toEqual({});
-});
-
-it('has melee kills in a melee weapon’s fight with a group or kills elsewhere alone (ABA-608)', () => {
-  const group = { ...scenario, group: GROUP };
-  const elsewhere = { ...scenario, killRate: 0.5 };
-  expect([group, elsewhere, scenario].map((each) => hasMeleeKills(each, true))).toEqual([
-    true,
-    true,
-    false,
-  ]);
-  expect(hasMeleeKills(group, false)).toBe(false);
 });
 
 const onCast = switchesOf({ weaponId: 'felarx', moduleIds: ['fractalized-reset'] });

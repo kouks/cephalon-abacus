@@ -37,10 +37,10 @@ const notesOf = (switched: Switched, { isSpent, buffIds, met, shot }: Noting) =>
   return { note: isSpent(switched) ? `the next ${shot} spends them` : NEVER_MET };
 };
 
-/** The triggers the fight meets though it holds them otherwise (ABA-341, ABA-608). */
-const metIn = ({ castRate, hasMeleeKills }: ConditionalListProps): readonly Trigger[] => [
+/** The triggers the fight meets though it holds them otherwise (ABA-341, ABA-424). */
+const metIn = ({ castRate, isMelee }: ConditionalListProps): readonly Trigger[] => [
   ...((castRate?.value ?? 0) > 0 ? (['onAbilityCast'] as const) : []),
-  ...(hasMeleeKills === true ? (['onMeleeKill'] as const) : []),
+  ...(isMelee === true ? (['onMeleeKill'] as const) : []),
 ];
 
 /** The stats a module reads, on its row. */
