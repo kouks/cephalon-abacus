@@ -54,13 +54,14 @@ export const link = style({
 const HOVERED = `&:has(${link}[data-hovered])`;
 const FOCUSED = `&:has(${link}[data-focus-visible])`;
 
-/** In the page's frame; hovered, its border takes the control's line, and its link's focus rings it. */
+/** In the page's frame, its four parts level with those of the cards beside it; hovered, its border takes the control's line, and its link's focus rings it. */
 export const card = style([
   frame,
   {
     position: 'relative',
-    display: 'flex',
-    flexDirection: 'column',
+    display: 'grid',
+    gridRow: 'span 4',
+    gridTemplateRows: 'subgrid',
     gap: theme.space[4],
     minWidth: 0,
     padding: theme.space[5],
@@ -87,6 +88,13 @@ export const name = style({
 export const secondary = style({ color: theme.color.text.secondary });
 
 export const target = style([secondary, { margin: '2px 0 0', fontSize: theme.size.md }]);
+
+/** The build and its target, and a battle group's formation at the end. */
+export const top = style({
+  display: 'flex',
+  justifyContent: 'space-between',
+  gap: theme.space[4],
+});
 
 export const metrics = style({
   display: 'grid',

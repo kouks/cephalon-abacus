@@ -2,7 +2,7 @@ import type { FeaturedBuild } from '@/landing/featuredBuilds';
 
 const TARGET = 'Grineer Heavy Gunner · level 200 · Steel Path';
 
-/** Three featured builds, made up, for stories and tests: their numbers fought by no one. */
+/** Three featured builds, made up, for stories and tests, the last against a group: fought by no one. */
 export const FEATURED: readonly FeaturedBuild[] = [
   {
     name: 'Felarx',
@@ -42,9 +42,17 @@ export const FEATURED: readonly FeaturedBuild[] = [
   {
     name: 'Kuva Nukor',
     label: 'Status',
-    target: TARGET,
+    target: '18 enemies · Packs · level 200 · Steel Path',
+    group: {
+      formation: 'packs',
+      makeUp: [
+        { role: 'eximus', words: '2 Eximus' },
+        { role: 'heavy', words: '5 heavy' },
+        { role: 'fodder', words: '11 others' },
+      ],
+    },
     dps: '2,138,906',
-    timeToKill: '—',
+    timeToKill: '12.4 s',
     mods: [
       { name: 'Primed Pistol Gambit', material: 'legendary' },
       { name: 'Primed Target Cracker', material: 'legendary' },

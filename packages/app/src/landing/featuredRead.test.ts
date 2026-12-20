@@ -7,6 +7,7 @@ import { addBuild, type Builds, DEFAULT_BUILDS, labelBuild, withSlots } from '@/
 import { addComparison } from '@/shell/comparisons';
 import { hashOf } from '@/shell/shareLink';
 import { scenarioOf } from '@/shell/sharedWrites';
+import { GROUP } from '@/testing/group';
 import { weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
@@ -47,6 +48,7 @@ describe('a featured link (ABA-497)', () => {
     const kept = featuredBuildOf(read, simulateNow({ ...read.scenario, runs: 2 }, read.library));
     expect(kept).toMatchObject({ name: 'Felarx', label: 'Viral crit', hash: read.hash });
     expect(kept.target).toBe('Clem · level 9,999 · Steel Path');
+    expect(kept.group).toBeUndefined();
     expect(kept.dps).toMatch(/^\d{1,3}(,\d{3})*$/);
     expect(kept.mods).toEqual([
       { name: felarxRiven.name, material: 'riven' },
@@ -54,6 +56,24 @@ describe('a featured link (ABA-497)', () => {
       { name: 'Galvanized Hell', material: 'galvanized' },
       ...Array<null>(5).fill(null),
     ]);
+  });
+
+  it('keeps a battle group’s formation and make-up, and its time to clear (ABA-611)', async () => {
+    const level = { id: 'lancer', level: 5, steelPath: false, modifiers: [] };
+    const shared = { ...felarx.shared, enemy: level, group: GROUP };
+    const read = await featuredFightOf(await linkTo({ ...felarx, shared }), 0);
+    const fight = simulateNow({ ...read.scenario, runs: 2 }, read.library);
+    const kept = featuredBuildOf(read, fight);
+    expect(kept.target).toBe('18 enemies · Hallway · level 5');
+    expect(kept.group).toEqual({
+      formation: 'hallway',
+      makeUp: [
+        { role: 'eximus', words: '2 Eximus' },
+        { role: 'heavy', words: '5 heavy' },
+        { role: 'fodder', words: '11 others' },
+      ],
+    });
+    expect(kept.timeToKill).toMatch(/^\d+(\.\d+)? s$/);
   });
 
   it('fails, named by its place and how it starts, where it can’t be read', async () => {
