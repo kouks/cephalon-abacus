@@ -101,8 +101,8 @@ export const stacksNow = (
     ]),
   );
 
-/** How many of the times a trigger was met give stacks: each as likely as its chance. */
-const givingOf = (times: number, chance: number | undefined, roller: Roller) =>
+/** How many of the times a trigger was met give what it gives: each as likely as its chance. */
+export const givingOf = (times: number, chance: number | undefined, roller: Roller) =>
   chance === undefined
     ? times
     : (roller

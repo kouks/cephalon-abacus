@@ -1,3 +1,4 @@
+import { counted } from '@/format/attackWords';
 import { formatSeconds } from '@/format/numbers';
 import type { Range } from '@/graphs/time';
 
@@ -79,3 +80,25 @@ export const castRows = ({ fight, words }: Context, range: Range) => {
     ];
   });
 };
+
+/**
+ * Each refill of the magazine in the range (ABA-559), by the module that brought it. One that only
+ * might have come, in expected value, has no row: it makes the next reload shorter.
+ */
+export const refillRows = ({ fight }: Context, range: Range) =>
+  fight.timeline.events.flatMap((event, index) => {
+    if (event.kind !== 'refill' || event.t < range.from || event.t >= range.until) return [];
+    if (event.times < 1) return [];
+    const rounds = event.rounds && counted(event.times * event.rounds, 'round');
+    return [
+      row({
+        id: `refill-${String(index)}`,
+        kind: 'weapon',
+        t: event.t,
+        order: 4,
+        label: event.source.name,
+        what: rounds === undefined ? 'Refills the magazine' : `Puts ${rounds} in the magazine`,
+        stacks: [],
+      }),
+    ];
+  });

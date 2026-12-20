@@ -4187,7 +4187,8 @@
                 "kind": "evolution",
                 "description": ["On Headshot: 10% chance for Instant Reload"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onHeadshot", "chance": 0.1 }]
               }
             ]
           },
@@ -5951,7 +5952,8 @@
                 "kind": "evolution",
                 "description": ["On Kill: 50% chance for Instant Reload."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onKill", "chance": 0.5 }]
               }
             ]
           },
@@ -6176,7 +6178,8 @@
                 "kind": "evolution",
                 "description": ["On Kill: 50% chance for Instant Reload."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onKill", "chance": 0.5 }]
               }
             ]
           },
@@ -6402,7 +6405,8 @@
                 "kind": "evolution",
                 "description": ["On Kill: 50% chance for Instant Reload."],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onKill", "chance": 0.5 }]
               }
             ]
           },
@@ -7152,7 +7156,8 @@
                 "kind": "evolution",
                 "description": ["On Headshot: 10% chance for Instant Reload"],
                 "compat": { "slots": ["secondary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onHeadshot", "chance": 0.1 }]
               }
             ]
           },

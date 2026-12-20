@@ -7,7 +7,7 @@ import { buffRows } from './eventBuffs';
 import { type Context, type LogKind, type LogRow, nameOf, row, shotRows } from './eventRows';
 import { statusRows } from './eventStacks';
 import { targetRows } from './eventTargets';
-import { castRows, weaponRows } from './eventWeapon';
+import { castRows, refillRows, weaponRows } from './eventWeapon';
 import { dealtBy, shotsOf } from './shots';
 
 const stacksWords = (count: number) => `${formatStat(count)} ${count === 1 ? 'stack' : 'stacks'}`;
@@ -42,6 +42,7 @@ export const logOf = (context: Context, window?: Range) => {
     ...buffRows(context, range),
     ...weaponRows(context, range),
     ...castRows(context, range),
+    ...refillRows(context, range),
     ...tickRows(context, range),
     ...targetRows(context, range),
   ].sort((one, other) => one.t - other.t || one.order - other.order);

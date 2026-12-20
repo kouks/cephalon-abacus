@@ -47,6 +47,19 @@ export const resupplyFight: Scenario = {
   seed: 4,
 };
 
+/** A Lato with Exact Penance and a kill every 2 s, half of which fill its magazine (ABA-559). */
+export const penanceFight: Scenario = (() => {
+  const lato = scenarioOf({ weaponId: 'lato' });
+  return {
+    ...lato,
+    build: { ...lato.build, evolutions: ['lato-exact-penance'] },
+    killRate: 0.5,
+    duration: 20,
+    mode: 'montecarlo',
+    runs: 1,
+  };
+})();
+
 /** Gram Prime, drawn for 5 s at the neutral dummy: its swings, and the hits of each (ABA-384). */
 export const gram = fightOf({
   ...scenarioOf({ weaponId: 'gram-prime' }),

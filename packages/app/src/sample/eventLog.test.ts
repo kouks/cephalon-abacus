@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { GUN_WORDS } from '@/format/attackWords';
 import { formatDamage, formatSeconds } from '@/format/numbers';
-import { fightOf, resupplyFight } from '@/testing/fight';
+import { fightOf, penanceFight, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
 import { felarxExpected, felarxMedianRun as fight } from '@/testing/runs';
 
@@ -85,6 +85,15 @@ describe('the run’s events', () => {
     ]);
     expect(log.rows.some(({ label }) => label.startsWith('Reload'))).toBe(false);
     expect(logKindsOf(casting, log.rows).map(({ id }) => id)).toContain('casts');
+  });
+
+  it('names each refill of the magazine by what brought it (ABA-559)', () => {
+    const { fight: refilled } = fightOf(penanceFight);
+    const named = logOf({ fight: refilled, library, words: GUN_WORDS }).rows.filter(
+      ({ label }) => label === 'Exact Penance',
+    );
+    expect(named.length).toBeGreaterThan(0);
+    expect(new Set(named.map(({ what }) => what))).toEqual(new Set(['Refills the magazine']));
   });
 
   it('puts the stack lives of one moment in one row in expected value', () => {

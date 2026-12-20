@@ -20,6 +20,7 @@ describe('an evolution’s conditional lines (ABA-484)', () => {
         { bucket: 'base.damage', op: 'ADD', value: 30, condition },
         { bucket: 'ammoEfficiency', op: 'ADD', value: 0.5, condition },
       ],
+      refills: [],
       leftOut: [],
     });
   });
@@ -117,22 +118,44 @@ describe('an evolution’s conditional lines (ABA-484)', () => {
     ]);
   });
 
+  it('refill the magazine, or put a round back, on their trigger (ABA-559)', () => {
+    expect(
+      readLines([
+        'On Kill: 50% chance for Instant Reload.',
+        'On Headshot: 10% chance for Instant Reload',
+        'On hitting a target affected by an Electricity status, 40% chance to restore 1 round in the magazine from ammo pool.',
+      ]),
+    ).toEqual({
+      effects: [],
+      refills: [
+        { trigger: 'onKill', chance: 0.5 },
+        { trigger: 'onHeadshot', chance: 0.1 },
+        { trigger: 'onElectrifiedHit', chance: 0.4, rounds: 1 },
+      ],
+      leftOut: [],
+    });
+  });
+
   it('leave out what has no rule, and say why', () => {
     expect(
       readLines([
         'Increase Base Damage by +10 for 8s.',
-        'On Kill: 50% chance for Instant Reload.',
+        'On Kill: 10% chance to replenish 10 Ammo',
         'On Headshot: -20% Weapon Recoil and +20% Accuracy for 4s.',
         'On Slash Status Kill: +100 Overshield.',
       ]),
     ).toEqual({
       effects: [],
+      refills: [],
       leftOut: [
         {
           text: 'Increase Base Damage by +10 for 8s.',
           reason: 'no trigger for its seconds or stacks',
         },
-        { text: '50% chance for Instant Reload.', reason: 'waits for instant reloads (ABA-559)' },
+        {
+          text: '10% chance to replenish 10 Ammo',
+          reason: 'fills the ammo pool, which a fight never runs out of',
+        },
         { text: '-20% Weapon Recoil', reason: 'no effect on damage' },
         { text: '+20% Accuracy for 4s.', reason: 'no effect on damage' },
         { text: '+100 Overshield.', reason: 'no trigger for "On Slash Status Kill"' },

@@ -1,12 +1,15 @@
-import type { Trigger } from '@abacus/data/schema/condition';
+import type { Library } from '@abacus/data/load/library';
 import type { Attack } from '@abacus/data/schema/attack';
+import type { Trigger } from '@abacus/data/schema/condition';
 
 import { mergesMultishot } from '@/resolve/merged';
 
+import type { EnemyState } from './enemyState';
 import type { TimelineEvent } from './events';
 import { amountOf, anyOf, isOwn } from './ownHits';
 import type { PelletHit } from './pellet';
 import type { HitOn } from './shotHits';
+import { stacksAt } from './statuses';
 
 type Counts = readonly (readonly [Trigger, number])[];
 
@@ -78,4 +81,25 @@ export const shotCounts = (event: TimelineEvent, hits: readonly HitOn[]): Counts
   const { attack } = first.built;
   const { weight } = event;
   return [overguard, ...pelletCounts(own, attack, weight), ...enemyCounts(own, attack, weight)];
+};
+
+type Electrified = {
+  readonly event: TimelineEvent;
+  readonly before: EnemyState;
+  readonly hits: readonly HitOn[];
+};
+
+/**
+ * A shot that hits an enemy with Electricity on it already, once a shot (Galvanic Reload's page), as
+ * likely as a stack is on it.
+ * shortcut: it reads the enemy fired at alone, not those its pellets reach past it.
+ */
+export const electrifiedHits = (
+  { event, before, hits }: Electrified,
+  { damageTypes }: Pick<Library, 'damageTypes'>,
+): Counts => {
+  const status = damageTypes.get('electricity')?.proc;
+  if (event.kind !== 'fire' || status === undefined) return [];
+  const stacks = Math.min(stacksAt(before.statuses, status, event.at), 1);
+  return [['onElectrifiedHit', stacks * anyOf(hits.filter(isOwn), event.weight)]];
 };

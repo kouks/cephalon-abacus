@@ -6,6 +6,7 @@ import { convertSchema } from './convert';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
 import { moduleAttackSchema } from './moduleAttack';
+import { refillSchema } from './refill';
 import { checkSharedStacks } from './sharedStacks';
 import {
   hookRefSchema,
@@ -110,6 +111,7 @@ export const moduleSchema = object({
   forcedProcs: list(forcedProcSchema).exactOptional(),
   /** Damage it turns into an element on the attacks it reaches: Chromatic Blade's (ABA-544). */
   converts: convertSchema.exactOptional(),
+  refills: list(refillSchema).exactOptional(),
   /** The player casts it in place of a reload, where the build says so: Resupply, Blood Forge. */
   reloadsByCast: z.literal(true).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),

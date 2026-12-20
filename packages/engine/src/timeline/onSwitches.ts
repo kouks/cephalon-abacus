@@ -5,10 +5,11 @@ import { enemyOf, foeNow, foeOf } from './foes';
 import { fuseHits } from './fuseHits';
 import { isFirstInMagazine, isLastInMagazine, withShotIn } from './firstShot';
 import type { Handler } from './run';
+import { refilledAfter } from './refills';
 import { resetBy } from './resets';
 import { spentBy } from './spent';
 import { NO_STATUSES } from './statuses';
-import { earned, stacksNow, switchesStart } from './switches';
+import { earned, type Met, stacksNow, switchesStart } from './switches';
 import { metAt } from './triggers';
 import { roundsLeft } from './weaponCycle';
 
@@ -54,6 +55,18 @@ export const armedNow = (setup: Setup, state: Fighting, at: number): Setup => {
 export const roundsNow = (setup: Setup, state: Fighting, at: number) =>
   isInForm(state, at) ? undefined : roundsLeft(armedNow(setup, state, at).cycle, state.cycle);
 
+type Meeting = { readonly met: Met; readonly at: number };
+
+/** The magazine after the refills the moment's triggers brought, each kept (ABA-559). */
+const refilling = (context: Context, state: Fighting, { met, at }: Meeting) => {
+  const { switching, roller, refilled } = context;
+  const { refills = [] } = switching ?? {};
+  const cycleNow = () => (isInForm(state, at) ? undefined : armedNow(context, state, at).cycle);
+  const after = refilledAfter(state.cycle, { refills, met, at, roller, cycle: cycleNow });
+  refilled.push(...after.refilled);
+  return after.cycle;
+};
+
 const NO_RESETS: ReadonlyMap<string, number> = new Map();
 
 const killAt = (at: number): TimelineEvent => ({ kind: 'kill', at });
@@ -82,7 +95,7 @@ const nextOf = (event: TimelineEvent, { killEvery, castEvery }: Switching) => {
 
 /**
  * Each event, then the stacks its shot spent, then those the triggers it met earn, then those that
- * reset (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere or a cast, which brings
+ * reset, and the magazine they refill (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere or a cast, which brings
  * the next at its rate.
  */
 export const switched = (context: Context, handle: Handler<Fighting>): Handler<Fighting> => {
@@ -114,9 +127,10 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
     });
     const counting = { switches: earnt, resets: handled.state.resets ?? NO_RESETS };
     const { switches, resets } = resetBy(switching.conditionals, counting, met);
+    const cycle = refilling(context, handled.state, { met, at: event.at });
     return {
       ...handled,
-      state: { ...handled.state, switches, ...(resets.size === 0 ? {} : { resets }) },
+      state: { ...handled.state, cycle, switches, ...(resets.size === 0 ? {} : { resets }) },
       next: [...handled.next, ...nextOf(event, switching)],
     };
   };

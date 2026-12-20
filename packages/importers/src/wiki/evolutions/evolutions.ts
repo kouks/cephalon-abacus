@@ -1,7 +1,7 @@
 import { EVOLUTION_PAGES } from '../modules';
 import type { Mapped } from '../overrides';
 import { slugOf } from '../read';
-import { effectsOf, readLines } from './lines';
+import { effectsOf, readLines, refillsOf } from './lines';
 import { FORM } from './rules';
 import type { EvolutionChoice, EvolutionTable } from './table';
 import { evolutionTableOf, linesFor } from './table';
@@ -59,6 +59,7 @@ const moduleOf = (choice: EvolutionChoice, context: Context, version: string) =>
     description: lines,
     compat: { slots: [weapon['slot']] },
     effects: effectsFor(id, lines, context),
+    ...refillsOf(lines),
   };
 };
 

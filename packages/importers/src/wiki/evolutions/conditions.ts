@@ -43,6 +43,7 @@ export const CONDITIONS: Readonly<Record<string, When>> = {
   'on fire': on('onHit'),
   'on firing': on('onHit'),
   'on full burst hit': on('onHit'),
+  'on hitting a target affected by an electricity status': on('onElectrifiedHit'),
   'on hitting enemies affected by electricity status': on('onHit', 'whileEnemyElectrified'),
   'on critical hit': on('onCrit'),
   'on hit that is neither critical nor applies a status effect': on('onPlainHit'),
@@ -72,10 +73,8 @@ export const CONDITIONS: Readonly<Record<string, When>> = {
 
 /** Why a sentence with no rule is left out, by its words: the first that it says. */
 export const REASONS: readonly (readonly [RegExp, string])[] = [
-  [
-    /instant(?:ly)? reload|ammo restored|replenish|restore \d+ round/i,
-    'waits for instant reloads (ABA-559)',
-  ],
+  [/instantly reload/i, 'reloads the guns, which waits for a fight with more than one weapon'],
+  [/ammo restored|replenish/i, 'fills the ammo pool, which a fight never runs out of'],
   [
     /accuracy|recoil|health per second|heal regen|overshield|parkour|stun|parry|blocking|follow through/i,
     'no effect on damage',
