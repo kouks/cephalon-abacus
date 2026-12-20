@@ -7,9 +7,11 @@ import { STEPS } from './steps';
 import { loadTutorial, saveTutorial, TUTORIAL_KEY } from './storedTutorial';
 import {
   closed,
+  isOver,
   isToDo,
   NOT_STARTED,
   type Outcome,
+  partsOf,
   passing,
   settled,
   started,
@@ -101,4 +103,13 @@ it('is kept in the browser, and not started where what was kept isn’t one', ()
     storage.setItem(TUTORIAL_KEY, kept);
     expect(loadTutorial(storage)).toBe(NOT_STARTED);
   }
+});
+
+it('has done the parts with no step skipped, and is over after the last step', () => {
+  const passed = STEPS.map(({ title }): Outcome => (title === 'Four more' ? 'skipped' : 'done'));
+  expect(partsOf({ isOn: false, passed }).filter(({ isDone }) => !isDone)).toEqual([
+    { part: 'Mods', isDone: false },
+  ]);
+  expect(isOver({ isOn: false, passed })).toBe(true);
+  expect(isOver(at('Events'))).toBe(false);
 });

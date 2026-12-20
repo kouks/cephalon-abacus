@@ -1,7 +1,7 @@
 import { must } from '@abacus/data/assert';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { library } from '@/testing/library';
@@ -19,7 +19,12 @@ const { shared } = DEFAULT_BUILDS;
 const onScreen = (shown: Build): OnScreen => {
   const scenario = scenarioOf(shared, shown.build, library);
   const attacks = evaluateNow(scenario, library).byAttack;
-  return { shown, scenario, attacks, run: { fight: undefined, isFightStale: false } };
+  return {
+    shown,
+    scenario,
+    attacks,
+    run: { fight: undefined, fightScenario: undefined, isFightOutOfDate: false },
+  };
 };
 
 /** The bare build with a module in each slot: "0" to "7", "exilus", "arcane". */
@@ -33,9 +38,14 @@ const FOUR = { 0: 'hells-chamber', 1: 'primed-point-blank', 2: 'primed-ravage', 
 const FIVE = { ...FOUR, exilus: 'fatal-acceleration' };
 const MERCILESS = { arcane: 'primary-merciless' };
 
+/** The end's fights, which never answer here. */
+const simulate = () => new Promise<undefined>(() => undefined);
+
 const renderFoot = (first: Build = BARE) => {
   const storage = memoryStorage();
-  const foot = (shown: Build) => <ScreenFoot screen={onScreen(shown)} storage={storage} />;
+  const foot = (shown: Build) => (
+    <ScreenFoot screen={onScreen(shown)} engine={{ simulate }} storage={storage} />
+  );
   let page = render(foot(first));
   return {
     show: (shown: Build) => {
@@ -49,6 +59,11 @@ const renderFoot = (first: Build = BARE) => {
 };
 
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));
+/** Every step left, read or skipped. */
+const passAll = async () => {
+  while (bar() !== null)
+    await userEvent.click(screen.getByRole('button', { name: /^(Next|Skip step)$/ }));
+};
 const bar = () => screen.queryByRole('region', { name: 'Tutorial' });
 const heading = () => screen.getByRole('heading', { level: 2 }).textContent;
 
@@ -141,8 +156,47 @@ it('is done once the target dialog has been open and is closed, since it was sta
   });
   target.remove();
   // To the end and over again: the target is to pick again.
-  while (bar() !== null)
-    await userEvent.click(screen.getByRole('button', { name: /^(Next|Skip step)$/ }));
+  await passAll();
+  await press('Done');
   await press('Tutorial');
   expect(heading()).toBe('Pick a target');
+});
+
+const end = () => screen.queryByRole('dialog', { name: 'Tutorial complete' });
+
+it('shows its end once, after the last step, and Done gives the focus back', async () => {
+  const { reload } = renderFoot();
+  await press('Tutorial');
+  expect(end()).toBeNull();
+  await passAll();
+  expect(end()).not.toBeNull();
+  await press('Done');
+  expect(end()).toBeNull();
+  await waitFor(() => {
+    expect(document.activeElement?.textContent).toBe('Tutorial');
+  });
+  reload();
+  expect(end()).toBeNull();
+  // Over again, and it ends again.
+  await press('Tutorial');
+  await passAll();
+  expect(end()).not.toBeNull();
+});
+
+it('goes on to what the screen has a button for, and presses it', async () => {
+  renderFoot();
+  const onAdd = vi.fn();
+  const add = document.createElement('button');
+  add.dataset['tutorial'] = 'add-build';
+  add.addEventListener('click', onAdd);
+  document.body.append(add);
+  await press('Tutorial');
+  await passAll();
+  // No build to import to or to share here, and one build alone has no Compare: it adds one.
+  expect(screen.queryByRole('button', { name: 'Share it' })).toBeNull();
+  await press('Compare it with another build');
+  expect(end()).toBeNull();
+  expect(onAdd).toHaveBeenCalledOnce();
+  expect(document.activeElement).toBe(add);
+  add.remove();
 });

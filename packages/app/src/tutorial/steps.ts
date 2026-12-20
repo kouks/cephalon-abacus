@@ -1,7 +1,5 @@
+import { marked as on } from './page';
 import type { Seen, Step } from './step';
-
-/** A control marked for the tutorial, where it is: `data-tutorial="mods"`. */
-const on = (mark: string) => `[data-tutorial="${mark}"]`;
 
 /** A tab, by its id. */
 const tab = (id: string) => `[role="tab"][data-key="${id}"]`;

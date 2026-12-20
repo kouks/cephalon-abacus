@@ -90,6 +90,7 @@ test('each step rings its control, and the last ones are done by looking (ABA-62
   await expect(bar.getByRole('heading', { name: 'Events' })).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(bar).toBeHidden();
+  await expect(page.getByRole('dialog', { name: 'Tutorial complete' })).toBeVisible();
 });
 
 const bottomOf = async (part: Locator) => {

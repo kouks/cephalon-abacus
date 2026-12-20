@@ -1,4 +1,6 @@
 import { must } from '@abacus/data/assert';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { SimulationResult } from '@abacus/engine';
 import { expect, it } from 'vitest';
 
 import { evaluateNow } from '@/engine/evaluateNow';
@@ -14,17 +16,22 @@ const BARE = must(DEFAULT_BUILDS.builds[0], 'The screen starts with a build');
 const screenOf = (shown: Build) => {
   const scenario = scenarioOf(DEFAULT_BUILDS.shared, shown.build, library);
   const attacks = evaluateNow(scenario, library).byAttack;
-  return { shown, scenario, attacks, run: { fight: undefined, isFightStale: false } };
+  return {
+    shown,
+    scenario,
+    attacks,
+    run: { fight: undefined, fightScenario: undefined, isFightOutOfDate: false },
+  };
 };
 
 it('sees a Monte Carlo result only of the build as it is now', () => {
   const screen = screenOf(BARE);
-  const hasRuns = (run: typeof screen.run | { fight: typeof felarxRuns; isFightStale: boolean }) =>
-    seenOf({ ...screen, run }).hasRuns;
-  expect(hasRuns(screen.run)).toBe(false);
-  expect(hasRuns({ fight: felarxExpected, isFightStale: false })).toBe(false);
-  expect(hasRuns({ fight: felarxRuns, isFightStale: true })).toBe(false);
-  expect(hasRuns({ fight: felarxRuns, isFightStale: false })).toBe(true);
+  const hasRuns = (fight: SimulationResult | undefined, fightScenario: Scenario) =>
+    seenOf({ ...screen, run: { ...screen.run, fight, fightScenario } }).hasRuns;
+  expect(hasRuns(undefined, screen.scenario)).toBe(false);
+  expect(hasRuns(felarxExpected, screen.scenario)).toBe(false);
+  expect(hasRuns(felarxRuns, { ...screen.scenario })).toBe(false);
+  expect(hasRuns(felarxRuns, screen.scenario)).toBe(true);
 });
 
 it('sees no conditional to set in what aiming or a buff’s own chip sets', () => {

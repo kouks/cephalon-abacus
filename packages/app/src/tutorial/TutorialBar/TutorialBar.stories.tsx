@@ -30,7 +30,6 @@ const meta = {
       openShot: 'unseen',
     },
     onChange: () => undefined,
-    onClose: () => undefined,
   },
 } satisfies Meta<typeof TutorialBar>;
 

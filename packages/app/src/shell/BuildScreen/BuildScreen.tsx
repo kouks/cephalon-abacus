@@ -137,7 +137,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
       <main className={styles.main}>
         <Main screen={screen} engine={props.engine} {...defined({ fightWait: props.fightWait })} />
       </main>
-      <ScreenFoot screen={screen} />
+      <ScreenFoot screen={screen} engine={props.engine} />
       <Dialog {...notices.dialog}>
         {notices.hasWarnings && (
           <Notices warnings={notices.warnings} {...defined({ nameOf: notices.nameOf })} />

@@ -45,7 +45,7 @@ export const TopBar = (props: TopBarProps) => {
         <Button variant="ghost" onPress={handleRivens}>
           Rivens
         </Button>
-        <Button variant="secondary" onPress={props.onShare}>
+        <Button variant="secondary" onPress={props.onShare} data-tutorial="share">
           Share
         </Button>
       </div>

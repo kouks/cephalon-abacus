@@ -10,7 +10,7 @@ import { isHidden, showMe, targetOf, watchPage } from '../page';
 import { RING } from '../Ring.css';
 import { PARTS, type Step } from '../step';
 import { STEPS } from '../steps';
-import { isToDo, type Outcome, passing, textOf, type Tutorial } from '../tutorial';
+import { closed, isToDo, type Outcome, passing, textOf, type Tutorial } from '../tutorial';
 import type { TutorialBarProps } from './TutorialBar';
 
 /** A pip for each step, by part: how it was passed, or whether it is the one on now. */
@@ -96,5 +96,8 @@ export const useTutorialBar = ({ tutorial, step, seen, onChange }: TutorialBarPr
     pass: isToDo(step, seen)
       ? ({ label: 'Skip step', variant: 'ghost', onPress: pass('skipped') } as const)
       : ({ label: 'Next', variant: 'primary', onPress: pass('done') } as const),
+    handleClose: () => {
+      onChange(closed(tutorial));
+    },
   };
 };

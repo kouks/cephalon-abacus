@@ -31,6 +31,7 @@ export const useButton = (props: ButtonProps) => {
       ...(isDisabled && { 'aria-disabled': true }),
       ...(isCurrent === true && { 'aria-current': 'page' as const }),
       ...defined({ 'aria-label': label, 'aria-expanded': isExpanded, autoFocus }),
+      ...defined({ 'data-tutorial': props['data-tutorial'] }),
     } as const,
     icon,
     tip: tipOf(props),

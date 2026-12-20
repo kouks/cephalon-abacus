@@ -32,13 +32,7 @@ const renderAt = (title: string, page: string) => {
   host.innerHTML = page;
   document.body.append(host);
   const view = render(
-    <TutorialBar
-      tutorial={{ isOn: true, passed }}
-      step={step}
-      seen={BARE}
-      onChange={vi.fn()}
-      onClose={vi.fn()}
-    />,
+    <TutorialBar tutorial={{ isOn: true, passed }} step={step} seen={BARE} onChange={vi.fn()} />,
   );
   return { host, view };
 };

@@ -63,7 +63,7 @@ export const TabRow = (props: TabRowProps) => {
     <nav ref={props.navRef} aria-label="Builds" className={styles.nav}>
       <div className={styles.group}>
         <TabList label="Builds" items={builds} />
-        <Button variant="ghost" icon="plus" onPress={props.onAdd}>
+        <Button variant="ghost" icon="plus" onPress={props.onAdd} data-tutorial="add-build">
           Build
         </Button>
       </div>
@@ -71,7 +71,7 @@ export const TabRow = (props: TabRowProps) => {
         <div className={styles.comparisons}>
           <TabList label="Comparisons" items={comparisons} />
           {props.onCompare !== undefined && (
-            <Button variant="ghost" icon="plus" onPress={props.onCompare}>
+            <Button variant="ghost" icon="plus" onPress={props.onCompare} data-tutorial="compare">
               Compare
             </Button>
           )}

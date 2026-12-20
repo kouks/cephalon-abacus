@@ -23,6 +23,8 @@ export type ButtonProps = Content & {
   readonly isExpanded?: boolean;
   /** Disables the button, and says why: a control is never disabled without a reason. */
   readonly disabledReason?: string;
+  /** What the tutorial knows it by, where it goes to it or presses it (ABA-621). */
+  readonly 'data-tutorial'?: string;
 };
 
 /** A button, its label a verb that says exactly what happens. */

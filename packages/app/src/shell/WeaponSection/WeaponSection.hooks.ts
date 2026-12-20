@@ -80,6 +80,7 @@ const buttonsOf = (weapon: Weapon, dialogs: ReturnType<typeof useDialogs>) => {
   const importing = {
     icon: 'upload',
     label: 'Import',
+    'data-tutorial': 'import',
     onPress: () => {
       dialogs.handleImportOpen(true);
     },

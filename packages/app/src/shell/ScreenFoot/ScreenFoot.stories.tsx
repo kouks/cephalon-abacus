@@ -1,6 +1,7 @@
 import { must } from '@abacus/data/assert';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { engineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 import { memoryStorage } from '@/testing/storage';
 
@@ -19,8 +20,9 @@ const meta = {
       shown,
       scenario: scenarioOf(DEFAULT_BUILDS.shared, shown.build, library),
       attacks: undefined,
-      run: { fight: undefined, isFightStale: false },
+      run: { fight: undefined, fightScenario: undefined, isFightOutOfDate: false },
     },
+    engine: engineNow,
     storage: memoryStorage(),
   },
 } satisfies Meta<typeof ScreenFoot>;
