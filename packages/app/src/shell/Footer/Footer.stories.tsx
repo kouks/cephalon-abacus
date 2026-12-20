@@ -6,5 +6,10 @@ const meta = { title: 'Shell/Footer', component: Footer } satisfies Meta<typeof 
 
 export default meta;
 
+type Story = StoryObj<typeof meta>;
+
 /** The credits line `NOTICE.md` gives, on every screen. */
-export const Credits: StoryObj<typeof meta> = {};
+export const Credits: Story = {};
+
+/** On the build screen, which has a tutorial. */
+export const WithTutorial: Story = { args: { onTutorial: () => undefined } };

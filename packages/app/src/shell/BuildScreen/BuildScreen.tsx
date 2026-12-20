@@ -14,10 +14,10 @@ import { Analysis } from '../Analysis/Analysis';
 import { pageTitleOf } from '../buildTabs';
 import { BuildTabs } from '../BuildTabs/BuildTabs';
 import { ConditionsSection } from '../ConditionsSection/ConditionsSection';
-import { Footer } from '../Footer/Footer';
 import { rivenManagerOf } from '../rivenManager';
 import { RunSection } from '../RunSection/RunSection';
 import type { Started } from '../savedBuilds';
+import { ScreenFoot } from '../ScreenFoot/ScreenFoot';
 import { TopBar } from '../TopBar/TopBar';
 import { WeaponSection } from '../WeaponSection/WeaponSection';
 import * as styles from './BuildScreen.css';
@@ -137,7 +137,7 @@ export const BuildScreen = (props: BuildScreenProps) => {
       <main className={styles.main}>
         <Main screen={screen} engine={props.engine} {...defined({ fightWait: props.fightWait })} />
       </main>
-      <Footer />
+      <ScreenFoot screen={screen} />
       <Dialog {...notices.dialog}>
         {notices.hasWarnings && (
           <Notices warnings={notices.warnings} {...defined({ nameOf: notices.nameOf })} />

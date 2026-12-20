@@ -19,3 +19,18 @@ export const link = style([
   focusRing,
   { color: theme.color.text.secondary, textUnderlineOffset: '3px', borderRadius: theme.radius.sm },
 ]);
+
+export const links = style([credits, { display: 'flex', gap: theme.space[4] }]);
+
+/** A button that reads as the link beside it. */
+export const button = style([
+  link,
+  {
+    padding: 0,
+    border: 0,
+    background: 'none',
+    font: 'inherit',
+    textDecoration: 'underline',
+    cursor: 'pointer',
+  },
+]);

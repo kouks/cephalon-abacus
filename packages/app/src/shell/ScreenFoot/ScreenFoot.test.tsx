@@ -1,0 +1,118 @@
+import { must } from '@abacus/data/assert';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it } from 'vitest';
+
+import { evaluateNow } from '@/engine/evaluateNow';
+import { library } from '@/testing/library';
+import { memoryStorage } from '@/testing/storage';
+
+import { type Build, DEFAULT_BUILDS, withBuffs, withSlots } from '../builds';
+import { scenarioOf } from '../sharedWrites';
+import type { OnScreen } from '../tutorialSeen';
+import { ScreenFoot } from './ScreenFoot';
+
+const BARE = must(DEFAULT_BUILDS.builds[0], 'The screen starts with a build');
+const { shared } = DEFAULT_BUILDS;
+
+/** The build as the screen has it, evaluated and not fought. */
+const onScreen = (shown: Build): OnScreen => {
+  const scenario = scenarioOf(shared, shown.build, library);
+  const attacks = evaluateNow(scenario, library).byAttack;
+  return { shown, scenario, attacks, run: { fight: undefined, isFightStale: false } };
+};
+
+/** The bare build with a module in each slot: "0" to "7", "exilus", "arcane". */
+const withModules = (ids: Readonly<Record<string, string>>) =>
+  withSlots(
+    BARE,
+    Object.fromEntries(Object.entries(ids).map(([slot, moduleId]) => [slot, { moduleId }])),
+  );
+
+const FOUR = { 0: 'hells-chamber', 1: 'primed-point-blank', 2: 'primed-ravage', 3: 'blaze' };
+const FIVE = { ...FOUR, exilus: 'fatal-acceleration' };
+const MERCILESS = { arcane: 'primary-merciless' };
+
+const renderFoot = (first: Build = BARE) => {
+  const storage = memoryStorage();
+  const foot = (shown: Build) => <ScreenFoot screen={onScreen(shown)} storage={storage} />;
+  let page = render(foot(first));
+  return {
+    show: (shown: Build) => {
+      page.rerender(foot(shown));
+    },
+    reload: () => {
+      page.unmount();
+      page = render(foot(first));
+    },
+  };
+};
+
+const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));
+const bar = () => screen.queryByRole('region', { name: 'Tutorial' });
+const heading = () => screen.getByRole('heading', { level: 2 }).textContent;
+
+it('starts from the footer, and is passed by skipping, reading and doing', async () => {
+  const { show } = renderFoot();
+  expect(bar()).toBeNull();
+  await press('Tutorial');
+  expect(heading()).toBe('Pick a target');
+  expect(screen.getByText('1 of 13')).toBeTruthy();
+  await press('Skip step');
+  expect(heading()).toBe('The numbers');
+  await press('Next');
+  expect(heading()).toBe('Add a mod');
+  expect(screen.getByText('Part 2 of 5 · Mods')).toBeTruthy();
+  show(withModules({ 0: 'hells-chamber' }));
+  expect(heading()).toBe('Four more');
+  // The exilus counts with the mods, the arcane doesn't.
+  show(withModules({ ...FOUR, ...MERCILESS }));
+  expect(heading()).toBe('Four more');
+  show(withModules(FIVE));
+  expect(heading()).toBe('Add an arcane');
+});
+
+it('asks for a conditional where the build has one to set, and is done once it is set', async () => {
+  const { show } = renderFoot(withModules(FIVE));
+  await press('Tutorial');
+  await press('Skip step');
+  await press('Next');
+  await press('Skip step');
+  // Nothing on it waits for a condition: there is only that to read.
+  expect(screen.getByText(/^Nothing on this build waits/)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Next' })).toBeTruthy();
+  const merciless = withModules({ ...FIVE, ...MERCILESS });
+  show(merciless);
+  expect(screen.getByText(/^Stacks and on-kill effects/)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Skip step' })).toBeTruthy();
+  const conditionals = { all: 'off', overrides: [] } as const;
+  show({ ...merciless, build: { ...merciless.build, conditionals } });
+  expect(heading()).toBe('Add a buff');
+  show(withBuffs(merciless, [{ moduleId: 'roar' }]));
+  expect(heading()).toBe('Run it as Monte Carlo');
+});
+
+it('closes, keeps its place over a reload, and picks it up from the footer', async () => {
+  const { reload } = renderFoot();
+  await press('Tutorial');
+  await press('Skip step');
+  await press('Next');
+  reload();
+  expect(heading()).toBe('Add a mod');
+  await press('Close the tutorial');
+  expect(bar()).toBeNull();
+  reload();
+  expect(bar()).toBeNull();
+  await press('Tutorial');
+  expect(heading()).toBe('Add a mod');
+});
+
+it('stays done when what did it is taken off', async () => {
+  const { show } = renderFoot();
+  await press('Tutorial');
+  await press('Skip step');
+  await press('Next');
+  show(withModules({ 0: 'hells-chamber' }));
+  show(BARE);
+  expect(heading()).toBe('Four more');
+});
