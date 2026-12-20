@@ -6,6 +6,7 @@ import { Icon } from '@/ui/Icon/Icon';
 import { defined } from '@/ui/props';
 import { Tooltip } from '@/ui/Tooltip/Tooltip';
 
+import { ArcaneHexagon } from '../ArcaneHexagon/ArcaneHexagon';
 import { corner } from '../Corner.css';
 import type { DroppedMod } from '../drag';
 import { ModCard } from '../ModCard/ModCard';
@@ -41,20 +42,23 @@ export type ModSlotProps = {
   readonly isNext?: true;
 };
 
-const Empty = ({
-  text,
-  polarity,
-}: {
+const PLUS = <Icon name="plus" />;
+
+type EmptyProps = {
+  readonly kind: SlotKind;
   readonly text: string;
   readonly polarity: Polarity | undefined;
-}) => (
-  <span className={styles.empty}>
+};
+
+/** A dashed box and a plus; an arcane's plus is in a dashed hexagon, where its card's will be. */
+const Empty = ({ kind, text, polarity }: EmptyProps) => (
+  <span className={kind === 'arcane' ? styles.emptyArcane : styles.empty}>
     {polarity !== undefined && (
       <span className={styles.corner}>
         <PolarityIcon polarity={polarity} />
       </span>
     )}
-    <Icon name="plus" />
+    {kind === 'arcane' ? <ArcaneHexagon>{PLUS}</ArcaneHexagon> : PLUS}
     {text}
   </span>
 );
@@ -110,7 +114,11 @@ export const ModSlot = (props: ModSlotProps) => {
   const button = (
     <AriaButton {...slot.button}>
       {equipped === undefined && (
-        <Empty text={slot.emptyText} polarity={props.onPolarize ? undefined : polarity} />
+        <Empty
+          kind={props.kind}
+          text={slot.emptyText}
+          polarity={props.onPolarize ? undefined : polarity}
+        />
       )}
     </AriaButton>
   );

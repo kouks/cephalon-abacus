@@ -37,7 +37,12 @@ const PLATES =
 const HATCH =
   'repeating-linear-gradient(135deg,rgba(255,255,255,0.035) 0 2px,rgba(255,255,255,0) 2px 9px)';
 
-const dark = (material: Material) => ({ ...rarity(material), ...DARK_CARD });
+/** `onPanel` inks an arcane's mark, amount and pips, on the app's own panel: its card's accent. */
+const dark = (material: Material) => ({
+  ...rarity(material),
+  ...DARK_CARD,
+  onPanel: material.ink[2],
+});
 
 /**
  * Mod cards by rarity. Common to Legendary and Riven follow the game; Galvanized, Archon, Requiem,
@@ -67,6 +72,7 @@ export const rarities = {
       texture: STRIPES,
     }),
     ...LIGHT_CARD,
+    onPanel: '#EEF0F2',
   },
   peculiar: dark({
     body: ['#4B4752', '#2B2830'],

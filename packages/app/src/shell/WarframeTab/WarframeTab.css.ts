@@ -59,6 +59,17 @@ export const empty = style({
   fontSize: theme.size.md,
 });
 
+/** An empty arcane's: its dashed hexagon where a card's is. */
+export const emptyArcane = style([
+  empty,
+  {
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    gap: theme.space[4],
+    paddingTop: theme.space[2],
+  },
+]);
+
 export const stats = style({
   minWidth: 0,
   borderLeft: `1px solid ${theme.color.line.default}`,

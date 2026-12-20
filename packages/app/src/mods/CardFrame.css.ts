@@ -42,9 +42,9 @@ export const holdsOpen = style({});
 const HELD = (target: string) =>
   `${holdsOpen}:hover ${target}, ${holdsOpen}:has([data-focus-visible]) ${target}`;
 
-/** Holds a card: its column's width. */
+/** Holds a card, its column's width: a grid, as at a height of 100% a long text would run out of it. */
 export const frame = style({
-  display: 'block',
+  display: 'grid',
   position: 'relative',
   width: fallbackVar(cardWidth, '152px'),
   height: fallbackVar(cardHeight, 'auto'),

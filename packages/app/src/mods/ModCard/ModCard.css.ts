@@ -2,12 +2,12 @@ import { createVar, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-const sub = createVar();
+export const sub = createVar();
 const chip = createVar();
-const rule = createVar();
+export const rule = createVar();
 const gainInk = createVar();
 const lossInk = createVar();
-const accent = createVar();
+export const accent = createVar();
 
 /** A slot or a list sets these to fill its column, each card of a row as tall as the tallest (`CardFrame.css.ts`). */
 export const cardWidth = createVar();
@@ -15,7 +15,9 @@ export const cardHeight = createVar();
 
 const card = style({
   width: '100%',
-  height: '100%',
+  // No wider than its frame, and as tall, or taller for a long text.
+  minWidth: 0,
+  alignSelf: 'stretch',
   // The game's proportions at any width; a long description makes it taller still.
   aspectRatio: '152 / 200',
   boxSizing: 'border-box',
@@ -43,6 +45,19 @@ export const materials = styleVariants(theme.color.rarity, (r) => [
       [lossInk]: r.loss,
       [accent]: r.accent,
     },
+  },
+]);
+
+/** An arcane's card is the app's own panel: its rarity is on its hexagon (ABA-237). */
+export const arcanes = styleVariants(theme.color.rarity, (r) => [
+  card,
+  {
+    background: theme.color.surface.panel,
+    borderColor: theme.color.line.default,
+    color: theme.color.text.primary,
+    vars: { [sub]: theme.color.text.secondary, [accent]: r.onPanel },
+    // It leans as a mod's card does, without the glare, which would be a smudge on a plain panel.
+    selectors: { '&&::after': { background: 'none' } },
   },
 ]);
 
@@ -100,20 +115,6 @@ export const line = style({ fontSize: theme.size.sm, lineHeight: theme.leading.s
 /** A long description (Galvanized Savvy's) a size down, to fit the card. */
 export const longLine = style([line, { fontSize: theme.size.xs }]);
 
-export const marks = style({ display: 'flex', gap: theme.space[1], marginBottom: '2px' });
-
-const mark = (size: string) =>
-  style({
-    width: size,
-    height: size,
-    transform: 'rotate(45deg)',
-    boxSizing: 'border-box',
-    border: `1px solid ${accent}`,
-  });
-
-export const dot = mark('6px');
-export const dotOn = style([dot, { background: accent }]);
-
 export const gain = style({
   display: 'flex',
   justifyContent: 'space-between',
@@ -122,6 +123,16 @@ export const gain = style({
   padding: '3px 7px',
   borderRadius: theme.radius.sm,
   background: chip,
+});
+
+/** An arcane's: a line under its name, centred as the rest of it is. */
+export const arcaneGain = style({
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'baseline',
+  gap: theme.space[1],
+  padding: `2px 0 ${theme.space[2]}`,
+  vars: { [gainInk]: theme.color.rarity.common.gain },
 });
 
 export const gainLabel = style({ fontSize: theme.size.xs, color: sub });
@@ -135,16 +146,3 @@ export const gainValue = style({
 
 /** The strip under the rule: RankStep's 24px buttons, 2px clear of the rule and the edge. */
 export const FOOT_HEIGHT = '28px';
-
-/** The rank's pips, centred in the strip under the rule, which RankStep shares. */
-export const pips = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.space[1],
-  height: FOOT_HEIGHT,
-  margin: `${theme.space[2]} ${theme.space[3]} 0`,
-  borderTop: `1px solid ${rule}`,
-});
-
-export const pip = mark('5px');
-export const pipOn = style([pip, { background: accent }]);

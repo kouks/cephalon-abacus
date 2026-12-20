@@ -11,6 +11,8 @@ export type RankStepProps = {
   readonly rank: number;
   readonly max: number;
   readonly onChange: (rank: number) => void;
+  /** Either side of an arcane's hexagon, not in a mod card's foot. */
+  readonly isAround?: boolean;
 };
 
 type Step = {
@@ -40,7 +42,7 @@ const StepButton = ({ label, icon, isDisabled, onPress }: Step) => (
 export const RankStep = (props: RankStepProps) => {
   const { lower, raise } = useRankStep(props);
   return (
-    <span className={styles.step}>
+    <span className={props.isAround === true ? styles.around : styles.step}>
       <StepButton {...lower} />
       <StepButton {...raise} />
     </span>

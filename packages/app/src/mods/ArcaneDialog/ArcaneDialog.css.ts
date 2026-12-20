@@ -3,6 +3,8 @@ import { style } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 import { focusRing } from '@/ui/Control.css';
 
+import { cardHeight } from '../ModCard/ModCard.css';
+
 /** Whole cards at the game's size, as many to a row as fit. */
 export const list = style({
   display: 'grid',
@@ -12,4 +14,8 @@ export const list = style({
   selectors: { '&[data-empty]': { display: 'block' } },
 });
 
-export const item = style([focusRing, { borderRadius: theme.radius.card, cursor: 'pointer' }]);
+/** Each card as tall as its row's tallest, which a long text makes taller. */
+export const item = style([
+  focusRing,
+  { borderRadius: theme.radius.card, cursor: 'pointer', vars: { [cardHeight]: '100%' } },
+]);
