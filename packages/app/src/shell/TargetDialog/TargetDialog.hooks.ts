@@ -10,6 +10,7 @@ import { clemRows, countsAsField, layerFields } from '@/target/clem';
 import type { EnemyContext } from '@/target/enemyFields';
 import { formationName } from '@/target/formations';
 import { formedIn, problemsOf } from '@/target/group';
+import { missionOf } from '@/target/missions';
 import { pickedOf, picksOf, withPicked } from '@/target/picks';
 import { makeUpOf } from '@/target/roles';
 import type { TargetPicks } from '@/target/target';
@@ -42,14 +43,17 @@ type Draft = {
 
 /**
  * "Lancer", "level 165", "Virus 4", or what is still to pick: where the shots go is the fight's. A
- * battle group's has its make-up after its formation: "2 Eximus", "5 heavy", "11 others".
+ * battle group's has its make-up after its formation: "2 Eximus", "5 heavy", "11 others", and leads
+ * with the mission it still equals.
  */
 const summaryOf = ({ scenario, library, group }: Draft, isPicked: boolean) => {
   if (!isPicked) return ['Pick a target'];
   const statusName = (id: string) => library.statuses.get(id)?.name ?? id;
   const words = targetWords(scenario, library).split(' · ');
   const makeUp = group?.layout === undefined ? [] : makeUpOf(group.layout);
+  const mission = group === undefined ? undefined : missionOf(scenario);
   return [
+    ...(mission === undefined ? [] : [mission.name]),
     ...words.toSpliced(2, 0, ...makeUp.map((role) => role.words)),
     ...enemyStateWords(scenario.enemy, statusName),
   ];

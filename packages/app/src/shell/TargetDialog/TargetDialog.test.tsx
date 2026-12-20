@@ -146,6 +146,32 @@ it('picks a battle group that can be fought at once, and sums it up (ABA-594)', 
   expect(enemy).toMatchObject({ id: 'kuva-heavy-gunner-eximus', level: 165, steelPath: false });
 });
 
+it('starts a group from a mission, its estimates tagged, until anything it filled in changes (ABA-105)', async () => {
+  const { handleChange } = renderDialog();
+  await userEvent.click(screen.getByRole('radio', { name: /^Battle group/ }));
+  const mission = () => screen.getByRole('button', { name: /Start from a mission$/ });
+  expect(mission().textContent).toBe('Pick a mission');
+  expect(screen.queryByText('Estimate: no source gives this share')).toBeNull();
+  await userEvent.click(mission());
+  await userEvent.click(option(/^Void Cascade$/));
+  expect(mission().textContent).toBe('Void Cascade');
+  const summary = 'Void Cascade · 24 enemies · Packs · 1 Eximus · 6 heavy · 17 others · level 53';
+  expect(screen.getByText('Void Cascade', { selector: 'p span' }).parentElement?.textContent).toBe(
+    summary,
+  );
+  expect(screen.getAllByText('Estimate')).toHaveLength(12);
+  expect(screen.getByText('Estimate: no source gives this share')).toBeTruthy();
+  const enemies = screen.getByRole('textbox', { name: 'Enemies' });
+  await userEvent.clear(enemies);
+  await userEvent.type(enemies, '25{Enter}');
+  expect(mission().textContent).toBe('Pick a mission');
+  expect(screen.queryAllByText('Estimate')).toHaveLength(0);
+  await userEvent.click(screen.getByRole('button', { name: 'Use this target' }));
+  const { group, enemy } = used(handleChange);
+  expect(group).toMatchObject({ formation: 'packs', count: 25 });
+  expect(enemy).toMatchObject({ id: 'thrax-centurion', level: 53, steelPath: false });
+});
+
 it('can’t use a group that doesn’t add up, and says how much to fix in place of its map', async () => {
   renderDialog({ ...clem, group: { ...GROUP, roster: [{ id: 'lancer', count: 4 }] } });
   expect(screen.getByRole('radio', { name: /^Battle group/ })).toHaveProperty('checked', true);

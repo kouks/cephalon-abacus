@@ -15,7 +15,7 @@ export const roster = style({
 globalStyle(`${roster} :is(th, td)`, {
   height: '56px',
   padding: 0,
-  borderBottom: `1px solid ${theme.color.line.subtle}`,
+  borderBottom: `1px solid ${theme.color.line.strong}`,
   textAlign: 'start',
   fontWeight: theme.weight.regular,
 });
@@ -48,6 +48,14 @@ export const health = style({
   color: theme.color.text.muted,
   fontSize: theme.size.sm,
   fontVariantNumeric: 'tabular-nums',
+});
+
+/** Beside the effective health: "Estimate", where no source gives the kind's share (ABA-105). */
+export const estimate = style({
+  marginInlineStart: theme.space[2],
+  padding: `0 ${theme.space[1]}`,
+  border: `1px solid ${theme.color.line.strong}`,
+  borderRadius: theme.radius.sm,
 });
 
 export const total = style({ display: 'block', fontWeight: theme.weight.semibold });
