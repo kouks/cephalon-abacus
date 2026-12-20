@@ -8,7 +8,8 @@ import { library } from '@/testing/library';
 
 import { GroupMap } from './GroupMap';
 
-const layoutOf = (change: Partial<Formed> = {}) => layoutIn({ ...GROUP, ...change }, 10, library);
+const layoutOf = (change: Partial<Formed> = {}) =>
+  layoutIn({ ...GROUP, ...change }, { distance: 10 }, library);
 
 const meta = {
   title: 'Target/GroupMap',

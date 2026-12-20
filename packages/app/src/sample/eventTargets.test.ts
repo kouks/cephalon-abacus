@@ -87,3 +87,11 @@ it('fires each shot at the target, and has each stack end on its own enemy', () 
   expect(endings.every(({ foe }) => foe !== undefined)).toBe(true);
   expect(endings.some(({ what }) => what.startsWith('Set on the enemy'))).toBe(false);
 });
+
+it('gives a new target no distance where a melee player moves to each (ABA-620)', () => {
+  const moving = { ...group, beside: 1 };
+  const melee = { ...fight, timeline: { ...fight.timeline, group: moving } };
+  const [first] = logOf({ ...context, fight: melee }).rows;
+  expect(first?.label).toBe('New target');
+  expect(first?.what).toBe('100% of its health left');
+});

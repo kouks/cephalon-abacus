@@ -96,3 +96,17 @@ it('has a dash for what an enemy never was, and says what killed it', () => {
 it('is of a group alone', () => {
   expect(enemiesOf(felarx.fight, library)).toBeUndefined();
 });
+
+it('has no Distance column where a melee player moves to each target, and tells the map (ABA-620)', () => {
+  const group = must(groupMedianRun.timeline.group, 'It fought a group');
+  const melee = {
+    ...groupMedianRun,
+    timeline: { ...groupMedianRun.timeline, group: { ...group, beside: 1 } },
+  };
+  const gun = must(enemiesOf(groupMedianRun, library), 'It fought a group');
+  const moving = must(enemiesOf(melee, library), 'It fought a group');
+  expect(gun.columns.map(({ id }) => id)).toContain('distance');
+  expect(moving.columns.map(({ id }) => id)).not.toContain('distance');
+  expect(moving.layout.beside).toBe(1);
+  expect(gun.layout.beside).toBeUndefined();
+});

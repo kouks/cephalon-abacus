@@ -23,14 +23,16 @@ const PLAYER = 'M-6 -6L5 0L-6 6Z';
 type Map = ReturnType<typeof useGroupMap>;
 
 /** What each mark is, and how many enemies have it. */
-const Legend = ({ makeUp, ring, hasHollow, note }: Map['legend']) => (
+const Legend = ({ hasYou, makeUp, ring, hasHollow, notes }: Map['legend']) => (
   <ul aria-label="On the map" className={styles.legend}>
-    <li className={styles.entry}>
-      <svg className={styles.key} viewBox="-7 -7 14 14" aria-hidden="true">
-        <path className={styles.player} d={PLAYER} />
-      </svg>
-      You
-    </li>
+    {hasYou && (
+      <li className={styles.entry}>
+        <svg className={styles.key} viewBox="-7 -7 14 14" aria-hidden="true">
+          <path className={styles.player} d={PLAYER} />
+        </svg>
+        You
+      </li>
+    )}
     {makeUp.map(({ role, words: entry }) => (
       <li key={role} className={styles.entry}>
         <RoleMark role={role} />
@@ -51,7 +53,11 @@ const Legend = ({ makeUp, ring, hasHollow, note }: Map['legend']) => (
         {ring}
       </li>
     )}
-    {note !== undefined && <li className={styles.note}>{note}</li>}
+    {notes.map((note) => (
+      <li key={note} className={styles.note}>
+        {note}
+      </li>
+    ))}
   </ul>
 );
 
@@ -81,7 +87,7 @@ const Mark = ({
 
 /**
  * A battle group from above as its fight starts: the player on the left, how far off to the right
- * over a scale in metres, each enemy its role's mark, and a ring on the first target. Of a run, each
+ * over a scale in metres, or no player where they move to each target (a melee weapon, ABA-620), each enemy its role's mark, and a ring on the first target. Of a run, each
  * is numbered in the order they died, hollow where it was never the target, the ring on the one picked.
  */
 export const GroupMap = (props: GroupMapProps) => {
@@ -95,7 +101,9 @@ export const GroupMap = (props: GroupMapProps) => {
             {label}
           </text>
         ))}
-        <path className={styles.player} d={PLAYER} transform={box.player} />
+        {box.player !== undefined && (
+          <path className={styles.player} d={PLAYER} transform={box.player} />
+        )}
         {marks.map(({ id, ...mark }) => (
           <Mark key={id} {...mark} />
         ))}

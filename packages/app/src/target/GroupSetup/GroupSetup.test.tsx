@@ -13,15 +13,15 @@ import { lancerFight } from '@/testing/results';
 import { withGroup } from '../group';
 import { GroupSetup } from './GroupSetup';
 
-const renderSetup = (group: Formed = GROUP) => {
+const renderSetup = (group: Formed = GROUP, fought: Scenario = lancerFight) => {
   const handleChange = vi.fn<(next: Scenario) => void>();
   render(
     <GroupSetup
       group={group}
-      scenario={withGroup(lancerFight, group, library)}
+      scenario={withGroup(fought, group, library)}
       library={library}
       onChange={handleChange}
-      layout={layoutIn(group, 10, library)}
+      layout={layoutIn(group, { distance: 10 }, library)}
     />,
   );
   return () => handleChange.mock.lastCall?.[0];
@@ -73,4 +73,10 @@ it('offers the modifiers one of its kinds can carry, then the statuses, and no b
     "Guardian Eximus's ward",
     'Bold Venture',
   ]);
+});
+
+it('has no distance for a melee weapon, which moves to each target (ABA-620)', () => {
+  renderSetup(GROUP, { ...lancerFight, build: { ...lancerFight.build, weaponId: 'praedos' } });
+  expect(screen.getByRole('textbox', { name: 'Level' })).toBeTruthy();
+  expect(screen.queryByRole('textbox', { name: 'Distance (metres)' })).toBeNull();
 });

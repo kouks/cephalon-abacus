@@ -7,6 +7,9 @@ type Build = Scenario['build'];
 /** Where melee hits land, wherever a gun aims: on the head 15% of the time (ABA-383). */
 export const MELEE_AIM = { head: 0.15, body: 0.85 } as const;
 
+/** Metres a melee player stands from its target, whatever a gun's distance: within every reach (ABA-620). */
+export const MELEE_DISTANCE = 1;
+
 /** A firing mode as the engine names it: `Result.byAttack`'s id and name. */
 export type Mode = { readonly attackId: string; readonly name: string };
 

@@ -4,6 +4,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { makeLoadout } from '@/build/loadout';
 import type { Member } from '@/group/layout';
 import { layoutOf } from '@/group/layout';
+import { standingFor } from '@/group/standing';
 import type { Setup } from '@/timeline/fighting';
 import { foeOf } from '@/timeline/foes';
 
@@ -37,15 +38,16 @@ const loadoutsOf = (scenario: Scenario, { loadout }: Setting, members: readonly 
  * shortcut: each enemy builds the firing mode anew, though most share a kind and its falloff; cache
  * them by kind and distance if a group's runs are too slow (ABA-575).
  */
-export const setupsOf = (scenario: Scenario, setting: Setting): readonly Setup[] => {
-  const { group } = scenario;
-  if (group === undefined) return [setupOf(scenario, setting)];
+export const setupsOf = (given: Scenario, setting: Setting): readonly Setup[] => {
+  const { group } = given;
+  if (group === undefined) return [setupOf(given, setting)];
+  const scenario = standingFor(given, setting.loadout.weapon);
   const members = layoutOf(group, { distance: scenario.distance, draw: setting.roller.draw });
   const isMelee = setting.loadout.weapon.melee !== undefined;
   const loadouts = loadoutsOf(scenario, setting, members);
   const alone = members.map(({ id, x, y }) => {
     const loadout = must(loadouts.get(id), 'Each kind has its loadout');
-    // A melee weapon moves to each target.
+    // A melee weapon moves to each target, and stands beside it (ABA-620).
     const distance = isMelee ? scenario.distance : Math.hypot(x, y);
     const setup = setupOf({ ...againstKind(scenario, id), distance }, { ...setting, loadout });
     return { setup, foe: { ...foeOf(setup, 0), place: { x, y } } };

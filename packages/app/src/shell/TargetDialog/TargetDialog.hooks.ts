@@ -23,7 +23,7 @@ const groupOf = (context: EnemyContext) => {
   const group = formedIn(scenario);
   if (group === undefined) return undefined;
   const problems = problemsOf(group, library);
-  const layout = problems.length > 0 ? undefined : layoutIn(group, scenario.distance, library);
+  const layout = problems.length > 0 ? undefined : layoutIn(group, scenario, library);
   const kinds = group.roster.length;
   return {
     context: { ...context, group },

@@ -42,9 +42,9 @@ describe('combatSummaryOf', () => {
     );
   });
 
-  it('names the part the head’s share hits, and no aiming for a melee weapon', () => {
+  it('names the part the head’s share hits, and no aiming or distance for a melee weapon (ABA-620)', () => {
     const scenario = scenarioOf({}, { aim: { head: 0.5, body: 0.5, weakPoint: 'back' } });
-    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('Back 50% at 10 m');
+    expect(combatSummaryOf(scenario, weaponOf('gram-prime'))).toBe('Back 50%');
   });
 });
 
