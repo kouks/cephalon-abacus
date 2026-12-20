@@ -19149,38 +19149,8 @@
           "statusChance": 0.15,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "impact": 450 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.35,
-          "critMultiplier": 2,
-          "statusChance": 0.15,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "impact": 200 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.35,
-          "critMultiplier": 2,
-          "statusChance": 0.15,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -19222,38 +19192,8 @@
           "statusChance": 0.15,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "impact": 450 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.35,
-          "critMultiplier": 2,
-          "statusChance": 0.15,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "impact": 200 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.35,
-          "critMultiplier": 2,
-          "statusChance": 0.15,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -29855,38 +29795,8 @@
           "statusChance": 0.05,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "finisher": 3375 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 1.2,
-          "statusChance": 0.05,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "finisher": 1500 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 1.2,
-          "statusChance": 0.05,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -29922,38 +29832,8 @@
           "statusChance": 0.05,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "finisher": 3375 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 1.2,
-          "statusChance": 0.05,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "finisher": 1500 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.05,
-          "critMultiplier": 1.2,
-          "statusChance": 0.05,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -30114,38 +29994,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 20,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "puncture": 2250 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "puncture": 1000 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         },
         {
           "id": "arcing-damage",
@@ -30160,7 +30009,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 20,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -30203,38 +30052,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 20,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "puncture": 2250 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "puncture": 1000 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.2,
-          "critMultiplier": 2,
-          "statusChance": 0.3,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         },
         {
           "id": "arcing-damage",
@@ -30249,7 +30067,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "comboPoints": 20,
-          "flags": ["canHeadshot", "canCrit"]
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -37230,38 +37048,8 @@
           "statusChance": 0.25,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "impact": 149.85, "puncture": 149.85, "slash": 150.3 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "impact": 66.6, "puncture": 66.6, "slash": 66.8 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },
@@ -37303,38 +37091,8 @@
           "statusChance": 0.25,
           "fireRate": 1,
           "ammoCost": 0,
-          "flags": ["canHeadshot", "canCrit"]
-        },
-        {
-          "id": "heavy",
-          "name": "Heavy Attack",
-          "damage": { "impact": 149.85, "puncture": 149.85, "slash": 150.3 },
-          "trigger": "charge",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "chargeTime": 0.4,
-          "afterCharge": "fireDelay",
-          "flags": ["canHeadshot", "canCrit", "heavy"]
-        },
-        {
-          "id": "slide",
-          "name": "Slide Attack",
-          "damage": { "impact": 66.6, "puncture": 66.6, "slash": 66.8 },
-          "trigger": "semi",
-          "shotType": "hitscan",
-          "multishot": 1,
-          "critChance": 0.25,
-          "critMultiplier": 2,
-          "statusChance": 0.25,
-          "fireRate": 1,
-          "ammoCost": 0,
-          "comboPoints": 2,
-          "flags": ["canHeadshot", "canCrit", "slide"]
+          "comboPoints": 20,
+          "flags": ["canHeadshot", "canCrit", "abilityCombo"]
         }
       ]
     },

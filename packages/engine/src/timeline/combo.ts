@@ -1,13 +1,14 @@
 import type { Attack } from '@abacus/data/schema/attack';
 
 import type { Combo } from '@/build/combo';
-import { comboMultiplier, isHeavy, isTennokai, keptCount } from '@/build/combo';
+import { comboMultiplier, isAbilityCombo, isHeavy, isTennokai, keptCount } from '@/build/combo';
 import type { Loadout } from '@/build/loadout';
 import { reachesTarget } from '@/resolve/factors/rangeFactor';
 import type { Roller } from '@/resolve/roller';
 
 import type { ComboState } from './comboCount';
 import { countAt, withPoints } from './comboCount';
+import { anyOf } from './ownHits';
 import type { PelletHit } from './pellet';
 import { pointsOf } from './statusHits';
 import type { Strike } from './strikes';
@@ -76,6 +77,10 @@ export const isLanded = ({ hit, built }: PelletHit, fired: Attack | undefined) =
 
 type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly roller: Roller };
 
+/** An ability's cast adds its points once, if any of it lands, however many it hits (ABA-539). */
+const castPoints = ({ chance }: Combo, landed: readonly PelletHit[], roller: Roller) =>
+  anyOf(landed, 1) * ((landed[0]?.built.attack.comboPoints ?? 1) + roller.count(chance));
+
 /**
  * Each hit of the attack fired that gets to the enemy adds its points (`pointsOf`) and starts the
  * timer again. Hits that miss add none, nor do a heavy attack's, nor the explosions a glaive's throw
@@ -83,9 +88,11 @@ type Hits = { readonly at: number; readonly hits: readonly PelletHit[]; readonly
  */
 const gained = (state: ComboState, { rules, fired }: ComboSetup, { at, hits, roller }: Hits) => {
   if (fired !== undefined && isHeavy(fired)) return state;
-  const points = hits
-    .filter((hit) => isLanded(hit, fired))
-    .reduce((sum, hit) => sum + pointsOf(rules, hit, roller), 0);
+  const landed = hits.filter((hit) => isLanded(hit, fired));
+  const points =
+    fired !== undefined && isAbilityCombo(fired)
+      ? castPoints(rules, landed, roller)
+      : landed.reduce((sum, hit) => sum + pointsOf(rules, hit, roller), 0);
   return points === 0 ? state : withPoints(state, { at, points }, rules);
 };
 
