@@ -11,6 +11,7 @@ import { encumber } from './encumber';
 import { onImpact, pointAttraction } from './impactProcs';
 import { irradiate } from './irradiate';
 import { kohmSpool } from './kohmSpool';
+import { amanataPressure, meleeScourge } from './randomStatus';
 
 /** What a hook reads of where an attack is fired. */
 export type AttackContext = {
@@ -28,6 +29,8 @@ export type ProcContext = {
   readonly pellets: number;
   /** The attack's modded fire rate. */
   readonly fireRate: number;
+  /** The combo multiplier the hit is at. Absent: not a melee weapon's. */
+  readonly combo?: number;
   /** Whether the hit is on a weak point. */
   readonly weakPoint: boolean;
   /** The attack's tags, its weapon's among them: `POWER_WEAPON` for an exalted weapon's. */
@@ -38,13 +41,15 @@ export type ProcContext = {
 };
 
 /**
- * Procs a hook adds: one of `among`, `count` times (a share in expected value), as the roller picks.
+ * Procs a hook adds: one of `among`, `count` times (a share in expected value), as the roller picks,
+ * and `each` of them every time it does, each picked apart (Melee Scourge's 7). Absent: one.
  * `onExtraHit`: they come on a 0-damage extra hit, whose DoTs count faction once more (the wiki's
  * Extra Hit page, T-110).
  */
 export type AddedProcs = {
   readonly among: readonly string[];
   readonly count: number;
+  readonly each?: number;
   readonly onExtraHit?: true;
 };
 
@@ -86,5 +91,7 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['mod.point-attraction', { addProcs: pointAttraction }],
   ['mod.hunter-munitions', { addCritProcs: hunterMunitions }],
   ['mod.archon-vitality', { addProcs: archonVitality }],
+  ['mod.amanata-pressure', { addProcs: amanataPressure }],
+  ['arcane.melee-scourge', { addProcs: meleeScourge }],
   ['arcane.secondary-irradiate', { spreadHit: irradiate }],
 ]);

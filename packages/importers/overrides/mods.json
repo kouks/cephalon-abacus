@@ -727,12 +727,12 @@
     },
     {
       "module": "amanata-pressure",
-      "reason": "Its random status on heavy attacks at a combo of 8x needs a rule that picks statuses at random (ABA-526): only its melee damage is in.",
-      "fields": {}
+      "reason": "Its random status on heavy attacks from a combo of 8x is a hook's (`mod.amanata-pressure`, ABA-526), one a hit, heavy slams' too since Hotfix 44.1.4: never Void or Tau (its page).",
+      "fields": { "hooks": ["mod.amanata-pressure"] }
     },
     {
       "module": "higasa-serration",
-      "reason": "Its alternate fire's random status needs a rule that picks statuses at random (ABA-526): only its damage is in.",
+      "reason": "Its random status is its alternate fire's, which the library leaves out, as only kills and blocking charge it (Pavel, ABA-437): only its damage is in.",
       "fields": {}
     },
     {

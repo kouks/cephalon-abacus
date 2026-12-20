@@ -26,8 +26,8 @@ type Added = { readonly id: string; readonly picked: readonly Picked[] };
 
 /** What a hook adds, as many as the roller counts, each one of its statuses as the roller picks. */
 const pickedBy = (added: readonly AddedProcs[], roller: Roller): readonly Picked[] =>
-  added.map(({ among, count, onExtraHit = false }) => ({
-    counts: roller.pick(new Map(among.map((status) => [status, 1])), roller.count(count)),
+  added.map(({ among, count, each = 1, onExtraHit = false }) => ({
+    counts: roller.pick(new Map(among.map((status) => [status, 1])), roller.count(count) * each),
     onExtraHit,
   }));
 
@@ -60,6 +60,7 @@ const addedBy = (
     stacks,
     basesOf,
     pellets,
+    ...(built.combo === undefined ? {} : { combo: built.combo }),
     fireRate: stats.fireRate.value,
     weakPoint,
     attackTags,

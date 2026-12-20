@@ -27,6 +27,7 @@ export const BY_HAND: Readonly<Record<string, ArcaneGives>> = {
   'melee-doughty': { mark: 'crit', amount: '+1x', what: 'crit damage for each 10% Puncture' },
   'melee-duplicate': { mark: 'extra', amount: '+100%', what: 'as a second hit' },
   'melee-influence': { mark: 'extra', amount: '20 m', what: 'reach for its statuses' },
+  'melee-scourge': { mark: 'extra', amount: '+7', what: 'random statuses' },
   'primary-compression': { mark: 'damage', amount: '+100%', what: 'damage for each metre lost' },
   'primary-debilitate': { mark: 'extra', amount: '+100%', what: 'chance of a base status' },
   'primary-plated-round': { mark: 'damage', what: 'Damage by magazine size' },
