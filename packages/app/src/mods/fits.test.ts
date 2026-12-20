@@ -54,6 +54,14 @@ it('fits an augment to its whole family, or to the one variant its type names (A
   expect(fits(moduleOf('gilded-truth'), weaponOf('burston'))).toBe(false);
 });
 
+it.each([
+  { id: 'entropy-flight', family: ['kestrel', 'kestrel-prime'] },
+  { id: 'stockpiled-blight', family: ['kunai', 'mk1-kunai'] },
+  { id: 'pain-points', family: ['athodai', 'athodai-prime'] },
+])('fits $id to its whole family, though its page names the one weapon (ABA-540)', (each) => {
+  for (const id of each.family) expect(fits(moduleOf(each.id), weaponOf(id))).toBe(true);
+});
+
 it('fits Split Flights to the bows but those its page rules out, and no crossbow (ABA-524)', () => {
   const flights = moduleOf('split-flights');
   for (const id of ['paris', 'cernos-prime', 'daikyu']) {

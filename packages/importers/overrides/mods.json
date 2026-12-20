@@ -635,23 +635,13 @@
     },
     {
       "module": "entropy-flight",
-      "reason": "Its +1 'Entropy' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its projectile speed is in. Its page has it \"exclusive to the Kestrel\", so the Kestrel Prime doesn't take it.",
-      "fields": {
-        "compat": {
-          "families": null,
-          "weapons": ["kestrel"]
-        }
-      }
+      "reason": "Its +1 'Entropy' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its projectile speed is in. Its page has it \"exclusive to the Kestrel\", but it fits the whole family, the Kestrel Prime too (Pavel, ABA-540).",
+      "fields": {}
     },
     {
       "module": "stockpiled-blight",
-      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its magazine is in. Its page has it \"exclusive to the Kunai\", so the Mk1-Kunai doesn't take it.",
-      "fields": {
-        "compat": {
-          "families": null,
-          "weapons": ["kunai"]
-        }
-      }
+      "reason": "Its +1 'Blight' is a Syndicate radial effect, which the engine doesn't have yet (ABA-525): only its magazine is in. Its page has it \"exclusive to the Kunai\", but it fits the whole family, the Mk1-Kunai too (Pavel, ABA-540).",
+      "fields": {}
     },
     {
       "module": "toxic-blight",
@@ -846,7 +836,7 @@
     },
     {
       "module": "pain-points",
-      "reason": "+60% weak point damage a stack, 10 stacks at most, which all go 5 s after the last, added to Pistol Acuity's (its page).",
+      "reason": "+60% weak point damage a stack, 10 stacks at most, which all go 5 s after the last, added to Pistol Acuity's (its page). Its page names the Athodai alone, but it fits the whole family, the Athodai Prime too (Pavel, ABA-540).",
       "fields": {
         "effects": [
           {

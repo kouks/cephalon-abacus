@@ -17,7 +17,6 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
   expect([...new Set(compat)].sort()).toEqual([
     'melee : any',
     'melee : any family',
-    'melee : any kestrel',
     'melee : glaive',
     'primary : any',
     'primary : any BEAM',
@@ -38,7 +37,6 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
     'secondary : any akbronco-prime',
     'secondary : any akstiletto-prime',
     'secondary : any family',
-    'secondary : any kunai',
     'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow tome',
     'secondary : tome',
     'warframe : any',
