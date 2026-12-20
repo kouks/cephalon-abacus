@@ -59,14 +59,15 @@ const metricsAt = (setting: Setting, { attack, stance }: Landing, count: number)
 
 /**
  * What a hit adds: its attack's points for each pellet that gets to the enemy, and the chance of one
- * more, as a fight counts them.
+ * more, at the chance it adds any, as a fight counts them.
  */
 export const pointsOf = (setting: Setting, landing: Landing) => {
   const { attack } = landing;
   const own = metricsAt(setting, landing, setting.combo.initial).shots[0];
   if (own === undefined || isHeavy(attack)) return 0;
   const landed = own.shot.hits.filter(({ hit }) => reachesTarget(hit.trace.factors));
-  const each = (attack.comboPoints ?? 1) + setting.combo.chance;
+  const { chance, gain = 1 } = setting.combo;
+  const each = gain * ((attack.comboPoints ?? 1) + chance);
   return each * own.shot.pellets * landed.reduce((sum, { share }) => sum + share, 0);
 };
 

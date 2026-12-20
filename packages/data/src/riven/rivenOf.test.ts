@@ -80,6 +80,14 @@ describe('rivenOf', () => {
     ]);
   });
 
+  it('takes the chance to gain combo off the combo count chance (Pavel, ABA-612)', () => {
+    const { module, leftOut } = made([{ stat: 'comboGainChance', shown: -56.1 }], {
+      slot: 'melee',
+    });
+    expect(module.effects).toEqual([{ bucket: 'combo.chance', op: 'ADD', value: -0.561 }]);
+    expect(leftOut).toEqual([]);
+  });
+
   it('says what it leaves out, and makes no effect of it', () => {
     const { module, leftOut } = made([
       { stat: 'damage', shown: 100 },

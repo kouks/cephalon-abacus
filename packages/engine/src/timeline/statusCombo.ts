@@ -1,7 +1,7 @@
 import { withPoints } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Context, Fighting } from './fighting';
-import { statusHits } from './statusHits';
+import { gainingOf, statusHits } from './statusHits';
 import type { ProcTick } from './ticking';
 
 /**
@@ -32,7 +32,9 @@ const castCombo = (
   const onCast = setup?.rules.onCast ?? 0;
   if (setup === undefined || combo === undefined || onCast === 0) return {};
   const { rules } = setup;
-  const points = onCast + roller.count(onCast * rules.chance);
+  const hits = gainingOf(rules, onCast, roller);
+  const points = hits + roller.count(hits * rules.chance);
+  if (points === 0) return {};
   return { combo: withPoints(combo, { at, points }, rules) };
 };
 

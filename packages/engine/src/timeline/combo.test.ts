@@ -85,6 +85,24 @@ describe('a melee weapon’s combo in a fight (BIBLE §12)', () => {
     expect(combos).toEqual([...repeat(1, 10), 2]);
   });
 
+  it('takes a riven’s negative chance off the combo chance, then off the hits (Pavel, ABA-612)', () => {
+    const gains = (value: number, chance = 0) =>
+      combosOf({
+        rate: 10,
+        duration: 2.05,
+        modules: [
+          mod('riven', [
+            add('combo.chance', value, { op: 'ADD' }),
+            add('combo.chance', chance, { op: 'ADD' }),
+          ]),
+        ],
+      });
+    // Half a point a hit, then 1.5, and none.
+    expect(gains(-0.5)).toEqual(repeat(1, 21));
+    expect(gains(-0.5, 1)).toEqual([...repeat(1, 14), ...repeat(2, 7)]);
+    expect(gains(-1.038)).toEqual(repeat(1, 21));
+  });
+
   it('gains its attack’s points: 4 for a thrown glaive’s hit, none for its explosion (T-64)', () => {
     const throwing = attackOf('throw', {
       fireRate: 10,

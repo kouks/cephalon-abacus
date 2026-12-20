@@ -73,7 +73,7 @@ export const RIVEN_STATS = {
   initialCombo: amount('combo.initial'),
   heavyEfficiency: percent('heavy.efficiency', { op: 'ADD' }),
   comboChance: percent('combo.chance', { op: 'ADD' }),
-  comboGainChance: unmodelled('the chance to gain combo count', { negated: true }),
+  comboGainChance: percent('combo.chance', { op: 'ADD', negated: true }),
   slideCritChance: percent('crit.chance', { onlyOn: 'slide' }),
   finisherDamage: unmodelled('finishers'),
   recoil: unmodelled('recoil'),
