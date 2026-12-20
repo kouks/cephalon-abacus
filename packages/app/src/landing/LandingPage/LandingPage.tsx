@@ -130,7 +130,7 @@ export const LandingPage = (props: LandingPageProps) => {
       ) : (
         <main>
           <Hero page={page} />
-          <FeaturedBuilds builds={FEATURED_BUILDS} />
+          <FeaturedBuilds builds={FEATURED_BUILDS} library={page.library} />
           <section aria-labelledby="does" className={styles.does}>
             <h2 id="does" className={styles.doesHeading}>
               What it does

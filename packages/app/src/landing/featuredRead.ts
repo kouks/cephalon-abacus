@@ -4,16 +4,20 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import type { SimulationResult } from '@abacus/engine';
 
 import { libraryFiles } from '@/engine/libraryFiles';
+import { layoutIn } from '@/engine/groups';
 import { userLibraryOf } from '@/engine/userLibrary';
 import { formatMetric } from '@/format/numbers';
 import { materialOf } from '@/mods/cards';
 import { inSlot, type Layout } from '@/mods/layout';
+import { killLabel } from '@/results/killTime';
 import { metricsOf } from '@/results/results';
 import { targetWords } from '@/results/targetWords';
 import type { Build } from '@/shell/builds';
 import { checkedIn } from '@/shell/checkedBuilds';
 import { type Link, linkOf } from '@/shell/shareLink';
 import { scenarioOf, settingsOf } from '@/shell/sharedWrites';
+import { formedIn } from '@/target/group';
+import { makeUpOf } from '@/target/roles';
 
 import type { FeaturedBuild } from './featuredBuilds';
 
@@ -70,7 +74,20 @@ const tileOf = (slots: Layout, slot: number, library: Library) => {
   return mod === undefined ? null : { name: mod.name, material: materialOf(mod) };
 };
 
-/** What its card shows: its name, target, median DPS and time to kill, and its eight mods. */
+/** The battle group it is fought against, if it is one. */
+const groupOf = (scenario: Scenario, library: Library) => {
+  const group = formedIn(scenario);
+  if (group === undefined) return {};
+  const makeUp = makeUpOf(layoutIn(group, scenario.distance, library));
+  return {
+    group: {
+      formation: group.formation,
+      makeUp: makeUp.map(({ role, words }) => ({ role, words })),
+    },
+  };
+};
+
+/** What its card shows: its name, target, median DPS and time to kill or clear, and its eight mods. */
 export const featuredBuildOf = (
   { hash, build, scenario, library }: FeaturedFight,
   fight: SimulationResult,
@@ -87,8 +104,9 @@ export const featuredBuildOf = (
     name: build.name,
     ...(build.label !== undefined && build.label !== '' && { label: build.label }),
     target: targetWords(scenario, library),
+    ...groupOf(scenario, library),
     dps: worded('DPS'),
-    timeToKill: worded('Time to kill'),
+    timeToKill: worded(killLabel(scenario.group !== undefined)),
     mods: NUMBERED.map((slot) => tileOf(build.slots, slot, library)),
     hash,
   };
