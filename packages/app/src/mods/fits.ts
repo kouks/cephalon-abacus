@@ -39,14 +39,26 @@ const reachesSent = ({ effects }: Module, { slot, attacks }: Weapon) =>
   effects.some(({ filter }) => filter?.attackTags?.includes('universalDamage'));
 
 /**
+ * Whether the game has rivens for a weapon: none for an exalted one, which the wiki tags
+ * `POWER_WEAPON`, nor for Garuda's Talons, which aren't exalted (its Exalted Weapon page, ABA-632).
+ */
+export const takesRivens = ({ compatTags = [], family }: Weapon) =>
+  !compatTags.includes('POWER_WEAPON') && family !== 'garuda-talons';
+
+/** Of a slot it goes in, or reaching a shot the weapon sends; a riven, where the game has them. */
+const hasPlace = (module: Module, weapon: Weapon) =>
+  (module.kind !== 'riven' || takesRivens(weapon)) &&
+  (module.compat.slots.includes(weapon.slot) || reachesSent(module, weapon));
+
+/**
  * A module fits a weapon of one of its slots, or one it reaches a sent shot of, and of a class, tag, family and id it asks for, if it
  * asks, but an id it rules out, whose every firing mode has a trigger it asks for, and whose base magazine holds the least
- * it asks for, if it asks.
+ * it asks for, if it asks. A riven fits none that has no rivens.
  */
 export const fits = (module: Module, weapon: Weapon) => {
   const { compat } = module;
   return (
-    (compat.slots.includes(weapon.slot) || reachesSent(module, weapon)) &&
+    hasPlace(module, weapon) &&
     hasAny(compat.classes, weapon.class) &&
     hasAny(compat.tags, weapon.compatTags ?? []) &&
     isNamed(compat, weapon) &&
