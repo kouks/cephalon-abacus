@@ -121,6 +121,15 @@ describe('a build’s weapon and mods', () => {
     expect(withWeapon(modded, braton, library).build.modules.at(-1)).toEqual(roar);
   });
 
+  it('drops the buffs that don’t fit another weapon: Warcry is for melee alone (ABA-631)', () => {
+    const roar = { moduleId: 'roar' };
+    const onMelee = withWeapon(felarx, weaponOf('praedos'), library);
+    const buffed = withBuffs(onMelee, [{ moduleId: 'warcry' }, roar]);
+    const moved = withWeapon(buffed, weaponOf('athodai-prime'), library);
+    expect(moved.buffs).toEqual([roar]);
+    expect(moved.build.modules).toEqual([roar]);
+  });
+
   it("splits a scenario's settings between the build on screen and those the builds share", () => {
     const { shared, builds } = DEFAULT_BUILDS;
     const build = { ...must(builds[0], 'A default build').build, abilityStrength: 2 };
