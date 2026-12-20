@@ -1161,6 +1161,14 @@
           }
         ]
       }
+    },
+    {
+      "module": "melee-scourge",
+      "reason": "Its random statuses are a hook's (`arcane.melee-scourge`, ABA-526): its page gives a 15% chance on each hit of 2 to 7 statuses by rank, \"similar to what statuses are applied with Secondary Encumber\", and says that \"being at 5x combo … does not prevent triggering\", though its text says less than 5x, and 6x does.",
+      "fields": {
+        "hooks": ["arcane.melee-scourge"],
+        "effects": []
+      }
     }
   ],
   "leftOut": [
@@ -1271,10 +1279,6 @@
     {
       "module": "residual-viremia",
       "reason": "A Kitgun arcane, and the library has no Kitguns."
-    },
-    {
-      "module": "melee-scourge",
-      "reason": "Its 7 random statuses on 15% of melee hits while the combo is under 5x need a hook: no rule picks statuses at random (ABA-491)."
     },
     {
       "module": "secondary-dauntless",

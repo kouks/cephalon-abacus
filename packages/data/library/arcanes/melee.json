@@ -241,6 +241,21 @@
           "value": { "value": 0.15, "times": ["overshields"], "per": 200, "max": 4.2 }
         }
       ]
+    },
+    {
+      "id": "melee-scourge",
+      "name": "Melee Scourge",
+      "source": "https://wiki.warframe.com/w/Melee_Scourge",
+      "gameVersion": "45.0.5.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x."
+      ],
+      "compat": { "slots": ["melee"] },
+      "effects": [],
+      "hooks": ["arcane.melee-scourge"]
     }
   ]
 }

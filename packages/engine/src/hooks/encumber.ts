@@ -1,26 +1,10 @@
 import type { Proc } from '@abacus/data/schema/status';
 
+import { RANDOM_AMONG } from './randomStatus';
 import type { AddedProcs, ProcContext } from './registry';
 
 /** Its chance on a status, at max rank (the wiki's Secondary Encumber page). */
 const CHANCE = 0.24;
-
-/** The statuses it picks among, each as likely: those of every damage type but Void and Tau. */
-const AMONG = [
-  'knockback',
-  'weakened',
-  'bleed',
-  'ignite',
-  'freeze',
-  'tesla-chain',
-  'poison',
-  'detonate',
-  'corrosion',
-  'gas-cloud',
-  'disrupt',
-  'confusion',
-  'virus',
-];
 
 /**
  * Secondary Encumber at max rank (BIBLE §13, ABA-306): a status a hit inflicts has a 24% chance of
@@ -38,5 +22,5 @@ export const encumber = (
   );
   const shot = Math.max(pellets, 1);
   const count = (1 - (1 - CHANCE * procced) ** shot) / shot;
-  return count > 0 ? [{ among: AMONG, count }] : [];
+  return count > 0 ? [{ among: RANDOM_AMONG, count }] : [];
 };
