@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { must } from '@abacus/data/assert';
 import type { Formed } from '@abacus/data/schema/group';
 
 import { GROUP } from '@/testing/group';
 import { library } from '@/testing/library';
 import { lancerFight } from '@/testing/results';
 
-import { problemsOf } from '../group';
+import { formedIn, problemsOf } from '../group';
+import { MISSIONS, withMission } from '../missions';
 import { RosterColumn } from './RosterColumn';
 
 const withRoster = (roster: Formed['roster']) => {
@@ -38,3 +40,10 @@ export const Problems: Story = {
 };
 
 export const Empty: Story = { args: withRoster([]) };
+
+const voidCascade = withMission(lancerFight, must(MISSIONS[0], 'A mission'), library);
+
+/** A mission's, each kind tagged where no source gives its share: all but the Thrax Centurion (ABA-105). */
+export const FromAMission: Story = {
+  args: { scenario: voidCascade, group: must(formedIn(voidCascade), 'A group'), problems: [] },
+};

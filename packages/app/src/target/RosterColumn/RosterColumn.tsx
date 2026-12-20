@@ -16,8 +16,8 @@ export type RosterColumnProps = GroupContext & {
 
 type Roster = ReturnType<typeof useRosterColumn>;
 
-/** A kind's row: its role, name and effective health, its share or its count, and a × that takes it out. */
-const Kind = ({ role, name, health, share, count, remove }: Roster['rows'][number]) => (
+/** A kind's row: its role, name and effective health, an estimate's tag, its share or its count, and a × that takes it out. */
+const Kind = ({ role, name, health, isEstimate, share, count, remove }: Roster['rows'][number]) => (
   <tr>
     <th scope="row">
       <span className={styles.name}>
@@ -26,7 +26,10 @@ const Kind = ({ role, name, health, share, count, remove }: Roster['rows'][numbe
         {/* An Eximus's name says it is one. */}
         {role === 'heavy' && <span className={control.hidden}>, heavy</span>}
       </span>
-      <span className={styles.health}>{health}</span>
+      <span className={styles.health}>
+        {health}
+        {isEstimate && <span className={styles.estimate}>Estimate</span>}
+      </span>
     </th>
     <td>
       <NumberField isCompact isLabelHidden areNotesHidden unit="percent" {...share} />
@@ -60,7 +63,7 @@ const Total = ({ enemies, health, share, isWhole, count }: Roster['total']) => (
  * up, and a search that adds another.
  */
 export const RosterColumn = (props: RosterColumnProps) => {
-  const { rows, total, add } = useRosterColumn(props);
+  const { rows, total, hasEstimates, add } = useRosterColumn(props);
   const options = add.options.map(({ role, ...option }) => ({
     ...option,
     icon: <RoleMark role={role} />,
@@ -87,6 +90,7 @@ export const RosterColumn = (props: RosterColumnProps) => {
       </table>
       <div className={styles.under}>
         <p className={styles.note}>Counts are taken first. Shares split the rest.</p>
+        {hasEstimates && <p className={styles.note}>Estimate: no source gives this share</p>}
         {props.problems.length > 0 && <ErrorList errors={props.problems} />}
         <ComboBox {...add} options={options} />
       </div>

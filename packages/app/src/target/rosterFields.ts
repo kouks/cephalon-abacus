@@ -8,12 +8,16 @@ import { formatDamage, formatShare } from '@/format/numbers';
 import { enemiesOf } from '@/results/targetWords';
 
 import { type GroupContext, isShareWhole, kindCounts, totalsOf, withGroup } from './group';
+import { missionOf } from './missions';
 import { isClem } from './target';
 
-/** A group's roster with what each kind comes to and what kills one, and how a change is written. */
+/** A group's roster with what each kind comes to and what kills one, the kinds a mission estimates, and how a change is written. */
 export const rosterOf = ({ group, scenario, library, onChange }: GroupContext) => ({
   group,
   library,
+  estimates: new Set(
+    missionOf(scenario)?.group.roster.flatMap(({ id, isEstimate }) => (isEstimate ? [id] : [])),
+  ),
   counts: kindCounts(group),
   healths: new Map(group.roster.map(({ id }) => [id, healthOfKind(scenario, id, library)])),
   write: (roster: readonly RosterEntry[]) =>
@@ -58,9 +62,9 @@ const amountFields = ({ group, counts, write }: Roster, entry: RosterEntry, name
   };
 };
 
-/** Each kind of the roster: its role, name and effective health, its share or count, and a button that takes it out. */
+/** Each kind of the roster: its role, name and effective health, whether its share is an estimate, its share or count, and a button that takes it out. */
 export const kindRows = (roster: Roster) => {
-  const { group, library, healths, write } = roster;
+  const { group, library, healths, estimates, write } = roster;
   return group.roster.map((entry) => {
     const enemy = library.enemies.get(entry.id);
     const name = enemy?.name ?? entry.id;
@@ -69,6 +73,7 @@ export const kindRows = (roster: Roster) => {
       name,
       role: enemy === undefined ? 'fodder' : roleOf(enemy),
       health: healthWords(healths.get(entry.id)),
+      isEstimate: estimates.has(entry.id),
       ...amountFields(roster, entry, name),
       remove: {
         label: `Remove ${name}`,

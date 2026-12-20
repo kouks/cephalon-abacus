@@ -1,5 +1,6 @@
 import { RadioGroup } from 'react-aria-components';
 
+import { Select } from '@/ui/Select/Select';
 import { Stepper } from '@/ui/Stepper/Stepper';
 
 import { FormationPicture } from '../FormationPicture/FormationPicture';
@@ -11,11 +12,14 @@ import { useFormationColumn } from './FormationColumn.hooks';
 
 export type FormationColumnProps = GroupContext;
 
-/** How a battle group stands, each formation with its picture, and how many enemies it has. */
+/** A mission to start from, how a battle group stands, each formation with its picture, and how many enemies it has. */
 export const FormationColumn = (props: FormationColumnProps) => {
-  const { formation, count } = useFormationColumn(props);
+  const { mission, formation, count } = useFormationColumn(props);
   return (
     <div className={styles.column}>
+      <div className={styles.mission}>
+        <Select {...mission} />
+      </div>
       <RadioGroup aria-label="Formation" {...formation}>
         {FORMATION_ROWS.map((row) => (
           <ScenarioOption
