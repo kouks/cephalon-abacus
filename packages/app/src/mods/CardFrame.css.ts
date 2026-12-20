@@ -1,7 +1,7 @@
 import { createVar, fallbackVar, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
-import { REDUCED_MOTION } from '@/ui/Control.css';
+import { MOTION, REDUCED_MOTION } from '@/ui/Control.css';
 
 import { cardHeight, cardWidth } from './ModCard/ModCard.css';
 
@@ -27,7 +27,6 @@ export const anchor = createVar();
 
 /** A phone can't hover, so its cards stay whole. */
 export const CAN_HOVER = '(hover: hover)';
-export const MOTION = '(prefers-reduced-motion: no-preference)';
 export const EASE = `${theme.motion.fast} ${theme.motion.ease}`;
 
 /** A card being dragged stays collapsed and still, and so does the browser's picture of it. */

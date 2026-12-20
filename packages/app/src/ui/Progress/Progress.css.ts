@@ -2,7 +2,7 @@ import { keyframes, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-import { REDUCED_MOTION } from '../Control.css';
+import { MOTION } from '../Control.css';
 
 export const progress = style({
   display: 'grid',
@@ -33,12 +33,15 @@ export const fill = style({
   height: '100%',
   borderRadius: '3px',
   background: theme.color.accent.base,
-  transition: `width ${theme.motion.fast} ease`,
-  selectors: {
-    [`${progress}:not([aria-valuenow]) &`]: {
-      width: '40%',
-      animation: `${slide} 1.2s ${theme.motion.ease} infinite`,
+  selectors: { [`${progress}:not([aria-valuenow]) &`]: { width: '40%' } },
+  '@media': {
+    [MOTION]: {
+      transition: `width ${theme.motion.fast} ease`,
+      selectors: {
+        [`${progress}:not([aria-valuenow]) &`]: {
+          animation: `${slide} 1.2s ${theme.motion.ease} infinite`,
+        },
+      },
     },
   },
-  '@media': { [REDUCED_MOTION]: { animation: 'none', transition: 'none' } },
 });

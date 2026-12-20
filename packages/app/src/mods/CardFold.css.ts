@@ -1,6 +1,8 @@
 import { style } from '@vanilla-extract/css';
 
-import { CAN_HOVER, collapsible, EASE, IN_OPEN, MOTION } from './CardFrame.css';
+import { MOTION } from '@/ui/Control.css';
+
+import { CAN_HOVER, collapsible, EASE, IN_OPEN } from './CardFrame.css';
 
 /** What only the whole card shows, its set and description: folded away while collapsed. */
 export const more = style({

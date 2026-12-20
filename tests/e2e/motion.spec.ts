@@ -1,0 +1,24 @@
+import { expect, test } from '@playwright/test';
+
+/** Every animation started since the page began to load, kept on the page: specs have no DOM types. */
+const KEEP_STARTED = `
+  globalThis.started = [];
+  document.addEventListener('animationstart', (event) => started.push(event.animationName));
+`;
+
+test('nothing is animated where reduced motion is asked for, as the suite does (ABA-628)', async ({
+  page,
+}) => {
+  await page.addInitScript(KEEP_STARTED);
+  await page.goto('/build');
+  await expect(page.getByText('DoT DPS', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Change target/ }).focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Change target' });
+  await dialog.getByRole('button', { name: 'Close' }).focus();
+  // In, and done coming in: gone any sooner, its animation would never have started.
+  await expect(page.locator('[role=tooltip]:not([data-entering])')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  expect(await page.evaluate('started')).toEqual([]);
+});

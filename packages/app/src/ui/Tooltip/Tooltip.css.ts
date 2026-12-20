@@ -2,7 +2,7 @@ import { keyframes, style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-import { REDUCED_MOTION } from '../Control.css';
+import { MOTION } from '../Control.css';
 
 const enter = keyframes({ from: { opacity: 0, transform: 'scale(0.97)' } });
 
@@ -15,10 +15,13 @@ export const tooltip = style({
   color: theme.color.text.primary,
   fontSize: theme.size.md,
   lineHeight: theme.leading.snug,
-  selectors: {
-    '&[data-entering]': { animation: `${enter} ${theme.motion.fast} ${theme.motion.ease}` },
+  '@media': {
+    [MOTION]: {
+      selectors: {
+        '&[data-entering]': { animation: `${enter} ${theme.motion.fast} ${theme.motion.ease}` },
+      },
+    },
   },
-  '@media': { [REDUCED_MOTION]: { animation: 'none' } },
 });
 
 export const wide = style([tooltip, { maxWidth: '420px' }]);
