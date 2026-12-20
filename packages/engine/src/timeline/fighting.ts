@@ -6,7 +6,8 @@ import type { Targeting } from '@/group/targeting';
 import type { Roller } from '@/resolve/roller';
 
 import type { BeamRamp } from './beam';
-import type { ComboSetup, ComboState } from './combo';
+import type { ComboSetup } from './combo';
+import type { ComboState } from './comboCount';
 import type { Cycle } from './cycle';
 import type { Foe, FoeNow } from './foe';
 import type { Landed } from './onRecord';

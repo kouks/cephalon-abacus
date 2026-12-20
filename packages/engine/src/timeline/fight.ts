@@ -2,7 +2,7 @@ import { must } from '@abacus/data/assert';
 
 import type { TickTrace } from '@/trace/hitTrace';
 
-import { comboStart } from './combo';
+import { comboStart } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Foe } from './foe';
 import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';

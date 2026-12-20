@@ -117,6 +117,17 @@ describe('a melee rotation in closed form (BIBLE §12)', () => {
     ]);
   });
 
+  it('keeps its share of 220 at most, where the counter stops: 90% is 198, at 10x (ABA-422)', () => {
+    const attacks = [{ ...SWING, comboPoints: 30 }, HEAVY];
+    const effects = [add('heavy.efficiency', 0.9, { op: 'ADD' })];
+    for (const heavyAt of [12, 13]) {
+      expect(stepsOf({ attacks, effects, build: { heavyAt } })).toEqual([
+        ['normal', 10, 1],
+        ['heavy', 12, 1],
+      ]);
+    }
+  });
+
   it('climbs faster with the combo chance: 2 points a swing at 100%', () => {
     const chance = [add('combo.chance', 1, { op: 'ADD' })];
     expect(stepsOf({ effects: chance })).toEqual([

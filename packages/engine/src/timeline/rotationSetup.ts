@@ -1,6 +1,5 @@
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { buildAttack } from '@/build/buildAttack';
 import { comboCount } from '@/build/combo';
@@ -44,11 +43,14 @@ type Swinging = {
   readonly onOpportunity: boolean;
 };
 
-/** What its own heavy attack waits for: a count, and for `'form'` the form's multiplier (§14). */
-const waitOf = (heavyAt: HeavyAt | undefined, weapon: Weapon) => {
+/** What its own heavy attack waits for: a count the weapon gets to, and for `'form'` the form's multiplier (§14). */
+const waitOf = (heavyAt: HeavyAt | undefined, { weapon, combo }: Loadout) => {
   const multiplier = heavyAt === 'form' ? meleeFormAt(weapon) : heavyAt;
   if (multiplier === undefined) return undefined;
-  return { at: comboCount(multiplier), ...(heavyAt === 'form' ? { form: multiplier } : {}) };
+  return {
+    at: comboCount(multiplier, combo?.most),
+    ...(heavyAt === 'form' ? { form: multiplier } : {}),
+  };
 };
 
 /** A rotation that swings a heavy attack only on Tennokai opportunities: no count is enough. */
@@ -80,7 +82,7 @@ export const rotationSetupOf = (
   const heavies = rotationHeavies(loadout.weapon, swing);
   const [heavy] = heavies;
   if (heavy === undefined) return undefined;
-  const wait = waitOf(heavyAt, loadout.weapon);
+  const wait = waitOf(heavyAt, loadout);
   const tennokai = tennokaiSetupOf(heavy, { loadout, aimed, onOpportunity });
   if (wait === undefined && tennokai?.onOpportunity !== true) return undefined;
   const own = ownHeaviesOf(swinging, heavies);

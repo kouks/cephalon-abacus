@@ -1,5 +1,5 @@
-import type { ComboState } from '@/timeline/combo';
-import { REGROWTH } from '@/timeline/combo';
+import type { ComboState } from '@/timeline/comboCount';
+import { REGROWTH } from '@/timeline/comboCount';
 import type { Recorded } from '@/timeline/record';
 
 type Point = { readonly t: number; readonly value: number };
