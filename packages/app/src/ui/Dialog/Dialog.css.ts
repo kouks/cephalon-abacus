@@ -2,7 +2,7 @@ import { keyframes, style, styleVariants } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
 
-import { REDUCED_MOTION, TOUCH } from '../Control.css';
+import { MOTION, TOUCH } from '../Control.css';
 
 export const PHONE = 'screen and (max-width: 40rem)';
 
@@ -19,12 +19,13 @@ export const overlay = style({
   justifyContent: 'center',
   padding: theme.space[6],
   background: theme.color.overlay.scrim,
-  selectors: {
-    '&[data-entering]': { animation: `${fade} ${theme.motion.fast} ease-out` },
-    '&[data-exiting]': { animation: `${fade} ${theme.motion.fast} ease-in reverse` },
-  },
   '@media': {
-    [REDUCED_MOTION]: { animation: 'none' },
+    [MOTION]: {
+      selectors: {
+        '&[data-entering]': { animation: `${fade} ${theme.motion.fast} ease-out` },
+        '&[data-exiting]': { animation: `${fade} ${theme.motion.fast} ease-in reverse` },
+      },
+    },
     [TOUCH]: { padding: theme.space[2] },
   },
 });
@@ -38,10 +39,13 @@ const modal = style({
   background: theme.color.surface.panel,
   boxShadow: `0 16px 48px ${theme.color.overlay.shadow}`,
   overflow: 'hidden',
-  selectors: {
-    '&[data-entering]': { animation: `${rise} ${theme.motion.slow} ${theme.motion.ease}` },
+  '@media': {
+    [MOTION]: {
+      selectors: {
+        '&[data-entering]': { animation: `${rise} ${theme.motion.slow} ${theme.motion.ease}` },
+      },
+    },
   },
-  '@media': { [REDUCED_MOTION]: { animation: 'none' } },
 });
 
 /**

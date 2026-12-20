@@ -7,6 +7,12 @@ export const TOUCH = '(pointer: coarse)';
 
 export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
+/**
+ * Where motion is welcome. Motion under a selector of its own goes in here: `REDUCED_MOTION` on the
+ * class alone is less specific, and wouldn't take it away.
+ */
+export const MOTION = '(prefers-reduced-motion: no-preference)';
+
 /** The focus ring, on keyboard focus alone: React Aria sets `data-focus-visible`. */
 export const focusRing = style({
   outline: 'none',

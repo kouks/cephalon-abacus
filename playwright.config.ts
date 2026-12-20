@@ -9,7 +9,12 @@ export default defineConfig({
   forbidOnly: isCi,
   retries: isCi ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: `http://localhost:${String(PORT)}`, trace: 'retain-on-failure' },
+  use: {
+    baseURL: `http://localhost:${String(PORT)}`,
+    trace: 'retain-on-failure',
+    // Axe would read a dialog half faded out, and report its contrast.
+    contextOptions: { reducedMotion: 'reduce' },
+  },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },

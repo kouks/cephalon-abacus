@@ -190,7 +190,7 @@ Split long files by concern, extract helpers, and use early returns and lookup t
 - **Golden fixtures** run through the public API on every pull request (`tests/golden/CLAUDE.md`). A mismatch prints the hit's factors, and what each would have to be to explain the reported number on its own. What a fixture covers needs no test elsewhere.
 - **A test must be able to fail.** Change the constant it checks and watch it go red before trusting it.
 - **Component tests** (`Foo.test.tsx`): the app's Vitest project runs in jsdom, through the app's Vite config (React, vanilla-extract), with Testing Library and user-event (`packages/app/vitest.setup.ts` cleans up after each, and clears `localStorage`, where the build screen keeps its builds). Query by role and name, as a user finds things, and act through `userEvent`.
-- **Playwright** (`tests/e2e/*.spec.ts`) builds the app and runs against `vite preview`, on a desktop and a phone (Pixel 7). Every screen gets an axe scan for WCAG 2.2 AA, which must find nothing.
+- **Playwright** (`tests/e2e/*.spec.ts`) builds the app and runs against `vite preview`, on a desktop and a phone (Pixel 7). Every screen gets an axe scan for WCAG 2.2 AA, which must find nothing. It asks for reduced motion, so that axe never reads a fade.
 
 ## Linear, branches and pull requests
 
