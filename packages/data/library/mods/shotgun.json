@@ -22,6 +22,23 @@
       ]
     },
     {
+      "id": "amalgam-shotgun-barrage",
+      "name": "Amalgam Shotgun Barrage",
+      "uniqueName": "/Lotus/Upgrades/Mods/DualSource/Shotgun/ShotgunMedicMod",
+      "source": "https://wiki.warframe.com/w/Amalgam_Shotgun_Barrage",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "family": "amalgam",
+      "drain": 6,
+      "polarity": "madurai",
+      "description": ["+85% Fire Rate", "+45% Revive Speed"],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "exclusiveGroup": "shotgun-barrage",
+      "effects": [{ "bucket": "fireRate", "op": "STACKING_MULTIPLY", "value": 0.85 }]
+    },
+    {
       "id": "ammo-stock",
       "name": "Ammo Stock",
       "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponClipMaxMod",
