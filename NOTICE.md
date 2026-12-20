@@ -4,7 +4,7 @@ Cephalon Abacus is a fan project. It is not affiliated with or endorsed by Digit
 
 ## Licences
 
-- **Code:** the [MIT licence](LICENSE), at the root, except `packages/app/src/mods/polarityGlyphs.ts` and the images in `packages/app/src/damage/icons/`, which are DE's art (below).
+- **Code:** the [MIT licence](LICENSE), at the root, except `packages/app/src/mods/polarityGlyphs.ts` and the images in `packages/app/src/damage/icons/` and `tests/e2e/screenshots/`, which are DE's art (below).
 - **Game data:** CC BY-NC-SA 3.0, as below. `packages/data/library/`, `packages/importers/wiki/` and `packages/importers/overrides/` each hold its legal code as `LICENSE`.
 
 ## Game data from the Warframe Wiki
@@ -35,10 +35,11 @@ The in-game readings in `tests/golden/` are the project's own. Each one records 
 | Other game images, icons and logos                                                                                 | DE's                                                                            | None ship. A decision of their own comes before any does                                                                                   |
 | Polarity marks: the wiki's `Madurai_Pol.svg` and the other `*_Pol.svg` files                                       | DE's, under its [content policy](https://www.warframe.com/contentpolicy)        | Bundled in the app as path data (`packages/app/src/mods/polarityGlyphs.ts`), credited in the footer (ABA-219)                              |
 | Damage type marks: the wiki's `DmgHeatSmall64.png` and the other `Dmg*Small64.png` files                           | DE's, under its [content policy](https://www.warframe.com/contentpolicy)        | Bundled in the app as the wiki's PNG files (`packages/app/src/damage/icons/`), credited in the footer (ABA-236)                            |
+| A player's screenshots of the game: five of the arsenal, five of rivens' cards                                     | DE's, under its [content policy](https://www.warframe.com/contentpolicy)        | In the repo alone, for the test that reads them (`tests/e2e/screenshots/`); none ships in the app (ABA-354)                                |
 
 ## DE's content policy
 
-The project follows Digital Extremes' [content policy](https://www.warframe.com/contentpolicy), which lets fan projects use the game's art without charge for access. That covers the polarity marks (decided 2026-12-10, ABA-219) and the damage type marks (decided 2026-12-10, ABA-236), the only art of DE's that ships. They are DE's, not the wiki's, so CC BY-NC-SA doesn't cover them, and the MIT licence doesn't either:
+The project follows Digital Extremes' [content policy](https://www.warframe.com/contentpolicy), which lets fan projects use the game's art without charge for access. That covers the polarity marks (decided 2026-12-10, ABA-219) and the damage type marks (decided 2026-12-10, ABA-236), the only art of DE's that ships, and the screenshots in `tests/e2e/screenshots/` (decided 2026-12-20, ABA-354), which only a test reads. They are DE's, not the wiki's, so CC BY-NC-SA doesn't cover them, and the MIT licence doesn't either:
 
 - **Non-commercial:** no charge for access.
 - **Ads:** passive ads at most, if ever.

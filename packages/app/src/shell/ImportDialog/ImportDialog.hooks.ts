@@ -7,7 +7,8 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 import type { ReadWord } from '@/ocr/words';
 
 import type { Build } from '../builds';
-import { buildIn, importedBuild, type ReadBuild, tilesOf } from '../screenshotBuild';
+import { buildIn, importedBuild, type ReadBuild } from '../screenshotBuild';
+import { stanceTextOf, tilesOf } from '../screenshotTiles';
 import type { ImportDialogProps } from './ImportDialog';
 
 const NOTHING = 'No weapon or mods in it: is it a screenshot of the weapon’s mods in the arsenal?';
@@ -33,9 +34,10 @@ const leftOutOf = (read: ReadBuild | undefined, weapon: Weapon) => {
   return `Left out, as ${fit} the ${(read.weapon?.item ?? weapon).name}: ${namesOf(read)}`;
 };
 
-/** The slots read, the weapon if another, what it leaves out, and whether the build loses mods. */
+/** The slots read, the stance, the weapon if another, what it leaves out, and whether the build loses mods. */
 const reviewOf = (read: ReadBuild | undefined, build: Build, weapon: Weapon) => ({
   tiles: read && tilesOf(read),
+  stance: read && stanceTextOf(read, weapon),
   weapons: { from: weapon.name, to: read?.weapon?.item.name },
   leftOut: leftOutOf(read, weapon),
   isLosing: Object.keys(build.slots).length > 0,

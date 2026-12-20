@@ -18,7 +18,7 @@ const LANG_PATH = `${absolute(langUrl)}?`;
 /** The image larger where it is small, its text black on white, as Tesseract reads best. */
 const prepared = async (image: Blob): Promise<Blob> => {
   const bitmap = await createImageBitmap(image);
-  const scale = scaleOf(bitmap.width);
+  const scale = scaleOf(bitmap.width, bitmap.height);
   const [width, height] = [bitmap.width, bitmap.height].map((side) => Math.round(side * scale));
   const canvas = new OffscreenCanvas(width ?? 1, height ?? 1);
   const context = must(canvas.getContext('2d'), 'A canvas draws in 2D');

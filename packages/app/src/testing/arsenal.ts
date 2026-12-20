@@ -1,9 +1,12 @@
 import type { ReadWord } from '@/ocr/words';
 
-/** A name's words as OCR finds them on a card: centred on x, lines 20 px high, " / " where it wraps. */
+/**
+ * A name's words as `readWords` gives them, apart at a hyphen: centred on x, lines 20 px high, " / "
+ * where it wraps.
+ */
 export const cardWords = (name: string, x: number, y: number): readonly ReadWord[] =>
   name.split(' / ').flatMap((line, row) => {
-    const words = line.split(' ');
+    const words = line.split(/[ -]/u);
     return words.map((text, at) => ({
       text,
       x: x + (at - (words.length - 1) / 2) * 80,

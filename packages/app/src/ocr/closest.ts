@@ -15,12 +15,15 @@ export const distance = (a: string, b: string) => {
   return row[b.length] ?? 0;
 };
 
-/** OCR misreads a letter in five, at most: a word further off than that is another word. */
+/** OCR misreads a letter in five, at most: a word or name further off than that is another. */
 const MISREAD = 0.2;
+
+/** How many letters of so many may be misread: one at least. */
+export const misreadOf = (letters: number) => Math.max(1, Math.floor(letters * MISREAD));
 
 /** Whether a word read is a name's word, misread or not: a letter in five off, none in a short one. */
 export const isWordOf = (read: string, word: string) =>
-  distance(read, word) <= (word.length < 4 ? 0 : Math.max(1, Math.floor(word.length * MISREAD)));
+  distance(read, word) <= (word.length < 4 ? 0 : misreadOf(word.length));
 
 /** Letters enough for the start of one name alone to be it: something bright cut the rest off. */
 const START = 5;
@@ -49,7 +52,7 @@ export const closest = <Named extends { readonly name: string }>(
     .map((item) => ({ item, off: distance(letters, lettersOf(item.name)) }))
     .sort((a, b) => a.off - b.off);
   const [best] = ranked;
-  if (best !== undefined && best.off <= Math.max(1, Math.floor(letters.length * MISREAD)))
+  if (best !== undefined && best.off <= misreadOf(letters.length))
     return { item: best.item, isExact: best.off === 0 };
   return startOf(letters, names);
 };

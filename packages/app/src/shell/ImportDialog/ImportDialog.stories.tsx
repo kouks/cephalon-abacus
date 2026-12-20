@@ -4,6 +4,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { must } from '@abacus/data/assert';
 
 import { SICARUS_ARSENAL } from '@/testing/arsenal';
+import { PRAEDOS_SHOT } from '@/testing/arsenalShots';
 import { library } from '@/testing/library';
 
 import { DEFAULT_BUILDS, withSlots } from '../builds';
@@ -41,6 +42,12 @@ export const Screenshot: Story = {};
 
 /** The second: its slots as read, its riven's weapon, and a misread name marked. */
 export const Review: Story = { play: async ({ canvasElement }) => read(canvasElement) };
+
+/** A melee weapon's: its stance under the slots, and a riven the player hasn't saved in the last. */
+export const Melee: Story = {
+  args: { readWords: fn(() => Promise.resolve(PRAEDOS_SHOT)) },
+  play: async ({ canvasElement }) => read(canvasElement),
+};
 
 /** Over a build with mods, which replacing it loses: Replace build is a danger button. */
 export const OverMods: Story = {

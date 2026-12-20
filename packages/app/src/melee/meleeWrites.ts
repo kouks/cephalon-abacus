@@ -30,7 +30,7 @@ const stanceFor = (
   return isNormal && combo !== undefined ? { id: stance.id, combo } : { id: stance.id };
 };
 
-const isNormalMode = (attackId: string | undefined, { modes }: MeleeContext) =>
+const isNormalMode = (attackId: string | undefined, { modes }: Pick<MeleeContext, 'modes'>) =>
   attackId === undefined || attackId === modes[0]?.attackId;
 
 const isHeavyMode = (attackId: string, { weapon }: MeleeContext) =>
@@ -41,7 +41,11 @@ export const startingStance = (context: Stances): Build['stance'] =>
   stanceFor(undefined, undefined, { context, isNormal: true });
 
 /** The build with a named stance in its slot, or none: the class's own combos. */
-export const withStance = (build: Build, id: string | undefined, context: MeleeContext) =>
+export const withStance = (
+  build: Build,
+  id: string | undefined,
+  context: Omit<MeleeContext, 'hasTennokai'>,
+) =>
   patchedBuild(build, {
     stance: stanceFor(id, build.stance?.combo, {
       context,
