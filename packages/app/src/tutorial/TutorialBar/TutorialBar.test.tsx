@@ -1,3 +1,4 @@
+import { must } from '@abacus/data/assert';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -22,12 +23,23 @@ const BARE: Seen = {
 
 /** The bar at a step, over a page with what is given on it. */
 const renderAt = (title: string, page: string) => {
-  const index = STEPS.findIndex((step) => step.title === title);
-  const tutorial = { isOn: true, passed: Array<Outcome>(index).fill('done') };
+  const step = must(
+    STEPS.find((each) => each.title === title),
+    'A step of that title',
+  );
+  const passed = Array<Outcome>(STEPS.indexOf(step)).fill('done');
   const host = document.createElement('main');
   host.innerHTML = page;
   document.body.append(host);
-  const view = render(<TutorialBar tutorial={tutorial} seen={BARE} onChange={vi.fn()} />);
+  const view = render(
+    <TutorialBar
+      tutorial={{ isOn: true, passed }}
+      step={step}
+      seen={BARE}
+      onChange={vi.fn()}
+      onClose={vi.fn()}
+    />,
+  );
   return { host, view };
 };
 
@@ -83,7 +95,7 @@ it('says why where it has nothing to show: under a dialog, or not on the screen'
   });
   await userEvent.click(show());
   expect(scrollIntoView).not.toHaveBeenCalled();
-  expect((await screen.findByRole('tooltip')).textContent).toBe('Close the dialog first');
+  expect((await screen.findByRole('tooltip')).textContent).toBe('It’s under the dialog');
   host.removeAttribute('inert');
   host.replaceChildren();
   await waitFor(() => {

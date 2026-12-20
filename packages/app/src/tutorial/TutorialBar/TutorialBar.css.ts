@@ -1,15 +1,13 @@
 import { style } from '@vanilla-extract/css';
 
 import { theme } from '@/theme/Theme.css';
+import { focusRing } from '@/ui/Control.css';
 
 /** Where its parts stack: a phone, and a tablet held upright. */
 const NARROW = 'screen and (max-width: 60rem)';
 
-/** Stuck to the foot of the screen, under it in the page, so it never covers the last of it. */
-export const foot = style({ position: 'sticky', bottom: 0, zIndex: 150 });
-
 /** Where it is, its step, what passes it and its close button on a line; stacked where narrow. */
-export const bar = style({
+const line = style({
   display: 'grid',
   gridTemplateColumns: '264px minmax(0, 1fr) auto auto',
   gridTemplateAreas: '"where step actions close"',
@@ -30,6 +28,9 @@ export const bar = style({
     },
   },
 });
+
+/** F6 focuses it whole. */
+export const bar = style([focusRing, line]);
 
 /** Its part over its pips and count; where narrow, each takes a place of its own in the bar. */
 export const where = style({

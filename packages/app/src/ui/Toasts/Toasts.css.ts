@@ -3,13 +3,15 @@ import { style, styleVariants } from '@vanilla-extract/css';
 import { theme } from '@/theme/Theme.css';
 
 import { focusRing } from '../Control.css';
+import { footRoom } from '../FootRoom.css';
 
 export const region = style([
   focusRing,
   {
     position: 'fixed',
     right: theme.space[4],
-    bottom: theme.space[4],
+    // Over the tutorial's bar, not on it.
+    bottom: `calc(${theme.space[4]} + ${footRoom})`,
     left: theme.space[4],
     zIndex: 200,
     display: 'flex',
