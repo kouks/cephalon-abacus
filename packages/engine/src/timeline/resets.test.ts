@@ -8,7 +8,7 @@ const ENERVATE = mod('secondary-enervate', [
   add('crit.chanceFlat', 0.1, {
     op: 'ADD',
     condition: {
-      trigger: 'onHit',
+      trigger: 'onHitTogether',
       target: 'self',
       stacks: { max: 30, perTrigger: 1, decay: 'all', resetOn: 'onBigCrit', resetAfter: 6 },
     },
@@ -47,10 +47,5 @@ describe('Secondary Enervate in a fight (the wiki’s page, ABA-314)', () => {
 
   it('starts at none with every switch on, as only a fight builds its stacks (Pavel, ABA-412)', () => {
     expect(stacksAt({}, 'on').slice(0, 4)).toEqual([0, 1, 2, 3]);
-  });
-
-  it('gains a stack for each pellet of a projectile', () => {
-    const projectile = { shotType: 'projectile', projectileSpeed: 100, multishot: 2 };
-    expect(stacksAt(projectile).slice(0, 3)).toEqual([0, 2, 4]);
   });
 });

@@ -15,6 +15,7 @@ const MET: Partial<Record<Trigger, string>> = {
   onCrit: 'A crit landed',
   onPlainHit: 'A hit landed that neither crit nor procced',
   onNormalMeleeHit: 'A normal melee attack landed',
+  onHitTogether: 'A hit landed, or Blast went off',
   onBigCrit: 'An orange crit or higher landed',
   onReload: 'A reload ended',
   onShieldBreak: 'Shields broke',
