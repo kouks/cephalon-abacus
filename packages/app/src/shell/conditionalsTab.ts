@@ -51,6 +51,7 @@ export const conditionalsOf = (
     onChange: (conditionals: Conditionals) => {
       write({ conditionals });
     },
+    isMelee,
     ...ratesOf({ switches, scenario, isMelee, onChange: props.onScenarioChange }),
     statusNotes: statusNotesOf({ library, scenario, ...defined({ hit }) }),
     onSetStatuses,

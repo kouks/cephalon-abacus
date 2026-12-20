@@ -70,16 +70,11 @@ export const killRateOf = (options: RateOptions) => {
   return { killRate: { ...field, disabledReason: 'A group’s own kills count' } };
 };
 
-/** Whether the fight's kills, a group's own or elsewhere, earn on-melee-kill stacks (ABA-608). */
-export const hasMeleeKills = ({ group, killRate = 0 }: Scenario, isMelee: boolean) =>
-  isMelee && (group !== undefined || killRate > 0);
-
 /** Ability casts, which earn on-cast stacks in a fight; none where nothing counts them. */
 export const castRateOf = (options: RateOptions) => defined({ castRate: fieldOf(CASTS, options) });
 
-/** The list's rates: kills elsewhere and casts, and whether the kills are melee kills. */
+/** The list's rates: kills elsewhere and casts. */
 export const ratesOf = (options: RateOptions) => ({
   ...killRateOf(options),
   ...castRateOf(options),
-  hasMeleeKills: hasMeleeKills(options.scenario, options.isMelee === true),
 });

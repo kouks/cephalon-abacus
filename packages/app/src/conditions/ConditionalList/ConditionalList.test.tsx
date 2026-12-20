@@ -157,14 +157,14 @@ it('earns on-cast stacks at the Casts rate, under the rows, no longer kept all f
   expect(handleCasts).toHaveBeenLastCalledWith(0.3);
 });
 
-it('keeps on-melee-kill stacks all fight only where no melee kills earn them (ABA-608)', () => {
-  const listed = (hasMeleeKills: boolean) => (
+it('keeps on-melee-kill stacks all fight with a gun, and not with a melee weapon (ABA-424)', () => {
+  const listed = (isMelee: boolean) => (
     <ConditionalList
       switches={switchesOf({ weaponId: 'okina-prime', moduleIds: ['berserker-fury'] })}
       conditionals={{ all: 'off', overrides: [] }}
       isAiming={false}
       onChange={vi.fn()}
-      hasMeleeKills={hasMeleeKills}
+      isMelee={isMelee}
     />
   );
   const { rerender } = render(listed(false));
