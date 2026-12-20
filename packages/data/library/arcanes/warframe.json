@@ -44,8 +44,8 @@
       "compat": { "slots": ["primary", "secondary"] },
       "effects": [
         {
-          "bucket": "damage.final.arachne",
-          "op": "MULTIPLY",
+          "bucket": "damage.base",
+          "op": "STACKING_MULTIPLY",
           "value": 1.5,
           "condition": {
             "trigger": "onWallLatch",
