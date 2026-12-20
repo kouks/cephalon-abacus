@@ -88,6 +88,33 @@
       ]
     },
     {
+      "id": "seek",
+      "name": "Seek",
+      "source": "https://wiki.warframe.com/w/Seek",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "rank": {
+        "max": 3,
+        "perRank": [0.4, 0.6, 0.8, 1]
+      },
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun"]
+      },
+      "effects": [
+        {
+          "bucket": "weakPoint.damage",
+          "op": "ADD",
+          "value": { "value": 0.75, "times": ["abilityStrength"] }
+        },
+        {
+          "bucket": "punchThrough",
+          "op": "ADD",
+          "value": { "value": 10, "times": ["abilityRange"] },
+          "perRank": [1, 1, 1, 1]
+        }
+      ]
+    },
+    {
       "id": "roar",
       "name": "Roar",
       "source": "https://wiki.warframe.com/w/Roar",

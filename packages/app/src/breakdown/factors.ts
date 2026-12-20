@@ -80,7 +80,10 @@ const typeTaken = (bucket: string) => {
 };
 
 type Typed = Extract<Variable, `${string}:${string}`>;
-type Kind = Exclude<Variable, Typed | 'stack' | 'abilityStrength'> | 'stacksOf' | 'statusChanceOf';
+type Kind =
+  | Exclude<Variable, Typed | 'stack' | 'abilityStrength' | 'abilityRange'>
+  | 'stacksOf'
+  | 'statusChanceOf';
 
 /** What a bonus that scales read, in words, so a new variable doesn't build without them (ABA-340). */
 const READ_WORDS: Readonly<Record<Kind, (amount: number, type: string) => string>> = {

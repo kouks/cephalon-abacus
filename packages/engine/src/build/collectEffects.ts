@@ -70,8 +70,8 @@ const ownEffectsOf = (weapon: Weapon, zoom: readonly Effect[], strength: number)
 /** The build's modules, and the mission's modifiers that its enemy can carry (ABA-595). */
 const equippedIn = ({ build, enemy }: Scenario, library: Library, weapon: Weapon) => {
   const { modules, instances } = withEvolutions(build, weapon, library);
-  const strength = build.abilityStrength ?? 1;
-  return equip([...instances, ...carriedBy(enemy, library)], { modules, strength });
+  const { abilityStrength: strength = 1, abilityRange: range = 1 } = build;
+  return equip([...instances, ...carriedBy(enemy, library)], { modules, strength, range });
 };
 
 type Checked = {
