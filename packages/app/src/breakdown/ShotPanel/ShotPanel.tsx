@@ -25,6 +25,8 @@ export type ShotPanelProps = {
   readonly words: AttackWords;
   /** "At 9.71 s · magazine 3". */
   readonly where: string;
+  /** "1 of 3 in this bar", where its bar holds more than one shot (ABA-308). */
+  readonly place?: string;
   readonly previous: Step;
   readonly next: Step;
   readonly onClose: () => void;
@@ -105,7 +107,7 @@ const Steps = ({ props, panel }: { readonly props: ShotPanelProps; readonly pane
 );
 
 /**
- * A shot opened from its bar: its name, time and magazine, the shots either side and a close
+ * A shot opened from its bar: its name, time and magazine, its place in the bar, the shots either side and a close
  * button; its pellets as columns; what it dealt in all; and every factor of it in a dialog.
  */
 export const ShotPanel = (props: ShotPanelProps) => {
@@ -120,6 +122,7 @@ export const ShotPanel = (props: ShotPanelProps) => {
           <Button icon="close" label={panel.closeLabel} variant="ghost" onPress={props.onClose} />
         </div>
         <p className={styles.where}>{props.where}</p>
+        {props.place !== undefined && <p className={styles.where}>{props.place}</p>}
         <div className={styles.steps}>
           <Button icon="chevronLeft" variant="secondary" {...props.previous} />
           <Button icon="chevronRight" variant="secondary" {...props.next} />

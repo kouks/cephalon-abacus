@@ -41,6 +41,13 @@ describe('what a bar’s tooltip says', () => {
     }
   });
 
+  it('counts the shot that ends the fight in the last bar, as a click on it does (ABA-308)', () => {
+    const last = must(shotsOf(fight.trace).at(-1), 'It fires');
+    expect(last.t).toBe(fight.lasted);
+    const bars = barsOf(fight, { series: ['crits'], library, words: GUN_WORDS });
+    expect(bars.at(-1)?.tip?.heading).toMatch(`Shot ${String(last.number)} · `);
+  });
+
   it('says what a bar’s shots inflicted, every proc of them', () => {
     const bars = barsOf(fight, { series: ['crits'], library, words: GUN_WORDS });
     const bar = must(
