@@ -108,9 +108,9 @@ describe('Flawed Sure Shot, whose wiki type is a typo (its page, ABA-524)', () =
   });
 });
 
-describe('Thunderbolt: a 30% chance of 250 Blast a projectile (its page, ABA-527)', () => {
-  /** A weapon's shot at the neutral dummy, with Thunderbolt or without, less without. */
-  const boltOf = (weaponId: string) => {
+describe('Thunderbolt and Concealed Explosives: a chance of 250 Blast a projectile (their pages, ABA-527, ABA-528)', () => {
+  /** A weapon's shot at the neutral dummy with the mod, less what it is without. */
+  const boltOf = (weaponId: string, moduleId = 'thunderbolt', beside: readonly string[] = []) => {
     const shot = (modules: readonly string[]) => {
       const build = {
         ...scenario.build,
@@ -121,7 +121,7 @@ describe('Thunderbolt: a 30% chance of 250 Blast a projectile (its page, ABA-527
       const parsed = scenarioSchema.parse({ ...scenario, build, enemy, aim: { head: 0, body: 1 } });
       return must(buildMetrics(parsed, library).byAttack[0], 'A shot').perShot;
     };
-    return shot(['thunderbolt']) - shot([]);
+    return shot([moduleId, ...beside]) - shot(beside);
   };
 
   it('adds 30% of 250 to a Paris’s arrow, which no damage mod raises', () => {
@@ -130,6 +130,14 @@ describe('Thunderbolt: a 30% chance of 250 Blast a projectile (its page, ABA-527
 
   it('comes of a Kuva Bramma’s arrow alone, not its bombs', () => {
     expect(boltOf('kuva-bramma')).toBeCloseTo(0.3 * 250, 9);
+  });
+
+  it('adds 80% of 250 to each of a Hikou Prime’s throws, whatever its damage mods', () => {
+    const explosives = (beside?: readonly string[]) =>
+      boltOf('hikou-prime', 'concealed-explosives', beside);
+    expect(explosives()).toBeCloseTo(0.8 * 250, 9);
+    expect(explosives(['hornet-strike', 'heated-charge'])).toBeCloseTo(0.8 * 250, 9);
+    expect(explosives(['barrel-diffusion'])).toBeCloseTo(2.2 * 0.8 * 250, 9);
   });
 });
 

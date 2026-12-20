@@ -38,6 +38,7 @@ it('fit one kind of weapon each, all of them for an aura, the warframe, or an au
     'secondary : any akstiletto-prime',
     'secondary : any family',
     'secondary : pistol dual-pistol shotgun-sidearm dual-shotgun thrown crossbow tome',
+    'secondary : thrown family',
     'secondary : tome',
     'warframe : any',
   ]);

@@ -85,6 +85,11 @@ it('fits Thunderbolt to the bows and crossbows but the Lenz and the Zhuge Prime 
 
 it.each([
   { id: 'airburst-rounds', fits: ['lex', 'glory', 'noctua'], not: ['regulators', 'dex-pixia'] },
+  {
+    id: 'concealed-explosives',
+    fits: ['despair', 'fusilai', 'hikou-prime', 'mk1-kunai', 'spira-prime'],
+    not: ['castanas', 'pox', 'staticor', 'talons', 'aegrit', 'cantare', 'lex'],
+  },
   { id: 'razorwing-blitz', fits: ['dex-pixia-prime', 'diwata'], not: ['lex', 'gram-prime'] },
   { id: 'blending-talons', fits: ['garuda-talons', 'garuda-prime-talons'], not: ['gram-prime'] },
   {
