@@ -56,16 +56,10 @@ describe('a heavy attack that throws or shoots (their pages, Pavel, ABA-471)', (
     expect(seconds).toEqual([undefined, undefined, undefined]);
   });
 
-  it('leaves Diwata none, and the attacks that wait for ABA-479 the class’s swing', () => {
+  it('leaves Diwata none', () => {
     const heavies = must(library.weapons.get('diwata'), 'No Diwata').attacks.filter(({ flags }) =>
       flags?.includes('heavy'),
     );
     expect(heavies).toEqual([]);
-    const waiting = ['tenet-agendus', 'tenet-grigori', 'caustacyst'];
-    expect(waiting.map((id) => attackOf(id, 'heavy')?.shotType)).toEqual([
-      'hitscan',
-      'hitscan',
-      'hitscan',
-    ]);
   });
 });

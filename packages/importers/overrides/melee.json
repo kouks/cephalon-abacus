@@ -509,6 +509,21 @@
       "fields": {
         "family": "rain-shine"
       }
+    },
+    {
+      "weapon": "tenet-agendus",
+      "reason": "Only its first heavy attack throws a disk (its page, and the stance module): the second is a swing, though Condition Overload's page lists a second wave (ABA-479).",
+      "attacks": { "second-heavy": { "gunCOMode": null } }
+    },
+    {
+      "weapon": "caustacyst",
+      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479).",
+      "attacks": { "corrosive-wave": { "rangePerEnemy": 7.5 } }
+    },
+    {
+      "weapon": "coda-caustacyst",
+      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479).",
+      "attacks": { "corrosive-wave": { "rangePerEnemy": 7.5 } }
     }
   ]
 }

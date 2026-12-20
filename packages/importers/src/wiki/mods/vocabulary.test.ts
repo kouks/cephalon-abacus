@@ -85,7 +85,7 @@ describe('the mods ABA-426 reads', () => {
         bucket: 'damage.base',
         op: 'STACKING_MULTIPLY',
         value: 0.6,
-        filter: { attackTags: ['primary', 'secondary'] },
+        filter: { attackTags: ['primary', 'secondary', 'universalDamage'] },
         condition: {
           trigger: 'onWeaponSwap',
           target: 'self',

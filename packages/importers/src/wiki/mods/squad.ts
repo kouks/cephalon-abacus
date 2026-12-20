@@ -16,6 +16,10 @@ export const SQUAD_STATS: Readonly<Record<string, Stat>> = {
   'Sniper Rifle Damage': { bucket: 'damage.base', filter: { attackTags: ['sniper'] } },
   'Pistol Damage': { bucket: 'damage.base', filter: { attackTags: ['secondary'] } },
   'Melee Damage': { bucket: 'damage.base', filter: { attackTags: ['melee'] } },
-  // Holster Amp's: guns alone, not melee or exalted melee (its page).
-  'Weapon Damage': { bucket: 'damage.base', filter: { attackTags: ['primary', 'secondary'] } },
+  // Holster Amp's: guns alone, not melee or exalted melee (its page), but for the shots a melee weapon
+  // sends that take universal bonuses (the Tenet Grigori's page, ABA-479).
+  'Weapon Damage': {
+    bucket: 'damage.base',
+    filter: { attackTags: ['primary', 'secondary', 'universalDamage'] },
+  },
 };

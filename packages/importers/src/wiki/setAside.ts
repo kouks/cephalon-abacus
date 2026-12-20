@@ -6,8 +6,6 @@ import { isThrownPart } from './thrownHeavy';
 
 /** The wiki's melee attacks the library leaves out, and why. */
 const LEFT_OUT_WHY = new Map([
-  ['Energy Disk', "melee damage mods don't reach it (ABA-479)"],
-  ['Corrosive Wave', "melee damage mods don't reach it (ABA-479)"],
   ['Corrosive Pool', 'it lingers (ABA-466)'],
   [
     'Glass Explosion',

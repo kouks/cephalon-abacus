@@ -62,6 +62,10 @@ const isOutOfAim = ({ condition }: CollectedEffect, { attackTags }: Selection) =
   attackTags.has('noAiming') &&
   (condition?.trigger === 'whileAiming' || condition?.requires?.includes('whileAiming') === true);
 
+/** An attack that takes universal bonuses alone takes none of melee's own: an Energy Disk (ABA-479). */
+const isMelees = ({ meleeOnly }: CollectedEffect, { attackTags }: Selection) =>
+  meleeOnly === true && attackTags.has('universalDamage');
+
 const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) => {
   const parts = filter.bodyPart === undefined ? undefined : [filter.bodyPart];
   return (
@@ -82,5 +86,6 @@ export const selectEffects = (
     const bucket = findBucket(effect.bucket, reference);
     if (bucket === undefined || !reaches(bucket, selection)) return false;
     const isInScope = effect.scope?.includes(selection.scope) ?? true;
-    return isInScope && passesFilter(effect, selection) && !isOutOfAim(effect, selection);
+    if (isOutOfAim(effect, selection) || isMelees(effect, selection)) return false;
+    return isInScope && passesFilter(effect, selection);
   });

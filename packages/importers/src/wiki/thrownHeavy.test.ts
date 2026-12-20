@@ -72,10 +72,8 @@ describe('a heavy attack that throws or shoots (ABA-471)', () => {
   });
 
   it('leaves out one that waits for the engine, saying why, and the heavy attack swings', () => {
-    const { byId, notes } = melee('Scythe', shot(2, 'Energy Disk'));
+    const { byId, notes } = melee('Scythe', shot(2, 'Corrosive Pool'));
     expect(byId.get('heavy')).toMatchObject({ shotType: 'hitscan', damage: { slash: 900 } });
-    expect(notes).toContain(
-      `leftOut.Energy Disk.Attacks: "melee damage mods don't reach it (ABA-479)"`,
-    );
+    expect(notes).toContain('leftOut.Corrosive Pool.Attacks: "it lingers (ABA-466)"');
   });
 });

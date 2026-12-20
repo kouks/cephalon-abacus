@@ -19,6 +19,9 @@ const MEASURED: Widths = {
   'exalted-umbra-blade': { wave: 3, 'slide-wave': 3, heavy: 10 }, // the Exalted Blade page's
   syam: { heavy: 8 }, // its second heavy is a vertical wave
   verdilac: { 'energy-wave': 2 },
+  caustacyst: { 'corrosive-wave': 3 },
+  'coda-caustacyst': { 'corrosive-wave': 3 },
+  'tenet-agendus': { heavy: 2.7 },
 };
 
 /** Metres for a shot its page calls wide or large and gives no number: the middle of those above. */

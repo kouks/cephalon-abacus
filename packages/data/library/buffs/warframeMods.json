@@ -18,6 +18,7 @@
           "op": "STACKING_MULTIPLY",
           "value": 1.65,
           "filter": {
+            "attackTags": ["primary", "secondary", "archgun", "universalDamage"],
             "exceptTags": ["POWER_WEAPON"]
           }
         }

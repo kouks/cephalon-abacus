@@ -81,11 +81,17 @@ const optionalShape = {
   inCombo: z.literal(true).exactOptional(),
   /**
    * How Condition Overload's bonuses join the base damage mods, as the wiki's Condition Overload
-   * (Mechanic) page lists the attack: times them, not at all, or added as a share of them (a charged
-   * bow's half, the Pox's 250%). Absent: added in full, or not at all on an AoE attack.
+   * (Mechanic) page lists the attack: times them, not at all, added as a share of them (a charged
+   * bow's half, the Pox's 250%), or times them at a share (a Tenet Agendus's disk's fifth). Absent:
+   * added in full, or not at all on an AoE attack.
    */
   gunCOMode: z
-    .union([z.literal('multiplicative'), z.literal('none'), object({ partial: positive })])
+    .union([
+      z.literal('multiplicative'),
+      z.literal('none'),
+      object({ partial: positive }),
+      object({ multiplicative: positive }),
+    ])
     .exactOptional(),
   flags: list(attackFlagSchema).exactOptional(),
 };

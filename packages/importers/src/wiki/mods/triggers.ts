@@ -47,7 +47,7 @@ export const TARGETS: readonly (readonly [string, Target])[] = [
   ],
   [
     ' to Primary and Secondary weapons',
-    { slots: ['primary', 'secondary'], attackTags: ['primary', 'secondary'] },
+    { slots: ['primary', 'secondary'], attackTags: ['primary', 'secondary', 'universalDamage'] },
   ],
   [' to Primary Weapons', ONLY('primary')],
   [' on Secondary Weapon', ONLY('secondary')],

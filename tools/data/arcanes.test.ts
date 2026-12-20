@@ -83,7 +83,7 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
         "Arcane Velocity r5 secondary | fireRate STACKING_MULTIPLY 1.2 on onCrit {"max":1,"perTrigger":1,"chance":0.9,"decay":"all","duration":9} [secondary]",
         "Arcane Tempo r5 primary | fireRate STACKING_MULTIPLY 0.9 on onCrit {"max":1,"perTrigger":1,"chance":0.15,"decay":"all","duration":12} [shotgun]",
         "Arcane Avenger r5 primary secondary melee | crit.chanceFlat ADD 0.45 on onDamaged {"max":1,"perTrigger":1,"chance":0.21,"decay":"all","duration":12} [primary secondary melee]",
-        "Arcane Arachne r5 primary secondary | damage.base STACKING_MULTIPLY 1.5 on onWallLatch {"max":1,"perTrigger":1,"decay":"all","duration":30} [primary secondary]",
+        "Arcane Arachne r5 primary secondary | damage.base STACKING_MULTIPLY 1.5 on onWallLatch {"max":1,"perTrigger":1,"decay":"all","duration":30} [primary secondary universalDamage]",
       ]
     `);
   });
