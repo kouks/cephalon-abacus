@@ -17,8 +17,20 @@ const droppedId = async (items: readonly DropItem[], type: string) => {
   return item !== undefined && isTextDropItem(item) ? item.getText(type) : undefined;
 };
 
+/** Its label's tooltip, which opens only on one cut short. */
+const useTip = () => {
+  const name = useRef<HTMLSpanElement>(null);
+  const [isOpen, setOpen] = useState(false);
+  const isCut = () => name.current !== null && name.current.scrollWidth > name.current.clientWidth;
+  return {
+    name,
+    tip: { isOpen, onOpenChange: (next: boolean) => setOpen(next && isCut()) },
+  };
+};
+
 /** Its tab, a drag source of its id and a drop target of its kind's. */
-export const useNavTab = ({ id, kind, label, handleContextMenu, onMove }: NavTabProps) => {
+export const useNavTab = (props: NavTabProps) => {
+  const { id, kind, label, isOver, handleContextMenu, onMove } = props;
   const ref = useRef<HTMLLIElement>(null);
   const [isDragged, setDragged] = useState(false);
   const type = TYPES[kind];
@@ -40,8 +52,11 @@ export const useNavTab = ({ id, kind, label, handleContextMenu, onMove }: NavTab
     },
   });
   return {
+    ...useTip(),
     item: {
       ref,
+      'data-tab': id,
+      'data-over': isOver === true || undefined,
       // The one takes drops, the other starts drags: their handlers don't overlap.
       ...dropProps,
       ...dragProps,

@@ -35,9 +35,24 @@ export const home = style([
   },
 ]);
 
-/** The tabs take the room between the name and the actions, and wrap under them on a phone. */
-export const tabs = style({ flex: '1 1 20rem', minWidth: 0 });
+/** Where the tabs take a row of their own: wider, they share the bar's; on a phone, they wrap. */
+const OWN_ROW = 'screen and (min-width: 40.01rem) and (max-width: 95rem)';
 
-export const end = style({ display: 'flex', alignItems: 'center', gap: theme.space[2] });
+/**
+ * The tabs take the room between the name and the actions, or a row of their own under both, so the
+ * bar is two rows at most (ABA-616), and wrap under the name on a phone.
+ */
+export const tabs = style({
+  flex: '1 1 20rem',
+  minWidth: 0,
+  '@media': { [OWN_ROW]: { order: 1, flexBasis: '100%' } },
+});
+
+export const end = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.space[2],
+  '@media': { [OWN_ROW]: { marginInlineStart: 'auto' } },
+});
 
 export const version = style({ color: theme.color.text.muted, fontSize: theme.size.sm });
