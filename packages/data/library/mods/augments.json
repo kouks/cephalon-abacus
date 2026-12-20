@@ -643,6 +643,22 @@
       ]
     },
     {
+      "id": "fomorian-accelerant",
+      "name": "Fomorian Accelerant",
+      "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Event/ProjectNightwatch/DrakgoonNightwatchMod",
+      "source": "https://wiki.warframe.com/w/Fomorian_Accelerant",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": ["Flak now bounces up to 4x and travels 60% faster."],
+      "exilus": true,
+      "compat": { "slots": ["primary"], "families": ["drakgoon"] },
+      "effects": [{ "bucket": "projectileSpeed", "op": "STACKING_MULTIPLY", "value": 0.6 }]
+    },
+    {
       "id": "gilded-truth",
       "name": "Gilded Truth",
       "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/BurstonPrimeMod",
@@ -733,6 +749,24 @@
       "description": ["+100% Melee Damage", "+1 'Justice'"],
       "compat": { "slots": ["melee"], "families": ["dual-cleavers"] },
       "effects": [{ "bucket": "damage.base", "op": "STACKING_MULTIPLY", "value": 1 }]
+    },
+    {
+      "id": "kinetic-ricochet",
+      "name": "Kinetic Ricochet",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/CorpusArena/TetraCorpusArenaMod",
+      "source": "https://wiki.warframe.com/w/Kinetic_Ricochet",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "naramon",
+      "description": ["Shots now bounce up to 6x and travel 30% further."],
+      "exilus": true,
+      "compat": { "slots": ["primary"], "families": ["tetra"] },
+      "effects": [
+        { "bucket": "range", "op": "ADD", "value": 0.3, "filter": { "attackTags": ["auto"] } }
+      ]
     },
     {
       "id": "lasting-purity",

@@ -841,6 +841,16 @@
       "confidence": "W"
     },
     {
+      "id": "statusSpread.cold",
+      "name": "Share of a hit's Cold statuses that reach the enemies around it",
+      "source": "https://wiki.warframe.com/w/Shivering_Contagion",
+      "gameVersion": "45.0.5.1",
+      "op": "ADD",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "statusSpreadRadius",
       "name": "Metres a hit's elemental statuses reach, where they do",
       "source": "https://wiki.warframe.com/w/Melee_Influence",

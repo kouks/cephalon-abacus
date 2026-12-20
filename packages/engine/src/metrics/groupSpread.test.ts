@@ -45,6 +45,13 @@ const INFLUENCE = mod('influence', [
   add('statusSpreadRadius', 20, { op: 'ADD' }),
 ]);
 
+/** Shivering Contagion at this share of its max rank: that much of the Cold reaches those within 6 m. */
+const contagionAt = (share: number) =>
+  mod('contagion', [
+    add('statusSpread.cold', share, { op: 'ADD' }),
+    add('statusSpreadRadius', 6, { op: 'ADD' }),
+  ]);
+
 /** Melee Influence as the library has it: on an Electricity status, 20% of the time, for 18 s. */
 const ON_ELECTRICITY = {
   trigger: 'onStatus:electricity',
@@ -91,6 +98,19 @@ describe.each(['expected', 'montecarlo'])(
       const past = fightOf({ attack, xs: [0, 22], mode, modules: wider });
       expect(mostOf(past, 'freeze')[1]).toBeGreaterThan(0);
       expect(mostOf(past, 'ignite')[1]).toBe(0);
+    });
+
+    it('Shivering Contagion spreads as many Cold stacks within 6 m, and no other status (ABA-641)', () => {
+      const attack = { statusChance: 1, damage: { cold: 10 }, multishot: 3 };
+      const of = (damage: object) =>
+        fightOf({
+          attack: { ...attack, damage },
+          xs: [0, 5.9, 6.1],
+          mode,
+          modules: [contagionAt(1)],
+        });
+      expect(mostOf(of({ cold: 10 }), 'freeze')).toEqual([3, 3, 0]);
+      expect(mostOf(of({ heat: 10 }), 'ignite').slice(1)).toEqual([0, 0]);
     });
 
     it('Melee Influence’s Heat ticks on the enemy it spread to', () => {
@@ -143,3 +163,12 @@ describe.each(['expected', 'montecarlo'])(
     });
   },
 );
+
+it('Shivering Contagion spreads a share of the Cold below its max rank (ABA-641)', () => {
+  const attack = { statusChance: 1, damage: { cold: 10 }, multishot: 2 };
+  const fight = { attack, xs: [0, 5], mode: 'expected', modules: [contagionAt(0.5)] };
+  const [target, beside] = mostOf(fightOf(fight), 'freeze');
+  expect(target).toBe(2);
+  // Two stacks, each there half the time: one on average, over the 75% that either is.
+  expect(beside).toBeCloseTo(1 / 0.75, 9);
+});

@@ -1797,6 +1797,88 @@
         },
         "effects": []
       }
+    },
+    {
+      "module": "rebound",
+      "reason": "+4 bounces on a glaive's throw, one a rank (its page): its 3 become 7, so a throw hits its target and six more (BIBLE §18, ABA-641).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "bounces",
+            "op": "ADD",
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "module": "quick-return",
+      "reason": "-4 bounces on a glaive's throw, one a rank (its page), which leaves a throw its target alone, as Volatile Quick Return's do (BIBLE §18, ABA-641).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "bounces",
+            "op": "ADD",
+            "value": -4
+          }
+        ]
+      }
+    },
+    {
+      "module": "shivering-contagion",
+      "reason": "\"Cold Status Effects inflicted by a primary weapon equipped with this mod will spread the same number of cold statuses to all other enemies within 6m\", as likely as its 17% to 100% by rank, and no radius mod changes the 6 m (its page). The other weapons' Cold that it spreads too is a bug its page reports, and left out (BIBLE §18, ABA-641).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "statusSpread.cold",
+            "op": "ADD",
+            "value": 1
+          },
+          {
+            "bucket": "statusSpreadRadius",
+            "op": "ADD",
+            "value": 6,
+            "perRank": [1, 1, 1, 1, 1, 1]
+          }
+        ]
+      }
+    },
+    {
+      "module": "fomorian-accelerant",
+      "reason": "+60% flak speed, as its page ranks it. Its +4 bounces are left out: the flak bounces \"off the environments only\" (the Drakgoon's page) and has punch through, which stops a shot bouncing off enemies (Kinetic Ricochet's page), and a group fight has no walls. Pavel's decision, 2026-12-20 (BIBLE §18, ABA-641).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["drakgoon"]
+        },
+        "effects": [
+          {
+            "bucket": "projectileSpeed",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "module": "kinetic-ricochet",
+      "reason": "Shots travel 30% further (its page): range, which the Tetra's endless shots have no limit for, and not the Tenet Tetra's grenade, \"this mod will not affect the grenade\". Its +6 bounces are left out: a shot reflects off what it hits and doesn't seek the next enemy, as a glaive does, so where it lands hangs on walls a group fight doesn't have. Pavel's decision, 2026-12-20 (BIBLE §18, ABA-641).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["tetra"]
+        },
+        "effects": [
+          {
+            "bucket": "range",
+            "op": "ADD",
+            "value": 0.3,
+            "filter": {
+              "attackTags": ["auto"]
+            }
+          }
+        ]
+      }
     }
   ],
   "leftOut": [

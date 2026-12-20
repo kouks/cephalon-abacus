@@ -197,6 +197,7 @@ describe('buckets.json', () => {
         "aoeRadiusFlat | ADD | stats |  |  | ",
         "bounces | ADD | stats |  |  | ",
         "statusSpread | ADD | stats |  |  | ",
+        "statusSpread.cold | ADD | stats |  |  | ",
         "statusSpreadRadius | ADD | stats |  |  | ",
         "punchThrough | ADD | stats |  |  | ",
         "incarnon.charge | STACKING_MULTIPLY | stats | direct 1 |  | ",
@@ -240,6 +241,7 @@ describe('every item', () => {
       'aoeRadiusFlat 45.0.3',
       'bounces 45.0.3',
       'statusSpread 45.0.3',
+      'statusSpread.cold 45.0.5.1',
       'statusSpreadRadius 45.0.3',
     ]);
   });
