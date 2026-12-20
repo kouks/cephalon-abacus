@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { forcedProcSchema } from './attack';
 import { compatSchema } from './compat';
 import { convertSchema } from './convert';
+import { deathExplosionSchema } from './deathExplosion';
 import { bucketNameSchema, effectSchema, spawnInstanceSchema } from './effect';
 import { enemyFlagSchema } from './enemy';
 import { moduleAttackSchema } from './moduleAttack';
@@ -112,6 +113,7 @@ export const moduleSchema = object({
   /** Damage it turns into an element on the attacks it reaches: Chromatic Blade's (ABA-544). */
   converts: convertSchema.exactOptional(),
   refills: list(refillSchema).exactOptional(),
+  deathExplosion: deathExplosionSchema.exactOptional(),
   /** The player casts it in place of a reload, where the build says so: Resupply, Blood Forge. */
   reloadsByCast: z.literal(true).exactOptional(),
   hooks: list(hookRefSchema).exactOptional(),

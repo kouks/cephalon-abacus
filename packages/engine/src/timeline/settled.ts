@@ -38,7 +38,7 @@ export const settled = (context: Context, state: Fighting, landing: Landing): Ha
   return {
     state: withFoe(state, enemy, { enemy: pulled.state, pulsing: started.pulsing }),
     next: placedOn(enemy, [
-      ...deathOf(pulled.state, at),
+      ...deathOf(pulled.state, at, pulled.hits[0]?.built),
       ...selfDestructOf(before.parts, pulled.state.parts, { target, at }),
       ...pulled.hits.flatMap((hit) => firstTicks(hit, { at, target })),
       ...started.next,

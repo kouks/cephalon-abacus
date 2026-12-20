@@ -2,6 +2,7 @@ import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Status, StatusEffect } from '@abacus/data/schema/status';
 
+import type { BuiltAttack } from '@/build/buildAttack';
 import type { LayersLeft } from '@/resolve/applyHit';
 import type { PartsLeft } from '@/resolve/parts';
 import type { Taken } from '@/resolve/taken';
@@ -114,6 +115,10 @@ export const takenFrom = (
     });
   });
 
-/** The enemy dies at the moment its health is gone. */
-export const deathOf = ({ left }: EnemyState, at: number): readonly EnemyDeath[] =>
-  left.health <= 0 ? [{ kind: 'enemyDeath', at }] : [];
+/** The enemy dies at the moment its health is gone, of the attack that took the last of it. */
+export const deathOf = (
+  { left }: EnemyState,
+  at: number,
+  by: BuiltAttack | undefined,
+): readonly EnemyDeath[] =>
+  left.health <= 0 ? [{ kind: 'enemyDeath', at, ...(by === undefined ? {} : { by }) }] : [];

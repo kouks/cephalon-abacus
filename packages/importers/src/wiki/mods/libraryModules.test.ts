@@ -149,7 +149,7 @@ describe('the library’s mod and arcane files (ABA-161)', () => {
     ['augur-message', 'mapped'],
     ['vitality', 'reviewed'],
     ['finishing-touch', 'reviewed'],
-    ['acid-shells', 'notes'],
+    ['tether-grenades', 'notes'],
     ['vigilante-pursuit', 'mapped'],
     ['primary-acuity', 'overridden'],
   ])('judges %s %s', (id, outcome) => {

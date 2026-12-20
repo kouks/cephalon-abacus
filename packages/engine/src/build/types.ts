@@ -3,6 +3,7 @@ import type { ConditionalState } from '@abacus/data/schema/conditionals';
 import type { Condition, Trigger } from '@abacus/data/schema/condition';
 import type { Convert } from '@abacus/data/schema/convert';
 import type { DamageType } from '@abacus/data/schema/damageType';
+import type { DeathExplosion } from '@abacus/data/schema/deathExplosion';
 import type { Effect, Expr, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
 import type { Refill } from '@abacus/data/schema/refill';
 import type { ProcHooks } from '@/hooks/procHooks';
@@ -78,6 +79,9 @@ export type Conversion = Omit<Convert, 'to'> & {
 /** Rounds a module puts back in the magazine on a trigger (BIBLE §14, ABA-559). */
 export type CollectedRefill = Refill & { readonly source: Source };
 
+/** What the enemies the weapon kills explode with, at its module's rank (BIBLE §18, ABA-640). */
+export type CollectedExplosion = DeathExplosion & { readonly source: Source };
+
 /** A buff module that gives the weapon something. `untilReload`: until its first reload, as Resupply. */
 export type Buff = Source & { readonly untilReload?: true };
 
@@ -94,6 +98,7 @@ export type Collected = {
   /** The modules the player can cast in place of a reload (ABA-388, ABA-543). */
   readonly reloadCasters: readonly Source[];
   readonly refills: readonly CollectedRefill[];
+  readonly deathExplosions: readonly CollectedExplosion[];
   /** The buffs on it, which a fight holds where they have no conditional (ABA-427). */
   readonly buffs: readonly Buff[];
   /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */

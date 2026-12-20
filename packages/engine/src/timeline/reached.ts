@@ -1,3 +1,4 @@
+import type { Source } from '@/build/types';
 import type { Point } from '@/group/formations';
 import { isInRange } from '@/resolve/factors/rangeFactor';
 import { bodyOf } from '@/resolve/target';
@@ -40,6 +41,8 @@ export type Pull = {
   /** A beam's ramp as it fired. */
   readonly ramp?: number;
   readonly enemy: number;
+  /** The module whose explosion of a dead enemy it is (ABA-640). Absent: the weapon's own. */
+  readonly source?: Source;
 };
 
 export type Handled = { readonly state: Fighting; readonly next: readonly TimelineEvent[] };
@@ -56,6 +59,20 @@ const fired = (pulled: Pulled, firedAt?: number): Pulled =>
         })),
       };
 
+/** A dead enemy's explosion's hits, each with the module that made it; its extra hits have their own. */
+const madeBy = (pulled: Pulled, source?: Source): Pulled =>
+  source === undefined
+    ? pulled
+    : {
+        ...pulled,
+        hits: pulled.hits.map((hit) => {
+          const { trace } = hit.hit;
+          const extraBase = { kept: [], flat: hit.built.composition.moddedBase.value, share: 1 };
+          const made = { ...trace, extraOf: source, extraBase };
+          return trace.extraOf === undefined ? { ...hit, hit: { ...hit.hit, trace: made } } : hit;
+        }),
+      };
+
 const shotOf = ({ firstPellet, ramp }: Pull) => ({
   ...(firstPellet === undefined ? {} : { firstPellet }),
   ...(ramp === undefined ? {} : { ramp }),
@@ -70,7 +87,8 @@ export const pulledOn = (
   const { strikes, at, firedAt, enemy, isQuiet = false } = pull;
   const before = { ...foeNow(state, enemy).enemy, at };
   const shot = { strikes, weight: pull.weight, ...shotOf(pull) };
-  const pulled = fired(pullTrigger(before, shot, foeOf(context, enemy).fight), firedAt);
+  const struck = pullTrigger(before, shot, foeOf(context, enemy).fight);
+  const pulled = madeBy(fired(struck, firedAt), pull.source);
   const after = landed(context, state, { before, pulled, at, enemy, isQuiet });
   return { state: after.state, next: [...next, ...after.next] };
 };

@@ -52,4 +52,9 @@ export const attackFlagSchema = z.enum([
    * multishot is 0, and the form's passive gives it its own, as Volatile Rebound does a bounce's.
    */
   'formShot',
+  /**
+   * The explosion of an enemy the weapon killed, which makes none of those it kills (ABA-640). The
+   * engine sets it.
+   */
+  'deathExplosion',
 ]);

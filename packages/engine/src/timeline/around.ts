@@ -34,6 +34,6 @@ export const tickedOn = (
   const started = pulsesStarted(after.state, now.pulsing);
   return {
     state: withFoe(state, enemy, { enemy: after.state, pulsing: started.pulsing }),
-    next: [...next, ...placedOn(enemy, [...deathOf(after.state, at), ...started.next])],
+    next: [...next, ...placedOn(enemy, [...deathOf(after.state, at, proc.built), ...started.next])],
   };
 };

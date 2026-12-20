@@ -16,7 +16,7 @@ const members = (id: string, ...types: readonly string[]) => ({
 export const buckets = libraryFile(
   'buckets.json',
   { ...bucket, scope: { direct: 1, proc: 1, aoe: 1 } },
-  family,
+  { ...family, scope: { direct: 1, proc: 2, extraHit: 2, aoe: 1 } },
   { ...bucket, id: 'damage.multiplier', scope: { direct: 1, proc: 1, aoe: 1 }, members: 'any' },
   { ...bucket, id: 'damage.final', op: 'MULTIPLY', scope: { direct: 1, aoe: 1 }, members: 'any' },
   { ...bucket, id: 'damage.overguard', op: 'MULTIPLY', scope: { direct: 1, aoe: 1 } },

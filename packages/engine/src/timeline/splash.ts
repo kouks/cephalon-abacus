@@ -5,7 +5,7 @@ import { bodyOf } from '@/resolve/target';
 import type { Context } from './fighting';
 import type { Foe } from './foe';
 import { foeOf } from './foes';
-import { type Handled, type Pull, pulledOn, shortOf } from './reached';
+import { type Handled, type Pull, pulledOn, type Quiet, shortOf } from './reached';
 import { landingsOf, type Strike } from './strikes';
 
 /**
@@ -50,7 +50,7 @@ const reaching = (strike: Strike, { fight, place }: Foe, target: Point): Strike 
  * A pull's explosions reaching every other enemy alive within their radius of where they went off,
  * each at its own falloff, as a hit of its own on its own state (BIBLE §18, ABA-568).
  */
-export const splashed = (context: Context, handled: Handled, burst: Pull): Handled => {
+export const splashed = (context: Context, handled: Handled, burst: Pull & Quiet): Handled => {
   const bursts = burst.strikes.filter(isBurst);
   if (bursts.length === 0) return handled;
   const { place } = foeOf(context, burst.enemy);
@@ -61,7 +61,8 @@ export const splashed = (context: Context, handled: Handled, burst: Pull): Handl
       .map((strike) => reaching(strike, foe, place))
       .filter(({ parts }) => parts.length > 0);
     if (strikes.length === 0) return sofar;
-    const isQuiet = !strikes.some(({ built }) => built.assumptions.explosionHitsEach);
+    const isQuiet =
+      burst.isQuiet ?? !strikes.some(({ built }) => built.assumptions.explosionHitsEach);
     return pulledOn(context, sofar, { ...burst, strikes, enemy, isQuiet });
   }, handled);
 };

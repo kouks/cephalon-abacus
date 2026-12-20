@@ -2,13 +2,19 @@ import type { Library } from '@abacus/data/load/library';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Collected } from '@/build/types';
-import { enemyStats } from '@/enemy/scaleEnemy';
+import { type EnemyStats, enemyStats } from '@/enemy/scaleEnemy';
 import { roundingOf } from '@/enemy/whole';
 import { defenceOf } from '@/resolve/defence';
 import { partsOf } from '@/resolve/parts';
 import { findTarget } from '@/resolve/target';
 
 import { cutShield } from './shieldCapacity';
+
+/** An enemy's max health at its level, less what the Steel Path multiplies it by. */
+const offSteelPath = (stats: EnemyStats | undefined) => {
+  const { value = 0, terms = [] } = stats?.health ?? {};
+  return value / (terms.find(({ name }) => name === 'steelPath')?.value ?? 1);
+};
 
 /**
  * The enemy as the scenario has it: who it is, its stats at its level, less what the build's
@@ -28,5 +34,5 @@ export const enemyOf = (enemy: Scenario['enemy'], library: Library, collected: C
     parts: partsOf(found, stats, enemy.parts),
     reduction: found?.damageReduction,
   });
-  return { target, stats, defence };
+  return { target, stats, defence, health: offSteelPath(stats) };
 };
