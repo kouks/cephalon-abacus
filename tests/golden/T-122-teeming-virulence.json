@@ -1,0 +1,90 @@
+{
+  "id": "T-122",
+  "question": "Does Teeming Virulence give +200% critical chance, or +150%?",
+  "bible": "§13",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-19",
+      "words": "Game version: 45.0.5\nWarframe: Nidus at 115% strength\nTeeming Virulence at 230% with a duration of 15 seconds.\nBase body shot: 31\nYellow body shot: 63\nOrange body shot: 94\nVideo: https://youtu.be/GavkufeGxso"
+    }
+  ],
+  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/401, and confirmed by Pavel on 2026-12-20. A rank 30 Dex Sybaris with no mods, on Nidus at 115% ability strength with Teeming Virulence at rank 3, at the body of a level 100 Lancer, Steel Path off. The buff's icon reads 230%, which is +200% x 1.15, where +150% would read 172.5%; and an orange hit needs more than 100% critical chance, 35% x (1 + 2.3) = 115.5%, where +150% gives 95.4%. So the +200% of the wiki's table stands, scaled by ability strength, and its Update 43 note's 150% is wrong or out of date. The report's base body shot, 31, is taken as a hit without the buff, as no hit under it can be white. The counts of each colour weren't given.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "without the buff",
+      "scenario": {
+        "build": {
+          "modules": [],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "dex-sybaris",
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 31,
+          "yellow": 63
+        }
+      }
+    },
+    {
+      "name": "with Teeming Virulence at 115% strength: yellow and orange hits",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "teeming-virulence"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "dex-sybaris",
+          "abilityStrength": 1.15
+        },
+        "enemy": {
+          "id": "lancer",
+          "level": 100,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 63,
+          "orange": 94
+        }
+      }
+    }
+  ]
+}
