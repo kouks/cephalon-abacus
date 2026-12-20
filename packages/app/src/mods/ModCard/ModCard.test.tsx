@@ -35,3 +35,12 @@ it('says what it adds to DPS, and fades it while its build’s gains are fought 
   rerender(<ModCard mod={moduleOf('serration')} />);
   expect(screen.queryByText('DPS')).toBeNull();
 });
+
+it('shows an arcane as what it gives, with no drain (ABA-237)', () => {
+  render(<ModCard mod={moduleOf('primary-merciless')} rank={2} gain="+31%" />);
+  expect(screen.getByRole('img', { name: '+180% damage' })).toBeTruthy();
+  expect(screen.getByRole('img', { name: 'Rank 2 of 5' })).toBeTruthy();
+  expect(screen.getByText('On Kill')).toBeTruthy();
+  expect(screen.getByText('+31%', { exact: false })).toBeTruthy();
+  expect(screen.queryByText('Drain')).toBeNull();
+});

@@ -119,7 +119,8 @@ export const useWarframeTab = ({ library, build, gains, onChange }: WarframeTabP
     slots: MOD_SLOTS.map((slot) => {
       const each = slotOf(slot);
       const options = warframeOptionsOf(slot, warframe, library);
-      return { ...each, options, value: each.equipped?.mod.id ?? NONE };
+      const isArcane = slot !== 'aura';
+      return { ...each, isArcane, options, value: each.equipped?.mod.id ?? NONE };
     }),
     shards: shardSlotsOf(warframe, library).map((shard) => ({ ...slotOf(shard.slot), ...shard })),
     sets: setsOf({ library, build, gains, onChange }),

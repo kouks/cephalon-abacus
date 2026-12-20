@@ -53,6 +53,8 @@ export const Exilus: Story = {
   },
 };
 
+export const EmptyArcane: Story = { args: { kind: 'arcane', label: 'Arcane' } };
+
 export const Arcane: Story = {
   args: {
     kind: 'arcane',

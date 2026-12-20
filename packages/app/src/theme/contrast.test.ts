@@ -65,6 +65,10 @@ const TEXT: readonly Pair[] = [
     on({ ink: r.ink, sub: r.sub, gain: r.gain }, { from: r.from, to: r.to }, name),
   ),
   ...Object.entries(rarity).flatMap(([name, r]) => pendingOn(name, r)),
+  // An arcane's card is the app's panel, its hexagon raised on it (ABA-237).
+  ...Object.entries(rarity).flatMap(([name, r]) =>
+    on({ onPanel: r.onPanel }, { panel: surface.panel, raised: surface.raised }, name),
+  ),
   // A raised drain sits on its chip, which darkens or lightens the card under it.
   ...Object.entries(rarity).flatMap(([name, r]) =>
     on({ loss: r.loss }, { from: over(r.chip, r.from), to: over(r.chip, r.to) }, `${name} chip`),

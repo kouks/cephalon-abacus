@@ -1,5 +1,6 @@
 import type { Library } from '@abacus/data/load/library';
 
+import { ArcaneHexagon } from '@/mods/ArcaneHexagon/ArcaneHexagon';
 import { ModCard } from '@/mods/ModCard/ModCard';
 import { ShardCard } from '@/shards/ShardCard/ShardCard';
 import { ShardPicker } from '@/shards/ShardPicker/ShardPicker';
@@ -34,7 +35,10 @@ const SlotColumn = (slot: Slot) => {
     <div className={styles.slot}>
       <Select label={label} options={options} value={value} onChange={onChange} />
       {equipped === undefined ? (
-        <div className={styles.empty}>{slot.emptyLabel}</div>
+        <div className={slot.isArcane ? styles.emptyArcane : styles.empty}>
+          {slot.isArcane && <ArcaneHexagon />}
+          {slot.emptyLabel}
+        </div>
       ) : (
         // A right-click empties it, as on a mod slot; its Select's None does by keyboard.
         <div className={styles.card} onContextMenu={slot.handleContextMenu}>

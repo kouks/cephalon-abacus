@@ -83,6 +83,11 @@ export const empty = style({
   selectors: { [`${button}[data-hovered] &`]: { background: theme.color.surface.hover } },
 });
 
+export const emptyArcane = style([
+  empty,
+  { justifyContent: 'flex-start', gap: theme.space[4], paddingTop: theme.space[2] },
+]);
+
 export const corner = style({
   position: 'absolute',
   top: theme.space[2],

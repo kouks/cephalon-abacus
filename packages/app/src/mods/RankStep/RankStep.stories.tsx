@@ -26,4 +26,7 @@ export const BelowMax: Story = {};
 /** At its max: the raise is there but disabled, so the pair says what it is. */
 export const AtMax: Story = { args: { rank: 10 } };
 
+/** Either side of an arcane's hexagon. */
+export const Around: Story = { args: { isAround: true } };
+
 export const AtZero: Story = { args: { rank: 0 } };

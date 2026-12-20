@@ -37,9 +37,10 @@ const handleLean = (event: PointerEvent<HTMLElement>) => {
 };
 
 /** The gain pill's class, fading while its build's gains are fought (ABA-462); none with none coming. */
-const gainClassOf = ({ gain, isGainPending }: ModCardProps) => {
-  if (isGainPending === true) return `${styles.gain} ${pending}`;
-  return gain === undefined ? undefined : styles.gain;
+const gainClassOf = ({ mod, gain, isGainPending }: ModCardProps) => {
+  const shown = mod.kind === 'arcane' ? styles.arcaneGain : styles.gain;
+  if (isGainPending === true) return `${shown} ${pending}`;
+  return gain === undefined ? undefined : shown;
 };
 
 /** What a screen reader hears after the gain, or in place of it while there is none (ABA-462). */
@@ -58,8 +59,10 @@ export const useModCard = (props: ModCardProps) => {
   const at = rank ?? most;
   // An anchor name is a dashed ident: React's ids hold colons or guillemets.
   const anchor = `--card-${useId().replace(/[^\w-]/g, '')}`;
+  const isArcane = mod.kind === 'arcane';
   return {
-    material: materialOf(mod),
+    isArcane,
+    surface: (isArcane ? styles.arcanes : styles.materials)[materialOf(mod)],
     frame: props.isCollapsible === true ? frame.collapsible : frame.frame,
     frameStyle: assignInlineVars({ [frame.anchor]: anchor }),
     drain: shownDrain(mod, at, drain),

@@ -27,7 +27,26 @@ export const step = style({
   },
 });
 
+/**
+ * One each side of an arcane's hexagon, 56px wide and 64px tall, 8px down its card, level with its
+ * middle; what is between them stays the slot's own button.
+ */
+export const around = style({
+  position: 'absolute',
+  top: `calc(${theme.space[2]} + (64px - ${SIZE}) / 2)`,
+  left: '50%',
+  translate: '-50% 0',
+  zIndex: 1,
+  display: 'flex',
+  gap: `calc(56px + 2 * ${theme.space[2]})`,
+  pointerEvents: 'none',
+  '@media': {
+    [TOUCH]: { top: `calc(${theme.space[2]} + (64px - ${theme.control.lg}) / 2)`, gap: '56px' },
+  },
+});
+
 export const button = style({
+  pointerEvents: 'auto',
   display: 'grid',
   placeItems: 'center',
   width: SIZE,

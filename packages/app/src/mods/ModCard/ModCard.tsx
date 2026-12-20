@@ -4,8 +4,10 @@ import type { ReactNode } from 'react';
 import { DamageText } from '@/damage/DamageText/DamageText';
 import * as control from '@/ui/Control.css';
 
+import { ArcaneFace } from '../ArcaneFace/ArcaneFace';
 import type { SetWorn } from '../cards';
 import type { Fit } from '../drain';
+import { Marks } from '../Marks/Marks';
 import { PolarityIcon } from '../PolarityIcon/PolarityIcon';
 import { RankStep } from '../RankStep/RankStep';
 import * as fold from '../CardFold.css';
@@ -53,27 +55,6 @@ const Drain = ({ card, mod }: { readonly card: Card; readonly mod: Module }) => 
   </span>
 );
 
-const MARK = {
-  dot: { on: styles.dotOn, off: styles.dot },
-  pip: { on: styles.pipOn, off: styles.pip },
-};
-
-const Marks = ({
-  marks,
-  label,
-  size,
-}: {
-  readonly marks: readonly boolean[];
-  readonly label: string;
-  readonly size: 'dot' | 'pip';
-}) => (
-  <span className={size === 'dot' ? styles.marks : styles.pips} role="img" aria-label={label}>
-    {marks.map((isOn, index) => (
-      <span key={index} className={isOn ? MARK[size].on : MARK[size].off} />
-    ))}
-  </span>
-);
-
 const Gain = ({ gain, card }: { readonly gain: string | undefined; readonly card: Card }) =>
   card.gainClass === undefined ? null : (
     <span className={card.gainClass}>
@@ -85,17 +66,13 @@ const Gain = ({ gain, card }: { readonly gain: string | undefined; readonly card
     </span>
   );
 
-/**
- * A mod as the game shows it: its material, name, drain and polarity in the corner, its text,
- * its set's pieces, what it adds, and its rank as pips. All spans, so it can sit in a button.
- */
 /** Its set and what it does: folded away while it is collapsed. */
 const Description = (card: Card) => (
   <span className={fold.more}>
     <span className={fold.moreInner}>
       <span className={styles.body}>
         {card.setLabel !== undefined && (
-          <Marks marks={card.setDots} label={card.setLabel} size="dot" />
+          <Marks marks={card.setDots} label={card.setLabel} kind="set" />
         )}
         {card.lines.map((line, index) => (
           <span key={index} className={card.isLong ? styles.longLine : styles.line}>
@@ -107,6 +84,23 @@ const Description = (card: Card) => (
   </span>
 );
 
+/** A mod's name, with its drain in the corner, over what it does. */
+const ModFace = ({ card, mod }: { readonly card: Card; readonly mod: Module }) => (
+  <>
+    <span className={styles.head}>
+      <span className={`${styles.name} ${fold.clamped}`}>{mod.name}</span>
+      {card.drain !== undefined && <Drain card={card} mod={mod} />}
+    </span>
+    <span className={styles.spacer} />
+    <Description {...card} />
+  </>
+);
+
+/**
+ * A mod as the game shows it: its material, name, drain and polarity in the corner, its text,
+ * its set's pieces, what it adds, and its rank as pips. An arcane is its hexagon on a plain panel
+ * instead (ABA-237), in the same box. All spans, so it can sit in a button.
+ */
 export const ModCard = (props: ModCardProps) => {
   const card = useModCard(props);
   return (
@@ -116,18 +110,17 @@ export const ModCard = (props: ModCardProps) => {
       data-dragged={props.isDragged === true || undefined}
     >
       <span
-        className={`${styles.materials[card.material]} ${frame.leaning}`}
+        className={`${card.surface} ${frame.leaning}`}
         onPointerMove={card.handlePointerMove}
         onPointerLeave={card.handlePointerLeave}
       >
-        <span className={styles.head}>
-          <span className={`${styles.name} ${fold.clamped}`}>{props.mod.name}</span>
-          {card.drain !== undefined && <Drain card={card} mod={props.mod} />}
-        </span>
-        <span className={styles.spacer} />
-        <Description {...card} />
+        {card.isArcane ? (
+          <ArcaneFace mod={props.mod} rank={card.rank} />
+        ) : (
+          <ModFace card={card} mod={props.mod} />
+        )}
         <Gain gain={props.gain} card={card} />
-        <Marks marks={card.pips} label={card.rankLabel} size="pip" />
+        {!card.isArcane && <Marks marks={card.pips} label={card.rankLabel} kind="rank" />}
         {props.press}
         {props.onRankChange !== undefined && (
           <RankStep
@@ -135,6 +128,7 @@ export const ModCard = (props: ModCardProps) => {
             rank={card.rank}
             max={card.most}
             onChange={props.onRankChange}
+            isAround={card.isArcane}
           />
         )}
         {props.children}
