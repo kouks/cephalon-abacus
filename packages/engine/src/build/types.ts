@@ -80,7 +80,8 @@ export type Conversion = Omit<Convert, 'to'> & {
 export type CollectedRefill = Refill & { readonly source: Source };
 
 /** What the enemies the weapon kills explode with, at its module's rank (BIBLE §18, ABA-640). */
-export type CollectedExplosion = DeathExplosion & { readonly source: Source };
+export type CollectedExplosion = DeathExplosion &
+  Pick<Attack, 'repeats'> & { readonly source: Source };
 
 /** A buff module that gives the weapon something. `untilReload`: until its first reload, as Resupply. */
 export type Buff = Source & { readonly untilReload?: true };

@@ -50,6 +50,9 @@ export const buildSchema = object({
    * with it. Absent: 100%.
    */
   abilityStrength: positive.exactOptional(),
+  /** Their ability range and duration, for the buffs that scale with them (ABA-642). Absent: 100%. */
+  abilityRange: positive.exactOptional(),
+  abilityDuration: positive.exactOptional(),
   /** The player's armor, shields and energy, for what scales with them (BIBLE §13). Absent: none. */
   player: playerSchema.exactOptional(),
   /**

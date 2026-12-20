@@ -635,7 +635,7 @@
               "target": "self"
             },
             "filter": {
-              "exceptTags": ["continuous", "held"]
+              "exceptTags": ["continuous", "held", "baseDamageOnly"]
             },
             "perRank": [1, 1, 1, 1, 1, 1]
           },

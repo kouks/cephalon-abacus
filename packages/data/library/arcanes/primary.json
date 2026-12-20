@@ -126,7 +126,7 @@
           "op": "MULTIPLY",
           "value": -0.8,
           "condition": { "trigger": "whileAiming", "target": "self" },
-          "filter": { "exceptTags": ["continuous", "held"] },
+          "filter": { "exceptTags": ["continuous", "held", "baseDamageOnly"] },
           "perRank": [1, 1, 1, 1, 1, 1]
         },
         {

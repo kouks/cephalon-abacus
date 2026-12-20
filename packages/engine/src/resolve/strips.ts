@@ -11,6 +11,9 @@ import type { Defence } from './defence';
  */
 export const STRIPS = 'enemy.armor';
 
+/** What the build takes off the enemy's shield capacity: Shield Disruption (BIBLE §10). */
+export const SHIELD_CAPACITY = 'enemy.shield-capacity';
+
 /** Base armor a hit takes off for good: Shattering Impact's (its page, ABA-507). */
 export const SHATTER = 'armor.shatter';
 

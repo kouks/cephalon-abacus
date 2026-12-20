@@ -157,3 +157,15 @@ it('takes a shard off by a right-click', async () => {
   });
   expect(onChange.mock.lastCall?.[0].warframe).toEqual({});
 });
+
+it('has ability range and duration only where a module scales with them (ABA-642)', async () => {
+  if (felarx === undefined) throw new Error('No default build');
+  renderTab();
+  expect(screen.queryByRole('textbox', { name: 'Ability range' })).toBeNull();
+  const modules = [...felarx.build.modules, { moduleId: 'contagion-cloud' }];
+  const onChange = renderTab({ ...felarx, build: { ...felarx.build, modules } });
+  await userEvent.clear(field('Ability duration'));
+  await userEvent.type(field('Ability duration'), '145{Enter}');
+  expect(onChange.mock.lastCall?.[0].build.abilityDuration).toBe(1.45);
+  expect(field('Ability range').value).toBe('100%');
+});

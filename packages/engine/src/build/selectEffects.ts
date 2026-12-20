@@ -75,9 +75,22 @@ const isOthers = ({ bucket, meleeOnly }: CollectedEffect, { attackTags }: Select
 const missesSlam = ({ bucket }: CollectedEffect, { attackTags }: Selection) =>
   bucket === 'damage.base' && attackTags.has('stanceSlam');
 
+/** What raises damage but base damage and faction bonuses, or the chances of a crit or a status. */
+const BEYOND_BASE =
+  /^(?:damage\.(?!base$|faction)|crit\.|attrition\.|status\.chance|base\.(?:damage|crit|status))/;
+
+/** An attack that takes base damage and faction bonuses alone: napalm, though not its DoTs (ABA-642). */
+const missesPlain = ({ bucket }: CollectedEffect, { attackTags, scope }: Selection) =>
+  attackTags.has('baseDamageOnly') &&
+  (scope === 'direct' || scope === 'aoe') &&
+  BEYOND_BASE.test(bucket);
+
 /** Whether an attack's own rules keep the effect off it, whatever the effect's filter says. */
 const isKeptOff = (effect: CollectedEffect, selection: Selection) =>
-  isOutOfAim(effect, selection) || isOthers(effect, selection) || missesSlam(effect, selection);
+  isOutOfAim(effect, selection) ||
+  isOthers(effect, selection) ||
+  missesSlam(effect, selection) ||
+  missesPlain(effect, selection);
 
 const passesFilter = ({ filter = {} }: CollectedEffect, selection: Selection) => {
   const parts = filter.bodyPart === undefined ? undefined : [filter.bodyPart];

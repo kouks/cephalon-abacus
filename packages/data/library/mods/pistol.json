@@ -1607,6 +1607,48 @@
       ]
     },
     {
+      "id": "jahu-canticle",
+      "name": "Jahu Canticle",
+      "uniqueName": "/Lotus/Upgrades/Grimoire/JahuAuraMod",
+      "source": "https://wiki.warframe.com/w/Jahu_Canticle",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 3, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Killing enemies reduces the Armor and Shields of other enemies within Affinity Range by 5%."
+      ],
+      "exilus": true,
+      "compat": { "slots": ["secondary"], "classes": ["tome"] },
+      "exclusiveGroup": "fass-canticle",
+      "effects": [
+        {
+          "bucket": "enemy.armor",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": -0.05, "times": ["stack"] },
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 20, "perTrigger": 1, "decay": "all" }
+          },
+          "perRank": [0.4, 0.6, 0.8, 1]
+        },
+        {
+          "bucket": "enemy.shield-capacity",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": -0.05, "times": ["stack"] },
+          "condition": {
+            "trigger": "onKill",
+            "target": "self",
+            "stacks": { "max": 20, "perTrigger": 1, "decay": "all" }
+          },
+          "perRank": [0.4, 0.6, 0.8, 1]
+        }
+      ]
+    },
+    {
       "id": "jolt",
       "name": "Jolt",
       "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/ElectEventPistolMod",

@@ -48,13 +48,18 @@ export const attackFlagSchema = z.enum([
    */
   'meleeDamage',
   /**
+   * Base damage and faction bonuses alone raise its damage, and nothing its critical or status
+   * chance: Nightwatch Napalm's fire (its page, ABA-642).
+   */
+  'baseDamageOnly',
+  /**
    * A shot its weapon's attacks send in its Incarnon form alone (Hate's spectral blade, ABA-482): its
    * multishot is 0, and the form's passive gives it its own, as Volatile Rebound does a bounce's.
    */
   'formShot',
   /**
-   * The explosion of an enemy the weapon killed, which makes none of those it kills (ABA-640). The
-   * engine sets it.
+   * The explosion of an enemy the weapon killed, or the cloud it leaves, which makes none of those it
+   * kills (ABA-640). The engine sets it.
    */
   'deathExplosion',
 ]);

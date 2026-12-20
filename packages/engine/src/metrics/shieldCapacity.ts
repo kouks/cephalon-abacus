@@ -7,9 +7,7 @@ import { contributionsTo } from '@/build/totalBuckets';
 import type { Collected } from '@/build/types';
 import type { EnemyStats, ScalingTerm } from '@/enemy/scaleEnemy';
 import { roundingOf, toWhole } from '@/enemy/whole';
-
-/** What the build takes off the enemy's shield capacity: Shield Disruption (BIBLE §10). */
-export const SHIELD_CAPACITY = 'enemy.shield-capacity';
+import { SHIELD_CAPACITY } from '@/resolve/strips';
 
 /** The enemy has one shield for every attack, so no attack's tags pick what cuts it. */
 const EVERY_ATTACK: Selection = { scope: 'direct', attackTags: new Set() };

@@ -1,7 +1,7 @@
-import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Module } from '@abacus/data/schema/module';
+import { rankShareOf } from '@abacus/data/schema/rankShare';
 import type { ModuleInstance } from '@abacus/data/schema/scenario';
 
 import type { Warning } from './types';
@@ -20,12 +20,6 @@ export type Equipped = {
 };
 
 type Outcome = { readonly equipped?: Equipped; readonly warning?: Warning };
-
-const shareAt = ({ rank }: Module, at: number) => {
-  if (rank === undefined) return 1;
-  if (rank.perRank === 'linear') return (at + 1) / (rank.max + 1);
-  return must(rank.perRank[at], 'The schema requires a share per rank');
-};
 
 /** A module the build has already, but for an Archon Shard: five of one are a build (its page). */
 const findConflict = (module: Module, kept: readonly Equipped[]): Warning | undefined => {
@@ -53,7 +47,7 @@ const equippedOf = (
   { rank, strength }: { readonly rank: number; readonly strength: number },
 ): Equipped => ({
   module,
-  share: shareAt(module, rank),
+  share: rankShareOf(module, rank),
   rank,
   strength: abilityStrength ?? strength,
   ...(element === undefined ? {} : { element }),

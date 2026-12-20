@@ -3,6 +3,7 @@ import { roleOf } from '@abacus/data/schema/enemy';
 import type { Scenario } from '@abacus/data/schema/scenario';
 
 import type { Loadout } from '@/build/loadout';
+import { refillsFor } from '@/build/refills';
 import { reloadCaster } from '@/build/reloadByCast';
 import type { Conditional } from '@/build/types';
 import type { Defence } from '@/resolve/defence';
@@ -59,7 +60,7 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
   const isMelee = loadout.weapon.melee !== undefined;
   const fought = { isMelee, castsToReload };
   const conditionals = metInFight(loadout.collected.conditionals, scenario, fought);
-  const { refills } = loadout.collected;
+  const refills = refillsFor(loadout, arming.attack);
   if (refills.length === 0 && !isSwitching(conditionals, loadout, castRate)) return undefined;
   const switching: Switching = {
     conditionals,

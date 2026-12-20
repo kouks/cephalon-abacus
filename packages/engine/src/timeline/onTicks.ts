@@ -6,6 +6,7 @@ import { deathOf } from './enemyState';
 import type { Context, Fighting } from './fighting';
 import { foeNow, foeOf, withFoe } from './foes';
 import { type Bursts, onBurst } from './burst';
+import { type Cloud, onCloud } from './cloud';
 import type { FuseEnd } from './fuse';
 import { onFuseEnd } from './fuse';
 import { landTick } from './landTick';
@@ -92,16 +93,21 @@ export const onPulse = (context: Context, state: Fighting, event: Placed<PulseTi
   return pulsedAround(context, handled, { from: index, pulse, host });
 };
 
-type OverTime = Placed<ProcTick> | Placed<PulseTick> | Placed<FuseEnd> | Placed<Bursts>;
+type OverTime =
+  Placed<ProcTick> | Placed<PulseTick> | Placed<FuseEnd> | Placed<Bursts> | Placed<Cloud>;
 
 const TICKING: ReadonlySet<TimelineEvent['kind']> = new Set([
   'procTick',
   'pulseTick',
   'fuseEnd',
   'burst',
+  'cloud',
 ]);
 
-/** A tick, a pulse, a fuse that runs out or a burst: what DoTs do over time (BIBLE §8). */
+/**
+ * A tick, a pulse, a fuse that runs out or a burst: what DoTs do over time (BIBLE §8), and a dead
+ * enemy's cloud (ABA-642).
+ */
 export const isTicking = (event: TimelineEvent): event is OverTime => TICKING.has(event.kind);
 
 /** What a tick, a pulse, a fuse that runs out or a burst does. */
@@ -115,6 +121,8 @@ export const onTicking = (context: Context, state: Fighting, event: OverTime) =>
       return onFuse(context, state, event);
     case 'burst':
       return onBurst(context, state, event);
+    case 'cloud':
+      return onCloud(context, state, event);
     default:
       return assertNever(event);
   }

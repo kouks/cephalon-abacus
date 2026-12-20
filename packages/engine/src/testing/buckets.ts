@@ -58,6 +58,7 @@ export const buckets = libraryFile(
   stat('ammoEfficiency', { scope: {}, op: 'ADD', max: 0.75 }),
   stat('ammoCost', { scope: {}, op: 'MULTIPLY' }),
   stat('holsterReload', { scope: {}, op: 'ADD' }),
+  stat('falloffDistance', { scope: {} }),
   ...['aoeRadiusFlat', 'bounces', 'statusSpread', 'statusSpread.cold', 'statusSpreadRadius'].map(
     (id) => stat(id, { scope: {}, op: 'ADD' }),
   ),

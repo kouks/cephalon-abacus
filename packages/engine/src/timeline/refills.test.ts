@@ -21,6 +21,7 @@ const SPENT: CycleState = { left: 4, fired: 0, shots: 6 };
 const source = { id: 'penance', name: 'Penance' };
 const INSTANT: CollectedRefill = { trigger: 'onKill', chance: 0.5, source };
 const ROUNDS: CollectedRefill = { trigger: 'onKill', rounds: 4, source };
+const HALF: CollectedRefill = { trigger: 'onKill', share: 0.5, source };
 
 const comes = drawingRoller(() => 0);
 const fails = drawingRoller(() => 0.99);
@@ -41,6 +42,13 @@ describe('a refill of the magazine (ABA-559)', () => {
       refilled: [{ at: 3, source, times: 1 }],
     });
     expect(after(INSTANT, { roller: fails })).toEqual({ cycle: SPENT, refilled: [] });
+  });
+
+  it('puts a share of the magazine back: half of 20 rounds, 5 shots (ABA-642)', () => {
+    expect(after(HALF)).toEqual({
+      cycle: { left: 9, fired: 0, shots: 1 },
+      refilled: [{ at: 3, source, times: 1, rounds: 10 }],
+    });
   });
 
   it('puts some rounds back, each worth the shots it fires, up to a full magazine', () => {

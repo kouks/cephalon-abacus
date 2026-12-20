@@ -1720,7 +1720,10 @@
       "module": "combustion-beam",
       "reason": "Its text is an explosion, not a bonus. Its page: 600 Blast in 18 m at max rank, 100 and 3 m a rank, with no status, raised only by faction damage, extra hits and what the enemy takes more of. \"'''100%''' falloff\" is read as falling to nothing at its radius, as Acid Shells' and its like do (ABA-640).",
       "fields": {
-        "compat": { "slots": ["primary"], "tags": ["BEAM"] },
+        "compat": {
+          "slots": ["primary"],
+          "tags": ["BEAM"]
+        },
         "deathExplosion": {
           "damage": {
             "blast": 600
@@ -1878,6 +1881,158 @@
             }
           }
         ]
+      }
+    },
+    {
+      "module": "nightwatch-napalm",
+      "reason": "\"Nightwatch Napalm's blaze always deals a base of 150 Heat damage per tick. It ticks 6 times, once per second, with the first tick occurring immediately\", with no falloff; its ticks take base damage mods, faction bonuses and a Kuva Ogris's bonus, can't crit, and \"have a fixed 68% chance to proc Heat status, though this Heat status uniquely lasts for only 3 seconds\"; each multishot rocket leaves one (its page). Its width: its text says \"across 90% of the explosion area\", read as 90% of the rocket's radius; the page's table writes that as +90%. Its ticks are 1 to 6 by rank, as its seconds are, and its text's 30% damage is out of date (its page) (BIBLE §18, ABA-642).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["ogris"]
+        },
+        "attacks": [
+          {
+            "from": "rocket-explosion",
+            "id": "nightwatch-napalm",
+            "name": "Nightwatch Napalm",
+            "setOffBy": ["rocket-impact"],
+            "damage": {
+              "heat": 150
+            },
+            "critChance": 0,
+            "statusChance": 0.68,
+            "statusDuration": 0.5,
+            "radiusShare": 0.9,
+            "repeats": {
+              "count": 6,
+              "every": 1
+            },
+            "flags": ["baseDamageOnly"]
+          }
+        ],
+        "effects": []
+      }
+    },
+    {
+      "module": "napalm-grenades",
+      "reason": "+30 final status chance, and all the grenade's damage is Heat: an unmodified Penta with it deals Heat alone, and with Toxin it makes Gas, as an innate element does. \"Direct impacts will create a separate 100 Heat which procs\", which stays Heat with any mods (its page): read as napalm's, raised by base damage and faction bonuses alone. Its fire patch is left out: it deals no damage, only a Heat status that \"deals very little damage\", with no number on the page. Pavel's decision, 2026-12-20 (BIBLE §18, ABA-642).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["penta"]
+        },
+        "attacks": [
+          {
+            "from": "grenade-impact",
+            "id": "napalm-grenades",
+            "name": "Napalm Grenades",
+            "setOffBy": ["grenade-impact"],
+            "linkedAttacks": [],
+            "damage": {
+              "heat": 100
+            },
+            "critChance": 0,
+            "statusChance": 0,
+            "forcedProcs": [
+              {
+                "status": "ignite",
+                "count": 1
+              }
+            ],
+            "flags": ["baseDamageOnly"]
+          }
+        ],
+        "converts": {
+          "from": ["impact", "blast"],
+          "to": "heat",
+          "at": "base"
+        },
+        "effects": [
+          {
+            "bucket": "status.chanceFlat",
+            "op": "ADD",
+            "value": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "module": "jahu-canticle",
+      "reason": "\"Killing enemies reduces the Armor and Shields of other enemies within Affinity Range by 5%\", and it \"can fully armor strip an enemy\" (its page): 5% of all they have a kill, which adds up, and never comes back, so 20 kills take the lot (at a lower rank the 20 stacks take less, where the game would take more kills). Every enemy of a fight counts as within the 50 m of Affinity Range (BIBLE §10, §18, ABA-642).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "enemy.armor",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": -0.05,
+              "times": ["stack"]
+            },
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 20,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            },
+            "perRank": [0.4, 0.6, 0.8, 1]
+          },
+          {
+            "bucket": "enemy.shield-capacity",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": -0.05,
+              "times": ["stack"]
+            },
+            "condition": {
+              "trigger": "onKill",
+              "target": "self",
+              "stacks": {
+                "max": 20,
+                "perTrigger": 1,
+                "decay": "all"
+              }
+            },
+            "perRank": [0.4, 0.6, 0.8, 1]
+          }
+        ]
+      }
+    },
+    {
+      "module": "overpressured-rounds",
+      "reason": "\"Rifle kills add 120% Falloff Distance ... for next attack with Buckshot\": a switch, on for each Buckshot the player follows a rifle kill with, since a fight fires one of the two. \"Buckshot kills restore 50% of the current Magazine\", read as half of its size; the page ranks it 25% to 50%. Its tighter spread is left out: the page gives no number (BIBLE §13, ABA-642).",
+      "fields": {
+        "effects": [
+          {
+            "bucket": "falloffDistance",
+            "op": "STACKING_MULTIPLY",
+            "value": 1.2,
+            "condition": {
+              "trigger": "onAltFireKill",
+              "target": "self"
+            },
+            "filter": {
+              "attackTags": ["charge"]
+            },
+            "perRank": [0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1]
+          }
+        ],
+        "refills": [
+          {
+            "trigger": "onKill",
+            "share": 0.5,
+            "filter": {
+              "attackTags": ["charge"]
+            }
+          }
+        ],
+        "rank": {
+          "max": 5,
+          "perRank": [0.5, 0.6, 0.7, 0.8, 0.9, 1]
+        }
       }
     }
   ],

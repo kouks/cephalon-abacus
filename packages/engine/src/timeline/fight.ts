@@ -30,8 +30,13 @@ export type Fought = Recorded & {
   readonly group?: GroupRecord & { readonly start: readonly Foe[] };
 };
 
-/** What reaches the others though its enemy has died: an explosion, a burst, and a cloud's pulse. */
-const OUTLIVING: ReadonlySet<TimelineEvent['kind']> = new Set(['explosion', 'burst', 'pulseTick']);
+/** What reaches the others though its enemy has died: an explosion, a burst, and a cloud's hits. */
+const OUTLIVING: ReadonlySet<TimelineEvent['kind']> = new Set([
+  'explosion',
+  'burst',
+  'pulseTick',
+  'cloud',
+]);
 
 /**
  * What waits: an event on an enemy that has died does nothing, but what outlives it, and a shot before
