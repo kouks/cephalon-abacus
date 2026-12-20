@@ -2,8 +2,11 @@ import type { Library } from '@abacus/data/load/library';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Convert } from '@abacus/data/schema/convert';
 import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Share } from './composition/pairPhysical';
+import { conditionalKey } from './conditionals';
+import type { Stacks } from './contributions';
 import type { Equipped } from './equip';
 import { isLetIn } from './spawns';
 import type { Conversion } from './types';
@@ -15,6 +18,14 @@ const factionOf = ({ id, faction }: Scenario['enemy'], { enemies }: Library) =>
 const elementOf = ({ to }: Convert, faction: string | undefined) => {
   if (typeof to === 'string') return to;
   return faction === undefined ? undefined : to[faction];
+};
+
+/** What the weapon's Incarnon form converts, while it is on: Ruvox's Impact (ABA-485). */
+export const formConverts = ({ id, name, incarnon }: Weapon): readonly Conversion[] => {
+  const converts = incarnon?.converts;
+  if (converts === undefined || typeof converts.to !== 'string') return [];
+  const during = conditionalKey(id, 'incarnonFormActive');
+  return [{ ...converts, to: converts.to, source: { id, name }, during }];
 };
 
 /** What the equipped modules convert, to the element each names or the enemy's faction is weak to. */
@@ -32,15 +43,19 @@ export const collectConverts = (
   });
 };
 
-/** The conversions done at this point that reach an attack of these tags. */
+type Reached = { readonly tags: ReadonlySet<string>; readonly stacks: Stacks };
+
+/** The conversions done at this point that reach an attack of these tags, with these switches on. */
 export const convertsAt = (
   converts: readonly Conversion[],
   at: Convert['at'],
-  tags: ReadonlySet<string>,
+  { tags, stacks }: Reached,
 ): readonly Conversion[] =>
   converts.filter(
-    (convert) =>
-      convert.at === at && (convert.filter === undefined || isLetIn(convert.filter, tags)),
+    ({ at: done, filter, during }) =>
+      done === at &&
+      (filter === undefined || isLetIn(filter, tags)) &&
+      (during === undefined || (stacks.get(during) ?? 0) > 0),
   );
 
 const isFrom = ({ from }: Pick<Conversion, 'from'>, type: string) =>

@@ -65,9 +65,23 @@ describe('a conversion after the mods (Reactive Storm’s, ABA-544)', () => {
 });
 
 describe('the conversions that reach an attack', () => {
+  const reaching = (at: Conversion['at'], tags: readonly string[]) =>
+    convertsAt([chromatic, storm], at, { tags: new Set(tags), stacks: new Map() });
+
   it('are those done at that point whose filter lets its tags in', () => {
-    expect(convertsAt([chromatic, storm], 'base', new Set(['melee']))).toEqual([chromatic]);
-    expect(convertsAt([chromatic, storm], 'base', new Set(['melee', 'slam']))).toEqual([]);
-    expect(convertsAt([chromatic, storm], 'modded', new Set(['slam']))).toEqual([storm]);
+    expect(reaching('base', ['melee'])).toEqual([chromatic]);
+    expect(reaching('base', ['melee', 'slam'])).toEqual([]);
+    expect(reaching('modded', ['slam'])).toEqual([storm]);
+  });
+
+  it('are a form’s only while the form is on (Ruvox’s, ABA-485)', () => {
+    const form: Conversion = { ...storm, at: 'base', during: 'ruvox incarnonFormActive' };
+    const at = (stacks: number) =>
+      convertsAt([form], 'base', {
+        tags: new Set(['melee']),
+        stacks: new Map([['ruvox incarnonFormActive', stacks]]),
+      });
+    expect(at(1)).toEqual([form]);
+    expect(at(0)).toEqual([]);
   });
 });

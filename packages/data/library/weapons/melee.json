@@ -19897,7 +19897,14 @@
                 "kind": "evolution",
                 "description": ["+100% Slam Radius."],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "aoeRadius",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "filter": { "attackTags": ["slam"] }
+                  }
+                ]
               },
               {
                 "id": "magistar-orokin-reach",
@@ -24651,7 +24658,14 @@
                 "kind": "evolution",
                 "description": ["+50% Slam Radius"],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "aoeRadius",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.5,
+                    "filter": { "attackTags": ["slam"] }
+                  }
+                ]
               },
               {
                 "id": "praedos-whirling-flurry",
@@ -27929,6 +27943,201 @@
       "maxRank": 30,
       "polarities": ["naramon"],
       "exilusPolarity": "madurai",
+      "innatePassives": [
+        {
+          "bucket": "range",
+          "op": "ADD",
+          "value": 3,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "fireRate",
+          "op": "MULTIPLY",
+          "value": -0.35,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        }
+      ],
+      "incarnon": {
+        "attacks": [],
+        "charge": { "source": "heavyAtCombo", "combo": 6, "duration": 90 },
+        "evolutions": [
+          {
+            "tier": 2,
+            "choices": [
+              {
+                "id": "ruvox-orokin-reach",
+                "name": "Orokin Reach",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["+1 Range"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "range", "op": "ADD", "value": 1 }]
+              },
+              {
+                "id": "ruvox-lethal-impetus",
+                "name": "Lethal Impetus",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["On Kill: +15% Attack Speed for 15s. Stacks up to 3x."],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  {
+                    "bucket": "fireRate",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.15,
+                    "condition": {
+                      "trigger": "onKill",
+                      "target": "self",
+                      "stacks": { "max": 3, "perTrigger": 1, "decay": "stepped", "duration": 15 }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ruvox-gathering-momentum",
+                "name": "Gathering Momentum",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["Gain +5% Movement Speed per Melee Combo Multiplier"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 3,
+            "choices": [
+              {
+                "id": "ruvox-shockwave-synergy",
+                "name": "Shockwave Synergy",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["For each enemy hit by Slam radius, gain 4 Combo Count."],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ruvox-seismic-slam",
+                "name": "Seismic Slam",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["+60% Slam Radius"],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  {
+                    "bucket": "aoeRadius",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 0.6,
+                    "filter": { "attackTags": ["slam"] }
+                  }
+                ]
+              },
+              {
+                "id": "ruvox-adept-reflexes",
+                "name": "Adept Reflexes",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["+20 Initial Combo"],
+                "compat": { "slots": ["melee"] },
+                "effects": [{ "bucket": "combo.initial", "op": "ADD", "value": 20 }]
+              }
+            ]
+          },
+          {
+            "tier": 4,
+            "choices": [
+              {
+                "id": "ruvox-swift-transmute",
+                "name": "Swift Transmute",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["Reach 3x Combo and Heavy Attack to activate Incarnon Form"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ruvox-ternary-vault",
+                "name": "Ternary Vault",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["Gain +1 mid-air jumps"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              },
+              {
+                "id": "ruvox-inspiring-execution",
+                "name": "Inspiring Execution",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["+30% Combo Count Chance on Finishers for 20s"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          },
+          {
+            "tier": 5,
+            "choices": [
+              {
+                "id": "ruvox-brutal-efficiency",
+                "name": "Brutal Efficiency",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": [
+                  "Gain +40% Heavy Attack Efficiency for 20s when impaling 5 or more enemies."
+                ],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  {
+                    "bucket": "heavy.efficiency",
+                    "op": "ADD",
+                    "value": 0.4,
+                    "condition": { "trigger": "whileImpaled", "target": "self" }
+                  }
+                ]
+              },
+              {
+                "id": "ruvox-vulnerability-serum",
+                "name": "Vulnerability Serum",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["Impaled enemies are +35% more vulnerable to Status Chance"],
+                "compat": { "slots": ["melee"] },
+                "effects": [
+                  {
+                    "bucket": "status.chanceFlat",
+                    "op": "ADD",
+                    "value": 0.35,
+                    "condition": { "trigger": "whileImpaled", "target": "self" }
+                  }
+                ]
+              },
+              {
+                "id": "ruvox-permanent-perforation",
+                "name": "Permanent Perforation",
+                "source": "https://wiki.warframe.com/w/Ruvox",
+                "gameVersion": "45.0.5.1",
+                "kind": "evolution",
+                "description": ["Enemies suffer 5 Puncture Status while impaled"],
+                "compat": { "slots": ["melee"] },
+                "effects": []
+              }
+            ]
+          }
+        ],
+        "converts": { "from": ["impact"], "to": "puncture", "at": "base" }
+      },
       "melee": {
         "range": 1.25,
         "comboDuration": 5,
@@ -28236,7 +28445,14 @@
                 "kind": "evolution",
                 "description": ["+100% Slam Radius."],
                 "compat": { "slots": ["melee"] },
-                "effects": []
+                "effects": [
+                  {
+                    "bucket": "aoeRadius",
+                    "op": "STACKING_MULTIPLY",
+                    "value": 1,
+                    "filter": { "attackTags": ["slam"] }
+                  }
+                ]
               },
               {
                 "id": "magistar-orokin-reach",

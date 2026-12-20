@@ -16,4 +16,5 @@ export const EVOLUTION_WORDS: Readonly<Record<EvolutionTrigger, string>> = {
   onSlideKill: 'on slide kill',
   whileFewStatuses: 'on an enemy with under 3 status types',
   whileEnemyElectrified: 'on an enemy with Electricity',
+  whileImpaled: 'with enemies impaled by a heavy slam',
 };

@@ -10,10 +10,10 @@ import { loadRealLibrary } from './loadRealLibrary.ts';
 const library = loadRealLibrary();
 const incarnons = [...library.weapons.values()].filter(({ incarnon }) => incarnon !== undefined);
 const firing = incarnons.filter(({ incarnon }) => (incarnon?.attacks.length ?? 0) > 0);
-/** Praedos's and Thalys's own forms, with no attacks of their own either, give attack speed (ABA-483). */
-const NATIVE = ['praedos', 'thalys'];
+/** What the native forms with no attacks of their own either multiply attack speed by (ABA-483, ABA-485). */
+const NATIVE: Readonly<Record<string, number>> = { praedos: 1.4, thalys: 1.4, ruvox: 0.65 };
 const genesis = incarnons.filter(
-  ({ id, incarnon }) => incarnon?.attacks.length === 0 && !NATIVE.includes(id),
+  ({ id, incarnon }) => incarnon?.attacks.length === 0 && !(id in NATIVE),
 );
 
 const enemy = { id: 'neutral-dummy', level: 1, steelPath: false, modifiers: [] };
@@ -63,9 +63,9 @@ const normalOf = (weaponId: string, all: string) =>
   );
 
 describe('a native melee Incarnon’s form (BIBLE §14, ABA-483)', () => {
-  it.each(NATIVE)('%s swings 40% faster in its form', (weaponId) => {
+  it.each(Object.entries(NATIVE))('%s’s swings at %dx its attack speed', (weaponId, times) => {
     const rate = (all: string) => normalOf(weaponId, all).stats.fireRate.value;
-    expect(rate('on') / rate('off')).toBeCloseTo(1.4, 9);
+    expect(rate('on') / rate('off')).toBeCloseTo(times, 9);
   });
 });
 

@@ -18,6 +18,11 @@ const base = (bucket: string, per = 100, filter?: Fields) =>
 /** A native Incarnon's plain "+10% Critical Chance": "added after mods as a flat value" (ABA-421). */
 const flat = (bucket: string) => by(bucket, { op: 'ADD' });
 
+const whileImpaled = (effect: (value: number) => Fields) => (value: number) => ({
+  ...effect(value),
+  condition: { trigger: 'whileImpaled', target: 'self' },
+});
+
 export const FORM = { attackTags: ['incarnon'] };
 /** A line's words, its number as `#`: "+20", "-10" or "0.4", in any case ("Headshot damage"). */
 const said = (words: string) =>
@@ -70,6 +75,9 @@ const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
   // A melee weapon's (ABA-481): its attack speed is fire rate, as Innodem's is.
   [said('#% Melee Damage'), by('damage.base')],
   [said('#% Attack Speed'), by('fireRate')],
+  // Ruvox's, "multiplicative to all other attack speed buffs" (its page, ABA-485).
+  [said('#% Max Melee Attack Speed'), by('fireRate', { op: 'MULTIPLY' })],
+  [said('#% Slam Radius'), by('aoeRadius', { filter: { attackTags: ['slam'] } })],
   [said('#% Heavy Attack Wind ?[Uu]p Speed'), by('heavy.windUp')],
   [said('#% Combo Count Chance'), by('combo.chance', { op: 'ADD' })],
   [said('#% Heavy Attack Efficiency'), by('heavy.efficiency', { op: 'ADD' })],
@@ -101,6 +109,15 @@ const RULES: readonly (readonly [RegExp, (value: number) => Fields])[] = [
   [said('Fire Rate by #%'), by('fireRate')],
   // As Arcane Pistoleer's: a shot spends no ammo.
   [/^Infinite Ammo\.?$/i, () => ({ bucket: 'ammoCost', op: 'MULTIPLY', value: -1 })],
+  // Ruvox's, on the enemies its form's heavy slam impales (ABA-485).
+  [
+    said('Impaled enemies are #% more vulnerable to Status Chance'),
+    whileImpaled(flat('status.chanceFlat')),
+  ],
+  [
+    said('#% Heavy Attack Efficiency for 20s when impaling 5 or more enemies'),
+    whileImpaled(by('heavy.efficiency', { op: 'ADD' })),
+  ],
   ...ELEMENTS,
 ];
 

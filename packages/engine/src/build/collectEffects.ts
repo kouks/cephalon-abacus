@@ -6,7 +6,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { collect, NONE } from './collect';
 import { checkElements } from './composition/checkElements';
-import { collectConverts } from './converts';
+import { collectConverts, formConverts } from './converts';
 import { findWeapon, withEvolutions } from './incarnon';
 import { procsBrought } from './inflicts';
 import { findConditionals } from './conditionals';
@@ -122,7 +122,7 @@ export const collectEffects = (
     spawns: spawned.spawns,
     ...reloadsOf(equipped),
     ...procsBrought(equipped, weapon, library),
-    converts: collectConverts(equipped, enemy, library),
+    converts: [...formConverts(weapon), ...collectConverts(equipped, enemy, library)],
     conditionals: switches.conditionals,
     warnings: [
       ...warnings,

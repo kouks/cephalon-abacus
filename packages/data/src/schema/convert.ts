@@ -5,10 +5,11 @@ import { TAGS } from './effect';
 import { object, slugSchema } from './primitives';
 
 /**
- * Damage a module turns into an element on the attacks it reaches (BIBLE §6, ABA-544). `base`: the
+ * Damage a module, or an Incarnon form, turns into an element on the attacks it reaches (BIBLE §6, ABA-544). `base`: the
  * attack's own, before any mods, so the mods of those types reach none of it, and it combines with
  * the elemental mods as an innate element does (Chromatic Blade's page). `modded`: after their mods,
- * an element that combines with none (Reactive Storm's page: Impact mods still raise it).
+ * an element that combines with none (Reactive Storm's page: Impact mods still raise it). Ruvox's
+ * form's `to` is Puncture, at `base` (ABA-485).
  */
 export const convertSchema = object({
   from: z.array(damageTypeSchema).min(1).readonly(),
