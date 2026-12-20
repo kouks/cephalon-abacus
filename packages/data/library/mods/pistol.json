@@ -2871,7 +2871,8 @@
           "crossbow",
           "tome"
         ],
-        "minMagazine": 6
+        "minMagazine": 6,
+        "anyMagazine": ["kulstar"]
       },
       "set": "synth",
       "effects": [

@@ -28,12 +28,13 @@ it('fits a Cannonade to a weapon whose every firing mode is semi-auto, its Incar
   expect(fits(moduleOf('semi-pistol-cannonade'), weaponOf('efv-8-mars'))).toBe(false);
 });
 
-it('fits Synth Charge to a base magazine of 6 or more, and no smaller (its page, ABA-513)', () => {
+it('fits Synth Charge to a base magazine of 6 or more, and no smaller but the Kulstar’s 3 (its page, ABA-513, ABA-542)', () => {
   const charge = moduleOf('synth-charge');
   expect(fits(charge, weaponOf('lex'))).toBe(true);
   expect(fits(charge, weaponOf('laetum'))).toBe(true);
   expect(fits(charge, weaponOf('detron'))).toBe(false);
   expect(fits(charge, weaponOf('epitaph'))).toBe(false);
+  expect(fits(charge, weaponOf('kulstar'))).toBe(true);
 });
 
 it('fits an augment to the variants its page names: Scattered Justice to the Hek and Kuva Hek (ABA-522)', () => {
