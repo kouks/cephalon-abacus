@@ -39,11 +39,23 @@ export const aoeSchema = object({
  * within its range and `angle` degrees of it where it has one: the Boar form's beams, and the Tenet
  * Diplos's lock-on, which `spends` the shot's ammo again on each (their pages, BIBLE §18).
  */
-export const locksOnSchema = object({
+const locksOnSchema = object({
   targets: positiveInt,
   angle: positive.exactOptional(),
   spends: z.literal(true).exactOptional(),
 });
+
+/**
+ * A volley it fires each time `kills` of the firing mode's kills fill its gauge, a shot at each of up
+ * to `targets` enemies within `range` metres: the Sepulcrum's lock-on missiles (its page, ABA-645).
+ */
+const volleySchema = object({ kills: positiveInt, targets: positiveInt, range: positive });
+
+/** What sends an attack at enemies besides its target. */
+export const othersShape = {
+  locksOn: locksOnSchema.exactOptional(),
+  volley: volleySchema.exactOptional(),
+};
 
 export const beamSchema = object({
   rampStartPct: positive,

@@ -27,6 +27,14 @@ export type Arming = {
   readonly stance?: TimedCombo;
 };
 
+/** The volley the firing mode's kills charge, and what each of its shots strikes (ABA-645). */
+const volleyOf = (loadout: Loadout, aimed: Aimed) => {
+  const fired = loadout.weapon.attacks.find(({ volley }) => volley !== undefined);
+  if (fired?.volley === undefined) return {};
+  const source = { id: fired.id, name: fired.name };
+  return { volley: { ...fired.volley, strikes: strikesOf(loadout, fired, aimed), source } };
+};
+
 /** How the firing mode fires and what each shot strikes, with the loadout as it is. */
 export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
   const { attack, aimed, heavyAt, stance } = arming;
@@ -43,6 +51,7 @@ export const armedOf = (loadout: Loadout, arming: Arming): Armed => {
     strikes: strikesOf(loadout, attack, aimed),
     ...(thrown === undefined ? {} : { thrown: strikesOf(loadout, thrown, aimed) }),
     ...explosionsBy(loadout),
+    ...volleyOf(loadout, aimed),
     ...(combo === undefined ? {} : { combo }),
     ...(sniper === undefined ? {} : { sniper }),
     ...(hooked === undefined ? {} : { hooked }),

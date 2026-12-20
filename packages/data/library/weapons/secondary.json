@@ -8973,6 +8973,40 @@
           "burstDelay": 0,
           "aoe": { "radius": 1.6, "centerPct": 1, "edgePct": 0.8 },
           "flags": ["canCrit", "isAoE"]
+        },
+        {
+          "id": "lock-on-mode",
+          "name": "Lock-On Mode",
+          "damage": { "impact": 19.2, "puncture": 53.76, "slash": 23.04 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.38,
+          "critMultiplier": 3,
+          "statusChance": 0.26,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "volley": { "kills": 5, "targets": 5, "range": 80 },
+          "projectileSpeed": 60,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "linkedAttacks": ["lock-on-radial-attack"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "lock-on-radial-attack",
+          "name": "Lock-On Radial Attack",
+          "damage": { "heat": 480 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 1,
+          "critChance": 0.38,
+          "critMultiplier": 3,
+          "statusChance": 0.26,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 0.8 },
+          "flags": ["canCrit", "isAoE"]
         }
       ]
     },

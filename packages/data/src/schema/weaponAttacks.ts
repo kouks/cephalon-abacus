@@ -47,11 +47,13 @@ export const checkAttacks = (
 
 /**
  * The attacks a player fires. The others are set off by one of these (a grenade's explosion),
- * thrown by a reload (the Catabolysts' grenade), or swung in the weapon's own combo (Verdilac's wave).
+ * thrown by a reload (the Catabolysts' grenade), swung in the weapon's own combo (Verdilac's wave), or
+ * fired as kills charge them (the Sepulcrum's missiles).
  */
 export const firedAttacks = (attacks: readonly Attack[]): readonly Attack[] => {
   const linked = new Set(attacks.flatMap(({ linkedAttacks = [] }) => linkedAttacks));
   return attacks.filter(
-    ({ id, onReload, inCombo }) => !linked.has(id) && onReload !== true && inCombo !== true,
+    ({ id, onReload, inCombo, volley }) =>
+      !linked.has(id) && onReload !== true && inCombo !== true && volley === undefined,
   );
 };

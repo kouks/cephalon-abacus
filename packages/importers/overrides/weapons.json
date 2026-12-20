@@ -2111,6 +2111,15 @@
       "fields": {
         "family": "vondar"
       }
+    },
+    {
+      "weapon": "sepulcrum",
+      "reason": "Its alt-fire \"Requires 5 primary fire kills to charge a gauge\", then locks onto \"up to 5 enemies within 80 meters\" and launches seeking missiles at them, and the \"Entire gauge is consumed even without the maximum number of locked-on targets\" (its page). As Pavel decided, the engine fires the volley in a battle group each time the gauge fills; against one enemy it never does (ABA-645).",
+      "attacks": {
+        "lock-on-mode": {
+          "volley": { "kills": 5, "targets": 5, "range": 80 }
+        }
+      }
     }
   ]
 }

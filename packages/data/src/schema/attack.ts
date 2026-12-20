@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { attackFlagSchema } from './attackFlag';
-import { aoeSchema, beamSchema, falloffSchema, locksOnSchema, spoolSchema } from './attackShapes';
+import { aoeSchema, beamSchema, falloffSchema, othersShape, spoolSchema } from './attackShapes';
 import { damageMapSchema } from './damageType';
 import { list, nonNegative, object, positive, positiveInt, slugSchema } from './primitives';
 
@@ -40,7 +40,7 @@ const optionalShape = {
   falloff: falloffSchema.exactOptional(),
   aoe: aoeSchema.exactOptional(),
   beam: beamSchema.exactOptional(),
-  locksOn: locksOnSchema.exactOptional(),
+  ...othersShape,
   punchThrough: nonNegative.exactOptional(),
   /**
    * The enemies it goes through whatever its punch-through: `all`, the wiki's Infinite Body Punch
