@@ -1782,7 +1782,8 @@
         "sprint-boost",
         "stand-united",
         "toxin-resistance",
-        "summoners-wrath"
+        "summoners-wrath",
+        "infested-impedance"
       ],
       "reason": "An aura with no effect on damage."
     },
