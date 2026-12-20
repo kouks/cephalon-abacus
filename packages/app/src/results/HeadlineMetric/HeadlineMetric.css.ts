@@ -46,11 +46,12 @@ export const change = style({
   fontSize: theme.size.sm,
 });
 
-/** The strip and the note after it, or the note alone: one line, as tall either way. */
+/** The strip and the note after it, or the note alone: one line; a cell too narrow has the note under. */
 export const line = style({
   display: 'flex',
+  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: theme.space[4],
+  columnGap: theme.space[4],
   minHeight: '20px',
   margin: 0,
   color: theme.color.text.muted,
@@ -72,6 +73,8 @@ export const strip = style([
     background: 'none',
     color: 'inherit',
     font: 'inherit',
+    // The track would squeeze its ends, "8.2 s" onto two lines.
+    whiteSpace: 'nowrap',
     cursor: 'help',
   },
 ]);
