@@ -68,6 +68,9 @@ export const handlersOf = (props: WeaponSectionProps, target: Target) => {
     handleRemove: (slot: SlotId) => {
       change(emptied(slots, slot));
     },
+    handleRemoveArcane: () => {
+      change(emptied(slots, 'arcane'));
+    },
     handleMove: (from: SlotId, to: SlotId) => {
       change(moved(slots, from, to));
     },

@@ -71,10 +71,12 @@ test('the Warframe tab has the stats an arcane reads, and its row in Conditional
 }) => {
   await page.goto('/build');
   await page.getByRole('button', { name: 'Add arcane, Arcane, empty' }).click();
-  await page
-    .getByRole('dialog', { name: 'Arcanes for Felarx' })
-    .getByRole('row', { name: /^Primary Overcharge/ })
-    .click();
+  const arcanes = page.getByRole('dialog', { name: 'Arcanes for Felarx' });
+  await expect(arcanes.getByRole('row', { name: /^Primary Overcharge/ })).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+  await page.keyboard.type('overcharge');
+  await page.keyboard.press('Enter');
+  await expect(arcanes).toBeHidden();
   const band = page.getByRole('region', { name: 'Fight conditions' });
   await band.getByRole('button', { name: /^Warframe/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Fight conditions' });

@@ -44,21 +44,6 @@ export const inside = style({
   strokeDasharray: 'none',
 });
 
-export const mark = style({
-  width: '16px',
-  height: '16px',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2.25,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-});
-
-/** With no amount under it, as large as the hexagon holds well. */
-export const markAlone = style([mark, { width: '24px', height: '24px', strokeWidth: 1.75 }]);
-
-export const core = style({ fill: 'currentColor', stroke: 'none' });
-
 export const amount = style({
   fontFamily: theme.font.display,
   fontSize: theme.size.md,

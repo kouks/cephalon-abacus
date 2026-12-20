@@ -4,6 +4,8 @@ import { theme } from '@/theme/Theme.css';
 
 import { REDUCED_MOTION, TOUCH } from '../Control.css';
 
+export const PHONE = 'screen and (max-width: 40rem)';
+
 const fade = keyframes({ from: { opacity: 0 } });
 
 const rise = keyframes({ from: { opacity: 0, transform: 'translateY(8px) scale(0.98)' } });
@@ -61,12 +63,14 @@ export const dialog = style({
   outline: 'none',
 });
 
+/** On a phone, what doesn't fit beside the title goes under it: the arcane dialog's search. */
 export const header = style({
   display: 'flex',
   alignItems: 'center',
   gap: theme.space[3],
   padding: `${theme.space[3]} ${theme.space[3]} ${theme.space[3]} ${theme.space[5]}`,
   borderBottom: `1px solid ${theme.color.line.default}`,
+  '@media': { [PHONE]: { flexWrap: 'wrap' } },
 });
 
 export const title = style({

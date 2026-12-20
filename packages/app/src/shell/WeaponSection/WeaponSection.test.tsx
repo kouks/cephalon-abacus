@@ -131,6 +131,14 @@ it('opens a dialog of arcanes from the arcane slot, and closes it on the one pic
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
+it('empties the arcane slot from its dialog, which closes', async () => {
+  const onChange = section(withSlots(BARE, { arcane: { moduleId: 'primary-merciless', rank: 5 } }));
+  await userEvent.click(screen.getByRole('button', { name: 'Arcane: Primary Merciless, rank 5' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
+  expect(lastSlots(onChange)).toEqual({});
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
 it('empties the arcane slot on a right-click, without opening the dialog', async () => {
   const onChange = section(withSlots(BARE, { arcane: { moduleId: 'primary-merciless', rank: 5 } }));
   await userEvent.pointer({
