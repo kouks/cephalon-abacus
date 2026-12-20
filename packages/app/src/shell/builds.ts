@@ -2,6 +2,7 @@ import type { ModuleInstance, Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { type Layout, modulesOf } from '@/mods/layout';
+import { DISTANCE } from '@/target/distance';
 
 import { archivedOf, ordered } from './archive';
 import type { BuildTab } from './buildTabs';
@@ -62,7 +63,7 @@ export const DEFAULT_BUILDS: Builds = {
   shared: {
     enemy: { id: 'clem-armorless', level: 9999, steelPath: true, modifiers: [] },
     aim: { head: 0, body: 1, missBy: 0 },
-    distance: 10,
+    distance: DISTANCE,
     duration: 20,
     mode: 'montecarlo',
   },

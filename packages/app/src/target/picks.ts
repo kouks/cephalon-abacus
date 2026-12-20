@@ -5,6 +5,7 @@ import type { Scenario } from '@abacus/data/schema/scenario';
 import { withScenario } from '@/combat/combat';
 import { defined } from '@/ui/props';
 
+import { distanceAfter } from './distance';
 import { formedIn, withStartingGroup } from './group';
 import { CLEM_ARMORLESS, isClem, type TargetPicks } from './target';
 
@@ -60,14 +61,23 @@ export const withEnemy = (scenario: Scenario, id: string, library: Library): Sce
   });
 };
 
-/**
- * The draft against the enemy the picks name, once they name another, or a battle group: Clem again
- * keeps its armor.
- */
-export const withPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
+/** The draft against what the picks name, as far off as it was. */
+const againstPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
   if (picks.kind === 'group') return withStartingGroup(draft, library);
   const id = pickedOf(picks);
   if (id === undefined) return draft;
   const isSame = id === draft.enemy.id || (isClem(id) && isClem(draft.enemy.id));
   return isSame && draft.group === undefined ? draft : withEnemy(draft, id, library);
+};
+
+/**
+ * The draft against the enemy the picks name, once they name another, or a battle group, which a
+ * melee weapon starts nearer to (`distance.ts`): Clem again keeps its armor.
+ */
+export const withPicked = (draft: Scenario, picks: TargetPicks, library: Library): Scenario => {
+  const next = againstPicked(draft, picks, library);
+  const weapon = library.weapons.get(draft.build.weaponId);
+  return next === draft
+    ? draft
+    : { ...next, distance: distanceAfter([draft, weapon], [next, weapon]) };
 };

@@ -14,8 +14,10 @@ import {
   settingsOf,
   sharedWritesOf,
   shownSettingsOf,
+  withChanged,
   withTargetOf,
 } from './sharedWrites';
+import { withWeapon } from './withWeapon';
 
 const shared = { ...DEFAULT_BUILDS.shared, aim: { head: 0.5, body: 0.5, missBy: 2 } };
 const buildOf = (weaponId: string, build: Partial<Scenario['build']> = {}) =>
@@ -95,11 +97,44 @@ it('changes the target of the comparison on screen alone, the builds’ as they 
 
 it('starts a new tab with the target of the tab on screen, if it has its own (ABA-585)', () => {
   const lancer = targeted(two, { enemy: LANCER });
-  const added = withTargetOf(lancer, addBuild(lancer, weaponOf('soma-prime')));
+  const added = withTargetOf(lancer, addBuild(lancer, weaponOf('soma-prime')), library);
   expect(shownBuild(added).target?.enemy).toEqual(LANCER);
-  const compared = withTargetOf(lancer, addComparison(lancer, ['1', '2']));
+  const compared = withTargetOf(lancer, addComparison(lancer, ['1', '2']), library);
   expect(comparisonsOf(compared)[0]?.target?.enemy).toEqual(LANCER);
-  expect(withTargetOf(two, addBuild(two, weaponOf('kohm'))).builds[2]).not.toHaveProperty('target');
+  const bare = withTargetOf(two, addBuild(two, weaponOf('kohm')), library);
+  expect(bare.builds[2]).not.toHaveProperty('target');
+});
+
+it('moves a battle group as near as the new tab’s weapon fights it (ABA-635)', () => {
+  const distanceOf = (state: Builds) => shownSettingsOf(state).distance;
+  const add = (state: Builds, weaponId: string) =>
+    withTargetOf(state, addBuild(state, weaponOf(weaponId)), library);
+  const gun = targeted(two, { enemy: LANCER, group: GROUP });
+  const melee = add(gun, 'gram-prime');
+  expect([distanceOf(gun), distanceOf(melee), distanceOf(add(melee, 'kohm'))]).toEqual([10, 2, 10]);
+  expect(distanceOf(add(targeted(two, { group: GROUP, distance: 30 }), 'gram-prime'))).toBe(30);
+  // A gun set to a melee weapon's distance keeps it on another gun, and one enemy stays at 10 m.
+  expect(distanceOf(add(targeted(two, { group: GROUP, distance: 2 }), 'kohm'))).toBe(2);
+  expect(distanceOf(add(targeted(two, { enemy: LANCER }), 'gram-prime'))).toBe(10);
+  // Compared, they fight as near as the first one's weapon does: a gun, then a melee weapon.
+  const both = add(melee, 'praedos');
+  const compare = (ids: string[]) => withTargetOf(both, addComparison(both, ids), library);
+  expect([distanceOf(compare(['1', '3'])), distanceOf(compare(['3', '4']))]).toEqual([10, 2]);
+});
+
+it('moves a battle group as a build’s weapon changes, a linked one’s in the shared target too', () => {
+  const on = (state: Builds, weaponId: string) => {
+    const next = withWeapon(shownBuild(state), weaponOf(weaponId), library);
+    return withChanged(state, next, library);
+  };
+  const distanceOf = (state: Builds) => shownSettingsOf(state).distance;
+  const linked = { ...two, shared: { ...two.shared, group: GROUP } };
+  for (const gun of [targeted(two, { group: GROUP }), linked]) {
+    const melee = on(gun, 'gram-prime');
+    expect([distanceOf(melee), distanceOf(on(melee, 'kohm'))]).toEqual([2, 10]);
+  }
+  expect(distanceOf(on(targeted(two, { group: GROUP, distance: 30 }), 'gram-prime'))).toBe(30);
+  expect(shownBuild(on(two, 'gram-prime'))).not.toHaveProperty('target');
 });
 
 it('fights a battle group in its own tab alone, until one enemy is picked (ABA-593)', () => {
