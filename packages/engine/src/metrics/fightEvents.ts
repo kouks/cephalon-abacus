@@ -12,6 +12,17 @@ import type { LeftAt } from '@/timeline/record';
  */
 export type FightEvent =
   | { readonly kind: 'reload'; readonly t: number; readonly until: number }
+  /**
+   * A module put rounds back in the magazine without a reload (ABA-559): all of them, or `rounds`,
+   * this many times, a share in expected value.
+   */
+  | {
+      readonly kind: 'refill';
+      readonly t: number;
+      readonly source: Source;
+      readonly times: number;
+      readonly rounds?: number;
+    }
   | { readonly kind: 'kill'; readonly t: number; readonly enemy?: number }
   | { readonly kind: 'target'; readonly t: number; readonly enemy: number }
   /** An ability cast: a module's (Resupply's in place of a reload), or one at the cast rate. */
@@ -68,6 +79,7 @@ export const eventsOf = (fought: Fought, lasted: number): readonly FightEvent[] 
       until: Math.min(until, lasted),
       toForm,
     })),
+    ...fought.refilled.map(({ at, ...refill }) => ({ kind: 'refill' as const, t: at, ...refill })),
     ...(fought.group === undefined ? breaksOf(fought.layers) : groupEventsOf(fought.group)),
     ...(fought.diedAt === undefined ? [] : [{ kind: 'death' as const, t: fought.diedAt }]),
   ].sort((one, other) => one.t - other.t);

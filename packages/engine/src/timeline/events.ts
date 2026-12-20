@@ -32,7 +32,8 @@ export type TimelineEvent =
   | { readonly kind: 'fire'; readonly at: number; readonly weight: number }
   | Placed
   | { readonly kind: 'reloadStart'; readonly at: number }
-  | { readonly kind: 'reloadEnd'; readonly at: number }
+  /** `share`: how much of a reload it was, in expected value, where refills put it off (ABA-559). */
+  | { readonly kind: 'reloadEnd'; readonly at: number; readonly share?: number }
   /** An Incarnon gun swaps to its form, or back, which takes as long as a reload (BIBLE §14). */
   | { readonly kind: 'incarnonSwap'; readonly at: number }
   /**

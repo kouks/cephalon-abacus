@@ -1,7 +1,7 @@
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Stacks } from '@/build/contributions';
-import type { Conditional, Source } from '@/build/types';
+import type { CollectedRefill, Conditional, Source } from '@/build/types';
 import type { Targeting } from '@/group/targeting';
 import type { Roller } from '@/resolve/roller';
 
@@ -10,6 +10,7 @@ import type { ComboSetup } from './combo';
 import type { ComboState } from './comboCount';
 import type { Cycle } from './cycle';
 import type { Foe, FoeNow } from './foe';
+import type { Marks } from './marks';
 import type { Landed } from './onRecord';
 import type { Strike } from './strikes';
 import type { RotationSetup } from './rotationSetup';
@@ -69,6 +70,8 @@ export type Armed = Pick<
 /** The build's conditionals, if some earn stacks, and the firing mode at each stack count (BIBLE §13). */
 export type Switching = {
   readonly conditionals: readonly Conditional[];
+  /** What puts rounds back in the magazine, and when (ABA-559). */
+  readonly refills: readonly CollectedRefill[];
   readonly armedAt: (stacks: Stacks) => Armed;
   /** How much of a kill elsewhere is on a weak point: as much as the shots aim at one. */
   readonly weakPoint: number;
@@ -132,17 +135,7 @@ export type Setup = {
 export type { TimedHit } from './onRecord';
 
 /** The handlers' own: the setup, and the hits and ticks as they land, each with its enemy. */
-export type Context = Setup &
-  Landed & {
-    /** When an Incarnon gun swapped, and whether to its form. */
-    readonly swaps: Swap[];
-  };
-
-/**
- * A swap to the Incarnon form or back (BIBLE §14): when it started and ended, a gun's as long as the
- * form's reload, a melee form's at once.
- */
-export type Swap = { readonly at: number; readonly until: number; readonly toForm: boolean };
+export type Context = Setup & Landed & Marks;
 
 /** Whether an Incarnon weapon is in its form at a time: a melee weapon's lasts until it runs out. */
 export const isInForm = ({ incarnon }: Fighting, at: number): boolean =>

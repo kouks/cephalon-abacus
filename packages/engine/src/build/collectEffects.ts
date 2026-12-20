@@ -13,7 +13,7 @@ import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
-import { castersOf } from './reloadByCast';
+import { reloadsOf } from './refills';
 import { moduleEffectsOf } from './moduleEffects';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Warning } from './types';
@@ -113,7 +113,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
-    reloadCasters: castersOf(equipped),
+    ...reloadsOf(equipped),
     ...procsBrought(equipped, weapon, library),
     converts: collectConverts(equipped, enemy, library),
     conditionals: switches.conditionals,

@@ -1,6 +1,6 @@
 import type { HitTrace, TickTrace } from '@/trace/hitTrace';
 import type { Fought } from '@/timeline/fight';
-import type { Swap } from '@/timeline/fighting';
+import type { Swap } from '@/timeline/marks';
 import type { Series } from '@/timeline/series';
 import { damageOf, sampleTraces, seriesOf, tickDamageOf } from '@/timeline/series';
 

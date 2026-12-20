@@ -9065,7 +9065,8 @@
                   "On hitting a target affected by an Electricity status, 40% chance to restore 1 round in the magazine from ammo pool."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onElectrifiedHit", "chance": 0.4, "rounds": 1 }]
               },
               {
                 "id": "strun-swift-deliverance",
@@ -10932,7 +10933,8 @@
                 "kind": "evolution",
                 "description": ["On Headshot kill: 20% chance to instant Reload."],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onWeakPointKill", "chance": 0.2 }]
               }
             ]
           },
@@ -13233,7 +13235,8 @@
                   "On hitting a target affected by an Electricity status, 40% chance to restore 1 round in the magazine from ammo pool."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onElectrifiedHit", "chance": 0.4, "rounds": 1 }]
               },
               {
                 "id": "strun-swift-deliverance",
@@ -13454,7 +13457,8 @@
                   "On hitting a target affected by an Electricity status, 40% chance to restore 1 round in the magazine from ammo pool."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onElectrifiedHit", "chance": 0.4, "rounds": 1 }]
               },
               {
                 "id": "strun-swift-deliverance",
@@ -13676,7 +13680,8 @@
                   "On hitting a target affected by an Electricity status, 40% chance to restore 1 round in the magazine from ammo pool."
                 ],
                 "compat": { "slots": ["primary"] },
-                "effects": []
+                "effects": [],
+                "refills": [{ "trigger": "onElectrifiedHit", "chance": 0.4, "rounds": 1 }]
               },
               {
                 "id": "strun-swift-deliverance",

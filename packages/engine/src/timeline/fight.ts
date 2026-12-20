@@ -5,10 +5,11 @@ import type { TickTrace } from '@/trace/hitTrace';
 import { comboStart } from './comboCount';
 import type { TimelineEvent } from './events';
 import type { Foe } from './foe';
-import type { Context, Fighting, Setup, Swap, TimedHit } from './fighting';
+import type { Context, Fighting, Setup, TimedHit } from './fighting';
 import { clearedAt, firstTarget, foeNow } from './foes';
 import { handlerOf } from './handling';
 import { roundsNow, switched, switchingStart } from './onSwitches';
+import type { Marks, Refilled, Swap } from './marks';
 import { type Recorded, recorderOf } from './record';
 import { type GroupRecord, groupRecorderOf } from './groupRecord';
 import { firstTurn } from './rotation';
@@ -21,6 +22,7 @@ export type Fought = Recorded & {
   readonly hits: readonly TimedHit[];
   readonly ticks: readonly TickTrace[];
   readonly swaps: readonly Swap[];
+  readonly refilled: readonly Refilled[];
   readonly diedAt?: number;
   /** A group fight's enemies as it started, and its record (BIBLE §18). Absent: one enemy. */
   readonly group?: GroupRecord & { readonly start: readonly Foe[] };
@@ -77,9 +79,9 @@ const startOf = (setup: Context, target: number) => {
 export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
   const hits: TimedHit[] = [];
   const ticks: TickTrace[] = [];
-  const swaps: Swap[] = [];
+  const marks: Marks = { swaps: [], refilled: [] };
   const landedOn = { hits, ticks, hitsOn: [] as number[], ticksOn: [] as number[] };
-  const contexts = setups.map((setup) => ({ ...setup, ...landedOn, swaps }));
+  const contexts = setups.map((setup) => ({ ...setup, ...landedOn, ...marks }));
   const first = must(contexts[0], 'A fight has an enemy');
   const target = firstTarget(first);
   const setup = must(contexts[target], 'A fight has its target');
@@ -94,7 +96,14 @@ export const fightGroup = (setups: readonly Setup[], until: number): Fought => {
   const handle = recording(first.group === undefined ? handled : grouped.recording(handled));
   const died = clearedAt(runUntil(start, handle, until).foes);
   const group = first.group && { group: { ...grouped.record, start: first.foes } };
-  return { hits, ticks, swaps, ...recorded, ...group, ...(died !== undefined && { diedAt: died }) };
+  return {
+    hits,
+    ticks,
+    ...marks,
+    ...recorded,
+    ...group,
+    ...(died !== undefined && { diedAt: died }),
+  };
 };
 
 /** A fight over time against one enemy, or the setup's group (BIBLE §9). */

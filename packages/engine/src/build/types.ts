@@ -4,6 +4,7 @@ import type { Condition, Trigger } from '@abacus/data/schema/condition';
 import type { Convert } from '@abacus/data/schema/convert';
 import type { DamageType } from '@abacus/data/schema/damageType';
 import type { Effect, Expr, Op, SpawnInstance, Variable } from '@abacus/data/schema/effect';
+import type { Refill } from '@abacus/data/schema/refill';
 import type { ProcHooks } from '@/hooks/procHooks';
 
 import type { Warning } from './warnings';
@@ -70,6 +71,9 @@ export type Conversion = Omit<Convert, 'to'> & {
   readonly source: Source;
 };
 
+/** Rounds a module puts back in the magazine on a trigger (BIBLE §14, ABA-559). */
+export type CollectedRefill = Refill & { readonly source: Source };
+
 /** Everything a build's modules bring, before stacks, filters and sums. */
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
@@ -82,6 +86,7 @@ export type Collected = {
   readonly converts: readonly Conversion[];
   /** The modules the player can cast in place of a reload (ABA-388, ABA-543). */
   readonly reloadCasters: readonly Source[];
+  readonly refills: readonly CollectedRefill[];
   /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */
   readonly procHooks?: ProcHooks;
   readonly conditionals: readonly Conditional[];

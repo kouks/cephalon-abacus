@@ -15,4 +15,6 @@ export const SHOT_TRIGGERS = [
   'onThirdEnemyHit',
   /** A hit lands on Overguard: Primary Darkshot. */
   'onOverguardHit',
+  /** A shot hits an enemy that had Electricity on it, once a shot: Galvanic Reload. */
+  'onElectrifiedHit',
 ] as const;

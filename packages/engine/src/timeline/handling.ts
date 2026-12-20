@@ -25,7 +25,7 @@ import { reloading } from './reloading';
 import { meleeAfter, swingNow } from './rotation';
 import { pullTrigger } from './trigger';
 import type { CycleEvent } from './weaponCycle';
-import { advance } from './weaponCycle';
+import { advance, isRefilled } from './weaponCycle';
 
 type Fire = Extract<TimelineEvent, { kind: 'fire' }>;
 
@@ -100,7 +100,9 @@ const onCycle = (context: Context, state: Fighting, event: CycleEvent) => {
   const cycled = advance(cycle, { state: state.cycle, event }, context.roller);
   const handled = { state: { ...state, cycle: cycled.state }, next: cycled.next };
   const throwing = { at: event.at, thrown };
-  return event.kind === 'reloadStart' ? reloading(context.castReload, handled, throwing) : handled;
+  return event.kind === 'reloadStart' && !isRefilled(state.cycle)
+    ? reloading(context.castReload, handled, throwing)
+    : handled;
 };
 
 /** What each event does to the fight, against the target its setup is armed for. */

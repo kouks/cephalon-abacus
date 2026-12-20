@@ -717,7 +717,8 @@
                   "compat": {
                     "slots": ["primary"]
                   },
-                  "effects": []
+                  "effects": [],
+                  "refills": [{ "trigger": "onWeakPointKill", "chance": 0.2 }]
                 }
               ]
             },

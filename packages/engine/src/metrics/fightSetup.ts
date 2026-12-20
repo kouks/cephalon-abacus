@@ -59,9 +59,11 @@ const switchingOf = (scenario: Scenario, { loadout, arming, armed, castsToReload
   const isMelee = loadout.weapon.melee !== undefined;
   const fought = { isMelee, castsToReload };
   const conditionals = metInFight(loadout.collected.conditionals, scenario, fought);
-  if (!isSwitching(conditionals, loadout, castRate)) return undefined;
+  const { refills } = loadout.collected;
+  if (refills.length === 0 && !isSwitching(conditionals, loadout, castRate)) return undefined;
   const switching: Switching = {
     conditionals,
+    refills,
     armedAt: armedAtStacks(loadout, arming),
     weakPoint: weakPointOf(armed),
     isMelee,

@@ -12,7 +12,7 @@ import type { TimelineEvent } from './events';
 import { gateShare } from './gate';
 import { anyOf, isOwn, tierShare } from './ownHits';
 import type { PelletHit } from './pellet';
-import { shotCounts } from './shotCounts';
+import { electrifiedHits, shotCounts } from './shotCounts';
 import { type HitOn, shotHits } from './shotHits';
 import type { Met } from './switches';
 
@@ -96,10 +96,14 @@ type Reading = {
 };
 
 /** A reload's end, not a cast's (ABA-543), and from empty, as every fight's is (ABA-484). */
-const reloadMet = ({ kind }: TimelineEvent, { castsToReload }: Reading) =>
-  kind === 'reloadEnd' && castsToReload !== true
-    ? [['onReload', 1] as const, ['onReloadFromEmpty', 1] as const]
-    : [];
+const reloadMet = (event: TimelineEvent, { castsToReload }: Reading): Counts => {
+  if (event.kind !== 'reloadEnd' || castsToReload === true) return [];
+  const { share = 1 } = event;
+  return [
+    ['onReload', share],
+    ['onReloadFromEmpty', share],
+  ];
+};
 
 const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, isMelee }: Reading): Counts => {
   if (kind !== 'kill') return [];
@@ -121,6 +125,7 @@ export const metAt = ({ event, before, after, hits, fuses }: Happened, reading: 
     ...shotHits({ event, hits }),
     ['onHitTogether', fuses],
     ...shotCounts(event, hits),
+    ...electrifiedHits({ event, before, hits }, reading.library),
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...reloadMet(event, reading),
     ...(event.kind === 'cast' ? [['onAbilityCast', 1] as const] : []),

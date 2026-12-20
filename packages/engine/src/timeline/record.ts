@@ -3,9 +3,9 @@ import type { LayersLeft } from '@/resolve/applyHit';
 import type { Combo } from '@/build/combo';
 
 import type { ComboState } from './comboCount';
-import type { TimelineEvent } from './events';
 import type { Fighting } from './fighting';
 import { targetNow } from './foes';
+import { type Happened, isHappened } from './happened';
 import type { Handler } from './run';
 import type { Statuses } from './statuses';
 import { NO_STATUSES } from './statuses';
@@ -29,10 +29,6 @@ export type RoundsAt = { readonly at: number; readonly rounds: number };
 /** A Tennokai opportunity up from a time until another: its end, or when a heavy attack took it. */
 export type Window = { readonly at: number; readonly until: number };
 
-/** The events a timeline marks that the fight's state doesn't keep. */
-export type Happened = Extract<TimelineEvent, { kind: HappenedKind }>;
-type HappenedKind = 'reloadStart' | 'reloadEnd' | 'kill' | 'cast';
-
 /** What changed over a fight, each time it did (BIBLE §9). */
 export type Recorded = {
   readonly kept: readonly Kept[];
@@ -54,15 +50,6 @@ const keptOf = (state: Fighting, at: number): Kept => ({
   statuses: targetNow(state).statuses,
   switches: state.switches ?? NO_STATUSES,
 });
-
-const HAPPENED: ReadonlySet<TimelineEvent['kind']> = new Set([
-  'reloadStart',
-  'reloadEnd',
-  'kill',
-  'cast',
-]);
-
-const isHappened = (event: TimelineEvent): event is Happened => HAPPENED.has(event.kind);
 
 const keepCombo = (combos: ComboAt[], { combo }: Fighting, at: number) => {
   if (combo !== undefined && combo !== combos.at(-1)?.state) combos.push({ at, state: combo });
@@ -130,7 +117,7 @@ export const recorderOf = (start: Fighting, { rules, tennokai, rounds }: Options
       keepKept(kept, { state: handled.state, at: event.at });
       const { left } = targetNow(handled.state);
       if (!sameLeft(layers.at(-1)?.left ?? left, left)) layers.push({ at: event.at, left });
-      if (isHappened(event)) happened.push(event);
+      if (isHappened(event, state)) happened.push(event);
       keepCombo(combos, handled.state, event.at);
       keepWindow(windows, handled.state, event.at);
       // A gun with no magazine has none from its start.

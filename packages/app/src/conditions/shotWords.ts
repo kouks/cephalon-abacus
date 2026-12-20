@@ -9,4 +9,5 @@ export const SHOT_WORDS: Readonly<Record<(typeof SHOT_TRIGGERS)[number], string>
   onSecondEnemyHit: 'on a shot through 2 enemies',
   onThirdEnemyHit: 'on a shot through 3 enemies',
   onOverguardHit: 'on an Overguard hit',
+  onElectrifiedHit: 'on a hit on an enemy with Electricity',
 };
