@@ -31,6 +31,10 @@ const refilled = (
   return { left: roller.count(magazine), fired: state.fired, shots: 0 };
 };
 
+/** The rounds a refill puts back: its own, or its share of the magazine. Absent: all of it. */
+const roundsOf = ({ rounds, share }: CollectedRefill, { rounds: all, magazine }: Cycle) =>
+  share === undefined ? rounds : share * (all ?? magazine);
+
 type Meeting = {
   readonly refills: readonly CollectedRefill[];
   readonly met: Met;
@@ -49,17 +53,19 @@ export const refilledAfter = (
   state: CycleState,
   { refills, met, at, roller, cycle }: Meeting,
 ): { readonly cycle: CycleState; readonly refilled: readonly Refilled[] } => {
-  const coming = refills
-    .map(({ trigger, chance, rounds, source }) => ({
-      at,
-      source,
-      times: givingOf(met.get(trigger) ?? 0, chance, roller),
-      ...(rounds === undefined ? {} : { rounds }),
+  const due = refills
+    .map((refill) => ({
+      refill,
+      times: givingOf(met.get(refill.trigger) ?? 0, refill.chance, roller),
     }))
     .filter(({ times }) => times > 0);
-  const firing = coming.length === 0 || state.isReloading === true ? undefined : cycle();
+  const firing = due.length === 0 || state.isReloading === true ? undefined : cycle();
   if (firing === undefined || !Number.isFinite(firing.magazine))
     return { cycle: state, refilled: [] };
+  const coming = due.map(({ refill, times }) => {
+    const rounds = roundsOf(refill, firing);
+    return { at, source: refill.source, times, ...(rounds === undefined ? {} : { rounds }) };
+  });
   const after = coming.reduce((now, each) => refilled(firing, now, { ...each, roller }), state);
   return { cycle: after, refilled: coming };
 };

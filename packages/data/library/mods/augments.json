@@ -867,6 +867,37 @@
       ]
     },
     {
+      "id": "napalm-grenades",
+      "name": "Napalm Grenades",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/GrenadeLauncherProjectileMod",
+      "source": "https://wiki.warframe.com/w/Napalm_Grenades",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "drain": 4,
+      "polarity": "naramon",
+      "description": ["Grenades leave a burning patch on impact.", "+30 Final Status Chance"],
+      "compat": { "slots": ["primary"], "families": ["penta"] },
+      "exclusiveGroup": "napalm-grenades",
+      "effects": [{ "bucket": "status.chanceFlat", "op": "ADD", "value": 0.3 }],
+      "attacks": [
+        {
+          "from": "grenade-impact",
+          "id": "napalm-grenades",
+          "name": "Napalm Grenades",
+          "setOffBy": ["grenade-impact"],
+          "damage": { "heat": 100 },
+          "critChance": 0,
+          "statusChance": 0,
+          "forcedProcs": [{ "status": "ignite", "count": 1 }],
+          "linkedAttacks": [],
+          "flags": ["baseDamageOnly"]
+        }
+      ],
+      "converts": { "from": ["impact", "blast"], "to": "heat", "at": "base" }
+    },
+    {
       "id": "necrophagic-vigor",
       "name": "Necrophagic Vigor",
       "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveHemaAugmentMod",
@@ -903,6 +934,65 @@
           }
         }
       ]
+    },
+    {
+      "id": "nightwatch-napalm",
+      "name": "Nightwatch Napalm",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/ProjectNightwatch/OgrisNightwatchMod",
+      "source": "https://wiki.warframe.com/w/Nightwatch_Napalm",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "uncommon",
+      "drain": 4,
+      "polarity": "madurai",
+      "description": [
+        "Rockets disperse napalm, inflicting 30% damage over 6s across 90% of the explosion area."
+      ],
+      "compat": { "slots": ["primary"], "families": ["ogris"] },
+      "effects": [],
+      "attacks": [
+        {
+          "from": "rocket-explosion",
+          "id": "nightwatch-napalm",
+          "name": "Nightwatch Napalm",
+          "setOffBy": ["rocket-impact"],
+          "damage": { "heat": 150 },
+          "critChance": 0,
+          "statusChance": 0.68,
+          "statusDuration": 0.5,
+          "radiusShare": 0.9,
+          "repeats": { "count": 6, "every": 1 },
+          "flags": ["baseDamageOnly"]
+        }
+      ]
+    },
+    {
+      "id": "overpressured-rounds",
+      "name": "Overpressured Rounds",
+      "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveLasGooAKAugmentMod",
+      "source": "https://wiki.warframe.com/w/Overpressured_Rounds",
+      "gameVersion": "45.0.5.1",
+      "kind": "mod",
+      "rank": { "max": 5, "perRank": [0.5, 0.6, 0.7, 0.8, 0.9, 1] },
+      "rarity": "rare",
+      "drain": 2,
+      "polarity": "madurai",
+      "description": [
+        "Rifle kills add 120% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 50% of the current Magazine."
+      ],
+      "compat": { "slots": ["primary"], "families": ["efv-5-jupiter"] },
+      "effects": [
+        {
+          "bucket": "falloffDistance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.2,
+          "condition": { "trigger": "onAltFireKill", "target": "self" },
+          "filter": { "attackTags": ["charge"] },
+          "perRank": [0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1]
+        }
+      ],
+      "refills": [{ "trigger": "onKill", "share": 0.5, "filter": { "attackTags": ["charge"] } }]
     },
     {
       "id": "pain-points",

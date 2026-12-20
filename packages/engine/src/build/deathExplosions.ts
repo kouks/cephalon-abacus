@@ -1,28 +1,63 @@
 import type { Attack } from '@abacus/data/schema/attack';
+import type { DeathExplosion } from '@abacus/data/schema/deathExplosion';
+import type { Scenario } from '@abacus/data/schema/scenario';
+import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { type BuiltAttack, buildAttack } from './buildAttack';
 import type { Equipped } from './equip';
 import type { Loadout } from './loadout';
 import type { Collected, CollectedEffect, CollectedExplosion, Source } from './types';
 
+type Wielding = { readonly build: Scenario['build']; readonly weapon: Weapon };
+
+/** What multiplies an explosion's damage, its radius and how long it lasts. */
+const scalesOf = (
+  { byAbility, doubledFor = [], radiusByRank }: DeathExplosion,
+  { share, strength }: Equipped,
+  { build, weapon }: Wielding,
+) => {
+  const { abilityRange = 1, abilityDuration = 1 } = byAbility === true ? build : {};
+  const byStrength = byAbility === true ? strength : 1;
+  const twice = doubledFor.some((slot) => slot === weapon.slot) ? 2 : 1;
+  return {
+    damage: share * byStrength * twice,
+    radius: (radiusByRank === true ? share : 1) * abilityRange,
+    lasting: abilityDuration,
+  };
+};
+
+/** One that lasts deals its damage as it starts and each whole second after, of those it lasts. */
+const ticksOf = (seconds: number | undefined) =>
+  seconds === undefined
+    ? {}
+    : { repeats: { count: Math.max(Math.floor(seconds + TOLERANCE), 1), every: 1 } };
+
+const TOLERANCE = 1e-9;
+
 /** What the enemies the weapon kills explode with, each at its module's rank (BIBLE §13, §18). */
 export const collectExplosions = (
   equipped: readonly Equipped[],
+  wielding: Wielding,
 ): Pick<Collected, 'deathExplosions'> => ({
-  deathExplosions: equipped.flatMap(({ module: { id, name, deathExplosion: at }, share }) => {
+  deathExplosions: equipped.flatMap((each) => {
+    const { module, share, rank } = each;
+    const { id, name, deathExplosion: at } = module;
     if (at === undefined) return [];
+    const scales = scalesOf(at, each, wielding);
     const damage = Object.fromEntries(
-      Object.entries(at.damage).map(([type, amount]) => [type, amount * share]),
+      Object.entries(at.damage).map(([type, amount]) => [type, amount * scales.damage]),
     );
-    const radius = at.radius * (at.radiusByRank === true ? share : 1);
+    const radius = at.radius * scales.radius;
     const health = at.health && { health: { ...at.health, share: at.health.share * share } };
-    return [{ ...at, ...health, damage, radius, source: { id, name } }];
+    const lasts = at.lasts?.[Math.min(rank, at.lasts.length - 1)];
+    const ticks = ticksOf(lasts === undefined ? undefined : lasts * scales.lasting);
+    return [{ ...at, ...health, ...ticks, damage, radius, source: { id, name } }];
   }),
 });
 
 /** The explosion of an enemy with this much max health, as an attack of its own. */
 const attackOf = (explosion: CollectedExplosion, maxHealth: number): Attack => {
-  const { source, damage, health, radius, fallsOff } = explosion;
+  const { source, damage, health, radius, fallsOff, repeats } = explosion;
   const { type, share } = health ?? { type: 'blast', share: 0 };
   const ofHealth = share * maxHealth;
   return {
@@ -38,17 +73,24 @@ const attackOf = (explosion: CollectedExplosion, maxHealth: number): Attack => {
     fireRate: 1,
     ammoCost: 0,
     aoe: { radius, centerPct: 1, edgePct: fallsOff === true ? 0 : 1, curve: 'linear' },
+    ...(repeats && { repeats }),
     flags: ['isAoE', 'deathExplosion'],
   };
 };
 
-/** Faction bonuses, and what the enemy takes more of, are all that raise it (Acid Shells' page). */
-const reachesIt = ({ bucket }: CollectedEffect) =>
-  bucket.startsWith('damage.faction') || bucket.startsWith('enemy.');
+/**
+ * Faction bonuses, and what the enemy takes more of, are all that raise it (Acid Shells' page): of an
+ * ability's, the abilities' own alone, as Roar, for "nothing is affected by any weapon mods"
+ * (Contagion Cloud's).
+ */
+const reachesIt = ({ bucket }: CollectedEffect, { byAbility }: CollectedExplosion) =>
+  bucket.startsWith('enemy.') ||
+  (byAbility === true ? bucket === 'damage.faction.all' : bucket.startsWith('damage.faction'));
 
-const onlyWhatReaches = (collected: Collected): Collected => ({
+const onlyWhatReaches = (collected: Collected, explosion: CollectedExplosion): Collected => ({
   ...collected,
-  effects: collected.effects.filter(reachesIt),
+  effects: collected.effects.filter((effect) => reachesIt(effect, explosion)),
+  ...(explosion.byAbility === true ? { spawns: [] } : {}),
   forcedProcs: [],
   converts: [],
 });
@@ -69,7 +111,8 @@ const builtExplosion = (
   delete build.progenitor;
   delete weapon.progenitor;
   const attack = attackOf(explosion, maxHealth);
-  const bare = { build, library, weapon, assumptions, collected: onlyWhatReaches(collected) };
+  const reaching = onlyWhatReaches(collected, explosion);
+  const bare = { build, library, weapon, assumptions, collected: reaching };
   const { procTotals } = buildAttack(loadout, attack);
   return { ...buildAttack(bare, attack), procTotals };
 };

@@ -4,7 +4,7 @@ import type { Assumptions } from '@/assumptions';
 import { aggregate } from '@/build/aggregate';
 import type { BuiltAttack } from '@/build/buildAttack';
 import { basedDamage, overloadShare, ownProduct } from '@/build/composition/modBase';
-import { totalIn } from '@/build/stats/moddedStat';
+import { totalIn, whereAny } from '@/build/stats/moddedStat';
 import type { Factor } from '@/trace/hitTrace';
 
 import { effectsOf, factor } from './factor';
@@ -40,16 +40,20 @@ const sparingOverload = (share: number, built: BuiltAttack): number => {
   return 1 - ((1 - share) * others * ownProduct(totals)) / value;
 };
 
-/** What is left of the damage at a distance. Projectile speed stretches it (BIBLE §11). */
+/**
+ * What is left of the damage at a distance. Projectile speed stretches it (BIBLE §11), and so does
+ * falloff distance: Overpressured Rounds' (ABA-642).
+ */
 export const falloffFactor = (built: BuiltAttack, distance: number): Factor => {
   const { attack, totals, assumptions } = built;
   if (attack.falloff === undefined) return factor('falloff', 1);
   const speed = totalIn(totals, 'projectileSpeed');
-  const stretch = aggregate(speed, 1);
+  const reach = whereAny(totalIn(totals, 'falloffDistance'));
+  const stretch = reach.reduce((sofar, total) => aggregate(total, sofar), aggregate(speed, 1));
   const { start, end, minPct } = attack.falloff;
   const stretched = { start: start * stretch, end: end * stretch, minPct };
   const share = shareAt(distance, stretched, assumptions);
   const spared = sparingOverload(share, built);
-  const used = spared === share ? [speed] : [speed, totalIn(totals, 'damage.conditionOverload')];
-  return factor('falloff', spared, effectsOf(used));
+  const overload = spared === share ? [] : [totalIn(totals, 'damage.conditionOverload')];
+  return factor('falloff', spared, effectsOf([speed, ...reach, ...overload]));
 };

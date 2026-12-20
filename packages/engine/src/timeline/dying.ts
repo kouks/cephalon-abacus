@@ -2,6 +2,7 @@ import { isDeathExplosion } from '@/build/deathExplosions';
 import { bodyOf } from '@/resolve/target';
 
 import { burstsAt } from './burst';
+import { cloudsOf } from './cloud';
 import type { EnemyDeath, Placed } from './events';
 import { placedOn } from './events';
 import type { Context, Fighting } from './fighting';
@@ -13,7 +14,8 @@ import { splashed } from './splash';
 
 /**
  * An enemy the weapon killed exploding on those around it, as its mod says (BIBLE §18, ABA-640):
- * Acid Shells'. One that such an explosion killed, or its extra hits' statuses, doesn't explode.
+ * Acid Shells', or leaving a cloud that lasts, Contagion Cloud's (ABA-642). One that such an
+ * explosion or cloud killed, or its extra hits' statuses, doesn't.
  */
 const exploded = (context: Context, handled: Handled, { at, enemy, by }: Placed<EnemyDeath>) => {
   if (by === undefined || isDeathExplosion(by)) return handled;
@@ -22,7 +24,9 @@ const exploded = (context: Context, handled: Handled, { at, enemy, by }: Placed<
   return (explosionsOf?.(health) ?? []).reduce((sofar, { source, built }) => {
     const parts = [{ part: bodyOf(fight.target), share: 1, built }];
     const strikes = [{ built, parts, distance: 0 }];
-    return splashed(context, sofar, { strikes, at, weight: 1, enemy, source, isQuiet: true });
+    const burst = { strikes, at, weight: 1, enemy, source, isQuiet: true };
+    const { state, next } = splashed(context, sofar, burst);
+    return { state, next: [...next, ...placedOn(enemy, cloudsOf({ strikes, at, source }))] };
   }, handled);
 };
 

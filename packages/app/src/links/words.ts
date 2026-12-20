@@ -30,6 +30,7 @@ export const KEYS: readonly string[] = [
   ...each('magazine ammoMax projectileSpeed punchThrough range comboDuration initialCombo'),
   ...each('heavyEfficiency comboChance comboGainChance finisherDamage recoil zoom heavyWindUp'),
   ...each('reloadWhileHolstered heavyDamage slamDamage parryAngle'),
+  ...each('abilityRange abilityDuration'),
 ];
 
 /** The words and whole values links share: graphs, the group a picker starts from, and the like. */

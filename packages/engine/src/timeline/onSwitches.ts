@@ -7,6 +7,7 @@ import { isFirstInMagazine, isLastInMagazine, withShotIn } from './firstShot';
 import type { Handler } from './run';
 import { refilledAfter } from './refills';
 import { resetBy } from './resets';
+import { shieldsCut } from './shieldsCut';
 import { spentBy } from './spent';
 import { NO_STATUSES } from './statuses';
 import { earned, type Met, stacksNow, switchesStart } from './switches';
@@ -93,6 +94,15 @@ const nextOf = (event: TimelineEvent, { killEvery, castEvery }: Switching) => {
   return isRated && castEvery !== undefined ? [castAt(event.at + castEvery)] : [];
 };
 
+type Killed = { readonly before: Fighting; readonly now: Fighting; readonly at: number };
+
+/** The fight after a kill's stacks, with the shields they take off the enemies still alive (ABA-642). */
+const afterKill = (context: Context, { before, now, at }: Killed) =>
+  shieldsCut(context, now, {
+    before: armedNow(context, before, at),
+    after: armedNow(context, now, at),
+  });
+
 /**
  * Each event, then the stacks its shot spent, then those the triggers it met earn, then those that
  * reset, and the magazine they refill (BIBLE §13): its hits', a break of shields, a reload, a kill elsewhere or a cast, which brings
@@ -128,9 +138,10 @@ export const switched = (context: Context, handle: Handler<Fighting>): Handler<F
     const counting = { switches: earnt, resets: handled.state.resets ?? NO_RESETS };
     const { switches, resets } = resetBy(switching.conditionals, counting, met);
     const cycle = refilling(context, handled.state, { met, at: event.at });
+    const now = { ...handled.state, cycle, switches, ...(resets.size === 0 ? {} : { resets }) };
     return {
       ...handled,
-      state: { ...handled.state, cycle, switches, ...(resets.size === 0 ? {} : { resets }) },
+      state: event.kind === 'kill' ? afterKill(context, { before: state, now, at: event.at }) : now,
       next: [...handled.next, ...nextOf(event, switching)],
     };
   };

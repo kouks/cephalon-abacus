@@ -50,7 +50,8 @@ const LABELS: Readonly<Record<Exclude<Stat, 'energy' | 'maxEnergy'>, string>> = 
 
 /**
  * The Warframe's stats, as plain fields (ABA-356): health, armor, energy, which is the max, and
- * ability strength; shields and overshields where a module in the build reads them.
+ * ability strength; shields and overshields, and ability range and duration, where a module in the
+ * build reads them.
  */
 export const warframeStatsOf = ({
   library,
@@ -83,7 +84,8 @@ export const warframeStatsOf = ({
       }),
       label: 'Energy',
     },
-    strengthField(build, onChange),
+    abilityField(build, onChange, STRENGTH),
+    ...spanFields({ library, build, onChange }),
     ...shields.map((stat) => ({
       ...of(stat),
       ...(stat === 'overshields' && { maxValue: MOST_OVERSHIELDS }),
@@ -91,16 +93,39 @@ export const warframeStatsOf = ({
   ];
 };
 
+type Ability = readonly ['abilityStrength' | 'abilityRange' | 'abilityDuration', string];
+
 /** The Warframe's ability strength, which its own buffs scale with (BIBLE §13). */
-const strengthField = (build: Build, onChange: StatsOptions['onChange']): StatField => ({
-  key: 'abilityStrength',
-  label: 'Ability strength',
+const STRENGTH: Ability = ['abilityStrength', 'Ability strength'];
+
+/** Its range and duration, which Contagion Cloud scales with too (ABA-642). */
+const SPAN: readonly Ability[] = [
+  ['abilityRange', 'Ability range'],
+  ['abilityDuration', 'Ability duration'],
+];
+
+const readsRangeAndDuration = ({ modules }: Library, build: Build) =>
+  build.modules.some(({ moduleId }) => modules.get(moduleId)?.deathExplosion?.byAbility === true);
+
+const abilityField = (
+  build: Build,
+  onChange: StatsOptions['onChange'],
+  [key, label]: Ability,
+): StatField => ({
+  key,
+  label,
   unit: 'percent',
-  value: build.abilityStrength ?? 1,
+  value: build[key] ?? 1,
   minValue: 0.01,
   step: 0.01,
   // Emptied, it is the 100% a build without one has.
-  onChange: numberOrNone((abilityStrength = 1) => {
-    onChange({ ...build, abilityStrength });
+  onChange: numberOrNone((value = 1) => {
+    onChange({ ...build, [key]: value });
   }),
 });
+
+/** Range and duration, where a module in the build scales with them. */
+const spanFields = ({ library, build, onChange }: StatsOptions): readonly StatField[] =>
+  readsRangeAndDuration(library, build)
+    ? SPAN.map((each) => abilityField(build, onChange, each))
+    : [];

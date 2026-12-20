@@ -1,5 +1,6 @@
 import { carriedBy } from '@abacus/data/load/carries';
 import type { Library } from '@abacus/data/load/library';
+import type { Module } from '@abacus/data/schema/module';
 import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
@@ -88,6 +89,18 @@ const checksOf = (build: Scenario['build'], { weapon, equipped, effects }: Check
   ]).map((hookId): Warning => ({ code: 'unknownHook', hookId })),
 ];
 
+/** The build's conditionals, an Incarnon evolution's off at the start (BIBLE §13, §14). */
+const switchesOf = (
+  build: Scenario['build'],
+  effects: readonly CollectedEffect[],
+  locking: readonly Module[],
+) =>
+  findConditionals(effects, {
+    settings: build.conditionals,
+    isAiming: (build.aiming ?? false) !== false,
+    offAtStart: new Set(locking.filter(({ kind }) => kind === 'evolution').map(({ id }) => id)),
+  });
+
 /**
  * The effects of everything in the scenario: the weapon's passives and zoom level, the build's
  * modules and the mission's modifiers, in that order, then the bonuses of the sets they are pieces
@@ -113,17 +126,16 @@ export const collectEffects = (
   ];
   const locking = equipped.map(({ module }) => module);
   const free = applyLocks(all, locking);
-  const switches = findConditionals(free.effects, {
-    settings: build.conditionals,
-    isAiming: (build.aiming ?? false) !== false,
-    offAtStart: new Set(locking.filter(({ kind }) => kind === 'evolution').map(({ id }) => id)),
-  });
+  const switches = switchesOf(build, free.effects, locking);
   const spawned = collectSpawns(equipped);
   return {
     effects: free.effects,
     spawns: spawned.spawns,
-    ...{ ...reloadsOf(equipped), buffs: buffsOn(equipped, spawned.spawns, weapon) },
-    ...{ ...procsBrought(equipped, weapon, library), ...collectExplosions(equipped) },
+    ...{ ...reloadsOf(equipped), ...collectExplosions(equipped, { build, weapon }) },
+    ...{
+      ...procsBrought(equipped, weapon, library),
+      buffs: buffsOn(equipped, spawned.spawns, weapon),
+    },
     converts: [...formConverts(weapon), ...collectConverts(equipped, enemy, library)],
     conditionals: switches.conditionals,
     warnings: [

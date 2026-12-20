@@ -801,6 +801,16 @@
       "confidence": "W"
     },
     {
+      "id": "falloffDistance",
+      "name": "Distance falloff starts and ends at",
+      "source": "https://wiki.warframe.com/w/Overpressured_Rounds",
+      "gameVersion": "45.0.5.1",
+      "op": "STACKING_MULTIPLY",
+      "scope": {},
+      "stage": "stats",
+      "confidence": "W"
+    },
+    {
       "id": "aoeRadius",
       "name": "Blast radius",
       "source": "https://wiki.warframe.com/w/Area_of_Effect",

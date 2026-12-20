@@ -30,11 +30,16 @@ const ownParts = ({ damage }: Attack) =>
     return amount === undefined ? [] : [{ type, amount, origin: 'innate' }];
   });
 
-/** Base damage per type. A progenitor adds a share of the attack's own, of its element. */
+/**
+ * Base damage per type. A progenitor adds a share of the attack's own, of its element, or of the
+ * attack's own type where no element joins it: napalm's Heat (Nightwatch Napalm's page, ABA-642).
+ */
 export const baseDamage = (attack: Attack, progenitor: Progenitor | undefined): BaseDamage => {
   const own = ownParts(attack);
   if (progenitor === undefined) return { total: sum(own), parts: own };
   const amount = progenitor.pct * sum(own);
-  const parts = [...own, { type: progenitor.element, amount, origin: 'progenitor' } as const];
+  const isPlain = attack.flags?.includes('baseDamageOnly') === true;
+  const type = (isPlain ? own[0]?.type : undefined) ?? progenitor.element;
+  const parts = [...own, { type, amount, origin: 'progenitor' } as const];
   return { total: sum(parts), parts };
 };

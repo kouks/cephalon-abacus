@@ -42,6 +42,23 @@
       ]
     },
     {
+      "id": "contagion-cloud",
+      "name": "Contagion Cloud",
+      "source": "https://wiki.warframe.com/w/Contagion_Cloud",
+      "gameVersion": "45.0.5.1",
+      "kind": "buff",
+      "rank": { "max": 3, "perRank": [0.5, 0.5833333333333334, 0.8333333333333334, 1] },
+      "compat": { "slots": ["primary", "secondary", "melee", "archgun"] },
+      "effects": [],
+      "deathExplosion": {
+        "damage": { "toxin": 300 },
+        "radius": 5,
+        "lasts": [8, 9, 10, 12],
+        "byAbility": true,
+        "doubledFor": ["melee"]
+      }
+    },
+    {
       "id": "fireball-frenzy",
       "name": "Fireball Frenzy",
       "source": "https://wiki.warframe.com/w/Fireball_Frenzy",

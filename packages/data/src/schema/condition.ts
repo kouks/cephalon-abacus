@@ -56,6 +56,8 @@ const namedTriggerSchema = z.enum([
   'onOperatorKill',
   /** A hit by the weapon's alternate fire, while another attack is the one fired: Exposing Harpoon. */
   'onAltFireHit',
+  /** A kill by the weapon's other fire, while another attack is the one fired: Overpressured Rounds. */
+  'onAltFireKill',
   /** A kill of an enemy with Heat on it: the Topaz Archon Shard. */
   'onHeatKill',
   /** Each 3,000 Overguard the player gains: Arcane Truculence's Viral wave (ABA-518). */

@@ -71,6 +71,8 @@ const optionalShape = {
   explosionDelay: positive.exactOptional(),
   /** Its hits in all, the first as it lands, the rest `every` s apart: Tysis's DoT ticks (ABA-463). */
   repeats: object({ count: positiveInt, every: positive }).exactOptional(),
+  /** How long its statuses last, as a share of their usual time: napalm's Heat, half (ABA-642). */
+  statusDuration: positive.exactOptional(),
   /**
    * Only one is out at a time: firing again ends its hits still to come, or sets it off there and
    * then, if it goes off once. The Alternoxes' sphere (their page, ABA-466).

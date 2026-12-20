@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { triggerSchema } from './condition';
+import { TAGS } from './effect';
 import { object, positive } from './primitives';
 
 /**
@@ -13,6 +14,10 @@ export const refillSchema = object({
   chance: z.number().positive().max(1).exactOptional(),
   /** Absent: a full magazine. */
   rounds: positive.exactOptional(),
+  /** The share of the magazine it gives at max rank, in place of rounds: Overpressured Rounds' half. */
+  share: positive.max(1).exactOptional(),
+  /** The attacks whose triggers give them, by tag: its Buckshot's. Absent: any. */
+  filter: object(TAGS).exactOptional(),
 });
 
 export type Refill = z.infer<typeof refillSchema>;

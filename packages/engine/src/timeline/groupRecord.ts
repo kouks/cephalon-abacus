@@ -59,9 +59,12 @@ const keep = (foe: FoeRecord, event: TimelineEvent, change: Change) => {
   const { at } = event;
   const { left, statuses } = now.enemy;
   if (!sameLeft(before.enemy.left, left)) {
-    foe.taken[isTarget ? 'asTarget' : 'splash'] += lostIn(change);
     foe.layers.push({ at, left });
-    foe.last = blowOf(event);
+    // Shields a kill strips are no damage dealt (Jahu Canticle's, ABA-642).
+    if (event.kind !== 'kill') {
+      foe.taken[isTarget ? 'asTarget' : 'splash'] += lostIn(change);
+      foe.last = blowOf(event);
+    }
   }
   if (before.enemy.statuses !== statuses) foe.statuses.push({ at, statuses });
   if (before.diedAt === undefined && now.diedAt !== undefined) {

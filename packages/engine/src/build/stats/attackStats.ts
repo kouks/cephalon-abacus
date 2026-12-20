@@ -118,7 +118,7 @@ export const attackStats = (weapon: Weapon, attack: Attack, build: Build): Attac
     critChance: modCritChance(attack, totals),
     critMultiplier: modCritMultiplier(attack, build),
     statusChance: modStatusChance(attack.statusChance, totals),
-    statusDuration: modStat(build.procTotals, 1, ['status.duration']),
+    statusDuration: modStat(build.procTotals, attack.statusDuration ?? 1, ['status.duration']),
     multishot: modMultishot(attack, totals),
     punchThrough: modStat(totals, attack.punchThrough ?? 0, ['punchThrough']),
     ammoEfficiency: formEfficiency(attack, modEfficiency(totals)),
