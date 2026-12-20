@@ -6,6 +6,7 @@ import { must } from '@abacus/data/assert';
 import { withModuleAttacks } from '@abacus/data/load/moduleAttacks';
 
 import { patchedBuild } from '@/combat/combat';
+import { takesRivens } from '@/mods/fits';
 import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId } from '@/mods/slots';
 import { elementPartsOf, type ModFilter } from '@/mods/pickable';
@@ -14,12 +15,10 @@ import { carriesValence, valenceOptionsOf } from '@/weapons/valence';
 import { kindOf } from '@/weapons/weaponText';
 
 import { meleePartsOf } from '../meleeButton';
-import { formaOf, type SlotOptions, slotStateOf } from '../modSlots';
+import { formaOf, gridOf, MOD_SLOTS, slotStateOf } from '../modSlots';
 import { rivenDialogOf } from '../rivenDialog';
 import { handlersOf } from '../slotHandlers';
 import type { WeaponSectionProps } from './WeaponSection';
-
-const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
 
 /**
  * The slot the picker fills: the one last pressed, or the first empty mod slot. Pressing one opens
@@ -64,15 +63,28 @@ const useDialogs = () => {
     handleArcaneOpen: setArcaneOpen,
     isRivenOpen,
     handleRivenOpen: setRivenOpen,
-    handleAddRiven: () => {
-      setRivenOpen(true);
-    },
     isImportOpen,
     handleImportOpen: setImportOpen,
-    handleImport: () => {
-      setImportOpen(true);
-    },
   };
+};
+
+/** The buttons at the capacity line's end: Add riven, where the game has rivens for it, and Import. */
+const buttonsOf = (weapon: Weapon, dialogs: ReturnType<typeof useDialogs>) => {
+  const riven = {
+    icon: 'plus',
+    label: 'Add riven',
+    onPress: () => {
+      dialogs.handleRivenOpen(true);
+    },
+  } as const;
+  const importing = {
+    icon: 'upload',
+    label: 'Import',
+    onPress: () => {
+      dialogs.handleImportOpen(true);
+    },
+  } as const;
+  return takesRivens(weapon) ? [riven, importing] : [importing];
 };
 
 /** The weapon's evolutions, written into its build: a weapon without a form shows none. */
@@ -97,19 +109,6 @@ const valenceOf = ({ build, onChange }: WeaponSectionProps, weapon: Weapon) => {
   };
 };
 
-const gridOf = (weapon: Weapon, options: SlotOptions, next: SlotId | undefined) => {
-  const stateOf = (slot: SlotId) => ({
-    ...slotStateOf(slot, options),
-    ...(slot === next && { isNext: true as const }),
-  });
-  return {
-    weapon,
-    slots: MOD_SLOTS.map(stateOf),
-    exilus: stateOf('exilus'),
-    arcane: stateOf('arcane'),
-  };
-};
-
 /** The weapon, its kind and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
 export const useWeaponSection = (props: WeaponSectionProps) => {
   const { build, library, gains, attacks } = props;
@@ -129,8 +128,9 @@ export const useWeaponSection = (props: WeaponSectionProps) => {
     attacks,
     isStale: props.isStale === true,
     attackId,
-    grid: gridOf(weapon, options, next),
+    grid: gridOf(options, next),
     forma: formaOf(SLOT_IDS, weapon, polarities),
+    buttons: buttonsOf(weapon, dialogs),
     modules: [...library.modules.values()],
     parts: elementPartsOf(library.damageTypes),
     equipped,

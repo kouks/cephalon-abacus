@@ -7,9 +7,10 @@ import { must } from '@abacus/data/assert';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { engineNow, makeEngineNow } from '@/testing/engine';
-import { library } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 
 import { type Build, DEFAULT_BUILDS, withSlots } from '../builds';
+import { withWeapon } from '../withWeapon';
 import { WeaponSection } from './WeaponSection';
 
 const BARE = must(DEFAULT_BUILDS.builds[0], 'A default build');
@@ -263,4 +264,10 @@ it('has 10 more capacity with a named stance in its slot, and none more without'
   withStats('gram-prime', { stance: { id: 'cleaving-whirlwind' } });
   const meter = screen.getByRole('meter', { name: 'Capacity' });
   expect(meter.getAttribute('aria-valuetext')).toBe('0 of 70');
+});
+
+it('has no Add riven for an exalted weapon, which the game has no rivens for (ABA-632)', () => {
+  section(withWeapon(BARE, weaponOf('whipclaw-prime'), library));
+  expect(screen.getByRole('button', { name: 'Import' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Add riven' })).toBeNull();
 });

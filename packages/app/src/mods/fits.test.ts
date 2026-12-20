@@ -4,7 +4,7 @@ import { moduleOf, weaponOf } from '@/testing/library';
 import { felarxRiven } from '@/testing/riven';
 
 import { EMPTY_DRAFT, rivenOfDraft } from './rivenDraft';
-import { fits } from './fits';
+import { fits, takesRivens } from './fits';
 
 it('fits a riven to its own weapon, and no other of its class', () => {
   expect(fits(felarxRiven, weaponOf('felarx'))).toBe(true);
@@ -18,6 +18,17 @@ it('fits a riven made for a weapon to its variants, which share its family', () 
   expect(made.module.compat.families).toEqual(['kohm']);
   expect(fits(made.module, weaponOf('kuva-kohm'))).toBe(true);
   expect(fits(made.module, weaponOf('felarx'))).toBe(false);
+});
+
+it('fits no riven to an exalted weapon or Garuda Talons, which the game has none for (ABA-632)', () => {
+  const draft = { ...EMPTY_DRAFT, positives: [{ stat: 'critChance' as const, value: 1 }] };
+  for (const id of ['whipclaw-prime', 'exalted-blade', 'dex-pixia', 'garuda-prime-talons']) {
+    const made = rivenOfDraft(draft, weaponOf(id), { stats: new Map(), name: 'Critatis' });
+    if (!made.ok) throw new Error(made.problems.join('\n'));
+    expect(fits(made.module, weaponOf(id)), id).toBe(false);
+  }
+  // Talons, the thrown secondary, are another weapon.
+  expect(['felarx', 'talons', 'skana'].map((id) => takesRivens(weaponOf(id)))).not.toContain(false);
 });
 
 it('fits a Cannonade to a weapon whose every firing mode is semi-auto, its Incarnon form’s too (ABA-503)', () => {

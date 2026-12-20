@@ -104,9 +104,8 @@ const Pickers = (section: Section) => (
 
 /**
  * The build's weapon and the capacity its mods use, as a head row; under them its firing mode and
- * stats beside its mods, arcane and exilus in their slots, and what goes under them; across the
- * foot the picker that fills the slot last pressed, or the first empty one, and an Incarnon
- * weapon's evolutions, both folded to start. The arcane slot opens a dialog of arcanes instead.
+ * stats beside its mods, arcane and exilus in their slots; across the foot the picker that fills a
+ * slot and an Incarnon weapon's evolutions, both folded to start. The arcane's opens a dialog.
  */
 export const WeaponSection = (props: WeaponSectionProps) => {
   const section = useWeaponSection(props);
@@ -118,12 +117,11 @@ export const WeaponSection = (props: WeaponSectionProps) => {
       </div>
       <div className={styles.capacity}>
         <ModCapacity {...section.grid} forma={section.forma} bonus={section.capacityBonus}>
-          <Button size="sm" icon="plus" onPress={section.handleAddRiven}>
-            Add riven
-          </Button>
-          <Button size="sm" icon="upload" onPress={section.handleImport}>
-            Import
-          </Button>
+          {section.buttons.map(({ label, ...button }) => (
+            <Button key={label} size="sm" {...button}>
+              {label}
+            </Button>
+          ))}
         </ModCapacity>
       </div>
       <WeaponColumn {...section} />

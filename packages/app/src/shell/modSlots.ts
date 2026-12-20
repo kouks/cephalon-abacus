@@ -4,7 +4,7 @@ import type { ModuleInstance } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import { formatBonus } from '@/format/numbers';
-import { inSlot, type Layout } from '@/mods/layout';
+import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
 import type { SlotId, SlotState } from '@/mods/slots';
 
 /**
@@ -99,5 +99,22 @@ export const slotStateOf = (slot: SlotId, options: SlotOptions): SlotState => {
   return {
     ...(polarity === undefined ? {} : { polarity }),
     ...(equipped === undefined ? {} : { equipped }),
+  };
+};
+
+/** The mod slots, without the exilus and the arcane. */
+export const MOD_SLOTS = SLOT_IDS.filter((slot) => typeof slot === 'number');
+
+/** Every slot as the grid shows it, the one the picker fills next marked. */
+export const gridOf = (options: SlotOptions, next: SlotId | undefined) => {
+  const stateOf = (slot: SlotId) => ({
+    ...slotStateOf(slot, options),
+    ...(slot === next && { isNext: true as const }),
+  });
+  return {
+    weapon: options.weapon,
+    slots: MOD_SLOTS.map(stateOf),
+    exilus: stateOf('exilus'),
+    arcane: stateOf('arcane'),
   };
 };
