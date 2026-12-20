@@ -1,0 +1,692 @@
+{
+  "id": "T-98",
+  "question": "What do an Acceltra build's rockets show as Primary Blight stacks?",
+  "bible": "§13",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-18",
+      "words": "Game version: 45.0.5\nWeapon used: Acceltra Prime with suggested mods\nWarframe used: Inaros Prime with no mods and arcanes.\n\nData format = number of stacks: observed numbers from 1 shot.\n\n- 0: 2983 impact + toxin x 2, 3728 puncture, 3728 slash. All yellows.\n- 1: 3032 impact x 2, 3788 x 2. All yellows.\n- 2: 3850 slash, 3849 toxin, 3080 impact, 3080 impact + toxin. All yellows.\n- 4: 3178 impact x 2, 3178 impact + toxin, 3972 x 3. All yellows.\n- 6: 3276 impact x 2, 4094. All yellows. 565 toxin white.\n- 7: 3324 impact x 3, 4155 x 3. All yellow.\n- 8: 3373 impact, 3373 impact + toxin, 4216 x 2. All yellows.\n- 9: 3422 impact x 2, 4277 toxin, 4277 x 2. All yellows. 6392 impact orange.\n- 11: 3520 impact x 2, 4399 x 2. All yellows. 6588 impact + toxin orange.\n- 13: 3617 impact x 2, 3617 impact + toxin, 3308 x 2, 3338, 4521 slash, 4521 x 2. All yellows.\n- 14: 3665 impact impact, 3666 impact, 3666 impact + toxin, 4582 x 2. All yellows.\n- 16: 3764 impact x 3, 4704 x 3. All yellows.\n- 17: 565 toxin x 2 white. 452 impact white. 3813, 4765 yellows. 7173 impact orange.\n- 20: 3959 impact x 2, 4948 puncture, 4948 x 2, 3198 toxin. All yellows.\n- 21: 452 impact white, 565 white, 4008 impact x 2 yellow, 5008, 5009 yellows.\n- 22: 4057 impact, 4057 toxin, 5070. All yellows.\n- 24: 4154 impact x 2, 5192 puncture, 4276, 4276 toxin, 4264 toxin. All yellows.\n- 26: 4252 impact x 2, 4252 impact + toxin, 5314 x 2 yellow.\n- 27: 4301 impact x 2, 5375. All yellows.\n- 28: 4349 impact + toxin x 3, 5436 x 3. All yellows.\n- 31: 4496 impact x 2, 4496 impact + toxin, 5619. All yellows. 565 toxin and 10114, both whites.\n- 35: 4691 impact x 3, 5863 x 3. All yellows.\n- 36: 4740 impact x 2, 5923. All yellows.\n- 38: 4838 impact x 3, 6046 x 2. All yellows. 11526 orange.\n- 39: 4886 impact x 2, 6107 toxin, 6107 x 2. All yellows. 452 impact white.\n- 40: 4935 impact x 2, 6168. All yellows.\n\nVideo: https://youtu.be/4VKpcseNG3o"
+    }
+  ],
+  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/268, and confirmed by Pavel on 2026-12-20. The issue's build: a rank 30 Acceltra Prime with Serration, Split Chamber, Point Strike, Vital Sense, Infected Clip, Malignant Force, Primed Bane of Infested and Vigilante Armaments at max rank, and Primary Blight at rank 5, at the body of a level 200 Infested Runner about 8 m away, Steel Path off. Primary Blight's +3.6% critical damage a stack adds to Vital Sense's +120%: a yellow impact is 451.82 x 3.0007 x (2.2 + 0.036 x stacks), and whites stay at 452 and 565. The cases are five of the 26 counts read; the rest fit the same line, all but these. (1) Some numbers show a unit under the engine's, beside others of the same stack count that don't: 3,788 for 3,788.62, 3,849 beside 3,850 for 3,849.61, 3,665 beside 3,666 for 3,666.10, 5,008 beside 5,009 for 5,008.56, and 5,923 for 5,923.53 (ABA-387). (2) 3,308, 3,338, 3,198, 4,276 and 4,264 are 0.65 to 0.82 of their count's yellow explosion, as one that lands 1.8 to 3.5 m away shows by the falloff to 50% at 5 m; the report doesn't say where they landed. (3) The 10,114 read as white at 31 stacks is no hit of the engine's: it is what a yellow impact and a yellow explosion add up to (4,495.85 + 5,618.54 = 10,114.39), which nothing explains yet.",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "no stacks: a rocket's impact",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 2983
+        }
+      }
+    },
+    {
+      "name": "no stacks: its explosion",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3728
+        },
+        "hitsOf": "rocket-explosion"
+      }
+    },
+    {
+      "name": "9 stacks: a rocket's impact",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 9
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 3422,
+          "orange": 6392
+        }
+      }
+    },
+    {
+      "name": "9 stacks: its explosion",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 9
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4277
+        },
+        "hitsOf": "rocket-explosion"
+      }
+    },
+    {
+      "name": "17 stacks: a rocket's impact",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 17
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 452,
+          "yellow": 3813,
+          "orange": 7173
+        }
+      }
+    },
+    {
+      "name": "17 stacks: its explosion",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 17
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 565,
+          "yellow": 4765
+        },
+        "hitsOf": "rocket-explosion"
+      }
+    },
+    {
+      "name": "38 stacks: a rocket's impact",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 38
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4838
+        }
+      }
+    },
+    {
+      "name": "38 stacks: its explosion",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 38
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 6046,
+          "orange": 11526
+        },
+        "hitsOf": "rocket-explosion"
+      }
+    },
+    {
+      "name": "40 stacks: a rocket's impact",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 40
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4935
+        }
+      }
+    },
+    {
+      "name": "40 stacks: its explosion",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "serration"
+            },
+            {
+              "moduleId": "split-chamber"
+            },
+            {
+              "moduleId": "point-strike"
+            },
+            {
+              "moduleId": "vital-sense"
+            },
+            {
+              "moduleId": "infected-clip"
+            },
+            {
+              "moduleId": "malignant-force"
+            },
+            {
+              "moduleId": "primed-bane-of-infested"
+            },
+            {
+              "moduleId": "vigilante-armaments"
+            },
+            {
+              "moduleId": "primary-blight"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": [
+              {
+                "sourceId": "primary-blight",
+                "trigger": "onStatus:toxin",
+                "state": {
+                  "stacks": 40
+                }
+              }
+            ]
+          },
+          "elementOrder": [],
+          "weaponId": "acceltra-prime"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 8,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 6168
+        },
+        "hitsOf": "rocket-explosion"
+      }
+    }
+  ]
+}

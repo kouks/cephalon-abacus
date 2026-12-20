@@ -1,0 +1,580 @@
+{
+  "id": "T-102",
+  "question": "What does a Laetum build's Incarnon form and its radial attack show?",
+  "bible": "§14",
+  "gameVersion": "45.0.5",
+  "reports": [
+    {
+      "on": "2026-12-18",
+      "words": "Game version: 45.0.5\nWeapon used: Laetum with suggested mods and Incarnon evolutions.\nWarframe used: Inaros Prime with no mods and arcanes.\n\nNormal, body:\n- 3073 impact yellow, 3073 yellow, 664 white.\n\nNormal, head:\n- 27654 x 2 yellow. 62748 white.\n- 2988 white, 27654 yellow.\n\nIncarnon, body:\n- 1481 x 3 yellow, 4443 x 3 radiation yellow. 320 white, 1481 yellow x 2, 4443 radiation yellow x 3.\n- 4443 yellow, 1481 yellow, 6720 white x 2, 20160 radiation white, 20160 white.\n- 320 white, 4443 yellow x 2, 1481 yellow x 2.\n\nIncarnon, head:\n- 1440 white, 6664 yellow x 3, 30240 white, 13328 yellow.\n- 30240 white, 4443 and 13328 yellows.\n- 13328 x 2, 6664 radiation x 2, 4119. All yellows.\n- 861 and 18690 white. 4443 radiation and 13328 yellows.\n- 30240 white, 4443 yellow, 4892 yellow, 3560 yellow, 3221 yellow, 5341 yellow.\n- 960 and 1215 white radiations. 6330 and 13328 yellows.\n\nVideo: https://youtu.be/UgRAF22_d8U"
+    }
+  ],
+  "notes": "Read by rho-94 on 45.0.5, with a video, in https://github.com/kouks/cephalon-abacus/issues/272, and confirmed by Pavel on 2026-12-20. The issue's build: a rank 30 Laetum with Rapid Wrath, Lethal Rearmament, Caput Mortuum and Devouring Attrition, and Hornet Strike, Barrel Diffusion, Primed Pistol Gambit, Primed Target Cracker and Lethal Torrent at max rank, no arcane, at a level 200 Infested Runner about 10 m away, Steel Path off. Caput Mortuum's +50% headshot damage multiplies the head's 3x, in the form and out of it: 2,988 is 664 x 4.5 and 1,440 is 320 x 4.5. Devouring Attrition shows 21 times a white hit, on the form's radial attack too. The yellow headshot, 27,654 three times, is 27,655.09 by the engine, 0.004% high, so its case has a tolerance of 1.1 (ABA-387). The radial attack's numbers aimed at the head are in no case, as they are still open: some show 1.5 times what they do on the body, as if Caput Mortuum counted (6,664 is 4,443 x 1.5; 5,341, 6,330 and 1,215 are 1.5 times a radial hit lowered by falloff), and some don't (4,443 and 960, and 4,119, 3,560, 861 and 18,690 lowered by falloff). 4,892 and 3,221 fit neither within the falloff to 80%. The engine gives the body's numbers on the head, as the wiki's Enemy Body Parts page gives radial parts \"a 1x headshot multiplier\".",
+  "tolerance": {
+    "hits": 0.5
+  },
+  "cases": [
+    {
+      "name": "Phase 1, normal shots at the body: a white and a yellow hit",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "normal"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 664,
+          "yellow": 3073
+        }
+      }
+    },
+    {
+      "name": "Phase 2, normal shots at the head: a white hit",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "normal"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 2988
+        }
+      }
+    },
+    {
+      "name": "Phase 2: a yellow hit, a unit under the engine",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "normal"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "tolerance": {
+        "hits": 1.1
+      },
+      "observed": {
+        "hits": {
+          "yellow": 27654
+        }
+      }
+    },
+    {
+      "name": "Phase 2: a white hit that Devouring Attrition multiplied",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "normal"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 62748
+        },
+        "boosted": true
+      }
+    },
+    {
+      "name": "Phase 3, the Incarnon form at the body: a white and a yellow hit",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 320,
+          "yellow": 1481
+        }
+      }
+    },
+    {
+      "name": "Phase 3: a white hit that Devouring Attrition multiplied",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 6720
+        },
+        "boosted": true
+      }
+    },
+    {
+      "name": "Phase 3: the radial attack, a yellow hit",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "yellow": 4443
+        },
+        "hitsOf": "auto-radial-attack"
+      }
+    },
+    {
+      "name": "Phase 3: the radial attack, a white hit that Devouring Attrition multiplied",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 0,
+          "body": 1
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 20160
+        },
+        "hitsOf": "auto-radial-attack",
+        "boosted": true
+      }
+    },
+    {
+      "name": "Phase 4, the Incarnon form at the head: a white and a yellow hit",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 1440,
+          "yellow": 13328
+        }
+      }
+    },
+    {
+      "name": "Phase 4: a white hit that Devouring Attrition multiplied",
+      "scenario": {
+        "build": {
+          "modules": [
+            {
+              "moduleId": "hornet-strike"
+            },
+            {
+              "moduleId": "barrel-diffusion"
+            },
+            {
+              "moduleId": "primed-pistol-gambit"
+            },
+            {
+              "moduleId": "primed-target-cracker"
+            },
+            {
+              "moduleId": "lethal-torrent"
+            }
+          ],
+          "conditionals": {
+            "all": "off",
+            "overrides": []
+          },
+          "elementOrder": [],
+          "weaponId": "laetum",
+          "evolutions": [
+            "laetum-rapid-wrath",
+            "laetum-lethal-rearmament",
+            "laetum-caput-mortuum",
+            "laetum-devouring-attrition"
+          ],
+          "attackId": "incarnon-form"
+        },
+        "enemy": {
+          "id": "runner",
+          "level": 200,
+          "steelPath": false,
+          "modifiers": []
+        },
+        "aim": {
+          "head": 1,
+          "body": 0
+        },
+        "distance": 10,
+        "duration": 1,
+        "mode": "expected"
+      },
+      "observed": {
+        "hits": {
+          "white": 30240
+        },
+        "boosted": true
+      }
+    }
+  ]
+}
