@@ -1,5 +1,6 @@
 import type { Engine } from '@/engine/connectEngine';
 import { browserStorage, loadGraphs, saveGraphs } from '@/sample/stored';
+import { loadTutorial, saveTutorial } from '@/tutorial/storedTutorial';
 import { showToast } from '@/ui/toasts';
 import { besideOwn, usedIn } from '@/user/carried';
 import { keepUserFiles } from '@/user/keepUserFiles';
@@ -78,6 +79,8 @@ export const keepLink = async (
   link: Link | undefined,
   { engine, storage = browserStorage() }: Keep,
 ) => {
+  // Whoever comes by a link, even a broken one, came for a build: the tutorial isn't offered.
+  saveTutorial(storage, loadTutorial(storage));
   if (link === undefined) {
     showToast({
       title: 'This link can’t be opened',

@@ -1,13 +1,15 @@
 import { must } from '@abacus/data/assert';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 
 import { evaluateNow } from '@/engine/evaluateNow';
 import { library } from '@/testing/library';
 import { memoryStorage } from '@/testing/storage';
+import { TUTORIAL_KEY } from '@/tutorial/storedTutorial';
 
 import { type Build, DEFAULT_BUILDS, withBuffs, withSlots } from '../builds';
+import { BUILDS_KEY } from '../savedBuilds';
 import { scenarioOf } from '../sharedWrites';
 import type { OnScreen } from '../tutorialSeen';
 import { ScreenFoot } from './ScreenFoot';
@@ -41,8 +43,14 @@ const MERCILESS = { arcane: 'primary-merciless' };
 /** The end's fights, which never answer here. */
 const simulate = () => new Promise<undefined>(() => undefined);
 
-const renderFoot = (first: Build = BARE) => {
+/** The browser of someone who has been here: it kept their builds. */
+const keptBuilds = () => {
   const storage = memoryStorage();
+  storage.setItem(BUILDS_KEY, '{}');
+  return storage;
+};
+
+const renderFoot = (first: Build = BARE, storage = keptBuilds()) => {
   const foot = (shown: Build) => (
     <ScreenFoot screen={onScreen(shown)} engine={{ simulate }} storage={storage} />
   );
@@ -199,4 +207,57 @@ it('goes on to what the screen has a button for, and presses it', async () => {
   expect(onAdd).toHaveBeenCalledOnce();
   expect(document.activeElement).toBe(add);
   add.remove();
+});
+
+it('is offered on a first visit, and Not now puts it away for good', async () => {
+  const { reload } = renderFoot(BARE, memoryStorage());
+  expect(heading()).toBe('First build');
+  expect(screen.getByText('13 steps')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Close the tutorial' })).toBeNull();
+  await press('Not now');
+  expect(bar()).toBeNull();
+  expect(document.activeElement?.textContent).toBe('Tutorial');
+  reload();
+  expect(bar()).toBeNull();
+  await press('Tutorial');
+  expect(heading()).toBe('Pick a target');
+});
+
+it('starts from the offer, or the footer under it, and isn’t offered again', async () => {
+  const { reload } = renderFoot(BARE, memoryStorage());
+  await press('Start');
+  expect(heading()).toBe('Pick a target');
+  await press('Close the tutorial');
+  expect(bar()).toBeNull();
+  reload();
+  expect(bar()).toBeNull();
+  cleanup();
+  renderFoot(BARE, memoryStorage());
+  await press('Tutorial');
+  await passAll();
+  // Nor once it is over.
+  expect(end()).not.toBeNull();
+  expect(bar()).toBeNull();
+});
+
+it('is offered once the first numbers are in, as a region says only what comes into it', () => {
+  const storage = memoryStorage();
+  const numbers = onScreen(BARE);
+  const foot = (attacks: OnScreen['attacks']) => (
+    <ScreenFoot screen={{ ...numbers, attacks }} engine={{ simulate }} storage={storage} />
+  );
+  const page = render(foot(undefined));
+  expect(bar()).toBeNull();
+  page.rerender(foot(numbers.attacks));
+  expect(heading()).toBe('First build');
+  // Another weapon has none for a moment: the offer stays.
+  page.rerender(foot(undefined));
+  expect(heading()).toBe('First build');
+});
+
+it('isn’t offered where the tutorial was kept and the builds weren’t', () => {
+  const storage = memoryStorage();
+  storage.setItem(TUTORIAL_KEY, JSON.stringify({ isOn: false, passed: [] }));
+  renderFoot(BARE, storage);
+  expect(bar()).toBeNull();
 });

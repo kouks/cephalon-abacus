@@ -9,17 +9,17 @@ import { defined } from '@/ui/props';
 import { isHidden, showMe, targetOf, watchPage } from '../page';
 import { RING } from '../Ring.css';
 import { PARTS, type Step } from '../step';
-import { STEPS } from '../steps';
-import { closed, isToDo, type Outcome, passing, textOf, type Tutorial } from '../tutorial';
+import { OFFER, STEPS } from '../steps';
+import { closed, isToDo, type Outcome, passing, started, textOf, type Tutorial } from '../tutorial';
 import type { TutorialBarProps } from './TutorialBar';
 
 /** A pip for each step, by part: how it was passed, or whether it is the one on now. */
-const pipsOf = ({ passed }: Tutorial) =>
+const pipsOf = ({ isOn, passed }: Tutorial) =>
   PARTS.map((part) => ({
     part,
     steps: STEPS.flatMap((step, index) =>
       step.part === part
-        ? [{ key: step.title, state: index === passed.length ? 'current' : passed[index] }]
+        ? [{ key: step.title, state: isOn && index === passed.length ? 'current' : passed[index] }]
         : [],
     ),
   }));
@@ -45,10 +45,10 @@ const useFootRoom = (ref: RefObject<HTMLElement | null>) => {
 };
 
 /** The control the step means, with the ring on it, as the page changes under it. */
-const useRing = (step: Step) => {
+const useRing = (step: Step | undefined) => {
   const target = useSyncExternalStore(
     watchPage,
-    () => targetOf(step),
+    () => step && targetOf(step),
     () => undefined,
   );
   const isUnderDialog = useSyncExternalStore(
@@ -69,35 +69,69 @@ const whyNotShown = ({ target, isUnderDialog }: ReturnType<typeof useRing>) => {
   return isUnderDialog ? 'It’s under the dialog' : undefined;
 };
 
-/** The step in words, what shows its control and what passes it, in a landmark that F6 goes to. */
-export const useTutorialBar = ({ tutorial, step, seen, onChange }: TutorialBarProps) => {
-  const ref = useRef<HTMLElement>(null);
-  const { landmarkProps } = useLandmark({ role: 'region', 'aria-label': 'Tutorial' }, ref);
-  useFootRoom(ref);
-  const ring = useRing(step);
+type At = Pick<TutorialBarProps, 'tutorial' | 'seen' | 'onChange'>;
+
+/** A step: where it is, its words, what shows its control and what passes it. */
+const stepBar = (
+  step: Step,
+  { tutorial, seen, onChange }: At,
+  ring: ReturnType<typeof useRing>,
+) => {
   const pass = (outcome: Outcome) => () => {
     onChange(passing(tutorial, outcome));
   };
   return {
-    bar: { ...landmarkProps, ref },
-    where: {
-      part: `Part ${String(PARTS.indexOf(step.part) + 1)} of ${String(PARTS.length)} · ${step.part}`,
-      count: `${String(tutorial.passed.length + 1)} of ${String(STEPS.length)}`,
-      pips: pipsOf(tutorial),
-    },
+    part: `Part ${String(PARTS.indexOf(step.part) + 1)} of ${String(PARTS.length)} · ${step.part}`,
+    count: `${String(tutorial.passed.length + 1)} of ${String(STEPS.length)}`,
     title: step.title,
     text: textOf(step, seen),
-    show: {
+    aside: {
+      children: 'Show me',
       ...defined({ disabledReason: whyNotShown(ring) }),
       onPress: () => {
         if (ring.target !== undefined) showMe(ring.target);
       },
     },
-    pass: isToDo(step, seen)
-      ? ({ label: 'Skip step', variant: 'ghost', onPress: pass('skipped') } as const)
-      : ({ label: 'Next', variant: 'primary', onPress: pass('done') } as const),
+    main: isToDo(step, seen)
+      ? ({ children: 'Skip step', variant: 'ghost', onPress: pass('skipped') } as const)
+      : ({ children: 'Next', variant: 'primary', onPress: pass('done') } as const),
     handleClose: () => {
       onChange(closed(tutorial));
     },
+  };
+};
+
+/** The invitation, before any step: Not now is its close. */
+const offerBar = ({ tutorial, onChange }: At) => ({
+  part: 'Tutorial',
+  count: `${String(STEPS.length)} steps`,
+  ...OFFER,
+  aside: {
+    children: 'Not now',
+    variant: 'ghost',
+    onPress: () => {
+      onChange(closed(tutorial));
+    },
+  } as const,
+  main: {
+    children: 'Start',
+    variant: 'primary',
+    onPress: () => {
+      onChange(started(tutorial));
+    },
+  } as const,
+  handleClose: undefined,
+});
+
+/** What the bar says and does, in a landmark that F6 goes to. */
+export const useTutorialBar = ({ step, ...at }: TutorialBarProps) => {
+  const ref = useRef<HTMLElement>(null);
+  const { landmarkProps } = useLandmark({ role: 'region', 'aria-label': 'Tutorial' }, ref);
+  useFootRoom(ref);
+  const ring = useRing(step);
+  return {
+    bar: { ...landmarkProps, ref },
+    pips: pipsOf(at.tutorial),
+    ...(step === undefined ? offerBar(at) : stepBar(step, at, ring)),
   };
 };

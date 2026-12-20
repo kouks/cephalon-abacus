@@ -9,6 +9,7 @@ import { browserStorage, loadGraphs } from '@/sample/stored';
 import { makeEngineNow } from '@/testing/engine';
 import { library } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
+import { TUTORIAL_KEY } from '@/tutorial/storedTutorial';
 import { saveUserFiles } from '@/user/userFiles';
 
 import { type Builds, DEFAULT_BUILDS, labelBuild } from '../builds';
@@ -43,6 +44,14 @@ it('keeps the link’s builds beside the player’s, and its graphs, then opens 
   ]);
   expect(kept?.selected).toBe('2');
   expect(loadGraphs(browserStorage())).toEqual(GRAPHS);
+});
+
+it('counts whoever comes by a link, even one it can’t read, as no first visit', async () => {
+  open('damaged');
+  expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
+  expect(loadBuilds(browserStorage())).toBeUndefined();
+  // What the build screen's foot offers the tutorial by.
+  expect(browserStorage()?.getItem(TUTORIAL_KEY)).not.toBeNull();
 });
 
 it('opens the player’s own builds, as they were, from a link it can’t read', async () => {

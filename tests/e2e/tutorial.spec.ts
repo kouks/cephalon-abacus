@@ -100,6 +100,12 @@ const bottomOf = async (part: Locator) => {
 
 const topOf = async (part: Locator) => (await part.boundingBox())?.y ?? 0;
 
+/** Above the bar, once the bar has measured itself and what is over it has moved up. */
+const expectAbove = (part: Locator, bar: Locator) =>
+  expect(async () => {
+    expect(await bottomOf(part)).toBeLessThanOrEqual(await topOf(bar));
+  }).toPass({ timeout: 5000 });
+
 test('the bar stays in reach over a dialog, which leaves it room, as a toast does (ABA-625)', async ({
   page,
 }) => {
@@ -108,12 +114,12 @@ test('the bar stays in reach over a dialog, which leaves it room, as a toast doe
   const bar = page.getByRole('region', { name: 'Tutorial' });
   // The link that isn't a build says so over the bar, not on it.
   await expect(page.getByRole('alertdialog')).toBeVisible();
-  expect(await bottomOf(page.getByRole('alertdialog'))).toBeLessThanOrEqual(await topOf(bar));
+  await expectAbove(page.getByRole('alertdialog'), bar);
   await page.getByRole('button', { name: /^Change target/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Change target' });
   await expect(dialog).toBeVisible();
   expect(await violationsOn(page)).toEqual([]);
-  expect(await bottomOf(dialog)).toBeLessThanOrEqual(await topOf(bar));
+  await expectAbove(dialog, bar);
   // A press on it leaves the dialog open, and F6 goes to it from inside.
   await bar.getByRole('button', { name: 'Skip step' }).click();
   await expect(bar.getByRole('heading', { name: 'The numbers' })).toBeVisible();
