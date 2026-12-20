@@ -14,7 +14,7 @@ export type Summary = {
   /** Each crit tier's share of the weapon's own hits, extra hits aside, the lowest first. */
   readonly crits: readonly { readonly tier: number; readonly share: number }[];
   /**
-   * Each status on the enemy and switch that earns stacks: the share of the fight it was up, and its
+   * Each status on the enemy, switch that earns stacks and buff held: the share of the fight it was up, and its
    * stacks on average while up, the longest up first. In expected value, as likely as it was up.
    */
   readonly uptime: readonly (UpThing & { readonly share: number; readonly stacks: number })[];

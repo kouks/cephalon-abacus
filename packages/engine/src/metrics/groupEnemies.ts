@@ -119,7 +119,7 @@ export const groupEnemiesOf = (
       stacks: stackLivesOf(landed.kept, life),
       layers: layersOf(record.layers),
       dealt: seriesOf(landed, showing.lasted),
-      summary: summaryOf([tallyOf(landed, { lasted: life, conditionals: [] })]),
+      summary: summaryOf([tallyOf(landed, { lasted: life, conditionals: [], held: [] })]),
     };
   });
 };

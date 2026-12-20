@@ -9,6 +9,7 @@ import { comboSteps } from './comboSteps';
 import { type DamageSteps, dealtOf } from './dealt';
 import { eventsOf, type FightEvent } from './fightEvents';
 import type { GroupTimeline } from './groupTimeline';
+import type { Held } from './held';
 import { layersOf, type Step, stepped } from './steps';
 import { type Earned, earnedOf, type StackLife, stackLivesOf, targetLivesOf } from './stackLives';
 import { keysOf, stacksSteps, type StatusSteps, statusStepsOf } from './stackSteps';
@@ -27,6 +28,8 @@ export type Timeline = {
     readonly most: number;
     readonly steps: readonly Step[];
   }[];
+  /** What was on without earning stacks, all fight or until its step to none (ABA-427). */
+  readonly held: readonly Held[];
   /** Each time a switch earned stacks, or renewed them at the same count (ABA-264). */
   readonly earned: readonly Earned[];
   /**
@@ -64,10 +67,14 @@ const windowSteps = (windows: readonly Window[], lasted: number) => {
   return steps;
 };
 
-type Of = { readonly lasted: number; readonly conditionals: readonly Conditional[] };
+type Of = {
+  readonly lasted: number;
+  readonly conditionals: readonly Conditional[];
+  readonly held: readonly Held[];
+};
 
-/** What changed over a fight that lasted this long, with the build's conditionals. */
-export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeline => {
+/** What changed over a fight that lasted this long, with the build's conditionals and what it held. */
+export const timelineOf = (fought: Fought, { lasted, conditionals, held }: Of): Timeline => {
   const { kept } = fought;
   const switches = (each: Kept) => each.switches;
   const switchKeys = keysOf(kept, switches);
@@ -82,6 +89,7 @@ export const timelineOf = (fought: Fought, { lasted, conditionals }: Of): Timeli
         most: maxStacks,
         steps: stacksSteps(kept, { read: switches, key, lasted }),
       })),
+    held,
     earned: earnedOf(kept, switchKeys),
     stacks: fought.group ? targetLivesOf(fought.group, lasted) : stackLivesOf(kept, lasted),
     layers: layersOf(fought.layers),

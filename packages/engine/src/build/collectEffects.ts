@@ -4,6 +4,7 @@ import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
+import { buffsOn } from './buffsOn';
 import { collect, NONE } from './collect';
 import { checkElements } from './composition/checkElements';
 import { collectConverts, formConverts } from './converts';
@@ -120,7 +121,7 @@ export const collectEffects = (
   return {
     effects: free.effects,
     spawns: spawned.spawns,
-    ...reloadsOf(equipped),
+    ...{ ...reloadsOf(equipped), buffs: buffsOn(equipped, spawned.spawns, weapon) },
     ...procsBrought(equipped, weapon, library),
     converts: [...formConverts(weapon), ...collectConverts(equipped, enemy, library)],
     conditionals: switches.conditionals,

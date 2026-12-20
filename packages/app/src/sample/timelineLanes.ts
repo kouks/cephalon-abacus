@@ -15,7 +15,7 @@ import type { Lanes } from './reading';
 export const GROUPS = [
   { id: 'weapon', label: 'Weapon', empty: 'The run fired no shot' },
   { id: 'enemies', label: 'Enemies', empty: 'The run has one enemy' },
-  { id: 'buffs', label: 'Buffs', empty: 'No buff earned stacks in this run' },
+  { id: 'buffs', label: 'Buffs', empty: 'No buffs in this run' },
   { id: 'debuffs', label: 'Enemy debuffs', empty: 'No status was on the enemy' },
   { id: 'layers', label: 'Layers', empty: 'The run kept no layers' },
 ] as const;
@@ -45,7 +45,7 @@ type Showing = {
   readonly pinned?: number | undefined;
 };
 
-/** Every group's lanes: the weapon, its combo counter and Tennokai, a battle group's enemies, each buff that earns stacks, each status, each layer. */
+/** Every group's lanes: the weapon, its combo counter and Tennokai, a battle group's enemies, each buff, each status, each layer. */
 export const lanesOf = (
   fight: SimulationResult,
   library: Library,

@@ -78,6 +78,9 @@ export type Conversion = Omit<Convert, 'to'> & {
 /** Rounds a module puts back in the magazine on a trigger (BIBLE §14, ABA-559). */
 export type CollectedRefill = Refill & { readonly source: Source };
 
+/** A buff module that gives the weapon something. `untilReload`: until its first reload, as Resupply. */
+export type Buff = Source & { readonly untilReload?: true };
+
 /** Everything a build's modules bring, before stacks, filters and sums. */
 export type Collected = {
   readonly effects: readonly CollectedEffect[];
@@ -91,6 +94,8 @@ export type Collected = {
   /** The modules the player can cast in place of a reload (ABA-388, ABA-543). */
   readonly reloadCasters: readonly Source[];
   readonly refills: readonly CollectedRefill[];
+  /** The buffs on it, which a fight holds where they have no conditional (ABA-427). */
+  readonly buffs: readonly Buff[];
   /** The hooks its modules or weapon name that add procs (BIBLE §14). Absent: none. */
   readonly procHooks?: ProcHooks;
   readonly conditionals: readonly Conditional[];

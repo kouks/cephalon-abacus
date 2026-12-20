@@ -22,6 +22,23 @@ const plainGun = simulateNow(
   library,
 );
 
+/** The same gun with Roar, and Arcane Avenger held at its one stack: both on all fight (ABA-427). */
+const buffedGun = simulateNow(
+  {
+    ...felarxFight,
+    build: {
+      ...felarxFight.build,
+      incarnonForm: false,
+      modules: [...felarxFight.build.modules, { moduleId: 'roar' }, { moduleId: 'arcane-avenger' }],
+      conditionals: {
+        all: 'off',
+        overrides: [{ sourceId: 'arcane-avenger', trigger: 'onDamaged', state: 'on' }],
+      },
+    },
+  },
+  library,
+);
+
 type Args = {
   readonly fight: SimulationResult;
   readonly groups?: readonly Group[];
@@ -81,6 +98,9 @@ type Story = StoryObj<typeof meta>;
 
 /** A gun with buffs and statuses: Galvanized stacks earned by kills, and the procs on a Heavy Gunner. */
 export const Gun: Story = { args: { fight: plainGun } };
+
+/** Buffs on all fight under those that earn stacks: Roar, and Arcane Avenger as Fight conditions sets it. */
+export const OnAllFight: Story = { args: { fight: buffedGun } };
 
 /** An Incarnon weapon: Felarx's median run, a reload, and the form from its swap to the kill. */
 export const Incarnon: Story = {};

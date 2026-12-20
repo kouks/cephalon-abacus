@@ -86,9 +86,12 @@ const spansOf = (steps: readonly Step[], lasted: number, most: number) =>
     text: stacksText(value, most),
   }));
 
-/** Each buff that earns stacks: a band while it is up, its stacks on it, and a notch where it is refreshed. */
+/**
+ * Each buff, those that earn stacks first, then those on all fight (ABA-427): a band while it is up,
+ * its stacks on it, and a notch where it is refreshed.
+ */
 export const buffLanesOf = ({ timeline, lasted }: SimulationResult) =>
-  timeline.switches.map(({ key, source, most, steps }) => {
+  [...timeline.switches, ...timeline.held].map(({ key, source, most, steps }) => {
     const spans = spansOf(steps, lasted, most);
     const isUpBefore = (t: number) =>
       spans.some((span) => span.share > 0 && span.t < t - EPSILON && span.until >= t - EPSILON);
