@@ -83,7 +83,7 @@ describe('the arcanes (BIBLE §13, ABA-126)', () => {
         "Arcane Velocity r5 secondary | fireRate STACKING_MULTIPLY 1.2 on onCrit {"max":1,"perTrigger":1,"chance":0.9,"decay":"all","duration":9} [secondary]",
         "Arcane Tempo r5 primary | fireRate STACKING_MULTIPLY 0.9 on onCrit {"max":1,"perTrigger":1,"chance":0.15,"decay":"all","duration":12} [shotgun]",
         "Arcane Avenger r5 primary secondary melee | crit.chanceFlat ADD 0.45 on onDamaged {"max":1,"perTrigger":1,"chance":0.21,"decay":"all","duration":12} [primary secondary melee]",
-        "Arcane Arachne r5 primary secondary | damage.final.arachne MULTIPLY 1.5 on onWallLatch {"max":1,"perTrigger":1,"decay":"all","duration":30} [primary secondary]",
+        "Arcane Arachne r5 primary secondary | damage.base STACKING_MULTIPLY 1.5 on onWallLatch {"max":1,"perTrigger":1,"decay":"all","duration":30} [primary secondary]",
       ]
     `);
   });
@@ -108,13 +108,11 @@ describe('arcanes at their most stacks, on a Braton', () => {
     expect(baseOf({ ...gram, modules: id('arcane-rage') })).toBeCloseTo(baseOf(gram), 12);
   });
 
-  it('Arcane Arachne: × 2.5 on primary and secondary weapons, a final factor of its own', () => {
-    const final = hitOf({ modules: id('arcane-arachne') }).trace.factors.find(
-      ({ name }) => name === 'final.arachne',
-    );
-    expect(final?.value).toBeCloseTo(2.5, 12);
+  it('Arcane Arachne: +150% on primary and secondary weapons, added to Serration (ABA-547)', () => {
     const both = baseOf({ modules: [...id('serration'), ...id('arcane-arachne')] });
-    expect(both / plain).toBeCloseTo(2.65, 9);
+    expect(both / plain).toBeCloseTo(1 + 1.65 + 1.5, 9);
+    const lex = { weaponId: 'lex-prime' };
+    expect(baseOf({ ...lex, modules: id('arcane-arachne') }) / baseOf(lex)).toBeCloseTo(2.5, 9);
   });
 
   it('Arcane Avenger: +45% crit chance, flat, after mods', () => {

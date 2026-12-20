@@ -50,32 +50,6 @@
       }
     },
     {
-      "module": "arcane-arachne",
-      "reason": "Its damage is a final multiplier of its own, not Serration's bucket (Pavel, T-85).",
-      "fields": {
-        "effects": [
-          {
-            "bucket": "damage.final.arachne",
-            "op": "MULTIPLY",
-            "value": 1.5,
-            "condition": {
-              "trigger": "onWallLatch",
-              "target": "self",
-              "stacks": {
-                "max": 1,
-                "perTrigger": 1,
-                "decay": "all",
-                "duration": 30
-              }
-            },
-            "filter": {
-              "attackTags": ["primary", "secondary"]
-            }
-          }
-        ]
-      }
-    },
-    {
       "module": "arcane-avenger",
       "reason": "Its crit chance is flat, added after mods (the wiki's page), and reaches every weapon, which the text doesn't name.",
       "fields": {
