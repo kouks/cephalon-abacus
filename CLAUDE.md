@@ -122,7 +122,7 @@ packages/
                     src/Foundations/ the theme's stories, src/ui/ the controls, src/mods/ the mod components
                     and the game's drain rules, src/shards/ the Archon Shard card and picker, src/damage/ DE's damage type marks and the text
                     that shows them, src/weapons/ the weapon components, src/landing/ the landing page,
-                    src/compare/ the Compare tab, src/testing/ the library for stories and tests,
+                    src/compare/ the Compare tab, src/links/ how a share link is packed, src/testing/ the library for stories and tests,
                     .storybook/ Storybook's config
 tests/golden/       in-game fixtures, one file per test, and their runner
 tests/e2e/          Playwright tests of the built app (`playwright.config.ts`), each screen with axe; screenshots/ is a

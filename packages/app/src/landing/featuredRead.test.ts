@@ -8,7 +8,7 @@ import { addComparison } from '@/shell/comparisons';
 import { hashOf } from '@/shell/shareLink';
 import { scenarioOf } from '@/shell/sharedWrites';
 import { GROUP } from '@/testing/group';
-import { weaponOf } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { featuredBuildOf, featuredFightOf } from './featuredRead';
@@ -32,19 +32,19 @@ const felarx = labelBuild(
 
 const RIVEN = [userModules(felarxRiven)];
 
-const linkTo = async (builds: Builds, files: readonly LibraryFile[] = RIVEN) =>
-  `${SITE}${await hashOf(builds, [], files)}`;
+const linkTo = (builds: Builds, files: readonly LibraryFile[] = RIVEN) =>
+  `${SITE}${hashOf({ builds, graphs: [], files }, library)}`;
 
 describe('a featured link (ABA-497)', () => {
   it('is read into its one build, the scenario the build screen fights, and its riven', async () => {
-    const read = await featuredFightOf(await linkTo(felarx), 0);
+    const read = await featuredFightOf(linkTo(felarx), 0);
     expect(read.build.label).toBe('Viral crit');
     expect(read.scenario).toEqual(scenarioOf(felarx.shared, read.build.build, read.library));
     expect(read.library.modules.get(felarxRiven.id)?.name).toBe(felarxRiven.name);
   });
 
   it('is kept as its card shows it: its name, target, numbers and eight slots', async () => {
-    const read = await featuredFightOf(await linkTo(felarx), 0);
+    const read = await featuredFightOf(linkTo(felarx), 0);
     const kept = featuredBuildOf(read, simulateNow({ ...read.scenario, runs: 2 }, read.library));
     expect(kept).toMatchObject({ name: 'Felarx', label: 'Viral crit', hash: read.hash });
     expect(kept.target).toBe('Clem · level 9,999 · Steel Path');
@@ -61,7 +61,7 @@ describe('a featured link (ABA-497)', () => {
   it('keeps a battle group’s formation and make-up, and its time to clear (ABA-611)', async () => {
     const level = { id: 'lancer', level: 5, steelPath: false, modifiers: [] };
     const shared = { ...felarx.shared, enemy: level, group: GROUP };
-    const read = await featuredFightOf(await linkTo({ ...felarx, shared }), 0);
+    const read = await featuredFightOf(linkTo({ ...felarx, shared }), 0);
     const fight = simulateNow({ ...read.scenario, runs: 2 }, read.library);
     const kept = featuredBuildOf(read, fight);
     expect(kept.target).toBe('18 enemies · Hallway · level 5');
@@ -84,13 +84,13 @@ describe('a featured link (ABA-497)', () => {
 
   it('fails where it isn’t fought in Monte Carlo', async () => {
     const expected = { ...felarx, shared: { ...felarx.shared, mode: 'expected' as const } };
-    await expect(featuredFightOf(await linkTo(expected), 0)).rejects.toThrow(
+    await expect(featuredFightOf(linkTo(expected), 0)).rejects.toThrow(
       /^Featured link 1 \(.+\) isn’t fought in Monte Carlo$/,
     );
   });
 
   it('fails where it uses what the library lacks', async () => {
-    await expect(featuredFightOf(await linkTo(felarx, []), 0)).rejects.toThrow(
+    await expect(featuredFightOf(linkTo(felarx, []), 0)).rejects.toThrow(
       /uses what the library lacks: user:felarx-critatis$/,
     );
   });
@@ -101,7 +101,7 @@ describe('a featured link (ABA-497)', () => {
       both,
       both.builds.map(({ id }) => id),
     );
-    await expect(featuredFightOf(await linkTo(compared), 0)).rejects.toThrow(
+    await expect(featuredFightOf(linkTo(compared), 0)).rejects.toThrow(
       /carries 2 builds, not one$/,
     );
   });

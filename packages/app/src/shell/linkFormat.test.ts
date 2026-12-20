@@ -38,8 +38,8 @@ it('writes each compared build as it changes the base, which are compared, and C
   });
   expect(two).not.toHaveProperty('build');
   expect('builds' in two && two.builds).toEqual([
-    { name: 'Braton', label: 'Viral', build: { weaponId: 'braton' } },
-    { id: '2', name: 'Soma Prime', build: { weaponId: 'soma-prime' } },
+    { label: 'Viral', build: { weaponId: 'braton' } },
+    { id: '2', build: { weaponId: 'soma-prime' } },
   ]);
 });
 

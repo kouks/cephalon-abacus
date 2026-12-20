@@ -5,7 +5,7 @@ import { must } from '@abacus/data/assert';
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { GROUP } from '@/testing/group';
 import { comparing, comparingCarried } from '@/testing/comparing';
-import { weaponOf } from '@/testing/library';
+import { library, weaponOf } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 
 import { archiveTab } from './archive';
@@ -26,8 +26,8 @@ const two = labelBuild(
 
 const GRAPHS = [{ id: 'mine', title: 'Mine', series: ['health'] as const }];
 
-/** A link as one made before format 2 was: all the builds, as JSON, deflated, in base64url. */
-const formatOneHash = async (json: object) => {
+/** A link as those before they were packed (ABA-617): its JSON, deflated, in base64url. */
+const deflated = async (json: object) => {
   const stream = new CompressionStream('deflate-raw');
   const writer = stream.writable.getWriter();
   void writer.write(new TextEncoder().encode(JSON.stringify(json))).then(() => writer.close());
@@ -54,10 +54,10 @@ const modded = labelBuild(
 );
 
 describe('a share link', () => {
-  it('carries the build on screen alone, the target, run settings and graphs, in base64url (ABA-403)', async () => {
-    const hash = await hashOf(two, GRAPHS);
-    expect(hash).toMatch(/^[\w-]+$/);
-    expect(await linkOf(`#${hash}`)).toEqual({
+  it('carries the build on screen alone, the target, run settings and graphs, after its mark (ABA-403, ABA-617)', async () => {
+    const hash = hashOf({ builds: two, graphs: GRAPHS }, library);
+    expect(hash).toMatch(/^3\.[\w-]+$/);
+    expect(await linkOf(`#${hash}`, library)).toEqual({
       apiVersion: API_VERSION,
       builds: shownOnly(two),
       graphs: GRAPHS,
@@ -77,11 +77,13 @@ describe('a share link', () => {
         slots: { 0: { moduleId: 'primed-point-blank', rank: 10 }, 1: { moduleId: 'blaze' } },
       },
     });
-    expect((await linkOf(await hashOf(modded, DEFAULT_GRAPHS)))?.builds).toEqual(modded);
+    expect(
+      (await linkOf(hashOf({ builds: modded, graphs: DEFAULT_GRAPHS }, library), library))?.builds,
+    ).toEqual(modded);
   });
 
   it('carries on a comparison its builds, and opens on them, compared as they were (ABA-417)', async () => {
-    const link = await linkOf(await hashOf(comparing, GRAPHS));
+    const link = await linkOf(hashOf({ builds: comparing, graphs: GRAPHS }, library), library);
     expect(link?.builds).toEqual(comparingCarried);
     expect(link?.builds.selected).toBe('c3');
   });
@@ -89,7 +91,7 @@ describe('a share link', () => {
   it('carries a tab’s battle group (ABA-593)', async () => {
     const target = { ...targetOf(two.shared), group: GROUP };
     const grouped = withShown(two, { ...shownBuild(two), target });
-    const link = await linkOf(await hashOf(grouped, GRAPHS));
+    const link = await linkOf(hashOf({ builds: grouped, graphs: GRAPHS }, library), library);
     expect(link?.builds.shared.group).toEqual(GROUP);
     const opened = besideKept(DEFAULT_BUILDS, must(link, 'The link').builds);
     expect(shownBuild(opened).target?.group).toEqual(GROUP);
@@ -97,32 +99,44 @@ describe('a share link', () => {
   });
 
   it('opens a link made before format 2, every build in it (ABA-403)', async () => {
-    const hash = await formatOneHash({ apiVersion: 5, builds: two, graphs: GRAPHS, files: {} });
-    expect(await linkOf(hash)).toEqual({ apiVersion: 5, builds: two, graphs: GRAPHS, files: [] });
+    const hash = await deflated({ apiVersion: 5, builds: two, graphs: GRAPHS, files: {} });
+    expect(await linkOf(hash, library)).toEqual({
+      apiVersion: 5,
+      builds: two,
+      graphs: GRAPHS,
+      files: [],
+    });
+  });
+
+  it('opens a link made before links were packed, in format 2 (ABA-617)', async () => {
+    const hash = await deflated({ ...formatTwoOf(modded, GRAPHS), apiVersion: 5 });
+    const link = { apiVersion: 5, builds: modded, graphs: GRAPHS, files: [] };
+    expect(await linkOf(hash, library)).toEqual(link);
   });
 
   it('carries the user’s items its builds use, a riven, as they were (ABA-286)', async () => {
     const files = [userModules(felarxRiven)];
-    expect((await linkOf(await hashOf(two, GRAPHS, files)))?.files).toEqual(files);
-  });
-
-  it('is shorter than the JSON it carries', async () => {
-    const hash = await hashOf(two, DEFAULT_GRAPHS);
-    expect(hash.length).toBeLessThan(JSON.stringify({ two, DEFAULT_GRAPHS }).length);
+    expect(
+      (await linkOf(hashOf({ builds: two, graphs: GRAPHS, files }, library), library))?.files,
+    ).toEqual(files);
   });
 
   it.each([
     ['nothing', ''],
     ['what isn’t base64', '#%%%'],
+    ['what isn’t a packed link', '3.!'],
+    ['a packed link of nothing', '3.'],
     ['a link cut short', 'cut'],
   ])('reads as nothing from %s', async (_, hash) => {
-    const whole = await hashOf(two, GRAPHS);
-    expect(await linkOf(hash === 'cut' ? whole.slice(0, whole.length / 2) : hash)).toBeUndefined();
+    const whole = hashOf({ builds: two, graphs: GRAPHS }, library);
+    expect(
+      await linkOf(hash === 'cut' ? whole.slice(0, whole.length / 2) : hash, library),
+    ).toBeUndefined();
   });
 
   it('keeps the player’s graphs where the link’s can’t be read', async () => {
-    const hash = await hashOf(two, [{ id: 'odd' }] as never);
-    expect((await linkOf(hash))?.graphs).toBeUndefined();
+    const hash = hashOf({ builds: two, graphs: [{ id: 'odd' }] as never }, library);
+    expect((await linkOf(hash, library))?.graphs).toBeUndefined();
   });
 });
 

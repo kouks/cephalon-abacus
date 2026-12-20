@@ -76,16 +76,16 @@ export const sharedOf = (builds: Builds): Builds => {
   return shown === undefined ? shownOnly(builds) : comparedOnly(builds, shown);
 };
 
-/** A build's modules left out where its slots, Warframe and buffs give them again. */
+/**
+ * A build without what opening the link gives it again (`rebuilt`): its weapon's name, and its
+ * modules where its slots, Warframe and buffs make the same ones.
+ */
 const leanBuild = (build: Build): Build => {
   const derived = withSlots(build, build.slots).build.modules;
   const isDerived = changesFrom(build.build.modules, derived) === undefined;
-  return isDerived ? { ...build, build: { ...build.build, modules: [] } } : build;
+  const named = { ...build, name: BASE.build.name };
+  return isDerived ? { ...named, build: { ...build.build, modules: [] } } : named;
 };
-
-/** A build its modules again, where a link left them out. */
-export const rebuilt = (build: Build): Build =>
-  build.build.modules.length === 0 ? withSlots(build, build.slots) : build;
 
 /**
  * The build on screen, or on a comparison the builds it compares and which, as format 2 has the

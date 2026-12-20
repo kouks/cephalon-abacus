@@ -145,6 +145,6 @@ export const useBuildScreen = ({ engine, fightWait, weapon }: BuildScreenProps) 
     buildName: shownName(state),
     attacks: attacksOf(run, shown.build),
     rivens: { isOpen: isManaging, onOpenChange: setManaging },
-    ...screenActionsOf(state, setState, library),
+    ...screenActionsOf(state, setState, { engine, library }),
   };
 };

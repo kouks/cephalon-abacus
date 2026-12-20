@@ -40,7 +40,7 @@ test('a shared link opens the same builds and results in a fresh browser', async
   await expect(page.getByText('Link copied')).toBeVisible();
   // The e2e project has no DOM types: the page reads its clipboard by the expression's text.
   const link = String(await page.evaluate('navigator.clipboard.readText()'));
-  expect(link).toMatch(/\/share#[\w-]+$/);
+  expect(link).toMatch(/\/share#3\.[\w-]+$/);
 
   const fresh = await (await browser.newContext()).newPage();
   await fresh.goto(link);

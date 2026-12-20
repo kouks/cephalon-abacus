@@ -81,7 +81,7 @@ const useKept = (library: Library | undefined, { engine, onOpen }: LandingPagePr
     },
     // A new build's tab comes after those shown.
     place: shownBuilds(kept).length,
-    handleShare: () => void shareBuilds(kept),
+    handleShare: () => void shareBuilds(kept, { engine }),
     rivens: { isOpen: isManaging, onOpenChange: setManaging },
     manager: library && rivenManagerOf(library, engine, { state: kept, setState: keep }),
   };

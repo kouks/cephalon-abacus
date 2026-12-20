@@ -1,6 +1,7 @@
 import type { Library } from '@abacus/data/load/library';
 
 import { withPlayerDefaults } from '@/conditions/playerDefaults';
+import type { Engine } from '@/engine/connectEngine';
 
 import {
   addBuild,
@@ -110,11 +111,11 @@ export const tabsOf = (
 export const screenActionsOf = (
   state: Builds,
   setState: (next: Builds) => void,
-  library: Library | undefined,
+  { engine, library }: { readonly engine: Engine; readonly library: Library | undefined },
 ) => ({
   ...sharedWritesOf(state, setState, library?.weapons.get(shownBuild(state).build.weaponId)),
   handleBuild: (next: Build) => {
     setState(withShown(state, { ...next, build: withPlayerDefaults(next.build, library) }));
   },
-  handleShare: () => void shareBuilds(state),
+  handleShare: () => void shareBuilds(state, { engine }),
 });

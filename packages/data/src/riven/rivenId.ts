@@ -5,13 +5,13 @@ import { USER_PREFIX } from '@/schema/primitives';
 export type RivenParts = Pick<Module, 'compat' | 'effects'> &
   Partial<Pick<Module, 'polarity' | 'drain' | 'description'>>;
 
-/** FNV-1a, 32 bits, as hex: a short hash, the same in every browser, with no crypto. */
-const fnv1a = (text: string) => {
+/** FNV-1a, 32 bits: a short hash, the same in every browser, with no crypto. */
+export const fnv1a = (text: string) => {
   let hash = 0x811c9dc5;
   for (let at = 0; at < text.length; at += 1) {
     hash = Math.imul(hash ^ text.charCodeAt(at), 0x01000193);
   }
-  return (hash >>> 0).toString(16).padStart(8, '0');
+  return hash >>> 0;
 };
 
 /** A value as JSON with its keys sorted, so two objects alike write alike. */
@@ -40,5 +40,5 @@ export const rivenIdOf = ({ compat, effects, polarity, drain, description }: Riv
     effects: sorted(effects),
     lines: sorted(description),
   };
-  return `${USER_PREFIX}riven-${fnv1a(canonical(parts))}`;
+  return `${USER_PREFIX}riven-${fnv1a(canonical(parts)).toString(16).padStart(8, '0')}`;
 };

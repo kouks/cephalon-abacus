@@ -1,17 +1,19 @@
 import { int, object, unknown } from 'zod';
 
+import type { Library } from '@abacus/data/load/library';
 import type { LibraryFile } from '@abacus/data/load/readItems';
 import type { Result } from '@abacus/engine';
 
+import { isPacked, packed, unpacked } from '@/links/packed';
 import type { Graph } from '@/sample/layout';
 import { graphsIn } from '@/sample/stored';
-import { envelopesOf, filesIn } from '@/user/userFiles';
+import { filesIn } from '@/user/userFiles';
 
 import { archivedOf, ordered } from './archive';
-import type { Builds } from './builds';
+import { type Build, type Builds, withSlots } from './builds';
 import { renumbered } from './compared';
 import { comparingIn, comparisonsOf } from './comparisons';
-import { asFormatOne, formatTwoOf, rebuilt } from './linkFormat';
+import { asFormatOne, formatTwoOf } from './linkFormat';
 import { buildsIn } from './savedBuilds';
 import { targetOf, withTarget } from './targets';
 
@@ -41,64 +43,59 @@ const carriedIn = (files: unknown) => {
   return typeof read === 'string' ? [] : read;
 };
 
-/** The bytes through a compression stream, or out of one. */
-const streamed = async (
-  bytes: Uint8Array<ArrayBuffer>,
-  stream: CompressionStream | DecompressionStream,
-) => {
-  const writer = stream.writable.getWriter();
-  // A damaged link fails the read below; the write's failure is the same one.
-  void writer
-    .write(bytes)
-    .then(() => writer.close())
-    .catch(() => undefined);
-  return new Uint8Array(await new Response(stream.readable).arrayBuffer());
-};
-
-const base64url = (bytes: Uint8Array) =>
-  btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
-    .replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replace(/=+$/, '');
-
 const bytesOf = (text: string) =>
   Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), (char) =>
     char.charCodeAt(0),
   );
 
-/**
- * The build on screen, or on Compare the builds compared (ABA-417), the target and run settings,
- * the graphs and the user's items they use as a link's hash: format 2's JSON, deflated, in
- * base64url (ABA-403).
- */
-export const hashOf = async (
-  builds: Builds,
-  graphs: readonly Graph[],
-  files: readonly LibraryFile[] = [],
-): Promise<string> => {
-  const carried = files.length === 0 ? {} : { files: envelopesOf(files) };
-  const json = new TextEncoder().encode(
-    JSON.stringify({ ...formatTwoOf(builds, graphs), apiVersion: API_VERSION, ...carried }),
-  );
-  return base64url(await streamed(json, new CompressionStream('deflate-raw')));
+/** The JSON of a link made before they were packed (ABA-617): deflated, in base64url. */
+const inflated = async (hash: string): Promise<unknown> => {
+  const stream = new DecompressionStream('deflate-raw');
+  const writer = stream.writable.getWriter();
+  // A damaged link fails the read below; the write's failure is the same one.
+  void writer
+    .write(bytesOf(hash))
+    .then(() => writer.close())
+    .catch(() => undefined);
+  return JSON.parse(await new Response(stream.readable).text());
+};
+
+/** What a link is made of. */
+type Shared = {
+  readonly builds: Builds;
+  readonly graphs: readonly Graph[];
+  readonly files?: readonly LibraryFile[];
 };
 
 /**
- * What a link's hash carries, or nothing where it can't be read: it may be anything. Format 2 is
- * read as format 1, which a link made before it is, and each build gets its modules again.
+ * The build on screen, or on Compare the builds compared (ABA-417), the target and run settings,
+ * the graphs and the user's items they use as a link's hash: what format 2 says of them
+ * (ABA-403), packed (ABA-617).
  */
-export const linkOf = async (hash: string): Promise<Link | undefined> => {
+export const hashOf = ({ builds, graphs, files }: Shared, library: Library): string =>
+  packed({ ...formatTwoOf(builds, graphs), apiVersion: API_VERSION }, files ?? [], library);
+
+/** A build its weapon's name again, and its modules, where a link left them out. */
+const rebuilt = (build: Build, library: Library): Build => {
+  const name = library.weapons.get(build.build.weaponId)?.name ?? build.name;
+  const named = { ...build, name };
+  return build.build.modules.length === 0 ? withSlots(named, build.slots) : named;
+};
+
+/**
+ * What a link's hash carries, or nothing where it can't be read: it may be anything. A packed link
+ * and format 2 are read as format 1, which a link made before them is, and each build gets its
+ * modules again.
+ */
+export const linkOf = async (address: string, library: Library): Promise<Link | undefined> => {
+  const hash = address.replace(/^#/, '');
   try {
-    const bytes = await streamed(
-      bytesOf(hash.replace(/^#/, '')),
-      new DecompressionStream('deflate-raw'),
-    );
-    const json: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    const json = isPacked(hash) ? unpacked(hash, library) : await inflated(hash);
     const link = linkSchema.safeParse(asFormatOne(json));
     const read = link.success ? buildsIn(link.data.builds) : undefined;
     if (!link.success || read === undefined) return undefined;
     const { apiVersion, graphs, files } = link.data;
-    const builds = { ...read, builds: read.builds.map(rebuilt) };
+    const builds = { ...read, builds: read.builds.map((build) => rebuilt(build, library)) };
     return { apiVersion, builds, graphs: graphsIn(graphs), files: carriedIn(files) };
   } catch {
     return undefined;

@@ -29,6 +29,13 @@ export type FeaturedFight = {
   readonly library: Library;
 };
 
+/** The library without anyone's items, which names those of a link. */
+const builtIn = () => {
+  const loaded = userLibraryOf(libraryFiles, []);
+  if (loaded.status !== 'loaded') throw new Error(loaded.errors.join('; '));
+  return loaded.library;
+};
+
 const NUMBERED = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 
 /** The library with the link's items, a riven, or why it can't be: they don't load, or it lacks some of the link's. */
@@ -57,7 +64,7 @@ export const featuredFightOf = async (link: string, index: number): Promise<Feat
   const fail = (why: string) =>
     new Error(`Featured link ${String(index + 1)} (${link.slice(0, 60)}…) ${why}`);
   const hash = link.slice(Math.max(link.indexOf('#'), 0));
-  const read = await linkOf(hash);
+  const read = await linkOf(hash, builtIn());
   if (read === undefined) throw fail('can’t be read');
   const refusal = refusalOf(read.builds);
   if (refusal !== undefined) throw fail(refusal);
