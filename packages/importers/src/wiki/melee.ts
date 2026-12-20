@@ -11,7 +11,7 @@ import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
-import { isSent, withSent } from './sent';
+import { isSent, sendingCombos, sentInForm, withSent } from './sent';
 import { isSetAside } from './setAside';
 import { valenceOf } from './valence';
 import { field, listAt, numberAt, slugAt, slugOf, stringAt } from './read';
@@ -70,6 +70,7 @@ const meleeBlockOf = (
     ...(has('slam') ? { slam: 'slam' } : {}),
     ...field('ranged', attacks.find((attack) => attack['inCombo'] === true)?.['id']),
     ...(has('second-heavy') ? { secondHeavy: 'second-heavy' } : {}),
+    ...sendingCombos(gun),
   };
 };
 
@@ -105,6 +106,7 @@ export const meleeOf = (gun: LuaTable, { notes, gameVersion, procs }: GunContext
     ...(weaponClass === 'exalted-weapon' ? { scalesWithAbilityStrength: true } : {}),
     melee: meleeBlockOf(gun, stanceClassOf(gun, weaponClass), attacks),
     attacks,
+    ...sentInForm(gun),
     ...meleeFormOf(gun, form, notes),
   };
 };

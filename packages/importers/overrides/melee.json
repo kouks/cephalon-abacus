@@ -524,6 +524,182 @@
       "weapon": "coda-caustacyst",
       "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479).",
       "attacks": { "corrosive-wave": { "rangePerEnemy": 7.5 } }
+    },
+    {
+      "weapon": "destreza",
+      "reason": "In its Incarnon form a heavy attack sends 5 rapiers, which the data module doesn't have (its Genesis's page, ABA-482): the rapier heavy attack's 4.5x damage, with a forced Slash and Impact, through any number of enemies, at the weapon's own critical and status chance. They take melee's damage mods, and twice Condition Overload's bonus (its page's catalog, \"200%\"). The page has the combo multiplier reach them only while the heavy attack winds up, so on an enemy close by: always (Pavel). The form's +10% Puncture a heavy attack kill, up to 300%, is the page's too.",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          },
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.1,
+            "condition": {
+              "trigger": "onHeavyAttackKill",
+              "target": "self",
+              "requires": ["incarnonFormActive"],
+              "stacks": {
+                "max": 30,
+                "perTrigger": 1,
+                "decay": "stepped"
+              }
+            }
+          },
+          {
+            "bucket": "multishot",
+            "op": "OVERRIDE",
+            "value": 5,
+            "filter": {
+              "attackTags": ["formShot"]
+            },
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "attacks": {
+        "heavy": {
+          "linkedAttacks": ["spectral-rapiers"]
+        },
+        "second-heavy": {
+          "linkedAttacks": ["spectral-rapiers"]
+        }
+      },
+      "addAttacks": [
+        {
+          "after": "second-heavy",
+          "attack": {
+            "id": "spectral-rapiers",
+            "name": "Spectral Rapiers",
+            "damage": {
+              "impact": 17.775,
+              "puncture": 604.35,
+              "slash": 88.875
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 0,
+            "critChance": 0.28,
+            "critMultiplier": 2,
+            "statusChance": 0.14,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "forcedProcs": [
+              {
+                "status": "bleed",
+                "count": 1
+              },
+              {
+                "status": "knockback",
+                "count": 1
+              }
+            ],
+            "gunCOMode": {
+              "partial": 2
+            },
+            "flags": ["canHeadshot", "canCrit", "heavy", "formShot"]
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "destreza-prime",
+      "reason": "As the Destreza's: its Genesis's page has the Prime's rapiers at 765 damage (ABA-482).",
+      "fields": {
+        "innatePassives": [
+          {
+            "bucket": "damage.base",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          },
+          {
+            "bucket": "damage.ips.puncture",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.1,
+            "condition": {
+              "trigger": "onHeavyAttackKill",
+              "target": "self",
+              "requires": ["incarnonFormActive"],
+              "stacks": {
+                "max": 30,
+                "perTrigger": 1,
+                "decay": "stepped"
+              }
+            }
+          },
+          {
+            "bucket": "multishot",
+            "op": "OVERRIDE",
+            "value": 5,
+            "filter": {
+              "attackTags": ["formShot"]
+            },
+            "condition": {
+              "trigger": "incarnonFormActive",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "attacks": {
+        "heavy": {
+          "linkedAttacks": ["spectral-rapiers"]
+        },
+        "second-heavy": {
+          "linkedAttacks": ["spectral-rapiers"]
+        }
+      },
+      "addAttacks": [
+        {
+          "after": "second-heavy",
+          "attack": {
+            "id": "spectral-rapiers",
+            "name": "Spectral Rapiers",
+            "damage": {
+              "impact": 91.8,
+              "puncture": 535.5,
+              "slash": 137.7
+            },
+            "trigger": "semi",
+            "shotType": "projectile",
+            "multishot": 0,
+            "critChance": 0.32,
+            "critMultiplier": 3,
+            "statusChance": 0.2,
+            "fireRate": 0.917,
+            "ammoCost": 0,
+            "forcedProcs": [
+              {
+                "status": "bleed",
+                "count": 1
+              },
+              {
+                "status": "knockback",
+                "count": 1
+              }
+            ],
+            "gunCOMode": {
+              "partial": 2
+            },
+            "flags": ["canHeadshot", "canCrit", "heavy", "formShot"]
+          }
+        }
+      ]
     }
   ]
 }

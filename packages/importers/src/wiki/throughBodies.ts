@@ -3,8 +3,8 @@ import type { Override } from './overrides';
 /**
  * The attacks the wiki's Punch Through page lists under Infinite Body Punch Through, by weapon, and
  * as each weapon's own page names the mode (BIBLE §18, ABA-596). The library has no attack for the
- * rest: the Grimoire's and Noctua's alt-fires and the Destreza form's rapiers. The Tenet Grigori's
- * disk and the Caustacyst's wave are their own pages'.
+ * rest: the Grimoire's and Noctua's alt-fires. The Tenet Grigori's disk and the Caustacyst's wave are
+ * their own pages'.
  */
 const LISTED: Readonly<Record<string, readonly string[]>> = {
   alternox: ['normal'],
@@ -43,6 +43,8 @@ const LISTED: Readonly<Record<string, readonly string[]>> = {
   cerata: ['charged-throw'],
   corufell: ['heavy'],
   'corufell-prime': ['heavy'],
+  destreza: ['spectral-rapiers'],
+  'destreza-prime': ['spectral-rapiers'],
   falcor: ['charged-throw'],
   glaive: ['charged-throw'],
   'glaive-prime': ['charged-throw'],

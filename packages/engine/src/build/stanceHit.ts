@@ -6,6 +6,9 @@ import type { Factor } from '@/trace/hitTrace';
 
 import type { Contribution, Source } from './types';
 
+/** A stance's hit as a swing lands it: its first may set off what the normal attack does (ABA-482). */
+export type SwungHit = StanceHit & { readonly setsOff?: true };
+
 const PHYSICAL = ['impact', 'puncture', 'slash'] as const;
 
 /** A slam attack deals 2x weapon damage (the wiki's Melee page), and a stance's 100% slam 1x (T-79). */
@@ -44,9 +47,9 @@ const pointsOf = (attack: Attack, base: Attack, hit: StanceHit) => {
  * Module:Stances/data), which T-79 read at 300 Impact or less on Gram Prime at 1x, and for a ranged
  * hit the weapon's wave or a gunblade's shot (ABA-470). It lands as many times as the stance says,
  * with the attack's forced procs and its own, and sets off nothing: what the firing mode sets off,
- * Exalted Blade's wave, is the stance's other hits.
+ * Exalted Blade's wave, is the stance's other hits. One that `setsOff` does: Hate's spectral blade.
  */
-export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): Attack => {
+export const stanceAttackOf = (attack: Attack, hit: SwungHit, weapon: Weapon): Attack => {
   const base = baseOf(attack, hit, weapon);
   return {
     ...base,
@@ -54,7 +57,7 @@ export const stanceAttackOf = (attack: Attack, hit: StanceHit, weapon: Weapon): 
     multishot: base.multishot * hit.count,
     forcedProcs: [...(base.forcedProcs ?? []), ...(hit.forcedProcs ?? [])],
     comboPoints: pointsOf(attack, base, hit),
-    linkedAttacks: [],
+    linkedAttacks: hit.setsOff === true ? (attack.linkedAttacks ?? []) : [],
   };
 };
 

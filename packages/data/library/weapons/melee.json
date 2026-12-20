@@ -16,6 +16,13 @@
       "maxRank": 30,
       "innatePassives": [
         {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" },
+          "filter": { "attackTags": ["formShot"] }
+        },
+        {
           "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
           "value": 1,
@@ -214,7 +221,43 @@
           "fireRate": 0.833,
           "ammoCost": 0,
           "comboPoints": 2,
+          "linkedAttacks": ["spectral-axe"],
           "flags": ["canHeadshot", "canCrit", "slide"]
+        },
+        {
+          "id": "spectral-axe",
+          "name": "Spectral Axe",
+          "damage": { "impact": 29.8, "puncture": 14.9, "slash": 104.3 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 0,
+          "critChance": 0.13,
+          "critMultiplier": 2,
+          "statusChance": 0.33,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "comboPoints": 0,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["spectral-axe-explosion"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit", "universalDamage", "formShot"]
+        },
+        {
+          "id": "spectral-axe-explosion",
+          "name": "Spectral Axe Explosion",
+          "damage": { "heat": 303 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 0,
+          "critChance": 0.13,
+          "critMultiplier": 2,
+          "statusChance": 0.33,
+          "fireRate": 0.833,
+          "ammoCost": 0,
+          "aoe": { "radius": 5, "centerPct": 1, "edgePct": 0.7 },
+          "comboPoints": 0,
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["isAoE", "canCrit", "universalDamage", "formShot"]
         },
         {
           "id": "slam",
@@ -2875,6 +2918,13 @@
       "polarities": ["madurai"],
       "innatePassives": [
         {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 2,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" },
+          "filter": { "attackTags": ["formShot"] }
+        },
+        {
           "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
           "value": 1,
@@ -2934,7 +2984,8 @@
                       "trigger": "onShieldBreak",
                       "target": "self",
                       "stacks": { "max": 1, "perTrigger": 1, "decay": "stepped", "duration": 8 }
-                    }
+                    },
+                    "filter": { "attackTags": ["melee", "universalDamage"] }
                   }
                 ]
               }
@@ -2995,7 +3046,15 @@
                     "bucket": "base.critMultiplier",
                     "op": "ADD",
                     "value": 2,
-                    "condition": { "trigger": "onWeaponSwap", "target": "self" }
+                    "condition": { "trigger": "onWeaponSwap", "target": "self" },
+                    "filter": { "exceptTags": ["formShot"] }
+                  },
+                  {
+                    "bucket": "base.critMultiplier",
+                    "op": "ADD",
+                    "value": 1,
+                    "condition": { "trigger": "onWeaponSwap", "target": "self" },
+                    "filter": { "attackTags": ["projectile"] }
                   }
                 ]
               },
@@ -3064,7 +3123,7 @@
             { "status": "knockback", "count": 1 },
             { "status": "bleed", "count": 1 }
           ],
-          "linkedAttacks": ["heavy-second-hit"],
+          "linkedAttacks": ["heavy-second-hit", "spectral-dagger"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -3096,8 +3155,41 @@
           "chargeTime": 0.4,
           "afterCharge": "fireDelay",
           "forcedProcs": [{ "status": "bleed", "count": 1 }],
-          "linkedAttacks": ["second-heavy-second-hit"],
+          "linkedAttacks": ["second-heavy-second-hit", "spectral-dagger"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "spectral-dagger",
+          "name": "Spectral Dagger",
+          "damage": { "impact": 35, "puncture": 116.67, "slash": 198.33 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 0,
+          "critChance": 0.1,
+          "critMultiplier": 1.5,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["spectral-dagger-explosion"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit", "heavy", "universalDamage", "formShot"]
+        },
+        {
+          "id": "spectral-dagger-explosion",
+          "name": "Spectral Dagger Explosion",
+          "damage": { "heat": 350 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 0,
+          "critChance": 0.1,
+          "critMultiplier": 1.5,
+          "statusChance": 0.2,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "aoe": { "radius": 4, "centerPct": 1, "edgePct": 0.7 },
+          "forcedProcs": [{ "status": "knockback", "count": 1 }],
+          "flags": ["isAoE", "canCrit", "heavy", "universalDamage", "formShot"]
         },
         {
           "id": "second-heavy-second-hit",
@@ -5891,6 +5983,24 @@
           "op": "STACKING_MULTIPLY",
           "value": 1,
           "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "damage.ips.puncture",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.1,
+          "condition": {
+            "trigger": "onHeavyAttackKill",
+            "requires": ["incarnonFormActive"],
+            "target": "self",
+            "stacks": { "max": 30, "perTrigger": 1, "decay": "stepped" }
+          }
+        },
+        {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" },
+          "filter": { "attackTags": ["formShot"] }
         }
       ],
       "incarnon": {
@@ -5912,7 +6022,6 @@
                 ],
                 "compat": { "slots": ["melee"] },
                 "effects": [
-                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
                   {
                     "bucket": "heavy.windUp",
                     "op": "STACKING_MULTIPLY",
@@ -5937,7 +6046,6 @@
                 ],
                 "compat": { "slots": ["melee"] },
                 "effects": [
-                  { "bucket": "base.damage", "op": "ADD", "value": 50 },
                   {
                     "bucket": "status.chanceFlat",
                     "op": "ADD",
@@ -6064,6 +6172,7 @@
           "chargeTime": 0.5,
           "afterCharge": "fireDelay",
           "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "linkedAttacks": ["spectral-rapiers"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -6081,7 +6190,28 @@
           "chargeTime": 0.5,
           "afterCharge": "fireDelay",
           "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "linkedAttacks": ["spectral-rapiers"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "spectral-rapiers",
+          "name": "Spectral Rapiers",
+          "damage": { "impact": 17.775, "puncture": 604.35, "slash": 88.875 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 0,
+          "critChance": 0.28,
+          "critMultiplier": 2,
+          "statusChance": 0.14,
+          "fireRate": 1,
+          "ammoCost": 0,
+          "throughBodies": "all",
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockback", "count": 1 }
+          ],
+          "gunCOMode": { "partial": 2 },
+          "flags": ["canHeadshot", "canCrit", "heavy", "formShot"]
         },
         {
           "id": "slide",
@@ -6151,6 +6281,24 @@
           "op": "STACKING_MULTIPLY",
           "value": 1,
           "condition": { "trigger": "incarnonFormActive", "target": "self" }
+        },
+        {
+          "bucket": "damage.ips.puncture",
+          "op": "STACKING_MULTIPLY",
+          "value": 0.1,
+          "condition": {
+            "trigger": "onHeavyAttackKill",
+            "requires": ["incarnonFormActive"],
+            "target": "self",
+            "stacks": { "max": 30, "perTrigger": 1, "decay": "stepped" }
+          }
+        },
+        {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 5,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" },
+          "filter": { "attackTags": ["formShot"] }
         }
       ],
       "incarnon": {
@@ -6172,7 +6320,6 @@
                 ],
                 "compat": { "slots": ["melee"] },
                 "effects": [
-                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
                   {
                     "bucket": "heavy.windUp",
                     "op": "STACKING_MULTIPLY",
@@ -6197,7 +6344,6 @@
                 ],
                 "compat": { "slots": ["melee"] },
                 "effects": [
-                  { "bucket": "base.damage", "op": "ADD", "value": 40 },
                   {
                     "bucket": "status.chanceFlat",
                     "op": "ADD",
@@ -6324,6 +6470,7 @@
           "chargeTime": 0.5,
           "afterCharge": "fireDelay",
           "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "linkedAttacks": ["spectral-rapiers"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
         },
         {
@@ -6341,7 +6488,28 @@
           "chargeTime": 0.5,
           "afterCharge": "fireDelay",
           "forcedProcs": [{ "status": "bleed", "count": 1 }],
+          "linkedAttacks": ["spectral-rapiers"],
           "flags": ["canHeadshot", "canCrit", "heavy"]
+        },
+        {
+          "id": "spectral-rapiers",
+          "name": "Spectral Rapiers",
+          "damage": { "impact": 91.8, "puncture": 535.5, "slash": 137.7 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 0,
+          "critChance": 0.32,
+          "critMultiplier": 3,
+          "statusChance": 0.2,
+          "fireRate": 0.917,
+          "ammoCost": 0,
+          "throughBodies": "all",
+          "forcedProcs": [
+            { "status": "bleed", "count": 1 },
+            { "status": "knockback", "count": 1 }
+          ],
+          "gunCOMode": { "partial": 2 },
+          "flags": ["canHeadshot", "canCrit", "heavy", "formShot"]
         },
         {
           "id": "slide",
@@ -14157,6 +14325,13 @@
       "maxRank": 30,
       "innatePassives": [
         {
+          "bucket": "multishot",
+          "op": "OVERRIDE",
+          "value": 1,
+          "condition": { "trigger": "incarnonFormActive", "target": "self" },
+          "filter": { "attackTags": ["formShot"] }
+        },
+        {
           "bucket": "damage.base",
           "op": "STACKING_MULTIPLY",
           "value": 1,
@@ -14293,7 +14468,8 @@
         "followThrough": 0.6,
         "stanceClass": "scythe",
         "slam": "slam",
-        "secondHeavy": "second-heavy"
+        "secondHeavy": "second-heavy",
+        "swingsSetOff": ["neutral", "forward"]
       },
       "attacks": [
         {
@@ -14308,7 +14484,43 @@
           "statusChance": 0.2,
           "fireRate": 0.917,
           "ammoCost": 0,
+          "linkedAttacks": ["spectral-blade"],
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "spectral-blade",
+          "name": "Spectral Blade",
+          "damage": { "impact": 19.5, "puncture": 19.5, "slash": 91 },
+          "trigger": "semi",
+          "shotType": "projectile",
+          "multishot": 0,
+          "critChance": 0.3,
+          "critMultiplier": 2.5,
+          "statusChance": 0.2,
+          "fireRate": 0.917,
+          "ammoCost": 0,
+          "comboPoints": 0,
+          "projectileSpeed": 60,
+          "linkedAttacks": ["spectral-blade-explosion"],
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit", "universalDamage", "formShot"]
+        },
+        {
+          "id": "spectral-blade-explosion",
+          "name": "Spectral Blade Explosion",
+          "damage": { "heat": 130 },
+          "trigger": "semi",
+          "shotType": "aoe",
+          "multishot": 0,
+          "critChance": 0.3,
+          "critMultiplier": 2.5,
+          "statusChance": 0.2,
+          "fireRate": 0.917,
+          "ammoCost": 0,
+          "aoe": { "radius": 3, "centerPct": 1, "edgePct": 0.7 },
+          "comboPoints": 0,
+          "explosionDelay": 0.4,
+          "flags": ["isAoE", "canCrit", "universalDamage", "formShot"]
         },
         {
           "id": "heavy",

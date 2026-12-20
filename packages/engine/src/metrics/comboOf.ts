@@ -1,8 +1,9 @@
 import type { Scenario } from '@abacus/data/schema/scenario';
-import type { ComboInput, Stance } from '@abacus/data/schema/stance';
+import type { ComboInput, Stance, StanceHit } from '@abacus/data/schema/stance';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Loadout } from '@/build/loadout';
+import type { SwungHit } from '@/build/stanceHit';
 import type { Warning } from '@/build/types';
 
 import { firingModes } from './firingModes';
@@ -68,6 +69,17 @@ const ownCombo = ({ library, weapon }: Loadout, input: ComboInput) =>
     .find((stance) => stance.weapon === weapon.id)
     ?.combos.find((combo) => combo.input === input);
 
+/** A combo whose every swing's first hit sets off what the normal attack does (Hate's, ABA-482). */
+const settingOff = (combo: Combo, { melee }: Weapon): Combo => {
+  if (melee?.swingsSetOff?.includes(combo.input) !== true) return combo;
+  const setsOff = (hit: StanceHit, index: number): SwungHit =>
+    index === 0 ? { ...hit, setsOff: true } : hit;
+  return {
+    ...combo,
+    swings: combo.swings.map((each) => ({ ...each, hits: each.hits.map(setsOff) })),
+  };
+};
+
 /** The combo the scenario asks for, the weapon's own where it has one, or why there is none. */
 export const comboOf = (asked: Asked, loadout: Loadout) => {
   const { library, weapon } = loadout;
@@ -83,7 +95,7 @@ export const comboOf = (asked: Asked, loadout: Loadout) => {
     ownCombo(loadout, asked.combo) ?? stance.combos.find(({ input }) => input === asked.combo);
   return combo === undefined
     ? { warnings: [{ code: 'noStanceCombo', stanceId, combo: asked.combo } as const] }
-    : { combo, warnings: [] };
+    : { combo: settingOff(combo, weapon), warnings: [] };
 };
 
 /**
