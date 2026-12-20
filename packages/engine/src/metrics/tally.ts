@@ -4,6 +4,7 @@ import { damageOf, tickDamageOf } from '@/timeline/series';
 import { uptimesOf } from '@/timeline/uptime';
 
 import type { GroupTally } from './groupTally';
+import type { Held } from './held';
 
 /** What dealt damage: the weapon's own hits, a module's extra hits, or a status's ticks. */
 export type DamageSource =
@@ -11,7 +12,7 @@ export type DamageSource =
   | { readonly kind: 'extra'; readonly source: Source }
   | { readonly kind: 'ticks'; readonly status: string };
 
-/** What was up: a status on the enemy, or a switch of the build that earns stacks (BIBLE §13). */
+/** What was up: a status on the enemy, or a switch or buff of the build (BIBLE §13). */
 export type UpThing =
   | { readonly kind: 'status'; readonly status: string }
   | { readonly kind: 'switch'; readonly key: string; readonly source: Source };
@@ -66,10 +67,20 @@ const tiersOf = ({ hits }: Fought): Sums<number> => {
   return sums;
 };
 
-type Of = { readonly lasted: number; readonly conditionals: readonly Conditional[] };
+type Of = {
+  readonly lasted: number;
+  readonly conditionals: readonly Conditional[];
+  readonly held: readonly Held[];
+};
+
+/** How long what the fight held was up, until its step to none, and its stack-seconds. */
+const heldUp = ({ steps: [on, off] }: Held, lasted: number) => {
+  const up = Math.min(off?.t ?? lasted, lasted);
+  return { up, stacks: up * (on?.value ?? 0) };
+};
 
 /** Each status's and switch's seconds up and stack-seconds; a switch the build doesn't name is left out. */
-const upOf = ({ kept }: Fought, { lasted, conditionals }: Of) => {
+const upOf = ({ kept }: Fought, { lasted, conditionals, held }: Of) => {
   const { statuses, switches } = uptimesOf(kept, lasted);
   const named = new Map(conditionals.map(({ key, source }) => [key, source]));
   const up: Summing<UpThing> = new Map();
@@ -83,6 +94,10 @@ const upOf = ({ kept }: Fought, { lasted, conditionals }: Of) => {
   for (const [key, value] of switches) {
     const source = named.get(key);
     if (source !== undefined) add([`switch:${key}`, { kind: 'switch', key, source }], value);
+  }
+  for (const each of held) {
+    const { key, source } = each;
+    add([`switch:${key}`, { kind: 'switch', key, source }], heldUp(each, lasted));
   }
   return { up, stacks };
 };

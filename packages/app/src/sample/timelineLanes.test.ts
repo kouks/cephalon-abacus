@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { must } from '@abacus/data/assert';
 
 import { GUN_WORDS } from '@/format/attackWords';
+import { simulateNow } from '@/engine/evaluateNow';
 import { formatSeconds, formatStat } from '@/format/numbers';
 import { felarxFight, fightOf, resupplyFight } from '@/testing/fight';
 import { library } from '@/testing/library';
@@ -36,6 +37,34 @@ describe('the timeline’s lanes', () => {
         expect(spans.some((span) => span.share > 0 && span.t < t && span.until >= t)).toBe(true);
       }
     }
+  });
+
+  it('has a flat lane for each buff on all fight, after those that earn stacks (ABA-427)', () => {
+    const { build } = felarxFight;
+    const held = simulateNow(
+      {
+        ...felarxFight,
+        build: {
+          ...build,
+          modules: [...build.modules, { moduleId: 'roar' }, { moduleId: 'melee-crescendo' }],
+          conditionals: {
+            all: 'off',
+            overrides: [
+              { sourceId: 'melee-crescendo', trigger: 'onFinisherKill', state: { stacks: 2 } },
+            ],
+          },
+        },
+      },
+      library,
+    );
+    const { buffs } = lanesOf(held, library, { weapon: 'Felarx', words: GUN_WORDS });
+    const flat = (most: number, value: number, text: string) => ({
+      ...{ most, steps: [{ t: 0, value }], notches: [] },
+      spans: [{ t: 0, until: held.lasted, share: value / most, text }],
+    });
+    expect(buffs.slice(0, -2).map(({ key }) => key)).toEqual(lanes.buffs.map(({ key }) => key));
+    expect(buffs.at(-2)).toMatchObject({ label: 'Melee Crescendo', ...flat(40, 2, '2') });
+    expect(buffs.at(-1)).toMatchObject({ label: 'Roar', ...flat(1, 1, 'On') });
   });
 
   it('counts a status’s procs in the window alone', () => {
