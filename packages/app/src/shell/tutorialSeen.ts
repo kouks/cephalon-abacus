@@ -13,7 +13,10 @@ export type OnScreen = {
   readonly attacks: readonly AttackMetrics[] | undefined;
   readonly run: {
     readonly fight: SimulationResult | undefined;
-    readonly isFightStale: boolean;
+    /** The scenario the fight is of, an older one until a fight of this one is in. */
+    readonly fightScenario: Scenario | undefined;
+    /** The fight is of an older build, and none is coming until Run. */
+    readonly isFightOutOfDate: boolean;
   };
 };
 
@@ -38,6 +41,6 @@ export const seenOf = (screen: OnScreen): Omit<Seen, keyof Sights> => {
     isConditionalSet: all !== 'on' || overrides.length > 0,
     hasBuff: (shown.buffs ?? []).length > 0,
     isMonteCarlo: scenario.mode === 'montecarlo',
-    hasRuns: run.fight?.spread !== undefined && !run.isFightStale,
+    hasRuns: run.fight?.spread !== undefined && run.fightScenario === scenario,
   };
 };

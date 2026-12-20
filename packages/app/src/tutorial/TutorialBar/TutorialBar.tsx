@@ -13,7 +13,6 @@ export type TutorialBarProps = {
   /** What the steps read of the build and its fight. */
   readonly seen: Seen;
   readonly onChange: (tutorial: Tutorial) => void;
-  readonly onClose: () => void;
 };
 
 type Bar = ReturnType<typeof useTutorialBar>;
@@ -42,7 +41,7 @@ const Where = ({ part, pips, count }: Bar['where']) => (
  * it from inside.
  */
 export const TutorialBar = (props: TutorialBarProps) => {
-  const { bar, where, title, text, show, pass } = useTutorialBar(props);
+  const { bar, where, title, text, show, pass, handleClose } = useTutorialBar(props);
   return (
     <section {...bar} className={styles.bar} data-react-aria-top-layer aria-keyshortcuts="F6">
       <Where {...where} />
@@ -57,7 +56,7 @@ export const TutorialBar = (props: TutorialBarProps) => {
         </Button>
       </div>
       <div className={styles.close} aria-live="off">
-        <Button variant="ghost" icon="close" label="Close the tutorial" onPress={props.onClose} />
+        <Button variant="ghost" icon="close" label="Close the tutorial" onPress={handleClose} />
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import type { Seen, Step } from './step';
+import { PARTS, type Seen, type Step } from './step';
 import { STEPS } from './steps';
 
 /** How a step was passed: by doing or reading it, or by Skip step. */
@@ -14,9 +14,9 @@ export type Tutorial = {
 export const NOT_STARTED: Tutorial = { isOn: false, passed: [] };
 
 /** Started, or picked up where it was closed; after the end, from the start again. */
-export const started = ({ passed }: Tutorial): Tutorial => ({
+export const started = (tutorial: Tutorial): Tutorial => ({
   isOn: true,
-  passed: passed.length < STEPS.length ? passed : [],
+  passed: isOver(tutorial) ? [] : tutorial.passed,
 });
 
 export const closed = (tutorial: Tutorial): Tutorial => ({ ...tutorial, isOn: false });
@@ -26,6 +26,16 @@ export const passing = ({ passed }: Tutorial, outcome: Outcome): Tutorial => {
   const all = [...passed, outcome];
   return { isOn: all.length < STEPS.length, passed: all };
 };
+
+/** Whether it has been to its end, each step done or skipped. */
+export const isOver = ({ passed }: Tutorial) => passed.length >= STEPS.length;
+
+/** The parts, each done where none of its steps was skipped. */
+export const partsOf = ({ passed }: Tutorial) =>
+  PARTS.map((part) => ({
+    part,
+    isDone: STEPS.every((step, index) => step.part !== part || passed[index] === 'done'),
+  }));
 
 /** The step on now, or none while it is closed. */
 export const stepOf = ({ isOn, passed }: Tutorial): Step | undefined =>
