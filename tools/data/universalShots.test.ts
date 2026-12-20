@@ -53,6 +53,25 @@ const white = (
 const gain = (shot: Shot, modules: readonly string[], rest: With = {}) =>
   white(shot, { ...rest, modules }) / white(shot, rest);
 
+describe('the pools the Caustacyst’s wave leaves (its page, ABA-466)', () => {
+  const POOL: Shot = { ...CAUSTACYST, id: 'corrosive-pool' };
+
+  it('deal 98 a hit, 8 of them, whatever the combo', () => {
+    expect(white(POOL)).toBeCloseTo(98, 6);
+    expect(white(POOL, { combo: 40 })).toBeCloseTo(98, 6);
+  });
+
+  it.each([
+    ['primed-pressure-point', 2.65],
+    ['condition-overload', 1],
+    ['vex-armor', 1],
+    ['arcane-arachne', 1],
+    ['vigorous-swap', 1],
+  ])('take %s as × %d: melee’s own damage alone', (id, times) => {
+    expect(gain(POOL, [id], { statuses: { ignite: 1 } })).toBeCloseTo(times, 9);
+  });
+});
+
 describe('the shots a heavy attack sends, which melee damage mods miss (their pages, ABA-479)', () => {
   it('are the disk alone, or a disk or wave beside the swing', () => {
     expect(white(AGENDUS)).toBeCloseTo(2880, 6);

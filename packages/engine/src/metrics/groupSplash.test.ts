@@ -4,7 +4,7 @@ import { must } from '@abacus/data/assert';
 
 import type { Assumptions } from '@/assumptions';
 import { add, mod } from '@/testing/build';
-import { groupOf, groupSetupOf } from '@/testing/group';
+import { AT_LEVEL_1, groupOf, groupSetupOf } from '@/testing/group';
 import { AOE, BLAST, GRENADE, simulateBuild } from '@/testing/metrics';
 
 /**
@@ -46,6 +46,10 @@ const shoot = ({ scenario = {}, burst = {}, assumptions = {}, modules = [] }: Sh
 const takenOf = (result: ReturnType<typeof shoot>) =>
   must(result.timeline.group, 'A group fight').enemies.map(({ taken }) => taken);
 
+/** What each took, as the target or not. */
+const allOf = (result: ReturnType<typeof shoot>) =>
+  takenOf(result).map(({ asTarget, splash }) => asTarget + splash);
+
 describe.each(['expected', 'montecarlo'])('an explosion in a huddle, in %s (BIBLE §18)', (mode) => {
   it('reaches each enemy within its radius at its own falloff, and none past it', () => {
     expect(takenOf(shoot({ scenario: { mode } }))).toEqual([
@@ -62,6 +66,22 @@ describe.each(['expected', 'montecarlo'])('an explosion in a huddle, in %s (BIBL
     const [brute, beside] = takenOf(shoot({ scenario: { mode, aim } }));
     expect(brute?.asTarget).toBeCloseTo(87.5, 9);
     expect(beside?.splash).toBeCloseTo(100 * (1 - Math.SQRT2 / 8), 9);
+  });
+
+  it('gives its target alone what a hit meets there: Condition Overload (its page, ABA-466)', () => {
+    const overload = mod('overload', [
+      add('damage.conditionOverload', { value: 1, times: ['statusType'] }),
+    ]);
+    const scenario = {
+      mode,
+      enemy: { id: 'brute', ...AT_LEVEL_1, statuses: { confusion: 1 } },
+    };
+    const burst = { gunCOMode: 'multiplicative' };
+    const [plain, met] = [[], [overload]].map((modules) =>
+      allOf(shoot({ scenario, burst, modules })),
+    );
+    expect(met?.[0]).toBeCloseTo(2 * (plain?.[0] ?? 0), 9);
+    expect(met?.slice(1)).toEqual(plain?.slice(1));
   });
 
   it('reaches them where it goes off late', () => {

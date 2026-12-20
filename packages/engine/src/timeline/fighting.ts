@@ -9,6 +9,8 @@ import type { BeamRamp } from './beam';
 import type { ComboSetup } from './combo';
 import type { ComboState } from './comboCount';
 import type { Cycle } from './cycle';
+import type { Placed } from './events';
+import type { Explosion } from './explosion';
 import type { Foe, FoeNow } from './foe';
 import type { Marks } from './marks';
 import type { Landed } from './onRecord';
@@ -38,6 +40,8 @@ export type Fighting = {
   readonly combo?: ComboState;
   /** A sniper rifle's shot combo counter, while aiming (BIBLE §4). Absent: none. */
   readonly sniper?: SniperState;
+  /** What its last shot left out that the next ends or sets off (ABA-466). Absent: nothing. */
+  readonly out?: readonly Placed<Explosion>[];
   /** A rotation's next attack is its heavy attack, or its Tennokai one. Absent: no rotation. */
   readonly heavyNext?: boolean | 'tennokai';
   /** A rotation's next heavy attack is its second, as they take turns (ABA-396). Absent: none. */

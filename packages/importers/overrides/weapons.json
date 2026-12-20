@@ -294,12 +294,13 @@
     },
     {
       "weapon": "torid",
-      "reason": "The library leaves its grenade's poison cloud out (ABA-148), and its id for the firing mode.",
-      "omitAttacks": ["poison-cloud"],
+      "reason": "Its grenades \"stick to anything they hit\", so they go through none, and their clouds \"do not instantly do damage\" (its page): 10 hits, the first a second after the grenade lands [assumed], ABA-466. The library's id for the firing mode.",
       "attacks": {
         "grenade-impact": {
-          "id": "normal"
-        }
+          "id": "normal",
+          "throughBodies": "none"
+        },
+        "poison-cloud": { "explosionDelay": 1 }
       }
     },
     {
@@ -2023,18 +2024,51 @@
     },
     {
       "weapon": "alternox",
-      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", each pulse in 6 m (its page): damage over time the engine can't place yet, left out (ABA-466). Its contact and explosion come in (ABA-441).",
-      "omitAttacks": ["alt-fire-damage-over-time"]
+      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", and \"Can only have one deployed sphere at a time. Pressing Alternate Fire again will immediately detonate the sphere\" (its page): the next shot ends the pulses and sets it off. The first pulse comes a second after it lands [assumed], ABA-466.",
+      "attacks": {
+        "alt-fire-damage-over-time": { "explosionDelay": 1, "untilNextShot": true },
+        "alt-fire-explosion": { "untilNextShot": true }
+      }
     },
     {
       "weapon": "alternox-prime",
-      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", each pulse in 6 m (its page): damage over time the engine can't place yet, left out (ABA-466). Its contact and explosion come in (ABA-441).",
-      "omitAttacks": ["alt-fire-damage-over-time"]
+      "reason": "Its alt-fire sphere \"pulses once per second over 10 seconds before exploding\", and \"Can only have one deployed sphere at a time. Pressing Alternate Fire again will immediately detonate the sphere\" (its page): the next shot ends the pulses and sets it off. The first pulse comes a second after it lands [assumed], ABA-466.",
+      "attacks": {
+        "alt-fire-damage-over-time": { "explosionDelay": 1, "untilNextShot": true },
+        "alt-fire-explosion": { "untilNextShot": true }
+      }
     },
     {
       "weapon": "mutalist-cernos",
-      "reason": "Its arrows leave a Toxin cloud that deals damage \"every second\" for 10 seconds, each tick a forced Toxin proc (its page): damage over time the engine can't place yet, left out (ABA-466), so its charged shot comes in (ABA-441).",
-      "omitAttacks": ["toxin-cloud"]
+      "reason": "\"On contact\" each arrow leaves a cloud \"0.25 second after the arrow impact\" that deals 5 Toxin \"every second for 10 seconds\", each with a forced Toxin proc (its page, ABA-466). The data gives it to the charged shot alone; the Condition Overload (Mechanic) page's catalog has one for each: times the uncharged one's 5, and on the charged one's the uncharged shot's 205, 41 times its own. The data has no multishot for it.",
+      "attacks": {
+        "uncharged-shot": { "linkedAttacks": ["uncharged-toxin-cloud"] },
+        "toxin-cloud": { "multishot": 1, "gunCOMode": { "partial": 41 } }
+      },
+      "addAttacks": [
+        {
+          "after": "uncharged-shot",
+          "attack": {
+            "id": "uncharged-toxin-cloud",
+            "name": "Uncharged Toxin Cloud",
+            "damage": { "toxin": 5 },
+            "trigger": "semi",
+            "shotType": "aoe",
+            "multishot": 1,
+            "critChance": 0.15,
+            "critMultiplier": 2,
+            "statusChance": 0.49,
+            "fireRate": 1,
+            "ammoCost": 0,
+            "explosionDelay": 0.25,
+            "repeats": { "count": 10, "every": 1 },
+            "aoe": { "radius": 2.5, "centerPct": 1, "edgePct": 1 },
+            "forcedProcs": [{ "status": "poison", "count": 1 }],
+            "gunCOMode": "multiplicative",
+            "flags": ["canCrit", "isAoE"]
+          }
+        }
+      ]
     },
     {
       "weapon": "quanta",

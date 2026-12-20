@@ -2936,6 +2936,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "aoe": { "radius": 2.8, "centerPct": 1, "edgePct": 1 },
+          "repeats": { "count": 5, "every": 1 },
           "flags": ["canCrit", "isAoE"]
         }
       ]
@@ -7983,6 +7984,7 @@
           "fireRate": 1,
           "ammoCost": 0,
           "aoe": { "radius": 2.5, "centerPct": 1, "edgePct": 1 },
+          "repeats": { "count": 5, "every": 1 },
           "gunCOMode": { "partial": 2.5 },
           "flags": ["canCrit", "isAoE"]
         }

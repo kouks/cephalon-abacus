@@ -110,7 +110,7 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
           BurstCount = 2, BurstDelay = 0.08 },
         { AttackIndex = 2, AttackName = "Burst Shot", ${shot}, ShotType = "Projectile", BurstDelay = 0.12 },
         { AttackIndex = 3, AttackParentIndex = 1, AttackName = "Normal Attack AoE", ${shot},
-          ShotType = "AoE", Falloff = { StartRange = 0, EndRange = 2, Reduction = 0 } },
+          ShotType = "AoE", EffectDuration = 5, Falloff = { StartRange = 0, EndRange = 2, Reduction = 0 } },
         { AttackIndex = 4, AttackParentIndex = 3, AttackName = "Bomblet", ${shot},
           ShotType = "Projectile" },
       },
@@ -124,6 +124,13 @@ describe('a wiki gun, as our weapon (ABA-155)', () => {
       // The explosion goes off with the burst that sets it off, and so do its bomblets (ABA-441).
       ['burst', 2, 0.08],
       ['burst', 2, 0.08],
+    ]);
+    // An explosion that lingers 5 s at 2 hits a second is 10 hits (ABA-466).
+    expect(gun.attacks.map(({ repeats }) => repeats)).toEqual([
+      undefined,
+      undefined,
+      { count: 10, every: 0.5 },
+      undefined,
     ]);
   });
 

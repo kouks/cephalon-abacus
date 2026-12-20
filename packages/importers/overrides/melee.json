@@ -501,13 +501,19 @@
     },
     {
       "weapon": "caustacyst",
-      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479).",
-      "attacks": { "corrosive-wave": { "rangePerEnemy": 7.5 } }
+      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479). It leaves \"a 20x2m trail of Corrosive pools on the ground that last 8 seconds\", which deal damage \"every second\" and \"the moment it contacts the enemy\" (its page, ABA-466): 8 hits, the data's 4 s being the page's older number. Pressure Point raises them, Condition Overload and the universal bonuses don't (the page); the combo multiplier is the wave's alone [assumed].",
+      "attacks": {
+        "corrosive-wave": { "rangePerEnemy": 7.5 },
+        "corrosive-pool": { "repeats": { "count": 8, "every": 1 }, "range": 20 }
+      }
     },
     {
       "weapon": "coda-caustacyst",
-      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479).",
-      "attacks": { "corrosive-wave": { "rangePerEnemy": 7.5 } }
+      "reason": "Its wave loses 7.5 m of its range, and the damage that goes with them, for each enemy it goes through (its page, ABA-479). It leaves \"a 20x2m trail of Corrosive pools on the ground that last 8 seconds\", which deal damage \"every second\" and \"the moment it contacts the enemy\" (the Caustacyst's page, ABA-466): 8 hits, the data's 4 s being the page's older number. Pressure Point raises them, Condition Overload and the universal bonuses don't (the page); the combo multiplier is the wave's alone [assumed].",
+      "attacks": {
+        "corrosive-wave": { "rangePerEnemy": 7.5 },
+        "corrosive-pool": { "repeats": { "count": 8, "every": 1 }, "range": 20 }
+      }
     },
     {
       "weapon": "destreza",

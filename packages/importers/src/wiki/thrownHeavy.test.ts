@@ -71,9 +71,11 @@ describe('a heavy attack that throws or shoots (ABA-471)', () => {
     expect(weapon['melee']).not.toHaveProperty('secondHeavy');
   });
 
-  it('leaves out one that waits for the engine, saying why, and the heavy attack swings', () => {
-    const { byId, notes } = melee('Scythe', shot(2, 'Corrosive Pool'));
+  it('leaves out one with a reason, saying why, and the heavy attack swings', () => {
+    const { byId, notes } = melee('Scythe', shot(2, 'Hover Attack'));
     expect(byId.get('heavy')).toMatchObject({ shotType: 'hitscan', damage: { slash: 900 } });
-    expect(notes).toContain('leftOut.Corrosive Pool.Attacks: "it lingers (ABA-466)"');
+    expect(notes).toContain(
+      'leftOut.Hover Attack.Attacks: "an override has it, set off by the throw (ABA-472)"',
+    );
   });
 });

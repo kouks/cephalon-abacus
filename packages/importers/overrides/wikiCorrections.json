@@ -847,65 +847,112 @@
     },
     {
       "entry": "Diwata",
-      "fields": { "HeavyAttack": 0 },
+      "fields": {
+        "HeavyAttack": 0
+      },
       "reason": "Diwata \"Cannot perform heavy attacks\" (its page), where the data gives one of 200 with no wind-up (ABA-471)."
     },
     {
       "entry": "Diwata Prime",
-      "fields": { "HeavyAttack": 0 },
+      "fields": {
+        "HeavyAttack": 0
+      },
       "reason": "Diwata \"Cannot perform heavy attacks\" (its page), where the data gives one of 200 with no wind-up (ABA-471)."
     },
     {
       "entry": "Corufell",
       "attack": "Charged Projectile",
-      "fields": { "Multishot": 2 },
+      "fields": {
+        "Multishot": 2
+      },
       "reason": "A held heavy attack winds up and fires two shots, and holding repeats it; a tapped one fires one (Pavel, ABA-471). Its page says \"up to two consecutive energy projectiles\", where the data gives one."
     },
     {
       "entry": "Corufell Prime",
       "attack": "Charged Projectile",
-      "fields": { "Multishot": 2 },
+      "fields": {
+        "Multishot": 2
+      },
       "reason": "A held heavy attack winds up and fires two shots, and holding repeats it; a tapped one fires one (Pavel, ABA-471). Its page says \"up to two consecutive energy projectiles\", where the data gives one."
     },
     {
       "entry": "Argo & Vel",
       "attack": "Heavy Attack Glaive",
-      "fields": { "Damage": { "Impact": 120, "Slash": 480 } },
+      "fields": {
+        "Damage": {
+          "Impact": 120,
+          "Slash": 480
+        }
+      },
       "reason": "\"The glaive and its AoE have a 3x damage multiplier\" (its page), which the data's 200 and 100 leave out: Condition Overload's page lists the glaive at 600 (Pavel, ABA-471)."
     },
     {
       "entry": "Argo & Vel",
       "attack": "Heavy Attack Glaive AoE",
-      "fields": { "Damage": { "Impact": 60, "Slash": 240 } },
+      "fields": {
+        "Damage": {
+          "Impact": 60,
+          "Slash": 240
+        }
+      },
       "reason": "\"The glaive and its AoE have a 3x damage multiplier\" (its page), which the data's 200 and 100 leave out: Condition Overload's page lists the glaive at 600 (Pavel, ABA-471)."
     },
     {
       "entry": "Sigma & Octantis",
       "attack": "Shield Throw Explosion",
-      "fields": { "AttackName": "Shield Throw Recall Explosion" },
+      "fields": {
+        "AttackName": "Shield Throw Recall Explosion"
+      },
       "reason": "A heavy attack while the shield flies sets off \"an explosion\" of 50 Blast in 4 m and brings the shield back (its page), as a glaive's recall explosion does; the data names it as no glaive's is, so no rule found it (ABA-472)."
     },
     {
       "entry": "Obex",
-      "fields": { "IncarnonDuration": 90 },
+      "fields": {
+        "IncarnonDuration": 90
+      },
       "reason": "Obex's Incarnon form lasts 90 s, as its Genesis page and the wiki's Incarnon page say; the data has 180 (ABA-481)."
     },
     {
       "entry": "Prisma Obex",
-      "fields": { "IncarnonDuration": 90 },
+      "fields": {
+        "IncarnonDuration": 90
+      },
       "reason": "Obex's Incarnon form lasts 90 s, as its Genesis page and the wiki's Incarnon page say; the data has 180 (ABA-481)."
     },
     {
       "entry": "Corecracker",
       "attack": "Alt-Fire",
-      "fields": { "AttackIndex": 2 },
+      "fields": {
+        "AttackIndex": 2
+      },
       "reason": "Its page: the alternate fire \"shoots all remaining rounds in the magazine in a quick burst\", whose \"shots explode in a 4 meter radius\". The data gives all three attacks AttackIndex 1, so no explosion can name it as its parent (ABA-491)."
     },
     {
       "entry": "Corecracker",
       "attack": "Alt-Fire Radial Attack",
-      "fields": { "AttackParentIndex": 2, "FireRate": 4.1667 },
+      "fields": {
+        "AttackParentIndex": 2,
+        "FireRate": 4.1667
+      },
       "reason": "Its page: the alternate fire's \"shots explode in a 4 meter radius\", so each goes off with a shot, at the alt-fire's fire rate, which the data leaves out (ABA-491)."
+    },
+    {
+      "entry": "Alternox",
+      "attack": "Alt-Fire Damage over Time",
+      "fields": {
+        "ShotType": "AoE",
+        "Trigger": "Active"
+      },
+      "reason": "The wiki gives the sphere's pulses no ShotType, and \"DoT\" as a trigger: each reaches 6 m and falls off from its centre as the explosion does (its page), and the alt-fire shot sets them off (ABA-466)."
+    },
+    {
+      "entry": "Alternox Prime",
+      "attack": "Alt-Fire Damage over Time",
+      "fields": {
+        "ShotType": "AoE",
+        "Trigger": "Active"
+      },
+      "reason": "The wiki gives the sphere's pulses no ShotType, and \"DoT\" as a trigger: each reaches 6 m and falls off from its centre as the explosion does (its page), and the alt-fire shot sets them off (ABA-466)."
     }
   ]
 }
