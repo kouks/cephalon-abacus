@@ -1,4 +1,5 @@
 import type { Library } from '@abacus/data/load/library';
+import { withModuleAttacks } from '@abacus/data/load/moduleAttacks';
 import type { Result, SimulationResult } from '@abacus/engine';
 
 import type { GainsReply, Problem, Reply } from '@/engine/protocol';
@@ -64,9 +65,10 @@ const problemOf = (problem: Problem) =>
     : { title: 'The engine failed', detail: problem.message };
 
 const statsOf = (result: Result, { scenario, library }: On) => {
-  const weapon = library.weapons.get(scenario.build.weaponId);
+  const own = library.weapons.get(scenario.build.weaponId);
   const attack = result.byAttack.find(({ attackId }) => attackId === result.attackId);
-  if (weapon === undefined || attack === undefined) return undefined;
+  if (own === undefined || attack === undefined) return undefined;
+  const weapon = withModuleAttacks(own, scenario.build.modules, library);
   const progenitor = scenario.build.progenitor ?? weapon.progenitor;
   const damage = ownDamageOf(weapon, attack.attackId, progenitor);
   return attackRowsOf(attack, damage, weapon.melee !== undefined);

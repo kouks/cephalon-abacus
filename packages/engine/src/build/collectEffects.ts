@@ -4,7 +4,7 @@ import type { Effect } from '@abacus/data/schema/effect';
 import type { Scenario } from '@abacus/data/schema/scenario';
 import type { Weapon } from '@abacus/data/schema/weapon';
 
-import { collect, NONE, shardsIn } from './collect';
+import { collect, NONE } from './collect';
 import { checkElements } from './composition/checkElements';
 import { collectConverts } from './converts';
 import { findWeapon, withEvolutions } from './incarnon';
@@ -14,7 +14,7 @@ import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
 import { castersOf } from './reloadByCast';
-import { boostOf, setsWorn } from './sets';
+import { moduleEffectsOf } from './moduleEffects';
 import { collectSpawns } from './spawns';
 import type { Collected, CollectedEffect, Warning } from './types';
 import type { Assumptions } from '@/assumptions';
@@ -57,25 +57,6 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
 const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
   effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
-/**
- * The modules' effects, with their sets' boosts and the shards they count, then the sets' bonuses ×
- * the pieces that count (BIBLE §13).
- */
-const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library) => {
-  const worn = setsWorn(equipped, sets);
-  const shards = shardsIn(equipped.map(({ module }) => module));
-  return [
-    ...equipped.flatMap((each) =>
-      collect(
-        each.module,
-        each.module.effects.filter(({ fromRank = 0 }) => each.rank >= fromRank),
-        { ...each, boost: boostOf(each.module, worn), shards },
-      ),
-    ),
-    ...worn.flatMap(({ set, count }) => collect(set, set.effects, { share: count, strength: 1 })),
-  ];
-};
-
 /** The build's modules, and the mission's modifiers that its enemy can carry (ABA-595). */
 const equippedIn = ({ build, enemy }: Scenario, library: Library, weapon: Weapon) => {
   const { modules, instances } = withEvolutions(build, weapon, library);
@@ -112,7 +93,7 @@ export const collectEffects = (
   assumptions: Assumed = DEFAULT_ASSUMPTIONS,
 ): Collected => {
   const { build, enemy } = scenario;
-  const weapon = findWeapon(library, build.weaponId);
+  const weapon = findWeapon(library, build);
   const strength = build.abilityStrength ?? 1;
   const { equipped, warnings } = equippedIn(scenario, library, weapon);
   const zoom = zoomOf(build, weapon);

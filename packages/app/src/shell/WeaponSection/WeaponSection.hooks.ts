@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Progenitor } from '@abacus/data/schema/progenitor';
 import type { Weapon } from '@abacus/data/schema/weapon';
 import { must } from '@abacus/data/assert';
+import { withModuleAttacks } from '@abacus/data/load/moduleAttacks';
 
 import { patchedBuild } from '@/combat/combat';
 import { inSlot, type Layout, SLOT_IDS } from '@/mods/layout';
@@ -112,14 +113,12 @@ const gridOf = (weapon: Weapon, options: SlotOptions, next: SlotId | undefined) 
 /** The weapon, its kind and its firing mode, and its mods by slot, with the picker filling the slot pressed. */
 export const useWeaponSection = (props: WeaponSectionProps) => {
   const { build, library, gains, attacks } = props;
-  const weapon = must(
-    library.weapons.get(build.build.weaponId),
-    'The build’s weapon is in the library',
-  );
+  const { weaponId, modules } = build.build;
+  const own = must(library.weapons.get(weaponId), 'The build’s weapon is in the library');
+  const weapon = withModuleAttacks(own, modules, library);
   const dialogs = useDialogs();
   const { target, next, ...picker } = useTarget(props, dialogs.handleArcaneOpen);
   const polarities = build.polarities ?? {};
-  const modules = build.build.modules;
   const options = { weapon, layout: build.slots, polarities, library, gains, modules };
   const equipped = SLOT_IDS.flatMap((slot) => slotStateOf(slot, options).equipped?.mod ?? []);
   const attackId = build.build.attackId ?? attacks?.[0]?.attackId ?? '';

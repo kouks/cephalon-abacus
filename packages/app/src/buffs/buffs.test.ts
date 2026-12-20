@@ -25,6 +25,7 @@ describe('givesOf', () => {
     expect(givesOf(moduleOf('sonar'), 2.45)).toBe('12.25x damage');
     expect(givesOf(moduleOf('eclipse'), 1)).toBe('3x damage');
     expect(givesOf(moduleOf('arcane-avenger'), 2)).toBe('+45% crit chance');
+    expect(givesOf(moduleOf('coaction-drift'), 1)).toBe('+15% aura strength');
   });
 
   it("names an element added to the weapon, and Electric Shield's a shield", () => {

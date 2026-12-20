@@ -112,6 +112,7 @@ type GivesAt = {
 export const givesOf = (module: Module, strength: number, { element, tags }: GivesAt = {}) => {
   const effects = effectsGive(module.effects, strength, tags);
   if (effects !== undefined) return effects;
+  if (module.auras !== undefined) return `${formatBonus(module.auras.strength)} aura strength`;
   const [spawn] = module.spawns ?? [];
   if (spawn === undefined) return '';
   const pct = spawn.pct * (spawn.scalesWithAbilityStrength === true ? strength : 1);

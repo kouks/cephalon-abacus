@@ -673,7 +673,10 @@
             "bucket": "damage.multiplier.aiming",
             "op": "STACKING_MULTIPLY",
             "value": 0.6,
-            "condition": { "trigger": "whileAiming", "target": "self" }
+            "condition": {
+              "trigger": "whileAiming",
+              "target": "self"
+            }
           }
         ]
       }
@@ -1507,6 +1510,119 @@
             "procRule": "never",
             "critRule": "never",
             "factionRule": "once"
+          }
+        ]
+      }
+    },
+    {
+      "module": "wild-frenzy",
+      "reason": "Its text is an attack, not a bonus. Its page: an alternate fire that fires \"all remaining rounds in the magazine as a single full-automatic burst\" at 80 a second on both Grakatas, whatever the fire rate mods and abilities say (so Vile Precision and Critical Delay \"only provide their benefit\"), with aiming disabled, so nothing that needs aiming reaches it. Each rank fires slower, 40 to 80 a second: it is at max rank here. Its refund, for 2 kills, goes to the ammo pool, not the magazine, and a fight never runs the pool out (ABA-535).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["grakata"]
+        },
+        "attacks": [
+          {
+            "from": "normal",
+            "id": "wild-frenzy",
+            "name": "Wild Frenzy",
+            "trigger": "burst",
+            "fireRate": 80,
+            "burstCount": "magazine",
+            "burstDelay": 0.0125,
+            "flags": ["augment", "fixedFireRate", "noAiming"]
+          }
+        ],
+        "effects": []
+      }
+    },
+    {
+      "module": "sentient-barrage",
+      "reason": "Its text changes an attack. Its page: the discharge \"has infinite body Punch Through but no longer explodes\", \"Each enemy hit will refill one charge, and reaching a full charge this way increases the Critical Chance and Critical Multiplier of the next discharge\", +300% each at max rank. The Battacor's page: 3 charges at most, \"Damage multiplier of the charges is equal to the amount of charges stored\". So a discharge through 2 enemies makes the next deal twice its damage, and one through 3 three times, with the critical bonus. The page doesn't say how that joins the mods: it adds to them, as mods' bonuses do. Its first discharge has one charge (ABA-535).",
+      "fields": {
+        "compat": {
+          "slots": ["primary"],
+          "families": ["battacor"]
+        },
+        "attacks": [
+          {
+            "from": "secondary-fire",
+            "throughBodies": "all",
+            "linkedAttacks": [],
+            "flags": ["augment"]
+          }
+        ],
+        "effects": [
+          {
+            "bucket": "crit.chance",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onThirdEnemyHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            },
+            "filter": {
+              "attackTags": ["augment"]
+            }
+          },
+          {
+            "bucket": "crit.damage",
+            "op": "STACKING_MULTIPLY",
+            "value": 3,
+            "condition": {
+              "trigger": "onThirdEnemyHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            },
+            "filter": {
+              "attackTags": ["augment"]
+            }
+          },
+          {
+            "bucket": "damage.multiplier.charges",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "onSecondEnemyHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            },
+            "filter": {
+              "attackTags": ["augment"]
+            },
+            "perRank": [1, 1, 1, 1, 1, 1]
+          },
+          {
+            "bucket": "damage.multiplier.charges",
+            "op": "STACKING_MULTIPLY",
+            "value": 1,
+            "condition": {
+              "trigger": "onThirdEnemyHit",
+              "target": "self",
+              "stacks": {
+                "max": 1,
+                "perTrigger": 1,
+                "decay": "spent"
+              }
+            },
+            "filter": {
+              "attackTags": ["augment"]
+            },
+            "perRank": [1, 1, 1, 1, 1, 1]
           }
         ]
       }

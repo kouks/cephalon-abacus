@@ -192,6 +192,32 @@
       ]
     },
     {
+      "id": "primary-darkshot",
+      "name": "Primary Darkshot",
+      "source": "https://wiki.warframe.com/w/Primary_Darkshot",
+      "gameVersion": "45.0.5.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": "linear" },
+      "rarity": "rare",
+      "description": [
+        "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds."
+      ],
+      "compat": { "slots": ["primary"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 3,
+          "condition": {
+            "trigger": "onOverguardHit",
+            "requires": ["whileInvisible"],
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 24 }
+          }
+        }
+      ]
+    },
+    {
       "id": "primary-deadhead",
       "name": "Primary Deadhead",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",

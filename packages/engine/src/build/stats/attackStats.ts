@@ -3,7 +3,7 @@ import type { Weapon } from '@abacus/data/schema/weapon';
 
 import type { Assumptions } from '@/assumptions';
 import type { BucketTotal } from '@/build/aggregate';
-import { aggregate } from '@/build/aggregate';
+import { aggregate, totalOf } from '@/build/aggregate';
 import { isHeavy, isTennokai } from '@/build/combo';
 import type { BucketTotals } from '@/build/totalBuckets';
 
@@ -81,8 +81,12 @@ const chargeOf = (attack: Attack, chargeTime: number, { total, totals }: Speeds)
 
 type Speeds = { readonly total: BucketTotal; readonly totals: BucketTotals };
 
+/** What no mod or ability speeds up or slows down: Wild Frenzy's burst (its page). */
+const NO_FIRE_RATE = totalOf('fireRate', [], {});
+
 const modTiming = (attack: Attack, weapon: Weapon, { totals, assumptions }: Build) => {
-  const total = fireRateTotal(totals, weapon, assumptions);
+  const isFixed = attack.flags?.includes('fixedFireRate') === true;
+  const total = isFixed ? NO_FIRE_RATE : fireRateTotal(totals, weapon, assumptions);
   const { chargeTime, burstDelay } = attack;
   return {
     fireRate: modFireRate(attack, total),

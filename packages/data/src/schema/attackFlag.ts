@@ -24,6 +24,10 @@ export const attackFlagSchema = z.enum([
   'bounce',
   /** A heavy attack the combo multiplier doesn't reach, though it spends it: Argo & Vel's (ABA-471). */
   'noCombo',
-  /** An attack a Warframe augment gives its exalted weapon: Concentrated Arrow's (ABA-529). */
+  /** An attack an augment gives its weapon: Concentrated Arrow's (ABA-529), Wild Frenzy's. */
   'augment',
+  /** No mod or ability changes how fast it fires: Wild Frenzy's burst (its page, ABA-535). */
+  'fixedFireRate',
+  /** It can't be fired while aiming, so nothing that needs aiming reaches it: Wild Frenzy's. */
+  'noAiming',
 ]);

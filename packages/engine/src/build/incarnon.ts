@@ -1,5 +1,6 @@
 import { must } from '@abacus/data/assert';
 import type { Library } from '@abacus/data/load/library';
+import { withModuleAttacks } from '@abacus/data/load/moduleAttacks';
 import type { Attack } from '@abacus/data/schema/attack';
 import type { Module } from '@abacus/data/schema/module';
 import type { Scenario } from '@abacus/data/schema/scenario';
@@ -10,12 +11,16 @@ const formAttack = (attack: Attack): Attack => ({
   flags: [...(attack.flags ?? []), 'incarnon'],
 });
 
+type Wielding = Pick<Scenario['build'], 'weaponId' | 'modules'>;
+
 /**
- * The scenario's weapon, with its Incarnon form's attacks beside its own, flagged `incarnon`, so the
- * metrics give the form's firing mode too and its perks can filter on it (BIBLE §14).
+ * The scenario's weapon with the attacks its mods give it, and its Incarnon form's beside its own,
+ * flagged `incarnon`, so the metrics give the form's firing mode too and its perks can filter on it
+ * (BIBLE §14).
  */
-export const findWeapon = ({ weapons }: Library, id: string): Weapon => {
-  const weapon = must(weapons.get(id), `No weapon "${id}"`);
+export const findWeapon = (library: Library, { weaponId, modules }: Wielding): Weapon => {
+  const own = must(library.weapons.get(weaponId), `No weapon "${weaponId}"`);
+  const weapon = withModuleAttacks(own, modules, library);
   const { incarnon } = weapon;
   if (incarnon === undefined) return weapon;
   return { ...weapon, attacks: [...weapon.attacks, ...incarnon.attacks.map(formAttack)] };

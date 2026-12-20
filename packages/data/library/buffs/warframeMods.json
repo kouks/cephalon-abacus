@@ -992,6 +992,18 @@
           }
         }
       ]
+    },
+    {
+      "id": "coaction-drift",
+      "name": "Coaction Drift",
+      "source": "https://wiki.warframe.com/w/Coaction_Drift",
+      "gameVersion": "45.0.3",
+      "kind": "buff",
+      "compat": {
+        "slots": ["primary", "secondary", "melee", "archgun", "archmelee", "exalted"]
+      },
+      "auras": { "strength": 0.15, "effectiveness": 0.15 },
+      "effects": []
     }
   ]
 }

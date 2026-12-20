@@ -6,4 +6,7 @@ export const SHOT_WORDS: Readonly<Record<(typeof SHOT_TRIGGERS)[number], string>
   onBigCrit: 'on an orange crit or higher',
   onThreeWeakPointHits: 'on 3 weak point hits of one shot',
   onThreeOtherHits: 'on 3 other hits of one shot',
+  onSecondEnemyHit: 'on a shot through 2 enemies',
+  onThirdEnemyHit: 'on a shot through 3 enemies',
+  onOverguardHit: 'on an Overguard hit',
 };
