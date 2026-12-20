@@ -63,8 +63,11 @@ export const buildSchema = object({
    * again and again; `'form'`, one to turn a melee Incarnon form on as it runs out (§14). Absent: none.
    */
   heavyAt: z.union([positiveInt, z.literal('form')]).exactOptional(),
-  /** A heavy attack on each Tennokai opportunity too, with `heavyAt` or without (BIBLE §12). */
-  heavyOnOpportunity: z.literal(true).exactOptional(),
+  /**
+   * A heavy attack on Tennokai opportunities too, with `heavyAt` or without (BIBLE §12): `true`, on
+   * each; `'form'`, only to turn a melee Incarnon form on (§14). Absent: none but `heavyAt`'s.
+   */
+  heavyOnOpportunity: z.union([z.literal(true), z.literal('form')]).exactOptional(),
   /**
    * A stance in its slot, and the combo of it the build swings (BIBLE §12): with the normal attack,
    * each of the combo's hits is that attack at the hit's multipliers, and the headline is the

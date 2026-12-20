@@ -104,20 +104,32 @@ it('offers no heavy attack for a form where the weapon has none', async () => {
 
 it('heavy attacks on every Tennokai opportunity with a Tennokai mod (ABA-428)', async () => {
   const onChange = dialog(buildOf('gram-prime', STANCELESS), { hasTennokai: true });
-  await userEvent.click(screen.getByRole('switch', { name: 'Heavy on Tennokai' }));
+  await userEvent.click(screen.getByRole('button', { name: /Heavy on Tennokai/ }));
+  const options = screen.getAllByRole('option').map(({ textContent }) => textContent);
+  expect(options).toEqual(['Never', 'Every opportunity']);
+  await userEvent.click(screen.getByRole('option', { name: 'Every opportunity' }));
   expect(onChange.mock.lastCall?.[0].heavyOnOpportunity).toBe(true);
+});
+
+it('heavy attacks on Tennokai only to turn a melee Incarnon form on, where it has one (ABA-604)', async () => {
+  const onChange = dialog(
+    buildOf('innodem', { stance: { id: 'stanceless-dagger', combo: 'neutral' } }),
+    { hasTennokai: true },
+  );
+  await pick(/Heavy on Tennokai/, 'To activate Incarnon');
+  expect(onChange.mock.lastCall?.[0].heavyOnOpportunity).toBe('form');
 });
 
 it('stops heavy attacking on Tennokai, which leaves it out of the build', async () => {
   const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
   const onChange = dialog(build, { hasTennokai: true });
-  await userEvent.click(screen.getByRole('switch', { name: 'Heavy on Tennokai' }));
+  await pick(/Heavy on Tennokai/, 'Never');
   expect(onChange.mock.lastCall?.[0]).not.toHaveProperty('heavyOnOpportunity');
 });
 
 it('has no Heavy on Tennokai without a Tennokai mod, or on a heavy attack, which drops it', async () => {
   dialog(buildOf('gram-prime', STANCELESS));
-  expect(screen.queryByRole('switch', { name: 'Heavy on Tennokai' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /Heavy on Tennokai/ })).toBeNull();
   const build = buildOf('gram-prime', { ...STANCELESS, heavyOnOpportunity: true });
   const onChange = dialog(build, { hasTennokai: true });
   await pick(/Attack/, 'Heavy');

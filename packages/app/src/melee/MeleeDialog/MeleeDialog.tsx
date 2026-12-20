@@ -6,7 +6,6 @@ import { NumberField } from '@/ui/NumberField/NumberField';
 import { RadioGroup } from '@/ui/RadioGroup/RadioGroup';
 import { SegmentedControl } from '@/ui/SegmentedControl/SegmentedControl';
 import { Select } from '@/ui/Select/Select';
-import { SwitchField } from '@/ui/SwitchField/SwitchField';
 
 import type { MeleeContext } from '../meleeSetup';
 import * as styles from './MeleeDialog.css';
@@ -67,7 +66,7 @@ export const MeleeDialog = (props: MeleeDialogProps) => {
           {fields.heavy !== undefined && (
             <div className={styles.heavy}>
               <Select {...fields.heavy} />
-              {fields.tennokai !== undefined && <SwitchField {...fields.tennokai} />}
+              {fields.tennokai !== undefined && <Select {...fields.tennokai} />}
             </div>
           )}
         </div>

@@ -48,11 +48,11 @@ type From = {
 
 /** The heavy attack the next one is, if one, and its charge: a heavy attack's wind-up. */
 const turnTo = (
-  setup: Setup,
+  { cycle: swung, rotation }: Setup & { readonly rotation: RotationSetup },
   { second, ...turning }: Parameters<typeof heavyNextOf>[1] & Pick<From, 'second'>,
 ): Pick<Cycle, 'charge'> & Pick<Required<Turn>, 'heavyNext'> => {
-  const heavyNext = heavyNextOf(setup.rotation?.tennokai, turning);
-  const { cycle } = heavyOf(setup.rotation, { heavyNext, second }) ?? setup;
+  const heavyNext = heavyNextOf(rotation, turning);
+  const { cycle } = heavyOf(rotation, { heavyNext, second }) ?? { cycle: swung };
   return { heavyNext, charge: cycle.charge };
 };
 
@@ -65,11 +65,11 @@ const turnTo = (
 const turnOf = (setup: Setup, combo: ComboState | undefined, turning: From): Turn => {
   const { rotation } = setup;
   const rules = setup.combo?.rules;
-  const { from, at, inForm, opportunity, second } = turning;
+  const { from, at, inForm = false, opportunity, second } = turning;
   if (rotation === undefined || combo === undefined || rules === undefined) return { cycle: from };
-  const waits = rotation.form !== undefined && inForm === true;
-  const counted = !waits && countAt(combo, { at }, rules) >= rotation.at;
-  const { heavyNext, charge } = turnTo(setup, { counted, at, opportunity, second });
+  const count = countAt(combo, { at }, rules);
+  const turned = { count, inForm, at, opportunity, second };
+  const { heavyNext, charge } = turnTo({ ...setup, rotation }, turned);
   return { cycle: { ...from, charge }, heavyNext };
 };
 
@@ -80,9 +80,12 @@ export const firstTurn = (setup: Setup, combo: ComboState | undefined): Turn =>
 /** A shot's hits on its target, and on the others it reached, which add to the combo too (ABA-570). */
 type Hits = Parameters<typeof comboAfter>[2] & { readonly others?: readonly PelletHit[] };
 
-/** Whether the melee form is on as the next attack starts: on already, or turned on by this shot. */
+/**
+ * Whether the melee form is on as the next attack starts: on already, or turned on by this shot.
+ * Asked only where a heavy attack is for the form alone.
+ */
 const inFormAt = (setup: Setup, state: Fighting, { hits, next }: { hits: Hits; next: number }) => {
-  const form = setup.rotation?.form;
+  const form = setup.rotation?.form ?? setup.rotation?.tennokai?.wait.form;
   return form !== undefined && (isInForm(state, next) || hits.hits.some(turnsOn(form)));
 };
 

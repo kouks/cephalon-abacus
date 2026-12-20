@@ -25,7 +25,7 @@ const inForm = ({ collected }: Loadout, stacks: Stacks): Stacks =>
 /** Whether the fight lands a heavy attack: a heavy rule's, Tennokai's, or the firing mode's own. */
 const landsHeavy = ({ heavyAt, heavyOnOpportunity, attack }: Arming, { combo }: Loadout) =>
   heavyAt !== undefined ||
-  (heavyOnOpportunity === true && combo?.tennokai !== undefined) ||
+  (heavyOnOpportunity !== undefined && combo?.tennokai !== undefined) ||
   isHeavy(attack);
 
 /**

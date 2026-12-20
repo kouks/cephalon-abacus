@@ -42,6 +42,13 @@ describe('the column’s button (ABA-383)', () => {
     );
   });
 
+  it('names a heavy attack on Tennokai only to turn the Incarnon form on (ABA-604)', () => {
+    const build = buildOf('innodem', { heavyOnOpportunity: 'form' });
+    expect(buttonLines(build, { ...contextOf('innodem'), hasTennokai: true }).detail).toBe(
+      'No stance · Heavy on Tennokai to activate Incarnon',
+    );
+  });
+
   it('names the heavy attack from the combo it starts at, even 1x, and no stance', () => {
     const build = buildOf('gram-prime', {
       attackId: 'heavy',

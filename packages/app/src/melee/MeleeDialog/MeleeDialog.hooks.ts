@@ -21,8 +21,9 @@ import type { MeleeDialogProps } from './MeleeDialog';
 
 const NONE = 'none';
 
-/** A heavy attack only to turn the Incarnon form on, as the build says it (ABA-377). */
+/** A heavy attack only to turn the Incarnon form on, as the build says it (ABA-377, ABA-604). */
 const FORM = 'form';
+const EVERY = 'every';
 /** The most a weapon with no `comboMost` gets to: 12x. */
 const MOST = 12;
 /** More firing modes than this take a Select, not segments. */
@@ -84,6 +85,10 @@ const comboField = ({ build, context, onChange }: MeleeDialogProps) => {
   };
 };
 
+/** The choice to heavy attack only for the form, where the weapon has one. */
+const formOptions = (context: MeleeDialogProps['context']) =>
+  hasMeleeForm(context) ? [{ id: FORM, label: 'To activate Incarnon' }] : [];
+
 /** The heavy rule an option writes: none, one only to turn the Incarnon form on, or a multiplier. */
 const heavyAtOf = (id: string) => {
   if (id === NONE) return undefined;
@@ -102,7 +107,7 @@ const heavyField = ({ build, context, onChange }: MeleeDialogProps) => {
     label: 'Heavy attack',
     options: [
       { id: NONE, label: 'Never' },
-      ...(hasMeleeForm(context) ? [{ id: FORM, label: 'To activate Incarnon' }] : []),
+      ...formOptions(context),
       ...multipliers.map((at) => ({ id: String(at), label: `At ${String(at)}x combo` })),
     ],
     value: String(build.heavyAt ?? NONE),
@@ -110,15 +115,25 @@ const heavyField = ({ build, context, onChange }: MeleeDialogProps) => {
   };
 };
 
-/** A heavy attack on each Tennokai opportunity, beside the heavy rule, with a Tennokai mod (ABA-428). */
+/** What an option of Heavy on Tennokai writes: Never, nothing. */
+const ON_TENNOKAI: Record<string, true | 'form'> = { [FORM]: FORM, [EVERY]: true };
+
+/**
+ * A heavy attack on Tennokai opportunities, beside the heavy rule, with a Tennokai mod (ABA-428):
+ * never, only to turn a melee Incarnon form on (ABA-604), or on each.
+ */
 const tennokaiField = ({ build, context, onChange }: MeleeDialogProps) => {
   if (!context.hasTennokai || isHeavy(build, context)) return undefined;
   return {
     label: 'Heavy on Tennokai',
-    states: { on: 'Every opportunity', off: 'Never' },
-    isSelected: build.heavyOnOpportunity === true,
-    onChange: (isOn: boolean) => {
-      onChange(patchedBuild(build, { heavyOnOpportunity: isOn ? true : undefined }));
+    options: [
+      { id: NONE, label: 'Never' },
+      ...formOptions(context),
+      { id: EVERY, label: 'Every opportunity' },
+    ],
+    value: build.heavyOnOpportunity === true ? EVERY : (build.heavyOnOpportunity ?? NONE),
+    onChange: (id: string) => {
+      onChange(patchedBuild(build, { heavyOnOpportunity: ON_TENNOKAI[id] }));
     },
   };
 };
