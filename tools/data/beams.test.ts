@@ -80,9 +80,9 @@ describe('a beam ramps up and merges its multishot (ABA-587)', () => {
 
 describe('what a beam reaches past its target (BIBLE §18, ABA-588)', () => {
   it('is what the wiki’s pages give each', () => {
-    const reach = ATTACKS.flatMap(({ name, attack: { beam, throughBodies } }) => {
+    const reach = ATTACKS.flatMap(({ name, attack: { beam, throughBodies, locksOn } }) => {
       if (beam === undefined) return [];
-      const { radius, locksOn } = beam;
+      const { radius } = beam;
       const given = [
         ...(radius === undefined ? [] : [`${String(radius)} m wide`]),
         ...(throughBodies === undefined ? [] : [`through ${throughBodies}`]),

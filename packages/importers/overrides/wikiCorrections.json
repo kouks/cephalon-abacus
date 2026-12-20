@@ -953,6 +953,15 @@
         "Trigger": "Active"
       },
       "reason": "The wiki gives the sphere's pulses no ShotType, and \"DoT\" as a trigger: each reaches 6 m and falls off from its centre as the explosion does (its page), and the alt-fire shot sets them off (ABA-466)."
+    },
+    {
+      "entry": "Tenet Diplos",
+      "attack": "Lock-on Mode",
+      "fields": {
+        "BurstCount": 2,
+        "FireRate": 2
+      },
+      "reason": "Its page: aiming locks on and fires \"2 shots of seeking projectiles per target\", with a \"~0.5 second delay after the burst ends before being able to lock-on again (affected by fire rate)\". The data module gives the burst no count, and a fire rate of 1, a second between bursts (Pavel, ABA-467). No time to lock on: the page gives none."
     }
   ]
 }

@@ -4,7 +4,7 @@ import type { Context } from './fighting';
 import { foeOf } from './foes';
 import type { Fight } from './pellet';
 import { type Handled, type Pull, inReach, onBody, pulledOn } from './reached';
-import { lockedOn } from './beamLocks';
+import { lockedOn, spentOn } from './locks';
 import { withinBeam } from './beamRadius';
 import { burstsOnHit } from './splash';
 import type { Strike } from './strikes';
@@ -93,17 +93,22 @@ const hitsPast = (context: Context, handled: Handled, pull: Pull): readonly Pull
   return [...through.filter((each) => each !== pull), ...withinBeam(context, handled, hit)];
 };
 
-/**
- * What a shot hits past its target, each a pull of its own: those it goes through to, those within a
- * beam's radius, and the enemies it sends beams of their own at, with what each of those hits past
- * its own (BIBLE §18).
- */
-export const hitsBeyond = (context: Context, handled: Handled, pull: Pull): readonly Pull[] => {
+/** The enemies a shot sends shots or beams of their own at, but for those it goes through. */
+const lockedFrom = (context: Context, handled: Handled, pull: Pull) => {
   const behind = () =>
     lineOf(context, handled, pull.enemy)
       .filter((each) => each.beyond > 0 && touchedBy()(each))
       .map(({ enemy }) => enemy);
-  const locked = lockedOn(context, handled, { pull, behind });
+  return lockedOn(context, handled, { pull, behind });
+};
+
+/**
+ * What a shot hits past its target, each a pull of its own: those it goes through to, those within a
+ * beam's radius, and the enemies it sends shots or beams of their own at, with what each of those hits past
+ * its own (BIBLE §18).
+ */
+export const hitsBeyond = (context: Context, handled: Handled, pull: Pull): readonly Pull[] => {
+  const locked = lockedFrom(context, handled, pull);
   return [
     ...hitsPast(context, handled, pull),
     ...locked.flatMap((beam) => [beam, ...hitsPast(context, handled, beam)]),
@@ -118,5 +123,5 @@ export const hitsBeyond = (context: Context, handled: Handled, pull: Pull): read
 export const pierced = (context: Context, handled: Handled, pull: Pull): Handled =>
   hitsBeyond(context, handled, pull).reduce(
     (sofar, beyond) => pulledOn(context, sofar, beyond),
-    handled,
+    spentOn(handled, { pull, locked: lockedFrom(context, handled, pull).length }),
   );

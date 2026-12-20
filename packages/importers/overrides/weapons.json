@@ -206,8 +206,8 @@
       "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). It fires \"up to 3 beams that automatically target enemies within 10° of the reticle\", so two more enemies near its aim take one of their own; the data module has 1, which is all a lone enemy takes (ABA-588).",
       "attacks": {
         "incarnon-form": {
+          "locksOn": { "targets": 2, "angle": 10 },
           "beam": {
-            "locksOn": { "targets": 2, "angle": 10 },
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
           }
         }
@@ -218,8 +218,8 @@
       "reason": "Its form is a beam whose chain the data module doesn't have. Each of its beams chains to \"up to 2 nearby enemies within 10 meters of the initial target and subsequent targets struck by punch through, with each chain doing 80% of the previous one's damage\" (the Boar Incarnon Genesis page, BIBLE §18, ABA-154). It fires \"up to 3 beams that automatically target enemies within 10° of the reticle\", so two more enemies near its aim take one of their own; the data module has 1, which is all a lone enemy takes (ABA-588).",
       "attacks": {
         "incarnon-form": {
+          "locksOn": { "targets": 2, "angle": 10 },
           "beam": {
-            "locksOn": { "targets": 2, "angle": 10 },
             "chain": { "targets": 2, "range": 10, "share": 0.8, "hops": true }
           }
         }
@@ -1287,10 +1287,15 @@
     },
     {
       "weapon": "tenet-diplos",
-      "reason": "The wiki's Reload page: holstered, it \"transforms into an attaché case that reloads 8 rounds per second\", which the data module doesn't give: 8 of its 92 rounds a second. Shortcut: as a share, a bigger magazine would fill as fast, where the game's rounds wouldn't.",
+      "reason": "The wiki's Reload page: holstered, it \"transforms into an attaché case that reloads 8 rounds per second\", which the data module doesn't give: 8 of its 92 rounds a second. Shortcut: as a share, a bigger magazine would fill as fast, where the game's rounds wouldn't. Its lock-on targets \"up to 8 enemies within 60 meters\" and \"consumes 4 ammo (2 per pistol) per target\" (its page): 7 more than the target, each spending the burst's ammo again (ABA-467).",
       "fields": {
         "ammo": {
           "holsterReload": 0.0869565
+        }
+      },
+      "attacks": {
+        "lock-on-mode": {
+          "locksOn": { "targets": 7, "spends": true }
         }
       }
     },
