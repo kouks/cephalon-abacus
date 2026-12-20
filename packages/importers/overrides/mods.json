@@ -1792,7 +1792,6 @@
         "adaptation",
         "agility-drift",
         "antitoxin",
-        "archon-continuity",
         "archon-flow",
         "archon-stretch",
         "armored-agility",
@@ -1970,7 +1969,7 @@
       "reason": "Nothing but its Syndicate's radial effect reaches damage, and the engine has none yet (ABA-525)."
     },
     {
-      "modules": ["archon-vitality", "coaction-drift", "vigorous-swap"],
+      "modules": ["archon-continuity", "archon-vitality", "coaction-drift", "vigorous-swap"],
       "reason": "The library has it as a buff (`buffs/warframeMods.json`)."
     },
     {

@@ -4,6 +4,7 @@ import type { Proc } from '@abacus/data/schema/status';
 import type { Assumptions } from '@/assumptions';
 
 import { afflictions } from './afflictions';
+import { archonContinuity } from './archonContinuity';
 import { archonVitality } from './archonVitality';
 import { hunterMunitions } from './critProcs';
 import { debilitate } from './debilitate';
@@ -62,20 +63,21 @@ export type SpreadContext = Pick<ProcContext, 'stacks' | 'share'>;
  */
 export type SpreadHit = { readonly share: number; readonly reach: number; readonly likely: number };
 
-/** What a hook whose procs come on a crit alone reads besides: what the build's other hooks added. */
-export type CritContext = ProcContext & { readonly added: ReadonlyMap<string, number> };
+/** What a hook whose procs come after the others' reads besides: what `addProcs` hooks added. */
+export type LaterContext = ProcContext & { readonly added: ReadonlyMap<string, number> };
 
 /**
  * A mechanic effects can't express (BIBLE §14). It reads a context and returns changes, never
  * mutating either: `patchAttack` gives the attack a shot fires in place of the weapon's, and
- * `addProcs` the procs a hit adds to those it rolled, and `addCritProcs` those it adds if it crits,
- * after the others', as likely as it crits and of its crit tiers alone. `spreadHit` gives what of a
- * shot's hits reach the other enemies around its target, in a group fight.
+ * `addProcs` the procs a hit adds to those it rolled, `addLaterProcs` those it adds after the others',
+ * and `addCritProcs` those it adds then if it crits, as likely as it crits and of its crit tiers alone.
+ * `spreadHit` gives what of a shot's hits reach the other enemies around its target, in a group fight.
  */
 export type Hook = {
   readonly patchAttack?: (context: AttackContext, attack: Attack) => Attack;
   readonly addProcs?: (context: ProcContext, procs: readonly Proc[]) => readonly AddedProcs[];
-  readonly addCritProcs?: (context: CritContext, procs: readonly Proc[]) => readonly AddedProcs[];
+  readonly addLaterProcs?: (context: LaterContext, procs: readonly Proc[]) => readonly AddedProcs[];
+  readonly addCritProcs?: (context: LaterContext, procs: readonly Proc[]) => readonly AddedProcs[];
   readonly spreadHit?: (context: SpreadContext) => SpreadHit | undefined;
 };
 
@@ -91,6 +93,7 @@ export const HOOKS: ReadonlyMap<string, Hook> = new Map<string, Hook>([
   ['mod.point-attraction', { addProcs: pointAttraction }],
   ['mod.hunter-munitions', { addCritProcs: hunterMunitions }],
   ['mod.archon-vitality', { addProcs: archonVitality }],
+  ['mod.archon-continuity', { addLaterProcs: archonContinuity }],
   ['mod.amanata-pressure', { addProcs: amanataPressure }],
   ['arcane.melee-scourge', { addProcs: meleeScourge }],
   ['arcane.secondary-irradiate', { spreadHit: irradiate }],
