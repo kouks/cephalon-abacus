@@ -35,4 +35,9 @@ export const attackFlagSchema = z.enum([
    * melee's own, as Pressure Point's: a Tenet Grigori's Energy Disk (its page, ABA-479).
    */
   'universalDamage',
+  /**
+   * A shot its weapon's attacks send in its Incarnon form alone (Hate's spectral blade, ABA-482): its
+   * multishot is 0, and the form's passive gives it its own, as Volatile Rebound does a bounce's.
+   */
+  'formShot',
 ]);

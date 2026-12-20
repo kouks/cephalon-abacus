@@ -16,6 +16,7 @@ import {
 } from './primitives';
 import { progenitorSchema } from './progenitor';
 import { checkSharedStacks } from './sharedStacks';
+import { comboInputSchema } from './stance';
 import { compatTagSchema, slotSchema, stanceClassSchema, weaponClassSchema } from './weaponClass';
 
 const reloadShape = {
@@ -65,6 +66,11 @@ const meleeSchema = object({
   ranged: slugSchema.exactOptional(),
   /** Its second heavy attack, which a fight alternates with the first (ABA-396). Absent: one. */
   secondHeavy: slugSchema.exactOptional(),
+  /**
+   * A stance's combos whose every swing sets off what the normal attack does, at the swing's
+   * multiplier: Hate's spectral blade (ABA-482). Absent: none does, a stance naming its own waves.
+   */
+  swingsSetOff: list(comboInputSchema).exactOptional(),
 });
 
 const gauge = { perHit: positive, max: positive };

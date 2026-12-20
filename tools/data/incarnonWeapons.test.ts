@@ -77,7 +77,11 @@ describe('a melee Genesis form (BIBLE §14, ABA-481)', () => {
 
   /** Its +100% melee damage, which adds to Pressure Point's (the Genesis pages). */
   it.each(genesis.map(({ id }) => id))('%s swings twice as hard in its form', (weaponId) => {
-    const normal = (all: string) => normalOf(weaponId, all).perShot;
+    // The swing's base damage: the Destreza's form adds Puncture too, and Hate's a blade (ABA-482).
+    const normal = (all: string) =>
+      normalOf(weaponId, all).shots[0]?.shot.hits[0]?.hit.trace.factors.find(
+        ({ name }) => name === 'base',
+      )?.value ?? 0;
     expect(normal('off')).toBeGreaterThan(0);
     expect(normal('on') / normal('off')).toBeCloseTo(2, 9);
   });

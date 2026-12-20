@@ -101,8 +101,8 @@ const SETS = [
     file: 'melee.json',
     mapOf: meleeOf,
     least: 200,
-    // Destreza's Spectral Rapiers are attacks the library lacks; the rest are on attacks left out,
-    // heavy attacks and alt attacks with no rule (ABA-289).
+    // Destreza's Spectral Rapiers are an override's, with the row's share (ABA-482); the rest are on
+    // attacks left out, heavy attacks and alt attacks with no rule (ABA-289).
     unplaced: [
       'Destreza: Spectral Rapiers: no attack matches',
       'Destreza Prime: Spectral Rapiers: no attack matches',

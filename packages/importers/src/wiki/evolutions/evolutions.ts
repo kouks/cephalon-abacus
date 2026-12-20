@@ -2,6 +2,7 @@ import { EVOLUTION_PAGES } from '../modules';
 import type { Mapped } from '../overrides';
 import { slugOf } from '../read';
 import { effectsOf, readLines, refillsOf } from './lines';
+import { asNoted } from './pageNotes';
 import { FORM } from './rules';
 import type { EvolutionChoice, EvolutionTable } from './table';
 import { evolutionTableOf, linesFor } from './table';
@@ -32,9 +33,6 @@ type Fields = Readonly<Record<string, unknown>>;
 
 const IN_FORM = { trigger: 'incarnonFormActive', target: 'self' };
 
-/** Its page's notes: "Bonus base damage does not function" (ABA-481). */
-const NO_EFFECT: ReadonlySet<string> = new Set(['obex-armored-finisher']);
-
 /** A melee form swings the weapon's own attacks, so "in Incarnon Form" is while it is on. */
 const inMeleeForm = (effect: Fields): Fields => {
   const { filter, ...rest } = effect;
@@ -42,8 +40,8 @@ const inMeleeForm = (effect: Fields): Fields => {
 };
 
 const effectsFor = (id: string, lines: readonly string[], { weapon }: Context) => {
-  if (NO_EFFECT.has(id)) return [];
-  return weapon['slot'] === 'melee' ? effectsOf(lines).map(inMeleeForm) : effectsOf(lines);
+  const effects = weapon['slot'] === 'melee' ? effectsOf(lines).map(inMeleeForm) : effectsOf(lines);
+  return asNoted(id, effects);
 };
 
 const moduleOf = (choice: EvolutionChoice, context: Context, version: string) => {
