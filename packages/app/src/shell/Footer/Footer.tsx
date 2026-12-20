@@ -1,12 +1,17 @@
-import { Link } from 'react-aria-components';
+import { Button, Link } from 'react-aria-components';
 
 import * as styles from './Footer.css';
 
+export type FooterProps = {
+  /** Starts the tutorial, or picks it up. Absent: there is none here, as on the landing page. */
+  readonly onTutorial?: () => void;
+};
+
 /**
  * The credits on every screen, as `NOTICE.md` words them: the wiki's data and its licence, and DE's
- * polarity marks. After them, where the source is.
+ * polarity marks. After them, the build screen's tutorial and where the source is.
  */
-export const Footer = () => (
+export const Footer = ({ onTutorial }: FooterProps) => (
   <footer className={styles.footer}>
     <p className={styles.credits}>
       Game data from the{' '}
@@ -20,7 +25,12 @@ export const Footer = () => (
       ). Polarity and damage type marks © Digital Extremes. A fan project, not affiliated with
       Digital Extremes.
     </p>
-    <p className={styles.credits}>
+    <p className={styles.links}>
+      {onTutorial !== undefined && (
+        <Button className={styles.button} onPress={onTutorial}>
+          Tutorial
+        </Button>
+      )}
       <Link className={styles.link} href="https://github.com/kouks/cephalon-abacus">
         Source on GitHub
       </Link>
