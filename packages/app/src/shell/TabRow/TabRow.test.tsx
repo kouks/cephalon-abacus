@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import type { NavTabProps } from '../NavTab/NavTab';
@@ -74,4 +74,38 @@ it('puts the tabs with no room behind a menu, by kind, and opens the one picked'
   expect(items('Comparisons')).toEqual(['Tab e']);
   await userEvent.click(screen.getByRole('menuitem', { name: 'Tab e' }));
   expect(tabs.map(({ tab }) => vi.mocked(tab.onPress).mock.calls.length)).toEqual([0, 0, 0, 0, 1]);
+});
+
+it('gives the focus to the menu of the rest as a tab is moved out of sight from its own', async () => {
+  layOut(300);
+  const [a, b, c, d] = [
+    tabOf('a', 'build'),
+    tabOf('b', 'build'),
+    tabOf('c', 'build'),
+    tabOf('d', 'build'),
+  ];
+  const navRef = createRef<HTMLElement>();
+  const Moving = () => {
+    const [isMoved, setMoved] = useState(false);
+    const items = [{ id: 'right', label: 'Move right' }];
+    const moving = { ...b, actions: { ...b.actions, items, onAction: () => setMoved(true) } };
+    const builds = isMoved ? [a, c, moving, d] : [a, moving, c, d];
+    return (
+      <TabRow
+        navRef={navRef}
+        builds={builds}
+        comparisons={[]}
+        onAdd={vi.fn()}
+        onCompare={undefined}
+      />
+    );
+  };
+  render(<Moving />);
+  expect(overIds()).toEqual(['c']);
+  await userEvent.click(screen.getByRole('button', { name: 'Actions for b' }));
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Move right' }));
+  expect(overIds()).toEqual(['b']);
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '1 more' }));
+  });
 });

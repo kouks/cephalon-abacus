@@ -3,6 +3,8 @@ import { type DragTypes, type DropItem, isTextDropItem } from 'react-aria-compon
 import { useDrag } from 'react-aria-components/useDrag';
 import { useDrop } from 'react-aria-components/useDrop';
 
+import type { MenuProps } from '@/ui/Menu/Menu';
+
 import type { NavTabProps } from './NavTab';
 
 /** What a dragged tab carries, by kind: its id, under a type no other drag has. */
@@ -27,6 +29,13 @@ const useTip = () => {
     tip: { isOpen, onOpenChange: (next: boolean) => setOpen(next && isCut()) },
   };
 };
+
+/** Moved out of the row from its own menu, it can't take the focus back: the menu it went to does. */
+const restoreFocus: NonNullable<MenuProps['restoreFocus']> = ({ defaultTarget }) =>
+  defaultTarget
+    ?.closest('[data-over]')
+    ?.closest('nav')
+    ?.querySelector<HTMLElement>('[data-more] button') ?? defaultTarget;
 
 /** Its tab, a drag source of its id and a drop target of its kind's. */
 export const useNavTab = (props: NavTabProps) => {
@@ -53,6 +62,7 @@ export const useNavTab = (props: NavTabProps) => {
   });
   return {
     ...useTip(),
+    restoreFocus,
     item: {
       ref,
       'data-tab': id,

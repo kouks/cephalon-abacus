@@ -7,6 +7,7 @@ import {
   MenuSection,
   MenuTrigger,
   Popover,
+  type PopoverProps as AriaPopoverProps,
   Separator,
   SubmenuTrigger,
 } from 'react-aria-components';
@@ -14,7 +15,7 @@ import {
 import { Button, type ButtonProps } from '../Button/Button';
 import { Icon, type IconProps } from '../Icon/Icon';
 import * as list from '../OptionList/OptionList.css';
-import { type Option, sectionsOf } from '../options';
+import { checksOf, type Option, sectionsOf } from '../options';
 import { defined } from '../props';
 import * as styles from './Menu.css';
 import { useMenu } from './Menu.hooks';
@@ -48,17 +49,9 @@ export type MenuProps = {
   /** Opened from outside too, as a right-click on what it acts on opens it (ABA-477). */
   readonly isOpen?: boolean;
   readonly onOpenChange?: (isOpen: boolean) => void;
+  /** Where the focus goes as it closes, if not back to its button. */
+  readonly restoreFocus?: AriaPopoverProps['restoreFocus'];
 };
-
-/** A list of settings is checkboxes, which a press toggles (`onAction`) without closing it. */
-const checksOf = (items: readonly MenuItemOption[]) =>
-  items.every((item) => item.isChecked !== undefined)
-    ? {
-        selectionMode: 'multiple' as const,
-        selectedKeys: items.filter((item) => item.isChecked).map((item) => item.id),
-        shouldCloseOnSelect: false,
-      }
-    : {};
 
 type ItemProps = {
   readonly item: MenuProps['items'][number];
@@ -121,7 +114,11 @@ export const Menu = (props: MenuProps) => {
   return (
     <MenuTrigger {...defined({ isOpen: props.isOpen, onOpenChange: props.onOpenChange })}>
       {isValidElement(props.trigger) ? props.trigger : <Button {...props.trigger} />}
-      <Popover className={list.popover} offset={4}>
+      <Popover
+        className={list.popover}
+        offset={4}
+        {...defined({ restoreFocus: props.restoreFocus })}
+      >
         <AriaMenu
           className={list.list}
           onAction={handleAction}

@@ -28,7 +28,7 @@ export type NavTabProps = {
  * label too long for it is cut, and whole in its tooltip.
  */
 export const NavTab = (props: NavTabProps) => {
-  const { item, name, tip } = useNavTab(props);
+  const { item, name, tip, restoreFocus } = useNavTab(props);
   return (
     <li {...item} className={styles.item}>
       <Tooltip content={props.label} placement="bottom" {...tip}>
@@ -38,7 +38,7 @@ export const NavTab = (props: NavTabProps) => {
           </span>
         </Button>
       </Tooltip>
-      <Menu {...props.actions} />
+      <Menu {...props.actions} restoreFocus={restoreFocus} />
     </li>
   );
 };
