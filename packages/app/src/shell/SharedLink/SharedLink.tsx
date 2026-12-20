@@ -6,8 +6,11 @@ import { Loading } from '@/ui/Loading/Loading';
 import { useSharedLink } from './SharedLink.hooks';
 
 export type SharedLinkProps = {
-  /** Loads the user's items the link carries, before the build screen asks for its library. */
-  readonly engine: Pick<Engine, 'userFiles'>;
+  /**
+   * Has the library, which names the link's items, and loads the user's it carries before the build
+   * screen asks for it.
+   */
+  readonly engine: Pick<Engine, 'library' | 'userFiles'>;
 };
 
 /**

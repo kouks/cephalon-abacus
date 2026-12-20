@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { comparing } from '@/testing/comparing';
+import { engineNow } from '@/testing/engine';
 import { memoryStorage } from '@/testing/storage';
 import * as toasts from '@/ui/toasts';
 
@@ -14,7 +15,7 @@ afterEach(() => {
 const toastOf = async (builds: typeof comparing) => {
   vi.stubGlobal('navigator', { clipboard: { writeText: vi.fn(() => Promise.resolve()) } });
   const shown = vi.spyOn(toasts, 'showToast');
-  await shareBuilds(builds, memoryStorage());
+  await shareBuilds(builds, { engine: engineNow, storage: memoryStorage() });
   return shown.mock.calls[0]?.[0];
 };
 

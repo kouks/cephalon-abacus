@@ -22,14 +22,20 @@ const heldIn = (builds: Builds) => {
   return `the ${String(comparedOf(comparingIn(builds, shown)).length)} compared builds, their rivens`;
 };
 
+type Sharing = { readonly engine: Pick<Engine, 'library'>; readonly storage?: Kept };
+
 /**
  * Copies a link to the build on screen, or on Compare the builds compared (ABA-417), the rivens and
  * other items of the user's they use, the target and the graphs the browser keeps, and says so, or
  * that it couldn't (ABA-403).
  */
-export const shareBuilds = async (builds: Builds, storage: Kept = browserStorage()) => {
+export const shareBuilds = async (
+  builds: Builds,
+  { engine, storage = browserStorage() }: Sharing,
+) => {
   const files = usedIn(sharedOf(builds), loadUserFiles(storage));
-  const url = `${location.origin}/share#${await hashOf(builds, loadGraphs(storage), files)}`;
+  const link = { builds, graphs: loadGraphs(storage), files };
+  const url = `${location.origin}/share#${hashOf(link, await engine.library())}`;
   try {
     await navigator.clipboard.writeText(url);
     showToast({

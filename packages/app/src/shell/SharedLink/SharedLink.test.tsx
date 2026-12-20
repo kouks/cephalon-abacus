@@ -7,6 +7,7 @@ import { rivenIdOf } from '@abacus/data/riven/rivenId';
 import { DEFAULT_GRAPHS } from '@/sample/layout';
 import { browserStorage, loadGraphs } from '@/sample/stored';
 import { makeEngineNow } from '@/testing/engine';
+import { library } from '@/testing/library';
 import { felarxRiven, userModules } from '@/testing/userRiven';
 import { saveUserFiles } from '@/user/userFiles';
 
@@ -31,7 +32,8 @@ const GRAPHS = [{ id: 'theirs', title: 'Theirs', series: ['health'] as const }];
 
 it('keeps the link’s builds beside the player’s, and its graphs, then opens the build screen', async () => {
   saveBuilds(browserStorage(), labelBuild(DEFAULT_BUILDS, '1', 'Mine'));
-  open(await hashOf(labelBuild(DEFAULT_BUILDS, '1', 'Theirs'), GRAPHS));
+  const theirs = labelBuild(DEFAULT_BUILDS, '1', 'Theirs');
+  open(hashOf({ builds: theirs, graphs: GRAPHS }, library));
   expect(screen.getByRole('status')).toBeTruthy();
   expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
   const kept = loadBuilds(browserStorage());
@@ -71,7 +73,8 @@ it('keeps a riven of the player’s id with other stats under the id its stats m
   saveBuilds(browserStorage(), labelBuild(DEFAULT_BUILDS, '1', 'Mine'));
   const engine = makeEngineNow();
   const link = withModule(labelBuild(DEFAULT_BUILDS, '1', 'Theirs'), felarxRiven.id);
-  open(await hashOf(link, GRAPHS, [userModules(theirs)]), engine);
+  const files = [userModules(theirs)];
+  open(hashOf({ builds: link, graphs: GRAPHS, files }, library), engine);
   expect(await screen.findByText('Build screen at no hash')).toBeTruthy();
   const renamed = rivenIdOf(theirs);
   const kept = loadBuilds(browserStorage())?.builds.at(-1)?.build.modules;
