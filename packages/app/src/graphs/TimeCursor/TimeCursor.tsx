@@ -70,7 +70,7 @@ const Tip = ({ reading, style }: { readonly reading: Reading; readonly style: ob
 export const TimeCursor = (props: TimeCursorProps) => {
   const { area, plot, slider, thumb, description, tip } = useTimeCursor(props);
   return (
-    <div className={styles.area} {...area}>
+    <div className={styles.area} data-tutorial="lanes" {...area}>
       {props.children}
       <div className={styles.overlay}>
         <div ref={plot} className={styles.plot}>

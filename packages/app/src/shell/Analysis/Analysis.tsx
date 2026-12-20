@@ -30,9 +30,9 @@ export type AnalysisProps = {
 
 /** One band: the fight's runs all told, and one of them, picked there or by its cards, in full. */
 export const Analysis = (props: AnalysisProps) => {
-  const { runs, sample } = useAnalysis(props);
+  const { isPicked, runs, sample } = useAnalysis(props);
   return (
-    <div className={band}>
+    <div className={band} data-tutorial={isPicked ? 'picked-run' : undefined}>
       <RunsSection
         library={props.library}
         scenario={props.scenario}

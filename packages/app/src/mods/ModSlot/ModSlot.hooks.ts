@@ -115,6 +115,7 @@ export const useModSlot = (props: ModSlotProps) => {
       ...dragProps,
       className: styles.zone,
       'data-next': props.isNext,
+      'data-tutorial': props.kind === 'arcane' ? 'arcane' : undefined,
       onContextMenu: removeOnContextMenu(props),
       'data-drop-target': isDropTarget || undefined,
       'data-dragging': isDragged || undefined,

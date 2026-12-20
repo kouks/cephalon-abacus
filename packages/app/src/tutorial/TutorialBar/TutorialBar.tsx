@@ -1,7 +1,8 @@
 import { subhead } from '@/ui/Band.css';
 import { Button } from '@/ui/Button/Button';
+import { defined } from '@/ui/props';
 
-import type { Seen } from '../steps';
+import type { Seen } from '../step';
 import type { Tutorial } from '../tutorial';
 import * as styles from './TutorialBar.css';
 import { useTutorialBar } from './TutorialBar.hooks';
@@ -33,12 +34,12 @@ const Where = ({ part, pips, count }: NonNullable<Bar['step']>) => (
 );
 
 /**
- * The tutorial's step at the foot of the screen: where it is, what to do, and Skip step, or Next
- * where it is there to read. What holds it is always on the page, so that a screen reader says the
+ * The tutorial's step at the foot of the screen: where it is, what to do, Show me, which goes to the
+ * control it means, with a ring on it, and Skip step, or Next where it is there to read. What holds it is always on the page, so that a screen reader says the
  * bar as it comes and each new step.
  */
 export const TutorialBar = (props: TutorialBarProps) => {
-  const { barRef, step, handleSkip, handleNext, handleClose } = useTutorialBar(props);
+  const { barRef, step, handleShow, handleSkip, handleNext, handleClose } = useTutorialBar(props);
   return (
     <div className={styles.foot} aria-live="polite">
       {step !== undefined && (
@@ -49,6 +50,9 @@ export const TutorialBar = (props: TutorialBarProps) => {
             <p className={styles.text}>{step.text}</p>
           </div>
           <div className={styles.actions} aria-live="off">
+            <Button onPress={handleShow} {...defined({ disabledReason: step.whyNotShown })}>
+              Show me
+            </Button>
             {step.isToDo ? (
               <Button variant="ghost" onPress={handleSkip}>
                 Skip step

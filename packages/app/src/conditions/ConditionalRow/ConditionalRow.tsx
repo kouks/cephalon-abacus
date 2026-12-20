@@ -66,7 +66,7 @@ export const ConditionalRow = (props: ConditionalRowProps) => {
         )}
       </span>
       <Fields fields={props.fields} row={row} />
-      <span className={styles.control}>
+      <span className={styles.control} data-tutorial={row.mark}>
         {props.setBy !== undefined && <span className={styles.note}>{props.setBy}</span>}
         {row.hasControl &&
           (row.isToggle ? <Switch {...row.toggle} /> : <Stepper {...row.stepper} />)}

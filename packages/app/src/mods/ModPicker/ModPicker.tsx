@@ -79,7 +79,7 @@ const Title = ({ toggle }: Pick<HeadProps, 'toggle'>) => (
 const Head = (picker: HeadProps) => (
   <div className={styles.head}>
     <Title toggle={picker.toggle} />
-    <div className={styles.search}>
+    <div className={styles.search} data-tutorial="mod-search">
       <SearchField
         label={picker.searchLabel}
         value={picker.search}

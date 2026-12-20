@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 
 import { memoryStorage } from '@/testing/storage';
 
-import { PARTS, type Seen, STEPS } from './steps';
+import { PARTS, type Seen } from './step';
+import { STEPS } from './steps';
 import { loadTutorial, saveTutorial, TUTORIAL_KEY } from './storedTutorial';
 import {
   closed,
@@ -25,6 +26,9 @@ const BARE: Seen = {
   hasBuff: false,
   isMonteCarlo: false,
   hasRuns: false,
+  targetDialog: 'unseen',
+  pickedRun: 'unseen',
+  openShot: 'unseen',
 };
 
 const at = (title: string) => {
@@ -44,12 +48,17 @@ it('has thirteen steps in five parts, 2, 3, 2, 2 and 4, each part’s together',
 });
 
 it.each<[string, Partial<Seen>, Partial<Seen>]>([
+  ['Pick a target', { targetDialog: 'there' }, { targetDialog: 'gone' }],
   ['Add a mod', {}, { mods: 1 }],
   ['Four more', { mods: 4 }, { mods: 5 }],
   ['Add an arcane', { mods: 9 }, { hasArcane: true }],
   ['Set a conditional', { hasArcane: true }, { isConditionalSet: true }],
   ['Add a buff', { isConditionalSet: true }, { hasBuff: true }],
   ['Run it as Monte Carlo', { isMonteCarlo: true }, { hasRuns: true }],
+  ['Pick a run', { hasRuns: true }, { pickedRun: 'there' }],
+  // Run again after a pick, the fight goes back to its median: it was picked all the same.
+  ['Pick a run', { hasRuns: true }, { pickedRun: 'gone' }],
+  ['Events', { openShot: 'there' }, { openShot: 'gone' }],
 ])('moves on from %s once it is done, not before', (title, before, done) => {
   expect(titleAfter(title, before)).toBe(title);
   expect(titleAfter(title, done)).not.toBe(title);

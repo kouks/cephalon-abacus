@@ -1,10 +1,13 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 import { setElementVars } from '@vanilla-extract/dynamic';
 
 import { footRoom } from '@/ui/FootRoom.css';
 
-import { PARTS, STEPS } from '../steps';
+import { isHidden, showMe, targetOf, watchPage } from '../page';
+import { RING } from '../Ring.css';
+import { PARTS, type Step } from '../step';
+import { STEPS } from '../steps';
 import { closed, isToDo, passing, stepOf, textOf, type Tutorial } from '../tutorial';
 import type { TutorialBarProps } from './TutorialBar';
 
@@ -38,10 +41,36 @@ const useFootRoom = () =>
     };
   }, []);
 
+/** The control the step means, with the ring on it, as the page changes under it. */
+const useRing = (step: Step | undefined) => {
+  const target = useSyncExternalStore(
+    watchPage,
+    () => step && targetOf(step),
+    () => undefined,
+  );
+  const isUnderDialog = useSyncExternalStore(
+    watchPage,
+    () => target !== undefined && isHidden(target),
+    () => false,
+  );
+  useEffect(() => {
+    target?.setAttribute(RING, '');
+    return () => target?.removeAttribute(RING);
+  }, [target]);
+  return { target, isUnderDialog };
+};
+
+/** Why Show me has nothing to show, if it has nothing. */
+const whyNotShown = ({ target, isUnderDialog }: ReturnType<typeof useRing>) => {
+  if (target === undefined) return 'It isn’t on the screen now: open a build’s tab';
+  return isUnderDialog ? 'Close the dialog first' : undefined;
+};
+
 /** The step on now in words, and what passes it: none while the tutorial is closed. */
 export const useTutorialBar = ({ tutorial, seen, onChange }: TutorialBarProps) => {
   const barRef = useFootRoom();
   const step = stepOf(tutorial);
+  const ring = useRing(step);
   if (step === undefined) return { barRef, step };
   return {
     barRef,
@@ -52,6 +81,10 @@ export const useTutorialBar = ({ tutorial, seen, onChange }: TutorialBarProps) =
       title: step.title,
       text: textOf(step, seen),
       isToDo: isToDo(step, seen),
+      whyNotShown: whyNotShown(ring),
+    },
+    handleShow: () => {
+      if (ring.target !== undefined) showMe(ring.target);
     },
     handleSkip: () => onChange(passing(tutorial, 'skipped')),
     handleNext: () => onChange(passing(tutorial, 'done')),

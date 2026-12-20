@@ -31,7 +31,7 @@ export const ModGrid = (props: ModGridProps) => {
   const grid = useModGrid(props);
   return (
     <div className={styles.grid}>
-      <div className={styles.slots}>
+      <div className={styles.slots} data-tutorial="mods">
         {grid.mods.map((slot) => (
           <ModSlot key={slot.label} {...slot} />
         ))}

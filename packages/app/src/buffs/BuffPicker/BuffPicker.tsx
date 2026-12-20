@@ -50,7 +50,7 @@ export const BuffPicker = (props: BuffPickerProps) => {
       <div className={styles.rail}>
         <SegmentedControl label="Groups" orientation="vertical" {...picker.rail} />
       </div>
-      <div className={styles.list}>
+      <div className={styles.list} data-tutorial="buff-list">
         <div className={styles.search}>
           <SearchField
             label="Search buffs and debuffs"

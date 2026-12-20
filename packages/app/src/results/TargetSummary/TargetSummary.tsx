@@ -40,7 +40,7 @@ export const TargetSummary = (props: TargetSummaryProps) => {
         {shown.formation !== undefined && (
           <FormationPicture formation={shown.formation} library={props.library} />
         )}
-        <h2 className={styles.target}>
+        <h2 className={styles.target} data-tutorial="target">
           <Button className={styles.change} aria-label={changeLabel} onPress={props.onChange}>
             {target}
             <Icon name="chevronDown" />

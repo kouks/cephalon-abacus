@@ -17,8 +17,10 @@ import type { AnalysisProps } from './Analysis';
 const usePicked = (fight: SimulationResult | undefined) => {
   const [picked, setPicked] = useState<{ fight: SimulationResult; run: number }>();
   const median = fight?.spread?.picks.median;
+  const isPicked = picked !== undefined && picked.fight === fight;
   return {
-    run: picked !== undefined && picked.fight === fight ? picked.run : median,
+    isPicked,
+    run: isPicked ? picked.run : median,
     handlePick: (run: number) => {
       if (fight !== undefined) setPicked({ fight, run });
     },
@@ -75,10 +77,11 @@ const runFightOf = ({ fight, isStale }: Sample) =>
 /** The run picked among the fight's, and that run fought again in full to draw. */
 export const useAnalysis = (props: AnalysisProps) => {
   const { engine, library, scenario, fight, fightScenario, tab } = props;
-  const { run, handlePick } = usePicked(fight);
+  const { isPicked, run, handlePick } = usePicked(fight);
   const sample = useSampleRun(engine, { scenario: fightScenario, run, tab });
   const weapon = library.weapons.get(scenario.build.weaponId);
   return {
+    isPicked,
     runs: { onPick: handlePick, ...(run === undefined ? {} : { run }), ...runFightOf(sample) },
     sample: {
       weapon: weapon?.name ?? wordsOf(scenario.build.weaponId),
