@@ -1,0 +1,9 @@
+import type { SHOT_TRIGGERS } from '@abacus/data/schema/shotTriggers';
+
+/** The triggers a shot's hits meet by where they land, or how many do. */
+export const SHOT_WORDS: Readonly<Record<(typeof SHOT_TRIGGERS)[number], string>> = {
+  onHitTogether: 'on hit',
+  onBigCrit: 'on an orange crit or higher',
+  onThreeWeakPointHits: 'on 3 weak point hits of one shot',
+  onThreeOtherHits: 'on 3 other hits of one shot',
+};

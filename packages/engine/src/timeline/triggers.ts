@@ -12,6 +12,7 @@ import type { TimelineEvent } from './events';
 import { gateShare } from './gate';
 import { anyOf, isOwn, tierShare } from './ownHits';
 import type { PelletHit } from './pellet';
+import { shotCounts } from './shotCounts';
 import { type HitOn, shotHits } from './shotHits';
 import type { Met } from './switches';
 
@@ -109,9 +110,9 @@ const killMet = ({ kind }: TimelineEvent, { roller, weakPoint, isMelee }: Readin
 /**
  * The triggers an event met (BIBLE §13): each hit's headshot, weak point hit, crit and procs, and
  * that it did neither (crits and procs are rolled apart), as likely as each; a normal melee attack
- * that hits; a shot that hits, and one with a big crit; a fuse that runs out; a break of the enemy's shields, by a hit or
- * a tick; the end of a reload but one a cast took the place of; a cast; and a kill, on a weak point
- * as often as the shots aim at one, and a melee one with a melee weapon.
+ * that hits; a shot that hits, with a big crit or three pellets in one place; a fuse that runs out; a
+ * break of shields, by a hit or a tick; a reload's end but a cast's; a cast; and a kill, as likely on
+ * a weak point as aimed, and a melee one with a melee weapon.
  */
 export const metAt = ({ event, before, after, hits, fuses }: Happened, reading: Reading): Met =>
   tally([
@@ -119,6 +120,7 @@ export const metAt = ({ event, before, after, hits, fuses }: Happened, reading: 
     ['onNormalMeleeHit', normalMeleeHit({ event, hits })],
     ...shotHits({ event, hits }),
     ['onHitTogether', fuses],
+    ...shotCounts(event, hits),
     ['onShieldBreak', shieldsBroken(before, after, event.at)],
     ...reloadMet(event, reading),
     ...(event.kind === 'cast' ? [['onAbilityCast', 1] as const] : []),

@@ -5,6 +5,7 @@ import { NEVER_MET } from '@abacus/data/schema/neverMet';
 import type { HitTrace } from '@abacus/engine';
 
 import { EVOLUTION_WORDS } from './evolutionWords';
+import { SHOT_WORDS } from './shotWords';
 
 /** One of a build's conditionals, as the engine lists it in a hit's trace (BIBLE §13). */
 export type Switched = NonNullable<HitTrace['switches']>[number];
@@ -21,9 +22,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   onPlainHit: 'on a hit that neither crits nor procs',
   onNormalMeleeHit: 'on a normal melee hit',
   onHit: 'on hit',
-  onHitTogether: 'on hit',
   onStatus: 'on status',
-  onBigCrit: 'on an orange crit or higher',
   onReload: 'on reload',
   onShieldBreak: 'on shield break',
   onDamaged: 'when damaged',
@@ -64,6 +63,7 @@ const TRIGGER_WORDS: Readonly<Record<Named, string>> = {
   whileLastInMagazine: 'on the last shot of a magazine',
   whileOutsideField: 'shot from outside its field',
   incarnonFormActive: 'in Incarnon form',
+  ...SHOT_WORDS,
   ...EVOLUTION_WORDS,
 };
 

@@ -377,6 +377,42 @@
       ]
     },
     {
+      "id": "shotgun-chipflip",
+      "name": "Shotgun Chipflip",
+      "source": "https://wiki.warframe.com/w/Shotgun_Chipflip",
+      "gameVersion": "45.0.5.1",
+      "kind": "arcane",
+      "rank": { "max": 5, "perRank": [1, 1, 1, 1, 1, 1] },
+      "rarity": "rare",
+      "description": [
+        "Weak Point hits with 3 pellets: +150% Critical Hit Chance for 5s.",
+        "Non-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s."
+      ],
+      "compat": { "slots": ["primary"], "classes": ["shotgun"] },
+      "effects": [
+        {
+          "bucket": "crit.chance",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onThreeWeakPointHits",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 5 }
+          }
+        },
+        {
+          "bucket": "crit.damage",
+          "op": "STACKING_MULTIPLY",
+          "value": 1.5,
+          "condition": {
+            "trigger": "onThreeOtherHits",
+            "target": "self",
+            "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 5 }
+          }
+        }
+      ]
+    },
+    {
       "id": "shotgun-vendetta",
       "name": "Shotgun Vendetta",
       "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",

@@ -1,0 +1,13 @@
+/** What a shot's hits meet by where they land, or how many do (`timeline/shotCounts.ts`). */
+export const SHOT_TRIGGERS = [
+  /**
+   * Hits of the weapon's own that land together, once however many, but once an enemy a projectile
+   * hits, or Blast stacks whose fuse runs out: Secondary Enervate (Pavel, ABA-609).
+   */
+  'onHitTogether',
+  /** Hits that land together have an orange crit or higher, once however many: Secondary Enervate's reset. */
+  'onBigCrit',
+  /** A shot's pellets hit weak points three times or more, or elsewhere as often: Shotgun Chipflip. */
+  'onThreeWeakPointHits',
+  'onThreeOtherHits',
+] as const;
