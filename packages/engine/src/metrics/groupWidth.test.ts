@@ -113,8 +113,8 @@ describe.each(['expected', 'montecarlo'])('a shot’s width in a group, in %s (A
 
   it('leaves one in front of the target to a beam of its own, where the weapon has more', () => {
     const ramp = { rampStartPct: 1, rampTime: 0.1, decayDelay: 0, decayTime: 0 };
-    const beam = { ...ramp, locksOn: { targets: 1, angle: 10 } };
-    const change = { shotType: 'continuous', beam, flags: ['mergeMultishotHits'] };
+    const locksOn = { targets: 1, angle: 10 };
+    const change = { shotType: 'continuous', beam: ramp, locksOn, flags: ['mergeMultishotHits'] };
     const places = FILE.slice(0, 2);
     expect(hitOf({ change, places, heavy: 1, mode })).toEqual([true, true]);
   });

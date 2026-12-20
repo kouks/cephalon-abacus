@@ -10022,6 +10022,26 @@
           "punchThrough": 1,
           "projectileSpeed": 50,
           "flags": ["canHeadshot", "canCrit"]
+        },
+        {
+          "id": "lock-on-mode",
+          "name": "Lock-on Mode",
+          "damage": { "impact": 11.2, "puncture": 9, "slash": 7.8 },
+          "trigger": "burst",
+          "shotType": "projectile",
+          "multishot": 1,
+          "critChance": 0.36,
+          "critMultiplier": 2.2,
+          "statusChance": 0.14,
+          "fireRate": 2,
+          "ammoCost": 2,
+          "burstCount": 2,
+          "burstDelay": 0.06,
+          "locksOn": { "targets": 7, "spends": true },
+          "range": 60,
+          "projectileSpeed": 200,
+          "gunCOMode": "multiplicative",
+          "flags": ["canHeadshot", "canCrit"]
         }
       ]
     },

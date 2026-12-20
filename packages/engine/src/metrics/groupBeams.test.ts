@@ -15,18 +15,20 @@ type Beaming = {
   /** The brutes' places, the target's first. */
   readonly at: readonly Place[];
   readonly beam?: object;
+  readonly locksOn?: object;
   readonly change?: object;
   readonly modules?: readonly { readonly id: string }[];
   readonly mode: string;
 };
 
 /** What each brute takes from one tick, with no crits or procs. */
-const takenOf = ({ at, beam = {}, change = {}, modules = [], mode }: Beaming) => {
+const takenOf = ({ at, beam = {}, locksOn, change = {}, modules = [], mode }: Beaming) => {
   const attack = attackOf('beam', {
     ...{ critChance: 0, statusChance: 0, fireRate: 0.01, damage: { impact: 10 } },
     shotType: 'continuous',
     beam: { rampStartPct: 1, rampTime: 0.1, decayDelay: 0, decayTime: 0, ...beam },
     flags: ['mergeMultishotHits'],
+    ...(locksOn && { locksOn }),
     ...change,
   });
   const placed = at.map(([x, y]) => ({ id: 'brute', x, y }));
@@ -116,9 +118,9 @@ describe.each(['expected', 'montecarlo'])('a beam’s sets of chains, in %s (BIB
 
 describe.each(['expected', 'montecarlo'])('a beam for each enemy near its aim, in %s', (mode) => {
   const [tick = 0] = takenOf({ at: [TARGET], mode });
-  const beam = { locksOn: { targets: 2, angle: 10 } };
+  const locksOn = { targets: 2, angle: 10 };
   const sharesOf = (beaming: Omit<Beaming, 'mode'>) =>
-    takenOf({ beam, ...beaming, mode }).map((taken) => Math.round((taken / tick) * 1e6) / 1e6);
+    takenOf({ locksOn, ...beaming, mode }).map((taken) => Math.round((taken / tick) * 1e6) / 1e6);
 
   it('goes to the two nearest it, within its angle: the Boar’s form (ABA-588)', () => {
     expect(sharesOf({ at: [TARGET, [1, 10], [-1.5, 10], [2.5, 10]] })).toEqual([1, 1, 1, 0]);
@@ -137,10 +139,10 @@ describe.each(['expected', 'montecarlo'])('a beam for each enemy near its aim, i
 
   it('goes through its enemy and chains from it as the first does', () => {
     const at: Place[] = [TARGET, [1, 10], [1.2, 12]];
-    const one = { locksOn: { targets: 1, angle: 10 } };
-    expect(sharesOf({ at, beam: one })).toEqual([1, 1, 0]);
-    expect(sharesOf({ at, beam: one, change: { punchThrough: 0.5 } })).toEqual([1, 1, 1]);
+    const one = { targets: 1, angle: 10 };
+    expect(sharesOf({ at, locksOn: one })).toEqual([1, 1, 0]);
+    expect(sharesOf({ at, locksOn: one, change: { punchThrough: 0.5 } })).toEqual([1, 1, 1]);
     const chain = { targets: 1, range: 1.2, share: 0.5 };
-    expect(sharesOf({ at: [TARGET, [1, 10]], beam: { ...beam, chain } })).toEqual([1.5, 1.5]);
+    expect(sharesOf({ at: [TARGET, [1, 10]], beam: { chain } })).toEqual([1.5, 1.5]);
   });
 });

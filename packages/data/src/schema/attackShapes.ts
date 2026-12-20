@@ -34,6 +34,17 @@ export const aoeSchema = object({
   'An explosion is no stronger at its radius than in its centre',
 );
 
+/**
+ * How many more enemies than its target it sends a shot or beam of their own at, the nearest its aim,
+ * within its range and `angle` degrees of it where it has one: the Boar form's beams, and the Tenet
+ * Diplos's lock-on, which `spends` the shot's ammo again on each (their pages, BIBLE §18).
+ */
+export const locksOnSchema = object({
+  targets: positiveInt,
+  angle: positive.exactOptional(),
+  spends: z.literal(true).exactOptional(),
+});
+
 export const beamSchema = object({
   rampStartPct: positive,
   rampTime: positive,
@@ -46,11 +57,6 @@ export const beamSchema = object({
    * multishot: a flamethrower's blast, the Torid's form (BIBLE §18).
    */
   radius: positive.exactOptional(),
-  /**
-   * How many more enemies it sends a beam of their own at, the nearest its aim and within `angle`
-   * degrees of it: the Boar's form (BIBLE §18).
-   */
-  locksOn: object({ targets: positiveInt, angle: positive }).exactOptional(),
   /**
    * The enemies its beam chains to past its target, within `range` metres of the target, or of the
    * one before where it `hops`, each at `share` of the beam's damage, or of the one before's

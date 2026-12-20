@@ -71,7 +71,7 @@ const onFire = (context: Context, state: Fighting, event: Fire) => {
   const others = context.hits.slice(from);
   const melee = meleeAfter(armed, state, { at, hits: pulled.hits, roller, others });
   const sniper = sniperAfter(armed.sniper, state.sniper, { at, hits: pulled.hits });
-  const cycled = advance(melee.cycle, { state: state.cycle, event }, roller);
+  const cycled = advance(melee.cycle, { state: after.state.cycle, event }, roller);
   return {
     state: {
       ...after.state,
