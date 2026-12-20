@@ -104,3 +104,11 @@ it.each([
   for (const weaponId of named) expect(fits(buff, weaponOf(weaponId))).toBe(true);
   for (const weaponId of not) expect(fits(buff, weaponOf(weaponId))).toBe(false);
 });
+
+it('fits a universal gun bonus to a melee weapon that sends a shot it reaches, and no other (ABA-479)', () => {
+  for (const id of ['arcane-arachne', 'vigorous-swap']) {
+    expect(fits(moduleOf(id), weaponOf('tenet-grigori'))).toBe(true);
+    expect(fits(moduleOf(id), weaponOf('skana'))).toBe(false);
+  }
+  expect(fits(moduleOf('serration'), weaponOf('tenet-grigori'))).toBe(false);
+});

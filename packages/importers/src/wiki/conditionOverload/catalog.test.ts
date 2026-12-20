@@ -65,7 +65,7 @@ describe('the Condition Overload page’s Attack Catalog (ABA-261)', () => {
       {
         weapons: ['Tenet Agendus'],
         attack: 'Heavy Attack Wave 1',
-        mode: { problem: 'Multiplying at 20%' },
+        mode: { multiplicative: 0.2 },
       },
     ]);
   });
@@ -77,7 +77,8 @@ describe('the Condition Overload page’s Attack Catalog (ABA-261)', () => {
     ['Adding', '50%', { partial: 0.5 }],
     ['Adding', '250%', { partial: 2.5 }],
     ['Adding', '100% or 81%', { partial: 1 }],
-    ['Multiplying', '20%', { problem: 'Multiplying at 20%' }],
+    ['Multiplying', '20%', { multiplicative: 0.2 }],
+    ['Multiplying', '?', { problem: 'Multiplying at ?' }],
     ['Adding', '?', { problem: 'Adding at ?' }],
   ])('reads %s at %s', (behaviour, share, mode) => {
     expect(modeOf(behaviour, share)).toEqual(mode);

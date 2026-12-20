@@ -168,7 +168,7 @@
             "target": "self",
             "stacks": { "max": 1, "perTrigger": 1, "decay": "one", "duration": 3 }
           },
-          "filter": { "attackTags": ["primary", "secondary"] }
+          "filter": { "attackTags": ["primary", "secondary", "universalDamage"] }
         }
       ]
     },

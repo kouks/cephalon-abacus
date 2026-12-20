@@ -34,10 +34,8 @@ const shareAt = (
 const sparingOverload = (share: number, built: BuiltAttack): number => {
   const { attack, composition, totals, assumptions } = built;
   const { base, value } = composition.moddedBase;
-  const isAdded = attack.gunCOMode !== 'multiplicative' && overloadShare(attack) > 0;
-  if (!assumptions.gunCOSkipsFalloff || !isAdded || value === 0) {
-    return share;
-  }
+  const isAdded = overloadShare(attack) > 0;
+  if (!assumptions.gunCOSkipsFalloff || !isAdded || value === 0) return share;
   const others = aggregate(totalIn(totals, 'damage.base'), basedDamage(base, totals));
   return 1 - ((1 - share) * others * ownProduct(totals)) / value;
 };

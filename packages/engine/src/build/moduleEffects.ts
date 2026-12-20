@@ -3,6 +3,7 @@ import type { Library } from '@abacus/data/load/library';
 import { auraBoostIn } from './auras';
 import { collect, shardsIn } from './collect';
 import type { Equipped } from './equip';
+import { markMeleeOnly } from './meleeOnly';
 import { boostOf, setsWorn } from './sets';
 
 /**
@@ -17,13 +18,11 @@ export const moduleEffectsOf = (equipped: readonly Equipped[], { sets }: Library
     ...equipped.flatMap(({ module, ...scale }) =>
       module.effects
         .filter(({ fromRank = 0 }) => scale.rank >= fromRank)
-        .flatMap((effect) =>
-          collect(module, [effect], {
-            ...scale,
-            boost: boostOf(module, worn) * auraBoostOf(module, effect),
-            shards,
-          }),
-        ),
+        .flatMap((effect) => {
+          const boost = boostOf(module, worn) * auraBoostOf(module, effect);
+          const collected = collect(module, [effect], { ...scale, boost, shards });
+          return markMeleeOnly(collected, module.compat.slots);
+        }),
     ),
     ...worn.flatMap(({ set, count }) => collect(set, set.effects, { share: count, strength: 1 })),
   ];

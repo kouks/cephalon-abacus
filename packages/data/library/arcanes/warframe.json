@@ -52,7 +52,7 @@
             "target": "self",
             "stacks": { "max": 1, "perTrigger": 1, "decay": "all", "duration": 30 }
           },
-          "filter": { "attackTags": ["primary", "secondary"] }
+          "filter": { "attackTags": ["primary", "secondary", "universalDamage"] }
         }
       ]
     },

@@ -63,7 +63,7 @@ const killing = ({ weaponId, attackId, count }: Fight) => {
 describe('infinite body punch-through (BIBLE §18, ABA-596)', () => {
   it('is on every attack of the wiki’s list, and no other', () => {
     expect(THROUGH.map(({ name }) => name).sort()).toEqual([...LISTED].sort());
-    expect(THROUGH).toHaveLength(54);
+    expect(THROUGH).toHaveLength(58);
   });
 
   it('is on none that explodes on the first enemy it hits', () => {

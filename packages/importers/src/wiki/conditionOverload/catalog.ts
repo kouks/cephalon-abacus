@@ -5,7 +5,8 @@
  */
 
 /** How an attack takes the bonuses, as an attack's `gunCOMode` says it. */
-export type GunCOMode = 'multiplicative' | 'none' | { readonly partial: number };
+export type GunCOMode =
+  'multiplicative' | 'none' | { readonly partial: number } | { readonly multiplicative: number };
 
 export type CatalogRow = {
   /** The weapons it names: a family's variants share a row ("Braton/Mk1/Prime/Vandal"). */
@@ -14,7 +15,7 @@ export type CatalogRow = {
   readonly attack: string;
   /** Projectile, Hitscan or AoE, where the table says. */
   readonly kind?: string;
-  /** How it takes the bonuses, or why the row can't say (a share of a multiplication). */
+  /** How it takes the bonuses, or why the row can't say. */
   readonly mode: GunCOMode | { readonly problem: string };
 };
 
@@ -34,14 +35,16 @@ const shareIn = (cell: string): number | undefined => {
 };
 
 /**
- * The page's behaviour and share as a mode: Multiplying, N/A, or Adding at a share, given even in
+ * The page's behaviour and share as a mode: Multiplying (whole or at a share), N/A, or Adding at a share, given even in
  * full, as an AoE attack takes none unless the page lists it.
  */
 export const modeOf = (behaviour: string, cell: string): CatalogRow['mode'] => {
   const share = shareIn(cell);
   if (behaviour === 'N/A' || behaviour === 'Does not apply') return 'none';
-  if (behaviour === 'Multiplying' && share === 1) return 'multiplicative';
-  if (behaviour === 'Adding' && share !== undefined) return { partial: share };
+  if (share === undefined) return { problem: `${behaviour} at ${cell}` };
+  if (behaviour === 'Multiplying')
+    return share === 1 ? 'multiplicative' : { multiplicative: share };
+  if (behaviour === 'Adding') return { partial: share };
   return { problem: `${behaviour} at ${cell}` };
 };
 

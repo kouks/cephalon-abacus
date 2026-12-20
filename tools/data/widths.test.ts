@@ -58,7 +58,7 @@ const killing = (count?: number) => {
 describe('how wide shots are (BIBLE §18, ABA-597)', () => {
   it('is on every attack of the list, and no other', () => {
     expect(WIDE.map(({ name }) => name).sort()).toEqual([...LISTED].sort());
-    expect(WIDE).toHaveLength(36);
+    expect(WIDE).toHaveLength(39);
   });
 
   it('is on none that bursts on the first enemy it hits', () => {

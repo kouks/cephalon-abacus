@@ -11,6 +11,7 @@ import { isIncarnonMelee, meleeFormOf } from './incarnon';
 import type { Mapped } from './overrides';
 import type { Notes } from './read';
 import { slotPolaritiesOf } from './polarity';
+import { isSent, withSent } from './sent';
 import { isSetAside } from './setAside';
 import { valenceOf } from './valence';
 import { field, listAt, numberAt, slugAt, slugOf, stringAt } from './read';
@@ -46,11 +47,12 @@ const attacksOf = (
   context: Classed,
 ): readonly Fields[] => {
   const [normal, ...rest] = all
-    .filter((attack) => !isSetAside(attack, context))
+    .filter((attack) => !isSent(attack, gun) && !isSetAside(attack, context))
     .flatMap((attack) => attackOrShotOf(attack, context));
   if (normal?.['id'] !== 'normal')
     return [normal, ...rest].filter((attack) => attack !== undefined);
-  return [normal, ...heavyOf(gun, normal, context), ...slideOf(gun, normal), ...rest];
+  const own = [normal, ...heavyOf(gun, normal, context), ...slideOf(gun, normal), ...rest];
+  return withSent(own, gun, context);
 };
 
 /** Its `melee` block: the stats a combo reads, and its slam and second heavy attack, if it has them. */

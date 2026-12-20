@@ -36,6 +36,8 @@ export type CollectedEffect = Omit<Effect, 'value'> & {
   readonly shape?: Pick<Expr, 'power' | 'over' | 'per' | 'max'>;
   /** The caster's strength, where the shape takes it with the variables. Absent: in the value. */
   readonly strength?: number;
+  /** A bonus to base damage that melee weapons alone get, which a `universalDamage` attack doesn't. */
+  readonly meleeOnly?: true;
 };
 
 /** One switch: the effects of one source on one trigger. */

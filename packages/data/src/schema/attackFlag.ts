@@ -30,4 +30,9 @@ export const attackFlagSchema = z.enum([
   'fixedFireRate',
   /** It can't be fired while aiming, so nothing that needs aiming reaches it: Wild Frenzy's. */
   'noAiming',
+  /**
+   * Of the bonuses to its base damage it takes the universal ones alone, as Vex Armor's, and none of
+   * melee's own, as Pressure Point's: a Tenet Grigori's Energy Disk (its page, ABA-479).
+   */
+  'universalDamage',
 ]);

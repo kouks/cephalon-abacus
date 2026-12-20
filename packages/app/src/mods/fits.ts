@@ -30,14 +30,27 @@ const holdsEnough = (
 ) => (ammo?.magazine ?? 0) >= minMagazine || anyMagazine.includes(id);
 
 /**
- * A module fits a weapon of one of its slots, and of a class, tag, family and id it asks for, if it
+ * A gun's bonus that reaches a shot a melee weapon sends, as its effects' tags say: Arcane Arachne on
+ * a Tenet Grigori, whose Energy Disk takes universal bonuses alone (ABA-479).
+ */
+const reachesSent = ({ effects }: Module, { slot, attacks }: Weapon) =>
+  slot === 'melee' &&
+  attacks.some(({ flags }) => flags?.includes('universalDamage')) &&
+  effects.some(({ filter }) => filter?.attackTags?.includes('universalDamage'));
+
+/**
+ * A module fits a weapon of one of its slots, or one it reaches a sent shot of, and of a class, tag, family and id it asks for, if it
  * asks, but an id it rules out, whose every firing mode has a trigger it asks for, and whose base magazine holds the least
  * it asks for, if it asks.
  */
-export const fits = ({ compat }: Module, weapon: Weapon) =>
-  compat.slots.includes(weapon.slot) &&
-  hasAny(compat.classes, weapon.class) &&
-  hasAny(compat.tags, weapon.compatTags ?? []) &&
-  isNamed(compat, weapon) &&
-  firesOnly(compat.triggers, weapon) &&
-  holdsEnough(compat, weapon);
+export const fits = (module: Module, weapon: Weapon) => {
+  const { compat } = module;
+  return (
+    (compat.slots.includes(weapon.slot) || reachesSent(module, weapon)) &&
+    hasAny(compat.classes, weapon.class) &&
+    hasAny(compat.tags, weapon.compatTags ?? []) &&
+    isNamed(compat, weapon) &&
+    firesOnly(compat.triggers, weapon) &&
+    holdsEnough(compat, weapon)
+  );
+};

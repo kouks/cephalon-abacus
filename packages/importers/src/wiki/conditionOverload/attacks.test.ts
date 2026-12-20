@@ -56,13 +56,13 @@ describe('the catalog on a weapon’s attacks (ABA-261)', () => {
   it('leaves the rest, and notes a row it can’t place or can’t read', () => {
     const rows = [
       row('Alt-fire', 'multiplicative', 'Projectile'),
-      row('Heavy Attack Wave 1', { problem: 'Multiplying at 20%' }),
+      row('Heavy Attack Wave 1', { problem: 'Multiplying at ?' }),
     ];
     const { modes, notes } = applied(rows);
     expect(Object.values(modes)).toEqual([undefined, undefined, undefined, undefined]);
     expect(notes.map(({ value }) => JSON.parse(value) as unknown)).toEqual([
       'Alt-fire: no attack matches',
-      'Heavy Attack Wave 1: Multiplying at 20%',
+      'Heavy Attack Wave 1: Multiplying at ?',
     ]);
   });
 

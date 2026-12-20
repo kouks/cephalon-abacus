@@ -13,6 +13,7 @@ import { findConditionals } from './conditionals';
 import type { Equipped } from './equip';
 import { equip } from './equip';
 import { applyLocks } from './locks';
+import { markMeleeOnly } from './meleeOnly';
 import { reloadsOf } from './refills';
 import { moduleEffectsOf } from './moduleEffects';
 import { collectSpawns } from './spawns';
@@ -57,6 +58,12 @@ const zoomOf = ({ aiming = false }: Scenario['build'], { zoomLevels = [] }: Weap
 const isKept = (effect: CollectedEffect, assumptions: Assumed) =>
   effect.condition?.trigger !== 'whileOutsideField' || assumptions.outsideFieldTriples;
 
+/** The weapon's passives and its zoom level's bonuses, scaled by strength where they say so (ABA-435). */
+const ownEffectsOf = (weapon: Weapon, zoom: readonly Effect[], strength: number) => {
+  const effects = [...(weapon.innatePassives ?? []), ...zoom];
+  return markMeleeOnly(collect(weapon, effects, { share: 1, strength }), [weapon.slot]);
+};
+
 /** The build's modules, and the mission's modifiers that its enemy can carry (ABA-595). */
 const equippedIn = ({ build, enemy }: Scenario, library: Library, weapon: Weapon) => {
   const { modules, instances } = withEvolutions(build, weapon, library);
@@ -98,7 +105,7 @@ export const collectEffects = (
   const { equipped, warnings } = equippedIn(scenario, library, weapon);
   const zoom = zoomOf(build, weapon);
   const all = [
-    ...collect(weapon, [...(weapon.innatePassives ?? []), ...zoom.effects], { share: 1, strength }),
+    ...ownEffectsOf(weapon, zoom.effects, strength),
     ...collect(weapon, exaltedOf(weapon, strength, assumptions), NONE),
     ...moduleEffectsOf(equipped, library).filter((effect) => isKept(effect, assumptions)),
   ];
