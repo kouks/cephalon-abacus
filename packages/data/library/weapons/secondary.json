@@ -8613,7 +8613,17 @@
           "op": "STACKING_MULTIPLY",
           "value": { "value": 1.5, "times": ["abilityStrength"] }
         },
-        { "bucket": "damage.base", "op": "MULTIPLY", "value": 1.5 }
+        { "bucket": "damage.multiplier.rampUp", "op": "STACKING_MULTIPLY", "value": 0.075 },
+        {
+          "bucket": "damage.multiplier.rampUp",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.075, "times": ["stack"], "per": 2 },
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 38, "perTrigger": 1, "decay": "all", "resetOn": "onWeaponSwap" }
+          }
+        }
       ],
       "attacks": [
         {
@@ -8628,6 +8638,7 @@
           "statusChance": 0.1,
           "fireRate": 14.8,
           "ammoCost": 0,
+          "spool": { "shotsToMax": 40, "startRate": 0.25, "perShot": 0.01875 },
           "range": 50,
           "flags": ["canHeadshot", "canCrit"]
         }
@@ -8651,7 +8662,17 @@
           "op": "STACKING_MULTIPLY",
           "value": { "value": 1.5, "times": ["abilityStrength"] }
         },
-        { "bucket": "damage.base", "op": "MULTIPLY", "value": 1.5 }
+        { "bucket": "damage.multiplier.rampUp", "op": "STACKING_MULTIPLY", "value": 0.075 },
+        {
+          "bucket": "damage.multiplier.rampUp",
+          "op": "STACKING_MULTIPLY",
+          "value": { "value": 0.075, "times": ["stack"], "per": 2 },
+          "condition": {
+            "trigger": "onHit",
+            "target": "self",
+            "stacks": { "max": 38, "perTrigger": 1, "decay": "all", "resetOn": "onWeaponSwap" }
+          }
+        }
       ],
       "attacks": [
         {
@@ -8666,6 +8687,7 @@
           "statusChance": 0.1,
           "fireRate": 14.8,
           "ammoCost": 0,
+          "spool": { "shotsToMax": 40, "startRate": 0.25, "perShot": 0.01875 },
           "range": 50,
           "flags": ["canHeadshot", "canCrit"]
         }

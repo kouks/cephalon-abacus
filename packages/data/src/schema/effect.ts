@@ -48,9 +48,9 @@ const variableSchema = z.union([
 ]);
 
 /**
- * A value that scales: `value` times each variable, those but `stack` first to the `power`, less
- * `over` and never below none, in whole steps of `per`, and the whole at most `max` (BIBLE §13).
- * Melee Careen's x2.5 from 10 Cold stacks is 1.5 × the stacks over 9, at most 1.5.
+ * A value that scales: `value` × each variable, those but `stack` first to the `power`, less `over`
+ * and never below none, in whole steps of `per` (the stacks' where alone: ABA-636), and the whole at
+ * most `max` (BIBLE §13). Melee Careen's x2.5 from 10 Cold is 1.5 × the stacks over 9, at most 1.5.
  */
 const exprSchema = object({
   value: z.number(),

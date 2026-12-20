@@ -1586,7 +1586,7 @@
     },
     {
       "weapon": "regulators",
-      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\". Its data's fire rate of 14.8 is the one after 20 bursts, so the damage is too: +150% (ABA-435).",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\" (ABA-435). A burst is 2 rounds, and the first has +7.5% already, so 38 rounds more take it to +150%; only a fight builds it up, and leaving Peacemaker, as for another weapon, ends it. Its data's fire rate of 14.8 is the one after 20 bursts, up from 25%: 40 rounds, in even steps (ABA-636).",
       "fields": {
         "scalesWithAbilityStrength": null,
         "innatePassives": [
@@ -1599,16 +1599,44 @@
             }
           },
           {
-            "bucket": "damage.base",
-            "op": "MULTIPLY",
-            "value": 1.5
+            "bucket": "damage.multiplier.rampUp",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.075
+          },
+          {
+            "bucket": "damage.multiplier.rampUp",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.075,
+              "times": ["stack"],
+              "per": 2
+            },
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 38,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onWeaponSwap"
+              }
+            }
           }
         ]
+      },
+      "attacks": {
+        "normal": {
+          "spool": {
+            "shotsToMax": 40,
+            "startRate": 0.25,
+            "perShot": 0.01875
+          }
+        }
       }
     },
     {
       "weapon": "regulators-prime",
-      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\". Its data's fire rate of 14.8 is the one after 20 bursts, so the damage is too: +150% (ABA-435).",
+      "reason": "Strength doesn't multiply it, as it does other exalted weapons: the Peacemaker ability's page gives \"( 1 + 1.5 · Ability Strength + Damage Mods )\" at its top rank, times \"1 + 150% · min(Burst Count, 20) / 20\" (ABA-435). A burst is 2 rounds, and the first has +7.5% already, so 38 rounds more take it to +150%; only a fight builds it up, and leaving Peacemaker, as for another weapon, ends it. Its data's fire rate of 14.8 is the one after 20 bursts, up from 25%: 40 rounds, in even steps (ABA-636).",
       "fields": {
         "scalesWithAbilityStrength": null,
         "innatePassives": [
@@ -1621,11 +1649,39 @@
             }
           },
           {
-            "bucket": "damage.base",
-            "op": "MULTIPLY",
-            "value": 1.5
+            "bucket": "damage.multiplier.rampUp",
+            "op": "STACKING_MULTIPLY",
+            "value": 0.075
+          },
+          {
+            "bucket": "damage.multiplier.rampUp",
+            "op": "STACKING_MULTIPLY",
+            "value": {
+              "value": 0.075,
+              "times": ["stack"],
+              "per": 2
+            },
+            "condition": {
+              "trigger": "onHit",
+              "target": "self",
+              "stacks": {
+                "max": 38,
+                "perTrigger": 1,
+                "decay": "all",
+                "resetOn": "onWeaponSwap"
+              }
+            }
           }
         ]
+      },
+      "attacks": {
+        "normal": {
+          "spool": {
+            "shotsToMax": 40,
+            "startRate": 0.25,
+            "perShot": 0.01875
+          }
+        }
       }
     },
     {

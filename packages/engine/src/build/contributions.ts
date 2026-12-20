@@ -87,16 +87,19 @@ export const startingStacks = ({ conditionals }: Collected): Stacks =>
 
 export type Moment = { readonly stacks: Stacks; readonly variables: Variables };
 
-const valueOf = (
-  { value, times, shape, strength }: CollectedEffect,
-  stacks: number,
-  variables: Variables,
-) => {
+/** The stacks a value counts: in whole steps of its `per`, where it scales with nothing else (ABA-636). */
+const stacksIn = ({ times, shape, strength }: CollectedEffect, stacks: number) => {
+  const isAlone = strength === undefined && times.length === 1 && times[0] === 'stack';
+  return isAlone && shape?.per !== undefined ? Math.floor(stacks / shape.per) : stacks;
+};
+
+const valueOf = (effect: CollectedEffect, stacks: number, variables: Variables) => {
+  const { value, times, shape, strength } = effect;
   const scaling = times.filter(isScaling);
   const start = strength ?? 1;
   const amount = scaling.reduce((product, name) => product * variableOf(name, variables), start);
   const bare = shape === undefined || (scaling.length === 0 && strength === undefined);
-  const whole = value * stacks * (bare ? amount : shaped(amount, shape));
+  const whole = value * stacksIn(effect, stacks) * (bare ? amount : shaped(amount, shape));
   return shape?.max === undefined ? whole : Math.min(whole, shape.max);
 };
 
